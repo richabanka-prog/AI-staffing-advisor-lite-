@@ -1,0 +1,4 @@
+[submodule ".util"]
+	path = .util
+	url = https://github.com/joveo/template-repo-code.git
+	branch = release
