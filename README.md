@@ -30,7 +30,7 @@ https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/ab
 
 ## Authors
 
-See the list of [contributors](https://github.com/joveo/replacewithprojectname/contributors) who participated in this project.
+See the list of [contributors](https://github.com/joveo/fe-unified-analytics/contributors) who participated in this project.
 
 ## Acknowledgments
 

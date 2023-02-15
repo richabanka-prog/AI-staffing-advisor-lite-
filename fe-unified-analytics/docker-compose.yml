@@ -1,0 +1,26 @@
+version: '3.8'
+
+x-env:
+  common:
+    environment: &common-env
+      ENVIRONMENT: 'development'
+
+x-restarts:
+  restart: &restarts on-failure
+
+services:
+  fe-unified-analytics:
+    environment: *common-env
+    restart: *restarts
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: "${PROJECT}_fe-unified-analytics"
+    image: "${PROJECT}/fe-unified-analytics:latest"
+    volumes:
+      - './:/usr/src/app'
+      - '/usr/src/app/node_modules'
+    ports:
+      - '3000:3000'
+    stdin_open: true
+    tty: true
