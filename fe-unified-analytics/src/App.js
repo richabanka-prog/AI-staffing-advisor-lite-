@@ -2,8 +2,9 @@ import "./App.css";
 import { LookerEmbedSDK } from "@looker/embed-sdk";
 import { ComponentsProvider, Heading, Span } from "@looker/components";
 import React, { useState, useEffect } from "react";
-import styled from "styled-components";
+import styled, { keyframes, css } from "styled-components";
 import { FaBars } from 'react-icons/fa';
+import { GlobalStyle } from "./styles/GlobalStyles";
 
 
 const StyledContainer = styled.div`
@@ -16,6 +17,11 @@ const SideNavbarWrapper = styled.div`
   background: #fff;
   color : #E2E8F0;
   border : 1px #E2E8F0;
+  padding : 10px;
+  ${props => props.closed && css`
+   display : none;
+   transition: opacity 1s ease-out;
+  `}
 `;
 
 const MainContentWrapper = styled.div`
@@ -23,15 +29,67 @@ const MainContentWrapper = styled.div`
   flex: 1 0 auto;
 `
 
+
+const GlobalContainer = styled.div`
+  font-family : "San Francisco";
+  background-color : "red";
+`
+
+const NavButton = styled.div`
+  color: #4B5563;
+  font-size: 14px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  margin-left: 10px;
+  margin-right: 10px;
+  ${props => props.active && css`
+    background: #303F9F;
+    border-radius: 6px;
+    color: #fff;
+    margin-left: 0px;
+    padding-left: 10px;
+    font-family : 'San Francisco 600'
+;  `}
+`
+
+const fontFamilies = [{
+  face: 'San Francisco',
+  url: 'https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-regular-webfont.woff'
+},{
+  face : 'San Francisco 100',
+  url : 'https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-ultralight-webfont.woff'
+},{
+  face : 'San Francisco 200',
+  url : 'https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-thin-webfont.woff'
+},{
+  face : 'San Francisco 500',
+  url : 'https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-medium-webfont.woff'
+},{
+  face : 'San Francisco 600',
+  url : 'https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-semibold-webfont.woff'
+},{
+  face : 'San Francisco 700',
+  url : 'https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-bold-webfont.woff'
+}]
+
 function App() {
+  const [isOpen, setIsOpen] = useState(true);
+
+  const toggleDrawer = () => {
+    setIsOpen(!isOpen);
+  };
+
   return (
     <div id="App">
-      <ComponentsProvider>
-        <Navbar></Navbar>
-        <StyledContainer>
-          <Sidenavbar></Sidenavbar>
-          <MainContent></MainContent>
-        </StyledContainer>
+      <ComponentsProvider themeCustomizations={{ fontSources: fontFamilies }}>
+        <GlobalContainer>
+          <Navbar toggleDrawer={toggleDrawer}></Navbar>
+          <StyledContainer>
+            <Sidenavbar className={`drawer_container ${!isOpen ? "exit" : ""}`} isOpen={isOpen}></Sidenavbar>
+            <MainContent></MainContent>
+          </StyledContainer>
+        </GlobalContainer>
       </ComponentsProvider>
     </div>
   );
@@ -39,27 +97,31 @@ function App() {
 export default App;
 
 
-export function Navbar(){
+export function Navbar({ toggleDrawer }) {
   return (
-    <div style={{    height: 56,
+    <div style={{
+      height: 56,
       backgroundColor: "#fff",
       display: "flex",
       width: "100%",
       alignItems: "center",
       border: "1px solid #E2E8F0",
-      padding: "0px 20px 0px 20px"}}> <FaBars></FaBars> Header ...</div>
+      padding: "0px 20px 0px 20px"
+    }}> <FaBars onClick={toggleDrawer}></FaBars> Header ...</div>
   )
 }
 
-export function Sidenavbar(){
+export function Sidenavbar({ isOpen }) {
   return (
-    <SideNavbarWrapper>
-      Side Navbar
+    <SideNavbarWrapper closed={!isOpen}>
+      <NavButton active>Dashboard</NavButton>
+      <NavButton>Reports</NavButton>
+      <NavButton>Manage Users</NavButton>
     </SideNavbarWrapper>
   )
 }
 
-export function MainContent(){
+export function MainContent() {
   return (
     <MainContentWrapper>
       MainContent

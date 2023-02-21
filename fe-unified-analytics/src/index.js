@@ -6,6 +6,9 @@ import "./index.css";
 import App from "./App";
 import reportWebVitals from "./reportWebVitals";
 
+import {FontStyles,GlobalStyle} from "./styles/GlobalStyles";
+
+
 Sentry.init({
   dsn: "https://627fe25387d7417781b1d323b65c69f8@o344988.ingest.sentry.io/4504683965448192",
   environment: process.env.REACT_APP_SENTRY_ENV,
@@ -21,6 +24,8 @@ Sentry.init({
 
 ReactDOM.render(
   <React.StrictMode>
+    <FontStyles/>
+    <GlobalStyle/>
     <App />
   </React.StrictMode>,
   document.getElementById("root")
@@ -30,3 +35,5 @@ ReactDOM.render(
 // to log results (for example: reportWebVitals(console.log))
 // or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals();
+
+
