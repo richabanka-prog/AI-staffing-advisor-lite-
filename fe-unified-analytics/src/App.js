@@ -5,6 +5,7 @@ import React, { useState, useEffect } from "react";
 import styled, { keyframes, css } from "styled-components";
 import { FaBars } from 'react-icons/fa';
 import { GlobalStyle } from "./styles/GlobalStyles";
+import MainSummaryWidget from "./components/MainSummaryWidget";
 
 
 const StyledContainer = styled.div`
@@ -27,6 +28,7 @@ const SideNavbarWrapper = styled.div`
 const MainContentWrapper = styled.div`
   background: #F5F5F5;
   flex: 1 0 auto;
+  padding:0px 24px;
 `
 
 
@@ -122,9 +124,17 @@ export function Sidenavbar({ isOpen }) {
 }
 
 export function MainContent() {
+  const summaryData=[
+    {name:'Clients',value:100000,icon:'Clients'},
+    {name:'Campaigns',value:100000,icon:'Campaigns'},
+    {name:'Jobs',value:100000,icon:'TotalJobsIcon'},
+    {name:'Sponsored Jobs',value:100000,icon:'SponsoredJobs'},
+    {name:'Job groups',value:100000,icon:'JobGroups'},
+  ]
+
   return (
     <MainContentWrapper>
-      MainContent
+      <MainSummaryWidget data={summaryData}/>
     </MainContentWrapper>
   )
 }
