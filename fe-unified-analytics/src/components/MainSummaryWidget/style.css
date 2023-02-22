@@ -1,0 +1,65 @@
+.summaryWrapper{
+    display:flex;
+    width:100%;
+    min-width:1096px;
+    height:96px;
+    border-radius:12px;
+}
+.widget{
+    display:flex;
+    width:100%;
+    height:96px;
+    background: #FFFFFF;
+    border-top:1.7px solid #E2E8F0;
+    border-left:1.7px solid #E2E8F0;
+    border-bottom:1.7px solid #E2E8F0;
+    max-width: 202px;
+    align-items: center;
+}
+.firstWidget{
+border-top-left-radius:12px;
+border-bottom-left-radius:12px;
+
+}
+.lastWidget{
+   
+    border-top-right-radius:12px;
+    border-bottom-right-radius:12px;
+    display:flex;
+    width:100%;
+    height:96px;
+    background: #FFFFFF;
+    border-top:1.7px solid #E2E8F0;
+    border-left:1.7px solid #E2E8F0;
+    border-bottom:1.7px solid #E2E8F0;
+    border-right:1.7px solid #E2E8F0;
+    max-width: 202px;
+    align-items: center;
+
+}
+.widgetIcon{
+    height:42px;
+    width:42px;
+    background: rgba(0, 184, 201, 0.15);
+border-radius: 6px;
+margin: 24px 18px;
+
+}
+.widgetInfoName{
+    font-weight: 500;
+font-size: 14px;
+line-height: 24px;
+/* identical to box height, or 171% */
+
+
+color: #6B7280;
+
+}
+.widgetInfoValue{
+    font-weight: 600;
+font-size: 20px;
+line-height: 30px;
+color: #252F3F;
+
+}
+
