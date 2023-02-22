@@ -5,6 +5,8 @@ import Clienticon from "../Svgs/ClientIcon";
 import CampaignIcon from "../Svgs/CampaignIcon";
 import TotaljobsIcon from "../Svgs/TotalJobsIcon";
 import SponsoredJob from "../Svgs/SponsoredJob";
+import {FontStyles,GlobalStyle} from "../../styles/GlobalStyles";
+
 const MainSummaryWidget = ({data}) => {
   const summaryIcon=(icon)=>{
     switch (icon) {
@@ -14,7 +16,7 @@ const MainSummaryWidget = ({data}) => {
           return <SponsoredJob/>   
       case 'Campaigns':
           return <CampaignIcon/>
-      case 'TotalJobsIcon':
+      case 'TotalJobs':
           return <TotaljobsIcon/>
       case 'JobGroups':
           return <Jobgroupicon/>     
@@ -24,6 +26,8 @@ const MainSummaryWidget = ({data}) => {
   }
   return (
     <div className="summaryWrapper">
+      <FontStyles/>
+  <GlobalStyle/>
       {data.map((e,index) => (
         <div className={index===data.length-1?'lastWidget ':index===0?'firstWidget widget':'widget'} key={index}>
           <span className="widgetIcon">

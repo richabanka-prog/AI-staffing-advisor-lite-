@@ -127,7 +127,7 @@ export function MainContent() {
   const summaryData=[
     {name:'Clients',value:100000,icon:'Clients'},
     {name:'Campaigns',value:100000,icon:'Campaigns'},
-    {name:'Jobs',value:100000,icon:'TotalJobsIcon'},
+    {name:'Jobs',value:100000,icon:'TotalJobs'},
     {name:'Sponsored Jobs',value:100000,icon:'SponsoredJobs'},
     {name:'Job groups',value:100000,icon:'JobGroups'},
   ]
