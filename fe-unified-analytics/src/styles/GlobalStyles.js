@@ -50,3 +50,4 @@ export const GlobalStyle = createGlobalStyle`
     font-family: 'San Francisco', sans-serif;
   }
 `;
+
