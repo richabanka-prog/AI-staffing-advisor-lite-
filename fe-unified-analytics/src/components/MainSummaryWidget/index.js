@@ -5,7 +5,8 @@ import CampaignIcon from "../Svgs/CampaignIcon";
 import TotaljobsIcon from "../Svgs/TotalJobsIcon";
 import SponsoredJob from "../Svgs/SponsoredJob";
 import styled from "styled-components";
-import { FontStyles, GlobalStyle , Label, ValueH6, Icon } from "../../styles/GlobalStyles";
+import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
+import { Label, ValueH6, Icon} from "../../styles/Typography"
 
 const MainSummaryWidget = ({ data }) => {
   const summaryIcon = (icon) => {
