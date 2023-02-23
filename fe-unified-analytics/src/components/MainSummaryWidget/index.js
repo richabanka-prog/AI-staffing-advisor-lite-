@@ -29,11 +29,12 @@ const MainSummaryWidget = ({ data }) => {
   const SummaryWidgetWrapper = styled.div`
     display: flex;
     width: 100%;
-    min-width: 1096px;
+    max-width: ${props => props.maxWidth ? props.maxWidth : "1096px"};
     height: 96px;
     border-radius: 12px;
   `;
   const Widget = styled.div`
+    max-width: ${props => props.maxWidth ? props.maxWidth : "202px"};
     display: flex;
     width: 100%;
     height: 96px;
@@ -41,7 +42,6 @@ const MainSummaryWidget = ({ data }) => {
     border-top: 1.7px solid #e2e8f0;
     border-left: 1.7px solid #e2e8f0;
     border-bottom: 1.7px solid #e2e8f0;
-    max-width: 202px;
     align-items: center;
   `;
   const FirstWidget = styled(Widget)`
