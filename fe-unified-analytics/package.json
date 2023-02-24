@@ -20,6 +20,12 @@
     "styled-components": "^5.3.6",
     "web-vitals": "^1.0.1"
   },
+  "devDependencies": {
+    "webpack": "4.41.2",
+    "webpack-cli": "^3.3.10",
+    "webpack-dev-server": "3.9.0",
+    "uglifyjs-webpack-plugin": "^1.2.5"
+  },
   "lint-staged": {
     "src/**/*.{js,jsx,ts,tsx,json,css,scss,md}": [
       "prettier --write"
@@ -28,6 +34,7 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
+    "build-vis": "webpack --config webpack.config.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },

@@ -2,7 +2,7 @@
 FROM node:14.18.0 as build
 WORKDIR /usr/src/app
 COPY package.json yarn.lock .yarnrc ./
-RUN yarn install --frozen-lockfile --no-cache --production
+RUN yarn install --no-cache --production
 COPY ./ /usr/src/app
 ARG ENVIRONMENT
 ENV REACT_APP_SENTRY_ENV=${ENVIRONMENT}

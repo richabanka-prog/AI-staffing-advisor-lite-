@@ -1,6 +1,6 @@
 import "./App.css";
 import { LookerEmbedSDK } from "@looker/embed-sdk";
-import { ComponentsProvider, Heading, Span } from "@looker/components";
+import { ComponentsProvider, Heading, Span, Button } from "@looker/components";
 import React, { useState, useEffect } from "react";
 import styled, { keyframes, css } from "styled-components";
 import { FaBars } from 'react-icons/fa';
@@ -45,34 +45,35 @@ const NavButton = styled.div`
   align-items: center;
   margin-left: 10px;
   margin-right: 10px;
+  font-weight : 400;
   ${props => props.active && css`
     background: #303F9F;
     border-radius: 6px;
     color: #fff;
     margin-left: 0px;
     padding-left: 10px;
-    font-family : 'San Francisco 600'
+    font-weight : 600;
 ;  `}
 `
 
-const fontFamilies = [{
+const fonts = [{
   face: 'San Francisco',
   url: 'https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-regular-webfont.woff'
 },{
-  face : 'San Francisco 100',
+  face : 'San Francisco',
   url : 'https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-ultralight-webfont.woff'
 },{
-  face : 'San Francisco 200',
+  face : 'San Francisco',
   url : 'https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-thin-webfont.woff'
 },{
-  face : 'San Francisco 500',
+  face : 'San Francisco',
   url : 'https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-medium-webfont.woff'
 },{
-  face : 'San Francisco 600',
+  face : 'San Francisco',
   url : 'https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-semibold-webfont.woff'
 },{
-  face : 'San Francisco 700',
-  url : 'https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-bold-webfont.woff'
+  face : 'San Francisco',
+  url : 'https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-regular-webfont.woff'
 }]
 
 function App() {
@@ -84,7 +85,7 @@ function App() {
 
   return (
     <div id="App">
-      <ComponentsProvider themeCustomizations={{ fontSources: fontFamilies }}>
+      <ComponentsProvider themeCustomizations={{ fontSources: fonts }}>
         <GlobalContainer>
           <Navbar toggleDrawer={toggleDrawer}></Navbar>
           <StyledContainer>
@@ -105,9 +106,8 @@ export function Navbar({ toggleDrawer }) {
       height: 56,
       backgroundColor: "#fff",
       display: "flex",
-      width: "100%",
       alignItems: "center",
-      border: "1px solid #E2E8F0",
+      borderBottom: "1px solid #E2E8F0",
       padding: "0px 20px 0px 20px"
     }}> <FaBars onClick={toggleDrawer}></FaBars> Header ...</div>
   )
@@ -134,7 +134,8 @@ export function MainContent() {
 
   return (
     <MainContentWrapper>
-      <MainSummaryWidget data={summaryData}/>
+      {/* <Button>Primary</Button> */}
+      {/* <MainSummaryWidget data={summaryData}/> */}
     </MainContentWrapper>
   )
 }

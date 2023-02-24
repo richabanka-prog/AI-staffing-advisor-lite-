@@ -5,6 +5,7 @@ import App from "./App";
 import reportWebVitals from "./reportWebVitals";
 
 import {FontStyles,GlobalStyle} from "./styles/GlobalStyles";
+import MainSummaryWidget from "./components/MainSummaryWidget";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render( <React.StrictMode>
@@ -12,6 +13,7 @@ root.render( <React.StrictMode>
   <GlobalStyle/>
   <App />
 </React.StrictMode>)
+
 reportWebVitals();
 
 
