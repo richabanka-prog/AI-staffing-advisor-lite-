@@ -215,6 +215,10 @@ const PUBLISHER_ANALYSIS_DATA = [
   { 'Publisher': { 'value': 'Other' }, 'Applies': { 'value': 700 }, 'CPA': { 'value': 6.0 } },
 ];
 
+const HIRING_FUNNEL_DATA = [
+  { 'clicks': { 'value': 100 }, 'apply_start': { 'value': 70 }, 'applies': { 'value': 30 }, 'hires': { 'value': 10 } }
+]
+
 const StyledContainer = styled.div`
   display: flex;
   height: calc(100vh - 56px);
