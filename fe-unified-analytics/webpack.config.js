@@ -1,6 +1,6 @@
 var path = require('path')
 
-const UglifyJSPlugin = require('uglifyjs-webpack-plugin');
+const TerserPlugin = require('terser-webpack-plugin')
 
 var webpackConfig = {
   mode: 'production',
@@ -27,14 +27,17 @@ var webpackConfig = {
   resolve: {
     extensions: [".ts", ".js"]
   },
-  plugins: [
-    new UglifyJSPlugin()
-  ],
+  optimization: {
+    minimize: true,
+    minimizer: [
+      new TerserPlugin()
+    ]
+  },
   module: {
     rules: [
       { test: /\.js$/, loader: "babel-loader" },
       { test: /\.ts$/, loader: "ts-loader" },
-      { test: /\.css$/, loader: [ 'to-string-loader', 'css-loader' ] }
+      { test: /\.css$/, use: [ 'to-string-loader', 'css-loader' ] }
     ]
   },
   stats: {
