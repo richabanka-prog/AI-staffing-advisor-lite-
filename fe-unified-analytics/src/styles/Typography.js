@@ -30,3 +30,11 @@ export const Icon = styled.span`
   border-radius: 6px;
   margin: 24px 18px;
 `;
+export const Anchor = styled.div`
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 24px;
+  text-align: right;
+  color: #283593;
+`;
