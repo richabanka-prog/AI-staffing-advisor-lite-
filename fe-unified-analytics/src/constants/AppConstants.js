@@ -1,0 +1,10 @@
+export const PERFORMANCE_METRICS_FILTERS = [
+    { key: 'all', title: 'All' },
+    { key: 'overPacing', title: 'Over Pacing' },
+    { key: 'underPacing', title: 'Under Pacing' },
+    { key: 'lessClicks', title: 'Less Clicks' },
+    { key: 'highCPC', title: 'High CPC' },
+    { key: 'lessApplies', title: 'Less Applies' },
+    { key: 'highCPA', title: 'High CPA' },
+    { key: 'lowCTA', title: 'Low CTA %' },
+]
