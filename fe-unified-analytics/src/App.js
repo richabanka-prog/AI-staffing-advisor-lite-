@@ -6,11 +6,11 @@ import styled, { keyframes, css } from "styled-components";
 import { FaBars } from "react-icons/fa";
 import { GlobalStyle } from "./styles/GlobalStyles";
 import MainSummaryWidget from "./components/MainSummaryWidget";
-import SpendTrendsWidget from "./components/SpendTrendsWidget1";
 import Dashboard from "./assets/icon/dashboard.svg";
 import Report from "./assets/icon/report.svg";
 import Users from "./assets/icon/users.svg";
 import Logo from "./assets/icon/logo.svg";
+import SpendTrendsWidget from "./components/SpendTrendsWidget";
 
 const data = [
   {
