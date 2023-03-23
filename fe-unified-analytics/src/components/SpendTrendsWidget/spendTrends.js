@@ -18,8 +18,10 @@ import ProjectedSpend from "./assets/projectedSpend.svg";
 const SpendTrendsWidgetContainer = styled.div`
   padding: 0 1.5rem;
   background-color: white;
-  width: 100%;
-  max-width: 800px;
+  flex:0.8;
+  max-height: 360px;
+  border: 1px solid rgb(226, 232, 240);
+  border-radius: 12px;
 `;
 
 const SpendTrendsHeaderContainer = styled.div`
@@ -29,9 +31,11 @@ const SpendTrendsHeaderContainer = styled.div`
 `;
 
 const SpendTrendsHeaderTitle = styled.p`
-  color: #252f3f;
   font-style: normal;
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 24px;
+  color: #374151;
 `;
 
 const SpendTrendsHeaderLegend = styled.span`
@@ -40,6 +44,7 @@ const SpendTrendsHeaderLegend = styled.span`
   font-weight: 400;
   display: flex;
   align-items: center;
+  font-size:0.8rem;
 `;
 
 const TITLE = "Spend Prediction";
@@ -90,6 +95,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
 
   const chartOptions = {
     chart: {
+      height: 300,
       type: "area",
       events: {
         load: function () {
@@ -133,7 +139,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
           color: "#777777",
           fontStyle: "normal",
           fontWeight: "400",
-          fontSize: "1rem",
+          fontSize: "0.8rem",
         },
         format: "{value: %e}",
       },
