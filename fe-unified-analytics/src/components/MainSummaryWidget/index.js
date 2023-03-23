@@ -35,7 +35,7 @@ const MainSummaryWidget = ({ data }) => {
   const Widget = styled.div`
     display: flex;
     width: 100%;
-    padding: 16px 4px;
+    padding: 18px 4px;
     background: #ffffff;
     border-left: 1px solid #e2e8f0;
     border-right: 1px solid #e2e8f0;
