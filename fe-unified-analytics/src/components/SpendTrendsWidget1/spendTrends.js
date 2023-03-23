@@ -39,6 +39,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
+          flex:"0.75"
         }}
       >
         <div>
@@ -204,7 +205,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
   };
 
   return (
-    <div style={{ padding: "0 2rem", backgroundColor: "white" }}>
+    <div style={{ padding: "0 2rem", backgroundColor: "white", flex:"0.80" }}>
       {renderSpendTrendsHeader()}
       <HighchartsReact highcharts={Highcharts} options={chartOptions} />
     </div>

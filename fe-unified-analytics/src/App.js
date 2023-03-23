@@ -7,6 +7,10 @@ import { FaBars } from "react-icons/fa";
 import { GlobalStyle } from "./styles/GlobalStyles";
 import MainSummaryWidget from "./components/MainSummaryWidget";
 import SpendTrendsWidget from "./components/SpendTrendsWidget1";
+import Dashboard from "./assets/icon/dashboard.svg";
+import Report from "./assets/icon/report.svg";
+import Users from "./assets/icon/users.svg";
+import Logo from "./assets/icon/logo.svg";
 
 const data = [
   {
@@ -87,11 +91,11 @@ const StyledContainer = styled.div`
 `;
 
 const SideNavbarWrapper = styled.div`
-  width: 220px;
+  width: 64px;
   background: #fff;
   color: #e2e8f0;
-  border: 1px #e2e8f0;
-  padding: 10px;
+  border-right: 1px solid #E2E8F0;
+  padding: 12px;
   ${(props) =>
     props.closed &&
     css`
@@ -102,10 +106,13 @@ const SideNavbarWrapper = styled.div`
 
 const MainContentWrapper = styled.div`
   background: #f5f5f5;
-  flex: 1 0 auto;
-  padding: 0px 24px;
+  display:flex;
+  padding: 0px 16px;
+  gap: 16px;
+  flex:1;
+  padding-top:16px;
+  padding-bottom:16px;
 `;
-
 const GlobalContainer = styled.div`
   font-family: "San Francisco";
   background-color: "red";
@@ -117,18 +124,19 @@ const NavButton = styled.div`
   height: 40px;
   display: flex;
   align-items: center;
-  margin-left: 10px;
-  margin-right: 10px;
+  justify-content: center;
   font-weight: 400;
+  margin-bottom:8px;
   ${(props) =>
     props.active &&
     css`
       background: #303f9f;
       border-radius: 6px;
       color: #fff;
-      margin-left: 0px;
-      padding-left: 10px;
       font-weight: 600;
+      img {
+        filter: brightness(0) invert(1);
+      }
     `}
 `;
 
@@ -190,7 +198,7 @@ export function Navbar({ toggleDrawer }) {
     <div
       style={{
         height: 56,
-        backgroundColor: "#fff",
+        backgroundColor: "#1C2536",
         display: "flex",
         alignItems: "center",
         borderBottom: "1px solid #E2E8F0",
@@ -198,7 +206,7 @@ export function Navbar({ toggleDrawer }) {
       }}
     >
       {" "}
-      <FaBars onClick={toggleDrawer}></FaBars> Header ...
+      <FaBars onClick={toggleDrawer} style={{color:"#FFFFFF"}}></FaBars> <img src={Logo} style={{marginLeft:"24px"}}/>
     </div>
   );
 }
@@ -206,27 +214,26 @@ export function Navbar({ toggleDrawer }) {
 export function Sidenavbar({ isOpen }) {
   return (
     <SideNavbarWrapper closed={!isOpen}>
-      <NavButton active>Dashboard</NavButton>
-      <NavButton>Reports</NavButton>
-      <NavButton>Manage Users</NavButton>
+      <NavButton active> <img src={Dashboard} /></NavButton>
+      <NavButton><img src={Report} /></NavButton>
+      <NavButton><img src={Users} /></NavButton>
     </SideNavbarWrapper>
   );
 }
 
 export function MainContent() {
   const summaryData = [
-    { name: "Clients", value: 100000, icon: "Clients" },
-    { name: "Campaigns", value: 100000, icon: "Campaigns" },
-    { name: "Jobs", value: 100000, icon: "TotalJobs" },
-    { name: "Sponsored Jobs", value: 100000, icon: "SponsoredJobs" },
-    { name: "Job groups", value: 100000, icon: "JobGroups" },
+    { name: "Clients", stats:"Underpacing by 15%", value: "1,28,000", icon: "spend" },
+    { name: "Campaigns", stats:"Underpacing by 15%", value: "$3.8", icon: "cpc" },
+    { name: "Jobs", stats:"Underpacing by 15%", value: "$8.5", icon: "cpa" },
+    { name: "Sponsored Jobs", stats:"Underpacing by 15%", value: "$19.6", icon: "cph" },
   ];
 
   return (
     <MainContentWrapper>
-      <Button>Primary</Button>
-      <SpendTrendsWidget data={data} />
-      {/* <MainSummaryWidget data={summaryData} /> */}
+      {/* <Button>Primary</Button> */}
+      <MainSummaryWidget data={summaryData} style={{width:"100%"}} />
+      <SpendTrendsWidget data={data} style={{width:"100%"}}/>
     </MainContentWrapper>
   );
 }
