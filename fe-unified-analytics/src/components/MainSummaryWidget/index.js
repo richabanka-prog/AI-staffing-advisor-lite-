@@ -24,6 +24,8 @@ const MainSummaryWidget = ({ data }) => {
     }
   };
   
+
+
   const SummaryWidgetWrapper = styled.div`
     display: flex;
     flex-direction:column;
@@ -32,7 +34,9 @@ const MainSummaryWidget = ({ data }) => {
     border-radius: 0px;
     flex:0.20;
   `;
-  const Widget = styled.div`
+  // Uncomment for react run
+  /*   
+    const Widget = styled.div`
     display: flex;
     width: 100%;
     padding: 18px 4px;
@@ -41,7 +45,46 @@ const MainSummaryWidget = ({ data }) => {
     border-right: 1px solid #e2e8f0;
     border-bottom: 1px solid #e2e8f0;
     align-items: center;
+  `; 
+    const SummaryWidgetHeader = styled.div`
+    display: flex;
+    flex-direction:row;
+    width: 100%;
+    justify-content:space-between;
+    background:#fff;
+    padding:16px 20px;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-left: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    border-top: 1px solid #e2e8f0;
   `;
+  */
+
+  // For looker customisation
+  const Widget = styled.div`
+  display: flex;
+  border-left:0px;
+  border-right:0px;
+  border-top: 1px solid #e2e8f0;
+  padding: 16px 4px;
+  background: #ffffff;
+  align-items: center;
+`;
+  const SummaryWidgetHeader = styled.div`
+    display: flex;
+    flex-direction:row;
+    justify-content:space-between;
+    background:#fff;
+    padding: 12px 20px 16px 20px;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-left: 0px solid #e2e8f0;
+    border-right: 0px solid #e2e8f0;
+    border-top: 0px solid #e2e8f0;
+  `;
+  // For looker customisation ends
+
   const FirstWidget = styled(Widget)`
     border-top: 1px solid #e2e8f0;
     border-top-left-radius: 0px;
@@ -85,19 +128,6 @@ const MainSummaryWidget = ({ data }) => {
   `;
   const Span = styled.div`
     width:100%;
-  `;
-  const SummaryWidgetHeader = styled.div`
-    display: flex;
-    flex-direction:row;
-    width: 100%;
-    justify-content:space-between;
-    background:#fff;
-    padding:16px 20px;
-    border-top-left-radius: 12px;
-    border-top-right-radius: 12px;
-    border-left: 1px solid #e2e8f0;
-    border-right: 1px solid #e2e8f0;
-    border-top: 1px solid #e2e8f0;
   `;
   return (
     <SummaryWidgetWrapper>
