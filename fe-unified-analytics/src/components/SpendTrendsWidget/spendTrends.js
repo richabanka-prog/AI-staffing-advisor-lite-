@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import styled from "styled-components";
+import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
 import {
   getCurrentSpendData,
@@ -11,31 +12,53 @@ import {
   getBudgetCap,
 } from "./spendTrends.helper";
 
-import Spend from "./assets/spend.svg";
-import BudgetCap from "./assets/budgetCap.svg";
-import ProjectedSpend from "./assets/projectedSpend.svg";
+import SpendIcon from "./assets/spend";
+import BudgetCapIcon from "./assets/budgetCap";
+import ProjectedSpendIcon from "./assets/projectedSpend";
 
-const SpendTrendsWidgetContainer = styled.div`
+/* const SpendTrendsWidgetContainer = styled.div`
   padding: 0 1.5rem;
   background-color: white;
   flex:0.8;
   max-height: 360px;
   border: 1px solid rgb(226, 232, 240);
   border-radius: 12px;
+`; 
+  const SpendTrendsHeaderTitle = styled.p`
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 24px;
+  color: #374151;
 `;
+*/
 
-const SpendTrendsHeaderContainer = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+//For looker customisation
+const SpendTrendsWidgetContainer = styled.div`
+  padding: 0 0.8rem;
+  background-color: white;
+  flex:0.8;
+  max-height: 360px;
+  border: 0px solid rgb(226, 232, 240);
+  border-radius: 12px;
 `;
-
 const SpendTrendsHeaderTitle = styled.p`
   font-style: normal;
   font-weight: 600;
   font-size: 14px;
   line-height: 24px;
   color: #374151;
+  margin-top: 12px;
+`;
+//end looker customisation
+const SpendTrendsHeaderContainer = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+`;
+
+const Icon = styled.div`
+  padding-bottom:4px;
 `;
 
 const SpendTrendsHeaderLegend = styled.span`
@@ -52,19 +75,32 @@ const TITLE = "Spend Prediction";
 const LEGENDS = [
   {
     title: "Spend",
-    imageSrc: Spend,
+    imageSrc: "SpendIcon",
   },
   {
     title: "Projected spend",
-    imageSrc: ProjectedSpend,
+    imageSrc: "ProjectedSpendIcon",
   },
   {
     title: "Budget Cap",
-    imageSrc: BudgetCap,
+    imageSrc: "BudgetCapIcon",
   },
 ];
 
 const SpendTrends = ({ data: spendTrendData }) => {
+  const legendIcon = (icon) => {
+    console.log(icon)
+    switch (icon) {
+      case "SpendIcon":
+        return <SpendIcon />;
+      case "BudgetCapIcon":
+        return <BudgetCapIcon />;
+      case "ProjectedSpendIcon":
+        return <ProjectedSpendIcon />;
+      default:
+        break;
+    }
+  };
   const renderSpendTrendsHeader = () => {
     return (
       <SpendTrendsHeaderContainer>
@@ -76,7 +112,8 @@ const SpendTrends = ({ data: spendTrendData }) => {
             <div>
               <SpendTrendsHeaderLegend>
                 &nbsp;&nbsp;&nbsp;&nbsp;
-                <img src={legend.imageSrc} alt={legend.title} />
+                <Icon>{legendIcon(legend.imageSrc)}</Icon>
+                {/* <img src={legend.imageSrc} alt={legend.title} /> */}
                 &nbsp;&nbsp; {legend.title}
               </SpendTrendsHeaderLegend>
             </div>
@@ -226,6 +263,8 @@ const SpendTrends = ({ data: spendTrendData }) => {
 
   return (
     <SpendTrendsWidgetContainer>
+      <FontStyles />
+      <GlobalStyle />
       {renderSpendTrendsHeader()}
       <HighchartsReact highcharts={Highcharts} options={chartOptions} />
     </SpendTrendsWidgetContainer>

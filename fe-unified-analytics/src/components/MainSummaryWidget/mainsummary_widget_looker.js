@@ -2,11 +2,10 @@ import React from 'react'
 import ReactDOM from 'react-dom'
 import MainSummaryWidget from '.';
 const summaryData=[
-  {name:'Clients',value:100000,icon:'Clients'},
-  {name:'Campaigns',value:100000,icon:'Campaigns'},
-  {name:'Jobs',value:100000,icon:'TotalJobs'},
-  {name:'Sponsored Jobs',value:100000,icon:'SponsoredJobs'},
-  {name:'Job groups',value:100000,icon:'JobGroups'},
+    { name: "Clients", stats:"Underpacing by 15%", value: "1,28,000", icon: "spend" },
+    { name: "Campaigns", stats:"Underpacing by 15%", value: "$3.8", icon: "cpc" },
+    { name: "Jobs", stats:"Underpacing by 15%", value: "$8.5", icon: "cpa" },
+    { name: "Sponsored Jobs", stats:"Underpacing by 15%", value: "$19.6", icon: "cph" },
 ]
 
 
@@ -18,16 +17,7 @@ looker.plugins.visualizations.add({
   id: "react_test",
   label: "React Test",
   options: {
-    font_size: {
-      type: "string",
-      label: "Font Size",
-      values: [
-        {"Large": "large"},
-        {"Small": "small"}
-      ],
-      display: "radio",
-      default: "large"
-    }
+    
   },
   // Set up the initial state of the visualization
   create: function(element, config) {
@@ -35,20 +25,6 @@ looker.plugins.visualizations.add({
     // Insert a <style> tag with some styles we'll use later.
     element.innerHTML = `
       <style>
-        .hello-world-vis {
-          /* Vertical centering */
-          height: 100%;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          text-align: center;
-        }
-        .hello-world-text-large {
-          font-size: 72px;
-        }
-        .hello-world-text-small {
-          font-size: 18px;
-        }
       </style>
     `;
 
