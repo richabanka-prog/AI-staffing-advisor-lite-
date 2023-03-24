@@ -73,134 +73,134 @@ const PerformanceMetrics = ({ data }) => {
                             id: 9,
                             element: `$${campaign.CPH.value}`,
                         },
-                        {
-                            id: 6,
-                            element: campaign.Applies.value,
-                        },
-                        {
-                            id: 7,
-                            element: `$${campaign.CPA.value}`,
-                        },
-                        {
-                            id: 8,
-                            element: campaign.Hires.value,
-                        },
-                        {
-                            id: 9,
-                            element: `$${campaign.CPH.value}`,
-                        },
-                        {
-                            id: 8,
-                            element: campaign.Hires.value,
-                        },
-                        {
-                            id: 9,
-                            element: `$${campaign.CPH.value}`,
-                        },
-                        {
-                            id: 6,
-                            element: campaign.Applies.value,
-                        },
-                        {
-                            id: 7,
-                            element: `$${campaign.CPA.value}`,
-                        },
-                        {
-                            id: 8,
-                            element: campaign.Hires.value,
-                        },
-                        {
-                            id: 9,
-                            element: `$${campaign.CPH.value}`,
-                        },
-                        {
-                            id: 8,
-                            element: campaign.Hires.value,
-                        },
-                        {
-                            id: 9,
-                            element: `$${campaign.CPH.value}`,
-                        },
-                        {
-                            id: 6,
-                            element: campaign.Applies.value,
-                        },
-                        {
-                            id: 7,
-                            element: `$${campaign.CPA.value}`,
-                        },
-                        {
-                            id: 8,
-                            element: campaign.Hires.value,
-                        },
-                        {
-                            id: 9,
-                            element: `$${campaign.CPH.value}`,
-                        },
-                        {
-                            id: 8,
-                            element: campaign.Hires.value,
-                        },
-                        {
-                            id: 9,
-                            element: `$${campaign.CPH.value}`,
-                        },
-                        {
-                            id: 6,
-                            element: campaign.Applies.value,
-                        },
-                        {
-                            id: 7,
-                            element: `$${campaign.CPA.value}`,
-                        },
-                        {
-                            id: 8,
-                            element: campaign.Hires.value,
-                        },
-                        {
-                            id: 9,
-                            element: `$${campaign.CPH.value}`,
-                        },
-                        {
-                            id: 8,
-                            element: campaign.Hires.value,
-                        },
-                        {
-                            id: 9,
-                            element: `$${campaign.CPH.value}`,
-                        },
-                        {
-                            id: 6,
-                            element: campaign.Applies.value,
-                        },
-                        {
-                            id: 7,
-                            element: `$${campaign.CPA.value}`,
-                        },
-                        {
-                            id: 8,
-                            element: campaign.Hires.value,
-                        },
-                        {
-                            id: 9,
-                            element: `$${campaign.CPH.value}`,
-                        },
-                        {
-                            id: 8,
-                            element: campaign.Hires.value,
-                        },
-                        {
-                            id: 9,
-                            element: `$${campaign.CPH.value}`,
-                        },
-                        {
-                            id: 6,
-                            element: campaign.Applies.value,
-                        },
-                        {
-                            id: 7,
-                            element: `$${campaign.CPA.value}`,
-                        },
+                        // {
+                        //     id: 6,
+                        //     element: campaign.Applies.value,
+                        // },
+                        // {
+                        //     id: 7,
+                        //     element: `$${campaign.CPA.value}`,
+                        // },
+                        // {
+                        //     id: 8,
+                        //     element: campaign.Hires.value,
+                        // },
+                        // {
+                        //     id: 9,
+                        //     element: `$${campaign.CPH.value}`,
+                        // },
+                        // {
+                        //     id: 8,
+                        //     element: campaign.Hires.value,
+                        // },
+                        // {
+                        //     id: 9,
+                        //     element: `$${campaign.CPH.value}`,
+                        // },
+                        // {
+                        //     id: 6,
+                        //     element: campaign.Applies.value,
+                        // },
+                        // {
+                        //     id: 7,
+                        //     element: `$${campaign.CPA.value}`,
+                        // },
+                        // {
+                        //     id: 8,
+                        //     element: campaign.Hires.value,
+                        // },
+                        // {
+                        //     id: 9,
+                        //     element: `$${campaign.CPH.value}`,
+                        // },
+                        // {
+                        //     id: 8,
+                        //     element: campaign.Hires.value,
+                        // },
+                        // {
+                        //     id: 9,
+                        //     element: `$${campaign.CPH.value}`,
+                        // },
+                        // {
+                        //     id: 6,
+                        //     element: campaign.Applies.value,
+                        // },
+                        // {
+                        //     id: 7,
+                        //     element: `$${campaign.CPA.value}`,
+                        // },
+                        // {
+                        //     id: 8,
+                        //     element: campaign.Hires.value,
+                        // },
+                        // {
+                        //     id: 9,
+                        //     element: `$${campaign.CPH.value}`,
+                        // },
+                        // {
+                        //     id: 8,
+                        //     element: campaign.Hires.value,
+                        // },
+                        // {
+                        //     id: 9,
+                        //     element: `$${campaign.CPH.value}`,
+                        // },
+                        // {
+                        //     id: 6,
+                        //     element: campaign.Applies.value,
+                        // },
+                        // {
+                        //     id: 7,
+                        //     element: `$${campaign.CPA.value}`,
+                        // },
+                        // {
+                        //     id: 8,
+                        //     element: campaign.Hires.value,
+                        // },
+                        // {
+                        //     id: 9,
+                        //     element: `$${campaign.CPH.value}`,
+                        // },
+                        // {
+                        //     id: 8,
+                        //     element: campaign.Hires.value,
+                        // },
+                        // {
+                        //     id: 9,
+                        //     element: `$${campaign.CPH.value}`,
+                        // },
+                        // {
+                        //     id: 6,
+                        //     element: campaign.Applies.value,
+                        // },
+                        // {
+                        //     id: 7,
+                        //     element: `$${campaign.CPA.value}`,
+                        // },
+                        // {
+                        //     id: 8,
+                        //     element: campaign.Hires.value,
+                        // },
+                        // {
+                        //     id: 9,
+                        //     element: `$${campaign.CPH.value}`,
+                        // },
+                        // {
+                        //     id: 8,
+                        //     element: campaign.Hires.value,
+                        // },
+                        // {
+                        //     id: 9,
+                        //     element: `$${campaign.CPH.value}`,
+                        // },
+                        // {
+                        //     id: 6,
+                        //     element: campaign.Applies.value,
+                        // },
+                        // {
+                        //     id: 7,
+                        //     element: `$${campaign.CPA.value}`,
+                        // },
                     ],
                 });
             });

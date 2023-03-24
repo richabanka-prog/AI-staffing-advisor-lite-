@@ -244,7 +244,7 @@ const MainContentWrapper = styled.div`
   padding-top:16px;
   padding-bottom:16px;
   overflow-y: auto;
-  max-width: calc(100vw - 220px);
+  max-width: calc(100vw - 64px);
 `;
 const GlobalContainer = styled.div`
   font-family: "San Francisco";
