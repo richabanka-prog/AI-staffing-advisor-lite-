@@ -32,8 +32,7 @@ const PerformanceMetrics = ({ data }) => {
 
     const tableData = useMemo(() => {
         const tData = [];
-        console.log(data.data)
-        if (!!data.data.length) {
+        if (!!data?.data?.length) {
             data.data.forEach((campaign) => {
                 tData.push({
                     id: campaign.id,

@@ -1,9 +1,13 @@
 import styled from 'styled-components';
 
-export const Table = styled.table`
-    border-collapse: collapse;
+export const Table = styled.div`
+    overflow-x: scroll;
     width: 100%;
 
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
     thead {
         background-color: #F9FAFB;
         text-transform: capitalize;
