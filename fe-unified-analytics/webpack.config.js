@@ -1,6 +1,6 @@
 var path = require('path')
 
-const UglifyJSPlugin = require('uglifyjs-webpack-plugin');
+const TerserPlugin = require('terser-webpack-plugin')
 
 var webpackConfig = {
   mode: 'production',
@@ -8,7 +8,9 @@ var webpackConfig = {
     // advanced_table: './src/examples/advanced_table/advanced_table.js',
     // v1_common: './src/common/common-entry.js',
     // hello_world: './src/examples/hello_world/hello_world.js',
-    hello_world_react: './src/components/MainSummaryWidget/hello_world_react.js',
+    // hello_world_react: './src/components/MainSummaryWidget/hello_world_react.js',
+    summary_widget: './src/components/MainSummaryWidget/mainsummary_widget_looker.js',
+    spend_widget: './src/components/SpendTrendsWidget/spend_widget_looker.js',
     // sankey: './src/examples/sankey/sankey.ts',
     // liquid_fill_gauge: './src/examples/liquid_fill_gauge/liquid_fill_gauge.ts',
     // sunburst: './src/examples/sunburst/sunburst.ts',
@@ -27,14 +29,17 @@ var webpackConfig = {
   resolve: {
     extensions: [".ts", ".js"]
   },
-  plugins: [
-    new UglifyJSPlugin()
-  ],
+  optimization: {
+    minimize: true,
+    minimizer: [
+      new TerserPlugin()
+    ]
+  },
   module: {
     rules: [
       { test: /\.js$/, loader: "babel-loader" },
       { test: /\.ts$/, loader: "ts-loader" },
-      { test: /\.css$/, loader: [ 'to-string-loader', 'css-loader' ] }
+      { test: /\.css$/, use: [ 'to-string-loader', 'css-loader' ] }
     ]
   },
   stats: {
