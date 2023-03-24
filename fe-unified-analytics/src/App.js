@@ -11,6 +11,7 @@ import Report from "./assets/icon/report.svg";
 import Users from "./assets/icon/users.svg";
 import Logo from "./assets/icon/logo.svg";
 import SpendTrendsWidget from "./components/SpendTrendsWidget";
+import CompareWidget from "./components/CompareWidget";
 
 const data = [
   {
@@ -85,6 +86,16 @@ const data = [
   },
 ];
 
+const COMPARE_DATA = [
+  { 'Date': { 'value': '2023-01-01' }, 'Spend': { 'value': 1000 }, 'Jobs': { 'value': 500 } },
+  { 'Date': { 'value': '2023-01-02' }, 'Spend': { 'value': 2000 }, 'Jobs': { 'value': 1000 } },
+  { 'Date': { 'value': '2023-01-03' }, 'Spend': { 'value': 3000 }, 'Jobs': { 'value': 1500 } },
+  { 'Date': { 'value': '2023-01-04' }, 'Spend': { 'value': 500 }, 'Jobs': { 'value': 250 } },
+  { 'Date': { 'value': '2023-01-05' }, 'Spend': { 'value': 700 }, 'Jobs': { 'value': 350 } },
+  { 'Date': { 'value': '2023-01-06' }, 'Spend': { 'value': 4000 }, 'Jobs': { 'value': 2000 } },
+  { 'Date': { 'value': '2023-01-07' }, 'Spend': { 'value': 300 }, 'Jobs': { 'value': 150 } }
+]
+
 const StyledContainer = styled.div`
   display: flex;
   height: calc(100vh - 56px);
@@ -107,6 +118,7 @@ const SideNavbarWrapper = styled.div`
 const MainContentWrapper = styled.div`
   background: #f5f5f5;
   display:flex;
+  flex-wrap: wrap;
   padding: 0px 16px;
   gap: 16px;
   flex:1;
@@ -206,7 +218,7 @@ export function Navbar({ toggleDrawer }) {
       }}
     >
       {" "}
-      <FaBars onClick={toggleDrawer} style={{color:"#FFFFFF"}}></FaBars> <img src={Logo} style={{marginLeft:"24px"}}/>
+      <FaBars onClick={toggleDrawer} style={{ color: "#FFFFFF" }}></FaBars> <img src={Logo} style={{ marginLeft: "24px" }} />
     </div>
   );
 }
@@ -223,17 +235,18 @@ export function Sidenavbar({ isOpen }) {
 
 export function MainContent() {
   const summaryData = [
-    { name: "Clients", stats:"Underpacing by 15%", value: "1,28,000", icon: "spend" },
-    { name: "Campaigns", stats:"Underpacing by 15%", value: "$3.8", icon: "cpc" },
-    { name: "Jobs", stats:"Underpacing by 15%", value: "$8.5", icon: "cpa" },
-    { name: "Sponsored Jobs", stats:"Underpacing by 15%", value: "$19.6", icon: "cph" },
+    { name: "Clients", stats: "Underpacing by 15%", value: "1,28,000", icon: "spend" },
+    { name: "Campaigns", stats: "Underpacing by 15%", value: "$3.8", icon: "cpc" },
+    { name: "Jobs", stats: "Underpacing by 15%", value: "$8.5", icon: "cpa" },
+    { name: "Sponsored Jobs", stats: "Underpacing by 15%", value: "$19.6", icon: "cph" },
   ];
 
   return (
     <MainContentWrapper>
       {/* <Button>Primary</Button> */}
-      <MainSummaryWidget data={summaryData} style={{width:"100%"}} />
-      <SpendTrendsWidget data={data} style={{width:"100%"}}/>
+      <MainSummaryWidget data={summaryData} style={{ width: "100%" }} />
+      <SpendTrendsWidget data={data} style={{ width: "100%" }} />
+      <CompareWidget compareData={COMPARE_DATA} />
     </MainContentWrapper>
   );
 }
