@@ -14,6 +14,22 @@ export const Table = styled.table`
         text-align: left;
         padding: 0.7rem 0.5rem;
         text-align: center;
+        min-width: 8rem;
+    }
+
+    thead tr > :first-child {
+        background: #F9FAFB;
+        position: sticky;
+        z-index:3;
+        left:0;
+        top:0;
+    }
+
+    tbody tr > :first-child {
+        background:#fff;
+        position: sticky;
+        z-index:1;
+        left:0;
     }
 
     .Table__title {
