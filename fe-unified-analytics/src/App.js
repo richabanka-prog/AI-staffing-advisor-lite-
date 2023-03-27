@@ -18,6 +18,7 @@ import PerformanceMetrics from "./components/PerformanceMetricsWidget";
 import TrendsAnalysis from "./components/TrendsAnalysisWidget";
 import HiringFunnel from "./components/HiringFunnelWidget";
 import SourceWiseSpend from "./components/SourceWiseSpend";
+import SourceWiseSpend from "./components/SourceWiseSpendWidget";
 
 const SPEND_TRENDS_DATA = [
   {

@@ -3,7 +3,8 @@ import styled from 'styled-components';
 export const SourceWiseSpendContainer = styled.div`
   width: 100%;
   background: #FFFFFF;
-  margin: 10px;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
 
   .highcharts-area.zone-1 {
     fill: #5C6BC0 !important;
