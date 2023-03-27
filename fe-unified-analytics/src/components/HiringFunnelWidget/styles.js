@@ -3,10 +3,11 @@ import styled from 'styled-components';
 export const HiringFunnelContainer = styled.div`
     width: 100%;
     background: #FFFFFF;
-    margin: 10px;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
     position: relative;
 
-    .border {
+    /* .border {
         position: absolute;
         width: 2px;
         height: 60%;
@@ -21,12 +22,11 @@ export const HiringFunnelContainer = styled.div`
     }
     .border-3 {
         left: calc(75% - 12px);
-    }
-  
+    } */
 `;
 export const EmptyContainer = styled.div`
     width: 100%;
-    min-height: 500px;
+    min-height: 50vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -34,17 +34,18 @@ export const EmptyContainer = styled.div`
 export const TextContainer = styled.div`
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 1rem;
 `;
 export const HeaderContainer = styled.div`
     width: 100%;
     display: flex;
     justify-content: space-between;
-    padding: 15px 20px;
+    padding: 1rem 1.2rem;
 `;
 export const Link = styled.a`
   color: #283593;
-  font-size: 1.1rem;
+  font-weight: 500;
+  font-size: 0.9rem;
   cursor: pointer;
 `;
 export const StatsContainer = styled.div`
@@ -57,21 +58,16 @@ export const Stats = styled.div`
     flex-direction: column;
     align-items: center;
     flex: 1;
-    gap: 5px;
+    gap: 0.3rem;
     border-right: 1px solid #E2E8F0;
 `;
-export const Title = styled.span`
-    font-size: 1.1rem;
-    font-weight: 500;
-    color: #374151;
-`;
 export const Value = styled.span`
-    font-size: 1.5rem;
-    font-weight: 800;
+    font-size: 1.1rem;
+    font-weight: 600;
     color: #252F3F;
 `;
 export const Stat = styled.span`
-    font-size: 1.1rem;
+    font-size: 0.9rem;
     font-weight: 400;
     color: #7F7F7F;
 `;

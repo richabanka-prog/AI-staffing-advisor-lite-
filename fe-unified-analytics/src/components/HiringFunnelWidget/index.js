@@ -2,8 +2,10 @@ import React, { useMemo } from 'react';
 import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official';
 
-import { HiringFunnelContainer, TextContainer, HeaderContainer, Title, Link, EmptyContainer, Stat, Stats, StatsContainer, Value } from './styles';
+import { HiringFunnelContainer, TextContainer, HeaderContainer, Link, EmptyContainer, Stat, Stats, StatsContainer, Value } from './styles';
 import { constructFunnelChart, parseFunnelData } from './helper';
+
+import Title from '../common/Title';
 
 const HiringFunnelWidget = ({ hiringFunnel }) => {
     const chartData = useMemo(() => {
@@ -23,7 +25,7 @@ const HiringFunnelWidget = ({ hiringFunnel }) => {
         <HiringFunnelContainer>
             <TextContainer>
                 <HeaderContainer>
-                    <Title>Hiring funnel</Title>
+                    <Title text="Hiring funnel" />
                     <Link>View more</Link>
                 </HeaderContainer>
                 {
@@ -38,7 +40,7 @@ const HiringFunnelWidget = ({ hiringFunnel }) => {
                         !!chartData?.stats && (
                             chartData.stats.map((stat) => (
                                 <Stats key={stat.title}>
-                                    <Title>{stat.title}</Title>
+                                    <Title text={stat.title} />
                                     <Value>{stat.value}</Value>
                                     <Stat>{stat.stat || ''}</Stat>
                                 </Stats>
