@@ -15,6 +15,7 @@ import CompareWidget from "./components/CompareWidget";
 import PublisherAnalysisWidget from "./components/PublisherAnalysisWidget";
 import RationalDistributionWidget from './components/RationalDistributionWidget';
 import PerformanceMetrics from "./components/PerformanceMetricsWidget";
+import HiringFunnel from "./components/HiringFunnelWidget";
 
 const data = [
   {
@@ -375,6 +376,7 @@ export function MainContent() {
       <PublisherAnalysisWidget data={PUBLISHER_ANALYSIS_DATA} />
       <RationalDistributionWidget data={PUBLISHER_ANALYSIS_DATA} />
       <PerformanceMetrics data={PERFORMANCE_METRICS} />
+      <HiringFunnel hiringFunnel={HIRING_FUNNEL_DATA} />
     </MainContentWrapper>
   );
 }

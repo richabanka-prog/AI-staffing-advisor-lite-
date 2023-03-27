@@ -36,6 +36,9 @@ export const constructFunnelChart = (data) => {
         tooltip: {
             enabled: false
         },
+        credits: {
+            enabled: false
+        },
         plotOptions: {
             areaspline: {
                 marker: {
