@@ -2,9 +2,10 @@ import React, { useMemo } from 'react';
 import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official';
 
-import { SourceWiseSpendContainer, HeaderContainer, EmptyContainer, LegendsContainer, LegendContainer, Legend, Text, Title } from './styles';
-
+import { SourceWiseSpendContainer, HeaderContainer, EmptyContainer, LegendsContainer, LegendContainer, Legend, Text } from './styles';
 import { parseSpends, constructChartOptions } from './helpers';
+
+import Title from '../common/Title';
 
 const LEGENDS = ['Career Site', 'Organic', 'Paid'];
 
@@ -22,7 +23,7 @@ const SourceWiseSpend = ({ sourceWiseSpend }) => {
     return (
         <SourceWiseSpendContainer>
             <HeaderContainer>
-                <Title>Source wise spend</Title>
+                <Title text="Source wise spend" />
                 <LegendsContainer>
                     {
                         LEGENDS.map((legend) => (
