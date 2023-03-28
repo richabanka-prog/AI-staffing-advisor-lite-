@@ -2,12 +2,8 @@ import React, { useMemo, useState } from 'react';
 
 import { Campaign, HeaderContainer, PerformanceMetricsContainer, TitleContainer, PaginationContainer } from './styles';
 
-import Title from '../common/Title';
-import Table from '../common/Table';
-import PerformanceFilters from './PerformanceFilters';
-import Dropdown from '../common/Dropdown';
-import Pagination from '../common/Pagination';
-import Bullet from '../common/Bullet';
+import { Title, Table, Dropdown, Pagination, Bullet } from '../common';
+import PerformanceFilters from './PerformanceFilters'
 import BudgetSpend from './BudgetSpend';
 
 const COMMON_COLUMNS = ['budget spent', 'projected spend', 'clicks', 'CPC', 'applies', 'CPA', 'hires', 'CPH'];
