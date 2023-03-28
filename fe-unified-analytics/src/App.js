@@ -14,6 +14,7 @@ import SpendTrendsWidget from "./components/SpendTrendsWidget";
 import CompareWidget from "./components/CompareWidget";
 import PublisherAnalysisWidget from "./components/PublisherAnalysisWidget";
 import RationalDistributionWidget from './components/RationalDistributionWidget';
+import PerformanceMetrics from "./components/PerformanceMetricsWidget";
 
 const data = [
   {
@@ -88,6 +89,114 @@ const data = [
   },
 ];
 
+const PERFORMANCE_METRICS = {
+    "data": [
+        {
+            "id": 1,
+            'Campaign': { 'value': 'Argentina' }, 'Status': { 'value': 'Active' }, 'Budget': { 'value': 100 }, 'Projected Spend': { 'value': 95 }, 'Spend': { 'value': 90 }, 'Clicks': { 'value': 10 }, 'CPC': { 'value': 9 }, 'Applies': { 'value': 3 }, 'CPA': { 'value': 30 }, 'Hires': { 'value': 1 }, 'CPH': { 'value': 90 }
+        },
+        {
+            "id": 2,
+            'Campaign': { 'value': 'India' }, 'Status': { 'value': 'Active' }, 'Budget': { 'value': 150 }, 'Projected Spend': { 'value': 150 }, 'Spend': { 'value': 30 }, 'Clicks': { 'value': 9 }, 'CPC': { 'value': 3.33 }, 'Applies': { 'value': 7 }, 'CPA': { 'value': 4.28 }, 'Hires': { 'value': 2 }, 'CPH': { 'value': 15 }
+        },
+        {
+            "id": 3,
+            'Campaign': { 'value': 'Argentina' }, 'Status': { 'value': 'Active' }, 'Budget': { 'value': 100 }, 'Projected Spend': { 'value': 95 }, 'Spend': { 'value': 150 }, 'Clicks': { 'value': 10 }, 'CPC': { 'value': 9 }, 'Applies': { 'value': 3 }, 'CPA': { 'value': 30 }, 'Hires': { 'value': 1 }, 'CPH': { 'value': 90 }
+
+        },
+        {
+            "id": 4,
+            'Campaign': { 'value': 'India' }, 'Status': { 'value': 'Inactive' }, 'Budget': { 'value': 150 }, 'Projected Spend': { 'value': 150 }, 'Spend': { 'value': 30 }, 'Clicks': { 'value': 9 }, 'CPC': { 'value': 3.33 }, 'Applies': { 'value': 7 }, 'CPA': { 'value': 4.28 }, 'Hires': { 'value': 2 }, 'CPH': { 'value': 15 }
+
+        },
+        {
+            "id": 5,
+            'Campaign': { 'value': 'Argentina' }, 'Status': { 'value': 'Active' }, 'Budget': { 'value': 100 }, 'Projected Spend': { 'value': 95 }, 'Spend': { 'value': 90 }, 'Clicks': { 'value': 10 }, 'CPC': { 'value': 9 }, 'Applies': { 'value': 3 }, 'CPA': { 'value': 30 }, 'Hires': { 'value': 1 }, 'CPH': { 'value': 90 }
+
+        },
+        {
+            "id": 6,
+            'Campaign': { 'value': 'India' }, 'Status': { 'value': 'Active' }, 'Budget': { 'value': 150 }, 'Projected Spend': { 'value': 150 }, 'Spend': { 'value': 30 }, 'Clicks': { 'value': 9 }, 'CPC': { 'value': 3.33 }, 'Applies': { 'value': 7 }, 'CPA': { 'value': 4.28 }, 'Hires': { 'value': 2 }, 'CPH': { 'value': 15 }
+
+        },
+        {
+            "id": 7,
+            'Campaign': { 'value': 'Argentina' }, 'Status': { 'value': 'Inactive' }, 'Budget': { 'value': 100 }, 'Projected Spend': { 'value': 95 }, 'Spend': { 'value': 120 }, 'Clicks': { 'value': 10 }, 'CPC': { 'value': 9 }, 'Applies': { 'value': 3 }, 'CPA': { 'value': 30 }, 'Hires': { 'value': 1 }, 'CPH': { 'value': 90 }
+
+        },
+        {
+            "id": 8,
+            'Campaign': { 'value': 'India' }, 'Status': { 'value': 'Active' }, 'Budget': { 'value': 150 }, 'Projected Spend': { 'value': 150 }, 'Spend': { 'value': 30 }, 'Clicks': { 'value': 9 }, 'CPC': { 'value': 3.33 }, 'Applies': { 'value': 7 }, 'CPA': { 'value': 4.28 }, 'Hires': { 'value': 2 }, 'CPH': { 'value': 15 }
+
+        },
+        {
+            "id": 9,
+            'Campaign': { 'value': 'Argentina' }, 'Status': { 'value': 'Active' }, 'Budget': { 'value': 100 }, 'Projected Spend': { 'value': 95 }, 'Spend': { 'value': 100 }, 'Clicks': { 'value': 10 }, 'CPC': { 'value': 9 }, 'Applies': { 'value': 3 }, 'CPA': { 'value': 30 }, 'Hires': { 'value': 1 }, 'CPH': { 'value': 90 }
+
+        },
+        {
+            "id": 10,
+            'Campaign': { 'value': 'India' }, 'Status': { 'value': 'Active' }, 'Budget': { 'value': 150 }, 'Projected Spend': { 'value': 150 }, 'Spend': { 'value': 30 }, 'Clicks': { 'value': 9 }, 'CPC': { 'value': 3.33 }, 'Applies': { 'value': 7 }, 'CPA': { 'value': 4.28 }, 'Hires': { 'value': 2 }, 'CPH': { 'value': 15 }
+
+        },
+        {
+            "id": 11,
+            'Campaign': { 'value': 'India' }, 'Status': { 'value': 'Active' }, 'Budget': { 'value': 150 }, 'Projected Spend': { 'value': 150 }, 'Spend': { 'value': 30 }, 'Clicks': { 'value': 9 }, 'CPC': { 'value': 3.33 }, 'Applies': { 'value': 7 }, 'CPA': { 'value': 4.28 }, 'Hires': { 'value': 2 }, 'CPH': { 'value': 15 }
+
+        },
+        {
+            "id": 12,
+            'Campaign': { 'value': 'India' }, 'Status': { 'value': 'Active' }, 'Budget': { 'value': 150 }, 'Projected Spend': { 'value': 150 }, 'Spend': { 'value': 30 }, 'Clicks': { 'value': 9 }, 'CPC': { 'value': 3.33 }, 'Applies': { 'value': 7 }, 'CPA': { 'value': 4.28 }, 'Hires': { 'value': 2 }, 'CPH': { 'value': 15 }
+
+        },
+        {
+            "id": 13,
+            'Campaign': { 'value': 'Argentina' }, 'Status': { 'value': 'Active' }, 'Budget': { 'value': 100 }, 'Projected Spend': { 'value': 95 }, 'Spend': { 'value': 200 }, 'Clicks': { 'value': 10 }, 'CPC': { 'value': 9 }, 'Applies': { 'value': 3 }, 'CPA': { 'value': 30 }, 'Hires': { 'value': 1 }, 'CPH': { 'value': 90 }
+
+        },
+        {
+            "id": 14,
+            'Campaign': { 'value': 'Argentina' }, 'Status': { 'value': 'Active' }, 'Budget': { 'value': 100 }, 'Projected Spend': { 'value': 95 }, 'Spend': { 'value': 90 }, 'Clicks': { 'value': 10 }, 'CPC': { 'value': 9 }, 'Applies': { 'value': 3 }, 'CPA': { 'value': 30 }, 'Hires': { 'value': 1 }, 'CPH': { 'value': 90 }
+
+        },
+        // {
+        //     "id": 15,
+        //     'Campaign': { 'value': 'Argentina' }, 'Status': { 'value': 'Active' }, 'Budget': { 'value': 100 }, 'Projected Spend': { 'value': 95 }, 'Spend': { 'value': 90 }, 'Clicks': { 'value': 10 }, 'CPC': { 'value': 9 }, 'Applies': { 'value': 3 }, 'CPA': { 'value': 30 }, 'Hires': { 'value': 1 }, 'CPH': { 'value': 90 }
+
+        // },
+        // {
+        //     "id": 10,
+        //     'Campaign': { 'value': 'India' }, 'Status': { 'value': 'Active' }, 'Budget': { 'value': 150 }, 'Projected Spend': { 'value': 150 }, 'Spend': { 'value': 30 }, 'Clicks': { 'value': 9 }, 'CPC': { 'value': 3.33 }, 'Applies': { 'value': 7 }, 'CPA': { 'value': 4.28 }, 'Hires': { 'value': 2 }, 'CPH': { 'value': 15 }
+
+        // },
+        // {
+        //     "id": 11,
+        //     'Campaign': { 'value': 'India' }, 'Status': { 'value': 'Active' }, 'Budget': { 'value': 150 }, 'Projected Spend': { 'value': 150 }, 'Spend': { 'value': 30 }, 'Clicks': { 'value': 9 }, 'CPC': { 'value': 3.33 }, 'Applies': { 'value': 7 }, 'CPA': { 'value': 4.28 }, 'Hires': { 'value': 2 }, 'CPH': { 'value': 15 }
+
+        // },
+        // {
+        //     "id": 12,
+        //     'Campaign': { 'value': 'India' }, 'Status': { 'value': 'Active' }, 'Budget': { 'value': 150 }, 'Projected Spend': { 'value': 150 }, 'Spend': { 'value': 30 }, 'Clicks': { 'value': 9 }, 'CPC': { 'value': 3.33 }, 'Applies': { 'value': 7 }, 'CPA': { 'value': 4.28 }, 'Hires': { 'value': 2 }, 'CPH': { 'value': 15 }
+
+        // },
+        // {
+        //     "id": 13,
+        //     'Campaign': { 'value': 'Argentina' }, 'Status': { 'value': 'Active' }, 'Budget': { 'value': 100 }, 'Projected Spend': { 'value': 95 }, 'Spend': { 'value': 200 }, 'Clicks': { 'value': 10 }, 'CPC': { 'value': 9 }, 'Applies': { 'value': 3 }, 'CPA': { 'value': 30 }, 'Hires': { 'value': 1 }, 'CPH': { 'value': 90 }
+
+        // },
+        // {
+        //     "id": 14,
+        //     'Campaign': { 'value': 'Argentina' }, 'Status': { 'value': 'Active' }, 'Budget': { 'value': 100 }, 'Projected Spend': { 'value': 95 }, 'Spend': { 'value': 90 }, 'Clicks': { 'value': 10 }, 'CPC': { 'value': 9 }, 'Applies': { 'value': 3 }, 'CPA': { 'value': 30 }, 'Hires': { 'value': 1 }, 'CPH': { 'value': 90 }
+
+        // },
+        // {
+        //     "id": 15,
+        //     'Campaign': { 'value': 'Argentina' }, 'Status': { 'value': 'Active' }, 'Budget': { 'value': 100 }, 'Projected Spend': { 'value': 95 }, 'Spend': { 'value': 90 }, 'Clicks': { 'value': 10 }, 'CPC': { 'value': 9 }, 'Applies': { 'value': 3 }, 'CPA': { 'value': 30 }, 'Hires': { 'value': 1 }, 'CPH': { 'value': 90 }
+
+        // }
+    ]
+}
+
 const COMPARE_DATA = [
   { 'Date': { 'value': '2023-01-01' }, 'Spend': { 'value': 1000 }, 'Jobs': { 'value': 500 } },
   { 'Date': { 'value': '2023-01-02' }, 'Spend': { 'value': 2000 }, 'Jobs': { 'value': 1000 } },
@@ -135,6 +244,7 @@ const MainContentWrapper = styled.div`
   padding-top:16px;
   padding-bottom:16px;
   overflow-y: auto;
+  max-width: calc(100vw - 64px);
 `;
 const GlobalContainer = styled.div`
   font-family: "San Francisco";
@@ -191,11 +301,11 @@ const fonts = [
 ];
 
 function App() {
-  const [isOpen, setIsOpen] = useState(true);
+    const [isOpen, setIsOpen] = useState(true);
 
-  const toggleDrawer = () => {
-    setIsOpen(!isOpen);
-  };
+    const toggleDrawer = () => {
+        setIsOpen(!isOpen);
+    };
 
   return (
     <div id="App">
@@ -260,6 +370,7 @@ export function MainContent() {
       {/* <CompareWidget compareData={COMPARE_DATA} /> */}
       {/* <PublisherAnalysisWidget data={PUBLISHER_ANALYSIS_DATA} /> */}
       <RationalDistributionWidget data={PUBLISHER_ANALYSIS_DATA} />
+      <PerformanceMetrics data={PERFORMANCE_METRICS} />
     </MainContentWrapper>
   );
 }
