@@ -37,7 +37,7 @@ import ProjectedSpendIcon from "./assets/projectedSpend";
 const SpendTrendsWidgetContainer = styled.div`
   padding: 0 1rem;
   background-color: white;
-  flex: 0.8;
+  flex: 1;
   max-height: 360px;
   border: 0px solid rgb(226, 232, 240);
   border-radius: 1rem;
@@ -46,8 +46,8 @@ const SpendTrendsWidgetContainer = styled.div`
 const SpendTrendsHeaderTitle = styled.p`
   font-style: normal;
   font-weight: 600;
-  font-size: 1.3rem;
-  line-height: 2rem
+  font-size: 0.9rem;
+  line-height: 2rem;
   color: #374151;
   margin-top: 1.2rem;
 `;
@@ -69,7 +69,7 @@ const SpendTrendsHeaderLegend = styled.span`
   font-weight: 400;
   display: flex;
   align-items: center;
-  font-size: 1.3rem;
+  font-size: 0.9rem;
 `;
 
 const TITLE = "Spend Prediction";

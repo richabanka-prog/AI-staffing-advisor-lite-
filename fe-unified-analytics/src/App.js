@@ -17,6 +17,7 @@ import RationalDistributionWidget from "./components/RationalDistributionWidget"
 import PerformanceMetrics from "./components/PerformanceMetricsWidget";
 import TrendsAnalysis from "./components/TrendsAnalysisWidget";
 import HiringFunnel from "./components/HiringFunnelWidget";
+import SourceWiseSpend from "./components/SourceWiseSpendWidget";
 
 const SPEND_TRENDS_DATA = [
   {
@@ -475,6 +476,13 @@ const HIRING_FUNNEL_DATA = [
   },
 ];
 
+const SOURCE_WISE_SPEND = [
+  { 'Date': { 'value': '2023-01-01' }, 'career_site': { 'value': 1 }, 'organic': { 'value': 1 }, 'paid': { 'value': 1 } },
+  { 'Date': { 'value': '2023-01-02' }, 'career_site': { 'value': 2 }, 'organic': { 'value': 3 }, 'paid': { 'value': 5 } },
+  { 'Date': { 'value': '2023-01-03' }, 'career_site': { 'value': 5 }, 'organic': { 'value': 7 }, 'paid': { 'value': 9 } },
+  { 'Date': { 'value': '2023-01-04' }, 'career_site': { 'value': 8 }, 'organic': { 'value': 10 }, 'paid': { 'value': 13 } }
+]
+
 const StyledContainer = styled.div`
   display: flex;
   height: calc(100vh - 56px);
@@ -649,12 +657,13 @@ export function MainContent() {
       {/* <Button>Primary</Button> */}
       {/* <MainSummaryWidget data={summaryData} style={{ width: "100%" }} /> */}
       <SpendTrendsWidget data={SPEND_TRENDS_DATA} style={{ width: "100%" }} />
+      <HiringFunnel hiringFunnel={HIRING_FUNNEL_DATA} />
       <CompareWidget compareData={COMPARE_DATA} />
-      <PublisherAnalysisWidget data={PUBLISHER_ANALYSIS_DATA} />
       <RationalDistributionWidget data={PUBLISHER_ANALYSIS_DATA} />
+      <SourceWiseSpend sourceWiseSpend={SOURCE_WISE_SPEND} />
+      <PublisherAnalysisWidget data={PUBLISHER_ANALYSIS_DATA} />
       <TrendsAnalysis data={TRENDS_ANALYSIS_DATA} />
       <PerformanceMetrics data={PERFORMANCE_METRICS} />
-      <HiringFunnel hiringFunnel={HIRING_FUNNEL_DATA} />
-    </MainContentWrapper>
+    </MainContentWrapper >
   );
 }

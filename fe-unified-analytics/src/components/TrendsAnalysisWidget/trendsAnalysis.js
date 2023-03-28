@@ -20,7 +20,7 @@ import { Text } from "../common/Title/styles";
 const TrendsAnalysisContainer = styled.div`
   padding: 0 1rem;
   background-color: white;
-  flex: 0.8;
+  flex: 1;
   max-height: 500px;
   border: 0px solid rgb(226, 232, 240);
   border-radius: 1rem;
