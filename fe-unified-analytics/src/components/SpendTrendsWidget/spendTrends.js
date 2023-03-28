@@ -7,9 +7,9 @@ import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import {
   getCurrentSpendData,
   getProjectedSpendData,
-  getFormattedDate,
   getFormattedSpend,
   getBudgetCap,
+  getFormattedDate,
 } from "./spendTrends.helper";
 
 import SpendIcon from "./assets/spend";
@@ -22,34 +22,36 @@ import ProjectedSpendIcon from "./assets/projectedSpend";
   flex:0.8;
   max-height: 360px;
   border: 1px solid rgb(226, 232, 240);
-  border-radius: 12px;
+  border-radius: 1rem;
 `; 
   const SpendTrendsHeaderTitle = styled.p`
   font-style: normal;
   font-weight: 600;
-  font-size: 14px;
-  line-height: 24px;
+  font-size: 1rem;
+  line-height: 2rem
   color: #374151;
 `;
 */
 
 //For looker customisation
 const SpendTrendsWidgetContainer = styled.div`
-  padding: 0 0.8rem;
+  padding: 0 1rem;
   background-color: white;
-  flex:0.8;
+  flex: 0.8;
   max-height: 360px;
   border: 0px solid rgb(226, 232, 240);
-  border-radius: 12px;
+  border-radius: 1rem;
 `;
+
 const SpendTrendsHeaderTitle = styled.p`
   font-style: normal;
   font-weight: 600;
-  font-size: 14px;
-  line-height: 24px;
+  font-size: 1.3rem;
+  line-height: 2rem
   color: #374151;
-  margin-top: 12px;
+  margin-top: 1.2rem;
 `;
+
 //end looker customisation
 const SpendTrendsHeaderContainer = styled.div`
   display: flex;
@@ -58,7 +60,7 @@ const SpendTrendsHeaderContainer = styled.div`
 `;
 
 const Icon = styled.div`
-  padding-bottom:4px;
+  padding-bottom: 0.33rem;
 `;
 
 const SpendTrendsHeaderLegend = styled.span`
@@ -67,7 +69,7 @@ const SpendTrendsHeaderLegend = styled.span`
   font-weight: 400;
   display: flex;
   align-items: center;
-  font-size:0.8rem;
+  font-size: 1.3rem;
 `;
 
 const TITLE = "Spend Prediction";
@@ -89,7 +91,6 @@ const LEGENDS = [
 
 const SpendTrends = ({ data: spendTrendData }) => {
   const legendIcon = (icon) => {
-    console.log(icon)
     switch (icon) {
       case "SpendIcon":
         return <SpendIcon />;
@@ -152,7 +153,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
         const formattedDate = getFormattedDate(this.x);
         const formattedSpend = getFormattedSpend(this.y);
         return (
-          "<div style='width: 10rem;font-size: 0.75rem;'><span style='color: rgb(194,194,194);'><b>" +
+          "<div style='width: 12rem;font-size: 1rem;'><span style='color: rgb(194,194,194);'><b>" +
           formattedDate +
           "</b></span> <br><div style='display: flex; justify-content: space-between; color: rgba(255, 255, 255);font-style: normal;font-weight: 500;'><span>Spend</span><span>$" +
           formattedSpend +
@@ -176,7 +177,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
           color: "#777777",
           fontStyle: "normal",
           fontWeight: "400",
-          fontSize: "0.8rem",
+          fontSize: "1rem",
         },
         format: "{value: %e}",
       },
@@ -195,7 +196,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
           color: "#777777",
           fontStyle: "normal",
           fontWeight: "400",
-          fontSize: "0.8rem",
+          fontSize: "1rem",
         },
       },
       plotLines: [

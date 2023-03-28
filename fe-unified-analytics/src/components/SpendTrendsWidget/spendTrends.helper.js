@@ -55,19 +55,6 @@ export const getProjectedSpendData = (spendTrendData) => {
   return currentSpendData;
 };
 
-export const getFormattedDate = (epoch) => {
-  const formattedDay = new Date(epoch).toLocaleDateString(undefined, {
-    day: "numeric",
-  });
-  const formattedMonth = new Date(epoch).toLocaleDateString(undefined, {
-    month: "short",
-  });
-  const formattedYear = new Date(epoch).toLocaleDateString(undefined, {
-    year: "numeric",
-  });
-  return formattedDay + " " + formattedMonth + ", " + formattedYear;
-};
-
 export const getFormattedSpend = (spendAmount) => {
   if (spendAmount === 0) return "0";
   const formatter = Intl.NumberFormat("en", { notation: "compact" });
@@ -79,4 +66,17 @@ export const getBudgetCap = (spendTrendData) => {
   if (spendTrendData.length === 0) return 0;
   const budgetCap = spendTrendData[0]?.["budget_cap"]?.["value"];
   return budgetCap;
+};
+
+export const getFormattedDate = (date) => {
+  const formattedDay = new Date(date).toLocaleDateString(undefined, {
+    day: "numeric",
+  });
+  const formattedMonth = new Date(date).toLocaleDateString(undefined, {
+    month: "short",
+  });
+  const formattedYear = new Date(date).toLocaleDateString(undefined, {
+    year: "numeric",
+  });
+  return formattedDay + " " + formattedMonth + ", " + formattedYear;
 };
