@@ -16,6 +16,7 @@ import PublisherAnalysisWidget from "./components/PublisherAnalysisWidget";
 import RationalDistributionWidget from "./components/RationalDistributionWidget";
 import PerformanceMetrics from "./components/PerformanceMetricsWidget";
 import TrendsAnalysis from "./components/TrendsAnalysisWidget";
+import HiringFunnel from "./components/HiringFunnelWidget";
 
 const SPEND_TRENDS_DATA = [
   {
@@ -465,6 +466,15 @@ const PUBLISHER_ANALYSIS_DATA = [
   },
 ];
 
+const HIRING_FUNNEL_DATA = [
+  {
+    clicks: { value: 100 },
+    apply_start: { value: 70 },
+    applies: { value: 30 },
+    hires: { value: 10 },
+  },
+];
+
 const StyledContainer = styled.div`
   display: flex;
   height: calc(100vh - 56px);
@@ -637,14 +647,14 @@ export function MainContent() {
   return (
     <MainContentWrapper>
       {/* <Button>Primary</Button> */}
-      {/* <MainSummaryWidget data={summaryData} style={{ width: "100%" }} />
-      <SpendTrendsWidget data={data} style={{ width: "100%" }} />
-      {/* <CompareWidget compareData={COMPARE_DATA} /> */}
-      {/* <PublisherAnalysisWidget data={PUBLISHER_ANALYSIS_DATA} /> */}
-      {/* <SpendTrendsWidget data={SPEND_TRENDS_DATA} /> */}
-      {/* <TrendsAnalysis data={TRENDS_ANALYSIS_DATA} /> */}
-      {/* <RationalDistributionWidget data={PUBLISHER_ANALYSIS_DATA} />
-      <PerformanceMetrics data={PERFORMANCE_METRICS} /> */}
+      {/* <MainSummaryWidget data={summaryData} style={{ width: "100%" }} /> */}
+      <SpendTrendsWidget data={SPEND_TRENDS_DATA} style={{ width: "100%" }} />
+      <CompareWidget compareData={COMPARE_DATA} />
+      <PublisherAnalysisWidget data={PUBLISHER_ANALYSIS_DATA} />
+      <RationalDistributionWidget data={PUBLISHER_ANALYSIS_DATA} />
+      <TrendsAnalysis data={TRENDS_ANALYSIS_DATA} />
+      <PerformanceMetrics data={PERFORMANCE_METRICS} />
+      <HiringFunnel hiringFunnel={HIRING_FUNNEL_DATA} />
     </MainContentWrapper>
   );
 }
