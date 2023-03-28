@@ -367,8 +367,8 @@ export function MainContent() {
       {/* <Button>Primary</Button> */}
       <MainSummaryWidget data={summaryData} style={{ width: "100%" }} />
       <SpendTrendsWidget data={data} style={{ width: "100%" }} />
-      {/* <CompareWidget compareData={COMPARE_DATA} /> */}
-      {/* <PublisherAnalysisWidget data={PUBLISHER_ANALYSIS_DATA} /> */}
+      <CompareWidget compareData={COMPARE_DATA} />
+      <PublisherAnalysisWidget data={PUBLISHER_ANALYSIS_DATA} />
       <RationalDistributionWidget data={PUBLISHER_ANALYSIS_DATA} />
       <PerformanceMetrics data={PERFORMANCE_METRICS} />
     </MainContentWrapper>
