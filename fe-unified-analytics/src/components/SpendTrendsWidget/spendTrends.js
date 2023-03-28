@@ -9,8 +9,8 @@ import {
   getProjectedSpendData,
   getFormattedSpend,
   getBudgetCap,
+  getFormattedDate,
 } from "./spendTrends.helper";
-import { getFormattedDate } from "../../helpers/commonHelper";
 
 import SpendIcon from "./assets/spend";
 import BudgetCapIcon from "./assets/budgetCap";

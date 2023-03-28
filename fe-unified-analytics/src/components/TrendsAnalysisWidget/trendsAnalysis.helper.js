@@ -1,5 +1,3 @@
-import { getFormattedDate } from "../../helpers/commonHelper";
-
 const getDateString = (dateObj) => {
   const dateString = dateObj?.["Date"]?.["value"];
   return dateString;
@@ -70,6 +68,19 @@ export const getSeriesValuesList = (trendAnalysisData, key) => {
     (trendAnalysisObj) => trendAnalysisObj[key]["value"]
   );
   return currentValuesList;
+};
+
+const getFormattedDate = (date) => {
+  const formattedDay = new Date(date).toLocaleDateString(undefined, {
+    day: "numeric",
+  });
+  const formattedMonth = new Date(date).toLocaleDateString(undefined, {
+    month: "short",
+  });
+  const formattedYear = new Date(date).toLocaleDateString(undefined, {
+    year: "numeric",
+  });
+  return formattedDay + " " + formattedMonth + ", " + formattedYear;
 };
 
 export const constructChart = (data) => {
