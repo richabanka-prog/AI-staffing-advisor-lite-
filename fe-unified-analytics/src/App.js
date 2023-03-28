@@ -657,13 +657,13 @@ export function MainContent() {
       {/* <Button>Primary</Button> */}
       {/* <MainSummaryWidget data={summaryData} style={{ width: "100%" }} /> */}
       <SpendTrendsWidget data={SPEND_TRENDS_DATA} style={{ width: "100%" }} />
+      <HiringFunnel hiringFunnel={HIRING_FUNNEL_DATA} />
       <CompareWidget compareData={COMPARE_DATA} />
-      <PublisherAnalysisWidget data={PUBLISHER_ANALYSIS_DATA} />
       <RationalDistributionWidget data={PUBLISHER_ANALYSIS_DATA} />
+      <SourceWiseSpend sourceWiseSpend={SOURCE_WISE_SPEND} />
+      <PublisherAnalysisWidget data={PUBLISHER_ANALYSIS_DATA} />
       <TrendsAnalysis data={TRENDS_ANALYSIS_DATA} />
       <PerformanceMetrics data={PERFORMANCE_METRICS} />
-      <HiringFunnel hiringFunnel={HIRING_FUNNEL_DATA} />
-      <SourceWiseSpend sourceWiseSpend={SOURCE_WISE_SPEND} />
     </MainContentWrapper >
   );
 }
