@@ -1,12 +1,13 @@
 import styled from 'styled-components';
 
 export const HiringFunnelContainer = styled.div`
-    width: 100%;
+    flex:0.40;  
     background: #FFFFFF;
     border-radius: 0.5rem;
     padding: 0.5rem;
     position: relative;
-
+    border: 1px solid rgb(226, 232, 240);
+    margin-right:16px;
     /* .border {
         position: absolute;
         width: 2px;
@@ -40,7 +41,7 @@ export const HeaderContainer = styled.div`
     width: 100%;
     display: flex;
     justify-content: space-between;
-    padding: 1rem 1.2rem;
+    padding: 1rem 1rem;
 `;
 export const Link = styled.a`
   color: #283593;
@@ -56,10 +57,15 @@ export const StatsContainer = styled.div`
 export const Stats = styled.div`
     display: flex;
     flex-direction: column;
-    align-items: center;
-    flex: 1;
+    -webkit-box-align: center;
+    padding-left: 1rem;
+    flex: 1 1 0%;
     gap: 0.3rem;
-    border-right: 1px solid #E2E8F0;
+    border-right: 1px solid rgb(226, 232, 240);
+    text-align: left;
+    &:nth-child(4) {
+        border-right: 0px solid rgb(226, 232, 240);
+    }
 `;
 export const Value = styled.span`
     font-size: 1.1rem;

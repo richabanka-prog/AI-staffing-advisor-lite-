@@ -1,11 +1,12 @@
 import styled from 'styled-components';
 
 export const SourceWiseSpendContainer = styled.div`
-  width: 100%;
   background: #FFFFFF;
   border-radius: 0.5rem;
   padding: 0.5rem;
   border: 1px solid #E2E8F0;
+  flex:0.65;
+  margin-right:16px;
 
   .highcharts-area.zone-1 {
     fill: #5C6BC0;
@@ -23,7 +24,6 @@ export const SourceWiseSpendContainer = styled.div`
   }
 `;
 export const EmptyContainer = styled.div`
-    width: 100%;
     min-height: 50vh;
     display: flex;
     align-items: center;

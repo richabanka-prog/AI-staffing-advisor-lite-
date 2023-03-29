@@ -22,8 +22,8 @@ const TrendsAnalysisContainer = styled.div`
   background-color: white;
   flex: 1;
   max-height: 500px;
-  border: 0px solid rgb(226, 232, 240);
-  border-radius: 1rem;
+  border: 1px solid rgb(226, 232, 240);
+  border-radius: 0.5rem;
 `;
 
 const getTrendsAnalysisLegend = (option) => {

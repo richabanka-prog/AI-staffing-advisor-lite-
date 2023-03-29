@@ -1,7 +1,9 @@
 export const constructChart = (data) => {
     return {
         chart: {
-            type: 'variablepie'
+            type: 'variablepie',
+            height:300,
+            width:300
         },
         credits: {
             enabled: false

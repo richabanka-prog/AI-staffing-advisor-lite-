@@ -16,25 +16,25 @@ import SpendIcon from "./assets/spend";
 import BudgetCapIcon from "./assets/budgetCap";
 import ProjectedSpendIcon from "./assets/projectedSpend";
 
-/* const SpendTrendsWidgetContainer = styled.div`
+const SpendTrendsWidgetContainer = styled.div`
   padding: 0 1.5rem;
   background-color: white;
   flex:0.8;
   max-height: 360px;
   border: 1px solid rgb(226, 232, 240);
-  border-radius: 1rem;
+  border-radius: 0.5rem;
 `; 
   const SpendTrendsHeaderTitle = styled.p`
   font-style: normal;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.9rem;
   line-height: 2rem
   color: #374151;
 `;
-*/
+
 
 //For looker customisation
-const SpendTrendsWidgetContainer = styled.div`
+/* const SpendTrendsWidgetContainer = styled.div`
   padding: 0 1rem;
   background-color: white;
   flex: 1;
@@ -50,10 +50,12 @@ const SpendTrendsHeaderTitle = styled.p`
   line-height: 2rem;
   color: #374151;
   margin-top: 1.2rem;
-`;
+`; */
 
 //end looker customisation
 const SpendTrendsHeaderContainer = styled.div`
+  padding-top:4px;
+  padding-bottom:8px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -177,7 +179,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
           color: "#777777",
           fontStyle: "normal",
           fontWeight: "400",
-          fontSize: "1rem",
+          fontSize: "0.8rem",
         },
         format: "{value: %e}",
       },
@@ -196,7 +198,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
           color: "#777777",
           fontStyle: "normal",
           fontWeight: "400",
-          fontSize: "1rem",
+          fontSize: "0.8rem",
         },
       },
       plotLines: [

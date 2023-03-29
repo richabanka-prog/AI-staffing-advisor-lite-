@@ -10,7 +10,9 @@ Heat(Highcharts)
 export const constructSourcesChart = (data) => {
     return {
         chart: {
-            type: 'pie'
+            type: 'pie',
+            height:300,
+            spacing: [32, 32, 0, 32]
         },
         credits: {
             enabled: false
@@ -97,6 +99,8 @@ export const constructDemographicChart = async () => {
     return {
         chart: {
             map: mapData,
+            height:300,
+            spacing: [32, 32, 0, 32]
         },
         credits: {
             enabled: false
@@ -178,6 +182,8 @@ export const constructTimeChart = () => {
         chart: {
             type: 'heatmap',
             plotBorderWidth: 0,
+            height:300,
+            spacing: [32, 32, 0, 32]
         },
         credits: {
             enabled: false,

@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official';
 
-import { CompareContainer, TextContainer, HeaderContainer, Link, EmptyContainer, Text, Label, Filters, Legend } from './styles';
+import { CompareContainer, TextContainer, HeaderContainer, Link, EmptyContainer, Text, Label, Filters, Legend, CompareinnerContainer } from './styles';
 import { constructChart } from './helpers';
 
 import Title from '../common/Title';
@@ -43,6 +43,7 @@ const CompareWidget = ({ compareData }) => {
         <CompareContainer>
             <TextContainer>
                 <HeaderContainer>
+                <CompareinnerContainer>
                     <Filters>
                         <Title text="Compare" />
                         <Dropdown
@@ -56,6 +57,7 @@ const CompareWidget = ({ compareData }) => {
                         <input type="checkbox" />
                         Plot Spend/Job ratio
                     </Label>
+                    </CompareinnerContainer>
                     <Link>View more</Link>
                 </HeaderContainer>
                 {

@@ -37,4 +37,5 @@ export const Anchor = styled.div`
   line-height: 24px;
   text-align: right;
   color: #283593;
+  cursor:pointer;
 `;

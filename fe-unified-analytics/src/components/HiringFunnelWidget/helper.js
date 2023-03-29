@@ -15,6 +15,10 @@ export const constructFunnelChart = (data) => {
     const { clicks, apply_start, applies, hires } = data[0];
 
     return {
+        chart: {
+            height: 200,
+            margin:0
+        },
         title: {
             text: '',
         },

@@ -9,7 +9,7 @@ export const PerformanceMetricsContainer = styled.div`
     border-radius: 12px;
     background: #FFFFFF;
     border: 1px solid rgba(0, 0, 0, 0.12);
-    padding: 24px 0;
+    padding: 12px 0;
 `;
 export const HeaderContainer = styled.div`
     display: flex;
@@ -32,12 +32,12 @@ export const Campaign = styled.div`
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 1rem;
+    gap: 0.6rem;
     text-transform: uppercase;
     color: #303F9F;
     font-size: 0.9rem;
     font-weight: 500;
-    padding-left: 2rem;
+    padding-left: 1rem;
 
 `;
 export const PaginationContainer = styled.div`

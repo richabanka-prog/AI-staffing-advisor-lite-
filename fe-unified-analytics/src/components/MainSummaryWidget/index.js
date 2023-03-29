@@ -5,7 +5,7 @@ import CPCIcon from "./assets/Cpc";
 import CPHIcon from "./assets/Cph";
 import styled from "styled-components";
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { Label, ValueH6, Icon, Anchor, ValueH7Med} from "../../styles/Typography"
+import { Label, ValueH6, Icon, Anchor, ValueH7Med} from "../../styles/Typography";
 
 const MainSummaryWidget = ({ data }) => {
   const summaryIcon = (icon) => {
@@ -33,9 +33,10 @@ const MainSummaryWidget = ({ data }) => {
     height: 96px;
     border-radius: 0px;
     flex:0.20;
+    margin-right:16px;
   `;
   // Uncomment for react run
-  /*   
+    
     const Widget = styled.div`
     display: flex;
     width: 100%;
@@ -53,16 +54,16 @@ const MainSummaryWidget = ({ data }) => {
     justify-content:space-between;
     background:#fff;
     padding:16px 20px;
-    border-top-left-radius: 12px;
-    border-top-right-radius: 12px;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
     border-left: 1px solid #e2e8f0;
     border-right: 1px solid #e2e8f0;
     border-top: 1px solid #e2e8f0;
   `;
-  */
+ 
 
   // For looker customisation
-  const Widget = styled.div`
+  /* const Widget = styled.div`
   display: flex;
   border-left:0px;
   border-right:0px;
@@ -82,7 +83,7 @@ const MainSummaryWidget = ({ data }) => {
     border-left: 0px solid #e2e8f0;
     border-right: 0px solid #e2e8f0;
     border-top: 0px solid #e2e8f0;
-  `;
+  `; */
   // For looker customisation ends
 
   const FirstWidget = styled(Widget)`
@@ -91,12 +92,12 @@ const MainSummaryWidget = ({ data }) => {
     border-top-right-radius: 0px;
   `;
   const LastWidget = styled(Widget)`
-    border-bottom-left-radius: 12px;
-    border-bottom-right-radius: 12px;
+    border-bottom-left-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
   `;
   const Label = styled.div`
     font-style: normal;
-    font-weight: 500;
+    font-weight: 600;
     font-size: 14px;
     line-height: 24px;
     color: #374151;
@@ -104,7 +105,7 @@ const MainSummaryWidget = ({ data }) => {
   const Title = styled.div`
   font-style: normal;
   font-weight: 600;
-  font-size: 14px;
+  font-size: 0.9rem;
   line-height: 24px;
   color: #374151;
 `;
