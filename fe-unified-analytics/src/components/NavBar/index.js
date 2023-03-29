@@ -10,11 +10,11 @@ import {
 import { Dropdown } from '../common';
 
 const COMPANIES = [
-    { id: 1, value: 'TJX Companies' }
+    { id: 1, value: 'All Instances' }
 ];
 
 const CLIENTS = [
-    { id: 1, value: 'All Clients' }
+    { id: 1, value: 'Geico' }
 ]
 
 const NavBar = ({ onMenuClick }) => {
