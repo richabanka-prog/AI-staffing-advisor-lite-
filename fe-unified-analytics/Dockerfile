@@ -8,10 +8,10 @@ ARG ENVIRONMENT
 ENV REACT_APP_SENTRY_ENV=${ENVIRONMENT}
 ARG GIT_REVISION
 ENV REACT_APP_SENTRY_RELEASE=${GIT_REVISION}
-RUN npm run build && npm run build-vis
+RUN npm run build
 
-COPY upload_to_s3.sh /usr/src/app/upload_to_s3.sh
-RUN ./upload_to_s3.sh
+# COPY upload_to_s3.sh /usr/src/app/upload_to_s3.sh
+# RUN ./upload_to_s3.sh
 
 ### STAGE 2: Production Environment ###
 FROM nginx:alpine
