@@ -87,6 +87,7 @@ export const constructChart = (data) => {
   return {
     chart: {
       type: "spline",
+      height:300
     },
     title: false,
     xAxis: {
@@ -96,7 +97,7 @@ export const constructChart = (data) => {
           color: "#777777",
           fontStyle: "normal",
           fontWeight: "400",
-          fontSize: "1rem",
+          fontSize: "0.8rem",
         },
         formatter: function () {
           const formattedLabel = getDay(this.value);

@@ -9,7 +9,8 @@ export const parseSpends = (spend) => {
 export const constructChartOptions = (data) => {
     return {
         chart: {
-            type: 'areaspline'
+            type: 'areaspline',
+            height:300
         },
         title: {
             text: '',

@@ -15,6 +15,9 @@ const getFormattedSpend = (amount) => {
 
 export const constructChart = (data) => {
     return {
+        chart: {
+            height: 240,
+        },
         credits: {
             enabled: false
         },

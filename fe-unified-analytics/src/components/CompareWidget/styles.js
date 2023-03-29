@@ -1,11 +1,14 @@
 import styled from 'styled-components';
 
 export const CompareContainer = styled.div`
-    width: 100%;
     background: #FFFFFF;
     border-radius: 0.5rem;
-    padding: 0.5rem;
     position: relative;
+    flex:0.60;  
+    border-radius: 0.5rem;
+    border: 1px solid rgb(226, 232, 240);
+    padding-left:16px;
+    padding-right:16px;
 `;
 export const EmptyContainer = styled.div`
     width: 100%;
@@ -23,7 +26,7 @@ export const HeaderContainer = styled.div`
     width: 100%;
     display: flex;
     justify-content: space-between;
-    padding: 1rem 1.2rem;
+    padding: 1rem 0.4rem 2rem 0.4rem;
 `;
 export const Filters = styled.div`
     display: flex;
@@ -62,10 +65,17 @@ export const Legend = styled.span`
 export const Link = styled.a`
   color: #283593;
   font-size: 0.9rem;
+  font-weight:500;
   cursor: pointer;
+  line-height: 28px;
 `;
 export const Text = styled.span`
     font-size: 0.9rem;
     font-weight: 400;
     color: #7F7F7F;
+`;
+
+export const CompareinnerContainer = styled.div`
+    display:flex;
+    gap:16px
 `;

@@ -9,7 +9,7 @@ export const RationalDistributionContainer = styled.div`
 `;
 export const EmptyContainer = styled.div`
     width: 100%;
-    min-height: 40vh;
+    min-height: 36vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -38,7 +38,7 @@ export const Chart = styled.div`
     display: flex;
     flex-direction: column;
     flex: 1;
-    min-height: 50vh;
+    min-height: 36vh;
     border-right: 2px solid #F3F3F3;
 
     &:last-child {
@@ -56,8 +56,8 @@ export const ChartHeader = styled.div`
     border: 1px solid #E7E7E7;
     border-right: none;
     border-left: none;
-    padding: 0.5rem 0.8rem;
-    min-height: 3.4rem;
+    padding: 0rem 0.8rem;
+    min-height: 2.5rem;
     display: flex;
     align-items: center;
     justify-content: space-between;

@@ -90,6 +90,76 @@ const SPEND_TRENDS_DATA = [
     cumulative_spend: { value: 270000 },
     budget_cap: { value: 150000 },
   },
+  {
+    Date: { value: "2023-01-11" },
+    max_date: { value: "2023-01-07" },
+    spend: { value: 10000 },
+    cumulative_spend: { value: 270000 },
+    budget_cap: { value: 150000 },
+  },
+  {
+    Date: { value: "2023-01-12" },
+    max_date: { value: "2023-01-07" },
+    spend: { value: 10000 },
+    cumulative_spend: { value: 270000 },
+    budget_cap: { value: 150000 },
+  },
+  {
+    Date: { value: "2023-01-13" },
+    max_date: { value: "2023-01-07" },
+    spend: { value: 10000 },
+    cumulative_spend: { value: 270000 },
+    budget_cap: { value: 150000 },
+  },
+  {
+    Date: { value: "2023-01-14" },
+    max_date: { value: "2023-01-07" },
+    spend: { value: 10000 },
+    cumulative_spend: { value: 270000 },
+    budget_cap: { value: 150000 },
+  },
+  {
+    Date: { value: "2023-01-15" },
+    max_date: { value: "2023-01-07" },
+    spend: { value: 10000 },
+    cumulative_spend: { value: 270000 },
+    budget_cap: { value: 150000 },
+  },
+  {
+    Date: { value: "2023-01-16" },
+    max_date: { value: "2023-01-07" },
+    spend: { value: 10000 },
+    cumulative_spend: { value: 270000 },
+    budget_cap: { value: 150000 },
+  },
+  {
+    Date: { value: "2023-01-17" },
+    max_date: { value: "2023-01-07" },
+    spend: { value: 10000 },
+    cumulative_spend: { value: 270000 },
+    budget_cap: { value: 150000 },
+  },
+  {
+    Date: { value: "2023-01-18" },
+    max_date: { value: "2023-01-07" },
+    spend: { value: 10000 },
+    cumulative_spend: { value: 270000 },
+    budget_cap: { value: 150000 },
+  },
+  {
+    Date: { value: "2023-01-19" },
+    max_date: { value: "2023-01-07" },
+    spend: { value: 10000 },
+    cumulative_spend: { value: 270000 },
+    budget_cap: { value: 150000 },
+  },
+  {
+    Date: { value: "2023-01-20" },
+    max_date: { value: "2023-01-07" },
+    spend: { value: 10000 },
+    cumulative_spend: { value: 270000 },
+    budget_cap: { value: 150000 },
+  },
 ];
 
 const PERFORMANCE_METRICS = {
@@ -501,13 +571,15 @@ const SideNavbarWrapper = styled.div`
       transition: opacity 1s ease-out;
     `}
 `;
-
+const Breaker = styled.div`
+  flex-basis: 100%;
+  height: 16px;
+`;
 const MainContentWrapper = styled.div`
   background: #f5f5f5;
   display: flex;
   flex-wrap: wrap;
   padding: 0px 16px;
-  gap: 16px;
   flex: 1;
   padding-top: 16px;
   padding-bottom: 16px;
@@ -612,6 +684,20 @@ export function Navbar({ toggleDrawer }) {
   );
 }
 
+export function TopSubheader() {
+  return (
+    <div
+      style={{
+        padding: "0px 20px 0px 8px",
+        fontWeight:"400"
+      }}
+    >
+      <h5 style={{fontSize:"1.2rem",clear:"both",margin:0,marginTop:"0.4rem",fontWeight:"500"}}><strong>Welcome,</strong> Akash</h5>
+      <p style={{marginTop:"0.4rem",marginBottom:"0.4rem"}}>Track, manage and forecast your jobs performance etc</p>
+    </div>
+  );
+}
+
 export function Sidenavbar({ isOpen }) {
   return (
     <SideNavbarWrapper closed={!isOpen}>
@@ -655,15 +741,22 @@ export function MainContent() {
   return (
     <MainContentWrapper>
       {/* <Button>Primary</Button> */}
-      {/* <MainSummaryWidget data={summaryData} style={{ width: "100%" }} /> */}
+      <TopSubheader></TopSubheader>
+      <Breaker/>
+      <MainSummaryWidget data={summaryData} style={{ width: "100%" }} />
       <SpendTrendsWidget data={SPEND_TRENDS_DATA} style={{ width: "100%" }} />
-      <HiringFunnel hiringFunnel={HIRING_FUNNEL_DATA} />
-      <CompareWidget compareData={COMPARE_DATA} />
-      <RationalDistributionWidget data={PUBLISHER_ANALYSIS_DATA} />
-      <SourceWiseSpend sourceWiseSpend={SOURCE_WISE_SPEND} />
-      <PublisherAnalysisWidget data={PUBLISHER_ANALYSIS_DATA} />
-      <TrendsAnalysis data={TRENDS_ANALYSIS_DATA} />
-      <PerformanceMetrics data={PERFORMANCE_METRICS} />
+      <Breaker/>
+      <HiringFunnel hiringFunnel={HIRING_FUNNEL_DATA} style={{ width: "100%" }}/>
+      <CompareWidget compareData={COMPARE_DATA} style={{ width: "100%" }}/>
+      <Breaker/>
+      <RationalDistributionWidget data={PUBLISHER_ANALYSIS_DATA} style={{ width: "100%" }}/>
+      <Breaker/>
+      <SourceWiseSpend sourceWiseSpend={SOURCE_WISE_SPEND} style={{ width: "100%" }}/>
+      <PublisherAnalysisWidget data={PUBLISHER_ANALYSIS_DATA} style={{ width: "100%" }}/>
+      <Breaker/>
+      <TrendsAnalysis data={TRENDS_ANALYSIS_DATA} style={{ width: "100%" }}/>
+      <Breaker/>
+      <PerformanceMetrics data={PERFORMANCE_METRICS} style={{ width: "100%" }}/>
     </MainContentWrapper >
   );
 }

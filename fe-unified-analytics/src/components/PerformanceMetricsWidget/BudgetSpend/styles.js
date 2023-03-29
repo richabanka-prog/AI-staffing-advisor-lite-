@@ -8,7 +8,7 @@ export const BudgetSpendContainer = styled.div`
 export const TextContainer = styled.div`
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 3rem;
 `;
 export const Text = styled.span`
@@ -18,9 +18,10 @@ export const Text = styled.span`
 `;
 export const ProgressBarContainer = styled.div`
     position: relative;
-    width: 40%;
-    align-self: center;
+    width: 50%;
+    align-self: flex-start;
     height: 3px;
+    margin-left:12px;
 
     .base, .spent, .budget, .overspend {
         position: absolute;

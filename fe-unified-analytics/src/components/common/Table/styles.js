@@ -17,8 +17,8 @@ export const Table = styled.div`
         border: 1px solid #EDF2F7;
         text-align: left;
         padding: 0.7rem 0.5rem;
-        text-align: center;
         min-width: 8rem;
+        text-indent:12px;
     }
 
     thead tr > :first-child {
