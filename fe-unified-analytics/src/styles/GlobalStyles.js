@@ -1,46 +1,53 @@
 import { createGlobalStyle } from "styled-components";
 
+import SFUltraLight from '../assets/fonts/SF_ultralight.woff';
+import SFThin from '../assets/fonts/SF_thin.woff';
+import SFRegular from '../assets/fonts/SF_regular.woff';
+import SFMedium from '../assets/fonts/SF_medium.woff';
+import SFSemibold from '../assets/fonts/SF_semibold.woff';
+import SFBold from '../assets/fonts/SF_bold.woff';
+
 export const FontStyles = createGlobalStyle`
   /** Ultra Light */
   @font-face {
     font-family: 'San Francisco';
     font-weight: 100;
-    src: url('https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-ultralight-webfont.woff');
+    src: url(${SFUltraLight}) format('woff');
   }
 
   /** Thin */
   @font-face {
     font-family: 'San Francisco';
     font-weight: 200;
-    src: url('https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-thin-webfont.woff');
+    src: url(${SFThin}) format('woff');
   }
 
   /** Regular */
   @font-face {
     font-family: 'San Francisco';
     font-weight: 400;
-    src: url('https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-regular-webfont.woff');
+    src: url(${SFRegular}) format('woff');
   }
 
   /** Medium */
   @font-face {
     font-family: 'San Francisco';
     font-weight: 500;
-    src: url('https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-medium-webfont.woff');
+    src: url(${SFMedium}) format('woff');
   }
 
   /** Semi Bold */
   @font-face {
     font-family: 'San Francisco';
     font-weight: 600;
-    src: url('https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-semibold-webfont.woff');
+    src: url(${SFSemibold}) format('woff');
   }
 
   /** Bold */
   @font-face {
     font-family: 'San Francisco';
     font-weight: 700;
-    src: url('https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-bold-webfont.woff');
+    src: url(${SFBold}) format('woff');
   }
 `;
 
@@ -48,6 +55,8 @@ export const FontStyles = createGlobalStyle`
 export const GlobalStyle = createGlobalStyle`  
   body {
     font-family: 'San Francisco', sans-serif;
+    margin: 0;
+    box-sizing: border-box;
   }
 `;
 
