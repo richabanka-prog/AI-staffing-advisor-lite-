@@ -14,7 +14,7 @@ const COMPANIES = [
 ];
 
 const CLIENTS = [
-    { id: 1, value: 'Geico' }
+    { id: 1, value: 'All Clients' }
 ]
 
 const NavBar = ({ onMenuClick }) => {
