@@ -577,14 +577,26 @@ const Breaker = styled.div`
 `;
 const MainContentWrapper = styled.div`
   background: #f5f5f5;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-areas:  "one one"
+                        "two three"
+                        "four four"
+                        "five six"
+                        "seven seven"
+                        "eight eight";
   padding: 0px 16px;
   flex: 1;
   padding-top: 16px;
   padding-bottom: 16px;
-  overflow-y: auto;
+  overflow: auto;
   max-width: calc(100vw - 64px);
+  
+  .grid-1 {
+    grid-area: one;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 1rem;
+  }
 `;
 const GlobalContainer = styled.div`
   font-family: "San Francisco";
@@ -689,11 +701,11 @@ export function TopSubheader() {
     <div
       style={{
         padding: "0px 20px 0px 8px",
-        fontWeight:"400"
+        fontWeight: "400"
       }}
     >
-      <h5 style={{fontSize:"1.2rem",clear:"both",margin:0,marginTop:"0.4rem",fontWeight:"500"}}><strong>Welcome,</strong> Akash</h5>
-      <p style={{marginTop:"0.4rem",marginBottom:"0.4rem"}}>Track, manage and forecast your jobs performance etc</p>
+      <h5 style={{ fontSize: "1.2rem", clear: "both", margin: 0, marginTop: "0.4rem", fontWeight: "500" }}><strong>Welcome,</strong> Akash</h5>
+      <p style={{ marginTop: "0.4rem", marginBottom: "0.4rem" }}>Track, manage and forecast your jobs performance etc</p>
     </div>
   );
 }
@@ -716,47 +728,22 @@ export function Sidenavbar({ isOpen }) {
 }
 
 export function MainContent() {
-  const summaryData = [
-    {
-      name: "Clients",
-      stats: "Underpacing by 15%",
-      value: "1,28,000",
-      icon: "spend",
-    },
-    {
-      name: "Campaigns",
-      stats: "Underpacing by 15%",
-      value: "$3.8",
-      icon: "cpc",
-    },
-    { name: "Jobs", stats: "Underpacing by 15%", value: "$8.5", icon: "cpa" },
-    {
-      name: "Sponsored Jobs",
-      stats: "Underpacing by 15%",
-      value: "$19.6",
-      icon: "cph",
-    },
-  ];
 
   return (
     <MainContentWrapper>
       {/* <Button>Primary</Button> */}
       <TopSubheader></TopSubheader>
-      <Breaker/>
-      <MainSummaryWidget data={summaryData} style={{ width: "100%" }} />
-      <SpendTrendsWidget data={SPEND_TRENDS_DATA} style={{ width: "100%" }} />
-      <Breaker/>
-      <HiringFunnel hiringFunnel={HIRING_FUNNEL_DATA} style={{ width: "100%" }}/>
-      <CompareWidget compareData={COMPARE_DATA} style={{ width: "100%" }}/>
-      <Breaker/>
-      <RationalDistributionWidget data={PUBLISHER_ANALYSIS_DATA} style={{ width: "100%" }}/>
-      <Breaker/>
-      <SourceWiseSpend sourceWiseSpend={SOURCE_WISE_SPEND} style={{ width: "100%" }}/>
-      <PublisherAnalysisWidget data={PUBLISHER_ANALYSIS_DATA} style={{ width: "100%" }}/>
-      <Breaker/>
-      <TrendsAnalysis data={TRENDS_ANALYSIS_DATA} style={{ width: "100%" }}/>
-      <Breaker/>
-      <PerformanceMetrics data={PERFORMANCE_METRICS} style={{ width: "100%" }}/>
+      <div className="grid-1">
+        <MainSummaryWidget data={SUMMARY_DATA} style={{ width: "100%" }} />
+        <SpendTrendsWidget data={SPEND_TRENDS_DATA} style={{ width: "100%" }} />
+      </div>
+      <HiringFunnel hiringFunnel={HIRING_FUNNEL_DATA} />
+      <CompareWidget compareData={COMPARE_DATA} />
+      <RationalDistributionWidget data={PUBLISHER_ANALYSIS_DATA} />
+      <SourceWiseSpend sourceWiseSpend={SOURCE_WISE_SPEND} />
+      <PublisherAnalysisWidget data={PUBLISHER_ANALYSIS_DATA} />
+      <TrendsAnalysis data={TRENDS_ANALYSIS_DATA} />
+      <PerformanceMetrics data={PERFORMANCE_METRICS} />
     </MainContentWrapper >
   );
 }

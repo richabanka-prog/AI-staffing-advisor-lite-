@@ -5,8 +5,7 @@ export const SourceWiseSpendContainer = styled.div`
   border-radius: 0.5rem;
   padding: 0.5rem;
   border: 1px solid #E2E8F0;
-  flex:0.65;
-  margin-right:16px;
+  grid-area: five;
 
   .highcharts-area.zone-1 {
     fill: #5C6BC0;

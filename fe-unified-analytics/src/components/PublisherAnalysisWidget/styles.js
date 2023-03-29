@@ -6,6 +6,7 @@ export const PublisherAnalysisContainer = styled.div`
     border-radius: 0.5rem;
     padding: 0.5rem;
     border: 1px solid #E2E8F0;
+    grid-area: six;
 `;
 export const EmptyContainer = styled.div`
     flex:0.20;

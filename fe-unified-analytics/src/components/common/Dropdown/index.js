@@ -20,7 +20,7 @@ const Dropdown = ({
             return options.find((option) => option[valueKey] === selected[valueKey])[valueKey];
         }
         return placeholder;
-    }, [selected, options, placeholder])
+    }, [selected, options, placeholder, valueKey])
 
     return (
         <DropdownContainer>

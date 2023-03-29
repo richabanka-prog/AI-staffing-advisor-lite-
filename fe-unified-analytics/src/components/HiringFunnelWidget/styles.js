@@ -1,29 +1,14 @@
 import styled from 'styled-components';
 
 export const HiringFunnelContainer = styled.div`
-    flex:0.40;  
+    /* flex:0.40;   */
     background: #FFFFFF;
     border-radius: 0.5rem;
     padding: 0.5rem;
     position: relative;
     border: 1px solid rgb(226, 232, 240);
-    margin-right:16px;
-    /* .border {
-        position: absolute;
-        width: 2px;
-        height: 60%;
-        background: white;
-        bottom: 2%;
-    }
-    .border-1 {
-        left: calc(25% - 12px);
-    }
-    .border-2 {
-        left: 50%;
-    }
-    .border-3 {
-        left: calc(75% - 12px);
-    } */
+    /* margin-right:16px; */
+    grid-area: two;
 `;
 export const EmptyContainer = styled.div`
     width: 100%;

@@ -6,6 +6,7 @@ export const CompareContainer = styled.div`
   border-radius: 0.5rem;
   padding: 0.5rem;
   position: relative;
+  grid-area: seven;
 `;
 
 export const EmptyContainer = styled.div`

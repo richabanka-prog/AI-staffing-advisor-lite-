@@ -5,11 +5,11 @@ export const PerformanceMetricsContainer = styled.div`
     flex-direction: column;
     gap: 15px;
     width: 100%;
-    min-height: 40vh;
     border-radius: 12px;
     background: #FFFFFF;
     border: 1px solid rgba(0, 0, 0, 0.12);
-    padding: 12px 0;
+    padding: 1.5rem 0;
+    grid-area: eight;
 `;
 export const HeaderContainer = styled.div`
     display: flex;

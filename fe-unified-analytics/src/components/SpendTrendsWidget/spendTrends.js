@@ -37,10 +37,11 @@ const SpendTrendsWidgetContainer = styled.div`
 /* const SpendTrendsWidgetContainer = styled.div`
   padding: 0 1rem;
   background-color: white;
-  flex: 1;
-  max-height: 360px;
+  /* flex: 1; */
+  /* max-height: 360px; */
   border: 0px solid rgb(226, 232, 240);
   border-radius: 1rem;
+  /* grid-area: one; */
 `;
 
 const SpendTrendsHeaderTitle = styled.p`
