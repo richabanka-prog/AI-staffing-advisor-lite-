@@ -22,9 +22,9 @@ const LEGENDS = [
 ];
 
 const COMPARE_OPTIONS = [
-    { id: 4, value: 'Spend vs CTA' },
+    { id: 4, value: 'Spend vs CPA' },
     { id: 5, value: 'Applies vs CTA' },
-    { id: 6, value: 'Spend vs CPA' },
+    { id: 6, value: 'Spend vs CTA' },
     { id: 7, value: 'Applies vs CPA' },
     { id: 3, value: 'Clicks vs CPA' },
     { id: 1, value: 'Spend vs CPC' },

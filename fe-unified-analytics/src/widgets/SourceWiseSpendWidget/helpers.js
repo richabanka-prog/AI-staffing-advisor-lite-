@@ -1,9 +1,9 @@
 export const parseSpends = (spend) => {
     return spend.reduce((acc, item) => ({
-        career: [...acc.career, item.career_site.value],
-        organic: [...acc.organic, item.organic.value],
-        paid: [...acc.paid, item.paid.value]
-    }), { career: [], organic: [], paid: [] })
+        indeed: [...acc.indeed, item.indeed.value],
+        monster: [...acc.monster, item.monster.value],
+        other: [...acc.other, item.other.value]
+    }), { indeed: [], monster: [], other: [] })
 }
 
 export const constructChartOptions = (data) => {
@@ -42,7 +42,7 @@ export const constructChartOptions = (data) => {
         },
         series: [
             {
-                name: 'Paid',
+                name: 'Other',
                 color: '#7FC485',
                 zoneAxis: 'x',
                 zones: [
@@ -55,10 +55,10 @@ export const constructChartOptions = (data) => {
                         className: 'zone-3'
                     }
                 ],
-                data: data.paid
+                data: data.other
             },
             {
-                name: 'Organic',
+                name: 'Monster',
                 color: '#4DCFE1',
                 zoneAxis: 'x',
                 zones: [
@@ -71,10 +71,10 @@ export const constructChartOptions = (data) => {
                         className: 'zone-2'
                     }
                 ],
-                data: data.organic
+                data: data.monster
             },
             {
-                name: 'Career Site',
+                name: 'Indeed',
                 color: '#5C6BC0',
                 zoneAxis: 'x',
                 zones: [
@@ -87,7 +87,7 @@ export const constructChartOptions = (data) => {
                         className: 'zone-1'
                     }
                 ],
-                data: data.career
+                data: data.indeed
             },
         ]
     }

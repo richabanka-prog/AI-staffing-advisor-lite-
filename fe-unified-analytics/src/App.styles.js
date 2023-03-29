@@ -18,19 +18,19 @@ export const MainContentWrapper = styled.div`
 
   .content {
     display: grid;
-    grid-template-areas:  "one one"
-                        "two three"
-                        "four four"
-                        "five six"
-                        "seven seven"
-                        "eight eight";
+    grid-template-areas:"one one one one"
+                        "two three three three"
+                        "four four four four"
+                        "five six six six"
+                        "seven seven seven seven"
+                        "eight eight eight eight";
     gap: 1rem;
   }
   
   .grid-1 {
     grid-area: one;
     display: grid;
-    grid-template-columns: 1fr 2fr;
+    grid-template-columns: 1fr 3fr;
     gap: 1rem;
   }
 `;

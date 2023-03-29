@@ -50,7 +50,8 @@ const MainSummaryWidget = ({ data }) => {
     flex-direction:row;
     width: 100%;
     justify-content:space-between;
-    padding:16px 20px;
+    padding:20px 20px;
+    border-bottom:1px solid #e2e8f0;
   `;
 
   // For looker customisation
