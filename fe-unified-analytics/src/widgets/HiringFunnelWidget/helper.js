@@ -1,8 +1,8 @@
 export const parseFunnelData = (data) => {
     const { clicks, apply_start, applies, hires } = data[0];
-    const CTAS = (apply_start.value * 100) / clicks.value;
-    const CTA = (applies.value * 100) / clicks.value;
-    const ATH = (hires.value * 100) / hires.value;
+    const CTAS = ((apply_start.value * 100) / clicks.value).toFixed(2);
+    const CTA = ((applies.value * 100) / clicks.value).toFixed(2);
+    const ATH = ((hires.value * 100) / hires.value).toFixed(2);
     return [
         { title: 'Clicks', value: clicks.value },
         { title: 'Apply Start', value: apply_start.value, stat: `${CTAS}% CTAS` },

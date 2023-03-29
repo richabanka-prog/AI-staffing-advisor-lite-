@@ -51,7 +51,7 @@ export const Circle = styled.div`
     border-radius: 50%;
     background: transparent;
     mix-blend-mode: difference;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     /* border: 1px solid #A4A4A4; */
 
     &:before {
@@ -63,7 +63,7 @@ export const Circle = styled.div`
         margin: 0 auto;
         font-weight: 400;
         font-size: 0.8rem;
-        color: #A4A4A4;
+        color: rgba(255, 255, 255, 0.6);
         mix-blend-mode: difference;
         text-align: center;
     }

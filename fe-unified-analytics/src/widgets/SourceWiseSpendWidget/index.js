@@ -7,7 +7,7 @@ import { parseSpends, constructChartOptions } from './helpers';
 
 import { Title } from '../../components/common';
 
-const LEGENDS = ['Career Site', 'Organic', 'Paid'];
+const LEGENDS = ['Indeed', 'Monster', 'Other'];
 
 const SourceWiseSpend = ({ data }) => {
     const chartData = useMemo(() => {
@@ -23,7 +23,7 @@ const SourceWiseSpend = ({ data }) => {
     return (
         <SourceWiseSpendContainer>
             <HeaderContainer>
-                <Title text="Source wise spend" />
+                <Title text="Publisher wise spend" />
                 <LegendsContainer>
                     {
                         LEGENDS.map((legend) => (

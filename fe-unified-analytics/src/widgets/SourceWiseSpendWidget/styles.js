@@ -46,7 +46,7 @@ export const LegendContainer = styled.div`
 export const Legend = styled.div`
     height: 5px;
     width: 10px;
-    background: ${props => props.legend === 'Career Site' ? '#87C88C' : props.legend === 'Organic' ? '#4DCFE1' : '#5C6BC0'};
+    background: ${props => props.legend === 'Indeed' ? '#87C88C' : props.legend === 'Monster' ? '#4DCFE1' : '#5C6BC0'};
 `;
 export const Text = styled.span`
     font-size: 0.9rem;
