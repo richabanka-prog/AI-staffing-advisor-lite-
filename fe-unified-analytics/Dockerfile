@@ -1,14 +1,17 @@
 ### STAGE 1: Build ###
 FROM node:14.18.0 as build
 WORKDIR /usr/src/app
-COPY package.json yarn.lock .yarnrc ./
-RUN yarn install --no-cache --production
+COPY package.json package-lock.json ./
+RUN npm install --no-cache --production
 COPY ./ /usr/src/app
 ARG ENVIRONMENT
 ENV REACT_APP_SENTRY_ENV=${ENVIRONMENT}
 ARG GIT_REVISION
 ENV REACT_APP_SENTRY_RELEASE=${GIT_REVISION}
-RUN yarn build
+RUN npm run build
+
+# COPY upload_to_s3.sh /usr/src/app/upload_to_s3.sh
+# RUN ./upload_to_s3.sh
 
 ### STAGE 2: Production Environment ###
 FROM nginx:alpine
