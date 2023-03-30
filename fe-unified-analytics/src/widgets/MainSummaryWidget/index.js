@@ -5,7 +5,7 @@ import CPCIcon from "./assets/Cpc";
 import CPHIcon from "./assets/Cph";
 import styled from "styled-components";
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { Label, ValueH6, Icon, Anchor, ValueH7Med } from "../../styles/Typography"
+import { Anchor } from "../../styles/Typography"
 
 const MainSummaryWidget = ({ data }) => {
   const summaryIcon = (icon) => {

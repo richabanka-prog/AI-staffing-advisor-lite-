@@ -24,7 +24,8 @@
   },
   "devDependencies": {
     "file-loader": "^6.2.0",
-    "svg-inline-loader": "^0.8.2"
+    "svg-inline-loader": "^0.8.2",
+    "webpack-cli": "^5.0.1"
   },
   "lint-staged": {
     "src/**/*.{js,jsx,ts,tsx,json,css,scss,md}": [

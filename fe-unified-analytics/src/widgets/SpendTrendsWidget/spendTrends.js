@@ -17,9 +17,8 @@ import BudgetCapIcon from "./assets/budgetCap";
 import ProjectedSpendIcon from "./assets/projectedSpend";
 
 const SpendTrendsWidgetContainer = styled.div`
-  padding: 0 1.5rem;
+  padding: 0.4rem 1.5rem;
   background-color: white;
-  flex:0.8;
   border: 1px solid rgb(226, 232, 240);
   border-radius: 0.5rem;
 `;

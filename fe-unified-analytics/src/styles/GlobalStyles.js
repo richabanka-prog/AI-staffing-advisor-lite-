@@ -52,11 +52,22 @@ export const FontStyles = createGlobalStyle`
 `;
 
 
-export const GlobalStyle = createGlobalStyle`  
+export const GlobalStyle = createGlobalStyle`
+  *, *:before, *:after {
+      margin: 0;
+      padding: 0;
+      outline: 0;
+      box-sizing: border-box;
+  }
   body {
-    font-family: 'San Francisco', sans-serif;
-    margin: 0;
-    box-sizing: border-box;
+    font-family: 'San Francisco';
+    /* font-family: 'San Francisco', Helvetica, Sans-Serif; */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #FFFFFF;
+  }
+  button {
+    font-family: inherit;
   }
 `;
 
