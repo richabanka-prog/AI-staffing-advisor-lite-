@@ -5,11 +5,10 @@ import CPCIcon from "./assets/Cpc";
 import CPHIcon from "./assets/Cph";
 import styled from "styled-components";
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { Anchor } from "../../styles/Typography"
+import { Anchor } from "../../styles/Typography";
 
 const MainSummaryWidget = ({ data }) => {
   const summaryIcon = (icon) => {
-    console.log(icon)
     switch (icon) {
       case "spend":
         return <SpendIcon />;
@@ -26,8 +25,8 @@ const MainSummaryWidget = ({ data }) => {
 
   const SummaryWidgetWrapper = styled.div`
     display: flex;
-    flex-direction:column;
-    max-width: ${props => props.maxWidth ? props.maxWidth : "1096px"};
+    flex-direction: column;
+    max-width: ${(props) => (props.maxWidth ? props.maxWidth : "1096px")};
     border-left: 1px solid #e2e8f0;
     border-radius: 0.8rem;
     background: #ffffff;
@@ -42,16 +41,16 @@ const MainSummaryWidget = ({ data }) => {
     align-items: center;
 
     &:nth-child(even) {
-      background-color: #F7FAFC;
+      background-color: #f7fafc;
     }
   `;
   const SummaryWidgetHeader = styled.div`
     display: flex;
-    flex-direction:row;
+    flex-direction: row;
     width: 100%;
-    justify-content:space-between;
-    padding:20px 20px;
-    border-bottom:1px solid #e2e8f0;
+    justify-content: space-between;
+    padding: 20px 20px;
+    border-bottom: 1px solid #e2e8f0;
   `;
 
   // For looker customisation
@@ -96,33 +95,36 @@ const MainSummaryWidget = ({ data }) => {
     color: #374151;
   `;
   const Title = styled.div`
-  font-style: normal;
-  font-weight: 600;
-  font-size: 0.9rem;
-  line-height: 24px;
-  color: #374151;
-`;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 0.9rem;
+    line-height: 24px;
+    color: #374151;
+  `;
 
   const ValueH6 = styled.div`
     font-style: normal;
     font-weight: 400;
     font-size: 12px;
     line-height: 14px;
-    color: #6B7280;
+    color: #6b7280;
   `;
   const ValueH7Med = styled.div`
     font-weight: 600;
     font-size: 18px;
-    color: #252F3F;
-    margin-right:20px;
+    color: #252f3f;
+    margin-right: 20px;
   `;
+
   const Icon = styled.div`
-    background:transparent;
-    padding:0 16px;
+    background: transparent;
+    padding: 0 16px;
   `;
+
   const Span = styled.div`
-    width:100%;
+    width: 100%;
   `;
+
   return (
     <SummaryWidgetWrapper>
       <FontStyles />

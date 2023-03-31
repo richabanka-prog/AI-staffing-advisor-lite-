@@ -1,0 +1,4 @@
+.embeddedDashboard {
+  height: 100vh;
+  width: calc(100vw - 64px);
+}
