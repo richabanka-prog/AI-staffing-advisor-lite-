@@ -2,6 +2,14 @@ import styled from 'styled-components';
 
 export const SubheaderContainer = styled.div`
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    flex-basis: 100%;
+`;
+
+export const TextContainer = styled.div`
+    display: flex;
     flex-direction: column;
     gap: 0.4rem;
 
@@ -18,4 +26,8 @@ export const SubheaderContainer = styled.div`
         font-weight: 400;
         margin: 0;
     }
+`;
+
+export const DatepickerContainer = styled.div`
+    
 `;

@@ -5,3 +5,5 @@ export { default as wave } from './wave.svg';
 export { default as dashboard } from './dashboard.svg';
 export { default as report } from './report.svg';
 export { default as users } from './users.svg';
+export { default as calendar } from './calendar.svg';
+export { default as tick } from './tick.svg';

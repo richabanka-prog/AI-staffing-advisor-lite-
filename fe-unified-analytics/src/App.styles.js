@@ -1,9 +1,12 @@
 import styled from 'styled-components';
 
+export const AppContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
+
 export const StyledContainer = styled.div`
   display: flex;
-  height: calc(100vh - 56px);
-  font-family: 'San Francisco';
 `;
 
 export const MainContentWrapper = styled.div`
@@ -14,7 +17,7 @@ export const MainContentWrapper = styled.div`
   padding: 1.4rem 16px;
   flex: 1;
   overflow: auto;
-  max-width: calc(100vw - 64px);
+  max-width: calc(100vw - 4rem);
 
   .content {
     display: grid;
