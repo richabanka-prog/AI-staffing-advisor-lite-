@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Highcharts from 'highcharts'
 import variablePie from 'highcharts/modules/variable-pie'
 import HighchartsReact from 'highcharts-react-official';
+import { ImSpinner } from 'react-icons/im';
 
 import { RationalDistributionContainer, TextContainer, HeaderContainer, EmptyContainer, Text, ChartsContainer, Filters, Chart, ChartHeader, ChartTitle } from './styles';
 import { constructDemographicChart, constructSourcesChart, constructTimeChart } from './helpers';
@@ -51,11 +52,17 @@ const RationalDistributionWidget = ({ data }) => {
     }, [data])
 
     useEffect(() => {
+        let res;
         const get = async () => {
-            const res = await constructDemographicChart();
-            setDemographicChartOptions(res);
+            res = await constructDemographicChart();
         }
         get();
+        const timer = setTimeout(() => {
+            setDemographicChartOptions(res);
+        }, 900);
+        return () => {
+            clearTimeout(timer);
+        }
     }, []);
 
 
@@ -109,6 +116,13 @@ const RationalDistributionWidget = ({ data }) => {
                                 constructorType={"mapChart"}
                                 key="mapChart"
                             />
+                        )
+                    }
+                    {
+                        !demographicChartOptions && (
+                            <div className='empty'>
+                                <ImSpinner className="loading-icon" />
+                            </div>
                         )
                     }
                 </Chart>
