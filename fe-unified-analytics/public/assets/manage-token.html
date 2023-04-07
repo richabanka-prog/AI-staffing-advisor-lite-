@@ -20,7 +20,7 @@
       const hostname = window.location.hostname;
       let FE_AUTH_MANAGER_URL = "";
       let accountAppUrl = `${FE_AUTH_MANAGER_URL}` || "http://localhost:4300";
-      console.log(accountAppUrl);
+      console.log(FE_AUTH_MANAGER_URL);
 
       if (event.data.type && event.data.type === "logout") {
         window.parent.postMessage(
