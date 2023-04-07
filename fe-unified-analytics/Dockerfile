@@ -18,4 +18,5 @@ FROM nginx:alpine
 RUN mkdir -p /usr/share/nginx/html
 COPY --from=build /usr/src/app/build /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["/bin/sh" , "-c" ,"envsubst < /usr/src/app/build/manage-token.html > /usr/share/nginx/html/manage-token.html && exec nginx -g 'daemon off;'"]
+
