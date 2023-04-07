@@ -1,0 +1,18 @@
+const { createProxyMiddleware } = require("http-proxy-middleware");
+
+module.exports = function (app) {
+  app.use(
+    "/user/v1",
+    createProxyMiddleware({
+      target: "http://fna-heimdall.staging.joveo.com:8080", // the target server
+      changeOrigin: true, // enable/disable the host header
+    })
+  );
+  app.use(
+    "/unified-analytics/v1",
+    createProxyMiddleware({
+      target: "http://fna-heimdall.staging.joveo.com:8080", // the target server
+      changeOrigin: true, // enable/disable the host header
+    })
+  );
+};

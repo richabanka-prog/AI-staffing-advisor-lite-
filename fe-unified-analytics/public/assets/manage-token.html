@@ -1,0 +1,42 @@
+<script>
+  window.onload = (event) => {
+    console.log("UA manage token is loaded");
+    window.addEventListener("message", addData);
+
+    function addData(event) {
+      console.log("data from accounts app", event);
+
+      if (event.data.type && event.data.type === "logout") {
+        localStorage.removeItem("refreshToken");
+        localStorage.removeItem("email");
+      } else {
+        localStorage.setItem("refreshToken", event.data.refreshToken);
+        localStorage.setItem("email", event.data.email);
+      }
+
+      localStorage.removeItem("tokens");
+      localStorage.removeItem("UAUser");
+
+      const hostname = window.location.hostname;
+      let FE_AUTH_MANAGER_URL = "";
+      let accountAppUrl = `${FE_AUTH_MANAGER_URL}` || "http://localhost:4300";
+      console.log(accountAppUrl);
+
+      if (event.data.type && event.data.type === "logout") {
+        window.parent.postMessage(
+          { type: "logout", productId: "unifiedanalytics" },
+          accountAppUrl
+        );
+      } else {
+        window.parent.postMessage(
+          {
+            type: "redirect",
+            redirectUrl: event.data.redirectUrl,
+            productId: "unifiedanalytics",
+          },
+          accountAppUrl
+        );
+      }
+    }
+  };
+</script>

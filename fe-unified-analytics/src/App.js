@@ -1,60 +1,53 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { FontStyles, GlobalStyle } from "./styles/GlobalStyles";
-import { StyledContainer, MainContentWrapper, AppContainer } from './App.styles';
-
-import {
-    CompareWidget, MainSummaryWidget, SpendTrendsWidget, PublisherAnalysisWidget,
-    RationalDistributionWidget, PerformanceMetricsWidget, TrendsAnalysisWidget,
-    HiringFunnelWidget, SourceWiseSpendWidget
-} from "./widgets";
+import { StyledContainer, AppContainer } from "./App.styles";
 
 import NavBar from "./components/NavBar";
-import Subheader from "./components/Subheader";
 import Sidebar from "./components/Sidebar";
+import MainContent from "./components/MainContent";
 
 import {
-    SUMMARY_DATA, SPEND_TRENDS_DATA, HIRING_FUNNEL_DATA, COMPARE_DATA,
-    SOURCE_WISE_SPEND, PUBLISHER_ANALYSIS_DATA, TRENDS_ANALYSIS_DATA, PERFORMANCE_METRICS
-} from './constants/SampleData';
+  fetchLookerEmbededURL,
+  handleFetchAndSaveAccessToken,
+} from "./helpers/commonHelper";
 
 function App() {
-    const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(true);
 
-    const toggleDrawer = () => {
-        setIsOpen(!isOpen);
-    };
+  const [embedURL, setEmbedURL] = useState("");
 
-    return (
-        <>
-            <FontStyles />
-            <GlobalStyle />
-            <AppContainer>
-                <NavBar onMenuClick={toggleDrawer} />
-                <StyledContainer>
-                    <Sidebar
-                        className={`drawer_container ${!isOpen ? "exit" : ""}`}
-                        isOpen={isOpen}
-                    />
-                    <MainContentWrapper>
-                        <Subheader />
-                        <div className="content">
-                            <div className="grid-1">
-                                <MainSummaryWidget data={SUMMARY_DATA} style={{ width: "100%" }} />
-                                <SpendTrendsWidget data={SPEND_TRENDS_DATA} style={{ width: "100%" }} />
-                            </div>
-                            <HiringFunnelWidget data={HIRING_FUNNEL_DATA} />
-                            <CompareWidget data={COMPARE_DATA} />
-                            <RationalDistributionWidget data={PUBLISHER_ANALYSIS_DATA} />
-                            <SourceWiseSpendWidget data={SOURCE_WISE_SPEND} />
-                            <PublisherAnalysisWidget data={PUBLISHER_ANALYSIS_DATA} />
-                            <TrendsAnalysisWidget data={TRENDS_ANALYSIS_DATA} />
-                            <PerformanceMetricsWidget data={PERFORMANCE_METRICS} />
-                        </div>
-                    </MainContentWrapper>
-                </StyledContainer>
-            </AppContainer>
-        </>
-    );
+  async function getEmbeddedURL() {
+    const embedURL = await fetchLookerEmbededURL();
+    setEmbedURL(embedURL);
+  }
+
+  useEffect(() => {
+    (async () => {
+      await handleFetchAndSaveAccessToken();
+      await getEmbeddedURL();
+    })();
+  }, []);
+
+  const toggleDrawer = () => {
+    setIsOpen(!isOpen);
+  };
+
+  return (
+    <>
+      <FontStyles />
+      <GlobalStyle />
+      <AppContainer>
+        <NavBar onMenuClick={toggleDrawer} />
+        <StyledContainer>
+          <Sidebar
+            className={`drawer_container ${!isOpen ? "exit" : ""}`}
+            isOpen={isOpen}
+          />
+          <MainContent embedURL={embedURL}></MainContent>
+        </StyledContainer>
+      </AppContainer>
+    </>
+  );
 }
 export default App;
