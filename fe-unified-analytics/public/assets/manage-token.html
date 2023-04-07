@@ -3,6 +3,13 @@
     console.log("UA manage token is loaded");
     window.addEventListener("message", addData);
 
+    function getAccountAppUrl() {
+      if (window.location.origin.includes("localhost")) {
+        return "http://localhost:4300";
+      }
+      return window.location.origin.replace("ua", "accounts");
+    }
+
     function addData(event) {
       console.log("data from accounts app", event);
 
@@ -18,8 +25,7 @@
       localStorage.removeItem("UAUser");
 
       const hostname = window.location.hostname;
-      let FE_AUTH_MANAGER_URL = "";
-      let accountAppUrl = `${FE_AUTH_MANAGER_URL}` || "http://localhost:4300";
+      let accountAppUrl = getAccountAppUrl();
       console.log(accountAppUrl);
 
       if (event.data.type && event.data.type === "logout") {
