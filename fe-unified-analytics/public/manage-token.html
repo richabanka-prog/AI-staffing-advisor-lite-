@@ -6,6 +6,13 @@
     function addData(event) {
       console.log("data from accounts app", event);
 
+      function getAccountAppUrl() {
+        if (window.location.origin.includes("localhost")) {
+          return "http://localhost:4300";
+        }
+        return window.location.origin.replace("ua", "accounts");
+      }
+
       if (event.data.type && event.data.type === "logout") {
         localStorage.removeItem("refreshToken");
         localStorage.removeItem("email");
@@ -18,9 +25,8 @@
       localStorage.removeItem("UAUser");
 
       const hostname = window.location.hostname;
-      let FE_AUTH_MANAGER_URL = "";
-      let accountAppUrl = `${FE_AUTH_MANAGER_URL}` || "http://localhost:4300";
-      console.log(FE_AUTH_MANAGER_URL);
+      let accountAppUrl = getAccountAppUrl();
+      console.log(accountAppUrl);
 
       if (event.data.type && event.data.type === "logout") {
         window.parent.postMessage(
