@@ -17,6 +17,6 @@ RUN npm run build
 FROM nginx:alpine
 RUN mkdir -p /usr/share/nginx/html
 COPY --from=build /usr/src/app/build /usr/share/nginx/html
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-CMD ["/bin/sh" , "-c" ,"envsubst < /usr/src/app/build/manage-token.html > /usr/share/nginx/html/manage-token.html && exec nginx -g 'daemon off;'"]
+COPY --from=build /usr/src/app/nginx.conf /etc/nginx/conf.d/default.conf
+CMD ["/bin/sh" , "-c" ,"exec nginx -g 'daemon off;'"]
 
