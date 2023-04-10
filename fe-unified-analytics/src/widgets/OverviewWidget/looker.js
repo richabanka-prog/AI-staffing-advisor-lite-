@@ -1,14 +1,11 @@
-import React from 'react'
-import ReactDOM from 'react-dom'
+import React from 'react';
+import ReactDOM from 'react-dom';
+
+import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
+
+import { OVERVIEW } from '../../constants/SampleData';
+
 import MainSummaryWidget from '.';
-const summaryData=[
-    { name: "Clients", stats:"Underpacing by 15%", value: "1,28,000", icon: "spend" },
-    { name: "Campaigns", stats:"Underpacing by 15%", value: "$3.8", icon: "cpc" },
-    { name: "Jobs", stats:"Underpacing by 15%", value: "$8.5", icon: "cpa" },
-    { name: "Sponsored Jobs", stats:"Underpacing by 15%", value: "$19.6", icon: "cph" },
-]
-
-
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -17,10 +14,10 @@ looker.plugins.visualizations.add({
   id: "react_test",
   label: "React Test",
   options: {
-    
+
   },
   // Set up the initial state of the visualization
-  create: function(element, config) {
+  create: function (element, config) {
 
     // Insert a <style> tag with some styles we'll use later.
     element.innerHTML = `
@@ -38,22 +35,23 @@ looker.plugins.visualizations.add({
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <MainSummaryWidget data={summaryData}></MainSummaryWidget>,
+      <MainSummaryWidget data={OVERVIEW} />,
       this._textElement
     );
 
   },
   // Render in response to the data or settings changing
-  updateAsync: function(data, element, config, queryResponse, details, done) {
-    console.log("this ......",this)
-  
+  updateAsync: function (data, element, config, queryResponse, details, done) {
+    console.log("this ......", this)
+
     // Clear any errors from previous updates
     this.clearErrors();
 
     // Throw some errors and exit if the shape of the data isn't what this chart needs
     if (queryResponse.fields.dimensions.length == 0) {
-      this.addError({title: "No Dimensions", message: "This chart requires dimensions."});
-      return;
+      // this.addError({title: "No Dimensions", message: "This chart requires dimensions."});
+      // return;
+      console.log('dimensions error');
     }
 
     // Set the size to the user-selected size
@@ -64,13 +62,17 @@ looker.plugins.visualizations.add({
     }
 
     // Grab the first cell of the data
-    let firstRow = data[0];
-    const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
-    console.log("data >>>>>>",data);
+    // let firstRow = data[0];
+    // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
+    console.log("data overview >>>>>>", data);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <MainSummaryWidget data={summaryData}></MainSummaryWidget>,
+      <div style={{ width: '100%' }}>
+        <FontStyles />
+        <GlobalStyle />
+        <MainSummaryWidget data={data} />
+      </div>,
       this._textElement
     );
 

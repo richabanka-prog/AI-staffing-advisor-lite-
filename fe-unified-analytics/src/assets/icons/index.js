@@ -7,3 +7,7 @@ export { default as report } from './report.svg';
 export { default as users } from './users.svg';
 export { default as calendar } from './calendar.svg';
 export { default as tick } from './tick.svg';
+export { default as cpa } from './cpa.svg';
+export { default as cpc } from './cpc.svg';
+export { default as cph } from './cph.svg';
+export { default as spend } from './spend.svg';
