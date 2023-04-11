@@ -1,4 +1,8 @@
-import { getAccessToken, getLookerEmbeddedURL } from "../services/apis";
+import {
+  getAccessToken,
+  getLookerEmbeddedURL,
+  getHierarchyData,
+} from "../services/apis";
 import { logoutFromUAApp } from "./authHelper";
 
 export const getFormattedDate = (date) => {
@@ -37,7 +41,7 @@ export const fetchAndSaveAccessToken = async () => {
 export const fetchLookerEmbededURL = async () => {
   try {
     const apiResponse = await getLookerEmbeddedURL();
-    return apiResponse?.data?.embedUrl;
+    return apiResponse?.data?.url;
   } catch (error) {
     console.log("error", error);
   }
@@ -55,5 +59,15 @@ export const handleFetchAndSaveAccessToken = async () => {
   }
   if (!localStorage.getItem("accessToken")) {
     await fetchAndSaveAccessToken();
+  }
+};
+
+export const fetchHierarchyData = async () => {
+  try {
+    const apiResponse = await getHierarchyData();
+    console.log("fetchMetadata", apiResponse);
+    return apiResponse?.data?.url;
+  } catch (error) {
+    console.log("error", error);
   }
 };
