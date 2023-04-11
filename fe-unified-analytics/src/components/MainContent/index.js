@@ -3,15 +3,14 @@ import { LookerEmbedSDK } from "@looker/embed-sdk";
 import "./styles.css";
 
 const setupDashboard = (dashboard) => {
-  console.log("Dashboard ....",dashboard);
-  document.querySelector('#run').addEventListener('click', () => {
-    console.log("Here .....",dashboard);
-    dashboard.send('dashboard:run')
-  })
+  console.log("Setup Dashboard called ....",dashboard);
 }
 
-const updateState = (selector, state) => {
-  console.log("Inside status ....",selector);
+/**
+ * Update the status for each embedded element
+ */
+const updateStatus = (selector, state) => {
+  console.log("Status .....",state);
   const stateElement = document.querySelector(selector)
   if (stateElement) {
     stateElement.textContent = state
@@ -20,28 +19,49 @@ const updateState = (selector, state) => {
 
 function EmbedDashboard({ embedURL }) {
   if (embedURL.length > 0) {
-    console.log("Embed .....")
-    LookerEmbedSDK.init("joveo.cloud.looker.com");
-    const db = LookerEmbedSDK.createDashboardWithUrl(embedURL)
-      .appendTo(document.getElementById("dashboard"))
-      .on('dashboard:loaded', () => updateState('#dashboard-state', 'Loaded'))
-      .on('dashboard:run:start', () => updateState('#dashboard-state', 'Running'))
-      .on('dashboard:run:complete', () => updateState('#dashboard-state', 'Done'))
+    LookerEmbedSDK.init("joveo.cloud.looker.com")
+
+    LookerEmbedSDK.createDashboardWithUrl(embedURL)
+      .appendTo(document.getElementById("ng-dashboard"))
       .withClassName("embeddedDashboard")
-      .withFilters({ 'State / Region': 'California' })
+      .on('dashboard:loaded', () => updateStatus('#dashboard-state', 'Loaded'))
+      .on('dashboard:run:start', () =>
+        updateStatus('#dashboard-state', 'Running')
+      )
+      .on('dashboard:run:complete', () =>
+        updateStatus('#dashboard-state', 'Done')
+      )
+      // Listen to messages that change dashboard
+      .on('dashboard:edit:start', () =>
+        updateStatus('#dashboard-state', 'Editing')
+      )
+      .on('dashboard:edit:cancel', () =>
+        updateStatus('#dashboard-state', 'Editing cancelled')
+      )
+      .on('dashboard:save:complete', () =>
+        updateStatus('#dashboard-state', 'Saved')
+      )
+      .on('dashboard:delete:complete', () =>
+        updateStatus('#dashboard-state', 'Deleted')
+      )
+      //.withFilters({ 'State / Region': 'California' })
       .build()
       .connect()
-      .then(setupDashboard)
+      .then((dashboard)=>{
+        console.log("Dashboard rendered ....",dashboard);
+        setTimeout(()=>{
+          dashboard.updateFilters({
+            "trend_comparison.event_publisher_date": "10 days"
+          })
+          dashboard.send("dashboard:run");
+        },5000)
+      })
       .catch((error) => {
         console.error('An unexpected error occurred', error)
       })
-
-    db.then((r)=>{
-      console.log("response .....",r)
-    })
   }
 
-  return <div id="dashboard"></div>;
+  return <div id="ng-dashboard"></div>;
 }
 
 function MainContent({ embedURL }) {
