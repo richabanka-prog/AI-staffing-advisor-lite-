@@ -25,8 +25,8 @@ const BudgetSpend = ({ budget, spend }) => {
     return (
         <BudgetSpendContainer>
             <TextContainer>
-                <Text>{`$${spend}K`}</Text>
-                <Text>{`$${budget}K`}</Text>
+                <Text>{`$${spend}`}</Text>
+                <Text>{`$${budget}`}</Text>
             </TextContainer>
             {progressBar}
         </BudgetSpendContainer>

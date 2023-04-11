@@ -22,6 +22,10 @@ export const TitleContainer = styled.div`
     align-items: center;
     justify-content: flex-start;
     gap: 1rem;
+
+    .Table-dropdown {
+        z-index: 4;
+    }
 `;
 export const Title = styled.span`
     font-size: 0.9rem;
