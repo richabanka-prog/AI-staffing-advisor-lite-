@@ -26,7 +26,7 @@ export const fetchAndSaveAccessToken = async () => {
 
   const payload = {
     email: localStorage.getItem("email"),
-    productId: "mojopro",
+    productId: "unifiedanalytics",
   };
   const apiResponse = await getAccessToken(payload);
   const accessToken = apiResponse?.data?.accessToken;
