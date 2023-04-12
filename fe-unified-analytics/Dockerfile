@@ -2,7 +2,7 @@
 FROM node:14.18.0 as build
 WORKDIR /usr/src/app
 COPY package.json package-lock.json ./
-RUN npm ci --no-cache --production
+RUN npm ci --no-cache
 COPY ./ /usr/src/app
 ARG ENVIRONMENT
 ENV REACT_APP_SENTRY_ENV=${ENVIRONMENT}
