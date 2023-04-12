@@ -12,9 +12,9 @@ export const getLookerEmbeddedURL = () => {
   return unifiedAnalyticsClient.get("/sso/embedded-url", {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
-      embedDomain : window.location.origin
-    },params:{
+      embedDomain: window.location.origin,
     },
+    params: {},
   });
 };
 

@@ -41,7 +41,7 @@ export const fetchAndSaveAccessToken = async () => {
 export const fetchLookerEmbededURL = async () => {
   try {
     const apiResponse = await getLookerEmbeddedURL();
-    return apiResponse?.data?.url;
+    return apiResponse?.data?.embedUrl;
   } catch (error) {
     console.log("error", error);
   }
@@ -65,8 +65,7 @@ export const handleFetchAndSaveAccessToken = async () => {
 export const fetchHierarchyData = async () => {
   try {
     const apiResponse = await getHierarchyData();
-    console.log("fetchMetadata", apiResponse);
-    return apiResponse?.data?.url;
+    return apiResponse?.data?.data;
   } catch (error) {
     console.log("error", error);
   }
