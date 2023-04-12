@@ -10,23 +10,14 @@ export const FilterContainer = styled.div`
     background: transparent;
     border: none;
     font-size: 1rem;
+    color: rgba(255, 255, 255, 0.6);
 
     img {
       filter: invert(75%);
     }
   }
 
-  .NavBarFilter__company-filter {
-    button {
-      color: rgba(255, 255, 255, 0.6);
-
-      img {
-        filter: invert(75%);
-      }
-    }
-  }
-
-  .NavBarFilter__client-filter {
+  .NavBarFilter__active_filter {
     button {
       color: #ffffff;
 
