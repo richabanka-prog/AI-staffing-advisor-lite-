@@ -1,6 +1,6 @@
 export { default as CompareWidget } from './CompareWidget';
 export { default as HiringFunnelWidget } from './HiringFunnelWidget';
-export { default as MainSummaryWidget } from './MainSummaryWidget';
+export { default as OverviewWidget } from './OverviewWidget';
 export { default as PerformanceMetricsWidget } from './PerformanceMetricsWidget';
 export { default as RationalDistributionWidget } from './RationalDistributionWidget';
 export { default as SourceWiseSpendWidget } from './SourceWiseSpendWidget';

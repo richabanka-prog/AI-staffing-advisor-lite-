@@ -1,3 +1,12 @@
+export const parseData = (data) => {
+    return data.map((d) => ({
+        date: d['view_combined_event.date'].value,
+        spend: d['sponsored_job_count.sponsored_jobs_count'].value,
+        jobs: d['view_combined_event.Spend'].value,
+    }))
+}
+
+
 const formatDate = (timestamp) => {
     const date = new Date(timestamp);
     const day = date.getDate();
@@ -42,6 +51,11 @@ export const constructChart = (data) => {
         },
         xAxis: [{
             type: 'datetime',
+            labels: {
+                formatter: function () {
+                    return new Date(this.value).getDate()
+                }
+            }
         }],
         yAxis: [{
             labels: {
@@ -74,13 +88,13 @@ export const constructChart = (data) => {
                 yAxis: 1,
                 borderRadiusTopLeft: '20px',
                 borderRadiusTopRight: '20px',
-                data: data.map((spend) => ({ x: Date.parse(spend.Date.value), y: spend.Spend.value })),
+                data: data.map((spend) => ({ x: Date.parse(spend.date), y: spend.spend })),
             },
             {
                 name: "Spends",
                 type: 'spline',
                 color: '#525DC2',
-                data: data.map((job) => ({ x: Date.parse(job.Date.value), y: job.Jobs.value })),
+                data: data.map((job) => ({ x: Date.parse(job.date), y: job.jobs })),
             }
         ],
         plotOptions: {

@@ -4,7 +4,7 @@ export const SourceWiseSpendContainer = styled.div`
   background: #FFFFFF;
   border-radius: 0.5rem;
   padding: 0.5rem;
-  border: 1px solid #E2E8F0;
+  /* border: 1px solid #E2E8F0; */
   grid-area: five;
 
   .highcharts-area.zone-1 {
@@ -46,7 +46,7 @@ export const LegendContainer = styled.div`
 export const Legend = styled.div`
     height: 5px;
     width: 10px;
-    background: ${props => props.legend === 'Indeed' ? '#87C88C' : props.legend === 'Monster' ? '#4DCFE1' : '#5C6BC0'};
+    background: ${props => props.legend};
 `;
 export const Text = styled.span`
     font-size: 0.9rem;

@@ -2,12 +2,11 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Highcharts from 'highcharts'
 import variablePie from 'highcharts/modules/variable-pie'
 import HighchartsReact from 'highcharts-react-official';
-import { ImSpinner } from 'react-icons/im';
 
 import { RationalDistributionContainer, TextContainer, HeaderContainer, EmptyContainer, Text, ChartsContainer, Filters, Chart, ChartHeader, ChartTitle } from './styles';
-import { constructDemographicChart, constructSourcesChart, constructTimeChart } from './helpers';
+import { constructDemographicChart, constructSourcesChart, constructTimeChart, parseTimeChartData, getCountries } from './helpers';
 
-import { Title, Dropdown } from '../../components/common';
+import { Title, Dropdown, Loader } from '../../components/common';
 
 variablePie(Highcharts);
 
@@ -18,11 +17,11 @@ const RATIONAL_DISTRIBUTION_OPTIONS = [
     { id: 4, value: 'Hires' },
 ];
 
-const DEMOGRAPHIC_OPTIONS = [
-    { id: 1, value: 'United States' },
-    { id: 2, value: 'Europe' },
-    { id: 3, value: 'World' },
-];
+// const DEMOGRAPHIC_OPTIONS = [
+//     { id: 1, value: 'United States' },
+//     { id: 2, value: 'Europe' },
+//     { id: 3, value: 'World' },
+// ];
 
 const SOURCES_OPTIONS = [
     { id: 1, value: 'Publishers' },
@@ -31,7 +30,8 @@ const SOURCES_OPTIONS = [
 
 const RationalDistributionWidget = ({ data }) => {
     const [rationalDistributionFilter, setRationalDistributionFilter] = useState(RATIONAL_DISTRIBUTION_OPTIONS[0]);
-    const [demographicFilter, setDemographicFilter] = useState(DEMOGRAPHIC_OPTIONS[0]);
+    const [demographicOptions, setDemographicOptions] = useState(null);
+    const [demographicFilter, setDemographicFilter] = useState(null);
     const [sourcesFilter, setSourcesFilter] = useState(SOURCES_OPTIONS[0])
     const [demographicChartOptions, setDemographicChartOptions] = useState(null);
 
@@ -49,12 +49,18 @@ const RationalDistributionWidget = ({ data }) => {
         }
 
         return null;
-    }, [data])
+    }, [data]);
+
+    useEffect(() => {
+        const countries = getCountries(data);
+        setDemographicOptions(countries)
+        setDemographicFilter(countries.find((country) => country.value === 'United States'));
+    }, [data]);
 
     useEffect(() => {
         let res;
         const get = async () => {
-            res = await constructDemographicChart();
+            res = await constructDemographicChart(data, demographicFilter?.value);
         }
         get();
         const timer = setTimeout(() => {
@@ -63,7 +69,7 @@ const RationalDistributionWidget = ({ data }) => {
         return () => {
             clearTimeout(timer);
         }
-    }, []);
+    }, [demographicFilter]);
 
 
     return (
@@ -101,7 +107,7 @@ const RationalDistributionWidget = ({ data }) => {
                     <ChartHeader>
                         <ChartTitle>demographic</ChartTitle>
                         <Dropdown
-                            options={DEMOGRAPHIC_OPTIONS}
+                            options={demographicOptions}
                             selected={demographicFilter}
                             className="Rational__Dropdown"
                             onChange={(option) => setDemographicFilter(option)}
@@ -121,20 +127,20 @@ const RationalDistributionWidget = ({ data }) => {
                     {
                         !demographicChartOptions && (
                             <div className='empty'>
-                                <ImSpinner className="loading-icon" />
+                                <Loader />
                             </div>
                         )
                     }
                 </Chart>
                 <Chart>
                     <ChartHeader>
-                        <ChartTitle>sources</ChartTitle>
-                        <Dropdown
+                        <ChartTitle>Publishers</ChartTitle>
+                        {/* <Dropdown
                             options={SOURCES_OPTIONS}
                             selected={sourcesFilter}
                             className="Rational__Dropdown"
                             onChange={(option) => setSourcesFilter(option)}
-                        />
+                        /> */}
                     </ChartHeader>
                     <HighchartsReact
                         highcharts={Highcharts}
