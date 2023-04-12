@@ -7,7 +7,7 @@ import {
 } from './styles';
 import { Icon } from '../../components/common';
 
-import { parseOverviewData } from "./helpers";
+import { parseOverviewData } from "./helper";
 
 const MainSummaryWidget = ({ data }) => {
     const overviewData = useMemo(() => {
