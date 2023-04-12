@@ -25,7 +25,7 @@ const COMPARE_OPTIONS = [
 ]
 
 
-const CompareWidget = ({ data }) => {
+const CompareWidget = ({ data, onOptionChange }) => {
     const [compareOption, setCompareOption] = useState(COMPARE_OPTIONS[0]);
 
     const chartOptions = useMemo(() => {
@@ -39,6 +39,11 @@ const CompareWidget = ({ data }) => {
         return null;
     }, [data]);
 
+    const onOptionChange = (option) => {
+        setCompareOption(option);
+        onOptionChange(option.value)
+    }
+
     return (
         <CompareContainer>
             <TextContainer>
@@ -49,7 +54,7 @@ const CompareWidget = ({ data }) => {
                             <Dropdown
                                 options={COMPARE_OPTIONS}
                                 selected={compareOption}
-                                onChange={(option) => setCompareOption(option)}
+                                onChange={onOptionChange}
                                 displayFormatter={getLegend}
                             />
                         </Filters>
