@@ -1,10 +1,9 @@
-import { LookerEmbedSDK } from "@looker/embed-sdk";
+import { LookerEmbedSDK, LookerEmbedDashboard } from "@looker/embed-sdk";
+import React, { useEffect, useMemo, useState } from 'react';
 
 import "./styles.css";
 
-const setupDashboard = (dashboard) => {
-  console.log("Setup Dashboard called ....", dashboard);
-};
+
 
 /**
  * Update the status for each embedded element
@@ -18,7 +17,11 @@ const updateStatus = (selector, state) => {
 };
 
 function EmbedDashboard({ embedURL, lookerFilter }) {
-  console.log("lookerFilter", lookerFilter);
+  const [dashboard, setDashboard] = useState(null);
+
+  const setupDashboard = (d) => {
+    setDashboard(d)
+  };
 
   if (embedURL.length > 0) {
     LookerEmbedSDK.init("joveo.cloud.looker.com");
@@ -49,19 +52,19 @@ function EmbedDashboard({ embedURL, lookerFilter }) {
       //.withFilters({ 'State / Region': 'California' })
       .build()
       .connect()
-      .then((dashboard) => {
-        console.log("Dashboard rendered ....", dashboard);
-        setTimeout(() => {
-          dashboard.updateFilters({
-            "trend_comparison.event_publisher_date": "10 days",
-          });
-          dashboard.send("dashboard:run");
-        }, 5000);
-      })
+      .then(setupDashboard)
       .catch((error) => {
         console.error("An unexpected error occurred", error);
       });
   }
+
+  useEffect(() => {
+    if(dashboard){
+      console.log("Updating filter ......",lookerFilter)
+      dashboard.updateFilters(lookerFilter);
+      dashboard.run();
+    }
+  }, [lookerFilter]);
 
   return <div id="ng-dashboard"></div>;
 }
