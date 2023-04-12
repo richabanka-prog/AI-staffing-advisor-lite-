@@ -1,12 +1,24 @@
 import Highcharts from 'highcharts'
-import Map from "highcharts/modules/map";
+import HSMap from "highcharts/modules/map";
 import Heat from "highcharts/modules/heatmap";
 
-Map(Highcharts);
+import { formatNumber } from '../../utils/helpers';
+
+HSMap(Highcharts);
 Heat(Highcharts)
 
+const colors = ['#5C6BC0', '#64B4F6', '#4DCFE1', '#7FC485', '#9FA6B2']
 
 export const constructSourcesChart = (data) => {
+    const spends = data?.reduce((acc, item) => {
+        const publisher = item['view_tracking_event.Publisher'].value;
+        if (!Object.hasOwn(acc, publisher)) {
+            acc[publisher] = 0;
+        }
+        acc[publisher] += item['view_tracking_event.Spend'].value
+        return acc;
+    }, {});
+
     return {
         chart: {
             type: 'pie',
@@ -23,7 +35,7 @@ export const constructSourcesChart = (data) => {
             useHTML: true,
             width: 200,
             formatter: function () {
-                return this.key + ':<span>' + this.y + '</span>'
+                return this.key + ':<span>' + formatNumber(this.y) + '</span>'
             }
         },
         accessibility: {
@@ -44,56 +56,81 @@ export const constructSourcesChart = (data) => {
             }
         },
         series: [{
-            name: 'Recruiters',
+            name: 'Publishers',
             colorByPoint: true,
-            data: [
-                {
-                    name: 'Indeed',
-                    y: data[0].Applies.value,
-                    color: '#5C6BC0',
-                },
-                {
-                    name: 'Monster',
-                    y: data[1].Applies.value,
-                    color: '#64B4F6',
-                },
-                {
-                    name: 'ZipRecruiter',
-                    y: data[2].Applies.value,
-                    color: '#4DCFE1',
-                },
-                {
-                    name: 'LinkedIn',
-                    y: data[3].Applies.value,
-                    color: '#7FC485',
-                },
-                {
-                    name: 'Others',
-                    y: data[4].Applies.value,
-                    color: '#9FA6B2',
-                },
-            ]
+            data: Object.keys(spends).map((s, i) => ({
+                name: s,
+                y: spends[s],
+                color: colors[i]
+            }))
         }]
     }
 }
 
-export const constructDemographicChart = async () => {
+const parseDemographicData = (data) => {
+    const countryState = new Map();
+    data.forEach(item => {
+        const country = item['loc_normalisation.joveo_country'].value;
+        const state = item['loc_normalisation.joveo_state'].value;
+        if (!countryState.has(country)) {
+            countryState.set(country, new Set())
+        }
+        countryState.set(country, countryState.get(country).add(state))
+    })
+}
 
+export const getCountries = (data) => {
+    const countryList = new Set()
+    if (!data?.length) {
+        return []
+    }
+    data.forEach((item) => {
+        const country = item['loc_normalisation.joveo_country'].value;
+        if (!!country) {
+            countryList.add(country)
+        }
+    })
+    return [...countryList].map((item, i) => ({ id: i, value: item }));
+}
+
+const parseDataForCountry = (data, mapData, country) => {
+    const geometries = mapData.objects.default.geometries;
+    return data.filter(item => item['loc_normalisation.joveo_country'].value === country).map(item => {
+        const stateObj = geometries.find((i) => i.properties['woe-name'] === item['loc_normalisation.joveo_state'].value);
+        if (stateObj) {
+            return {
+                name: item['loc_normalisation.joveo_state'].value,
+                code: geometries.find((i) => i.properties['woe-name'] === item['loc_normalisation.joveo_state'].value).properties['hc-key'],
+                value: item['view_tracking_event.Spend'].value
+            }
+        }
+        console.log('state error', item['loc_normalisation.joveo_state'].value)
+        return {}
+    })
+}
+
+export const constructDemographicChart = async (data, country) => {
+    if (!country) {
+        return null;
+    }
     const mapData = await fetch(
-        'https://code.highcharts.com/mapdata/countries/us/us-all-all.topo.json'
+        'https://code.highcharts.com/mapdata/countries/us/us-all.topo.json'
     ).then(response => response.json())
 
-    const data = await fetch(
-        'https://cdn.jsdelivr.net/gh/highcharts/highcharts@c116b6fa6948448/samples/data/us-counties-unemployment.json'
-    ).then(res => res.json())
+    const demographicData = parseDataForCountry(data, mapData, country);
 
-    mapData.objects.default.geometries.forEach(g => {
-        const properties = g.properties;
-        if (properties['hc-key']) {
-            properties.name = properties.name + ', ' +
-                properties['hc-key'].substr(3, 2).toUpperCase();
-        }
-    });
+
+    // const data = await fetch(
+    //     'https://cdn.jsdelivr.net/gh/highcharts/highcharts@c116b6fa6948448/samples/data/us-counties-unemployment.json'
+    // ).then(res => res.json())
+
+    // mapData.objects.default.geometries.forEach(g => {
+    //     const properties = g.properties;
+    //     if (properties['hc-key']) {
+    //         properties.name = properties.name + ', ' +
+    //             properties['hc-key'].substr(3, 2).toUpperCase();
+    //     }
+    // });
 
     return {
         chart: {
@@ -109,7 +146,7 @@ export const constructDemographicChart = async () => {
         },
 
         accessibility: {
-            description: 'Demo showing a large dataset.'
+            description: 'Demo showing a spends per state'
         },
 
         legend: {
@@ -139,9 +176,9 @@ export const constructDemographicChart = async () => {
         },
 
         series: [{
-            data: data,
+            data: demographicData,
             joinBy: ['hc-key', 'code'],
-            name: 'Unemployment rate',
+            name: 'Spend per state',
             tooltip: {
                 valueSuffix: '%'
             },
@@ -175,7 +212,31 @@ function getPointCategoryName(point, dimension) {
     return axis.categories[point[isY ? 'y' : 'x']];
 }
 
-export const constructTimeChart = () => {
+const TIME_SLOTS = ['00:00', '03:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00', '24:00'];
+const DAY_SLOTS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+const parseTimeChartData = (data) => {
+    const timeSlots = [];
+    DAY_SLOTS.forEach((_, di) => {
+        TIME_SLOTS.forEach((_, ti) => {
+            timeSlots.push([di, ti, 0]);
+        });
+    });
+    data.forEach((item) => {
+        const timeStart = item['view_tracking_event.time_split'].value.split(' - ')[0];
+        const timeIndex = TIME_SLOTS.findIndex((slot) => slot === timeStart);
+        const day = item['view_tracking_event.day_of_week'].value;
+        const dayIndex = DAY_SLOTS.findIndex((slot) => slot === day);
+        const spend = item['view_tracking_event.Spend'].value;
+        const slotIndex = (dayIndex * TIME_SLOTS.length) + timeIndex;
+        timeSlots[slotIndex][2] += spend
+    });
+    return timeSlots;
+}
+
+export const constructTimeChart = (data) => {
+    const timeSlots = parseTimeChartData(data);
+
     return {
 
         chart: {
@@ -192,12 +253,12 @@ export const constructTimeChart = () => {
         },
 
         xAxis: {
-            categories: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+            categories: DAY_SLOTS,
         },
 
         yAxis: {
             title: null,
-            categories: ['00:00', '03:00', '06:00', '09:00', '11:00', '14:00', '17:00', '20:00', '23:00'],
+            categories: TIME_SLOTS,
             reversed: true
         },
 
@@ -218,7 +279,7 @@ export const constructTimeChart = () => {
         tooltip: {
             formatter: function () {
                 return '<b>' + getPointCategoryName(this.point, 'x') + '</b> at <br><b>' +
-                    getPointCategoryName(this.point, 'y') + '</b> : <b>' + this.point.value + '</b>';
+                    getPointCategoryName(this.point, 'y') + '</b> : <b>' + formatNumber(this.point.value) + '</b>';
             }
         },
 
@@ -226,18 +287,16 @@ export const constructTimeChart = () => {
             name: 'Spend during days',
             borderWidth: 5,
             color: 'white',
-            data: [
-                [0, 0, 10], [0, 1, 19], [0, 2, 8], [0, 3, 24], [0, 4, 67], [0, 5, 34], [0, 6, 98], [0, 7, 12], [0, 8, 45],
-                [1, 0, 92], [1, 1, 58], [1, 2, 78], [1, 3, 117], [1, 4, 48], [1, 5, 34], [1, 6, 98], [1, 7, 12], [1, 8, 45],
-                [2, 0, 35], [2, 1, 15], [2, 2, 123], [2, 3, 64], [2, 4, 52], [2, 5, 34], [2, 6, 98], [2, 7, 12], [2, 8, 45],
-                [3, 0, 72], [3, 1, 132], [3, 2, 114], [3, 3, 19], [3, 4, 16], [3, 5, 34], [3, 6, 98], [3, 7, 12], [3, 8, 45],
-                [4, 0, 38], [4, 1, 5], [4, 2, 8], [4, 3, 117], [4, 4, 115], [4, 5, 34], [4, 6, 98], [4, 7, 12], [4, 8, 45],
-                [5, 0, 88], [5, 1, 32], [5, 2, 12], [5, 3, 6], [5, 4, 120], [5, 5, 34], [5, 6, 98], [5, 7, 12], [5, 8, 45],
-                [6, 0, 13], [6, 1, 44], [6, 2, 88], [6, 3, 98], [6, 4, 96], [6, 5, 34], [6, 6, 98], [6, 7, 12], [6, 8, 45],
-                // [7, 0, 31], [7, 1, 1], [7, 2, 82], [7, 3, 32], [7, 4, 30],
-                // [8, 0, 85], [8, 1, 97], [8, 2, 123], [8, 3, 64], [8, 4, 84],
-                // [9, 0, 47], [9, 1, 114], [9, 2, 31], [9, 3, 48], [9, 4, 91]
-            ],
+            // data: [
+            //     [0, 0, 10], [0, 1, 19], [0, 2, 8], [0, 3, 24], [0, 4, 67], [0, 5, 34], [0, 6, 98], [0, 7, 12], [0, 8, 45],
+            //     [1, 0, 92], [1, 1, 58], [1, 2, 78], [1, 3, 117], [1, 4, 48], [1, 5, 34], [1, 6, 98], [1, 7, 12], [1, 8, 45],
+            //     [2, 0, 35], [2, 1, 15], [2, 2, 123], [2, 3, 64], [2, 4, 52], [2, 5, 34], [2, 6, 98], [2, 7, 12], [2, 8, 45],
+            //     [3, 0, 72], [3, 1, 132], [3, 2, 114], [3, 3, 19], [3, 4, 16], [3, 5, 34], [3, 6, 98], [3, 7, 12], [3, 8, 45],
+            //     [4, 0, 38], [4, 1, 5], [4, 2, 8], [4, 3, 117], [4, 4, 115], [4, 5, 34], [4, 6, 98], [4, 7, 12], [4, 8, 45],
+            //     [5, 0, 88], [5, 1, 32], [5, 2, 12], [5, 3, 6], [5, 4, 120], [5, 5, 34], [5, 6, 98], [5, 7, 12], [5, 8, 45],
+            //     [6, 0, 13], [6, 1, 44], [6, 2, 88], [6, 3, 98], [6, 4, 96], [6, 5, 34], [6, 6, 98], [6, 7, 12], [6, 8, 45],
+            // ],
+            data: timeSlots,
             dataLabels: {
                 enabled: false,
             }
