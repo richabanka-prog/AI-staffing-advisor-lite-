@@ -1,3 +1,37 @@
+import React from 'react'
+import { formatNumber } from '../../utils/helpers';
+import { Circle } from './styles';
+const colors = ['#64B4F6', '#5C6BC0', '#4DCFE1', '#7FC485', '#9FA6B2', '#96A0FF']
+
+export const parseData = (data) => {
+    const publisherData = [];
+    data.forEach(pub => {
+        publisherData.push({
+            name: pub['publisher_name.name'].value,
+            clicks: pub['view_combined_event.Clicks'].value,
+            applies: pub['view_combined_event.Applies'].value,
+            spend: pub['view_combined_event.Spend'].value,
+            cpc: pub['view_combined_event.CPC'].value,
+            cta: pub['view_combined_event.CTA'].value,
+            cpa: pub['view_combined_event.CPA'].value
+        })
+    });
+    return publisherData;
+}
+
+export const getLegends = (data) => {
+    return data.map((pub, i) => ({
+        name: pub.name,
+        color: colors[i]
+    }));
+}
+
+export const generateCircles = (data) => {
+    return data.sort((a, b) => a['view_combined_event.CPA'].value - b['view_combined_event.CPA'].value).map((item, index) => (
+        <Circle text={formatNumber(item['view_combined_event.CPA'].value)} style={{ height: `${(index + 1) * 50}px`, width: `${(index + 1) * 50}px` }} />
+    ))
+}
+
 export const constructChart = (data) => {
     return {
         chart: {
@@ -41,46 +75,16 @@ export const constructChart = (data) => {
         },
         series: [{
             zMin: 0,
-            name: 'Recruiters',
+            name: 'Publishers',
             borderWidth: 5,
-            data: [
-                {
-                    name: 'Monster',
-                    y: data[1].Applies.value,
-                    z: 119,
-                    color: '#64B4F6',
-                    // sliced: true
-                },
-                {
-                    name: 'Indeed',
-                    y: data[0].Applies.value,
-                    z: 92,
-                    color: '#5C6BC0',
-                    // sliced: true
-                },
-
-                {
-                    name: 'ZipRecruiter',
-                    y: data[2].Applies.value,
-                    z: 121,
-                    color: '#4DCFE1',
-                    // sliced: true
-                },
-                {
-                    name: 'LinkedIn',
-                    y: data[3].Applies.value,
-                    z: 136,
-                    color: '#7FC485',
-                    // sliced: true
-                },
-                {
-                    name: 'Others',
-                    y: data[4].Applies.value,
-                    z: 200,
-                    color: '#9FA6B2',
-                    // sliced: true
-                },
-            ]
+            data: data.map((pub, i) => ({
+                name: pub.name,
+                y: pub.applies,
+                z: zs[Math.floor(Math.random() * 5)],
+                color: colors[i]
+            }))
         }]
     }
 }
+
+const zs = [92, 119, 121, 136, 200];
