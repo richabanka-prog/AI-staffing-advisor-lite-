@@ -42,15 +42,13 @@ looker.plugins.visualizations.add({
     },
     // Render in response to the data or settings changing
     updateAsync: function (data, element, config, queryResponse, details, done) {
-        console.log("this ......", this)
 
         // Clear any errors from previous updates
         this.clearErrors();
 
-        console.log('query... hiring funnel', queryResponse)
         // Throw some errors and exit if the shape of the data isn't what this chart needs
         if (queryResponse.fields.dimensions.length == 0) {
-            console.log('in error');
+            console.log('dimensions error');
             // this.addError({ title: "No Dimensions", message: "This chart requires dimensions." });
             // return;
         }

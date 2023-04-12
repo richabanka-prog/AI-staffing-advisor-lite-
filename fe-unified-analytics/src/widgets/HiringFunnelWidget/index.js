@@ -9,7 +9,7 @@ import { Title } from '../../components/common';
 
 const HiringFunnelWidget = ({ data }) => {
     const chartData = useMemo(() => {
-        if (!!data.length) {
+        if (!!data?.length) {
             const parsed = parseFunnelData(data);
             const stats = parsed.stats;
             const options = constructFunnelChart(parsed.parsedData);
