@@ -16,3 +16,10 @@ export const unifiedAnalyticsClient = axios.create({
     accessToken: localStorage.getItem(ACCESS_TOKEN),
   },
 });
+
+export const campaignManagementClient = axios.create({
+  baseURL: "/campaign-management/v1",
+  headers: {
+    accessToken: localStorage.getItem(ACCESS_TOKEN),
+  },
+});

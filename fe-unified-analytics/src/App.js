@@ -14,8 +14,9 @@ import Sidebar from "./components/Sidebar";
 import MainContent from "./components/MainContent";
 
 import {
-    fetchLookerEmbededURL,
-    handleFetchAndSaveAccessToken,
+  fetchLookerEmbededURL,
+  handleFetchAndSaveAccessToken,
+  fetchHierarchyData
 } from "./helpers/commonHelper";
 
 import {
@@ -25,57 +26,68 @@ import {
 } from './constants/SampleData';
 
 function App() {
-    const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(true);
 
-    const [embedURL, setEmbedURL] = useState("");
+  const [embedURL, setEmbedURL] = useState("");
+  const [hierarchyData, setHierarchyData] = useState(null);
+  const [lookerFilter, setLookerFilter] = useState({
+    agencyId: "",
+    clientId: "",
+    campaignId: "",
+    jobgroupId: "",
+  });
 
-    async function getEmbeddedURL() {
-        const embedURL = await fetchLookerEmbededURL();
-        setEmbedURL(embedURL);
-    }
+  async function getEmbeddedURL() {
+    const embedURL = await fetchLookerEmbededURL();
+    setEmbedURL(embedURL);
+  }
 
-    useEffect(() => {
-        (async () => {
-            await handleFetchAndSaveAccessToken();
-            await getEmbeddedURL();
-        })();
-    }, []);
+  async function getHierarchyData() {
+    const hierarchyData = await fetchHierarchyData();
+    setHierarchyData(hierarchyData);
+  }
 
-    const toggleDrawer = () => {
-        setIsOpen(!isOpen);
-    };
+  useEffect(() => {
+    (async () => {
+      await handleFetchAndSaveAccessToken();
+      await getEmbeddedURL();
+      await getHierarchyData();
+    })();
+  }, []);
 
-    return (
-        <>
-            <FontStyles />
-            <GlobalStyle />
-            <AppContainer>
-                <NavBar onMenuClick={toggleDrawer} />
-                <StyledContainer>
-                    <Sidebar
-                        className={`drawer_container ${!isOpen ? "exit" : ""}`}
-                        isOpen={isOpen}
-                    />
-                    <MainContent embedURL={embedURL}></MainContent>
-                    {/* <MainContentWrapper>
-                        <Subheader />
-                        <div className="content">
-                            <div className="grid-1">
-                                <OverviewWidget data={OVERVIEW} style={{ width: "100%" }} />
-                                <SpendTrendsWidget data={SPEND_TRENDS_DATA} style={{ width: "100%" }} />
-                            </div>
-                            <HiringFunnelWidget data={HIRING_FUNNEL_DATA} />
-                            <CompareWidget data={COMPARE_DATA} />
-                            <RationalDistributionWidget data={RATIONAL_DISTRIBUTION} />
-                            <SourceWiseSpendWidget data={SOURCE_WISE_SPEND} />
-                            <PublisherAnalysisWidget data={PUBLISHER_ANALYSIS_DATA} />
-                            <TrendsAnalysisWidget data={TRENDS_ANALYSIS_DATA} />
-                            <PerformanceMetricsWidget data={PERFORMANCE_METRICS} />
-                        </div>
-                    </MainContentWrapper> */}
-                </StyledContainer>
-            </AppContainer>
-        </>
-    );
+  const toggleDrawer = () => {
+    setIsOpen(!isOpen);
+  };
+
+  const updateLookerFilter = (updatedLookerObj) => {
+    setLookerFilter({
+      ...lookerFilter,
+      ...updatedLookerObj,
+    });
+  };
+
+  return (
+    <>
+      <FontStyles />
+      <GlobalStyle />
+      <AppContainer>
+        <NavBar
+          onMenuClick={toggleDrawer}
+          hierarchyData={hierarchyData}
+          updateLookerFilter={updateLookerFilter}
+        />
+        <StyledContainer>
+          <Sidebar
+            className={`drawer_container ${!isOpen ? "exit" : ""}`}
+            isOpen={isOpen}
+          />
+          <MainContent
+            embedURL={embedURL}
+            lookerFilter={lookerFilter}
+          ></MainContent>
+        </StyledContainer>
+      </AppContainer>
+    </>
+  );
 }
 export default App;
