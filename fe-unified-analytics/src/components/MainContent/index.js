@@ -21,6 +21,7 @@ function EmbedDashboard({ embedURL, lookerFilter }) {
 
   const setupDashboard = (d) => {
     setDashboard(d)
+    window.lookerDashboardRef = d;
   };
 
   if (embedURL.length > 0) {
