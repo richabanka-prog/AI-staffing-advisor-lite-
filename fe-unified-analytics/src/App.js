@@ -1,7 +1,13 @@
 import React, { useEffect, useState } from "react";
 
 import { FontStyles, GlobalStyle } from "./styles/GlobalStyles";
-import { StyledContainer, AppContainer } from "./App.styles";
+import { StyledContainer, MainContentWrapper, AppContainer } from './App.styles';
+
+import {
+    CompareWidget, OverviewWidget, SpendTrendsWidget, PublisherAnalysisWidget,
+    RationalDistributionWidget, PerformanceMetricsWidget, TrendsAnalysisWidget,
+    HiringFunnelWidget, SourceWiseSpendWidget
+} from "./widgets";
 
 import NavBar from "./components/NavBar";
 import Sidebar from "./components/Sidebar";
@@ -10,8 +16,14 @@ import MainContent from "./components/MainContent";
 import {
   fetchLookerEmbededURL,
   handleFetchAndSaveAccessToken,
-  fetchHierarchyData,
+  fetchHierarchyData
 } from "./helpers/commonHelper";
+
+import {
+    SUMMARY_DATA, SPEND_TRENDS_DATA, HIRING_FUNNEL_DATA, COMPARE_DATA,
+    SOURCE_WISE_SPEND, PUBLISHER_ANALYSIS_DATA, TRENDS_ANALYSIS_DATA, PERFORMANCE_METRICS,
+    OVERVIEW, RATIONAL_DISTRIBUTION,
+} from './constants/SampleData';
 
 function App() {
   const [isOpen, setIsOpen] = useState(true);

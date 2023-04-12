@@ -1,185 +1,195 @@
+import { formatNumber } from '../../utils/helpers';
+
 const getDateString = (dateObj) => {
-  const dateString = dateObj?.["Date"]?.["value"];
-  return dateString;
+    const dateString = dateObj?.["Date"]?.["value"];
+    return dateString;
 };
 
 const getCumulativeSpend = (dateObj) => {
-  return dateObj?.["cumulative_spend"]?.["value"];
+    return dateObj?.["cumulative_spend"]?.["value"];
 };
 
 const getLastCurrentSpendIndex = (spendTrendData) => {
-  return spendTrendData.findIndex((spendTrendDataObj) => {
-    const dateString = spendTrendDataObj?.["Date"]?.["value"];
-    const maxDateString = spendTrendDataObj?.["max_date"]?.["value"];
+    return spendTrendData.findIndex((spendTrendDataObj) => {
+        const dateString = spendTrendDataObj?.["Date"]?.["value"];
+        const maxDateString = spendTrendDataObj?.["max_date"]?.["value"];
 
-    const date = new Date(dateString);
-    const maxDate = new Date(maxDateString);
-    return date > maxDate;
-  });
+        const date = new Date(dateString);
+        const maxDate = new Date(maxDateString);
+        return date > maxDate;
+    });
 };
 
 export const getCurrentSpendData = (spendTrendData) => {
-  if (spendTrendData.length === 0) {
-    return [];
-  }
-  const lastCurrentSpendIndex = getLastCurrentSpendIndex(spendTrendData);
-  if (lastCurrentSpendIndex === -1) {
-    return [];
-  }
-  const currentSpendData = [];
-  for (let index = 0; index <= lastCurrentSpendIndex; index++) {
-    const dateString = getDateString(spendTrendData[index]);
-    const cumulativeSpend = getCumulativeSpend(spendTrendData[index]);
-    currentSpendData.push({ x: Date.parse(dateString), y: cumulativeSpend });
-  }
-  return currentSpendData;
+    if (spendTrendData.length === 0) {
+        return [];
+    }
+    const lastCurrentSpendIndex = getLastCurrentSpendIndex(spendTrendData);
+    if (lastCurrentSpendIndex === -1) {
+        return [];
+    }
+    const currentSpendData = [];
+    for (let index = 0; index <= lastCurrentSpendIndex; index++) {
+        const dateString = getDateString(spendTrendData[index]);
+        const cumulativeSpend = getCumulativeSpend(spendTrendData[index]);
+        currentSpendData.push({ x: Date.parse(dateString), y: cumulativeSpend });
+    }
+    return currentSpendData;
 };
 
 export const getProjectedSpendData = (spendTrendData) => {
-  if (spendTrendData.length === 0) {
-    return [];
-  }
-  let lastCurrentSpendIndex = getLastCurrentSpendIndex(spendTrendData);
-  lastCurrentSpendIndex =
-    lastCurrentSpendIndex === -1 ? 0 : lastCurrentSpendIndex;
-  const currentSpendData = [];
-  for (
-    let index = lastCurrentSpendIndex;
-    index < spendTrendData.length;
-    index++
-  ) {
-    const dateString = getDateString(spendTrendData[index]);
-    const cumulativeSpend = getCumulativeSpend(spendTrendData[index]);
-    currentSpendData.push({ x: Date.parse(dateString), y: cumulativeSpend });
-  }
-  return currentSpendData;
+    if (spendTrendData.length === 0) {
+        return [];
+    }
+    let lastCurrentSpendIndex = getLastCurrentSpendIndex(spendTrendData);
+    lastCurrentSpendIndex =
+        lastCurrentSpendIndex === -1 ? 0 : lastCurrentSpendIndex;
+    const currentSpendData = [];
+    for (
+        let index = lastCurrentSpendIndex;
+        index < spendTrendData.length;
+        index++
+    ) {
+        const dateString = getDateString(spendTrendData[index]);
+        const cumulativeSpend = getCumulativeSpend(spendTrendData[index]);
+        currentSpendData.push({ x: Date.parse(dateString), y: cumulativeSpend });
+    }
+    return currentSpendData;
 };
 
 export const getDay = (value) => {
-  const formattedDay = new Date(value).toLocaleDateString(undefined, {
-    day: "numeric",
-  });
+    const formattedDay = new Date(value).toLocaleDateString(undefined, {
+        day: "numeric",
+    });
 
-  return formattedDay;
+    return formattedDay;
 };
 
 export const getSeriesValuesList = (trendAnalysisData, key) => {
-  const currentValuesList = trendAnalysisData.map(
-    (trendAnalysisObj) => trendAnalysisObj[key]["value"]
-  );
-  return currentValuesList;
+    const currentValuesList = trendAnalysisData.map(
+        (trendAnalysisObj) => trendAnalysisObj[key]
+    );
+    return currentValuesList;
 };
 
 const getFormattedDate = (date) => {
-  const formattedDay = new Date(date).toLocaleDateString(undefined, {
-    day: "numeric",
-  });
-  const formattedMonth = new Date(date).toLocaleDateString(undefined, {
-    month: "short",
-  });
-  const formattedYear = new Date(date).toLocaleDateString(undefined, {
-    year: "numeric",
-  });
-  return formattedDay + " " + formattedMonth + ", " + formattedYear;
+    const formattedDay = new Date(date).toLocaleDateString(undefined, {
+        day: "numeric",
+    });
+    const formattedMonth = new Date(date).toLocaleDateString(undefined, {
+        month: "short",
+    });
+    const formattedYear = new Date(date).toLocaleDateString(undefined, {
+        year: "numeric",
+    });
+    return formattedDay + " " + formattedMonth + ", " + formattedYear;
 };
 
+export const parseData = (data) => {
+    return data.map((trend) => ({
+        date: trend['trend_comparison.modified_date'].value,
+        previous: trend['trend_comparison.Spend'].Previous.value,
+        current: trend['trend_comparison.Spend'].Current.value
+    }))
+}
+
 export const constructChart = (data) => {
-  return {
-    chart: {
-      type: "spline",
-      height:300
-    },
-    title: false,
-    xAxis: {
-      categories: getSeriesValuesList(data, "Date"),
-      labels: {
-        style: {
-          color: "#777777",
-          fontStyle: "normal",
-          fontWeight: "400",
-          fontSize: "0.8rem",
+    return {
+        chart: {
+            type: "spline",
+            height: 300
         },
-        formatter: function () {
-          const formattedLabel = getDay(this.value);
-          return formattedLabel;
-        },
-      },
-    },
-    yAxis: {
-      gridLineDashStyle: "longdash",
-      title: {
-        text: null,
-      },
-    },
-    tooltip: {
-      shared: true,
-      crosshairs: true,
-      formatter: function () {
-        // The first returned item is the header, subsequent items are the
-        // points
-        return ["<b>" + getFormattedDate(this.x) + "</b>"].concat(
-          this.points
-            ? this.points.map(function (point) {
-                return "<br />" + point.series.name + ": " + point.y;
-              })
-            : []
-        );
-      },
-    },
-    plotOptions: {
-      spline: {
-        marker: {
-          radius: 4,
-          lineColor: "#666666",
-          lineWidth: 1,
-        },
-      },
-      states: {
-        inactive: {
-          opacity: 1,
-        },
-      },
-      series: {
-        states: {
-          hover: {
-            enabled: true,
-            halo: {
-              size: 0,
+        title: false,
+        xAxis: {
+            categories: getSeriesValuesList(data, "date"),
+            labels: {
+                style: {
+                    color: "#777777",
+                    fontStyle: "normal",
+                    fontWeight: "400",
+                    fontSize: "0.8rem",
+                },
+                formatter: function () {
+                    const formattedLabel = getDay(this.value);
+                    return formattedLabel;
+                },
             },
-          },
         },
-        marker: {
-          enabled: false,
+        yAxis: {
+            gridLineDashStyle: "longdash",
+            title: {
+                text: null,
+            },
         },
-        lineWidth: 4,
-      },
-    },
-    series: [
-      {
-        name: "Previous",
-        marker: {
-          symbol: "circle",
-          fillColor: "#4DCFE1",
-          lineWidth: 0,
+        tooltip: {
+            shared: true,
+            crosshairs: true,
+            formatter: function () {
+                // The first returned item is the header, subsequent items are the
+                // points
+                return ["<b>" + getFormattedDate(this.x) + "</b>"].concat(
+                    this.points
+                        ? this.points.map(function (point) {
+                            return "<br />" + point.series.name + ": " + formatNumber(point.y);
+                        })
+                        : []
+                );
+            },
         },
-        color: "#4DCFE1",
-        showInLegend: false,
-        data: getSeriesValuesList(data, "previous"),
-      },
-      {
-        name: "Current",
-        marker: {
-          symbol: "circle",
-          fillColor: "#5C6BC0",
-          lineWidth: 0,
+        plotOptions: {
+            spline: {
+                marker: {
+                    radius: 4,
+                    lineColor: "#666666",
+                    lineWidth: 1,
+                },
+            },
+            states: {
+                inactive: {
+                    opacity: 1,
+                },
+            },
+            series: {
+                states: {
+                    hover: {
+                        enabled: true,
+                        halo: {
+                            size: 0,
+                        },
+                    },
+                },
+                marker: {
+                    enabled: false,
+                },
+                lineWidth: 4,
+            },
         },
-        color: "#5C6BC0",
-        showInLegend: false,
-        data: getSeriesValuesList(data, "current"),
-      },
-    ],
-    credits: {
-      enabled: false,
-    },
-  };
+        series: [
+            {
+                name: "Previous",
+                marker: {
+                    symbol: "circle",
+                    fillColor: "#4DCFE1",
+                    lineWidth: 0,
+                },
+                color: "#4DCFE1",
+                showInLegend: false,
+                data: getSeriesValuesList(data, "previous"),
+            },
+            {
+                name: "Current",
+                marker: {
+                    symbol: "circle",
+                    fillColor: "#5C6BC0",
+                    lineWidth: 0,
+                },
+                color: "#5C6BC0",
+                showInLegend: false,
+                data: getSeriesValuesList(data, "current"),
+            },
+        ],
+        credits: {
+            enabled: false,
+        },
+    };
 };

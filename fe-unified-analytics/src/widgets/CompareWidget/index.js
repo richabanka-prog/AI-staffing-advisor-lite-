@@ -3,7 +3,7 @@ import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official';
 
 import { CompareContainer, TextContainer, HeaderContainer, Link, EmptyContainer, Text, Label, Filters, Legend, CompareinnerContainer } from './styles';
-import { constructChart } from './helpers';
+import { constructChart, parseData } from './helpers';
 
 import { Title, Dropdown } from '../../components/common';
 
@@ -30,7 +30,8 @@ const CompareWidget = ({ data }) => {
 
     const chartOptions = useMemo(() => {
         if (!!data?.length) {
-            const options = constructChart(data);
+            const parsedData = parseData(data);
+            const options = constructChart(parsedData);
 
             return options
         }
@@ -57,7 +58,7 @@ const CompareWidget = ({ data }) => {
                             Plot Spend/Job ratio
                         </Label>
                     </CompareinnerContainer>
-                    <Link>View more</Link>
+                    {/* <Link>View more</Link> */}
                 </HeaderContainer>
                 {
                     !chartOptions && (

@@ -5,7 +5,7 @@ export const RationalDistributionContainer = styled.div`
     background: #FFFFFF;
     border-radius: 0.5rem;
     /* padding: 0.5rem; */
-    border: 1px solid #E2E8F0;
+    /* border: 1px solid #E2E8F0; */
     grid-area: four;
 `;
 export const EmptyContainer = styled.div`

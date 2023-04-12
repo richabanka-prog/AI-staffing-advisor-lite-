@@ -5,6 +5,7 @@ import { Campaign, HeaderContainer, PerformanceMetricsContainer, TitleContainer,
 import { Title, Table, Dropdown, Pagination, Bullet } from '../../components/common';
 import PerformanceFilters from './PerformanceFilters'
 import BudgetSpend from './BudgetSpend';
+import { parseColumns, parseMerticsData } from './helper';
 
 const COMMON_COLUMNS = ['budget spent', 'projected spend', 'clicks', 'CPC', 'applies', 'CPA', 'hires', 'CPH'];
 
@@ -16,8 +17,8 @@ const METRICS_OPTIONS = [
 
 const getCampaignElement = (data) => (
     <Campaign>
-        <Bullet type={data.Status.value === 'Active' ? 'success' : 'info'} />
-        {data.Campaign.value}
+        <Bullet type={data.status === 'A' ? 'success' : 'info'} />
+        {data.name}
     </Campaign>
 )
 
@@ -26,12 +27,18 @@ const PerformanceMetrics = ({ data }) => {
     const [page, setPage] = useState(1);
     const [filter, setFilter] = useState('');
 
+    const filteredData = useMemo(() => {
+        return data.slice((page - 1) * 10, ((page - 1) * 10) + 10)
+    }, [page]);
+
     const tableData = useMemo(() => {
-        const tData = [];
-        if (!!data?.data?.length) {
-            data.data.forEach((campaign) => {
+        if (!!filteredData?.length) {
+            const tData = [];
+            const columns = parseColumns(filteredData);
+            const parsedData = parseMerticsData(filteredData);
+            parsedData.forEach((campaign) => {
                 tData.push({
-                    id: campaign.id,
+                    id: campaign.name,
                     elements: [
                         {
                             id: 1,
@@ -39,185 +46,63 @@ const PerformanceMetrics = ({ data }) => {
                         },
                         {
                             id: 2,
-                            element: <BudgetSpend budget={campaign.Budget.value} spend={campaign.Spend.value} />,
+                            element: <BudgetSpend budget={campaign.budget} spend={campaign.spend} />,
                         },
                         {
                             id: 3,
-                            element: `${campaign['Projected Spend'].value}K`,
+                            element: campaign.projectedSpend,
                         },
                         {
                             id: 4,
-                            element: campaign.Clicks.value,
+                            element: campaign.clicks,
                         },
                         {
                             id: 5,
-                            element: `$${campaign.CPC.value}`,
+                            element: `$${campaign.cpc}`,
                         },
                         {
                             id: 6,
-                            element: campaign.Applies.value,
+                            element: campaign.applies,
                         },
                         {
                             id: 7,
-                            element: `$${campaign.CPA.value}`,
+                            element: `$${campaign.cpa}`,
                         },
                         {
                             id: 8,
-                            element: campaign.Hires.value,
+                            element: campaign.hires,
                         },
                         {
                             id: 9,
-                            element: `$${campaign.CPH.value}`,
-                        },
-                        // {
-                        //     id: 6,
-                        //     element: campaign.Applies.value,
-                        // },
-                        // {
-                        //     id: 7,
-                        //     element: `$${campaign.CPA.value}`,
-                        // },
-                        // {
-                        //     id: 8,
-                        //     element: campaign.Hires.value,
-                        // },
-                        // {
-                        //     id: 9,
-                        //     element: `$${campaign.CPH.value}`,
-                        // },
-                        // {
-                        //     id: 8,
-                        //     element: campaign.Hires.value,
-                        // },
-                        // {
-                        //     id: 9,
-                        //     element: `$${campaign.CPH.value}`,
-                        // },
-                        // {
-                        //     id: 6,
-                        //     element: campaign.Applies.value,
-                        // },
-                        // {
-                        //     id: 7,
-                        //     element: `$${campaign.CPA.value}`,
-                        // },
-                        // {
-                        //     id: 8,
-                        //     element: campaign.Hires.value,
-                        // },
-                        // {
-                        //     id: 9,
-                        //     element: `$${campaign.CPH.value}`,
-                        // },
-                        // {
-                        //     id: 8,
-                        //     element: campaign.Hires.value,
-                        // },
-                        // {
-                        //     id: 9,
-                        //     element: `$${campaign.CPH.value}`,
-                        // },
-                        // {
-                        //     id: 6,
-                        //     element: campaign.Applies.value,
-                        // },
-                        // {
-                        //     id: 7,
-                        //     element: `$${campaign.CPA.value}`,
-                        // },
-                        // {
-                        //     id: 8,
-                        //     element: campaign.Hires.value,
-                        // },
-                        // {
-                        //     id: 9,
-                        //     element: `$${campaign.CPH.value}`,
-                        // },
-                        // {
-                        //     id: 8,
-                        //     element: campaign.Hires.value,
-                        // },
-                        // {
-                        //     id: 9,
-                        //     element: `$${campaign.CPH.value}`,
-                        // },
-                        // {
-                        //     id: 6,
-                        //     element: campaign.Applies.value,
-                        // },
-                        // {
-                        //     id: 7,
-                        //     element: `$${campaign.CPA.value}`,
-                        // },
-                        // {
-                        //     id: 8,
-                        //     element: campaign.Hires.value,
-                        // },
-                        // {
-                        //     id: 9,
-                        //     element: `$${campaign.CPH.value}`,
-                        // },
-                        // {
-                        //     id: 8,
-                        //     element: campaign.Hires.value,
-                        // },
-                        // {
-                        //     id: 9,
-                        //     element: `$${campaign.CPH.value}`,
-                        // },
-                        // {
-                        //     id: 6,
-                        //     element: campaign.Applies.value,
-                        // },
-                        // {
-                        //     id: 7,
-                        //     element: `$${campaign.CPA.value}`,
-                        // },
-                        // {
-                        //     id: 8,
-                        //     element: campaign.Hires.value,
-                        // },
-                        // {
-                        //     id: 9,
-                        //     element: `$${campaign.CPH.value}`,
-                        // },
-                        // {
-                        //     id: 8,
-                        //     element: campaign.Hires.value,
-                        // },
-                        // {
-                        //     id: 9,
-                        //     element: `$${campaign.CPH.value}`,
-                        // },
-                        // {
-                        //     id: 6,
-                        //     element: campaign.Applies.value,
-                        // },
-                        // {
-                        //     id: 7,
-                        //     element: `$${campaign.CPA.value}`,
-                        // },
+                            element: `$${campaign.cph}`,
+                        }
                     ],
                 });
             });
+
+            return { data: tData, columns }
         }
-        return tData;
-    }, [data]);
+        return null;
+    }, [filteredData]);
+
+    const pageCount = useMemo(() => Math.ceil(data.length / 10) || 1, [data]);
 
     const columns = useMemo(() => {
         return [metricOption.value, ...COMMON_COLUMNS];
     }, [metricOption])
 
+
     return (
         <PerformanceMetricsContainer>
             <HeaderContainer>
                 <TitleContainer>
-                    <Title text="Performance metrics by" />
-                    <Dropdown
+                    <Title text="Performance metrics" />
+                    {/* <Dropdown
                         options={METRICS_OPTIONS}
                         selected={metricOption}
+                        className="Table-dropdown"
                         onChange={(option) => setMetricOption(option)}
-                    />
+                    /> */}
                 </TitleContainer>
                 <PerformanceFilters
                     onFilterChange={setFilter}
@@ -225,11 +110,11 @@ const PerformanceMetrics = ({ data }) => {
             </HeaderContainer>
             <Table
                 columns={columns}
-                data={tableData}
+                data={tableData?.data}
             />
             <PaginationContainer>
                 <Pagination
-                    pageCount={10}
+                    pageCount={pageCount}
                     currentPage={page}
                     onPageChange={setPage}
                 />

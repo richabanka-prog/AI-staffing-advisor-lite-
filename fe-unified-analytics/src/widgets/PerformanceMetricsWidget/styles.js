@@ -7,7 +7,7 @@ export const PerformanceMetricsContainer = styled.div`
     width: 100%;
     border-radius: 12px;
     background: #FFFFFF;
-    border: 1px solid rgba(0, 0, 0, 0.12);
+    /* border: 1px solid rgba(0, 0, 0, 0.12); */
     padding: 1.5rem 0;
     grid-area: eight;
 `;
@@ -22,6 +22,10 @@ export const TitleContainer = styled.div`
     align-items: center;
     justify-content: flex-start;
     gap: 1rem;
+
+    .Table-dropdown {
+        z-index: 4;
+    }
 `;
 export const Title = styled.span`
     font-size: 0.9rem;

@@ -5,21 +5,13 @@ import HighchartsReact from 'highcharts-react-official';
 
 import {
     PublisherAnalysisContainer, TextContainer, HeaderContainer, EmptyContainer,
-    Text, ChartContainer, Filters, LegendsContainer, LegendContainer, Legend, Circle
+    Text, ChartContainer, Filters, LegendsContainer, LegendContainer, Legend
 } from './styles';
-import { constructChart } from './helpers';
+import { constructChart, getLegends, parseData, generateCircles } from './helpers';
 
 import { Title, Dropdown } from '../../components/common';
 
 variablePie(Highcharts);
-
-const LEGENDS = [
-    { name: 'Indeed', color: '#5C6BC0' },
-    { name: 'Monster', color: '#64B4F6' },
-    { name: 'ZipRecruiter', color: '#4DCFE1' },
-    { name: 'LinkedIn', color: '#7FC485' },
-    { name: 'Other', color: '#9FA6B2' },
-];
 
 const COMPARE_OPTIONS = [
     { id: 4, value: 'Spend vs CPA' },
@@ -31,21 +23,16 @@ const COMPARE_OPTIONS = [
     { id: 2, value: 'Clicks vs CPC' },
 ]
 
-const circles = () => {
-    return Array.from(Array(5)).map((_, index) => (
-        <Circle text={`$${index + 1}`} style={{ height: `${(index + 1) * 50}px`, width: `${(index + 1) * 50}px` }} />
-    ))
-}
-console.log(circles)
-
 const PublisherAnalysisWidget = ({ data }) => {
     const [compareOption, setCompareOption] = useState(COMPARE_OPTIONS[0]);
 
     const chartOptions = useMemo(() => {
         if (!!data?.length) {
-            const options = constructChart(data);
-
-            return options
+            const parsedData = parseData(data);
+            const options = constructChart(parsedData);
+            const legends = getLegends(parsedData);
+            const circles = generateCircles(data);
+            return { options, legends, circles }
         }
 
         return null;
@@ -75,7 +62,7 @@ const PublisherAnalysisWidget = ({ data }) => {
             <ChartContainer>
                 <LegendsContainer>
                     {
-                        LEGENDS.map((legend) => (
+                        chartOptions.legends.map((legend) => (
                             <LegendContainer key={legend.name}>
                                 <Legend color={legend.color} />
                                 <Text>{legend.name}</Text>
@@ -88,12 +75,12 @@ const PublisherAnalysisWidget = ({ data }) => {
                         !!chartOptions && (
                             <HighchartsReact
                                 highcharts={Highcharts}
-                                options={chartOptions}
+                                options={chartOptions.options}
                             />
                         )
                     }
                     {
-                        circles().map((item) => item)
+                        chartOptions.circles.map((item) => item)
                     }
 
                 </div>
