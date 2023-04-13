@@ -8,63 +8,64 @@ export const parseData = (data) => {
     if (data.length <= 5) {
         data.forEach(pub => {
             publisherData.push({
-                name: pub['view_combined_event.final_publisher_name'].value,
-                clicks: pub['view_combined_event.Clicks'].value,
-                applies: pub['view_combined_event.Applies'].value,
-                spend: pub['view_combined_event.Spend'].value,
-                cpc: pub['view_combined_event.CPC'].value,
-                cta: pub['view_combined_event.CTA'].value,
-                cpa: pub['view_combined_event.CPA'].value
+                'view_combined_event.final_publisher_name': pub['view_combined_event.final_publisher_name'].value,
+                'view_combined_event.Clicks': pub['view_combined_event.Clicks'].value,
+                'view_combined_event.Applies': pub['view_combined_event.Applies'].value,
+                'view_combined_event.Spend': pub['view_combined_event.Spend'].value,
+                'view_combined_event.CPC': pub['view_combined_event.CPC'].value,
+                'view_combined_event.CTA': pub['view_combined_event.CTA'].value,
+                'view_combined_event.CPA': pub['view_combined_event.CPA'].value
             })
         })
     } else {
         for (let i = 0; i < 4; i++) {
             publisherData.push({
-                name: data[i]['view_combined_event.final_publisher_name'].value,
-                clicks: data[i]['view_combined_event.Clicks'].value,
-                applies: data[i]['view_combined_event.Applies'].value,
-                spend: data[i]['view_combined_event.Spend'].value,
-                cpc: data[i]['view_combined_event.CPC'].value,
-                cta: data[i]['view_combined_event.CTA'].value,
-                cpa: data[i]['view_combined_event.CPA'].value
+                'view_combined_event.final_publisher_name': data[i]['view_combined_event.final_publisher_name'].value,
+                'view_combined_event.Clicks': data[i]['view_combined_event.Clicks'].value,
+                'view_combined_event.Applies': data[i]['view_combined_event.Applies'].value,
+                'view_combined_event.Spend': data[i]['view_combined_event.Spend'].value,
+                'view_combined_event.CPC': data[i]['view_combined_event.CPC'].value,
+                'view_combined_event.CTA': data[i]['view_combined_event.CTA'].value,
+                'view_combined_event.CPA': data[i]['view_combined_event.CPA'].value
             })
         }
         const entry = {
-            name: 'Others',
-            clicks: 0,
-            applies: 0,
-            spend: 0,
-            cpc: 0,
-            cta: 0,
-            cpa: 0
+            'view_combined_event.final_publisher_name': 'Others',
+            'view_combined_event.Clicks': 0,
+            'view_combined_event.Applies': 0,
+            'view_combined_event.Spend': 0,
+            'view_combined_event.CPC': 0,
+            'view_combined_event.CTA': 0,
+            'view_combined_event.CPA': 0
         }
         for (let i = 4; i < data.length; i++) {
-            entry.clicks += data[i]['view_combined_event.Clicks'].value;
-            entry.applies += data[i]['view_combined_event.Applies'].value;
-            entry.spend += data[i]['view_combined_event.Spend'].value;
-            entry.cpc += data[i]['view_combined_event.CPC'].value;
-            entry.cta += data[i]['view_combined_event.CTA'].value;
-            entry.cpa += data[i]['view_combined_event.CPA'].value;
+            entry['view_combined_event.Clicks'] += data[i]['view_combined_event.Clicks'].value;
+            entry['view_combined_event.Applies'] += data[i]['view_combined_event.Applies'].value;
+            entry['view_combined_event.Spend'] += data[i]['view_combined_event.Spend'].value;
+            entry['view_combined_event.CPC'] += data[i]['view_combined_event.CPC'].value;
+            entry['view_combined_event.CTA'] += data[i]['view_combined_event.CTA'].value;
+            entry['view_combined_event.CPA'] += data[i]['view_combined_event.CPA'].value;
         }
         publisherData.push(entry)
     }
     return publisherData;
 }
 
-export const getLegends = (data) => {
+export const getLegends = (data, key) => {
     return data.map((pub, i) => ({
-        name: pub.name,
+        name: pub[key],
         color: colors[i]
     }));
 }
 
-export const generateCircles = (data, y) => {
-    return data.sort((a, b) => a[y] - b[y]).map((item, index) => (
-        <Circle text={formatNumber(item[y])} style={{ height: `${(index + 1) * 50}px`, width: `${(index + 1) * 50}px` }} />
+export const generateCircles = (data, key) => {
+    console.log('leg data', data, key)
+    return data.sort((a, b) => a[key] - b[key]).map((item, index) => (
+        <Circle text={formatNumber(item[key])} style={{ height: `${(index + 1) * 50}px`, width: `${(index + 1) * 50}px` }} />
     ))
 }
 
-export const constructChart = (data, x) => {
+export const constructChart = (data, x, nameKey) => {
     return {
         chart: {
             type: 'variablepie',
@@ -100,9 +101,7 @@ export const constructChart = (data, x) => {
                     enabled: false
                 },
                 slicedOffset: 5,
-                // pie: {
                 startAngle: 120
-                // }
             },
         },
         series: [{
@@ -110,7 +109,7 @@ export const constructChart = (data, x) => {
             name: 'Publishers',
             borderWidth: 5,
             data: data.map((pub, i) => ({
-                name: pub.name,
+                name: pub[nameKey],
                 y: pub[x],
                 z: zs[Math.floor(Math.random() * 5)],
                 color: colors[i]

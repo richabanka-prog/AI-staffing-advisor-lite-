@@ -5,6 +5,7 @@ import PublisherAnalysisWidget from '.';
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
 import { PUBLISHER_ANALYSIS_DATA } from '../../constants/SampleData';
+import { PUBLISHER_ANALYSIS_OPTIONS } from '../../constants/AppConstants';
 
 
 looker.plugins.visualizations.add({
@@ -14,7 +15,12 @@ looker.plugins.visualizations.add({
     id: "react_test",
     label: "React Test",
     options: {
-
+        filters: {
+            type: "string",
+            label: "Filters",
+            display: "text",
+            default: JSON.stringify(PUBLISHER_ANALYSIS_OPTIONS)
+        }
     },
     // Set up the initial state of the visualization
     create: function (element, config) {
@@ -46,6 +52,7 @@ looker.plugins.visualizations.add({
         // Clear any errors from previous updates
         this.clearErrors();
 
+        console.log('filters', config)
         // Throw some errors and exit if the shape of the data isn't what this chart needs
         if (queryResponse.fields.dimensions.length == 0) {
             // this.addError({ title: "No Dimensions", message: "This chart requires dimensions." });
@@ -64,13 +71,18 @@ looker.plugins.visualizations.add({
         // let firstRow = data[0];
         // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
         console.log("data publisher analysis >>>>>>", data);
+        let filters = null;
+        if (config.filters) {
+            filters = JSON.parse(config.filters)
+        }
+        console.log('filter', filters)
 
         // Finally update the state with our new data
         this.chart = ReactDOM.render(
             <div style={{ width: '100%' }}>
                 <FontStyles />
                 <GlobalStyle />
-                <PublisherAnalysisWidget data={data} />
+                <PublisherAnalysisWidget data={data} options={filters} />
             </div>,
             this._textElement
         );
