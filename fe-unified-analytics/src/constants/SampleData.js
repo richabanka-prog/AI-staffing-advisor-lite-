@@ -1903,6 +1903,176 @@ export const PUBLISHER_ANALYSIS_DATA = [
             "value": 2.272712208955039,
             "rendered": "2.27"
         }
+    },
+    {
+        "view_combined_event.final_publisher_name": {
+            "value": "Upward - Indv. Feeds",
+            "filterable_value": "\"Upward - Indv. Feeds\""
+        },
+        "publisher": {
+            "value": "Upward - Indv. Feeds",
+            "filterable_value": "\"Upward - Indv. Feeds\""
+        },
+        "view_combined_event.Applies": {
+            "value": 7646,
+            "rendered": "7,646"
+        },
+        "view_combined_event.CTA": {
+            "value": 14.546907,
+            "rendered": "1454.69%"
+        },
+        "view_combined_event.Clicks": {
+            "value": 52561,
+            "rendered": "52,561"
+        },
+        "view_combined_event.Spend": {
+            "value": 17377.157549670228,
+            "rendered": "17,377.16"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.33060934056943797,
+            "rendered": "0.33"
+        },
+        "view_combined_event.CPA": {
+            "value": 2.272712208955039,
+            "rendered": "2.27"
+        }
+    },
+    {
+        "view_combined_event.final_publisher_name": {
+            "value": "Upward - Indv. Feeds",
+            "filterable_value": "\"Upward - Indv. Feeds\""
+        },
+        "publisher": {
+            "value": "Upward - Indv. Feeds",
+            "filterable_value": "\"Upward - Indv. Feeds\""
+        },
+        "view_combined_event.Applies": {
+            "value": 7646,
+            "rendered": "7,646"
+        },
+        "view_combined_event.CTA": {
+            "value": 14.546907,
+            "rendered": "1454.69%"
+        },
+        "view_combined_event.Clicks": {
+            "value": 52561,
+            "rendered": "52,561"
+        },
+        "view_combined_event.Spend": {
+            "value": 17377.157549670228,
+            "rendered": "17,377.16"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.33060934056943797,
+            "rendered": "0.33"
+        },
+        "view_combined_event.CPA": {
+            "value": 2.272712208955039,
+            "rendered": "2.27"
+        }
+    },
+    {
+        "view_combined_event.final_publisher_name": {
+            "value": "Upward - Indv. Feeds",
+            "filterable_value": "\"Upward - Indv. Feeds\""
+        },
+        "publisher": {
+            "value": "Upward - Indv. Feeds",
+            "filterable_value": "\"Upward - Indv. Feeds\""
+        },
+        "view_combined_event.Applies": {
+            "value": 7646,
+            "rendered": "7,646"
+        },
+        "view_combined_event.CTA": {
+            "value": 14.546907,
+            "rendered": "1454.69%"
+        },
+        "view_combined_event.Clicks": {
+            "value": 52561,
+            "rendered": "52,561"
+        },
+        "view_combined_event.Spend": {
+            "value": 17377.157549670228,
+            "rendered": "17,377.16"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.33060934056943797,
+            "rendered": "0.33"
+        },
+        "view_combined_event.CPA": {
+            "value": 2.272712208955039,
+            "rendered": "2.27"
+        }
+    },
+    {
+        "view_combined_event.final_publisher_name": {
+            "value": "Upward - Indv. Feeds",
+            "filterable_value": "\"Upward - Indv. Feeds\""
+        },
+        "publisher": {
+            "value": "Upward - Indv. Feeds",
+            "filterable_value": "\"Upward - Indv. Feeds\""
+        },
+        "view_combined_event.Applies": {
+            "value": 7646,
+            "rendered": "7,646"
+        },
+        "view_combined_event.CTA": {
+            "value": 14.546907,
+            "rendered": "1454.69%"
+        },
+        "view_combined_event.Clicks": {
+            "value": 52561,
+            "rendered": "52,561"
+        },
+        "view_combined_event.Spend": {
+            "value": 17377.157549670228,
+            "rendered": "17,377.16"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.33060934056943797,
+            "rendered": "0.33"
+        },
+        "view_combined_event.CPA": {
+            "value": 2.272712208955039,
+            "rendered": "2.27"
+        }
+    },
+    {
+        "view_combined_event.final_publisher_name": {
+            "value": "Upward - Indv. Feeds",
+            "filterable_value": "\"Upward - Indv. Feeds\""
+        },
+        "publisher": {
+            "value": "Upward - Indv. Feeds",
+            "filterable_value": "\"Upward - Indv. Feeds\""
+        },
+        "view_combined_event.Applies": {
+            "value": 7646,
+            "rendered": "7,646"
+        },
+        "view_combined_event.CTA": {
+            "value": 14.546907,
+            "rendered": "1454.69%"
+        },
+        "view_combined_event.Clicks": {
+            "value": 52561,
+            "rendered": "52,561"
+        },
+        "view_combined_event.Spend": {
+            "value": 17377.157549670228,
+            "rendered": "17,377.16"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.33060934056943797,
+            "rendered": "0.33"
+        },
+        "view_combined_event.CPA": {
+            "value": 2.272712208955039,
+            "rendered": "2.27"
+        }
     }
 ]
 
