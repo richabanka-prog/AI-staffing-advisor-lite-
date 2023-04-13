@@ -1368,100 +1368,184 @@ export const PERFORMANCE_METRICS = [
 export const COMPARE_DATA = [
     {
         "view_combined_event.date": {
-            "value": "2023-04-05"
+            "value": "2023-04-13"
         },
         "sponsored_job_count.sponsored_jobs_count": {
-            "value": 4109375,
-            "rendered": "4,109,375",
-            "filterable_value": "4109375.0"
+            "value": 3719555,
+            "rendered": "3,719,555",
+            "filterable_value": "3719555.0"
         },
         "view_combined_event.Spend": {
-            "value": 101870.46363127894,
-            "rendered": "101,870.46"
+            "value": 32087.961844183952,
+            "rendered": "32,087.96"
+        },
+        "view_combined_event.Applies": {
+            "value": 3116,
+            "rendered": "3,116"
+        },
+        "view_combined_event.Clicks": {
+            "value": 32340,
+            "rendered": "32,340"
+        },
+        "view_combined_event.CTA": {
+            "value": 9.635127,
+            "rendered": "963.51%"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-04"
+            "value": "2023-04-12"
         },
         "sponsored_job_count.sponsored_jobs_count": {
-            "value": 4484536,
-            "rendered": "4,484,536",
-            "filterable_value": "4484536.0"
+            "value": 5134193,
+            "rendered": "5,134,193",
+            "filterable_value": "5134193.0"
         },
         "view_combined_event.Spend": {
-            "value": 239186.2248552919,
-            "rendered": "239,186.22"
+            "value": 280804.05752273207,
+            "rendered": "280,804.06"
+        },
+        "view_combined_event.Applies": {
+            "value": 40491,
+            "rendered": "40,491"
+        },
+        "view_combined_event.Clicks": {
+            "value": 426046,
+            "rendered": "426,046"
+        },
+        "view_combined_event.CTA": {
+            "value": 9.503903,
+            "rendered": "950.39%"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-03"
+            "value": "2023-04-11"
         },
         "sponsored_job_count.sponsored_jobs_count": {
-            "value": 4477963,
-            "rendered": "4,477,963",
-            "filterable_value": "4477963.0"
+            "value": 5241493,
+            "rendered": "5,241,493",
+            "filterable_value": "5241493.0"
         },
         "view_combined_event.Spend": {
-            "value": 261493.41009150614,
-            "rendered": "261,493.41"
+            "value": 283378.65594404005,
+            "rendered": "283,378.66"
+        },
+        "view_combined_event.Applies": {
+            "value": 42701,
+            "rendered": "42,701"
+        },
+        "view_combined_event.Clicks": {
+            "value": 481109,
+            "rendered": "481,109"
+        },
+        "view_combined_event.CTA": {
+            "value": 8.875535,
+            "rendered": "887.55%"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-02"
+            "value": "2023-04-10"
         },
         "sponsored_job_count.sponsored_jobs_count": {
-            "value": 3659963,
-            "rendered": "3,659,963",
-            "filterable_value": "3659963.0"
+            "value": 5046266,
+            "rendered": "5,046,266",
+            "filterable_value": "5046266.0"
         },
         "view_combined_event.Spend": {
-            "value": 158734.63160866618,
-            "rendered": "158,734.63"
+            "value": 225264.35387997155,
+            "rendered": "225,264.35"
+        },
+        "view_combined_event.Applies": {
+            "value": 37535,
+            "rendered": "37,535"
+        },
+        "view_combined_event.Clicks": {
+            "value": 368275,
+            "rendered": "368,275"
+        },
+        "view_combined_event.CTA": {
+            "value": 10.192112,
+            "rendered": "1019.21%"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-01"
+            "value": "2023-04-09"
         },
         "sponsored_job_count.sponsored_jobs_count": {
-            "value": 3318819,
-            "rendered": "3,318,819",
-            "filterable_value": "3318819.0"
+            "value": 4027742,
+            "rendered": "4,027,742",
+            "filterable_value": "4027742.0"
         },
         "view_combined_event.Spend": {
-            "value": 154903.00336023443,
-            "rendered": "154,903.00"
+            "value": 130027.24500216336,
+            "rendered": "130,027.25"
+        },
+        "view_combined_event.Applies": {
+            "value": 16028,
+            "rendered": "16,028"
+        },
+        "view_combined_event.Clicks": {
+            "value": 186336,
+            "rendered": "186,336"
+        },
+        "view_combined_event.CTA": {
+            "value": 8.601666,
+            "rendered": "860.17%"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-03-31"
+            "value": "2023-04-08"
         },
         "sponsored_job_count.sponsored_jobs_count": {
-            "value": 3517238,
-            "rendered": "3,517,238",
-            "filterable_value": "3517238.0"
+            "value": 3709604,
+            "rendered": "3,709,604",
+            "filterable_value": "3709604.0"
         },
         "view_combined_event.Spend": {
-            "value": 135163.55697288248,
-            "rendered": "135,163.56"
+            "value": 121429.01711262178,
+            "rendered": "121,429.02"
+        },
+        "view_combined_event.Applies": {
+            "value": 16548,
+            "rendered": "16,548"
+        },
+        "view_combined_event.Clicks": {
+            "value": 194102,
+            "rendered": "194,102"
+        },
+        "view_combined_event.CTA": {
+            "value": 8.525414,
+            "rendered": "852.54%"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-03-30"
+            "value": "2023-04-07"
         },
         "sponsored_job_count.sponsored_jobs_count": {
-            "value": 3514489,
-            "rendered": "3,514,489",
-            "filterable_value": "3514489.0"
+            "value": 3483271,
+            "rendered": "3,483,271",
+            "filterable_value": "3483271.0"
         },
         "view_combined_event.Spend": {
-            "value": 165632.490997164,
-            "rendered": "165,632.49"
+            "value": 167059.69523920247,
+            "rendered": "167,059.70"
+        },
+        "view_combined_event.Applies": {
+            "value": 28285,
+            "rendered": "28,285"
+        },
+        "view_combined_event.Clicks": {
+            "value": 296528,
+            "rendered": "296,528"
+        },
+        "view_combined_event.CTA": {
+            "value": 9.538728,
+            "rendered": "953.87%"
         }
     }
 ]
@@ -1657,153 +1741,167 @@ export const TRENDS_ANALYSIS_DATA = [
 
 export const PUBLISHER_ANALYSIS_DATA = [
     {
-        "publisher_name.name": {
+        "view_combined_event.final_publisher_name": {
+            "value": "Indeed Campaign - CPC",
+            "filterable_value": "\"Indeed Campaign - CPC\""
+        },
+        "publisher": {
+            "value": "Indeed Campaign - CPC",
+            "filterable_value": "\"Indeed Campaign - CPC\""
+        },
+        "view_combined_event.Applies": {
+            "value": 25739,
+            "rendered": "25,739"
+        },
+        "view_combined_event.CTA": {
+            "value": 30.684771,
+            "rendered": "3068.48%"
+        },
+        "view_combined_event.Clicks": {
+            "value": 83882,
+            "rendered": "83,882"
+        },
+        "view_combined_event.Spend": {
+            "value": 15537.48,
+            "rendered": "15,537.48"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.1852302043346606,
+            "rendered": "0.19"
+        },
+        "view_combined_event.CPA": {
+            "value": 0.6036551536578733,
+            "rendered": "0.6"
+        }
+    },
+    {
+        "view_combined_event.final_publisher_name": {
+            "value": "Joveo Exchange CPC USD"
+        },
+        "publisher": {
             "value": "Joveo Exchange CPC USD"
         },
         "view_combined_event.Applies": {
-            "value": 578,
-            "rendered": "578"
+            "value": 21865,
+            "rendered": "21,865"
         },
         "view_combined_event.CTA": {
-            "value": 1.116002,
-            "rendered": "111.6%"
+            "value": 15.059785,
+            "rendered": "1505.98%"
         },
         "view_combined_event.Clicks": {
-            "value": 51792,
-            "rendered": "51,792"
+            "value": 145188,
+            "rendered": "145,188"
         },
         "view_combined_event.Spend": {
-            "value": 46535.455518966286,
-            "rendered": "46,535.46"
+            "value": 108939.75788705103,
+            "rendered": "108,939.76"
         },
         "view_combined_event.CPC": {
-            "value": 0.8985066326646255,
-            "rendered": "0.9"
+            "value": 0.7503358258743906,
+            "rendered": "0.75"
         },
         "view_combined_event.CPA": {
-            "value": 80.51116871793475,
-            "rendered": "80.51"
+            "value": 4.982380877523487,
+            "rendered": "4.98"
         }
     },
     {
-        "publisher_name.name": {
-            "value": "Galois"
+        "view_combined_event.final_publisher_name": {
+            "value": "Linkedin Flat bid"
+        },
+        "publisher": {
+            "value": "Linkedin Flat bid"
         },
         "view_combined_event.Applies": {
-            "value": 528,
-            "rendered": "528"
+            "value": 17261,
+            "rendered": "17,261"
         },
         "view_combined_event.CTA": {
-            "value": 25.433526,
-            "rendered": "2543.35%"
+            "value": 33.155974,
+            "rendered": "3315.6%"
         },
         "view_combined_event.Clicks": {
-            "value": 2076,
-            "rendered": "2,076"
+            "value": 52060,
+            "rendered": "52,060"
         },
         "view_combined_event.Spend": {
-            "value": 54875,
-            "rendered": "54,875.00",
-            "filterable_value": "54875.0"
+            "value": 541.84,
+            "rendered": "541.84"
         },
         "view_combined_event.CPC": {
-            "value": 26.433044315992294,
-            "rendered": "26.43"
+            "value": 0.010407990779869382,
+            "rendered": "0.01"
         },
         "view_combined_event.CPA": {
-            "value": 103.92992424242425,
-            "rendered": "103.93"
+            "value": 0.03139099704536238,
+            "rendered": "0.03"
         }
     },
     {
-        "publisher_name.name": {
-            "value": "Talroo CPC USD"
+        "view_combined_event.final_publisher_name": {
+            "value": "Indeed Campaign"
+        },
+        "publisher": {
+            "value": "Indeed Campaign"
         },
         "view_combined_event.Applies": {
-            "value": 180,
-            "rendered": "180"
+            "value": 9486,
+            "rendered": "9,486"
         },
         "view_combined_event.CTA": {
-            "value": 5.384385,
-            "rendered": "538.44%"
+            "value": 10.365287,
+            "rendered": "1036.53%"
         },
         "view_combined_event.Clicks": {
-            "value": 3343,
-            "rendered": "3,343"
+            "value": 91517,
+            "rendered": "91,517"
         },
         "view_combined_event.Spend": {
-            "value": 17133.07,
-            "rendered": "17,133.07"
+            "value": 71549.56560999999,
+            "rendered": "71,549.57"
         },
         "view_combined_event.CPC": {
-            "value": 5.125058330840562,
-            "rendered": "5.13"
+            "value": 0.7818172100265524,
+            "rendered": "0.78"
         },
         "view_combined_event.CPA": {
-            "value": 95.18372222222222,
-            "rendered": "95.18"
+            "value": 7.542648704406493,
+            "rendered": "7.54"
         }
     },
     {
-        "publisher_name.name": {
-            "value": "Snagajob - CPC",
-            "filterable_value": "\"Snagajob - CPC\""
+        "view_combined_event.final_publisher_name": {
+            "value": "Upward - Indv. Feeds",
+            "filterable_value": "\"Upward - Indv. Feeds\""
+        },
+        "publisher": {
+            "value": "Upward - Indv. Feeds",
+            "filterable_value": "\"Upward - Indv. Feeds\""
         },
         "view_combined_event.Applies": {
-            "value": 51,
-            "rendered": "51"
+            "value": 7646,
+            "rendered": "7,646"
         },
         "view_combined_event.CTA": {
-            "value": 5.472103,
-            "rendered": "547.21%"
+            "value": 14.546907,
+            "rendered": "1454.69%"
         },
         "view_combined_event.Clicks": {
-            "value": 932,
-            "rendered": "932"
+            "value": 52561,
+            "rendered": "52,561"
         },
         "view_combined_event.Spend": {
-            "value": 7336.65,
-            "rendered": "7,336.65"
+            "value": 17377.157549670228,
+            "rendered": "17,377.16"
         },
         "view_combined_event.CPC": {
-            "value": 7.8719420600858365,
-            "rendered": "7.87"
+            "value": 0.33060934056943797,
+            "rendered": "0.33"
         },
         "view_combined_event.CPA": {
-            "value": 143.85588235294117,
-            "rendered": "143.86"
-        }
-    },
-    {
-        "publisher_name.name": {
-            "value": "LinkedIn Organic"
-        },
-        "view_combined_event.Applies": {
-            "value": 7,
-            "rendered": "7"
-        },
-        "view_combined_event.CTA": {
-            "value": 0,
-            "rendered": "0.%"
-        },
-        "view_combined_event.Clicks": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.Spend": {
-            "value": 0,
-            "rendered": "0.00",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.CPC": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.CPA": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
+            "value": 2.272712208955039,
+            "rendered": "2.27"
         }
     }
 ]

@@ -18,8 +18,8 @@ const getLegend = (option) => {
 
 const COMPARE_OPTIONS = [
     { id: 1, value: 'Spend vs Jobs' },
-    { id: 2, value: 'Applies vs Job' },
-    { id: 3, value: 'Click vs Job' },
+    { id: 2, value: 'Applies vs Jobs' },
+    { id: 3, value: 'Clicks vs Jobs' },
     { id: 4, value: 'Spend vs CTA' },
     { id: 5, value: 'Applies vs CTA' }
 ]
@@ -31,17 +31,20 @@ const CompareWidget = ({ data, onOptionChange }) => {
     const chartOptions = useMemo(() => {
         if (!!data?.length) {
             const parsedData = parseData(data);
-            const options = constructChart(parsedData);
+            const [key1, _, key2] = compareOption.value.split(' ');
+            const options = constructChart(parsedData, key1.toLowerCase(), key2.toLowerCase());
 
             return options
         }
 
         return null;
-    }, [data]);
+    }, [data, compareOption]);
 
     const onFilterChange = (option) => {
         setCompareOption(option);
-        onOptionChange(option.value)
+        if (onOptionChange) {
+            onOptionChange(option.value)
+        }
     }
 
     return (
