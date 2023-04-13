@@ -9,13 +9,13 @@ Heat(Highcharts)
 
 const colors = ['#5C6BC0', '#64B4F6', '#4DCFE1', '#7FC485', '#9FA6B2']
 
-export const constructSourcesChart = (data) => {
+export const constructSourcesChart = (data, key) => {
     const spends = data?.reduce((acc, item) => {
         const publisher = item['view_tracking_event.Publisher'].value;
         if (!Object.hasOwn(acc, publisher)) {
             acc[publisher] = 0;
         }
-        acc[publisher] += item['view_tracking_event.Spend'].value
+        acc[publisher] += item[key].value
         return acc;
     }, {});
 
@@ -93,7 +93,7 @@ export const getCountries = (data) => {
     return [...countryList].map((item, i) => ({ id: i, value: item }));
 }
 
-const parseDataForCountry = (data, mapData, country) => {
+const parseDataForCountry = (data, mapData, country, key) => {
     const geometries = mapData.objects.default.geometries;
     return data.filter(item => item['loc_normalisation.joveo_country'].value === country).map(item => {
         const stateObj = geometries.find((i) => i.properties['woe-name'] === item['loc_normalisation.joveo_state'].value);
@@ -101,7 +101,7 @@ const parseDataForCountry = (data, mapData, country) => {
             return {
                 name: item['loc_normalisation.joveo_state'].value,
                 code: geometries.find((i) => i.properties['woe-name'] === item['loc_normalisation.joveo_state'].value).properties['hc-key'],
-                value: item['view_tracking_event.Spend'].value
+                value: item[key].value
             }
         }
         console.log('state error', item['loc_normalisation.joveo_state'].value)
@@ -109,7 +109,7 @@ const parseDataForCountry = (data, mapData, country) => {
     })
 }
 
-export const constructDemographicChart = async (data, country) => {
+export const constructDemographicChart = async (data, country, key) => {
     if (!country) {
         return null;
     }
@@ -117,20 +117,7 @@ export const constructDemographicChart = async (data, country) => {
         'https://code.highcharts.com/mapdata/countries/us/us-all.topo.json'
     ).then(response => response.json())
 
-    const demographicData = parseDataForCountry(data, mapData, country);
-
-
-    // const data = await fetch(
-    //     'https://cdn.jsdelivr.net/gh/highcharts/highcharts@c116b6fa6948448/samples/data/us-counties-unemployment.json'
-    // ).then(res => res.json())
-
-    // mapData.objects.default.geometries.forEach(g => {
-    //     const properties = g.properties;
-    //     if (properties['hc-key']) {
-    //         properties.name = properties.name + ', ' +
-    //             properties['hc-key'].substr(3, 2).toUpperCase();
-    //     }
-    // });
+    const demographicData = parseDataForCountry(data, mapData, country, key);
 
     return {
         chart: {
@@ -215,7 +202,7 @@ function getPointCategoryName(point, dimension) {
 const TIME_SLOTS = ['00:00', '03:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00', '24:00'];
 const DAY_SLOTS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-const parseTimeChartData = (data) => {
+const parseTimeChartData = (data, key) => {
     const timeSlots = [];
     DAY_SLOTS.forEach((_, di) => {
         TIME_SLOTS.forEach((_, ti) => {
@@ -227,15 +214,15 @@ const parseTimeChartData = (data) => {
         const timeIndex = TIME_SLOTS.findIndex((slot) => slot === timeStart);
         const day = item['view_tracking_event.day_of_week'].value;
         const dayIndex = DAY_SLOTS.findIndex((slot) => slot === day);
-        const spend = item['view_tracking_event.Spend'].value;
+        const spend = item[key].value;
         const slotIndex = (dayIndex * TIME_SLOTS.length) + timeIndex;
         timeSlots[slotIndex][2] += spend
     });
     return timeSlots;
 }
 
-export const constructTimeChart = (data) => {
-    const timeSlots = parseTimeChartData(data);
+export const constructTimeChart = (data, key) => {
+    const timeSlots = parseTimeChartData(data, key);
 
     return {
 

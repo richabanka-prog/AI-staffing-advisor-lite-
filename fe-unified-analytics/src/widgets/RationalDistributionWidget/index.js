@@ -10,13 +10,6 @@ import { Title, Dropdown, Loader } from '../../components/common';
 
 variablePie(Highcharts);
 
-const RATIONAL_DISTRIBUTION_OPTIONS = [
-    { id: 1, value: 'Spend' },
-    { id: 2, value: 'Clicks vs CPC' },
-    { id: 3, value: 'Applies' },
-    { id: 4, value: 'Hires' },
-];
-
 // const DEMOGRAPHIC_OPTIONS = [
 //     { id: 1, value: 'United States' },
 //     { id: 2, value: 'Europe' },
@@ -28,28 +21,30 @@ const SOURCES_OPTIONS = [
     { id: 2, value: 'Job Groups' }
 ];
 
-const RationalDistributionWidget = ({ data }) => {
-    const [rationalDistributionFilter, setRationalDistributionFilter] = useState(RATIONAL_DISTRIBUTION_OPTIONS[0]);
+const RationalDistributionWidget = ({ data, options }) => {
+    const [rationalDistributionFilter, setRationalDistributionFilter] = useState(null);
     const [demographicOptions, setDemographicOptions] = useState(null);
     const [demographicFilter, setDemographicFilter] = useState(null);
     const [sourcesFilter, setSourcesFilter] = useState(SOURCES_OPTIONS[0])
     const [demographicChartOptions, setDemographicChartOptions] = useState(null);
 
     const sourcesChartOptions = useMemo(() => {
-        if (!!data?.length) {
-            return constructSourcesChart(data);
+        if (!!data?.length && rationalDistributionFilter) {
+            const key = rationalDistributionFilter.key;
+            return constructSourcesChart(data, key);
         }
 
         return null;
-    }, [data]);
+    }, [data, rationalDistributionFilter]);
 
     const timeChartOptions = useMemo(() => {
-        if (!!data?.length) {
-            return constructTimeChart(data);
+        if (!!data?.length && rationalDistributionFilter) {
+            const key = rationalDistributionFilter.key;
+            return constructTimeChart(data, key);
         }
 
         return null;
-    }, [data]);
+    }, [data, rationalDistributionFilter]);
 
     useEffect(() => {
         const countries = getCountries(data);
@@ -58,19 +53,27 @@ const RationalDistributionWidget = ({ data }) => {
     }, [data]);
 
     useEffect(() => {
-        let res;
+        let res = null;
         const get = async () => {
-            res = await constructDemographicChart(data, demographicFilter?.value);
+            const key = rationalDistributionFilter.key;
+            res = await constructDemographicChart(data, demographicFilter?.value, key);
         }
-        get();
+        if (data?.length && rationalDistributionFilter) {
+            get();
+        }
         const timer = setTimeout(() => {
             setDemographicChartOptions(res);
         }, 900);
         return () => {
             clearTimeout(timer);
         }
-    }, [demographicFilter]);
+    }, [data, rationalDistributionFilter, demographicFilter]);
 
+    useEffect(() => {
+        if (options?.length) {
+            setRationalDistributionFilter(options[0])
+        }
+    }, options);
 
     return (
         <RationalDistributionContainer>
@@ -79,7 +82,9 @@ const RationalDistributionWidget = ({ data }) => {
                     <Filters>
                         <Title text="Rational distribution on" />
                         <Dropdown
-                            options={RATIONAL_DISTRIBUTION_OPTIONS}
+                            options={options}
+                            idKey='key'
+                            valueKey='display'
                             selected={rationalDistributionFilter}
                             onChange={(option) => setRationalDistributionFilter(option)}
                         />
