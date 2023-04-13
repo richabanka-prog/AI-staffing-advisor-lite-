@@ -53,7 +53,7 @@ const Dropdown = ({
                                         toggleDropdown(false);
                                     }}
                                 >
-                                    {option.value}
+                                    {option[valueKey]}
                                 </Option>
                             ))
                         }
