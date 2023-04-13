@@ -7,10 +7,15 @@ export const setupDashboard = (dashboard) => {
 }
 
 export const onCompareFilterChange = (option) => {
-    console.log('dashboard', currentDashboard)
-    if (window.lookerDashboardRef) {
-        window.lookerDashboardRef.updateFilters({
-            filter: option,
-        })
+    // console.log('dashboard', window.lookerDashboardRef)
+    // console.log('frame', window.frameElement)
+    // console.log('window', window)
+    console.log('option', option)
+
+    // console.log('parent', window.parent)
+    const eventData = {
+        'MetricInput': option
     }
+    window.parent.parent.postMessage(eventData, '*')
+
 }

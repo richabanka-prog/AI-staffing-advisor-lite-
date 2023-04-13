@@ -11,6 +11,7 @@ ENV REACT_APP_SENTRY_RELEASE=${GIT_REVISION}
 RUN npm run build-vis
 
 COPY upload_to_s3.sh /usr/src/app/upload_to_s3.sh
+RUN chmod 777 ./upload_to_s3.sh
 RUN ./upload_to_s3.sh
 
 ### STAGE 2: Production Environment ###

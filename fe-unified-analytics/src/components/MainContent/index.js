@@ -60,13 +60,18 @@ function EmbedDashboard({ embedURL, lookerFilter }) {
   }
 
   useEffect(() => {
-    if(dashboard){
-      console.log("Updating filter ......",lookerFilter)
+    if (dashboard) {
+      console.log("Updating filter ......", lookerFilter)
       dashboard.updateFilters(lookerFilter);
       dashboard.run();
     }
   }, [lookerFilter]);
 
+  window.onmessage = (event) => {
+    // if (event.data === 'GOT_YOU_IFRAME') {
+    console.log('Parent received successfully in main content.', event)
+    // }
+  }
   return <div id="ng-dashboard"></div>;
 }
 
