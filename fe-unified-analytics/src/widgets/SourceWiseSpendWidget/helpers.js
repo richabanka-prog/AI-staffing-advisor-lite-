@@ -5,9 +5,9 @@ const colors = ['#7FC485', '#4DCFE1', '#5C6BC0', '#64B4F6', '#9FA6B2'];
 export const parseSpends = (data) => {
     const publishers = Object.keys(data[0].cumulative_spend);
     const dates = data.map(d => d['view_combined_event.date']);
-    return publishers.map((pub) => ({
+    return publishers.map((pub, i) => ({
         publisher: pub,
-        color: colors[Math.floor(Math.random() * 5)],
+        color: colors[i],
         spends: dates.map((date) => ({
             date,
             spend: data.find((d) => d['view_combined_event.date'].value === date.value).cumulative_spend[pub].value
@@ -54,21 +54,5 @@ export const constructChartOptions = (data) => {
             color: d.color,
             data: d.spends.map(spend => spend.spend)
         }))
-        // {
-        //         name: 'Other',
-        //         color: '#7FC485',
-        //         zoneAxis: 'x',
-        //         zones: [
-        //             {
-        //                 value: 2,
-        //                 color: '#7FC485',
-        //             },
-        //             {
-        //                 value: 3,
-        //                 className: 'zone-3'
-        //             }
-        //         ],
-        //         data: data.other
-        //     },
     }
 }

@@ -7,13 +7,10 @@ import { parseSpends, constructChartOptions } from './helpers';
 
 import { Title } from '../../components/common';
 
-const LEGENDS = ['Indeed', 'Monster', 'Other'];
-
 const SourceWiseSpend = ({ data }) => {
     const chartData = useMemo(() => {
         if (!!data?.length) {
             const spendData = parseSpends(data);
-            console.log('spend data', spendData)
             const options = constructChartOptions(spendData);
             const legends = spendData.map((spend) => ({ name: spend.publisher, color: spend.color }));
             return { options, legends }
@@ -28,7 +25,7 @@ const SourceWiseSpend = ({ data }) => {
                 <Title text="Publisher wise spend" />
                 <LegendsContainer>
                     {
-                        chartData.legends?.map((legend) => (
+                        chartData?.legends?.map((legend) => (
                             <LegendContainer key={legend.name}>
                                 <Legend legend={legend.color} />
                                 <Text>{legend.name}</Text>
