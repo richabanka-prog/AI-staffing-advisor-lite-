@@ -268,7 +268,11 @@ const SpendTrends = ({ data: spendTrendData }) => {
   return (
     <SpendTrendsWidgetContainer>
       {renderSpendTrendsHeader()}
-      <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+      {
+        spendTrendData?.length && (
+          <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+        )
+      }
     </SpendTrendsWidgetContainer>
   );
 };
