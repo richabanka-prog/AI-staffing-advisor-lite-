@@ -67,7 +67,7 @@ export const getDay = (value) => {
 
 export const getSeriesValuesList = (trendAnalysisData, key) => {
     const currentValuesList = trendAnalysisData.map(
-        (trendAnalysisObj) => trendAnalysisObj[key]
+        (trendAnalysisObj) => trendAnalysisObj[key].value
     );
     return currentValuesList;
 };
@@ -93,7 +93,18 @@ export const parseData = (data) => {
     }))
 }
 
-export const constructChart = (data) => {
+const getPreviousData = (data, key) => {
+    return data.map((item) => item[key]['Previous'].value)
+}
+
+const getCurrentData = (data, key) => {
+    return data.map((item) => item[key]['Current'].value)
+}
+
+export const constructChart = (data, key) => {
+    if (!data?.length || !key) {
+        return null
+    }
     return {
         chart: {
             type: "spline",
@@ -101,7 +112,7 @@ export const constructChart = (data) => {
         },
         title: false,
         xAxis: {
-            categories: getSeriesValuesList(data, "date"),
+            categories: getSeriesValuesList(data, 'trend_comparison.modified_date'),
             labels: {
                 style: {
                     color: "#777777",
@@ -174,7 +185,7 @@ export const constructChart = (data) => {
                 },
                 color: "#4DCFE1",
                 showInLegend: false,
-                data: getSeriesValuesList(data, "previous"),
+                data: getPreviousData(data, key),
             },
             {
                 name: "Current",
@@ -185,7 +196,7 @@ export const constructChart = (data) => {
                 },
                 color: "#5C6BC0",
                 showInLegend: false,
-                data: getSeriesValuesList(data, "current"),
+                data: getCurrentData(data, key),
             },
         ],
         credits: {

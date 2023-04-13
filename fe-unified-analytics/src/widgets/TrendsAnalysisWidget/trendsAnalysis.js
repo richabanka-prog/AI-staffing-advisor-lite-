@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import styled from "styled-components";
@@ -46,13 +46,6 @@ const getPeriodCompareLegend = (option) => {
     );
 };
 
-const TRENDS_ANALYSIS_OPTIONS = [
-    { id: 1, value: "Spend" },
-    { id: 2, value: "Click" },
-    { id: 3, value: "Applies" },
-    { id: 4, value: "Hires" },
-];
-
 const PERIOD_COMPARE_OPTIONS = [
     {
         id: 1,
@@ -68,23 +61,28 @@ const PERIOD_COMPARE_OPTIONS = [
     { id: 4, value: "Same period last year" },
 ];
 
-const TrendAnalysis = ({ data: trendAnalysisData }) => {
-    const [trendAnalysisOption, setTrendAnalysisOption] = useState(
-        TRENDS_ANALYSIS_OPTIONS[0]
-    );
+const TrendAnalysis = ({ data: trendAnalysisData, options, onFilterChange }) => {
+    const [trendAnalysisOption, setTrendAnalysisOption] = useState(null);
     const [periodcompareOption, setPeriodCompareOption] = useState(
         PERIOD_COMPARE_OPTIONS[0]
     );
 
+    const onOptionChange = (option) => {
+        setTrendAnalysisOption(option);
+        if (onFilterChange) {
+            onFilterChange(option)
+        }
+    }
+
     const chartOptions = useMemo(() => {
-        if (!!trendAnalysisData?.length) {
-            const parsedData = parseData(trendAnalysisData);
-            const options = constructChart(parsedData);
+        if (trendAnalysisData?.length && trendAnalysisOption?.key) {
+            const key = trendAnalysisOption.key;
+            const options = constructChart(trendAnalysisData, key);
             return options;
         }
 
         return null;
-    }, [trendAnalysisData]);
+    }, [trendAnalysisData, trendAnalysisOption]);
 
     const dateString = useMemo(() => {
         const d = new Date();
@@ -94,7 +92,11 @@ const TrendAnalysis = ({ data: trendAnalysisData }) => {
         return `This month: 01 ${month} - ${lastDay.getDate()}, ${month}, ${year}`
     }, []);
 
-    const monthString = ``
+    useEffect(() => {
+        if (options?.length) {
+            setTrendAnalysisOption(options[0])
+        }
+    }, [options])
 
     return (
         <TrendsAnalysisContainer>
@@ -103,9 +105,11 @@ const TrendAnalysis = ({ data: trendAnalysisData }) => {
                     <HeaderLeft>
                         <Title text="Trends Analysis" />
                         <Dropdown
-                            options={TRENDS_ANALYSIS_OPTIONS}
+                            options={options}
+                            idKey='key'
+                            valueKey='display'
                             selected={trendAnalysisOption}
-                            onChange={(option) => setTrendAnalysisOption(option)}
+                            onChange={onOptionChange}
                             displayFormatter={getTrendsAnalysisLegend}
                         />
                     </HeaderLeft>
@@ -114,15 +118,16 @@ const TrendAnalysis = ({ data: trendAnalysisData }) => {
                             <Legend>
                                 {/* <span className="l2"> */}
                                 {dateString}
+                                {getPeriodCompareLegend("Preceding period")}
                                 {/* </span> */}
                             </Legend>
                         </Text>
-                        <Dropdown
+                        {/* <Dropdown
                             options={PERIOD_COMPARE_OPTIONS}
                             selected={periodcompareOption}
                             onChange={(option) => setPeriodCompareOption(option)}
                             displayFormatter={getPeriodCompareLegend}
-                        />
+                        /> */}
                     </HeaderLeft>
                 </HeaderContainer>
                 {!chartOptions && (
