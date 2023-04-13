@@ -32,6 +32,7 @@ https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/ab
 
 See the list of [contributors](https://github.com/joveo/fe-unified-analytics/contributors) who participated in this project.
 
+
 ## Acknowledgments
 
 * Hat tip to anyone whose code was used.
