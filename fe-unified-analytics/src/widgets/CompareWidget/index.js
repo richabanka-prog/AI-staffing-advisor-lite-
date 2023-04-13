@@ -39,7 +39,7 @@ const CompareWidget = ({ data, onOptionChange }) => {
         return null;
     }, [data]);
 
-    const onOptionChange = (option) => {
+    const onFilterChange = (option) => {
         setCompareOption(option);
         onOptionChange(option.value)
     }
@@ -54,7 +54,7 @@ const CompareWidget = ({ data, onOptionChange }) => {
                             <Dropdown
                                 options={COMPARE_OPTIONS}
                                 selected={compareOption}
-                                onChange={onOptionChange}
+                                onChange={onFilterChange}
                                 displayFormatter={getLegend}
                             />
                         </Filters>

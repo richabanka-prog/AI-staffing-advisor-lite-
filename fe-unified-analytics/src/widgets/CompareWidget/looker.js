@@ -4,6 +4,8 @@ import CompareWidget from '.';
 
 // import { COMPARE_DATA } from '../../constants/SampleData';
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
+import { onCompareFilterChange } from "../../Filters";
+
 
 looker.plugins.visualizations.add({
     // Id and Label are legacy properties that no longer have any function besides documenting
@@ -67,7 +69,7 @@ looker.plugins.visualizations.add({
             <div style={{ width: '100%' }}>
                 <FontStyles />
                 <GlobalStyle />
-                <CompareWidget data={data} />
+                <CompareWidget data={data} onOptionChange={onCompareFilterChange} />
             </div>,
             this._textElement
         );
