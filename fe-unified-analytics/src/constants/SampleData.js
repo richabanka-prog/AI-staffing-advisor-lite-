@@ -557,14 +557,14 @@ export const SPEND_TRENDS_DATA = [
 
 export const PERFORMANCE_METRICS = [
     {
-        "campaign_info.campaign_name": {
+        "name": {
             "value": "USA - Tier 1",
             "filterable_value": "\"USA - Tier 1\""
         },
-        "campaign_info.campaign_status": {
+        "status": {
             "value": "A"
         },
-        "campaign_info.total_campaign_budget": {
+        "budget": {
             "value": 274000,
             "rendered": "274,000",
             "filterable_value": "274000.0"
@@ -604,13 +604,13 @@ export const PERFORMANCE_METRICS = [
         }
     },
     {
-        "campaign_info.campaign_name": {
+        "name": {
             "value": "USA"
         },
-        "campaign_info.campaign_status": {
+        "status": {
             "value": "P"
         },
-        "campaign_info.total_campaign_budget": {
+        "budget": {
             "value": 208000,
             "rendered": "208,000",
             "filterable_value": "208000.0"
@@ -653,14 +653,14 @@ export const PERFORMANCE_METRICS = [
         }
     },
     {
-        "campaign_info.campaign_name": {
+        "name": {
             "value": "USA - Tier 3",
             "filterable_value": "\"USA - Tier 3\""
         },
-        "campaign_info.campaign_status": {
+        "status": {
             "value": "A"
         },
-        "campaign_info.total_campaign_budget": {
+        "budget": {
             "value": 190000,
             "rendered": "190,000",
             "filterable_value": "190000.0"
@@ -700,14 +700,14 @@ export const PERFORMANCE_METRICS = [
         }
     },
     {
-        "campaign_info.campaign_name": {
+        "name": {
             "value": "USA - Tier 4",
             "filterable_value": "\"USA - Tier 4\""
         },
-        "campaign_info.campaign_status": {
+        "status": {
             "value": "A"
         },
-        "campaign_info.total_campaign_budget": {
+        "budget": {
             "value": 122000,
             "rendered": "122,000",
             "filterable_value": "122000.0"
@@ -747,14 +747,14 @@ export const PERFORMANCE_METRICS = [
         }
     },
     {
-        "campaign_info.campaign_name": {
+        "name": {
             "value": "USA - Tier 2",
             "filterable_value": "\"USA - Tier 2\""
         },
-        "campaign_info.campaign_status": {
+        "status": {
             "value": "A"
         },
-        "campaign_info.total_campaign_budget": {
+        "budget": {
             "value": 121400,
             "rendered": "121,400",
             "filterable_value": "121400.0"
@@ -794,13 +794,13 @@ export const PERFORMANCE_METRICS = [
         }
     },
     {
-        "campaign_info.campaign_name": {
+        "name": {
             "value": "Australia"
         },
-        "campaign_info.campaign_status": {
+        "status": {
             "value": "P"
         },
-        "campaign_info.total_campaign_budget": {
+        "budget": {
             "value": 89000,
             "rendered": "89,000",
             "filterable_value": "89000.0"
@@ -840,13 +840,13 @@ export const PERFORMANCE_METRICS = [
         }
     },
     {
-        "campaign_info.campaign_name": {
+        "name": {
             "value": "Japan"
         },
-        "campaign_info.campaign_status": {
+        "status": {
             "value": "P"
         },
-        "campaign_info.total_campaign_budget": {
+        "budget": {
             "value": 40000,
             "rendered": "40,000",
             "filterable_value": "40000.0"
@@ -887,13 +887,13 @@ export const PERFORMANCE_METRICS = [
         }
     },
     {
-        "campaign_info.campaign_name": {
+        "name": {
             "value": "United Kingdom"
         },
-        "campaign_info.campaign_status": {
+        "status": {
             "value": "P"
         },
-        "campaign_info.total_campaign_budget": {
+        "budget": {
             "value": 36000,
             "rendered": "36,000",
             "filterable_value": "36000.0"
@@ -933,13 +933,13 @@ export const PERFORMANCE_METRICS = [
         }
     },
     {
-        "campaign_info.campaign_name": {
+        "name": {
             "value": "Canada"
         },
-        "campaign_info.campaign_status": {
+        "status": {
             "value": "A"
         },
-        "campaign_info.total_campaign_budget": {
+        "budget": {
             "value": 34000,
             "rendered": "34,000",
             "filterable_value": "34000.0"
@@ -979,13 +979,13 @@ export const PERFORMANCE_METRICS = [
         }
     },
     {
-        "campaign_info.campaign_name": {
+        "name": {
             "value": "Brazil"
         },
-        "campaign_info.campaign_status": {
+        "status": {
             "value": "P"
         },
-        "campaign_info.total_campaign_budget": {
+        "budget": {
             "value": 32000,
             "rendered": "32,000",
             "filterable_value": "32000.0"
@@ -1028,13 +1028,13 @@ export const PERFORMANCE_METRICS = [
         }
     },
     {
-        "campaign_info.campaign_name": {
+        "name": {
             "value": "New Zealand"
         },
-        "campaign_info.campaign_status": {
+        "status": {
             "value": "P"
         },
-        "campaign_info.total_campaign_budget": {
+        "budget": {
             "value": 20000,
             "rendered": "20,000",
             "filterable_value": "20000.0"
@@ -1077,13 +1077,13 @@ export const PERFORMANCE_METRICS = [
         }
     },
     {
-        "campaign_info.campaign_name": {
+        "name": {
             "value": "Argentina"
         },
-        "campaign_info.campaign_status": {
+        "status": {
             "value": "P"
         },
-        "campaign_info.total_campaign_budget": {
+        "budget": {
             "value": 15000,
             "rendered": "15,000",
             "filterable_value": "15000.0"
@@ -1123,13 +1123,13 @@ export const PERFORMANCE_METRICS = [
         }
     },
     {
-        "campaign_info.campaign_name": {
+        "name": {
             "value": "Canada"
         },
-        "campaign_info.campaign_status": {
+        "status": {
             "value": "P"
         },
-        "campaign_info.total_campaign_budget": {
+        "budget": {
             "value": 12800,
             "rendered": "12,800",
             "filterable_value": "12800.0"
@@ -1172,13 +1172,13 @@ export const PERFORMANCE_METRICS = [
         }
     },
     {
-        "campaign_info.campaign_name": {
+        "name": {
             "value": "Spain"
         },
-        "campaign_info.campaign_status": {
+        "status": {
             "value": "P"
         },
-        "campaign_info.total_campaign_budget": {
+        "budget": {
             "value": 5000,
             "rendered": "5,000",
             "filterable_value": "5000.0"
@@ -1218,13 +1218,13 @@ export const PERFORMANCE_METRICS = [
         }
     },
     {
-        "campaign_info.campaign_name": {
+        "name": {
             "value": "USA"
         },
-        "campaign_info.campaign_status": {
+        "status": {
             "value": "A"
         },
-        "campaign_info.total_campaign_budget": {
+        "budget": {
             "value": 3900,
             "rendered": "3,900",
             "filterable_value": "3900.0"
@@ -1266,15 +1266,15 @@ export const PERFORMANCE_METRICS = [
         }
     },
     {
-        "campaign_info.campaign_name": {
+        "name": {
             "value": null,
             "filterable_value": "NULL"
         },
-        "campaign_info.campaign_status": {
+        "status": {
             "value": null,
             "filterable_value": "NULL"
         },
-        "campaign_info.total_campaign_budget": {
+        "budget": {
             "value": 0,
             "filterable_value": "0.0"
         },
@@ -1316,13 +1316,13 @@ export const PERFORMANCE_METRICS = [
         }
     },
     {
-        "campaign_info.campaign_name": {
+        "name": {
             "value": "Default Campaign"
         },
-        "campaign_info.campaign_status": {
+        "status": {
             "value": "P"
         },
-        "campaign_info.total_campaign_budget": {
+        "budget": {
             "value": 0,
             "filterable_value": "0.0"
         },
@@ -1606,106 +1606,288 @@ export const COMPARE_DATA = [
 export const TRENDS_ANALYSIS_DATA = [
     {
         "trend_comparison.modified_date": {
-            "value": "2023-04-05"
+            "value": "2023-04-13"
         },
         "trend_comparison.Spend": {
             "Current": {
-                "value": 2096.9665312791785,
-                "rendered": "2,096.9665312791785"
+                "value": 4205.252882936508,
+                "rendered": "4,205.252882936508"
             },
             "Previous": {
-                "value": 37527.42282739427,
-                "rendered": "37,527.42282739427"
+                "value": 10818.200018106569,
+                "rendered": "10,818.200018106569"
+            }
+        },
+        "trend_comparison.Applies": {
+            "Current": {
+                "value": 78
+            },
+            "Previous": {
+                "value": 139
+            }
+        },
+        "trend_comparison.Clicks": {
+            "Current": {
+                "value": 3746,
+                "rendered": "3,746"
+            },
+            "Previous": {
+                "value": 7251,
+                "rendered": "7,251"
+            }
+        },
+        "trend_comparison.Hires": {
+            "Current": {
+                "value": 0
+            },
+            "Previous": {
+                "value": 1
             }
         }
     },
     {
         "trend_comparison.modified_date": {
-            "value": "2023-04-04"
+            "value": "2023-04-12"
         },
         "trend_comparison.Spend": {
             "Current": {
-                "value": 14897.630770160724,
-                "rendered": "14,897.630770160724"
+                "value": 18908.825655555556,
+                "rendered": "18,908.825655555556"
             },
             "Previous": {
-                "value": 36830.692482742525,
-                "rendered": "36,830.692482742525"
+                "value": 11256.496091199813,
+                "rendered": "11,256.496091199813"
+            }
+        },
+        "trend_comparison.Applies": {
+            "Current": {
+                "value": 311
+            },
+            "Previous": {
+                "value": 110
+            }
+        },
+        "trend_comparison.Clicks": {
+            "Current": {
+                "value": 16281,
+                "rendered": "16,281"
+            },
+            "Previous": {
+                "value": 4821,
+                "rendered": "4,821"
+            }
+        },
+        "trend_comparison.Hires": {
+            "Current": {
+                "value": 0
+            },
+            "Previous": {
+                "value": 2
             }
         }
     },
     {
         "trend_comparison.modified_date": {
-            "value": "2023-04-03"
+            "value": "2023-04-11"
         },
         "trend_comparison.Spend": {
             "Current": {
-                "value": 20903.175573960118,
-                "rendered": "20,903.175573960118"
+                "value": 22844.828735224088,
+                "rendered": "22,844.828735224088"
             },
             "Previous": {
-                "value": 31543.847449728466,
-                "rendered": "31,543.847449728466"
+                "value": 14846.50965904961,
+                "rendered": "14,846.50965904961"
+            }
+        },
+        "trend_comparison.Applies": {
+            "Current": {
+                "value": 353
+            },
+            "Previous": {
+                "value": 198
+            }
+        },
+        "trend_comparison.Clicks": {
+            "Current": {
+                "value": 19057,
+                "rendered": "19,057"
+            },
+            "Previous": {
+                "value": 2571,
+                "rendered": "2,571"
+            }
+        },
+        "trend_comparison.Hires": {
+            "Current": {
+                "value": 0
+            },
+            "Previous": {
+                "value": 1
             }
         }
     },
     {
         "trend_comparison.modified_date": {
-            "value": "2023-04-02"
+            "value": "2023-04-10"
         },
         "trend_comparison.Spend": {
             "Current": {
-                "value": 14389.531566459771,
-                "rendered": "14,389.531566459771"
+                "value": 15895.881388888887,
+                "rendered": "15,895.881388888887"
             },
             "Previous": {
-                "value": 26602.550352754435,
-                "rendered": "26,602.550352754435"
+                "value": 20864.090018404557,
+                "rendered": "20,864.090018404557"
+            }
+        },
+        "trend_comparison.Applies": {
+            "Current": {
+                "value": 284
+            },
+            "Previous": {
+                "value": 300
+            }
+        },
+        "trend_comparison.Clicks": {
+            "Current": {
+                "value": 12962,
+                "rendered": "12,962"
+            },
+            "Previous": {
+                "value": 4959,
+                "rendered": "4,959"
+            }
+        },
+        "trend_comparison.Hires": {
+            "Current": {
+                "value": 0
+            },
+            "Previous": {
+                "value": 0
             }
         }
     },
     {
         "trend_comparison.modified_date": {
-            "value": "2023-04-01"
+            "value": "2023-04-09"
         },
         "trend_comparison.Spend": {
             "Current": {
-                "value": 14566.872176704015,
-                "rendered": "14,566.872176704015"
+                "value": 10536.76626322795,
+                "rendered": "10,536.76626322795"
             },
             "Previous": {
-                "value": 22779.908323902895,
-                "rendered": "22,779.908323902895"
+                "value": 14362.961566459773,
+                "rendered": "14,362.961566459773"
+            }
+        },
+        "trend_comparison.Applies": {
+            "Current": {
+                "value": 187
+            },
+            "Previous": {
+                "value": 150
+            }
+        },
+        "trend_comparison.Clicks": {
+            "Current": {
+                "value": 9311,
+                "rendered": "9,311"
+            },
+            "Previous": {
+                "value": 3800,
+                "rendered": "3,800"
+            }
+        },
+        "trend_comparison.Hires": {
+            "Current": {
+                "value": 0
+            },
+            "Previous": {
+                "value": 0
             }
         }
     },
     {
         "trend_comparison.modified_date": {
-            "value": "2023-03-31"
+            "value": "2023-04-08"
         },
         "trend_comparison.Spend": {
             "Current": {
+                "value": 11433.51904975923,
+                "rendered": "11,433.51904975923"
+            },
+            "Previous": {
+                "value": 14542.045706115781,
+                "rendered": "14,542.045706115781"
+            }
+        },
+        "trend_comparison.Applies": {
+            "Current": {
+                "value": 155
+            },
+            "Previous": {
+                "value": 158
+            }
+        },
+        "trend_comparison.Clicks": {
+            "Current": {
+                "value": 10236,
+                "rendered": "10,236"
+            },
+            "Previous": {
+                "value": 6097,
+                "rendered": "6,097"
+            }
+        },
+        "trend_comparison.Hires": {
+            "Current": {
+                "value": 0
+            },
+            "Previous": {
+                "value": 0
+            }
+        }
+    },
+    {
+        "trend_comparison.modified_date": {
+            "value": "2023-04-07"
+        },
+        "trend_comparison.Spend": {
+            "Current": {
+                "value": 11785.26170110576,
+                "rendered": "11,785.26170110576"
+            },
+            "Previous": {
                 "value": 31676.272377497466,
                 "rendered": "31,676.272377497466"
-            },
-            "Previous": {
-                "value": 27044.880203540743,
-                "rendered": "27,044.880203540743"
             }
-        }
-    },
-    {
-        "trend_comparison.modified_date": {
-            "value": "2023-03-30"
         },
-        "trend_comparison.Spend": {
+        "trend_comparison.Applies": {
             "Current": {
-                "value": 27608.790689571688,
-                "rendered": "27,608.790689571688"
+                "value": 166
             },
             "Previous": {
-                "value": 25476.379008309992,
-                "rendered": "25,476.379008309992"
+                "value": 241
+            }
+        },
+        "trend_comparison.Clicks": {
+            "Current": {
+                "value": 7801,
+                "rendered": "7,801"
+            },
+            "Previous": {
+                "value": 16757,
+                "rendered": "16,757"
+            }
+        },
+        "trend_comparison.Hires": {
+            "Current": {
+                "value": 0
+            },
+            "Previous": {
+                "value": 1
             }
         }
     }
@@ -2125,358 +2307,358 @@ export const HIRING_FUNNEL_DATA = [
 export const SOURCE_WISE_SPEND = [
     {
         "view_combined_event.date": {
-            "value": "2023-03-31"
+            "value": "2023-04-13"
         },
         "view_combined_event.Spend": {
-            "Galois": {
-                "value": 10490,
-                "rendered": "10,490.00",
-                "filterable_value": "10490.0"
+            "Talroo": {
+                "value": 351.69,
+                "rendered": "351.69"
             },
-            "Joveo Exchange CPC USD": {
-                "value": 17144.042377497466,
-                "rendered": "17,144.04"
+            "Snagajob": {
+                "value": 536.78,
+                "rendered": "536.78"
             },
-            "LinkedIn Organic": {
+            "LinkedIn-Organic": {
                 "value": 0,
                 "rendered": "0.00",
                 "filterable_value": "0.0"
             },
-            "Snagajob - CPC": {
-                "value": 736.0300000000001,
-                "rendered": "736.03"
+            "JoveoExchange": {
+                "value": 1508.845882936508,
+                "rendered": "1,508.85"
             },
-            "Talroo CPC USD": {
-                "value": 3306.2,
-                "rendered": "3,306.20"
+            "Galois": {
+                "value": 0,
+                "rendered": "0.00",
+                "filterable_value": "0.0"
             }
         },
         "cumulative_spend": {
-            "Galois": {
-                "value": 10490,
-                "rendered": "10490"
+            "Talroo": {
+                "value": 351.69,
+                "rendered": "351.69"
             },
-            "Joveo Exchange CPC USD": {
-                "value": 17144.042377497466,
-                "rendered": "17144.042377497466"
+            "Snagajob": {
+                "value": 536.78,
+                "rendered": "536.78"
             },
-            "LinkedIn Organic": {
+            "LinkedIn-Organic": {
                 "value": 0,
                 "rendered": "0"
             },
-            "Snagajob - CPC": {
-                "value": 736.0300000000001,
-                "rendered": "736.0300000000001"
+            "JoveoExchange": {
+                "value": 1508.845882936508,
+                "rendered": "1508.845882936508"
             },
-            "Talroo CPC USD": {
-                "value": 3306.2,
-                "rendered": "3306.2"
+            "Galois": {
+                "value": 0,
+                "rendered": "0"
             }
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-01"
+            "value": "2023-04-12"
         },
         "view_combined_event.Spend": {
-            "Galois": {
-                "value": 6935,
-                "rendered": "6,935.00",
-                "filterable_value": "6935.0"
+            "Talroo": {
+                "value": 2716.54,
+                "rendered": "2,716.54"
             },
-            "Joveo Exchange CPC USD": {
-                "value": 4785.707176704015,
-                "rendered": "4,785.71"
+            "Snagajob": {
+                "value": 3470.13,
+                "rendered": "3,470.13"
             },
-            "LinkedIn Organic": {
+            "LinkedIn-Organic": {
                 "value": 0,
                 "rendered": "0.00",
                 "filterable_value": "0.0"
             },
-            "Snagajob - CPC": {
-                "value": 600.92,
-                "rendered": "600.92"
+            "JoveoExchange": {
+                "value": 12647.155655555556,
+                "rendered": "12,647.16"
             },
-            "Talroo CPC USD": {
-                "value": 2243.87,
-                "rendered": "2,243.87"
+            "Galois": {
+                "value": 75,
+                "rendered": "75.00",
+                "filterable_value": "75.0"
             }
         },
         "cumulative_spend": {
-            "Galois": {
-                "value": 17425,
-                "rendered": "17425"
+            "Talroo": {
+                "value": 3068.23,
+                "rendered": "3068.23"
             },
-            "Joveo Exchange CPC USD": {
-                "value": 21929.74955420148,
-                "rendered": "21929.74955420148"
+            "Snagajob": {
+                "value": 4006.91,
+                "rendered": "4006.91"
             },
-            "LinkedIn Organic": {
+            "LinkedIn-Organic": {
                 "value": 0,
                 "rendered": "0"
             },
-            "Snagajob - CPC": {
-                "value": 1336.95,
-                "rendered": "1336.95"
+            "JoveoExchange": {
+                "value": 14156.001538492064,
+                "rendered": "14156.001538492064"
             },
-            "Talroo CPC USD": {
-                "value": 5550.07,
-                "rendered": "5550.07"
+            "Galois": {
+                "value": 75,
+                "rendered": "75"
             }
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-02"
+            "value": "2023-04-11"
         },
         "view_combined_event.Spend": {
-            "Galois": {
-                "value": 8555,
-                "rendered": "8,555.00",
-                "filterable_value": "8555.0"
+            "Talroo": {
+                "value": 2528.7400000000002,
+                "rendered": "2,528.74"
             },
-            "Joveo Exchange CPC USD": {
-                "value": 3020.4615664597713,
-                "rendered": "3,020.46"
+            "Snagajob": {
+                "value": 3904.67,
+                "rendered": "3,904.67"
             },
-            "LinkedIn Organic": {
+            "LinkedIn-Organic": {
                 "value": 0,
                 "rendered": "0.00",
                 "filterable_value": "0.0"
             },
-            "Snagajob - CPC": {
-                "value": 766.13,
-                "rendered": "766.13"
+            "JoveoExchange": {
+                "value": 16411.418735224088,
+                "rendered": "16,411.42"
             },
-            "Talroo CPC USD": {
-                "value": 2038.68,
-                "rendered": "2,038.68"
+            "Galois": {
+                "value": 0,
+                "rendered": "0.00",
+                "filterable_value": "0.0"
             }
         },
         "cumulative_spend": {
-            "Galois": {
-                "value": 25980,
-                "rendered": "25980"
+            "Talroo": {
+                "value": 5596.97,
+                "rendered": "5596.97"
             },
-            "Joveo Exchange CPC USD": {
-                "value": 24950.211120661254,
-                "rendered": "24950.211120661254"
+            "Snagajob": {
+                "value": 7911.58,
+                "rendered": "7911.58"
             },
-            "LinkedIn Organic": {
+            "LinkedIn-Organic": {
                 "value": 0,
                 "rendered": "0"
             },
-            "Snagajob - CPC": {
-                "value": 2103.08,
-                "rendered": "2103.08"
+            "JoveoExchange": {
+                "value": 30567.420273716154,
+                "rendered": "30567.420273716154"
             },
-            "Talroo CPC USD": {
-                "value": 7588.75,
-                "rendered": "7588.75"
+            "Galois": {
+                "value": 75,
+                "rendered": "75"
             }
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-03"
+            "value": "2023-04-10"
         },
         "view_combined_event.Spend": {
-            "Galois": {
-                "value": 12200,
-                "rendered": "12,200.00",
-                "filterable_value": "12200.0"
+            "Talroo": {
+                "value": 2763.62,
+                "rendered": "2,763.62"
             },
-            "Joveo Exchange CPC USD": {
-                "value": 3478.695573960112,
-                "rendered": "3,478.70"
+            "Snagajob": {
+                "value": 3168.06,
+                "rendered": "3,168.06"
             },
-            "LinkedIn Organic": {
+            "LinkedIn-Organic": {
                 "value": 0,
                 "rendered": "0.00",
                 "filterable_value": "0.0"
             },
-            "Snagajob - CPC": {
-                "value": 2112.2,
-                "rendered": "2,112.20"
+            "JoveoExchange": {
+                "value": 9764.201388888889,
+                "rendered": "9,764.20"
             },
-            "Talroo CPC USD": {
-                "value": 3112.2799999999997,
-                "rendered": "3,112.28"
+            "Galois": {
+                "value": 200,
+                "rendered": "200.00",
+                "filterable_value": "200.0"
             }
         },
         "cumulative_spend": {
-            "Galois": {
-                "value": 38180,
-                "rendered": "38180"
+            "Talroo": {
+                "value": 8360.59,
+                "rendered": "8360.59"
             },
-            "Joveo Exchange CPC USD": {
-                "value": 28428.906694621364,
-                "rendered": "28428.906694621364"
+            "Snagajob": {
+                "value": 11079.64,
+                "rendered": "11079.64"
             },
-            "LinkedIn Organic": {
+            "LinkedIn-Organic": {
                 "value": 0,
                 "rendered": "0"
             },
-            "Snagajob - CPC": {
-                "value": 4215.28,
-                "rendered": "4215.28"
+            "JoveoExchange": {
+                "value": 40331.621662605045,
+                "rendered": "40331.621662605045"
             },
-            "Talroo CPC USD": {
-                "value": 10701.029999999999,
-                "rendered": "10701.029999999999"
+            "Galois": {
+                "value": 275,
+                "rendered": "275"
             }
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-04"
+            "value": "2023-04-09"
         },
         "view_combined_event.Spend": {
-            "Galois": {
-                "value": 8190,
-                "rendered": "8,190.00",
-                "filterable_value": "8190.0"
+            "Talroo": {
+                "value": 1354.25,
+                "rendered": "1,354.25"
             },
-            "Joveo Exchange CPC USD": {
-                "value": 1722.3307701607234,
-                "rendered": "1,722.33"
+            "Snagajob": {
+                "value": 1924.75,
+                "rendered": "1,924.75"
             },
-            "LinkedIn Organic": {
+            "LinkedIn-Organic": {
                 "value": 0,
                 "rendered": "0.00",
                 "filterable_value": "0.0"
             },
-            "Snagajob - CPC": {
-                "value": 1944.44,
-                "rendered": "1,944.44"
+            "JoveoExchange": {
+                "value": 7157.76626322795,
+                "rendered": "7,157.77"
             },
-            "Talroo CPC USD": {
-                "value": 3040.86,
-                "rendered": "3,040.86"
+            "Galois": {
+                "value": 100,
+                "rendered": "100.00",
+                "filterable_value": "100.0"
             }
         },
         "cumulative_spend": {
-            "Galois": {
-                "value": 46370,
-                "rendered": "46370"
+            "Talroo": {
+                "value": 9714.84,
+                "rendered": "9714.84"
             },
-            "Joveo Exchange CPC USD": {
-                "value": 30151.237464782087,
-                "rendered": "30151.237464782087"
+            "Snagajob": {
+                "value": 13004.39,
+                "rendered": "13004.39"
             },
-            "LinkedIn Organic": {
+            "LinkedIn-Organic": {
                 "value": 0,
                 "rendered": "0"
             },
-            "Snagajob - CPC": {
-                "value": 6159.719999999999,
-                "rendered": "6159.719999999999"
+            "JoveoExchange": {
+                "value": 47489.387925833,
+                "rendered": "47489.387925833"
             },
-            "Talroo CPC USD": {
-                "value": 13741.89,
-                "rendered": "13741.89"
+            "Galois": {
+                "value": 375,
+                "rendered": "375"
             }
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-05"
+            "value": "2023-04-08"
         },
         "view_combined_event.Spend": {
-            "Galois": {
-                "value": 1380,
-                "rendered": "1,380.00",
-                "filterable_value": "1380.0"
+            "Talroo": {
+                "value": 1790.5,
+                "rendered": "1,790.50"
             },
-            "Joveo Exchange CPC USD": {
-                "value": 4243.616091199813,
-                "rendered": "4,243.62"
+            "Snagajob": {
+                "value": 2320.37,
+                "rendered": "2,320.37"
             },
-            "LinkedIn Organic": {
+            "LinkedIn-Organic": {
                 "value": 0,
                 "rendered": "0.00",
                 "filterable_value": "0.0"
             },
-            "Snagajob - CPC": {
-                "value": 2227.8,
-                "rendered": "2,227.80"
+            "JoveoExchange": {
+                "value": 7082.6490497592295,
+                "rendered": "7,082.65"
             },
-            "Talroo CPC USD": {
-                "value": 3513.29,
-                "rendered": "3,513.29"
+            "Galois": {
+                "value": 240,
+                "rendered": "240.00",
+                "filterable_value": "240.0"
             }
         },
         "cumulative_spend": {
-            "Galois": {
-                "value": 47750,
-                "rendered": "47750"
+            "Talroo": {
+                "value": 11505.34,
+                "rendered": "11505.34"
             },
-            "Joveo Exchange CPC USD": {
-                "value": 34394.8535559819,
-                "rendered": "34394.8535559819"
+            "Snagajob": {
+                "value": 15324.759999999998,
+                "rendered": "15324.759999999998"
             },
-            "LinkedIn Organic": {
+            "LinkedIn-Organic": {
                 "value": 0,
                 "rendered": "0"
             },
-            "Snagajob - CPC": {
-                "value": 8387.52,
-                "rendered": "8387.52"
+            "JoveoExchange": {
+                "value": 54572.03697559223,
+                "rendered": "54572.03697559223"
             },
-            "Talroo CPC USD": {
-                "value": 17255.18,
-                "rendered": "17255.18"
+            "Galois": {
+                "value": 615,
+                "rendered": "615"
             }
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-06"
+            "value": "2023-04-07"
         },
         "view_combined_event.Spend": {
-            "Galois": {
-                "value": 220,
-                "rendered": "220.00",
-                "filterable_value": "220.0"
+            "Talroo": {
+                "value": 2355.29,
+                "rendered": "2,355.29"
             },
-            "Joveo Exchange CPC USD": {
-                "value": 616.6921388888888,
-                "rendered": "616.69"
+            "Snagajob": {
+                "value": 2158.3,
+                "rendered": "2,158.30"
             },
-            "LinkedIn Organic": {
+            "LinkedIn-Organic": {
                 "value": 0,
                 "rendered": "0.00",
                 "filterable_value": "0.0"
             },
-            "Snagajob - CPC": {
-                "value": 325.08,
-                "rendered": "325.08"
+            "JoveoExchange": {
+                "value": 7041.671701105761,
+                "rendered": "7,041.67"
             },
-            "Talroo CPC USD": {
-                "value": 291.69,
-                "rendered": "291.69"
+            "Galois": {
+                "value": 230,
+                "rendered": "230.00",
+                "filterable_value": "230.0"
             }
         },
         "cumulative_spend": {
-            "Galois": {
-                "value": 47970,
-                "rendered": "47970"
+            "Talroo": {
+                "value": 13860.630000000001,
+                "rendered": "13860.630000000001"
             },
-            "Joveo Exchange CPC USD": {
-                "value": 35011.54569487079,
-                "rendered": "35011.54569487079"
+            "Snagajob": {
+                "value": 17483.059999999998,
+                "rendered": "17483.059999999998"
             },
-            "LinkedIn Organic": {
+            "LinkedIn-Organic": {
                 "value": 0,
                 "rendered": "0"
             },
-            "Snagajob - CPC": {
-                "value": 8712.6,
-                "rendered": "8712.6"
+            "JoveoExchange": {
+                "value": 61613.70867669799,
+                "rendered": "61613.70867669799"
             },
-            "Talroo CPC USD": {
-                "value": 17546.87,
-                "rendered": "17546.87"
+            "Galois": {
+                "value": 845,
+                "rendered": "845"
             }
         }
     }
@@ -2539,6 +2721,15 @@ export const RATIONAL_DISTRIBUTION = [
             "value": "00:00 - 03:00",
             "filterable_value": "\"00:00 - 03:00\""
         },
+        "view_tracking_event.Applies": {
+            "value": 0
+        },
+        "view_tracking_event.Clicks": {
+            "value": 0
+        },
+        "view_tracking_event.Hires": {
+            "value": 0
+        },
         "view_tracking_event.day_of_week": {
             "value": "Tue"
         },
@@ -2559,6 +2750,15 @@ export const RATIONAL_DISTRIBUTION = [
         "view_tracking_event.time_split": {
             "value": "00:00 - 03:00",
             "filterable_value": "\"00:00 - 03:00\""
+        },
+        "view_tracking_event.Applies": {
+            "value": 123
+        },
+        "view_tracking_event.Clicks": {
+            "value": 23
+        },
+        "view_tracking_event.Hires": {
+            "value": 12
         },
         "view_tracking_event.day_of_week": {
             "value": "Tue"
@@ -2581,6 +2781,15 @@ export const RATIONAL_DISTRIBUTION = [
             "value": "00:00 - 03:00",
             "filterable_value": "\"00:00 - 03:00\""
         },
+        "view_tracking_event.Applies": {
+            "value": 34
+        },
+        "view_tracking_event.Clicks": {
+            "value": 4
+        },
+        "view_tracking_event.Hires": {
+            "value": 55
+        },
         "view_tracking_event.day_of_week": {
             "value": "Tue"
         },
@@ -2601,6 +2810,15 @@ export const RATIONAL_DISTRIBUTION = [
         "view_tracking_event.time_split": {
             "value": "00:00 - 03:00",
             "filterable_value": "\"00:00 - 03:00\""
+        },
+        "view_tracking_event.Applies": {
+            "value": 45
+        },
+        "view_tracking_event.Clicks": {
+            "value": 23
+        },
+        "view_tracking_event.Hires": {
+            "value": 11
         },
         "view_tracking_event.day_of_week": {
             "value": "Sun"
@@ -2623,6 +2841,15 @@ export const RATIONAL_DISTRIBUTION = [
             "value": "00:00 - 03:00",
             "filterable_value": "\"00:00 - 03:00\""
         },
+        "view_tracking_event.Applies": {
+            "value": 45
+        },
+        "view_tracking_event.Clicks": {
+            "value": 2
+        },
+        "view_tracking_event.Hires": {
+            "value": 11
+        },
         "view_tracking_event.day_of_week": {
             "value": "Mon"
         },
@@ -2644,6 +2871,15 @@ export const RATIONAL_DISTRIBUTION = [
             "value": "00:00 - 03:00",
             "filterable_value": "\"00:00 - 03:00\""
         },
+        "view_tracking_event.Applies": {
+            "value": 87
+        },
+        "view_tracking_event.Clicks": {
+            "value": 45
+        },
+        "view_tracking_event.Hires": {
+            "value": 99
+        },
         "view_tracking_event.day_of_week": {
             "value": "Sun"
         },
@@ -2664,6 +2900,15 @@ export const RATIONAL_DISTRIBUTION = [
         "view_tracking_event.time_split": {
             "value": "00:00 - 03:00",
             "filterable_value": "\"00:00 - 03:00\""
+        },
+        "view_tracking_event.Applies": {
+            "value": 17
+        },
+        "view_tracking_event.Clicks": {
+            "value": 2
+        },
+        "view_tracking_event.Hires": {
+            "value": 1
         },
         "view_tracking_event.day_of_week": {
             "value": "Fri"
@@ -2688,6 +2933,15 @@ export const RATIONAL_DISTRIBUTION = [
             "value": "00:00 - 03:00",
             "filterable_value": "\"00:00 - 03:00\""
         },
+        "view_tracking_event.Applies": {
+            "value": 67
+        },
+        "view_tracking_event.Clicks": {
+            "value": 67
+        },
+        "view_tracking_event.Hires": {
+            "value": 12
+        },
         "view_tracking_event.day_of_week": {
             "value": "Sat"
         },
@@ -2708,6 +2962,15 @@ export const RATIONAL_DISTRIBUTION = [
         "view_tracking_event.time_split": {
             "value": "00:00 - 03:00",
             "filterable_value": "\"00:00 - 03:00\""
+        },
+        "view_tracking_event.Applies": {
+            "value": 67
+        },
+        "view_tracking_event.Clicks": {
+            "value": 32
+        },
+        "view_tracking_event.Hires": {
+            "value": 11
         },
         "view_tracking_event.day_of_week": {
             "value": "Sat"
@@ -2730,6 +2993,15 @@ export const RATIONAL_DISTRIBUTION = [
             "value": "00:00 - 03:00",
             "filterable_value": "\"00:00 - 03:00\""
         },
+        "view_tracking_event.Applies": {
+            "value": 87
+        },
+        "view_tracking_event.Clicks": {
+            "value": 90
+        },
+        "view_tracking_event.Hires": {
+            "value": 43
+        },
         "view_tracking_event.day_of_week": {
             "value": "Sun"
         },
@@ -2750,6 +3022,15 @@ export const RATIONAL_DISTRIBUTION = [
         "view_tracking_event.time_split": {
             "value": "00:00 - 03:00",
             "filterable_value": "\"00:00 - 03:00\""
+        },
+        "view_tracking_event.Applies": {
+            "value": 12
+        },
+        "view_tracking_event.Clicks": {
+            "value": 45
+        },
+        "view_tracking_event.Hires": {
+            "value": 76
         },
         "view_tracking_event.day_of_week": {
             "value": "Sun"

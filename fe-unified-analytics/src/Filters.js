@@ -17,5 +17,12 @@ export const onCompareFilterChange = (option) => {
         'MetricInput': option
     }
     window.parent.parent.postMessage(eventData, '*')
+}
 
+export const onPerformanceMetricsFilterChange = (option) => {
+    console.log('option', option);
+    const eventData = {
+        'MetricInput': option
+    }
+    window.parent.parent.postMessage(eventData, '*')
 }
