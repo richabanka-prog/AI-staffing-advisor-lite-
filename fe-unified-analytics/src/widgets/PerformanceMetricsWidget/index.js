@@ -22,13 +22,24 @@ const getCampaignElement = (data) => (
     </Campaign>
 )
 
-const PerformanceMetrics = ({ data }) => {
+const PerformanceMetrics = ({ data, options, onOptionChange }) => {
     const [metricOption, setMetricOption] = useState(METRICS_OPTIONS[0]);
     const [page, setPage] = useState(1);
     const [filter, setFilter] = useState('');
 
+    const onFilterChange = (option) => {
+        console.log('opt', option)
+        setFilter(option);
+        if (onOptionChange) {
+            onOptionChange(option);
+        }
+    }
+
     const filteredData = useMemo(() => {
-        return data.slice((page - 1) * 10, ((page - 1) * 10) + 10)
+        if (data?.length) {
+            return data.slice((page - 1) * 10, ((page - 1) * 10) + 10)
+        }
+        return [];
     }, [page]);
 
     const tableData = useMemo(() => {
@@ -85,7 +96,12 @@ const PerformanceMetrics = ({ data }) => {
         return null;
     }, [filteredData]);
 
-    const pageCount = useMemo(() => Math.ceil(data.length / 10) || 1, [data]);
+    const pageCount = useMemo(() => {
+        if (data?.length) {
+            return Math.ceil(data.length / 10) || 1
+        }
+        return 0;
+    }, [data]);
 
     const columns = useMemo(() => {
         return [metricOption.value, ...COMMON_COLUMNS];
@@ -105,7 +121,8 @@ const PerformanceMetrics = ({ data }) => {
                     /> */}
                 </TitleContainer>
                 <PerformanceFilters
-                    onFilterChange={setFilter}
+                    options={options}
+                    onFilterChange={onFilterChange}
                 />
             </HeaderContainer>
             <Table
