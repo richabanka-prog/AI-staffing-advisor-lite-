@@ -8,3 +8,14 @@ export const PERFORMANCE_METRICS_FILTERS = [
     { key: 'highCPA', title: 'High CPA' },
     { key: 'lowCTA', title: 'Low CTA %' },
 ]
+
+export const COMPARE_OPTIONS = [
+    {
+        keys: ['view_combined_event.Spend', 'sponsored_job_count.sponsored_jobs_count'],
+        display: 'Spend vs Jobs',
+    },
+    // {
+    //     keys: ['view_combined_event.Applies', 'sponsored_job_count.sponsored_jobs_count'],
+    //     display: 'Applies vs Jobs',
+    // }
+]

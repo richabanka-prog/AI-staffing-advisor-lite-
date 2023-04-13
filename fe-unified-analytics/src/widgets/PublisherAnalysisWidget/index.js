@@ -29,14 +29,15 @@ const PublisherAnalysisWidget = ({ data }) => {
     const chartOptions = useMemo(() => {
         if (!!data?.length) {
             const parsedData = parseData(data);
-            const options = constructChart(parsedData);
+            const [key1, _, key2] = compareOption.value.split(' ');
+            const options = constructChart(parsedData, key1.toLowerCase());
             const legends = getLegends(parsedData);
-            const circles = generateCircles(data);
+            const circles = generateCircles(parsedData, key2.toLowerCase());
             return { options, legends, circles }
         }
 
         return null;
-    }, [data]);
+    }, [data, compareOption]);
 
     return (
         <PublisherAnalysisContainer>

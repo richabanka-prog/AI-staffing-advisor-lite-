@@ -5,7 +5,7 @@ import CompareWidget from '.';
 // import { COMPARE_DATA } from '../../constants/SampleData';
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { onCompareFilterChange } from "../../Filters";
-
+import { COMPARE_OPTIONS } from '../../constants/AppConstants';
 
 looker.plugins.visualizations.add({
     // Id and Label are legacy properties that no longer have any function besides documenting
@@ -14,7 +14,12 @@ looker.plugins.visualizations.add({
     id: "react_test",
     label: "React Test",
     options: {
-
+        filters: {
+            type: "string",
+            label: "Filters",
+            display: "text",
+            default: JSON.stringify(COMPARE_OPTIONS)
+        }
     },
     // Set up the initial state of the visualization
     create: function (element, config) {
@@ -35,7 +40,7 @@ looker.plugins.visualizations.add({
 
         // Render to the target element
         this.chart = ReactDOM.render(
-            <CompareWidget />,
+            <CompareWidget options={COMPARE_OPTIONS} />,
             this._textElement
         );
 
@@ -45,6 +50,7 @@ looker.plugins.visualizations.add({
         // Clear any errors from previous updates
         this.clearErrors();
 
+        console.log('filters', config)
         // Throw some errors and exit if the shape of the data isn't what this chart needs
         if (queryResponse.fields.dimensions.length == 0) {
             // this.addError({ title: "No Dimensions", message: "This chart requires dimensions." });
@@ -63,13 +69,18 @@ looker.plugins.visualizations.add({
         // let firstRow = data[0];
         // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
         console.log("data compare >>>>>>", data);
+        let filters = null;
+        if (config.filters) {
+            filters = JSON.parse(config.filters)
+        }
+        console.log('filter', filters)
 
         // Finally update the state with our new data
         this.chart = ReactDOM.render(
             <div style={{ width: '100%' }}>
                 <FontStyles />
                 <GlobalStyle />
-                <CompareWidget data={data} onOptionChange={onCompareFilterChange} />
+                <CompareWidget data={data} onOptionChange={onCompareFilterChange} options={filters} />
             </div>,
             this._textElement
         );

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official';
 
@@ -16,33 +16,34 @@ const getLegend = (option) => {
     </Legend>
 }
 
-const COMPARE_OPTIONS = [
-    { id: 1, value: 'Spend vs Jobs' },
-    { id: 2, value: 'Applies vs Job' },
-    { id: 3, value: 'Click vs Job' },
-    { id: 4, value: 'Spend vs CTA' },
-    { id: 5, value: 'Applies vs CTA' }
-]
-
-
-const CompareWidget = ({ data, onOptionChange }) => {
-    const [compareOption, setCompareOption] = useState(COMPARE_OPTIONS[0]);
+const CompareWidget = ({ data, options, onOptionChange }) => {
+    const [compareOption, setCompareOption] = useState(null);
 
     const chartOptions = useMemo(() => {
-        if (!!data?.length) {
-            const parsedData = parseData(data);
-            const options = constructChart(parsedData);
+        if (!!data?.length && compareOption) {
+            // const parsedData = parseData(data);
+            const [displayKey1, displayKey2] = compareOption.display.split(' vs ');
+            const [valueKey1, valueKey2] = compareOption.keys;
+            const options = constructChart(data, displayKey1, displayKey2, valueKey1, valueKey2);
 
             return options
         }
 
         return null;
-    }, [data]);
+    }, [data, compareOption]);
 
     const onFilterChange = (option) => {
         setCompareOption(option);
-        onOptionChange(option.value)
+        if (onOptionChange) {
+            onOptionChange(option.value)
+        }
     }
+
+    useEffect(() => {
+        if (options?.length) {
+            setCompareOption(options[0]);
+        }
+    }, [options]);
 
     return (
         <CompareContainer>
@@ -52,7 +53,9 @@ const CompareWidget = ({ data, onOptionChange }) => {
                         <Filters>
                             <Title text="Compare" />
                             <Dropdown
-                                options={COMPARE_OPTIONS}
+                                idKey='display'
+                                valueKey='display'
+                                options={options}
                                 selected={compareOption}
                                 onChange={onFilterChange}
                                 displayFormatter={getLegend}

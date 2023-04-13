@@ -86,7 +86,8 @@ function App() {
                         embedURL={embedURL}
                         lookerFilter={lookerFilter}
                     />
-                    <CompareWidget onOptionChange={onCompareFilterChange} />
+                    {/* <CompareWidget onOptionChange={onCompareFilterChange} /> */}
+                    {/* <PublisherAnalysisWidget data={PUBLISHER_ANALYSIS_DATA} /> */}
                 </StyledContainer>
             </AppContainer>
         </>
