@@ -80,7 +80,7 @@ looker.plugins.visualizations.add({
             <div style={{ width: '100%' }}>
                 <FontStyles />
                 <GlobalStyle />
-                <CompareWidget data={data} onOptionChange={onCompareFilterChange} options={filters} />
+                <CompareWidget data={data} options={filters} />
             </div>,
             this._textElement
         );
