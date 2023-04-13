@@ -15,4 +15,4 @@ S3_BUCKET_NAME='fe-ua-assets'
 aws s3 cp \
   /usr/src/app/dist/ \
   s3://$S3_BUCKET_NAME/ --recursive --acl public-read \
-  --profile $AWS_PROFILE
+  --profile joveo-dev
