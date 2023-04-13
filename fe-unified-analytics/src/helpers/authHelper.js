@@ -14,7 +14,7 @@ export const redirectToAccountApp = () => {
   window.location.href = url;
 };
 
-const cleanUp = () => {
+export const cleanUp = () => {
   removeItemFromLocalStorage("accessToken");
   removeItemFromLocalStorage("email");
   removeItemFromLocalStorage("refreshToken");
@@ -30,5 +30,11 @@ export const logoutAndInvalidate = () => {
   const url = `${getAccountAppUrl()}/validate?redirect=${
     window.location.origin
   }&productId=unifiedanalytics&invalidate=true`;
+  window.location.href = url;
+};
+
+export const logout = () => {
+  cleanUp();
+  const url = getAccountAppUrl();
   window.location.href = url;
 };

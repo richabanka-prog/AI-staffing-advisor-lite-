@@ -1,9 +1,7 @@
-import { LookerEmbedSDK, LookerEmbedDashboard } from "@looker/embed-sdk";
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from "react";
+import { LookerEmbedSDK } from "@looker/embed-sdk";
 
 import "./styles.css";
-
-
 
 /**
  * Update the status for each embedded element
@@ -19,49 +17,53 @@ const updateStatus = (selector, state) => {
 function EmbedDashboard({ embedURL, lookerFilter }) {
   const [dashboard, setDashboard] = useState(null);
 
+  useEffect(() => {
+    if (!!embedURL) {
+      LookerEmbedSDK.init("joveo.cloud.looker.com");
+
+      LookerEmbedSDK.createDashboardWithUrl(embedURL)
+        .appendTo(document.getElementById("ng-dashboard"))
+        .withClassName("embeddedDashboard")
+        .on("dashboard:loaded", () =>
+          updateStatus("#dashboard-state", "Loaded")
+        )
+        .on("dashboard:run:start", () =>
+          updateStatus("#dashboard-state", "Running")
+        )
+        .on("dashboard:run:complete", () =>
+          updateStatus("#dashboard-state", "Done")
+        )
+        // Listen to messages that change dashboard
+        .on("dashboard:edit:start", () =>
+          updateStatus("#dashboard-state", "Editing")
+        )
+        .on("dashboard:edit:cancel", () =>
+          updateStatus("#dashboard-state", "Editing cancelled")
+        )
+        .on("dashboard:save:complete", () =>
+          updateStatus("#dashboard-state", "Saved")
+        )
+        .on("dashboard:delete:complete", () =>
+          updateStatus("#dashboard-state", "Deleted")
+        )
+        //.withFilters({ 'State / Region': 'California' })
+        .build()
+        .connect()
+        .then(setupDashboard)
+        .catch((error) => {
+          console.error("An unexpected error occurred", error);
+        });
+    }
+  }, [embedURL]);
+
   const setupDashboard = (d) => {
-    setDashboard(d)
+    setDashboard(d);
     window.lookerDashboardRef = d;
   };
 
-  if (embedURL.length > 0) {
-    LookerEmbedSDK.init("joveo.cloud.looker.com");
-
-    LookerEmbedSDK.createDashboardWithUrl(embedURL)
-      .appendTo(document.getElementById("ng-dashboard"))
-      .withClassName("embeddedDashboard")
-      .on("dashboard:loaded", () => updateStatus("#dashboard-state", "Loaded"))
-      .on("dashboard:run:start", () =>
-        updateStatus("#dashboard-state", "Running")
-      )
-      .on("dashboard:run:complete", () =>
-        updateStatus("#dashboard-state", "Done")
-      )
-      // Listen to messages that change dashboard
-      .on("dashboard:edit:start", () =>
-        updateStatus("#dashboard-state", "Editing")
-      )
-      .on("dashboard:edit:cancel", () =>
-        updateStatus("#dashboard-state", "Editing cancelled")
-      )
-      .on("dashboard:save:complete", () =>
-        updateStatus("#dashboard-state", "Saved")
-      )
-      .on("dashboard:delete:complete", () =>
-        updateStatus("#dashboard-state", "Deleted")
-      )
-      //.withFilters({ 'State / Region': 'California' })
-      .build()
-      .connect()
-      .then(setupDashboard)
-      .catch((error) => {
-        console.error("An unexpected error occurred", error);
-      });
-  }
-
   useEffect(() => {
     if (dashboard) {
-      console.log("Updating filter ......", lookerFilter)
+      console.log("Updating filter ......", lookerFilter);
       dashboard.updateFilters(lookerFilter);
       dashboard.run();
     }
@@ -69,9 +71,10 @@ function EmbedDashboard({ embedURL, lookerFilter }) {
 
   window.onmessage = (event) => {
     // if (event.data === 'GOT_YOU_IFRAME') {
-    console.log('Parent received successfully in main content.', event)
+    console.log("Parent received successfully in main content.", event);
     // }
-  }
+  };
+
   return <div id="ng-dashboard"></div>;
 }
 
