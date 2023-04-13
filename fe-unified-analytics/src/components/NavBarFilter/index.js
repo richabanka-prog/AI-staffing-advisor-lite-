@@ -11,16 +11,18 @@ import {
 } from "./helper";
 
 const NavBarFilter = ({ hierarchyData, updateLookerFilter }) => {
+  const [lastChangedFilter, setLastChangedFilter] = useState("agency");
+
   const agencyOptions = useMemo(
     () => getAgencyOptions(hierarchyData),
     [hierarchyData]
   );
 
-  const [companyFilter, setCompanyFilter] = useState(agencyOptions[0]);
+  const [agencyFilter, setAgencyFilter] = useState(agencyOptions[0]);
 
   const clientOptions = useMemo(
-    () => getClientOptions(companyFilter?.clients),
-    [companyFilter]
+    () => getClientOptions(agencyFilter?.clients),
+    [agencyFilter]
   );
 
   const [clientFilter, setClientFilter] = useState(clientOptions[0]);
@@ -39,23 +41,24 @@ const NavBarFilter = ({ hierarchyData, updateLookerFilter }) => {
 
   const [jobGroupFilter, setJobGroupFilter] = useState(jobGroupOptions[0]);
 
-  const isClientDropdownVisible = () => companyFilter.id !== "";
+  const isClientDropdownVisible = () => agencyFilter.id !== "";
 
   const isCampaignDropdownVisible = () => clientFilter.id !== "";
 
   const isJobGroupDropdownVisible = () => campaignFilter.id !== "";
 
-  const handleCompanyFilterChange = (option) => {
+  const handleAgencyFilterChange = (option) => {
     setClientFilter(clientOptions[0]);
     setCampaignFilter(campaignOptions[0]);
     setJobGroupFilter(jobGroupOptions[0]);
-    setCompanyFilter(option);
+    setAgencyFilter(option);
     updateLookerFilter({
       agencyId: option.id,
       clientId: "",
       campaignId: "",
       jobgroupId: "",
     });
+    setLastChangedFilter("agency");
   };
 
   const handleClientFilterChange = (option) => {
@@ -67,6 +70,7 @@ const NavBarFilter = ({ hierarchyData, updateLookerFilter }) => {
       campaignId: "",
       jobgroupId: "",
     });
+    setLastChangedFilter("client");
   };
 
   const handleCampaignFilterChange = (option) => {
@@ -76,6 +80,7 @@ const NavBarFilter = ({ hierarchyData, updateLookerFilter }) => {
       campaignId: option.id,
       jobgroupId: "",
     });
+    setLastChangedFilter("campaign");
   };
 
   const handleJobGroupFilterChange = (option) => {
@@ -83,15 +88,18 @@ const NavBarFilter = ({ hierarchyData, updateLookerFilter }) => {
     updateLookerFilter({
       jobgroupId: option.id,
     });
+    setLastChangedFilter("jobGroup");
   };
 
   return (
     <FilterContainer>
       <Dropdown
         options={agencyOptions}
-        selected={companyFilter}
-        onChange={handleCompanyFilterChange}
-        className="NavBarFilter__company-filter"
+        selected={agencyFilter}
+        onChange={handleAgencyFilterChange}
+        className={
+          lastChangedFilter === "agency" && "NavBarFilter__active_filter"
+        }
       />
       {isClientDropdownVisible() && (
         <>
@@ -100,7 +108,9 @@ const NavBarFilter = ({ hierarchyData, updateLookerFilter }) => {
             options={clientOptions}
             selected={clientFilter}
             onChange={handleClientFilterChange}
-            className="NavBarFilter__client-filter"
+            className={
+              lastChangedFilter === "client" && "NavBarFilter__active_filter"
+            }
           />
           {isCampaignDropdownVisible() && (
             <>
@@ -109,7 +119,10 @@ const NavBarFilter = ({ hierarchyData, updateLookerFilter }) => {
                 options={campaignOptions}
                 selected={campaignFilter}
                 onChange={handleCampaignFilterChange}
-                className="NavBarFilter__campaign-filter"
+                className={
+                  lastChangedFilter === "campaign" &&
+                  "NavBarFilter__active_filter"
+                }
               />
               {isJobGroupDropdownVisible() && (
                 <>
@@ -118,7 +131,10 @@ const NavBarFilter = ({ hierarchyData, updateLookerFilter }) => {
                     options={jobGroupOptions}
                     selected={jobGroupFilter}
                     onChange={handleJobGroupFilterChange}
-                    className="NavBarFilter__job-group-filter"
+                    className={
+                      lastChangedFilter === "jobGroup" &&
+                      "NavBarFilter__active_filter"
+                    }
                   />
                 </>
               )}

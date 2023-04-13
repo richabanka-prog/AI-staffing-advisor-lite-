@@ -1,5 +1,7 @@
 import axios from "axios";
 
+import { logoutAndInvalidate } from "./authHelper";
+
 const REFRESH_TOKEN = "refreshToken";
 const ACCESS_TOKEN = "accessToken";
 
@@ -23,3 +25,33 @@ export const campaignManagementClient = axios.create({
     accessToken: localStorage.getItem(ACCESS_TOKEN),
   },
 });
+
+userClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response && error.response.status === 401) {
+      logoutAndInvalidate();
+    }
+    return Promise.reject(error);
+  }
+);
+
+unifiedAnalyticsClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response && error.response.status === 401) {
+      window.location.href = window.location.origin + "/error";
+    }
+    return Promise.reject(error);
+  }
+);
+
+campaignManagementClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response && error.response.status === 401) {
+      window.location.href = window.location.origin + "/error";
+    }
+    return Promise.reject(error);
+  }
+);
