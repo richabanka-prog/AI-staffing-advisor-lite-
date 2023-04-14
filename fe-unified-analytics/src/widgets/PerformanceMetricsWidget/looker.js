@@ -17,7 +17,7 @@ looker.plugins.visualizations.add({
     id: "react_test",
     label: "React Test",
     options: {
-        filters: {
+        filtersConfig: {
             type: "string",
             label: "Filters",
             display: "text",
@@ -75,8 +75,8 @@ looker.plugins.visualizations.add({
         // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
         console.log("data performance widget >>>>>>", data);
         let filters = null;
-        if (config.filters) {
-            filters = JSON.parse(config.filters)
+        if (config.filtersConfig) {
+            filters = JSON.parse(config.filtersConfig)
         }
         console.log('filter', filters)
 
