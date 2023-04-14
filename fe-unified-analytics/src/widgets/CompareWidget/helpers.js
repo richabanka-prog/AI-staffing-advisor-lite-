@@ -1,3 +1,15 @@
+export const parseData = (data) => {
+    return data.map((d) => ({
+        date: d['view_combined_event.date'].value,
+        spend: d['sponsored_job_count.sponsored_jobs_count'].value,
+        jobs: d['view_combined_event.Spend'].value,
+        clicks: d['view_combined_event.Clicks'].value,
+        cta: d['view_combined_event.CTA'].value,
+        applies: d['view_combined_event.Applies'].value,
+    }))
+}
+
+
 const formatDate = (timestamp) => {
     const date = new Date(timestamp);
     const day = date.getDate();
@@ -13,7 +25,7 @@ const getFormattedSpend = (amount) => {
     return formattedSpend;
 };
 
-export const constructChart = (data) => {
+export const constructChart = (data, x, y, valueKey1, valueKey2) => {
     return {
         chart: {
             height: 240,
@@ -42,6 +54,11 @@ export const constructChart = (data) => {
         },
         xAxis: [{
             type: 'datetime',
+            labels: {
+                formatter: function () {
+                    return new Date(this.value).getDate()
+                }
+            }
         }],
         yAxis: [{
             labels: {
@@ -68,19 +85,19 @@ export const constructChart = (data) => {
         },
         series: [
             {
-                name: 'Jobs',
+                name: x,
                 type: 'column',
                 color: '#96A0FF',
                 yAxis: 1,
                 borderRadiusTopLeft: '20px',
                 borderRadiusTopRight: '20px',
-                data: data.map((spend) => ({ x: Date.parse(spend.Date.value), y: spend.Spend.value })),
+                data: data.map((spend) => ({ x: Date.parse(spend['view_combined_event.date'].value), y: spend[valueKey1].value })),
             },
             {
-                name: "Spends",
+                name: y,
                 type: 'spline',
                 color: '#525DC2',
-                data: data.map((job) => ({ x: Date.parse(job.Date.value), y: job.Jobs.value })),
+                data: data.map((job) => ({ x: Date.parse(job['view_combined_event.date'].value), y: job[valueKey2].value })),
             }
         ],
         plotOptions: {

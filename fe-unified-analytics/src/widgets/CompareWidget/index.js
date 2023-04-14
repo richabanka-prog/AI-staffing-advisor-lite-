@@ -1,9 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official';
 
 import { CompareContainer, TextContainer, HeaderContainer, Link, EmptyContainer, Text, Label, Filters, Legend, CompareinnerContainer } from './styles';
-import { constructChart } from './helpers';
+import { constructChart, parseData } from './helpers';
 
 import { Title, Dropdown } from '../../components/common';
 
@@ -16,27 +16,34 @@ const getLegend = (option) => {
     </Legend>
 }
 
-const COMPARE_OPTIONS = [
-    { id: 1, value: 'Spend vs Jobs' },
-    { id: 2, value: 'Applies vs Job' },
-    { id: 3, value: 'Click vs Job' },
-    { id: 4, value: 'Spend vs CTA' },
-    { id: 5, value: 'Applies vs CTA' }
-]
-
-
-const CompareWidget = ({ data }) => {
-    const [compareOption, setCompareOption] = useState(COMPARE_OPTIONS[0]);
+const CompareWidget = ({ data, options, onOptionChange }) => {
+    const [compareOption, setCompareOption] = useState(null);
 
     const chartOptions = useMemo(() => {
-        if (!!data?.length) {
-            const options = constructChart(data);
+        if (!!data?.length && compareOption) {
+            // const parsedData = parseData(data);
+            const [displayKey1, displayKey2] = compareOption.display.split(' vs ');
+            const [valueKey1, valueKey2] = compareOption.keys;
+            const options = constructChart(data, displayKey1, displayKey2, valueKey1, valueKey2);
 
             return options
         }
 
         return null;
-    }, [data]);
+    }, [data, compareOption]);
+
+    const onFilterChange = (option) => {
+        setCompareOption(option);
+        if (onOptionChange) {
+            onOptionChange(option.value)
+        }
+    }
+
+    useEffect(() => {
+        if (options?.length) {
+            setCompareOption(options[0]);
+        }
+    }, [options]);
 
     return (
         <CompareContainer>
@@ -46,9 +53,11 @@ const CompareWidget = ({ data }) => {
                         <Filters>
                             <Title text="Compare" />
                             <Dropdown
-                                options={COMPARE_OPTIONS}
+                                idKey='display'
+                                valueKey='display'
+                                options={options}
                                 selected={compareOption}
-                                onChange={(option) => setCompareOption(option)}
+                                onChange={onFilterChange}
                                 displayFormatter={getLegend}
                             />
                         </Filters>
@@ -57,7 +66,7 @@ const CompareWidget = ({ data }) => {
                             Plot Spend/Job ratio
                         </Label>
                     </CompareinnerContainer>
-                    <Link>View more</Link>
+                    {/* <Link>View more</Link> */}
                 </HeaderContainer>
                 {
                     !chartOptions && (

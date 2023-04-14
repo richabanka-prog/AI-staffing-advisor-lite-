@@ -2,7 +2,12 @@ import React from 'react'
 import ReactDOM from 'react-dom'
 import PerformanceMetricsWidget from '.';
 
+import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
+
 import { PERFORMANCE_METRICS } from '../../constants/SampleData';
+import { PERFORMANCE_METRICS_FILTERS } from '../../constants/AppConstants';
+import { onPerformanceMetricsFilterChange } from '../../Filters';
+
 
 
 looker.plugins.visualizations.add({
@@ -12,7 +17,12 @@ looker.plugins.visualizations.add({
     id: "react_test",
     label: "React Test",
     options: {
-
+        filters: {
+            type: "string",
+            label: "Filters",
+            display: "text",
+            default: JSON.stringify(PERFORMANCE_METRICS_FILTERS)
+        }
     },
     // Set up the initial state of the visualization
     create: function (element, config) {
@@ -33,22 +43,24 @@ looker.plugins.visualizations.add({
 
         // Render to the target element
         this.chart = ReactDOM.render(
-            <PerformanceMetricsWidget data={PERFORMANCE_METRICS} />,
+            <PerformanceMetricsWidget />,
             this._textElement
         );
 
     },
     // Render in response to the data or settings changing
     updateAsync: function (data, element, config, queryResponse, details, done) {
-        console.log("this ......", this)
 
         // Clear any errors from previous updates
         this.clearErrors();
 
+        console.log('filters', config)
+
         // Throw some errors and exit if the shape of the data isn't what this chart needs
         if (queryResponse.fields.dimensions.length == 0) {
-            this.addError({ title: "No Dimensions", message: "This chart requires dimensions." });
-            return;
+            // this.addError({ title: "No Dimensions", message: "This chart requires dimensions." });
+            // return;
+            console.log('dimensions error');
         }
 
         // Set the size to the user-selected size
@@ -59,13 +71,22 @@ looker.plugins.visualizations.add({
         }
 
         // Grab the first cell of the data
-        let firstRow = data[0];
-        const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
-        console.log("data >>>>>>", data);
+        // let firstRow = data[0];
+        // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
+        console.log("data performance widget >>>>>>", data);
+        let filters = null;
+        if (config.filters) {
+            filters = JSON.parse(config.filters)
+        }
+        console.log('filter', filters)
 
         // Finally update the state with our new data
         this.chart = ReactDOM.render(
-            <PerformanceMetricsWidget data={PERFORMANCE_METRICS} />,
+            <div style={{ width: '100%' }}>
+                <FontStyles />
+                <GlobalStyle />
+                <PerformanceMetricsWidget data={data} onOptionChange={onPerformanceMetricsFilterChange} options={filters} />,
+            </div>,
             this._textElement
         );
 

@@ -5,7 +5,7 @@ export const RationalDistributionContainer = styled.div`
     background: #FFFFFF;
     border-radius: 0.5rem;
     /* padding: 0.5rem; */
-    border: 1px solid #E2E8F0;
+    /* border: 1px solid #E2E8F0; */
     grid-area: four;
 `;
 export const EmptyContainer = styled.div`
@@ -33,7 +33,6 @@ export const Filters = styled.div`
 `;
 export const ChartsContainer = styled.div`
     display: flex;
-    align-items: center;
 `;
 export const Chart = styled.div`
     display: flex;
@@ -50,6 +49,27 @@ export const Chart = styled.div`
         font-weight: 400;
         font-size: 0.8rem;
         color: #252F3F;
+    }
+
+    .empty {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .loading-icon {
+        font-size: 2rem;
+        animation: animate 1s infinite;
+    }
+
+    @keyframes animate {
+        0% {
+            transform: rotate(0deg);
+        }
+        100% {
+            transform: rotate(720deg);
+        }
     }
 `;
 export const ChartHeader = styled.div`

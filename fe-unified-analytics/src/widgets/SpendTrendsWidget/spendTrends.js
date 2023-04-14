@@ -17,10 +17,9 @@ import BudgetCapIcon from "./assets/budgetCap";
 import ProjectedSpendIcon from "./assets/projectedSpend";
 
 const SpendTrendsWidgetContainer = styled.div`
-  padding: 0 1.5rem;
+  padding: 0.4rem 1.5rem;
   background-color: white;
-  flex:0.8;
-  border: 1px solid rgb(226, 232, 240);
+  /* border: 1px solid rgb(226, 232, 240); */
   border-radius: 0.5rem;
 `;
 const SpendTrendsHeaderTitle = styled.p`
@@ -140,7 +139,11 @@ const SpendTrends = ({ data: spendTrendData }) => {
       events: {
         load: function () {
           const extremeValuesObj = this.yAxis[0].getExtremes();
+          if (extremeValuesObj?.max < budgetCap) {
+            extremeValuesObj.max += (budgetCap * 1.1);
+          }
           setExtremeValues(extremeValuesObj);
+          this.yAxis[0].setExtremes(extremeValuesObj.min, extremeValuesObj.max)
         },
       },
     },
@@ -193,6 +196,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
       lineColor: "#8D8D8D",
       gridLineWidth: 1,
       gridLineColor: "#E0E0E0",
+      max: budgetCap * 1.1,
       labels: {
         style: {
           color: "#777777",
@@ -206,11 +210,6 @@ const SpendTrends = ({ data: spendTrendData }) => {
           color: "#656565",
           value: budgetCap,
           width: 2,
-          // label: {
-          //   text: "Budget Cap " + budgetCap,
-          //   align: "left",
-          //   x: 0,
-          // },
         },
       ],
       plotBands: [
@@ -242,6 +241,8 @@ const SpendTrends = ({ data: spendTrendData }) => {
         type: "areaspline",
         dashStyle: "Dash",
         color: "#78C4D8",
+        // color: 'red',
+        // fillColor: 'red',
         marker: {
           symbol: "circle",
         },
@@ -255,21 +256,23 @@ const SpendTrends = ({ data: spendTrendData }) => {
     plotOptions: {
       series: {
         lineWidth: 4,
-        states: {
-          inactive: {
-            opacity: 1,
-          },
-        },
+        // states: {
+        //   inactive: {
+        //     opacity: 1,
+        //   },
+        // },
       },
     },
   };
 
   return (
     <SpendTrendsWidgetContainer>
-      <FontStyles />
-      <GlobalStyle />
       {renderSpendTrendsHeader()}
-      <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+      {
+        spendTrendData?.length && (
+          <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+        )
+      }
     </SpendTrendsWidgetContainer>
   );
 };

@@ -1,16 +1,25 @@
-export const parseSpends = (spend) => {
-    return spend.reduce((acc, item) => ({
-        career: [...acc.career, item.career_site.value],
-        organic: [...acc.organic, item.organic.value],
-        paid: [...acc.paid, item.paid.value]
-    }), { career: [], organic: [], paid: [] })
+import { formatNumber } from '../../utils/helpers';
+
+const colors = ['#7FC485', '#4DCFE1', '#5C6BC0', '#64B4F6', '#9FA6B2'];
+
+export const parseSpends = (data) => {
+    const publishers = Object.keys(data[0].cumulative_spend);
+    const dates = data.map(d => d['view_combined_event.date']);
+    return publishers.map((pub, i) => ({
+        publisher: pub,
+        color: colors[i],
+        spends: dates.map((date) => ({
+            date,
+            spend: data.find((d) => d['view_combined_event.date'].value === date.value).cumulative_spend[pub].value
+        }))
+    }));
 }
 
 export const constructChartOptions = (data) => {
     return {
         chart: {
             type: 'areaspline',
-            height:300
+            height: 300
         },
         title: {
             text: '',
@@ -28,11 +37,11 @@ export const constructChartOptions = (data) => {
         tooltip: {
             useHTML: true,
             backgroundColor: "rgba(31, 31, 31, 0.9)",
-            width: 20,
+            width: 200,
             formatter: function () {
                 return (
-                    "<div style='width: 1rem;'><span style='color: rgb(194,194,194);'><b>" +
-                    this.x + "&nbsp;" + this.y +
+                    "<div style='min-width: 3rem;'><span style='color: rgb(194,194,194);'><b>" +
+                    this.x + "&nbsp;" + formatNumber(this.y) +
                     "</b></span> <br></div>"
                 );
             },
@@ -40,55 +49,10 @@ export const constructChartOptions = (data) => {
         credits: {
             enabled: false
         },
-        series: [
-            {
-                name: 'Paid',
-                color: '#7FC485',
-                zoneAxis: 'x',
-                zones: [
-                    {
-                        value: 2,
-                        color: '#7FC485',
-                    },
-                    {
-                        value: 3,
-                        className: 'zone-3'
-                    }
-                ],
-                data: data.paid
-            },
-            {
-                name: 'Organic',
-                color: '#4DCFE1',
-                zoneAxis: 'x',
-                zones: [
-                    {
-                        value: 2,
-                        color: '#4DCFE1',
-                    },
-                    {
-                        value: 3,
-                        className: 'zone-2'
-                    }
-                ],
-                data: data.organic
-            },
-            {
-                name: 'Career Site',
-                color: '#5C6BC0',
-                zoneAxis: 'x',
-                zones: [
-                    {
-                        value: 2,
-                        color: '#5C6BC0',
-                    },
-                    {
-                        value: 3,
-                        className: 'zone-1'
-                    }
-                ],
-                data: data.career
-            },
-        ]
+        series: data.map((d) => ({
+            name: d.publisher,
+            color: d.color,
+            data: d.spends.map(spend => spend.spend)
+        }))
     }
 }

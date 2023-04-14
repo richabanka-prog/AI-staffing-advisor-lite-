@@ -1,13 +1,10 @@
 import styled from 'styled-components';
 
 export const HiringFunnelContainer = styled.div`
-    /* flex:0.40;   */
     background: #FFFFFF;
     border-radius: 0.5rem;
     padding: 0.5rem;
     position: relative;
-    border: 1px solid rgb(226, 232, 240);
-    /* margin-right:16px; */
     grid-area: two;
 `;
 export const EmptyContainer = styled.div`

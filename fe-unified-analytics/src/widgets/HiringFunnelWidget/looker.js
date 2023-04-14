@@ -2,6 +2,8 @@ import React from 'react'
 import ReactDOM from 'react-dom'
 import HiringFunnelWidget from '.';
 
+import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
+
 import { HIRING_FUNNEL_DATA } from '../../constants/SampleData';
 
 
@@ -33,22 +35,22 @@ looker.plugins.visualizations.add({
 
         // Render to the target element
         this.chart = ReactDOM.render(
-            <HiringFunnelWidget data={HIRING_FUNNEL_DATA} />,
+            <HiringFunnelWidget />,
             this._textElement
         );
 
     },
     // Render in response to the data or settings changing
     updateAsync: function (data, element, config, queryResponse, details, done) {
-        console.log("this ......", this)
 
         // Clear any errors from previous updates
         this.clearErrors();
 
         // Throw some errors and exit if the shape of the data isn't what this chart needs
         if (queryResponse.fields.dimensions.length == 0) {
-            this.addError({ title: "No Dimensions", message: "This chart requires dimensions." });
-            return;
+            console.log('dimensions error');
+            // this.addError({ title: "No Dimensions", message: "This chart requires dimensions." });
+            // return;
         }
 
         // Set the size to the user-selected size
@@ -59,13 +61,17 @@ looker.plugins.visualizations.add({
         }
 
         // Grab the first cell of the data
-        let firstRow = data[0];
-        const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
-        console.log("data >>>>>>", data);
+        // let firstRow = data[0];
+        // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
+        console.log("data hiring funnel >>>>>>", data);
 
         // Finally update the state with our new data
         this.chart = ReactDOM.render(
-            <HiringFunnelWidget data={HIRING_FUNNEL_DATA} />,
+            <div style={{ width: '100%' }}>
+                <FontStyles />
+                <GlobalStyle />
+                <HiringFunnelWidget data={data} />
+            </div>,
             this._textElement
         );
 

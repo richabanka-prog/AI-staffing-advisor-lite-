@@ -5,14 +5,15 @@ const TerserPlugin = require('terser-webpack-plugin')
 var webpackConfig = {
   mode: 'production',
   entry: {
-    summary_widget: './src/widgets/MainSummaryWidget/mainsummary_widget_looker.js',
-    spend_widget: './src/widgets/SpendTrendsWidget/spend_widget_looker.js',
+    overview_widget: './src/widgets/OverviewWidget/looker.js',
+    spend_prediction_widget: './src/widgets/SpendTrendsWidget/spend_widget_looker.js',
     compare_widget: './src/widgets/CompareWidget/looker.js',
     hiring_funnel_widget: './src/widgets/HiringFunnelWidget/looker.js',
     performance_metrics_widget: './src/widgets/PerformanceMetricsWidget/looker.js',
     publisher_analysis_widget: './src/widgets/PublisherAnalysisWidget/looker.js',
     rational_distribution_widget: './src/widgets/RationalDistributionWidget/looker.js',
     source_wise_spend_widget: './src/widgets/SourceWiseSpendWidget/looker.js',
+    trend_analysis_widget: './src/widgets/TrendsAnalysisWidget/looker.js',
   },
   output: {
     filename: "[name].js",
@@ -33,9 +34,11 @@ var webpackConfig = {
     rules: [
       { test: /\.js$/, loader: "babel-loader" },
       { test: /\.ts$/, loader: "ts-loader" },
-      { test: /\.css$/, use: ['to-string-loader', 'css-loader'] },
-      { test: /\.svg(\?v=\d+\.\d+\.\d+)?$/, use: ['svg-inline-loader'] },
-      { test: /\.(woff(2)?|ttf|eot)(\?v=\d+\.\d+\.\d+)?$/, use: ['file-loader'] }
+      { test: /\.css$/, use: ['css-loader'] },
+      // { test: /\.svg(\?v=\d+\.\d+\.\d+)?$/, use: ['svg-inline-loader'] },
+      // { test: /\.(woff(2)?|ttf|eot)(\?v=\d+\.\d+\.\d+)?$/, use: ['file-loader'] }
+      // { test: /\.(woff|woff2|eot|ttf|otf)$/i, type: 'asset/resource' }
+      { test: /\.(png|woff|woff2|eot|ttf|svg)$/, use: ['url-loader?limit=100000'] }
     ]
   },
   stats: {

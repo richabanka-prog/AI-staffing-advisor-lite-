@@ -7,14 +7,13 @@ import { parseSpends, constructChartOptions } from './helpers';
 
 import { Title } from '../../components/common';
 
-const LEGENDS = ['Career Site', 'Organic', 'Paid'];
-
 const SourceWiseSpend = ({ data }) => {
     const chartData = useMemo(() => {
-        if (!!data.length) {
+        if (!!data?.length) {
             const spendData = parseSpends(data);
             const options = constructChartOptions(spendData);
-            return { options }
+            const legends = spendData.map((spend) => ({ name: spend.publisher, color: spend.color }));
+            return { options, legends }
         }
 
         return null;
@@ -23,13 +22,13 @@ const SourceWiseSpend = ({ data }) => {
     return (
         <SourceWiseSpendContainer>
             <HeaderContainer>
-                <Title text="Source wise spend" />
+                <Title text="Publisher wise spend" />
                 <LegendsContainer>
                     {
-                        LEGENDS.map((legend) => (
-                            <LegendContainer key={legend}>
-                                <Legend legend={legend} />
-                                <Text>{legend}</Text>
+                        chartData?.legends?.map((legend) => (
+                            <LegendContainer key={legend.name}>
+                                <Legend legend={legend.color} />
+                                <Text>{legend.name}</Text>
                             </LegendContainer>
                         ))
                     }

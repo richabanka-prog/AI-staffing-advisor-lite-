@@ -4,8 +4,7 @@ export const CompareContainer = styled.div`
     background: #FFFFFF;
     border-radius: 0.5rem;
     position: relative;
-    /* flex:0.60;   */
-    border: 1px solid rgb(226, 232, 240);
+    /* border: 1px solid rgb(226, 232, 240); */
     padding-left:16px;
     padding-right:16px;
     grid-area: three;

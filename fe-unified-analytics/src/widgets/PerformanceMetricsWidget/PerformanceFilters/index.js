@@ -1,30 +1,35 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { PerformanceFiltersContainer, Filter, Text } from './styles';
 
-import { PERFORMANCE_METRICS_FILTERS } from '../../../constants/AppConstants';
 
-const PerformanceFilters = ({ onFilterChange }) => {
-    const [active, setActive] = useState(PERFORMANCE_METRICS_FILTERS[0].key);
+const PerformanceFilters = ({ onFilterChange, options }) => {
+    const [active, setActive] = useState(null);
+
+    useEffect(() => {
+        if (options?.length) {
+            setActive(options[0].key)
+        }
+    }, [options]);
 
     return (
         <PerformanceFiltersContainer>
             {
-                PERFORMANCE_METRICS_FILTERS.map((filter) => (
+                options.map((filter) => (
                     <Filter
                         active={active === filter.key}
                         key={filter.key}
                         onClick={() => {
                             setActive(filter.key);
-                            onFilterChange();
+                            onFilterChange(filter.key);
                         }}
                     >
-                        <Text>{filter.title}</Text>
+                        <Text>{filter.display}</Text>
                     </Filter>
                 ))
             }
         </PerformanceFiltersContainer>
     );
 }
- 
+
 export default PerformanceFilters;

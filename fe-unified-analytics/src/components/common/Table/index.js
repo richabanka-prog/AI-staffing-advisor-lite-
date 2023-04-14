@@ -20,7 +20,7 @@ const Table = ({ data, columns }) => (
                 </tr>
             </thead>
             <tbody>
-                {!!data.length && (
+                {!!data?.length && (
                     data.map(({ id, elements }) => (
                         <tr key={id}>
                             {
@@ -33,10 +33,10 @@ const Table = ({ data, columns }) => (
                     ))
                 }
                 {
-                    (!data.length) && (
-                        <tr style={{ height: '40vh'}}>
+                    (!data?.length) && (
+                        <tr style={{ height: '40vh' }}>
                             <td colSpan={columns?.length} style={{ textAlign: 'center' }}>
-                            <span className="Table__text">No data found</span>
+                                <span className="Table__text">No data found</span>
                             </td>
                         </tr>
                     )
