@@ -24,10 +24,12 @@ COPY upload_to_s3.sh /usr/src/app/upload_to_s3.sh
 RUN chmod 777 ./upload_to_s3.sh
 RUN ./upload_to_s3.sh
 
+RUN npm run build
+
 ### STAGE 2: Production Environment ###
 FROM nginx:alpine
 RUN mkdir -p /usr/share/nginx/html
-COPY --from=build /usr/src/app/dist /usr/share/nginx/html
+COPY --from=build /usr/src/app/build /usr/share/nginx/html
 COPY --from=build /usr/src/app/nginx.conf /etc/nginx/conf.d/default.conf
 CMD ["/bin/sh" , "-c" ,"exec nginx -g 'daemon off;'"]
 
