@@ -33,8 +33,8 @@ export const parseMerticsData = (data) => {
     // return parsedData;
 
     return data.map((d) => ({
-        name: d['campaign_info.campaign_name'].value,
-        budget: formatNumber(d['campaign_info.total_campaign_budget'].value),
+        name: d['name'].value,
+        budget: formatNumber(d['budget'].value),
         spend: formatNumber(d['view_combined_event.Spend'].value),
         clicks: formatNumber(d['view_combined_event.Clicks'].value),
         cpc: formatNumber(d['view_combined_event.CPC'].value),
@@ -42,7 +42,7 @@ export const parseMerticsData = (data) => {
         cpa: formatNumber(d['view_combined_event.CPA'].value),
         cph: formatNumber(d['view_combined_event.CPH'].value),
         hires: formatNumber(d['view_combined_event.Hires'].value),
-        status: d['campaign_info.campaign_status'].value,
+        status: d['status'].value,
         projectedSpend: formatNumber(d['projected_spend'].value)
     }))
 }

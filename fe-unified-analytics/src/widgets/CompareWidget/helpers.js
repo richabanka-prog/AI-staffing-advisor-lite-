@@ -25,7 +25,7 @@ const getFormattedSpend = (amount) => {
     return formattedSpend;
 };
 
-export const constructChart = (data, x, y) => {
+export const constructChart = (data, x, y, valueKey1, valueKey2) => {
     return {
         chart: {
             height: 240,
@@ -91,13 +91,13 @@ export const constructChart = (data, x, y) => {
                 yAxis: 1,
                 borderRadiusTopLeft: '20px',
                 borderRadiusTopRight: '20px',
-                data: data.map((spend) => ({ x: Date.parse(spend.date), y: spend[x] })),
+                data: data.map((spend) => ({ x: Date.parse(spend['view_combined_event.date'].value), y: spend[valueKey1].value })),
             },
             {
                 name: y,
                 type: 'spline',
                 color: '#525DC2',
-                data: data.map((job) => ({ x: Date.parse(job.date), y: job[y] })),
+                data: data.map((job) => ({ x: Date.parse(job['view_combined_event.date'].value), y: job[valueKey2].value })),
             }
         ],
         plotOptions: {

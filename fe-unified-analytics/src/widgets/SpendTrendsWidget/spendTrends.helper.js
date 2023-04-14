@@ -81,7 +81,7 @@ export const getFormattedSpend = (spendAmount) => {
 };
 
 export const getBudgetCap = (spendTrendData) => {
-  if (spendTrendData.length === 0) return 0;
+  if (!spendTrendData?.length) return 0;
   const budgetCap = spendTrendData[0]?.["budget"]?.["value"];
   return budgetCap;
 };

@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom'
 import RationalDistributionWidget from '.';
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
+import { RATIONAL_DISTRIBUTION_OPTIONS } from '../../constants/AppConstants';
 
 // import { PUBLISHER_ANALYSIS_DATA } from '../../constants/SampleData';
 
@@ -14,7 +15,12 @@ looker.plugins.visualizations.add({
     id: "react_test",
     label: "React Test",
     options: {
-
+        filters: {
+            type: "string",
+            label: "Filters",
+            display: "text",
+            default: JSON.stringify(RATIONAL_DISTRIBUTION_OPTIONS)
+        }
     },
     // Set up the initial state of the visualization
     create: function (element, config) {
@@ -44,6 +50,7 @@ looker.plugins.visualizations.add({
     updateAsync: function (data, element, config, queryResponse, details, done) {
         // Clear any errors from previous updates
         this.clearErrors();
+        console.log('filters', config)
 
         // Throw some errors and exit if the shape of the data isn't what this chart needs
         if (queryResponse.fields.dimensions.length == 0) {
@@ -63,13 +70,18 @@ looker.plugins.visualizations.add({
         // let firstRow = data[0];
         // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
         console.log("data rational distribution >>>>>>", data);
-
+        console.log("data compare >>>>>>", data);
+        let filters = null;
+        if (config.filters) {
+            filters = JSON.parse(config.filters)
+        }
+        console.log('filter', filters)
         // Finally update the state with our new data
         this.chart = ReactDOM.render(
             <div style={{ width: '100%' }}>
                 <FontStyles />
                 <GlobalStyle />
-                <RationalDistributionWidget data={data} />,
+                <RationalDistributionWidget data={data} options={filters} />,
             </div>,
             this._textElement
         );

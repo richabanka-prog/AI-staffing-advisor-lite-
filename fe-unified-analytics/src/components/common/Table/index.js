@@ -33,7 +33,7 @@ const Table = ({ data, columns }) => (
                     ))
                 }
                 {
-                    (!data.length) && (
+                    (!data?.length) && (
                         <tr style={{ height: '40vh' }}>
                             <td colSpan={columns?.length} style={{ textAlign: 'center' }}>
                                 <span className="Table__text">No data found</span>
