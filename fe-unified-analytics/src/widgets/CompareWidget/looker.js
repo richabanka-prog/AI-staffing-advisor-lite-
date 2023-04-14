@@ -4,7 +4,6 @@ import CompareWidget from '.';
 
 // import { COMPARE_DATA } from '../../constants/SampleData';
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { onCompareFilterChange } from "../../Filters";
 import { COMPARE_OPTIONS } from '../../constants/AppConstants';
 
 looker.plugins.visualizations.add({

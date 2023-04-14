@@ -5,15 +5,15 @@ import { wave } from '../../assets/icons';
 
 import { Datepicker } from '../common';
 
-const Subheader = () => {
+const Subheader = ({ name, onDateChange }) => {
     return (
         <SubheaderContainer>
             <TextContainer>
-                <span><strong>Welcome,</strong>&nbsp;Akash&nbsp;<img src={wave} alt="wave" /></span>
+                <span><strong>Welcome,</strong>&nbsp;{name}&nbsp;<img src={wave} alt="wave" /></span>
                 <p>Track, manage and forecast your jobs performance etc</p>
             </TextContainer>
             <DatepickerContainer>
-                <Datepicker />
+                <Datepicker onChange={onDateChange} />
             </DatepickerContainer>
         </SubheaderContainer>
     );

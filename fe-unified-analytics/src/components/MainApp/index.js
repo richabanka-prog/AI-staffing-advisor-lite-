@@ -68,7 +68,8 @@ function MainApp() {
         <MainContent
           embedURL={embedURL}
           lookerFilter={lookerFilter}
-        ></MainContent>
+          updateFilter={setLookerFilter}
+        />
       </StyledContainer>
     </MainAppContainer>
   );
