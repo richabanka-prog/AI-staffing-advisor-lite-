@@ -13,7 +13,7 @@ looker.plugins.visualizations.add({
     id: "react_test",
     label: "React Test",
     options: {
-        filters: {
+        filtersConfig: {
             type: "string",
             label: "Filters",
             display: "text",

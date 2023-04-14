@@ -15,7 +15,7 @@ looker.plugins.visualizations.add({
     id: "react_test",
     label: "React Test",
     options: {
-        filters: {
+        filtersConfig: {
             type: "string",
             label: "Filters",
             display: "text",
@@ -72,8 +72,8 @@ looker.plugins.visualizations.add({
         console.log("data rational distribution >>>>>>", data);
         console.log("data compare >>>>>>", data);
         let filters = null;
-        if (config.filters) {
-            filters = JSON.parse(config.filters)
+        if (config.filtersConfig) {
+            filters = JSON.parse(config.filtersConfig)
         }
         console.log('filter', filters)
         // Finally update the state with our new data
