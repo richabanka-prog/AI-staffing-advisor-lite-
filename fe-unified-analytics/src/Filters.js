@@ -26,3 +26,11 @@ export const onPerformanceMetricsFilterChange = (option) => {
     }
     window.parent.parent.postMessage(eventData, '*')
 }
+
+export const onDateFilterChange = (date) => {
+    console.log('date', date);
+    const eventData = {
+        'Date': date
+    }
+    window.parent.parent.postMessage(eventData, '*')
+}

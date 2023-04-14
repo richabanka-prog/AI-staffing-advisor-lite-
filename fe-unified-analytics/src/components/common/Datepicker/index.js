@@ -1,4 +1,4 @@
-import React, { useState, forwardRef, useRef } from 'react';
+import React, { useState, forwardRef, useRef, useEffect } from 'react';
 import DatePicker from 'react-datepicker';
 
 import 'react-datepicker/dist/react-datepicker.css';
@@ -16,21 +16,34 @@ const CustomInput = forwardRef(({ value, onClick }, ref) => (
     </Button>
 ));
 
-const Datepicker = () => {
-    const [dateRange, setDateRange] = useState([new Date('03-01-2023'), new Date('03-31-2023')]);
+const Datepicker = ({ selected, onChange }) => {
+    const [dateRange, setDateRange] = useState(null);
     const [dateOption, setDateOption] = useState('Custom range');
     const ref = useRef(null);
-    const [startDate, endDate] = dateRange;
+
+    const onDateChange = (date) => {
+        setDateRange(date);
+        if (onChange && date.every(item => item != null)) {
+            onChange(date);
+        }
+    }
+
+    useEffect(() => {
+        if (selected?.length) {
+            setDateRange(selected);
+        }
+    }, [selected]);
+
     return (
         <DatepickerContainer>
             <DatePicker
                 calendarClassName="Datepicker"
                 ref={ref}
-                selected={startDate}
+                selected={dateRange?.[0]}
                 selectsRange
-                startDate={startDate}
-                endDate={endDate}
-                onChange={(date) => setDateRange(date)}
+                startDate={dateRange?.[0]}
+                endDate={dateRange?.[1]}
+                onChange={onDateChange}
                 monthsShown={2}
                 dateFormat="dd MMM yyyy"
                 formatWeekDay={nameOfDay => nameOfDay.substr(0, 1)}
