@@ -1,11 +1,10 @@
 export const PERFORMANCE_METRICS_FILTERS = [
-    { key: 'all', display: 'All' },
-    { key: 'overPacing', display: 'Over Pacing' },
-    // { key: 'underPacing', display: 'Under Pacing' },
-    // { key: 'lessClicks', display: 'Less Clicks' },
-    // { key: 'highCPC', display: 'High CPC' },
-    // { key: 'lessApplies', display: 'Less Applies' },
-    // { key: 'highCPA', display: 'High CPA' },
+    { key: 'clicks', display: 'Clicks' },
+    { key: 'cpc', display: 'CPC' },
+    { key: 'cpa', display: 'CPA' },
+    { key: 'applies', display: 'Applies' },
+    { key: 'cta', display: 'CTA' },
+    { key: 'pacing', display: 'Pacing' },
     // { key: 'lowCTA', display: 'Low CTA %' },
 ]
 
@@ -75,4 +74,15 @@ export const RATIONAL_DISTRIBUTION_OPTIONS = [
     { key: 'view_tracking_event.Clicks', display: "Clicks" },
     // { key: 'view_tracking_event.Applies', display: "Applies" },
     // { key: 'view_tracking_event.Hires', display: "Hires" },
+];
+
+export const DATE_OPTIONS = [
+    { key: 'today', display: 'Today' },
+    { key: 'yesterday', display: 'Yesterday' },
+    { key: 'this+week', display: 'This Week' },
+    { key: 'last+week', display: 'Last week' },
+    { key: 'this+month', display: 'This month' },
+    { key: 'last+month', display: 'Last month' },
+    { key: '30+day', display: 'Last 30 days' },
+    { key: 'custom', display: 'Custom Range' },
 ];

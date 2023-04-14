@@ -6,7 +6,13 @@ import { DatepickerContainer, Button, Label, OptionsContainer, ButtonsContainer,
 
 import { calendar, tick } from '../../../assets/icons';
 
-const DATE_OPTIONS = ['Today', 'Yesterday', 'This week', 'Last week', 'This month', 'Last month', 'Last 30 days', 'Custom range'];
+import { DATE_OPTIONS } from '../../../constants/AppConstants'
+
+const formatDate = (date) => {
+    const month = (date.getMonth() + 1) <= 9 ? `0${date.getMonth() + 1}` : date.getMonth() + 1;
+    const day = (date.getDate()) <= 9 ? `0${date.getDate()}` : date.getDate();
+    return `${date.getFullYear()}/${month}/${day}`
+}
 
 const CustomInput = forwardRef(({ value, onClick }, ref) => (
     <Button onClick={onClick} ref={ref}>
@@ -18,14 +24,24 @@ const CustomInput = forwardRef(({ value, onClick }, ref) => (
 
 const Datepicker = ({ selected, onChange }) => {
     const [dateRange, setDateRange] = useState(null);
-    const [dateOption, setDateOption] = useState('Custom range');
+    const [dateOption, setDateOption] = useState(DATE_OPTIONS[DATE_OPTIONS.length - 1]);
     const ref = useRef(null);
 
-    const onDateChange = (date) => {
-        setDateRange(date);
-        if (onChange && date.every(item => item != null)) {
-            onChange(date);
+    const onDateChange = (date, opt) => {
+        const option = opt || dateOption;
+        if (!!option) {
+            if (option.key !== 'custom') {
+                onChange(option.key);
+            } else {
+                // const d = date || dateRange
+                // if (d.every(item => item != null)) {
+                //     const uriEncodedString = `${encodeURIComponent(formatDate(date[0]))}+to+${encodeURIComponent(formatDate(date[1]))}`;
+                //     onChange(uriEncodedString);
+                // }
+            }
+            setDateOption(opt)
         }
+        setDateRange(date);
     }
 
     useEffect(() => {
@@ -43,7 +59,7 @@ const Datepicker = ({ selected, onChange }) => {
                 selectsRange
                 startDate={dateRange?.[0]}
                 endDate={dateRange?.[1]}
-                onChange={onDateChange}
+                onChange={(d) => onDateChange(d, null)}
                 monthsShown={2}
                 dateFormat="dd MMM yyyy"
                 formatWeekDay={nameOfDay => nameOfDay.substr(0, 1)}
@@ -55,11 +71,12 @@ const Datepicker = ({ selected, onChange }) => {
                         {
                             DATE_OPTIONS.map((opt) => (
                                 <Option
-                                    active={dateOption === opt}
-                                    onClick={() => setDateOption(opt)}
+                                    key={opt.key}
+                                    active={dateOption.key === opt.key}
+                                    onClick={() => onDateChange(null, opt)}
                                 >
-                                    {opt}
-                                    {dateOption === opt && <img src={tick} alt="tick" />}
+                                    {opt.display}
+                                    {dateOption.key === opt.key && <img src={tick} alt="tick" />}
                                 </Option>
                             ))
                         }
@@ -70,7 +87,9 @@ const Datepicker = ({ selected, onChange }) => {
                                 ref.current.setOpen(false);
                                 setDateRange([null, null])
                             }}
-                        >Cancel</CalendarButton>
+                        >
+                            Cancel
+                        </CalendarButton>
                         <CalendarButton submit onClick={() => ref.current.setOpen(false)}>Apply</CalendarButton>
                     </ButtonsContainer>
                 </>

@@ -20,17 +20,9 @@ export const onCompareFilterChange = (option) => {
 }
 
 export const onPerformanceMetricsFilterChange = (option) => {
-    console.log('option', option);
     const eventData = {
-        'MetricInput': option
+        'performanceMetricSort': option
     }
-    window.parent.parent.postMessage(eventData, '*')
-}
-
-export const onDateFilterChange = (date) => {
-    console.log('date', date);
-    const eventData = {
-        'Date': date
-    }
+    console.log('filter', eventData)
     window.parent.parent.postMessage(eventData, '*')
 }

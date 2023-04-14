@@ -3,6 +3,8 @@ import { LookerEmbedSDK } from "@looker/embed-sdk";
 
 import "./styles.css";
 
+import Subheader from '../Subheader';
+
 /**
  * Update the status for each embedded element
  */
@@ -14,7 +16,7 @@ const updateStatus = (selector, state) => {
   }
 };
 
-function EmbedDashboard({ embedURL, lookerFilter }) {
+function EmbedDashboard({ embedURL, lookerFilter, onDashboardLoad }) {
   const [dashboard, setDashboard] = useState(null);
 
   useEffect(() => {
@@ -58,6 +60,8 @@ function EmbedDashboard({ embedURL, lookerFilter }) {
 
   const setupDashboard = (d) => {
     setDashboard(d);
+    console.log('dashboard', d)
+    onDashboardLoad(d)
     window.lookerDashboardRef = d;
   };
 
@@ -79,7 +83,23 @@ function EmbedDashboard({ embedURL, lookerFilter }) {
 }
 
 function MainContent({ embedURL, lookerFilter }) {
-  return <EmbedDashboard embedURL={embedURL} lookerFilter={lookerFilter} />;
+  const [dashboard, setDashboard] = useState(null);
+
+  const onDateChange = (date) => {
+    console.log('date filter', date)
+    if (dashboard) {
+      dashboard.updateFilters({
+        'Date': date
+      })
+    }
+  }
+
+  return (
+    <>
+      <Subheader name="Akash" onDateChange={onDateChange} />
+      <EmbedDashboard embedURL={embedURL} lookerFilter={lookerFilter} onDashboardLoad={setDashboard} />
+    </>
+  );
 }
 
 export default MainContent;
