@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import { LookerEmbedSDK } from "@looker/embed-sdk";
 
 import "./styles.css";
-
-import Subheader from '../Subheader';
+import Subheader from "../Subheader";
+import SubheaderData from "../SubheaderData";
 
 /**
  * Update the status for each embedded element
@@ -26,9 +26,6 @@ function EmbedDashboard({ embedURL, lookerFilter, updateFilter }) {
       LookerEmbedSDK.createDashboardWithUrl(embedURL)
         .appendTo(document.getElementById("ng-dashboard"))
         .withClassName("embeddedDashboard")
-        .on("dashboard:loaded", () =>
-          updateStatus("#dashboard-state", "Loaded")
-        )
         .on("dashboard:run:start", () =>
           updateStatus("#dashboard-state", "Running")
         )
@@ -60,7 +57,7 @@ function EmbedDashboard({ embedURL, lookerFilter, updateFilter }) {
 
   const setupDashboard = (d) => {
     setDashboard(d);
-    console.log('dashboard', d)
+    console.log("dashboard", d);
     window.lookerDashboardRef = d;
   };
 
@@ -74,38 +71,42 @@ function EmbedDashboard({ embedURL, lookerFilter, updateFilter }) {
 
   useEffect(() => {
     window.onmessage = (event) => {
-      if (event.data?.type === 'filter') {
+      if (event.data?.type === "filter") {
         console.log("Parent received successfully in main content.", event);
-        console.log('Updating dashboard filters', event.data.payload);
-        updateFilter(f => ({ ...f, ...event.data.payload }))
+        console.log("Updating dashboard filters", event.data.payload);
+        updateFilter((f) => ({ ...f, ...event.data.payload }));
       }
     };
   }, []);
-
 
   return <div id="ng-dashboard"></div>;
 }
 
 function MainContent({ embedURL, lookerFilter, updateFilter }) {
-  const [username, setUsername] = useState('');
+  const [username, setUsername] = useState("");
 
   const onDateChange = (date) => {
-    console.log('date filter', date)
-    updateFilter(f => ({ ...f, Date: date }))
-  }
+    console.log("date filter", date);
+    updateFilter((f) => ({ ...f, Date: date }));
+  };
 
   useEffect(() => {
-    const token = localStorage.getItem('accessToken');
+    const token = localStorage.getItem("accessToken");
     if (token) {
-      const parsed = JSON.parse(atob(token.split('.')[1]));
+      const parsed = JSON.parse(atob(token.split(".")[1]));
       setUsername(parsed.name);
     }
   }, []);
 
   return (
     <div className="MainContent">
+      {/* <SubheaderData /> */}
       <Subheader name={username} onDateChange={onDateChange} />
-      <EmbedDashboard embedURL={embedURL} lookerFilter={lookerFilter} updateFilter={updateFilter} />
+      <EmbedDashboard
+        embedURL={embedURL}
+        lookerFilter={lookerFilter}
+        updateFilter={updateFilter}
+      />
     </div>
   );
 }
