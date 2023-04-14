@@ -16,7 +16,7 @@ const updateStatus = (selector, state) => {
   }
 };
 
-function EmbedDashboard({ embedURL, lookerFilter }) {
+function EmbedDashboard({ embedURL, lookerFilter, updateFilter }) {
   const [dashboard, setDashboard] = useState(null);
 
   useEffect(() => {
@@ -65,7 +65,6 @@ function EmbedDashboard({ embedURL, lookerFilter }) {
   };
 
   useEffect(() => {
-    console.log('in effect', lookerFilter)
     if (dashboard) {
       console.log("Updating filter ......", lookerFilter);
       dashboard.updateFilters(lookerFilter);
@@ -73,9 +72,16 @@ function EmbedDashboard({ embedURL, lookerFilter }) {
     }
   }, [lookerFilter]);
 
-  window.onmessage = (event) => {
-    console.log("Parent received successfully in main content.", event);
-  };
+  useEffect(() => {
+    window.onmessage = (event) => {
+      if (event.data?.type === 'filter') {
+        console.log("Parent received successfully in main content.", event);
+        console.log('Updating dashboard filters', event.data.payload);
+        updateFilter(f => ({ ...f, ...event.data.payload }))
+      }
+    };
+  }, []);
+
 
   return <div id="ng-dashboard"></div>;
 }
@@ -97,10 +103,10 @@ function MainContent({ embedURL, lookerFilter, updateFilter }) {
   }, []);
 
   return (
-    <>
+    <div className="MainContent">
       <Subheader name={username} onDateChange={onDateChange} />
-      <EmbedDashboard embedURL={embedURL} lookerFilter={lookerFilter} />
-    </>
+      <EmbedDashboard embedURL={embedURL} lookerFilter={lookerFilter} updateFilter={updateFilter} />
+    </div>
   );
 }
 
