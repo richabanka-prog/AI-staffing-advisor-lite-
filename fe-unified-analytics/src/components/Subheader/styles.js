@@ -5,7 +5,8 @@ export const SubheaderContainer = styled.div`
     align-items: center;
     justify-content: space-between;
     flex: 1;
-    flex-basis: 100%;
+    padding: 1rem;
+    /* flex-basis: 100%; */
 `;
 
 export const TextContainer = styled.div`

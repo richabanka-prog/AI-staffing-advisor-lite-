@@ -28,7 +28,6 @@ const PerformanceMetrics = ({ data, options, onOptionChange }) => {
     const [filter, setFilter] = useState('');
 
     const onFilterChange = (option) => {
-        console.log('opt', option)
         setFilter(option);
         if (onOptionChange) {
             onOptionChange(option);

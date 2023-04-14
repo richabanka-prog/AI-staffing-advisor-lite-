@@ -64,10 +64,6 @@ export const DatepickerContainer = styled.div`
             .react-datepicker__day--selected {
                 background-color: #303F9F;
                 color: #FFFFFF;
-
-                &:last-child {
-                    border-radius: 50%;
-                }
             }
 
             .react-datepicker__day--in-selecting-range {
@@ -104,6 +100,7 @@ export const DatepickerContainer = styled.div`
                 }
             }
             .react-datepicker__day--range-start {
+                border-radius: 0;
                 border-top-left-radius: 4px;
                 border-bottom-left-radius: 4px;
             }
