@@ -16,7 +16,7 @@ const updateStatus = (selector, state) => {
   }
 };
 
-function EmbedDashboard({ embedURL, lookerFilter, onDashboardLoad }) {
+function EmbedDashboard({ embedURL, lookerFilter }) {
   const [dashboard, setDashboard] = useState(null);
 
   useEffect(() => {
@@ -61,11 +61,11 @@ function EmbedDashboard({ embedURL, lookerFilter, onDashboardLoad }) {
   const setupDashboard = (d) => {
     setDashboard(d);
     console.log('dashboard', d)
-    onDashboardLoad(d)
     window.lookerDashboardRef = d;
   };
 
   useEffect(() => {
+    console.log('in effect', lookerFilter)
     if (dashboard) {
       console.log("Updating filter ......", lookerFilter);
       dashboard.updateFilters(lookerFilter);
@@ -74,30 +74,32 @@ function EmbedDashboard({ embedURL, lookerFilter, onDashboardLoad }) {
   }, [lookerFilter]);
 
   window.onmessage = (event) => {
-    // if (event.data === 'GOT_YOU_IFRAME') {
     console.log("Parent received successfully in main content.", event);
-    // }
   };
 
   return <div id="ng-dashboard"></div>;
 }
 
-function MainContent({ embedURL, lookerFilter }) {
-  const [dashboard, setDashboard] = useState(null);
+function MainContent({ embedURL, lookerFilter, updateFilter }) {
+  const [username, setUsername] = useState('');
 
   const onDateChange = (date) => {
     console.log('date filter', date)
-    if (dashboard) {
-      dashboard.updateFilters({
-        'Date': date
-      })
-    }
+    updateFilter(f => ({ ...f, Date: date }))
   }
+
+  useEffect(() => {
+    const token = localStorage.getItem('accessToken');
+    if (token) {
+      const parsed = JSON.parse(atob(token.split('.')[1]));
+      setUsername(parsed.name);
+    }
+  }, []);
 
   return (
     <>
-      <Subheader name="Akash" onDateChange={onDateChange} />
-      <EmbedDashboard embedURL={embedURL} lookerFilter={lookerFilter} onDashboardLoad={setDashboard} />
+      <Subheader name={username} onDateChange={onDateChange} />
+      <EmbedDashboard embedURL={embedURL} lookerFilter={lookerFilter} />
     </>
   );
 }

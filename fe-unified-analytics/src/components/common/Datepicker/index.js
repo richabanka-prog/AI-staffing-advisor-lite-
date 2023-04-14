@@ -8,6 +8,8 @@ import { calendar, tick } from '../../../assets/icons';
 
 import { DATE_OPTIONS } from '../../../constants/AppConstants'
 
+const CUSTOM_DATE_RANGE = { key: 'custom', display: 'Custom Range' };
+
 const formatDate = (date) => {
     const month = (date.getMonth() + 1) <= 9 ? `0${date.getMonth() + 1}` : date.getMonth() + 1;
     const day = (date.getDate()) <= 9 ? `0${date.getDate()}` : date.getDate();
@@ -18,31 +20,14 @@ const CustomInput = forwardRef(({ value, onClick }, ref) => (
     <Button onClick={onClick} ref={ref}>
         <img src={calendar} alt="calendar" />
         <Label>This Month</Label>
-        {value}
+        {value || 'Please select a date'}
     </Button>
 ));
 
 const Datepicker = ({ selected, onChange }) => {
     const [dateRange, setDateRange] = useState(null);
-    const [dateOption, setDateOption] = useState(DATE_OPTIONS[DATE_OPTIONS.length - 1]);
+    const [dateOption, setDateOption] = useState(null);
     const ref = useRef(null);
-
-    const onDateChange = (date, opt) => {
-        const option = opt || dateOption;
-        if (!!option) {
-            if (option.key !== 'custom') {
-                onChange(option.key);
-            } else {
-                // const d = date || dateRange
-                // if (d.every(item => item != null)) {
-                //     const uriEncodedString = `${encodeURIComponent(formatDate(date[0]))}+to+${encodeURIComponent(formatDate(date[1]))}`;
-                //     onChange(uriEncodedString);
-                // }
-            }
-            setDateOption(opt)
-        }
-        setDateRange(date);
-    }
 
     useEffect(() => {
         if (selected?.length) {
@@ -50,16 +35,34 @@ const Datepicker = ({ selected, onChange }) => {
         }
     }, [selected]);
 
+    const onSubmit = () => {
+        if (!!dateOption) {
+            if (dateOption.key !== 'custom') {
+                onChange(dateOption.key);
+            } else if (dateRange?.every(item => item != null)) {
+                const uriEncodedString = `${encodeURIComponent(formatDate(dateRange[0]))}+to+${encodeURIComponent(formatDate(dateRange[1]))}`;
+                onChange(uriEncodedString);
+            }
+            ref.current.setOpen(false);
+        }
+    }
+
     return (
         <DatepickerContainer>
             <DatePicker
                 calendarClassName="Datepicker"
+                placeholderText='Please select a date'
                 ref={ref}
                 selected={dateRange?.[0]}
                 selectsRange
                 startDate={dateRange?.[0]}
                 endDate={dateRange?.[1]}
-                onChange={(d) => onDateChange(d, null)}
+                onChange={(d) => {
+                    if (d[1] === null) {
+                        setDateOption(CUSTOM_DATE_RANGE);
+                    }
+                    setDateRange(d)
+                }}
                 monthsShown={2}
                 dateFormat="dd MMM yyyy"
                 formatWeekDay={nameOfDay => nameOfDay.substr(0, 1)}
@@ -72,11 +75,11 @@ const Datepicker = ({ selected, onChange }) => {
                             DATE_OPTIONS.map((opt) => (
                                 <Option
                                     key={opt.key}
-                                    active={dateOption.key === opt.key}
-                                    onClick={() => onDateChange(null, opt)}
+                                    active={dateOption?.key === opt.key}
+                                    onClick={() => setDateOption(opt)}
                                 >
                                     {opt.display}
-                                    {dateOption.key === opt.key && <img src={tick} alt="tick" />}
+                                    {dateOption?.key === opt.key && <img src={tick} alt="tick" />}
                                 </Option>
                             ))
                         }
@@ -90,7 +93,7 @@ const Datepicker = ({ selected, onChange }) => {
                         >
                             Cancel
                         </CalendarButton>
-                        <CalendarButton submit onClick={() => ref.current.setOpen(false)}>Apply</CalendarButton>
+                        <CalendarButton submit onClick={onSubmit}>Apply</CalendarButton>
                     </ButtonsContainer>
                 </>
             </DatePicker>

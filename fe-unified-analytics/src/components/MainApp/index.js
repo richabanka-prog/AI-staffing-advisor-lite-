@@ -3,7 +3,6 @@ import React, { useEffect, useState } from "react";
 import NavBar from "../NavBar";
 import Sidebar from "../Sidebar";
 import MainContent from "../MainContent";
-import Subheader from '../Subheader';
 
 import {
   fetchLookerEmbededURL,
@@ -66,10 +65,10 @@ function MainApp() {
           className={`drawer_container ${!isOpen ? "exit" : ""}`}
           isOpen={isOpen}
         />
-        <Subheader name="Akash" />
         <MainContent
           embedURL={embedURL}
           lookerFilter={lookerFilter}
+          updateFilter={setLookerFilter}
         />
       </StyledContainer>
     </MainAppContainer>
