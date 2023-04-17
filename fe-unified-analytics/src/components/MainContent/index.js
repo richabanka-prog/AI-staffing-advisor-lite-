@@ -82,20 +82,10 @@ function EmbedDashboard({ embedURL, lookerFilter, updateFilter }) {
   return <div id="ng-dashboard"></div>;
 }
 
-function MainContent({ embedURL, lookerFilter, updateFilter }) {
-  const [username, setUsername] = useState("");
-
+function MainContent({ embedURL, lookerFilter, updateFilter, username }) {
   const onDateChange = (date) => {
     updateFilter((f) => ({ ...f, Date: date }));
   };
-
-  useEffect(() => {
-    const token = localStorage.getItem("accessToken");
-    if (token) {
-      const parsed = JSON.parse(atob(token.split(".")[1]));
-      setUsername(parsed.name);
-    }
-  }, []);
 
   return (
     <div className="MainContent">

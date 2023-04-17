@@ -28,7 +28,7 @@ export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
   justify-content: space-between;
-  padding: 1rem 0;
+  padding: 0.4rem 0rem 1rem 0rem;
 `;
 
 export const HeaderLeft = styled.div`
@@ -62,6 +62,7 @@ export const Legend = styled.span`
     height: 0.8rem;
     border-radius: 50%;
     background-color: #249e97;
+    margin-left: 1rem;
   }
 
   .l2 {

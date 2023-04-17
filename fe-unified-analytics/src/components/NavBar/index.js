@@ -8,7 +8,12 @@ import { NavBarContainer, LogoContainer, ProfileContainer } from "./styles";
 import ProfileLogo from "../ProfileLogo";
 import NavBarFilter from "../NavBarFilter";
 
-const NavBar = ({ onMenuClick, hierarchyData, updateLookerFilter }) => {
+const NavBar = ({
+  onMenuClick,
+  hierarchyData,
+  updateLookerFilter,
+  username,
+}) => {
   return (
     <NavBarContainer>
       <LogoContainer>
@@ -20,7 +25,7 @@ const NavBar = ({ onMenuClick, hierarchyData, updateLookerFilter }) => {
         updateLookerFilter={updateLookerFilter}
       />
       <ProfileContainer>
-        <ProfileLogo />
+        <ProfileLogo username={username} />
       </ProfileContainer>
     </NavBarContainer>
   );

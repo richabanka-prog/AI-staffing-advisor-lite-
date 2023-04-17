@@ -24,6 +24,8 @@ function MainApp() {
     jobgroupId: "",
   });
 
+  const [username, setUsername] = useState("");
+
   async function getEmbeddedURL() {
     const embedURL = await fetchLookerEmbededURL();
     setEmbedURL(embedURL);
@@ -34,11 +36,20 @@ function MainApp() {
     setHierarchyData(hierarchyData);
   }
 
+  function saveUsername() {
+    const token = localStorage.getItem("accessToken");
+    if (token) {
+      const parsed = JSON.parse(atob(token.split(".")[1]));
+      setUsername(parsed.name);
+    }
+  }
+
   useEffect(() => {
     (async () => {
       await handleFetchAndSaveAccessToken();
       await getEmbeddedURL();
       await getHierarchyData();
+      saveUsername();
     })();
   }, []);
 
@@ -59,6 +70,7 @@ function MainApp() {
         onMenuClick={toggleDrawer}
         hierarchyData={hierarchyData}
         updateLookerFilter={updateLookerFilter}
+        username={username}
       />
       <StyledContainer>
         <Sidebar
@@ -69,6 +81,7 @@ function MainApp() {
           embedURL={embedURL}
           lookerFilter={lookerFilter}
           updateFilter={setLookerFilter}
+          username={username}
         />
       </StyledContainer>
     </MainAppContainer>

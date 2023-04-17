@@ -1,55 +1,53 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const SourceWiseSpendContainer = styled.div`
-  background: #FFFFFF;
+  background: #ffffff;
   border-radius: 0.5rem;
-  padding: 0.5rem;
-  /* border: 1px solid #E2E8F0; */
   grid-area: five;
 
   .highcharts-area.zone-1 {
-    fill: #5C6BC0;
+    fill: #5c6bc0;
     opacity: 0.4;
   }
 
   .highcharts-area.zone-2 {
-    fill: #4DCFE1;
+    fill: #4dcfe1;
     opacity: 0.4;
   }
 
   .highcharts-area.zone-3 {
-    fill: #7FC485;
+    fill: #7fc485;
     opacity: 0.4;
   }
 `;
 export const EmptyContainer = styled.div`
-    min-height: 50vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `;
 export const HeaderContainer = styled.div`
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    padding: 1rem 1.2rem;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 1rem 1rem;
 `;
 export const LegendsContainer = styled.div`
-    display: flex;
-    gap: 0.7rem;
+  display: flex;
+  gap: 0.7rem;
 `;
 export const LegendContainer = styled.div`
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 `;
 export const Legend = styled.div`
-    height: 5px;
-    width: 10px;
-    background: ${props => props.legend};
+  height: 5px;
+  width: 10px;
+  background: ${(props) => props.legend};
 `;
 export const Text = styled.span`
-    font-size: 0.9rem;
-    font-weight: 400;
-    color: #475467;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #475467;
 `;
