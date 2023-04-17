@@ -1,11 +1,15 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+
 import { formatNumber } from '../../utils/helpers';
+import { getFormattedDate } from '../../helpers/commonHelper';
+import { ChartTooltip } from '../../components/common';
 
 const colors = ['#7FC485', '#4DCFE1', '#5C6BC0', '#64B4F6', '#9FA6B2'];
 
 export const parseSpends = (data) => {
     const publishers = Object.keys(data[0].cumulative_spend);
     const dates = data.map(d => d['view_combined_event.date']);
-    return publishers.map((pub, i) => ({
+    const parsedData = publishers.map((pub, i) => ({
         publisher: pub,
         color: colors[i],
         spends: dates.map((date) => ({
@@ -13,6 +17,10 @@ export const parseSpends = (data) => {
             spend: data.find((d) => d['view_combined_event.date'].value === date.value).cumulative_spend[pub].value
         }))
     }));
+    const sortedData = parsedData.sort((a, b) => {
+
+    })
+    return parsedData;
 }
 
 export const constructChartOptions = (data) => {
@@ -28,6 +36,7 @@ export const constructChartOptions = (data) => {
             enabled: false
         },
         xAxis: {
+            type: 'datetime',
             gridLineWidth: 1
         },
         yAxis: {
@@ -37,13 +46,10 @@ export const constructChartOptions = (data) => {
         tooltip: {
             useHTML: true,
             backgroundColor: "rgba(31, 31, 31, 0.9)",
-            width: 200,
             formatter: function () {
-                return (
-                    "<div style='min-width: 3rem;'><span style='color: rgb(194,194,194);'><b>" +
-                    this.x + "&nbsp;" + formatNumber(this.y) +
-                    "</b></span> <br></div>"
-                );
+                const name = this.series.name;
+                const date = getFormattedDate(new Date(this.x));
+                return renderToStaticMarkup(<ChartTooltip title={name} label={date} value={formatNumber(this.y)} />)
             },
         },
         credits: {
@@ -52,7 +58,7 @@ export const constructChartOptions = (data) => {
         series: data.map((d) => ({
             name: d.publisher,
             color: d.color,
-            data: d.spends.map(spend => spend.spend)
+            data: d.spends.map(spend => ({ y: spend.spend, x: Date.parse(spend.date.value) }))
         }))
     }
 }

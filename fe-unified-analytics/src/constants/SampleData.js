@@ -2307,7 +2307,7 @@ export const HIRING_FUNNEL_DATA = [
 export const SOURCE_WISE_SPEND = [
     {
         "view_combined_event.date": {
-            "value": "2023-04-13"
+            "value": "2023-04-07"
         },
         "view_combined_event.Spend": {
             "Talroo": {
@@ -2358,7 +2358,7 @@ export const SOURCE_WISE_SPEND = [
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-12"
+            "value": "2023-04-08"
         },
         "view_combined_event.Spend": {
             "Talroo": {
@@ -2409,7 +2409,7 @@ export const SOURCE_WISE_SPEND = [
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-11"
+            "value": "2023-04-09"
         },
         "view_combined_event.Spend": {
             "Talroo": {
@@ -2511,7 +2511,7 @@ export const SOURCE_WISE_SPEND = [
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-09"
+            "value": "2023-04-11"
         },
         "view_combined_event.Spend": {
             "Talroo": {
@@ -2562,7 +2562,7 @@ export const SOURCE_WISE_SPEND = [
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-08"
+            "value": "2023-04-12"
         },
         "view_combined_event.Spend": {
             "Talroo": {
@@ -2613,7 +2613,7 @@ export const SOURCE_WISE_SPEND = [
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-07"
+            "value": "2023-04-13"
         },
         "view_combined_event.Spend": {
             "Talroo": {
@@ -3043,6 +3043,66 @@ export const RATIONAL_DISTRIBUTION = [
         },
         "view_tracking_event.Publisher": {
             "value": "Talroo"
+        },
+        "view_tracking_event.Spend": {
+            "value": 8.08
+        }
+    },
+    {
+        "view_tracking_event.time_split": {
+            "value": "00:00 - 03:00",
+            "filterable_value": "\"00:00 - 03:00\""
+        },
+        "view_tracking_event.Applies": {
+            "value": 12
+        },
+        "view_tracking_event.Clicks": {
+            "value": 45
+        },
+        "view_tracking_event.Hires": {
+            "value": 76
+        },
+        "view_tracking_event.day_of_week": {
+            "value": "Sun"
+        },
+        "loc_normalisation.joveo_country": {
+            "value": "India"
+        },
+        "loc_normalisation.joveo_state": {
+            "value": "Connecticut"
+        },
+        "view_tracking_event.Publisher": {
+            "value": "Talroo-2"
+        },
+        "view_tracking_event.Spend": {
+            "value": 8.08
+        }
+    },
+    {
+        "view_tracking_event.time_split": {
+            "value": "00:00 - 03:00",
+            "filterable_value": "\"00:00 - 03:00\""
+        },
+        "view_tracking_event.Applies": {
+            "value": 12
+        },
+        "view_tracking_event.Clicks": {
+            "value": 45
+        },
+        "view_tracking_event.Hires": {
+            "value": 76
+        },
+        "view_tracking_event.day_of_week": {
+            "value": "Sun"
+        },
+        "loc_normalisation.joveo_country": {
+            "value": "India"
+        },
+        "loc_normalisation.joveo_state": {
+            "value": "Connecticut"
+        },
+        "view_tracking_event.Publisher": {
+            "value": "Talroo-3"
         },
         "view_tracking_event.Spend": {
             "value": 8.08

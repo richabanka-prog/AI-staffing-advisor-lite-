@@ -1,8 +1,10 @@
 import Highcharts from 'highcharts'
 import HSMap from "highcharts/modules/map";
 import Heat from "highcharts/modules/heatmap";
+import { renderToStaticMarkup } from 'react-dom/server';
 
 import { formatNumber } from '../../utils/helpers';
+import { ChartTooltip } from '../../components/common';
 
 HSMap(Highcharts);
 Heat(Highcharts)
@@ -10,7 +12,10 @@ Heat(Highcharts)
 const colors = ['#5C6BC0', '#64B4F6', '#4DCFE1', '#7FC485', '#9FA6B2']
 
 export const constructSourcesChart = (data, key) => {
-    const spends = data?.reduce((acc, item) => {
+    const splits = key.split('.');
+    const displayKey = splits[splits.length - 1];
+
+    const parsedData = data?.reduce((acc, item) => {
         const publisher = item['view_tracking_event.Publisher'].value;
         if (!Object.hasOwn(acc, publisher)) {
             acc[publisher] = 0;
@@ -18,6 +23,19 @@ export const constructSourcesChart = (data, key) => {
         acc[publisher] += item[key].value
         return acc;
     }, {});
+    const sortedData = Object.entries(parsedData).sort((a, b) => b[1] - a[1]);
+
+    let finalData = [];
+    if (sortedData.length <= 5) {
+        finalData = sortedData;
+    } else {
+        finalData.push(...sortedData.slice(0, 4))
+        const others = ['Others', 0];
+        for (let i = 4; i < sortedData.length; i++) {
+            others[1] += sortedData[i][1];
+        }
+        finalData.push(others);
+    }
 
     return {
         chart: {
@@ -33,9 +51,10 @@ export const constructSourcesChart = (data, key) => {
         },
         tooltip: {
             useHTML: true,
-            width: 200,
+            backgroundColor: "rgba(31, 31, 31, 0.9)",
             formatter: function () {
-                return this.key + ':<span>' + formatNumber(this.y) + '</span>'
+                const value = formatNumber(this.y);
+                return renderToStaticMarkup(<ChartTooltip title={this.key} label={displayKey} value={value} />)
             }
         },
         accessibility: {
@@ -58,9 +77,9 @@ export const constructSourcesChart = (data, key) => {
         series: [{
             name: 'Publishers',
             colorByPoint: true,
-            data: Object.keys(spends).map((s, i) => ({
-                name: s,
-                y: spends[s],
+            data: finalData.map((s, i) => ({
+                name: s[0],
+                y: s[1],
                 color: colors[i]
             }))
         }]
@@ -110,6 +129,9 @@ const parseDataForCountry = (data, mapData, country, key) => {
 }
 
 export const constructDemographicChart = async (data, country, key) => {
+    const splits = key.split('.');
+    const displayKey = splits[splits.length - 1];
+
     if (!country) {
         return null;
     }
@@ -144,7 +166,14 @@ export const constructDemographicChart = async (data, country, key) => {
             enabled: true,
             enableButtons: false
         },
-
+        tooltip: {
+            useHTML: true,
+            backgroundColor: "rgba(31, 31, 31, 0.9)",
+            formatter: function () {
+                const value = formatNumber(this.point.value);
+                return renderToStaticMarkup(<ChartTooltip title={this.key} label={displayKey} value={value} />)
+            }
+        },
         colorAxis: {
             min: 0,
             max: 25,
@@ -223,6 +252,8 @@ const parseTimeChartData = (data, key) => {
 
 export const constructTimeChart = (data, key) => {
     const timeSlots = parseTimeChartData(data, key);
+    const splits = key.split('.');
+    const displayKey = splits[splits.length - 1];
 
     return {
 
@@ -264,14 +295,18 @@ export const constructTimeChart = (data, key) => {
         },
 
         tooltip: {
+            useHTML: true,
+            backgroundColor: "rgba(31, 31, 31, 0.9)",
             formatter: function () {
-                return '<b>' + getPointCategoryName(this.point, 'x') + '</b> at <br><b>' +
-                    getPointCategoryName(this.point, 'y') + '</b> : <b>' + formatNumber(this.point.value) + '</b>';
+                const day = getPointCategoryName(this.point, 'x');
+                const time = getPointCategoryName(this.point, 'y')
+                const value = formatNumber(this.point.value);
+                return renderToStaticMarkup(<ChartTooltip title={`${day} at ${time}`} label={displayKey} value={value} />)
             }
         },
 
         series: [{
-            name: 'Spend during days',
+            name: `${displayKey} during days`,
             borderWidth: 5,
             color: 'white',
             // data: [

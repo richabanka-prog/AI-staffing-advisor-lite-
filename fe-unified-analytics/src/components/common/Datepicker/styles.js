@@ -62,8 +62,8 @@ export const DatepickerContainer = styled.div`
             }
 
             .react-datepicker__day--selected {
-                background-color: #303F9F;
-                color: #FFFFFF;
+                background-color: #303F9F !important;
+                color: #FFFFFF !important;
             }
 
             .react-datepicker__day--in-selecting-range {

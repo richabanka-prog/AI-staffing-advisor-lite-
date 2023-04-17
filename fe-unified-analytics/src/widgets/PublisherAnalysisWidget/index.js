@@ -19,11 +19,10 @@ const PublisherAnalysisWidget = ({ data, options }) => {
     const chartOptions = useMemo(() => {
         if (!!data?.length && compareOption) {
             const parsedData = parseData(data);
-            const [key1, key2] = compareOption.display.split(' vs ');
             const [valueKey1, valueKey2] = compareOption.keys;
             const options = constructChart(parsedData, valueKey1, 'view_combined_event.final_publisher_name');
             const legends = getLegends(parsedData, 'view_combined_event.final_publisher_name');
-            const circles = generateCircles(parsedData, valueKey1);
+            const circles = generateCircles(parsedData, valueKey2);
             return { options, legends, circles }
         }
 
