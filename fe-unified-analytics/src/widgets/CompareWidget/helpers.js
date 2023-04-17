@@ -42,15 +42,13 @@ export const constructChart = (data, x, y, valueKey1, valueKey2) => {
       text: "",
     },
     tooltip: {
-      tooltip: {
-        useHTML: true,
-        backgroundColor: "rgba(31, 31, 31, 0.9)",
-        formatter: function () {
-          const formattedDate = formatDate(this.x);
-          const formattedSpend = getFormattedSpend(this.y);
-          return renderToStaticMarkup(<ChartTooltip title={formattedDate} label={this.series.name} value={formattedSpend} />)
-        }
-      },
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      formatter: function () {
+        const formattedDate = formatDate(this.x);
+        const formattedSpend = getFormattedSpend(this.y);
+        return renderToStaticMarkup(<ChartTooltip title={formattedDate} label={this.series.name} value={formattedSpend} />)
+      }
     },
     xAxis: [
       {
