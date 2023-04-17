@@ -4,10 +4,12 @@ export const SubheaderDataContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex: 1;
   flex-basis: 100%;
-  padding: 1.6rem 3.6rem 1.2rem 5rem;
-  background-color: #f5f5f5;
+  padding-left: 5rem;
+  padding-right: 3.6rem;
+  background-color: #f7fafc;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.03);
 `;
 
 export const TextContainer = styled.div`
@@ -30,8 +32,34 @@ export const TextContainer = styled.div`
   }
 `;
 
-export const SubheaderDataDiv = styled.div``;
+export const SubheaderDataDiv = styled.div`
+  height: 2rem;
+  flex: 1;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
 
-export const SubheaderDataLabel = styled.span``;
+  &:nth-child(3),
+  &:nth-child(4),
+  &:nth-child(5),
+  &:nth-child(7) {
+    border-left: 1px solid#CBD5E0;
+  }
+`;
 
-export const SubheaderDataValue = styled.span``;
+export const SubheaderDataLabel = styled.span`
+  font-weight: 400;
+  font-size: 0.9rem;
+  line-height: 1.25rem;
+  color: #4b5563;
+`;
+
+export const SubheaderDataValue = styled.span`
+  margin-left: 0.7rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.25rem;
+  color: #161e2e;
+`;

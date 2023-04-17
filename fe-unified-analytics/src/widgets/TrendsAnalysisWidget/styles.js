@@ -28,7 +28,7 @@ export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
   justify-content: space-between;
-  padding: 1rem 1.2rem;
+  padding: 1rem 0;
 `;
 
 export const HeaderLeft = styled.div`
