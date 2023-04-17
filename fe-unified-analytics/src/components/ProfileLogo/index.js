@@ -10,7 +10,7 @@ import {
   ProfileLogoContainer,
 } from "./styles";
 
-const ProfileLogo = () => {
+const ProfileLogo = ({ username }) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -37,9 +37,24 @@ const ProfileLogo = () => {
     };
   }, [dropdownRef, setIsOpen]);
 
+  const getAvatarText = (username) => {
+    if (!username) {
+      return "U";
+    }
+
+    return username
+      .split(" ")
+      .map((name) => name[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase();
+  };
+
   return (
     <ProfileLogoContainer>
-      <DropdownButton onClick={toggleDropdown}>JJ</DropdownButton>
+      <DropdownButton onClick={toggleDropdown}>
+        {getAvatarText(username)}
+      </DropdownButton>
       <DropdownMenuItemListContainer
         ref={dropdownRef}
         className={isOpen ? "active" : ""}

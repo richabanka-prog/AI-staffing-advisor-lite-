@@ -97,7 +97,7 @@ const MainSummaryWidget = ({ data }) => {
   const Title = styled.div`
     font-style: normal;
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 1rem;
     line-height: 24px;
     color: #374151;
   `;

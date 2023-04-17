@@ -1,34 +1,32 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const SubheaderContainer = styled.div`
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex: 1;
-    padding: 1rem;
-    /* flex-basis: 100%; */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  flex-basis: 100%;
+  padding: 1.4rem 1.2rem 0.8rem 5rem;
+  background-color: #f5f5f5;
 `;
 
 export const TextContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+
+  span {
     display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
 
-    span {
-        display: flex;
-        align-items: center;
-        font-size: 1.2rem;
-        font-weight: 600;
-    }
-
-    p {
-        color: #4B5563;
-        font-size: 0.9rem;
-        font-weight: 400;
-        margin: 0;
-    }
+  p {
+    color: #4b5563;
+    font-size: 0.9rem;
+    font-weight: 400;
+    margin: 0;
+  }
 `;
 
-export const DatepickerContainer = styled.div`
-    
-`;
+export const DatepickerContainer = styled.div``;

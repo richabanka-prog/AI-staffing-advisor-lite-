@@ -1,8 +1,10 @@
 import React, { useMemo, useState } from "react";
+import { renderToStaticMarkup } from 'react-dom/server';
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import styled from "styled-components";
-import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
+
+import { ChartTooltip } from '../../components/common';
 
 import {
   getCurrentSpendData,
@@ -17,7 +19,7 @@ import BudgetCapIcon from "./assets/budgetCap";
 import ProjectedSpendIcon from "./assets/projectedSpend";
 
 const SpendTrendsWidgetContainer = styled.div`
-  padding: 0.4rem 1.5rem;
+  padding: 0rem 1.5rem 0.4rem 0.4rem;
   background-color: white;
   /* border: 1px solid rgb(226, 232, 240); */
   border-radius: 0.5rem;
@@ -25,11 +27,11 @@ const SpendTrendsWidgetContainer = styled.div`
 const SpendTrendsHeaderTitle = styled.p`
   font-style: normal;
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 2rem;
   color: #374151;
+  padding-left: 0.6rem;
 `;
-
 
 //For looker customisation
 /* const SpendTrendsWidgetContainer = styled.div`
@@ -58,6 +60,7 @@ const SpendTrendsHeaderContainer = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 1rem;
 `;
 
 const Icon = styled.div`
@@ -70,7 +73,7 @@ const SpendTrendsHeaderLegend = styled.span`
   font-weight: 400;
   display: flex;
   align-items: center;
-  font-size: 0.9rem;
+  font-size: 1rem;
 `;
 
 const TITLE = "Spend Prediction";
@@ -134,16 +137,16 @@ const SpendTrends = ({ data: spendTrendData }) => {
 
   const chartOptions = {
     chart: {
-      height: 300,
+      height: 272,
       type: "area",
       events: {
         load: function () {
           const extremeValuesObj = this.yAxis[0].getExtremes();
           if (extremeValuesObj?.max < budgetCap) {
-            extremeValuesObj.max += (budgetCap * 1.1);
+            extremeValuesObj.max += budgetCap * 1.1;
           }
           setExtremeValues(extremeValuesObj);
-          this.yAxis[0].setExtremes(extremeValuesObj.min, extremeValuesObj.max)
+          this.yAxis[0].setExtremes(extremeValuesObj.min, extremeValuesObj.max);
         },
       },
     },
@@ -153,17 +156,10 @@ const SpendTrends = ({ data: spendTrendData }) => {
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
-      width: 130,
       formatter: function () {
         const formattedDate = getFormattedDate(this.x);
         const formattedSpend = getFormattedSpend(this.y);
-        return (
-          "<div style='width: 12rem;font-size: 1rem;'><span style='color: rgb(194,194,194);'><b>" +
-          formattedDate +
-          "</b></span> <br><div style='display: flex; justify-content: space-between; color: rgba(255, 255, 255);font-style: normal;font-weight: 500;'><span>Spend</span><span>$" +
-          formattedSpend +
-          "</span></div></div>"
-        );
+        return renderToStaticMarkup(<ChartTooltip title={formattedDate} label="Spend" value={formattedSpend} />)
       },
     },
     legend: {
@@ -268,11 +264,9 @@ const SpendTrends = ({ data: spendTrendData }) => {
   return (
     <SpendTrendsWidgetContainer>
       {renderSpendTrendsHeader()}
-      {
-        spendTrendData?.length && (
-          <HighchartsReact highcharts={Highcharts} options={chartOptions} />
-        )
-      }
+      {spendTrendData?.length && (
+        <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+      )}
     </SpendTrendsWidgetContainer>
   );
 };

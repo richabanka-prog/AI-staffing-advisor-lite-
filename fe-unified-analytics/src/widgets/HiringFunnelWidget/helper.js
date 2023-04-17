@@ -26,7 +26,7 @@ export const parseFunnelData = (data) => {
     return {
         stats: [
             { title: 'Clicks', value: formatNumber(clicks) },
-            { title: 'Apply Start', value: formatNumber(apply_start), stat: `${ctas}% CTAS` },
+            { title: 'Apply Starts', value: formatNumber(apply_start), stat: `${ctas}% CTAS` },
             { title: 'Applies', value: formatNumber(applies), stat: `${cta}% CTA` },
             { title: 'Hires', value: formatNumber(hires), stat: `${ath}% ATH` }
         ],
