@@ -1,3 +1,7 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+
+import { ChartTooltip } from '../../components/common';
+
 export const parseData = (data) => {
   return data.map((d) => ({
     date: d["view_combined_event.date"].value,
@@ -25,6 +29,8 @@ const getFormattedSpend = (amount) => {
 };
 
 export const constructChart = (data, x, y, valueKey1, valueKey2) => {
+  const sortedData = data.sort((a, b) => new Date(a['view_combined_event.date'].value) - new Date(b['view_combined_event.date'].value));
+
   return {
     chart: {
       height: 250,
@@ -36,19 +42,14 @@ export const constructChart = (data, x, y, valueKey1, valueKey2) => {
       text: "",
     },
     tooltip: {
-      useHTML: true,
-      backgroundColor: "rgba(31, 31, 31, 0.9)",
-      width: 130,
-      formatter: function () {
-        const formattedDate = formatDate(this.x);
-        const formattedSpend = getFormattedSpend(this.y);
-        return (
-          "<div style='width: 10rem;font-size: 0.75rem;'><span style='color: rgb(194,194,194);'><b>" +
-          formattedDate +
-          "</b></span> <br><div style='display: flex; justify-content: space-between; color: rgba(255, 255, 255);font-style: normal;font-weight: 500;'><span>Spend</span><span>$" +
-          formattedSpend +
-          "</span></div></div>"
-        );
+      tooltip: {
+        useHTML: true,
+        backgroundColor: "rgba(31, 31, 31, 0.9)",
+        formatter: function () {
+          const formattedDate = formatDate(this.x);
+          const formattedSpend = getFormattedSpend(this.y);
+          return renderToStaticMarkup(<ChartTooltip title={formattedDate} label={this.series.name} value={formattedSpend} />)
+        }
       },
     },
     xAxis: [
@@ -95,7 +96,7 @@ export const constructChart = (data, x, y, valueKey1, valueKey2) => {
         yAxis: 1,
         borderRadiusTopLeft: "20px",
         borderRadiusTopRight: "20px",
-        data: data.map((spend) => ({
+        data: sortedData.map((spend) => ({
           x: Date.parse(spend["view_combined_event.date"].value),
           y: spend[valueKey1].value,
         })),
@@ -104,7 +105,7 @@ export const constructChart = (data, x, y, valueKey1, valueKey2) => {
         name: y,
         type: "spline",
         color: "#525DC2",
-        data: data.map((job) => ({
+        data: sortedData.map((job) => ({
           x: Date.parse(job["view_combined_event.date"].value),
           y: job[valueKey2].value,
         })),

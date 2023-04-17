@@ -1,7 +1,10 @@
 import React, { useMemo, useState } from "react";
+import { renderToStaticMarkup } from 'react-dom/server';
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import styled from "styled-components";
+
+import { ChartTooltip } from '../../components/common';
 
 import {
   getCurrentSpendData,
@@ -153,17 +156,10 @@ const SpendTrends = ({ data: spendTrendData }) => {
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
-      width: 130,
       formatter: function () {
         const formattedDate = getFormattedDate(this.x);
         const formattedSpend = getFormattedSpend(this.y);
-        return (
-          "<div style='width: 12rem;font-size: 1rem;'><span style='color: rgb(194,194,194);'><b>" +
-          formattedDate +
-          "</b></span> <br><div style='display: flex; justify-content: space-between; color: rgba(255, 255, 255);font-style: normal;font-weight: 500;'><span>Spend</span><span>$" +
-          formattedSpend +
-          "</span></div></div>"
-        );
+        return renderToStaticMarkup(<ChartTooltip title={formattedDate} label="Spend" value={formattedSpend} />)
       },
     },
     legend: {

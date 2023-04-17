@@ -1,4 +1,7 @@
 import React from 'react'
+import { renderToStaticMarkup } from 'react-dom/server';
+
+import { ChartTooltip } from '../../components/common';
 import { formatNumber } from '../../utils/helpers';
 import { Circle } from './styles';
 const colors = ['#64B4F6', '#5C6BC0', '#4DCFE1', '#7FC485', '#9FA6B2', '#96A0FF']
@@ -59,13 +62,14 @@ export const getLegends = (data, key) => {
 }
 
 export const generateCircles = (data, key) => {
-    console.log('leg data', data, key)
     return data.sort((a, b) => a[key] - b[key]).map((item, index) => (
-        <Circle text={formatNumber(item[key])} style={{ height: `${(index + 1) * 50}px`, width: `${(index + 1) * 50}px` }} />
+        <Circle key={index} text={formatNumber(item[key])} style={{ height: `${(index + 1) * 50}px`, width: `${(index + 1) * 50}px` }} />
     ))
 }
 
 export const constructChart = (data, x, nameKey) => {
+    const splits = x.split('.');
+    const displayKey = splits[splits.length - 1];
     return {
         chart: {
             type: 'variablepie',
@@ -81,13 +85,11 @@ export const constructChart = (data, x, nameKey) => {
         tooltip: {
             useHTML: true,
             backgroundColor: "rgba(31, 31, 31, 0.9)",
+
             formatter: function () {
-                return (
-                    "<div style='display: flex; justify-content: space-between; color: rgba(255, 255, 255);font-style: normal;font-weight: 500;'><span>" +
-                    this.key + "</span><span>&nbsp;" +
-                    this.y +
-                    "</span></div></div>"
-                );
+                const name = this.key;
+                const value = formatNumber(this.y)
+                return renderToStaticMarkup(<ChartTooltip title={name} label={displayKey} value={value} />)
             },
         },
         labels: {
