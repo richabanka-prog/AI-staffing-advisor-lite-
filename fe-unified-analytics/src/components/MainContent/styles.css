@@ -13,3 +13,7 @@
 #ng-dashboard {
   background: #fff;
 }
+
+body {
+  overflow: hidden;
+}

@@ -7,14 +7,13 @@ export const PerformanceMetricsContainer = styled.div`
   width: 100%;
   border-radius: 12px;
   background: #ffffff;
-  /* border: 1px solid rgba(0, 0, 0, 0.12); */
-  padding: 1.5rem 0;
   grid-area: eight;
 `;
 export const HeaderContainer = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding-left: 1.5rem;
 `;
 export const TitleContainer = styled.div`
   display: flex;
