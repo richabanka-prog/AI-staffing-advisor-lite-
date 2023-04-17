@@ -180,7 +180,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
           fontWeight: "400",
           fontSize: "0.8rem",
         },
-        format: "{value: %e}",
+        // format: "{value: %e}",
       },
       minPadding: 0,
       maxPadding: 0,
