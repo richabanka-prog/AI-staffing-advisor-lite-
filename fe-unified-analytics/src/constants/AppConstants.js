@@ -1,3 +1,5 @@
+import { startOfToday, startOfYesterday, startOfWeek, endOfWeek, subWeeks, startOfMonth, endOfMonth, subMonths, sub } from 'date-fns'
+
 export const PERFORMANCE_METRICS_FILTERS = [
     { key: 'clicks', display: 'Clicks' },
     { key: 'cpc', display: 'CPC' },
@@ -77,12 +79,62 @@ export const RATIONAL_DISTRIBUTION_OPTIONS = [
 ];
 
 export const DATE_OPTIONS = [
-    { key: 'today', display: 'Today' },
-    { key: 'yesterday', display: 'Yesterday' },
-    { key: 'this+week', display: 'This Week' },
-    { key: 'last+week', display: 'Last week' },
-    { key: 'this+month', display: 'This month' },
-    { key: 'last+month', display: 'Last month' },
-    { key: '30+day', display: 'Last 30 days' },
+    {
+        key: 'today',
+        display: 'Today',
+        getDateRange: () => {
+            return [startOfToday(), null];
+        }
+    },
+    {
+        key: 'yesterday',
+        display: 'Yesterday',
+        getDateRange: () => {
+            return [startOfYesterday(), null]
+        }
+    },
+    {
+        key: 'this+week',
+        display: 'This Week',
+        getDateRange: () => {
+            return [startOfWeek(new Date()), endOfWeek(new Date())]
+        }
+    },
+    {
+        key: 'last+week',
+        display: 'Last week',
+        getDateRange: () => {
+            const today = new Date();
+            const startOfLastWeek = startOfWeek(subWeeks(today, 1));
+            const endOfLastWeek = endOfWeek(subWeeks(today, 1));
+            return [startOfLastWeek, endOfLastWeek];
+        }
+    },
+    {
+        key: 'this+month',
+        display: 'This month',
+        getDateRange: () => {
+            return [startOfMonth(new Date()), endOfMonth(new Date())]
+        }
+    },
+    {
+        key: 'last+month',
+        display: 'Last month',
+        getDateRange: () => {
+            const today = new Date();
+            const startOfLastMonth = startOfMonth(subMonths(today, 1));
+            const endOfLastMonth = endOfMonth(subMonths(today, 1));
+            return [startOfLastMonth, endOfLastMonth];
+        }
+    },
+    {
+        key: '30+day',
+        display: 'Last 30 days',
+        getDateRange: () => {
+            const today = new Date();
+            const thirtyDaysAgo = sub(today, { days: 30 });
+            return [thirtyDaysAgo, today]
+        }
+    },
     { key: 'custom', display: 'Custom Range' },
 ];

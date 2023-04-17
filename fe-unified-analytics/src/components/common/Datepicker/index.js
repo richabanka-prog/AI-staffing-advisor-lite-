@@ -16,10 +16,10 @@ const formatDate = (date) => {
     return `${date.getFullYear()}/${month}/${day}`
 }
 
-const CustomInput = forwardRef(({ value, onClick }, ref) => (
+const CustomInput = forwardRef(({ value, label, onClick }, ref) => (
     <Button onClick={onClick} ref={ref}>
         <img src={calendar} alt="calendar" />
-        <Label>This Month</Label>
+        {label && <Label>{label}</Label>}
         {value || 'Please select a date'}
     </Button>
 ));
@@ -28,6 +28,14 @@ const Datepicker = ({ selected, onChange }) => {
     const [dateRange, setDateRange] = useState(null);
     const [dateOption, setDateOption] = useState(null);
     const ref = useRef(null);
+
+    const onOptionChange = (opt) => {
+        setDateOption(opt);
+        if (opt.key !== 'custom') {
+            console.log('date range', opt.getDateRange())
+            setDateRange(opt.getDateRange());
+        }
+    }
 
     useEffect(() => {
         if (selected?.length) {
@@ -46,6 +54,7 @@ const Datepicker = ({ selected, onChange }) => {
             ref.current.setOpen(false);
         }
     }
+    console.log('date range', dateRange?.[0])
 
     return (
         <DatepickerContainer>
@@ -54,7 +63,7 @@ const Datepicker = ({ selected, onChange }) => {
                 placeholderText='Please select a date'
                 ref={ref}
                 selected={dateRange?.[0]}
-                selectsRange
+                selectsRange={dateOption?.key !== 'today' && dateOption?.key !== 'yesterday'}
                 startDate={dateRange?.[0]}
                 endDate={dateRange?.[1]}
                 onChange={(d) => {
@@ -66,7 +75,7 @@ const Datepicker = ({ selected, onChange }) => {
                 monthsShown={2}
                 dateFormat="dd MMM yyyy"
                 formatWeekDay={nameOfDay => nameOfDay.substr(0, 1)}
-                customInput={<CustomInput />}
+                customInput={<CustomInput label={dateOption?.display} />}
                 shouldCloseOnSelect={false}
             >
                 <>
@@ -76,7 +85,7 @@ const Datepicker = ({ selected, onChange }) => {
                                 <Option
                                     key={opt.key}
                                     active={dateOption?.key === opt.key}
-                                    onClick={() => setDateOption(opt)}
+                                    onClick={() => onOptionChange(opt)}
                                 >
                                     {opt.display}
                                     {dateOption?.key === opt.key && <img src={tick} alt="tick" />}
@@ -88,7 +97,8 @@ const Datepicker = ({ selected, onChange }) => {
                         <CalendarButton
                             onClick={() => {
                                 ref.current.setOpen(false);
-                                setDateRange([null, null])
+                                setDateRange([null, null]);
+                                setDateOption(null)
                             }}
                         >
                             Cancel
