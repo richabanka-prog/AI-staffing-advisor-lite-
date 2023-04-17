@@ -14,28 +14,11 @@ export const parseColumns = (data) => {
 }
 
 export const parseMerticsData = (data) => {
-    // const parsedData = [];
-    // data.forEach(d => {
-    //     const tableEntry = [];
-    //     for (const [key, value] of Object.entries(d)) {
-    //         const keySplit = key.split('.')
-    //         let displayKey = keySplit.length > 1 ? keySplit[keySplit.length - 1] : keySplit[0];
-    //         if (displayKey.includes('_')) {
-    //             displayKey.replace('_', ' ');
-    //         }
-    //         tableEntry.push({
-    //             title: displayKey,
-    //             value: (!!value.value && !isNaN(value.value)) ? formatNumber(value?.value) : value.value
-    //         })
-    //         parsedData.push(tableEntry)
-    //     }
-    // })
-    // return parsedData;
 
     return data.map((d) => ({
         name: d['name'].value,
-        budget: formatNumber(d['budget'].value),
-        spend: formatNumber(d['view_combined_event.Spend'].value),
+        budget: d['budget'].value,
+        spend: d['view_combined_event.Spend'].value,
         clicks: formatNumber(d['view_combined_event.Clicks'].value),
         cpc: formatNumber(d['view_combined_event.CPC'].value),
         applies: formatNumber(d['view_combined_event.Applies'].value),
