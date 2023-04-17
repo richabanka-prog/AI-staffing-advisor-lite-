@@ -1,4 +1,4 @@
-import React, { useState, forwardRef, useRef } from 'react';
+import React, { useState, forwardRef, useRef, useEffect } from 'react';
 import DatePicker from 'react-datepicker';
 
 import 'react-datepicker/dist/react-datepicker.css';
@@ -6,31 +6,63 @@ import { DatepickerContainer, Button, Label, OptionsContainer, ButtonsContainer,
 
 import { calendar, tick } from '../../../assets/icons';
 
-const DATE_OPTIONS = ['Today', 'Yesterday', 'This week', 'Last week', 'This month', 'Last month', 'Last 30 days', 'Custom range'];
+import { DATE_OPTIONS } from '../../../constants/AppConstants'
+
+const CUSTOM_DATE_RANGE = { key: 'custom', display: 'Custom Range' };
+
+const formatDate = (date) => {
+    const month = (date.getMonth() + 1) <= 9 ? `0${date.getMonth() + 1}` : date.getMonth() + 1;
+    const day = (date.getDate()) <= 9 ? `0${date.getDate()}` : date.getDate();
+    return `${date.getFullYear()}/${month}/${day}`
+}
 
 const CustomInput = forwardRef(({ value, onClick }, ref) => (
     <Button onClick={onClick} ref={ref}>
         <img src={calendar} alt="calendar" />
         <Label>This Month</Label>
-        {value}
+        {value || 'Please select a date'}
     </Button>
 ));
 
-const Datepicker = () => {
-    const [dateRange, setDateRange] = useState([new Date('03-01-2023'), new Date('03-31-2023')]);
-    const [dateOption, setDateOption] = useState('Custom range');
+const Datepicker = ({ selected, onChange }) => {
+    const [dateRange, setDateRange] = useState(null);
+    const [dateOption, setDateOption] = useState(null);
     const ref = useRef(null);
-    const [startDate, endDate] = dateRange;
+
+    useEffect(() => {
+        if (selected?.length) {
+            setDateRange(selected);
+        }
+    }, [selected]);
+
+    const onSubmit = () => {
+        if (!!dateOption) {
+            if (dateOption.key !== 'custom') {
+                onChange(dateOption.key);
+            } else if (dateRange?.every(item => item != null)) {
+                const uriEncodedString = `${encodeURIComponent(formatDate(dateRange[0]))}+to+${encodeURIComponent(formatDate(dateRange[1]))}`;
+                onChange(uriEncodedString);
+            }
+            ref.current.setOpen(false);
+        }
+    }
+
     return (
         <DatepickerContainer>
             <DatePicker
                 calendarClassName="Datepicker"
+                placeholderText='Please select a date'
                 ref={ref}
-                selected={startDate}
+                selected={dateRange?.[0]}
                 selectsRange
-                startDate={startDate}
-                endDate={endDate}
-                onChange={(date) => setDateRange(date)}
+                startDate={dateRange?.[0]}
+                endDate={dateRange?.[1]}
+                onChange={(d) => {
+                    if (d[1] === null) {
+                        setDateOption(CUSTOM_DATE_RANGE);
+                    }
+                    setDateRange(d)
+                }}
                 monthsShown={2}
                 dateFormat="dd MMM yyyy"
                 formatWeekDay={nameOfDay => nameOfDay.substr(0, 1)}
@@ -42,11 +74,12 @@ const Datepicker = () => {
                         {
                             DATE_OPTIONS.map((opt) => (
                                 <Option
-                                    active={dateOption === opt}
+                                    key={opt.key}
+                                    active={dateOption?.key === opt.key}
                                     onClick={() => setDateOption(opt)}
                                 >
-                                    {opt}
-                                    {dateOption === opt && <img src={tick} alt="tick" />}
+                                    {opt.display}
+                                    {dateOption?.key === opt.key && <img src={tick} alt="tick" />}
                                 </Option>
                             ))
                         }
@@ -57,8 +90,10 @@ const Datepicker = () => {
                                 ref.current.setOpen(false);
                                 setDateRange([null, null])
                             }}
-                        >Cancel</CalendarButton>
-                        <CalendarButton submit onClick={() => ref.current.setOpen(false)}>Apply</CalendarButton>
+                        >
+                            Cancel
+                        </CalendarButton>
+                        <CalendarButton submit onClick={onSubmit}>Apply</CalendarButton>
                     </ButtonsContainer>
                 </>
             </DatePicker>

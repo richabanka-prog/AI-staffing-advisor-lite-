@@ -4,7 +4,6 @@ import CompareWidget from '.';
 
 // import { COMPARE_DATA } from '../../constants/SampleData';
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { onCompareFilterChange } from "../../Filters";
 import { COMPARE_OPTIONS } from '../../constants/AppConstants';
 
 looker.plugins.visualizations.add({
@@ -14,7 +13,7 @@ looker.plugins.visualizations.add({
     id: "react_test",
     label: "React Test",
     options: {
-        filters: {
+        filtersConfig: {
             type: "string",
             label: "Filters",
             display: "text",
@@ -70,8 +69,8 @@ looker.plugins.visualizations.add({
         // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
         console.log("data compare >>>>>>", data);
         let filters = null;
-        if (config.filters) {
-            filters = JSON.parse(config.filters)
+        if (config.filtersConfig) {
+            filters = JSON.parse(config.filtersConfig)
         }
         console.log('filter', filters)
 
