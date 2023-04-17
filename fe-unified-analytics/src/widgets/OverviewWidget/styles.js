@@ -22,7 +22,7 @@ export const Widget = styled.div`
     background-color: #f7fafc;
   }
 
-  &:last-child() {
+  &:last-child {
     border-bottom: none;
   }
 `;
@@ -31,7 +31,7 @@ export const SummaryWidgetHeader = styled.div`
   display: flex;
   flex: 1;
   justify-content: space-between;
-  padding: 1rem;
+  padding: 0.5rem 1rem 0.8rem 1rem;
   align-items: center;
   border-bottom: 1px solid #e2e8f0;
   padding-top: 0.5rem;

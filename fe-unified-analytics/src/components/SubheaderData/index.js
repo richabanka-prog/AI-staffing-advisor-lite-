@@ -7,7 +7,7 @@ import {
   SubheaderDataValue,
 } from "./styles";
 
-const DATA = [
+const QUANT_DATA = [
   {
     label: "Total Clients",
     value: 78,
@@ -45,10 +45,10 @@ const DATA = [
 const SubheaderData = () => {
   return (
     <SubheaderDataContainer>
-      {DATA.forEach((data) => (
+      {QUANT_DATA.map((data) => (
         <SubheaderDataDiv>
-          <SubheaderDataLabel> {data.label} </SubheaderDataLabel>
-          <SubheaderDataValue> {data.value} </SubheaderDataValue>
+          <SubheaderDataLabel>{data.label}</SubheaderDataLabel>
+          <SubheaderDataValue>{data.value.toLocaleString()}</SubheaderDataValue>
         </SubheaderDataDiv>
       ))}
     </SubheaderDataContainer>

@@ -1,29 +1,29 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const HiringFunnelContainer = styled.div`
-    background: #FFFFFF;
-    border-radius: 0.5rem;
-    padding: 0.5rem;
-    position: relative;
-    grid-area: two;
+  background: #ffffff;
+  border-radius: 0.5rem;
+  padding: 0rem;
+  position: relative;
+  grid-area: two;
 `;
 export const EmptyContainer = styled.div`
-    width: 100%;
-    min-height: 50vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  width: 100%;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `;
 export const TextContainer = styled.div`
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 `;
 export const HeaderContainer = styled.div`
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    padding: 1rem 1rem;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.8rem 1rem 0.8rem;
 `;
 export const Link = styled.a`
   color: #283593;
@@ -32,30 +32,30 @@ export const Link = styled.a`
   cursor: pointer;
 `;
 export const StatsContainer = styled.div`
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
 `;
 export const Stats = styled.div`
-    display: flex;
-    flex-direction: column;
-    -webkit-box-align: center;
-    padding-left: 1rem;
-    flex: 1 1 0%;
-    gap: 0.3rem;
-    border-right: 1px solid rgb(226, 232, 240);
-    text-align: left;
-    &:nth-child(4) {
-        border-right: 0px solid rgb(226, 232, 240);
-    }
+  display: flex;
+  flex-direction: column;
+  -webkit-box-align: center;
+  padding-left: 1rem;
+  flex: 1 1 0%;
+  gap: 0.3rem;
+  border-right: 1px solid rgb(226, 232, 240);
+  text-align: left;
+  &:nth-child(4) {
+    border-right: 0px solid rgb(226, 232, 240);
+  }
 `;
 export const Value = styled.span`
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: #252F3F;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #252f3f;
 `;
 export const Stat = styled.span`
-    font-size: 0.9rem;
-    font-weight: 400;
-    color: #7F7F7F;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #7f7f7f;
 `;

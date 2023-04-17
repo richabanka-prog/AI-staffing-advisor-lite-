@@ -86,7 +86,6 @@ function MainContent({ embedURL, lookerFilter, updateFilter }) {
   const [username, setUsername] = useState("");
 
   const onDateChange = (date) => {
-    console.log("date filter", date);
     updateFilter((f) => ({ ...f, Date: date }));
   };
 
@@ -100,7 +99,7 @@ function MainContent({ embedURL, lookerFilter, updateFilter }) {
 
   return (
     <div className="MainContent">
-      {/* <SubheaderData /> */}
+      <SubheaderData />
       <Subheader name={username} onDateChange={onDateChange} />
       <EmbedDashboard
         embedURL={embedURL}

@@ -16,7 +16,7 @@ import BudgetCapIcon from "./assets/budgetCap";
 import ProjectedSpendIcon from "./assets/projectedSpend";
 
 const SpendTrendsWidgetContainer = styled.div`
-  padding: 0.2rem 0.8rem;
+  padding: 0rem 1.5rem 0.4rem 0.4rem;
   background-color: white;
   /* border: 1px solid rgb(226, 232, 240); */
   border-radius: 0.5rem;
@@ -27,6 +27,7 @@ const SpendTrendsHeaderTitle = styled.p`
   font-size: 1rem;
   line-height: 2rem;
   color: #374151;
+  padding-left: 0.6rem;
 `;
 
 //For looker customisation
@@ -56,6 +57,7 @@ const SpendTrendsHeaderContainer = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 1rem;
 `;
 
 const Icon = styled.div`
@@ -132,7 +134,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
 
   const chartOptions = {
     chart: {
-      height: 300,
+      height: 272,
       type: "area",
       events: {
         load: function () {
@@ -266,11 +268,9 @@ const SpendTrends = ({ data: spendTrendData }) => {
   return (
     <SpendTrendsWidgetContainer>
       {renderSpendTrendsHeader()}
-      {
-        spendTrendData?.length && (
-          <HighchartsReact highcharts={Highcharts} options={chartOptions} />
-        )
-      }
+      {spendTrendData?.length && (
+        <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+      )}
     </SpendTrendsWidgetContainer>
   );
 };

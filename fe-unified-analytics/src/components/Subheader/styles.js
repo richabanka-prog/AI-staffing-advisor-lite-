@@ -6,14 +6,13 @@ export const SubheaderContainer = styled.div`
   justify-content: space-between;
   flex: 1;
   flex-basis: 100%;
-  padding: 1.6rem 3.6rem 1.2rem 5rem;
+  padding: 1.4rem 1.2rem 0.8rem 5rem;
   background-color: #f5f5f5;
 `;
 
 export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
 
   span {
     display: flex;

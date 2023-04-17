@@ -7,4 +7,9 @@
 .MainContent {
   display: flex;
   flex-direction: column;
+  width: 100vw;
+}
+
+#ng-dashboard {
+  background: #fff;
 }
