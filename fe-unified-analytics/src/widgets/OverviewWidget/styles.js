@@ -1,38 +1,40 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const SummaryWidgetWrapper = styled.div`
-    display: flex;
-    flex-direction:column;
-    max-width: ${props => props.maxWidth ? props.maxWidth : "1096px"};
-    border-radius: 0.8rem;
-    background: #ffffff;
-    overflow: auto;
+  display: flex;
+  flex-direction: column;
+  max-width: ${(props) => (props.maxWidth ? props.maxWidth : "1096px")};
+  border-radius: 0.8rem;
+  background: #ffffff;
+  overflow: auto;
 `;
 // Uncomment for react run
 export const Widget = styled.div`
-    display: flex;
-    width: 100%;
-    padding: 1rem;
-    background: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
-    align-items: center;
-    gap: 0.6rem;
+  display: flex;
+  width: 100%;
+  padding: 1.3rem 1rem;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  align-items: center;
+  gap: 0.6rem;
 
-    &:nth-child(even) {
-      background-color: #F7FAFC;
-    }
+  &:nth-child(even) {
+    background-color: #f7fafc;
+  }
 
-    &:last-child() {
-        border-bottom: none;
-    }
+  &:last-child() {
+    border-bottom: none;
+  }
 `;
+
 export const SummaryWidgetHeader = styled.div`
-    display: flex;
-    flex: 1;
-    justify-content:space-between;
-    padding: 1rem;
-    align-items: center;
-    border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  padding: 1rem;
+  align-items: center;
+  border-bottom: 1px solid #e2e8f0;
+  padding-top: 0.5rem;
 `;
 
 // For looker customisation
@@ -59,32 +61,32 @@ export const SummaryWidgetHeader = styled.div`
 //   `;
 // For looker customisation ends
 export const Label = styled.div`
-    font-style: normal;
-    font-weight: 600;
-    font-size: 14px;
-    line-height: 24px;
-    color: #374151;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 24px;
+  color: #374151;
 `;
 export const Title = styled.div`
   font-style: normal;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 24px;
   color: #374151;
 `;
 
 export const ValueH6 = styled.div`
-    font-style: normal;
-    font-weight: 400;
-    font-size: 12px;
-    line-height: 14px;
-    color: #6B7280;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 14px;
+  color: #6b7280;
 `;
 export const ValueH7Med = styled.div`
-    font-weight: 600;
-    font-size: 18px;
-    color: #252F3F;
+  font-weight: 600;
+  font-size: 18px;
+  color: #252f3f;
 `;
 export const Span = styled.div`
-    width:100%;
+  width: 100%;
 `;

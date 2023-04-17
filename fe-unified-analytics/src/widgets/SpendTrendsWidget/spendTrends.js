@@ -2,7 +2,6 @@ import React, { useMemo, useState } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import styled from "styled-components";
-import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
 import {
   getCurrentSpendData,
@@ -17,7 +16,7 @@ import BudgetCapIcon from "./assets/budgetCap";
 import ProjectedSpendIcon from "./assets/projectedSpend";
 
 const SpendTrendsWidgetContainer = styled.div`
-  padding: 0.4rem 1.5rem;
+  padding: 0.2rem 0.8rem;
   background-color: white;
   /* border: 1px solid rgb(226, 232, 240); */
   border-radius: 0.5rem;
@@ -25,11 +24,10 @@ const SpendTrendsWidgetContainer = styled.div`
 const SpendTrendsHeaderTitle = styled.p`
   font-style: normal;
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 2rem;
   color: #374151;
 `;
-
 
 //For looker customisation
 /* const SpendTrendsWidgetContainer = styled.div`
@@ -70,7 +68,7 @@ const SpendTrendsHeaderLegend = styled.span`
   font-weight: 400;
   display: flex;
   align-items: center;
-  font-size: 0.9rem;
+  font-size: 1rem;
 `;
 
 const TITLE = "Spend Prediction";
@@ -140,10 +138,10 @@ const SpendTrends = ({ data: spendTrendData }) => {
         load: function () {
           const extremeValuesObj = this.yAxis[0].getExtremes();
           if (extremeValuesObj?.max < budgetCap) {
-            extremeValuesObj.max += (budgetCap * 1.1);
+            extremeValuesObj.max += budgetCap * 1.1;
           }
           setExtremeValues(extremeValuesObj);
-          this.yAxis[0].setExtremes(extremeValuesObj.min, extremeValuesObj.max)
+          this.yAxis[0].setExtremes(extremeValuesObj.min, extremeValuesObj.max);
         },
       },
     },
