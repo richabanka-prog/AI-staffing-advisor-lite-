@@ -1,3 +1,7 @@
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+
+import { ChartTooltip } from '../../components/common';
 import { formatNumber } from '../../utils/helpers';
 
 
@@ -63,15 +67,8 @@ export const constructFunnelChart = (data) => {
         tooltip: {
             useHTML: true,
             backgroundColor: "rgba(31, 31, 31, 0.9)",
-            width: 80,
             formatter: function () {
-                return (
-                    "<div style='min-width: 3rem;font-size: 0.8rem;'><span style='color: rgb(194,194,194);'><b>" +
-                    this.key +
-                    "</b></span> <br><div style='display: flex; justify-content: space-between; color: rgba(255, 255, 255);font-style: normal;font-weight: 500;'>" +
-                    formatNumber(this.y) +
-                    "</span></div></div>"
-                );
+                return renderToStaticMarkup(<ChartTooltip title={this.key} label={formatNumber(this.y)} />)
             },
         },
         credits: {
@@ -101,7 +98,7 @@ export const constructFunnelChart = (data) => {
                     },
                     {
                         y: apply_start,
-                        name: 'Applies Start'
+                        name: 'Apply Starts'
                     },
                     {
                         y: applies,
