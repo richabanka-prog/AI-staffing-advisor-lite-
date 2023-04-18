@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useCallback } from "react";
 
 import { logoutAndInvalidate } from "../../helpers/authHelper";
 
@@ -23,19 +23,22 @@ const ProfileLogo = ({ username }) => {
     logoutAndInvalidate();
   };
 
-  useEffect(() => {
-    const handleOutsideClick = (event) => {
+  const handleOutsideClick = useCallback(
+    (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setIsOpen(false);
       }
-    };
+    },
+    [dropdownRef]
+  );
 
+  useEffect(() => {
     document.addEventListener("mousedown", handleOutsideClick);
 
     return () => {
       document.removeEventListener("mousedown", handleOutsideClick);
     };
-  }, [dropdownRef, setIsOpen]);
+  }, [handleOutsideClick]);
 
   const getAvatarText = (username) => {
     if (!username) {
@@ -51,14 +54,11 @@ const ProfileLogo = ({ username }) => {
   };
 
   return (
-    <ProfileLogoContainer>
+    <ProfileLogoContainer ref={dropdownRef}>
       <DropdownButton onClick={toggleDropdown}>
         {getAvatarText(username)}
       </DropdownButton>
-      <DropdownMenuItemListContainer
-        ref={dropdownRef}
-        className={isOpen ? "active" : ""}
-      >
+      <DropdownMenuItemListContainer className={isOpen ? "active" : ""}>
         <DropdownMenuItemList>
           <DropdownMenuItem onClick={handleLogout}>Logout</DropdownMenuItem>
         </DropdownMenuItemList>

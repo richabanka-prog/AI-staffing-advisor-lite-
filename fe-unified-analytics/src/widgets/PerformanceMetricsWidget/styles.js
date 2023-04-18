@@ -13,7 +13,7 @@ export const HeaderContainer = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-left: 1.5rem;
+  padding-left: 0.4rem;
 `;
 export const TitleContainer = styled.div`
   display: flex;
