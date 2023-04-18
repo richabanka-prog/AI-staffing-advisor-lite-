@@ -1,11 +1,11 @@
 import { createGlobalStyle } from "styled-components";
 
-import SFUltraLight from '../assets/fonts/SF_ultralight.woff';
-import SFThin from '../assets/fonts/SF_thin.woff';
-import SFRegular from '../assets/fonts/SF_regular.woff';
-import SFMedium from '../assets/fonts/SF_medium.woff';
-import SFSemibold from '../assets/fonts/SF_semibold.woff';
-import SFBold from '../assets/fonts/SF_bold.woff';
+import SFUltraLight from "../assets/fonts/SF_ultralight.woff";
+import SFThin from "../assets/fonts/SF_thin.woff";
+import SFRegular from "../assets/fonts/SF_regular.woff";
+import SFMedium from "../assets/fonts/SF_medium.woff";
+import SFSemibold from "../assets/fonts/SF_semibold.woff";
+import SFBold from "../assets/fonts/SF_bold.woff";
 
 export const FontStyles = createGlobalStyle`
   /** Ultra Light */
@@ -51,7 +51,6 @@ export const FontStyles = createGlobalStyle`
   }
 `;
 
-
 export const GlobalStyle = createGlobalStyle`
   *, *:before, *:after {
       margin: 0;
@@ -65,9 +64,9 @@ export const GlobalStyle = createGlobalStyle`
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background: #FFFFFF;
+    overflow: hidden;
   }
   button {
     font-family: inherit;
   }
 `;
-

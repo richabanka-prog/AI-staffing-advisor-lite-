@@ -1,3 +1,5 @@
+import { STATUS_OPTIONS } from "../../constants/AppConstants";
+
 const AGENCIES = [{ id: "", value: "All Instances" }];
 
 const CLIENTS = [{ id: "", value: "All Clients" }];
@@ -5,11 +7,6 @@ const CLIENTS = [{ id: "", value: "All Clients" }];
 const CAMPAIGNS = [{ id: "", value: "All Campaigns" }];
 
 const JOB_GROUPS = [{ id: "", value: "All Job Groups" }];
-
-const STATUS_OPTIONS = {
-  ACTIVE: "ACTIVE",
-  INACTIVE: "INACTIVE",
-};
 
 export const getAgencyOptions = (hierarchyData) => {
   if (!hierarchyData || hierarchyData.length === 0) {
