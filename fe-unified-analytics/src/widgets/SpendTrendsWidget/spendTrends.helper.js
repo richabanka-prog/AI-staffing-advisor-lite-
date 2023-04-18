@@ -19,58 +19,33 @@ const getLastCurrentSpendIndex = (spendTrendData) => {
 };
 
 export const getCurrentSpendData = (spendTrendData) => {
-  // if (spendTrendData.length === 0) {
-  //   return [];
-  // }
-  // const lastCurrentSpendIndex = getLastCurrentSpendIndex(spendTrendData);
-  // if (lastCurrentSpendIndex === -1) {
-  //   return [];
-  // }
-  // const currentSpendData = [];
-  // for (let index = 0; index <= lastCurrentSpendIndex; index++) {
-  //   const dateString = getDateString(spendTrendData[index]);
-  //   const cumulativeSpend = getCumulativeSpend(spendTrendData[index]);
-  //   currentSpendData.push({ x: Date.parse(dateString), y: cumulativeSpend });
-  // }
-  // return currentSpendData;
-  return spendTrendData.map((spend) => {
-    return {
-      x: Date.parse(spend['view_combined_event.date'].value),
-      y: spend['cumulative_spend'].value
+  const currentData = [];
+  for (let i = 0; i < spendTrendData.length; i++) {
+    if (spendTrendData[i]['view_combined_event.Spend'].value == null) {
+      break;
     }
-  })
+    currentData.push({
+      x: Date.parse(spendTrendData[i]['view_combined_event.date'].value),
+      y: spendTrendData[i]['cumulative_spend'].value
+    })
+  }
+  return currentData;
 };
 
 export const getProjectedSpendData = (spendTrendData) => {
-  // if (spendTrendData.length === 0) {
-  //   return [];
-  // }
-  // let lastCurrentSpendIndex = getLastCurrentSpendIndex(spendTrendData);
-  // lastCurrentSpendIndex =
-  //   lastCurrentSpendIndex === -1 ? 0 : lastCurrentSpendIndex;
-  // const currentSpendData = [];
-  // for (
-  //   let index = lastCurrentSpendIndex;
-  //   index < spendTrendData.length;
-  //   index++
-  // ) {
-  //   const dateString = getDateString(spendTrendData[index]);
-  //   const cumulativeSpend = getCumulativeSpend(spendTrendData[index]);
-  //   currentSpendData.push({ x: Date.parse(dateString), y: cumulativeSpend });
-  // }
-  // return currentSpendData;
-  const d = new Date(spendTrendData[0]['view_combined_event.date'].value);
-  const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0);
-  const currentSpend = getCurrentSpendData(spendTrendData);
+  const projectedData = [];
+  const lastIndex = spendTrendData.findIndex(item => item['view_combined_event.Spend'].value == null);
 
-  return [
-    { ...currentSpend[currentSpend.length - 1] },
-    {
-      x: Date.parse(lastDay),
-      y: spendTrendData[0]['projected_spend'].value
-
-    }
-  ]
+  if (lastIndex === -1) {
+    return projectedData
+  }
+  for (let i = lastIndex - 1; i < spendTrendData.length; i++) {
+    projectedData.push({
+      x: Date.parse(spendTrendData[i]['view_combined_event.date'].value),
+      y: spendTrendData[i]['projected_spend'].value
+    })
+  }
+  return projectedData;
 };
 
 export const getFormattedSpend = (spendAmount) => {

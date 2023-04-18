@@ -14,7 +14,6 @@ const NavBar = ({
   updateLookerFilter,
   username,
   dashboardIdObj,
-  setChangedDashboardId,
 }) => {
   return (
     <NavBarContainer>
@@ -26,7 +25,6 @@ const NavBar = ({
         hierarchyData={hierarchyData}
         updateLookerFilter={updateLookerFilter}
         dashboardIdObj={dashboardIdObj}
-        setChangedDashboardId={setChangedDashboardId}
       />
       <ProfileContainer>
         <ProfileLogo username={username} />

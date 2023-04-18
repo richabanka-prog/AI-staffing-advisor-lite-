@@ -90,6 +90,7 @@ export const DropdownMenuItemListContainer = styled.div`
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+  z-index: 2;
 
   &.active {
     opacity: 1;
