@@ -5,6 +5,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --no-cache
 COPY ./ /usr/src/app
 ARG AWS_PROFILE
+RUN echo "Aws profile is " $AWS_PROFILE
 ARG ENVIRONMENT
 ENV REACT_APP_SENTRY_ENV=${ENVIRONMENT}
 ARG GIT_REVISION
