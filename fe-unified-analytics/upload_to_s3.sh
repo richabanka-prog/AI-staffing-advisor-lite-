@@ -6,7 +6,7 @@ if [ "${ENVIRONMENT}" = "production" ]; then
   S3_BUCKET_NAME="fe-ua-assets-prod"
 elif [ "${ENVIRONMENT}" = "staging" ]; then
   S3_BUCKET_NAME="fe-ua-assets"
-# fi
+fi
 
 aws s3 cp \
   /usr/src/app/dist/ \
