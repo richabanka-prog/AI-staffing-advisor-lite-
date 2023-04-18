@@ -111,12 +111,13 @@ const RationalDistributionWidget = ({ data, options }) => {
                 <Chart>
                     <ChartHeader>
                         <ChartTitle>demographic</ChartTitle>
-                        <Dropdown
+                        {/* <Dropdown
                             options={demographicOptions}
                             selected={demographicFilter}
                             className="Rational__Dropdown"
                             onChange={(option) => setDemographicFilter(option)}
-                        />
+                        /> */}
+                        <span className='Demographic__label'>{demographicFilter?.value || ''}</span>
                     </ChartHeader>
                     {
                         !!demographicChartOptions && (

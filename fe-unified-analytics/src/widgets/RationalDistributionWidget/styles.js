@@ -96,6 +96,12 @@ export const ChartHeader = styled.div`
       top: 110%;
     }
   }
+  .Demographic__label {
+      color: #374151;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding-right: 0.6rem;
+    }
 `;
 export const ChartTitle = styled.span`
   text-transform: uppercase;
