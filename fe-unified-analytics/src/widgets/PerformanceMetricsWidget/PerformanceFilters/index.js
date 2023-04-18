@@ -15,7 +15,7 @@ const PerformanceFilters = ({ onFilterChange, options }) => {
     return (
         <PerformanceFiltersContainer>
             {
-                options.map((filter) => (
+                !!options && options.map((filter) => (
                     <Filter
                         active={active === filter.key}
                         key={filter.key}

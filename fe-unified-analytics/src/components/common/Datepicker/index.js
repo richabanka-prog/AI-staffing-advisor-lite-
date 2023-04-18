@@ -13,7 +13,7 @@ const CUSTOM_DATE_RANGE = { key: 'custom', display: 'Custom Range' };
 const formatDate = (date) => {
     const month = (date.getMonth() + 1) <= 9 ? `0${date.getMonth() + 1}` : date.getMonth() + 1;
     const day = (date.getDate()) <= 9 ? `0${date.getDate()}` : date.getDate();
-    return `${date.getFullYear()}/${month}/${day}`
+    return `${date.getFullYear()}-${month}-${day} 00:00:00`
 }
 
 const CustomInput = forwardRef(({ value, label, onClick }, ref) => (
@@ -32,7 +32,6 @@ const Datepicker = ({ selected, onChange }) => {
     const onOptionChange = (opt) => {
         setDateOption(opt);
         if (opt.key !== 'custom') {
-            console.log('date range', opt.getDateRange())
             setDateRange(opt.getDateRange());
         }
     }
@@ -48,13 +47,11 @@ const Datepicker = ({ selected, onChange }) => {
             if (dateOption.key !== 'custom') {
                 onChange(dateOption.key);
             } else if (dateRange?.every(item => item != null)) {
-                const uriEncodedString = `${encodeURIComponent(formatDate(dateRange[0]))}+to+${encodeURIComponent(formatDate(dateRange[1]))}`;
-                onChange(uriEncodedString);
+                onChange(`${formatDate(dateRange[0])} to ${formatDate(dateRange[1])}`);
             }
             ref.current.setOpen(false);
         }
     }
-    console.log('date range', dateRange?.[0])
 
     return (
         <DatepickerContainer>

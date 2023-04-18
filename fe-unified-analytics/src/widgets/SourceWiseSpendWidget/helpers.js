@@ -1,7 +1,7 @@
+import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import { formatNumber } from '../../utils/helpers';
-import { getFormattedDate } from '../../helpers/commonHelper';
+import { formatNumber, getFormattedDate } from '../../utils/helpers';
 import { ChartTooltip } from '../../components/common';
 
 const colors = ['#7FC485', '#4DCFE1', '#5C6BC0', '#64B4F6', '#9FA6B2'];
@@ -18,9 +18,32 @@ export const parseSpends = (data) => {
         }))
     }));
     const sortedData = parsedData.sort((a, b) => {
-
-    })
-    return parsedData;
+        const aMaxSpend = a.spends[a.spends.length - 1].spend;
+        const bMaxSpend = b.spends[b.spends.length - 1].spend;
+        return bMaxSpend - aMaxSpend;
+    });
+    let finalData = [];
+    if (sortedData.length <= 4) {
+        finalData = sortedData;
+    } else {
+        finalData.push(...sortedData.slice(0, 4));
+        const rest = sortedData.slice(4);
+        const spends = [];
+        dates.forEach(d => {
+            const spendForDate = rest.reduce((acc, item) => {
+                const s = item.spends.find(i => i.date.value === d.value).spend
+                return acc + s;
+            }, 0)
+            spends.push({ date: d, spend: spendForDate })
+        })
+        const others = {
+            publisher: 'Others',
+            color: colors[4],
+            spends
+        }
+        finalData.push(others)
+    }
+    return finalData;
 }
 
 export const constructChartOptions = (data) => {

@@ -4,8 +4,6 @@ import SourceWiseSpendWidget from '.';
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
-// import { SOURCE_WISE_SPEND } from '../../constants/SampleData';
-
 
 looker.plugins.visualizations.add({
     // Id and Label are legacy properties that no longer have any function besides documenting

@@ -2353,6 +2353,14 @@ export const SOURCE_WISE_SPEND = [
             "Galois": {
                 "value": 0,
                 "rendered": "0"
+            },
+            "JoveoExchange-1": {
+                "value": 1508.845882936508,
+                "rendered": "1508.845882936508"
+            },
+            "Galois-1": {
+                "value": 0,
+                "rendered": "0"
             }
         }
     },
@@ -2404,6 +2412,14 @@ export const SOURCE_WISE_SPEND = [
             "Galois": {
                 "value": 75,
                 "rendered": "75"
+            },
+            "JoveoExchange-1": {
+                "value": 1508.845882936508,
+                "rendered": "1508.845882936508"
+            },
+            "Galois-1": {
+                "value": 10000,
+                "rendered": "0"
             }
         }
     },
@@ -2455,6 +2471,14 @@ export const SOURCE_WISE_SPEND = [
             "Galois": {
                 "value": 75,
                 "rendered": "75"
+            },
+            "JoveoExchange-1": {
+                "value": 1508.845882936508,
+                "rendered": "1508.845882936508"
+            },
+            "Galois-1": {
+                "value": 20000,
+                "rendered": "0"
             }
         }
     },
@@ -2506,6 +2530,14 @@ export const SOURCE_WISE_SPEND = [
             "Galois": {
                 "value": 275,
                 "rendered": "275"
+            },
+            "JoveoExchange-1": {
+                "value": 1508.845882936508,
+                "rendered": "1508.845882936508"
+            },
+            "Galois-1": {
+                "value": 30000,
+                "rendered": "0"
             }
         }
     },
@@ -2557,6 +2589,14 @@ export const SOURCE_WISE_SPEND = [
             "Galois": {
                 "value": 375,
                 "rendered": "375"
+            },
+            "JoveoExchange-1": {
+                "value": 1508.845882936508,
+                "rendered": "1508.845882936508"
+            },
+            "Galois-1": {
+                "value": 40000,
+                "rendered": "0"
             }
         }
     },
@@ -2608,6 +2648,14 @@ export const SOURCE_WISE_SPEND = [
             "Galois": {
                 "value": 615,
                 "rendered": "615"
+            },
+            "JoveoExchange-1": {
+                "value": 1508.845882936508,
+                "rendered": "1508.845882936508"
+            },
+            "Galois-1": {
+                "value": 50000,
+                "rendered": "0"
             }
         }
     },
@@ -2659,6 +2707,132 @@ export const SOURCE_WISE_SPEND = [
             "Galois": {
                 "value": 845,
                 "rendered": "845"
+            },
+            "JoveoExchange-1": {
+                "value": 1508.845882936508,
+                "rendered": "1508.845882936508"
+            },
+            "Galois-1": {
+                "value": 60000,
+                "rendered": "0"
+            }
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-04-14"
+        },
+        "view_combined_event.Spend": {
+            "Talroo": {
+                "value": 255.29,
+                "rendered": "2,355.29"
+            },
+            "Snagajob": {
+                "value": 2158.3,
+                "rendered": "2,158.30"
+            },
+            "LinkedIn-Organic": {
+                "value": 0,
+                "rendered": "0.00",
+                "filterable_value": "0.0"
+            },
+            "JoveoExchange": {
+                "value": 7041.671701105761,
+                "rendered": "7,041.67"
+            },
+            "Galois": {
+                "value": 230,
+                "rendered": "230.00",
+                "filterable_value": "230.0"
+            }
+        },
+        "cumulative_spend": {
+            "Talroo": {
+                "value": 14860.630000000001,
+                "rendered": "13860.630000000001"
+            },
+            "Snagajob": {
+                "value": 18483.059999999998,
+                "rendered": "17483.059999999998"
+            },
+            "LinkedIn-Organic": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "JoveoExchange": {
+                "value": 62613.70867669799,
+                "rendered": "61613.70867669799"
+            },
+            "Galois": {
+                "value": 945,
+                "rendered": "845"
+            },
+            "JoveoExchange-1": {
+                "value": 1508.845882936508,
+                "rendered": "1508.845882936508"
+            },
+            "Galois-1": {
+                "value": 70000,
+                "rendered": "0"
+            }
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-04-15"
+        },
+        "view_combined_event.Spend": {
+            "Talroo": {
+                "value": 2355.29,
+                "rendered": "2,355.29"
+            },
+            "Snagajob": {
+                "value": 2158.3,
+                "rendered": "2,158.30"
+            },
+            "LinkedIn-Organic": {
+                "value": 0,
+                "rendered": "0.00",
+                "filterable_value": "0.0"
+            },
+            "JoveoExchange": {
+                "value": 7041.671701105761,
+                "rendered": "7,041.67"
+            },
+            "Galois": {
+                "value": 230,
+                "rendered": "230.00",
+                "filterable_value": "230.0"
+            }
+        },
+        "cumulative_spend": {
+            "Talroo": {
+                "value": 15860.630000000001,
+                "rendered": "13860.630000000001"
+            },
+            "Snagajob": {
+                "value": 18483.059999999998,
+                "rendered": "17483.059999999998"
+            },
+            "LinkedIn-Organic": {
+                "value": 10,
+                "rendered": "0"
+            },
+            "JoveoExchange": {
+                "value": 64613.70867669799,
+                "rendered": "61613.70867669799"
+            },
+            "Galois": {
+                "value": 1045,
+                "rendered": "845"
+            },
+            "JoveoExchange-1": {
+                "value": 1508.845882936508,
+                "rendered": "1508.845882936508"
+            },
+            "Galois-1": {
+                "value": 80000,
+                "rendered": "0"
             }
         }
     }

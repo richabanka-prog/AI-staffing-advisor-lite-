@@ -4,6 +4,8 @@ WORKDIR /usr/src/app
 COPY package.json package-lock.json ./
 RUN npm ci --no-cache
 COPY ./ /usr/src/app
+ARG AWS_PROFILE
+RUN echo "Aws profile is " $AWS_PROFILE
 ARG ENVIRONMENT
 ENV REACT_APP_SENTRY_ENV=${ENVIRONMENT}
 ARG GIT_REVISION
@@ -21,7 +23,6 @@ RUN apt-get update \
 COPY .aws /root/.aws
 
 COPY upload_to_s3.sh /usr/src/app/upload_to_s3.sh
-RUN chmod 777 ./upload_to_s3.sh
 RUN ./upload_to_s3.sh
 
 RUN npm run build

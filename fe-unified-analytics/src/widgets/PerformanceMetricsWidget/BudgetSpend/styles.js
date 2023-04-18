@@ -38,6 +38,3 @@ export const ProgressBarContainer = styled.div`
         background-color: #F14646;
     }
 `;
-export const ProgressBar = styled.div`
-    background: #4350A5;
-`;

@@ -1,3 +1,4 @@
+import React from 'react';
 import Highcharts from 'highcharts'
 import HSMap from "highcharts/modules/map";
 import Heat from "highcharts/modules/heatmap";

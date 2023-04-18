@@ -1,6 +1,8 @@
 import React, { useMemo } from 'react';
 
-import { BudgetSpendContainer, TextContainer, Text, ProgressBar, ProgressBarContainer } from './styles';
+import { BudgetSpendContainer, TextContainer, Text, ProgressBarContainer } from './styles';
+
+import { formatNumber } from '../../../utils/helpers';
 
 const BudgetSpend = ({ budget, spend }) => {
     const progressBar = useMemo(() => {
@@ -25,8 +27,8 @@ const BudgetSpend = ({ budget, spend }) => {
     return (
         <BudgetSpendContainer>
             <TextContainer>
-                <Text>{`$${spend}`}</Text>
-                <Text>{`$${budget}`}</Text>
+                <Text>{`$${formatNumber(spend)}`}</Text>
+                <Text>{`$${formatNumber(budget)}`}</Text>
             </TextContainer>
             {progressBar}
         </BudgetSpendContainer>
