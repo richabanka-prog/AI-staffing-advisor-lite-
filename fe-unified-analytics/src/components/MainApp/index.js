@@ -19,15 +19,13 @@ function MainApp() {
   const [embedURL, setEmbedURL] = useState("");
   const [hierarchyData, setHierarchyData] = useState(null);
   const [dashboardIdObj, setDashboardIdObj] = useState(null);
-  const [changedDashboardId, setChangedDashboardId] = useState(
-    dashboardIdObj?.client?.id
-  );
 
   const [lookerFilter, setLookerFilter] = useState({
     [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
     [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
+    [LOOKER_FILTER_KEYS.DASHBOARD_ID]: "",
   });
 
   const [username, setUsername] = useState("");
@@ -85,7 +83,6 @@ function MainApp() {
         updateLookerFilter={updateLookerFilter}
         username={username}
         dashboardIdObj={dashboardIdObj}
-        setChangedDashboardId={setChangedDashboardId}
       />
       <StyledContainer>
         <Sidebar
@@ -98,7 +95,6 @@ function MainApp() {
           updateFilter={setLookerFilter}
           username={username}
           hierarchyData={hierarchyData}
-          changedDashboardId={changedDashboardId}
         />
       </StyledContainer>
     </MainAppContainer>

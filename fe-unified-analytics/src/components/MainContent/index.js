@@ -4,6 +4,7 @@ import { LookerEmbedSDK } from "@looker/embed-sdk";
 import "./styles.css";
 import Subheader from "../Subheader";
 import SubheaderData from "../SubheaderData";
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 
 /**
  * Update the status for each embedded element
@@ -16,21 +17,22 @@ const updateStatus = (selector, state) => {
   }
 };
 
-function EmbedDashboard({
-  embedURL,
-  lookerFilter,
-  updateFilter,
-  changedDashboardId,
-}) {
+function EmbedDashboard({ embedURL, lookerFilter, updateFilter }) {
   const [dashboard, setDashboard] = useState(null);
 
+  const getLookerFilteWithoutDashboardId = (lookerFilter) => {
+    const lookerFilterCopy = { ...lookerFilter };
+    delete lookerFilterCopy[LOOKER_FILTER_KEYS.DASHBOARD_ID];
+    return lookerFilterCopy;
+  };
+
   useEffect(() => {
-    if (changedDashboardId) {
+    if (lookerFilter.dashboardId) {
       document.getElementById("ng-dashboard").innerHTML = "";
       LookerEmbedSDK.init("https://joveo.cloud.looker.com");
 
       // Change dashboard id accordingly
-      LookerEmbedSDK.createDashboardWithId(changedDashboardId)
+      LookerEmbedSDK.createDashboardWithId(lookerFilter.dashboardId)
         .appendTo(document.getElementById("ng-dashboard"))
         .withClassName("embeddedDashboard")
         .on("dashboard:run:start", () =>
@@ -52,7 +54,7 @@ function EmbedDashboard({
         .on("dashboard:delete:complete", () =>
           updateStatus("#dashboard-state", "Deleted")
         )
-        .withFilters(lookerFilter)
+        .withFilters(getLookerFilteWithoutDashboardId(lookerFilter))
         .build()
         .connect()
         .then(setupDashboard)
@@ -60,7 +62,7 @@ function EmbedDashboard({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [changedDashboardId]);
+  }, [lookerFilter]);
 
   useEffect(() => {
     if (!!embedURL) {
@@ -123,7 +125,6 @@ function MainContent({
   updateFilter,
   username,
   hierarchyData,
-  changedDashboardId,
 }) {
   const onDateChange = (date) => {
     updateFilter((f) => ({ ...f, Date: date }));
@@ -140,7 +141,6 @@ function MainContent({
         embedURL={embedURL}
         lookerFilter={lookerFilter}
         updateFilter={updateFilter}
-        changedDashboardId={changedDashboardId}
       />
     </div>
   );

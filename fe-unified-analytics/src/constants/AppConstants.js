@@ -166,4 +166,5 @@ export const LOOKER_FILTER_KEYS = {
   CLIENT_ID: "clientId",
   CAMPAIGN_ID: "campaignId",
   JOB_GROUP_ID: "jobgroupId",
+  DASHBOARD_ID: "dashboardId",
 };
