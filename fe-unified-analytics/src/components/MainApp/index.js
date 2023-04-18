@@ -11,24 +11,31 @@ import {
 } from "../../helpers/commonHelper";
 
 import { StyledContainer, MainAppContainer } from "./styles";
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 
 function MainApp() {
   const [isOpen, setIsOpen] = useState(true);
 
   const [embedURL, setEmbedURL] = useState("");
   const [hierarchyData, setHierarchyData] = useState(null);
+  const [dashboardIdObj, setDashboardIdObj] = useState(null);
+  const [changedDashboardId, setChangedDashboardId] = useState(
+    dashboardIdObj?.client?.id
+  );
+
   const [lookerFilter, setLookerFilter] = useState({
-    agencyId: "",
-    clientId: "",
-    campaignId: "",
-    jobgroupId: "",
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
+    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
+    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
   });
 
   const [username, setUsername] = useState("");
 
   async function getEmbeddedURL() {
-    const embedURL = await fetchLookerEmbededURL();
-    setEmbedURL(embedURL);
+    const lookerEmbedData = await fetchLookerEmbededURL();
+    setEmbedURL(lookerEmbedData.embedUrl);
+    setDashboardIdObj(lookerEmbedData.dashboards);
   }
 
   async function getHierarchyData() {
@@ -45,12 +52,18 @@ function MainApp() {
   }
 
   useEffect(() => {
-    (async () => {
-      await handleFetchAndSaveAccessToken();
-      await getEmbeddedURL();
-      await getHierarchyData();
-      saveUsername();
-    })();
+    const fetchData = async () => {
+      try {
+        await handleFetchAndSaveAccessToken();
+        await getEmbeddedURL();
+        await getHierarchyData();
+        saveUsername();
+      } catch (error) {
+        console.log(error);
+      } finally {
+      }
+    };
+    fetchData();
   }, []);
 
   const toggleDrawer = () => {
@@ -71,6 +84,8 @@ function MainApp() {
         hierarchyData={hierarchyData}
         updateLookerFilter={updateLookerFilter}
         username={username}
+        dashboardIdObj={dashboardIdObj}
+        setChangedDashboardId={setChangedDashboardId}
       />
       <StyledContainer>
         <Sidebar
@@ -82,6 +97,8 @@ function MainApp() {
           lookerFilter={lookerFilter}
           updateFilter={setLookerFilter}
           username={username}
+          hierarchyData={hierarchyData}
+          changedDashboardId={changedDashboardId}
         />
       </StyledContainer>
     </MainAppContainer>

@@ -42,6 +42,12 @@ const Datepicker = ({ selected, onChange }) => {
         }
     }, [selected]);
 
+    useEffect(() => {
+        const thisMonth = DATE_OPTIONS.find(item => item.key === 'this month');
+        setDateRange(thisMonth.getDateRange());
+        setDateOption(thisMonth)
+    }, []);
+
     const onSubmit = () => {
         if (!!dateOption) {
             if (dateOption.key !== 'custom') {

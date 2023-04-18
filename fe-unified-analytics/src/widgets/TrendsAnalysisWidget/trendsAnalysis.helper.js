@@ -105,6 +105,9 @@ export const constructChart = (data, key) => {
   if (!data?.length || !key) {
     return null;
   }
+
+  data.sort((a, b) => new Date(a['trend_comparison.modified_date'].value) - new Date(b['trend_comparison.modified_date'].value));
+
   return {
     chart: {
       type: "spline",
@@ -141,10 +144,10 @@ export const constructChart = (data, key) => {
         return ["<b>" + getFormattedDate(this.x) + "</b>"].concat(
           this.points
             ? this.points.map(function (point) {
-                return (
-                  "<br />" + point.series.name + ": " + formatNumber(point.y)
-                );
-              })
+              return (
+                "<br />" + point.series.name + ": " + formatNumber(point.y)
+              );
+            })
             : []
         );
       },

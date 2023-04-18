@@ -10,7 +10,14 @@ import {
   getJobGroupOptions,
 } from "./helper";
 
-const NavBarFilter = ({ hierarchyData, updateLookerFilter }) => {
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+
+const NavBarFilter = ({
+  hierarchyData,
+  updateLookerFilter,
+  dashboardIdObj,
+  setChangedDashboardId,
+}) => {
   const [lastChangedFilter, setLastChangedFilter] = useState("agency");
 
   const agencyOptions = useMemo(
@@ -53,42 +60,56 @@ const NavBarFilter = ({ hierarchyData, updateLookerFilter }) => {
     setJobGroupFilter(jobGroupOptions[0]);
     setAgencyFilter(option);
     updateLookerFilter({
-      agencyId: option.id,
-      clientId: "",
-      campaignId: "",
-      jobgroupId: "",
+      [LOOKER_FILTER_KEYS.AGENCY_ID]: option.id,
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
+      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
     });
     setLastChangedFilter("agency");
+    setChangedDashboardId(dashboardIdObj?.client?.id);
   };
 
   const handleClientFilterChange = (option) => {
     setCampaignFilter(campaignOptions[0]);
     setJobGroupFilter(jobGroupOptions[0]);
     setClientFilter(option);
+
     updateLookerFilter({
-      clientId: option.id,
-      campaignId: "",
-      jobgroupId: "",
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: option.id,
+      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
     });
     setLastChangedFilter("client");
+    setChangedDashboardId(dashboardIdObj?.client?.id);
   };
 
   const handleCampaignFilterChange = (option) => {
     setJobGroupFilter(jobGroupOptions[0]);
     setCampaignFilter(option);
+
     updateLookerFilter({
-      campaignId: option.id,
-      jobgroupId: "",
+      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: option.id,
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
     });
     setLastChangedFilter("campaign");
+    if (!!option.id) {
+      setChangedDashboardId(dashboardIdObj?.campaign?.id);
+    } else {
+      setChangedDashboardId(dashboardIdObj?.client?.id);
+    }
   };
 
   const handleJobGroupFilterChange = (option) => {
     setJobGroupFilter(option);
     updateLookerFilter({
-      jobgroupId: option.id,
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: option.id,
     });
     setLastChangedFilter("jobGroup");
+    if (!!option.id) {
+      setChangedDashboardId(dashboardIdObj?.jobGroup?.id);
+    } else {
+      setChangedDashboardId(dashboardIdObj?.campaign?.id);
+    }
   };
 
   return (

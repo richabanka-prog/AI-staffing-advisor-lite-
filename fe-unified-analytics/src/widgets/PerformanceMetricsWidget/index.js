@@ -23,6 +23,7 @@ const PerformanceMetrics = ({ data, options, onOptionChange }) => {
 
     const onFilterChange = (option) => {
         setFilter(option);
+        setPage(1);
         if (onOptionChange) {
             onOptionChange(option);
         }

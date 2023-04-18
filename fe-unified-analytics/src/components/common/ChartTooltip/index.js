@@ -6,8 +6,8 @@ const ChartTooltip = ({ title, label, value }) => {
         <TooltipContainer>
             <Title>{title}</Title>
             <TextContainer>
-                <Text>{label}</Text>
-                <Text>{value}</Text>
+                <Text>{label || ''}</Text>
+                <Text>{value || ''}</Text>
             </TextContainer>
         </TooltipContainer>
     );

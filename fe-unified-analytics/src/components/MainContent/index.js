@@ -16,8 +16,51 @@ const updateStatus = (selector, state) => {
   }
 };
 
-function EmbedDashboard({ embedURL, lookerFilter, updateFilter }) {
+function EmbedDashboard({
+  embedURL,
+  lookerFilter,
+  updateFilter,
+  changedDashboardId,
+}) {
   const [dashboard, setDashboard] = useState(null);
+
+  useEffect(() => {
+    if (changedDashboardId) {
+      document.getElementById("ng-dashboard").innerHTML = "";
+      LookerEmbedSDK.init("https://joveo.cloud.looker.com");
+
+      // Change dashboard id accordingly
+      LookerEmbedSDK.createDashboardWithId(changedDashboardId)
+        .appendTo(document.getElementById("ng-dashboard"))
+        .withClassName("embeddedDashboard")
+        .on("dashboard:run:start", () =>
+          updateStatus("#dashboard-state", "Running")
+        )
+        .on("dashboard:run:complete", () =>
+          updateStatus("#dashboard-state", "Done")
+        )
+        // Listen to messages that change dashboard
+        .on("dashboard:edit:start", () =>
+          updateStatus("#dashboard-state", "Editing")
+        )
+        .on("dashboard:edit:cancel", () =>
+          updateStatus("#dashboard-state", "Editing cancelled")
+        )
+        .on("dashboard:save:complete", () =>
+          updateStatus("#dashboard-state", "Saved")
+        )
+        .on("dashboard:delete:complete", () =>
+          updateStatus("#dashboard-state", "Deleted")
+        )
+        .withFilters(lookerFilter)
+        .build()
+        .connect()
+        .then(setupDashboard)
+        .catch((error) => {
+          console.error("An unexpected error occurred", error);
+        });
+    }
+  }, [changedDashboardId]);
 
   useEffect(() => {
     if (!!embedURL) {
@@ -62,14 +105,6 @@ function EmbedDashboard({ embedURL, lookerFilter, updateFilter }) {
   };
 
   useEffect(() => {
-    if (dashboard) {
-      console.log("Updating filter ......", lookerFilter);
-      dashboard.updateFilters(lookerFilter);
-      dashboard.run();
-    }
-  }, [lookerFilter]);
-
-  useEffect(() => {
     window.onmessage = (event) => {
       if (event.data?.type === "filter") {
         console.log("Parent received successfully in main content.", event);
@@ -82,19 +117,30 @@ function EmbedDashboard({ embedURL, lookerFilter, updateFilter }) {
   return <div id="ng-dashboard"></div>;
 }
 
-function MainContent({ embedURL, lookerFilter, updateFilter, username }) {
+function MainContent({
+  embedURL,
+  lookerFilter,
+  updateFilter,
+  username,
+  hierarchyData,
+  changedDashboardId,
+}) {
   const onDateChange = (date) => {
     updateFilter((f) => ({ ...f, Date: date }));
   };
 
   return (
     <div className="MainContent">
-      <SubheaderData />
+      {/* <SubheaderData
+        lookerFilter={lookerFilter}
+        hierarchyData={hierarchyData}
+      /> */}
       <Subheader name={username} onDateChange={onDateChange} />
       <EmbedDashboard
         embedURL={embedURL}
         lookerFilter={lookerFilter}
         updateFilter={updateFilter}
+        changedDashboardId={changedDashboardId}
       />
     </div>
   );

@@ -41,7 +41,7 @@ export const fetchAndSaveAccessToken = async () => {
 export const fetchLookerEmbededURL = async () => {
   try {
     const apiResponse = await getLookerEmbeddedURL();
-    return apiResponse?.data?.embedUrl;
+    return apiResponse?.data;
   } catch (error) {
     console.log("error", error);
   }
