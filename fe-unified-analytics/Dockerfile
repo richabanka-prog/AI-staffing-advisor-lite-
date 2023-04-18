@@ -22,7 +22,6 @@ RUN apt-get update \
 COPY .aws /root/.aws
 
 COPY upload_to_s3.sh /usr/src/app/upload_to_s3.sh
-RUN chmod 777 ./upload_to_s3.sh
 RUN ./upload_to_s3.sh
 
 RUN npm run build
