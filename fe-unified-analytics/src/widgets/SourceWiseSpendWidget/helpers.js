@@ -1,7 +1,7 @@
+import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import { formatNumber } from '../../utils/helpers';
-import { getFormattedDate } from '../../helpers/commonHelper';
+import { formatNumber, getFormattedDate } from '../../utils/helpers';
 import { ChartTooltip } from '../../components/common';
 
 const colors = ['#7FC485', '#4DCFE1', '#5C6BC0', '#64B4F6', '#9FA6B2'];

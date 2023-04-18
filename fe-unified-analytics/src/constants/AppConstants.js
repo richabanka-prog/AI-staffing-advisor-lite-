@@ -1,14 +1,17 @@
 import { startOfToday, startOfYesterday, startOfWeek, endOfWeek, subWeeks, startOfMonth, endOfMonth, subMonths, sub } from 'date-fns'
 
-export const PERFORMANCE_METRICS_FILTERS = [
-    { key: 'clicks', display: 'Clicks' },
-    { key: 'cpc', display: 'CPC' },
-    { key: 'cpa', display: 'CPA' },
-    { key: 'applies', display: 'Applies' },
-    { key: 'cta', display: 'CTA' },
-    { key: 'pacing', display: 'Pacing' },
-    // { key: 'lowCTA', display: 'Low CTA %' },
-]
+export const PERFORMANCE_METRICS_FILTERS = {
+    mainDashboardFilter: 'Clients',
+    options: [
+        { key: 'clicks', display: 'Clicks' },
+        { key: 'cpc', display: 'CPC' },
+        { key: 'cpa', display: 'CPA' },
+        { key: 'applies', display: 'Applies' },
+        { key: 'cta', display: 'CTA' },
+        { key: 'pacing', display: 'Pacing' },
+        // { key: 'lowCTA', display: 'Low CTA %' },
+    ]
+}
 
 export const COMPARE_OPTIONS = [
     {
@@ -94,14 +97,14 @@ export const DATE_OPTIONS = [
         }
     },
     {
-        key: 'this+week',
+        key: 'this week',
         display: 'This Week',
         getDateRange: () => {
             return [startOfWeek(new Date()), endOfWeek(new Date())]
         }
     },
     {
-        key: 'last+week',
+        key: 'last week',
         display: 'Last week',
         getDateRange: () => {
             const today = new Date();
@@ -111,14 +114,14 @@ export const DATE_OPTIONS = [
         }
     },
     {
-        key: 'this+month',
+        key: 'this month',
         display: 'This month',
         getDateRange: () => {
             return [startOfMonth(new Date()), endOfMonth(new Date())]
         }
     },
     {
-        key: 'last+month',
+        key: 'last month',
         display: 'Last month',
         getDateRange: () => {
             const today = new Date();
@@ -128,7 +131,7 @@ export const DATE_OPTIONS = [
         }
     },
     {
-        key: '30+day',
+        key: '30 days',
         display: 'Last 30 days',
         getDateRange: () => {
             const today = new Date();
