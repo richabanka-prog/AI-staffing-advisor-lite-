@@ -18,19 +18,18 @@ const getLegend = (option) => {
 
 const CompareWidget = ({ data, options, onOptionChange }) => {
     const [compareOption, setCompareOption] = useState(null);
+    const [isRatioChecked, toggleRatio] = useState(false);
 
     const chartOptions = useMemo(() => {
         if (!!data?.length && compareOption) {
-            // const parsedData = parseData(data);
             const [displayKey1, displayKey2] = compareOption.display.split(' vs ');
             const [valueKey1, valueKey2] = compareOption.keys;
-            const options = constructChart(data, displayKey1, displayKey2, valueKey1, valueKey2);
-
+            const options = constructChart(data, displayKey1, displayKey2, valueKey1, valueKey2, isRatioChecked);
             return options
         }
 
         return null;
-    }, [data, compareOption]);
+    }, [data, compareOption, isRatioChecked]);
 
     const onFilterChange = (option) => {
         setCompareOption(option);
@@ -62,7 +61,7 @@ const CompareWidget = ({ data, options, onOptionChange }) => {
                             />
                         </Filters>
                         <Label>
-                            <input type="checkbox" />
+                            <input type="checkbox" onChange={(e) => toggleRatio(e.target.checked)} />
                             Plot Spend/Job ratio
                         </Label>
                     </CompareinnerContainer>

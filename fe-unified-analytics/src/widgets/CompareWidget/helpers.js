@@ -29,8 +29,49 @@ const getFormattedSpend = (amount) => {
   return formattedSpend;
 };
 
-export const constructChart = (data, x, y, valueKey1, valueKey2) => {
+export const constructChart = (data, x, y, valueKey1, valueKey2, isRatio) => {
   const sortedData = data.sort((a, b) => new Date(a['view_combined_event.date'].value) - new Date(b['view_combined_event.date'].value));
+
+  let series = null;
+  if (!isRatio) {
+    series = [
+      {
+        name: x,
+        type: "column",
+        color: "#96A0FF",
+        yAxis: 1,
+        borderRadiusTopLeft: "20px",
+        borderRadiusTopRight: "20px",
+        data: sortedData.map((spend) => ({
+          x: Date.parse(spend["view_combined_event.date"].value),
+          y: spend[valueKey1].value,
+        })),
+      },
+      {
+        name: y,
+        type: "spline",
+        color: "#525DC2",
+        data: sortedData.map((job) => ({
+          x: Date.parse(job["view_combined_event.date"].value),
+          y: job[valueKey2].value,
+        })),
+      },
+    ]
+  } else {
+    series = [
+      {
+        name: y,
+        type: "area",
+        lineWidth: 3,
+        pointWidth: 20,
+        fillColor: "rgba(198, 208, 255, 0.3)",
+        data: sortedData.map((job) => ({
+          x: Date.parse(job["view_combined_event.date"].value),
+          y: job[valueKey1].value / job[valueKey2].value,
+        })),
+      }
+    ]
+  }
 
   return {
     chart: {
@@ -87,29 +128,7 @@ export const constructChart = (data, x, y, valueKey1, valueKey2) => {
     legend: {
       enabled: false,
     },
-    series: [
-      {
-        name: x,
-        type: "column",
-        color: "#96A0FF",
-        yAxis: 1,
-        borderRadiusTopLeft: "20px",
-        borderRadiusTopRight: "20px",
-        data: sortedData.map((spend) => ({
-          x: Date.parse(spend["view_combined_event.date"].value),
-          y: spend[valueKey1].value,
-        })),
-      },
-      {
-        name: y,
-        type: "spline",
-        color: "#525DC2",
-        data: sortedData.map((job) => ({
-          x: Date.parse(job["view_combined_event.date"].value),
-          y: job[valueKey2].value,
-        })),
-      },
-    ],
+    series,
     plotOptions: {
       series: {
         lineWidth: 3,
