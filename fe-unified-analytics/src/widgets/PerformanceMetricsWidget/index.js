@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
 import { Campaign, HeaderContainer, PerformanceMetricsContainer, TitleContainer, PaginationContainer } from './styles';
 
@@ -9,12 +9,6 @@ import { parseColumns, parseMerticsData } from './helper';
 
 const COMMON_COLUMNS = ['budget spent', 'projected spend', 'clicks', 'CPC', 'applies', 'CPA', 'hires', 'CPH'];
 
-const METRICS_OPTIONS = [
-    { id: 1, value: 'Campaigns' },
-    { id: 2, value: 'Clients' },
-    { id: 3, value: 'Job groups' }
-]
-
 const getCampaignElement = (data) => (
     <Campaign>
         <Bullet type={data.status === 'A' ? 'success' : 'info'} />
@@ -23,7 +17,7 @@ const getCampaignElement = (data) => (
 )
 
 const PerformanceMetrics = ({ data, options, onOptionChange }) => {
-    const [metricOption, setMetricOption] = useState(METRICS_OPTIONS[0]);
+    const [metricOption, setMetricOption] = useState('');
     const [page, setPage] = useState(1);
     const [filter, setFilter] = useState('');
 
@@ -103,9 +97,14 @@ const PerformanceMetrics = ({ data, options, onOptionChange }) => {
     }, [data]);
 
     const columns = useMemo(() => {
-        return [metricOption.value, ...COMMON_COLUMNS];
-    }, [metricOption])
+        return [metricOption, ...COMMON_COLUMNS];
+    }, [metricOption]);
 
+    useEffect(() => {
+        if (options?.mainDashboardFilter) {
+            setMetricOption(options.mainDashboardFilter);
+        }
+    }, [options]);
 
     return (
         <PerformanceMetricsContainer>
@@ -120,7 +119,7 @@ const PerformanceMetrics = ({ data, options, onOptionChange }) => {
                     /> */}
                 </TitleContainer>
                 <PerformanceFilters
-                    options={options}
+                    options={options.options}
                     onFilterChange={onFilterChange}
                 />
             </HeaderContainer>

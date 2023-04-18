@@ -46,7 +46,7 @@ const SubheaderData = () => {
   return (
     <SubheaderDataContainer>
       {QUANT_DATA.map((data) => (
-        <SubheaderDataDiv>
+        <SubheaderDataDiv key={data.label}>
           <SubheaderDataLabel>{data.label}</SubheaderDataLabel>
           <SubheaderDataValue>{data.value.toLocaleString()}</SubheaderDataValue>
         </SubheaderDataDiv>
