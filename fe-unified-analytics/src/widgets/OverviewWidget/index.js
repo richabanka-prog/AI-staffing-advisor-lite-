@@ -24,13 +24,13 @@ const MainSummaryWidget = ({ data }) => {
             </SummaryWidgetHeader>
             {
                 overviewData.map((item) => (
-                    <Widget>
+                    <Widget key={item.title}>
                         <Icon name={item.title.toLowerCase()} />
                         <Span>
                             <Label>{item.title}</Label>
                             {/* <ValueH6>{e.stats}</ValueH6> */}
                         </Span>
-                        <ValueH7Med>{item.value}</ValueH7Med>
+                        <ValueH7Med>{`${item?.unit || ''}${item.value}`}</ValueH7Med>
                     </Widget>
                 ))
             }
