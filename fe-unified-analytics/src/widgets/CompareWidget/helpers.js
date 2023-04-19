@@ -2,6 +2,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import { ChartTooltip } from '../../components/common';
+import { formatNumber } from '../../utils/helpers';
 
 export const parseData = (data) => {
   return data.map((d) => ({
@@ -22,13 +23,6 @@ const formatDate = (timestamp) => {
   return `${day} ${month}, ${year}`;
 };
 
-const getFormattedSpend = (amount) => {
-  if (amount === 0) return "0";
-  const formatter = Intl.NumberFormat("en", { notation: "compact" });
-  const formattedSpend = formatter.format(amount);
-  return formattedSpend;
-};
-
 export const constructChart = (data, x, y, valueKey1, valueKey2, isRatio) => {
   const sortedData = data.sort((a, b) => new Date(a['view_combined_event.date'].value) - new Date(b['view_combined_event.date'].value));
 
@@ -40,8 +34,6 @@ export const constructChart = (data, x, y, valueKey1, valueKey2, isRatio) => {
         type: "column",
         color: "#96A0FF",
         yAxis: 1,
-        borderRadiusTopLeft: "20px",
-        borderRadiusTopRight: "20px",
         data: sortedData.map((spend) => ({
           x: Date.parse(spend["view_combined_event.date"].value),
           y: spend[valueKey1].value,
@@ -51,6 +43,9 @@ export const constructChart = (data, x, y, valueKey1, valueKey2, isRatio) => {
         name: y,
         type: "spline",
         color: "#525DC2",
+        marker: {
+          enabled: false
+        },
         data: sortedData.map((job) => ({
           x: Date.parse(job["view_combined_event.date"].value),
           y: job[valueKey2].value,
@@ -60,10 +55,12 @@ export const constructChart = (data, x, y, valueKey1, valueKey2, isRatio) => {
   } else {
     series = [
       {
-        name: y,
+        name: `${x}/${y} ratio`,
         type: "area",
         lineWidth: 3,
-        pointWidth: 20,
+        marker: {
+          enabled: false
+        },
         fillColor: "rgba(198, 208, 255, 0.3)",
         data: sortedData.map((job) => ({
           x: Date.parse(job["view_combined_event.date"].value),
@@ -88,8 +85,15 @@ export const constructChart = (data, x, y, valueKey1, valueKey2, isRatio) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const formattedDate = formatDate(this.x);
-        const formattedSpend = getFormattedSpend(this.y);
-        return renderToStaticMarkup(<ChartTooltip title={formattedDate} label={this.series.name} value={formattedSpend} />)
+        const formattedSpend = formatNumber(this.y);
+        if (this.series.name.includes('ratio')) {
+          return renderToStaticMarkup(<ChartTooltip title={formattedDate} label={this.series.name} value={formattedSpend} />)
+        }
+        const key = this.series.name === x ? valueKey2 : valueKey1
+        const formattedSpend2 = formatNumber(sortedData.find(item => Date.parse(item["view_combined_event.date"].value) === this.x)[key].value)
+        const data1 = `${x} ${key === valueKey2 ? formattedSpend : formattedSpend2}`;
+        const data2 = `${y} ${key === valueKey1 ? formattedSpend : formattedSpend2}`
+        return renderToStaticMarkup(<ChartTooltip title={formattedDate} label={data1} value={data2} />)
       }
     },
     xAxis: [
@@ -133,15 +137,14 @@ export const constructChart = (data, x, y, valueKey1, valueKey2, isRatio) => {
       series: {
         lineWidth: 3,
         pointWidth: 20,
+        borderRadiusTopLeft: '5px',
+        borderRadiusTopRight: '5px',
         states: {
           inactive: {
             opacity: 1,
           },
         },
-      },
-      column: {
-        borderRadius: 4,
-      },
+      }
     },
   };
 };

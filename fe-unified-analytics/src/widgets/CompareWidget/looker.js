@@ -2,7 +2,6 @@ import React from 'react'
 import ReactDOM from 'react-dom'
 import CompareWidget from '.';
 
-// import { COMPARE_DATA } from '../../constants/SampleData';
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { COMPARE_OPTIONS } from '../../constants/AppConstants';
 

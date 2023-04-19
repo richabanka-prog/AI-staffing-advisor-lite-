@@ -1,11 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official';
+import HC_rounded from "highcharts-rounded-corners";
 
 import { CompareContainer, TextContainer, HeaderContainer, Link, EmptyContainer, Text, Label, Filters, Legend, CompareinnerContainer } from './styles';
 import { constructChart, parseData } from './helpers';
 
 import { Title, Dropdown } from '../../components/common';
+
+HC_rounded(Highcharts);
 
 const getLegend = (option) => {
     const [legend1, legend2] = option.split('vs');
@@ -38,6 +41,14 @@ const CompareWidget = ({ data, options, onOptionChange }) => {
         }
     }
 
+    const ratioText = useMemo(() => {
+        if (!!compareOption) {
+            const [displayKey1, displayKey2] = compareOption.display.split(' vs ');
+            return `Plot ${displayKey1}/${displayKey2} ratio`;
+        }
+        return ''
+    }, [compareOption]);
+
     useEffect(() => {
         if (options?.length) {
             setCompareOption(options[0]);
@@ -62,7 +73,7 @@ const CompareWidget = ({ data, options, onOptionChange }) => {
                         </Filters>
                         <Label>
                             <input type="checkbox" onChange={(e) => toggleRatio(e.target.checked)} />
-                            Plot Spend/Job ratio
+                            {ratioText}
                         </Label>
                     </CompareinnerContainer>
                     {/* <Link>View more</Link> */}
