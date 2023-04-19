@@ -4,7 +4,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { ChartTooltip } from '../../components/common';
 import { formatNumber } from '../../utils/helpers';
 import { Circle } from './styles';
+
 const colors = ['#64B4F6', '#5C6BC0', '#4DCFE1', '#7FC485', '#9FA6B2', '#96A0FF']
+const zs = [90, 120, 150, 180, 210];
 
 export const parseData = (data) => {
     const publisherData = [];
@@ -63,13 +65,14 @@ export const getLegends = (data, key) => {
 
 export const generateCircles = (data, key) => {
     return data.sort((a, b) => a[key] - b[key]).map((item, index) => (
-        <Circle key={index} text={formatNumber(item[key])} style={{ height: `${(index + 1) * 50}px`, width: `${(index + 1) * 50}px` }} />
+        <Circle key={index} text={`$${formatNumber(item[key])}`} style={{ height: `${(index + 1) * 50}px`, width: `${(index + 1) * 50}px` }} />
     ))
 }
 
 export const constructChart = (data, x, nameKey) => {
     const splits = x.split('.');
     const displayKey = splits[splits.length - 1];
+
     return {
         chart: {
             type: 'variablepie',
@@ -107,17 +110,15 @@ export const constructChart = (data, x, nameKey) => {
             },
         },
         series: [{
-            zMin: 0,
+            zMin: 1,
             name: 'Publishers',
             borderWidth: 5,
             data: data.map((pub, i) => ({
                 name: pub[nameKey],
                 y: pub[x],
-                z: zs[Math.floor(Math.random() * 5)],
+                z: i + 1,
                 color: colors[i]
             }))
         }]
     }
 }
-
-const zs = [92, 119, 121, 136, 200];
