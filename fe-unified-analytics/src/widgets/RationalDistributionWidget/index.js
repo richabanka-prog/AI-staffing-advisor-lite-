@@ -134,7 +134,7 @@ const RationalDistributionWidget = ({ data, options }) => {
         </Chart>
         <Chart>
           <ChartHeader>
-            <ChartTitle>demographic</ChartTitle>
+            <ChartTitle>geographic</ChartTitle>
             {/* <Dropdown
                             options={demographicOptions}
                             selected={demographicFilter}
