@@ -16,6 +16,14 @@ export const SPEND_TRENDS_DATA = [
             "value": 11260.496091199813,
             "rendered": "11260.496091199813"
         },
+        "date_difference": {
+            "value": 0,
+            "rendered": "11260.496091199813"
+        },
+        "final_spend_calc": {
+            "value": 11260.496091199813,
+            "rendered": "11260.496091199813"
+        },
         "budget": {
             "value": 1228300,
             "rendered": "1228300"
@@ -37,6 +45,14 @@ export const SPEND_TRENDS_DATA = [
         "view_combined_event.Spend": {
             "value": 10749.396518106569,
             "rendered": "10,749.40"
+        },
+        "date_difference": {
+            "value": 0,
+            "rendered": "11260.496091199813"
+        },
+        "final_spend_calc": {
+            "value": 22009.892609306382,
+            "rendered": "11260.496091199813"
         },
         "cumulative_spend": {
             "value": 22009.892609306382,
@@ -64,6 +80,14 @@ export const SPEND_TRENDS_DATA = [
             "value": 13390.049534439095,
             "rendered": "13,390.05"
         },
+        "date_difference": {
+            "value": 0,
+            "rendered": "11260.496091199813"
+        },
+        "final_spend_calc": {
+            "value": 35399.94214374547,
+            "rendered": "11260.496091199813"
+        },
         "cumulative_spend": {
             "value": 35399.94214374547,
             "rendered": "35399.94214374547"
@@ -89,6 +113,14 @@ export const SPEND_TRENDS_DATA = [
         "view_combined_event.Spend": {
             "value": 12893.377966425896,
             "rendered": "12,893.38"
+        },
+        "date_difference": {
+            "value": 1,
+            "rendered": "11260.496091199813"
+        },
+        "final_spend_calc": {
+            "value": 48293.32011017137,
+            "rendered": "11260.496091199813"
         },
         "cumulative_spend": {
             "value": 48293.32011017137,
@@ -116,6 +148,14 @@ export const SPEND_TRENDS_DATA = [
             "value": 11595.81101322795,
             "rendered": "11,595.81"
         },
+        "date_difference": {
+            "value": 2,
+            "rendered": "11260.496091199813"
+        },
+        "final_spend_calc": {
+            "value": 59889.13112339932,
+            "rendered": "11260.496091199813"
+        },
         "cumulative_spend": {
             "value": 59889.13112339932,
             "rendered": "59889.13112339932"
@@ -142,6 +182,14 @@ export const SPEND_TRENDS_DATA = [
             "value": 18343.701472222223,
             "rendered": "18,343.70"
         },
+        "date_difference": {
+            "value": 3,
+            "rendered": "11260.496091199813"
+        },
+        "final_spend_calc": {
+            "value": 78232.83259562154,
+            "rendered": "11260.496091199813"
+        },
         "cumulative_spend": {
             "value": 78232.83259562154,
             "rendered": "78232.83259562154"
@@ -167,6 +215,14 @@ export const SPEND_TRENDS_DATA = [
         "view_combined_event.Spend": {
             "value": 1944.061222222222,
             "rendered": "1,944.06"
+        },
+        "date_difference": {
+            "value": 4,
+            "rendered": "11260.496091199813"
+        },
+        "final_spend_calc": {
+            "value": 80176.89381784377,
+            "rendered": "11260.496091199813"
         },
         "cumulative_spend": {
             "value": 80176.89381784377,
@@ -1555,7 +1611,7 @@ export const PUBLISHER_ANALYSIS_DATA = [
             "rendered": "52,060"
         },
         "view_combined_event.Spend": {
-            "value": 541.84,
+            "value": 54122.84,
             "rendered": "541.84"
         },
         "view_combined_event.CPC": {

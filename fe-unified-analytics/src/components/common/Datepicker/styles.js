@@ -75,12 +75,16 @@ export const DatepickerContainer = styled.div`
                 background-color: #FFFFFF;
                 border: none;
             }
+            .react-datepicker__day--outside-month {
+                color: #ffffff !important;
+                background-color: transparent !important;
+            }
 
             .react-datepicker__day--today:not(.react-datepicker__day--outside-month, .react-datepicker__day--in-range) {
                 border: 1px solid #374151;
                 border-radius: 4px;
                 background-color: #FFFFFF;
-                opacity: 0.5;
+                /* opacity: 0.5; */
             }
 
             .react-datepicker__day--in-range:not(.react-datepicker__day--outside-month) {
@@ -107,6 +111,10 @@ export const DatepickerContainer = styled.div`
             .react-datepicker__day--range-end {
                 border-top-right-radius: 4px;
                 border-bottom-right-radius: 4px;
+            }
+
+            .react-datepicker__day--disabled {
+                cursor: not-allowed;
             }
         }
         .react-datepicker__navigation {
@@ -189,5 +197,5 @@ export const CalendarButton = styled.button`
     font-size: 0.9rem;
     padding: 0.5rem 1rem;
     border-radius: 0.3rem;
-    cursor: pointer;
+    cursor: ${props => props.disabled ? 'not-allowed' : 'pointer'};
 `;
