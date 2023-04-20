@@ -5,7 +5,7 @@ import styled from "styled-components";
 
 import { Title, Dropdown } from "../../components/common";
 
-import { constructChart, parseData } from "./trendsAnalysis.helper";
+import { constructChart } from "./trendsAnalysis.helper";
 import {
   EmptyContainer,
   HeaderLeft,
@@ -35,12 +35,19 @@ const getTrendsAnalysisLegend = (option) => {
 };
 
 const getPeriodCompareLegend = (option) => {
+  const d = new Date();
+  d.setMonth(d.getMonth() - 1);
+  const year = d.getFullYear();
+  const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0);
+  const month = d.toLocaleString("default", { month: "short" });
+  const periodCompare = ` 01 ${month} - ${lastDay.getDate()} ${month}, ${year}`;
+
   return (
     <Legend>
       <div>
         <span className="l1" />
         &nbsp;
-        <span>Compare:&nbsp;</span> {option}
+        <span>Compare:&nbsp;</span> {option} &nbsp;{periodCompare}
       </div>
     </Legend>
   );
@@ -60,6 +67,10 @@ const PERIOD_COMPARE_OPTIONS = [
   { id: 3, value: "Preceding period" },
   { id: 4, value: "Same period last year" },
 ];
+
+const CUSTOM_OPTION_STYLE = {
+  width: "auto",
+};
 
 const TrendAnalysis = ({
   data: trendAnalysisData,
@@ -93,7 +104,7 @@ const TrendAnalysis = ({
     const year = d.getFullYear();
     const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0);
     const month = d.toLocaleString("default", { month: "short" });
-    return `This month: 01 ${month} - ${lastDay.getDate()}, ${month}, ${year}`;
+    return `This month: 01 ${month} - ${lastDay.getDate()} ${month}, ${year}`;
   }, []);
 
   useEffect(() => {
@@ -115,6 +126,7 @@ const TrendAnalysis = ({
               selected={trendAnalysisOption}
               onChange={onOptionChange}
               displayFormatter={getTrendsAnalysisLegend}
+              customOptionStyle={CUSTOM_OPTION_STYLE}
             />
           </HeaderLeft>
           <HeaderLeft>
