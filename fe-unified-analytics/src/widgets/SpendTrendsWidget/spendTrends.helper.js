@@ -19,6 +19,7 @@ const getLastCurrentSpendIndex = (spendTrendData) => {
 };
 
 export const getCurrentSpendData = (spendTrendData) => {
+  if (!spendTrendData?.length) return []
   const currentData = [];
   // for (let i = 0; i < spendTrendData.length; i++) {
   //   if (spendTrendData[i]['view_combined_event.Spend'].value == null) {
@@ -42,6 +43,8 @@ export const getCurrentSpendData = (spendTrendData) => {
 };
 
 export const getProjectedSpendData = (spendTrendData) => {
+  if (!spendTrendData?.length) return []
+
   const projectedData = [];
   const lastIndex = spendTrendData.findIndex(item => item['date_difference'].value !== 0);
 

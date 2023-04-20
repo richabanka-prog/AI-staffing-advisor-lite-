@@ -50,7 +50,9 @@ looker.plugins.visualizations.add({
     this.clearErrors();
 
     console.log("filters", config);
-    console.log('query resposne performance metrics', queryResponse)
+    console.log('query response performance metrics', queryResponse)
+    const sortyBy = queryResponse.applied_filters['view_combined_event.sort_by']?.value;
+    console.log('sort By', sortyBy)
 
     // Throw some errors and exit if the shape of the data isn't what this chart needs
     if (queryResponse.fields.dimensions.length == 0) {
@@ -85,6 +87,7 @@ looker.plugins.visualizations.add({
           data={data}
           onOptionChange={onPerformanceMetricsFilterChange}
           options={filters}
+          appliedFilter={sortyBy}
         />
         ,
       </div>,

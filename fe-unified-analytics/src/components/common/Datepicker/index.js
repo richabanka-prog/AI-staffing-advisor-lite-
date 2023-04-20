@@ -8,14 +8,6 @@ import { calendar, tick } from '../../../assets/icons';
 
 import { DATE_OPTIONS } from '../../../constants/AppConstants'
 
-const CUSTOM_DATE_RANGE = { key: 'custom', display: 'Custom Range' };
-
-const formatDate = (date, type) => {
-    const month = (date.getMonth() + 1) <= 9 ? `0${date.getMonth() + 1}` : date.getMonth() + 1;
-    const day = (date.getDate()) <= 9 ? `0${date.getDate()}` : date.getDate();
-    return `${date.getFullYear()}-${month}-${day} ${type === 'start' ? '00:00:00' : '23:59:59'}`
-}
-
 const CustomInput = forwardRef(({ value, label, onClick }, ref) => (
     <Button onClick={onClick} ref={ref}>
         <img src={calendar} alt="calendar" />
@@ -37,12 +29,8 @@ const Datepicker = ({ selected, onChange }) => {
     }
 
     const onSubmit = () => {
-        if (!!dateOption) {
-            if (dateOption.key !== 'custom') {
-                onChange(dateOption.key);
-            } else if (dateRange?.every(item => item != null)) {
-                onChange(`${formatDate(dateRange[0], 'start')} to ${formatDate(dateRange[1], 'end')}`);
-            }
+        if (!!dateOption && isValid) {
+            onChange(dateOption.getDateFilterString(dateRange));
             ref.current.setOpen(false);
         }
     }
@@ -83,7 +71,7 @@ const Datepicker = ({ selected, onChange }) => {
                 maxDate={new Date()}
                 onChange={(d) => {
                     if (d[1] === null) {
-                        setDateOption(CUSTOM_DATE_RANGE);
+                        setDateOption(DATE_OPTIONS.find(item => item.key === 'custom'));
                     }
                     setDateRange(d)
                 }}

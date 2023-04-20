@@ -16,13 +16,13 @@ const getCampaignElement = (data) => (
     </Campaign>
 )
 
-const PerformanceMetrics = ({ data, options, onOptionChange }) => {
+const PerformanceMetrics = ({ data, options, appliedFilter, onOptionChange }) => {
     const [metricOption, setMetricOption] = useState('');
     const [page, setPage] = useState(1);
-    const [filter, setFilter] = useState('');
+    // const [filter, setFilter] = useState('');
 
     const onFilterChange = (option) => {
-        setFilter(option);
+        // setFilter(option);
         setPage(1);
         if (onOptionChange) {
             onOptionChange(option);
@@ -120,7 +120,8 @@ const PerformanceMetrics = ({ data, options, onOptionChange }) => {
                     /> */}
                 </TitleContainer>
                 <PerformanceFilters
-                    options={options.options}
+                    options={options?.options}
+                    selected={appliedFilter}
                     onFilterChange={onFilterChange}
                 />
             </HeaderContainer>
