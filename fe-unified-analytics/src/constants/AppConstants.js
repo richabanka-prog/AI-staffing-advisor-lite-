@@ -32,12 +32,12 @@ export const COMPARE_OPTIONS = [
     display: "Spend vs Jobs",
   },
   // {
-  //     keys: ['view_combined_event.Applies', 'sponsored_job_count.sponsored_jobs_count'],
-  //     display: 'Applies vs Jobs',
+  //   keys: ['view_combined_event.Applies', 'sponsored_job_count.sponsored_jobs_count'],
+  //   display: 'Applies vs Jobs',
   // },
   // {
-  //     keys: ['view_combined_event.Clicks', 'sponsored_job_count.sponsored_jobs_count'],
-  //     display: 'Clicks vs Jobs',
+  //   keys: ['view_combined_event.Clicks', 'sponsored_job_count.sponsored_jobs_count'],
+  //   display: 'Clicks vs Jobs',
   // },
   // {
   //     keys: ['view_combined_event.Spend', 'view_combined_event.CTA'],

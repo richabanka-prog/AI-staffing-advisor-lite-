@@ -57,6 +57,7 @@ export const constructFunnelChart = (data) => {
         },
         yAxis: {
             visible: false,
+            min: 0 - (clicks),
             legend: {
                 enabled: false
             }

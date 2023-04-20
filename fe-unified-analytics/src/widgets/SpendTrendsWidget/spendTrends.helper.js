@@ -20,13 +20,22 @@ const getLastCurrentSpendIndex = (spendTrendData) => {
 
 export const getCurrentSpendData = (spendTrendData) => {
   const currentData = [];
+  // for (let i = 0; i < spendTrendData.length; i++) {
+  //   if (spendTrendData[i]['view_combined_event.Spend'].value == null) {
+  //     break;
+  //   }
+  //   currentData.push({
+  //     x: Date.parse(spendTrendData[i]['view_combined_event.date'].value),
+  //     y: spendTrendData[i]['cumulative_spend'].value
+  //   })
+  // }
   for (let i = 0; i < spendTrendData.length; i++) {
-    if (spendTrendData[i]['view_combined_event.Spend'].value == null) {
+    if (spendTrendData[i]['date_difference'].value !== 0) {
       break;
     }
     currentData.push({
       x: Date.parse(spendTrendData[i]['view_combined_event.date'].value),
-      y: spendTrendData[i]['cumulative_spend'].value
+      y: spendTrendData[i]['final_spend_calc'].value
     })
   }
   return currentData;
@@ -34,7 +43,7 @@ export const getCurrentSpendData = (spendTrendData) => {
 
 export const getProjectedSpendData = (spendTrendData) => {
   const projectedData = [];
-  const lastIndex = spendTrendData.findIndex(item => item['view_combined_event.Spend'].value == null);
+  const lastIndex = spendTrendData.findIndex(item => item['date_difference'].value !== 0);
 
   if (lastIndex === -1) {
     return projectedData
@@ -42,7 +51,7 @@ export const getProjectedSpendData = (spendTrendData) => {
   for (let i = lastIndex - 1; i < spendTrendData.length; i++) {
     projectedData.push({
       x: Date.parse(spendTrendData[i]['view_combined_event.date'].value),
-      y: spendTrendData[i]['projected_spend'].value
+      y: spendTrendData[i]['final_spend_calc'].value
     })
   }
   return projectedData;

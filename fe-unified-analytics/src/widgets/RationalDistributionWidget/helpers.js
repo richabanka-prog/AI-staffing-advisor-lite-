@@ -146,7 +146,14 @@ export const constructDemographicChart = async (data, country, key) => {
         chart: {
             map: mapData,
             height: 300,
-            spacing: [32, 32, 0, 32]
+            spacing: [32, 32, 0, 32],
+            zoomType: 'null'
+        },
+        mapNavigation: {
+            enableButtons: true,
+            enableDoubleClickZoomTo: false,
+            enableMouseWheelZoom: false,
+            enableTouchZoom: false
         },
         credits: {
             enabled: false
@@ -161,11 +168,6 @@ export const constructDemographicChart = async (data, country, key) => {
 
         legend: {
             enabled: false
-        },
-
-        mapNavigation: {
-            enabled: true,
-            enableButtons: false
         },
         tooltip: {
             useHTML: true,

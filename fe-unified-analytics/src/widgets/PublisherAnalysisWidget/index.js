@@ -37,17 +37,11 @@ const PublisherAnalysisWidget = ({ data, options }) => {
     if (!!data?.length && compareOption) {
       const parsedData = parseData(data);
       const [valueKey1, valueKey2] = compareOption.keys;
-      const options = constructChart(
-        parsedData,
-        valueKey1,
-        "view_combined_event.final_publisher_name"
-      );
-      const legends = getLegends(
-        parsedData,
-        "view_combined_event.final_publisher_name"
-      );
+      const sorted = [...parsedData].sort((a, b) => a[valueKey1] - b[valueKey1])
+      const options = constructChart(sorted, valueKey1, 'view_combined_event.final_publisher_name');
+      const legends = getLegends(sorted, 'view_combined_event.final_publisher_name');
       const circles = generateCircles(parsedData, valueKey2);
-      return { options, legends, circles };
+      return { options, legends, circles }
     }
 
     return null;
