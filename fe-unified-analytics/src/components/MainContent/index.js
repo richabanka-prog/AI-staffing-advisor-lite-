@@ -17,7 +17,13 @@ const updateStatus = (selector, state) => {
   }
 };
 
-function EmbedDashboard({ embedURL, lookerFilter, updateFilter }) {
+function EmbedDashboard({
+  embedURL,
+  lookerFilter,
+  updateFilter,
+  isFilterUpdated,
+  setIsFilterUpdated,
+}) {
   const [dashboard, setDashboard] = useState(null);
 
   const getLookerFilteWithoutDashboardId = (lookerFilter) => {
@@ -27,78 +33,76 @@ function EmbedDashboard({ embedURL, lookerFilter, updateFilter }) {
   };
 
   useEffect(() => {
-    if (lookerFilter.dashboardId) {
-      document.getElementById("ng-dashboard").innerHTML = "";
-      LookerEmbedSDK.init("https://joveo.cloud.looker.com");
-
-      // Change dashboard id accordingly
-      LookerEmbedSDK.createDashboardWithId(lookerFilter.dashboardId)
-        .appendTo(document.getElementById("ng-dashboard"))
-        .withClassName("embeddedDashboard")
-        .on("dashboard:run:start", () =>
-          updateStatus("#dashboard-state", "Running")
-        )
-        .on("dashboard:run:complete", () =>
-          updateStatus("#dashboard-state", "Done")
-        )
-        // Listen to messages that change dashboard
-        .on("dashboard:edit:start", () =>
-          updateStatus("#dashboard-state", "Editing")
-        )
-        .on("dashboard:edit:cancel", () =>
-          updateStatus("#dashboard-state", "Editing cancelled")
-        )
-        .on("dashboard:save:complete", () =>
-          updateStatus("#dashboard-state", "Saved")
-        )
-        .on("dashboard:delete:complete", () =>
-          updateStatus("#dashboard-state", "Deleted")
-        )
-        .withFilters(getLookerFilteWithoutDashboardId(lookerFilter))
-        .build()
-        .connect()
-        .then(setupDashboard)
-        .catch((error) => {
-          console.error("An unexpected error occurred", error);
-        });
-    }
-  }, [lookerFilter]);
-
-  useEffect(() => {
     if (!!embedURL) {
-      LookerEmbedSDK.init("joveo.cloud.looker.com");
+      if (isFilterUpdated) {
+        document.getElementById("ng-dashboard").innerHTML = "";
+        LookerEmbedSDK.init("https://joveo.cloud.looker.com");
 
-      LookerEmbedSDK.createDashboardWithUrl(embedURL)
-        .appendTo(document.getElementById("ng-dashboard"))
-        .withClassName("embeddedDashboard")
-        .on("dashboard:run:start", () =>
-          updateStatus("#dashboard-state", "Running")
-        )
-        .on("dashboard:run:complete", () =>
-          updateStatus("#dashboard-state", "Done")
-        )
-        // Listen to messages that change dashboard
-        .on("dashboard:edit:start", () =>
-          updateStatus("#dashboard-state", "Editing")
-        )
-        .on("dashboard:edit:cancel", () =>
-          updateStatus("#dashboard-state", "Editing cancelled")
-        )
-        .on("dashboard:save:complete", () =>
-          updateStatus("#dashboard-state", "Saved")
-        )
-        .on("dashboard:delete:complete", () =>
-          updateStatus("#dashboard-state", "Deleted")
-        )
-        //.withFilters({ 'State / Region': 'California' })
-        .build()
-        .connect()
-        .then(setupDashboard)
-        .catch((error) => {
-          console.error("An unexpected error occurred", error);
-        });
+        // Change dashboard id accordingly
+        LookerEmbedSDK.createDashboardWithId(lookerFilter.dashboardId)
+          .appendTo(document.getElementById("ng-dashboard"))
+          .withClassName("embeddedDashboard")
+          .on("dashboard:run:start", () =>
+            updateStatus("#dashboard-state", "Running")
+          )
+          .on("dashboard:run:complete", () =>
+            updateStatus("#dashboard-state", "Done")
+          )
+          // Listen to messages that change dashboard
+          .on("dashboard:edit:start", () =>
+            updateStatus("#dashboard-state", "Editing")
+          )
+          .on("dashboard:edit:cancel", () =>
+            updateStatus("#dashboard-state", "Editing cancelled")
+          )
+          .on("dashboard:save:complete", () =>
+            updateStatus("#dashboard-state", "Saved")
+          )
+          .on("dashboard:delete:complete", () =>
+            updateStatus("#dashboard-state", "Deleted")
+          )
+          .withFilters(getLookerFilteWithoutDashboardId(lookerFilter))
+          .build()
+          .connect()
+          .then(setupDashboard)
+          .catch((error) => {
+            console.error("An unexpected error occurred", error);
+          });
+      } else {
+        LookerEmbedSDK.init("joveo.cloud.looker.com");
+
+        LookerEmbedSDK.createDashboardWithUrl(embedURL)
+          .appendTo(document.getElementById("ng-dashboard"))
+          .withClassName("embeddedDashboard")
+          .on("dashboard:run:start", () =>
+            updateStatus("#dashboard-state", "Running")
+          )
+          .on("dashboard:run:complete", () =>
+            updateStatus("#dashboard-state", "Done")
+          )
+          // Listen to messages that change dashboard
+          .on("dashboard:edit:start", () =>
+            updateStatus("#dashboard-state", "Editing")
+          )
+          .on("dashboard:edit:cancel", () =>
+            updateStatus("#dashboard-state", "Editing cancelled")
+          )
+          .on("dashboard:save:complete", () =>
+            updateStatus("#dashboard-state", "Saved")
+          )
+          .on("dashboard:delete:complete", () =>
+            updateStatus("#dashboard-state", "Deleted")
+          )
+          //.withFilters({ 'State / Region': 'California' })
+          .build()
+          .connect()
+          .then(setupDashboard)
+          .catch((error) => {
+            console.error("An unexpected error occurred", error);
+          });
+      }
     }
-  }, [embedURL]);
+  }, [embedURL, isFilterUpdated, lookerFilter]);
 
   const setupDashboard = (d) => {
     setDashboard(d);
@@ -112,6 +116,7 @@ function EmbedDashboard({ embedURL, lookerFilter, updateFilter }) {
         console.log("Parent received successfully in main content.", event);
         console.log("Updating dashboard filters", event.data.payload);
         updateFilter((f) => ({ ...f, ...event.data.payload }));
+        setIsFilterUpdated(true);
       }
     };
   }, []);
@@ -125,9 +130,12 @@ function MainContent({
   updateFilter,
   username,
   hierarchyData,
+  isFilterUpdated,
+  setIsFilterUpdated,
 }) {
   const onDateChange = (date) => {
     updateFilter((f) => ({ ...f, Date: date }));
+    setIsFilterUpdated(true);
   };
 
   return (
@@ -141,6 +149,8 @@ function MainContent({
         embedURL={embedURL}
         lookerFilter={lookerFilter}
         updateFilter={updateFilter}
+        isFilterUpdated={isFilterUpdated}
+        setIsFilterUpdated={setIsFilterUpdated}
       />
     </div>
   );

@@ -1,4 +1,4 @@
-import React, { useState, forwardRef, useRef, useEffect } from 'react';
+import React, { useState, forwardRef, useRef, useEffect, useMemo } from 'react';
 import DatePicker from 'react-datepicker';
 
 import 'react-datepicker/dist/react-datepicker.css';
@@ -10,10 +10,10 @@ import { DATE_OPTIONS } from '../../../constants/AppConstants'
 
 const CUSTOM_DATE_RANGE = { key: 'custom', display: 'Custom Range' };
 
-const formatDate = (date) => {
+const formatDate = (date, type) => {
     const month = (date.getMonth() + 1) <= 9 ? `0${date.getMonth() + 1}` : date.getMonth() + 1;
     const day = (date.getDate()) <= 9 ? `0${date.getDate()}` : date.getDate();
-    return `${date.getFullYear()}-${month}-${day} 00:00:00`
+    return `${date.getFullYear()}-${month}-${day} ${type === 'start' ? '00:00:00' : '23:59:59'}`
 }
 
 const CustomInput = forwardRef(({ value, label, onClick }, ref) => (
@@ -36,6 +36,27 @@ const Datepicker = ({ selected, onChange }) => {
         }
     }
 
+    const onSubmit = () => {
+        if (!!dateOption) {
+            if (dateOption.key !== 'custom') {
+                onChange(dateOption.key);
+            } else if (dateRange?.every(item => item != null)) {
+                onChange(`${formatDate(dateRange[0], 'start')} to ${formatDate(dateRange[1], 'end')}`);
+            }
+            ref.current.setOpen(false);
+        }
+    }
+
+    const isValid = useMemo(() => {
+        if (!!dateOption) {
+            if (dateOption.key === 'custom') {
+                return dateRange?.every(item => item != null)
+            }
+            return true;
+        }
+        return false
+    }, [dateRange, dateOption]);
+
     useEffect(() => {
         if (selected?.length) {
             setDateRange(selected);
@@ -48,16 +69,6 @@ const Datepicker = ({ selected, onChange }) => {
         setDateOption(thisMonth)
     }, []);
 
-    const onSubmit = () => {
-        if (!!dateOption) {
-            if (dateOption.key !== 'custom') {
-                onChange(dateOption.key);
-            } else if (dateRange?.every(item => item != null)) {
-                onChange(`${formatDate(dateRange[0])} to ${formatDate(dateRange[1])}`);
-            }
-            ref.current.setOpen(false);
-        }
-    }
 
     return (
         <DatepickerContainer>
@@ -69,6 +80,7 @@ const Datepicker = ({ selected, onChange }) => {
                 selectsRange={dateOption?.key !== 'today' && dateOption?.key !== 'yesterday'}
                 startDate={dateRange?.[0]}
                 endDate={dateRange?.[1]}
+                maxDate={new Date()}
                 onChange={(d) => {
                     if (d[1] === null) {
                         setDateOption(CUSTOM_DATE_RANGE);
@@ -106,7 +118,13 @@ const Datepicker = ({ selected, onChange }) => {
                         >
                             Cancel
                         </CalendarButton>
-                        <CalendarButton submit onClick={onSubmit}>Apply</CalendarButton>
+                        <CalendarButton
+                            submit
+                            disabled={!isValid}
+                            onClick={onSubmit}
+                        >
+                            Apply
+                        </CalendarButton>
                     </ButtonsContainer>
                 </>
             </DatePicker>

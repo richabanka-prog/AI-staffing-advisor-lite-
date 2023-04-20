@@ -12,11 +12,15 @@ import {
 
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 
+const CUSTOM_OPTIONS_CONTAINER_STYLE = {
+  marginTop: "0.6rem",
+};
+
 const NavBarFilter = ({
   hierarchyData,
   updateLookerFilter,
   dashboardIdObj,
-  setChangedDashboardId,
+  setIsFilterUpdated,
 }) => {
   const [lastChangedFilter, setLastChangedFilter] = useState("agency");
 
@@ -67,6 +71,7 @@ const NavBarFilter = ({
       [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardIdObj?.client?.id,
     });
     setLastChangedFilter("agency");
+    setIsFilterUpdated(true);
   };
 
   const handleClientFilterChange = (option) => {
@@ -81,6 +86,7 @@ const NavBarFilter = ({
       [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardIdObj?.client?.id,
     });
     setLastChangedFilter("client");
+    setIsFilterUpdated(true);
   };
 
   const handleCampaignFilterChange = (option) => {
@@ -95,6 +101,7 @@ const NavBarFilter = ({
         : dashboardIdObj?.client?.id,
     });
     setLastChangedFilter("campaign");
+    setIsFilterUpdated(true);
   };
 
   const handleJobGroupFilterChange = (option) => {
@@ -106,6 +113,7 @@ const NavBarFilter = ({
         : dashboardIdObj?.campaign?.id,
     });
     setLastChangedFilter("jobGroup");
+    setIsFilterUpdated(true);
   };
 
   return (
@@ -117,6 +125,7 @@ const NavBarFilter = ({
         className={
           lastChangedFilter === "agency" && "NavBarFilter__active_filter"
         }
+        customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
       />
       {isClientDropdownVisible() && (
         <>
@@ -128,6 +137,7 @@ const NavBarFilter = ({
             className={
               lastChangedFilter === "client" && "NavBarFilter__active_filter"
             }
+            customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
           />
           {isCampaignDropdownVisible() && (
             <>
@@ -140,6 +150,7 @@ const NavBarFilter = ({
                   lastChangedFilter === "campaign" &&
                   "NavBarFilter__active_filter"
                 }
+                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
               />
               {isJobGroupDropdownVisible() && (
                 <>
@@ -152,6 +163,7 @@ const NavBarFilter = ({
                       lastChangedFilter === "jobGroup" &&
                       "NavBarFilter__active_filter"
                     }
+                    customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
                   />
                 </>
               )}

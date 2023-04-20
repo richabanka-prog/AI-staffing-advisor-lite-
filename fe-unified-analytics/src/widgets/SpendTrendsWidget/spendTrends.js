@@ -114,7 +114,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
         </div>
         <div style={{ display: "flex" }}>
           {LEGENDS.map((legend) => (
-            <div>
+            <div key={legend.title}>
               <SpendTrendsHeaderLegend>
                 &nbsp;&nbsp;&nbsp;&nbsp;
                 <Icon>{legendIcon(legend.imageSrc)}</Icon>
@@ -186,7 +186,11 @@ const SpendTrends = ({ data: spendTrendData }) => {
           fontWeight: "400",
           fontSize: "0.8rem",
         },
-        // format: "{value: %e}",
+        formatter: function () {
+          const d = new Date(this.value);
+          const month = d.toLocaleDateString('en-US', { month: "short" });
+          return `${d.getDate()} ${month}`
+        }
       },
       minPadding: 0,
       maxPadding: 0,
@@ -233,7 +237,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
         type: "areaspline",
         color: "#6D78D8",
         marker: {
-          symbol: "circle",
+          enabled: false,
         },
         showInLegend: false,
         data: getCurrentSpendData(spendTrendData),
@@ -243,10 +247,8 @@ const SpendTrends = ({ data: spendTrendData }) => {
         type: "areaspline",
         dashStyle: "Dash",
         color: "#78C4D8",
-        // color: 'red',
-        // fillColor: 'red',
         marker: {
-          symbol: "circle",
+          enabled: false,
         },
         showInLegend: false,
         data: getProjectedSpendData(spendTrendData),
@@ -258,11 +260,6 @@ const SpendTrends = ({ data: spendTrendData }) => {
     plotOptions: {
       series: {
         lineWidth: 4,
-        // states: {
-        //   inactive: {
-        //     opacity: 1,
-        //   },
-        // },
       },
     },
   };

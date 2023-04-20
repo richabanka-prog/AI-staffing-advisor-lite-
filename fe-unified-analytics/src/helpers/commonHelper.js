@@ -48,15 +48,6 @@ export const fetchLookerEmbededURL = async () => {
 };
 
 export const handleFetchAndSaveAccessToken = async () => {
-  if (
-    !localStorage.getItem("refreshToken") &&
-    !localStorage.getItem("accessToken")
-  ) {
-    logoutFromUAApp();
-  }
-  if (!localStorage.getItem("refreshToken")) {
-    logoutFromUAApp();
-  }
   if (!localStorage.getItem("accessToken")) {
     await fetchAndSaveAccessToken();
   }

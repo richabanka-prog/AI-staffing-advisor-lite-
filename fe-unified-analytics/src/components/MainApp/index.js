@@ -12,6 +12,7 @@ import {
 
 import { StyledContainer, MainAppContainer } from "./styles";
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { logoutFromUAApp } from "../../helpers/authHelper";
 
 function MainApp() {
   const [isOpen, setIsOpen] = useState(true);
@@ -19,6 +20,8 @@ function MainApp() {
   const [embedURL, setEmbedURL] = useState("");
   const [hierarchyData, setHierarchyData] = useState(null);
   const [dashboardIdObj, setDashboardIdObj] = useState(null);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isFilterUpdated, setIsFilterUpdated] = useState(false);
 
   const [lookerFilter, setLookerFilter] = useState({
     [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
@@ -30,10 +33,27 @@ function MainApp() {
 
   const [username, setUsername] = useState("");
 
+  useEffect(() => {
+    if (
+      !localStorage.getItem("refreshToken") &&
+      !localStorage.getItem("accessToken")
+    ) {
+      logoutFromUAApp();
+    }
+
+    if (!localStorage.getItem("refreshToken")) {
+      logoutFromUAApp();
+    }
+  });
+
   async function getEmbeddedURL() {
     const lookerEmbedData = await fetchLookerEmbededURL();
     setEmbedURL(lookerEmbedData.embedUrl);
     setDashboardIdObj(lookerEmbedData.dashboards);
+    setLookerFilter((prevState) => ({
+      ...prevState,
+      [LOOKER_FILTER_KEYS.DASHBOARD_ID]: lookerEmbedData.dashboards.client.id,
+    }));
   }
 
   async function getHierarchyData() {
@@ -55,6 +75,7 @@ function MainApp() {
         await handleFetchAndSaveAccessToken();
         await getEmbeddedURL();
         await getHierarchyData();
+        setIsLoggedIn(true);
         saveUsername();
       } catch (error) {
         console.log(error);
@@ -75,6 +96,10 @@ function MainApp() {
     });
   };
 
+  if (!isLoggedIn) {
+    return null;
+  }
+
   return (
     <MainAppContainer>
       <NavBar
@@ -83,6 +108,7 @@ function MainApp() {
         updateLookerFilter={updateLookerFilter}
         username={username}
         dashboardIdObj={dashboardIdObj}
+        setIsFilterUpdated={setIsFilterUpdated}
       />
       <StyledContainer>
         <Sidebar
@@ -95,6 +121,8 @@ function MainApp() {
           updateFilter={setLookerFilter}
           username={username}
           hierarchyData={hierarchyData}
+          isFilterUpdated={isFilterUpdated}
+          setIsFilterUpdated={setIsFilterUpdated}
         />
       </StyledContainer>
     </MainAppContainer>

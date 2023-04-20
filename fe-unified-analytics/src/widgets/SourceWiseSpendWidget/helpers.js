@@ -11,7 +11,6 @@ export const parseSpends = (data) => {
     const dates = data.map(d => d['view_combined_event.date']);
     const parsedData = publishers.map((pub, i) => ({
         publisher: pub,
-        color: colors[i],
         spends: dates.map((date) => ({
             date,
             spend: data.find((d) => d['view_combined_event.date'].value === date.value).cumulative_spend[pub].value
@@ -38,12 +37,11 @@ export const parseSpends = (data) => {
         })
         const others = {
             publisher: 'Others',
-            color: colors[4],
             spends
         }
         finalData.push(others)
     }
-    return finalData;
+    return finalData.map((d, i) => ({ ...d, color: colors[i] }));
 }
 
 export const constructChartOptions = (data) => {

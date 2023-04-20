@@ -15,6 +15,8 @@ const Dropdown = ({
   className = "",
   onChange,
   displayFormatter = (value) => value,
+  customOptionsContainerStyle = {},
+  customOptionStyle = {},
 }) => {
   const [isDropdownActive, toggleDropdown] = useState(false);
   const wrapperRef = useRef(null);
@@ -44,10 +46,11 @@ const Dropdown = ({
         <img src={arrowDownSolid} alt="down arrow" />
       </Button>
       {isDropdownActive && (
-        <OptionsContainer>
+        <OptionsContainer style={customOptionsContainerStyle}>
           {options.map((option) => (
             <Option
               key={option[idKey]}
+              style={customOptionStyle}
               onClick={() => {
                 onChange(option);
                 toggleDropdown(false);

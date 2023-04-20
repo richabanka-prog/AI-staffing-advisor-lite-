@@ -34,7 +34,6 @@ export const OptionsContainer = styled.div`
   border-top-right-radius: 0rem;
   overflow-y: scroll;
   max-height: 35vh;
-  margin-top: 0.6rem;
 `;
 export const Option = styled.div`
   padding: 0.7rem;
