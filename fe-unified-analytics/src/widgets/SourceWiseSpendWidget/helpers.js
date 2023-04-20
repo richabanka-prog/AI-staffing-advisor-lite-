@@ -70,7 +70,7 @@ export const constructChartOptions = (data) => {
             formatter: function () {
                 const name = this.series.name;
                 const date = getFormattedDate(new Date(this.x));
-                return renderToStaticMarkup(<ChartTooltip title={name} label={date} value={formatNumber(this.y)} />)
+                return renderToStaticMarkup(<ChartTooltip title={name} label={date} value={`$${formatNumber(this.y)}`} />)
             },
         },
         credits: {
