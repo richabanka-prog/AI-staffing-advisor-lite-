@@ -9,7 +9,6 @@ import { ChartTooltip } from "../../components/common";
 import {
   getCurrentSpendData,
   getProjectedSpendData,
-  getFormattedSpend,
   getBudgetCap,
   getFormattedDate,
 } from "./spendTrends.helper";
@@ -17,6 +16,7 @@ import {
 import SpendIcon from "./assets/spend";
 import BudgetCapIcon from "./assets/budgetCap";
 import ProjectedSpendIcon from "./assets/projectedSpend";
+import { getFormattedSpend } from "../../utils/helpers";
 
 const SpendTrendsWidgetContainer = styled.div`
   padding: 0rem 1.5rem 0.4rem 0.4rem;
@@ -162,7 +162,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
         return renderToStaticMarkup(
           <ChartTooltip
             title={formattedDate}
-            label="Spend"
+            label={this.series.name}
             value={formattedSpend}
           />
         );
@@ -188,9 +188,9 @@ const SpendTrends = ({ data: spendTrendData }) => {
         },
         formatter: function () {
           const d = new Date(this.value);
-          const month = d.toLocaleDateString('en-US', { month: "short" });
-          return `${d.getDate()} ${month}`
-        }
+          const month = d.toLocaleDateString("en-US", { month: "short" });
+          return `${d.getDate()} ${month}`;
+        },
       },
       minPadding: 0,
       maxPadding: 0,
@@ -233,7 +233,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
     },
     series: [
       {
-        name: "Current Spend",
+        name: "Spend",
         type: "areaspline",
         color: "#6D78D8",
         marker: {

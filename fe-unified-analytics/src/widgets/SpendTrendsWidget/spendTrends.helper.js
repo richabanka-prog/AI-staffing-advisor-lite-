@@ -1,3 +1,5 @@
+import { formatNumberThousandSeparated } from "../../utils/helpers";
+
 const getDateString = (dateObj) => {
   const dateString = dateObj?.["Date"]?.["value"];
   return dateString;
@@ -19,7 +21,7 @@ const getLastCurrentSpendIndex = (spendTrendData) => {
 };
 
 export const getCurrentSpendData = (spendTrendData) => {
-  if (!spendTrendData?.length) return []
+  if (!spendTrendData?.length) return [];
   const currentData = [];
   // for (let i = 0; i < spendTrendData.length; i++) {
   //   if (spendTrendData[i]['view_combined_event.Spend'].value == null) {
@@ -31,40 +33,35 @@ export const getCurrentSpendData = (spendTrendData) => {
   //   })
   // }
   for (let i = 0; i < spendTrendData.length; i++) {
-    if (spendTrendData[i]['date_difference'].value !== 0) {
+    if (spendTrendData[i]["date_difference"].value !== 0) {
       break;
     }
     currentData.push({
-      x: Date.parse(spendTrendData[i]['view_combined_event.date'].value),
-      y: spendTrendData[i]['final_spend_calc'].value
-    })
+      x: Date.parse(spendTrendData[i]["view_combined_event.date"].value),
+      y: spendTrendData[i]["final_spend_calc"].value,
+    });
   }
   return currentData;
 };
 
 export const getProjectedSpendData = (spendTrendData) => {
-  if (!spendTrendData?.length) return []
+  if (!spendTrendData?.length) return [];
 
   const projectedData = [];
-  const lastIndex = spendTrendData.findIndex(item => item['date_difference'].value !== 0);
+  const lastIndex = spendTrendData.findIndex(
+    (item) => item["date_difference"].value !== 0
+  );
 
   if (lastIndex === -1) {
-    return projectedData
+    return projectedData;
   }
   for (let i = lastIndex - 1; i < spendTrendData.length; i++) {
     projectedData.push({
-      x: Date.parse(spendTrendData[i]['view_combined_event.date'].value),
-      y: spendTrendData[i]['final_spend_calc'].value
-    })
+      x: Date.parse(spendTrendData[i]["view_combined_event.date"].value),
+      y: spendTrendData[i]["final_spend_calc"].value,
+    });
   }
   return projectedData;
-};
-
-export const getFormattedSpend = (spendAmount) => {
-  if (spendAmount === 0) return "0";
-  const formatter = Intl.NumberFormat("en", { notation: "compact" });
-  const formattedSpend = formatter.format(spendAmount);
-  return formattedSpend;
 };
 
 export const getBudgetCap = (spendTrendData) => {

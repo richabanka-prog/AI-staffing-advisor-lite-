@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 
 import NavBar from "../NavBar";
-import Sidebar from "../Sidebar";
 import MainContent from "../MainContent";
 
 import {
@@ -111,10 +110,10 @@ function MainApp() {
         setIsFilterUpdated={setIsFilterUpdated}
       />
       <StyledContainer>
-        <Sidebar
+        {/* <Sidebar
           className={`drawer_container ${!isOpen ? "exit" : ""}`}
           isOpen={isOpen}
-        />
+        /> */}
         <MainContent
           embedURL={embedURL}
           lookerFilter={lookerFilter}
