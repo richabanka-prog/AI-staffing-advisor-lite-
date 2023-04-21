@@ -87,7 +87,7 @@ looker.plugins.visualizations.add({
             <div style={{ width: '100%' }}>
                 <FontStyles />
                 <GlobalStyle />
-                <TrendAnalysisWidget data={data} options={filters} />,
+                <TrendAnalysisWidget data={data} options={filters} appliedDateFilter={dateFilter} />,
             </div>,
             this._textElement
         );

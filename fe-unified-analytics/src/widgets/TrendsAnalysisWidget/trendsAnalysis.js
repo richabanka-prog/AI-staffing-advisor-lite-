@@ -14,6 +14,7 @@ import {
   TextContainer,
 } from "./styles";
 import { Text } from "../../components/common/Title/styles";
+import { DATE_OPTIONS } from '../../constants/AppConstants';
 
 //For looker customisation
 const TrendsAnalysisContainer = styled.div`
@@ -75,6 +76,7 @@ const CUSTOM_OPTION_STYLE = {
 const TrendAnalysis = ({
   data: trendAnalysisData,
   options,
+  appliedDateFilter,
   onFilterChange,
 }) => {
   const [trendAnalysisOption, setTrendAnalysisOption] = useState(null);
@@ -98,14 +100,17 @@ const TrendAnalysis = ({
 
     return null;
   }, [trendAnalysisData, trendAnalysisOption]);
-  //
+
   const dateString = useMemo(() => {
-    const d = new Date();
-    const year = d.getFullYear();
-    const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0);
-    const month = d.toLocaleString("default", { month: "short" });
-    return `This month: 01 ${month} - ${lastDay.getDate()} ${month}, ${year}`;
-  }, []);
+    if (!!appliedDateFilter) {
+      if (appliedDateFilter === 'this month') return appliedDateFilter;
+      const option = DATE_OPTIONS.find(item => item.getDateFilterString() === appliedDateFilter)
+      let label = option ? option.display : 'Custom';
+      const [d1, d2] = appliedDateFilter.split(' to ');
+      return `${label} ${d1?.split(' ')[0] || ''} - ${d2?.split(' ')[0] || ''}`
+    }
+    return ''
+  }, [appliedDateFilter]);
 
   useEffect(() => {
     if (options?.length) {
