@@ -111,10 +111,10 @@ function MainApp() {
         setIsFilterUpdated={setIsFilterUpdated}
       />
       <StyledContainer>
-        <Sidebar
+        {/* <Sidebar
           className={`drawer_container ${!isOpen ? "exit" : ""}`}
           isOpen={isOpen}
-        />
+        /> */}
         <MainContent
           embedURL={embedURL}
           lookerFilter={lookerFilter}

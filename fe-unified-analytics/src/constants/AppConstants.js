@@ -193,8 +193,9 @@ export const DATE_OPTIONS = [
   {
     key: "custom",
     display: "Custom Range",
-    getDateFilterString: ([d1, d2]) => {
-      return `${formatDate(d1, 'start')} to ${formatDate(add(d2, { days: 1 }), 'start')}`
+    getDateFilterString: (range) => {
+      if (!range) return ''
+      return `${formatDate(range[0], 'start')} to ${formatDate(add(range[1], { days: 1 }), 'start')}`
     }
   },
 ];
