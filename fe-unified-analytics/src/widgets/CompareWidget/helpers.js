@@ -1,8 +1,8 @@
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 
-import { ChartTooltip } from '../../components/common';
-import { formatNumber } from '../../utils/helpers';
+import { ChartTooltip } from "../../components/common";
+import { getFormattedSpend } from "../../utils/helpers";
 
 export const parseData = (data) => {
   return data.map((d) => ({
@@ -24,7 +24,11 @@ const formatDate = (timestamp) => {
 };
 
 export const constructChart = (data, x, y, valueKey1, valueKey2, isRatio) => {
-  const sortedData = data.sort((a, b) => new Date(a['view_combined_event.date'].value) - new Date(b['view_combined_event.date'].value));
+  const sortedData = data.sort(
+    (a, b) =>
+      new Date(a["view_combined_event.date"].value) -
+      new Date(b["view_combined_event.date"].value)
+  );
 
   let series = null;
   if (!isRatio) {
@@ -44,14 +48,14 @@ export const constructChart = (data, x, y, valueKey1, valueKey2, isRatio) => {
         type: "spline",
         color: "#525DC2",
         marker: {
-          enabled: false
+          enabled: false,
         },
         data: sortedData.map((job) => ({
           x: Date.parse(job["view_combined_event.date"].value),
           y: job[valueKey2].value,
         })),
       },
-    ]
+    ];
   } else {
     series = [
       {
@@ -59,15 +63,15 @@ export const constructChart = (data, x, y, valueKey1, valueKey2, isRatio) => {
         type: "area",
         lineWidth: 3,
         marker: {
-          enabled: false
+          enabled: false,
         },
         fillColor: "rgba(198, 208, 255, 0.3)",
         data: sortedData.map((job) => ({
           x: Date.parse(job["view_combined_event.date"].value),
           y: job[valueKey1].value / job[valueKey2].value,
         })),
-      }
-    ]
+      },
+    ];
   }
 
   return {
@@ -85,16 +89,33 @@ export const constructChart = (data, x, y, valueKey1, valueKey2, isRatio) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const formattedDate = formatDate(this.x);
-        const formattedSpend = formatNumber(this.y);
-        if (this.series.name.includes('ratio')) {
-          return renderToStaticMarkup(<ChartTooltip title={formattedDate} label={this.series.name} value={formattedSpend} />)
+        const formattedSpend = getFormattedSpend(this.y);
+        if (this.series.name.includes("ratio")) {
+          return renderToStaticMarkup(
+            <ChartTooltip
+              title={formattedDate}
+              label={this.series.name}
+              value={formattedSpend}
+            />
+          );
         }
-        const key = this.series.name === x ? valueKey2 : valueKey1
-        const formattedSpend2 = formatNumber(sortedData.find(item => Date.parse(item["view_combined_event.date"].value) === this.x)[key].value)
-        const data1 = `${x} ${key === valueKey2 ? formattedSpend : formattedSpend2}`;
-        const data2 = `${y} ${key === valueKey1 ? formattedSpend : formattedSpend2}`
-        return renderToStaticMarkup(<ChartTooltip title={formattedDate} label={data1} value={data2} />)
-      }
+        const key = this.series.name === x ? valueKey2 : valueKey1;
+        const formattedSpend2 = getFormattedSpend(
+          sortedData.find(
+            (item) =>
+              Date.parse(item["view_combined_event.date"].value) === this.x
+          )[key].value
+        );
+        const data1 = `${x} ${
+          key === valueKey2 ? formattedSpend : formattedSpend2
+        }`;
+        const data2 = `${y} ${
+          key === valueKey1 ? formattedSpend : formattedSpend2
+        }`;
+        return renderToStaticMarkup(
+          <ChartTooltip title={formattedDate} label={data1} value={data2} />
+        );
+      },
     },
     xAxis: [
       {
@@ -137,14 +158,14 @@ export const constructChart = (data, x, y, valueKey1, valueKey2, isRatio) => {
       series: {
         lineWidth: 3,
         pointWidth: 20,
-        borderRadiusTopLeft: '5px',
-        borderRadiusTopRight: '5px',
+        borderRadiusTopLeft: "5px",
+        borderRadiusTopRight: "5px",
         states: {
           inactive: {
             opacity: 1,
           },
         },
-      }
+      },
     },
   };
 };

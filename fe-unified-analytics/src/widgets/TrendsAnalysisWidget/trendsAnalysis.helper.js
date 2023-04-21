@@ -1,4 +1,7 @@
-import { formatNumber } from "../../utils/helpers";
+import { renderToStaticMarkup } from "react-dom/server";
+
+import { ChartTooltip } from "../../components/common";
+import { formatNumberThousandSeparated } from "../../utils/helpers";
 
 const getDateString = (dateObj) => {
   const dateString = dateObj?.["Date"]?.["value"];
@@ -106,7 +109,11 @@ export const constructChart = (data, key) => {
     return null;
   }
 
-  data.sort((a, b) => new Date(a['trend_comparison.modified_date'].value) - new Date(b['trend_comparison.modified_date'].value));
+  data.sort(
+    (a, b) =>
+      new Date(a["trend_comparison.modified_date"].value) -
+      new Date(b["trend_comparison.modified_date"].value)
+  );
 
   return {
     chart: {
@@ -139,16 +146,15 @@ export const constructChart = (data, key) => {
       shared: true,
       crosshairs: true,
       formatter: function () {
-        // The first returned item is the header, subsequent items are the
-        // points
-        return ["<b>" + getFormattedDate(this.x) + "</b>"].concat(
-          this.points
-            ? this.points.map(function (point) {
-              return (
-                "<br />" + point.series.name + ": " + formatNumber(point.y)
-              );
-            })
-            : []
+        const multiSeriesList = this.points.map((point) => ({
+          label: point.series.name,
+          value: formatNumberThousandSeparated(point.y),
+        }));
+        return renderToStaticMarkup(
+          <ChartTooltip
+            title={getFormattedDate(this.x)}
+            multiSeriesList={multiSeriesList}
+          />
         );
       },
     },
