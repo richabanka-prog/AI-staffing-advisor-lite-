@@ -36,7 +36,7 @@ function EmbedDashboard({
     if (!!embedURL) {
       if (isFilterUpdated) {
         document.getElementById("ng-dashboard").innerHTML = "";
-        LookerEmbedSDK.init("https://joveo.cloud.looker.com");
+        LookerEmbedSDK.init("https://looker.analytics.joveo.com");
 
         // Change dashboard id accordingly
         LookerEmbedSDK.createDashboardWithId(lookerFilter.dashboardId)
@@ -69,7 +69,7 @@ function EmbedDashboard({
             console.error("An unexpected error occurred", error);
           });
       } else {
-        LookerEmbedSDK.init("joveo.cloud.looker.com");
+        LookerEmbedSDK.init("looker.analytics.joveo.com");
 
         LookerEmbedSDK.createDashboardWithUrl(embedURL)
           .appendTo(document.getElementById("ng-dashboard"))
