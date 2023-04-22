@@ -1,7 +1,6 @@
 .embeddedDashboard {
   height: 100vh;
-  margin-left: 20px;
-  width: calc(100vw + 20px);
+  width: 100vw;
 }
 
 .MainContent {
