@@ -1,6 +1,7 @@
 import styled from 'styled-components';
 
 export const DatepickerContainer = styled.div`
+    
     .Datepicker {
         font-family: 'San Francisco';
         background: #FFFFFF;
@@ -9,9 +10,36 @@ export const DatepickerContainer = styled.div`
         border-radius: 0.25rem;
         padding: 1rem;
         padding-bottom: 4rem;
-        width: 38vw;
         display: flex;
         justify-content: flex-end;
+
+        @media only screen and (max-width: 720px) {
+            min-width: 94vw;
+        }
+        @media only screen and (min-width: 720px) and (max-width: 800px) {
+            min-width: 89vw;
+        }
+        @media only screen and (min-width: 800px) and (max-width: 900px) {
+            min-width: 82vw;
+        }
+        @media only screen and (min-width: 900px) and (max-width: 1000px) {
+            min-width: 75vw;
+        }
+        @media only screen and (min-width: 1000px) and (max-width: 1150px) {
+            min-width: 65vw;
+        }
+        @media only screen and (min-width: 1150px) and (max-width: 1300px) {
+            min-width: 57vw;
+        }
+        @media only screen and (min-width: 1300px) and (max-width: 1450px) {
+            min-width: 50vw;
+        }
+        @media only screen and (min-width: 1450px) and (max-width: 1600px) {
+            min-width: 44vw;
+        }
+        @media only screen and (min-width: 1600px) {
+            min-width: 40vw;
+        }
 
         .react-datepicker__children-container {
             width: initial;

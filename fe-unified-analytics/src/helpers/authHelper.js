@@ -4,7 +4,7 @@ const getAccountAppUrl = () => {
   if (window.location.origin.includes("localhost")) {
     return "http://localhost:4300";
   }
-  return window.location.origin.replace("ua", "accounts");
+  return window.location.origin.replace("analytics", "accounts");
 };
 
 export const redirectToAccountApp = () => {

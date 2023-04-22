@@ -7,3 +7,5 @@ export { default as SourceWiseSpendWidget } from './SourceWiseSpendWidget';
 export { default as SpendTrendsWidget } from './SpendTrendsWidget';
 export { default as TrendsAnalysisWidget } from './TrendsAnalysisWidget';
 export { default as PublisherAnalysisWidget } from './PublisherAnalysisWidget';
+export { default as TimeDistributionWidget } from './TimeDistributionWidget';
+export { default as GeographicDistributionWidget } from './GeographicDistributionWidget';

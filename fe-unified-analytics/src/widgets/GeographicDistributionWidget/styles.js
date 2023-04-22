@@ -1,0 +1,41 @@
+import styled from "styled-components";
+
+export const GeographicDistributionContainer = styled.div`
+  background: #ffffff;
+  border-radius: 0.5rem;
+  position: relative;
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+  grid-area: three;
+`;
+export const EmptyContainer = styled.div`
+  width: 100%;
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+export const HeaderContainer = styled.div`
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.4rem 2rem;
+
+    .Demographic__label {
+      color: #374151;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding-right: 0.6rem;
+    }
+`;
+export const TitleContainer = styled.div`
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+`;
+export const Text = styled.span`
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #7f7f7f;
+`;

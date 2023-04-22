@@ -1,4 +1,4 @@
-map $http_upgrade $connection_upgrade {
+map ${DOLLAR}http_upgrade ${DOLLAR}connection_upgrade {
     default upgrade;
     '' close;
 }
@@ -32,20 +32,20 @@ server {
         image/svg+xml;
 
     # comment this block if your application doesn't need HTTPS
-    if ($http_x_forwarded_proto = 'http') {
-        return 301 https://$host$request_uri;
+    if (${DOLLAR}http_x_forwarded_proto = 'http') {
+        return 301 https://${DOLLAR}host${DOLLAR}request_uri;
     }
     
-    set $fna_heimdall_endpoint http://fna-heimdall.prod.joveo.com:8080;
-    set $fna_heimdall_endpoint_host fna-heimdall.prod.joveo.com;
+    set ${DOLLAR}fna_heimdall_endpoint http://${FNA_HEIMDALL_API_SERVICE_URL}:${FNA_HEIMDALL_API_SERVICE_PORT};
+    set ${DOLLAR}fna_heimdall_endpoint_host ${FNA_HEIMDALL_API_SERVICE_URL};
     
-    set $ua_api_endpoint http://fna-heimdall.prod.joveo.com:8080;
-    set $ua_api_endpoint_host fna-heimdall.prod.joveo.com;
+    set ${DOLLAR}ua_api_endpoint http://${FNA_HEIMDALL_API_SERVICE_URL}:${FNA_HEIMDALL_API_SERVICE_PORT};
+    set ${DOLLAR}ua_api_endpoint_host ${FNA_HEIMDALL_API_SERVICE_URL};
 
-    set $campaign_management_endpoint http://fna-campaign-management-api.prod.joveo.com:8069;
-    set $campaign_management_endpoint_host fna-campaign-management-api.prod.joveo.com;
+    set ${DOLLAR}campaign_management_endpoint http://${FNA_CAMPAIGN_MANAGEMENT_API_SERVICE_URL}:${FNA_CAMPAIGN_MANAGEMENT_API_SERVICE_PORT};
+    set ${DOLLAR}campaign_management_endpoint_host ${FNA_CAMPAIGN_MANAGEMENT_API_SERVICE_URL};
 
-    location ~* \.(?:ico|css|js|gif|jpe?g|png|svg|mp4|woff2|woff|eot|ttf)$ {
+    location ~* \.(?:ico|css|js|gif|jpe?g|png|svg|mp4|woff2|woff|eot|ttf)${DOLLAR} {
         root /usr/share/nginx/html;
         expires 1y;
         access_log off;
@@ -57,18 +57,18 @@ server {
     location / {
         root /usr/share/nginx/html;
         index index.html index.htm;
-        try_files $uri /index.html;
+        try_files ${DOLLAR}uri /index.html;
     }
     
     location /user/v1 {
         add_header "Access-Control-Allow-Credentials" "true";
 
-        resolver 172.31.0.2;
-        proxy_pass        $fna_heimdall_endpoint;
+        resolver ${RESOLVER};
+        proxy_pass        ${DOLLAR}fna_heimdall_endpoint;
 
-        proxy_set_header   Host             $fna_heimdall_endpoint_host;
-        proxy_set_header   X-Real-IP        $remote_addr;
-        proxy_set_header   X-Forwarded-For  $proxy_add_x_forwarded_for;
+        proxy_set_header   Host             ${DOLLAR}fna_heimdall_endpoint_host;
+        proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
+        proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
         add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
         add_header X-Content-Type-Options "nosniff";
         add_header Cache-Control "no-cache, no-store, must-revalidate";
@@ -78,12 +78,12 @@ server {
     location /unified-analytics/v1 {
         add_header "Access-Control-Allow-Credentials" "true";
 
-        resolver 172.31.0.2;
-        proxy_pass        $ua_api_endpoint;
+        resolver ${RESOLVER};
+        proxy_pass        ${DOLLAR}ua_api_endpoint;
 
-        proxy_set_header   Host             $ua_api_endpoint_host;
-        proxy_set_header   X-Real-IP        $remote_addr;
-        proxy_set_header   X-Forwarded-For  $proxy_add_x_forwarded_for;
+        proxy_set_header   Host             ${DOLLAR}ua_api_endpoint_host;
+        proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
+        proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
         add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
         add_header X-Content-Type-Options "nosniff";
         add_header Cache-Control "no-cache, no-store, must-revalidate";
@@ -94,12 +94,12 @@ server {
     location /campaign-management/v1 {
         add_header "Access-Control-Allow-Credentials" "true";
 
-        resolver 172.31.0.2;
-        proxy_pass        $campaign_management_endpoint;
+        resolver ${RESOLVER};
+        proxy_pass        ${DOLLAR}campaign_management_endpoint;
 
-        proxy_set_header   Host             $campaign_management_endpoint_host;
-        proxy_set_header   X-Real-IP        $remote_addr;
-        proxy_set_header   X-Forwarded-For  $proxy_add_x_forwarded_for;
+        proxy_set_header   Host             ${DOLLAR}campaign_management_endpoint_host;
+        proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
+        proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
         add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
         add_header X-Content-Type-Options "nosniff";
         add_header Cache-Control "no-cache, no-store, must-revalidate";

@@ -25,7 +25,6 @@ export const Button = styled.button`
 export const OptionsContainer = styled.div`
   position: absolute;
   left: 0;
-  min-width: 100%;
   background: #ffffff;
   border: 1px solid #cbd5e0;
   box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.06), 0px 4px 6px rgba(0, 0, 0, 0.1);
