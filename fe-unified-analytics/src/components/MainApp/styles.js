@@ -7,9 +7,7 @@ export const MainAppContainer = styled.div`
   background-color: #f5f5f5;
 `;
 
-export const StyledContainer = styled.div`
-  display: flex;
-`;
+export const StyledContainer = styled.div``;
 
 export const MainContentWrapper = styled.div`
   display: flex;

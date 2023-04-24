@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 
 import NavBar from "../NavBar";
-import Sidebar from "../Sidebar";
 import MainContent from "../MainContent";
 
 import {

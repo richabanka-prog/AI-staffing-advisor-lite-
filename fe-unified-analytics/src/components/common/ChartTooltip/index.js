@@ -1,16 +1,26 @@
-import React from 'react';
+import React from "react";
 import { TooltipContainer, Title, TextContainer, Text } from "./styles";
 
-const ChartTooltip = ({ title, label, value }) => {
-    return (
-        <TooltipContainer>
-            <Title>{title}</Title>
+const ChartTooltip = ({ title, label, value = null, multiSeriesList = [] }) => {
+  return (
+    <TooltipContainer>
+      <Title>{title}</Title>
+      {label || value ? (
+        <TextContainer>
+          <Text>{label || ""}</Text>
+          <Text>{value || ""}</Text>
+        </TextContainer>
+      ) : null}
+      {!!multiSeriesList && multiSeriesList.length
+        ? multiSeriesList.map((listItem) => (
             <TextContainer>
-                <Text>{label || ''}</Text>
-                <Text>{value || ''}</Text>
+              <Text>{listItem.label || ""}</Text>
+              <Text>{listItem.value || ""}</Text>
             </TextContainer>
-        </TooltipContainer>
-    );
-}
+          ))
+        : null}
+    </TooltipContainer>
+  );
+};
 
 export default ChartTooltip;
