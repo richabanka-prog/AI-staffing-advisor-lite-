@@ -103,7 +103,12 @@ const TrendAnalysis = ({
 
   const dateString = useMemo(() => {
     if (!!appliedDateFilter) {
-      if (appliedDateFilter === 'this month') return appliedDateFilter;
+      if (appliedDateFilter === 'this month') {
+        const option = DATE_OPTIONS.find(item => item.key === appliedDateFilter)
+        let label = option ? option.display : 'Custom';
+        const [d1, d2] = option.getDateFilterString().split(' to ');
+        return `${label} ${d1?.split(' ')[0] || ''} - ${d2?.split(' ')[0] || ''}`
+      }
       const option = DATE_OPTIONS.find(item => item.getDateFilterString() === appliedDateFilter)
       let label = option ? option.display : 'Custom';
       const [d1, d2] = appliedDateFilter.split(' to ');
@@ -137,7 +142,7 @@ const TrendAnalysis = ({
           <HeaderLeft>
             <Text>
               <Legend>
-                <span className="l2"></span>
+                <span className="l2" />
                 {dateString}
                 {getPeriodCompareLegend("Preceding period")}
               </Legend>

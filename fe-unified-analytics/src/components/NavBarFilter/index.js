@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 import { FilterContainer } from "./styles";
 
@@ -22,6 +23,7 @@ const NavBarFilter = ({
   dashboardIdObj,
   setIsFilterUpdated,
 }) => {
+  let [searchParams, setSearchParams] = useSearchParams();
   const [lastChangedFilter, setLastChangedFilter] = useState("agency");
 
   const agencyOptions = useMemo(
@@ -52,11 +54,11 @@ const NavBarFilter = ({
 
   const [jobGroupFilter, setJobGroupFilter] = useState(jobGroupOptions[0]);
 
-  const isClientDropdownVisible = () => agencyFilter.id !== "";
+  const isClientDropdownVisible = () => agencyFilter?.id !== "";
 
-  const isCampaignDropdownVisible = () => clientFilter.id !== "";
+  const isCampaignDropdownVisible = () => clientFilter?.id !== "";
 
-  const isJobGroupDropdownVisible = () => campaignFilter.id !== "";
+  const isJobGroupDropdownVisible = () => campaignFilter?.id !== "";
 
   const handleAgencyFilterChange = (option) => {
     setClientFilter(clientOptions[0]);
@@ -72,6 +74,11 @@ const NavBarFilter = ({
     });
     setLastChangedFilter("agency");
     setIsFilterUpdated(true);
+    setSearchParams({
+      ...Object.fromEntries([...searchParams]),
+      [LOOKER_FILTER_KEYS.AGENCY_ID]: option.id,
+      [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardIdObj?.client?.id,
+    })
   };
 
   const handleClientFilterChange = (option) => {
@@ -87,6 +94,11 @@ const NavBarFilter = ({
     });
     setLastChangedFilter("client");
     setIsFilterUpdated(true);
+    setSearchParams({
+      ...Object.fromEntries([...searchParams]),
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: option.id,
+      [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardIdObj?.client?.id,
+    })
   };
 
   const handleCampaignFilterChange = (option) => {
@@ -102,6 +114,13 @@ const NavBarFilter = ({
     });
     setLastChangedFilter("campaign");
     setIsFilterUpdated(true);
+    setSearchParams({
+      ...Object.fromEntries([...searchParams]),
+      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: option.id,
+      [LOOKER_FILTER_KEYS.DASHBOARD_ID]: !!option.id
+        ? dashboardIdObj?.campaign?.id
+        : dashboardIdObj?.client?.id,
+    })
   };
 
   const handleJobGroupFilterChange = (option) => {
@@ -114,7 +133,62 @@ const NavBarFilter = ({
     });
     setLastChangedFilter("jobGroup");
     setIsFilterUpdated(true);
+    setSearchParams({
+      ...Object.fromEntries([...searchParams]),
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: option.id,
+      [LOOKER_FILTER_KEYS.DASHBOARD_ID]: !!option.id
+        ? dashboardIdObj?.jobGroup?.id
+        : dashboardIdObj?.campaign?.id,
+    })
   };
+
+  useEffect(() => {
+    const params = Object.fromEntries([...searchParams])
+    const {
+      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = '',
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = '',
+      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = '',
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = '',
+      [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId = ''
+    } = params
+
+    if (agencyId) {
+      const option = agencyOptions.find(item => item.id === agencyId);
+      setAgencyFilter(option);
+      setLastChangedFilter("agency");
+    } else {
+      setAgencyFilter(agencyOptions[0])
+    }
+    if (clientId) {
+      const option = clientOptions.find(item => item.id === clientId);
+      setClientFilter(option);
+      setLastChangedFilter("client");
+    } else {
+      setClientFilter(clientOptions[0]);
+    }
+    if (campaignId) {
+      const option = campaignOptions.find(item => item.id === campaignId);
+      setCampaignFilter(option);
+      setLastChangedFilter("campaign");
+    } else {
+      setCampaignFilter(campaignOptions[0])
+    }
+    if (jobGroupId) {
+      const option = jobGroupOptions.find(item => item.id === jobGroupId);
+      setJobGroupFilter(option);
+      setLastChangedFilter("jobGroup");
+    } else {
+      setJobGroupFilter(jobGroupOptions[0])
+    }
+    setIsFilterUpdated(true);
+    updateLookerFilter({
+      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+      [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId
+    })
+  }, [agencyOptions, clientOptions, campaignOptions, jobGroupOptions, searchParams]);
 
   return (
     <FilterContainer>

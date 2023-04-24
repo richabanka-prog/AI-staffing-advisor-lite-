@@ -19,32 +19,32 @@ const colors = [
 export const parseData = (data) => {
   const publisherData = [];
   if (data.length <= 5) {
-    data.forEach((pub) => {
-      publisherData.push({
-        "view_combined_event.final_publisher_name":
-          pub["view_combined_event.final_publisher_name"].value,
-        "view_combined_event.Clicks": pub["view_combined_event.Clicks"].value,
-        "view_combined_event.Applies": pub["view_combined_event.Applies"].value,
-        "view_combined_event.Spend": pub["view_combined_event.Spend"].value,
-        "view_combined_event.CPC": pub["view_combined_event.CPC"].value,
-        "view_combined_event.CTA": pub["view_combined_event.CTA"].value,
-        "view_combined_event.CPA": pub["view_combined_event.CPA"].value,
-      });
-    });
+    data.forEach(pub => {
+      if (!!pub['view_combined_event.final_publisher_name'].value) {
+        publisherData.push({
+          'view_combined_event.final_publisher_name': pub['view_combined_event.final_publisher_name'].value,
+          'view_combined_event.Clicks': pub['view_combined_event.Clicks'].value,
+          'view_combined_event.Applies': pub['view_combined_event.Applies'].value,
+          'view_combined_event.Spend': pub['view_combined_event.Spend'].value,
+          'view_combined_event.CPC': pub['view_combined_event.CPC'].value,
+          'view_combined_event.CTA': pub['view_combined_event.CTA'].value,
+          'view_combined_event.CPA': pub['view_combined_event.CPA'].value
+        })
+      }
+    })
   } else {
     for (let i = 0; i < 4; i++) {
-      publisherData.push({
-        "view_combined_event.final_publisher_name":
-          data[i]["view_combined_event.final_publisher_name"].value,
-        "view_combined_event.Clicks":
-          data[i]["view_combined_event.Clicks"].value,
-        "view_combined_event.Applies":
-          data[i]["view_combined_event.Applies"].value,
-        "view_combined_event.Spend": data[i]["view_combined_event.Spend"].value,
-        "view_combined_event.CPC": data[i]["view_combined_event.CPC"].value,
-        "view_combined_event.CTA": data[i]["view_combined_event.CTA"].value,
-        "view_combined_event.CPA": data[i]["view_combined_event.CPA"].value,
-      });
+      if (data[i]['view_combined_event.final_publisher_name'].value) {
+        publisherData.push({
+          'view_combined_event.final_publisher_name': data[i]['view_combined_event.final_publisher_name'].value,
+          'view_combined_event.Clicks': data[i]['view_combined_event.Clicks'].value,
+          'view_combined_event.Applies': data[i]['view_combined_event.Applies'].value,
+          'view_combined_event.Spend': data[i]['view_combined_event.Spend'].value,
+          'view_combined_event.CPC': data[i]['view_combined_event.CPC'].value,
+          'view_combined_event.CTA': data[i]['view_combined_event.CTA'].value,
+          'view_combined_event.CPA': data[i]['view_combined_event.CPA'].value
+        })
+      }
     }
     const entry = {
       "view_combined_event.final_publisher_name": "Others",

@@ -52,21 +52,34 @@ export const parseSpends = (data) => {
 export const constructChartOptions = (data) => {
   return {
     chart: {
-      type: "areaspline",
-      height: 300,
+      type: 'areaspline',
+      height: 300
     },
     title: {
-      text: "",
+      text: '',
     },
     legend: {
-      enabled: false,
+      enabled: false
     },
     xAxis: {
-      type: "datetime",
+      type: 'datetime',
       gridLineWidth: 1,
+      labels: {
+        style: {
+          color: "#777777",
+          fontStyle: "normal",
+          fontWeight: "400",
+          fontSize: "0.8rem",
+        },
+        formatter: function () {
+          const d = new Date(this.value);
+          const month = d.toLocaleDateString('en-US', { month: "short" });
+          return `${d.getDate()} ${month}`
+        }
+      }
     },
     yAxis: {
-      title: "",
+      title: '',
       opposite: true,
     },
     tooltip: {
@@ -75,25 +88,16 @@ export const constructChartOptions = (data) => {
       formatter: function () {
         const name = this.series.name;
         const date = getFormattedDate(new Date(this.x));
-        return renderToStaticMarkup(
-          <ChartTooltip
-            title={name}
-            label={date}
-            value={formatNumberThousandSeparated(this.y)}
-          />
-        );
+        return renderToStaticMarkup(<ChartTooltip title={name} label={date} value={`$${formatNumber(this.y)}`} />)
       },
     },
     credits: {
-      enabled: false,
+      enabled: false
     },
     series: data.map((d) => ({
       name: d.publisher,
       color: d.color,
-      data: d.spends.map((spend) => ({
-        y: spend.spend,
-        x: Date.parse(spend.date.value),
-      })),
-    })),
-  };
-};
+      data: d.spends.map(spend => ({ y: spend.spend, x: Date.parse(spend.date.value) }))
+    }))
+  }
+}

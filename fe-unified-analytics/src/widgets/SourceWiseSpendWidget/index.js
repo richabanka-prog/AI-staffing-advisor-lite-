@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useCallback } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 
@@ -13,7 +13,7 @@ import {
 } from "./styles";
 import { parseSpends, constructChartOptions } from "./helpers";
 
-import { Title } from "../../components/common";
+import { Title, Tooltip } from "../../components/common";
 
 const SourceWiseSpend = ({ data }) => {
   const chartData = useMemo(() => {
@@ -30,6 +30,13 @@ const SourceWiseSpend = ({ data }) => {
     return null;
   }, [data]);
 
+  const getTrimmedText = useCallback((text) => {
+    if (text) {
+      return text.length > 15 ? `${text.substring(0, 15).trim()}...` : text
+    }
+    return '';
+  }, [])
+
   return (
     <SourceWiseSpendContainer>
       <HeaderContainer>
@@ -38,7 +45,9 @@ const SourceWiseSpend = ({ data }) => {
           {chartData?.legends?.map((legend) => (
             <LegendContainer key={legend.name}>
               <Legend legend={legend.color} />
-              <Text>{legend.name}</Text>
+              <Tooltip text={legend.name}>
+                <Text>{getTrimmedText(legend.name)}</Text>
+              </Tooltip>
             </LegendContainer>
           ))}
         </LegendsContainer>
