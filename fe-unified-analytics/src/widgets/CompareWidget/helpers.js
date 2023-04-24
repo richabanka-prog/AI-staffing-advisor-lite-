@@ -106,14 +106,23 @@ export const constructChart = (data, x, y, valueKey1, valueKey2, isRatio) => {
               Date.parse(item["view_combined_event.date"].value) === this.x
           )[key].value
         );
-        const data1 = `${x} ${
-          key === valueKey2 ? formattedSpend : formattedSpend2
-        }`;
-        const data2 = `${y} ${
-          key === valueKey1 ? formattedSpend : formattedSpend2
-        }`;
+
+        const multiSeriesList = [
+          {
+            label: x,
+            value: key === valueKey2 ? formattedSpend : formattedSpend2,
+          },
+          {
+            label: y,
+            value: key === valueKey1 ? formattedSpend : formattedSpend2,
+          },
+        ];
+
         return renderToStaticMarkup(
-          <ChartTooltip title={formattedDate} label={data1} value={data2} />
+          <ChartTooltip
+            title={formattedDate}
+            multiSeriesList={multiSeriesList}
+          />
         );
       },
     },
