@@ -69,6 +69,7 @@ const Datepicker = ({ selected, onChange }) => {
                 startDate={dateRange?.[0]}
                 endDate={dateRange?.[1]}
                 maxDate={new Date()}
+                calendarStartDay={1}
                 onChange={(d) => {
                     if (d[1] === null) {
                         setDateOption(DATE_OPTIONS.find(item => item.key === 'custom'));
