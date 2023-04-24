@@ -137,31 +137,22 @@ export const constructChart = (data, x, nameKey) => {
         labels: {
           enabled: false,
         },
-        plotOptions: {
-          variablepie: {
-            allowPointSelect: true,
-            cursor: "pointer",
-            dataLabels: {
-              enabled: false,
-            },
-            slicedOffset: 5,
-            startAngle: 120,
-          },
-        },
-        series: [
-          {
-            zMin: 1,
-            name: "Publishers",
-            borderWidth: 5,
-            data: data.map((pub, i) => ({
-              name: pub[nameKey],
-              y: pub[x],
-              z: i + 1,
-              color: colors[i],
-            })),
-          },
-        ],
+        slicedOffset: 5,
+        startAngle: 120,
       },
     },
+    series: [
+      {
+        zMin: 1,
+        name: "Publishers",
+        borderWidth: 5,
+        data: data.map((pub, i) => ({
+          name: pub[nameKey],
+          y: pub[x],
+          z: i + 1,
+          color: colors[i],
+        })),
+      },
+    ],
   };
 };
