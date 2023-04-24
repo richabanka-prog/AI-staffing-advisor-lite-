@@ -198,6 +198,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
     },
     yAxis: {
       title: false,
+      min: 0,
       lineWidth: 1,
       lineColor: "#8D8D8D",
       gridLineWidth: 1,
