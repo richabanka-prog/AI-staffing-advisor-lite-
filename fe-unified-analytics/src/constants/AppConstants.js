@@ -4,6 +4,7 @@ import {
   startOfTomorrow,
   startOfWeek,
   endOfWeek,
+  endOfYesterday,
   subWeeks,
   startOfMonth,
   endOfMonth,
@@ -180,9 +181,9 @@ export const DATE_OPTIONS = [
     key: "30 days",
     display: "Last 30 days",
     getDateRange: () => {
-      const today = new Date();
-      const thirtyDaysAgo = sub(today, { days: 30 });
-      return [thirtyDaysAgo, today];
+      const yesterday = endOfYesterday();
+      const thirtyDaysAgo = sub(yesterday, { days: 30 });
+      return [thirtyDaysAgo, yesterday];
     },
     getDateFilterString: () => {
       const today = new Date();
