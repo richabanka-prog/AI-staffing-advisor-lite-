@@ -35,6 +35,7 @@ export const HeaderContainer = styled.div`
 export const LegendsContainer = styled.div`
   display: flex;
   gap: 0.7rem;
+  flex-wrap: wrap;
 `;
 export const LegendContainer = styled.div`
   display: flex;
