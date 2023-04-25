@@ -14,7 +14,7 @@ import {
   TextContainer,
 } from "./styles";
 import { Text } from "../../components/common/Title/styles";
-import { DATE_OPTIONS } from '../../constants/AppConstants';
+import { DATE_OPTIONS } from "../../constants/AppConstants";
 
 //For looker customisation
 const TrendsAnalysisContainer = styled.div`
@@ -103,18 +103,24 @@ const TrendAnalysis = ({
 
   const dateString = useMemo(() => {
     if (!!appliedDateFilter) {
-      if (appliedDateFilter === 'this month') {
-        const option = DATE_OPTIONS.find(item => item.key === appliedDateFilter)
-        let label = option ? option.display : 'Custom';
-        const [d1, d2] = option.getDateFilterString().split(' to ');
-        return `${label} ${d1?.split(' ')[0] || ''} - ${d2?.split(' ')[0] || ''}`
+      if (appliedDateFilter === "this month") {
+        const option = DATE_OPTIONS.find(
+          (item) => item.key === appliedDateFilter
+        );
+        let label = option ? option.display : "Custom";
+        const [d1, d2] = option.getDateFilterString().split(" to ");
+        return `${label} ${d1?.split(" ")[0] || ""} - ${
+          d2?.split(" ")[0] || ""
+        }`;
       }
-      const option = DATE_OPTIONS.find(item => item.getDateFilterString() === appliedDateFilter)
-      let label = option ? option.display : 'Custom';
-      const [d1, d2] = appliedDateFilter.split(' to ');
-      return `${label} ${d1?.split(' ')[0] || ''} - ${d2?.split(' ')[0] || ''}`
+      const option = DATE_OPTIONS.find(
+        (item) => item.getDateFilterString() === appliedDateFilter
+      );
+      let label = option ? option.display : "Custom";
+      const [d1, d2] = appliedDateFilter.split(" to ");
+      return `${label} ${d1?.split(" ")[0] || ""} - ${d2?.split(" ")[0] || ""}`;
     }
-    return ''
+    return "";
   }, [appliedDateFilter]);
 
   useEffect(() => {
@@ -151,7 +157,7 @@ const TrendAnalysis = ({
         </HeaderContainer>
         {!chartOptions && (
           <EmptyContainer>
-            <Text>No data found</Text>
+            <Text>No data to display</Text>
           </EmptyContainer>
         )}
       </TextContainer>

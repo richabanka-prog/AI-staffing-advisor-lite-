@@ -13,13 +13,19 @@ import {
   StatsContainer,
   Value,
 } from "./styles";
-import { constructFunnelChart, parseFunnelData } from "./helper";
+import { constructFunnelChart, parseFunnelData, isNullData } from "./helper";
 
 import { Title } from "../../components/common";
 
 const HiringFunnelWidget = ({ data }) => {
   const chartData = useMemo(() => {
     if (!!data?.length) {
+      const nullData = isNullData(data);
+
+      if (nullData) {
+        return null;
+      }
+
       const parsed = parseFunnelData(data);
       const stats = parsed.stats;
       const options = constructFunnelChart(parsed.parsedData);
@@ -40,11 +46,11 @@ const HiringFunnelWidget = ({ data }) => {
           <Title text="Hiring Funnel" />
           {/* <Link>View more</Link> */}
         </HeaderContainer>
-        {!chartData && (
+        {!chartData ? (
           <EmptyContainer>
-            <Stat>No data found</Stat>
+            <Stat>No data to display</Stat>
           </EmptyContainer>
-        )}
+        ) : null}
         <StatsContainer>
           {!!chartData?.stats &&
             chartData.stats.map((stat) => (

@@ -14,6 +14,11 @@ export const EmptyContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
+
+  span {
+    color: #9fa6b2;
+    font-size: 1rem;
+  }
 `;
 export const HeaderContainer = styled.div`
   width: 100%;
@@ -22,17 +27,17 @@ export const HeaderContainer = styled.div`
   justify-content: space-between;
   padding: 0.4rem 0.4rem 2rem;
 
-    .Demographic__label {
-      color: #374151;
-      font-size: 0.9rem;
-      font-weight: 500;
-      padding-right: 0.6rem;
-    }
+  .Demographic__label {
+    color: #374151;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding-right: 0.6rem;
+  }
 `;
 export const TitleContainer = styled.div`
-    display: flex;
-    align-items: center;
-    gap: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 `;
 export const Text = styled.span`
   font-size: 0.9rem;

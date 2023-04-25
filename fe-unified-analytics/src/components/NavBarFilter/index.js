@@ -152,10 +152,13 @@ const NavBarFilter = ({
       [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId = ''
     } = params
 
+    let shouldUpdate = false;
+
     if (agencyId) {
       const option = agencyOptions.find(item => item.id === agencyId);
       setAgencyFilter(option);
       setLastChangedFilter("agency");
+      shouldUpdate = !shouldUpdate ? true : false;
     } else {
       setAgencyFilter(agencyOptions[0])
     }
@@ -163,6 +166,7 @@ const NavBarFilter = ({
       const option = clientOptions.find(item => item.id === clientId);
       setClientFilter(option);
       setLastChangedFilter("client");
+      shouldUpdate = !shouldUpdate ? true : false;
     } else {
       setClientFilter(clientOptions[0]);
     }
@@ -170,6 +174,7 @@ const NavBarFilter = ({
       const option = campaignOptions.find(item => item.id === campaignId);
       setCampaignFilter(option);
       setLastChangedFilter("campaign");
+      shouldUpdate = !shouldUpdate ? true : false;
     } else {
       setCampaignFilter(campaignOptions[0])
     }
@@ -177,17 +182,20 @@ const NavBarFilter = ({
       const option = jobGroupOptions.find(item => item.id === jobGroupId);
       setJobGroupFilter(option);
       setLastChangedFilter("jobGroup");
+      shouldUpdate = !shouldUpdate ? true : false;
     } else {
       setJobGroupFilter(jobGroupOptions[0])
     }
-    setIsFilterUpdated(true);
-    updateLookerFilter({
-      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
-      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
-      [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId
-    })
+    if (shouldUpdate) {
+      // setIsFilterUpdated(true);
+      updateLookerFilter({
+        [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+        [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId
+      })
+    }
   }, [agencyOptions, clientOptions, campaignOptions, jobGroupOptions, searchParams]);
 
   return (
