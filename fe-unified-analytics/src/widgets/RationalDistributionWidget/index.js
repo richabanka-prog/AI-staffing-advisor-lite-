@@ -104,8 +104,6 @@ const RationalDistributionWidget = ({ data, options }) => {
     }
   }, options);
 
-  console.log("RationalDistributionContainer", data);
-
   return (
     <RationalDistributionContainer>
       <TextContainer>
