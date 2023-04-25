@@ -14,6 +14,11 @@ export const EmptyContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
+
+  span {
+    color: #9fa6b2;
+    font-size: 1rem;
+  }
 `;
 export const HeaderContainer = styled.div`
   width: 100%;

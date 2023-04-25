@@ -76,6 +76,25 @@ const SpendTrendsHeaderLegend = styled.span`
   font-size: 1rem;
 `;
 
+const EmptyContainer = styled.div`
+  width: 100%;
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    color: #9fa6b2;
+    font-size: 1rem;
+  }
+`;
+
+const Text = styled.span`
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #9fa6b2;
+`;
+
 const TITLE = "Spend Prediction";
 
 const LEGENDS = [
@@ -268,9 +287,14 @@ const SpendTrends = ({ data: spendTrendData }) => {
   return (
     <SpendTrendsWidgetContainer>
       {renderSpendTrendsHeader()}
-      {spendTrendData?.length && (
+      {spendTrendData?.length ? (
         <HighchartsReact highcharts={Highcharts} options={chartOptions} />
-      )}
+      ) : null}
+      {!spendTrendData || spendTrendData.length === 0 ? (
+        <EmptyContainer>
+          <Text>No data to display</Text>
+        </EmptyContainer>
+      ) : null}
     </SpendTrendsWidgetContainer>
   );
 };

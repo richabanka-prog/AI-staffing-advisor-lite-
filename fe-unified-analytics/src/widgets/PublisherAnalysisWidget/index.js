@@ -37,11 +37,21 @@ const PublisherAnalysisWidget = ({ data, options }) => {
     if (!!data?.length && compareOption) {
       const parsedData = parseData(data);
       const [valueKey1, valueKey2] = compareOption.keys;
-      const sorted = [...parsedData].sort((a, b) => a[valueKey1] - b[valueKey1])
-      const options = constructChart(sorted, valueKey1, 'view_combined_event.final_publisher_name', valueKey2);
-      const legends = getLegends(sorted, 'view_combined_event.final_publisher_name');
+      const sorted = [...parsedData].sort(
+        (a, b) => a[valueKey1] - b[valueKey1]
+      );
+      const options = constructChart(
+        sorted,
+        valueKey1,
+        "view_combined_event.final_publisher_name",
+        valueKey2
+      );
+      const legends = getLegends(
+        sorted,
+        "view_combined_event.final_publisher_name"
+      );
       const circles = generateCircles(parsedData, valueKey2);
-      return { options, legends, circles }
+      return { options, legends, circles };
     }
 
     return null;
@@ -49,10 +59,10 @@ const PublisherAnalysisWidget = ({ data, options }) => {
 
   const getTrimmedText = useCallback((text) => {
     if (text) {
-      return text.length > 20 ? `${text.substring(0, 20).trim()}...` : text
+      return text.length > 20 ? `${text.substring(0, 20).trim()}...` : text;
     }
-    return '';
-  }, [])
+    return "";
+  }, []);
 
   useEffect(() => {
     if (options?.length) {
@@ -78,7 +88,7 @@ const PublisherAnalysisWidget = ({ data, options }) => {
         </HeaderContainer>
         {!chartOptions && (
           <EmptyContainer>
-            <Text>No data found</Text>
+            <Text>No data to display</Text>
           </EmptyContainer>
         )}
       </TextContainer>

@@ -12,6 +12,11 @@ export const EmptyContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
+
+  span {
+    color: #9fa6b2;
+    font-size: 1rem;
+  }
 `;
 export const TextContainer = styled.div`
   display: flex;
