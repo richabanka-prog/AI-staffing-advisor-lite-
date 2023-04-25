@@ -18,9 +18,9 @@ export const parseMerticsData = (data) => {
     return data
         .filter(item => (item['status'].value === 'A' || item['status'].value === 'P') && (!!item['name'].value))
         .map((d) => ({
-            name: d['name'].value,
-            budget: d['budget'].value,
-            spend: d['view_combined_event.Spend'].value,
+            name: d['name'].value || 'N/A',
+            budget: d['budget'].value || 0,
+            spend: d['view_combined_event.Spend'].value || 0,
             clicks: formatNumber(d['view_combined_event.Clicks'].value),
             cpc: formatNumber(d['view_combined_event.CPC'].value),
             applies: formatNumber(d['view_combined_event.Applies'].value),

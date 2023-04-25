@@ -87,7 +87,7 @@ export const generateCircles = (data, key) => {
     .map((item, index) => (
       <Circle
         key={index}
-        text={`$${formatNumber(item[key])}`}
+        text={`$${item[key] ? formatNumber(item[key]) : '0'}`}
         style={{
           height: `${(index + 1) * 50}px`,
           width: `${(index + 1) * 50}px`,
