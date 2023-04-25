@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 
 import NavBar from "../NavBar";
-import Sidebar from "../Sidebar";
 import MainContent from "../MainContent";
 
 import {
@@ -11,14 +10,8 @@ import {
 } from "../../helpers/commonHelper";
 
 import { StyledContainer, MainAppContainer } from "./styles";
-import {
-  COMPARE_OPTIONS,
-  LOOKER_FILTER_KEYS,
-} from "../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { logoutFromUAApp } from "../../helpers/authHelper";
-import CompareWidget from "../../widgets/CompareWidget";
-import { COMPARE_DATA, HIRING_FUNNEL_DATA } from "../../constants/SampleData";
-import HiringFunnelWidget from "../../widgets/HiringFunnelWidget";
 
 function MainApp() {
   const [isOpen, setIsOpen] = useState(true);
@@ -131,11 +124,6 @@ function MainApp() {
           setIsFilterUpdated={setIsFilterUpdated}
         />
       </StyledContainer>
-      {/* <HiringFunnelWidget
-        data={HIRING_FUNNEL_DATA}
-        options={COMPARE_OPTIONS}
-        onOptionChange={() => {}}
-      /> */}
     </MainAppContainer>
   );
 }
