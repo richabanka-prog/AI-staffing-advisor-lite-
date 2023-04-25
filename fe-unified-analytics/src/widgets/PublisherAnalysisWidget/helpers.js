@@ -105,12 +105,9 @@ export const generateCircles = (data, key) => {
 };
 
 export const constructChart = (data, x, nameKey1, nameKey2) => {
-<<<<<<< HEAD
   if (data.every(item => item[x] === null)) {
     return null;
   }
-=======
->>>>>>> f69f48d (Publisher analysis tooltip)
   const splits = x.split(".");
   const displayKey = splits[splits.length - 1];
   const sortedByKey2 = [...data].sort((a, b) => a[nameKey2] - b[nameKey2])
@@ -129,7 +126,6 @@ export const constructChart = (data, x, nameKey1, nameKey2) => {
     },
     tooltip: {
       useHTML: true,
-<<<<<<< HEAD
       backgroundColor: "rgb(31, 31, 31)",
       formatter: function () {
         const name = this.key;
@@ -154,25 +150,6 @@ export const constructChart = (data, x, nameKey1, nameKey2) => {
               : formatNumberThousandSeparatedWithoutCurrency(value2),
           },
         ];
-=======
-      backgroundColor: "rgba(31, 31, 31, 0.9)",
-      formatter: function () {
-        const name = this.key;
-        const splits = nameKey2.split('.')
-        const displayKey2 = splits[splits.length - 1]
-        const value1 = formatNumberThousandSeparated(this.y);
-        const value2 = formatNumberThousandSeparated(data.find(item => item[nameKey1] === name)[nameKey2]);
-        const series = [
-          {
-            label: displayKey,
-            value: value1
-          },
-          {
-            label: displayKey2,
-            value: value2
-          }
-        ]
->>>>>>> f69f48d (Publisher analysis tooltip)
         return renderToStaticMarkup(
           <ChartTooltip title={name} multiSeriesList={series} />
         );
