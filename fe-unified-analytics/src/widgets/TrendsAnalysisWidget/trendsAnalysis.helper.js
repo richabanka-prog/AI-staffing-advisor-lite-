@@ -145,6 +145,8 @@ export const constructChart = (data, key) => {
     tooltip: {
       shared: true,
       crosshairs: true,
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const multiSeriesList = this.points.map((point) => ({
           label: point.series.name,
