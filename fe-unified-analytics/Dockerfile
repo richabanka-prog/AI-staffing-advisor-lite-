@@ -1,5 +1,5 @@
 ### STAGE 1: Build ###
-FROM node:14.18.0 as build
+FROM node:14.20.0 as build
 WORKDIR /usr/src/app
 COPY package.json package-lock.json ./
 RUN npm ci --no-cache
