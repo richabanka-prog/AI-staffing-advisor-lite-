@@ -19,7 +19,7 @@ const NavBar = ({
   return (
     <NavBarContainer>
       <LogoContainer>
-        <FaBars onClick={onMenuClick} />
+        {/* <FaBars onClick={onMenuClick} /> */}
         <img src={analytics} alt="logo" />
       </LogoContainer>
       <NavBarFilter
