@@ -1,9 +1,22 @@
-import React from 'react';
-import { ImSpinner } from 'react-icons/im';
+import React, { useMemo } from 'react';
+import { loader } from '../../../assets/icons';
 
-const Loader = () => {
+const Loader = ({ size = 'small' }) => {
+    const pixelCount = useMemo(() => {
+        switch (size) {
+            case 'small':
+                return '50'
+            case 'medium':
+                return '100'
+            case 'large':
+                return '150'
+            default:
+                return '50'
+        }
+    }, [size]);
+
     return (
-        <ImSpinner className="loading-icon" />
+        <img src={loader} height={pixelCount} width={pixelCount} alt="loader" />
     );
 }
 
