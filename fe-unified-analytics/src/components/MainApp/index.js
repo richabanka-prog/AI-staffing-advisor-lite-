@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import NavBar from "../NavBar";
-import Sidebar from "../Sidebar";
 import MainContent from "../MainContent";
 import { Loader } from '../common'
 
@@ -133,11 +132,6 @@ function MainApp() {
           setIsFilterUpdated={setIsFilterUpdated}
         />
       </StyledContainer>
-      {/* <HiringFunnelWidget
-        data={HIRING_FUNNEL_DATA}
-        options={COMPARE_OPTIONS}
-        onOptionChange={() => {}}
-      /> */}
     </MainAppContainer>
   );
 }
