@@ -153,3 +153,15 @@ export const constructFunnelChart = (data) => {
     ],
   };
 };
+
+export const isNullData = (data) => {
+  if (!data || data.length === 0) {
+    return true;
+  }
+  const event = data[0];
+  const funnelValues = Object.values(event);
+
+  const allValuesNull = funnelValues.every((funnelValue) => !funnelValue.value);
+  console.log("funnelValues", allValuesNull, funnelValues);
+  return allValuesNull;
+};
