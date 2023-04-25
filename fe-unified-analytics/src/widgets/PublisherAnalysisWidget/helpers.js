@@ -96,7 +96,7 @@ export const generateCircles = (data, key) => {
     ));
 };
 
-export const constructChart = (data, x, nameKey) => {
+export const constructChart = (data, x, nameKey1, nameKey2) => {
   const splits = x.split(".");
   const displayKey = splits[splits.length - 1];
 
@@ -115,12 +115,24 @@ export const constructChart = (data, x, nameKey) => {
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
-
       formatter: function () {
         const name = this.key;
-        const value = formatNumberThousandSeparated(this.y);
+        const splits = nameKey2.split('.')
+        const displayKey2 = splits[splits.length - 1]
+        const value1 = formatNumberThousandSeparated(this.y);
+        const value2 = formatNumberThousandSeparated(data.find(item => item[nameKey1] === name)[nameKey2]);
+        const series = [
+          {
+            label: displayKey,
+            value: value1
+          },
+          {
+            label: displayKey2,
+            value: value2
+          }
+        ]
         return renderToStaticMarkup(
-          <ChartTooltip title={name} label={displayKey} value={value} />
+          <ChartTooltip title={name} multiSeriesList={series} />
         );
       },
     },
@@ -147,7 +159,7 @@ export const constructChart = (data, x, nameKey) => {
         name: "Publishers",
         borderWidth: 5,
         data: data.map((pub, i) => ({
-          name: pub[nameKey],
+          name: pub[nameKey1],
           y: pub[x],
           z: i + 1,
           color: colors[i],
