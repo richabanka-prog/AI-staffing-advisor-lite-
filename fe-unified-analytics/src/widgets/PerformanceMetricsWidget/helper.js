@@ -15,17 +15,19 @@ export const parseColumns = (data) => {
 
 export const parseMerticsData = (data) => {
 
-    return data.map((d) => ({
-        name: d['name'].value,
-        budget: d['budget'].value,
-        spend: d['view_combined_event.Spend'].value,
-        clicks: formatNumber(d['view_combined_event.Clicks'].value),
-        cpc: formatNumber(d['view_combined_event.CPC'].value),
-        applies: formatNumber(d['view_combined_event.Applies'].value),
-        cpa: formatNumber(d['view_combined_event.CPA'].value),
-        cph: formatNumber(d['view_combined_event.CPH'].value),
-        hires: formatNumber(d['view_combined_event.Hires'].value),
-        status: d['status'].value,
-        projectedSpend: formatNumber(d['projected_spend'].value)
-    }))
+    return data
+        .filter(item => (item['status'].value === 'A' || item['status'].value === 'P') && (!!item['name'].value))
+        .map((d) => ({
+            name: d['name'].value,
+            budget: d['budget'].value,
+            spend: d['view_combined_event.Spend'].value,
+            clicks: formatNumber(d['view_combined_event.Clicks'].value),
+            cpc: formatNumber(d['view_combined_event.CPC'].value),
+            applies: formatNumber(d['view_combined_event.Applies'].value),
+            cpa: formatNumber(d['view_combined_event.CPA'].value),
+            cph: formatNumber(d['view_combined_event.CPH'].value),
+            hires: formatNumber(d['view_combined_event.Hires'].value),
+            status: d['status'].value,
+            projectedSpend: formatNumber(d['projected_spend'].value)
+        }))
 }

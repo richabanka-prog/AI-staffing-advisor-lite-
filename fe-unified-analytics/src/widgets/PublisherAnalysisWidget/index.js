@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Highcharts from "highcharts";
 import variablePie from "highcharts/modules/variable-pie";
 import HighchartsReact from "highcharts-react-official";
@@ -22,7 +22,7 @@ import {
   generateCircles,
 } from "./helpers";
 
-import { Title, Dropdown } from "../../components/common";
+import { Title, Dropdown, Tooltip } from "../../components/common";
 
 variablePie(Highcharts);
 
@@ -38,7 +38,7 @@ const PublisherAnalysisWidget = ({ data, options }) => {
       const parsedData = parseData(data);
       const [valueKey1, valueKey2] = compareOption.keys;
       const sorted = [...parsedData].sort((a, b) => a[valueKey1] - b[valueKey1])
-      const options = constructChart(sorted, valueKey1, 'view_combined_event.final_publisher_name');
+      const options = constructChart(sorted, valueKey1, 'view_combined_event.final_publisher_name', valueKey2);
       const legends = getLegends(sorted, 'view_combined_event.final_publisher_name');
       const circles = generateCircles(parsedData, valueKey2);
       return { options, legends, circles }
@@ -46,6 +46,13 @@ const PublisherAnalysisWidget = ({ data, options }) => {
 
     return null;
   }, [data, compareOption]);
+
+  const getTrimmedText = useCallback((text) => {
+    if (text) {
+      return text.length > 20 ? `${text.substring(0, 20).trim()}...` : text
+    }
+    return '';
+  }, [])
 
   useEffect(() => {
     if (options?.length) {
@@ -80,7 +87,9 @@ const PublisherAnalysisWidget = ({ data, options }) => {
           {chartOptions?.legends?.map((legend) => (
             <LegendContainer key={legend.name}>
               <Legend color={legend.color} />
-              <Text>{legend.name}</Text>
+              <Tooltip text={legend.name}>
+                <Text>{getTrimmedText(legend.name)}</Text>
+              </Tooltip>
             </LegendContainer>
           ))}
         </LegendsContainer>

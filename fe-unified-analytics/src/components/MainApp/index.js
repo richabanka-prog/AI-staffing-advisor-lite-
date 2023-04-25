@@ -109,11 +109,11 @@ function MainApp() {
         dashboardIdObj={dashboardIdObj}
         setIsFilterUpdated={setIsFilterUpdated}
       />
-      <StyledContainer>
-        {/* <Sidebar
+      {/* <Sidebar
           className={`drawer_container ${!isOpen ? "exit" : ""}`}
           isOpen={isOpen}
         /> */}
+      <StyledContainer>
         <MainContent
           embedURL={embedURL}
           lookerFilter={lookerFilter}

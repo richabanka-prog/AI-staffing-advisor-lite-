@@ -9,7 +9,7 @@ import { wave } from "../../assets/icons";
 
 import { Datepicker } from "../common";
 
-const Subheader = ({ name, onDateChange }) => {
+const Subheader = ({ name, selectedDate, onDateChange }) => {
   return (
     <SubheaderContainer>
       <TextContainer>
@@ -20,7 +20,7 @@ const Subheader = ({ name, onDateChange }) => {
         <p>Track, manage and forecast your jobs performance etc</p>
       </TextContainer>
       <DatepickerContainer>
-        <Datepicker onChange={onDateChange} />
+        <Datepicker selected={selectedDate} onChange={onDateChange} />
       </DatepickerContainer>
     </SubheaderContainer>
   );

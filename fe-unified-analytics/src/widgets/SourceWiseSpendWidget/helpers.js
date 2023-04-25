@@ -6,6 +6,7 @@ import {
   getFormattedDate,
 } from "../../utils/helpers";
 import { ChartTooltip } from "../../components/common";
+import { formatNumber } from '../../utils/helpers';
 
 const colors = ["#7FC485", "#4DCFE1", "#5C6BC0", "#64B4F6", "#9FA6B2"];
 
@@ -64,6 +65,19 @@ export const constructChartOptions = (data) => {
     xAxis: {
       type: "datetime",
       gridLineWidth: 1,
+      labels: {
+        style: {
+          color: "#777777",
+          fontStyle: "normal",
+          fontWeight: "400",
+          fontSize: "0.8rem",
+        },
+        formatter: function () {
+          const d = new Date(this.value);
+          const month = d.toLocaleDateString("en-US", { month: "short" });
+          return `${d.getDate()} ${month}`;
+        },
+      },
     },
     yAxis: {
       title: "",
@@ -74,13 +88,16 @@ export const constructChartOptions = (data) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const name = this.series.name;
-        const date = getFormattedDate(new Date(this.x));
+        const multiSeriesList = [
+          {
+            label: getFormattedDate(new Date(this.x)),
+          },
+          {
+            label: formatNumberThousandSeparated(this.y),
+          },
+        ];
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={name}
-            label={date}
-            value={formatNumberThousandSeparated(this.y)}
-          />
+          <ChartTooltip title={name} multiSeriesList={multiSeriesList} />
         );
       },
     },
