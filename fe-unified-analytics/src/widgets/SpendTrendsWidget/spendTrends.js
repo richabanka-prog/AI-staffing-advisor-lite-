@@ -16,7 +16,7 @@ import {
 import SpendIcon from "./assets/spend";
 import BudgetCapIcon from "./assets/budgetCap";
 import ProjectedSpendIcon from "./assets/projectedSpend";
-import { getFormattedSpend } from "../../utils/helpers";
+import { formatNumber, getFormattedSpend } from "../../utils/helpers";
 
 const SpendTrendsWidgetContainer = styled.div`
   padding: 0rem 1.5rem 0.4rem 0.4rem;
@@ -244,6 +244,17 @@ const SpendTrends = ({ data: spendTrendData }) => {
           from: budgetCap,
           to: extremeValues?.max,
           zIndex: 4,
+          label: {
+            text: "Max Budget $" + formatNumber(budgetCap), // Content of the label.
+            align: "left",
+            style: {
+              color: "#252F3F",
+              fontWeight: "500",
+              fontSize: "0.8rem",
+              lineHeight: "1rem",
+              marginLeft: "0.5rem",
+            },
+          },
         },
       ],
       minPadding: 0,
