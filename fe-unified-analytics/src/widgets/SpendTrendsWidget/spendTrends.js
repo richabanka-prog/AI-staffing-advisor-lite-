@@ -17,7 +17,10 @@ import SpendIcon from "./assets/spend";
 import BudgetCapIcon from "./assets/budgetCap";
 import ProjectedSpendIcon from "./assets/projectedSpend";
 import { formatNumber, getFormattedSpend } from "../../utils/helpers";
+<<<<<<< HEAD
 import EmptyText from "../../components/common/EmptyText";
+=======
+>>>>>>> c2a7cc6 (added max budget text)
 
 const SpendTrendsWidgetContainer = styled.div`
   padding: 0rem 1.5rem 0.4rem 0.4rem;
