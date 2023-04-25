@@ -32,10 +32,10 @@ const SourceWiseSpend = ({ data }) => {
 
   const getTrimmedText = useCallback((text) => {
     if (text) {
-      return text.length > 15 ? `${text.substring(0, 15).trim()}...` : text
+      return text.length > 15 ? `${text.substring(0, 15).trim()}...` : text;
     }
-    return '';
-  }, [])
+    return "";
+  }, []);
 
   return (
     <SourceWiseSpendContainer>
@@ -54,7 +54,7 @@ const SourceWiseSpend = ({ data }) => {
       </HeaderContainer>
       {!chartData && (
         <EmptyContainer>
-          <Text>No data found</Text>
+          <Text>No data to display</Text>
         </EmptyContainer>
       )}
       {!!chartData?.options && (

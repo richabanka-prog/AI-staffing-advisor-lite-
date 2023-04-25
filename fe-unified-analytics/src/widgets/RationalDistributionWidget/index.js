@@ -19,7 +19,6 @@ import {
   constructDemographicChart,
   constructSourcesChart,
   constructTimeChart,
-  parseTimeChartData,
   getCountries,
 } from "./helpers";
 
@@ -47,7 +46,6 @@ const RationalDistributionWidget = ({ data, options }) => {
     useState(null);
   const [demographicOptions, setDemographicOptions] = useState(null);
   const [demographicFilter, setDemographicFilter] = useState(null);
-  const [sourcesFilter, setSourcesFilter] = useState(SOURCES_OPTIONS[0]);
   const [demographicChartOptions, setDemographicChartOptions] = useState(null);
 
   const sourcesChartOptions = useMemo(() => {
@@ -103,6 +101,8 @@ const RationalDistributionWidget = ({ data, options }) => {
     }
   }, options);
 
+  console.log("RationalDistributionContainer", data);
+
   return (
     <RationalDistributionContainer>
       <TextContainer>
@@ -119,11 +119,11 @@ const RationalDistributionWidget = ({ data, options }) => {
             />
           </Filters>
         </HeaderContainer>
-        {!data && (
+        {!data || data.length === 0 ? (
           <EmptyContainer>
-            <Text>No data found</Text>
+            <Text>No data to display</Text>
           </EmptyContainer>
-        )}
+        ) : null}
       </TextContainer>
       <ChartsContainer>
         <Chart>

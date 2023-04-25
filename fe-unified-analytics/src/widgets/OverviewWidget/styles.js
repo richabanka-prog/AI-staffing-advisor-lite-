@@ -90,3 +90,14 @@ export const ValueH7Med = styled.div`
 export const Span = styled.div`
   width: 100%;
 `;
+
+export const EmptyData = styled.p`
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 2rem;
+  width: max-content;
+  display: flex;
+  align-items: center;
+  text-align: right;
+  color: #9fa6b2;
+`;
