@@ -5,8 +5,7 @@ import {
   formatNumberThousandSeparated,
   getFormattedDate,
 } from "../../utils/helpers";
-import ChartTooltip from "../../components/common/ChartTooltip";
-import { formatNumber } from '../../utils/helpers';
+import { ChartTooltip } from "../../components/common";
 
 const colors = ["#7FC485", "#4DCFE1", "#5C6BC0", "#64B4F6", "#9FA6B2"];
 
@@ -84,20 +83,20 @@ export const constructChartOptions = (data) => {
       opposite: true,
     },
     tooltip: {
+      shared: true,
+      crosshairs: true,
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const name = this.series.name;
-        const multiSeriesList = [
-          {
-            label: getFormattedDate(new Date(this.x)),
-          },
-          {
-            label: formatNumberThousandSeparated(this.y),
-          },
-        ];
+        const multiSeriesList = this.points.map((point) => ({
+          label: point.series.name,
+          value: formatNumberThousandSeparated(point.y),
+        }));
         return renderToStaticMarkup(
-          <ChartTooltip title={name} multiSeriesList={multiSeriesList} />
+          <ChartTooltip
+            title={getFormattedDate(this.x)}
+            multiSeriesList={multiSeriesList}
+          />
         );
       },
     },
