@@ -65,7 +65,7 @@ function MainApp() {
         }
       } catch (error) {
         console.log(error);
-        window.location.href = window.location.origin + "/error"
+        // window.location.href = window.location.origin + "/error"
       } finally {
       }
     };
