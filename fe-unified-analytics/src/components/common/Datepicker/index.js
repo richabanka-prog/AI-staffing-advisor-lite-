@@ -48,6 +48,10 @@ const Datepicker = ({ selected, onChange }) => {
     useEffect(() => {
         if (selected?.length) {
             setDateRange(selected);
+        } else {
+            const thisMonth = DATE_OPTIONS.find(item => item.key === 'this month');
+            setDateRange(thisMonth.getDateRange());
+            setDateOption(thisMonth)
         }
     }, [selected]);
 

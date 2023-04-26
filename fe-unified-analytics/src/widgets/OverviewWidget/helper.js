@@ -6,7 +6,7 @@ export const parseOverviewData = (data) => {
     const displayKey = key.split(".")[1];
     parsedData.push({
       title: displayKey,
-      value: !!value.value ? formatNumber(value.value) : "",
+      value: formatNumber(value.value),
       unit: !!value.value ? "$" : "",
     });
   }

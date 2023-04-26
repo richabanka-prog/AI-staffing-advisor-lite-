@@ -8,3 +8,4 @@ export { default as Icon } from './Icon';
 export { default as Loader } from './Loader';
 export { default as ChartTooltip } from './ChartTooltip';
 export { default as Tooltip } from './Tooltip';
+export { default as AuthenticatedRoute } from './AuthenticatedRoute';

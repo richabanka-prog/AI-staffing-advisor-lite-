@@ -1,3 +1,4 @@
+import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { ChartTooltip } from "../../components/common";
@@ -190,7 +191,7 @@ export const constructChart = (data, key) => {
     },
     series: [
       {
-        name: "Previous",
+        name: "Previous month",
         marker: {
           symbol: "circle",
           fillColor: "#4DCFE1",
@@ -201,7 +202,7 @@ export const constructChart = (data, key) => {
         data: getPreviousData(data, key),
       },
       {
-        name: "Current",
+        name: "This month",
         marker: {
           symbol: "circle",
           fillColor: "#5C6BC0",

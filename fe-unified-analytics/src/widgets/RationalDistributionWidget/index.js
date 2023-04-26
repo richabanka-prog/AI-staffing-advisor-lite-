@@ -101,8 +101,6 @@ const RationalDistributionWidget = ({ data, options }) => {
     }
   }, options);
 
-  console.log("RationalDistributionContainer", data);
-
   return (
     <RationalDistributionContainer>
       <TextContainer>
@@ -125,56 +123,61 @@ const RationalDistributionWidget = ({ data, options }) => {
           </EmptyContainer>
         ) : null}
       </TextContainer>
-      <ChartsContainer>
-        <Chart>
-          <ChartHeader>
-            <ChartTitle>time</ChartTitle>
-          </ChartHeader>
-          <HighchartsReact highcharts={Highcharts} options={timeChartOptions} />
-        </Chart>
-        <Chart>
-          <ChartHeader>
-            <ChartTitle>geographic</ChartTitle>
-            {/* <Dropdown
+      {data?.length > 0 ? (
+        <ChartsContainer>
+          <Chart>
+            <ChartHeader>
+              <ChartTitle>time</ChartTitle>
+            </ChartHeader>
+            <HighchartsReact
+              highcharts={Highcharts}
+              options={timeChartOptions}
+            />
+          </Chart>
+          <Chart>
+            <ChartHeader>
+              <ChartTitle>geographic</ChartTitle>
+              {/* <Dropdown
                             options={demographicOptions}
                             selected={demographicFilter}
                             className="Rational__Dropdown"
                             onChange={(option) => setDemographicFilter(option)}
                         /> */}
-            <span className="Demographic__label">
-              {demographicFilter?.value || ""}
-            </span>
-          </ChartHeader>
-          {!!demographicChartOptions && (
-            <HighchartsReact
-              highcharts={Highcharts}
-              options={demographicChartOptions}
-              constructorType={"mapChart"}
-              key="mapChart"
-            />
-          )}
-          {!demographicChartOptions && (
-            <div className="empty">
-              <Loader />
-            </div>
-          )}
-        </Chart>
-        <Chart>
-          <ChartHeader>
-            <ChartTitle>Publishers</ChartTitle>
-            {/* <Dropdown
+              <span className="Demographic__label">
+                {demographicFilter?.value || ""}
+              </span>
+            </ChartHeader>
+            {!!demographicChartOptions && (
+              <HighchartsReact
+                highcharts={Highcharts}
+                options={demographicChartOptions}
+                constructorType={"mapChart"}
+                key="mapChart"
+              />
+            )}
+            {!demographicChartOptions && (
+              <div className="empty">
+                <Loader />
+              </div>
+            )}
+          </Chart>
+          <Chart>
+            <ChartHeader>
+              <ChartTitle>Publishers</ChartTitle>
+              {/* <Dropdown
                             options={SOURCES_OPTIONS}
                             selected={sourcesFilter}
                             className="Rational__Dropdown"
                             onChange={(option) => setSourcesFilter(option)}
                         /> */}
-          </ChartHeader>
-          <HighchartsReact
-            highcharts={Highcharts}
-            options={sourcesChartOptions}
-          />
-        </Chart>
-      </ChartsContainer>
+            </ChartHeader>
+            <HighchartsReact
+              highcharts={Highcharts}
+              options={sourcesChartOptions}
+            />
+          </Chart>
+        </ChartsContainer>
+      ) : null}
     </RationalDistributionContainer>
   );
 };

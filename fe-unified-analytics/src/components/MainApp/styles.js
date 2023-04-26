@@ -7,6 +7,14 @@ export const MainAppContainer = styled.div`
   background-color: #f5f5f5;
 `;
 
+export const EmptyContainer = styled.div`
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+
 export const StyledContainer = styled.div``;
 
 export const MainContentWrapper = styled.div`

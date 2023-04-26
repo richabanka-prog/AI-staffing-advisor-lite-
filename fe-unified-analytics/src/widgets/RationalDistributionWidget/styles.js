@@ -14,6 +14,11 @@ export const EmptyContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
+
+  span {
+    color: #9fa6b2;
+    font-size: 1rem;
+  }
 `;
 export const TextContainer = styled.div`
   display: flex;
@@ -97,11 +102,11 @@ export const ChartHeader = styled.div`
     }
   }
   .Demographic__label {
-      color: #374151;
-      font-size: 0.9rem;
-      font-weight: 500;
-      padding-right: 0.6rem;
-    }
+    color: #374151;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding-right: 0.6rem;
+  }
 `;
 export const ChartTitle = styled.span`
   text-transform: uppercase;

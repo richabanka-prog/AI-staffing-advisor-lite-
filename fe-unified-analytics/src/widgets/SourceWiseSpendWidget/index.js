@@ -45,7 +45,7 @@ const SourceWiseSpend = ({ data }) => {
           {chartData?.legends?.map((legend) => (
             <LegendContainer key={legend.name}>
               <Legend legend={legend.color} />
-              <Tooltip text={legend.name}>
+              <Tooltip text={legend.name} position="bottom">
                 <Text>{getTrimmedText(legend.name)}</Text>
               </Tooltip>
             </LegendContainer>
