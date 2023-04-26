@@ -8,13 +8,12 @@ import {
   PaginationContainer,
 } from "./styles";
 
-import {
-  Title,
-  Table,
-  Dropdown,
-  Pagination,
-  Bullet,
-} from "../../components/common";
+import Title from '../../components/common/Title';
+import Table from '../../components/common/Table';
+import Dropdown from '../../components/common/Dropdown';
+import Pagination from '../../components/common/Pagination';
+import Bullet from '../../components/common/Bullet';
+
 import PerformanceFilters from "./PerformanceFilters";
 import BudgetSpend from "./BudgetSpend";
 import { parseColumns, parseMerticsData } from "./helper";

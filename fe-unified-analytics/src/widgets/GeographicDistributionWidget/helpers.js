@@ -4,7 +4,7 @@ import HSMap from "highcharts/modules/map";
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import { formatNumber } from '../../utils/helpers';
-import { ChartTooltip } from '../../components/common'
+import ChartTooltip from '../../components/common/ChartTooltip'
 
 HSMap(Highcharts);
 

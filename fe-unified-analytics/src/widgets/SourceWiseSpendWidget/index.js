@@ -13,7 +13,8 @@ import {
 } from "./styles";
 import { parseSpends, constructChartOptions } from "./helpers";
 
-import { Title, Tooltip } from "../../components/common";
+import Title from '../../components/common/Title'
+import Tooltip from '../../components/common/Tooltip'
 
 const SourceWiseSpend = ({ data }) => {
   const chartData = useMemo(() => {
