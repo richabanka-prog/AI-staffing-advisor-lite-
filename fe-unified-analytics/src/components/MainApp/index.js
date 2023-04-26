@@ -27,10 +27,10 @@ function MainApp() {
   const [localWidetFilters, setLocalWidgetFilters] = useState(null);
 
   async function getEmbeddedURL(params) {
-    const paramsToPass = { ...params };
-    if (paramsToPass[LOOKER_FILTER_KEYS.DASHBOARD_ID]) {
-      delete paramsToPass[LOOKER_FILTER_KEYS.DASHBOARD_ID]
-    }
+    const paramsToPass = {
+      ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && { clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID] }),
+      ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && { agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID] }),
+    };
     const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
     setEmbedURL(lookerEmbedData.embedUrl);
     setDashboards(lookerEmbedData.dashboards);
@@ -65,7 +65,7 @@ function MainApp() {
         }
       } catch (error) {
         console.log(error);
-        window.location.href = window.location.origin + "/error"
+        // window.location.href = window.location.origin + "/error"
       } finally {
       }
     };
