@@ -104,7 +104,7 @@ const EmbeddedDashboard = ({
 
   useEffect(() => {
     if (!!localWidgetFilters && !!dashboard) {
-      dashboard.updateFilter({
+      dashboard.updateFilters({
         ...lookerFilter,
         ...localWidgetFilters
       })
