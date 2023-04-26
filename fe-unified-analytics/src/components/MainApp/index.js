@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 import NavBar from "../NavBar";
 import MainContent from "../MainContent";
+import { Loader } from '../common'
 
 import {
   fetchLookerEmbededURL,
@@ -9,50 +11,29 @@ import {
   fetchHierarchyData,
 } from "../../helpers/commonHelper";
 
-import { StyledContainer, MainAppContainer } from "./styles";
+import { StyledContainer, MainAppContainer, EmptyContainer } from "./styles";
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
-import { logoutFromUAApp } from "../../helpers/authHelper";
 
 function MainApp() {
+  let [searchParams, setSearchParams] = useSearchParams();
   const [isOpen, setIsOpen] = useState(true);
-
+  const [isDataLoaded, toggleDataLoaded] = useState(false);
   const [embedURL, setEmbedURL] = useState("");
   const [hierarchyData, setHierarchyData] = useState(null);
-  const [dashboardIdObj, setDashboardIdObj] = useState(null);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [dashboards, setDashboards] = useState(null);
   const [isFilterUpdated, setIsFilterUpdated] = useState(false);
-
-  const [lookerFilter, setLookerFilter] = useState({
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-    [LOOKER_FILTER_KEYS.DASHBOARD_ID]: "",
-  });
-
+  const [lookerFilter, setLookerFilter] = useState(null);
   const [username, setUsername] = useState("");
+  const [localWidetFilters, setLocalWidgetFilters] = useState(null);
 
-  useEffect(() => {
-    if (
-      !localStorage.getItem("refreshToken") &&
-      !localStorage.getItem("accessToken")
-    ) {
-      logoutFromUAApp();
+  async function getEmbeddedURL(params) {
+    const paramsToPass = { ...params };
+    if (paramsToPass[LOOKER_FILTER_KEYS.DASHBOARD_ID]) {
+      delete paramsToPass[LOOKER_FILTER_KEYS.DASHBOARD_ID]
     }
-
-    if (!localStorage.getItem("refreshToken")) {
-      logoutFromUAApp();
-    }
-  });
-
-  async function getEmbeddedURL() {
-    const lookerEmbedData = await fetchLookerEmbededURL();
+    const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
     setEmbedURL(lookerEmbedData.embedUrl);
-    setDashboardIdObj(lookerEmbedData.dashboards);
-    setLookerFilter((prevState) => ({
-      ...prevState,
-      [LOOKER_FILTER_KEYS.DASHBOARD_ID]: lookerEmbedData.dashboards.client.id,
-    }));
+    setDashboards(lookerEmbedData.dashboards);
   }
 
   async function getHierarchyData() {
@@ -71,13 +52,20 @@ function MainApp() {
   useEffect(() => {
     const fetchData = async () => {
       try {
+        const params = Object.fromEntries([...searchParams])
         await handleFetchAndSaveAccessToken();
-        await getEmbeddedURL();
+        await getEmbeddedURL(params);
         await getHierarchyData();
-        setIsLoggedIn(true);
         saveUsername();
+        toggleDataLoaded(true);
+        if (Object.keys(params).length > 0) {
+          setLookerFilter({
+            ...params,
+          })
+        }
       } catch (error) {
         console.log(error);
+        window.location.href = window.location.origin + "/error"
       } finally {
       }
     };
@@ -88,25 +76,44 @@ function MainApp() {
     setIsOpen(!isOpen);
   };
 
-  const updateLookerFilter = (updatedLookerObj) => {
+  useEffect(() => {
+    const params = Object.fromEntries([...searchParams])
+    if (!params[LOOKER_FILTER_KEYS.DASHBOARD_ID]) {
+      params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.client.id;
+    }
     setLookerFilter({
-      ...lookerFilter,
-      ...updatedLookerObj,
-    });
-  };
+      ...params,
+    })
+    setIsFilterUpdated(true)
+    setLocalWidgetFilters(null);
+  }, [searchParams, dashboards]);
 
-  if (!isLoggedIn) {
-    return null;
+  useEffect(() => {
+    window.onmessage = (event) => {
+      if (event.data?.type === "filter") {
+        console.log("Parent received successfully in main content.", event);
+        console.log("Updating dashboard filters", event.data.payload);
+        setLocalWidgetFilters({ ...event.data.payload })
+      }
+    };
+  }, []);
+
+  if (!isDataLoaded) {
+    return (
+      <EmptyContainer>
+        <Loader size="large" />
+      </EmptyContainer>
+    )
   }
-
   return (
     <MainAppContainer>
       <NavBar
         onMenuClick={toggleDrawer}
         hierarchyData={hierarchyData}
-        updateLookerFilter={updateLookerFilter}
+        // updateLookerFilter={updateLookerFilter}
+        lookerFilter={lookerFilter}
         username={username}
-        dashboardIdObj={dashboardIdObj}
+        dashboards={dashboards}
         setIsFilterUpdated={setIsFilterUpdated}
       />
       {/* <Sidebar
@@ -117,7 +124,8 @@ function MainApp() {
         <MainContent
           embedURL={embedURL}
           lookerFilter={lookerFilter}
-          updateFilter={setLookerFilter}
+          localWidetFilters={localWidetFilters}
+          // updateFilter={setLookerFilter}
           username={username}
           hierarchyData={hierarchyData}
           isFilterUpdated={isFilterUpdated}

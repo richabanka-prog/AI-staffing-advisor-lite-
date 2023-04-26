@@ -31,7 +31,7 @@ export const getFormattedDate = (date) => {
 
 export const getFormattedSpend = (spendAmount) => {
   if (spendAmount === null || spendAmount === undefined || spendAmount === "")
-    return "NA";
+    return "N/A";
 
   if (spendAmount === 0) return "0";
   const formattedSpend = formatNumberThousandSeparated(spendAmount);
