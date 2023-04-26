@@ -8,13 +8,13 @@ export const getAccessToken = (payload) => {
   return userClient.post("/account/token", payload);
 };
 
-export const getLookerEmbeddedURL = () => {
+export const getLookerEmbeddedURL = (params) => {
   return unifiedAnalyticsClient.get("/sso/embedded-url", {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
       embedDomain: window.location.origin,
     },
-    params: {},
+    params: { ...params },
   });
 };
 

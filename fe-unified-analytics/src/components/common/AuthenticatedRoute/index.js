@@ -1,0 +1,37 @@
+import React, { useEffect, useState } from 'react';
+
+import { AuthenticatedRouteContainer } from './styles';
+
+import { Loader } from '..'
+import { logoutFromUAApp } from "../../../helpers/authHelper";
+
+const AuthenticatedRoute = ({ children }) => {
+    const [isLoggedIn, toggleLoggedIn] = useState(false);
+
+    useEffect(() => {
+        if (
+            !localStorage.getItem("refreshToken") &&
+            !localStorage.getItem("accessToken")
+        ) {
+            logoutFromUAApp();
+            return;
+        }
+
+        if (!localStorage.getItem("refreshToken")) {
+            logoutFromUAApp();
+            return;
+        }
+        toggleLoggedIn(true)
+    }, []);
+
+    if (!isLoggedIn) {
+        return (
+            <AuthenticatedRouteContainer>
+                <Loader size='large' />
+            </AuthenticatedRouteContainer>
+        );
+    }
+    return <>{children}</>
+}
+
+export default AuthenticatedRoute;
