@@ -12,7 +12,7 @@ import {
   ValueH7Med,
   EmptyData,
 } from "./styles";
-import { Icon } from "../../components/common";
+import Icon from "../../components/common/Icon";
 
 import { parseOverviewData } from "./helper";
 
