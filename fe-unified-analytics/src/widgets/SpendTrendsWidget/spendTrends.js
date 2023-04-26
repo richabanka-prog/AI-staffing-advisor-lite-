@@ -4,7 +4,7 @@ import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import styled from "styled-components";
 
-import { ChartTooltip } from "../../components/common";
+import ChartTooltip from '../../components/common/ChartTooltip'
 
 import {
   getCurrentSpendData,

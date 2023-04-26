@@ -3,7 +3,8 @@ import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import styled from "styled-components";
 
-import { Title, Dropdown } from "../../components/common";
+import Title from '../../components/common/Title'
+import Dropdown from '../../components/common/Dropdown'
 
 import { constructChart } from "./trendsAnalysis.helper";
 import {
@@ -109,9 +110,8 @@ const TrendAnalysis = ({
         );
         let label = option ? option.display : "Custom";
         const [d1, d2] = option.getDateFilterString().split(" to ");
-        return `${label} ${d1?.split(" ")[0] || ""} - ${
-          d2?.split(" ")[0] || ""
-        }`;
+        return `${label} ${d1?.split(" ")[0] || ""} - ${d2?.split(" ")[0] || ""
+          }`;
       }
       const option = DATE_OPTIONS.find(
         (item) => item.getDateFilterString() === appliedDateFilter

@@ -1,7 +1,7 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { ChartTooltip } from "../../components/common";
+import ChartTooltip from "../../components/common/ChartTooltip";
 import { getFormattedSpend } from "../../utils/helpers";
 
 export const parseData = (data) => {

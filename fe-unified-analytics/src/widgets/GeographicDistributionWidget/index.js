@@ -10,7 +10,10 @@ import {
   Text,
 } from "./styles";
 import { constructDemographicChart } from "./helpers";
-import { Title, Dropdown, Loader } from "../../components/common";
+
+import Title from '../../components/common/Title';
+import Dropdown from '../../components/common/Dropdown';
+import Loader from '../../components/common/Loader';
 
 const CUSTOM_OPTION_STYLE = {
   width: "auto",
