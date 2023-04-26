@@ -15,9 +15,10 @@ import {
   Legend,
   CompareinnerContainer,
 } from "./styles";
-import { constructChart, parseData } from "./helpers";
+import { constructChart } from "./helpers";
 
-import { Title, Dropdown } from "../../components/common";
+import Title from '../../components/common/Title';
+import Dropdown from "../../components/common/Dropdown";
 
 HC_rounded(Highcharts);
 

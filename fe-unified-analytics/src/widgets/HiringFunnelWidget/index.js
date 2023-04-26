@@ -15,7 +15,7 @@ import {
 } from "./styles";
 import { constructFunnelChart, parseFunnelData, isNullData } from "./helper";
 
-import { Title } from "../../components/common";
+import Title from "../../components/common/Title";
 
 const HiringFunnelWidget = ({ data }) => {
   const chartData = useMemo(() => {

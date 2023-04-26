@@ -2,16 +2,7 @@ import React, { useEffect, useState } from 'react';
 
 import { PerformanceFiltersContainer, Filter, Text } from './styles';
 
-
 const PerformanceFilters = ({ onFilterChange, options, selected }) => {
-    // const [active, setActive] = useState(null);
-
-    // useEffect(() => {
-    //     if (!!selected) {
-    //         setActive(selected)
-    //     }
-    // }, [selected]);
-
     return (
         <PerformanceFiltersContainer>
             {
