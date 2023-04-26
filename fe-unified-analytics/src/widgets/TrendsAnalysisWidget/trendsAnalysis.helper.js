@@ -191,7 +191,7 @@ export const constructChart = (data, key) => {
     },
     series: [
       {
-        name: "Previous month",
+        name: "Previous period",
         marker: {
           symbol: "circle",
           fillColor: "#4DCFE1",
@@ -202,7 +202,7 @@ export const constructChart = (data, key) => {
         data: getPreviousData(data, key),
       },
       {
-        name: "This month",
+        name: "Current period",
         marker: {
           symbol: "circle",
           fillColor: "#5C6BC0",
