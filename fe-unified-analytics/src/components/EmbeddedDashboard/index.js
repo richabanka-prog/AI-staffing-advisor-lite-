@@ -1,0 +1,123 @@
+import React, { useEffect, useState } from "react";
+import { LookerEmbedSDK } from "@looker/embed-sdk";
+
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+
+const updateStatus = (selector, state) => {
+  console.log("Status .....", state);
+  const stateElement = document.querySelector(selector);
+  if (stateElement) {
+    stateElement.textContent = state;
+  }
+};
+
+const EmbeddedDashboard = ({
+  embedURL,
+  lookerFilter,
+  updateFilter,
+  localWidgetFilters,
+  isFilterUpdated,
+  setIsFilterUpdated,
+}) => {
+  const [dashboard, setDashboard] = useState(null);
+
+  const getLookerFilteWithoutDashboardId = (lookerFilter) => {
+    const lookerFilterCopy = { ...lookerFilter };
+    delete lookerFilterCopy[LOOKER_FILTER_KEYS.DASHBOARD_ID];
+    return lookerFilterCopy;
+  };
+
+  useEffect(() => {
+    console.log('embed url effec', embedURL)
+    if (!!embedURL) {
+      LookerEmbedSDK.init(`${localStorage.getItem("LOOKER_URL")}`);
+
+      LookerEmbedSDK.createDashboardWithUrl(embedURL)
+        .appendTo(document.getElementById("ng-dashboard"))
+        .withClassName("embeddedDashboard")
+        .on("dashboard:run:start", () =>
+          updateStatus("#dashboard-state", "Running")
+        )
+        .on("dashboard:run:complete", () =>
+          updateStatus("#dashboard-state", "Done")
+        )
+        // Listen to messages that change dashboard
+        .on("dashboard:edit:start", () =>
+          updateStatus("#dashboard-state", "Editing")
+        )
+        .on("dashboard:edit:cancel", () =>
+          updateStatus("#dashboard-state", "Editing cancelled")
+        )
+        .on("dashboard:save:complete", () =>
+          updateStatus("#dashboard-state", "Saved")
+        )
+        .on("dashboard:delete:complete", () =>
+          updateStatus("#dashboard-state", "Deleted")
+        )
+        .build()
+        .connect()
+        .then(setupDashboard)
+        .catch((error) => {
+          console.error("An unexpected error occurred", error);
+        });
+    }
+  }, [embedURL]);
+
+  useEffect(() => {
+    console.log('filter update effect', isFilterUpdated, lookerFilter)
+    if (isFilterUpdated && lookerFilter?.dashboardId) {
+      document.getElementById("ng-dashboard").innerHTML = "";
+      LookerEmbedSDK.init(`https://${localStorage.getItem("LOOKER_URL")}`);
+
+      // Change dashboard id accordingly
+      LookerEmbedSDK.createDashboardWithId(lookerFilter.dashboardId)
+        .appendTo(document.getElementById("ng-dashboard"))
+        .withClassName("embeddedDashboard")
+        .on("dashboard:run:start", () =>
+          updateStatus("#dashboard-state", "Running")
+        )
+        .on("dashboard:run:complete", () =>
+          updateStatus("#dashboard-state", "Done")
+        )
+        // Listen to messages that change dashboard
+        .on("dashboard:edit:start", () =>
+          updateStatus("#dashboard-state", "Editing")
+        )
+        .on("dashboard:edit:cancel", () =>
+          updateStatus("#dashboard-state", "Editing cancelled")
+        )
+        .on("dashboard:save:complete", () =>
+          updateStatus("#dashboard-state", "Saved")
+        )
+        .on("dashboard:delete:complete", () =>
+          updateStatus("#dashboard-state", "Deleted")
+        )
+        .withFilters(getLookerFilteWithoutDashboardId(lookerFilter))
+        .build()
+        .connect()
+        .then(setupDashboard)
+        .catch((error) => {
+          console.error("An unexpected error occurred", error);
+        });
+    }
+  }, [lookerFilter, isFilterUpdated]);
+
+  useEffect(() => {
+    if (!!localWidgetFilters && !!dashboard) {
+      dashboard.updateFilter({
+        ...lookerFilter,
+        ...localWidgetFilters
+      })
+    }
+  }, [localWidgetFilters, dashboard, lookerFilter])
+
+  const setupDashboard = (d) => {
+    setDashboard(d);
+    console.log("dashboard", d);
+    window.lookerDashboardRef = d;
+  };
+
+  return <div id="ng-dashboard"></div>;
+}
+
+export default EmbeddedDashboard;

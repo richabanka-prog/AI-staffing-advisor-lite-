@@ -35,10 +35,10 @@ export const parseFunnelData = (data) => {
       {
         title: "Apply Starts",
         value: formatNumber(apply_start),
-        stat: `${ctas}% CTAS`,
+        stat: ctas !== 'N/A' ? `${ctas}% CTAS` : ctas,
       },
-      { title: "Applies", value: formatNumber(applies), stat: `${cta}% CTA` },
-      { title: "Hires", value: formatNumber(hires), stat: `${ath}% ATH` },
+      { title: "Applies", value: formatNumber(applies), stat: cta !== 'N/A' ? `${cta}% CTA` : cta },
+      { title: "Hires", value: formatNumber(hires), stat: ath !== 'N/A' ? `${ath}% ath` : ath },
     ],
     parsedData: { clicks, apply_start, applies, hires },
   };

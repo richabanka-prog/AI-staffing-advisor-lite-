@@ -1,10 +1,12 @@
 export const formatNumber = (num) => {
+  if (typeof (num) !== 'number') return 'N/A';
   return Intl.NumberFormat("en", { notation: "compact" }).format(
     num.toFixed(2)
   );
 };
 
 export const formatNumberThousandSeparated = (num) => {
+  if (typeof (num) !== 'number') return 'N/A';
   return new Intl.NumberFormat("en", {
     style: "currency",
     currency: "USD",
@@ -29,7 +31,7 @@ export const getFormattedDate = (date) => {
 
 export const getFormattedSpend = (spendAmount) => {
   if (spendAmount === null || spendAmount === undefined || spendAmount === "")
-    return "NA";
+    return "N/A";
 
   if (spendAmount === 0) return "0";
   const formattedSpend = formatNumberThousandSeparated(spendAmount);

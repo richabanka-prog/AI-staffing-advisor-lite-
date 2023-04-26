@@ -24,6 +24,7 @@ export const setKeyValueLocalStorage = (key, value) =>
   localStorage.setItem(key, value);
 
 export const fetchAndSaveAccessToken = async () => {
+
   if (localStorage.getItem("accessToken")) {
     return localStorage.getItem("accessToken");
   }
@@ -38,9 +39,9 @@ export const fetchAndSaveAccessToken = async () => {
   return accessToken;
 };
 
-export const fetchLookerEmbededURL = async () => {
+export const fetchLookerEmbededURL = async (params) => {
   try {
-    const apiResponse = await getLookerEmbeddedURL();
+    const apiResponse = await getLookerEmbeddedURL(params);
     return apiResponse?.data;
   } catch (error) {
     console.log("error", error);

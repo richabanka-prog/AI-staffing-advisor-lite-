@@ -11,9 +11,10 @@ import NavBarFilter from "../NavBarFilter";
 const NavBar = ({
   onMenuClick,
   hierarchyData,
+  lookerFilter,
   updateLookerFilter,
   username,
-  dashboardIdObj,
+  dashboards,
   setIsFilterUpdated,
 }) => {
   return (
@@ -24,8 +25,9 @@ const NavBar = ({
       </LogoContainer>
       <NavBarFilter
         hierarchyData={hierarchyData}
-        updateLookerFilter={updateLookerFilter}
-        dashboardIdObj={dashboardIdObj}
+        lookerFilter={lookerFilter}
+        // updateLookerFilter={updateLookerFilter}
+        dashboards={dashboards}
         setIsFilterUpdated={setIsFilterUpdated}
       />
       <ProfileContainer>

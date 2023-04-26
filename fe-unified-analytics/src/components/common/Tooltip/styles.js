@@ -3,22 +3,6 @@ import styled from 'styled-components';
 export const TooltipContainer = styled.div`
     position: relative;
     display: inline-flex;
-`;
-export const TooltipTarget = styled.div`
-    color: inherit;
-    cursor: inherit;
-    display: flex;
-`;
-export const TooltipContent = styled.span`
-    position: absolute;
-    left: 50%;
-    bottom: calc(100% + 5px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 200px;
-    margin-left: -100px;
-    pointer-events: none;
 
     .content-bottom{
         bottom: unset;
@@ -41,28 +25,6 @@ export const TooltipContent = styled.span`
     }
     .content-top{
         bottom: calc(100% + 5px);
-    }
-`
-export const Box = styled.div`
-    position: relative;
-    background-color: #353535;
-    color: #FFFFFF;
-    text-align: center;
-    border-radius: 4px;
-    padding: 6px;
-    font-size: 12px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15), 0 4px 8px rgba(0, 0, 0, 0.2);
-    z-index: 3;
-
-    &::after{
-        position: absolute;
-        left: calc(50% - 4.5px);
-        top: 100%;
-        content: '';
-        width: 1px;
-        height: 1px;
-        border: 5px solid #353535;
-        border-color: #353535 transparent transparent transparent;
     }
 
     .box-bottom{
@@ -93,5 +55,44 @@ export const Box = styled.div`
         &::after{
             top: 100%;
         }
+    }
+`;
+export const TooltipTarget = styled.div`
+    color: inherit;
+    cursor: inherit;
+    display: flex;
+
+`;
+export const TooltipContent = styled.span`
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    margin-left: -100px;
+    pointer-events: none;
+`
+export const Box = styled.div`
+    position: relative;
+    background-color: #353535;
+    color: #FFFFFF;
+    text-align: center;
+    border-radius: 4px;
+    padding: 6px;
+    font-size: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15), 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 3;
+
+    &::after{
+        position: absolute;
+        left: calc(50% - 4.5px);
+        top: 100%;
+        content: '';
+        width: 1px;
+        height: 1px;
+        border: 5px solid #353535;
+        border-color: #353535 transparent transparent transparent;
     }
 `;
