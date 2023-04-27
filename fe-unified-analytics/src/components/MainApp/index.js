@@ -24,7 +24,7 @@ function MainApp() {
   const [isFilterUpdated, setIsFilterUpdated] = useState(false);
   const [lookerFilter, setLookerFilter] = useState(null);
   const [username, setUsername] = useState("");
-  const [localWidetFilters, setLocalWidgetFilters] = useState(null);
+  const [localWidgetFilters, setLocalWidgetFilters] = useState(null);
 
   async function getEmbeddedURL(params) {
     const paramsToPass = {
@@ -124,7 +124,7 @@ function MainApp() {
         <MainContent
           embedURL={embedURL}
           lookerFilter={lookerFilter}
-          localWidetFilters={localWidetFilters}
+          localWidgetFilters={localWidgetFilters}
           // updateFilter={setLookerFilter}
           username={username}
           hierarchyData={hierarchyData}
