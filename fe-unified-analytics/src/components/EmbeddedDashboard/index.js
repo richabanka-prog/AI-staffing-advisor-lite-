@@ -111,6 +111,7 @@ const EmbeddedDashboard = ({
         ...lookerFilter,
         ...localWidgetFilters
       })
+      dashboard.run()
     }
   }, [localWidgetFilters, dashboard, lookerFilter])
 
