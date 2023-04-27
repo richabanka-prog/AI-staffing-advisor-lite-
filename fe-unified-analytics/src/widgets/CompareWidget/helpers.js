@@ -1,8 +1,11 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import ChartTooltip from "../../components/common/ChartTooltip";
-import { getFormattedSpend } from "../../utils/helpers";
+import { ChartTooltip } from "../../components/common";
+import {
+  formatNumberThousandSeparatedWithoutCurrency,
+  getFormattedSpend,
+} from "../../utils/helpers";
 
 export const parseData = (data) => {
   return data.map((d) => ({
@@ -23,7 +26,14 @@ const formatDate = (timestamp) => {
   return `${day} ${month}, ${year}`;
 };
 
-export const constructChart = (data, x, y, valueKey1, valueKey2, isRatio) => {
+export const constructChart = (
+  data,
+  displayKey1,
+  displayKey2,
+  valueKey1,
+  valueKey2,
+  isRatio
+) => {
   const sortedData = data.sort(
     (a, b) =>
       new Date(a["view_combined_event.date"].value) -
@@ -34,7 +44,7 @@ export const constructChart = (data, x, y, valueKey1, valueKey2, isRatio) => {
   if (!isRatio) {
     series = [
       {
-        name: x,
+        name: displayKey1,
         type: "column",
         color: "#96A0FF",
         yAxis: 1,
@@ -44,7 +54,7 @@ export const constructChart = (data, x, y, valueKey1, valueKey2, isRatio) => {
         })),
       },
       {
-        name: y,
+        name: displayKey2,
         type: "spline",
         color: "#525DC2",
         marker: {
@@ -59,7 +69,7 @@ export const constructChart = (data, x, y, valueKey1, valueKey2, isRatio) => {
   } else {
     series = [
       {
-        name: `${x}/${y} ratio`,
+        name: `${displayKey1}/${displayKey2} ratio`,
         type: "area",
         lineWidth: 3,
         marker: {
@@ -89,32 +99,39 @@ export const constructChart = (data, x, y, valueKey1, valueKey2, isRatio) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const formattedDate = formatDate(this.x);
-        const formattedSpend = getFormattedSpend(this.y);
+        const value1 = this.y;
         if (this.series.name.includes("ratio")) {
           return renderToStaticMarkup(
             <ChartTooltip
               title={formattedDate}
               label={this.series.name}
-              value={formattedSpend}
+              value={getFormattedSpend(value1)}
             />
           );
         }
-        const key = this.series.name === x ? valueKey2 : valueKey1;
-        const formattedSpend2 = getFormattedSpend(
-          sortedData.find(
-            (item) =>
-              Date.parse(item["view_combined_event.date"].value) === this.x
-          )[key].value
-        );
+        const key = this.series.name === displayKey1 ? valueKey2 : valueKey1;
+        const value2 = sortedData.find(
+          (item) =>
+            Date.parse(item["view_combined_event.date"].value) === this.x
+        )[key].value;
+
+        const seriesValue1 = key === valueKey2 ? value1 : value2;
+        const seriesValue2 = key === valueKey1 ? value1 : value2;
+
+        const currencyKeys = ["spend", "cpa", "cpc"];
 
         const multiSeriesList = [
           {
-            label: x,
-            value: key === valueKey2 ? formattedSpend : formattedSpend2,
+            label: displayKey1,
+            value: currencyKeys.includes(displayKey1.toLowerCase())
+              ? getFormattedSpend(seriesValue1)
+              : formatNumberThousandSeparatedWithoutCurrency(seriesValue1),
           },
           {
-            label: y,
-            value: key === valueKey1 ? formattedSpend : formattedSpend2,
+            label: displayKey2,
+            value: currencyKeys.includes(displayKey2.toLowerCase())
+              ? getFormattedSpend(seriesValue2)
+              : formatNumberThousandSeparatedWithoutCurrency(seriesValue2),
           },
         ];
 

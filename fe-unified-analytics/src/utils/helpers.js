@@ -1,12 +1,12 @@
 export const formatNumber = (num) => {
-  if (typeof (num) !== 'number') return 'N/A';
+  if (typeof (num) !== 'number') return 'No data';
   return Intl.NumberFormat("en", { notation: "compact" }).format(
     num.toFixed(2)
   );
 };
 
 export const formatNumberThousandSeparated = (num) => {
-  if (typeof (num) !== 'number') return 'N/A';
+  if (typeof (num) !== 'number') return 'No data';
   return new Intl.NumberFormat("en", {
     style: "currency",
     currency: "USD",
@@ -14,6 +14,15 @@ export const formatNumberThousandSeparated = (num) => {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   }).format(num);
+};
+
+export const formatNumberThousandSeparatedWithoutCurrency = (num) => {
+  const options = {
+    maximumFractionDigits: 2,
+    useGrouping: true,
+  };
+  const formattedNumber = num.toLocaleString(undefined, options);
+  return formattedNumber;
 };
 
 export const getFormattedDate = (date) => {
@@ -33,7 +42,6 @@ export const getFormattedSpend = (spendAmount) => {
   if (spendAmount === null || spendAmount === undefined || spendAmount === "")
     return "N/A";
 
-  if (spendAmount === 0) return "0";
   const formattedSpend = formatNumberThousandSeparated(spendAmount);
   return formattedSpend;
 };
