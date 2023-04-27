@@ -26,7 +26,7 @@ const Table = ({ data, columns }) => (
               {elements.map(({ id: uuid, element }) => (
                 <td key={uuid}>
                   {typeof element === "string" ||
-                  typeof element === "number" ? (
+                    typeof element === "number" ? (
                     <span className="Table__text">{element}</span>
                   ) : (
                     element
@@ -38,7 +38,7 @@ const Table = ({ data, columns }) => (
         {!data?.length && (
           <tr style={{ height: "40vh" }}>
             <td colSpan={columns?.length} style={{ textAlign: "center" }}>
-              <span className="Table__text">No data to display</span>
+              <span className="Table__text" style={{ color: '#6b7280' }}>No data to display</span>
             </td>
           </tr>
         )}

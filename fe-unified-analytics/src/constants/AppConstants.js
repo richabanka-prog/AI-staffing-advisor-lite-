@@ -4,6 +4,7 @@ import {
   startOfTomorrow,
   startOfWeek,
   endOfWeek,
+  endOfToday,
   endOfYesterday,
   subWeeks,
   startOfMonth,
@@ -112,7 +113,7 @@ export const DATE_OPTIONS = [
       return [startOfToday(), null];
     },
     getDateFilterString: () => {
-      return `${formatDate(startOfToday(), 'start')} to ${formatDate(startOfTomorrow(), 'start')}`
+      return `${formatDate(startOfToday(), 'start')} to ${formatDate(endOfToday(), 'end')}`
     }
   },
   {
@@ -122,7 +123,7 @@ export const DATE_OPTIONS = [
       return [startOfYesterday(), null];
     },
     getDateFilterString: () => {
-      return `${formatDate(startOfYesterday(), 'start')} to ${formatDate(new Date(), 'start')}`
+      return `${formatDate(startOfYesterday(), 'start')} to ${formatDate(endOfYesterday(), 'end')}`
     }
   },
   {
@@ -132,7 +133,7 @@ export const DATE_OPTIONS = [
       return [startOfWeek(new Date()), endOfWeek(new Date())];
     },
     getDateFilterString: () => {
-      return `${formatDate(startOfWeek(new Date()), 'start')} to ${formatDate(add(endOfWeek(new Date()), { days: 1 }), 'start')}`
+      return `${formatDate(startOfWeek(new Date()), 'start')} to ${formatDate(endOfWeek(new Date()), 'end')}`
     }
   },
   {
@@ -147,8 +148,8 @@ export const DATE_OPTIONS = [
     getDateFilterString: () => {
       const today = new Date();
       const startOfLastWeek = startOfWeek(subWeeks(today, 1));
-      const endOfLastWeek = add(endOfWeek(subWeeks(today, 1)), { days: 1 });
-      return `${formatDate(startOfLastWeek, 'start')} to ${formatDate(endOfLastWeek, 'start')}`
+      const endOfLastWeek = endOfWeek(subWeeks(today, 1));
+      return `${formatDate(startOfLastWeek, 'start')} to ${formatDate(endOfLastWeek, 'end')}`
     }
   },
   {
@@ -158,7 +159,7 @@ export const DATE_OPTIONS = [
       return [startOfMonth(new Date()), endOfMonth(new Date())];
     },
     getDateFilterString: () => {
-      return `${formatDate(startOfMonth(new Date()), 'start')} to ${formatDate(add(endOfMonth(new Date()), { days: 1 }), 'start')}`
+      return `${formatDate(startOfMonth(new Date()), 'start')} to ${formatDate(endOfMonth(new Date()), 'end')}`
     }
   },
   {
@@ -173,8 +174,8 @@ export const DATE_OPTIONS = [
     getDateFilterString: () => {
       const today = new Date();
       const startOfLastMonth = startOfMonth(subMonths(today, 1));
-      const endOfLastMonth = add(endOfMonth(subMonths(today, 1)), { days: 1 });
-      return `${formatDate(startOfLastMonth, 'start')} to ${formatDate(endOfLastMonth, 'start')}`
+      const endOfLastMonth = endOfMonth(subMonths(today, 1));
+      return `${formatDate(startOfLastMonth, 'start')} to ${formatDate(endOfLastMonth, 'end')}`
     }
   },
   {
@@ -186,17 +187,18 @@ export const DATE_OPTIONS = [
       return [thirtyDaysAgo, yesterday];
     },
     getDateFilterString: () => {
-      const today = new Date();
-      const thirtyDaysAgo = sub(today, { days: 30 });
-      return `${formatDate(thirtyDaysAgo, 'start')} to ${formatDate(startOfTomorrow(), 'start')}`
+      const yesterday = endOfYesterday();
+      const thirtyDaysAgo = sub(yesterday, { days: 30 });
+      return `${formatDate(thirtyDaysAgo, 'start')} to ${formatDate(startOfTomorrow(), 'end')}`
     }
   },
   {
     key: "custom",
     display: "Custom Range",
+    getDateRange: () => [null, null],
     getDateFilterString: (range) => {
       if (!range) return ''
-      return `${formatDate(range[0], 'start')} to ${formatDate(add(range[1], { days: 1 }), 'start')}`
+      return `${formatDate(range[0], 'start')} to ${formatDate(range[1], 'end')}`
     }
   },
 ];

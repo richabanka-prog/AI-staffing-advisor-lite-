@@ -1,12 +1,12 @@
 export const formatNumber = (num) => {
-  if (typeof (num) !== 'number') return 'N/A';
+  if (typeof (num) !== 'number') return 'No data';
   return Intl.NumberFormat("en", { notation: "compact" }).format(
     num.toFixed(2)
   );
 };
 
 export const formatNumberThousandSeparated = (num) => {
-  if (typeof (num) !== 'number') return 'N/A';
+  if (typeof (num) !== 'number') return 'No data';
   return new Intl.NumberFormat("en", {
     style: "currency",
     currency: "USD",
