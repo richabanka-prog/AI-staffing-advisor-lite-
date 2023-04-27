@@ -62,62 +62,34 @@ const NavBarFilter = ({
   const isJobGroupDropdownVisible = () => campaignFilter?.id !== "";
 
   const handleAgencyFilterChange = (option) => {
-    // setClientFilter(clientOptions[0]);
-    // setCampaignFilter(campaignOptions[0]);
-    // setJobGroupFilter(jobGroupOptions[0]);
-    // setAgencyFilter(option);
-    // updateLookerFilter({
-    //   [LOOKER_FILTER_KEYS.AGENCY_ID]: option.id,
-    //   [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-    //   [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-    //   [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-    //   [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.client?.id,
-    // });
-    // setLastChangedFilter("agency");
     setIsFilterUpdated(true);
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
       [LOOKER_FILTER_KEYS.AGENCY_ID]: option.id,
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
+      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
       [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.client?.id,
     })
   };
 
   const handleClientFilterChange = (option) => {
-    // setCampaignFilter(campaignOptions[0]);
-    // setJobGroupFilter(jobGroupOptions[0]);
-    // setClientFilter(option);
-
-    // updateLookerFilter({
-    //   [LOOKER_FILTER_KEYS.CLIENT_ID]: option.id,
-    //   [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-    //   [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-    //   [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.client?.id,
-    // });
-    // setLastChangedFilter("client");
     setIsFilterUpdated(true);
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
       [LOOKER_FILTER_KEYS.CLIENT_ID]: option.id,
+      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
       [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.client?.id,
     })
   };
 
   const handleCampaignFilterChange = (option) => {
-    // setJobGroupFilter(jobGroupOptions[0]);
-    // setCampaignFilter(option);
-
-    // updateLookerFilter({
-    //   [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: option.id,
-    //   [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-    //   [LOOKER_FILTER_KEYS.DASHBOARD_ID]: !!option.id
-    //     ? dashboards?.campaign?.id
-    //     : dashboards?.client?.id,
-    // });
-    // setLastChangedFilter("campaign");
     setIsFilterUpdated(true);
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
       [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: option.id,
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
       [LOOKER_FILTER_KEYS.DASHBOARD_ID]: !!option.id
         ? dashboards?.campaign?.id
         : dashboards?.client?.id,
@@ -125,14 +97,6 @@ const NavBarFilter = ({
   };
 
   const handleJobGroupFilterChange = (option) => {
-    // setJobGroupFilter(option);
-    // updateLookerFilter({
-    //   [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: option.id,
-    //   [LOOKER_FILTER_KEYS.DASHBOARD_ID]: !!option.id
-    //     ? dashboards?.jobGroup?.id
-    //     : dashboards?.campaign?.id,
-    // });
-    // setLastChangedFilter("jobGroup");
     setIsFilterUpdated(true);
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
