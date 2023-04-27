@@ -101,11 +101,11 @@ export const parseData = (data) => {
 };
 
 const getPreviousData = (data, key) => {
-  return data.map((item) => item[key]["Previous"].value);
+  return data.map((item) => item[key]["Previous"]?.value || 0);
 };
 
 const getCurrentData = (data, key) => {
-  return data.map((item) => item[key]["Current"].value);
+  return data.map((item) => item[key]["Current"]?.value || 0);
 };
 
 export const constructChart = (data, key, displayKeyValue) => {
