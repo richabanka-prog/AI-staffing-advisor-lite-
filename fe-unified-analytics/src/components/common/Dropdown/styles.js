@@ -40,7 +40,8 @@ export const Option = styled.div`
   font-size: 0.9rem;
   color: #374151;
   cursor: pointer;
-  width: 20rem;
+  min-width: 10rem;
+  width: auto;
   word-break: break-all;
 
   &:hover {

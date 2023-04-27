@@ -22,9 +22,9 @@ import {
   generateCircles,
 } from "./helpers";
 
-import Title from '../../components/common/Title';
-import Dropdown from '../../components/common/Dropdown';
-import Tooltip from '../../components/common/Tooltip';
+import Title from "../../components/common/Title";
+import Dropdown from "../../components/common/Dropdown";
+import Tooltip from "../../components/common/Tooltip";
 
 variablePie(Highcharts);
 
