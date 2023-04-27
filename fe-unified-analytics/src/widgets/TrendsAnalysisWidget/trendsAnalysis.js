@@ -38,13 +38,25 @@ const getTrendsAnalysisLegend = (option) => {
 };
 
 const getPeriodCompareLegend = (option, dateFilter) => {
-  const [d1, d2] = dateFilter?.split(' to ')
-  const date1 = new Date(d1.split(' ')[0]);
-  const date2 = new Date(d2.split(' ')[0]);
-  const diff = differenceInDays(date2, date1)
-  const start = sub(date1, { days: diff });
-  const end = sub(date2, { days: diff });
-  const periodString = `${format(start, 'ddMMM')} - ${format(end, 'ddMMM')}, ${end.getFullYear()}`
+  let periodString = '';
+  let dateFilterStr = '';
+  if (!!dateFilter) {
+    if (dateFilter === "this month") {
+      const option = DATE_OPTIONS.find(
+        (item) => item.key === dateFilter
+      );
+      dateFilterStr = option.getDateFilterString();
+    } else {
+      dateFilterStr = dateFilter;
+    }
+    const [d1, d2] = dateFilterStr.split(' to ')
+    const date1 = new Date(d1.split(' ')[0]);
+    const date2 = new Date(d2.split(' ')[0]);
+    const diff = differenceInDays(date2, date1)
+    const start = sub(date1, { days: diff });
+    const end = sub(date2, { days: diff });
+    periodString = `${format(start, 'ddMMM')} - ${format(end, 'ddMMM')}, ${end.getFullYear()}`
+  }
 
   return (
     <Legend>
@@ -113,15 +125,18 @@ const TrendAnalysis = ({
         );
         let label = option ? option.display : "Custom";
         const [d1, d2] = option.getDateFilterString().split(" to ");
-        return `${label} ${d1?.split(" ")[0] || ""} - ${d2?.split(" ")[0] || ""
-          }`;
+        const start = new Date(d1.split(" ")[0]);
+        const end = new Date(d2.split(" ")[0]);
+        return `${label} ${format(start, 'ddMMM')} - ${format(end, 'ddMMM')}, ${end.getFullYear()}`;
       }
       const option = DATE_OPTIONS.find(
         (item) => item.getDateFilterString() === appliedDateFilter
       );
       let label = option ? option.display : "Custom";
       const [d1, d2] = appliedDateFilter.split(" to ");
-      return `${label} ${d1?.split(" ")[0] || ""} - ${d2?.split(" ")[0] || ""}`;
+      const start = new Date(d1.split(" ")[0]);
+      const end = new Date(d2.split(" ")[0]);
+      return `${label} ${format(start, 'ddMMM')} - ${format(end, 'ddMMM')}, ${end.getFullYear()}`;
     }
     return "";
   }, [appliedDateFilter]);
