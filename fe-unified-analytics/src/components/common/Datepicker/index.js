@@ -53,11 +53,15 @@ const Datepicker = ({ selected, onChange }) => {
     useEffect(() => {
         const thisMonth = DATE_OPTIONS.find(item => item.key === 'this month');
         setDateRange(thisMonth.getDateRange());
+<<<<<<< HEAD
         setDateOption(thisMonth);
         setPrevState({
             range: thisMonth.getDateRange(),
             option: thisMonth
         })
+=======
+        setDateOption(thisMonth)
+>>>>>>> 3f67c35 (Bug fixes)
     }, []);
 
     useEffect(() => {
@@ -75,6 +79,7 @@ const Datepicker = ({ selected, onChange }) => {
             })
             if (option) {
                 setDateOption(option);
+<<<<<<< HEAD
                 prev.option = option;
             } else {
                 const custom = DATE_OPTIONS.find(item => item.key === 'custom')
@@ -82,6 +87,11 @@ const Datepicker = ({ selected, onChange }) => {
                 prev.option = custom;
             }
             setPrevState(prev)
+=======
+            } else {
+                setDateOption(DATE_OPTIONS.find(item => item.key === 'custom'))
+            }
+>>>>>>> 3f67c35 (Bug fixes)
         } else {
             const thisMonth = DATE_OPTIONS.find(item => item.key === 'this month');
             setDateRange(thisMonth.getDateRange());
