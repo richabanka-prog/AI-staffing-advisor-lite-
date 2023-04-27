@@ -31,11 +31,13 @@ const TIME_SLOTS = [
 ];
 const DAY_SLOTS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
+const MIN_COLOR = '#E8E8E8'
+
 const parseTimeChartData = (data, key) => {
   const timeSlots = [];
   DAY_SLOTS.forEach((_, di) => {
     TIME_SLOTS.forEach((_, ti) => {
-      timeSlots.push([di, ti, 0]);
+      timeSlots.push({ x: di, y: ti, value: 0, color: MIN_COLOR })
     });
   });
   data.forEach((item) => {
@@ -46,7 +48,8 @@ const parseTimeChartData = (data, key) => {
     const dayIndex = DAY_SLOTS.findIndex((slot) => slot === day);
     const spend = item[key].value;
     const slotIndex = dayIndex * TIME_SLOTS.length + timeIndex;
-    timeSlots[slotIndex][2] += spend;
+    timeSlots[slotIndex].value += spend
+    timeSlots[slotIndex].color = timeSlots[slotIndex].value === 0 ? MIN_COLOR : ''
   });
   return timeSlots;
 };

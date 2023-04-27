@@ -11,6 +11,8 @@ import ChartTooltip from "../../components/common/ChartTooltip";
 
 HSMap(Highcharts);
 
+const MIN_COLOR = "#E8E8E8"
+
 const parseDataForCountry = (data, mapData, country, key) => {
   const geometries = mapData.objects.default.geometries;
   return data
@@ -30,6 +32,7 @@ const parseDataForCountry = (data, mapData, country, key) => {
               item["loc_normalisation.joveo_state"].value
           ).properties["hc-key"],
           value: item[key].value,
+          color: item[key].value === 0 ? MIN_COLOR : ''
         };
       }
       console.log("state error", item["loc_normalisation.joveo_state"].value);

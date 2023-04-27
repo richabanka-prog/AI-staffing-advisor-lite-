@@ -8,8 +8,15 @@ export const BudgetSpendContainer = styled.div`
 export const TextContainer = styled.div`
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    gap: 3rem;
+    justify-content: space-between;
+    gap: 2.4rem;
+
+    & > :first-child {
+        width: 50%;
+    }
+    & > :nth-child(2) {
+        width: 50%;
+    }
 `;
 export const Text = styled.span`
     color: #252F3F;
@@ -18,7 +25,7 @@ export const Text = styled.span`
 `;
 export const ProgressBarContainer = styled.div`
     position: relative;
-    width: 50%;
+    width: 70%;
     align-self: flex-start;
     height: 3px;
     margin-left:12px;
