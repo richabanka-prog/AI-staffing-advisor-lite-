@@ -97,6 +97,7 @@ const Datepicker = ({ selected, onChange }) => {
                 formatWeekDay={nameOfDay => nameOfDay.substr(0, 1)}
                 customInput={<CustomInput label={dateOption?.display} />}
                 shouldCloseOnSelect={false}
+                openToDate={dateRange?.[0]}
             >
                 <>
                     <OptionsContainer>
