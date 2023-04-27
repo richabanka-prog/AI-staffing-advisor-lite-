@@ -90,7 +90,7 @@ const PerformanceMetrics = ({
             },
             {
               id: 5,
-              element: `${campaign.cpc !== 'N/A' ? '$' : ''}${campaign.cpc}`,
+              element: `${campaign.cpc !== 'No data' ? '$' : ''}${campaign.cpc}`,
             },
             {
               id: 6,
@@ -98,7 +98,7 @@ const PerformanceMetrics = ({
             },
             {
               id: 7,
-              element: `${campaign.cpa !== 'N/A' ? '$' : ''}${campaign.cpa}`,
+              element: `${campaign.cpa !== 'No data' ? '$' : ''}${campaign.cpa}`,
             },
             {
               id: 8,
@@ -106,7 +106,7 @@ const PerformanceMetrics = ({
             },
             {
               id: 9,
-              element: `${campaign.cph !== 'N/A' ? '$' : ''}${campaign.cph}`,
+              element: `${campaign.cph !== 'No data' ? '$' : ''}${campaign.cph}`,
             },
           ],
         });
@@ -153,13 +153,17 @@ const PerformanceMetrics = ({
         />
       </HeaderContainer>
       <Table columns={columns} data={tableData?.data} />
-      <PaginationContainer>
-        <Pagination
-          pageCount={pageCount}
-          currentPage={page}
-          onPageChange={setPage}
-        />
-      </PaginationContainer>
+      {
+        (pageCount > 0) && (
+          <PaginationContainer>
+            <Pagination
+              pageCount={pageCount}
+              currentPage={page}
+              onPageChange={setPage}
+            />
+          </PaginationContainer>
+        )
+      }
     </PerformanceMetricsContainer>
   );
 };

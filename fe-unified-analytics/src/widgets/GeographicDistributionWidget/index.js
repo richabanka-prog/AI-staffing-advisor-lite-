@@ -79,7 +79,7 @@ const GeographicDistributionWidget = ({ data, options }) => {
           <Text>No data to display</Text>
         </EmptyContainer>
       ) : null}
-      {!!chartOptions && (
+      {(!!chartOptions && !isLoading) && (
         <HighchartsReact
           highcharts={Highcharts}
           options={chartOptions}

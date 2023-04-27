@@ -126,6 +126,15 @@ export const constructDemographicChart = async (data, country, key) => {
             color: "#a4edba",
           },
         },
+        colorAxis: {
+          // min: 0,
+          // max: 25,
+          // tickInterval: 5,
+          stops: [[0, '#E8E8E8'], [0.25, '#CED5FF'], [0.50, '#9FAEFF'], [0.75, '#6C7FEE'], [1, '#485ABB']],
+          labels: {
+            format: '{value}%'
+          }
+        },
         shadow: false,
         accessibility: {
           enabled: false,
