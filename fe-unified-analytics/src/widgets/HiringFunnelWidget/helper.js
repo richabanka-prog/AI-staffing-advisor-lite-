@@ -21,10 +21,10 @@ export const parseFunneData = (data) => {
 
 export const parseFunnelData = (data) => {
   const event = data[0];
-  const clicks = event["view_combined_event.Clicks"].value;
-  const apply_start = event["view_combined_event.Apply_Starts"].value;
-  const applies = event["view_combined_event.Applies"].value;
-  const hires = event["view_combined_event.Hires"].value;
+  const clicks = event["view_combined_event.Clicks"].value || 0;
+  const apply_start = event["view_combined_event.Apply_Starts"].value || 0;
+  const applies = event["view_combined_event.Applies"].value || 0;
+  const hires = event["view_combined_event.Hires"].value || 0;
   const cta = formatNumber(event["view_combined_event.CTA"].value);
   const ctas = formatNumber(event["view_combined_event.CTAS"].value);
   const ath = formatNumber(event["view_combined_event.ath"].value);
@@ -35,10 +35,10 @@ export const parseFunnelData = (data) => {
       {
         title: "Apply Starts",
         value: formatNumber(apply_start),
-        stat: ctas !== 'N/A' ? `${ctas}% CTAS` : ctas,
+        stat: ctas !== 'No data' ? `${ctas}% CTAS` : ctas,
       },
-      { title: "Applies", value: formatNumber(applies), stat: cta !== 'N/A' ? `${cta}% CTA` : cta },
-      { title: "Hires", value: formatNumber(hires), stat: ath !== 'N/A' ? `${ath}% ath` : ath },
+      { title: "Applies", value: formatNumber(applies), stat: cta !== 'No data' ? `${cta}% CTA` : cta },
+      { title: "Hires", value: formatNumber(hires), stat: ath !== 'No data' ? `${ath}% ATH` : ath },
     ],
     parsedData: { clicks, apply_start, applies, hires },
   };
@@ -49,7 +49,7 @@ export const constructFunnelChart = (data) => {
 
   return {
     chart: {
-      height: 200,
+      // height: 200,
       margin: 0,
     },
     title: {

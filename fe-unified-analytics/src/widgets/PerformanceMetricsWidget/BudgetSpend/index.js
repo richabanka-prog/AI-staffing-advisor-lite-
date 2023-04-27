@@ -35,7 +35,7 @@ const BudgetSpend = ({ budget, spend }) => {
 
   const getBudgetToDisplay = (budget) => {
     if (budget === null || budget === undefined) {
-      return "N/A";
+      return "No data";
     }
 
     return `$${formatNumber(budget)}`;

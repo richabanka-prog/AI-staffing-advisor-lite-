@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import styled from "styled-components";
+import { differenceInDays, sub, format } from 'date-fns'
 
 import Title from '../../components/common/Title'
 import Dropdown from '../../components/common/Dropdown'
@@ -36,20 +37,21 @@ const getTrendsAnalysisLegend = (option) => {
   );
 };
 
-const getPeriodCompareLegend = (option) => {
-  const d = new Date();
-  d.setMonth(d.getMonth() - 1);
-  const year = d.getFullYear();
-  const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0);
-  const month = d.toLocaleString("default", { month: "short" });
-  const periodCompare = ` 01 ${month} - ${lastDay.getDate()} ${month}, ${year}`;
+const getPeriodCompareLegend = (option, dateFilter) => {
+  const [d1, d2] = dateFilter?.split(' to ')
+  const date1 = new Date(d1.split(' ')[0]);
+  const date2 = new Date(d2.split(' ')[0]);
+  const diff = differenceInDays(date2, date1)
+  const start = sub(date1, { days: diff });
+  const end = sub(date2, { days: diff });
+  const periodString = `${format(start, 'ddMMM')} - ${format(end, 'ddMMM')}, ${end.getFullYear()}`
 
   return (
     <Legend>
       <div>
         <span className="l1" />
         &nbsp;
-        <span>Compare:&nbsp;</span> {option} &nbsp;{periodCompare}
+        <span>Compare:&nbsp;</span> {option} &nbsp;{periodString}
       </div>
     </Legend>
   );
@@ -151,7 +153,7 @@ const TrendAnalysis = ({
               <Legend>
                 <span className="l2" />
                 {dateString}
-                {getPeriodCompareLegend("Preceding period")}
+                {getPeriodCompareLegend("Preceding period", appliedDateFilter)}
               </Legend>
             </Text>
           </HeaderLeft>

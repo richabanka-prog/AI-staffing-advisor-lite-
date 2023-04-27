@@ -1,7 +1,8 @@
 import React, { useState, forwardRef, useRef, useEffect, useMemo } from 'react';
 import DatePicker from 'react-datepicker';
-
+import { isSameDay } from 'date-fns';
 import 'react-datepicker/dist/react-datepicker.css';
+
 import { DatepickerContainer, Button, Label, OptionsContainer, ButtonsContainer, CalendarButton, Option } from './styles';
 
 import { calendar, tick } from '../../../assets/icons';
@@ -46,20 +47,31 @@ const Datepicker = ({ selected, onChange }) => {
     }, [dateRange, dateOption]);
 
     useEffect(() => {
+        const thisMonth = DATE_OPTIONS.find(item => item.key === 'this month');
+        setDateRange(thisMonth.getDateRange());
+        setDateOption(thisMonth)
+    }, []);
+
+    useEffect(() => {
         if (selected?.length) {
             setDateRange(selected);
+            const option = DATE_OPTIONS.find((item) => {
+                const dr = item.getDateRange();
+                const d1Match = dr?.[0] && isSameDay(dr[0], selected[0])
+                const d2Match = dr?.[1] ? isSameDay(dr[1], selected[1]) : true;
+                return d1Match && d2Match;
+            })
+            if (option) {
+                setDateOption(option);
+            } else {
+                setDateOption(DATE_OPTIONS.find(item => item.key === 'custom'))
+            }
         } else {
             const thisMonth = DATE_OPTIONS.find(item => item.key === 'this month');
             setDateRange(thisMonth.getDateRange());
             setDateOption(thisMonth)
         }
     }, [selected]);
-
-    useEffect(() => {
-        const thisMonth = DATE_OPTIONS.find(item => item.key === 'this month');
-        setDateRange(thisMonth.getDateRange());
-        setDateOption(thisMonth)
-    }, []);
 
 
     return (
@@ -105,8 +117,6 @@ const Datepicker = ({ selected, onChange }) => {
                         <CalendarButton
                             onClick={() => {
                                 ref.current.setOpen(false);
-                                setDateRange([null, null]);
-                                setDateOption(null)
                             }}
                         >
                             Cancel
