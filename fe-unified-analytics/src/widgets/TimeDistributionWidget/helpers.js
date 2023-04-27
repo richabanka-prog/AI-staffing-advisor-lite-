@@ -7,7 +7,7 @@ import {
   getFormattedSpend,
   formatNumberThousandSeparatedWithoutCurrency,
 } from "../../utils/helpers";
-import { ChartTooltip } from "../../components/common";
+import ChartTooltip from "../../components/common/ChartTooltip";
 
 Heat(Highcharts);
 
