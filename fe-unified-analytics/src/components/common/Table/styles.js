@@ -1,49 +1,54 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const Table = styled.div`
-    overflow-x: scroll;
+  max-height: 350px;
+  overflow: scroll;
+  width: 100%;
+
+  table {
+    border-collapse: collapse;
     width: 100%;
+  }
 
-    table {
-        border-collapse: collapse;
-        width: 100%;
-    }
-    thead {
-        background-color: #F9FAFB;
-        text-transform: capitalize;
-    }
+  thead {
+    background-color: #f9fafb;
+    text-transform: capitalize;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
 
-    td {
-        border: 1px solid #EDF2F7;
-        text-align: left;
-        padding: 0.7rem 0.5rem;
-        min-width: 8rem;
-        text-indent:12px;
-    }
+  td {
+    border: 1px solid #edf2f7;
+    text-align: left;
+    padding: 0.7rem 0.5rem;
+    min-width: 8rem;
+    text-indent: 12px;
+  }
 
-    thead tr > :first-child {
-        background: #F9FAFB;
-        position: sticky;
-        z-index:3;
-        left:0;
-        top:0;
-    }
+  thead tr > :first-child {
+    background: #f9fafb;
+    position: sticky;
+    // z-index: 3;
+    left: 0;
+    top: 0;
+  }
 
-    tbody tr > :first-child {
-        background:#fff;
-        position: sticky;
-        z-index:1;
-        left:0;
-    }
+  tbody tr > :first-child {
+    background: #fff;
+    position: sticky;
+    // z-index: 1;
+    left: 0;
+  }
 
-    .Table__title {
-        color: #6B7280;
-        font-size: 0.9rem;
-        font-weight: 500;
-    }
-    .Table__text {
-        color: #374151;
-        font-size: 0.9rem;
-        font-weight: 400;
-    }
+  .Table__title {
+    color: #6b7280;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .Table__text {
+    color: #374151;
+    font-size: 0.9rem;
+    font-weight: 400;
+  }
 `;

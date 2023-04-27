@@ -122,7 +122,7 @@ export const constructChart = (data, x, nameKey1, nameKey2) => {
     },
     tooltip: {
       useHTML: true,
-      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      backgroundColor: "rgb(31, 31, 31)",
       formatter: function () {
         const name = this.key;
         const splits = nameKey2.split(".");
