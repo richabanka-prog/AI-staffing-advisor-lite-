@@ -16,6 +16,15 @@ export const formatNumberThousandSeparated = (num) => {
   }).format(num);
 };
 
+export const formatNumberThousandSeparatedWithoutCurrency = (num) => {
+  const options = {
+    maximumFractionDigits: 2,
+    useGrouping: true,
+  };
+  const formattedNumber = num.toLocaleString(undefined, options);
+  return formattedNumber;
+};
+
 export const getFormattedDate = (date) => {
   const formattedDay = new Date(date).toLocaleDateString(undefined, {
     day: "numeric",
@@ -33,7 +42,6 @@ export const getFormattedSpend = (spendAmount) => {
   if (spendAmount === null || spendAmount === undefined || spendAmount === "")
     return "N/A";
 
-  if (spendAmount === 0) return "0";
   const formattedSpend = formatNumberThousandSeparated(spendAmount);
   return formattedSpend;
 };
