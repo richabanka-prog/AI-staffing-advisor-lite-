@@ -1,8 +1,11 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import ChartTooltip from "../../components/common/ChartTooltip";
-import { formatNumberThousandSeparated } from "../../utils/helpers";
+import { ChartTooltip } from "../../components/common";
+import {
+  formatNumberThousandSeparated,
+  formatNumberThousandSeparatedWithoutCurrency,
+} from "../../utils/helpers";
 
 const getDateString = (dateObj) => {
   const dateString = dateObj?.["Date"]?.["value"];
@@ -105,7 +108,7 @@ const getCurrentData = (data, key) => {
   return data.map((item) => item[key]["Current"].value);
 };
 
-export const constructChart = (data, key) => {
+export const constructChart = (data, key, displayKeyValue) => {
   if (!data?.length || !key) {
     return null;
   }
@@ -151,7 +154,10 @@ export const constructChart = (data, key) => {
       formatter: function () {
         const multiSeriesList = this.points.map((point) => ({
           label: point.series.name,
-          value: formatNumberThousandSeparated(point.y),
+          value:
+            displayKeyValue.toLowerCase() === "spend"
+              ? formatNumberThousandSeparated(point.y)
+              : formatNumberThousandSeparatedWithoutCurrency(point.y),
         }));
         return renderToStaticMarkup(
           <ChartTooltip
@@ -191,7 +197,7 @@ export const constructChart = (data, key) => {
     },
     series: [
       {
-        name: "Previous month",
+        name: "Previous period",
         marker: {
           symbol: "circle",
           fillColor: "#4DCFE1",
@@ -202,7 +208,7 @@ export const constructChart = (data, key) => {
         data: getPreviousData(data, key),
       },
       {
-        name: "This month",
+        name: "Current period",
         marker: {
           symbol: "circle",
           fillColor: "#5C6BC0",

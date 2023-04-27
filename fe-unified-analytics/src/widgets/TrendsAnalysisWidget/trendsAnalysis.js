@@ -95,7 +95,8 @@ const TrendAnalysis = ({
   const chartOptions = useMemo(() => {
     if (trendAnalysisData?.length && trendAnalysisOption?.key) {
       const key = trendAnalysisOption.key;
-      const options = constructChart(trendAnalysisData, key);
+      const displayKeyValue = trendAnalysisOption.display;
+      const options = constructChart(trendAnalysisData, key, displayKeyValue);
       return options;
     }
 
