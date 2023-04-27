@@ -100,6 +100,11 @@ export const constructChartOptions = (data) => {
         );
       },
     },
+    plotOptions: {
+      series: {
+        stacking: 'normal'
+      },
+    },
     credits: {
       enabled: false,
     },
