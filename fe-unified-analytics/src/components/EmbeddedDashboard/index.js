@@ -103,8 +103,14 @@ const EmbeddedDashboard = ({
   }, [lookerFilter, isFilterUpdated]);
 
   useEffect(() => {
+<<<<<<< HEAD
     console.log('widget filters', localWidgetFilters);
     console.log('dashboard', dashboard);
+=======
+    console.log('dashboard', dashboard);
+    console.log('widget filters', localWidgetFilters);
+    console.log('update fn', dashboard.updateFilters)
+>>>>>>> eb05a00 (Trend analysis fixes)
     if (!!localWidgetFilters && !!dashboard) {
       console.log('update fn', dashboard.updateFilters)
       dashboard.updateFilters({
