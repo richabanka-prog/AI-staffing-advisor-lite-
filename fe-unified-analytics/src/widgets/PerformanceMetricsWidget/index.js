@@ -8,11 +8,11 @@ import {
   PaginationContainer,
 } from "./styles";
 
-import Title from '../../components/common/Title';
-import Table from '../../components/common/Table';
-import Dropdown from '../../components/common/Dropdown';
-import Pagination from '../../components/common/Pagination';
-import Bullet from '../../components/common/Bullet';
+import Title from "../../components/common/Title";
+import Table from "../../components/common/Table";
+import Dropdown from "../../components/common/Dropdown";
+import Pagination from "../../components/common/Pagination";
+import Bullet from "../../components/common/Bullet";
 
 import PerformanceFilters from "./PerformanceFilters";
 import BudgetSpend from "./BudgetSpend";
@@ -90,7 +90,9 @@ const PerformanceMetrics = ({
             },
             {
               id: 5,
-              element: `${campaign.cpc !== 'No data' ? '$' : ''}${campaign.cpc}`,
+              element: `${campaign.cpc !== "No data" ? "$" : ""}${
+                campaign.cpc
+              }`,
             },
             {
               id: 6,
@@ -98,7 +100,9 @@ const PerformanceMetrics = ({
             },
             {
               id: 7,
-              element: `${campaign.cpa !== 'No data' ? '$' : ''}${campaign.cpa}`,
+              element: `${campaign.cpa !== "No data" ? "$" : ""}${
+                campaign.cpa
+              }`,
             },
             {
               id: 8,
@@ -106,7 +110,9 @@ const PerformanceMetrics = ({
             },
             {
               id: 9,
-              element: `${campaign.cph !== 'No data' ? '$' : ''}${campaign.cph}`,
+              element: `${campaign.cph !== "No data" ? "$" : ""}${
+                campaign.cph
+              }`,
             },
           ],
         });
@@ -153,17 +159,15 @@ const PerformanceMetrics = ({
         />
       </HeaderContainer>
       <Table columns={columns} data={tableData?.data} />
-      {
-        (pageCount > 0) && (
-          <PaginationContainer>
-            <Pagination
-              pageCount={pageCount}
-              currentPage={page}
-              onPageChange={setPage}
-            />
-          </PaginationContainer>
-        )
-      }
+      {pageCount > 0 && (
+        <PaginationContainer>
+          <Pagination
+            pageCount={pageCount}
+            currentPage={page}
+            onPageChange={setPage}
+          />
+        </PaginationContainer>
+      )}
     </PerformanceMetricsContainer>
   );
 };
