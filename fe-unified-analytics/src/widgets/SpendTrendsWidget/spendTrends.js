@@ -4,7 +4,7 @@ import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import styled from "styled-components";
 
-import ChartTooltip from '../../components/common/ChartTooltip'
+import ChartTooltip from "../../components/common/ChartTooltip";
 
 import {
   getCurrentSpendData,
@@ -162,7 +162,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
       events: {
         load: function () {
           const extremeValuesObj = this.yAxis[0].getExtremes();
-          if (extremeValuesObj?.max < budgetCap) {
+          if (extremeValuesObj?.max < Number(budgetCap)) {
             extremeValuesObj.max += budgetCap * 1.1;
           }
           setExtremeValues(extremeValuesObj);
@@ -223,7 +223,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
       lineColor: "#8D8D8D",
       gridLineWidth: 1,
       gridLineColor: "#E0E0E0",
-      max: budgetCap * 1.1,
+      max: !!budgetCap ? budgetCap * 1.1 : extremeValues?.max,
       labels: {
         style: {
           color: "#777777",
@@ -235,18 +235,18 @@ const SpendTrends = ({ data: spendTrendData }) => {
       plotLines: [
         {
           color: "#656565",
-          value: budgetCap,
+          value: Number(budgetCap),
           width: 2,
         },
       ],
       plotBands: [
         {
           color: "rgba(210, 214, 220, 0.3)",
-          from: budgetCap,
+          from: !!budgetCap ? budgetCap : extremeValues?.max,
           to: extremeValues?.max,
           zIndex: 4,
           label: {
-            text: "Max Budget $" + formatNumber(budgetCap), // Content of the label.
+            text: !!budgetCap ? "Max Budget $" + formatNumber(budgetCap) : "", // Content of the label.
             align: "left",
             style: {
               color: "#252F3F",
