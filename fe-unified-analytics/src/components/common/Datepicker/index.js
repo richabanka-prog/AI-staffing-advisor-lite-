@@ -20,6 +20,10 @@ const CustomInput = forwardRef(({ value, label, onClick }, ref) => (
 const Datepicker = ({ selected, onChange }) => {
     const [dateRange, setDateRange] = useState(null);
     const [dateOption, setDateOption] = useState(null);
+    const [prevState, setPrevState] = useState({
+        range: null,
+        option: null
+    });
     const ref = useRef(null);
 
     const onOptionChange = (opt) => {
@@ -49,11 +53,19 @@ const Datepicker = ({ selected, onChange }) => {
     useEffect(() => {
         const thisMonth = DATE_OPTIONS.find(item => item.key === 'this month');
         setDateRange(thisMonth.getDateRange());
-        setDateOption(thisMonth)
+        setDateOption(thisMonth);
+        setPrevState({
+            range: thisMonth.getDateRange(),
+            option: thisMonth
+        })
     }, []);
 
     useEffect(() => {
         if (selected?.length) {
+            const prev = {
+                range: selected,
+                option: null
+            }
             setDateRange(selected);
             const option = DATE_OPTIONS.find((item) => {
                 const dr = item.getDateRange();
@@ -63,13 +75,21 @@ const Datepicker = ({ selected, onChange }) => {
             })
             if (option) {
                 setDateOption(option);
+                prev.option = option;
             } else {
-                setDateOption(DATE_OPTIONS.find(item => item.key === 'custom'))
+                const custom = DATE_OPTIONS.find(item => item.key === 'custom')
+                setDateOption(custom)
+                prev.option = custom;
             }
+            setPrevState(prev)
         } else {
             const thisMonth = DATE_OPTIONS.find(item => item.key === 'this month');
             setDateRange(thisMonth.getDateRange());
             setDateOption(thisMonth)
+            setPrevState({
+                range: thisMonth.getDateRange(),
+                option: thisMonth
+            })
         }
     }, [selected]);
 
@@ -118,6 +138,8 @@ const Datepicker = ({ selected, onChange }) => {
                         <CalendarButton
                             onClick={() => {
                                 ref.current.setOpen(false);
+                                setDateOption(prevState.option)
+                                setDateRange(prevState.range)
                             }}
                         >
                             Cancel
