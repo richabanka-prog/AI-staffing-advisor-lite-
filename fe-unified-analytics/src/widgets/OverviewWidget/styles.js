@@ -16,6 +16,7 @@ export const Widget = styled.div`
   background: #ffffff;
   border-bottom: 1px solid #e2e8f0;
   align-items: center;
+  justify-content: space-between;
   gap: 0.6rem;
 
   &:nth-child(even) {
@@ -66,6 +67,7 @@ export const Label = styled.div`
   font-size: 14px;
   line-height: 24px;
   color: #374151;
+  margin-left: 0.6rem;
 `;
 export const Title = styled.div`
   font-style: normal;
@@ -82,13 +84,15 @@ export const ValueH6 = styled.div`
   line-height: 14px;
   color: #6b7280;
 `;
+
 export const ValueH7Med = styled.div`
   font-weight: 600;
   font-size: 18px;
   color: #252f3f;
 `;
+
 export const Span = styled.div`
-  width: 100%;
+  display: flex;
 `;
 
 export const EmptyData = styled.p`
