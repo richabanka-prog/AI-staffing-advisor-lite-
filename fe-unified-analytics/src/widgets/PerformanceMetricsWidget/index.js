@@ -82,36 +82,39 @@ const PerformanceMetrics = ({
             },
             {
               id: 3,
-              element: campaign.projectedSpend,
+              element:
+                campaign.projectedSpend === "N/A"
+                  ? "-"
+                  : campaign.projectedSpend,
             },
             {
               id: 4,
-              element: campaign.clicks,
+              element: campaign.clicks === "N/A" ? "-" : campaign.clicks,
             },
             {
               id: 5,
-              element: `${campaign.cpc !== "No data" ? "$" : ""}${
-                campaign.cpc
+              element: `${campaign.cpc !== "N/A" ? "$" : ""}${
+                campaign.cpc === "N/A" ? "-" : campaign.cpc
               }`,
             },
             {
               id: 6,
-              element: campaign.applies,
+              element: campaign.applies === "N/A" ? "-" : campaign.applies,
             },
             {
               id: 7,
-              element: `${campaign.cpa !== "No data" ? "$" : ""}${
-                campaign.cpa
+              element: `${campaign.cpa !== "N/A" ? "$" : ""}${
+                campaign.cpa === "N/A" ? "-" : campaign.cpa
               }`,
             },
             {
               id: 8,
-              element: campaign.hires,
+              element: campaign.hires === "N/A" ? "-" : campaign.hires,
             },
             {
               id: 9,
-              element: `${campaign.cph !== "No data" ? "$" : ""}${
-                campaign.cph
+              element: `${campaign.cph !== "N/A" ? "$" : ""}${
+                campaign.cph === "N/A" ? "-" : campaign.cph
               }`,
             },
           ],
