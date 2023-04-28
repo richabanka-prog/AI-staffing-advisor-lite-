@@ -99,13 +99,13 @@ export const constructChart = (
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const formattedDate = formatDate(this.x);
-        const value1 = this.y;
+        const value1 = this.y.toFixed(2);
         if (this.series.name.includes("ratio")) {
           return renderToStaticMarkup(
             <ChartTooltip
               title={formattedDate}
               label={this.series.name}
-              value={getFormattedSpend(value1)}
+              value={value1}
             />
           );
         }

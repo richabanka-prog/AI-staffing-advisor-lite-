@@ -17,6 +17,7 @@ import Bullet from "../../components/common/Bullet";
 import PerformanceFilters from "./PerformanceFilters";
 import BudgetSpend from "./BudgetSpend";
 import { parseColumns, parseMerticsData } from "./helper";
+import { DATE_OPTIONS } from '../../constants/AppConstants'
 
 const COMMON_COLUMNS = [
   "budget spent",
@@ -40,6 +41,7 @@ const PerformanceMetrics = ({
   data,
   options,
   appliedFilter,
+  appliedDateFilter,
   onOptionChange,
 }) => {
   const [metricOption, setMetricOption] = useState("");
@@ -63,8 +65,7 @@ const PerformanceMetrics = ({
 
   const tableData = useMemo(() => {
     if (!!filteredData?.length) {
-      const tData = [];
-      const columns = parseColumns(filteredData);
+      let tData = [];
       const parsedData = parseMerticsData(filteredData);
       parsedData.forEach((campaign) => {
         tData.push({
@@ -82,46 +83,50 @@ const PerformanceMetrics = ({
             },
             {
               id: 3,
-              element: campaign.projectedSpend,
+              element:
+                campaign.projectedSpend === "N/A"
+                  ? "-"
+                  : campaign.projectedSpend,
             },
             {
               id: 4,
-              element: campaign.clicks,
+              element: campaign.clicks === "N/A" ? "-" : campaign.clicks,
             },
             {
               id: 5,
-              element: `${campaign.cpc !== "No data" ? "$" : ""}${
-                campaign.cpc
-              }`,
+              element: `${campaign.cpc !== "N/A" ? "$" : ""}${campaign.cpc === "N/A" ? "-" : campaign.cpc
+                }`,
             },
             {
               id: 6,
-              element: campaign.applies,
+              element: campaign.applies === "N/A" ? "-" : campaign.applies,
             },
             {
               id: 7,
-              element: `${campaign.cpa !== "No data" ? "$" : ""}${
-                campaign.cpa
-              }`,
+              element: `${campaign.cpa !== "N/A" ? "$" : ""}${campaign.cpa === "N/A" ? "-" : campaign.cpa
+                }`,
             },
             {
               id: 8,
-              element: campaign.hires,
+              element: campaign.hires === "N/A" ? "-" : campaign.hires,
             },
             {
               id: 9,
-              element: `${campaign.cph !== "No data" ? "$" : ""}${
-                campaign.cph
-              }`,
+              element: `${campaign.cph !== "N/A" ? "$" : ""}${campaign.cph === "N/A" ? "-" : campaign.cph
+                }`,
             },
           ],
         });
       });
 
-      return { data: tData, columns };
+      if (appliedDateFilter === 'this month' || (DATE_OPTIONS.find(item => item.key === 'this month').getDateFilterString() === appliedDateFilter)) {
+        tData = tData.map(item => ({ id: item.id, elements: item.elements.filter((_, index) => index !== 1 && index !== 2) }))
+      }
+
+      return tData;
     }
     return null;
-  }, [filteredData]);
+  }, [filteredData, appliedDateFilter]);
 
   const pageCount = useMemo(() => {
     if (data?.length) {
@@ -131,8 +136,12 @@ const PerformanceMetrics = ({
   }, [data]);
 
   const columns = useMemo(() => {
-    return [metricOption, ...COMMON_COLUMNS];
-  }, [metricOption]);
+    let cols = [metricOption, ...COMMON_COLUMNS];
+    if (appliedDateFilter === 'this month' || (DATE_OPTIONS.find(item => item.key === 'this month').getDateFilterString() === appliedDateFilter)) {
+      cols = cols.filter((_, index) => (index !== 1 && index !== 2));
+    }
+    return cols;
+  }, [metricOption, appliedDateFilter]);
 
   useEffect(() => {
     if (options?.mainDashboardFilter) {
@@ -158,7 +167,7 @@ const PerformanceMetrics = ({
           onFilterChange={onFilterChange}
         />
       </HeaderContainer>
-      <Table columns={columns} data={tableData?.data} />
+      <Table columns={columns} data={tableData} />
       {pageCount > 0 && (
         <PaginationContainer>
           <Pagination

@@ -89,8 +89,8 @@ export const getLegends = (data, key) => {
 };
 
 export const generateCircles = (data, key) => {
-  return data
-    .sort((a, b) => a[key] - b[key])
+  const sorted = data.sort((a, b) => a[key] - b[key])
+  return sorted
     .map((item, index) => (
       <Circle
         key={index}
@@ -106,7 +106,7 @@ export const generateCircles = (data, key) => {
 export const constructChart = (data, x, nameKey1, nameKey2) => {
   const splits = x.split(".");
   const displayKey = splits[splits.length - 1];
-  console.log("displayKey", displayKey);
+  const sortedByKey2 = [...data].sort((a, b) => a[nameKey2] - b[nameKey2])
 
   return {
     chart: {
@@ -176,7 +176,7 @@ export const constructChart = (data, x, nameKey1, nameKey2) => {
         data: data.map((pub, i) => ({
           name: pub[nameKey1],
           y: pub[x],
-          z: i + 1,
+          z: sortedByKey2.findIndex(item => item[nameKey1] === pub[nameKey1]) + 1,
           color: colors[i],
         })),
       },
