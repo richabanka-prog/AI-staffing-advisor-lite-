@@ -53,9 +53,9 @@ const getPeriodCompareLegend = (option, dateFilter) => {
     const diff = differenceInDays(date2, date1);
     const start = sub(date1, { days: diff });
     const end = sub(date2, { days: diff });
-    periodString = `${format(start, "ddMMM")} - ${format(
+    periodString = `${format(start, "dd MMM")} - ${format(
       end,
-      "ddMMM"
+      "dd MMM"
     )}, ${end.getFullYear()}`;
   }
 
