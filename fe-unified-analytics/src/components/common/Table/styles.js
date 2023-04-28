@@ -24,6 +24,7 @@ export const Table = styled.div`
     padding: 0.7rem 0.5rem;
     min-width: 8rem;
     text-indent: 12px;
+    white-space: nowrap;
   }
 
   thead tr > :first-child {
@@ -45,6 +46,7 @@ export const Table = styled.div`
     color: #6b7280;
     font-size: 0.9rem;
     font-weight: 500;
+    white-space: nowrap;
   }
   .Table__text {
     color: #374151;

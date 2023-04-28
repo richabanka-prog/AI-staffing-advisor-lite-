@@ -14,7 +14,7 @@ export const getAgencyOptions = (hierarchyData) => {
   }
 
   const activeAgencyOptions = hierarchyData.filter(
-    (hierarchyDataObj) => hierarchyDataObj.status === STATUS_OPTIONS.ACTIVE
+    (hierarchyDataObj) => (hierarchyDataObj.status === STATUS_OPTIONS.ACTIVE || hierarchyDataObj.status === STATUS_OPTIONS.PAUSED)
   );
   const mappedAgencyOptions = activeAgencyOptions.map((hierarchyDataObj) => ({
     ...hierarchyDataObj,
@@ -29,7 +29,7 @@ export const getClientOptions = (clientOptions) => {
   }
 
   const activeClientOptions = clientOptions.filter(
-    (companyDataObj) => companyDataObj.status === STATUS_OPTIONS.ACTIVE
+    (companyDataObj) => (companyDataObj.status === STATUS_OPTIONS.ACTIVE || companyDataObj.status === STATUS_OPTIONS.PAUSED)
   );
 
   const mappedClientOptions = activeClientOptions.map((companyDataObj) => ({
@@ -45,7 +45,7 @@ export const getCampaignOptions = (campaignOptions) => {
   }
 
   const activeCampaignOptions = campaignOptions.filter(
-    (campaignDataObj) => campaignDataObj.status === STATUS_OPTIONS.ACTIVE
+    (campaignDataObj) => (campaignDataObj.status === STATUS_OPTIONS.ACTIVE || campaignDataObj.status === STATUS_OPTIONS.PAUSED)
   );
 
   const mappedCampaignOptions = activeCampaignOptions.map(
@@ -63,10 +63,8 @@ export const getJobGroupOptions = (jobGroupOptions) => {
     return JOB_GROUPS;
   }
 
-  console.log("jobGroupOptions", jobGroupOptions);
-
   const activeJobGroupOptions = jobGroupOptions.filter(
-    (jobGroupDataObj) => jobGroupDataObj.status === STATUS_OPTIONS.ACTIVE
+    (jobGroupDataObj) => (jobGroupDataObj.status === STATUS_OPTIONS.ACTIVE || jobGroupDataObj.status === STATUS_OPTIONS.PAUSED)
   );
 
   const mappedJobGroupOptions = activeJobGroupOptions.map(
