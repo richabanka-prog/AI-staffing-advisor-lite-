@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../components/common/ChartTooltip";
 import {
   formatNumber,
-  formatNumberThousandSeparated,
+  formatNumberThousandSeparatedWithoutCurrency,
 } from "../../utils/helpers";
 
 export const parseFunneData = (data) => {
@@ -35,10 +35,18 @@ export const parseFunnelData = (data) => {
       {
         title: "Apply Starts",
         value: formatNumber(apply_start),
-        stat: ctas !== 'No data' ? `${ctas}% CTAS` : ctas,
+        stat: ctas !== "No data" ? `${ctas}% CTAS` : ctas,
       },
-      { title: "Applies", value: formatNumber(applies), stat: cta !== 'No data' ? `${cta}% CTA` : cta },
-      { title: "Hires", value: formatNumber(hires), stat: ath !== 'No data' ? `${ath}% ATH` : ath },
+      {
+        title: "Applies",
+        value: formatNumber(applies),
+        stat: cta !== "No data" ? `${cta}% CTA` : cta,
+      },
+      {
+        title: "Hires",
+        value: formatNumber(hires),
+        stat: ath !== "No data" ? `${ath}% ATH` : ath,
+      },
     ],
     parsedData: { clicks, apply_start, applies, hires },
   };
@@ -78,7 +86,7 @@ export const constructFunnelChart = (data) => {
         return renderToStaticMarkup(
           <ChartTooltip
             title={this.key}
-            label={formatNumberThousandSeparated(this.y)}
+            label={formatNumberThousandSeparatedWithoutCurrency(this.y)}
           />
         );
       },

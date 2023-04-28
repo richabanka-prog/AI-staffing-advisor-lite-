@@ -31,8 +31,8 @@ const MainSummaryWidget = ({ data }) => {
       </SummaryWidgetHeader>
       {overviewData.map((item) => (
         <Widget key={item.title}>
-          <Icon name={item.title.toLowerCase()} />
           <Span>
+            <Icon name={item.title.toLowerCase()} />
             <Label>{item.title}</Label>
             {/* <ValueH6>{e.stats}</ValueH6> */}
           </Span>

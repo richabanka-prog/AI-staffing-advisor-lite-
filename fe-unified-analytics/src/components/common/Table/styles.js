@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const Table = styled.div`
-  max-height: 350px;
+  max-height: 27rem;
   overflow: scroll;
   width: 100%;
 
@@ -14,7 +14,7 @@ export const Table = styled.div`
     background-color: #f9fafb;
     text-transform: capitalize;
     position: sticky;
-    top: 0;
+    top: -1px;
     z-index: 1;
   }
 
@@ -24,7 +24,6 @@ export const Table = styled.div`
     padding: 0.7rem 0.5rem;
     min-width: 8rem;
     text-indent: 12px;
-    white-space: nowrap;
   }
 
   thead tr > :first-child {
