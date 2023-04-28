@@ -25,10 +25,7 @@ import {
 import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
 import Tooltip from "../../components/common/Tooltip";
-<<<<<<< HEAD
 import EmptyText from "../../components/common/EmptyText";
-=======
->>>>>>> 91b6e6d (fix)
 
 variablePie(Highcharts);
 
