@@ -73,8 +73,6 @@ const PublisherAnalysisWidget = ({ data, options }) => {
     }
   }, [options]);
 
-  console.log("chartOptions?.options", chartOptions?.options);
-
   return (
     <PublisherAnalysisContainer>
       <TextContainer>
