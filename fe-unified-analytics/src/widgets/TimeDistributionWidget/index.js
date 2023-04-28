@@ -11,6 +11,7 @@ import {
 import { constructTimeChart } from "./helpers";
 import Title from '../../components/common/Title'
 import Dropdown from '../../components/common/Dropdown'
+import EmptyText from "../../components/common/EmptyText";
 
 
 const CUSTOM_OPTION_STYLE = {
@@ -54,7 +55,7 @@ const TimeDistributionWidget = ({ data, options }) => {
       </HeaderContainer>
       {!timeChartOptions && (
         <EmptyContainer>
-          <Text>No data to display</Text>
+          <EmptyText />
         </EmptyContainer>
       )}
       {!!timeChartOptions && (

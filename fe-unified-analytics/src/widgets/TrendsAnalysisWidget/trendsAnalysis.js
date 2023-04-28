@@ -17,6 +17,7 @@ import {
 } from "./styles";
 import { Text } from "../../components/common/Title/styles";
 import { DATE_OPTIONS } from "../../constants/AppConstants";
+import EmptyText from "../../components/common/EmptyText";
 
 //For looker customisation
 const TrendsAnalysisContainer = styled.div`
@@ -53,9 +54,9 @@ const getPeriodCompareLegend = (option, dateFilter) => {
     const diff = differenceInDays(date2, date1);
     const start = sub(date1, { days: diff });
     const end = sub(date2, { days: diff });
-    periodString = `${format(start, "ddMMM")} - ${format(
+    periodString = `${format(start, "dd MMM")} - ${format(
       end,
-      "ddMMM"
+      "dd MMM"
     )}, ${end.getFullYear()}`;
   }
 
@@ -187,7 +188,7 @@ const TrendAnalysis = ({
         </HeaderContainer>
         {!chartOptions && (
           <EmptyContainer>
-            <Text>No data to display</Text>
+            <EmptyText />
           </EmptyContainer>
         )}
       </TextContainer>

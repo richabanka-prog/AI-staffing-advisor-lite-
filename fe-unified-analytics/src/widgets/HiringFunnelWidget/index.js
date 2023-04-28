@@ -16,6 +16,7 @@ import {
 import { constructFunnelChart, parseFunnelData, isNullData } from "./helper";
 
 import Title from "../../components/common/Title";
+import EmptyText from "../../components/common/EmptyText";
 
 const HiringFunnelWidget = ({ data }) => {
   const chartData = useMemo(() => {
@@ -48,7 +49,7 @@ const HiringFunnelWidget = ({ data }) => {
         </HeaderContainer>
         {!chartData ? (
           <EmptyContainer>
-            <Stat>No data to display</Stat>
+            <EmptyText />
           </EmptyContainer>
         ) : null}
         <StatsContainer>
