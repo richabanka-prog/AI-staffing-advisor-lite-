@@ -17,6 +17,7 @@ import {
 } from "./styles";
 import { Text } from "../../components/common/Title/styles";
 import { DATE_OPTIONS } from "../../constants/AppConstants";
+import EmptyText from "../../components/common/EmptyText";
 
 //For looker customisation
 const TrendsAnalysisContainer = styled.div`
@@ -187,7 +188,7 @@ const TrendAnalysis = ({
         </HeaderContainer>
         {!chartOptions && (
           <EmptyContainer>
-            <Text>No data to display</Text>
+            <EmptyText />
           </EmptyContainer>
         )}
       </TextContainer>

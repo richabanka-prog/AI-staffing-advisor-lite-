@@ -37,30 +37,6 @@ export const SummaryWidgetHeader = styled.div`
   border-bottom: 1px solid #e2e8f0;
   padding-top: 0.5rem;
 `;
-
-// For looker customisation
-//   const Widget = styled.div`
-//   display: flex;
-//   border-left:0px;
-//   border-right:0px;
-//   border-top: 1px solid #e2e8f0;
-//   padding: 16px 4px;
-//   background: #ffffff;
-//   align-items: center;
-// `;
-//   const SummaryWidgetHeader = styled.div`
-//     display: flex;
-//     flex-direction:row;
-//     justify-content:space-between;
-//     background:#fff;
-//     padding: 12px 20px 16px 20px;
-//     border-top-left-radius: 12px;
-//     border-top-right-radius: 12px;
-//     border-left: 0px solid #e2e8f0;
-//     border-right: 0px solid #e2e8f0;
-//     border-top: 0px solid #e2e8f0;
-//   `;
-// For looker customisation ends
 export const Label = styled.div`
   font-style: normal;
   font-weight: 600;
@@ -87,7 +63,8 @@ export const ValueH6 = styled.div`
 
 export const ValueH7Med = styled.div`
   font-weight: 600;
-  font-size: 18px;
+  font-size: 1rem;
+  white-space: nowrap;
   color: #252f3f;
 `;
 

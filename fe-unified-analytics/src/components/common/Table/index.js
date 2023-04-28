@@ -2,6 +2,8 @@ import React from "react";
 
 import { Table as TableStyles } from "./styles";
 
+import EmptyText from "../EmptyText";
+
 const Table = ({ data, columns }) => (
   <TableStyles>
     <table>
@@ -38,7 +40,7 @@ const Table = ({ data, columns }) => (
         {!data?.length && (
           <tr style={{ height: "40vh" }}>
             <td colSpan={columns?.length} style={{ textAlign: "center" }}>
-              <span className="Table__text" style={{ color: '#6b7280' }}>No data to display</span>
+              <EmptyText />
             </td>
           </tr>
         )}

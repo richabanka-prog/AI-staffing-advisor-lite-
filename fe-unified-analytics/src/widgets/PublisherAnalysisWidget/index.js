@@ -25,6 +25,7 @@ import {
 import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
 import Tooltip from "../../components/common/Tooltip";
+import EmptyText from "../../components/common/EmptyText";
 
 variablePie(Highcharts);
 
@@ -92,7 +93,7 @@ const PublisherAnalysisWidget = ({ data, options }) => {
         </HeaderContainer>
         {!chartOptions && (
           <EmptyContainer>
-            <Text>No data to display</Text>
+            <EmptyText />
           </EmptyContainer>
         )}
       </TextContainer>
