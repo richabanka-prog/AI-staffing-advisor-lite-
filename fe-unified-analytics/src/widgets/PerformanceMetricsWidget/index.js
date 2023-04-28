@@ -95,7 +95,12 @@ const PerformanceMetrics = ({
             },
             {
               id: 5,
+<<<<<<< HEAD
               element: campaign.cpc !== "N/A" ? campaign.cpc : "-",
+=======
+              element: `${campaign.cpc !== "N/A" ? "$" : ""}${campaign.cpc === "N/A" ? "-" : campaign.cpc
+                }`,
+>>>>>>> 609fc84 (Bug fixes)
             },
             {
               id: 6,
@@ -103,7 +108,12 @@ const PerformanceMetrics = ({
             },
             {
               id: 7,
+<<<<<<< HEAD
               element: campaign.cpa !== "N/A" ? campaign.cpa : "-",
+=======
+              element: `${campaign.cpa !== "N/A" ? "$" : ""}${campaign.cpa === "N/A" ? "-" : campaign.cpa
+                }`,
+>>>>>>> 609fc84 (Bug fixes)
             },
             {
               id: 8,
@@ -119,9 +129,16 @@ const PerformanceMetrics = ({
       });
 
       if (appliedDateFilter === 'this month' || (DATE_OPTIONS.find(item => item.key === 'this month').getDateFilterString() === appliedDateFilter)) {
+<<<<<<< HEAD
         return tData;
       }
       return tData.map(item => ({ id: item.id, elements: item.elements.filter((_, index) => index !== 2) }))
+=======
+        tData = tData.map(item => ({ id: item.id, elements: item.elements.filter((_, index) => index !== 1 && index !== 2) }))
+      }
+
+      return tData;
+>>>>>>> 609fc84 (Bug fixes)
     }
     return null;
   }, [filteredData, appliedDateFilter]);
