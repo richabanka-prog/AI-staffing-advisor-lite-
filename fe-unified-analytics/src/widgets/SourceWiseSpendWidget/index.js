@@ -15,6 +15,7 @@ import { parseSpends, constructChartOptions } from "./helpers";
 
 import Title from '../../components/common/Title'
 import Tooltip from '../../components/common/Tooltip'
+import EmptyText from "../../components/common/EmptyText";
 
 const SourceWiseSpend = ({ data }) => {
   const chartData = useMemo(() => {
@@ -55,7 +56,7 @@ const SourceWiseSpend = ({ data }) => {
       </HeaderContainer>
       {!chartData && (
         <EmptyContainer>
-          <Text>No data to display</Text>
+          <EmptyText />
         </EmptyContainer>
       )}
       {!!chartData?.options && (

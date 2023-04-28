@@ -14,6 +14,7 @@ import { constructDemographicChart } from "./helpers";
 import Title from '../../components/common/Title';
 import Dropdown from '../../components/common/Dropdown';
 import Loader from '../../components/common/Loader';
+import EmptyText from "../../components/common/EmptyText";
 
 const CUSTOM_OPTION_STYLE = {
   width: "auto",
@@ -76,7 +77,7 @@ const GeographicDistributionWidget = ({ data, options }) => {
       )}
       {!data?.length ? (
         <EmptyContainer>
-          <Text>No data to display</Text>
+          <EmptyText />
         </EmptyContainer>
       ) : null}
       {(!!chartOptions && !isLoading) && (
