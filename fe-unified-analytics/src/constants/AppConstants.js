@@ -130,10 +130,10 @@ export const DATE_OPTIONS = [
     key: "this week",
     display: "This Week",
     getDateRange: () => {
-      return [startOfWeek(new Date()), endOfWeek(new Date())];
+      return [startOfWeek(new Date(), { weekStartsOn: 1 }), endOfWeek(new Date(), { weekStartsOn: 1 })];
     },
     getDateFilterString: () => {
-      return `${formatDate(startOfWeek(new Date()), 'start')} to ${formatDate(endOfWeek(new Date()), 'end')}`
+      return `${formatDate(startOfWeek(new Date(), { weekStartsOn: 1 }), 'start')} to ${formatDate(endOfWeek(new Date(), { weekStartsOn: 1 }), 'end')}`
     }
   },
   {
@@ -141,14 +141,14 @@ export const DATE_OPTIONS = [
     display: "Last week",
     getDateRange: () => {
       const today = new Date();
-      const startOfLastWeek = startOfWeek(subWeeks(today, 1));
-      const endOfLastWeek = endOfWeek(subWeeks(today, 1));
+      const startOfLastWeek = startOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
+      const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
       return [startOfLastWeek, endOfLastWeek];
     },
     getDateFilterString: () => {
       const today = new Date();
-      const startOfLastWeek = startOfWeek(subWeeks(today, 1));
-      const endOfLastWeek = endOfWeek(subWeeks(today, 1));
+      const startOfLastWeek = startOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
+      const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
       return `${formatDate(startOfLastWeek, 'start')} to ${formatDate(endOfLastWeek, 'end')}`
     }
   },
