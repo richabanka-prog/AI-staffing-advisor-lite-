@@ -19,6 +19,7 @@ import { constructChart } from "./helpers";
 
 import Title from '../../components/common/Title';
 import Dropdown from "../../components/common/Dropdown";
+import EmptyText from "../../components/common/EmptyText";
 
 HC_rounded(Highcharts);
 
@@ -110,7 +111,7 @@ const CompareWidget = ({ data, options, onOptionChange }) => {
         </HeaderContainer>
         {!chartOptions || !data || data.length === 0 ? (
           <EmptyContainer>
-            <Text>No data to display</Text>
+            <EmptyText />
           </EmptyContainer>
         ) : null}
       </TextContainer>

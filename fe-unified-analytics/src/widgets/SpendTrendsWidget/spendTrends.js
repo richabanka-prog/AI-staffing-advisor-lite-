@@ -17,6 +17,7 @@ import SpendIcon from "./assets/spend";
 import BudgetCapIcon from "./assets/budgetCap";
 import ProjectedSpendIcon from "./assets/projectedSpend";
 import { formatNumber, getFormattedSpend } from "../../utils/helpers";
+import EmptyText from "../../components/common/EmptyText";
 
 const SpendTrendsWidgetContainer = styled.div`
   padding: 0rem 1.5rem 0.4rem 0.4rem;
@@ -303,7 +304,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
       ) : null}
       {!spendTrendData || spendTrendData.length === 0 ? (
         <EmptyContainer>
-          <Text>No data to display</Text>
+          <EmptyText />
         </EmptyContainer>
       ) : null}
     </SpendTrendsWidgetContainer>

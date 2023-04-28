@@ -25,6 +25,7 @@ import {
 import Title from '../../components/common/Title';
 import Dropdown from '../../components/common/Dropdown';
 import Loader from '../../components/common/Loader';
+import EmptyText from "../../components/common/EmptyText";
 
 variablePie(Highcharts);
 
@@ -121,7 +122,7 @@ const RationalDistributionWidget = ({ data, options }) => {
         </HeaderContainer>
         {!data || data.length === 0 ? (
           <EmptyContainer>
-            <Text>No data to display</Text>
+            <EmptyText />
           </EmptyContainer>
         ) : null}
       </TextContainer>

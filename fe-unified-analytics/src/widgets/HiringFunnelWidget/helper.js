@@ -81,6 +81,7 @@ export const constructFunnelChart = (data) => {
     },
     tooltip: {
       useHTML: true,
+      followPointer: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         return renderToStaticMarkup(
