@@ -10,11 +10,11 @@ import {
 export const parseData = (data) => {
   return data.map((d) => ({
     date: d["view_combined_event.date"].value,
-    spend: d["sponsored_job_count.sponsored_jobs_count"].value,
-    jobs: d["view_combined_event.Spend"].value,
-    clicks: d["view_combined_event.Clicks"].value,
-    cta: d["view_combined_event.CTA"].value,
-    applies: d["view_combined_event.Applies"].value,
+    spend: d["sponsored_job_count.sponsored_jobs_count"].value || 0,
+    jobs: d["view_combined_event.Spend"].value || 0,
+    clicks: d["view_combined_event.Clicks"].value || 0,
+    cta: d["view_combined_event.CTA"].value || 0,
+    applies: d["view_combined_event.Applies"].value || 0,
   }));
 };
 
@@ -113,7 +113,7 @@ export const constructChart = (
         const value2 = sortedData.find(
           (item) =>
             Date.parse(item["view_combined_event.date"].value) === this.x
-        )[key].value;
+        )[key].value || 0;
 
         const seriesValue1 = key === valueKey2 ? value1 : value2;
         const seriesValue2 = key === valueKey1 ? value1 : value2;
