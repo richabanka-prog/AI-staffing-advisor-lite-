@@ -104,6 +104,9 @@ export const generateCircles = (data, key) => {
 };
 
 export const constructChart = (data, x, nameKey1, nameKey2) => {
+  if (!data.every(item => item[x] !== null)) {
+    return null;
+  }
   const splits = x.split(".");
   const displayKey = splits[splits.length - 1];
   const sortedByKey2 = [...data].sort((a, b) => a[nameKey2] - b[nameKey2])
