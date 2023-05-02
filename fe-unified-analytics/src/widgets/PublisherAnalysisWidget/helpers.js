@@ -104,7 +104,7 @@ export const generateCircles = (data, key) => {
 };
 
 export const constructChart = (data, x, nameKey1, nameKey2) => {
-  if (!data.every(item => item[x] !== null)) {
+  if (data.every(item => item[x] === null)) {
     return null;
   }
   const splits = x.split(".");

@@ -1,4 +1,4 @@
-import { formatNumber } from "../../utils/helpers";
+import { formatNumber, formatNumberThousandSeparated } from "../../utils/helpers";
 
 export const parseColumns = (data) => {
   const columns = [];
@@ -26,9 +26,9 @@ export const parseMerticsData = (data) => {
       budget: d["budget"].value,
       spend: d["view_combined_event.Spend"].value || 0,
       clicks: formatNumber(d["view_combined_event.Clicks"].value),
-      cpc: formatNumber(d["view_combined_event.CPC"].value),
+      cpc: formatNumberThousandSeparated(d["view_combined_event.CPC"].value),
       applies: formatNumber(d["view_combined_event.Applies"].value),
-      cpa: formatNumber(d["view_combined_event.CPA"].value),
+      cpa: formatNumberThousandSeparated(d["view_combined_event.CPA"].value),
       cph: formatNumber(d["view_combined_event.CPH"].value),
       hires: formatNumber(d["view_combined_event.Hires"].value),
       status: d["status"].value,

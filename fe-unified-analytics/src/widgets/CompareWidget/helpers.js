@@ -78,7 +78,7 @@ export const constructChart = (
         fillColor: "rgba(198, 208, 255, 0.3)",
         data: sortedData.map((job) => ({
           x: Date.parse(job["view_combined_event.date"].value),
-          y: job[valueKey1].value / job[valueKey2].value,
+          y: (job[valueKey1].value && job[valueKey2].value) ? (job[valueKey1].value / job[valueKey2].value) : 0,
         })),
       },
     ];
@@ -105,7 +105,7 @@ export const constructChart = (
             <ChartTooltip
               title={formattedDate}
               label={this.series.name}
-              value={value1}
+              value={value1.toString()}
             />
           );
         }
@@ -161,6 +161,7 @@ export const constructChart = (
         title: {
           enabled: false,
         },
+        opposite: true,
       },
       {
         title: {
@@ -171,7 +172,7 @@ export const constructChart = (
             color: "#777777",
           },
         },
-        opposite: true,
+        opposite: false,
       },
     ],
     legend: {
