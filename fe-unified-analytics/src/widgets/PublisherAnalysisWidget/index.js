@@ -89,7 +89,7 @@ const PublisherAnalysisWidget = ({ data, options }) => {
             />
           </Filters>
         </HeaderContainer>
-        {!chartOptions && (
+        {!chartOptions?.options && (
           <EmptyContainer>
             <EmptyText />
           </EmptyContainer>
@@ -97,7 +97,7 @@ const PublisherAnalysisWidget = ({ data, options }) => {
       </TextContainer>
       <ChartContainer>
         <LegendsContainer>
-          {chartOptions?.legends?.map((legend) => (
+          {chartOptions?.options && chartOptions?.legends?.map((legend) => (
             <LegendContainer key={legend.name}>
               <Legend color={legend.color} />
               <Tooltip text={legend.name}>
@@ -113,7 +113,7 @@ const PublisherAnalysisWidget = ({ data, options }) => {
               options={chartOptions.options}
             />
           )}
-          {chartOptions?.circles?.map((item) => item)}
+          {chartOptions?.options && chartOptions?.circles?.map((item) => item)}
         </div>
       </ChartContainer>
     </PublisherAnalysisContainer>

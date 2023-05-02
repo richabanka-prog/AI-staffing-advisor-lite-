@@ -86,7 +86,7 @@ const PerformanceMetrics = ({
               element:
                 campaign.projectedSpend === "N/A"
                   ? "-"
-                  : campaign.projectedSpend,
+                  : `$${campaign.projectedSpend}`,
             },
             {
               id: 4,

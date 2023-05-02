@@ -165,8 +165,8 @@ const SpendTrends = ({ data: spendTrendData }) => {
           if (extremeValuesObj?.max < Number(budgetCap)) {
             extremeValuesObj.max += budgetCap * 1.1;
           }
+          this.yAxis[0].setExtremes(extremeValuesObj.min > 0 ? extremeValuesObj.min : 0, extremeValuesObj.max);
           setExtremeValues(extremeValuesObj);
-          this.yAxis[0].setExtremes(extremeValuesObj.min, extremeValuesObj.max);
         },
       },
     },
@@ -223,7 +223,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
       lineColor: "#8D8D8D",
       gridLineWidth: 1,
       gridLineColor: "#E0E0E0",
-      max: !!budgetCap ? budgetCap * 1.1 : extremeValues?.max,
+      max: extremeValues?.max,
       labels: {
         style: {
           color: "#777777",
