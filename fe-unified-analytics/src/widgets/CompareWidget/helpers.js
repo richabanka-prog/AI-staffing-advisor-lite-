@@ -50,7 +50,7 @@ export const constructChart = (
         yAxis: 1,
         data: sortedData.map((spend) => ({
           x: Date.parse(spend["view_combined_event.date"].value),
-          y: spend[valueKey1].value,
+          y: spend[valueKey1].value || 0,
         })),
       },
       {
@@ -62,7 +62,7 @@ export const constructChart = (
         },
         data: sortedData.map((job) => ({
           x: Date.parse(job["view_combined_event.date"].value),
-          y: job[valueKey2].value,
+          y: job[valueKey2].value || 0,
         })),
       },
     ];
@@ -99,7 +99,7 @@ export const constructChart = (
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const formattedDate = formatDate(this.x);
-        const value1 = this.y.toFixed(2);
+        const value1 = Number(this.y.toFixed(2));
         if (this.series.name.includes("ratio")) {
           return renderToStaticMarkup(
             <ChartTooltip
@@ -114,12 +114,10 @@ export const constructChart = (
           (item) =>
             Date.parse(item["view_combined_event.date"].value) === this.x
         )[key].value || 0;
-
         const seriesValue1 = key === valueKey2 ? value1 : value2;
         const seriesValue2 = key === valueKey1 ? value1 : value2;
 
         const currencyKeys = ["spend", "cpa", "cpc"];
-
         const multiSeriesList = [
           {
             label: displayKey1,
