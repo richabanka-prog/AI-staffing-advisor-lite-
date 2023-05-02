@@ -110,7 +110,7 @@ export const DATE_OPTIONS = [
     key: "today",
     display: "Today",
     getDateRange: () => {
-      return [startOfToday(), null];
+      return [startOfToday(), endOfToday()];
     },
     getDateFilterString: () => {
       return `${formatDate(startOfToday(), 'start')} to ${formatDate(endOfToday(), 'end')}`
@@ -120,7 +120,7 @@ export const DATE_OPTIONS = [
     key: "yesterday",
     display: "Yesterday",
     getDateRange: () => {
-      return [startOfYesterday(), null];
+      return [startOfYesterday(), endOfYesterday()];
     },
     getDateFilterString: () => {
       return `${formatDate(startOfYesterday(), 'start')} to ${formatDate(endOfYesterday(), 'end')}`
