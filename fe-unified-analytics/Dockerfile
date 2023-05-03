@@ -1,5 +1,5 @@
 ### STAGE 1: Build ###
-FROM node:14.18.0 as build
+FROM sleavely/node-awscli:14.20 as build
 WORKDIR /usr/src/app
 COPY package.json package-lock.json ./
 RUN npm ci --no-cache
@@ -11,16 +11,6 @@ ENV REACT_APP_SENTRY_ENV=${ENVIRONMENT}
 ARG GIT_REVISION
 ENV REACT_APP_SENTRY_RELEASE=${GIT_REVISION}
 RUN npm run build-vis
-
-RUN echo "deb http://security.debian.org/debian-security bullseye-security main contrib non-free" > /etc/apt/sources.list
-
-RUN apt-get update \
-    && apt-get install -y \
-        wget gettext \
-        curl zip unzip \
-        python3-pip \
-    && rm -rf /var/lib/apt/lists/* \
-    && pip3 install awscli
 
 COPY .aws /root/.aws
 
