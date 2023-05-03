@@ -22,8 +22,6 @@ ARG GIT_REVISION
 ENV REACT_APP_SENTRY_RELEASE=${GIT_REVISION}
 RUN npm run build-vis
 
-
-
 COPY .aws /root/.aws
 
 COPY upload_to_s3.sh /usr/src/app/upload_to_s3.sh

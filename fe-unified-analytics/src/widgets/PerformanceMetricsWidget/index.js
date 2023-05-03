@@ -165,16 +165,18 @@ const PerformanceMetrics = ({
         />
       </HeaderContainer>
       <Table columns={columns} data={tableData} />
-      {pageCount > 0 && (
-        <PaginationContainer>
-          <Pagination
-            pageCount={pageCount}
-            currentPage={page}
-            onPageChange={setPage}
-          />
-        </PaginationContainer>
-      )}
-    </PerformanceMetricsContainer>
+      {
+        pageCount > 0 && (
+          <PaginationContainer>
+            <Pagination
+              pageCount={pageCount}
+              currentPage={page}
+              onPageChange={setPage}
+            />
+          </PaginationContainer>
+        )
+      }
+    </PerformanceMetricsContainer >
   );
 };
 
