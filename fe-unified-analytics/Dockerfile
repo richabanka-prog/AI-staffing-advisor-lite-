@@ -1,5 +1,5 @@
 ### STAGE 1: Build ###
-FROM sleavely/node-awscli:14.x as build
+FROM node:14.21 as build
 WORKDIR /usr/src/app
 COPY package.json package-lock.json ./
 RUN npm ci --no-cache
@@ -11,6 +11,14 @@ ENV REACT_APP_SENTRY_ENV=${ENVIRONMENT}
 ARG GIT_REVISION
 ENV REACT_APP_SENTRY_RELEASE=${GIT_REVISION}
 RUN npm run build-vis
+
+RUN apt-get update \
+    && apt-get install -y \
+        wget gettext \
+        curl zip unzip \
+        python3-pip \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip3 install awscli
 
 COPY .aws /root/.aws
 
