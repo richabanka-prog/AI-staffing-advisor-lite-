@@ -57,8 +57,17 @@ const HiringFunnelWidget = ({ data }) => {
             chartData.stats.map((stat) => (
               <Stats key={stat.title}>
                 <Title text={stat.title} />
-                <Value>{stat.value.toLocaleString("en-US")}</Value>
-                <Stat>{stat.stat || ""}</Stat>
+                {
+                  stat.value != 0 ? (
+                    <>
+                      <Value>{stat.value.toLocaleString("en-US")}</Value>
+                      <Stat>{stat.stat || ""}</Stat>
+                    </>
+                  )
+                    : (
+                      <EmptyText text="No data" />
+                    )
+                }
               </Stats>
             ))}
         </StatsContainer>
