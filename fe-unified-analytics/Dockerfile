@@ -2,15 +2,6 @@
 FROM node:14.20.0 as build
 WORKDIR /usr/src/app
 COPY package.json package-lock.json ./
-RUN npm ci --no-cache
-COPY ./ /usr/src/app
-ARG AWS_PROFILE
-RUN echo "Aws profile is " $AWS_PROFILE
-ARG ENVIRONMENT
-ENV REACT_APP_SENTRY_ENV=${ENVIRONMENT}
-ARG GIT_REVISION
-ENV REACT_APP_SENTRY_RELEASE=${GIT_REVISION}
-RUN npm run build-vis
 
 RUN echo "deb http://security.debian.org/debian-security bullseye-security main contrib non-free" > /etc/apt/sources.list
 
@@ -21,6 +12,19 @@ RUN apt-get update \
         python3-pip \
     && rm -rf /var/lib/apt/lists/* \
     && pip3 install awscli
+    
+    
+RUN npm ci --no-cache
+COPY ./ /usr/src/app
+ARG AWS_PROFILE
+RUN echo "Aws profile is " $AWS_PROFILE
+ARG ENVIRONMENT
+ENV REACT_APP_SENTRY_ENV=${ENVIRONMENT}
+ARG GIT_REVISION
+ENV REACT_APP_SENTRY_RELEASE=${GIT_REVISION}
+RUN npm run build-vis
+
+
 
 COPY .aws /root/.aws
 
