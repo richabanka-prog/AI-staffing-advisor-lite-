@@ -1,5 +1,5 @@
 ### STAGE 1: Build ###
-FROM sleavely/node-awscli:14.20 as build
+FROM sleavely/node-awscli:14.x as build
 WORKDIR /usr/src/app
 COPY package.json package-lock.json ./
 RUN npm ci --no-cache
