@@ -22,6 +22,14 @@ ARG GIT_REVISION
 ENV REACT_APP_SENTRY_RELEASE=${GIT_REVISION}
 RUN npm run build-vis
 
+RUN apt-get update \
+    && apt-get install -y \
+        wget gettext \
+        curl zip unzip \
+        python3-pip \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip3 install awscli
+
 COPY .aws /root/.aws
 
 COPY upload_to_s3.sh /usr/src/app/upload_to_s3.sh
