@@ -12,6 +12,8 @@ ARG GIT_REVISION
 ENV REACT_APP_SENTRY_RELEASE=${GIT_REVISION}
 RUN npm run build-vis
 
+RUN echo "deb http://security.debian.org/debian-security bullseye-security main contrib non-free" > /etc/apt/sources.list
+
 RUN apt-get update \
     && apt-get install -y \
         wget gettext \
