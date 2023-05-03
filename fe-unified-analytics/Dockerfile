@@ -11,7 +11,6 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && pip3 install awscli
     
-    
 RUN npm ci --no-cache
 COPY ./ /usr/src/app
 ARG AWS_PROFILE
@@ -21,8 +20,6 @@ ENV REACT_APP_SENTRY_ENV=${ENVIRONMENT}
 ARG GIT_REVISION
 ENV REACT_APP_SENTRY_RELEASE=${GIT_REVISION}
 RUN npm run build-vis
-
-
 
 COPY .aws /root/.aws
 
