@@ -120,7 +120,7 @@ const PerformanceMetrics = ({
       if (appliedDateFilter === 'this month' || (DATE_OPTIONS.find(item => item.key === 'this month').getDateFilterString() === appliedDateFilter)) {
         return tData;
       }
-      return tData.map(item => ({ id: item.id, elements: item.elements.filter((_, index) => index !== 1 && index !== 2) }))
+      return tData.map(item => ({ id: item.id, elements: item.elements.filter((_, index) => index !== 2) }))
     }
     return null;
   }, [filteredData, appliedDateFilter]);
@@ -137,7 +137,7 @@ const PerformanceMetrics = ({
     if (appliedDateFilter === 'this month' || (DATE_OPTIONS.find(item => item.key === 'this month').getDateFilterString() === appliedDateFilter)) {
       return cols;
     }
-    return cols.filter((_, index) => (index !== 1 && index !== 2));
+    return cols.filter((_, index) => index !== 2);
   }, [metricOption, appliedDateFilter]);
 
   useEffect(() => {
