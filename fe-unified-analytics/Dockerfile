@@ -1,5 +1,5 @@
 ### STAGE 1: Build ###
-FROM node:14.21 as build
+FROM node:14.21.0 as build
 WORKDIR /usr/src/app
 COPY package.json package-lock.json ./
 
