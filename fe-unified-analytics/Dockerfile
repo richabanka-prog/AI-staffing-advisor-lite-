@@ -3,8 +3,6 @@ FROM node:14.21 as build
 WORKDIR /usr/src/app
 COPY package.json package-lock.json ./
 
-RUN echo "deb http://security.debian.org/debian-security bullseye-security main contrib non-free" > /etc/apt/sources.list
-
 RUN apt-get update \
     && apt-get install -y \
         wget gettext \
