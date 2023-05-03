@@ -54,7 +54,7 @@ export const Circle = styled.div`
   border-radius: 50%;
   background: transparent;
   /* mix-blend-mode: difference; */
-  border: 2px solid rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(0, 0, 0, 0.1);
   pointer-events: none;
   /* border: 1px solid #A4A4A4; */
 

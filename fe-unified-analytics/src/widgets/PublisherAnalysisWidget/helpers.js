@@ -17,8 +17,9 @@ const colors = [
   "#96A0FF",
 ];
 
-export const parseData = (data) => {
+export const parseData = (data, sortKey) => {
   const publisherData = [];
+  data.sort((a, b) => b[sortKey].value - a[sortKey].value);
   if (data.length <= 5) {
     data.forEach((pub) => {
       if (!!pub["view_combined_event.final_publisher_name"].value) {
@@ -179,7 +180,7 @@ export const constructChart = (data, x, nameKey1, nameKey2) => {
         data: data.map((pub, i) => ({
           name: pub[nameKey1],
           y: pub[x],
-          z: sortedByKey2.findIndex(item => item[nameKey1] === pub[nameKey1]) + 1,
+          z: sortedByKey2.findIndex(item => item[nameKey1] === pub[nameKey1]) + 2,
           color: colors[i],
         })),
       },
