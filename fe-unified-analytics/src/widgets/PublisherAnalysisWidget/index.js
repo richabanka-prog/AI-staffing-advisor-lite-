@@ -38,10 +38,10 @@ const PublisherAnalysisWidget = ({ data, options }) => {
 
   const chartOptions = useMemo(() => {
     if (!!data?.length && compareOption) {
-      const parsedData = parseData(data);
       const [valueKey1, valueKey2] = compareOption.keys;
+      const parsedData = parseData(data, valueKey1);
       const sorted = [...parsedData].sort(
-        (a, b) => a[valueKey1] - b[valueKey1]
+        (a, b) => b[valueKey1] - a[valueKey1]
       );
       const options = constructChart(
         sorted,
