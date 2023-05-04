@@ -42,6 +42,12 @@ export const Campaign = styled.div`
   padding-left: 1rem;
 `;
 export const PaginationContainer = styled.div`
-  align-self: flex-end;
-  padding-right: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 1rem;
+  border: 1px solid #EDF2F7;
+`;
+export const Body = styled.div`
+  border: 1px solid #EDF2F7
 `;

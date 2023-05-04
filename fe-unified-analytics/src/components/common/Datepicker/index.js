@@ -107,12 +107,15 @@ const Datepicker = ({ selected, onChange }) => {
                 maxDate={new Date()}
                 calendarStartDay={1}
                 onChange={(d) => {
+                    const selectsRange = dateOption?.key !== 'today' && dateOption?.key !== 'yesterday';
                     if (!Array.isArray(d)) {
                         setDateOption(DATE_OPTIONS.find(item => item.key === 'custom'));
                         setDateRange([d])
                     } else {
                         setDateRange(d)
-
+                        if (selectsRange) {
+                            setDateOption(DATE_OPTIONS.find(item => item.key === 'custom'));
+                        }
                     }
                 }}
                 monthsShown={2}
