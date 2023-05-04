@@ -5,6 +5,7 @@ import { arrowDownSolid } from "../../../assets/icons";
 import { DropdownContainer, Button, OptionsContainer, Option } from "./styles";
 
 import useOnClickOutside from "../../../utils/useOnClickOutside";
+import Tooltip from "../Tooltip";
 
 const Dropdown = ({
   options,
@@ -42,7 +43,12 @@ const Dropdown = ({
         active={isDropdownActive}
         onClick={() => toggleDropdown(!isDropdownActive)}
       >
-        {displayFormatter(displayValue)}
+        <Tooltip text={displayValue} position="bottom">
+          {
+            typeof displayFormatter(displayValue) === 'string' ? (displayValue.length > 25 ? `${displayValue.substring(0, 25)}...` : displayValue) :
+              displayFormatter(displayValue)
+          }
+        </Tooltip>
         <img src={arrowDownSolid} alt="down arrow" />
       </Button>
       {isDropdownActive && (
