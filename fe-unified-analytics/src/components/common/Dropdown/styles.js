@@ -42,7 +42,7 @@ export const Option = styled.div`
   cursor: pointer;
   min-width: 10rem;
   width: auto;
-  word-break: break-all;
+  /* word-break: break-all; */
 
   &:hover {
     background-color: #edf2f7;
