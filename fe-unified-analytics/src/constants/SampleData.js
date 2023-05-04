@@ -1,1054 +1,1419 @@
 export const SPEND_TRENDS_DATA = [
     {
         "view_combined_event.date": {
-            "value": "2023-04-05"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 999700,
-            "rendered": "999,700",
-            "filterable_value": "999700.0"
+            "value": "2023-05-01"
         },
         "view_combined_event.Spend": {
-            "value": 11260.496091199813,
-            "rendered": "11,260.50"
+            "value": 73643.11379894469,
+            "rendered": "73,643.11"
+        },
+        "client_info.total_client_budget": {
+            "value": 9292188,
+            "rendered": "9,292,188",
+            "filterable_value": "9292188.0"
         },
         "cumulative_spend": {
-            "value": 11260.496091199813,
-            "rendered": "11260.496091199813"
+            "rendered": "73643.11379894469",
+            "value": 73643.11379894469
         },
         "date_difference": {
-            "value": 0,
-            "rendered": "11260.496091199813"
-        },
-        "final_spend_calc": {
-            "value": 11260.496091199813,
-            "rendered": "11260.496091199813"
-        },
-        "budget": {
-            "value": 1228300,
-            "rendered": "1228300"
+            "rendered": "0",
+            "value": 0
         },
         "projected_spend": {
-            "value": 218664.25586684662,
-            "rendered": "218664.25586684662"
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "73643.11379894469",
+            "value": 73643.11379894469
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-06"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 1228300,
-            "rendered": "1,228,300",
-            "filterable_value": "1228300.0"
+            "value": "2023-05-02"
         },
         "view_combined_event.Spend": {
-            "value": 10749.396518106569,
-            "rendered": "10,749.40"
+            "value": 13509.800028569058,
+            "rendered": "13,509.80"
         },
-        "date_difference": {
-            "value": 0,
-            "rendered": "11260.496091199813"
-        },
-        "final_spend_calc": {
-            "value": 22009.892609306382,
-            "rendered": "11260.496091199813"
+        "client_info.total_client_budget": {
+            "value": 9225388,
+            "rendered": "9,225,388",
+            "filterable_value": "9225388.0"
         },
         "cumulative_spend": {
-            "value": 22009.892609306382,
-            "rendered": "22009.892609306382"
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
         },
-        "budget": {
-            "value": 1228300,
-            "rendered": "1228300"
+        "date_difference": {
+            "rendered": "0",
+            "value": 0
         },
         "projected_spend": {
-            "value": 218664.25586684662,
-            "rendered": "218664.25586684662"
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-07"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 1208300,
-            "rendered": "1,208,300",
-            "filterable_value": "1208300.0"
+            "value": "2023-05-03"
         },
         "view_combined_event.Spend": {
-            "value": 13390.049534439095,
-            "rendered": "13,390.05"
+            "value": null,
+            "filterable_value": "NULL"
         },
-        "date_difference": {
-            "value": 0,
-            "rendered": "11260.496091199813"
-        },
-        "final_spend_calc": {
-            "value": 35399.94214374547,
-            "rendered": "11260.496091199813"
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
         },
         "cumulative_spend": {
-            "value": 35399.94214374547,
-            "rendered": "35399.94214374547"
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
         },
-        "budget": {
-            "value": 1228300,
-            "rendered": "1228300"
+        "date_difference": {
+            "rendered": "1",
+            "value": 1
         },
         "projected_spend": {
-            "value": 218664.25586684662,
-            "rendered": "218664.25586684662"
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "130729.37074127063",
+            "value": 130729.37074127063
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-08"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 1228300,
-            "rendered": "1,228,300",
-            "filterable_value": "1228300.0"
+            "value": "2023-05-04"
         },
         "view_combined_event.Spend": {
-            "value": 12893.377966425896,
-            "rendered": "12,893.38"
+            "value": null,
+            "filterable_value": "NULL"
         },
-        "date_difference": {
-            "value": 1,
-            "rendered": "11260.496091199813"
-        },
-        "final_spend_calc": {
-            "value": 48293.32011017137,
-            "rendered": "11260.496091199813"
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
         },
         "cumulative_spend": {
-            "value": 48293.32011017137,
-            "rendered": "48293.32011017137"
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
         },
-        "budget": {
-            "value": 1228300,
-            "rendered": "1228300"
+        "date_difference": {
+            "rendered": "2",
+            "value": 2
         },
         "projected_spend": {
-            "value": 218664.25586684662,
-            "rendered": "218664.25586684662"
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "174305.8276550275",
+            "value": 174305.8276550275
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-09"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 1020300,
-            "rendered": "1,020,300",
-            "filterable_value": "1020300.0"
+            "value": "2023-05-05"
         },
         "view_combined_event.Spend": {
-            "value": 11595.81101322795,
-            "rendered": "11,595.81"
+            "value": null,
+            "filterable_value": "NULL"
         },
-        "date_difference": {
-            "value": 2,
-            "rendered": "11260.496091199813"
-        },
-        "final_spend_calc": {
-            "value": 59889.13112339932,
-            "rendered": "11260.496091199813"
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
         },
         "cumulative_spend": {
-            "value": 59889.13112339932,
-            "rendered": "59889.13112339932"
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
         },
-        "budget": {
-            "value": 1228300,
-            "rendered": "1228300"
+        "date_difference": {
+            "rendered": "3",
+            "value": 3
         },
         "projected_spend": {
-            "value": 218664.25586684662,
-            "rendered": "218664.25586684662"
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "217882.28456878435",
+            "value": 217882.28456878435
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-10"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 990300,
-            "rendered": "990,300",
-            "filterable_value": "990300.0"
+            "value": "2023-05-06"
         },
         "view_combined_event.Spend": {
-            "value": 18343.701472222223,
-            "rendered": "18,343.70"
+            "value": null,
+            "filterable_value": "NULL"
         },
-        "date_difference": {
-            "value": 3,
-            "rendered": "11260.496091199813"
-        },
-        "final_spend_calc": {
-            "value": 78232.83259562154,
-            "rendered": "11260.496091199813"
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
         },
         "cumulative_spend": {
-            "value": 78232.83259562154,
-            "rendered": "78232.83259562154"
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
         },
-        "budget": {
-            "value": 1228300,
-            "rendered": "1228300"
+        "date_difference": {
+            "rendered": "4",
+            "value": 4
         },
         "projected_spend": {
-            "value": 218664.25586684662,
-            "rendered": "218664.25586684662"
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "261458.74148254126",
+            "value": 261458.74148254126
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-04-11"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 954700,
-            "rendered": "954,700",
-            "filterable_value": "954700.0"
+            "value": "2023-05-07"
         },
         "view_combined_event.Spend": {
-            "value": 1944.061222222222,
-            "rendered": "1,944.06"
+            "value": null,
+            "filterable_value": "NULL"
         },
-        "date_difference": {
-            "value": 4,
-            "rendered": "11260.496091199813"
-        },
-        "final_spend_calc": {
-            "value": 80176.89381784377,
-            "rendered": "11260.496091199813"
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
         },
         "cumulative_spend": {
-            "value": 80176.89381784377,
-            "rendered": "80176.89381784377"
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
         },
-        "budget": {
-            "value": 1228300,
-            "rendered": "1228300"
+        "date_difference": {
+            "rendered": "5",
+            "value": 5
         },
         "projected_spend": {
-            "value": 218664.25586684662,
-            "rendered": "218664.25586684662"
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "305035.1983962981",
+            "value": 305035.1983962981
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-08"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "6",
+            "value": 6
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "348611.655310055",
+            "value": 348611.655310055
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-09"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "7",
+            "value": 7
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "392188.1122238119",
+            "value": 392188.1122238119
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-10"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "8",
+            "value": 8
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "435764.56913756876",
+            "value": 435764.56913756876
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-11"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "9",
+            "value": 9
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "479341.0260513256",
+            "value": 479341.0260513256
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-12"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "10",
+            "value": 10
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "522917.4829650825",
+            "value": 522917.4829650825
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-13"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "11",
+            "value": 11
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "566493.9398788393",
+            "value": 566493.9398788393
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-14"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "12",
+            "value": 12
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "610070.3967925962",
+            "value": 610070.3967925962
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-15"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "13",
+            "value": 13
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "653646.8537063531",
+            "value": 653646.8537063531
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-16"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "14",
+            "value": 14
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "697223.31062011",
+            "value": 697223.31062011
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-17"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "15",
+            "value": 15
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "740799.7675338669",
+            "value": 740799.7675338669
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-18"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "16",
+            "value": 16
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "784376.2244476238",
+            "value": 784376.2244476238
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-19"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "17",
+            "value": 17
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "827952.6813613807",
+            "value": 827952.6813613807
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-20"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "18",
+            "value": 18
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "871529.1382751374",
+            "value": 871529.1382751374
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-21"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "19",
+            "value": 19
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "915105.5951888943",
+            "value": 915105.5951888943
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-22"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "20",
+            "value": 20
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "958682.0521026512",
+            "value": 958682.0521026512
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-23"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "21",
+            "value": 21
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "1002258.5090164081",
+            "value": 1002258.5090164081
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-24"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "22",
+            "value": 22
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "1045834.965930165",
+            "value": 1045834.965930165
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-25"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "23",
+            "value": 23
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "1089411.422843922",
+            "value": 1089411.422843922
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-26"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "24",
+            "value": 24
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "1132987.8797576786",
+            "value": 1132987.8797576786
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-27"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "25",
+            "value": 25
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "1176564.3366714355",
+            "value": 1176564.3366714355
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-28"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "26",
+            "value": 26
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "1220140.7935851924",
+            "value": 1220140.7935851924
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-29"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "27",
+            "value": 27
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "1263717.2504989496",
+            "value": 1263717.2504989496
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-30"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "28",
+            "value": 28
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "1307293.7074127065",
+            "value": 1307293.7074127065
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-05-31"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "87152.91382751375",
+            "value": 87152.91382751375
+        },
+        "date_difference": {
+            "rendered": "29",
+            "value": 29
+        },
+        "projected_spend": {
+            "rendered": "1350870.1643264631",
+            "value": 1350870.1643264631
+        },
+        "slope": {
+            "rendered": "1263717.2504989493",
+            "value": 1263717.2504989493
+        },
+        "final_spend_calc": {
+            "rendered": "1350870.164326463",
+            "value": 1350870.164326463
+        },
+        "budget": {
+            "rendered": "9292188",
+            "value": 9292188
         }
     }
 ]
 
 export const PERFORMANCE_METRICS = [
     {
-        "name": {
-            "value": "USA - Tier 1",
-            "filterable_value": "\"USA - Tier 1\""
+        "campaign_info.campaign_name": {
+            "value": "PPC Jobs"
         },
-        "status": {
+        "campaign_info.campaign_status": {
             "value": "A"
         },
-        "budget": {
-            "value": 274000,
-            "rendered": "274,000",
-            "filterable_value": "274000.0"
+        "client_info.total_client_budget": {
+            "value": 165000,
+            "rendered": "165,000",
+            "filterable_value": "165000.0"
         },
         "view_combined_event.Clicks": {
-            "value": 4408,
-            "rendered": "4,408"
-        },
-        "view_combined_event.CPC": {
-            "value": 2.2855542776131927,
-            "rendered": "2.29"
+            "value": 6535,
+            "rendered": "6,535"
         },
         "view_combined_event.Applies": {
-            "value": 99,
-            "rendered": "99"
-        },
-        "view_combined_event.CPA": {
-            "value": 101.76488137089854,
-            "rendered": "101.76"
-        },
-        "view_combined_event.Hires": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPH": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Spend": {
-            "value": 10074.723255718955,
-            "rendered": "10,074.72"
-        },
-        "projected_spend": {
-            "value": 60448.33953431373,
-            "rendered": "60448.33953431373"
-        }
-    },
-    {
-        "name": {
-            "value": "USA"
-        },
-        "status": {
-            "value": "P"
-        },
-        "budget": {
-            "value": 208000,
-            "rendered": "208,000",
-            "filterable_value": "208000.0"
-        },
-        "view_combined_event.Clicks": {
-            "value": 0,
-            "rendered": "0"
+            "value": 425,
+            "rendered": "425"
         },
         "view_combined_event.CPC": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Applies": {
-            "value": 0,
-            "rendered": "0"
+            "value": 0.3152803833713137,
+            "rendered": "0.32"
         },
         "view_combined_event.CPA": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
+            "value": 4.8478995419565525,
+            "rendered": "4.85"
         },
         "view_combined_event.Hires": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPH": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Spend": {
-            "value": 0,
-            "rendered": "0.00",
-            "filterable_value": "0.0"
-        },
-        "projected_spend": {
-            "value": 0,
-            "rendered": "0"
-        }
-    },
-    {
-        "name": {
-            "value": "USA - Tier 3",
-            "filterable_value": "\"USA - Tier 3\""
-        },
-        "status": {
-            "value": "A"
-        },
-        "budget": {
-            "value": 190000,
-            "rendered": "190,000",
-            "filterable_value": "190000.0"
-        },
-        "view_combined_event.Clicks": {
-            "value": 2635,
-            "rendered": "2,635"
-        },
-        "view_combined_event.CPC": {
-            "value": 2.633542319427856,
-            "rendered": "2.63"
-        },
-        "view_combined_event.Applies": {
-            "value": 97,
-            "rendered": "97"
-        },
-        "view_combined_event.CPA": {
-            "value": 71.5400413576536,
-            "rendered": "71.54"
-        },
-        "view_combined_event.Hires": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPH": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Spend": {
-            "value": 6939.3840116924,
-            "rendered": "6,939.38"
-        },
-        "projected_spend": {
-            "value": 41636.3040701544,
-            "rendered": "41636.3040701544"
-        }
-    },
-    {
-        "name": {
-            "value": "USA - Tier 4",
-            "filterable_value": "\"USA - Tier 4\""
-        },
-        "status": {
-            "value": "A"
-        },
-        "budget": {
-            "value": 122000,
-            "rendered": "122,000",
-            "filterable_value": "122000.0"
-        },
-        "view_combined_event.Clicks": {
-            "value": 3599,
-            "rendered": "3,599"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.3082784801333702,
-            "rendered": "1.31"
-        },
-        "view_combined_event.Applies": {
-            "value": 81,
-            "rendered": "81"
-        },
-        "view_combined_event.CPA": {
-            "value": 58.12955864197531,
-            "rendered": "58.13"
-        },
-        "view_combined_event.Hires": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPH": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Spend": {
-            "value": 4708.49425,
-            "rendered": "4,708.49"
-        },
-        "projected_spend": {
-            "value": 28250.9655,
-            "rendered": "28250.9655"
-        }
-    },
-    {
-        "name": {
-            "value": "USA - Tier 2",
-            "filterable_value": "\"USA - Tier 2\""
-        },
-        "status": {
-            "value": "A"
-        },
-        "budget": {
-            "value": 121400,
-            "rendered": "121,400",
-            "filterable_value": "121400.0"
-        },
-        "view_combined_event.Clicks": {
-            "value": 4347,
-            "rendered": "4,347"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.4452116914042632,
-            "rendered": "1.45"
-        },
-        "view_combined_event.Applies": {
-            "value": 113,
-            "rendered": "113"
-        },
-        "view_combined_event.CPA": {
-            "value": 55.59588692508259,
-            "rendered": "55.6"
-        },
-        "view_combined_event.Hires": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPH": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Spend": {
-            "value": 6282.335222534332,
-            "rendered": "6,282.34"
-        },
-        "projected_spend": {
-            "value": 37694.011335206,
-            "rendered": "37694.011335206"
-        }
-    },
-    {
-        "name": {
-            "value": "Australia"
-        },
-        "status": {
-            "value": "P"
-        },
-        "budget": {
-            "value": 89000,
-            "rendered": "89,000",
-            "filterable_value": "89000.0"
-        },
-        "view_combined_event.Clicks": {
-            "value": 608,
-            "rendered": "608"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.0616397381320952,
-            "rendered": "1.06"
-        },
-        "view_combined_event.Applies": {
-            "value": 24,
-            "rendered": "24"
-        },
-        "view_combined_event.CPA": {
-            "value": 26.894873366013076,
-            "rendered": "26.89"
-        },
-        "view_combined_event.Hires": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPH": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Spend": {
-            "value": 645.4769607843139,
-            "rendered": "645.48"
-        },
-        "projected_spend": {
-            "value": 3872.861764705883,
-            "rendered": "3872.861764705883"
-        }
-    },
-    {
-        "name": {
-            "value": "Japan"
-        },
-        "status": {
-            "value": "P"
-        },
-        "budget": {
-            "value": 40000,
-            "rendered": "40,000",
-            "filterable_value": "40000.0"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1412,
-            "rendered": "1,412"
-        },
-        "view_combined_event.CPC": {
-            "value": 25.888810198300284,
-            "rendered": "25.89"
-        },
-        "view_combined_event.Applies": {
-            "value": 366,
-            "rendered": "366"
-        },
-        "view_combined_event.CPA": {
-            "value": 99.87704918032787,
-            "rendered": "99.88"
-        },
-        "view_combined_event.Hires": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPH": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Spend": {
-            "value": 36555,
-            "rendered": "36,555.00",
-            "filterable_value": "36555.0"
-        },
-        "projected_spend": {
-            "value": 219330,
-            "rendered": "219330"
-        }
-    },
-    {
-        "name": {
-            "value": "United Kingdom"
-        },
-        "status": {
-            "value": "P"
-        },
-        "budget": {
-            "value": 36000,
-            "rendered": "36,000",
-            "filterable_value": "36000.0"
-        },
-        "view_combined_event.Clicks": {
-            "value": 36,
-            "rendered": "36"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.022549019607843137,
-            "rendered": "0.02"
-        },
-        "view_combined_event.Applies": {
-            "value": 1,
-            "rendered": "1"
-        },
-        "view_combined_event.CPA": {
-            "value": 0.8117647058823529,
-            "rendered": "0.81"
-        },
-        "view_combined_event.Hires": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPH": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Spend": {
-            "value": 0.8117647058823529,
-            "rendered": "0.81"
-        },
-        "projected_spend": {
-            "value": 4.870588235294117,
-            "rendered": "4.870588235294117"
-        }
-    },
-    {
-        "name": {
-            "value": "Canada"
-        },
-        "status": {
-            "value": "A"
-        },
-        "budget": {
-            "value": 34000,
-            "rendered": "34,000",
-            "filterable_value": "34000.0"
-        },
-        "view_combined_event.Clicks": {
-            "value": 313,
-            "rendered": "313"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.2072322379431006,
-            "rendered": "1.21"
-        },
-        "view_combined_event.Applies": {
-            "value": 33,
-            "rendered": "33"
-        },
-        "view_combined_event.CPA": {
-            "value": 11.450414862914863,
-            "rendered": "11.45"
-        },
-        "view_combined_event.Hires": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPH": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Spend": {
-            "value": 377.86369047619047,
-            "rendered": "377.86"
-        },
-        "projected_spend": {
-            "value": 2267.182142857143,
-            "rendered": "2267.182142857143"
-        }
-    },
-    {
-        "name": {
-            "value": "Brazil"
-        },
-        "status": {
-            "value": "P"
-        },
-        "budget": {
-            "value": 32000,
-            "rendered": "32,000",
-            "filterable_value": "32000.0"
-        },
-        "view_combined_event.Clicks": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPC": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Applies": {
-            "value": 3,
-            "rendered": "3"
-        },
-        "view_combined_event.CPA": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Hires": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPH": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Spend": {
-            "value": 0,
-            "rendered": "0.00",
-            "filterable_value": "0.0"
-        },
-        "projected_spend": {
-            "value": 0,
-            "rendered": "0"
-        }
-    },
-    {
-        "name": {
-            "value": "New Zealand"
-        },
-        "status": {
-            "value": "P"
-        },
-        "budget": {
-            "value": 20000,
-            "rendered": "20,000",
-            "filterable_value": "20000.0"
-        },
-        "view_combined_event.Clicks": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPC": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Applies": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPA": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Hires": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPH": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Spend": {
-            "value": 0,
-            "rendered": "0.00",
-            "filterable_value": "0.0"
-        },
-        "projected_spend": {
-            "value": 0,
-            "rendered": "0"
-        }
-    },
-    {
-        "name": {
-            "value": "Argentina"
-        },
-        "status": {
-            "value": "P"
-        },
-        "budget": {
-            "value": 15000,
-            "rendered": "15,000",
-            "filterable_value": "15000.0"
-        },
-        "view_combined_event.Clicks": {
-            "value": 23,
-            "rendered": "23"
-        },
-        "view_combined_event.CPC": {
-            "value": 2.3217391304347825,
-            "rendered": "2.32"
-        },
-        "view_combined_event.Applies": {
-            "value": 1,
-            "rendered": "1"
-        },
-        "view_combined_event.CPA": {
-            "value": 53.4,
-            "rendered": "53.4"
-        },
-        "view_combined_event.Hires": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPH": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Spend": {
-            "value": 53.4,
-            "rendered": "53.40"
-        },
-        "projected_spend": {
-            "value": 320.4,
-            "rendered": "320.4"
-        }
-    },
-    {
-        "name": {
-            "value": "Canada"
-        },
-        "status": {
-            "value": "P"
-        },
-        "budget": {
-            "value": 12800,
-            "rendered": "12,800",
-            "filterable_value": "12800.0"
-        },
-        "view_combined_event.Clicks": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPC": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Applies": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPA": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Hires": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPH": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Spend": {
-            "value": 0,
-            "rendered": "0.00",
-            "filterable_value": "0.0"
-        },
-        "projected_spend": {
-            "value": 0,
-            "rendered": "0"
-        }
-    },
-    {
-        "name": {
-            "value": "Spain"
-        },
-        "status": {
-            "value": "P"
-        },
-        "budget": {
-            "value": 5000,
-            "rendered": "5,000",
-            "filterable_value": "5000.0"
-        },
-        "view_combined_event.Clicks": {
-            "value": 6,
-            "rendered": "6"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.06666666666666667,
-            "rendered": "0.07"
-        },
-        "view_combined_event.Applies": {
-            "value": 3,
-            "rendered": "3"
-        },
-        "view_combined_event.CPA": {
-            "value": 0.13333333333333333,
-            "rendered": "0.13"
-        },
-        "view_combined_event.Hires": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPH": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Spend": {
-            "value": 0.39999999999999997,
-            "rendered": "0.40"
-        },
-        "projected_spend": {
-            "value": 2.3999999999999995,
-            "rendered": "2.3999999999999995"
-        }
-    },
-    {
-        "name": {
-            "value": "USA"
-        },
-        "status": {
-            "value": "A"
-        },
-        "budget": {
-            "value": 3900,
-            "rendered": "3,900",
-            "filterable_value": "3900.0"
-        },
-        "view_combined_event.Clicks": {
-            "value": 169,
-            "rendered": "169"
-        },
-        "view_combined_event.CPC": {
-            "value": 2,
-            "rendered": "2.",
-            "filterable_value": "2.0"
-        },
-        "view_combined_event.Applies": {
-            "value": 5,
-            "rendered": "5"
-        },
-        "view_combined_event.CPA": {
-            "value": 67.6,
-            "rendered": "67.6"
-        },
-        "view_combined_event.Hires": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPH": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Spend": {
-            "value": 338,
-            "rendered": "338.00",
-            "filterable_value": "338.0"
-        },
-        "projected_spend": {
-            "value": 2028,
-            "rendered": "2028"
-        }
-    },
-    {
-        "name": {
             "value": null,
             "filterable_value": "NULL"
         },
-        "status": {
+        "view_combined_event.CPH": {
             "value": null,
             "filterable_value": "NULL"
         },
-        "budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Clicks": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPC": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Applies": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPA": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Hires": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPH": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
         "view_combined_event.Spend": {
-            "value": 0,
-            "rendered": "0.00",
-            "filterable_value": "0.0"
+            "value": 2060.357305331535,
+            "rendered": "2,060.36"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 43400,
+            "rendered": "43,400",
+            "filterable_value": "43400.0"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": 6535,
+            "rendered": "6,535"
+        },
+        "budget": {
+            "rendered": "43400",
+            "value": 43400
+        },
+        "name": {
+            "rendered": "PPC Jobs",
+            "value": "PPC Jobs"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
         },
         "projected_spend": {
-            "value": 0,
-            "rendered": "0"
+            "rendered": "21290.358821759193",
+            "value": 21290.358821759193
         }
     },
     {
+        "campaign_info.campaign_name": {
+            "value": "Boost Campaigns"
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "client_info.total_client_budget": {
+            "value": 165000,
+            "rendered": "165,000",
+            "filterable_value": "165000.0"
+        },
+        "view_combined_event.Clicks": {
+            "value": 5119,
+            "rendered": "5,119"
+        },
+        "view_combined_event.Applies": {
+            "value": 371,
+            "rendered": "371"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.38208088626601905,
+            "rendered": "0.38"
+        },
+        "view_combined_event.CPA": {
+            "value": 5.2718923363766885,
+            "rendered": "5.27"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 1955.8720567957514,
+            "rendered": "1,955.87"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 62000,
+            "rendered": "62,000",
+            "filterable_value": "62000.0"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": 5119,
+            "rendered": "5,119"
+        },
+        "budget": {
+            "rendered": "62000",
+            "value": 62000
+        },
         "name": {
+            "rendered": "Boost Campaigns",
+            "value": "Boost Campaigns"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "20210.677920222766",
+            "value": 20210.677920222766
+        }
+    },
+    {
+        "campaign_info.campaign_name": {
+            "value": "PX Jobs"
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "client_info.total_client_budget": {
+            "value": 165000,
+            "rendered": "165,000",
+            "filterable_value": "165000.0"
+        },
+        "view_combined_event.Clicks": {
+            "value": 3374,
+            "rendered": "3,374"
+        },
+        "view_combined_event.Applies": {
+            "value": 194,
+            "rendered": "194"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.32014719694901,
+            "rendered": "0.32"
+        },
+        "view_combined_event.CPA": {
+            "value": 5.567920837659586,
+            "rendered": "5.57"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 1080.1766425059598,
+            "rendered": "1,080.18"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 124000,
+            "rendered": "124,000",
+            "filterable_value": "124000.0"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": 3374,
+            "rendered": "3,374"
+        },
+        "budget": {
+            "rendered": "124000",
+            "value": 124000
+        },
+        "name": {
+            "rendered": "PX Jobs",
+            "value": "PX Jobs"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "11161.825305894918",
+            "value": 11161.825305894918
+        }
+    },
+    {
+        "campaign_info.campaign_name": {
+            "value": "Default Campaign"
+        },
+        "campaign_info.campaign_status": {
+            "value": "P"
+        },
+        "client_info.total_client_budget": {
+            "value": 165000,
+            "rendered": "165,000",
+            "filterable_value": "165000.0"
+        },
+        "view_combined_event.Clicks": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Applies": {
+            "value": 2266,
+            "rendered": "2,266"
+        },
+        "view_combined_event.CPC": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPA": {
+            "value": 0.06435683566537077,
+            "rendered": "0.06"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 145.83258961773018,
+            "rendered": "145.83"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -1
+        },
+        "budget": {
+            "rendered": "0",
+            "value": 0
+        },
+        "name": {
+            "rendered": "Default Campaign",
             "value": "Default Campaign"
         },
         "status": {
+            "rendered": "P",
             "value": "P"
         },
-        "budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Clicks": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPC": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Applies": {
-            "value": 1,
-            "rendered": "1"
-        },
-        "view_combined_event.CPA": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Hires": {
-            "value": 0,
-            "rendered": "0"
-        },
-        "view_combined_event.CPH": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.Spend": {
-            "value": 0,
-            "rendered": "0.00",
-            "filterable_value": "0.0"
-        },
         "projected_spend": {
-            "value": 0,
-            "rendered": "0"
+            "rendered": "1506.936759383212",
+            "value": 1506.936759383212
         }
     }
 ]
-
 export const COMPARE_DATA = [
     {
         "view_combined_event.date": {
@@ -1237,289 +1602,350 @@ export const COMPARE_DATA = [
 export const TRENDS_ANALYSIS_DATA = [
     {
         "trend_comparison.modified_date": {
-            "value": "2023-04-13"
+            "value": "2023-05-04"
+        },
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-05-04"
         },
         "trend_comparison.Spend": {
-            "Current": {
-                "value": 4205.252882936508,
-                "rendered": "4,205.252882936508"
-            },
-            "Previous": {
-                "value": 10818.200018106569,
-                "rendered": "10,818.200018106569"
-            }
-        },
-        "trend_comparison.Applies": {
-            "Current": {
-                "value": 78
-            },
-            "Previous": {
-                "value": 139
-            }
+            "value": 828.89025
         },
         "trend_comparison.Clicks": {
-            "Current": {
-                "value": 3746,
-                "rendered": "3,746"
-            },
-            "Previous": {
-                "value": 7251,
-                "rendered": "7,251"
-            }
+            "value": 581
+        },
+        "trend_comparison.Applies": {
+            "value": 16
         },
         "trend_comparison.Hires": {
-            "Current": {
-                "value": 0
-            },
-            "Previous": {
-                "value": 1
-            }
+            "value": 0
         }
     },
     {
         "trend_comparison.modified_date": {
-            "value": "2023-04-12"
+            "value": "2023-05-03"
+        },
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-05-03"
         },
         "trend_comparison.Spend": {
-            "Current": {
-                "value": 18908.825655555556,
-                "rendered": "18,908.825655555556"
-            },
-            "Previous": {
-                "value": 11256.496091199813,
-                "rendered": "11,256.496091199813"
-            }
-        },
-        "trend_comparison.Applies": {
-            "Current": {
-                "value": 311
-            },
-            "Previous": {
-                "value": 110
-            }
+            "value": 20572.92993611111,
+            "rendered": "20,572.92993611111"
         },
         "trend_comparison.Clicks": {
-            "Current": {
-                "value": 16281,
-                "rendered": "16,281"
-            },
-            "Previous": {
-                "value": 4821,
-                "rendered": "4,821"
-            }
+            "value": 13831,
+            "rendered": "13,831"
+        },
+        "trend_comparison.Applies": {
+            "value": 405
         },
         "trend_comparison.Hires": {
-            "Current": {
-                "value": 0
-            },
-            "Previous": {
-                "value": 2
-            }
+            "value": 0
         }
     },
     {
         "trend_comparison.modified_date": {
-            "value": "2023-04-11"
+            "value": "2023-05-02"
+        },
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-05-02"
         },
         "trend_comparison.Spend": {
-            "Current": {
-                "value": 22844.828735224088,
-                "rendered": "22,844.828735224088"
-            },
-            "Previous": {
-                "value": 14846.50965904961,
-                "rendered": "14,846.50965904961"
-            }
-        },
-        "trend_comparison.Applies": {
-            "Current": {
-                "value": 353
-            },
-            "Previous": {
-                "value": 198
-            }
+            "value": 16893.506719756555,
+            "rendered": "16,893.506719756555"
         },
         "trend_comparison.Clicks": {
-            "Current": {
-                "value": 19057,
-                "rendered": "19,057"
-            },
-            "Previous": {
-                "value": 2571,
-                "rendered": "2,571"
-            }
+            "value": 10838,
+            "rendered": "10,838"
+        },
+        "trend_comparison.Applies": {
+            "value": 361
         },
         "trend_comparison.Hires": {
-            "Current": {
-                "value": 0
-            },
-            "Previous": {
-                "value": 1
-            }
+            "value": 0
         }
     },
     {
         "trend_comparison.modified_date": {
-            "value": "2023-04-10"
+            "value": "2023-05-01"
+        },
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-05-01"
         },
         "trend_comparison.Spend": {
-            "Current": {
-                "value": 15895.881388888887,
-                "rendered": "15,895.881388888887"
-            },
-            "Previous": {
-                "value": 20864.090018404557,
-                "rendered": "20,864.090018404557"
-            }
-        },
-        "trend_comparison.Applies": {
-            "Current": {
-                "value": 284
-            },
-            "Previous": {
-                "value": 300
-            }
+            "value": 17773.57267112398,
+            "rendered": "17,773.57267112398"
         },
         "trend_comparison.Clicks": {
-            "Current": {
-                "value": 12962,
-                "rendered": "12,962"
-            },
-            "Previous": {
-                "value": 4959,
-                "rendered": "4,959"
-            }
+            "value": 13355,
+            "rendered": "13,355"
+        },
+        "trend_comparison.Applies": {
+            "value": 336
         },
         "trend_comparison.Hires": {
-            "Current": {
-                "value": 0
-            },
-            "Previous": {
-                "value": 0
-            }
+            "value": 1
         }
     },
     {
         "trend_comparison.modified_date": {
-            "value": "2023-04-09"
+            "value": "2023-04-30"
+        },
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-04-30"
         },
         "trend_comparison.Spend": {
-            "Current": {
-                "value": 10536.76626322795,
-                "rendered": "10,536.76626322795"
-            },
-            "Previous": {
-                "value": 14362.961566459773,
-                "rendered": "14,362.961566459773"
-            }
-        },
-        "trend_comparison.Applies": {
-            "Current": {
-                "value": 187
-            },
-            "Previous": {
-                "value": 150
-            }
+            "value": 6140.600726991643,
+            "rendered": "6,140.600726991643"
         },
         "trend_comparison.Clicks": {
-            "Current": {
-                "value": 9311,
-                "rendered": "9,311"
-            },
-            "Previous": {
-                "value": 3800,
-                "rendered": "3,800"
-            }
+            "value": 3575,
+            "rendered": "3,575"
+        },
+        "trend_comparison.Applies": {
+            "value": 96
         },
         "trend_comparison.Hires": {
-            "Current": {
-                "value": 0
-            },
-            "Previous": {
-                "value": 0
-            }
+            "value": 0
         }
     },
     {
         "trend_comparison.modified_date": {
-            "value": "2023-04-08"
+            "value": "2023-04-29"
+        },
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-04-29"
         },
         "trend_comparison.Spend": {
-            "Current": {
-                "value": 11433.51904975923,
-                "rendered": "11,433.51904975923"
-            },
-            "Previous": {
-                "value": 14542.045706115781,
-                "rendered": "14,542.045706115781"
-            }
-        },
-        "trend_comparison.Applies": {
-            "Current": {
-                "value": 155
-            },
-            "Previous": {
-                "value": 158
-            }
+            "value": 10187.558386713767,
+            "rendered": "10,187.558386713767"
         },
         "trend_comparison.Clicks": {
-            "Current": {
-                "value": 10236,
-                "rendered": "10,236"
-            },
-            "Previous": {
-                "value": 6097,
-                "rendered": "6,097"
-            }
+            "value": 6638,
+            "rendered": "6,638"
+        },
+        "trend_comparison.Applies": {
+            "value": 109
         },
         "trend_comparison.Hires": {
-            "Current": {
-                "value": 0
-            },
-            "Previous": {
-                "value": 0
-            }
+            "value": 1
         }
     },
     {
         "trend_comparison.modified_date": {
-            "value": "2023-04-07"
+            "value": "2023-04-28"
+        },
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-04-28"
         },
         "trend_comparison.Spend": {
-            "Current": {
-                "value": 11785.26170110576,
-                "rendered": "11,785.26170110576"
-            },
-            "Previous": {
-                "value": 31676.272377497466,
-                "rendered": "31,676.272377497466"
-            }
-        },
-        "trend_comparison.Applies": {
-            "Current": {
-                "value": 166
-            },
-            "Previous": {
-                "value": 241
-            }
+            "value": 14568.55889201698,
+            "rendered": "14,568.55889201698"
         },
         "trend_comparison.Clicks": {
-            "Current": {
-                "value": 7801,
-                "rendered": "7,801"
-            },
-            "Previous": {
-                "value": 16757,
-                "rendered": "16,757"
-            }
+            "value": 10238,
+            "rendered": "10,238"
+        },
+        "trend_comparison.Applies": {
+            "value": 165
         },
         "trend_comparison.Hires": {
-            "Current": {
-                "value": 0
-            },
-            "Previous": {
-                "value": 1
-            }
+            "value": 2
+        }
+    },
+    {
+        "trend_comparison.modified_date": {
+            "value": "2023-05-04"
+        },
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-04-26"
+        },
+        "trend_comparison.Spend": {
+            "value": 27208.47577567988,
+            "rendered": "27,208.47577567988"
+        },
+        "trend_comparison.Clicks": {
+            "value": 14333,
+            "rendered": "14,333"
+        },
+        "trend_comparison.Applies": {
+            "value": 304
+        },
+        "trend_comparison.Hires": {
+            "value": 1
+        }
+    },
+    {
+        "trend_comparison.modified_date": {
+            "value": "2023-05-03"
+        },
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-04-25"
+        },
+        "trend_comparison.Spend": {
+            "value": 26120.303380206835,
+            "rendered": "26,120.303380206835"
+        },
+        "trend_comparison.Clicks": {
+            "value": 17694,
+            "rendered": "17,694"
+        },
+        "trend_comparison.Applies": {
+            "value": 493
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        }
+    },
+    {
+        "trend_comparison.modified_date": {
+            "value": "2023-05-02"
+        },
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-04-24"
+        },
+        "trend_comparison.Spend": {
+            "value": 20119.38904213483,
+            "rendered": "20,119.38904213483"
+        },
+        "trend_comparison.Clicks": {
+            "value": 13602,
+            "rendered": "13,602"
+        },
+        "trend_comparison.Applies": {
+            "value": 486
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        }
+    },
+    {
+        "trend_comparison.modified_date": {
+            "value": "2023-05-01"
+        },
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-04-23"
+        },
+        "trend_comparison.Spend": {
+            "value": 10785.178181505262,
+            "rendered": "10,785.178181505262"
+        },
+        "trend_comparison.Clicks": {
+            "value": 6439,
+            "rendered": "6,439"
+        },
+        "trend_comparison.Applies": {
+            "value": 129
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        }
+    },
+    {
+        "trend_comparison.modified_date": {
+            "value": "2023-04-30"
+        },
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-04-22"
+        },
+        "trend_comparison.Spend": {
+            "value": 8389.264715632245,
+            "rendered": "8,389.264715632245"
+        },
+        "trend_comparison.Clicks": {
+            "value": 5526,
+            "rendered": "5,526"
+        },
+        "trend_comparison.Applies": {
+            "value": 89
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        }
+    },
+    {
+        "trend_comparison.modified_date": {
+            "value": "2023-04-29"
+        },
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-04-21"
+        },
+        "trend_comparison.Spend": {
+            "value": 11150.755250398137,
+            "rendered": "11,150.755250398137"
+        },
+        "trend_comparison.Clicks": {
+            "value": 7543,
+            "rendered": "7,543"
+        },
+        "trend_comparison.Applies": {
+            "value": 165
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        }
+    },
+    {
+        "trend_comparison.modified_date": {
+            "value": "2023-04-28"
+        },
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-04-20"
+        },
+        "trend_comparison.Spend": {
+            "value": 13873.47152714018,
+            "rendered": "13,873.47152714018"
+        },
+        "trend_comparison.Clicks": {
+            "value": 9455,
+            "rendered": "9,455"
+        },
+        "trend_comparison.Applies": {
+            "value": 222
+        },
+        "trend_comparison.Hires": {
+            "value": 2
         }
     }
 ]
@@ -1527,369 +1953,95 @@ export const TRENDS_ANALYSIS_DATA = [
 export const PUBLISHER_ANALYSIS_DATA = [
     {
         "view_combined_event.final_publisher_name": {
-            "value": "Indeed Campaign - CPC",
-            "filterable_value": "\"Indeed Campaign - CPC\""
-        },
-        "publisher": {
-            "value": "Indeed Campaign - CPC",
-            "filterable_value": "\"Indeed Campaign - CPC\""
+            "value": "Snagajob"
         },
         "view_combined_event.Applies": {
-            "value": 25739,
-            "rendered": "25,739"
-        },
-        "view_combined_event.CTA": {
-            "value": 30.684771,
-            "rendered": "3068.48%"
-        },
-        "view_combined_event.Clicks": {
-            "value": 83882,
-            "rendered": "83,882"
-        },
-        "view_combined_event.Spend": {
-            "value": 15537.48,
-            "rendered": "15,537.48"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.1852302043346606,
-            "rendered": "0.19"
+            "value": 29,
+            "rendered": "29"
         },
         "view_combined_event.CPA": {
-            "value": 0.6036551536578733,
-            "rendered": "0.6"
+            "value": 67.3103448275862,
+            "rendered": "67.31"
+        },
+        "view_combined_event.Clicks": {
+            "value": 976,
+            "rendered": "976"
+        },
+        "view_combined_event.Spend": {
+            "value": 1952,
+            "rendered": "1,952.00",
+            "filterable_value": "1952.0"
+        },
+        "view_combined_event.CPC": {
+            "value": 2,
+            "rendered": "2.",
+            "filterable_value": "2.0"
+        },
+        "view_combined_event.CTA": {
+            "value": 2.971311,
+            "rendered": "297.13%"
         }
     },
     {
         "view_combined_event.final_publisher_name": {
-            "value": "Joveo Exchange CPC USD"
-        },
-        "publisher": {
-            "value": "Joveo Exchange CPC USD"
+            "value": "Talroo"
         },
         "view_combined_event.Applies": {
-            "value": 21865,
-            "rendered": "21,865"
-        },
-        "view_combined_event.CTA": {
-            "value": 15.059785,
-            "rendered": "1505.98%"
-        },
-        "view_combined_event.Clicks": {
-            "value": 145188,
-            "rendered": "145,188"
-        },
-        "view_combined_event.Spend": {
-            "value": 108939.75788705103,
-            "rendered": "108,939.76"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.7503358258743906,
-            "rendered": "0.75"
+            "value": null,
+            "filterable_value": "NULL"
         },
         "view_combined_event.CPA": {
-            "value": 4.982380877523487,
-            "rendered": "4.98"
-        }
-    },
-    {
-        "view_combined_event.final_publisher_name": {
-            "value": "Linkedin Flat bid"
-        },
-        "publisher": {
-            "value": "Linkedin Flat bid"
-        },
-        "view_combined_event.Applies": {
-            "value": 17261,
-            "rendered": "17,261"
-        },
-        "view_combined_event.CTA": {
-            "value": 33.155974,
-            "rendered": "3315.6%"
+            "value": null,
+            "filterable_value": "NULL"
         },
         "view_combined_event.Clicks": {
-            "value": 52060,
-            "rendered": "52,060"
+            "value": null,
+            "filterable_value": "NULL"
         },
         "view_combined_event.Spend": {
-            "value": 54122.84,
-            "rendered": "541.84"
+            "value": null,
+            "filterable_value": "NULL"
         },
         "view_combined_event.CPC": {
-            "value": 0.010407990779869382,
-            "rendered": "0.01"
-        },
-        "view_combined_event.CPA": {
-            "value": 0.03139099704536238,
-            "rendered": "0.03"
-        }
-    },
-    {
-        "view_combined_event.final_publisher_name": {
-            "value": "Indeed Campaign"
-        },
-        "publisher": {
-            "value": "Indeed Campaign"
-        },
-        "view_combined_event.Applies": {
-            "value": 9486,
-            "rendered": "9,486"
+            "value": null,
+            "filterable_value": "NULL"
         },
         "view_combined_event.CTA": {
-            "value": 10.365287,
-            "rendered": "1036.53%"
-        },
-        "view_combined_event.Clicks": {
-            "value": 91517,
-            "rendered": "91,517"
-        },
-        "view_combined_event.Spend": {
-            "value": 71549.56560999999,
-            "rendered": "71,549.57"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.7818172100265524,
-            "rendered": "0.78"
-        },
-        "view_combined_event.CPA": {
-            "value": 7.542648704406493,
-            "rendered": "7.54"
-        }
-    },
-    {
-        "view_combined_event.final_publisher_name": {
-            "value": "Upward - Indv. Feeds",
-            "filterable_value": "\"Upward - Indv. Feeds\""
-        },
-        "publisher": {
-            "value": "Upward - Indv. Feeds",
-            "filterable_value": "\"Upward - Indv. Feeds\""
-        },
-        "view_combined_event.Applies": {
-            "value": 7646,
-            "rendered": "7,646"
-        },
-        "view_combined_event.CTA": {
-            "value": 14.546907,
-            "rendered": "1454.69%"
-        },
-        "view_combined_event.Clicks": {
-            "value": 52561,
-            "rendered": "52,561"
-        },
-        "view_combined_event.Spend": {
-            "value": 17377.157549670228,
-            "rendered": "17,377.16"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.33060934056943797,
-            "rendered": "0.33"
-        },
-        "view_combined_event.CPA": {
-            "value": 2.272712208955039,
-            "rendered": "2.27"
-        }
-    },
-    {
-        "view_combined_event.final_publisher_name": {
-            "value": "Upward - Indv. Feeds",
-            "filterable_value": "\"Upward - Indv. Feeds\""
-        },
-        "publisher": {
-            "value": "Upward - Indv. Feeds",
-            "filterable_value": "\"Upward - Indv. Feeds\""
-        },
-        "view_combined_event.Applies": {
-            "value": 7646,
-            "rendered": "7,646"
-        },
-        "view_combined_event.CTA": {
-            "value": 14.546907,
-            "rendered": "1454.69%"
-        },
-        "view_combined_event.Clicks": {
-            "value": 52561,
-            "rendered": "52,561"
-        },
-        "view_combined_event.Spend": {
-            "value": 17377.157549670228,
-            "rendered": "17,377.16"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.33060934056943797,
-            "rendered": "0.33"
-        },
-        "view_combined_event.CPA": {
-            "value": 2.272712208955039,
-            "rendered": "2.27"
-        }
-    },
-    {
-        "view_combined_event.final_publisher_name": {
-            "value": "Upward - Indv. Feeds",
-            "filterable_value": "\"Upward - Indv. Feeds\""
-        },
-        "publisher": {
-            "value": "Upward - Indv. Feeds",
-            "filterable_value": "\"Upward - Indv. Feeds\""
-        },
-        "view_combined_event.Applies": {
-            "value": 7646,
-            "rendered": "7,646"
-        },
-        "view_combined_event.CTA": {
-            "value": 14.546907,
-            "rendered": "1454.69%"
-        },
-        "view_combined_event.Clicks": {
-            "value": 52561,
-            "rendered": "52,561"
-        },
-        "view_combined_event.Spend": {
-            "value": 17377.157549670228,
-            "rendered": "17,377.16"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.33060934056943797,
-            "rendered": "0.33"
-        },
-        "view_combined_event.CPA": {
-            "value": 2.272712208955039,
-            "rendered": "2.27"
-        }
-    },
-    {
-        "view_combined_event.final_publisher_name": {
-            "value": "Upward - Indv. Feeds",
-            "filterable_value": "\"Upward - Indv. Feeds\""
-        },
-        "publisher": {
-            "value": "Upward - Indv. Feeds",
-            "filterable_value": "\"Upward - Indv. Feeds\""
-        },
-        "view_combined_event.Applies": {
-            "value": 7646,
-            "rendered": "7,646"
-        },
-        "view_combined_event.CTA": {
-            "value": 14.546907,
-            "rendered": "1454.69%"
-        },
-        "view_combined_event.Clicks": {
-            "value": 52561,
-            "rendered": "52,561"
-        },
-        "view_combined_event.Spend": {
-            "value": 17377.157549670228,
-            "rendered": "17,377.16"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.33060934056943797,
-            "rendered": "0.33"
-        },
-        "view_combined_event.CPA": {
-            "value": 2.272712208955039,
-            "rendered": "2.27"
-        }
-    },
-    {
-        "view_combined_event.final_publisher_name": {
-            "value": "Upward - Indv. Feeds",
-            "filterable_value": "\"Upward - Indv. Feeds\""
-        },
-        "publisher": {
-            "value": "Upward - Indv. Feeds",
-            "filterable_value": "\"Upward - Indv. Feeds\""
-        },
-        "view_combined_event.Applies": {
-            "value": 7646,
-            "rendered": "7,646"
-        },
-        "view_combined_event.CTA": {
-            "value": 14.546907,
-            "rendered": "1454.69%"
-        },
-        "view_combined_event.Clicks": {
-            "value": 52561,
-            "rendered": "52,561"
-        },
-        "view_combined_event.Spend": {
-            "value": 17377.157549670228,
-            "rendered": "17,377.16"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.33060934056943797,
-            "rendered": "0.33"
-        },
-        "view_combined_event.CPA": {
-            "value": 2.272712208955039,
-            "rendered": "2.27"
-        }
-    },
-    {
-        "view_combined_event.final_publisher_name": {
-            "value": "Upward - Indv. Feeds",
-            "filterable_value": "\"Upward - Indv. Feeds\""
-        },
-        "publisher": {
-            "value": "Upward - Indv. Feeds",
-            "filterable_value": "\"Upward - Indv. Feeds\""
-        },
-        "view_combined_event.Applies": {
-            "value": 7646,
-            "rendered": "7,646"
-        },
-        "view_combined_event.CTA": {
-            "value": 14.546907,
-            "rendered": "1454.69%"
-        },
-        "view_combined_event.Clicks": {
-            "value": 52561,
-            "rendered": "52,561"
-        },
-        "view_combined_event.Spend": {
-            "value": 17377.157549670228,
-            "rendered": "17,377.16"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.33060934056943797,
-            "rendered": "0.33"
-        },
-        "view_combined_event.CPA": {
-            "value": 2.272712208955039,
-            "rendered": "2.27"
+            "value": null,
+            "filterable_value": "NULL"
         }
     }
 ]
 
 export const HIRING_FUNNEL_DATA = [
     {
-        "view_combined_event.Applies": {
-            "value": 26988026,
-            "rendered": "26,988,026"
+        "view_combined_event.Clicks": {
+            "value": 15462,
+            "rendered": "15,462"
         },
         "view_combined_event.Apply_Starts": {
-            "value": 12570506,
-            "rendered": "12,570,506"
+            "value": null,
+            "filterable_value": "NULL"
         },
-        "view_combined_event.Clicks": {
-            "value": 353781960,
-            "rendered": "353,781,960"
+        "view_combined_event.Applies": {
+            "value": 417,
+            "rendered": "417"
         },
         "view_combined_event.Hires": {
-            "value": 141285,
-            "rendered": "141,285"
+            "value": null,
+            "filterable_value": "NULL"
         },
         "view_combined_event.CTA": {
-            "value": 7.628435,
-            "rendered": "762.84%"
+            "value": 2.696934,
+            "rendered": "269.69%"
         },
         "view_combined_event.CTAS": {
-            "value": 3.553179,
-            "rendered": "355.32%"
+            "value": null,
+            "filterable_value": "NULL"
         },
         "view_combined_event.ath": {
-            "value": 0.52351,
-            "rendered": "52.35%"
+            "value": null,
+            "filterable_value": "NULL"
         }
     }
 ]

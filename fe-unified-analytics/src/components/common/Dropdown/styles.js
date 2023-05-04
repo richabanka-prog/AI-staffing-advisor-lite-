@@ -40,7 +40,7 @@ export const Option = styled.div`
   font-size: 0.9rem;
   color: #374151;
   cursor: pointer;
-  min-width: 10rem;
+  min-width: 16rem;
   width: auto;
   /* word-break: break-all; */
 
