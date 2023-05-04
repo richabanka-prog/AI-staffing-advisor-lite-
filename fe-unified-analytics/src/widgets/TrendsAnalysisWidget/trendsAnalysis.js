@@ -180,7 +180,7 @@ const TrendAnalysis = ({
               <Legend>
                 <span className="l2" />
                 {dateString}
-                {getPeriodCompareLegend("Preceding period", appliedDateFilter, trendAnalysisData?.length)}
+                {getPeriodCompareLegend("Preceding period", appliedDateFilter, trendAnalysisData?.length / 2)}
               </Legend>
             </Text>
           </HeaderLeft>

@@ -37,13 +37,13 @@ export const PERFORMANCE_METRICS_FILTERS = {
 export const COMPARE_OPTIONS = [
   {
     keys: [
-      "view_combined_event.Spend",
-      "sponsored_job_count.sponsored_jobs_count",
+      "job_count_derived_table.Spend",
+      "job_count_derived_table.sponsored_jobs_count",
     ],
     display: "Spend vs Jobs",
   },
   // {
-  //   keys: ['view_combined_event.Applies', 'sponsored_job_count.sponsored_jobs_count'],
+  //   keys: ['job_count_derived_table.Applies', 'job_count_derived_table.sponsored_jobs_count'],
   //   display: 'Applies vs Jobs',
   // },
   // {
@@ -130,10 +130,10 @@ export const DATE_OPTIONS = [
     key: "this week",
     display: "This Week",
     getDateRange: () => {
-      return [startOfWeek(new Date(), { weekStartsOn: 1 }), endOfWeek(new Date(), { weekStartsOn: 1 })];
+      return [startOfWeek(new Date(), { weekStartsOn: 1 }), new Date()];
     },
     getDateFilterString: () => {
-      return `${formatDate(startOfWeek(new Date(), { weekStartsOn: 1 }), 'start')} to ${formatDate(endOfWeek(new Date(), { weekStartsOn: 1 }), 'end')}`
+      return `${formatDate(startOfWeek(new Date(), { weekStartsOn: 1 }), 'start')} to ${formatDate(new Date(), 'end')}`
     }
   },
   {
@@ -156,10 +156,10 @@ export const DATE_OPTIONS = [
     key: "this month",
     display: "This month",
     getDateRange: () => {
-      return [startOfMonth(new Date()), endOfMonth(new Date())];
+      return [startOfMonth(new Date()), new Date()];
     },
     getDateFilterString: () => {
-      return `${formatDate(startOfMonth(new Date()), 'start')} to ${formatDate(endOfMonth(new Date()), 'end')}`
+      return `${formatDate(startOfMonth(new Date()), 'start')} to ${formatDate(new Date(), 'end')}`
     }
   },
   {
