@@ -1,176 +1,82 @@
-import React from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import React, { useMemo } from "react";
+import Highcharts from "highcharts";
+import HighchartsReact from "highcharts-react-official";
 
-import ChartTooltip from "../../components/common/ChartTooltip";
 import {
-  formatNumber,
-  formatNumberThousandSeparatedWithoutCurrency,
-} from "../../utils/helpers";
+  HiringFunnelContainer,
+  TextContainer,
+  HeaderContainer,
+  Link,
+  EmptyContainer,
+  Stat,
+  Stats,
+  StatsContainer,
+  Value,
+} from "./styles";
+import { constructFunnelChart, parseFunnelData, isNullData } from "./helper";
 
-export const parseFunneData = (data) => {
-  const parsedData = [];
-  for (const [key, value] of Object.entries(data)) {
-    const displayKey = key.split(".")[1];
-    parsedData.push({
-      title: displayKey,
-      value: value.value,
-    });
-  }
-  return parsedData;
+import Title from "../../components/common/Title";
+import EmptyText from "../../components/common/EmptyText";
+
+const HiringFunnelWidget = ({ data }) => {
+  const chartData = useMemo(() => {
+    if (!!data?.length) {
+      const nullData = isNullData(data);
+
+      if (nullData) {
+        return null;
+      }
+
+      const parsed = parseFunnelData(data);
+      const stats = parsed.stats;
+      const options = constructFunnelChart(parsed.parsedData);
+
+      return {
+        stats,
+        options,
+      };
+    }
+
+    return null;
+  }, [data]);
+
+  return (
+    <HiringFunnelContainer>
+      <TextContainer>
+        <HeaderContainer>
+          <Title text="Hiring Funnel" />
+          {/* <Link>View more</Link> */}
+        </HeaderContainer>
+        {!chartData ? (
+          <EmptyContainer>
+            <EmptyText />
+          </EmptyContainer>
+        ) : null}
+        <StatsContainer>
+          {!!chartData?.stats &&
+            chartData.stats.map((stat) => (
+              <Stats key={stat.title}>
+                <Title text={stat.title} />
+                {
+                  stat.value != 0 ? (
+                    <>
+                      <Value>{stat.value.toLocaleString("en-US")}</Value>
+                      <Stat>{stat.stat || ""}</Stat>
+                    </>
+                  )
+                    : (
+                      <EmptyText text="No data" />
+                    )
+                }
+              </Stats>
+            ))}
+        </StatsContainer>
+      </TextContainer>
+      {!!chartData?.options && (
+        <HighchartsReact highcharts={Highcharts} options={chartData.options} />
+      )}
+    </HiringFunnelContainer>
+  );
 };
 
-export const parseFunnelData = (data) => {
-  const event = data[0];
-  const clicks = event["view_combined_event.Clicks"].value || 0;
-  const apply_start = event["view_combined_event.Apply_Starts"].value || 0;
-  const applies = event["view_combined_event.Applies"].value || 0;
-  const hires = event["view_combined_event.Hires"].value || 0;
-  const cta = formatNumber(event["view_combined_event.CTA"].value);
-  const ctas = formatNumber(event["view_combined_event.CTAS"].value);
-  const ath = formatNumber(event["view_combined_event.ath"].value);
-
-  return {
-    stats: [
-      { title: "Clicks", value: formatNumber(clicks) },
-      {
-        title: "Apply Starts",
-        value: formatNumber(apply_start),
-        stat: ctas !== "N/A" ? `${ctas}% CTAS` : 'CTAS N/A',
-      },
-      {
-        title: "Applies",
-        value: formatNumber(applies),
-        stat: cta !== "N/A" ? `${cta}% CTA` : 'CTA N/A',
-      },
-      {
-        title: "Hires",
-        value: formatNumber(hires),
-        stat: ath !== "N/A" ? `${ath}% ATH` : 'ATH N/A',
-      },
-    ],
-    parsedData: { clicks, apply_start, applies, hires },
-  };
-};
-
-export const constructFunnelChart = (data) => {
-  const { clicks, apply_start, applies, hires } = data;
-
-  return {
-    chart: {
-      height: 250,
-      margin: 0,
-    },
-    title: {
-      text: "",
-    },
-    xAxis: {
-      visible: false,
-      legend: {
-        enabled: false,
-      },
-    },
-    yAxis: {
-      visible: false,
-      min: 0 - clicks,
-      legend: {
-        enabled: false,
-      },
-    },
-    legend: {
-      enabled: false,
-    },
-    tooltip: {
-      useHTML: true,
-      followPointer: true,
-      backgroundColor: "rgba(31, 31, 31, 0.9)",
-      formatter: function () {
-        return renderToStaticMarkup(
-          <ChartTooltip
-            title={this.key}
-            label={formatNumberThousandSeparatedWithoutCurrency(this.y)}
-          />
-        );
-      },
-    },
-    credits: {
-      enabled: false,
-    },
-    plotOptions: {
-      areaspline: {
-        marker: {
-          enabled: false,
-        },
-      },
-    },
-    series: [
-      {
-        type: "areaspline",
-        fillColor: "rgba(79, 91, 192, 0.15)",
-        color: "#ffffff",
-        enableMouseTracking: false,
-        data: [
-          clicks / 100,
-          clicks / 100,
-          clicks / 100,
-          clicks / 100,
-          clicks / 100,
-        ],
-      },
-      {
-        type: "areaspline",
-        data: [
-          {
-            y: clicks,
-            name: "Clicks",
-          },
-          {
-            y: apply_start,
-            name: "Apply Starts",
-          },
-          {
-            y: applies,
-            name: "Applies",
-          },
-          {
-            y: hires,
-            name: "Hires",
-          },
-          {
-            y: hires,
-            name: "Hires",
-          },
-        ],
-        zoneAxis: "x",
-        zones: [
-          {
-            value: 1,
-            color: "#4f5bc0",
-          },
-          {
-            value: 2,
-            color: "#64acf2",
-          },
-          {
-            value: 3,
-            color: "#57c2df",
-          },
-          {
-            color: "#86b98f",
-          },
-        ],
-      },
-    ],
-  };
-};
-
-export const isNullData = (data) => {
-  if (!data || data.length === 0) {
-    return true;
-  }
-  const event = data[0];
-  const funnelValues = Object.values(event);
-
-  const allValuesNull = funnelValues.every((funnelValue) => !funnelValue.value);
-  console.log("funnelValues", allValuesNull, funnelValues);
-  return allValuesNull;
-};
+export default HiringFunnelWidget;
