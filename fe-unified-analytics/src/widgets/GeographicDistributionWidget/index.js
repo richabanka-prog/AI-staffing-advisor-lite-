@@ -41,16 +41,18 @@ const GeographicDistributionWidget = ({ data, options }) => {
     const get = async () => {
       const key = filter?.key;
       res = await constructDemographicChart(data, "United States", key);
+      setIsLoading(false);
+      setChartOptions(res);
     };
     if (data?.length && filter) {
       get();
     }
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-      setChartOptions(res);
-    }, 900);
+    // const timer = setTimeout(() => {
+    //   setIsLoading(false);
+    //   setChartOptions(res);
+    // }, 900);
     return () => {
-      clearTimeout(timer);
+      // clearTimeout(timer);
     };
   }, [data, filter]);
 

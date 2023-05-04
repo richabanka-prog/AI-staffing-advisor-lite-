@@ -6,6 +6,7 @@ import {
   PerformanceMetricsContainer,
   TitleContainer,
   PaginationContainer,
+  Body
 } from "./styles";
 
 import Title from "../../components/common/Title";
@@ -164,9 +165,9 @@ const PerformanceMetrics = ({
           onFilterChange={onFilterChange}
         />
       </HeaderContainer>
-      <Table columns={columns} data={tableData} />
-      {
-        pageCount > 0 && (
+      <Body>
+        <Table columns={columns} data={tableData} />
+        {pageCount > 0 && (
           <PaginationContainer>
             <Pagination
               pageCount={pageCount}
@@ -174,9 +175,9 @@ const PerformanceMetrics = ({
               onPageChange={setPage}
             />
           </PaginationContainer>
-        )
-      }
-    </PerformanceMetricsContainer >
+        )}
+      </Body>
+    </PerformanceMetricsContainer>
   );
 };
 
