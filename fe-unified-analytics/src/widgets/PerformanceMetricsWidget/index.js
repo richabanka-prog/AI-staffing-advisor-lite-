@@ -21,7 +21,8 @@ import { parseColumns, parseMerticsData } from "./helper";
 import { DATE_OPTIONS } from '../../constants/AppConstants'
 
 const COMMON_COLUMNS = [
-  "budget spent",
+  "spend",
+  "budget",
   "projected spend",
   "clicks",
   "CPC",
@@ -62,7 +63,7 @@ const PerformanceMetrics = ({
       return data.slice((page - 1) * 10, (page - 1) * 10 + 10);
     }
     return [];
-  }, [page]);
+  }, [page, data]);
 
   const tableData = useMemo(() => {
     if (!!filteredData?.length) {
@@ -78,39 +79,53 @@ const PerformanceMetrics = ({
             },
             {
               id: 2,
-              element: (
-                <BudgetSpend budget={campaign.budget} spend={campaign.spend} />
-              ),
+              element:
+                campaign.spend === "N/A"
+                  ? "-"
+                  : `$${campaign.spend}`,
             },
             {
               id: 3,
+              element:
+                (campaign.budget === "N/A" || campaign.budget == 0)
+                  ? "-"
+                  : `$${campaign.budget}`,
+            },
+            // {
+            //   id: 2,
+            //   element: (
+            //     <BudgetSpend budget={campaign.budget} spend={campaign.spend} />
+            //   ),
+            // },
+            {
+              id: 4,
               element:
                 campaign.projectedSpend === "N/A"
                   ? "-"
                   : `$${campaign.projectedSpend}`,
             },
             {
-              id: 4,
+              id: 5,
               element: campaign.clicks === "N/A" ? "-" : campaign.clicks,
             },
             {
-              id: 5,
+              id: 6,
               element: campaign.cpc !== "N/A" ? campaign.cpc : "-",
             },
             {
-              id: 6,
+              id: 7,
               element: campaign.applies === "N/A" ? "-" : campaign.applies,
             },
             {
-              id: 7,
+              id: 8,
               element: campaign.cpa !== "N/A" ? campaign.cpa : "-",
             },
             {
-              id: 8,
+              id: 9,
               element: campaign.hires === "N/A" ? "-" : campaign.hires,
             },
             {
-              id: 9,
+              id: 10,
               element: `${campaign.cph !== "N/A" ? "$" : ""}${campaign.cph === "N/A" ? "-" : campaign.cph
                 }`,
             },
@@ -121,7 +136,7 @@ const PerformanceMetrics = ({
       if (appliedDateFilter === 'this month' || (DATE_OPTIONS.find(item => item.key === 'this month').getDateFilterString() === appliedDateFilter)) {
         return tData;
       }
-      return tData.map(item => ({ id: item.id, elements: item.elements.filter((_, index) => index !== 2) }))
+      return tData.map(item => ({ id: item.id, elements: item.elements.filter((_, index) => index !== 3) }))
     }
     return null;
   }, [filteredData, appliedDateFilter]);
@@ -138,7 +153,7 @@ const PerformanceMetrics = ({
     if (appliedDateFilter === 'this month' || (DATE_OPTIONS.find(item => item.key === 'this month').getDateFilterString() === appliedDateFilter)) {
       return cols;
     }
-    return cols.filter((_, index) => index !== 2);
+    return cols.filter((_, index) => index !== 3);
   }, [metricOption, appliedDateFilter]);
 
   useEffect(() => {

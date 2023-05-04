@@ -189,7 +189,7 @@ export const DATE_OPTIONS = [
     getDateFilterString: () => {
       const yesterday = endOfYesterday();
       const thirtyDaysAgo = sub(yesterday, { days: 30 });
-      return `${formatDate(thirtyDaysAgo, 'start')} to ${formatDate(startOfTomorrow(), 'end')}`
+      return `${formatDate(thirtyDaysAgo, 'start')} to ${formatDate(yesterday, 'end')}`
     }
   },
   {

@@ -23,8 +23,8 @@ export const parseMerticsData = (data) => {
     )
     .map((d) => ({
       name: d["name"].value || "N/A",
-      budget: d["budget"].value,
-      spend: d["view_combined_event.Spend"].value || 0,
+      budget: formatNumber(d["budget"].value),
+      spend: formatNumber(d["view_combined_event.Spend"].value),
       clicks: formatNumber(d["view_combined_event.Clicks"].value),
       cpc: formatNumberThousandSeparated(d["view_combined_event.CPC"].value),
       applies: formatNumber(d["view_combined_event.Applies"].value),
