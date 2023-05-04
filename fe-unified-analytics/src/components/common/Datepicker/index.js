@@ -33,10 +33,12 @@ const Datepicker = ({ selected, onChange }) => {
     }
   }
 
+
   const onSubmit = () => {
-    if (!!dateOption && isValid) {
-      onChange(dateOption.getDateFilterString(dateRange));
-      ref.current.setOpen(false);
+      if (!!dateOption && isValid) {
+          onChange(dateOption.getDateFilterString(dateRange), dateOption);
+          ref.current.setOpen(false);
+      }
     }
   }
 
