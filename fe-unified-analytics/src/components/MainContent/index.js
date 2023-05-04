@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { parse } from 'date-fns'
+import { parse, isToday, isFuture } from 'date-fns'
 
 import "./styles.css";
 import Subheader from "../Subheader";
 import SubheaderData from "../SubheaderData";
 import EmbeddedDashboard from "../EmbeddedDashboard";
+
+import { formatDate } from '../../constants/AppConstants';
 
 function MainContent({
   embedURL,
@@ -22,10 +24,18 @@ function MainContent({
 
   const onDateChange = (date) => {
     // updateFilter((f) => ({ ...f, Date: date }));
+    const [d1, d2] = date.split(' to ');
+    const start = parse(d1?.split(' ')[0], 'yyyy-MM-dd', new Date());
+    const end = parse(d2?.split(' ')[0], 'yyyy-MM-dd', new Date())
+    let toCurrentDate = date;
+    if (isFuture(end) && !isToday(end)) {
+      toCurrentDate = `${formatDate(start, 'start')} to ${formatDate(new Date(), 'end')}`
+    }
     setIsFilterUpdated(true);
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
-      Date: date
+      Date: toCurrentDate,
+      dateProjectedSpend: date
     })
   };
 

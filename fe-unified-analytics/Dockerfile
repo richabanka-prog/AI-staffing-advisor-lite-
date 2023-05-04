@@ -11,7 +11,6 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && pip3 install awscli
     
-    
 RUN npm ci --no-cache
 COPY ./ /usr/src/app
 ARG AWS_PROFILE
