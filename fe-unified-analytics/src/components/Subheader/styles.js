@@ -6,7 +6,7 @@ export const SubheaderContainer = styled.div`
   justify-content: space-between;
   flex: 1;
   flex-basis: 100%;
-  padding: 1rem 1.2rem 0.8rem 5.2rem;
+  padding: 1rem 2.2rem 0rem 2.5rem;
   background-color: #f5f5f5;
 `;
 
