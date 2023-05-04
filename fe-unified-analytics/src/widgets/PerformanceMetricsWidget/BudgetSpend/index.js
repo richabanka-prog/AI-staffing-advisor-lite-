@@ -34,7 +34,7 @@ const BudgetSpend = ({ budget, spend }) => {
   }, [budget, spend]);
 
   const getBudgetToDisplay = (budget) => {
-    if (budget === null || budget === undefined) {
+    if (budget === null || budget === undefined || budget === 0) {
       return "N/A";
     }
 
