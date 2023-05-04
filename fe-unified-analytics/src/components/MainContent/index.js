@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { parse, isToday, isFuture } from 'date-fns'
+import { parse, isToday, isFuture, startOfWeek, startOfMonth, endOfMonth, endOfWeek } from 'date-fns'
 
 import "./styles.css";
 import Subheader from "../Subheader";
@@ -22,20 +22,19 @@ function MainContent({
   let [searchParams, setSearchParams] = useSearchParams();
   const [selectedDate, setSelectedDate] = useState(null);
 
-  const onDateChange = (date) => {
-    // updateFilter((f) => ({ ...f, Date: date }));
-    const [d1, d2] = date.split(' to ');
-    const start = parse(d1?.split(' ')[0], 'yyyy-MM-dd', new Date());
-    const end = parse(d2?.split(' ')[0], 'yyyy-MM-dd', new Date())
+  const onDateChange = (date, option) => {
     let toCurrentDate = date;
-    if (isFuture(end) && !isToday(end)) {
-      toCurrentDate = `${formatDate(start, 'start')} to ${formatDate(new Date(), 'end')}`
+    if (option.key === 'this week' || option.key === 'this month') {
+      const start = option.key === 'this week' ? startOfWeek(new Date(), { weekStartsOn: 1 }) : startOfMonth(new Date())
+      const end = option.key === 'this week' ? endOfWeek(new Date(), { weekStartsOn: 1 }) : endOfMonth(new Date());
+      toCurrentDate = `${formatDate(start, 'start')} to ${formatDate(end, 'end')}`
     }
+
     setIsFilterUpdated(true);
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
-      Date: toCurrentDate,
-      dateProjectedSpend: date
+      Date: date,
+      dateProjectedSpend: toCurrentDate
     })
   };
 
