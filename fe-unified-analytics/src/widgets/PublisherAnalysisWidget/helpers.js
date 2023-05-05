@@ -89,13 +89,21 @@ export const getLegends = (data, key) => {
   }));
 };
 
+const getCircleText = (item, key) => {
+  if (key.includes("CPA") || key.includes("CPC")) {
+    return formatNumberThousandSeparated(item[key]);
+  }
+
+  return formatNumberThousandSeparatedWithoutCurrency(item[key]);
+};
+
 export const generateCircles = (data, key) => {
   const sorted = data.sort((a, b) => a[key] - b[key])
   return sorted
     .map((item, index) => (
       <Circle
         key={index}
-        text={`$${item[key] ? formatNumber(item[key]) : "0"}`}
+        text={`${item[key] ? getCircleText(item, key) : "0"}`}
         style={{
           height: `${(index + 1) * 50}px`,
           width: `${(index + 1) * 50}px`,
