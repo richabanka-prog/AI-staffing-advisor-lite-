@@ -42,8 +42,8 @@ const getPeriodCompareLegend = (option, dateFilter, diff) => {
   let periodString = "";
   let dateFilterStr = "";
   if (!!dateFilter && !!diff) {
-    if (dateFilter === "this month") {
-      const option = DATE_OPTIONS.find((item) => item.key === dateFilter);
+    if (dateFilter === "this month to day") {
+      const option = DATE_OPTIONS.find((item) => item.key === "this month");
       dateFilterStr = option.getDateFilterString();
     } else {
       dateFilterStr = dateFilter;
@@ -134,9 +134,9 @@ const TrendAnalysis = ({
 
   const dateString = useMemo(() => {
     if (!!appliedDateFilter) {
-      if (appliedDateFilter === "this month") {
+      if (appliedDateFilter === "this month to day") {
         const option = DATE_OPTIONS.find(
-          (item) => item.key === appliedDateFilter
+          (item) => item.key === "this month"
         );
         let label = option ? option.display : "Custom";
         const dateFilterString = option.getDateFilterString();
@@ -180,7 +180,7 @@ const TrendAnalysis = ({
               <Legend>
                 <span className="l2" />
                 {dateString}
-                {getPeriodCompareLegend("Preceding period", appliedDateFilter, trendAnalysisData?.length)}
+                {getPeriodCompareLegend("Preceding period", appliedDateFilter, trendAnalysisData?.length / 2)}
               </Legend>
             </Text>
           </HeaderLeft>

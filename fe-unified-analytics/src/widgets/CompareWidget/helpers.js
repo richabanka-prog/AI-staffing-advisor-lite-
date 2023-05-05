@@ -9,12 +9,12 @@ import {
 
 export const parseData = (data) => {
   return data.map((d) => ({
-    date: d["view_combined_event.date"].value,
-    spend: d["sponsored_job_count.sponsored_jobs_count"].value || 0,
-    jobs: d["view_combined_event.Spend"].value || 0,
-    clicks: d["view_combined_event.Clicks"].value || 0,
-    cta: d["view_combined_event.CTA"].value || 0,
-    applies: d["view_combined_event.Applies"].value || 0,
+    date: d["job_count_derived_table.event_publisher_date"].value,
+    spend: d["job_count_derived_table.sponsored_jobs_count"].value || 0,
+    jobs: d["job_count_derived_table.Spend"].value || 0,
+    clicks: d["job_count_derived_table.Clicks"].value || 0,
+    cta: d["job_count_derived_table.CTA"].value || 0,
+    applies: d["job_count_derived_table.Applies"].value || 0,
   }));
 };
 
@@ -34,10 +34,11 @@ export const constructChart = (
   valueKey2,
   isRatio
 ) => {
+  console.log({ data })
   const sortedData = data.sort(
     (a, b) =>
-      new Date(a["view_combined_event.date"].value) -
-      new Date(b["view_combined_event.date"].value)
+      new Date(a["job_count_derived_table.event_publisher_date"].value) -
+      new Date(b["job_count_derived_table.event_publisher_date"].value)
   );
 
   let series = null;
@@ -49,7 +50,7 @@ export const constructChart = (
         color: "#96A0FF",
         yAxis: 1,
         data: sortedData.map((spend) => ({
-          x: Date.parse(spend["view_combined_event.date"].value),
+          x: Date.parse(spend["job_count_derived_table.event_publisher_date"].value),
           y: spend[valueKey1].value || 0,
         })),
       },
@@ -61,7 +62,7 @@ export const constructChart = (
           enabled: false,
         },
         data: sortedData.map((job) => ({
-          x: Date.parse(job["view_combined_event.date"].value),
+          x: Date.parse(job["job_count_derived_table.event_publisher_date"].value),
           y: job[valueKey2].value || 0,
         })),
       },
@@ -77,7 +78,7 @@ export const constructChart = (
         },
         fillColor: "rgba(198, 208, 255, 0.3)",
         data: sortedData.map((job) => ({
-          x: Date.parse(job["view_combined_event.date"].value),
+          x: Date.parse(job["job_count_derived_table.event_publisher_date"].value),
           y: (job[valueKey1].value && job[valueKey2].value) ? (job[valueKey1].value / job[valueKey2].value) : 0,
         })),
       },
@@ -112,7 +113,7 @@ export const constructChart = (
         const key = this.series.name === displayKey1 ? valueKey2 : valueKey1;
         const value2 = sortedData.find(
           (item) =>
-            Date.parse(item["view_combined_event.date"].value) === this.x
+            Date.parse(item["job_count_derived_table.event_publisher_date"].value) === this.x
         )[key].value || 0;
         const seriesValue1 = key === valueKey2 ? value1 : value2;
         const seriesValue2 = key === valueKey1 ? value1 : value2;
