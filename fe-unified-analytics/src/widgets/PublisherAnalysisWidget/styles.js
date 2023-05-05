@@ -42,6 +42,7 @@ export const ChartContainer = styled.div`
 
   .chart-container {
     position: relative;
+    z-index: 1;
   }
 `;
 export const Circle = styled.div`
@@ -67,9 +68,8 @@ export const Circle = styled.div`
     margin: 0 auto;
     font-weight: 400;
     font-size: 0.8rem;
-    /* color: rgba(255, 255, 255, 0.6); */
-    color: #ffffff;
-    mix-blend-mode: difference;
+    color: rgba(0, 0, 0, 0.7);
+    z-index: 0;
     text-align: center;
   }
 `;
