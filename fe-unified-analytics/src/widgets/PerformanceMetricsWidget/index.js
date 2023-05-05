@@ -91,12 +91,6 @@ const PerformanceMetrics = ({
                   ? "-"
                   : `$${campaign.budget}`,
             },
-            // {
-            //   id: 2,
-            //   element: (
-            //     <BudgetSpend budget={campaign.budget} spend={campaign.spend} />
-            //   ),
-            // },
             {
               id: 4,
               element:
@@ -133,10 +127,10 @@ const PerformanceMetrics = ({
         });
       });
 
-      if (appliedDateFilter === 'this month' || (DATE_OPTIONS.find(item => item.key === 'this month').getDateFilterString() === appliedDateFilter)) {
+      if (appliedDateFilter === 'this month to day' || (DATE_OPTIONS.find(item => item.key === 'this month').getDateFilterString() === appliedDateFilter)) {
         return tData;
       }
-      return tData.map(item => ({ id: item.id, elements: item.elements.filter((_, index) => index !== 3) }))
+      return tData.map(item => ({ id: item.id, elements: item.elements.filter((_, index) => (index !== 2 && index !== 3)) }))
     }
     return null;
   }, [filteredData, appliedDateFilter]);
@@ -150,10 +144,10 @@ const PerformanceMetrics = ({
 
   const columns = useMemo(() => {
     let cols = [metricOption, ...COMMON_COLUMNS];
-    if (appliedDateFilter === 'this month' || (DATE_OPTIONS.find(item => item.key === 'this month').getDateFilterString() === appliedDateFilter)) {
+    if (appliedDateFilter === 'this month to day' || (DATE_OPTIONS.find(item => item.key === 'this month').getDateFilterString() === appliedDateFilter)) {
       return cols;
     }
-    return cols.filter((_, index) => index !== 3);
+    return cols.filter((_, index) => (index !== 2 && index !== 3));
   }, [metricOption, appliedDateFilter]);
 
   useEffect(() => {
