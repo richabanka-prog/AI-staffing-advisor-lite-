@@ -28,6 +28,10 @@ export const HeaderContainer = styled.div`
   display: flex;
   justify-content: space-between;
   padding: 0rem 1rem 1.6rem;
+
+  .Publisher__dropdown {
+    z-index: 2;
+  }
 `;
 export const Filters = styled.div`
   display: flex;
