@@ -86,6 +86,7 @@ const PublisherAnalysisWidget = ({ data, options }) => {
               selected={compareOption}
               onChange={(option) => setCompareOption(option)}
               customOptionStyle={CUSTOM_OPTION_STYLE}
+              className="Publisher__dropdown"
             />
           </Filters>
         </HeaderContainer>
@@ -116,7 +117,7 @@ const PublisherAnalysisWidget = ({ data, options }) => {
           {chartOptions?.options && chartOptions?.circles?.map((item) => item)}
         </div>
       </ChartContainer>
-    </PublisherAnalysisContainer>
+    </PublisherAnalysisContainer >
   );
 };
 
