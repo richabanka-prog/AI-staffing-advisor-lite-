@@ -26,6 +26,10 @@ const formatDate = (timestamp) => {
   return `${day} ${month}, ${year}`;
 };
 
+const isDataNull = (data, key) => {
+  return data.every(item => item[key]?.value === null)
+}
+
 export const constructChart = (
   data,
   displayKey1,
@@ -34,7 +38,9 @@ export const constructChart = (
   valueKey2,
   isRatio
 ) => {
-  console.log({ data })
+  if (isDataNull(data, valueKey1) && isDataNull(data, valueKey2)) {
+    return null;
+  }
   const sortedData = data.sort(
     (a, b) =>
       new Date(a["job_count_derived_table.event_publisher_date"].value) -

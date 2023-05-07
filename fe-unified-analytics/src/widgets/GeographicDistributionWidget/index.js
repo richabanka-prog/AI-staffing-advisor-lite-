@@ -37,8 +37,8 @@ const GeographicDistributionWidget = ({ data, options }) => {
 
   useEffect(() => {
     let res = null;
-    setIsLoading(true);
     const get = async () => {
+      setIsLoading(true);
       const key = filter?.key;
       res = await constructDemographicChart(data, "United States", key);
       setIsLoading(false);
@@ -47,13 +47,6 @@ const GeographicDistributionWidget = ({ data, options }) => {
     if (data?.length && filter) {
       get();
     }
-    // const timer = setTimeout(() => {
-    //   setIsLoading(false);
-    //   setChartOptions(res);
-    // }, 900);
-    return () => {
-      // clearTimeout(timer);
-    };
   }, [data, filter]);
 
   return (
