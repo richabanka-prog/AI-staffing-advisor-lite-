@@ -20,10 +20,8 @@ import EmptyText from "../../components/common/EmptyText";
 
 const HiringFunnelWidget = ({ data }) => {
   const chartData = useMemo(() => {
-    console.log('data in funnel', data, isNullData)
     if (!!data?.length) {
       const nullData = isNullData(data);
-      console.log('is null', nullData)
       if (nullData) {
         return null;
       }
