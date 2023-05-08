@@ -35,22 +35,30 @@ export const HeaderContainer = styled.div`
   display: flex;
   justify-content: space-between;
   padding: 0.9rem 1rem 1rem;
+  height: 75px;
+  box-sizing: border-box;
 `;
+
 export const LegendsContainer = styled.div`
   display: flex;
   gap: 0.7rem;
   flex-wrap: wrap;
 `;
+
 export const LegendContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  height: 17px;
+  box-sizing: border-box;
 `;
+
 export const Legend = styled.div`
   height: 5px;
   width: 10px;
   background: ${(props) => props.legend};
 `;
+
 export const Text = styled.span`
   font-size: 0.9rem;
   font-weight: 400;
