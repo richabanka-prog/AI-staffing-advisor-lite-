@@ -99,11 +99,14 @@ const getCircleText = (item, key) => {
 
 export const generateCircles = (data, key) => {
   const sorted = data.sort((a, b) => a[key] - b[key])
-  return sorted
-    .map((item, index) => (
+  const min = sorted[0][key] || 0;
+  const max = sorted[sorted.length - 1][key] || 0;
+  const chunk = parseInt((max - min) / sorted.length);
+  return Array.from({ length: sorted.length })
+    .map((_, index) => (
       <Circle
         key={index}
-        text={`${item[key] ? getCircleText(item, key) : "0"}`}
+        text={`${index * chunk}`}
         style={{
           height: `${(index + 1) * 50}px`,
           width: `${(index + 1) * 50}px`,
@@ -119,6 +122,10 @@ export const constructChart = (data, x, nameKey1, nameKey2) => {
   const splits = x.split(".");
   const displayKey = splits[splits.length - 1];
   const sortedByKey2 = [...data].sort((a, b) => a[nameKey2] - b[nameKey2])
+  const min = sortedByKey2[0][nameKey2] || 0;
+  const max = sortedByKey2[sortedByKey2.length - 1][nameKey2] || 0;
+  const chunk = parseInt((max - min) / sortedByKey2.length);
+  const circles = Array.from({ length: sortedByKey2.length }).map((_, index) => (index * chunk)).sort((a, b) => b - a)
 
   return {
     chart: {
@@ -185,10 +192,12 @@ export const constructChart = (data, x, nameKey1, nameKey2) => {
         zMin: 1,
         name: "Publishers",
         borderWidth: 5,
+        minPointSize: 30,
+        innerSize: '1%',
         data: data.map((pub, i) => ({
           name: pub[nameKey1],
           y: pub[x],
-          z: sortedByKey2.findIndex(item => item[nameKey1] === pub[nameKey1]) + 2,
+          z: pub[nameKey2] > 0 ? circles.length - circles.findIndex((item) => pub[nameKey2] > item) : 0,
           color: colors[i],
         })),
       },

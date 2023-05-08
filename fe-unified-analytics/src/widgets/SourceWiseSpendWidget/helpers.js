@@ -10,15 +10,15 @@ import ChartTooltip from "../../components/common/ChartTooltip";
 const colors = ["#7FC485", "#4DCFE1", "#5C6BC0", "#64B4F6", "#9FA6B2"];
 
 export const parseSpends = (data) => {
-  const publishers = Object.keys(data[0].cumulative_spend);
-  const dates = data.map((d) => d["view_combined_event.date"]);
-  const parsedData = publishers.map((pub, i) => ({
+  const publishers = Object.keys(data[0].cumulat_spend);
+  const dates = data.map((d) => d["top_5_publishers.event_publisher_date"]);
+  const parsedData = publishers.map((pub) => ({
     publisher: pub,
     spends: dates.map((date) => ({
       date,
       spend: data.find(
-        (d) => d["view_combined_event.date"].value === date.value
-      ).cumulative_spend[pub].value,
+        (d) => d["top_5_publishers.event_publisher_date"].value === date.value
+      ).cumulat_spend[pub].value,
     })),
   }));
   const sortedData = parsedData.sort((a, b) => {
@@ -26,27 +26,7 @@ export const parseSpends = (data) => {
     const bMaxSpend = b.spends[b.spends.length - 1].spend;
     return bMaxSpend - aMaxSpend;
   });
-  let finalData = [];
-  if (sortedData.length <= 4) {
-    finalData = sortedData;
-  } else {
-    finalData.push(...sortedData.slice(0, 4));
-    const rest = sortedData.slice(4);
-    const spends = [];
-    dates.forEach((d) => {
-      const spendForDate = rest.reduce((acc, item) => {
-        const s = item.spends.find((i) => i.date.value === d.value).spend;
-        return acc + s;
-      }, 0);
-      spends.push({ date: d, spend: spendForDate });
-    });
-    const others = {
-      publisher: "Others",
-      spends,
-    };
-    finalData.push(others);
-  }
-  return finalData.map((d, i) => ({ ...d, color: colors[i] }));
+  return sortedData.map((d, i) => ({ ...d, color: colors[i] }));
 };
 
 export const constructChartOptions = (data) => {
