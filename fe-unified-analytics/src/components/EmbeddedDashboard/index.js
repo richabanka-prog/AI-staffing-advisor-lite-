@@ -66,6 +66,7 @@ const EmbeddedDashboard = ({
   useEffect(() => {
     console.log('filter update effect', isFilterUpdated, lookerFilter)
     if (dashboard && isFilterUpdated && lookerFilter?.dashboardId) {
+      console.log('Updating dashboard filters');
       document.getElementById("ng-dashboard").innerHTML = "";
       LookerEmbedSDK.init(`https://${localStorage.getItem("LOOKER_URL")}`);
 

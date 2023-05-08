@@ -1175,6 +1175,10 @@ export const PERFORMANCE_METRICS = [
             "value": 0.3152803833713137,
             "rendered": "0.32"
         },
+        "view_combined_event.CTA": {
+            "value": 0.3152803833713137,
+            "rendered": "0.32"
+        },
         "view_combined_event.CPA": {
             "value": 4.8478995419565525,
             "rendered": "4.85"
@@ -1253,6 +1257,10 @@ export const PERFORMANCE_METRICS = [
             "value": null,
             "filterable_value": "NULL"
         },
+        "view_combined_event.CTA": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
         "view_combined_event.Spend": {
             "value": 1955.8720567957514,
             "rendered": "1,955.87"
@@ -1310,6 +1318,10 @@ export const PERFORMANCE_METRICS = [
         "view_combined_event.CPA": {
             "value": 5.567920837659586,
             "rendered": "5.57"
+        },
+        "view_combined_event.CTA": {
+            "value": 5.567920837659586,
+            "filterable_value": "NULL"
         },
         "view_combined_event.Hires": {
             "value": null,
@@ -1371,6 +1383,10 @@ export const PERFORMANCE_METRICS = [
         },
         "view_combined_event.CPC": {
             "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CTA": {
+            "value": 5.567920837659586,
             "filterable_value": "NULL"
         },
         "view_combined_event.CPA": {
@@ -1946,33 +1962,60 @@ export const TRENDS_ANALYSIS_DATA = [
 export const PUBLISHER_ANALYSIS_DATA = [
     {
         "view_combined_event.final_publisher_name": {
+            "value": "JoveoExchange"
+        },
+        "view_combined_event.Applies": {
+            "value": 1575,
+            "rendered": "1,575"
+        },
+        "view_combined_event.CPA": {
+            "value": 56.045614258188806,
+            "rendered": "56.05"
+        },
+        "view_combined_event.Clicks": {
+            "value": 81621,
+            "rendered": "81,621"
+        },
+        "view_combined_event.Spend": {
+            "value": 88271.84245664737,
+            "rendered": "88,271.84"
+        },
+        "view_combined_event.CPC": {
+            "value": 1.081484451999453,
+            "rendered": "1.08"
+        },
+        "view_combined_event.CTA": {
+            "value": 1.92965,
+            "rendered": "192.97%"
+        }
+    },
+    {
+        "view_combined_event.final_publisher_name": {
             "value": "Snagajob"
         },
         "view_combined_event.Applies": {
-            "value": 29,
-            "rendered": "29"
+            "value": 230,
+            "rendered": "230"
         },
         "view_combined_event.CPA": {
-            "value": 67.3103448275862,
-            "rendered": "67.31"
+            "value": 61.912,
+            "rendered": "61.91"
         },
         "view_combined_event.Clicks": {
-            "value": 976,
-            "rendered": "976"
+            "value": 1764,
+            "rendered": "1,764"
         },
         "view_combined_event.Spend": {
-            "value": 1952,
-            "rendered": "1,952.00",
-            "filterable_value": "1952.0"
+            "value": 14239.76,
+            "rendered": "14,239.76"
         },
         "view_combined_event.CPC": {
-            "value": 2,
-            "rendered": "2.",
-            "filterable_value": "2.0"
+            "value": 8.072426303854876,
+            "rendered": "8.07"
         },
         "view_combined_event.CTA": {
-            "value": 2.971311,
-            "rendered": "297.13%"
+            "value": 13.038549,
+            "rendered": "1303.85%"
         }
     },
     {
@@ -1980,8 +2023,68 @@ export const PUBLISHER_ANALYSIS_DATA = [
             "value": "Talroo"
         },
         "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 398,
+            "rendered": "398"
+        },
+        "view_combined_event.CPA": {
+            "value": 33.18603015075377,
+            "rendered": "33.19"
+        },
+        "view_combined_event.Clicks": {
+            "value": 3610,
+            "rendered": "3,610"
+        },
+        "view_combined_event.Spend": {
+            "value": 13208.04,
+            "rendered": "13,208.04"
+        },
+        "view_combined_event.CPC": {
+            "value": 3.6587368421052635,
+            "rendered": "3.66"
+        },
+        "view_combined_event.CTA": {
+            "value": 11.024931,
+            "rendered": "1102.49%"
+        }
+    },
+    {
+        "view_combined_event.final_publisher_name": {
+            "value": "Galois"
+        },
+        "view_combined_event.Applies": {
+            "value": 65,
+            "rendered": "65"
+        },
+        "view_combined_event.CPA": {
+            "value": 69.84615384615384,
+            "rendered": "69.85"
+        },
+        "view_combined_event.Clicks": {
+            "value": 283,
+            "rendered": "283"
+        },
+        "view_combined_event.Spend": {
+            "value": 4540,
+            "rendered": "4,540.00",
+            "filterable_value": "4540.0"
+        },
+        "view_combined_event.CPC": {
+            "value": 16.042402826855124,
+            "rendered": "16.04"
+        },
+        "view_combined_event.CTA": {
+            "value": 22.968198,
+            "rendered": "2296.82%"
+        }
+    },
+    {
+        "view_combined_event.final_publisher_name": {
+            "value": "LinkedIn-Organic",
+            "filterable_value": "\"LinkedIn-Organic\""
+        },
+        "view_combined_event.Applies": {
+            "value": 4,
+            "rendered": "4"
         },
         "view_combined_event.CPA": {
             "value": null,
@@ -2041,533 +2144,345 @@ export const HIRING_FUNNEL_DATA = [
 
 export const SOURCE_WISE_SPEND = [
     {
-        "view_combined_event.date": {
-            "value": "2023-04-07"
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-05-01"
         },
-        "view_combined_event.Spend": {
-            "Talroo": {
-                "value": 351.69,
-                "rendered": "351.69"
+        "top_5_publishers.cd_spend": {
+            "AllTheTopBananas JB Indv": {
+                "value": 877.3612804878048
             },
-            "Snagajob": {
-                "value": 536.78,
-                "rendered": "536.78"
+            "Indeed Campaign": {
+                "value": 3268.913,
+                "rendered": "3,268.913"
             },
-            "LinkedIn-Organic": {
-                "value": 0,
-                "rendered": "0.00",
-                "filterable_value": "0.0"
+            "Joveo Select CPA USD": {
+                "value": 2587.1420569954826,
+                "rendered": "2,587.1420569954826"
             },
-            "JoveoExchange": {
-                "value": 1508.845882936508,
-                "rendered": "1,508.85"
+            "Others": {
+                "value": 18970.711835357797,
+                "rendered": "18,970.711835357797"
             },
-            "Galois": {
-                "value": 0,
-                "rendered": "0.00",
-                "filterable_value": "0.0"
+            "ZipRecruiter CPC USD - DE - Indv.": {
+                "value": 2550.630917303285,
+                "rendered": "2,550.630917303285"
             }
         },
-        "cumulative_spend": {
-            "Talroo": {
-                "value": 351.69,
-                "rendered": "351.69"
+        "cumulat_spend": {
+            "AllTheTopBananas JB Indv": {
+                "value": 877.3612804878048,
+                "rendered": "877.3612804878048"
             },
-            "Snagajob": {
-                "value": 536.78,
-                "rendered": "536.78"
+            "Indeed Campaign": {
+                "value": 3268.913,
+                "rendered": "3268.913"
             },
-            "LinkedIn-Organic": {
-                "value": 0,
-                "rendered": "0"
+            "Joveo Select CPA USD": {
+                "value": 2587.1420569954826,
+                "rendered": "2587.1420569954826"
             },
-            "JoveoExchange": {
-                "value": 1508.845882936508,
-                "rendered": "1508.845882936508"
+            "Others": {
+                "value": 18970.711835357797,
+                "rendered": "18970.711835357797"
             },
-            "Galois": {
-                "value": 0,
-                "rendered": "0"
-            },
-            "JoveoExchange-1": {
-                "value": 1508.845882936508,
-                "rendered": "1508.845882936508"
-            },
-            "Galois-1": {
-                "value": 0,
-                "rendered": "0"
+            "ZipRecruiter CPC USD - DE - Indv.": {
+                "value": 2550.630917303285,
+                "rendered": "2550.630917303285"
             }
         }
     },
     {
-        "view_combined_event.date": {
-            "value": "2023-04-08"
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-05-02"
         },
-        "view_combined_event.Spend": {
-            "Talroo": {
-                "value": 2716.54,
-                "rendered": "2,716.54"
+        "top_5_publishers.cd_spend": {
+            "AllTheTopBananas JB Indv": {
+                "value": 1323.7235294117647,
+                "rendered": "1,323.7235294117647"
             },
-            "Snagajob": {
-                "value": 3470.13,
-                "rendered": "3,470.13"
+            "Indeed Campaign": {
+                "value": 4799.8369999999995,
+                "rendered": "4,799.8369999999995"
             },
-            "LinkedIn-Organic": {
-                "value": 0,
-                "rendered": "0.00",
-                "filterable_value": "0.0"
+            "Joveo Select CPA USD": {
+                "value": 4074,
+                "rendered": "4,074",
+                "filterable_value": "4074.0"
             },
-            "JoveoExchange": {
-                "value": 12647.155655555556,
-                "rendered": "12,647.16"
+            "Others": {
+                "value": 21109.902382905886,
+                "rendered": "21,109.902382905886"
             },
-            "Galois": {
-                "value": 75,
-                "rendered": "75.00",
-                "filterable_value": "75.0"
+            "ZipRecruiter CPC USD - DE - Indv.": {
+                "value": 2829.102078431373,
+                "rendered": "2,829.102078431373"
             }
         },
-        "cumulative_spend": {
-            "Talroo": {
-                "value": 3068.23,
-                "rendered": "3068.23"
+        "cumulat_spend": {
+            "AllTheTopBananas JB Indv": {
+                "value": 2201.0848098995693,
+                "rendered": "2201.0848098995693"
             },
-            "Snagajob": {
-                "value": 4006.91,
-                "rendered": "4006.91"
+            "Indeed Campaign": {
+                "value": 8068.75,
+                "rendered": "8068.75"
             },
-            "LinkedIn-Organic": {
-                "value": 0,
-                "rendered": "0"
+            "Joveo Select CPA USD": {
+                "value": 6661.142056995483,
+                "rendered": "6661.142056995483"
             },
-            "JoveoExchange": {
-                "value": 14156.001538492064,
-                "rendered": "14156.001538492064"
+            "Others": {
+                "value": 40080.61421826368,
+                "rendered": "40080.61421826368"
             },
-            "Galois": {
-                "value": 75,
-                "rendered": "75"
-            },
-            "JoveoExchange-1": {
-                "value": 1508.845882936508,
-                "rendered": "1508.845882936508"
-            },
-            "Galois-1": {
-                "value": 10000,
-                "rendered": "0"
+            "ZipRecruiter CPC USD - DE - Indv.": {
+                "value": 5379.732995734657,
+                "rendered": "5379.732995734657"
             }
         }
     },
     {
-        "view_combined_event.date": {
-            "value": "2023-04-09"
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-05-03"
         },
-        "view_combined_event.Spend": {
-            "Talroo": {
-                "value": 2528.7400000000002,
-                "rendered": "2,528.74"
+        "top_5_publishers.cd_spend": {
+            "AllTheTopBananas JB Indv": {
+                "value": 1132.3198529411766,
+                "rendered": "1,132.3198529411766"
             },
-            "Snagajob": {
-                "value": 3904.67,
-                "rendered": "3,904.67"
+            "Indeed Campaign": {
+                "value": 2972.9919999999997,
+                "rendered": "2,972.9919999999997"
             },
-            "LinkedIn-Organic": {
-                "value": 0,
-                "rendered": "0.00",
-                "filterable_value": "0.0"
+            "Joveo Select CPA USD": {
+                "value": 4417,
+                "rendered": "4,417",
+                "filterable_value": "4417.0"
             },
-            "JoveoExchange": {
-                "value": 16411.418735224088,
-                "rendered": "16,411.42"
+            "Others": {
+                "value": 27409.963266350933,
+                "rendered": "27,409.963266350933"
             },
-            "Galois": {
-                "value": 0,
-                "rendered": "0.00",
-                "filterable_value": "0.0"
+            "ZipRecruiter CPC USD - DE - Indv.": {
+                "value": 4433.623882352942,
+                "rendered": "4,433.623882352942"
             }
         },
-        "cumulative_spend": {
-            "Talroo": {
-                "value": 5596.97,
-                "rendered": "5596.97"
+        "cumulat_spend": {
+            "AllTheTopBananas JB Indv": {
+                "value": 3333.404662840746,
+                "rendered": "3333.404662840746"
             },
-            "Snagajob": {
-                "value": 7911.58,
-                "rendered": "7911.58"
+            "Indeed Campaign": {
+                "value": 11041.742,
+                "rendered": "11041.742"
             },
-            "LinkedIn-Organic": {
-                "value": 0,
-                "rendered": "0"
+            "Joveo Select CPA USD": {
+                "value": 11078.142056995483,
+                "rendered": "11078.142056995483"
             },
-            "JoveoExchange": {
-                "value": 30567.420273716154,
-                "rendered": "30567.420273716154"
+            "Others": {
+                "value": 67490.57748461462,
+                "rendered": "67490.57748461462"
             },
-            "Galois": {
-                "value": 75,
-                "rendered": "75"
-            },
-            "JoveoExchange-1": {
-                "value": 1508.845882936508,
-                "rendered": "1508.845882936508"
-            },
-            "Galois-1": {
-                "value": 20000,
-                "rendered": "0"
+            "ZipRecruiter CPC USD - DE - Indv.": {
+                "value": 9813.3568780876,
+                "rendered": "9813.3568780876"
             }
         }
     },
     {
-        "view_combined_event.date": {
-            "value": "2023-04-10"
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-05-04"
         },
-        "view_combined_event.Spend": {
-            "Talroo": {
-                "value": 2763.62,
-                "rendered": "2,763.62"
+        "top_5_publishers.cd_spend": {
+            "AllTheTopBananas JB Indv": {
+                "value": 7629.998480392156,
+                "rendered": "7,629.998480392156"
             },
-            "Snagajob": {
-                "value": 3168.06,
-                "rendered": "3,168.06"
+            "Indeed Campaign": {
+                "value": 2209.6119999999996,
+                "rendered": "2,209.6119999999996"
             },
-            "LinkedIn-Organic": {
-                "value": 0,
-                "rendered": "0.00",
-                "filterable_value": "0.0"
+            "Joveo Select CPA USD": {
+                "value": 4263.7,
+                "rendered": "4,263.7"
             },
-            "JoveoExchange": {
-                "value": 9764.201388888889,
-                "rendered": "9,764.20"
+            "Others": {
+                "value": 26568.945764326407,
+                "rendered": "26,568.945764326407"
             },
-            "Galois": {
-                "value": 200,
-                "rendered": "200.00",
-                "filterable_value": "200.0"
+            "ZipRecruiter CPC USD - DE - Indv.": {
+                "value": 3010.032980392157,
+                "rendered": "3,010.032980392157"
             }
         },
-        "cumulative_spend": {
-            "Talroo": {
-                "value": 8360.59,
-                "rendered": "8360.59"
+        "cumulat_spend": {
+            "AllTheTopBananas JB Indv": {
+                "value": 10963.403143232903,
+                "rendered": "10963.403143232903"
             },
-            "Snagajob": {
-                "value": 11079.64,
-                "rendered": "11079.64"
+            "Indeed Campaign": {
+                "value": 13251.354,
+                "rendered": "13251.354"
             },
-            "LinkedIn-Organic": {
-                "value": 0,
-                "rendered": "0"
+            "Joveo Select CPA USD": {
+                "value": 15341.842056995483,
+                "rendered": "15341.842056995483"
             },
-            "JoveoExchange": {
-                "value": 40331.621662605045,
-                "rendered": "40331.621662605045"
+            "Others": {
+                "value": 94059.52324894103,
+                "rendered": "94059.52324894103"
             },
-            "Galois": {
-                "value": 275,
-                "rendered": "275"
-            },
-            "JoveoExchange-1": {
-                "value": 1508.845882936508,
-                "rendered": "1508.845882936508"
-            },
-            "Galois-1": {
-                "value": 30000,
-                "rendered": "0"
+            "ZipRecruiter CPC USD - DE - Indv.": {
+                "value": 12823.389858479757,
+                "rendered": "12823.389858479757"
             }
         }
     },
     {
-        "view_combined_event.date": {
-            "value": "2023-04-11"
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-05-05"
         },
-        "view_combined_event.Spend": {
-            "Talroo": {
-                "value": 1354.25,
-                "rendered": "1,354.25"
+        "top_5_publishers.cd_spend": {
+            "AllTheTopBananas JB Indv": {
+                "value": 12050.755098039217,
+                "rendered": "12,050.755098039217"
             },
-            "Snagajob": {
-                "value": 1924.75,
-                "rendered": "1,924.75"
+            "Indeed Campaign": {
+                "value": 2917.2914,
+                "rendered": "2,917.2914"
             },
-            "LinkedIn-Organic": {
-                "value": 0,
-                "rendered": "0.00",
-                "filterable_value": "0.0"
+            "Joveo Select CPA USD": {
+                "value": 4873.727705766203,
+                "rendered": "4,873.727705766203"
             },
-            "JoveoExchange": {
-                "value": 7157.76626322795,
-                "rendered": "7,157.77"
+            "Others": {
+                "value": 23997.057700471596,
+                "rendered": "23,997.057700471596"
             },
-            "Galois": {
-                "value": 100,
-                "rendered": "100.00",
-                "filterable_value": "100.0"
+            "ZipRecruiter CPC USD - DE - Indv.": {
+                "value": 2565.597187618102,
+                "rendered": "2,565.597187618102"
             }
         },
-        "cumulative_spend": {
-            "Talroo": {
-                "value": 9714.84,
-                "rendered": "9714.84"
+        "cumulat_spend": {
+            "AllTheTopBananas JB Indv": {
+                "value": 23014.158241272118,
+                "rendered": "23014.158241272118"
             },
-            "Snagajob": {
-                "value": 13004.39,
-                "rendered": "13004.39"
+            "Indeed Campaign": {
+                "value": 16168.6454,
+                "rendered": "16168.6454"
             },
-            "LinkedIn-Organic": {
-                "value": 0,
-                "rendered": "0"
+            "Joveo Select CPA USD": {
+                "value": 20215.569762761686,
+                "rendered": "20215.569762761686"
             },
-            "JoveoExchange": {
-                "value": 47489.387925833,
-                "rendered": "47489.387925833"
+            "Others": {
+                "value": 118056.58094941263,
+                "rendered": "118056.58094941263"
             },
-            "Galois": {
-                "value": 375,
-                "rendered": "375"
-            },
-            "JoveoExchange-1": {
-                "value": 1508.845882936508,
-                "rendered": "1508.845882936508"
-            },
-            "Galois-1": {
-                "value": 40000,
-                "rendered": "0"
+            "ZipRecruiter CPC USD - DE - Indv.": {
+                "value": 15388.98704609786,
+                "rendered": "15388.98704609786"
             }
         }
     },
     {
-        "view_combined_event.date": {
-            "value": "2023-04-12"
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-05-06"
         },
-        "view_combined_event.Spend": {
-            "Talroo": {
-                "value": 1790.5,
-                "rendered": "1,790.50"
+        "top_5_publishers.cd_spend": {
+            "AllTheTopBananas JB Indv": {
+                "value": 388.40147058823527
             },
-            "Snagajob": {
-                "value": 2320.37,
-                "rendered": "2,320.37"
+            "Indeed Campaign": {
+                "value": 2981.0855999999994,
+                "rendered": "2,981.0855999999994"
             },
-            "LinkedIn-Organic": {
-                "value": 0,
-                "rendered": "0.00",
-                "filterable_value": "0.0"
+            "Joveo Select CPA USD": {
+                "value": 2000.4038564622097,
+                "rendered": "2,000.4038564622097"
             },
-            "JoveoExchange": {
-                "value": 7082.6490497592295,
-                "rendered": "7,082.65"
+            "Others": {
+                "value": 17521.192675780065,
+                "rendered": "17,521.192675780065"
             },
-            "Galois": {
-                "value": 240,
-                "rendered": "240.00",
-                "filterable_value": "240.0"
+            "ZipRecruiter CPC USD - DE - Indv.": {
+                "value": 1709.9087364115544,
+                "rendered": "1,709.9087364115544"
             }
         },
-        "cumulative_spend": {
-            "Talroo": {
-                "value": 11505.34,
-                "rendered": "11505.34"
+        "cumulat_spend": {
+            "AllTheTopBananas JB Indv": {
+                "value": 23402.559711860355,
+                "rendered": "23402.559711860355"
             },
-            "Snagajob": {
-                "value": 15324.759999999998,
-                "rendered": "15324.759999999998"
+            "Indeed Campaign": {
+                "value": 19149.731,
+                "rendered": "19149.731"
             },
-            "LinkedIn-Organic": {
-                "value": 0,
-                "rendered": "0"
+            "Joveo Select CPA USD": {
+                "value": 22215.973619223896,
+                "rendered": "22215.973619223896"
             },
-            "JoveoExchange": {
-                "value": 54572.03697559223,
-                "rendered": "54572.03697559223"
+            "Others": {
+                "value": 135577.7736251927,
+                "rendered": "135577.7736251927"
             },
-            "Galois": {
-                "value": 615,
-                "rendered": "615"
-            },
-            "JoveoExchange-1": {
-                "value": 1508.845882936508,
-                "rendered": "1508.845882936508"
-            },
-            "Galois-1": {
-                "value": 50000,
-                "rendered": "0"
+            "ZipRecruiter CPC USD - DE - Indv.": {
+                "value": 17098.895782509415,
+                "rendered": "17098.895782509415"
             }
         }
     },
     {
-        "view_combined_event.date": {
-            "value": "2023-04-13"
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-05-07"
         },
-        "view_combined_event.Spend": {
-            "Talroo": {
-                "value": 2355.29,
-                "rendered": "2,355.29"
+        "top_5_publishers.cd_spend": {
+            "AllTheTopBananas JB Indv": {
+                "value": 960.1036764705882
             },
-            "Snagajob": {
-                "value": 2158.3,
-                "rendered": "2,158.30"
+            "Indeed Campaign": {
+                "value": 1853.9796,
+                "rendered": "1,853.9796"
             },
-            "LinkedIn-Organic": {
-                "value": 0,
-                "rendered": "0.00",
-                "filterable_value": "0.0"
+            "Joveo Select CPA USD": {
+                "value": 1987,
+                "rendered": "1,987",
+                "filterable_value": "1987.0"
             },
-            "JoveoExchange": {
-                "value": 7041.671701105761,
-                "rendered": "7,041.67"
+            "Others": {
+                "value": 14362.307212721957,
+                "rendered": "14,362.307212721957"
             },
-            "Galois": {
-                "value": 230,
-                "rendered": "230.00",
-                "filterable_value": "230.0"
+            "ZipRecruiter CPC USD - DE - Indv.": {
+                "value": 1419.5549735499044,
+                "rendered": "1,419.5549735499044"
             }
         },
-        "cumulative_spend": {
-            "Talroo": {
-                "value": 13860.630000000001,
-                "rendered": "13860.630000000001"
+        "cumulat_spend": {
+            "AllTheTopBananas JB Indv": {
+                "value": 24362.663388330944,
+                "rendered": "24362.663388330944"
             },
-            "Snagajob": {
-                "value": 17483.059999999998,
-                "rendered": "17483.059999999998"
+            "Indeed Campaign": {
+                "value": 21003.7106,
+                "rendered": "21003.7106"
             },
-            "LinkedIn-Organic": {
-                "value": 0,
-                "rendered": "0"
+            "Joveo Select CPA USD": {
+                "value": 24202.973619223896,
+                "rendered": "24202.973619223896"
             },
-            "JoveoExchange": {
-                "value": 61613.70867669799,
-                "rendered": "61613.70867669799"
+            "Others": {
+                "value": 149940.08083791466,
+                "rendered": "149940.08083791466"
             },
-            "Galois": {
-                "value": 845,
-                "rendered": "845"
-            },
-            "JoveoExchange-1": {
-                "value": 1508.845882936508,
-                "rendered": "1508.845882936508"
-            },
-            "Galois-1": {
-                "value": 60000,
-                "rendered": "0"
-            }
-        }
-    },
-    {
-        "view_combined_event.date": {
-            "value": "2023-04-14"
-        },
-        "view_combined_event.Spend": {
-            "Talroo": {
-                "value": 255.29,
-                "rendered": "2,355.29"
-            },
-            "Snagajob": {
-                "value": 2158.3,
-                "rendered": "2,158.30"
-            },
-            "LinkedIn-Organic": {
-                "value": 0,
-                "rendered": "0.00",
-                "filterable_value": "0.0"
-            },
-            "JoveoExchange": {
-                "value": 7041.671701105761,
-                "rendered": "7,041.67"
-            },
-            "Galois": {
-                "value": 230,
-                "rendered": "230.00",
-                "filterable_value": "230.0"
-            }
-        },
-        "cumulative_spend": {
-            "Talroo": {
-                "value": 14860.630000000001,
-                "rendered": "13860.630000000001"
-            },
-            "Snagajob": {
-                "value": 18483.059999999998,
-                "rendered": "17483.059999999998"
-            },
-            "LinkedIn-Organic": {
-                "value": 0,
-                "rendered": "0"
-            },
-            "JoveoExchange": {
-                "value": 62613.70867669799,
-                "rendered": "61613.70867669799"
-            },
-            "Galois": {
-                "value": 945,
-                "rendered": "845"
-            },
-            "JoveoExchange-1": {
-                "value": 1508.845882936508,
-                "rendered": "1508.845882936508"
-            },
-            "Galois-1": {
-                "value": 70000,
-                "rendered": "0"
-            }
-        }
-    },
-    {
-        "view_combined_event.date": {
-            "value": "2023-04-15"
-        },
-        "view_combined_event.Spend": {
-            "Talroo": {
-                "value": 2355.29,
-                "rendered": "2,355.29"
-            },
-            "Snagajob": {
-                "value": 2158.3,
-                "rendered": "2,158.30"
-            },
-            "LinkedIn-Organic": {
-                "value": 0,
-                "rendered": "0.00",
-                "filterable_value": "0.0"
-            },
-            "JoveoExchange": {
-                "value": 7041.671701105761,
-                "rendered": "7,041.67"
-            },
-            "Galois": {
-                "value": 230,
-                "rendered": "230.00",
-                "filterable_value": "230.0"
-            }
-        },
-        "cumulative_spend": {
-            "Talroo": {
-                "value": 15860.630000000001,
-                "rendered": "13860.630000000001"
-            },
-            "Snagajob": {
-                "value": 18483.059999999998,
-                "rendered": "17483.059999999998"
-            },
-            "LinkedIn-Organic": {
-                "value": 10,
-                "rendered": "0"
-            },
-            "JoveoExchange": {
-                "value": 64613.70867669799,
-                "rendered": "61613.70867669799"
-            },
-            "Galois": {
-                "value": 1045,
-                "rendered": "845"
-            },
-            "JoveoExchange-1": {
-                "value": 1508.845882936508,
-                "rendered": "1508.845882936508"
-            },
-            "Galois-1": {
-                "value": 80000,
-                "rendered": "0"
+            "ZipRecruiter CPC USD - DE - Indv.": {
+                "value": 18518.45075605932,
+                "rendered": "18518.45075605932"
             }
         }
     }
