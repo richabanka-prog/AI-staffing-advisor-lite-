@@ -1,8 +1,8 @@
 import styled from "styled-components";
 
 export const Table = styled.div`
-  height: 27rem;
-  overflow: scroll;
+  height: 467px;
+  overflow: auto;
   width: 100%;
 
   table {

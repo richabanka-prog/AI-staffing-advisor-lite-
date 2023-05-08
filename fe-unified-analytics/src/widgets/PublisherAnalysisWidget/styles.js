@@ -27,7 +27,7 @@ export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
   justify-content: space-between;
-  padding: 0rem 1rem 1.6rem;
+  padding: 0.5rem 1rem 1.6rem;
 
   .Publisher__dropdown {
     z-index: 2;

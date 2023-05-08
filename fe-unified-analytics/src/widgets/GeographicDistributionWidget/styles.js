@@ -25,13 +25,16 @@ export const HeaderContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.4rem 0.4rem 2rem;
+  padding: 0.4rem 0.4rem 0rem;
 
   .Demographic__label {
     color: #374151;
     font-size: 0.9rem;
     font-weight: 500;
-    padding-right: 0.6rem;
+    padding: 0.5rem 1rem;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
   }
 `;
 export const TitleContainer = styled.div`
