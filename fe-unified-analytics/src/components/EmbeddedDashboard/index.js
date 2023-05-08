@@ -101,7 +101,7 @@ const EmbeddedDashboard = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [lookerFilter, isFilterUpdated]);
+  }, [lookerFilter, isFilterUpdated, dashboard]);
 
   useEffect(() => {
     console.log('widget filters', localWidgetFilters);
