@@ -28,6 +28,7 @@ const COMMON_COLUMNS = [
   "CPC",
   "applies",
   "CPA",
+  "CTA",
   "hires",
   "CPH",
 ];
@@ -116,10 +117,14 @@ const PerformanceMetrics = ({
             },
             {
               id: 9,
-              element: campaign.hires === "N/A" ? "-" : campaign.hires,
+              element: campaign.cta !== "N/A" ? campaign.cta : "-",
             },
             {
               id: 10,
+              element: campaign.hires === "N/A" ? "-" : campaign.hires,
+            },
+            {
+              id: 11,
               element: `${campaign.cph !== "N/A" ? "$" : ""}${campaign.cph === "N/A" ? "-" : campaign.cph
                 }`,
             },
