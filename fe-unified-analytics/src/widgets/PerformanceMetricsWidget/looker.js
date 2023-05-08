@@ -84,7 +84,7 @@ looker.plugins.visualizations.add({
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: "100%", padding: "0.4rem 0.5rem 0.5rem" }}>
+      <div style={{ width: "100%", padding: "0.4rem 1.5rem 0.8rem" }}>
         <FontStyles />
         <GlobalStyle />
         <PerformanceMetricsWidget

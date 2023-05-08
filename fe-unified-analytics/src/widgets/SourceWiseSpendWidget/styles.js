@@ -34,7 +34,7 @@ export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
   justify-content: space-between;
-  padding: 0.4rem 1rem 1rem;
+  padding: 0.9rem 1rem 1rem;
 `;
 export const LegendsContainer = styled.div`
   display: flex;
