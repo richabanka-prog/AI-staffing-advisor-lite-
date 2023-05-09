@@ -12,7 +12,7 @@ import {
   SpendTrendsHeaderContainer,
   Icon,
   SpendTrendsHeaderLegend,
-  EmptyContainer
+  EmptyContainer,
 } from "./spendTrends.styles";
 
 import {
@@ -27,7 +27,6 @@ import BudgetCapIcon from "./assets/budgetCap";
 import ProjectedSpendIcon from "./assets/projectedSpend";
 import { formatNumber, getFormattedSpend } from "../../utils/helpers";
 import EmptyText from "../../components/common/EmptyText";
-
 
 const TITLE = "Spend Prediction";
 
@@ -47,8 +46,8 @@ const LEGENDS = [
 ];
 
 const isDataNull = (data, key) => {
-  return data.every(item => item[key] === null || item[key] === 0)
-}
+  return data.every((item) => item[key] === null || item[key] === 0);
+};
 
 const SpendTrends = ({ data: spendTrendData }) => {
   const legendIcon = (icon) => {
@@ -95,7 +94,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
   const chartOptions = (() => {
     const currSpend = getCurrentSpendData(spendTrendData);
     const projSpend = getProjectedSpendData(spendTrendData);
-    if (isDataNull(currSpend, 'y') && isDataNull(projSpend, 'y')) {
+    if (isDataNull(currSpend, "y") && isDataNull(projSpend, "y")) {
       return null;
     }
 
@@ -103,16 +102,6 @@ const SpendTrends = ({ data: spendTrendData }) => {
       chart: {
         height: 260,
         type: "area",
-        events: {
-          load: function () {
-            const extremeValuesObj = this.yAxis[0].getExtremes();
-            if (extremeValuesObj?.max < Number(budgetCap)) {
-              extremeValuesObj.max += budgetCap * 1.1;
-            }
-            this.yAxis[0].setExtremes(extremeValuesObj.min > 0 ? extremeValuesObj.min : 0, extremeValuesObj.max);
-            setExtremeValues(extremeValuesObj);
-          },
-        },
       },
       title: {
         text: null,
@@ -213,7 +202,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
           type: "areaspline",
           color: "#6D78D8",
           marker: {
-            enabled: false,
+            enabled: !!spendTrendData && spendTrendData.length === 1,
           },
           showInLegend: false,
           data: getCurrentSpendData(spendTrendData),
@@ -224,7 +213,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
           dashStyle: "Dash",
           color: "#78C4D8",
           marker: {
-            enabled: false,
+            enabled: !!spendTrendData && spendTrendData.length === 1,
           },
           showInLegend: false,
           data: getProjectedSpendData(spendTrendData),
@@ -238,17 +227,15 @@ const SpendTrends = ({ data: spendTrendData }) => {
           lineWidth: 4,
         },
       },
-    }
+    };
   })();
 
   return (
     <SpendTrendsWidgetContainer>
       {renderSpendTrendsHeader()}
-      {
-        !!chartOptions && (
-          <HighchartsReact highcharts={Highcharts} options={chartOptions} />
-        )
-      }
+      {!!chartOptions && (
+        <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+      )}
       {!chartOptions || !spendTrendData || spendTrendData.length === 0 ? (
         <EmptyContainer>
           <EmptyText />
