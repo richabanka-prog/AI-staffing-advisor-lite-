@@ -20,6 +20,8 @@ const EmbeddedDashboard = ({
   setIsFilterUpdated,
 }) => {
   const [dashboard, setDashboard] = useState(null);
+  const [isInitialFiltersSet, toggleInitialFilters] = useState(false);
+  const [isDashboardLoaded, toggleDashboardLoaded] = useState(false);
 
   const getLookerFilteWithoutDashboardId = (lookerFilter) => {
     const lookerFilterCopy = { ...lookerFilter };
@@ -28,7 +30,7 @@ const EmbeddedDashboard = ({
   };
 
   useEffect(() => {
-    console.log('embed url effec', embedURL)
+    console.log('embed url effect', embedURL)
     if (!!embedURL) {
       LookerEmbedSDK.init(`${localStorage.getItem("LOOKER_URL")}`);
 
@@ -38,8 +40,11 @@ const EmbeddedDashboard = ({
         .on("dashboard:run:start", () =>
           updateStatus("#dashboard-state", "Running")
         )
-        .on("dashboard:run:complete", () =>
+        .on("dashboard:run:complete", () => {
+          console.log('dashboard loaded')
           updateStatus("#dashboard-state", "Done")
+          toggleDashboardLoaded(true)
+        }
         )
         // Listen to messages that change dashboard
         .on("dashboard:edit:start", () =>
@@ -116,9 +121,18 @@ const EmbeddedDashboard = ({
     }
   }, [localWidgetFilters, dashboard, lookerFilter])
 
+  useEffect(() => {
+    if (!isInitialFiltersSet && !!lookerFilter && !!dashboard && isDashboardLoaded) {
+      console.log('setting initial filters', lookerFilter)
+      dashboard.updateFilters(getLookerFilteWithoutDashboardId(lookerFilter))
+      dashboard.run()
+      toggleInitialFilters(true)
+    }
+  }, [lookerFilter, dashboard, isInitialFiltersSet, isDashboardLoaded])
+
   const setupDashboard = (d) => {
+    console.log('dashboard setup done')
     setDashboard(d);
-    console.log("dashboard", d);
     window.lookerDashboardRef = d;
   };
 
