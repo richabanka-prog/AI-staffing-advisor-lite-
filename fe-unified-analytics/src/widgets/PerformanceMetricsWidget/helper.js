@@ -1,4 +1,7 @@
-import { formatNumber, formatNumberThousandSeparated } from "../../utils/helpers";
+import {
+  formatNumber,
+  formatNumberThousandSeparated,
+} from "../../utils/helpers";
 
 export const parseColumns = (data) => {
   const columns = [];
@@ -29,7 +32,7 @@ export const parseMerticsData = (data) => {
       cpc: formatNumberThousandSeparated(d["view_combined_event.CPC"].value),
       applies: formatNumber(d["view_combined_event.Applies"].value),
       cpa: formatNumberThousandSeparated(d["view_combined_event.CPA"].value),
-      cta: formatNumberThousandSeparated(d["view_combined_event.CTA"].value),
+      cta: formatNumber(d["view_combined_event.CTA"].value),
       cph: formatNumber(d["view_combined_event.CPH"].value),
       hires: formatNumber(d["view_combined_event.Hires"].value),
       status: d["status"].value,
