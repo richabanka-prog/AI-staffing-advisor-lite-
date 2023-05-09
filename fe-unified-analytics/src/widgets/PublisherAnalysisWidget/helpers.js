@@ -82,31 +82,37 @@ export const parseData = (data, sortKey) => {
   return publisherData;
 };
 
-export const getLegends = (data, key) => {
-  return data.map((pub, i) => ({
-    name: pub[key],
-    color: colors[i],
-  }));
+export const getLegends = (data, nameKey, valueKey) => {
+  return data
+    .filter(pub => !!pub[valueKey])
+    .map((pub, i) => ({
+      name: pub[nameKey],
+      color: colors[i],
+    }));
 };
 
 const getCircleText = (item, key) => {
   if (key.includes("CPA") || key.includes("CPC")) {
-    return formatNumberThousandSeparated(item[key]);
+    return formatNumberThousandSeparated(item);
   }
 
-  return formatNumberThousandSeparatedWithoutCurrency(item[key]);
+  if (key.includes("CTA")) {
+    return `${formatNumberThousandSeparatedWithoutCurrency(item)}%`
+  }
+
+  return formatNumberThousandSeparatedWithoutCurrency(item);
 };
 
 export const generateCircles = (data, key) => {
   const sorted = data.sort((a, b) => a[key] - b[key])
   const min = sorted[0][key] || 0;
   const max = sorted[sorted.length - 1][key] || 0;
-  const chunk = parseInt((max - min) / sorted.length);
-  return Array.from({ length: sorted.length })
+  const chunk = (max - min) / 5;
+  return Array.from({ length: 5 })
     .map((_, index) => (
       <Circle
         key={index}
-        text={`${index * chunk}`}
+        text={getCircleText(index * chunk, key)}
         style={{
           height: `${(index + 1) * 50}px`,
           width: `${(index + 1) * 50}px`,
@@ -124,8 +130,8 @@ export const constructChart = (data, x, nameKey1, nameKey2) => {
   const sortedByKey2 = [...data].sort((a, b) => a[nameKey2] - b[nameKey2])
   const min = sortedByKey2[0][nameKey2] || 0;
   const max = sortedByKey2[sortedByKey2.length - 1][nameKey2] || 0;
-  const chunk = parseInt((max - min) / sortedByKey2.length);
-  const circles = Array.from({ length: sortedByKey2.length }).map((_, index) => (index * chunk)).sort((a, b) => b - a)
+  const chunk = (max - min) / 5;
+  const circles = Array.from({ length: 5 }).map((_, index) => (index * chunk)).sort((a, b) => b - a)
 
   return {
     chart: {
@@ -197,7 +203,7 @@ export const constructChart = (data, x, nameKey1, nameKey2) => {
         data: data.map((pub, i) => ({
           name: pub[nameKey1],
           y: pub[x],
-          z: pub[nameKey2] > 0 ? circles.length - circles.findIndex((item) => pub[nameKey2] > item) : 0,
+          z: pub[nameKey2] > 0 ? circles.length - circles.findIndex((item) => pub[nameKey2] > item) : 1,
           color: colors[i],
         })),
       },

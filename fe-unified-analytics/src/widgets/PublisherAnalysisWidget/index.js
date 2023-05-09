@@ -51,7 +51,8 @@ const PublisherAnalysisWidget = ({ data, options }) => {
       );
       const legends = getLegends(
         sorted,
-        "view_combined_event.final_publisher_name"
+        "view_combined_event.final_publisher_name",
+        valueKey1
       );
       const circles = generateCircles(parsedData, valueKey2);
       return { options, legends, circles };
