@@ -74,10 +74,10 @@ export const getDay = (value) => {
 
 export const getSeriesValuesList = (trendAnalysisData, key) => {
   const currentValuesList = trendAnalysisData
-    .filter(item => item["trend_comparison.Prev_Current"]?.value === "Current")
-    .map(
-      (trendAnalysisObj) => trendAnalysisObj[key].value
-    );
+    .filter(
+      (item) => item["trend_comparison.Prev_Current"]?.value === "Current"
+    )
+    .map((trendAnalysisObj) => trendAnalysisObj[key].value);
   return currentValuesList;
 };
 
@@ -105,15 +105,19 @@ export const parseData = (data) => {
 const getPreviousData = (data, key) => {
   // return data.map((item) => item[key]["Previous"]?.value || 0);
   return data
-    .filter(item => item["trend_comparison.Prev_Current"]?.value === "Previous")
-    .map(item => ({ y: item[key]?.value || 0 }))
+    .filter(
+      (item) => item["trend_comparison.Prev_Current"]?.value === "Previous"
+    )
+    .map((item) => ({ y: item[key]?.value || 0 }));
 };
 
 const getCurrentData = (data, key) => {
   // return data.map((item) => item[key]["Current"]?.value || 0);
   return data
-    .filter(item => item["trend_comparison.Prev_Current"]?.value === "Current")
-    .map(item => ({ y: item[key]?.value || 0 }))
+    .filter(
+      (item) => item["trend_comparison.Prev_Current"]?.value === "Current"
+    )
+    .map((item) => ({ y: item[key]?.value || 0 }));
 };
 
 export const constructChart = (data, key, displayKeyValue) => {
@@ -161,9 +165,15 @@ export const constructChart = (data, key, displayKeyValue) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const currentDate = this.x;
-        const prevDate = data.find(item => item["trend_comparison.Prev_Current"].value === "Previous" && item["trend_comparison.modified_date"].value === this.x)["trend_comparison.date_output"].value;
+        const prevDate = data.find(
+          (item) =>
+            item["trend_comparison.Prev_Current"].value === "Previous" &&
+            item["trend_comparison.modified_date"].value === this.x
+        )["trend_comparison.date_output"].value;
         const multiSeriesList = this.points.map((point) => ({
-          label: point.series.name.startsWith("Previous") ? getFormattedDate(prevDate) : getFormattedDate(currentDate),
+          label: point.series.name.startsWith("Previous")
+            ? getFormattedDate(prevDate)
+            : getFormattedDate(currentDate),
           value:
             displayKeyValue.toLowerCase() === "spend"
               ? formatNumberThousandSeparated(point.y)
@@ -200,7 +210,7 @@ export const constructChart = (data, key, displayKeyValue) => {
           },
         },
         marker: {
-          enabled: false,
+          enabled: !!data && data.length === 2,
         },
         lineWidth: 4,
       },

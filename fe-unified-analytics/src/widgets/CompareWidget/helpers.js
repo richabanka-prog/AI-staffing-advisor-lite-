@@ -27,8 +27,8 @@ const formatDate = (timestamp) => {
 };
 
 const isDataNull = (data, key) => {
-  return data.every(item => item[key]?.value === null)
-}
+  return data.every((item) => item[key]?.value === null);
+};
 
 export const constructChart = (
   data,
@@ -56,7 +56,9 @@ export const constructChart = (
         color: "#96A0FF",
         yAxis: 1,
         data: sortedData.map((spend) => ({
-          x: Date.parse(spend["job_count_derived_table.event_publisher_date"].value),
+          x: Date.parse(
+            spend["job_count_derived_table.event_publisher_date"].value
+          ),
           y: spend[valueKey1].value || 0,
         })),
       },
@@ -65,10 +67,12 @@ export const constructChart = (
         type: "spline",
         color: "#525DC2",
         marker: {
-          enabled: false,
+          enabled: !!data && data.length === 1,
         },
         data: sortedData.map((job) => ({
-          x: Date.parse(job["job_count_derived_table.event_publisher_date"].value),
+          x: Date.parse(
+            job["job_count_derived_table.event_publisher_date"].value
+          ),
           y: job[valueKey2].value || 0,
         })),
       },
@@ -80,12 +84,17 @@ export const constructChart = (
         type: "area",
         lineWidth: 3,
         marker: {
-          enabled: false,
+          enabled: !!data && data.length === 1,
         },
         fillColor: "rgba(198, 208, 255, 0.3)",
         data: sortedData.map((job) => ({
-          x: Date.parse(job["job_count_derived_table.event_publisher_date"].value),
-          y: (job[valueKey1].value && job[valueKey2].value) ? (job[valueKey1].value / job[valueKey2].value) : 0,
+          x: Date.parse(
+            job["job_count_derived_table.event_publisher_date"].value
+          ),
+          y:
+            job[valueKey1].value && job[valueKey2].value
+              ? job[valueKey1].value / job[valueKey2].value
+              : 0,
         })),
       },
     ];
@@ -117,10 +126,13 @@ export const constructChart = (
           );
         }
         const key = this.series.name === displayKey1 ? valueKey2 : valueKey1;
-        const value2 = sortedData.find(
-          (item) =>
-            Date.parse(item["job_count_derived_table.event_publisher_date"].value) === this.x
-        )[key].value || 0;
+        const value2 =
+          sortedData.find(
+            (item) =>
+              Date.parse(
+                item["job_count_derived_table.event_publisher_date"].value
+              ) === this.x
+          )[key].value || 0;
         const seriesValue1 = key === valueKey2 ? value1 : value2;
         const seriesValue2 = key === valueKey1 ? value1 : value2;
 
