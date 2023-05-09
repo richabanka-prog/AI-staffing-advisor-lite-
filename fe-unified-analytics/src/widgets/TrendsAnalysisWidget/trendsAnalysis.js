@@ -38,10 +38,10 @@ const getTrendsAnalysisLegend = (option) => {
   );
 };
 
-const getPeriodCompareLegend = (option, dateFilter, diff) => {
+const getPeriodCompareLegend = (option, dateFilter) => {
   let periodString = "";
   let dateFilterStr = "";
-  if (!!dateFilter && !!diff) {
+  if (!!dateFilter) {
     if (dateFilter === "this month to day") {
       const option = DATE_OPTIONS.find((item) => item.key === "this month");
       dateFilterStr = option.getDateFilterString();
@@ -51,6 +51,7 @@ const getPeriodCompareLegend = (option, dateFilter, diff) => {
     const [d1, d2] = dateFilterStr.split(" to ");
     const date1 = new Date(d1.split(" ")[0]);
     const date2 = new Date(d2.split(" ")[0]);
+    const diff = differenceInDays(date2, date1) + 1
     const start = sub(date1, { days: diff });
     const end = sub(date2, { days: diff });
     periodString = `${format(start, "dd MMM")} - ${format(
