@@ -121,6 +121,18 @@ export const generateCircles = (data, key) => {
     ));
 };
 
+const formatValueWithUnits = (key, value) => {
+  const currencyKeys = ["spend", "cpa", "cpc"];
+  const percentKeys = ["cta"];
+  if (currencyKeys.includes(key.toLowerCase())) {
+    return formatNumberThousandSeparated(value)
+  }
+  if (percentKeys.includes(key.toLowerCase())) {
+    return `${formatNumberThousandSeparatedWithoutCurrency(value)}%`
+  }
+  return formatNumberThousandSeparatedWithoutCurrency(value);
+}
+
 export const constructChart = (data, x, nameKey1, nameKey2) => {
   if (data.every(item => item[x] === null)) {
     return null;
@@ -155,20 +167,14 @@ export const constructChart = (data, x, nameKey1, nameKey2) => {
         const value1 = this.y;
         const value2 = data.find((item) => item[nameKey1] === name)[nameKey2];
 
-        const currencyKeys = ["spend", "cpa", "cpc"];
-
         const series = [
           {
             label: displayKey,
-            value: currencyKeys.includes(displayKey.toLowerCase())
-              ? formatNumberThousandSeparated(value1)
-              : formatNumberThousandSeparatedWithoutCurrency(value1),
+            value: formatValueWithUnits(displayKey, value1)
           },
           {
             label: displayKey2,
-            value: currencyKeys.includes(displayKey2.toLowerCase())
-              ? formatNumberThousandSeparated(value2)
-              : formatNumberThousandSeparatedWithoutCurrency(value2),
+            value: formatValueWithUnits(displayKey2, value2),
           },
         ];
         return renderToStaticMarkup(
