@@ -57,7 +57,7 @@ export const constructFunnelChart = (data) => {
 
   return {
     chart: {
-      height: 400,
+      height: 275,
       margin: 0,
     },
     title: {
