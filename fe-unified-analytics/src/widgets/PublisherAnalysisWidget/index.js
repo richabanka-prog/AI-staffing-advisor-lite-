@@ -46,12 +46,12 @@ const PublisherAnalysisWidget = ({ data, options }) => {
       const options = constructChart(
         sorted,
         valueKey1,
-        "view_combined_event.final_publisher_name",
+        "publisher_analysis.publisher",
         valueKey2
       );
       const legends = getLegends(
         sorted,
-        "view_combined_event.final_publisher_name",
+        "publisher_analysis.publisher",
         valueKey1
       );
       const circles = generateCircles(parsedData, valueKey2);
