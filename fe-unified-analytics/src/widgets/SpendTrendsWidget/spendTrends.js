@@ -102,6 +102,19 @@ const SpendTrends = ({ data: spendTrendData }) => {
       chart: {
         height: 260,
         type: "area",
+        events: {
+          load: function () {
+            const extremeValuesObj = this.yAxis[0].getExtremes();
+            if (extremeValuesObj?.max < Number(budgetCap)) {
+              extremeValuesObj.max += budgetCap * 1.1;
+            }
+            this.yAxis[0].setExtremes(
+              extremeValuesObj.min > 0 ? extremeValuesObj.min : 0,
+              extremeValuesObj.max
+            );
+            setExtremeValues(extremeValuesObj);
+          },
+        },
       },
       title: {
         text: null,

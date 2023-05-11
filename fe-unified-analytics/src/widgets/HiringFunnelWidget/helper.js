@@ -19,6 +19,12 @@ export const parseFunneData = (data) => {
   return parsedData;
 };
 
+const getDroppedByPercentage = (totalValue, currentValue) => {
+  return `%${formatNumber(
+    ((totalValue - currentValue) / totalValue) * 100
+  )} drop`;
+};
+
 export const parseFunnelData = (data) => {
   const event = data[0];
   const clicks = event["view_combined_event.Clicks"].value || 0;
@@ -38,18 +44,18 @@ export const parseFunnelData = (data) => {
         title: "Apply starts",
         value: formatNumber(apply_start),
         // stat: ctas !== "N/A" ? `${ctas}% CTAS` : "CTAS N/A",
-        stat: !!ctas ? `${ctas} CTAS` : "CTAS N/A",
+        stat: !!ctas ? getDroppedByPercentage(clicks, apply_start) : "",
       },
       {
         title: "Applies",
         value: formatNumber(applies),
         // stat: cta !== "N/A" ? `${cta}% CTA` : "CTA N/A",
-        stat: !!cta ? `${cta} CTA` : "CTA N/A",
+        stat: !!cta ? getDroppedByPercentage(apply_start, applies) : "",
       },
       {
         title: "Hires",
         value: formatNumber(hires),
-        stat: ath !== "N/A" ? `${ath}% ATH` : "ATH N/A",
+        stat: ath !== "N/A" ? getDroppedByPercentage(applies, hires) : "",
       },
     ],
     parsedData: { clicks, apply_start, applies, hires },
