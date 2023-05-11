@@ -28,7 +28,7 @@ import ProjectedSpendIcon from "./assets/projectedSpend";
 import { formatNumber, getFormattedSpend } from "../../utils/helpers";
 import EmptyText from "../../components/common/EmptyText";
 
-const TITLE = "Spend Prediction";
+const TITLE = "Spend prediction";
 
 const LEGENDS = [
   {
@@ -40,7 +40,7 @@ const LEGENDS = [
     imageSrc: "ProjectedSpendIcon",
   },
   {
-    title: "Budget Cap",
+    title: "Budget cap",
     imageSrc: "BudgetCapIcon",
   },
 ];

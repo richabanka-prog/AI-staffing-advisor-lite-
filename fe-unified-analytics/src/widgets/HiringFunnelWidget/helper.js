@@ -35,7 +35,7 @@ export const parseFunnelData = (data) => {
     stats: [
       { title: "Clicks", value: formatNumber(clicks) },
       {
-        title: "Apply Starts",
+        title: "Apply starts",
         value: formatNumber(apply_start),
         // stat: ctas !== "N/A" ? `${ctas}% CTAS` : "CTAS N/A",
         stat: !!ctas ? `${ctas} CTAS` : "CTAS N/A",
@@ -129,7 +129,7 @@ export const constructFunnelChart = (data) => {
           },
           {
             y: apply_start,
-            name: "Apply Starts",
+            name: "Apply starts",
           },
           {
             y: applies,

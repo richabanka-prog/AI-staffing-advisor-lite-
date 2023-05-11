@@ -79,7 +79,7 @@ const PublisherAnalysisWidget = ({ data, options }) => {
       <TextContainer>
         <HeaderContainer>
           <Filters>
-            <Title text="Publisher Analysis" />
+            <Title text="Publisher analysis" />
             <Dropdown
               options={options}
               idKey="display"
@@ -99,14 +99,15 @@ const PublisherAnalysisWidget = ({ data, options }) => {
       </TextContainer>
       <ChartContainer>
         <LegendsContainer>
-          {chartOptions?.options && chartOptions?.legends?.map((legend) => (
-            <LegendContainer key={legend.name}>
-              <Legend color={legend.color} />
-              <Tooltip text={legend.name}>
-                <Text>{getTrimmedText(legend.name)}</Text>
-              </Tooltip>
-            </LegendContainer>
-          ))}
+          {chartOptions?.options &&
+            chartOptions?.legends?.map((legend) => (
+              <LegendContainer key={legend.name}>
+                <Legend color={legend.color} />
+                <Tooltip text={legend.name}>
+                  <Text>{getTrimmedText(legend.name)}</Text>
+                </Tooltip>
+              </LegendContainer>
+            ))}
         </LegendsContainer>
         <div className="chart-container">
           {!!chartOptions && (
@@ -118,7 +119,7 @@ const PublisherAnalysisWidget = ({ data, options }) => {
           {chartOptions?.options && chartOptions?.circles?.map((item) => item)}
         </div>
       </ChartContainer>
-    </PublisherAnalysisContainer >
+    </PublisherAnalysisContainer>
   );
 };
 
