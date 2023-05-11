@@ -62,32 +62,32 @@ export const COMPARE_OPTIONS = [
 
 export const PUBLISHER_ANALYSIS_OPTIONS = [
   {
-    keys: ["view_combined_event.Spend", "view_combined_event.CTA"],
+    keys: ["publisher_analysis.Spend", "publisher_analysis.CTA"],
     display: "Spend vs CTA",
   },
   // {
-  //     keys: ['view_combined_event.Applies', 'view_combined_event.CTA'],
-  //     display: 'Applies vs CTA',
+  //   keys: ['publisher_analysis.Applies', 'publisher_analysis.CTA'],
+  //   display: 'Applies vs CTA',
   // },
   // {
-  //     keys: ['view_combined_event.Spend', 'view_combined_event.CPA'],
-  //     display: 'Spend vs CPA',
+  //   keys: ['publisher_analysis.Spend', 'publisher_analysis.CPA'],
+  //   display: 'Spend vs CPA',
   // },
   // {
-  //     keys: ['view_combined_event.Applies', 'view_combined_event.CPA'],
-  //     display: 'Applies vs CPA',
+  //   keys: ['publisher_analysis.Applies', 'publisher_analysis.CPA'],
+  //   display: 'Applies vs CPA',
   // },
   // {
-  //     keys: ['view_combined_event.Clicks', 'view_combined_event.CPA'],
-  //     display: 'Clicks vs CPA',
+  //   keys: ['publisher_analysis.Clicks', 'publisher_analysis.CPA'],
+  //   display: 'Clicks vs CPA',
   // },
   // {
-  //     keys: ['view_combined_event.Spend', 'view_combined_event.CPC'],
-  //     display: 'Spend vs CPC',
+  //   keys: ['publisher_analysis.Spend', 'publisher_analysis.CPC'],
+  //   display: 'Spend vs CPC',
   // },
   // {
-  //     keys: ['view_combined_event.Clicks', 'view_combined_event.CPC'],
-  //     display: 'Clicks vs CPC',
+  //   keys: ['publisher_analysis.Clicks', 'publisher_analysis.CPC'],
+  //   display: 'Clicks vs CPC',
   // },
 ];
 

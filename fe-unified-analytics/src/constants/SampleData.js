@@ -1961,150 +1961,148 @@ export const TRENDS_ANALYSIS_DATA = [
 
 export const PUBLISHER_ANALYSIS_DATA = [
     {
-        "view_combined_event.final_publisher_name": {
-            "value": "JoveoExchange"
+        "publisher_analysis.publisher": {
+            "value": "Others"
         },
-        "view_combined_event.Applies": {
-            "value": 1575,
-            "rendered": "1,575"
+        "publisher_analysis.Spend": {
+            "value": 121084.46437552804,
+            "rendered": "121,084.46437552804"
         },
-        "view_combined_event.CPA": {
-            "value": 56.045614258188806,
-            "rendered": "56.05"
+        "publisher_analysis.Clicks": {
+            "value": 152112,
+            "rendered": "152,112"
         },
-        "view_combined_event.Clicks": {
-            "value": 81621,
-            "rendered": "81,621"
+        "publisher_analysis.Applies": {
+            "value": 20144,
+            "rendered": "20,144"
         },
-        "view_combined_event.Spend": {
-            "value": 88271.84245664737,
-            "rendered": "88,271.84"
+        "publisher_analysis.CPC": {
+            "value": 0.7960217758988642,
+            "rendered": "0.8"
         },
-        "view_combined_event.CPC": {
-            "value": 1.081484451999453,
-            "rendered": "1.08"
+        "publisher_analysis.CPA": {
+            "value": 6.010944418959891,
+            "rendered": "6.01"
         },
-        "view_combined_event.CTA": {
-            "value": 1.92965,
-            "rendered": "192.97%"
+        "publisher_analysis.CTA": {
+            "value": 0.132429,
+            "rendered": "13.24%"
         }
     },
     {
-        "view_combined_event.final_publisher_name": {
-            "value": "Snagajob"
+        "publisher_analysis.publisher": {
+            "value": "Indeed Campaign"
         },
-        "view_combined_event.Applies": {
-            "value": 230,
-            "rendered": "230"
+        "publisher_analysis.Spend": {
+            "value": 19992.286799999998,
+            "rendered": "19,992.286799999998"
         },
-        "view_combined_event.CPA": {
-            "value": 61.912,
-            "rendered": "61.91"
+        "publisher_analysis.Clicks": {
+            "value": 29782,
+            "rendered": "29,782"
         },
-        "view_combined_event.Clicks": {
-            "value": 1764,
-            "rendered": "1,764"
+        "publisher_analysis.Applies": {
+            "value": 4076,
+            "rendered": "4,076"
         },
-        "view_combined_event.Spend": {
-            "value": 14239.76,
-            "rendered": "14,239.76"
+        "publisher_analysis.CPC": {
+            "value": 0.6712875831038881,
+            "rendered": "0.67"
         },
-        "view_combined_event.CPC": {
-            "value": 8.072426303854876,
-            "rendered": "8.07"
+        "publisher_analysis.CPA": {
+            "value": 4.904878999018646,
+            "rendered": "4.9"
         },
-        "view_combined_event.CTA": {
-            "value": 13.038549,
-            "rendered": "1303.85%"
+        "publisher_analysis.CTA": {
+            "value": 0.136861,
+            "rendered": "13.69%"
         }
     },
     {
-        "view_combined_event.final_publisher_name": {
-            "value": "Talroo"
+        "publisher_analysis.publisher": {
+            "value": "AllTheTopBananas JB Indv"
         },
-        "view_combined_event.Applies": {
-            "value": 398,
-            "rendered": "398"
+        "publisher_analysis.Spend": {
+            "value": 14989.512450980394,
+            "rendered": "14,989.512450980394"
         },
-        "view_combined_event.CPA": {
-            "value": 33.18603015075377,
-            "rendered": "33.19"
+        "publisher_analysis.Clicks": {
+            "value": 22893,
+            "rendered": "22,893"
         },
-        "view_combined_event.Clicks": {
-            "value": 3610,
-            "rendered": "3,610"
+        "publisher_analysis.Applies": {
+            "value": 1894,
+            "rendered": "1,894"
         },
-        "view_combined_event.Spend": {
-            "value": 13208.04,
-            "rendered": "13,208.04"
+        "publisher_analysis.CPC": {
+            "value": 0.654764008691757,
+            "rendered": "0.65"
         },
-        "view_combined_event.CPC": {
-            "value": 3.6587368421052635,
-            "rendered": "3.66"
+        "publisher_analysis.CPA": {
+            "value": 7.9142093194194265,
+            "rendered": "7.91"
         },
-        "view_combined_event.CTA": {
-            "value": 11.024931,
-            "rendered": "1102.49%"
+        "publisher_analysis.CTA": {
+            "value": 0.082733,
+            "rendered": "8.27%"
         }
     },
     {
-        "view_combined_event.final_publisher_name": {
-            "value": "Galois"
+        "publisher_analysis.publisher": {
+            "value": "Upward - Indv. Feeds",
+            "filterable_value": "\"Upward - Indv. Feeds\""
         },
-        "view_combined_event.Applies": {
-            "value": 65,
-            "rendered": "65"
+        "publisher_analysis.Spend": {
+            "value": 14370.55965292935,
+            "rendered": "14,370.55965292935"
         },
-        "view_combined_event.CPA": {
-            "value": 69.84615384615384,
-            "rendered": "69.85"
+        "publisher_analysis.Clicks": {
+            "value": 42086,
+            "rendered": "42,086"
         },
-        "view_combined_event.Clicks": {
-            "value": 283,
-            "rendered": "283"
+        "publisher_analysis.Applies": {
+            "value": 4921,
+            "rendered": "4,921"
         },
-        "view_combined_event.Spend": {
-            "value": 4540,
-            "rendered": "4,540.00",
-            "filterable_value": "4540.0"
+        "publisher_analysis.CPC": {
+            "value": 0.3414570083383869,
+            "rendered": "0.34"
         },
-        "view_combined_event.CPC": {
-            "value": 16.042402826855124,
-            "rendered": "16.04"
+        "publisher_analysis.CPA": {
+            "value": 2.920251910776133,
+            "rendered": "2.92"
         },
-        "view_combined_event.CTA": {
-            "value": 22.968198,
-            "rendered": "2296.82%"
+        "publisher_analysis.CTA": {
+            "value": 0.116927,
+            "rendered": "11.69%"
         }
     },
     {
-        "view_combined_event.final_publisher_name": {
-            "value": "LinkedIn-Organic",
-            "filterable_value": "\"LinkedIn-Organic\""
+        "publisher_analysis.publisher": {
+            "value": "Joveo Select CPA USD"
         },
-        "view_combined_event.Applies": {
-            "value": 4,
-            "rendered": "4"
+        "publisher_analysis.Spend": {
+            "value": 13893.881077862467,
+            "rendered": "13,893.881077862467"
         },
-        "view_combined_event.CPA": {
+        "publisher_analysis.Clicks": {
+            "value": 0
+        },
+        "publisher_analysis.Applies": {
+            "value": 4222,
+            "rendered": "4,222"
+        },
+        "publisher_analysis.CPC": {
             "value": null,
             "filterable_value": "NULL"
         },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
+        "publisher_analysis.CPA": {
+            "value": 3.2908292462961786,
+            "rendered": "3.29"
         },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
+        "publisher_analysis.CTA": {
+            "value": 0,
+            "rendered": "0.%"
         }
     }
 ]
@@ -2112,32 +2110,33 @@ export const PUBLISHER_ANALYSIS_DATA = [
 export const HIRING_FUNNEL_DATA = [
     {
         "view_combined_event.Clicks": {
-            "value": 18771,
-            "rendered": "18,771"
+            "value": 1141241,
+            "rendered": "1,141,241"
         },
         "view_combined_event.Apply_Starts": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 38226,
+            "rendered": "38,226"
         },
         "view_combined_event.Applies": {
-            "value": 3396,
-            "rendered": "3,396"
+            "value": 194835,
+            "rendered": "194,835"
         },
         "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 7,
+            "rendered": "7"
         },
         "view_combined_event.CTA": {
-            "value": 18.091737,
-            "rendered": "1809.17%"
+            "value": 0.170722,
+            "rendered": "17.07%"
         },
         "view_combined_event.CTAS": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 0.033495,
+            "rendered": "3.35%"
         },
         "view_combined_event.ath": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 0.000036,
+            "rendered": "0.%",
+            "filterable_value": "0.000036"
         }
     }
 ]
