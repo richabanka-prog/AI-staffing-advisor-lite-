@@ -136,18 +136,23 @@ export const constructChart = (
         const seriesValue1 = key === valueKey2 ? value1 : value2;
         const seriesValue2 = key === valueKey1 ? value1 : value2;
 
-        const currencyKeys = ["spend", "cpa", "cpc"];
+        const currencyKeys = ["spend", "cpc"];
+        const percentageKeys = ["cpa"];
         const multiSeriesList = [
           {
             label: displayKey1,
             value: currencyKeys.includes(displayKey1.toLowerCase())
               ? getFormattedSpend(seriesValue1)
+              : percentageKeys.includes(displayKey1.toLowerCase())
+              ? `%${seriesValue1}`
               : formatNumberThousandSeparatedWithoutCurrency(seriesValue1),
           },
           {
             label: displayKey2,
             value: currencyKeys.includes(displayKey2.toLowerCase())
               ? getFormattedSpend(seriesValue2)
+              : percentageKeys.includes(displayKey1.toLowerCase())
+              ? `%${seriesValue2}`
               : formatNumberThousandSeparatedWithoutCurrency(seriesValue2),
           },
         ];
