@@ -6,7 +6,7 @@ import {
   PerformanceMetricsContainer,
   TitleContainer,
   PaginationContainer,
-  Body
+  Body,
 } from "./styles";
 
 import Title from "../../components/common/Title";
@@ -18,7 +18,7 @@ import Bullet from "../../components/common/Bullet";
 import PerformanceFilters from "./PerformanceFilters";
 import BudgetSpend from "./BudgetSpend";
 import { parseColumns, parseMerticsData } from "./helper";
-import { DATE_OPTIONS } from '../../constants/AppConstants'
+import { DATE_OPTIONS } from "../../constants/AppConstants";
 
 const COMMON_COLUMNS = [
   "spend",
@@ -80,15 +80,12 @@ const PerformanceMetrics = ({
             },
             {
               id: 2,
-              element:
-                campaign.spend === "N/A"
-                  ? "-"
-                  : `$${campaign.spend}`,
+              element: campaign.spend === "N/A" ? "-" : `$${campaign.spend}`,
             },
             {
               id: 3,
               element:
-                (campaign.budget === "N/A" || campaign.budget == 0)
+                campaign.budget === "N/A" || campaign.budget == 0
                   ? "-"
                   : `$${campaign.budget}`,
             },
@@ -118,7 +115,7 @@ const PerformanceMetrics = ({
             {
               id: 9,
               // element: campaign.cta !== "N/A" ? campaign.cta : "-",
-              element: campaign.cta || "-"
+              element: campaign.cta || "-",
             },
             {
               id: 10,
@@ -126,17 +123,28 @@ const PerformanceMetrics = ({
             },
             {
               id: 11,
-              element: `${campaign.cph !== "N/A" ? "$" : ""}${campaign.cph === "N/A" ? "-" : campaign.cph
-                }`,
+              element: `${campaign.cph !== "N/A" ? "$" : ""}${
+                campaign.cph === "N/A" ? "-" : campaign.cph
+              }`,
             },
           ],
         });
       });
 
-      if (appliedDateFilter === 'this month to day' || (DATE_OPTIONS.find(item => item.key === 'this month').getDateFilterString() === appliedDateFilter)) {
+      if (
+        appliedDateFilter === "this month to day" ||
+        DATE_OPTIONS.find(
+          (item) => item.key === "this month"
+        ).getDateFilterString() === appliedDateFilter
+      ) {
         return tData;
       }
-      return tData.map(item => ({ id: item.id, elements: item.elements.filter((_, index) => (index !== 2 && index !== 3)) }))
+      return tData.map((item) => ({
+        id: item.id,
+        elements: item.elements.filter(
+          (_, index) => index !== 2 && index !== 3
+        ),
+      }));
     }
     return null;
   }, [filteredData, appliedDateFilter]);
@@ -150,10 +158,15 @@ const PerformanceMetrics = ({
 
   const columns = useMemo(() => {
     let cols = [metricOption, ...COMMON_COLUMNS];
-    if (appliedDateFilter === 'this month to day' || (DATE_OPTIONS.find(item => item.key === 'this month').getDateFilterString() === appliedDateFilter)) {
+    if (
+      appliedDateFilter === "this month to day" ||
+      DATE_OPTIONS.find(
+        (item) => item.key === "this month"
+      ).getDateFilterString() === appliedDateFilter
+    ) {
       return cols;
     }
-    return cols.filter((_, index) => (index !== 2 && index !== 3));
+    return cols.filter((_, index) => index !== 2 && index !== 3);
   }, [metricOption, appliedDateFilter]);
 
   useEffect(() => {
@@ -166,7 +179,7 @@ const PerformanceMetrics = ({
     <PerformanceMetricsContainer>
       <HeaderContainer>
         <TitleContainer>
-          <Title text="Performance metrics" />
+          <Title text="Performance breakdown" />
           {/* <Dropdown
                         options={METRICS_OPTIONS}
                         selected={metricOption}
