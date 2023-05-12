@@ -28,7 +28,7 @@ import ProjectedSpendIcon from "./assets/projectedSpend";
 import { formatNumber, getFormattedSpend } from "../../utils/helpers";
 import EmptyText from "../../components/common/EmptyText";
 
-const TITLE = "Spend Prediction";
+const TITLE = "Spend prediction";
 
 const LEGENDS = [
   {
@@ -40,7 +40,7 @@ const LEGENDS = [
     imageSrc: "ProjectedSpendIcon",
   },
   {
-    title: "Budget Cap",
+    title: "Budget cap",
     imageSrc: "BudgetCapIcon",
   },
 ];
@@ -102,6 +102,19 @@ const SpendTrends = ({ data: spendTrendData }) => {
       chart: {
         height: 260,
         type: "area",
+        events: {
+          load: function () {
+            const extremeValuesObj = this.yAxis[0].getExtremes();
+            if (extremeValuesObj?.max < Number(budgetCap)) {
+              extremeValuesObj.max += budgetCap * 1.1;
+            }
+            this.yAxis[0].setExtremes(
+              extremeValuesObj.min > 0 ? extremeValuesObj.min : 0,
+              extremeValuesObj.max
+            );
+            setExtremeValues(extremeValuesObj);
+          },
+        },
       },
       title: {
         text: null,

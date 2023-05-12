@@ -17,7 +17,7 @@ const Subheader = ({ name, selectedDate, onDateChange }) => {
           <strong>Welcome,</strong>&nbsp;{name}&nbsp;
           <img src={wave} alt="wave" height="24" width="24" />
         </span>
-        <p>Track, manage and forecast your jobs performance etc</p>
+        <p>Track, manage and forecast your campaign performance</p>
       </TextContainer>
       <DatepickerContainer>
         <Datepicker selected={selectedDate} onChange={onDateChange} />

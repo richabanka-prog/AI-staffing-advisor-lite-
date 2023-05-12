@@ -43,7 +43,7 @@ const HiringFunnelWidget = ({ data }) => {
     <HiringFunnelContainer>
       <TextContainer>
         <HeaderContainer>
-          <Title text="Hiring Funnel" />
+          <Title text="Hiring funnel" />
           {/* <Link>View more</Link> */}
         </HeaderContainer>
         {!chartData ? (
@@ -56,17 +56,14 @@ const HiringFunnelWidget = ({ data }) => {
             chartData.stats.map((stat) => (
               <Stats key={stat.title}>
                 <Title text={stat.title} />
-                {
-                  stat.value != 0 ? (
-                    <>
-                      <Value>{stat.value.toLocaleString("en-US")}</Value>
-                      <Stat>{stat.stat || ""}</Stat>
-                    </>
-                  )
-                    : (
-                      <EmptyText text="No data" />
-                    )
-                }
+                {stat.value !== 0 ? (
+                  <>
+                    <Value>{stat.value.toLocaleString("en-US")}</Value>
+                    <Stat>{stat.stat || ""}</Stat>
+                  </>
+                ) : (
+                  <EmptyText text="No data" />
+                )}
               </Stats>
             ))}
         </StatsContainer>
