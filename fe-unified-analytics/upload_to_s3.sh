@@ -3,7 +3,7 @@
 set -ex
 
 outDir="/usr/src/app/dist/"
-echo "Git branch is .... $GIT_BRANCH"
+echo "Git branch is .... $GIT_BRANCH, Uploading files by renaming"
 if [[ $GIT_BRANCH == "staging-"* ]] || [[ $GIT_BRANCH == "release-"* ]]; then
   for file in $outDir/*.js; do
     name="${file##*/}"
