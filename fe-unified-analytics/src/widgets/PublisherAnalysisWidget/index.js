@@ -79,7 +79,7 @@ const PublisherAnalysisWidget = ({ data, options }) => {
       <TextContainer>
         <HeaderContainer>
           <Filters>
-            <Title text="Publisher analysis" />
+            <Title text="Publisher comparison on" />
             <Dropdown
               options={options}
               idKey="display"
