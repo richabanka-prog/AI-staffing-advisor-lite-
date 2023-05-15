@@ -1,9 +1,9 @@
 <script>
   window.onload = (event) => {
     console.log("UA manage token is loaded");
-    if(__RUNTIME_CONFIG__ && __RUNTIME_CONFIG__.LOOKER_URL){
-      localStorage.setItem("LOOKER_URL",__RUNTIME_CONFIG__.LOOKER_URL)
-    }
+    // if(__RUNTIME_CONFIG__ && __RUNTIME_CONFIG__.LOOKER_URL){
+    //   localStorage.setItem("LOOKER_URL",__RUNTIME_CONFIG__.LOOKER_URL)
+    // }
     window.addEventListener("message", addData);
 
     function addData(event) {
