@@ -34,5 +34,5 @@ FROM nginx:alpine
 RUN mkdir -p /usr/share/nginx/html
 COPY --from=build /usr/src/app/build /usr/share/nginx/html
 COPY --from=build /usr/src/app/nginx.conf.template /etc/nginx/conf.d/nginx.conf.template
-CMD ["/bin/sh" , "-c" ,"envsubst < /usr/share/nginx/html/assets/manage-token.html > /usr/share/nginx/html/manage-token.html && envsubst < /etc/nginx/conf.d/nginx.conf.template > /etc/nginx/conf.d/default.conf && exec nginx -g 'daemon off;'"]
+CMD ["/bin/sh" , "-c" ,"envsubst < /usr/share/nginx/html/assets/config.js > /usr/share/nginx/html/config.js && envsubst < /usr/share/nginx/html/assets/manage-token.html > /usr/share/nginx/html/manage-token.html && envsubst < /etc/nginx/conf.d/nginx.conf.template > /etc/nginx/conf.d/default.conf && exec nginx -g 'daemon off;'"]
 

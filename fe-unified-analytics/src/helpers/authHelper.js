@@ -4,7 +4,7 @@ const getAccountAppUrl = () => {
   if (window.location.origin.includes("localhost")) {
     return "http://localhost:4300";
   }
-  return window.location.origin.replace("analytics", "accounts");
+  return __RUNTIME_CONFIG__.FE_AUTH_MANAGER_SERVICE_URL;
 };
 
 export const redirectToAccountApp = () => {
