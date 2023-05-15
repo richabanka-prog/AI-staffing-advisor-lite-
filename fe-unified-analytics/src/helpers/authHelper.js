@@ -6,7 +6,7 @@ const getAccountAppUrl = () => {
   }
 
   let runtimeConf = window.__RUNTIME_CONFIG__;
-  return  runtimeConf ? runtimeConf.FE_AUTH_MANAGER_SERVICE_URL : window.location.origin.replace("analytics", "accounts");
+  return  runtimeConf ? runtimeConf.ACCOUNTS_APP_URL : window.location.origin.replace("analytics", "accounts");
 };
 
 export const redirectToAccountApp = () => {
