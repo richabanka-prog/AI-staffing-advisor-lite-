@@ -30,7 +30,7 @@ const EmbeddedDashboard = ({
   };
 
   useEffect(() => {
-    const lookerUrl = __RUNTIME_CONFIG__ ? __RUNTIME_CONFIG__.LOOKER_URL : "";
+    const lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
     console.log('embed url effect', embedURL)
     if (!!embedURL) {
       LookerEmbedSDK.init(lookerUrl);
@@ -69,7 +69,7 @@ const EmbeddedDashboard = ({
   }, [embedURL]);
 
   useEffect(() => {
-    const lookerUrl = __RUNTIME_CONFIG__ ? __RUNTIME_CONFIG__.LOOKER_URL : "";
+    const lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
 
     console.log('filter update effect', isFilterUpdated, lookerFilter)
     if (dashboard && isFilterUpdated && lookerFilter?.dashboardId) {
