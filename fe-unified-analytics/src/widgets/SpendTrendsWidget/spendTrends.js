@@ -221,7 +221,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
           data: getCurrentSpendData(spendTrendData),
         },
         {
-          name: "Projected Spend",
+          name: "Predicted Spend",
           type: "areaspline",
           dashStyle: "Dash",
           color: "#78C4D8",
