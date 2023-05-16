@@ -163,7 +163,7 @@ const TrendAnalysis = ({
       <TextContainer>
         <HeaderContainer>
           <HeaderLeft>
-            <Title text="Trends analysis" />
+            <Title text="Period over period comparison on" />
             <Dropdown
               options={options}
               idKey="key"

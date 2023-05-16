@@ -23,6 +23,10 @@ import EmptyText from "../../components/common/EmptyText";
 
 HC_rounded(Highcharts);
 
+const CUSTOM_OPTIONS_CONTAINER_STYLE = {
+  width: "100%",
+};
+
 const getLegend = (option) => {
   const [legend1, legend2] = option.split("vs");
   return (
@@ -97,6 +101,7 @@ const CompareWidget = ({ data, options, onOptionChange }) => {
                 selected={compareOption}
                 onChange={onFilterChange}
                 displayFormatter={getLegend}
+                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
               />
             </Filters>
             <Label>

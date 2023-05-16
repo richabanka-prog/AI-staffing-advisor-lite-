@@ -20,9 +20,13 @@ export const parseFunneData = (data) => {
 };
 
 const getDroppedByPercentage = (totalValue, currentValue) => {
-  return `%${formatNumber(
+  if (currentValue >= totalValue) {
+    return "No drop";
+  }
+
+  return `${formatNumber(
     ((totalValue - currentValue) / totalValue) * 100
-  )} drop`;
+  )}% drop`;
 };
 
 export const parseFunnelData = (data) => {

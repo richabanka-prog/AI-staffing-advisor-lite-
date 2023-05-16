@@ -1433,27 +1433,122 @@ export const PERFORMANCE_METRICS = [
 export const COMPARE_DATA = [
     {
         "job_count_derived_table.event_publisher_date": {
+            "value": "2023-05-07"
+        },
+        "job_count_derived_table.Clicks": {
+            "value": 17134,
+            "rendered": "17,134"
+        },
+        "job_count_derived_table.Applies": {
+            "value": 300,
+            "rendered": "300.00"
+        },
+        "job_count_derived_table.Spend": {
+            "value": 17173.262202777776,
+            "rendered": "17,173.26"
+        },
+        "job_count_derived_table.Hires": {
+            "value": 1,
+            "rendered": "1"
+        },
+        "job_count_derived_table.sponsored_jobs_count": {
+            "value": 436377,
+            "rendered": "436,377",
+            "filterable_value": "436377.0"
+        },
+        "job_count_derived_table.CTA": {
+            "value": 0.017509,
+            "rendered": "1.75%"
+        }
+    },
+    {
+        "job_count_derived_table.event_publisher_date": {
+            "value": "2023-05-06"
+        },
+        "job_count_derived_table.Clicks": {
+            "value": 8286,
+            "rendered": "8,286"
+        },
+        "job_count_derived_table.Applies": {
+            "value": 234,
+            "rendered": "234.00"
+        },
+        "job_count_derived_table.Spend": {
+            "value": 12581.765543253969,
+            "rendered": "12,581.77"
+        },
+        "job_count_derived_table.Hires": {
+            "value": 1,
+            "rendered": "1"
+        },
+        "job_count_derived_table.sponsored_jobs_count": {
+            "value": 490504,
+            "rendered": "490,504",
+            "filterable_value": "490504.0"
+        },
+        "job_count_derived_table.CTA": {
+            "value": 0.02824,
+            "rendered": "2.82%"
+        }
+    },
+    {
+        "job_count_derived_table.event_publisher_date": {
+            "value": "2023-05-05"
+        },
+        "job_count_derived_table.Clicks": {
+            "value": 11829,
+            "rendered": "11,829"
+        },
+        "job_count_derived_table.Applies": {
+            "value": 285,
+            "rendered": "285.00"
+        },
+        "job_count_derived_table.Spend": {
+            "value": 18167.685047512867,
+            "rendered": "18,167.69"
+        },
+        "job_count_derived_table.Hires": {
+            "value": 1,
+            "rendered": "1"
+        },
+        "job_count_derived_table.sponsored_jobs_count": {
+            "value": 516384,
+            "rendered": "516,384",
+            "filterable_value": "516384.0"
+        },
+        "job_count_derived_table.CTA": {
+            "value": 0.024093,
+            "rendered": "2.41%"
+        }
+    },
+    {
+        "job_count_derived_table.event_publisher_date": {
             "value": "2023-05-04"
         },
         "job_count_derived_table.Clicks": {
-            "value": 1350400,
-            "rendered": "1,350,400"
+            "value": 11708,
+            "rendered": "11,708"
         },
         "job_count_derived_table.Applies": {
-            "value": 53172,
-            "rendered": "53,172.00"
+            "value": 351,
+            "rendered": "351.00"
         },
         "job_count_derived_table.Spend": {
-            "value": 1943402.0534388889,
-            "rendered": "1,943,402.05"
+            "value": 16870.91783611111,
+            "rendered": "16,870.92"
         },
         "job_count_derived_table.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 1,
+            "rendered": "1"
         },
         "job_count_derived_table.sponsored_jobs_count": {
             "value": 486893,
-            "rendered": "486,893"
+            "rendered": "486,893",
+            "filterable_value": "486893.0"
+        },
+        "job_count_derived_table.CTA": {
+            "value": 0.02998,
+            "rendered": "3.%"
         }
     },
     {
@@ -1461,24 +1556,29 @@ export const COMPARE_DATA = [
             "value": "2023-05-03"
         },
         "job_count_derived_table.Clicks": {
-            "value": 11751856,
-            "rendered": "11,751,856"
+            "value": 14174,
+            "rendered": "14,174"
         },
         "job_count_derived_table.Applies": {
-            "value": 342664,
-            "rendered": "342,664.00"
+            "value": 406,
+            "rendered": "406.00"
         },
         "job_count_derived_table.Spend": {
-            "value": 17358581.70607778,
-            "rendered": "17,358,581.71"
+            "value": 20761.88618611111,
+            "rendered": "20,761.89"
         },
         "job_count_derived_table.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 1,
+            "rendered": "1"
         },
         "job_count_derived_table.sponsored_jobs_count": {
             "value": 584014,
-            "rendered": "584,014"
+            "rendered": "584,014",
+            "filterable_value": "584014.0"
+        },
+        "job_count_derived_table.CTA": {
+            "value": 0.028644,
+            "rendered": "2.86%"
         }
     },
     {
@@ -1486,24 +1586,29 @@ export const COMPARE_DATA = [
             "value": "2023-05-02"
         },
         "job_count_derived_table.Clicks": {
-            "value": 9150648,
-            "rendered": "9,150,648"
+            "value": 10890,
+            "rendered": "10,890"
         },
         "job_count_derived_table.Applies": {
-            "value": 304684,
-            "rendered": "304,684.00"
+            "value": 361,
+            "rendered": "361.00"
         },
         "job_count_derived_table.Spend": {
-            "value": 14258119.671474531,
-            "rendered": "14,258,119.67"
+            "value": 16935.766719756553,
+            "rendered": "16,935.77"
         },
         "job_count_derived_table.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 1,
+            "rendered": "1"
         },
         "job_count_derived_table.sponsored_jobs_count": {
             "value": 678933,
-            "rendered": "678,933"
+            "rendered": "678,933",
+            "filterable_value": "678933.0"
+        },
+        "job_count_derived_table.CTA": {
+            "value": 0.03315,
+            "rendered": "3.32%"
         }
     },
     {
@@ -1511,99 +1616,29 @@ export const COMPARE_DATA = [
             "value": "2023-05-01"
         },
         "job_count_derived_table.Clicks": {
-            "value": 11271620,
-            "rendered": "11,271,620"
+            "value": 13398,
+            "rendered": "13,398"
         },
         "job_count_derived_table.Applies": {
-            "value": 283584,
-            "rendered": "283,584.00"
+            "value": 336,
+            "rendered": "336.00"
         },
         "job_count_derived_table.Spend": {
-            "value": 15000895.334428638,
-            "rendered": "15,000,895.33"
+            "value": 17787.29267112398,
+            "rendered": "17,787.29"
         },
         "job_count_derived_table.Hires": {
-            "value": 844,
-            "rendered": "844"
+            "value": 1,
+            "rendered": "1"
         },
         "job_count_derived_table.sponsored_jobs_count": {
             "value": 705932,
-            "rendered": "705,932"
-        }
-    },
-    {
-        "job_count_derived_table.event_publisher_date": {
-            "value": "2023-04-30"
+            "rendered": "705,932",
+            "filterable_value": "705932.0"
         },
-        "job_count_derived_table.Clicks": {
-            "value": 3017300,
-            "rendered": "3,017,300"
-        },
-        "job_count_derived_table.Applies": {
-            "value": 81024,
-            "rendered": "81,024.00"
-        },
-        "job_count_derived_table.Spend": {
-            "value": 5182667.013580947,
-            "rendered": "5,182,667.01"
-        },
-        "job_count_derived_table.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "job_count_derived_table.sponsored_jobs_count": {
-            "value": 375285,
-            "rendered": "375,285"
-        }
-    },
-    {
-        "job_count_derived_table.event_publisher_date": {
-            "value": "2023-04-29"
-        },
-        "job_count_derived_table.Clicks": {
-            "value": 5602472,
-            "rendered": "5,602,472"
-        },
-        "job_count_derived_table.Applies": {
-            "value": 91996,
-            "rendered": "91,996.00"
-        },
-        "job_count_derived_table.Spend": {
-            "value": 8598299.27838642,
-            "rendered": "8,598,299.28"
-        },
-        "job_count_derived_table.Hires": {
-            "value": 844,
-            "rendered": "844"
-        },
-        "job_count_derived_table.sponsored_jobs_count": {
-            "value": 390791,
-            "rendered": "390,791"
-        }
-    },
-    {
-        "job_count_derived_table.event_publisher_date": {
-            "value": "2023-04-28"
-        },
-        "job_count_derived_table.Clicks": {
-            "value": 8640872,
-            "rendered": "8,640,872"
-        },
-        "job_count_derived_table.Applies": {
-            "value": 139260,
-            "rendered": "139,260.00"
-        },
-        "job_count_derived_table.Spend": {
-            "value": 12295863.704862332,
-            "rendered": "12,295,863.70"
-        },
-        "job_count_derived_table.Hires": {
-            "value": 1688,
-            "rendered": "1,688"
-        },
-        "job_count_derived_table.sponsored_jobs_count": {
-            "value": 399036,
-            "rendered": "399,036"
+        "job_count_derived_table.CTA": {
+            "value": 0.025078,
+            "rendered": "2.51%"
         }
     }
 ]
