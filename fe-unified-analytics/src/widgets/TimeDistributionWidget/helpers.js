@@ -78,7 +78,7 @@ export const constructTimeChart = (data, key) => {
     chart: {
       type: "heatmap",
       plotBorderWidth: 0,
-      height: 350,
+      height: 340,
       spacing: [32, 32, 0, 32],
       marginBottom: 100,
     },
