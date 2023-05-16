@@ -8,6 +8,7 @@ import Pagination from '../../components/common/Pagination';
 import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency } from '../../utils/helpers'
 
 const formatValueWithUnits = (value, type) => {
+  if (!value && value !== 0) return "--"
   if (typeof value === "string") return value
   if (type === 'currency') {
     return formatNumberThousandSeparated(value)
@@ -18,7 +19,7 @@ const formatValueWithUnits = (value, type) => {
   return formatNumberThousandSeparatedWithoutCurrency(value);
 }
 
-const TableWidget = ({ data, metadata }) => {
+const TableWidget = ({ data, config }) => {
   const [page, setPage] = useState(1);
 
   const filteredData = useMemo(() => {
@@ -29,19 +30,19 @@ const TableWidget = ({ data, metadata }) => {
   }, [page, data]);
 
   const columns = useMemo(() => {
-    if (!metadata?.length) {
+    if (!config?.length) {
       return []
     }
-    return metadata.map((item) => item.title);
-  }, [metadata]);
+    return config.map((item) => item.title);
+  }, [config]);
 
   const tableData = useMemo(() => {
-    if (!!filteredData?.length && !!metadata?.length) {
+    if (!!filteredData?.length && !!config?.length) {
       let tData = [];
       filteredData.forEach((item, index) => {
         tData.push({
           id: index,
-          elements: metadata.map((md, mdi) => ({
+          elements: config.map((md, mdi) => ({
             id: mdi + filteredData.length,
             element: formatValueWithUnits(item[md.dataTargetKey][md.dataValueKey], md.formatting)
           }))
@@ -51,7 +52,7 @@ const TableWidget = ({ data, metadata }) => {
       return tData;
     }
     return null
-  }, [filteredData, metadata])
+  }, [filteredData, config])
 
   const pageCount = useMemo(() => {
     if (data?.length) {

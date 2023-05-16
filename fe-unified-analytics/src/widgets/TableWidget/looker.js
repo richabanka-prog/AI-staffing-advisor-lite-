@@ -3,7 +3,7 @@ import ReactDOM from "react-dom";
 import TableWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { TABLE_WIDGET_METADATA } from '../../constants/AppConstants'
+import { TABLE_WIDGET_CONFIG } from '../../constants/AppConstants'
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -16,7 +16,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(TABLE_WIDGET_METADATA),
+      default: JSON.stringify(TABLE_WIDGET_CONFIG),
     },
   },
   // Set up the initial state of the visualization
@@ -80,7 +80,7 @@ looker.plugins.visualizations.add({
         <GlobalStyle />
         <TableWidget
           data={data}
-          metadata={metadata}
+          config={metadata}
         />
       </div>,
       this._textElement

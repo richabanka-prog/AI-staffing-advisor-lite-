@@ -246,7 +246,7 @@ export const LOOKER_FILTER_KEYS = {
   DASHBOARD_ID: "dashboardId",
 };
 
-export const TABLE_WIDGET_METADATA = [
+export const TABLE_WIDGET_CONFIG = [
   {
     title: 'Publisher',
     dataTargetKey: 'publisher_analysis.publisher',
