@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import {
   getFormattedSpend,
   formatNumberThousandSeparatedWithoutCurrency,
+  formatNumber,
 } from "../../utils/helpers";
 import ChartTooltip from "../../components/common/ChartTooltip";
 
@@ -139,8 +140,17 @@ export const constructTimeChart = (data, key) => {
         [0.75, "#6C7FEE"],
         [1, "#485ABB"],
       ],
+      tickAmount: 3,
       labels: {
-        format: `${getColorAxisLabelPrefix(displayKey)}{value}`,
+        formatter: function () {
+          if (!Number.isInteger(this.value)) {
+            return "";
+          }
+
+          return `${getColorAxisLabelPrefix(displayKey)}${formatNumber(
+            this.value
+          )}`;
+        },
       },
     },
 
