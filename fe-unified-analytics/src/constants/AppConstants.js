@@ -18,9 +18,8 @@ export const formatDate = (date, type) => {
   const month =
     date.getMonth() + 1 <= 9 ? `0${date.getMonth() + 1}` : date.getMonth() + 1;
   const day = date.getDate() <= 9 ? `0${date.getDate()}` : date.getDate();
-  return `${date.getFullYear()}-${month}-${day} ${
-    type === "start" ? "00:00:00" : "23:59:59"
-  }`;
+  return `${date.getFullYear()}-${month}-${day} ${type === "start" ? "00:00:00" : "23:59:59"
+    }`;
 };
 
 export const PERFORMANCE_METRICS_FILTERS = {
@@ -49,16 +48,16 @@ export const COMPARE_OPTIONS = [
   //   display: 'Applies vs Job count',
   // },
   // {
-  //   keys: ['view_combined_event.Clicks', 'sponsored_job_count.sponsored_jobs_count'],
-  //   display: 'Clicks vs Job count',
+  //   keys: ['job_count_derived_table.Clicks', 'job_count_derived_table.sponsored_jobs_count'],
+  //   display: 'Clicks vs Jobs',
   // },
   // {
-  //     keys: ['view_combined_event.Spend', 'view_combined_event.CTA'],
-  //     display: 'Spend vs CTA',
+  //   keys: ['job_count_derived_table.Spend', 'job_count_derived_table.CTA'],
+  //   display: 'Spend vs CTA',
   // },
   // {
-  //     keys: ['view_combined_event.Applies', 'view_combined_event.CTA'],
-  //     display: 'Applies vs CTA',
+  //   keys: ['job_count_derived_table.Applies', 'job_count_derived_table.CTA'],
+  //   display: 'Applies vs CTA',
   // },
 ];
 
