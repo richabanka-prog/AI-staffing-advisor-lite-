@@ -59,7 +59,6 @@ const parseTimeChartData = (data, key) => {
 const CURRENCY_KEYS = ["Spend"];
 
 const getColorAxisLabelPrefix = (displayKey) => {
-  console.log("displayKey", displayKey);
   if (CURRENCY_KEYS.includes(displayKey)) return "$";
 
   return "";
@@ -69,11 +68,6 @@ export const constructTimeChart = (data, key) => {
   const timeSlots = parseTimeChartData(data, key);
   const splits = key.split(".");
   const displayKey = splits[splits.length - 1];
-
-  console.log(
-    "getColorAxisLabelPrefix(displayKey)",
-    getColorAxisLabelPrefix(displayKey)
-  );
 
   return {
     chart: {
