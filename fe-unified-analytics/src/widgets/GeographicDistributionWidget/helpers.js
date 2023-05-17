@@ -7,6 +7,7 @@ import {
   getFormattedSpend,
   formatNumberThousandSeparatedWithoutCurrency,
   formatNumber,
+  isColorAxisRequired,
 } from "../../utils/helpers";
 import ChartTooltip from "../../components/common/ChartTooltip";
 
@@ -60,6 +61,8 @@ export const constructDemographicChart = async (data, country, key) => {
     "https://code.highcharts.com/mapdata/countries/us/us-all.topo.json"
   ).then((response) => response.json());
   const demographicData = parseDataForCountry(data, mapData, country, key);
+
+  const colorAxisRequired = isColorAxisRequired(demographicData);
 
   return {
     chart: {
@@ -117,6 +120,8 @@ export const constructDemographicChart = async (data, country, key) => {
         [1, "#485ABB"],
       ],
       tickAmount: 3,
+      min: 0,
+      visible: colorAxisRequired,
       labels: {
         formatter: function () {
           if (!Number.isInteger(this.value)) {
