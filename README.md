@@ -40,3 +40,4 @@ See the list of [contributors](https://github.com/joveo/fe-unified-analytics/con
 ## Usage
 
 https://joveojira.atlassian.net/wiki/spaces/RELENG/pages/2946629769/Template+Repository
+
