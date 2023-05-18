@@ -6,6 +6,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import {
   getFormattedSpend,
   formatNumberThousandSeparatedWithoutCurrency,
+  formatNumber,
+  isColorAxisRequired,
 } from "../../utils/helpers";
 import ChartTooltip from "../../components/common/ChartTooltip";
 
@@ -31,13 +33,13 @@ const TIME_SLOTS = [
 ];
 const DAY_SLOTS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-const MIN_COLOR = '#E8E8E8'
+const MIN_COLOR = "#E8E8E8";
 
 const parseTimeChartData = (data, key) => {
   const timeSlots = [];
   DAY_SLOTS.forEach((_, di) => {
     TIME_SLOTS.forEach((_, ti) => {
-      timeSlots.push({ x: di, y: ti, value: 0, color: MIN_COLOR })
+      timeSlots.push({ x: di, y: ti, value: 0, color: MIN_COLOR });
     });
   });
   data.forEach((item) => {
@@ -48,14 +50,24 @@ const parseTimeChartData = (data, key) => {
     const dayIndex = DAY_SLOTS.findIndex((slot) => slot === day);
     const spend = item[key].value;
     const slotIndex = dayIndex * TIME_SLOTS.length + timeIndex;
-    timeSlots[slotIndex].value += spend
-    timeSlots[slotIndex].color = timeSlots[slotIndex].value === 0 ? MIN_COLOR : ''
+    timeSlots[slotIndex].value += spend;
+    timeSlots[slotIndex].color =
+      timeSlots[slotIndex].value === 0 ? MIN_COLOR : "";
   });
   return timeSlots;
 };
 
+const CURRENCY_KEYS = ["Spend"];
+
+const getColorAxisLabelPrefix = (displayKey) => {
+  if (CURRENCY_KEYS.includes(displayKey)) return "$";
+
+  return "";
+};
+
 export const constructTimeChart = (data, key) => {
   const timeSlots = parseTimeChartData(data, key);
+  const colorAxisRequired = isColorAxisRequired(timeSlots);
   const splits = key.split(".");
   const displayKey = splits[splits.length - 1];
 
@@ -63,8 +75,9 @@ export const constructTimeChart = (data, key) => {
     chart: {
       type: "heatmap",
       plotBorderWidth: 0,
-      height: 300,
+      height: 340,
       spacing: [32, 32, 0, 32],
+      marginBottom: 100,
     },
     credits: {
       enabled: false,
@@ -88,7 +101,12 @@ export const constructTimeChart = (data, key) => {
     },
 
     legend: {
-      enabled: false,
+      layout: "horizontal",
+      borderWidth: 0,
+      backgroundColor: "rgba(255,255,255,0.85)",
+      floating: true,
+      verticalAlign: "bottom",
+      y: 0,
     },
 
     tooltip: {
@@ -111,7 +129,27 @@ export const constructTimeChart = (data, key) => {
       },
     },
     colorAxis: {
-      stops: [[0, '#E8E8E8'], [0.25, '#CED5FF'], [0.50, '#9FAEFF'], [0.75, '#6C7FEE'], [1, '#485ABB']],
+      stops: [
+        [0, "#E8E8E8"],
+        [0.25, "#CED5FF"],
+        [0.5, "#9FAEFF"],
+        [0.75, "#6C7FEE"],
+        [1, "#485ABB"],
+      ],
+      visible: colorAxisRequired,
+      min: 0,
+      tickAmount: 3,
+      labels: {
+        formatter: function () {
+          if (!Number.isInteger(this.value)) {
+            return "";
+          }
+
+          return `${getColorAxisLabelPrefix(displayKey)}${formatNumber(
+            this.value
+          )}`;
+        },
+      },
     },
 
     series: [
@@ -131,6 +169,11 @@ export const constructTimeChart = (data, key) => {
         data: timeSlots,
         dataLabels: {
           enabled: false,
+        },
+        states: {
+          hover: {
+            brightness: -0.15,
+          },
         },
       },
     ],

@@ -5,6 +5,7 @@ import ChartTooltip from "../../components/common/ChartTooltip";
 import {
   formatNumberThousandSeparatedWithoutCurrency,
   getFormattedSpend,
+  formatNumberThousandSeparated,
 } from "../../utils/helpers";
 
 export const parseData = (data) => {
@@ -28,6 +29,19 @@ const formatDate = (timestamp) => {
 
 const isDataNull = (data, key) => {
   return data.every((item) => item[key]?.value === null);
+};
+
+const formatValueWithUnits = (key, value) => {
+  if (value.includes?.("%")) return value;
+  const currencyKeys = ["spend", "cpa", "cpc"];
+  const percentKeys = ["cta"];
+  if (currencyKeys.includes(key.toLowerCase())) {
+    return formatNumberThousandSeparated(value);
+  }
+  if (percentKeys.includes(key.toLowerCase())) {
+    return `${formatNumberThousandSeparatedWithoutCurrency(value)}%`;
+  }
+  return formatNumberThousandSeparatedWithoutCurrency(value);
 };
 
 export const constructChart = (
@@ -73,14 +87,17 @@ export const constructChart = (
           x: Date.parse(
             job["job_count_derived_table.event_publisher_date"].value
           ),
-          y: job[valueKey2].value || 0,
+          y:
+            (valueKey2.includes("CTA")
+              ? Number(job[valueKey2].rendered.split("%")[0])
+              : job[valueKey2].value) || 0,
         })),
       },
     ];
   } else {
     series = [
       {
-        name: `${displayKey1}/${displayKey2} ratio`,
+        name: `${displayKey1}/${displayKey2.toLowerCase()} ratio`,
         type: "area",
         lineWidth: 3,
         marker: {
@@ -93,7 +110,10 @@ export const constructChart = (
           ),
           y:
             job[valueKey1].value && job[valueKey2].value
-              ? job[valueKey1].value / job[valueKey2].value
+              ? job[valueKey1].value /
+                (valueKey2.includes("CTA")
+                  ? Number(job[valueKey2].rendered.split("%")[0])
+                  : job[valueKey2].value)
               : 0,
         })),
       },
@@ -132,23 +152,18 @@ export const constructChart = (
               Date.parse(
                 item["job_count_derived_table.event_publisher_date"].value
               ) === this.x
-          )[key].value || 0;
+          )[key][key.includes("CTA") ? "rendered" : "value"] || 0;
         const seriesValue1 = key === valueKey2 ? value1 : value2;
         const seriesValue2 = key === valueKey1 ? value1 : value2;
 
-        const currencyKeys = ["spend", "cpa", "cpc"];
         const multiSeriesList = [
           {
             label: displayKey1,
-            value: currencyKeys.includes(displayKey1.toLowerCase())
-              ? getFormattedSpend(seriesValue1)
-              : formatNumberThousandSeparatedWithoutCurrency(seriesValue1),
+            value: formatValueWithUnits(displayKey1, seriesValue1),
           },
           {
             label: displayKey2,
-            value: currencyKeys.includes(displayKey2.toLowerCase())
-              ? getFormattedSpend(seriesValue2)
-              : formatNumberThousandSeparatedWithoutCurrency(seriesValue2),
+            value: formatValueWithUnits(displayKey2, seriesValue2),
           },
         ];
 

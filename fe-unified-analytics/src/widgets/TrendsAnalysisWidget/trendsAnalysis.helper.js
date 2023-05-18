@@ -224,6 +224,7 @@ export const constructChart = (data, key, displayKeyValue) => {
           lineWidth: 0,
         },
         color: "#4DCFE1",
+        dashStyle: "Dash",
         showInLegend: false,
         data: getPreviousData(data, key),
       },

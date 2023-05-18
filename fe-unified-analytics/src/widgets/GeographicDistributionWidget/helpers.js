@@ -6,12 +6,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 import {
   getFormattedSpend,
   formatNumberThousandSeparatedWithoutCurrency,
+  formatNumber,
+  isColorAxisRequired,
 } from "../../utils/helpers";
 import ChartTooltip from "../../components/common/ChartTooltip";
 
 HSMap(Highcharts);
 
-const MIN_COLOR = "#E8E8E8"
+const MIN_COLOR = "#E8E8E8";
 
 const parseDataForCountry = (data, mapData, country, key) => {
   const geometries = mapData.objects.default.geometries;
@@ -32,12 +34,20 @@ const parseDataForCountry = (data, mapData, country, key) => {
               item["loc_normalisation.joveo_state"].value
           ).properties["hc-key"],
           value: item[key].value,
-          color: item[key].value === 0 ? MIN_COLOR : ''
+          color: item[key].value === 0 ? MIN_COLOR : "",
         };
       }
       console.log("state error", item["loc_normalisation.joveo_state"].value);
       return {};
     });
+};
+
+const CURRENCY_KEYS = ["Spend"];
+
+const getColorAxisLabelPrefix = (displayKey) => {
+  if (CURRENCY_KEYS.includes(displayKey)) return "$";
+
+  return "";
 };
 
 export const constructDemographicChart = async (data, country, key) => {
@@ -52,12 +62,15 @@ export const constructDemographicChart = async (data, country, key) => {
   ).then((response) => response.json());
   const demographicData = parseDataForCountry(data, mapData, country, key);
 
+  const colorAxisRequired = isColorAxisRequired(demographicData);
+
   return {
     chart: {
       map: mapData,
-      height: 300,
+      height: 350,
       spacing: [32, 32, 0, 32],
       zoomType: "null",
+      marginBottom: 50,
     },
     mapNavigation: {
       enableButtons: true,
@@ -77,8 +90,14 @@ export const constructDemographicChart = async (data, country, key) => {
     },
 
     legend: {
-      enabled: false,
+      layout: "horizontal",
+      borderWidth: 0,
+      backgroundColor: "rgba(255,255,255,0.85)",
+      floating: true,
+      verticalAlign: "bottom",
+      y: 0,
     },
+
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
@@ -100,8 +119,19 @@ export const constructDemographicChart = async (data, country, key) => {
         [0.75, "#6C7FEE"],
         [1, "#485ABB"],
       ],
+      tickAmount: 3,
+      min: 0,
+      visible: colorAxisRequired,
       labels: {
-        format: "{value}%",
+        formatter: function () {
+          if (!Number.isInteger(this.value)) {
+            return "";
+          }
+
+          return `${getColorAxisLabelPrefix(displayKey)}${formatNumber(
+            this.value
+          )}`;
+        },
       },
     },
 
@@ -109,6 +139,13 @@ export const constructDemographicChart = async (data, country, key) => {
       mapline: {
         showInLegend: false,
         enableMouseTracking: false,
+      },
+      series: {
+        states: {
+          hover: {
+            color: {},
+          },
+        },
       },
     },
 
@@ -123,7 +160,8 @@ export const constructDemographicChart = async (data, country, key) => {
         borderWidth: 0.5,
         states: {
           hover: {
-            color: "#a4edba",
+            borderColor: "gray",
+            borderWidth: 1,
           },
         },
       },

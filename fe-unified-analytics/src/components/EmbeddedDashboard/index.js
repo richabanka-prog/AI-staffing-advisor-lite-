@@ -30,10 +30,10 @@ const EmbeddedDashboard = ({
   };
 
   useEffect(() => {
+    const lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
     console.log('embed url effect', embedURL)
     if (!!embedURL) {
-      LookerEmbedSDK.init(`${localStorage.getItem("LOOKER_URL")}`);
-
+      LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithUrl(embedURL)
         .appendTo(document.getElementById("ng-dashboard"))
         .withClassName("embeddedDashboard")
@@ -69,11 +69,13 @@ const EmbeddedDashboard = ({
   }, [embedURL]);
 
   useEffect(() => {
+    const lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
+
     console.log('filter update effect', isFilterUpdated, lookerFilter)
     if (dashboard && isFilterUpdated && lookerFilter?.dashboardId) {
       console.log('Updating dashboard filters');
       document.getElementById("ng-dashboard").innerHTML = "";
-      LookerEmbedSDK.init(`https://${localStorage.getItem("LOOKER_URL")}`);
+      LookerEmbedSDK.init(`https://${lookerUrl}`);
 
       // Change dashboard id accordingly
       LookerEmbedSDK.createDashboardWithId(lookerFilter.dashboardId)

@@ -51,7 +51,7 @@ const getPeriodCompareLegend = (option, dateFilter) => {
     const [d1, d2] = dateFilterStr.split(" to ");
     const date1 = new Date(d1.split(" ")[0]);
     const date2 = new Date(d2.split(" ")[0]);
-    const diff = differenceInDays(date2, date1) + 1
+    const diff = differenceInDays(date2, date1) + 1;
     const start = sub(date1, { days: diff });
     const end = sub(date2, { days: diff });
     periodString = `${format(start, "dd MMM")} - ${format(
@@ -136,9 +136,7 @@ const TrendAnalysis = ({
   const dateString = useMemo(() => {
     if (!!appliedDateFilter) {
       if (appliedDateFilter === "this month to day") {
-        const option = DATE_OPTIONS.find(
-          (item) => item.key === "this month"
-        );
+        const option = DATE_OPTIONS.find((item) => item.key === "this month");
         let label = option ? option.display : "Custom";
         const dateFilterString = option.getDateFilterString();
         const dateRangeString = getDateRangeString(label, dateFilterString);
@@ -165,7 +163,7 @@ const TrendAnalysis = ({
       <TextContainer>
         <HeaderContainer>
           <HeaderLeft>
-            <Title text="Trends Analysis" />
+            <Title text="Period over period comparison on" />
             <Dropdown
               options={options}
               idKey="key"
@@ -181,7 +179,11 @@ const TrendAnalysis = ({
               <Legend>
                 <span className="l2" />
                 {dateString}
-                {getPeriodCompareLegend("Preceding period", appliedDateFilter, trendAnalysisData?.length / 2)}
+                {getPeriodCompareLegend(
+                  "Preceding period",
+                  appliedDateFilter,
+                  trendAnalysisData?.length / 2
+                )}
               </Legend>
             </Text>
           </HeaderLeft>

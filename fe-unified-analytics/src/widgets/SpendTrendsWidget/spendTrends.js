@@ -28,7 +28,7 @@ import ProjectedSpendIcon from "./assets/projectedSpend";
 import { formatNumber, getFormattedSpend } from "../../utils/helpers";
 import EmptyText from "../../components/common/EmptyText";
 
-const TITLE = "Spend Prediction";
+const TITLE = "Spend analysis";
 
 const LEGENDS = [
   {
@@ -36,11 +36,11 @@ const LEGENDS = [
     imageSrc: "SpendIcon",
   },
   {
-    title: "Projected spend",
+    title: "Predicted spend",
     imageSrc: "ProjectedSpendIcon",
   },
   {
-    title: "Budget Cap",
+    title: "Budget cap",
     imageSrc: "BudgetCapIcon",
   },
 ];
@@ -48,6 +48,9 @@ const LEGENDS = [
 const isDataNull = (data, key) => {
   return data.every((item) => item[key] === null || item[key] === 0);
 };
+
+const getYaxisMaxValue = (extremeValues, budgetCap) =>
+  !!extremeValues?.max ? extremeValues?.max * 1.2 : budgetCap * 1.2;
 
 const SpendTrends = ({ data: spendTrendData }) => {
   const legendIcon = (icon) => {
@@ -102,6 +105,22 @@ const SpendTrends = ({ data: spendTrendData }) => {
       chart: {
         height: 260,
         type: "area",
+        events: {
+          load: function () {
+            const extremeValuesObj = this.yAxis[0].getExtremes();
+            if (extremeValuesObj?.max < Number(budgetCap)) {
+              extremeValuesObj.max = budgetCap * 1.1;
+            }
+            if (extremeValuesObj?.min < 0) {
+              extremeValuesObj.min = 0;
+            }
+            this.yAxis[0].setExtremes(
+              extremeValuesObj.min,
+              extremeValuesObj.max
+            );
+            setExtremeValues(extremeValuesObj);
+          },
+        },
       },
       title: {
         text: null,
@@ -156,7 +175,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
         lineColor: "#8D8D8D",
         gridLineWidth: 1,
         gridLineColor: "#E0E0E0",
-        max: extremeValues?.max,
+        max: getYaxisMaxValue(extremeValues, budgetCap),
         labels: {
           style: {
             color: "#777777",
@@ -208,7 +227,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
           data: getCurrentSpendData(spendTrendData),
         },
         {
-          name: "Projected Spend",
+          name: "Predicted Spend",
           type: "areaspline",
           dashStyle: "Dash",
           color: "#78C4D8",

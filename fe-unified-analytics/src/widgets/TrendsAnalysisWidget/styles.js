@@ -55,7 +55,6 @@ export const Legend = styled.span`
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  text-transform: capitalize;
 
   div {
     display: flex;

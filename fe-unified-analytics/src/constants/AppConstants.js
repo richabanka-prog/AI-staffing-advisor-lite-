@@ -11,15 +11,16 @@ import {
   endOfMonth,
   subMonths,
   sub,
-  add
+  add,
 } from "date-fns";
 
 export const formatDate = (date, type) => {
-  const month = (date.getMonth() + 1) <= 9 ? `0${date.getMonth() + 1}` : date.getMonth() + 1;
-  const day = (date.getDate()) <= 9 ? `0${date.getDate()}` : date.getDate();
-  return `${date.getFullYear()}-${month}-${day} ${type === 'start' ? '00:00:00' : '23:59:59'}`
-}
-
+  const month =
+    date.getMonth() + 1 <= 9 ? `0${date.getMonth() + 1}` : date.getMonth() + 1;
+  const day = date.getDate() <= 9 ? `0${date.getDate()}` : date.getDate();
+  return `${date.getFullYear()}-${month}-${day} ${type === "start" ? "00:00:00" : "23:59:59"
+    }`;
+};
 
 export const PERFORMANCE_METRICS_FILTERS = {
   mainDashboardFilter: "Clients",
@@ -40,54 +41,54 @@ export const COMPARE_OPTIONS = [
       "job_count_derived_table.Spend",
       "job_count_derived_table.sponsored_jobs_count",
     ],
-    display: "Spend vs Jobs",
+    display: "Spend vs Job count",
   },
   // {
   //   keys: ['job_count_derived_table.Applies', 'job_count_derived_table.sponsored_jobs_count'],
-  //   display: 'Applies vs Jobs',
+  //   display: 'Applies vs Job count',
   // },
   // {
-  //   keys: ['view_combined_event.Clicks', 'sponsored_job_count.sponsored_jobs_count'],
+  //   keys: ['job_count_derived_table.Clicks', 'job_count_derived_table.sponsored_jobs_count'],
   //   display: 'Clicks vs Jobs',
   // },
   // {
-  //     keys: ['view_combined_event.Spend', 'view_combined_event.CTA'],
-  //     display: 'Spend vs CTA',
+  //   keys: ['job_count_derived_table.Spend', 'job_count_derived_table.CTA'],
+  //   display: 'Spend vs CTA',
   // },
   // {
-  //     keys: ['view_combined_event.Applies', 'view_combined_event.CTA'],
-  //     display: 'Applies vs CTA',
+  //   keys: ['job_count_derived_table.Applies', 'job_count_derived_table.CTA'],
+  //   display: 'Applies vs CTA',
   // },
 ];
 
 export const PUBLISHER_ANALYSIS_OPTIONS = [
   {
     keys: ["publisher_analysis.Spend", "publisher_analysis.CTA"],
-    display: "Spend vs CTA",
+    display: "Spend and CTA",
   },
   // {
   //   keys: ['publisher_analysis.Applies', 'publisher_analysis.CTA'],
-  //   display: 'Applies vs CTA',
+  //   display: 'Applies and CTA',
   // },
   // {
   //   keys: ['publisher_analysis.Spend', 'publisher_analysis.CPA'],
-  //   display: 'Spend vs CPA',
+  //   display: 'Spend and CPA',
   // },
   // {
   //   keys: ['publisher_analysis.Applies', 'publisher_analysis.CPA'],
-  //   display: 'Applies vs CPA',
+  //   display: 'Applies and CPA',
   // },
   // {
   //   keys: ['publisher_analysis.Clicks', 'publisher_analysis.CPA'],
-  //   display: 'Clicks vs CPA',
+  //   display: 'Clicks and CPA',
   // },
   // {
   //   keys: ['publisher_analysis.Spend', 'publisher_analysis.CPC'],
-  //   display: 'Spend vs CPC',
+  //   display: 'Spend and CPC',
   // },
   // {
   //   keys: ['publisher_analysis.Clicks', 'publisher_analysis.CPC'],
-  //   display: 'Clicks vs CPC',
+  //   display: 'Clicks and CPC',
   // },
 ];
 
@@ -113,8 +114,11 @@ export const DATE_OPTIONS = [
       return [startOfToday(), endOfToday()];
     },
     getDateFilterString: () => {
-      return `${formatDate(startOfToday(), 'start')} to ${formatDate(endOfToday(), 'end')}`
-    }
+      return `${formatDate(startOfToday(), "start")} to ${formatDate(
+        endOfToday(),
+        "end"
+      )}`;
+    },
   },
   {
     key: "yesterday",
@@ -123,8 +127,11 @@ export const DATE_OPTIONS = [
       return [startOfYesterday(), endOfYesterday()];
     },
     getDateFilterString: () => {
-      return `${formatDate(startOfYesterday(), 'start')} to ${formatDate(endOfYesterday(), 'end')}`
-    }
+      return `${formatDate(startOfYesterday(), "start")} to ${formatDate(
+        endOfYesterday(),
+        "end"
+      )}`;
+    },
   },
   {
     key: "this week",
@@ -133,24 +140,34 @@ export const DATE_OPTIONS = [
       return [startOfWeek(new Date(), { weekStartsOn: 1 }), new Date()];
     },
     getDateFilterString: () => {
-      return `${formatDate(startOfWeek(new Date(), { weekStartsOn: 1 }), 'start')} to ${formatDate(new Date(), 'end')}`
-    }
+      return `${formatDate(
+        startOfWeek(new Date(), { weekStartsOn: 1 }),
+        "start"
+      )} to ${formatDate(new Date(), "end")}`;
+    },
   },
   {
     key: "last week",
     display: "Last week",
     getDateRange: () => {
       const today = new Date();
-      const startOfLastWeek = startOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
+      const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+        weekStartsOn: 1,
+      });
       const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
       return [startOfLastWeek, endOfLastWeek];
     },
     getDateFilterString: () => {
       const today = new Date();
-      const startOfLastWeek = startOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
+      const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+        weekStartsOn: 1,
+      });
       const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
-      return `${formatDate(startOfLastWeek, 'start')} to ${formatDate(endOfLastWeek, 'end')}`
-    }
+      return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
+        endOfLastWeek,
+        "end"
+      )}`;
+    },
   },
   {
     key: "this month",
@@ -159,8 +176,11 @@ export const DATE_OPTIONS = [
       return [startOfMonth(new Date()), new Date()];
     },
     getDateFilterString: () => {
-      return `${formatDate(startOfMonth(new Date()), 'start')} to ${formatDate(new Date(), 'end')}`
-    }
+      return `${formatDate(startOfMonth(new Date()), "start")} to ${formatDate(
+        new Date(),
+        "end"
+      )}`;
+    },
   },
   {
     key: "last month",
@@ -175,8 +195,11 @@ export const DATE_OPTIONS = [
       const today = new Date();
       const startOfLastMonth = startOfMonth(subMonths(today, 1));
       const endOfLastMonth = endOfMonth(subMonths(today, 1));
-      return `${formatDate(startOfLastMonth, 'start')} to ${formatDate(endOfLastMonth, 'end')}`
-    }
+      return `${formatDate(startOfLastMonth, "start")} to ${formatDate(
+        endOfLastMonth,
+        "end"
+      )}`;
+    },
   },
   {
     key: "30 days",
@@ -189,17 +212,23 @@ export const DATE_OPTIONS = [
     getDateFilterString: () => {
       const yesterday = endOfYesterday();
       const thirtyDaysAgo = sub(yesterday, { days: 30 });
-      return `${formatDate(thirtyDaysAgo, 'start')} to ${formatDate(yesterday, 'end')}`
-    }
+      return `${formatDate(thirtyDaysAgo, "start")} to ${formatDate(
+        yesterday,
+        "end"
+      )}`;
+    },
   },
   {
     key: "custom",
     display: "Custom Range",
     getDateRange: () => [null, null],
     getDateFilterString: (range) => {
-      if (!range) return ''
-      return `${formatDate(range[0], 'start')} to ${formatDate(range[1], 'end')}`
-    }
+      if (!range) return "";
+      return `${formatDate(range[0], "start")} to ${formatDate(
+        range[1],
+        "end"
+      )}`;
+    },
   },
 ];
 

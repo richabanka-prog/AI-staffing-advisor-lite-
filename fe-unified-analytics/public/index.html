@@ -9,6 +9,16 @@
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <title>Unified Analytics</title>
+    <script>
+      if (!window.location.origin.includes("localhost")) {
+        var script = document.createElement('script');
+        script.type='text/javascript';
+        script.src = `%PUBLIC_URL%/config.js`
+        document.getElementsByTagName('head')[0].appendChild(script);
+      }
+    </script>
+    
+    
   </head>
 
   <body>
