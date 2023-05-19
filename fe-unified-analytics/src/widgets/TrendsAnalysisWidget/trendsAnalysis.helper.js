@@ -145,7 +145,6 @@ export const constructChart = (data, key, displayKeyValue) => {
     xAxis: {
       categories: categories,
       labels: {
-        step: Math.ceil(categories.length / 15), // show max 15 labels on x axis
         style: {
           color: "#777777",
           fontStyle: "normal",

@@ -29,12 +29,13 @@ function MainContent({
       const end = option.key === 'this week' ? endOfWeek(new Date(), { weekStartsOn: 1 }) : endOfMonth(new Date());
       toCurrentDate = `${formatDate(start, 'start')} to ${formatDate(end, 'end')}`
     }
-
+    console.log('setting custom filter')
     setIsFilterUpdated(true);
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
       Date: date,
-      dateProjectedSpend: toCurrentDate
+      dateProjectedSpend: toCurrentDate,
+      customFilter: 'custom',
     })
   };
 
