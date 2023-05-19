@@ -131,6 +131,11 @@ export const constructChart = (data, key, displayKeyValue) => {
       new Date(b["trend_comparison.modified_date"].value)
   );
 
+  const categories = getSeriesValuesList(
+    data,
+    "trend_comparison.modified_date"
+  );
+
   return {
     chart: {
       type: "spline",
@@ -138,8 +143,9 @@ export const constructChart = (data, key, displayKeyValue) => {
     },
     title: false,
     xAxis: {
-      categories: getSeriesValuesList(data, "trend_comparison.modified_date"),
+      categories: categories,
       labels: {
+        step: Math.ceil(categories.length / 15), // show max 15 labels on x axis
         style: {
           color: "#777777",
           fontStyle: "normal",
@@ -147,8 +153,9 @@ export const constructChart = (data, key, displayKeyValue) => {
           fontSize: "0.8rem",
         },
         formatter: function () {
-          const formattedLabel = getDay(this.value);
-          return formattedLabel;
+          const d = new Date(this.value);
+          const month = d.toLocaleDateString("en-US", { month: "short" });
+          return `${d.getDate()} ${month}`;
         },
       },
     },
@@ -212,7 +219,7 @@ export const constructChart = (data, key, displayKeyValue) => {
         marker: {
           enabled: !!data && data.length === 2,
         },
-        lineWidth: 4,
+        lineWidth: 3,
       },
     },
     series: [
