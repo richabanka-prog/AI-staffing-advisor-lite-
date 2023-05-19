@@ -20,6 +20,7 @@ import {
   getProjectedSpendData,
   getBudgetCap,
   getFormattedDate,
+  getMaxValue,
 } from "./spendTrends.helper";
 
 import SpendIcon from "./assets/spend";
@@ -107,9 +108,11 @@ const SpendTrends = ({ data: spendTrendData }) => {
         type: "area",
         events: {
           load: function () {
+            const maxValue = getMaxValue(spendTrendData);
             const extremeValuesObj = this.yAxis[0].getExtremes();
-            if (extremeValuesObj?.max < Number(budgetCap)) {
-              extremeValuesObj.max = budgetCap * 1.1;
+            extremeValuesObj.max = maxValue;
+            if (maxValue < Number(budgetCap)) {
+              extremeValuesObj.max = budgetCap;
             }
             if (extremeValuesObj?.min < 0) {
               extremeValuesObj.min = 0;
