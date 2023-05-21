@@ -5,6 +5,7 @@ export const DialogContainer = styled.div`
   background-color: white;
   width: 20vw;
   animation: slideInFromRight 0.3s ease-out;
+  padding: 1.5rem;
 
   @keyframes slideInFromRight {
     0% {
@@ -15,3 +16,8 @@ export const DialogContainer = styled.div`
     }
   }
 `;
+export const Header = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+`

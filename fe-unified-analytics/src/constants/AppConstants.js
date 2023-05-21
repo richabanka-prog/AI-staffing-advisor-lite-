@@ -14,6 +14,16 @@ import {
   add,
 } from "date-fns";
 
+export const DASHBOARD_MAP = {
+  campaign: 'campaign',
+  client: 'client',
+  jobGroup: 'jobGroup',
+  hiringFunnel: {
+    title: "Hiring Funnel",
+    dashboardKey: "hiringFunnel"
+  }
+}
+
 export const formatDate = (date, type) => {
   const month =
     date.getMonth() + 1 <= 9 ? `0${date.getMonth() + 1}` : date.getMonth() + 1;
@@ -285,13 +295,13 @@ export const TABLE_WIDGET_CONFIG = [
   }
 ]
 
-export const HIRING_FUNNEL_CONFIG = {
+export const HIRING_FUNNEL_FILTER_CONFIG = {
   title: "Funnel metrics",
   maxSelection: 8,
   groups: [
     {
       name: "Click to apply",
-      inputType: "radio",
+      inputType: "checkbox",
       options: [
         {
           displayValue: "Click",
@@ -363,3 +373,59 @@ export const HIRING_FUNNEL_CONFIG = {
     }
   ]
 }
+
+export const HIRING_FUNNEL_CONFIG = {
+  showTitle: true,
+  title: "Hiring funnel",
+  viewMore: true,
+  dataConfig: [
+    {
+      title: 'Clicks',
+      dataTargetKey: 'view_combined_event.Clicks',
+      dataValueKey: 'value'
+    },
+    {
+      title: 'Apply starts',
+      dataTargetKey: 'view_combined_event.Apply_Starts',
+      dataValueKey: 'value'
+    },
+    {
+      title: 'Applies',
+      dataTargetKey: 'view_combined_event.Applies',
+      dataValueKey: 'value'
+    },
+    {
+      title: 'Hires',
+      dataTargetKey: 'view_combined_event.Hires',
+      dataValueKey: 'value'
+    },
+  ]
+}
+
+export const HIRING_FUNNEL_TABLE_CONFIG = [
+  {
+    title: 'Funnel metric',
+    dataTargetKey: 'view_combined_event.Clicks',
+    dataValueKey: 'value'
+  },
+  {
+    title: 'Number of events',
+    dataTargetKey: 'view_combined_event.Apply_Starts',
+    dataValueKey: 'value'
+  },
+  {
+    title: 'Cost per event',
+    dataTargetKey: 'view_combined_event.Applies',
+    dataValueKey: 'value'
+  },
+  {
+    title: 'Drop from previous stage',
+    dataTargetKey: 'view_combined_event.Hires',
+    dataValueKey: 'value'
+  },
+  {
+    title: 'Conversion from previous stage',
+    dataTargetKey: 'view_combined_event.Hires',
+    dataValueKey: 'value'
+  },
+]

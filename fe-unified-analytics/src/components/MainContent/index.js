@@ -54,7 +54,6 @@ function MainContent({
   };
 
   useEffect(() => {
-    // const params = Object.fromEntries([...searchParams]);
     const date = lookerFilter?.Date;
     if (date) {
       const [d1, d2] = date.split(" to ");

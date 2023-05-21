@@ -3,7 +3,8 @@ import { useSearchParams } from "react-router-dom";
 
 import NavBar from "../NavBar";
 import MainContent from "../MainContent";
-import { Loader } from '../common'
+import Loader from '../common/Loader'
+import EmbeddedDashboard from "../EmbeddedDashboard";
 
 import {
   fetchLookerEmbededURL,
@@ -13,6 +14,9 @@ import {
 
 import { StyledContainer, MainAppContainer, EmptyContainer } from "./styles";
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+
+import Modal from "../common/Modal";
+import Dialog from "../common/Dialog";
 
 function MainApp() {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -25,6 +29,8 @@ function MainApp() {
   const [lookerFilter, setLookerFilter] = useState(null);
   const [username, setUsername] = useState("");
   const [localWidgetFilters, setLocalWidgetFilters] = useState(null);
+  const [isDialogOpen, toggleDialog] = useState(false);
+  const [viewMoreDb, setViewMoreDb] = useState(null)
 
   async function getEmbeddedURL(params) {
     const paramsToPass = {
@@ -65,11 +71,11 @@ function MainApp() {
         }
       } catch (error) {
         console.log(error);
-        // window.location.href = window.location.origin + "/error"
       } finally {
       }
     };
     fetchData();
+    toggleDataLoaded(true);
   }, []);
 
   const toggleDrawer = () => {
@@ -95,6 +101,11 @@ function MainApp() {
         console.log("Parent received successfully in main content.", event);
         console.log("Updating dashboard filters", event.data.payload);
         setLocalWidgetFilters({ ...event.data.payload })
+      }
+      if (event.data?.type === "viewMore") {
+        console.log("View more", event.data)
+        setViewMoreDb(event.data?.widget)
+        toggleDialog(true)
       }
     };
   }, []);
@@ -132,6 +143,22 @@ function MainApp() {
           isFilterUpdated={isFilterUpdated}
           setIsFilterUpdated={setIsFilterUpdated}
         />
+        {
+          isDialogOpen && (
+            <Modal onClose={() => toggleDialog(false)}>
+              <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
+                <EmbeddedDashboard
+                  embedURL={embedURL}
+                  lookerFilter={lookerFilter}
+                  localWidgetFilters={localWidgetFilters}
+                  // updateFilter={updateFilter}
+                  isFilterUpdated={isFilterUpdated}
+                  setIsFilterUpdated={setIsFilterUpdated}
+                />
+              </Dialog>
+            </Modal>
+          )
+        }
       </StyledContainer>
     </MainAppContainer>
   );
