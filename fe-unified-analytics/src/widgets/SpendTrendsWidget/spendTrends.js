@@ -105,7 +105,7 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
     }
 
     const shouldPlotBudget = (
-      appliedDateFilter === "this month to day" ||
+      appliedDateFilter.startsWith("this month") ||
       DATE_OPTIONS.find(
         (item) => item.key === "this month"
       ).getDateFilterString() === appliedDateFilter
