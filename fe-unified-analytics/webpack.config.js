@@ -16,6 +16,7 @@ var webpackConfig = {
     trend_analysis_widget: './src/widgets/TrendsAnalysisWidget/looker.js',
     time_distribution_widget: './src/widgets/TimeDistributionWidget/looker.js',
     geographic_distribution_widget: './src/widgets/GeographicDistributionWidget/looker.js',
+    table_widget: './src/widgets/TableWidget/looker.js'
   },
   output: {
     filename: "[name].js",
