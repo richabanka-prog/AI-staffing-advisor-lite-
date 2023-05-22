@@ -110,9 +110,9 @@ const SpendTrends = ({ data: spendTrendData }) => {
           load: function () {
             const maxValue = getMaxValue(spendTrendData);
             const extremeValuesObj = this.yAxis[0].getExtremes();
-            extremeValuesObj.max = maxValue;
+            extremeValuesObj.max = maxValue * 1.2;
             if (maxValue < Number(budgetCap)) {
-              extremeValuesObj.max = budgetCap;
+              extremeValuesObj.max = budgetCap * 1.2;
             }
             if (extremeValuesObj?.min < 0) {
               extremeValuesObj.min = 0;
@@ -197,8 +197,8 @@ const SpendTrends = ({ data: spendTrendData }) => {
         plotBands: [
           {
             color: "rgba(210, 214, 220, 0.3)",
-            from: !!budgetCap ? budgetCap : extremeValues?.max,
-            to: extremeValues?.max,
+            from: !!budgetCap ? budgetCap : Number.MAX_SAFE_INTEGER,
+            to: Number.MAX_SAFE_INTEGER,
             zIndex: 4,
             label: {
               text: !!budgetCap ? "Max Budget $" + formatNumber(budgetCap) : "", // Content of the label.
