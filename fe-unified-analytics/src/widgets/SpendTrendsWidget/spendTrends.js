@@ -20,6 +20,7 @@ import {
   getProjectedSpendData,
   getBudgetCap,
   getFormattedDate,
+  getMaxValue,
 } from "./spendTrends.helper";
 
 import SpendIcon from "./assets/spend";
@@ -27,6 +28,8 @@ import BudgetCapIcon from "./assets/budgetCap";
 import ProjectedSpendIcon from "./assets/projectedSpend";
 import { formatNumber, getFormattedSpend } from "../../utils/helpers";
 import EmptyText from "../../components/common/EmptyText";
+
+import { DATE_OPTIONS } from "../../constants/AppConstants";
 
 const TITLE = "Spend analysis";
 
@@ -49,7 +52,10 @@ const isDataNull = (data, key) => {
   return data.every((item) => item[key] === null || item[key] === 0);
 };
 
-const SpendTrends = ({ data: spendTrendData }) => {
+const getYaxisMaxValue = (extremeValues, budgetCap) =>
+  !!extremeValues?.max ? extremeValues?.max * 1.2 : budgetCap * 1.2;
+
+const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
   const legendIcon = (icon) => {
     switch (icon) {
       case "SpendIcon":
@@ -98,18 +104,30 @@ const SpendTrends = ({ data: spendTrendData }) => {
       return null;
     }
 
+    const shouldPlotBudget = (
+      appliedDateFilter === "this month to day" ||
+      DATE_OPTIONS.find(
+        (item) => item.key === "this month"
+      ).getDateFilterString() === appliedDateFilter
+    )
+
     return {
       chart: {
         height: 260,
         type: "area",
         events: {
           load: function () {
+            const maxValue = getMaxValue(spendTrendData);
             const extremeValuesObj = this.yAxis[0].getExtremes();
-            if (extremeValuesObj?.max < Number(budgetCap)) {
-              extremeValuesObj.max += budgetCap * 1.1;
+            extremeValuesObj.max = maxValue * 1.2;
+            if (maxValue < Number(budgetCap)) {
+              extremeValuesObj.max = budgetCap * 1.2;
+            }
+            if (extremeValuesObj?.min < 0) {
+              extremeValuesObj.min = 0;
             }
             this.yAxis[0].setExtremes(
-              extremeValuesObj.min > 0 ? extremeValuesObj.min : 0,
+              extremeValuesObj.min,
               extremeValuesObj.max
             );
             setExtremeValues(extremeValuesObj);
@@ -169,7 +187,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
         lineColor: "#8D8D8D",
         gridLineWidth: 1,
         gridLineColor: "#E0E0E0",
-        max: extremeValues?.max,
+        max: getYaxisMaxValue(extremeValues, budgetCap),
         labels: {
           style: {
             color: "#777777",
@@ -178,18 +196,18 @@ const SpendTrends = ({ data: spendTrendData }) => {
             fontSize: "0.8rem",
           },
         },
-        plotLines: [
+        plotLines: shouldPlotBudget ? [
           {
             color: "#656565",
             value: Number(budgetCap),
             width: 2,
           },
-        ],
-        plotBands: [
+        ] : null,
+        plotBands: shouldPlotBudget ? [
           {
             color: "rgba(210, 214, 220, 0.3)",
-            from: !!budgetCap ? budgetCap : extremeValues?.max,
-            to: extremeValues?.max,
+            from: !!budgetCap ? budgetCap : Number.MAX_SAFE_INTEGER,
+            to: Number.MAX_SAFE_INTEGER,
             zIndex: 4,
             label: {
               text: !!budgetCap ? "Max Budget $" + formatNumber(budgetCap) : "", // Content of the label.
@@ -203,7 +221,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
               },
             },
           },
-        ],
+        ] : null,
         minPadding: 0,
         maxPadding: 0,
         startOnTick: true,
@@ -218,7 +236,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
             enabled: !!spendTrendData && spendTrendData.length === 1,
           },
           showInLegend: false,
-          data: getCurrentSpendData(spendTrendData),
+          data: currSpend,
         },
         {
           name: "Predicted Spend",
@@ -229,7 +247,7 @@ const SpendTrends = ({ data: spendTrendData }) => {
             enabled: !!spendTrendData && spendTrendData.length === 1,
           },
           showInLegend: false,
-          data: getProjectedSpendData(spendTrendData),
+          data: projSpend,
         },
       ],
       credits: {

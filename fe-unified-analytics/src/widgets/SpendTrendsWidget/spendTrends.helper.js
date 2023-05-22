@@ -1,25 +1,3 @@
-import { formatNumberThousandSeparated } from "../../utils/helpers";
-
-const getDateString = (dateObj) => {
-  const dateString = dateObj?.["Date"]?.["value"];
-  return dateString;
-};
-
-const getCumulativeSpend = (dateObj) => {
-  return dateObj?.["cumulative_spend"]?.["value"];
-};
-
-const getLastCurrentSpendIndex = (spendTrendData) => {
-  return spendTrendData.findIndex((spendTrendDataObj) => {
-    const dateString = spendTrendDataObj?.["Date"]?.["value"];
-    const maxDateString = spendTrendDataObj?.["max_date"]?.["value"];
-
-    const date = new Date(dateString);
-    const maxDate = new Date(maxDateString);
-    return date > maxDate;
-  });
-};
-
 export const getCurrentSpendData = (spendTrendData) => {
   if (!spendTrendData?.length) return [];
   const currentData = [];
@@ -77,4 +55,16 @@ export const getFormattedDate = (date) => {
     year: "numeric",
   });
   return formattedDay + " " + formattedMonth + ", " + formattedYear;
+};
+
+export const getMaxValue = (spendTrendData) => {
+  if (!spendTrendData || spendTrendData.length === 0) {
+    return 0;
+  }
+
+  const valuesList = spendTrendData.map(
+    (spendTrendDataObj) => spendTrendDataObj["final_spend_calc"]["value"]
+  );
+  const maxValue = Math.max(...valuesList);
+  return maxValue;
 };

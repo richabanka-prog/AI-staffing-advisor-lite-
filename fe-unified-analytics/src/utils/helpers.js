@@ -45,3 +45,39 @@ export const getFormattedSpend = (spendAmount) => {
   const formattedSpend = formatNumberThousandSeparated(spendAmount);
   return formattedSpend;
 };
+
+const notNil = (i) => !(typeof i === "undefined" || i === null);
+
+const isArrayEmpty = (arr) => {
+  return arr.every((element) => {
+    // Check if element is null, undefined, or an empty object
+    return (
+      element === null ||
+      element === undefined ||
+      (typeof element === "object" && Object.keys(element).length === 0)
+    );
+  });
+};
+
+export const isColorAxisRequired = (data) => {
+  if (data.length === 0) {
+    return false;
+  }
+
+  if (isArrayEmpty(data)) {
+    return false;
+  }
+
+  const valuesArray = data
+    .map((dataObj) => dataObj.value)
+    .filter((value) => notNil(value));
+
+  const maxValue = Math.max(...valuesArray);
+  const minValue = Math.min(...valuesArray);
+
+  if (Math.floor(maxValue) === Math.floor(minValue)) {
+    return false; // if both max and min values are same, no need for color axis
+  }
+
+  return true;
+};

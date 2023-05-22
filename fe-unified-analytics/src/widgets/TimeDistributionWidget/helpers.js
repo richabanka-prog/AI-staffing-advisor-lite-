@@ -7,6 +7,7 @@ import {
   getFormattedSpend,
   formatNumberThousandSeparatedWithoutCurrency,
   formatNumber,
+  isColorAxisRequired,
 } from "../../utils/helpers";
 import ChartTooltip from "../../components/common/ChartTooltip";
 
@@ -59,7 +60,6 @@ const parseTimeChartData = (data, key) => {
 const CURRENCY_KEYS = ["Spend"];
 
 const getColorAxisLabelPrefix = (displayKey) => {
-  console.log("displayKey", displayKey);
   if (CURRENCY_KEYS.includes(displayKey)) return "$";
 
   return "";
@@ -67,13 +67,9 @@ const getColorAxisLabelPrefix = (displayKey) => {
 
 export const constructTimeChart = (data, key) => {
   const timeSlots = parseTimeChartData(data, key);
+  const colorAxisRequired = isColorAxisRequired(timeSlots);
   const splits = key.split(".");
   const displayKey = splits[splits.length - 1];
-
-  console.log(
-    "getColorAxisLabelPrefix(displayKey)",
-    getColorAxisLabelPrefix(displayKey)
-  );
 
   return {
     chart: {
@@ -140,6 +136,8 @@ export const constructTimeChart = (data, key) => {
         [0.75, "#6C7FEE"],
         [1, "#485ABB"],
       ],
+      visible: colorAxisRequired,
+      min: 0,
       tickAmount: 3,
       labels: {
         formatter: function () {

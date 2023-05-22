@@ -185,6 +185,5 @@ export const isNullData = (data) => {
   const funnelValues = Object.values(event);
 
   const allValuesNull = funnelValues.every((funnelValue) => !funnelValue.value);
-  console.log("funnelValues", allValuesNull, funnelValues);
   return allValuesNull;
 };
