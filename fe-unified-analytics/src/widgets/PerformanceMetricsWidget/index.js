@@ -70,9 +70,9 @@ const PerformanceMetrics = ({
     if (!!filteredData?.length) {
       let tData = [];
       const parsedData = parseMerticsData(filteredData);
-      parsedData.forEach((campaign) => {
+      parsedData.forEach((campaign, index) => {
         tData.push({
-          id: campaign.name,
+          id: JSON.stringify(campaign),
           elements: [
             {
               id: 1,
@@ -123,9 +123,8 @@ const PerformanceMetrics = ({
             },
             {
               id: 11,
-              element: `${campaign.cph !== "N/A" ? "$" : ""}${
-                campaign.cph === "N/A" ? "-" : campaign.cph
-              }`,
+              element: `${campaign.cph !== "N/A" ? "$" : ""}${campaign.cph === "N/A" ? "-" : campaign.cph
+                }`,
             },
           ],
         });
