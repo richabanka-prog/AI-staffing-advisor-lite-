@@ -297,79 +297,20 @@ export const TABLE_WIDGET_CONFIG = [
 
 export const HIRING_FUNNEL_FILTER_CONFIG = {
   title: "Funnel metrics",
+  type: "hiringFunnel",
   maxSelection: 8,
   groups: [
     {
       name: "Click to apply",
       inputType: "checkbox",
-      options: [
-        {
-          displayValue: "Click",
-          dataTargetKey: "view_combined_event.Clicks",
-          dataValueKey: "value"
-        },
-        {
-          displayValue: "Apply start",
-          dataTargetKey: "view_combined_event.Apply_Starts",
-          dataValueKey: "value"
-        },
-        {
-          displayValue: "Signup",
-          dataTargetKey: "view_combined_event.Signups",
-          dataValueKey: "value"
-        },
-        {
-          displayValue: "Apply finish",
-          dataTargetKey: "view_combined_event.Apply_Finish",
-          dataValueKey: "value"
-        }
-      ]
+      titleTargetKey: "hiring_funnel.metric",
+      titleValueKey: "value"
     },
     {
       name: "Apply to hire",
       inputType: "checkbox",
-      options: [
-        {
-          displayValue: "Resume shortlisted",
-          dataTargetKey: "view_combined_event.Resume_Shortlisted",
-          dataValueKey: "value"
-        },
-        {
-          displayValue: "Call screened",
-          dataTargetKey: "view_combined_event.Call_Screened",
-          dataValueKey: "value"
-        },
-        {
-          displayValue: "Interview 1",
-          dataTargetKey: "view_combined_event.Interview_1",
-          dataValueKey: "value"
-        },
-        {
-          displayValue: "Interview 2",
-          dataTargetKey: "view_combined_event.Interview_2",
-          dataValueKey: "value"
-        },
-        {
-          displayValue: "Offer made",
-          dataTargetKey: "view_combined_event.Offers_Made",
-          dataValueKey: "value"
-        },
-        {
-          displayValue: "Offer accepted",
-          dataTargetKey: "view_combined_event.Offer_Accepted",
-          dataValueKey: "value"
-        },
-        {
-          displayValue: "Hires",
-          dataTargetKey: "view_combined_event.Hired",
-          dataValueKey: "value"
-        },
-        {
-          displayValue: "Joined",
-          dataTargetKey: "view_combined_event.Joined",
-          dataValueKey: "value"
-        }
-      ]
+      titleTargetKey: "hiring_funnel.metric",
+      titleValueKey: "value"
     }
   ]
 }
@@ -378,28 +319,14 @@ export const HIRING_FUNNEL_CONFIG = {
   showTitle: true,
   title: "Hiring funnel",
   viewMore: true,
-  dataConfig: [
-    {
-      title: 'Clicks',
-      dataTargetKey: 'view_combined_event.Clicks',
-      dataValueKey: 'value'
-    },
-    {
-      title: 'Apply starts',
-      dataTargetKey: 'view_combined_event.Apply_Starts',
-      dataValueKey: 'value'
-    },
-    {
-      title: 'Applies',
-      dataTargetKey: 'view_combined_event.Applies',
-      dataValueKey: 'value'
-    },
-    {
-      title: 'Hires',
-      dataTargetKey: 'view_combined_event.Hires',
-      dataValueKey: 'value'
-    },
-  ]
+  dataConfig: {
+    titleTargetKey: "hiring_funnel.metric",
+    titleValueKey: "value",
+    statTargetKey: "hiring_funnel.value",
+    statValueKey: "value",
+    dropTargetKey: "drop_from_previous",
+    dropValueKey: "rendered"
+  }
 }
 
 export const HIRING_FUNNEL_TABLE_CONFIG = [

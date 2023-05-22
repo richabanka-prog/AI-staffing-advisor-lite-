@@ -22,28 +22,25 @@ export const parseFunneData = (data) => {
   return parsedData;
 };
 
-const getDroppedByPercentage = (totalValue, currentValue) => {
-  if (currentValue >= totalValue) {
-    return "No drop";
+export const getDrop = (value) => {
+  if (value === "null") {
+    return "";
   }
 
-  return `${formatNumber(
-    ((totalValue - currentValue) / totalValue) * 100
-  )}% drop`;
+  return `${value} Drop`
 };
 
 export const parseFunnelData = (data, config) => {
-  const event = data[0];
   return {
-    stats: config.map((item) => ({
-      title: item.title,
-      value: event[item.dataTargetKey][item.dataValueKey],
-      // drop: 
+    stats: data.map((item) => ({
+      title: item[config.titleTargetKey][config.titleValueKey],
+      value: item[config.statTargetKey][config.statValueKey],
+      drop: item[config.dropTargetKey][config.dropValueKey],
     })),
-    parsedData: config.map((item) => ({
-      name: item.title,
-      value: event[item.dataTargetKey][item.dataValueKey]
-    }))
+    parsedData: data.map((item) => ({
+      name: item[config.titleTargetKey][config.titleValueKey],
+      value: item[config.statTargetKey][config.statValueKey],
+    })),
   }
 };
 

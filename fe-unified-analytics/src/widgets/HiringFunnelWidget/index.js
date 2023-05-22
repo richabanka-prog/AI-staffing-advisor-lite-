@@ -13,7 +13,7 @@ import {
   StatsContainer,
   Value,
 } from "./styles";
-import { constructFunnelChart, parseFunnelData, isNullData } from "./helper";
+import { constructFunnelChart, parseFunnelData, isNullData, getDrop } from "./helper";
 
 import Title from "../../components/common/Title";
 import EmptyText from "../../components/common/EmptyText";
@@ -63,7 +63,7 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
                 {stat.value !== 0 ? (
                   <>
                     <Value>{stat.value.toLocaleString("en-US")}</Value>
-                    <Stat>{stat.stat || ""}</Stat>
+                    <Stat>{getDrop(stat.drop)}</Stat>
                   </>
                 ) : (
                   <EmptyText text="No data" />

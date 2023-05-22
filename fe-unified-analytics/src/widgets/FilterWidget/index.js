@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 
 import { FilterWidgetContainer, Header, GroupContainer, GroupTitle, Option, Options, Selection, Input } from './styles'
 
-const FilterWidget = ({ config, onFilterChange }) => {
+const FilterWidget = ({ data, config, onFilterChange }) => {
   const [selected, setSelected] = useState([]);
 
   const handleSelect = (option) => {
@@ -28,15 +28,34 @@ const FilterWidget = ({ config, onFilterChange }) => {
     console.log('selected', final)
   }
 
+  const filterConfig = useMemo(() => {
+    if (config.type === "hiringFunnel") {
+      return {
+        ...config,
+        groups: [
+          {
+            ...config.groups[0],
+            options: data.slice(0, 3).map((item) => ({ displayValue: item[config.groups[0].titleTargetKey][config.groups[0].titleValueKey] }))
+          },
+          {
+            ...config.groups[1],
+            options: data.slice(3).map((item) => ({ displayValue: item[config.groups[0].titleTargetKey][config.groups[0].titleValueKey] }))
+          }
+        ]
+      }
+    }
+    return config;
+  }, [data, config])
+
   return (
     <FilterWidgetContainer>
       <Header>
-        {config.title && config.title}
+        {filterConfig.title && filterConfig.title}
         <button onClick={onSubmit}>Apply</button>
       </Header>
-      {config.maxSelection && <Selection>{`Maximum selection : ${config.maxSelection}`}</Selection>}
+      {filterConfig.maxSelection && <Selection>{`Maximum selection : ${filterConfig.maxSelection}`}</Selection>}
       {
-        config.groups.map((item) => (
+        filterConfig.groups.map((item) => (
           <GroupContainer key={item.name}>
             {
               item.name && <GroupTitle>{item.name}</GroupTitle>
