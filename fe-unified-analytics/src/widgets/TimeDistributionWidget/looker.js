@@ -72,7 +72,7 @@ looker.plugins.visualizations.add({
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <TimeDistributionWidget data={data} options={filters} />
+        <TimeDistributionWidget data={data} config={filters} />
       </div>,
       this._textElement
     );
