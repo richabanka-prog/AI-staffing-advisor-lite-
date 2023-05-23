@@ -80,15 +80,17 @@ const GeographicDistributionWidget = ({ data, options }) => {
             customOptionStyle={CUSTOM_OPTION_STYLE}
           />
         </TitleContainer>
-        <Dropdown
-          idKey="display"
-          valueKey="display"
-          options={countriesList}
-          selected={selectedCountry}
-          onChange={onCountryChange}
-          customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-          customOptionStyle={CUSTOM_OPTION_STYLE}
-        />
+        {countriesList && countriesList.length > 0 ? (
+          <Dropdown
+            idKey="display"
+            valueKey="display"
+            options={countriesList}
+            selected={selectedCountry}
+            onChange={onCountryChange}
+            customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+            customOptionStyle={CUSTOM_OPTION_STYLE}
+          />
+        ) : null}
       </HeaderContainer>
       {isLoading && (
         <EmptyContainer>
