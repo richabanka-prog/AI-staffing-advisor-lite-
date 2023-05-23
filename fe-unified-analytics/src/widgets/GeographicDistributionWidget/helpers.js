@@ -201,6 +201,10 @@ export const constructDemographicChart = async (data, country, key) => {
 };
 
 export const getCountriesList = (data) => {
+  if (!data || data.length === 0) {
+    return [];
+  }
+
   const countriesList = data
     .reduce((acc, curr) => {
       const countryValue = curr["loc_normalisation.joveo_country"].value;
@@ -218,6 +222,10 @@ export const getCountriesList = (data) => {
 };
 
 export const getDefaultCountry = (countriesList) => {
+  if (!countriesList || countriesList.length === 0) {
+    return "";
+  }
+
   const usOption = countriesList.find(
     (country) => country.display === "United States"
   );
