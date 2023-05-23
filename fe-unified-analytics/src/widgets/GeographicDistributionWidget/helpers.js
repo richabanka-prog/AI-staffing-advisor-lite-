@@ -10,27 +10,19 @@ import {
   isColorAxisRequired,
 } from "../../utils/helpers";
 import ChartTooltip from "../../components/common/ChartTooltip";
+import JOVEO_COUNTRIES_LIST from "../../constants/countriesList";
 
 HSMap(Highcharts);
 
 const MIN_COLOR = "#E8E8E8";
 
-const COUNTRY_TOPO_JSON_ENUM = {
-  "United States":
-    "https://code.highcharts.com/mapdata/countries/us/us-all.topo.json",
-  "United Kingdom":
-    "https://code.highcharts.com/mapdata/countries/gb/gb-all.topo.json",
-  Canada: "https://code.highcharts.com/mapdata/countries/ca/ca-all.topo.json",
-  "Puerto Rico":
-    "https://code.highcharts.com/mapdata/countries/pr/pr-all.topo.json",
-  Kuwait: "https://code.highcharts.com/mapdata/countries/kw/kw-all.topo.json",
-  Australia:
-    "https://code.highcharts.com/mapdata/countries/au/au-all.topo.json",
-  China: "https://code.highcharts.com/mapdata/countries/cn/cn-all.topo.json",
-  "United Arab Emirates":
-    "https://code.highcharts.com/mapdata/countries/ae/ae-all.topo.json",
-  Germany: "https://code.highcharts.com/mapdata/countries/de/de-all.topo.json",
-  Czechia: "https://code.highcharts.com/mapdata/countries/cz/cz-all.topo.json",
+const getCountryTopoJsonLink = (country) => {
+  const countryData = JOVEO_COUNTRIES_LIST.find((countryData) =>
+    countryData.name.includes(country)
+  );
+
+  const countryTopoJsonLink = `https://code.highcharts.com/mapdata/countries/${countryData.code.toLowerCase()}/${countryData.code.toLowerCase()}-all.topo.json`;
+  return countryTopoJsonLink;
 };
 
 const parseDataForCountry = (data, mapData, country, key) => {
@@ -76,7 +68,7 @@ export const constructDemographicChart = async (data, country, key) => {
     return null;
   }
 
-  const countryTopoJsonLink = COUNTRY_TOPO_JSON_ENUM[country];
+  const countryTopoJsonLink = getCountryTopoJsonLink(country);
 
   const mapData = await fetch(countryTopoJsonLink).then((response) =>
     response.json()

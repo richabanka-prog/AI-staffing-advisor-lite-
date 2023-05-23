@@ -7,7 +7,6 @@ import {
   HeaderContainer,
   TitleContainer,
   EmptyContainer,
-  Text,
 } from "./styles";
 import {
   constructDemographicChart,
@@ -26,7 +25,7 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
 };
 
 const CUSTOM_OPTION_STYLE = {
-  width: "auto",
+  minWidth: "10rem",
 };
 
 const GeographicDistributionWidget = ({ data, options }) => {
