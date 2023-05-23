@@ -23,18 +23,20 @@ function MainContent({
   const [selectedDate, setSelectedDate] = useState(null);
 
   const onDateChange = (date, option) => {
-    let toCurrentDate = date;
+    console.log('in date filter change');
+    let toEndDate = date;
     if (option.key === 'this week' || option.key === 'this month') {
       const start = option.key === 'this week' ? startOfWeek(new Date(), { weekStartsOn: 1 }) : startOfMonth(new Date())
       const end = option.key === 'this week' ? endOfWeek(new Date(), { weekStartsOn: 1 }) : endOfMonth(new Date());
-      toCurrentDate = `${formatDate(start, 'start')} to ${formatDate(end, 'end')}`
+      toEndDate = `${formatDate(start, 'start')} to ${formatDate(end, 'end')}`
     }
-
+    console.log('adding dummy variable')
     setIsFilterUpdated(true);
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
       Date: date,
-      dateProjectedSpend: toCurrentDate
+      dateProjectedSpend: toEndDate,
+      dummyVariable: JSON.stringify({ data: 'dummy' }),
     })
   };
 

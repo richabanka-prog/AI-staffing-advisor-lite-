@@ -37,8 +37,10 @@ const EmbeddedDashboard = ({
       LookerEmbedSDK.createDashboardWithUrl(embedURL)
         .appendTo(document.getElementById("ng-dashboard"))
         .withClassName("embeddedDashboard")
-        .on("dashboard:run:start", () =>
+        .on("dashboard:run:start", () => {
+          console.log("Dashbaord run started")
           updateStatus("#dashboard-state", "Running")
+        }
         )
         .on("dashboard:run:complete", () => {
           console.log('dashboard loaded')
@@ -47,14 +49,18 @@ const EmbeddedDashboard = ({
         }
         )
         // Listen to messages that change dashboard
-        .on("dashboard:edit:start", () =>
+        .on("dashboard:edit:start", () => {
+          console.log("Dashboard edit started")
           updateStatus("#dashboard-state", "Editing")
+        }
         )
         .on("dashboard:edit:cancel", () =>
           updateStatus("#dashboard-state", "Editing cancelled")
         )
-        .on("dashboard:save:complete", () =>
+        .on("dashboard:save:complete", () => {
+          console.log("Dashboard save complete")
           updateStatus("#dashboard-state", "Saved")
+        }
         )
         .on("dashboard:delete:complete", () =>
           updateStatus("#dashboard-state", "Deleted")
@@ -84,8 +90,10 @@ const EmbeddedDashboard = ({
         .on("dashboard:run:start", () =>
           updateStatus("#dashboard-state", "Running")
         )
-        .on("dashboard:run:complete", () =>
+        .on("dashboard:run:complete", () => {
+          console.log("Dashboard loaded during update")
           updateStatus("#dashboard-state", "Done")
+        }
         )
         // Listen to messages that change dashboard
         .on("dashboard:edit:start", () =>
@@ -111,7 +119,7 @@ const EmbeddedDashboard = ({
   }, [lookerFilter, isFilterUpdated]);
 
   useEffect(() => {
-    console.log('widget filters', localWidgetFilters);
+    console.log('local widget filters', localWidgetFilters);
     console.log('dashboard', dashboard);
     if (!!localWidgetFilters && !!dashboard) {
       console.log('update fn', dashboard.updateFilters)
@@ -124,6 +132,8 @@ const EmbeddedDashboard = ({
   }, [localWidgetFilters, dashboard, lookerFilter])
 
   useEffect(() => {
+    console.log("About to set initial filters")
+    console.log({ isDashboardLoaded, isInitialFiltersSet, lookerFilter, dashboard })
     if (!isInitialFiltersSet && !!lookerFilter && !!dashboard && isDashboardLoaded) {
       console.log('setting initial filters', lookerFilter)
       dashboard.updateFilters(getLookerFilteWithoutDashboardId(lookerFilter))

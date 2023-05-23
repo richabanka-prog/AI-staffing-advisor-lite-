@@ -181,6 +181,12 @@ export const DATE_OPTIONS = [
         "end"
       )}`;
     },
+    getDateFilterStringTillEnd: () => {
+      return `${formatDate(startOfMonth(new Date()), "start")} to ${formatDate(
+        endOfMonth(new Date()),
+        "end"
+      )}`;
+    }
   },
   {
     key: "last month",
@@ -245,3 +251,23 @@ export const LOOKER_FILTER_KEYS = {
   JOB_GROUP_ID: "jobgroupId",
   DASHBOARD_ID: "dashboardId",
 };
+
+export const TABLE_WIDGET_CONFIG = [
+  {
+    title: 'Publisher',
+    dataTargetKey: 'publisher_analysis.publisher',
+    dataValueKey: 'value'
+  },
+  {
+    title: 'Spend',
+    dataTargetKey: 'publisher_analysis.Spend',
+    dataValueKey: 'value',
+    formatting: 'currency'
+  },
+  {
+    title: 'CPC',
+    dataTargetKey: 'publisher_analysis.CPC',
+    dataValueKey: 'value',
+    formatting: 'percentage'
+  }
+]

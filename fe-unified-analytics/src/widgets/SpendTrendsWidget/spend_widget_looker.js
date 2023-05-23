@@ -42,6 +42,12 @@ looker.plugins.visualizations.add({
       console.log("dimensions error");
     }
 
+    console.log("filters", config);
+    console.log("query response spend trends", queryResponse);
+    const dateFilter =
+      queryResponse.applied_filters["view_combined_event.date"]?.value;
+    console.log("date filter spend trends", dateFilter);
+
     // Set the size to the user-selected size
     if (config.font_size == "small") {
       this._textElement.className = "hello-world-text-small";
@@ -59,7 +65,7 @@ looker.plugins.visualizations.add({
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <SpendTrendsWidget data={data} />
+        <SpendTrendsWidget data={data} appliedDateFilter={dateFilter} />
       </div>,
       this._textElement
     );
