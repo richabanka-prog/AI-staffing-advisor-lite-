@@ -18,27 +18,26 @@ const CUSTOM_OPTION_STYLE = {
   width: "auto",
 };
 
-const TimeDistributionWidget = ({ data, options }) => {
+const TimeDistributionWidget = ({ data, config }) => {
   const [timeFilter, setTimeFilter] = useState(null);
 
+  useEffect(() => {
+    if (config.options?.length) {
+      setTimeFilter(config.options[0]);
+    }
+  }, [config.options]);
+
   const timeChartOptions = useMemo(() => {
-    if (!!data?.length && timeFilter) {
-      const key = timeFilter.key;
-      return constructTimeChart(data, key);
+    if (!!data?.length && !!timeFilter) {
+      return constructTimeChart(data, config, timeFilter);
     }
 
     return null;
-  }, [data, timeFilter]);
+  }, [data, config, timeFilter]);
 
   const onFilterChange = (option) => {
     setTimeFilter(option);
   };
-
-  useEffect(() => {
-    if (options?.length) {
-      setTimeFilter(options[0]);
-    }
-  }, options);
 
   return (
     <TimeDistributionContainer>
@@ -47,7 +46,7 @@ const TimeDistributionWidget = ({ data, options }) => {
         <Dropdown
           idKey="display"
           valueKey="display"
-          options={options}
+          options={config.options}
           selected={timeFilter}
           onChange={onFilterChange}
           customOptionStyle={CUSTOM_OPTION_STYLE}

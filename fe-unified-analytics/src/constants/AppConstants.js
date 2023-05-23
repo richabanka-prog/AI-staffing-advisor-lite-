@@ -106,6 +106,19 @@ export const RATIONAL_DISTRIBUTION_OPTIONS = [
   // { key: 'view_tracking_event.Hires', display: "Hires" },
 ];
 
+export const TIME_DISTRIBUTION_OPTIONS = [
+  { targetKey: "spend_percent", valueKey: "rendered", display: "Spend" },
+  { targetKey: "clicks_percent", valueKey: "rendered", display: "Clicks" },
+  { targetKey: 'applies_percent', valueKey: "rendered", display: "Applies" },
+  { targetKey: 'hires_percent', valueKey: "rendered", display: "Hires" },
+];
+
+export const TIME_DISTRIBUTION_CONFIG = {
+  options: [...TIME_DISTRIBUTION_OPTIONS],
+  timeSlotTargetKey: "view_tracking_event_click_meter.time_split",
+  timeSlotValueKey: "value"
+}
+
 export const DATE_OPTIONS = [
   {
     key: "today",
