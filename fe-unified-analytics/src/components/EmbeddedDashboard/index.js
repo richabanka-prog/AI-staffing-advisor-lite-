@@ -111,7 +111,7 @@ const EmbeddedDashboard = ({
   }, [lookerFilter, isFilterUpdated]);
 
   useEffect(() => {
-    console.log('widget filters', localWidgetFilters);
+    console.log('local widget filters', localWidgetFilters);
     console.log('dashboard', dashboard);
     if (!!localWidgetFilters && !!dashboard) {
       console.log('update fn', dashboard.updateFilters)
@@ -124,6 +124,8 @@ const EmbeddedDashboard = ({
   }, [localWidgetFilters, dashboard, lookerFilter])
 
   useEffect(() => {
+    console.log("About to set initial filters")
+    console.log({ isDashboardLoaded, isInitialFiltersSet, lookerFilter, dashboard })
     if (!isInitialFiltersSet && !!lookerFilter && !!dashboard && isDashboardLoaded) {
       console.log('setting initial filters', lookerFilter)
       dashboard.updateFilters(getLookerFilteWithoutDashboardId(lookerFilter))
