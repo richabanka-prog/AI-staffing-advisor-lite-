@@ -181,6 +181,12 @@ export const DATE_OPTIONS = [
         "end"
       )}`;
     },
+    getDateFilterStringTillEnd: () => {
+      return `${formatDate(startOfMonth(new Date()), "start")} to ${formatDate(
+        endOfMonth(new Date()),
+        "end"
+      )}`;
+    }
   },
   {
     key: "last month",
