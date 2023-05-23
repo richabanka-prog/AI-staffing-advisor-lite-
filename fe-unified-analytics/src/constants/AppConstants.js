@@ -332,27 +332,27 @@ export const HIRING_FUNNEL_CONFIG = {
 export const HIRING_FUNNEL_TABLE_CONFIG = [
   {
     title: 'Funnel metric',
-    dataTargetKey: 'view_combined_event.Clicks',
+    dataTargetKey: 'hiring_funnel.metric',
     dataValueKey: 'value'
   },
   {
     title: 'Number of events',
-    dataTargetKey: 'view_combined_event.Apply_Starts',
+    dataTargetKey: 'hiring_funnel.value',
     dataValueKey: 'value'
   },
   {
     title: 'Cost per event',
-    dataTargetKey: 'view_combined_event.Applies',
+    dataTargetKey: 'cost_per_event',
     dataValueKey: 'value'
   },
   {
     title: 'Drop from previous stage',
-    dataTargetKey: 'view_combined_event.Hires',
+    dataTargetKey: 'drop_from_previous',
     dataValueKey: 'value'
   },
   {
     title: 'Conversion from previous stage',
-    dataTargetKey: 'view_combined_event.Hires',
+    dataTargetKey: 'conversion_from_prev',
     dataValueKey: 'value'
   },
 ]
