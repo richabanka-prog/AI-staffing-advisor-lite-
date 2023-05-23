@@ -36,7 +36,7 @@ function MainContent({
       ...Object.fromEntries([...searchParams]),
       Date: date,
       dateProjectedSpend: toEndDate,
-      dummyVariable: JSON.stringify({ data: 'dummy' }),
+      // dummyVariable: JSON.stringify({ data: 'dummy' }),
     })
   };
 
