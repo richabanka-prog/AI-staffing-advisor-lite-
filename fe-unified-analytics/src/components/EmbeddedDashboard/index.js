@@ -145,6 +145,7 @@ const EmbeddedDashboard = ({
   const setupDashboard = (d) => {
     console.log('dashboard setup done')
     setDashboard(d);
+    toggleDashboardLoaded(true)
     window.lookerDashboardRef = d;
   };
 
