@@ -108,7 +108,7 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
       appliedDateFilter.startsWith("this month") ||
       DATE_OPTIONS.find(
         (item) => item.key === "this month"
-      ).getDateFilterString() === appliedDateFilter
+      ).getDateFilterStringTillEnd() === appliedDateFilter
     )
 
     return {
