@@ -3,7 +3,7 @@ import ReactDOM from "react-dom";
 import TimeDistributionWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { RATIONAL_DISTRIBUTION_OPTIONS } from "../../constants/AppConstants";
+import { TIME_DISTRIBUTION_CONFIG } from "../../constants/AppConstants";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -16,7 +16,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(RATIONAL_DISTRIBUTION_OPTIONS),
+      default: JSON.stringify(TIME_DISTRIBUTION_CONFIG),
     },
   },
   // Set up the initial state of the visualization
