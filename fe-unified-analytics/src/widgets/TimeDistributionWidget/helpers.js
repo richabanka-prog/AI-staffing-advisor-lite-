@@ -46,7 +46,7 @@ const parseTimeChartData = (data, config, filter) => {
     const timeStart =
       item[config.timeSlotTargetKey][config.timeSlotValueKey].split(" - ")[0];
     const timeIndex = TIME_SLOTS.findIndex((slot) => slot === timeStart);
-    const target = item[filter.targetKey]
+    const target = item[filter.targetKey];
     for (let [day, value] of Object.entries(target)) {
       const dayIndex = DAY_SLOTS.findIndex((slot) => slot === day);
       const targetValue = !isNaN(value[filter.valueKey].split("%")[0]) ? Number(value[filter.valueKey].split("%")[0]) : 0;
@@ -60,12 +60,6 @@ const parseTimeChartData = (data, config, filter) => {
 };
 
 const CURRENCY_KEYS = ["Spend"];
-
-const getColorAxisLabelPrefix = (displayKey) => {
-  if (CURRENCY_KEYS.includes(displayKey)) return "$";
-
-  return "";
-};
 
 export const constructTimeChart = (data, config, filter) => {
   const timeSlots = parseTimeChartData(data, config, filter);
@@ -120,7 +114,7 @@ export const constructTimeChart = (data, config, filter) => {
         //   displayKey.toLowerCase() === "spend"
         //     ? getFormattedSpend(this.point.value)
         //     : formatNumberThousandSeparatedWithoutCurrency(this.point.value);
-        const value = `${this.point.value}%`
+        const value = `${this.point.value}%`;
         return renderToStaticMarkup(
           <ChartTooltip
             title={`${day} at ${time}`}
@@ -147,9 +141,7 @@ export const constructTimeChart = (data, config, filter) => {
             return "";
           }
 
-          return `${getColorAxisLabelPrefix(displayKey)}${formatNumber(
-            this.value
-          )}`;
+          return `${formatNumber(this.value)}%`;
         },
       },
     },

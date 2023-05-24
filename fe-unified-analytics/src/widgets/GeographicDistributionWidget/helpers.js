@@ -17,8 +17,8 @@ HSMap(Highcharts);
 const MIN_COLOR = "#E8E8E8";
 
 const getCountryTopoJsonLink = (country) => {
-  const countryData = JOVEO_COUNTRIES_LIST.find((countryData) =>
-    countryData.name.includes(country)
+  const countryData = JOVEO_COUNTRIES_LIST.find(
+    (countryData) => countryData.name === country
   );
 
   const countryTopoJsonLink = `https://code.highcharts.com/mapdata/countries/${countryData.code.toLowerCase()}/${countryData.code.toLowerCase()}-all.topo.json`;
