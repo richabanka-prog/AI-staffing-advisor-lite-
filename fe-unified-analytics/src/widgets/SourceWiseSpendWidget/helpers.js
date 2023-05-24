@@ -68,10 +68,15 @@ export const constructChartOptions = (data) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
+        const totalSpend = this.points[0].total;
         const multiSeriesList = this.points.map((point) => ({
           label: point.series.name,
           value: formatNumberThousandSeparated(point.y),
         }));
+        multiSeriesList.unshift({
+          label: "Total",
+          value: formatNumberThousandSeparated(totalSpend),
+        });
         return renderToStaticMarkup(
           <ChartTooltip
             title={getFormattedDate(this.x)}
@@ -82,7 +87,7 @@ export const constructChartOptions = (data) => {
     },
     plotOptions: {
       series: {
-        stacking: 'normal'
+        stacking: "normal",
       },
     },
     credits: {

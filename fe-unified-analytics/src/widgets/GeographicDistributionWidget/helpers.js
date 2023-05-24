@@ -57,9 +57,11 @@ export const constructDemographicChart = async (data, country, key) => {
   if (!country) {
     return null;
   }
+
   const mapData = await fetch(
     "https://code.highcharts.com/mapdata/countries/us/us-all.topo.json"
   ).then((response) => response.json());
+
   const demographicData = parseDataForCountry(data, mapData, country, key);
 
   const colorAxisRequired = isColorAxisRequired(demographicData);

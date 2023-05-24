@@ -1,13 +1,21 @@
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { parse, isToday, isFuture, startOfWeek, startOfMonth, endOfMonth, endOfWeek } from 'date-fns'
+import {
+  parse,
+  isToday,
+  isFuture,
+  startOfWeek,
+  startOfMonth,
+  endOfMonth,
+  endOfWeek,
+} from "date-fns";
 
 import "./styles.css";
 import Subheader from "../Subheader";
 import SubheaderData from "../SubheaderData";
 import EmbeddedDashboard from "../EmbeddedDashboard";
 
-import { formatDate } from '../../constants/AppConstants';
+import { formatDate } from "../../constants/AppConstants";
 
 function MainContent({
   embedURL,
@@ -23,29 +31,35 @@ function MainContent({
   const [selectedDate, setSelectedDate] = useState(null);
 
   const onDateChange = (date, option) => {
-    let toCurrentDate = date;
-    if (option.key === 'this week' || option.key === 'this month') {
-      const start = option.key === 'this week' ? startOfWeek(new Date(), { weekStartsOn: 1 }) : startOfMonth(new Date())
-      const end = option.key === 'this week' ? endOfWeek(new Date(), { weekStartsOn: 1 }) : endOfMonth(new Date());
-      toCurrentDate = `${formatDate(start, 'start')} to ${formatDate(end, 'end')}`
+    let toEndDate = date;
+    if (option.key === "this week" || option.key === "this month") {
+      const start =
+        option.key === "this week"
+          ? startOfWeek(new Date(), { weekStartsOn: 1 })
+          : startOfMonth(new Date());
+      const end =
+        option.key === "this week"
+          ? endOfWeek(new Date(), { weekStartsOn: 1 })
+          : endOfMonth(new Date());
+      toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
     }
-
     setIsFilterUpdated(true);
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
       Date: date,
-      dateProjectedSpend: toCurrentDate
-    })
+      dateProjectedSpend: toEndDate,
+      // dummyVariable: JSON.stringify({ data: 'dummy' }),
+    });
   };
 
   useEffect(() => {
     // const params = Object.fromEntries([...searchParams]);
     const date = lookerFilter?.Date;
     if (date) {
-      const [d1, d2] = date.split(' to ');
-      const start = parse(d1?.split(' ')[0], 'yyyy-MM-dd', new Date());
-      const end = parse(d2?.split(' ')[0], 'yyyy-MM-dd', new Date())
-      setSelectedDate([start, end])
+      const [d1, d2] = date.split(" to ");
+      const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
+      const end = parse(d2?.split(" ")[0], "yyyy-MM-dd", new Date());
+      setSelectedDate([start, end]);
     } else {
       setSelectedDate(null);
     }

@@ -29,13 +29,13 @@ const TIME_SLOTS = [
   "15:00",
   "18:00",
   "21:00",
-  "24:00",
+  // "24:00",
 ];
 const DAY_SLOTS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 const MIN_COLOR = "#E8E8E8";
 
-const parseTimeChartData = (data, key) => {
+const parseTimeChartData = (data, config, filter) => {
   const timeSlots = [];
   DAY_SLOTS.forEach((_, di) => {
     TIME_SLOTS.forEach((_, ti) => {
@@ -44,32 +44,29 @@ const parseTimeChartData = (data, key) => {
   });
   data.forEach((item) => {
     const timeStart =
-      item["view_tracking_event.time_split"].value.split(" - ")[0];
+      item[config.timeSlotTargetKey][config.timeSlotValueKey].split(" - ")[0];
     const timeIndex = TIME_SLOTS.findIndex((slot) => slot === timeStart);
-    const day = item["view_tracking_event.day_of_week"].value;
-    const dayIndex = DAY_SLOTS.findIndex((slot) => slot === day);
-    const spend = item[key].value;
-    const slotIndex = dayIndex * TIME_SLOTS.length + timeIndex;
-    timeSlots[slotIndex].value += spend;
-    timeSlots[slotIndex].color =
-      timeSlots[slotIndex].value === 0 ? MIN_COLOR : "";
+    const target = item[filter.targetKey];
+    for (let [day, value] of Object.entries(target)) {
+      const dayIndex = DAY_SLOTS.findIndex((slot) => slot === day);
+      const targetValue = !isNaN(value[filter.valueKey].split("%")[0])
+        ? Number(value[filter.valueKey].split("%")[0])
+        : 0;
+      const slotIndex = dayIndex * TIME_SLOTS.length + timeIndex;
+      timeSlots[slotIndex].value += targetValue;
+      timeSlots[slotIndex].color =
+        timeSlots[slotIndex].value === 0 ? MIN_COLOR : "";
+    }
   });
   return timeSlots;
 };
 
 const CURRENCY_KEYS = ["Spend"];
 
-const getColorAxisLabelPrefix = (displayKey) => {
-  if (CURRENCY_KEYS.includes(displayKey)) return "$";
-
-  return "";
-};
-
-export const constructTimeChart = (data, key) => {
-  const timeSlots = parseTimeChartData(data, key);
+export const constructTimeChart = (data, config, filter) => {
+  const timeSlots = parseTimeChartData(data, config, filter);
   const colorAxisRequired = isColorAxisRequired(timeSlots);
-  const splits = key.split(".");
-  const displayKey = splits[splits.length - 1];
+  const displayKey = filter.display;
 
   return {
     chart: {
@@ -115,10 +112,11 @@ export const constructTimeChart = (data, key) => {
       formatter: function () {
         const day = getPointCategoryName(this.point, "x");
         const time = getPointCategoryName(this.point, "y");
-        const value =
-          displayKey.toLowerCase() === "spend"
-            ? getFormattedSpend(this.point.value)
-            : formatNumberThousandSeparatedWithoutCurrency(this.point.value);
+        // const value =
+        //   displayKey.toLowerCase() === "spend"
+        //     ? getFormattedSpend(this.point.value)
+        //     : formatNumberThousandSeparatedWithoutCurrency(this.point.value);
+        const value = `${this.point.value}%`;
         return renderToStaticMarkup(
           <ChartTooltip
             title={`${day} at ${time}`}
@@ -141,13 +139,7 @@ export const constructTimeChart = (data, key) => {
       tickAmount: 3,
       labels: {
         formatter: function () {
-          if (!Number.isInteger(this.value)) {
-            return "";
-          }
-
-          return `${getColorAxisLabelPrefix(displayKey)}${formatNumber(
-            this.value
-          )}`;
+          return `${formatNumber(this.value)}%`;
         },
       },
     },

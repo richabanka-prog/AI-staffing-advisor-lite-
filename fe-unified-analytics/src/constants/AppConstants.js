@@ -106,6 +106,19 @@ export const RATIONAL_DISTRIBUTION_OPTIONS = [
   // { key: 'view_tracking_event.Hires', display: "Hires" },
 ];
 
+export const TIME_DISTRIBUTION_OPTIONS = [
+  { targetKey: "spend_percent", valueKey: "rendered", display: "Spend" },
+  { targetKey: "clicks_percent", valueKey: "rendered", display: "Clicks" },
+  { targetKey: 'applies_percent', valueKey: "rendered", display: "Applies" },
+  { targetKey: 'hires_percent', valueKey: "rendered", display: "Hires" },
+];
+
+export const TIME_DISTRIBUTION_CONFIG = {
+  options: [...TIME_DISTRIBUTION_OPTIONS],
+  timeSlotTargetKey: "view_tracking_event_click_meter.time_split",
+  timeSlotValueKey: "value"
+}
+
 export const DATE_OPTIONS = [
   {
     key: "today",
@@ -181,6 +194,12 @@ export const DATE_OPTIONS = [
         "end"
       )}`;
     },
+    getDateFilterStringTillEnd: () => {
+      return `${formatDate(startOfMonth(new Date()), "start")} to ${formatDate(
+        endOfMonth(new Date()),
+        "end"
+      )}`;
+    }
   },
   {
     key: "last month",
@@ -245,3 +264,23 @@ export const LOOKER_FILTER_KEYS = {
   JOB_GROUP_ID: "jobgroupId",
   DASHBOARD_ID: "dashboardId",
 };
+
+export const TABLE_WIDGET_CONFIG = [
+  {
+    title: 'Publisher',
+    dataTargetKey: 'publisher_analysis.publisher',
+    dataValueKey: 'value'
+  },
+  {
+    title: 'Spend',
+    dataTargetKey: 'publisher_analysis.Spend',
+    dataValueKey: 'value',
+    formatting: 'currency'
+  },
+  {
+    title: 'CPC',
+    dataTargetKey: 'publisher_analysis.CPC',
+    dataValueKey: 'value',
+    formatting: 'percentage'
+  }
+]

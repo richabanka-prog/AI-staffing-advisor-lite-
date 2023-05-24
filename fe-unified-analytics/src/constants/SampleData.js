@@ -4123,3 +4123,2089 @@ export const GEOGRAPHIC_DISTRIBUTION = [
         }
     }
 ]
+
+export const TIME_DISTRIBUTION = [
+    {
+        "view_tracking_event_click_meter.time_split": {
+            "value": "15:00 - 18:00",
+            "filterable_value": "\"15:00 - 18:00\""
+        },
+        "view_tracking_event_click_meter.Spend": {
+            "Fri": {
+                "value": 1680.3032481719279,
+                "rendered": "1,680.3032481719279"
+            },
+            "Mon": {
+                "value": 2430.492658730159,
+                "rendered": "2,430.492658730159"
+            },
+            "Sat": {
+                "value": 1464.263367219547,
+                "rendered": "1,464.263367219547"
+            },
+            "Sun": {
+                "value": 1135.9356630105226,
+                "rendered": "1,135.9356630105226"
+            },
+            "Thu": {
+                "value": 2644.3306688068487,
+                "rendered": "2,644.3306688068487"
+            },
+            "Tue": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Wed": {
+                "value": 2332.752442928482,
+                "rendered": "2,332.752442928482"
+            }
+        },
+        "view_tracking_event_click_meter.Clicks": {
+            "Fri": {
+                "value": 662,
+                "rendered": "662"
+            },
+            "Mon": {
+                "value": 980,
+                "rendered": "980"
+            },
+            "Sat": {
+                "value": 577,
+                "rendered": "577"
+            },
+            "Sun": {
+                "value": 474,
+                "rendered": "474"
+            },
+            "Thu": {
+                "value": 700,
+                "rendered": "700"
+            },
+            "Tue": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Wed": {
+                "value": 707,
+                "rendered": "707"
+            }
+        },
+        "view_tracking_event_click_meter.Applies": {
+            "Fri": {
+                "value": 42,
+                "rendered": "42"
+            },
+            "Mon": {
+                "value": 66,
+                "rendered": "66"
+            },
+            "Sat": {
+                "value": 38,
+                "rendered": "38"
+            },
+            "Sun": {
+                "value": 36,
+                "rendered": "36"
+            },
+            "Thu": {
+                "value": 50,
+                "rendered": "50"
+            },
+            "Tue": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Wed": {
+                "value": 63,
+                "rendered": "63"
+            }
+        },
+        "view_tracking_event_click_meter.Hires": {
+            "Fri": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Mon": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Sat": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Sun": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Thu": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Tue": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Wed": {
+                "value": 0,
+                "rendered": "0"
+            }
+        },
+        "clicks_total": {
+            "value": 26291,
+            "rendered": "26291"
+        },
+        "applies_total": {
+            "value": 1765,
+            "rendered": "1765"
+        },
+        "spend_total": {
+            "value": 77954.46722247169,
+            "rendered": "77954.46722247169"
+        },
+        "hires_total": {
+            "value": 0,
+            "rendered": "0"
+        },
+        "clicks_percent": {
+            "Fri": {
+                "value": 0.025179719295576435,
+                "rendered": "2.52%"
+            },
+            "Mon": {
+                "value": 0.037275113156593515,
+                "rendered": "3.73%"
+            },
+            "Sat": {
+                "value": 0.02194667376668822,
+                "rendered": "2.19%"
+            },
+            "Sun": {
+                "value": 0.018028983302270738,
+                "rendered": "1.80%"
+            },
+            "Thu": {
+                "value": 0.026625080826138223,
+                "rendered": "2.66%"
+            },
+            "Tue": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Wed": {
+                "value": 0.026891331634399603,
+                "rendered": "2.69%"
+            }
+        },
+        "spend_percent": {
+            "Fri": {
+                "value": 0.021554932103846795,
+                "rendered": "2.16%"
+            },
+            "Mon": {
+                "value": 0.031178362771614558,
+                "rendered": "3.12%"
+            },
+            "Sat": {
+                "value": 0.01878357224917892,
+                "rendered": "1.88%"
+            },
+            "Sun": {
+                "value": 0.014571784061697365,
+                "rendered": "1.46%"
+            },
+            "Thu": {
+                "value": 0.03392147702402071,
+                "rendered": "3.39%"
+            },
+            "Tue": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Wed": {
+                "value": 0.0299245511648629,
+                "rendered": "2.99%"
+            }
+        },
+        "applies_percent": {
+            "Fri": {
+                "value": 0.02379603399433428,
+                "rendered": "2.38%"
+            },
+            "Mon": {
+                "value": 0.037393767705382434,
+                "rendered": "3.74%"
+            },
+            "Sat": {
+                "value": 0.02152974504249292,
+                "rendered": "2.15%"
+            },
+            "Sun": {
+                "value": 0.020396600566572238,
+                "rendered": "2.04%"
+            },
+            "Thu": {
+                "value": 0.028328611898016998,
+                "rendered": "2.83%"
+            },
+            "Tue": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Wed": {
+                "value": 0.035694050991501414,
+                "rendered": "3.57%"
+            }
+        },
+        "hires_percent": {
+            "Fri": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Mon": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Sat": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Sun": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Thu": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Tue": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Wed": {
+                "value": null,
+                "rendered": "null"
+            }
+        }
+    },
+    {
+        "view_tracking_event_click_meter.time_split": {
+            "value": "18:00 - 21:00",
+            "filterable_value": "\"18:00 - 21:00\""
+        },
+        "view_tracking_event_click_meter.Spend": {
+            "Fri": {
+                "value": 1534.839829677189,
+                "rendered": "1,534.839829677189"
+            },
+            "Mon": {
+                "value": 3093.4289682539684,
+                "rendered": "3,093.4289682539684"
+            },
+            "Sat": {
+                "value": 1373.7630100766899,
+                "rendered": "1,373.7630100766899"
+            },
+            "Sun": {
+                "value": 1500.2945375922318,
+                "rendered": "1,500.2945375922318"
+            },
+            "Thu": {
+                "value": 2162.281349206349,
+                "rendered": "2,162.281349206349"
+            },
+            "Tue": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Wed": {
+                "value": 2793.9866657749244,
+                "rendered": "2,793.9866657749244"
+            }
+        },
+        "view_tracking_event_click_meter.Clicks": {
+            "Fri": {
+                "value": 637,
+                "rendered": "637"
+            },
+            "Mon": {
+                "value": 1221,
+                "rendered": "1,221"
+            },
+            "Sat": {
+                "value": 595,
+                "rendered": "595"
+            },
+            "Sun": {
+                "value": 582,
+                "rendered": "582"
+            },
+            "Thu": {
+                "value": 810,
+                "rendered": "810"
+            },
+            "Tue": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Wed": {
+                "value": 858,
+                "rendered": "858"
+            }
+        },
+        "view_tracking_event_click_meter.Applies": {
+            "Fri": {
+                "value": 42,
+                "rendered": "42"
+            },
+            "Mon": {
+                "value": 68,
+                "rendered": "68"
+            },
+            "Sat": {
+                "value": 27,
+                "rendered": "27"
+            },
+            "Sun": {
+                "value": 38,
+                "rendered": "38"
+            },
+            "Thu": {
+                "value": 69,
+                "rendered": "69"
+            },
+            "Tue": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Wed": {
+                "value": 62,
+                "rendered": "62"
+            }
+        },
+        "view_tracking_event_click_meter.Hires": {
+            "Fri": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Mon": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Sat": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Sun": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Thu": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Tue": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Wed": {
+                "value": 0,
+                "rendered": "0"
+            }
+        },
+        "clicks_total": {
+            "value": 26291,
+            "rendered": "26291"
+        },
+        "applies_total": {
+            "value": 1765,
+            "rendered": "1765"
+        },
+        "spend_total": {
+            "value": 77954.46722247169,
+            "rendered": "77954.46722247169"
+        },
+        "hires_total": {
+            "value": 0,
+            "rendered": "0"
+        },
+        "clicks_percent": {
+            "Fri": {
+                "value": 0.024228823551785784,
+                "rendered": "2.42%"
+            },
+            "Mon": {
+                "value": 0.046441748126735384,
+                "rendered": "4.64%"
+            },
+            "Sat": {
+                "value": 0.02263131870221749,
+                "rendered": "2.26%"
+            },
+            "Sun": {
+                "value": 0.02213685291544635,
+                "rendered": "2.21%"
+            },
+            "Thu": {
+                "value": 0.030809022098817085,
+                "rendered": "3.08%"
+            },
+            "Tue": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Wed": {
+                "value": 0.03263474192689513,
+                "rendered": "3.26%"
+            }
+        },
+        "spend_percent": {
+            "Fri": {
+                "value": 0.019688927195114555,
+                "rendered": "1.97%"
+            },
+            "Mon": {
+                "value": 0.03968251055357396,
+                "rendered": "3.97%"
+            },
+            "Sat": {
+                "value": 0.017622633558076316,
+                "rendered": "1.76%"
+            },
+            "Sun": {
+                "value": 0.01924578014638456,
+                "rendered": "1.92%"
+            },
+            "Thu": {
+                "value": 0.027737747768007772,
+                "rendered": "2.77%"
+            },
+            "Tue": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Wed": {
+                "value": 0.035841264334489746,
+                "rendered": "3.58%"
+            }
+        },
+        "applies_percent": {
+            "Fri": {
+                "value": 0.02379603399433428,
+                "rendered": "2.38%"
+            },
+            "Mon": {
+                "value": 0.038526912181303115,
+                "rendered": "3.85%"
+            },
+            "Sat": {
+                "value": 0.01529745042492918,
+                "rendered": "1.53%"
+            },
+            "Sun": {
+                "value": 0.02152974504249292,
+                "rendered": "2.15%"
+            },
+            "Thu": {
+                "value": 0.039093484419263455,
+                "rendered": "3.91%"
+            },
+            "Tue": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Wed": {
+                "value": 0.03512747875354107,
+                "rendered": "3.51%"
+            }
+        },
+        "hires_percent": {
+            "Fri": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Mon": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Sat": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Sun": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Thu": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Tue": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Wed": {
+                "value": null,
+                "rendered": "null"
+            }
+        }
+    },
+    {
+        "view_tracking_event_click_meter.time_split": {
+            "value": "00:00 - 03:00",
+            "filterable_value": "\"00:00 - 03:00\""
+        },
+        "view_tracking_event_click_meter.Spend": {
+            "Fri": {
+                "value": 1414.0882936507937,
+                "rendered": "1,414.0882936507937"
+            },
+            "Mon": {
+                "value": 2498.0195634920638,
+                "rendered": "2,498.0195634920638"
+            },
+            "Sat": {
+                "value": 1722.7988657035849,
+                "rendered": "1,722.7988657035849"
+            },
+            "Sun": {
+                "value": 1610.4597957909757,
+                "rendered": "1,610.4597957909757"
+            },
+            "Thu": {
+                "value": 2283.4978116639913,
+                "rendered": "2,283.4978116639913"
+            },
+            "Tue": {
+                "value": 71.25
+            },
+            "Wed": {
+                "value": 2192.7260281397616,
+                "rendered": "2,192.7260281397616"
+            }
+        },
+        "view_tracking_event_click_meter.Clicks": {
+            "Fri": {
+                "value": 639,
+                "rendered": "639"
+            },
+            "Mon": {
+                "value": 818,
+                "rendered": "818"
+            },
+            "Sat": {
+                "value": 525,
+                "rendered": "525"
+            },
+            "Sun": {
+                "value": 604,
+                "rendered": "604"
+            },
+            "Thu": {
+                "value": 734,
+                "rendered": "734"
+            },
+            "Tue": {
+                "value": 102,
+                "rendered": "102"
+            },
+            "Wed": {
+                "value": 647,
+                "rendered": "647"
+            }
+        },
+        "view_tracking_event_click_meter.Applies": {
+            "Fri": {
+                "value": 30,
+                "rendered": "30"
+            },
+            "Mon": {
+                "value": 48,
+                "rendered": "48"
+            },
+            "Sat": {
+                "value": 30,
+                "rendered": "30"
+            },
+            "Sun": {
+                "value": 27,
+                "rendered": "27"
+            },
+            "Thu": {
+                "value": 52,
+                "rendered": "52"
+            },
+            "Tue": {
+                "value": 6,
+                "rendered": "6"
+            },
+            "Wed": {
+                "value": 41,
+                "rendered": "41"
+            }
+        },
+        "view_tracking_event_click_meter.Hires": {
+            "Fri": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Mon": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Sat": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Sun": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Thu": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Tue": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Wed": {
+                "value": 0,
+                "rendered": "0"
+            }
+        },
+        "clicks_total": {
+            "value": 26291,
+            "rendered": "26291"
+        },
+        "applies_total": {
+            "value": 1765,
+            "rendered": "1765"
+        },
+        "spend_total": {
+            "value": 77954.46722247169,
+            "rendered": "77954.46722247169"
+        },
+        "hires_total": {
+            "value": 0,
+            "rendered": "0"
+        },
+        "clicks_percent": {
+            "Fri": {
+                "value": 0.024304895211289035,
+                "rendered": "2.43%"
+            },
+            "Mon": {
+                "value": 0.031113308736830093,
+                "rendered": "3.11%"
+            },
+            "Sat": {
+                "value": 0.019968810619603667,
+                "rendered": "2.00%"
+            },
+            "Sun": {
+                "value": 0.02297364116998212,
+                "rendered": "2.30%"
+            },
+            "Thu": {
+                "value": 0.02791829903769351,
+                "rendered": "2.79%"
+            },
+            "Tue": {
+                "value": 0.003879654634665855,
+                "rendered": "0.39%"
+            },
+            "Wed": {
+                "value": 0.024609181849302043,
+                "rendered": "2.46%"
+            }
+        },
+        "spend_percent": {
+            "Fri": {
+                "value": 0.018139926344633638,
+                "rendered": "1.81%"
+            },
+            "Mon": {
+                "value": 0.03204459798773363,
+                "rendered": "3.20%"
+            },
+            "Sat": {
+                "value": 0.02210006593704176,
+                "rendered": "2.21%"
+            },
+            "Sun": {
+                "value": 0.020658980212063246,
+                "rendered": "2.07%"
+            },
+            "Thu": {
+                "value": 0.02929271269531215,
+                "rendered": "2.93%"
+            },
+            "Tue": {
+                "value": 0.0009139950863452375,
+                "rendered": "0.09%"
+            },
+            "Wed": {
+                "value": 0.028128292146260368,
+                "rendered": "2.81%"
+            }
+        },
+        "applies_percent": {
+            "Fri": {
+                "value": 0.0169971671388102,
+                "rendered": "1.70%"
+            },
+            "Mon": {
+                "value": 0.027195467422096317,
+                "rendered": "2.72%"
+            },
+            "Sat": {
+                "value": 0.0169971671388102,
+                "rendered": "1.70%"
+            },
+            "Sun": {
+                "value": 0.01529745042492918,
+                "rendered": "1.53%"
+            },
+            "Thu": {
+                "value": 0.029461756373937678,
+                "rendered": "2.95%"
+            },
+            "Tue": {
+                "value": 0.0033994334277620396,
+                "rendered": "0.34%"
+            },
+            "Wed": {
+                "value": 0.02322946175637394,
+                "rendered": "2.32%"
+            }
+        },
+        "hires_percent": {
+            "Fri": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Mon": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Sat": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Sun": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Thu": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Tue": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Wed": {
+                "value": null,
+                "rendered": "null"
+            }
+        }
+    },
+    {
+        "view_tracking_event_click_meter.time_split": {
+            "value": "21:00 - 24:00",
+            "filterable_value": "\"21:00 - 24:00\""
+        },
+        "view_tracking_event_click_meter.Spend": {
+            "Fri": {
+                "value": 1371.2047222222222,
+                "rendered": "1,371.2047222222222"
+            },
+            "Mon": {
+                "value": 3528.7255952380956,
+                "rendered": "3,528.7255952380956"
+            },
+            "Sat": {
+                "value": 1466.1775793650795,
+                "rendered": "1,466.1775793650795"
+            },
+            "Sun": {
+                "value": 1240.316615391475,
+                "rendered": "1,240.316615391475"
+            },
+            "Thu": {
+                "value": 2347.7969582271526,
+                "rendered": "2,347.7969582271526"
+            },
+            "Tue": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Wed": {
+                "value": 2267.337607454967,
+                "rendered": "2,267.337607454967"
+            }
+        },
+        "view_tracking_event_click_meter.Clicks": {
+            "Fri": {
+                "value": 698,
+                "rendered": "698"
+            },
+            "Mon": {
+                "value": 1238,
+                "rendered": "1,238"
+            },
+            "Sat": {
+                "value": 635,
+                "rendered": "635"
+            },
+            "Sun": {
+                "value": 590,
+                "rendered": "590"
+            },
+            "Thu": {
+                "value": 778,
+                "rendered": "778"
+            },
+            "Tue": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Wed": {
+                "value": 869,
+                "rendered": "869"
+            }
+        },
+        "view_tracking_event_click_meter.Applies": {
+            "Fri": {
+                "value": 39,
+                "rendered": "39"
+            },
+            "Mon": {
+                "value": 85,
+                "rendered": "85"
+            },
+            "Sat": {
+                "value": 35,
+                "rendered": "35"
+            },
+            "Sun": {
+                "value": 25,
+                "rendered": "25"
+            },
+            "Thu": {
+                "value": 42,
+                "rendered": "42"
+            },
+            "Tue": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Wed": {
+                "value": 59,
+                "rendered": "59"
+            }
+        },
+        "view_tracking_event_click_meter.Hires": {
+            "Fri": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Mon": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Sat": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Sun": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Thu": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Tue": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Wed": {
+                "value": 0,
+                "rendered": "0"
+            }
+        },
+        "clicks_total": {
+            "value": 26291,
+            "rendered": "26291"
+        },
+        "applies_total": {
+            "value": 1765,
+            "rendered": "1765"
+        },
+        "spend_total": {
+            "value": 77954.46722247169,
+            "rendered": "77954.46722247169"
+        },
+        "hires_total": {
+            "value": 0,
+            "rendered": "0"
+        },
+        "clicks_percent": {
+            "Fri": {
+                "value": 0.02654900916663497,
+                "rendered": "2.65%"
+            },
+            "Mon": {
+                "value": 0.04708835723251303,
+                "rendered": "4.71%"
+            },
+            "Sat": {
+                "value": 0.02415275189228253,
+                "rendered": "2.42%"
+            },
+            "Sun": {
+                "value": 0.022441139553459357,
+                "rendered": "2.24%"
+            },
+            "Thu": {
+                "value": 0.029591875546765053,
+                "rendered": "2.96%"
+            },
+            "Tue": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Wed": {
+                "value": 0.03305313605416302,
+                "rendered": "3.31%"
+            }
+        },
+        "spend_percent": {
+            "Fri": {
+                "value": 0.01758981583837891,
+                "rendered": "1.76%"
+            },
+            "Mon": {
+                "value": 0.04526649621204622,
+                "rendered": "4.53%"
+            },
+            "Sat": {
+                "value": 0.018808127764901574,
+                "rendered": "1.88%"
+            },
+            "Sun": {
+                "value": 0.015910783045335632,
+                "rendered": "1.59%"
+            },
+            "Thu": {
+                "value": 0.030117542225346138,
+                "rendered": "3.01%"
+            },
+            "Tue": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Wed": {
+                "value": 0.02908540957613483,
+                "rendered": "2.91%"
+            }
+        },
+        "applies_percent": {
+            "Fri": {
+                "value": 0.02209631728045326,
+                "rendered": "2.21%"
+            },
+            "Mon": {
+                "value": 0.04815864022662889,
+                "rendered": "4.82%"
+            },
+            "Sat": {
+                "value": 0.019830028328611898,
+                "rendered": "1.98%"
+            },
+            "Sun": {
+                "value": 0.014164305949008499,
+                "rendered": "1.42%"
+            },
+            "Thu": {
+                "value": 0.02379603399433428,
+                "rendered": "2.38%"
+            },
+            "Tue": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Wed": {
+                "value": 0.03342776203966006,
+                "rendered": "3.34%"
+            }
+        },
+        "hires_percent": {
+            "Fri": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Mon": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Sat": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Sun": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Thu": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Tue": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Wed": {
+                "value": null,
+                "rendered": "null"
+            }
+        }
+    },
+    {
+        "view_tracking_event_click_meter.time_split": {
+            "value": "12:00 - 15:00",
+            "filterable_value": "\"12:00 - 15:00\""
+        },
+        "view_tracking_event_click_meter.Spend": {
+            "Fri": {
+                "value": 1308.7541666666666,
+                "rendered": "1,308.7541666666666"
+            },
+            "Mon": {
+                "value": 1403.0624206349207,
+                "rendered": "1,403.0624206349207"
+            },
+            "Sat": {
+                "value": 1081.1101862955745,
+                "rendered": "1,081.1101862955745"
+            },
+            "Sun": {
+                "value": 853.7138434100232
+            },
+            "Thu": {
+                "value": 1860.4046138755127,
+                "rendered": "1,860.4046138755127"
+            },
+            "Tue": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Wed": {
+                "value": 2025.8107142857143,
+                "rendered": "2,025.8107142857143"
+            }
+        },
+        "view_tracking_event_click_meter.Clicks": {
+            "Fri": {
+                "value": 510,
+                "rendered": "510"
+            },
+            "Mon": {
+                "value": 492,
+                "rendered": "492"
+            },
+            "Sat": {
+                "value": 427,
+                "rendered": "427"
+            },
+            "Sun": {
+                "value": 341,
+                "rendered": "341"
+            },
+            "Thu": {
+                "value": 477,
+                "rendered": "477"
+            },
+            "Tue": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Wed": {
+                "value": 597,
+                "rendered": "597"
+            }
+        },
+        "view_tracking_event_click_meter.Applies": {
+            "Fri": {
+                "value": 35,
+                "rendered": "35"
+            },
+            "Mon": {
+                "value": 50,
+                "rendered": "50"
+            },
+            "Sat": {
+                "value": 24,
+                "rendered": "24"
+            },
+            "Sun": {
+                "value": 13,
+                "rendered": "13"
+            },
+            "Thu": {
+                "value": 34,
+                "rendered": "34"
+            },
+            "Tue": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Wed": {
+                "value": 40,
+                "rendered": "40"
+            }
+        },
+        "view_tracking_event_click_meter.Hires": {
+            "Fri": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Mon": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Sat": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Sun": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Thu": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Tue": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Wed": {
+                "value": 0,
+                "rendered": "0"
+            }
+        },
+        "clicks_total": {
+            "value": 26291,
+            "rendered": "26291"
+        },
+        "applies_total": {
+            "value": 1765,
+            "rendered": "1765"
+        },
+        "spend_total": {
+            "value": 77954.46722247169,
+            "rendered": "77954.46722247169"
+        },
+        "hires_total": {
+            "value": 0,
+            "rendered": "0"
+        },
+        "clicks_percent": {
+            "Fri": {
+                "value": 0.019398273173329275,
+                "rendered": "1.94%"
+            },
+            "Mon": {
+                "value": 0.01871362823780001,
+                "rendered": "1.87%"
+            },
+            "Sat": {
+                "value": 0.016241299303944315,
+                "rendered": "1.62%"
+            },
+            "Sun": {
+                "value": 0.012970217945304476,
+                "rendered": "1.30%"
+            },
+            "Thu": {
+                "value": 0.018143090791525616,
+                "rendered": "1.81%"
+            },
+            "Tue": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Wed": {
+                "value": 0.02270739036172074,
+                "rendered": "2.27%"
+            }
+        },
+        "spend_percent": {
+            "Fri": {
+                "value": 0.016788700036030727,
+                "rendered": "1.68%"
+            },
+            "Mon": {
+                "value": 0.017998486432224174,
+                "rendered": "1.80%"
+            },
+            "Sat": {
+                "value": 0.013868482779957045,
+                "rendered": "1.39%"
+            },
+            "Sun": {
+                "value": 0.010951442217847981,
+                "rendered": "1.10%"
+            },
+            "Thu": {
+                "value": 0.02386527264135056,
+                "rendered": "2.39%"
+            },
+            "Tue": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Wed": {
+                "value": 0.025987102297862157,
+                "rendered": "2.60%"
+            }
+        },
+        "applies_percent": {
+            "Fri": {
+                "value": 0.019830028328611898,
+                "rendered": "1.98%"
+            },
+            "Mon": {
+                "value": 0.028328611898016998,
+                "rendered": "2.83%"
+            },
+            "Sat": {
+                "value": 0.013597733711048159,
+                "rendered": "1.36%"
+            },
+            "Sun": {
+                "value": 0.0073654390934844195,
+                "rendered": "0.74%"
+            },
+            "Thu": {
+                "value": 0.019263456090651557,
+                "rendered": "1.93%"
+            },
+            "Tue": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Wed": {
+                "value": 0.0226628895184136,
+                "rendered": "2.27%"
+            }
+        },
+        "hires_percent": {
+            "Fri": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Mon": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Sat": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Sun": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Thu": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Tue": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Wed": {
+                "value": null,
+                "rendered": "null"
+            }
+        }
+    },
+    {
+        "view_tracking_event_click_meter.time_split": {
+            "value": "03:00 - 06:00",
+            "filterable_value": "\"03:00 - 06:00\""
+        },
+        "view_tracking_event_click_meter.Spend": {
+            "Fri": {
+                "value": 1243.6888037274834,
+                "rendered": "1,243.6888037274834"
+            },
+            "Mon": {
+                "value": 1300.1196825396826,
+                "rendered": "1,300.1196825396826"
+            },
+            "Sat": {
+                "value": 1086.2240699126091,
+                "rendered": "1,086.2240699126091"
+            },
+            "Sun": {
+                "value": 1241.655119047619,
+                "rendered": "1,241.655119047619"
+            },
+            "Thu": {
+                "value": 1873.3607878544676,
+                "rendered": "1,873.3607878544676"
+            },
+            "Tue": {
+                "value": 885.5746825396825
+            },
+            "Wed": {
+                "value": 2335.406349206349,
+                "rendered": "2,335.406349206349"
+            }
+        },
+        "view_tracking_event_click_meter.Clicks": {
+            "Fri": {
+                "value": 407,
+                "rendered": "407"
+            },
+            "Mon": {
+                "value": 418,
+                "rendered": "418"
+            },
+            "Sat": {
+                "value": 408,
+                "rendered": "408"
+            },
+            "Sun": {
+                "value": 381,
+                "rendered": "381"
+            },
+            "Thu": {
+                "value": 460,
+                "rendered": "460"
+            },
+            "Tue": {
+                "value": 325,
+                "rendered": "325"
+            },
+            "Wed": {
+                "value": 450,
+                "rendered": "450"
+            }
+        },
+        "view_tracking_event_click_meter.Applies": {
+            "Fri": {
+                "value": 32,
+                "rendered": "32"
+            },
+            "Mon": {
+                "value": 36,
+                "rendered": "36"
+            },
+            "Sat": {
+                "value": 27,
+                "rendered": "27"
+            },
+            "Sun": {
+                "value": 33,
+                "rendered": "33"
+            },
+            "Thu": {
+                "value": 31,
+                "rendered": "31"
+            },
+            "Tue": {
+                "value": 19,
+                "rendered": "19"
+            },
+            "Wed": {
+                "value": 37,
+                "rendered": "37"
+            }
+        },
+        "view_tracking_event_click_meter.Hires": {
+            "Fri": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Mon": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Sat": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Sun": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Thu": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Tue": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Wed": {
+                "value": 0,
+                "rendered": "0"
+            }
+        },
+        "clicks_total": {
+            "value": 26291,
+            "rendered": "26291"
+        },
+        "applies_total": {
+            "value": 1765,
+            "rendered": "1765"
+        },
+        "spend_total": {
+            "value": 77954.46722247169,
+            "rendered": "77954.46722247169"
+        },
+        "hires_total": {
+            "value": 0,
+            "rendered": "0"
+        },
+        "clicks_percent": {
+            "Fri": {
+                "value": 0.015480582708911795,
+                "rendered": "1.55%"
+            },
+            "Mon": {
+                "value": 0.01589897683617968,
+                "rendered": "1.59%"
+            },
+            "Sat": {
+                "value": 0.01551861853866342,
+                "rendered": "1.55%"
+            },
+            "Sun": {
+                "value": 0.014491651135369519,
+                "rendered": "1.45%"
+            },
+            "Thu": {
+                "value": 0.017496481685747974,
+                "rendered": "1.75%"
+            },
+            "Tue": {
+                "value": 0.01236164466927846,
+                "rendered": "1.24%"
+            },
+            "Wed": {
+                "value": 0.017116123388231715,
+                "rendered": "1.71%"
+            }
+        },
+        "spend_percent": {
+            "Fri": {
+                "value": 0.01595404148139658,
+                "rendered": "1.60%"
+            },
+            "Mon": {
+                "value": 0.016677936863185965,
+                "rendered": "1.67%"
+            },
+            "Sat": {
+                "value": 0.013934083685193692,
+                "rendered": "1.39%"
+            },
+            "Sun": {
+                "value": 0.015927953371858733,
+                "rendered": "1.59%"
+            },
+            "Thu": {
+                "value": 0.0240314744568537,
+                "rendered": "2.40%"
+            },
+            "Tue": {
+                "value": 0.011360153100814223,
+                "rendered": "1.14%"
+            },
+            "Wed": {
+                "value": 0.029958595477811552,
+                "rendered": "3.00%"
+            }
+        },
+        "applies_percent": {
+            "Fri": {
+                "value": 0.018130311614730877,
+                "rendered": "1.81%"
+            },
+            "Mon": {
+                "value": 0.020396600566572238,
+                "rendered": "2.04%"
+            },
+            "Sat": {
+                "value": 0.01529745042492918,
+                "rendered": "1.53%"
+            },
+            "Sun": {
+                "value": 0.018696883852691217,
+                "rendered": "1.87%"
+            },
+            "Thu": {
+                "value": 0.017563739376770537,
+                "rendered": "1.76%"
+            },
+            "Tue": {
+                "value": 0.01076487252124646,
+                "rendered": "1.08%"
+            },
+            "Wed": {
+                "value": 0.020963172804532578,
+                "rendered": "2.10%"
+            }
+        },
+        "hires_percent": {
+            "Fri": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Mon": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Sat": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Sun": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Thu": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Tue": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Wed": {
+                "value": null,
+                "rendered": "null"
+            }
+        }
+    },
+    {
+        "view_tracking_event_click_meter.time_split": {
+            "value": "06:00 - 09:00",
+            "filterable_value": "\"06:00 - 09:00\""
+        },
+        "view_tracking_event_click_meter.Spend": {
+            "Fri": {
+                "value": 817.5415873015872
+            },
+            "Mon": {
+                "value": 470.2054761904762
+            },
+            "Sat": {
+                "value": 506.81055555555554
+            },
+            "Sun": {
+                "value": 552.4822106295702
+            },
+            "Thu": {
+                "value": 1303.595,
+                "rendered": "1,303.595"
+            },
+            "Tue": {
+                "value": 721.5399603174603
+            },
+            "Wed": {
+                "value": 1086.4357142857143,
+                "rendered": "1,086.4357142857143"
+            }
+        },
+        "view_tracking_event_click_meter.Clicks": {
+            "Fri": {
+                "value": 191,
+                "rendered": "191"
+            },
+            "Mon": {
+                "value": 168,
+                "rendered": "168"
+            },
+            "Sat": {
+                "value": 174,
+                "rendered": "174"
+            },
+            "Sun": {
+                "value": 168,
+                "rendered": "168"
+            },
+            "Thu": {
+                "value": 217,
+                "rendered": "217"
+            },
+            "Tue": {
+                "value": 239,
+                "rendered": "239"
+            },
+            "Wed": {
+                "value": 210,
+                "rendered": "210"
+            }
+        },
+        "view_tracking_event_click_meter.Applies": {
+            "Fri": {
+                "value": 15,
+                "rendered": "15"
+            },
+            "Mon": {
+                "value": 10,
+                "rendered": "10"
+            },
+            "Sat": {
+                "value": 8,
+                "rendered": "8"
+            },
+            "Sun": {
+                "value": 15,
+                "rendered": "15"
+            },
+            "Thu": {
+                "value": 21,
+                "rendered": "21"
+            },
+            "Tue": {
+                "value": 19,
+                "rendered": "19"
+            },
+            "Wed": {
+                "value": 17,
+                "rendered": "17"
+            }
+        },
+        "view_tracking_event_click_meter.Hires": {
+            "Fri": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Mon": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Sat": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Sun": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Thu": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Tue": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Wed": {
+                "value": 0,
+                "rendered": "0"
+            }
+        },
+        "clicks_total": {
+            "value": 26291,
+            "rendered": "26291"
+        },
+        "applies_total": {
+            "value": 1765,
+            "rendered": "1765"
+        },
+        "spend_total": {
+            "value": 77954.46722247169,
+            "rendered": "77954.46722247169"
+        },
+        "hires_total": {
+            "value": 0,
+            "rendered": "0"
+        },
+        "clicks_percent": {
+            "Fri": {
+                "value": 0.007264843482560572,
+                "rendered": "0.73%"
+            },
+            "Mon": {
+                "value": 0.006390019398273173,
+                "rendered": "0.64%"
+            },
+            "Sat": {
+                "value": 0.006618234376782929,
+                "rendered": "0.66%"
+            },
+            "Sun": {
+                "value": 0.006390019398273173,
+                "rendered": "0.64%"
+            },
+            "Thu": {
+                "value": 0.00825377505610285,
+                "rendered": "0.83%"
+            },
+            "Tue": {
+                "value": 0.009090563310638622,
+                "rendered": "0.91%"
+            },
+            "Wed": {
+                "value": 0.007987524247841467,
+                "rendered": "0.80%"
+            }
+        },
+        "spend_percent": {
+            "Fri": {
+                "value": 0.010487424472653148,
+                "rendered": "1.05%"
+            },
+            "Mon": {
+                "value": 0.006031796418396039,
+                "rendered": "0.60%"
+            },
+            "Sat": {
+                "value": 0.006501366420851618,
+                "rendered": "0.65%"
+            },
+            "Sun": {
+                "value": 0.007087242467488866,
+                "rendered": "0.71%"
+            },
+            "Thu": {
+                "value": 0.016722518239778526,
+                "rendered": "1.67%"
+            },
+            "Tue": {
+                "value": 0.009255915485359948,
+                "rendered": "0.93%"
+            },
+            "Wed": {
+                "value": 0.013936798659468367,
+                "rendered": "1.39%"
+            }
+        },
+        "applies_percent": {
+            "Fri": {
+                "value": 0.0084985835694051,
+                "rendered": "0.85%"
+            },
+            "Mon": {
+                "value": 0.0056657223796034,
+                "rendered": "0.57%"
+            },
+            "Sat": {
+                "value": 0.004532577903682719,
+                "rendered": "0.45%"
+            },
+            "Sun": {
+                "value": 0.0084985835694051,
+                "rendered": "0.85%"
+            },
+            "Thu": {
+                "value": 0.01189801699716714,
+                "rendered": "1.19%"
+            },
+            "Tue": {
+                "value": 0.01076487252124646,
+                "rendered": "1.08%"
+            },
+            "Wed": {
+                "value": 0.009631728045325779,
+                "rendered": "0.96%"
+            }
+        },
+        "hires_percent": {
+            "Fri": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Mon": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Sat": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Sun": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Thu": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Tue": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Wed": {
+                "value": null,
+                "rendered": "null"
+            }
+        }
+    },
+    {
+        "view_tracking_event_click_meter.time_split": {
+            "value": "09:00 - 12:00",
+            "filterable_value": "\"09:00 - 12:00\""
+        },
+        "view_tracking_event_click_meter.Spend": {
+            "Fri": {
+                "value": 489.78492063492064
+            },
+            "Mon": {
+                "value": 412.0723015873016
+            },
+            "Sat": {
+                "value": 611.4745518994114
+            },
+            "Sun": {
+                "value": 360.8762836239777
+            },
+            "Thu": {
+                "value": 1612.25626984127,
+                "rendered": "1,612.25626984127"
+            },
+            "Tue": {
+                "value": 859.3821148459383
+            },
+            "Wed": {
+                "value": 1490.0529899731841,
+                "rendered": "1,490.0529899731841"
+            }
+        },
+        "view_tracking_event_click_meter.Clicks": {
+            "Fri": {
+                "value": 206,
+                "rendered": "206"
+            },
+            "Mon": {
+                "value": 196,
+                "rendered": "196"
+            },
+            "Sat": {
+                "value": 173,
+                "rendered": "173"
+            },
+            "Sun": {
+                "value": 162,
+                "rendered": "162"
+            },
+            "Thu": {
+                "value": 260,
+                "rendered": "260"
+            },
+            "Tue": {
+                "value": 299,
+                "rendered": "299"
+            },
+            "Wed": {
+                "value": 255,
+                "rendered": "255"
+            }
+        },
+        "view_tracking_event_click_meter.Applies": {
+            "Fri": {
+                "value": 20,
+                "rendered": "20"
+            },
+            "Mon": {
+                "value": 16,
+                "rendered": "16"
+            },
+            "Sat": {
+                "value": 11,
+                "rendered": "11"
+            },
+            "Sun": {
+                "value": 7,
+                "rendered": "7"
+            },
+            "Thu": {
+                "value": 27,
+                "rendered": "27"
+            },
+            "Tue": {
+                "value": 24,
+                "rendered": "24"
+            },
+            "Wed": {
+                "value": 24,
+                "rendered": "24"
+            }
+        },
+        "view_tracking_event_click_meter.Hires": {
+            "Fri": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Mon": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Sat": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Sun": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Thu": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Tue": {
+                "value": 0,
+                "rendered": "0"
+            },
+            "Wed": {
+                "value": 0,
+                "rendered": "0"
+            }
+        },
+        "clicks_total": {
+            "value": 26291,
+            "rendered": "26291"
+        },
+        "applies_total": {
+            "value": 1765,
+            "rendered": "1765"
+        },
+        "spend_total": {
+            "value": 77954.46722247169,
+            "rendered": "77954.46722247169"
+        },
+        "hires_total": {
+            "value": 0,
+            "rendered": "0"
+        },
+        "clicks_percent": {
+            "Fri": {
+                "value": 0.007835380928834963,
+                "rendered": "0.78%"
+            },
+            "Mon": {
+                "value": 0.0074550226313187026,
+                "rendered": "0.75%"
+            },
+            "Sat": {
+                "value": 0.006580198547031304,
+                "rendered": "0.66%"
+            },
+            "Sun": {
+                "value": 0.0061618044197634175,
+                "rendered": "0.62%"
+            },
+            "Thu": {
+                "value": 0.009889315735422769,
+                "rendered": "0.99%"
+            },
+            "Tue": {
+                "value": 0.011372713095736184,
+                "rendered": "1.14%"
+            },
+            "Wed": {
+                "value": 0.009699136586664638,
+                "rendered": "0.97%"
+            }
+        },
+        "spend_percent": {
+            "Fri": {
+                "value": 0.0062829615554569765,
+                "rendered": "0.63%"
+            },
+            "Mon": {
+                "value": 0.005286063984137073,
+                "rendered": "0.53%"
+            },
+            "Sat": {
+                "value": 0.007843996292789023,
+                "rendered": "0.78%"
+            },
+            "Sun": {
+                "value": 0.004629321403660996,
+                "rendered": "0.46%"
+            },
+            "Thu": {
+                "value": 0.020682025383357505,
+                "rendered": "2.07%"
+            },
+            "Tue": {
+                "value": 0.01102415481069707,
+                "rendered": "1.10%"
+            },
+            "Wed": {
+                "value": 0.019114401561116066,
+                "rendered": "1.91%"
+            }
+        },
+        "applies_percent": {
+            "Fri": {
+                "value": 0.0113314447592068,
+                "rendered": "1.13%"
+            },
+            "Mon": {
+                "value": 0.009065155807365438,
+                "rendered": "0.91%"
+            },
+            "Sat": {
+                "value": 0.006232294617563739,
+                "rendered": "0.62%"
+            },
+            "Sun": {
+                "value": 0.00396600566572238,
+                "rendered": "0.40%"
+            },
+            "Thu": {
+                "value": 0.01529745042492918,
+                "rendered": "1.53%"
+            },
+            "Tue": {
+                "value": 0.013597733711048159,
+                "rendered": "1.36%"
+            },
+            "Wed": {
+                "value": 0.013597733711048159,
+                "rendered": "1.36%"
+            }
+        },
+        "hires_percent": {
+            "Fri": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Mon": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Sat": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Sun": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Thu": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Tue": {
+                "value": null,
+                "rendered": "null"
+            },
+            "Wed": {
+                "value": null,
+                "rendered": "null"
+            }
+        }
+    }
+]

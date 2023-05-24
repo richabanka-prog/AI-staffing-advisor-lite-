@@ -7,17 +7,16 @@ import {
   HeaderContainer,
   TitleContainer,
   EmptyContainer,
-  Text,
 } from "./styles";
 import { constructDemographicChart } from "./helpers";
 
-import Title from '../../components/common/Title';
-import Dropdown from '../../components/common/Dropdown';
-import Loader from '../../components/common/Loader';
+import Title from "../../components/common/Title";
+import Dropdown from "../../components/common/Dropdown";
+import Loader from "../../components/common/Loader";
 import EmptyText from "../../components/common/EmptyText";
 
 const CUSTOM_OPTION_STYLE = {
-  width: "auto",
+  minWidth: "10rem",
 };
 
 const GeographicDistributionWidget = ({ data, options }) => {
@@ -33,7 +32,7 @@ const GeographicDistributionWidget = ({ data, options }) => {
     if (options?.length) {
       setFilter(options[0]);
     }
-  }, options);
+  }, [options]);
 
   useEffect(() => {
     let res = null;
@@ -75,7 +74,7 @@ const GeographicDistributionWidget = ({ data, options }) => {
           <EmptyText />
         </EmptyContainer>
       ) : null}
-      {(!!chartOptions && !isLoading) && (
+      {!!chartOptions && !isLoading && (
         <HighchartsReact
           highcharts={Highcharts}
           options={chartOptions}
