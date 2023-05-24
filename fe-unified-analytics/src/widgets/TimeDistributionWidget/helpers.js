@@ -49,7 +49,9 @@ const parseTimeChartData = (data, config, filter) => {
     const target = item[filter.targetKey];
     for (let [day, value] of Object.entries(target)) {
       const dayIndex = DAY_SLOTS.findIndex((slot) => slot === day);
-      const targetValue = !isNaN(value[filter.valueKey].split("%")[0]) ? Number(value[filter.valueKey].split("%")[0]) : 0;
+      const targetValue = !isNaN(value[filter.valueKey].split("%")[0])
+        ? Number(value[filter.valueKey].split("%")[0])
+        : 0;
       const slotIndex = dayIndex * TIME_SLOTS.length + timeIndex;
       timeSlots[slotIndex].value += targetValue;
       timeSlots[slotIndex].color =
@@ -137,10 +139,6 @@ export const constructTimeChart = (data, config, filter) => {
       tickAmount: 3,
       labels: {
         formatter: function () {
-          if (!Number.isInteger(this.value)) {
-            return "";
-          }
-
           return `${formatNumber(this.value)}%`;
         },
       },
