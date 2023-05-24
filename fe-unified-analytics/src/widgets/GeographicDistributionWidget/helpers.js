@@ -10,20 +10,10 @@ import {
   isColorAxisRequired,
 } from "../../utils/helpers";
 import ChartTooltip from "../../components/common/ChartTooltip";
-import JOVEO_COUNTRIES_LIST from "../../constants/countriesList";
 
 HSMap(Highcharts);
 
 const MIN_COLOR = "#E8E8E8";
-
-const getCountryTopoJsonLink = (country) => {
-  const countryData = JOVEO_COUNTRIES_LIST.find(
-    (countryData) => countryData.name === country
-  );
-
-  const countryTopoJsonLink = `https://code.highcharts.com/mapdata/countries/${countryData.code.toLowerCase()}/${countryData.code.toLowerCase()}-all.topo.json`;
-  return countryTopoJsonLink;
-};
 
 const parseDataForCountry = (data, mapData, country, key) => {
   const geometries = mapData.objects.default.geometries;
@@ -68,11 +58,10 @@ export const constructDemographicChart = async (data, country, key) => {
     return null;
   }
 
-  const countryTopoJsonLink = getCountryTopoJsonLink(country);
+  const mapData = await fetch(
+    "https://code.highcharts.com/mapdata/countries/us/us-all.topo.json"
+  ).then((response) => response.json());
 
-  const mapData = await fetch(countryTopoJsonLink).then((response) =>
-    response.json()
-  );
   const demographicData = parseDataForCountry(data, mapData, country, key);
 
   const colorAxisRequired = isColorAxisRequired(demographicData);
@@ -190,40 +179,4 @@ export const constructDemographicChart = async (data, country, key) => {
       },
     ],
   };
-};
-
-export const getCountriesList = (data) => {
-  if (!data || data.length === 0) {
-    return [];
-  }
-
-  const countriesList = data
-    .reduce((acc, curr) => {
-      const countryValue = curr["loc_normalisation.joveo_country"].value;
-      if (!!countryValue && !acc.includes(countryValue)) {
-        acc.push(countryValue);
-      }
-      return acc;
-    }, [])
-    .map((country) => ({
-      key: country.split(" ").join("_"),
-      display: country,
-    }));
-
-  return countriesList;
-};
-
-export const getDefaultCountry = (countriesList) => {
-  if (!countriesList || countriesList.length === 0) {
-    return "";
-  }
-
-  const usOption = countriesList.find(
-    (country) => country.display === "United States"
-  );
-
-  if (!usOption) {
-    return countriesList[0];
-  }
-  return usOption;
 };
