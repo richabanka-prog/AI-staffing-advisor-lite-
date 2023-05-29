@@ -4,8 +4,8 @@ import HiringFunnelWidget from '.';
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
-import { HIRING_FUNNEL_DATA } from '../../constants/SampleData';
-
+import { HIRING_FUNNEL_CONFIG } from '../../constants/AppConstants';
+import { onViewMore } from '../../Filters';
 
 looker.plugins.visualizations.add({
     // Id and Label are legacy properties that no longer have any function besides documenting
@@ -14,7 +14,12 @@ looker.plugins.visualizations.add({
     id: "react_test",
     label: "React Test",
     options: {
-
+        filtersConfig: {
+            type: "string",
+            label: "Filters",
+            display: "text",
+            default: JSON.stringify(HIRING_FUNNEL_CONFIG)
+        }
     },
     // Set up the initial state of the visualization
     create: function (element, config) {
@@ -35,7 +40,7 @@ looker.plugins.visualizations.add({
 
         // Render to the target element
         this.chart = ReactDOM.render(
-            <HiringFunnelWidget />,
+            <HiringFunnelWidget config={HIRING_FUNNEL_CONFIG} />,
             this._textElement
         );
 
@@ -65,12 +70,21 @@ looker.plugins.visualizations.add({
         // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
         console.log("data hiring funnel >>>>>>", data);
 
+        console.log("filters", config);
+        console.log("query response hiring funnel", queryResponse);
+
+        let filters = null;
+        if (config.filtersConfig) {
+            filters = JSON.parse(config.filtersConfig)
+        }
+        console.log('filter', filters)
+
         // Finally update the state with our new data
         this.chart = ReactDOM.render(
             <div style={{ width: '100%' }}>
                 <FontStyles />
                 <GlobalStyle />
-                <HiringFunnelWidget data={data} />
+                <HiringFunnelWidget data={data} config={filters} onViewMore={onViewMore} />
             </div>,
             this._textElement
         );
