@@ -18,6 +18,7 @@ import EmbeddedDashboard from "../EmbeddedDashboard";
 import { formatDate } from "../../constants/AppConstants";
 
 function MainContent({
+  id,
   embedURL,
   lookerFilter,
   localWidgetFilters,
@@ -76,6 +77,7 @@ function MainContent({
         onDateChange={onDateChange}
       />
       <EmbeddedDashboard
+        id={id}
         embedURL={embedURL}
         lookerFilter={lookerFilter}
         localWidgetFilters={localWidgetFilters}

@@ -73,7 +73,7 @@ const EmbeddedDashboard = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [embedURL]);
+  }, [embedURL, id]);
 
   useEffect(() => {
     const lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
@@ -123,7 +123,6 @@ const EmbeddedDashboard = ({
     console.log('local widget filters', localWidgetFilters);
     console.log('dashboard', dashboard);
     if (!!localWidgetFilters && !!dashboard) {
-      console.log('update fn', dashboard.updateFilters)
       dashboard.updateFilters({
         ...lookerFilter,
         ...localWidgetFilters

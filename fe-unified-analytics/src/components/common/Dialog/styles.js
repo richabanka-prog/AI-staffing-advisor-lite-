@@ -3,7 +3,7 @@ import styled from 'styled-components'
 export const DialogContainer = styled.div`
   height: 100vh;
   background-color: white;
-  width: 20vw;
+  min-width: 70vw;
   animation: slideInFromRight 0.3s ease-out;
   padding: 1.5rem;
 

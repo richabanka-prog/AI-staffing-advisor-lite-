@@ -5,6 +5,7 @@ import NavBar from "../NavBar";
 import MainContent from "../MainContent";
 import Loader from '../common/Loader'
 import EmbeddedDashboard from "../EmbeddedDashboard";
+import ViewMore from "../ViewMore";
 
 import {
   fetchLookerEmbededURL,
@@ -104,19 +105,8 @@ function MainApp() {
       }
       if (event.data?.type === "viewMore") {
         console.log("View more", event.data)
-        setLookerFilter({
-          ...lookerFilter,
-          [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards[event.data?.widget.dashboardKey].id
-        })
         setViewMoreDb(event.data?.widget)
         toggleDialog(true)
-      }
-      if (event.data?.type === "config") {
-        console.log("Filter change", event.data)
-        setLookerFilter({
-          ...lookerFilter,
-          customConfig: JSON.stringify(event?.data?.payload),
-        })
       }
     };
     return () => {
@@ -161,14 +151,10 @@ function MainApp() {
           isDialogOpen && (
             <Modal onClose={() => toggleDialog(false)}>
               <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
-                <EmbeddedDashboard
-                  id={dashboards[viewMoreDb?.dashboardKey]?.id}
+                <ViewMore
+                  dbDetails={viewMoreDb}
+                  dashboards={dashboards}
                   embedURL={embedURL}
-                  lookerFilter={lookerFilter}
-                  localWidgetFilters={localWidgetFilters}
-                  // updateFilter={updateFilter}
-                  isFilterUpdated={isFilterUpdated}
-                  setIsFilterUpdated={setIsFilterUpdated}
                 />
               </Dialog>
             </Modal>
