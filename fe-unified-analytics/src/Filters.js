@@ -11,11 +11,11 @@ export const onPerformanceMetricsFilterChange = (option) => {
   window.parent.parent.postMessage(eventData, '*')
 }
 
-export const onViewMore = () => {
+export const onViewMore = (key) => {
   const eventData = {
     type: "viewMore",
-    widget: DASHBOARD_MAP.hiringFunnel
+    widget: DASHBOARD_MAP[key]
   }
-  console.log("Opening hiring funnel view more");
+  console.log("Opening view more for ", key);
   window.parent.parent.postMessage(eventData, "*");
 }

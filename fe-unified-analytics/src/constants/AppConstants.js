@@ -21,6 +21,10 @@ export const DASHBOARD_MAP = {
   hiringFunnel: {
     title: "Hiring Funnel",
     dashboardKey: "hiringFunnel"
+  },
+  publisherAnalysis: {
+    title: "Publisher Analysis",
+    dashboardKey: "publisherAnalysis"
   }
 }
 
