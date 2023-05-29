@@ -19,3 +19,12 @@ export const onViewMore = (key) => {
   console.log("Opening view more for ", key);
   window.parent.parent.postMessage(eventData, "*");
 }
+
+export const onFilterChangeInViewMore = (config) => {
+  const eventData = {
+    type: "config",
+    payload: config
+  }
+  console.log("Changing filters ", config);
+  window.parent.parent.postMessage(eventData, "*");
+}

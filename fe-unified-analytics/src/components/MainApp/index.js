@@ -111,6 +111,13 @@ function MainApp() {
         setViewMoreDb(event.data?.widget)
         toggleDialog(true)
       }
+      if (event.data?.type === "config") {
+        console.log("Filter change", event.data)
+        setLookerFilter({
+          ...lookerFilter,
+          customConfig: JSON.stringify(event?.data?.payload),
+        })
+      }
     };
     return () => {
       window.onmessage = null;
