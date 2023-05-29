@@ -43,12 +43,13 @@ function MainContent({
           : endOfMonth(new Date());
       toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
     }
+    console.log("Adding dummy filter")
     setIsFilterUpdated(true);
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
       Date: date,
       dateProjectedSpend: toEndDate,
-      // dummyVariable: JSON.stringify({ data: 'dummy' }),
+      dummyVariable: JSON.stringify({ data: 'dummy' }),
     });
   };
 
