@@ -30,17 +30,21 @@ export const getDrop = (value) => {
   return `${value} Drop`
 };
 
-export const parseFunnelData = (data, config) => {
+export const parseFunnelData = (data, config, filters) => {
   return {
-    stats: data.map((item) => ({
-      title: item[config.titleTargetKey][config.titleValueKey],
-      value: item[config.statTargetKey][config.statValueKey],
-      drop: item[config.dropTargetKey][config.dropValueKey],
-    })),
-    parsedData: data.map((item) => ({
-      name: item[config.titleTargetKey][config.titleValueKey],
-      value: item[config.statTargetKey][config.statValueKey],
-    })),
+    stats: data
+      .filter(item => !!filters ? filters.find(i => item[config.titleTargetKey][config.titleValueKey].toLocaleLowerCase() === i.displayValue.toLocaleLowerCase()) : true)
+      .map((item) => ({
+        title: item[config.titleTargetKey][config.titleValueKey],
+        value: item[config.statTargetKey][config.statValueKey],
+        drop: item[config.dropTargetKey][config.dropValueKey],
+      })),
+    parsedData: data
+      .filter(item => !!filters ? filters.find(i => item[config.titleTargetKey][config.titleValueKey].toLocaleLowerCase() === i.displayValue.toLocaleLowerCase()) : true)
+      .map((item) => ({
+        name: item[config.titleTargetKey][config.titleValueKey],
+        value: item[config.statTargetKey][config.statValueKey],
+      })),
   }
 };
 

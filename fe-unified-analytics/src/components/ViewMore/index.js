@@ -16,11 +16,11 @@ const ViewMore = ({
   const [dbId, setDbId] = useState("")
 
   useEffect(() => {
-    console.log('setting id for view more', dashboards?.[dbDetails.dashboardKey]?.id)
+    console.log('setting id for view more', dashboards?.[dbDetails.dashboardKey]?.id, dbDetails, dashboards)
     if (!dbId) {
       setDbId(dashboards?.[dbDetails.dashboardKey]?.id)
     }
-  }, [dashboards])
+  }, [dashboards, dbId])
 
   useEffect(() => {
     setLookerFilters({
@@ -29,7 +29,8 @@ const ViewMore = ({
   }, [dbId])
 
   useEffect(() => {
-    window.onmessage = (event) => {
+    function listener(event) {
+      console.log("evn", event)
       if (event.data?.type === "config") {
         console.log("Filter change", event.data)
         setLookerFilters({
@@ -37,15 +38,14 @@ const ViewMore = ({
           customConfig: JSON.stringify(event?.data?.payload),
         })
       }
-    };
+    }
+    window.addEventListener("message", listener);
     return () => {
-      window.onmessage = null;
+      window.removeEventListener("message", listener);
     }
   }, []);
 
   if (!dbId) return null;
-
-  console.log({ lookerFilters })
 
   return (
     <ViewMoreContainer>

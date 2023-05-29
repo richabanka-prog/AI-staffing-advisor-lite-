@@ -19,7 +19,7 @@ import Title from "../../components/common/Title";
 import EmptyText from "../../components/common/EmptyText";
 import { DASHBOARD_MAP } from "../../constants/AppConstants";
 
-const HiringFunnelWidget = ({ data, config, onViewMore }) => {
+const HiringFunnelWidget = ({ data, config, filters, onViewMore }) => {
   const chartData = useMemo(() => {
     if (!!data?.length) {
       const nullData = isNullData(data);
@@ -27,7 +27,7 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
         return null;
       }
 
-      const parsed = parseFunnelData(data, config.dataConfig);
+      const parsed = parseFunnelData(data, config.dataConfig, filters);
       const stats = parsed.stats;
       const options = constructFunnelChart(parsed.parsedData);
 
@@ -38,7 +38,7 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
     }
 
     return null;
-  }, [data]);
+  }, [data, config]);
 
   return (
     <HiringFunnelContainer>
