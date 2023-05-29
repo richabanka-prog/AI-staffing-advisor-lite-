@@ -13,3 +13,4 @@ export { default as cph } from "./cph.svg";
 export { default as spend } from "./spend.svg";
 export { default as uaLogo } from "./uaLogo.svg";
 export { default as loader } from './loader.svg';
+export { default as close } from './close.svg';

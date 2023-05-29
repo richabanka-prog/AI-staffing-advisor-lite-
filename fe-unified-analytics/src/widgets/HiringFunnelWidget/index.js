@@ -13,12 +13,12 @@ import {
   StatsContainer,
   Value,
 } from "./styles";
-import { constructFunnelChart, parseFunnelData, isNullData } from "./helper";
+import { constructFunnelChart, parseFunnelData, isNullData, getDrop } from "./helper";
 
 import Title from "../../components/common/Title";
 import EmptyText from "../../components/common/EmptyText";
 
-const HiringFunnelWidget = ({ data }) => {
+const HiringFunnelWidget = ({ data, config, onViewMore }) => {
   const chartData = useMemo(() => {
     if (!!data?.length) {
       const nullData = isNullData(data);
@@ -26,7 +26,7 @@ const HiringFunnelWidget = ({ data }) => {
         return null;
       }
 
-      const parsed = parseFunnelData(data);
+      const parsed = parseFunnelData(data, config.dataConfig);
       const stats = parsed.stats;
       const options = constructFunnelChart(parsed.parsedData);
 
@@ -43,8 +43,12 @@ const HiringFunnelWidget = ({ data }) => {
     <HiringFunnelContainer>
       <TextContainer>
         <HeaderContainer>
-          <Title text="Hiring funnel" />
-          {/* <Link>View more</Link> */}
+          {
+            config.showTitle && <Title text={config.title} />
+          }
+          {
+            config.viewMore && <Link onClick={onViewMore}>View more</Link>
+          }
         </HeaderContainer>
         {!chartData ? (
           <EmptyContainer>
@@ -59,7 +63,7 @@ const HiringFunnelWidget = ({ data }) => {
                 {stat.value !== 0 ? (
                   <>
                     <Value>{stat.value.toLocaleString("en-US")}</Value>
-                    <Stat>{stat.stat || ""}</Stat>
+                    <Stat>{getDrop(stat.drop)}</Stat>
                   </>
                 ) : (
                   <EmptyText text="No data" />

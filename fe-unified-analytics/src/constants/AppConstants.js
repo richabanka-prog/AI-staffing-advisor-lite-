@@ -14,6 +14,16 @@ import {
   add,
 } from "date-fns";
 
+export const DASHBOARD_MAP = {
+  campaign: 'campaign',
+  client: 'client',
+  jobGroup: 'jobGroup',
+  hiringFunnel: {
+    title: "Hiring Funnel",
+    dashboardKey: "hiringFunnel"
+  }
+}
+
 export const formatDate = (date, type) => {
   const month =
     date.getMonth() + 1 <= 9 ? `0${date.getMonth() + 1}` : date.getMonth() + 1;
@@ -283,4 +293,66 @@ export const TABLE_WIDGET_CONFIG = [
     dataValueKey: 'value',
     formatting: 'percentage'
   }
+]
+
+export const HIRING_FUNNEL_FILTER_CONFIG = {
+  title: "Funnel metrics",
+  type: "hiringFunnel",
+  maxSelection: 8,
+  groups: [
+    {
+      name: "Click to apply",
+      inputType: "checkbox",
+      titleTargetKey: "hiring_funnel.metric",
+      titleValueKey: "value"
+    },
+    {
+      name: "Apply to hire",
+      inputType: "checkbox",
+      titleTargetKey: "hiring_funnel.metric",
+      titleValueKey: "value"
+    }
+  ]
+}
+
+export const HIRING_FUNNEL_CONFIG = {
+  showTitle: true,
+  title: "Hiring funnel",
+  viewMore: true,
+  dataConfig: {
+    titleTargetKey: "hiring_funnel.metric",
+    titleValueKey: "value",
+    statTargetKey: "hiring_funnel.value",
+    statValueKey: "value",
+    dropTargetKey: "drop_from_previous",
+    dropValueKey: "rendered"
+  }
+}
+
+export const HIRING_FUNNEL_TABLE_CONFIG = [
+  {
+    title: 'Funnel metric',
+    dataTargetKey: 'hiring_funnel.metric',
+    dataValueKey: 'value'
+  },
+  {
+    title: 'Number of events',
+    dataTargetKey: 'hiring_funnel.value',
+    dataValueKey: 'value'
+  },
+  {
+    title: 'Cost per event',
+    dataTargetKey: 'cost_per_event',
+    dataValueKey: 'value'
+  },
+  {
+    title: 'Drop from previous stage',
+    dataTargetKey: 'drop_from_previous',
+    dataValueKey: 'value'
+  },
+  {
+    title: 'Conversion from previous stage',
+    dataTargetKey: 'conversion_from_prev',
+    dataValueKey: 'value'
+  },
 ]

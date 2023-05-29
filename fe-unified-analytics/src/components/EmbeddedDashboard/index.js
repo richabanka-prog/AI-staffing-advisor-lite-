@@ -12,6 +12,7 @@ const updateStatus = (selector, state) => {
 };
 
 const EmbeddedDashboard = ({
+  id = "looker-dashboard",
   embedURL,
   lookerFilter,
   updateFilter,
@@ -35,7 +36,7 @@ const EmbeddedDashboard = ({
     if (!!embedURL) {
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithUrl(embedURL)
-        .appendTo(document.getElementById("ng-dashboard"))
+        .appendTo(document.getElementById(id))
         .withClassName("embeddedDashboard")
         .on("dashboard:run:start", () => {
           console.log("Dashbaord run started")
@@ -80,12 +81,12 @@ const EmbeddedDashboard = ({
     console.log('filter update effect', isFilterUpdated, lookerFilter)
     if (dashboard && isFilterUpdated && lookerFilter?.dashboardId) {
       console.log('Updating dashboard filters');
-      document.getElementById("ng-dashboard").innerHTML = "";
+      document.getElementById(id).innerHTML = "";
       LookerEmbedSDK.init(`https://${lookerUrl}`);
 
       // Change dashboard id accordingly
       LookerEmbedSDK.createDashboardWithId(lookerFilter.dashboardId)
-        .appendTo(document.getElementById("ng-dashboard"))
+        .appendTo(document.getElementById(id))
         .withClassName("embeddedDashboard")
         .on("dashboard:run:start", () =>
           updateStatus("#dashboard-state", "Running")
@@ -149,7 +150,7 @@ const EmbeddedDashboard = ({
     window.lookerDashboardRef = d;
   };
 
-  return <div id="ng-dashboard"></div>;
+  return <div id={id}></div>;
 }
 
 export default EmbeddedDashboard;

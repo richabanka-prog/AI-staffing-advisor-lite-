@@ -31,6 +31,7 @@ function MainContent({
   const [selectedDate, setSelectedDate] = useState(null);
 
   const onDateChange = (date, option) => {
+    console.log('in date change')
     let toEndDate = date;
     if (option.key === "this week" || option.key === "this month") {
       const start =
@@ -43,7 +44,7 @@ function MainContent({
           : endOfMonth(new Date());
       toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
     }
-    console.log("Adding dummy filter")
+    console.log('adding dummy varaible filter')
     setIsFilterUpdated(true);
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
@@ -54,7 +55,6 @@ function MainContent({
   };
 
   useEffect(() => {
-    // const params = Object.fromEntries([...searchParams]);
     const date = lookerFilter?.Date;
     if (date) {
       const [d1, d2] = date.split(" to ");
