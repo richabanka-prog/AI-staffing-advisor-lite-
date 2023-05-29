@@ -70,6 +70,9 @@ looker.plugins.visualizations.add({
         // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
         console.log("data hiring funnel >>>>>>", data);
 
+        console.log("filters", config);
+        console.log("query response hiring funnel", queryResponse);
+
         let filters = null;
         if (config.filtersConfig) {
             filters = JSON.parse(config.filtersConfig)
