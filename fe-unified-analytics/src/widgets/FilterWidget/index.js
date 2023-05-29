@@ -15,7 +15,7 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
 
   const onSubmit = () => {
     const final = [];
-    config.groups.forEach(item => {
+    filterConfig.groups.forEach(item => {
       item.options.forEach(option => {
         if (selected.includes(option.displayValue)) {
           final.push(option);
