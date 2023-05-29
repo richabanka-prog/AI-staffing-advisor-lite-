@@ -5,7 +5,7 @@ import FilterWidget from ".";
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
 import { TABLE_WIDGET_CONFIG } from "../../constants/AppConstants";
-import { onViewMore } from "../../Filters";
+import { onFilterChangeInViewMore } from "../../Filters";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -78,7 +78,7 @@ looker.plugins.visualizations.add({
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <FilterWidget data={data} config={filters} onFilterChange={onViewMore} />
+        <FilterWidget data={data} config={filters} onFilterChange={onFilterChangeInViewMore} />
       </div>,
       this._textElement
     );

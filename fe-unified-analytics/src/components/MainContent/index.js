@@ -44,13 +44,11 @@ function MainContent({
           : endOfMonth(new Date());
       toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
     }
-    console.log('adding dummy varaible filter')
     setIsFilterUpdated(true);
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
       Date: date,
       dateProjectedSpend: toEndDate,
-      customConfig: JSON.stringify({ data: 'dummy' }),
     });
   };
 
