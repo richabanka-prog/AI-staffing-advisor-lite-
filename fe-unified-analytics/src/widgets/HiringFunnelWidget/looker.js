@@ -71,20 +71,24 @@ looker.plugins.visualizations.add({
         console.log("data hiring funnel >>>>>>", data);
 
         console.log("filters", config);
-        console.log("query response hiring funnel", queryResponse);
 
-        let filters = null;
+        let configs = null;
         if (config.filtersConfig) {
-            filters = JSON.parse(config.filtersConfig)
+            configs = JSON.parse(config.filtersConfig)
         }
-        console.log('filter', filters)
+        console.log('filter', configs)
 
+        console.log("query response hiring funnel", queryResponse);
+        let filters = null
+        if (!!queryResponse.applied_filters?.["hiring_funnel.customConfig"].value) {
+            filters = JSON.parse(queryResponse.applied_filters?.["hiring_funnel.customConfig"].value)
+        }
         // Finally update the state with our new data
         this.chart = ReactDOM.render(
             <div style={{ width: '100%' }}>
                 <FontStyles />
                 <GlobalStyle />
-                <HiringFunnelWidget data={data} config={filters} onViewMore={onViewMore} />
+                <HiringFunnelWidget data={data} config={configs} filters={filters} onViewMore={onViewMore} />
             </div>,
             this._textElement
         );
