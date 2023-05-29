@@ -13,7 +13,7 @@ import {
 } from "../../helpers/commonHelper";
 
 import { StyledContainer, MainAppContainer, EmptyContainer } from "./styles";
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS, DASHBOARD_MAP } from "../../constants/AppConstants";
 
 import Modal from "../common/Modal";
 import Dialog from "../common/Dialog";
@@ -104,11 +104,18 @@ function MainApp() {
       }
       if (event.data?.type === "viewMore") {
         console.log("View more", event.data)
+        setLookerFilter({
+          ...lookerFilter,
+          [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards[event.data?.widget.dashboardKey].id
+        })
         setViewMoreDb(event.data?.widget)
         toggleDialog(true)
       }
     };
-  }, []);
+    return () => {
+      window.onmessage = null;
+    }
+  }, [dashboards]);
 
   if (!isDataLoaded) {
     return (
@@ -148,6 +155,7 @@ function MainApp() {
             <Modal onClose={() => toggleDialog(false)}>
               <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
                 <EmbeddedDashboard
+                  id={dashboards[viewMoreDb?.dashboardKey]?.id}
                   embedURL={embedURL}
                   lookerFilter={lookerFilter}
                   localWidgetFilters={localWidgetFilters}

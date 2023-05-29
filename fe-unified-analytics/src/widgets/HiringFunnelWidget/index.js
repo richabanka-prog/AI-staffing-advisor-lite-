@@ -17,6 +17,7 @@ import { constructFunnelChart, parseFunnelData, isNullData, getDrop } from "./he
 
 import Title from "../../components/common/Title";
 import EmptyText from "../../components/common/EmptyText";
+import { DASHBOARD_MAP } from "../../constants/AppConstants";
 
 const HiringFunnelWidget = ({ data, config, onViewMore }) => {
   const chartData = useMemo(() => {
@@ -47,7 +48,7 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
             config.showTitle && <Title text={config.title} />
           }
           {
-            config.viewMore && <Link onClick={onViewMore}>View more</Link>
+            config.viewMore && <Link onClick={() => onViewMore(DASHBOARD_MAP.hiringFunnel.dashboardKey)}>View more</Link>
           }
         </HeaderContainer>
         {!chartData ? (

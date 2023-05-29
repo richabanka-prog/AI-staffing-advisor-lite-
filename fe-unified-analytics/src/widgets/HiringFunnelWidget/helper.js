@@ -23,7 +23,7 @@ export const parseFunneData = (data) => {
 };
 
 export const getDrop = (value) => {
-  if (value === "null") {
+  if (!value || value === "null") {
     return "";
   }
 
