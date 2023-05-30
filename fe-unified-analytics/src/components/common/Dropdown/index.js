@@ -37,6 +37,29 @@ const Dropdown = ({
     }
   });
 
+  console.log(
+    `options,
+  selected,
+  idKey,
+  valueKey,
+  placeholder,
+  className,
+  onChange,
+  displayFormatter,
+  customOptionsContainerStyle,
+  customOptionStyle`,
+    options,
+    selected,
+    idKey,
+    valueKey,
+    placeholder,
+    className,
+    onChange,
+    displayFormatter,
+    customOptionsContainerStyle,
+    customOptionStyle
+  );
+
   return (
     <DropdownContainer className={className ? className : ""} ref={wrapperRef}>
       <Button
@@ -44,10 +67,11 @@ const Dropdown = ({
         onClick={() => toggleDropdown(!isDropdownActive)}
       >
         <Tooltip text={displayValue} position="bottom">
-          {
-            typeof displayFormatter(displayValue) === 'string' ? (displayValue.length > 25 ? `${displayValue.substring(0, 25)}...` : displayValue) :
-              displayFormatter(displayValue)
-          }
+          {typeof displayFormatter(displayValue) === "string"
+            ? displayValue.length > 25
+              ? `${displayValue.substring(0, 25)}...`
+              : displayValue
+            : displayFormatter(displayValue)}
         </Tooltip>
         <img src={arrowDownSolid} alt="down arrow" />
       </Button>
