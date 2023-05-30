@@ -52,3 +52,22 @@ export const Option = styled.div`
 export const Input = styled.input`
   cursor: ${props => props.disabled ? 'not-allowed' : 'pointer'};
 `;
+export const Button = styled.button`
+  border-radius: 0.4rem;
+  border: 1px solid #D0D5DD;
+  box-shadow: 0px 1px 2px rgba(16, 24, 40, 0.05);
+  padding: 0.7rem 1rem;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: ${props => props.type === "submit" ? "#FFFFFF" : "#344054"};
+  background-color: ${props => props.type === "submit" ? "#283593" : "#FFFFFF"};
+  cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
+`;
+export const Footer = styled.div`
+  border-top: 0.5px solid #E0E0E0;
+  padding: 0.9rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+`;
