@@ -1,12 +1,12 @@
 import { STATUS_OPTIONS } from "../../constants/AppConstants";
 
-const AGENCIES = [{ id: "", value: "All Instances" }];
+export const AGENCIES = [{ id: "", value: "All Instances" }];
 
-const CLIENTS = [{ id: "", value: "All Clients" }];
+export const CLIENTS = [{ id: "", value: "All Clients" }];
 
-const CAMPAIGNS = [{ id: "", value: "All Campaigns" }];
+export const CAMPAIGNS = [{ id: "", value: "All Campaigns" }];
 
-const JOB_GROUPS = [{ id: "", value: "All Job Groups" }];
+export const JOB_GROUPS = [{ id: "", value: "All Job Groups" }];
 
 export const getAgencyOptions = (hierarchyData) => {
   if (!hierarchyData || hierarchyData.length === 0) {
@@ -14,7 +14,9 @@ export const getAgencyOptions = (hierarchyData) => {
   }
 
   const activeAgencyOptions = hierarchyData.filter(
-    (hierarchyDataObj) => (hierarchyDataObj.status === STATUS_OPTIONS.ACTIVE || hierarchyDataObj.status === STATUS_OPTIONS.PAUSED)
+    (hierarchyDataObj) =>
+      hierarchyDataObj.status === STATUS_OPTIONS.ACTIVE ||
+      hierarchyDataObj.status === STATUS_OPTIONS.PAUSED
   );
   const mappedAgencyOptions = activeAgencyOptions.map((hierarchyDataObj) => ({
     ...hierarchyDataObj,
@@ -23,13 +25,26 @@ export const getAgencyOptions = (hierarchyData) => {
   return AGENCIES.concat(mappedAgencyOptions);
 };
 
-export const getClientOptions = (clientOptions) => {
+export const getClientOptions = (agencyFilter) => {
+  if (!agencyFilter) {
+    return CLIENTS;
+  }
+
+  const clientOptions = agencyFilter.reduce((acc, curr) => {
+    if (curr?.clients?.length > 0) {
+      acc = acc.concat(curr?.clients);
+    }
+    return acc;
+  }, []);
+
   if (!clientOptions || clientOptions.length === 0) {
     return CLIENTS;
   }
 
   const activeClientOptions = clientOptions.filter(
-    (companyDataObj) => (companyDataObj.status === STATUS_OPTIONS.ACTIVE || companyDataObj.status === STATUS_OPTIONS.PAUSED)
+    (companyDataObj) =>
+      companyDataObj.status === STATUS_OPTIONS.ACTIVE ||
+      companyDataObj.status === STATUS_OPTIONS.PAUSED
   );
 
   const mappedClientOptions = activeClientOptions.map((companyDataObj) => ({
@@ -39,13 +54,26 @@ export const getClientOptions = (clientOptions) => {
   return CLIENTS.concat(mappedClientOptions);
 };
 
-export const getCampaignOptions = (campaignOptions) => {
+export const getCampaignOptions = (clientFilter) => {
+  if (!clientFilter) {
+    return CAMPAIGNS;
+  }
+
+  const campaignOptions = clientFilter.reduce((acc, curr) => {
+    if (curr?.campaigns?.length > 0) {
+      acc = acc.concat(curr?.campaigns);
+    }
+    return acc;
+  }, []);
+
   if (!campaignOptions || campaignOptions.length === 0) {
     return CAMPAIGNS;
   }
 
   const activeCampaignOptions = campaignOptions.filter(
-    (campaignDataObj) => (campaignDataObj.status === STATUS_OPTIONS.ACTIVE || campaignDataObj.status === STATUS_OPTIONS.PAUSED)
+    (campaignDataObj) =>
+      campaignDataObj.status === STATUS_OPTIONS.ACTIVE ||
+      campaignDataObj.status === STATUS_OPTIONS.PAUSED
   );
 
   const mappedCampaignOptions = activeCampaignOptions.map(
@@ -58,13 +86,26 @@ export const getCampaignOptions = (campaignOptions) => {
   return CAMPAIGNS.concat(mappedCampaignOptions);
 };
 
-export const getJobGroupOptions = (jobGroupOptions) => {
+export const getJobGroupOptions = (campaignFilter) => {
+  if (!campaignFilter) {
+    return JOB_GROUPS;
+  }
+
+  const jobGroupOptions = campaignFilter.reduce((acc, curr) => {
+    if (curr?.jobGroups?.length > 0) {
+      acc = acc.concat(curr?.jobGroups);
+    }
+    return acc;
+  }, []);
+
   if (!jobGroupOptions || jobGroupOptions.length === 0) {
     return JOB_GROUPS;
   }
 
   const activeJobGroupOptions = jobGroupOptions.filter(
-    (jobGroupDataObj) => (jobGroupDataObj.status === STATUS_OPTIONS.ACTIVE || jobGroupDataObj.status === STATUS_OPTIONS.PAUSED)
+    (jobGroupDataObj) =>
+      jobGroupDataObj.status === STATUS_OPTIONS.ACTIVE ||
+      jobGroupDataObj.status === STATUS_OPTIONS.PAUSED
   );
 
   const mappedJobGroupOptions = activeJobGroupOptions.map(
