@@ -38,7 +38,7 @@ const HiringFunnelWidget = ({ data, config, filters, onViewMore }) => {
     }
 
     return null;
-  }, [data, config]);
+  }, [data, config, filters]);
 
   return (
     <HiringFunnelContainer>

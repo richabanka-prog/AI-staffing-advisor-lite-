@@ -19,15 +19,17 @@ const formatValueWithUnits = (value, type) => {
   return formatNumberThousandSeparatedWithoutCurrency(value);
 }
 
-const TableWidget = ({ data, config }) => {
+const TableWidget = ({ data, config, filters }) => {
   const [page, setPage] = useState(1);
 
   const filteredData = useMemo(() => {
     if (data?.length) {
-      return data.slice((page - 1) * 10, (page - 1) * 10 + 10);
+      return data
+        .filter(item => !!filters ? filters.find(i => item[config[0].dataTargetKey][config[0].dataValueKey].toLocaleLowerCase() === i.displayValue.toLocaleLowerCase()) : true)
+        .slice((page - 1) * 10, (page - 1) * 10 + 10);
     }
     return [];
-  }, [page, data]);
+  }, [page, data, filters]);
 
   const columns = useMemo(() => {
     if (!config?.length) {
@@ -39,9 +41,9 @@ const TableWidget = ({ data, config }) => {
   const tableData = useMemo(() => {
     if (!!filteredData?.length && !!config?.length) {
       let tData = [];
-      filteredData.forEach((item, index) => {
+      filteredData.forEach((item) => {
         tData.push({
-          id: index,
+          id: JSON.stringify(item),
           elements: config.map((md, mdi) => ({
             id: mdi + filteredData.length,
             element: formatValueWithUnits(item[md.dataTargetKey][md.dataValueKey], md.formatting)

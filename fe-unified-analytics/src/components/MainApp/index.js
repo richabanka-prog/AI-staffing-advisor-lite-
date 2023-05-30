@@ -154,7 +154,6 @@ function MainApp() {
                 <ViewMore
                   dbDetails={viewMoreDb}
                   dashboards={dashboards}
-                  embedURL={embedURL}
                 />
               </Dialog>
             </Modal>
