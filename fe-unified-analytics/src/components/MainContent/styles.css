@@ -4,6 +4,12 @@
   margin-left: -1.5rem;
 }
 
+.embeddedDashboard-1 {
+  height: 100vh;
+  width: calc(100vw + 3rem);
+  margin-left: -1.5rem;
+}
+
 .MainContent {
   display: flex;
   flex-direction: column;
