@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 
-import { FilterWidgetContainer, Header, GroupContainer, GroupTitle, Option, Options, Selection, Input } from './styles'
+import { FilterWidgetContainer, Header, GroupContainer, GroupTitle, Option, Options, Selection, Input, Button, Footer } from './styles'
 
 const FilterWidget = ({ data, config, onFilterChange }) => {
   const [selected, setSelected] = useState([]);
@@ -28,6 +28,10 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
     console.log('selected', final)
   }
 
+  const onReset = () => {
+    setSelected([])
+  }
+
   const filterConfig = useMemo(() => {
     if (config.type === "hiringFunnel") {
       return {
@@ -51,7 +55,6 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
     <FilterWidgetContainer>
       <Header>
         {filterConfig.title && filterConfig.title}
-        <button onClick={onSubmit}>Apply</button>
       </Header>
       {filterConfig.maxSelection && <Selection>{`Maximum selection : ${filterConfig.maxSelection}`}</Selection>}
       {
@@ -67,6 +70,7 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
                     <Input
                       type={item.inputType}
                       id={option.displayValue}
+                      checked={selected.includes(option.displayValue)}
                       name={item.name}
                       disabled={!selected.includes(option.displayValue) && selected.length === 8}
                       onChange={() => handleSelect(option.displayValue)}
@@ -79,6 +83,20 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
           </GroupContainer>
         ))
       }
+      <Footer>
+        <Button
+          type="submit"
+          disabled={selected.length === 0}
+          onClick={onSubmit}
+        >
+          Apply
+        </Button>
+        <Button
+          onClick={onReset}
+        >
+          Reset
+        </Button>
+      </Footer>
     </FilterWidgetContainer>
   );
 }
