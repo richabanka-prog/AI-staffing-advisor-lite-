@@ -39,7 +39,7 @@ const ViewMore = ({
       })
       const lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       console.log("initialising view more dashboard", lookerUrl, dbId)
-      LookerEmbedSDK.init(lookerUrl);
+      LookerEmbedSDK.init(`https://${lookerUrl}`);
       LookerEmbedSDK.createDashboardWithId(dbId)
         .appendTo(document.getElementById("view-more-db"))
         .withClassName("embeddedDashboard-1")
