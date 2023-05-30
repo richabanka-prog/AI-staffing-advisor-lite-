@@ -6,6 +6,9 @@ export const DialogContainer = styled.div`
   min-width: 70vw;
   animation: slideInFromRight 0.3s ease-out;
   padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 
   @keyframes slideInFromRight {
     0% {

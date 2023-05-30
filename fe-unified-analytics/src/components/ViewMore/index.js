@@ -1,20 +1,29 @@
 import React, { useEffect, useState } from 'react';
 
 import { ViewMoreContainer } from './styles'
-import EmbeddedDashboard from '../EmbeddedDashboard';
 
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { LookerEmbedSDK } from '@looker/embed-sdk';
 
+const getLookerFilteWithoutDashboardId = (lookerFilter) => {
+  if (!lookerFilter) return {};
+  const lookerFilterCopy = { ...lookerFilter };
+  delete lookerFilterCopy[LOOKER_FILTER_KEYS.DASHBOARD_ID];
+  return lookerFilterCopy;
+};
+
 const ViewMore = ({
   dashboards,
   dbDetails,
-  embedURL,
 }) => {
-  const [isFilterUpdated, toggleFilterUpdate] = useState(false);
-  const [localWidgetFilters, setLocalWidgetFilters] = useState(null);
+  const [dashboard, setDashboard] = useState(null);
   const [lookerFilters, setLookerFilters] = useState(null);
   const [dbId, setDbId] = useState("")
+
+  const setupDashboard = (d) => {
+    console.log('view more dashboard setup done')
+    setDashboard(d);
+  }
 
   useEffect(() => {
     console.log('setting id for view more', dashboards?.[dbDetails.dashboardKey]?.id, dbDetails, dashboards)
@@ -24,28 +33,35 @@ const ViewMore = ({
   }, [dashboards, dbId])
 
   useEffect(() => {
-    setLookerFilters({
-      [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dbId
-    })
-
-    // Change dashboard id accordingly
-    LookerEmbedSDK.init("https://looker.analytics.joveo.com");
-    LookerEmbedSDK.createDashboardWithId("ui_client_dashboard_prod::view_more_hiring_funnel_pre_prod")
-    .appendTo(document.getElementById("view-more-1"))
-    .withClassName("embeddedDashboard-1")
-    // .withFilters(getLookerFilteWithoutDashboardId(lookerFilter))
-    .build()
-    .connect()
-    .then(setupDashboard)
-    .catch((error) => {
-      console.error("An unexpected error occurred", error);
-    });
+    if (!!dbId) {
+      setLookerFilters({
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dbId
+      })
+      const lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
+      console.log("initialising view more dashboard", lookerUrl, dbId)
+      LookerEmbedSDK.init(lookerUrl);
+      LookerEmbedSDK.createDashboardWithId(dbId)
+        .appendTo(document.getElementById("view-more-db"))
+        .withClassName("embeddedDashboard-1")
+        .build()
+        .connect()
+        .then(setupDashboard)
+        .catch((error) => {
+          console.error("An unexpected error occurred", error);
+        });
+    }
   }, [dbId])
 
-
-  const setupDashboard = (d) => {
-    console.log('view more dashboard setup done')
-  }
+  useEffect(() => {
+    console.log('looker filters', lookerFilters);
+    console.log('dashboard', dashboard);
+    if (!!lookerFilters && !!dashboard) {
+      dashboard.updateFilters({
+        ...lookerFilters
+      })
+      dashboard.run()
+    }
+  }, [lookerFilters])
 
   useEffect(() => {
     function listener(event) {
@@ -68,15 +84,7 @@ const ViewMore = ({
 
   return (
     <ViewMoreContainer>
-      {/* <EmbeddedDashboard
-        id={dbId}
-        embedURL={embedURL}
-        lookerFilter={lookerFilters}
-        localWidgetFilters={localWidgetFilters}
-        isFilterUpdated={isFilterUpdated}
-      /> */}
-
-      <div id="view-more-1"></div>
+      <div id="view-more-db" />
     </ViewMoreContainer>
   );
 }

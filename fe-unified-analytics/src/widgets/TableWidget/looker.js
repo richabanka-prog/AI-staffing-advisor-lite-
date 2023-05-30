@@ -73,6 +73,12 @@ looker.plugins.visualizations.add({
     }
     console.log("metadata", metadata);
 
+    console.log("query response table widget", queryResponse);
+    let filters = null
+    if (!!queryResponse.applied_filters?.["hiring_funnel.customConfig"]?.value) {
+      filters = JSON.parse(queryResponse.applied_filters["hiring_funnel.customConfig"].value)
+    }
+
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%", padding: "0.4rem 1.5rem 0.8rem" }}>
@@ -81,6 +87,7 @@ looker.plugins.visualizations.add({
         <TableWidget
           data={data}
           config={metadata}
+          filters={filters}
         />
       </div>,
       this._textElement
