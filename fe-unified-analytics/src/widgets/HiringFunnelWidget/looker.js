@@ -81,7 +81,7 @@ looker.plugins.visualizations.add({
         console.log("query response hiring funnel", queryResponse);
         let filters = null
         if (!!queryResponse.applied_filters?.["hiring_funnel.customConfig"].value) {
-            filters = JSON.parse(queryResponse.applied_filters?.["hiring_funnel.customConfig"].value)
+            filters = JSON.parse(queryResponse.applied_filters?.["hiring_funnel.customConfig"]?.value)
         }
         // Finally update the state with our new data
         this.chart = ReactDOM.render(
