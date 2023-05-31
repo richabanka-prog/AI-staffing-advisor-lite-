@@ -27,7 +27,7 @@ const HiringFunnelWidget = ({ data, config, filters, onViewMore }) => {
         return null;
       }
 
-      const parsed = parseFunnelData(data, config.dataConfig, filters);
+      const parsed = parseFunnelData(data, config?.dataConfig, filters);
       const stats = parsed.stats;
       const options = constructFunnelChart(parsed.parsedData);
 
@@ -48,7 +48,7 @@ const HiringFunnelWidget = ({ data, config, filters, onViewMore }) => {
             config.showTitle && <Title text={config.title} />
           }
           {
-            config.viewMore && <Link onClick={() => onViewMore(DASHBOARD_MAP.hiringFunnel.dashboardKey)}>View more</Link>
+            (config.viewMore && !isNullData(data)) && <Link onClick={() => onViewMore(DASHBOARD_MAP.hiringFunnel.dashboardKey)}>View more</Link>
           }
         </HeaderContainer>
         {!chartData ? (
