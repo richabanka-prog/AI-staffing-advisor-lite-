@@ -15,7 +15,7 @@ import Subheader from "../Subheader";
 import SubheaderData from "../SubheaderData";
 import EmbeddedDashboard from "../EmbeddedDashboard";
 
-import { formatDate } from "../../constants/AppConstants";
+import { DATE_OPTIONS, formatDate } from "../../constants/AppConstants";
 
 function MainContent({
   id,
@@ -32,7 +32,7 @@ function MainContent({
   const [selectedDate, setSelectedDate] = useState(null);
 
   const onDateChange = (date, option) => {
-    console.log('in date change')
+    console.log('in date change', date)
     let toEndDate = date;
     if (option.key === "this week" || option.key === "this month") {
       const start =
@@ -44,6 +44,12 @@ function MainContent({
           ? endOfWeek(new Date(), { weekStartsOn: 1 })
           : endOfMonth(new Date());
       toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
+    }
+    if (option.key === "custom") {
+      const dateOption = DATE_OPTIONS.find(item => item.key === "this month")
+      if (date === dateOption.getDateFilterString()) {
+        toEndDate = dateOption.getDateFilterStringTillEnd()
+      }
     }
     setIsFilterUpdated(true);
     setSearchParams({
