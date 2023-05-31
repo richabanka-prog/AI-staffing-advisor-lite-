@@ -2,6 +2,8 @@ import React, { useMemo, useState } from 'react';
 
 import { FilterWidgetContainer, Header, GroupContainer, GroupTitle, Option, Options, Selection, Input, Button, Footer } from './styles'
 
+import Checkbox from '../../components/common/Checkbox';
+
 const FilterWidget = ({ data, config, onFilterChange }) => {
   const [selected, setSelected] = useState([]);
 
@@ -67,15 +69,15 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
               {
                 item.options.map(option => (
                   <Option key={option.displayValue}>
-                    <Input
+                    <Checkbox
                       type={item.inputType}
                       id={option.displayValue}
+                      label={option.displayValue}
                       checked={selected.includes(option.displayValue)}
                       name={item.name}
                       disabled={!selected.includes(option.displayValue) && selected.length === 8}
                       onChange={() => handleSelect(option.displayValue)}
                     />
-                    <label htmlFor={option.displayValue}>{option.displayValue}</label>
                   </Option>
                 ))
               }
