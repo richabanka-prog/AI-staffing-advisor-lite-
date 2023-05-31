@@ -1,4 +1,10 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import { arrowDownSolid, search, cross } from "../../../assets/icons";
 import useOnClickOutside from "../../../utils/useOnClickOutside";
@@ -19,6 +25,7 @@ import {
   TitleText,
   SearchImg,
   DropdownSubText,
+  EmptySearchResult,
 } from "./styles";
 
 const MultiSelectDropdown = ({
@@ -34,15 +41,18 @@ const MultiSelectDropdown = ({
   customOptionStyle = {},
   dropdownSubtextVisible,
 }) => {
+  const initialSelectedOptionIdList = selected.split(",");
   const [isDropdownActive, toggleDropdown] = useState(false);
-  const [selectedOptions, setSelectedOptions] = useState(selected);
+  const [selectedOptions, setSelectedOptions] = useState(
+    initialSelectedOptionIdList
+  );
   const [searchValue, setSearchValue] = useState("");
 
   const wrapperRef = useRef(null);
 
   const allOptionsRef = useRef(null);
 
-  const isSomeOptionsSelected = useMemo(() => {
+  const isSomeOptionsSelected = useCallback(() => {
     if (selectedOptions.length === options.length) {
       return false;
     }
@@ -52,11 +62,12 @@ const MultiSelectDropdown = ({
     }
 
     return true;
-  }, [selectedOptions, options]);
+  }, [selectedOptions.length, options.length]);
 
   useEffect(() => {
     if (allOptionsRef.current) {
-      if (isSomeOptionsSelected) {
+      const someOptionSelected = isSomeOptionsSelected();
+      if (someOptionSelected) {
         allOptionsRef.current.indeterminate = true;
       } else {
         allOptionsRef.current.indeterminate = false;
@@ -64,23 +75,21 @@ const MultiSelectDropdown = ({
     }
   }, [isSomeOptionsSelected, isDropdownActive]);
 
-  const isAllSelected = () => {
-    const allSelected = selected.some(
-      (selectedOption) => selectedOption.id === ""
-    );
-    return allSelected;
-  };
-
   useEffect(() => {
-    const allSelected = isAllSelected();
+    const allSelected = selected
+      .split(",")
+      .some((selectedOption) => selectedOption === "");
     if (allSelected) {
-      setSelectedOptions(options);
+      const allOptionsIdList = options.map((option) => option[idKey]);
+      setSelectedOptions(allOptionsIdList);
+    } else {
+      setSelectedOptions(selected.split(","));
     }
-  }, [options]);
+  }, [options, selected, idKey]);
 
   const handleOptionClick = (option) => {
     const isOptionSelected = selectedOptions.some(
-      (selectedOption) => selectedOption[idKey] === option[idKey]
+      (selectedOption) => selectedOption === option[idKey]
     );
 
     const selectedOption = options.find(
@@ -93,21 +102,22 @@ const MultiSelectDropdown = ({
       } else {
         const updatedOptions = selectedOptions.filter(
           (selectedOption) =>
-            selectedOption[idKey] !== option[idKey] &&
-            selectedOption[idKey] !== ""
+            selectedOption !== option[idKey] && selectedOption !== ""
         );
         setSelectedOptions(updatedOptions);
       }
     } else {
       if (selectedOption[idKey] === "") {
-        setSelectedOptions(options);
+        const allOptionsIdList = options.map((option) => option[idKey]);
+        setSelectedOptions(allOptionsIdList);
       } else {
-        const updatedSelectedOptions = [...selectedOptions, option];
+        const updatedSelectedOptions = selectedOptions.concat(option[idKey]);
         if (
           options.length > 1 &&
           updatedSelectedOptions.length === options.length - 1
         ) {
-          setSelectedOptions(options);
+          const allOptionsIdList = options.map((option) => option[idKey]);
+          setSelectedOptions(allOptionsIdList);
         } else {
           setSelectedOptions(updatedSelectedOptions);
         }
@@ -116,12 +126,12 @@ const MultiSelectDropdown = ({
   };
 
   const handleApply = () => {
-    onChange(selectedOptions);
+    onChange(selectedOptions.join(","));
     closeDropdown();
   };
 
   const handleCancel = () => {
-    setSelectedOptions(selected);
+    setSelectedOptions(selected.split(","));
     closeDropdown();
   };
 
@@ -147,7 +157,27 @@ const MultiSelectDropdown = ({
   });
 
   const isDropdownSubTextVisible = () => {
-    return selected.every((option) => !!option[idKey]);
+    return selected.split(",").every((option) => !!option);
+  };
+
+  const isOptionSelected = (option) => {
+    return selectedOptions.some(
+      (selectedOption) => selectedOption === option[idKey]
+    );
+  };
+
+  const getDropdownControlText = () => {
+    const selectedIdList = selected.split(",");
+    const firstSelectedDropdownItem = options.find(
+      (option) => option[idKey] === selectedIdList[0]
+    );
+    return firstSelectedDropdownItem.length > 25
+      ? `${firstSelectedDropdownItem.value.substring(0, 25)}...`
+      : `${firstSelectedDropdownItem.value} ${
+          selectedIdList.length > 1 && isDropdownSubTextVisible()
+            ? `+${selectedIdList.length - 1}`
+            : ""
+        }`;
   };
 
   return (
@@ -159,15 +189,7 @@ const MultiSelectDropdown = ({
         active={isDropdownActive}
         onClick={() => toggleDropdown(!isDropdownActive)}
       >
-        <span>
-          {selected[0][valueKey].length > 25
-            ? `${selected[0][valueKey].substring(0, 25)}...`
-            : `${selected[0][valueKey]} ${
-                selected.length > 1 && isDropdownSubTextVisible()
-                  ? `+${selected.length - 1}`
-                  : ""
-              }`}
-        </span>
+        <span>{getDropdownControlText()}</span>
         <img src={arrowDownSolid} alt="down arrow" />
       </DropdownControl>
       {isDropdownActive && (
@@ -186,30 +208,33 @@ const MultiSelectDropdown = ({
             />
           </DropdownSearch>
           <DropdownOptions style={customOptionsContainerStyle}>
-            {filteredOptions.map((option) => (
-              <Option
-                key={option[idKey]}
-                style={customOptionStyle}
-                onClick={() => handleOptionClick(option)}
-              >
-                <CheckboxContainer onClick={() => handleOptionClick(option)}>
-                  <Checkbox
-                    type="checkbox"
-                    checked={selectedOptions.some(
-                      (selectedOption) =>
-                        selectedOption[idKey] === option[idKey]
-                    )}
-                    id={"id" + option[idKey]}
-                    ref={option[idKey] === "" ? allOptionsRef : null}
-                    onChange={() => handleOptionClick(option)}
-                  />
-                  <label id={"id" + option[idKey]} />
-                  <span htmlFor={"id" + option[idKey]}>{option[valueKey]}</span>
-                </CheckboxContainer>
-              </Option>
-            ))}
+            {filteredOptions.length > 0 ? (
+              filteredOptions.map((option) => (
+                <Option
+                  key={option[idKey]}
+                  style={customOptionStyle}
+                  onClick={() => handleOptionClick(option)}
+                >
+                  <CheckboxContainer>
+                    <Checkbox
+                      type="checkbox"
+                      checked={isOptionSelected(option)}
+                      id={"id" + option[idKey]}
+                      ref={option[idKey] === "" ? allOptionsRef : null}
+                      onChange={() => handleOptionClick(option)}
+                    />
+                    <label id={"id" + option[idKey]} />
+                    <span htmlFor={"id" + option[idKey]}>
+                      {option[valueKey]}
+                    </span>
+                  </CheckboxContainer>
+                </Option>
+              ))
+            ) : (
+              <EmptySearchResult>No results found</EmptySearchResult>
+            )}
           </DropdownOptions>
-          <ButtonsWrapper>
+          <ButtonsWrapper className={filteredOptions.length === 0 && "hidden"}>
             <CancelButton onClick={handleCancel}>Cancel</CancelButton>
             <ApplyButton
               onClick={handleApply}

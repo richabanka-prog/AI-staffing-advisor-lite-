@@ -8,10 +8,6 @@ import {
   getClientOptions,
   getCampaignOptions,
   getJobGroupOptions,
-  CLIENTS,
-  JOB_GROUPS,
-  CAMPAIGNS,
-  AGENCIES,
 } from "./helper";
 
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
@@ -36,50 +32,40 @@ const NavBarFilter = ({
     [hierarchyData]
   );
 
-  const [agencyFilter, setAgencyFilter] = useState(AGENCIES);
+  const [agencyFilter, setAgencyFilter] = useState("");
+  const [clientFilter, setClientFilter] = useState("");
+  const [campaignFilter, setCampaignFilter] = useState("");
+  const [jobGroupFilter, setJobGroupFilter] = useState("");
 
   const clientOptions = useMemo(
-    () => getClientOptions(agencyFilter),
-    [agencyFilter]
+    () => getClientOptions(agencyFilter, agencyOptions),
+    [agencyFilter, agencyOptions]
   );
-
-  const [clientFilter, setClientFilter] = useState(CLIENTS);
 
   const campaignOptions = useMemo(
-    () => getCampaignOptions(clientFilter),
-    [clientFilter]
+    () => getCampaignOptions(clientFilter, clientOptions),
+    [clientFilter, clientOptions]
   );
-
-  const [campaignFilter, setCampaignFilter] = useState(CAMPAIGNS);
 
   const jobGroupOptions = useMemo(
-    () => getJobGroupOptions(campaignFilter),
-    [campaignFilter]
+    () => getJobGroupOptions(campaignFilter, campaignOptions),
+    [campaignFilter, campaignOptions]
   );
 
-  const [jobGroupFilter, setJobGroupFilter] = useState(JOB_GROUPS);
+  const isClientDropdownVisible = () => !!agencyFilter;
 
-  const isClientDropdownVisible = () =>
-    !!agencyFilter && agencyFilter.some((filter) => filter.id !== "");
+  const isCampaignDropdownVisible = () => !!clientFilter;
 
-  const isCampaignDropdownVisible = () =>
-    !!clientFilter && clientFilter.some((filter) => filter.id !== "");
-
-  const isJobGroupDropdownVisible = () =>
-    !!campaignFilter && campaignFilter.some((filter) => filter.id !== "");
+  const isJobGroupDropdownVisible = () => !!campaignFilter;
 
   const handleAgencyFilterChange = (selectedAgencyFilters) => {
     let selectedIds = "";
-    const allOptionSelected = selectedAgencyFilters.some(
-      (option) => option.id === ""
-    );
+    const allAgenciesSelected = selectedAgencyFilters
+      .split(",")
+      .some((agencyId) => agencyId === "");
 
-    if (!allOptionSelected) {
-      const selectedIdList = selectedAgencyFilters
-        .map((filter) => filter.id)
-        .join(",");
-
-      selectedIds = selectedIdList;
+    if (!allAgenciesSelected) {
+      selectedIds = selectedAgencyFilters;
     }
 
     setIsFilterUpdated(true);
@@ -92,23 +78,19 @@ const NavBarFilter = ({
       [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.client?.id,
     });
     setAgencyFilter(selectedAgencyFilters);
-    setClientFilter(CLIENTS);
-    setCampaignFilter(CAMPAIGNS);
-    setJobGroupFilter(JOB_GROUPS);
+    setClientFilter("");
+    setCampaignFilter("");
+    setJobGroupFilter("");
   };
 
   const handleClientFilterChange = (selectedClientFilters) => {
     let selectedIds = "";
-    const allOptionSelected = selectedClientFilters.some(
-      (option) => option.id === ""
-    );
+    const allClientsSelected = selectedClientFilters
+      .split(",")
+      .some((clientId) => clientId === "");
 
-    if (!allOptionSelected) {
-      const selectedIdList = selectedClientFilters
-        .map((filter) => filter.id)
-        .join(",");
-
-      selectedIds = selectedIdList;
+    if (!allClientsSelected) {
+      selectedIds = selectedClientFilters;
     }
 
     setIsFilterUpdated(true);
@@ -120,22 +102,18 @@ const NavBarFilter = ({
       [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.client?.id,
     });
     setClientFilter(selectedClientFilters);
-    setCampaignFilter(CAMPAIGNS);
-    setJobGroupFilter(JOB_GROUPS);
+    setCampaignFilter("");
+    setJobGroupFilter("");
   };
 
   const handleCampaignFilterChange = (selectedCampaignFilters) => {
     let selectedIds = "";
-    const allOptionSelected = selectedCampaignFilters.some(
-      (option) => option.id === ""
-    );
+    const allCampaignsSelected = selectedCampaignFilters
+      .split(",")
+      .some((campaignId) => campaignId === "");
 
-    if (!allOptionSelected) {
-      const selectedIdList = selectedCampaignFilters
-        .map((filter) => filter.id)
-        .join(",");
-
-      selectedIds = selectedIdList;
+    if (!allCampaignsSelected) {
+      selectedIds = selectedCampaignFilters;
     }
 
     setIsFilterUpdated(true);
@@ -148,21 +126,17 @@ const NavBarFilter = ({
         : dashboards?.client?.id,
     });
     setCampaignFilter(selectedCampaignFilters);
-    setJobGroupFilter(JOB_GROUPS);
+    setJobGroupFilter("");
   };
 
   const handleJobGroupFilterChange = (selectedJobGroupFilters) => {
     let selectedIds = "";
-    const allOptionSelected = selectedJobGroupFilters.some(
-      (option) => option.id === ""
-    );
+    const allJobGroupsSelected = selectedJobGroupFilters
+      .split(",")
+      .some((jobGroupId) => jobGroupId === "");
 
-    if (!allOptionSelected) {
-      const selectedIdList = selectedJobGroupFilters
-        .map((filter) => filter.id)
-        .join(",");
-
-      selectedIds = selectedIdList;
+    if (!allJobGroupsSelected) {
+      selectedIds = selectedJobGroupFilters;
     }
 
     setIsFilterUpdated(true);
@@ -189,65 +163,77 @@ const NavBarFilter = ({
         const selectedAgencyIdList = agencyId
           .split(",")
           .filter((id) => id !== "");
-        const selectedOptions = agencyOptions.filter((item) =>
-          selectedAgencyIdList.includes(item.id)
-        );
-        setAgencyFilter(
-          selectedOptions.length > 0 ? selectedOptions : AGENCIES
-        );
+        const selectedAgencies = agencyOptions
+          .filter((item) => selectedAgencyIdList.includes(item.id) && !!item.id)
+          .map((agency) => agency.id)
+          .join(",");
+        setAgencyFilter(selectedAgencies);
         setLastChangedFilter("agency");
       } else {
-        setAgencyFilter(AGENCIES);
+        setAgencyFilter("");
       }
       if (clientId) {
         const selectedClientIdList = clientId
           .split(",")
           .filter((id) => id !== "");
-        const selectedOptions = clientOptions.filter((item) =>
-          selectedClientIdList.includes(item.id)
-        );
-        setClientFilter(selectedOptions.length > 0 ? selectedOptions : CLIENTS);
+        const selectedClients = clientOptions
+          .filter((item) => selectedClientIdList.includes(item.id) && !!item.id)
+          .map((client) => client.id)
+          .join(",");
+        setClientFilter(selectedClients);
         setLastChangedFilter("client");
       } else {
-        setClientFilter(CLIENTS);
+        setClientFilter("");
       }
       if (campaignId) {
         const selectedCampaignIdList = campaignId
           .split(",")
           .filter((id) => id !== "");
-        const selectedOptions = campaignOptions.filter((item) =>
-          selectedCampaignIdList.includes(item.id)
-        );
-        setCampaignFilter(
-          selectedOptions.length > 0 ? selectedOptions : CAMPAIGNS
-        );
+        const selectedCampaigns = campaignOptions
+          .filter(
+            (item) => selectedCampaignIdList.includes(item.id) && !!item.id
+          )
+          .map((campaign) => campaign.id)
+          .join(",");
+        setCampaignFilter(selectedCampaigns);
         setLastChangedFilter("campaign");
       } else {
-        setCampaignFilter(CAMPAIGNS);
+        setCampaignFilter("");
       }
       if (jobGroupId) {
         const selectedJobGroupIdList = jobGroupId
           .split(",")
           .filter((id) => id !== "");
-        const selectedOptions = jobGroupOptions.filter((item) =>
-          selectedJobGroupIdList.includes(item.id)
-        );
-        setJobGroupFilter(
-          selectedOptions.length > 0 ? selectedOptions : JOB_GROUPS
-        );
+        const selectedJobGroups = jobGroupOptions
+          .filter(
+            (item) => selectedJobGroupIdList.includes(item.id) && !!item.id
+          )
+          .map((jobGroup) => jobGroup.id)
+          .join(",");
+        setJobGroupFilter(selectedJobGroups);
         setLastChangedFilter("jobGroup");
       } else {
-        setJobGroupFilter(JOB_GROUPS);
+        setJobGroupFilter("");
       }
     }
-  }, [lookerFilter]);
+  }, [
+    lookerFilter,
+    agencyOptions,
+    clientOptions,
+    jobGroupOptions,
+    campaignOptions,
+  ]);
 
   const isInstanceDropdownSubtextVisible = () => {
-    const instanceDropdownSubtextVisible = agencyFilter.filter(
-      (option) => option.id === ""
-    ).length;
-    return instanceDropdownSubtextVisible === 0;
+    const allInstanceSelected = agencyFilter
+      .split(",")
+      .some((id) => id === "").length;
+    return !allInstanceSelected;
   };
+
+  if (!hierarchyData) {
+    return null;
+  }
 
   return (
     <FilterContainer>

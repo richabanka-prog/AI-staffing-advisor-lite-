@@ -126,6 +126,10 @@ export const ButtonsWrapper = styled.div`
   margin: 1rem auto;
   display: flex;
   justify-content: space-evenly;
+
+  &.hidden {
+    display: none;
+  }
 `;
 
 export const ApplyButton = styled.button`
@@ -160,7 +164,7 @@ export const DropdownTitle = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.7rem 1.5rem;
+  padding: 1rem 1.5rem;
   background-color: #ffffff;
 
   img {
@@ -208,4 +212,12 @@ export const DropdownSubText = styled.div`
   font-size: 0.75rem;
   line-height: 1.25rem;
   color: #9fa6b2;
+`;
+
+export const EmptySearchResult = styled.p`
+  padding: 0.5rem;
+  height: 7rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 `;

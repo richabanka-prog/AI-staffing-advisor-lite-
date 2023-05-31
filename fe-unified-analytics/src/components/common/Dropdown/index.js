@@ -37,29 +37,6 @@ const Dropdown = ({
     }
   });
 
-  console.log(
-    `options,
-  selected,
-  idKey,
-  valueKey,
-  placeholder,
-  className,
-  onChange,
-  displayFormatter,
-  customOptionsContainerStyle,
-  customOptionStyle`,
-    options,
-    selected,
-    idKey,
-    valueKey,
-    placeholder,
-    className,
-    onChange,
-    displayFormatter,
-    customOptionsContainerStyle,
-    customOptionStyle
-  );
-
   return (
     <DropdownContainer className={className ? className : ""} ref={wrapperRef}>
       <Button
