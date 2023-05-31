@@ -68,7 +68,7 @@ export const constructChart = (
         name: displayKey1,
         type: "column",
         color: "#96A0FF",
-        yAxis: 1,
+        yAxis: 0,
         data: sortedData.map((spend) => ({
           x: Date.parse(
             spend["job_count_derived_table.event_publisher_date"].value
@@ -80,6 +80,7 @@ export const constructChart = (
         name: displayKey2,
         type: "spline",
         color: "#525DC2",
+        yAxis: 1,
         marker: {
           enabled: !!data && data.length === 1,
         },
@@ -111,9 +112,9 @@ export const constructChart = (
           y:
             job[valueKey1].value && job[valueKey2].value
               ? job[valueKey1].value /
-                (valueKey2.includes("CTA")
-                  ? Number(job[valueKey2].rendered.split("%")[0])
-                  : job[valueKey2].value)
+              (valueKey2.includes("CTA")
+                ? Number(job[valueKey2].rendered.split("%")[0])
+                : job[valueKey2].value)
               : 0,
         })),
       },
@@ -195,20 +196,21 @@ export const constructChart = (
           },
         },
         title: {
-          enabled: false,
+          text: displayKey1,
+          enabled: !isRatio
         },
-        opposite: true,
       },
       {
         title: {
-          enabled: false,
+          text: displayKey2,
+          enabled: !isRatio
         },
         labels: {
           style: {
             color: "#777777",
           },
         },
-        opposite: false,
+        opposite: true,
       },
     ],
     legend: {
