@@ -7,7 +7,7 @@ import {
 } from "../../utils/helpers";
 import ChartTooltip from "../../components/common/ChartTooltip";
 
-const colors = ["#7FC485", "#4DCFE1", "#5C6BC0", "#64B4F6", "#9FA6B2"];
+const colors = ["#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
 
 export const parseSpends = (data) => {
   const publishers = Object.keys(data[0].cumulat_spend);

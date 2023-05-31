@@ -1,6 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
-import { FilterWidgetContainer, Header, GroupContainer, GroupTitle, Option, Options, Selection, Input, Button, Footer } from './styles'
+import { FilterWidgetContainer, Header, GroupContainer, GroupTitle, Option, Options, Selection, Button, Footer, EmptyContainer } from './styles'
+
+import Checkbox from '../../components/common/Checkbox';
+import EmptyText from '../../components/common/EmptyText';
 
 const FilterWidget = ({ data, config, onFilterChange }) => {
   const [selected, setSelected] = useState([]);
@@ -33,23 +36,34 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
   }
 
   const filterConfig = useMemo(() => {
-    if (config.type === "hiringFunnel") {
+    if (config.type === "hiringFunnel" && data?.length > 0) {
       return {
         ...config,
         groups: [
           {
             ...config.groups[0],
-            options: data.slice(0, 3).map((item) => ({ displayValue: item[config.groups[0].titleTargetKey][config.groups[0].titleValueKey] }))
+            options: data?.slice(0, 3).map((item) => ({ displayValue: item[config.groups[0].titleTargetKey][config.groups[0].titleValueKey] }))
           },
           {
             ...config.groups[1],
-            options: data.slice(3).map((item) => ({ displayValue: item[config.groups[0].titleTargetKey][config.groups[0].titleValueKey] }))
+            options: data?.slice(3).map((item) => ({ displayValue: item[config.groups[0].titleTargetKey][config.groups[0].titleValueKey] }))
           }
         ]
       }
     }
     return config;
   }, [data, config])
+
+  useEffect(() => {
+    if (filterConfig.maxSelection && !!filterConfig.groups && selected.length === 0) {
+      if (filterConfig.groups[0].options && filterConfig.groups[1].options) {
+        setSelected([
+          ...filterConfig.groups[0].options.map(item => item.displayValue),
+          ...filterConfig.groups[1].options.map(item => item.displayValue)
+        ].filter(Boolean).slice(0, config.maxSelection))
+      }
+    }
+  }, [filterConfig.maxSelection, filterConfig.groups, selected])
 
   return (
     <FilterWidgetContainer>
@@ -58,45 +72,58 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
       </Header>
       {filterConfig.maxSelection && <Selection>{`Maximum selection : ${filterConfig.maxSelection}`}</Selection>}
       {
-        filterConfig.groups.map((item) => (
-          <GroupContainer key={item.name}>
-            {
-              item.name && <GroupTitle>{item.name}</GroupTitle>
-            }
-            <Options>
-              {
-                item.options.map(option => (
-                  <Option key={option.displayValue}>
-                    <Input
-                      type={item.inputType}
-                      id={option.displayValue}
-                      checked={selected.includes(option.displayValue)}
-                      name={item.name}
-                      disabled={!selected.includes(option.displayValue) && selected.length === 8}
-                      onChange={() => handleSelect(option.displayValue)}
-                    />
-                    <label htmlFor={option.displayValue}>{option.displayValue}</label>
-                  </Option>
-                ))
-              }
-            </Options>
-          </GroupContainer>
-        ))
+        !data?.length && (
+          <EmptyContainer>
+            <EmptyText />
+          </EmptyContainer>
+        )
       }
-      <Footer>
-        <Button
-          type="submit"
-          disabled={selected.length === 0}
-          onClick={onSubmit}
-        >
-          Apply
-        </Button>
-        <Button
-          onClick={onReset}
-        >
-          Reset
-        </Button>
-      </Footer>
+      {
+        !!data?.length && (
+          filterConfig && filterConfig.groups.map((item) => (
+            <GroupContainer key={item.name}>
+              {
+                item.name && <GroupTitle>{item.name}</GroupTitle>
+              }
+              <Options>
+                {
+                  !!item?.options && (
+                    item.options.map(option => (
+                      <Option key={option.displayValue}>
+                        <Checkbox
+                          type={item.inputType}
+                          id={option.displayValue}
+                          label={option.displayValue}
+                          checked={selected.includes(option.displayValue)}
+                          name={item.name}
+                          disabled={!selected.includes(option.displayValue) && selected.length === 8}
+                          onChange={() => handleSelect(option.displayValue)}
+                        />
+                      </Option>
+                    )))
+                }
+              </Options>
+            </GroupContainer>
+          )))
+      }
+      {
+        data?.length > 0 && (
+          <Footer>
+            <Button
+              type="submit"
+              disabled={selected.length === 0}
+              onClick={onSubmit}
+            >
+              Apply
+            </Button>
+            <Button
+              onClick={onReset}
+            >
+              Reset
+            </Button>
+          </Footer>
+        )
+      }
     </FilterWidgetContainer>
   );
 }
