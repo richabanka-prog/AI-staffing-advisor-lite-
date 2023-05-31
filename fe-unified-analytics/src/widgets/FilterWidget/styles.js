@@ -40,7 +40,7 @@ export const GroupTitle = styled.div`
 export const Options = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.5rem;
 `;
 export const Option = styled.div`
   display: flex;
@@ -70,4 +70,11 @@ export const Footer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.8rem;
+`;
+export const EmptyContainer = styled.div`
+  width: 100%;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `;

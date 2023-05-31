@@ -4,7 +4,7 @@ import FilterWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
-import { TABLE_WIDGET_CONFIG } from "../../constants/AppConstants";
+import { HIRING_FUNNEL_FILTER_CONFIG } from "../../constants/AppConstants";
 import { onFilterChangeInViewMore } from "../../Filters";
 
 looker.plugins.visualizations.add({
@@ -18,7 +18,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(TABLE_WIDGET_CONFIG),
+      default: JSON.stringify(HIRING_FUNNEL_FILTER_CONFIG),
     },
   },
   // Set up the initial state of the visualization
@@ -38,7 +38,7 @@ looker.plugins.visualizations.add({
     this._textElement.setAttribute("id", "chart");
 
     // Render to the target element
-    this.chart = ReactDOM.render(<FilterWidget />, this._textElement);
+    this.chart = ReactDOM.render(<FilterWidget config={HIRING_FUNNEL_FILTER_CONFIG} />, this._textElement);
   },
   // Render in response to the data or settings changing
   updateAsync: function (data, element, config, queryResponse, details, done) {
