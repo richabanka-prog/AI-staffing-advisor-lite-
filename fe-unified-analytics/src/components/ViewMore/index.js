@@ -40,7 +40,8 @@ const ViewMore = ({
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dbId
       }
       setLookerFilters(initFilters)
-      const lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
+      let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
+      lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
       console.log("initialising view more dashboard", lookerUrl, dbId, lookerFilter)
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithId(dbId)
