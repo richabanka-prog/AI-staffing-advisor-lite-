@@ -67,18 +67,24 @@ looker.plugins.visualizations.add({
         // let firstRow = data[0];
         // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
         console.log("data compare >>>>>>", data);
-        let filters = null;
+        let configs = null;
         if (config.filtersConfig) {
-            filters = JSON.parse(config.filtersConfig)
+            configs = JSON.parse(config.filtersConfig)
         }
-        console.log('filter', filters)
+        console.log('configs', configs)
+
+        console.log("query response compare widget", queryResponse);
+        let filters = null
+        if (!!queryResponse.applied_filters?.["publisher_analysis.customConfig"]?.value) {
+            filters = JSON.parse(queryResponse.applied_filters["publisher_analysis.customConfig"].value)
+        }
 
         // Finally update the state with our new data
         this.chart = ReactDOM.render(
             <div style={{ width: '100%' }}>
                 <FontStyles />
                 <GlobalStyle />
-                <CompareWidget data={data} config={filters} />
+                <CompareWidget data={data} config={configs} filters={filters} onViewMore={onViewMore} />
             </div>,
             this._textElement
         );

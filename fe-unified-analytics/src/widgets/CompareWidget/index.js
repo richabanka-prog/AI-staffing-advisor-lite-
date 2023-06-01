@@ -21,6 +21,8 @@ import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
 import EmptyText from "../../components/common/EmptyText";
 
+import { DASHBOARD_MAP } from "../../constants/AppConstants";
+
 HC_rounded(Highcharts);
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
@@ -59,7 +61,7 @@ const getLegend = (key1, key2) => {
   );
 }
 
-const CompareWidget = ({ data, config }) => {
+const CompareWidget = ({ data, config, filters, onViewMore }) => {
   const [compareOption, setCompareOption] = useState(null);
   const [isRatioChecked, toggleRatio] = useState(false);
 
@@ -72,10 +74,10 @@ const CompareWidget = ({ data, config }) => {
           [valueKey1, valueKey2] = compareOption.keys;
         }
       } else {
-        displayKey1 = config.dataConfig[0].title;
-        displayKey2 = config.dataConfig[1].title;
-        valueKey1 = config.dataConfig[0].dataTargetKey;
-        valueKey2 = config.dataConfig[1].dataTargetKey;
+        displayKey1 = filters?.[0].name;
+        displayKey2 = filters?.[1].name;
+        valueKey1 = filters?.[0].titleTargetKey
+        valueKey2 = filters?.[1].titleTargetKey
       }
       const isValid = !!displayKey1 && !!displayKey2 && !!valueKey1 && !!valueKey2
       if (isValid) {
@@ -96,7 +98,7 @@ const CompareWidget = ({ data, config }) => {
     }
 
     return null;
-  }, [data, compareOption, isRatioChecked]);
+  }, [data, compareOption, isRatioChecked, filters]);
 
   const onFilterChange = (option) => {
     setCompareOption(option);
@@ -152,7 +154,7 @@ const CompareWidget = ({ data, config }) => {
             }
           </CompareinnerContainer>
           {
-            config.viewMore && <Link>View more</Link>
+            config.viewMore && <Link onClick={() => onViewMore(DASHBOARD_MAP.publisherAnalysis.dashboardKey)}>View more</Link>
           }
           {
             config.legends && getLegend(config.dataConfig[0].title, config.dataConfig[1].title)

@@ -301,7 +301,7 @@ export const TABLE_WIDGET_CONFIG = [
 
 export const HIRING_FUNNEL_FILTER_CONFIG = {
   title: "Funnel metrics",
-  type: "hiringFunnel",
+  parseFromData: true,
   maxSelection: 8,
   groups: [
     {
@@ -363,4 +363,72 @@ export const HIRING_FUNNEL_TABLE_CONFIG = {
       dataValueKey: 'value'
     },
   ]
+}
+
+export const COMPARE_CONFIG = {
+  options: [...COMPARE_OPTIONS],
+  showTitle: false,
+  title: "Compare",
+  optionSelection: false,
+  plotRatio: false,
+  legends: false,
+  viewMore: false,
+  xAxisKey: "publisher_analysis.publisher",
+  xAxisKeyType: "string",
+  multiColor: true,
+}
+
+export const PUBLISHER_ANALYSIS_FILTER_CONFIG = {
+  title: "Performance metrics",
+  maxSelection: 2,
+  groups: null,
+  inputType: "checkbox",
+  options: [
+    {
+      name: "Spend",
+      titleTargetKey: "publisher_analysis.Spend",
+      titleValueKey: "value"
+    },
+    {
+      name: "Clicks",
+      titleTargetKey: "publisher_analysis.Clicks",
+      titleValueKey: "value"
+    },
+    {
+      name: "Applies",
+      titleTargetKey: "publisher_analysis.Applies",
+      titleValueKey: "value"
+    },
+    {
+      name: "CPC",
+      titleTargetKey: "publisher_analysis.CPC",
+      titleValueKey: "value"
+    },
+    {
+      name: "CPA",
+      titleTargetKey: "publisher_analysis.CPA",
+      titleValueKey: "value"
+    },
+    {
+      name: "CTA",
+      titleTargetKey: "publisher_analysis.CTA",
+      titleValueKey: "value"
+    },
+    {
+      name: "CPH",
+      titleTargetKey: "publisher_analysis.CPH",
+      titleValueKey: "value"
+    },
+    {
+      name: "ATH",
+      titleTargetKey: "publisher_analysis.ATH",
+      titleValueKey: "value"
+    }
+  ]
+}
+
+export const PUBLISHER_ANALYSIS_TABLE_CONFIG = {
+  parseFromData: true,
+  pagination: true,
+  fillEmptyRows: true,
 }
