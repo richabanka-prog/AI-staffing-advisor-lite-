@@ -3,9 +3,9 @@ import styled from "styled-components";
 import { checked, uncheck } from "../../../assets/icons";
 
 export const CheckboxContainer = styled.div`
-  padding: 0 0.7rem;
   display: flex;
   align-items: center;
+  gap: 0.5rem;
 
   input[type="checkbox"] {
     display: none;
@@ -28,6 +28,7 @@ export const CheckboxContainer = styled.div`
 
 export const Label = styled.label`
   padding: 1rem;
+  margin-left: -0.4rem;
   display: flex;
   margin-right: 0.2rem;
   justify-content: center;

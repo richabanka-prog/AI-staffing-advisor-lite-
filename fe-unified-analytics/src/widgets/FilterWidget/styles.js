@@ -66,9 +66,10 @@ export const Button = styled.button`
 `;
 export const Footer = styled.div`
   border-top: 0.5px solid #E0E0E0;
-  padding: 0.9rem 1rem;
+  padding: 0.9rem 0;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 0.8rem;
 `;
 export const EmptyContainer = styled.div`

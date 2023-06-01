@@ -4,7 +4,7 @@ import { Table as TableStyles } from "./styles";
 
 import EmptyText from "../EmptyText";
 
-const Table = ({ data, columns }) => (
+const Table = ({ data, columns, fillEmptyRows = false, maxRows = 10 }) => (
   <TableStyles>
     <table>
       <thead>
@@ -37,6 +37,17 @@ const Table = ({ data, columns }) => (
               ))}
             </tr>
           ))}
+        {
+          (!!data?.length && data.length < maxRows && fillEmptyRows) && (
+            Array.from({ length: maxRows - data.length }).map((_, index) => (
+              <tr key={maxRows + index}>
+                {columns.map((_, index) => (
+                  <td key={index + maxRows * 2}>&nbsp;</td>
+                ))}
+              </tr>
+            ))
+          )
+        }
         {!data?.length && (
           <tr style={{ height: "40vh" }}>
             <td colSpan={columns?.length} style={{ textAlign: "center" }}>
