@@ -6,9 +6,10 @@
 
 .embeddedDashboard-1 {
   height: calc(100vh - 4rem);
-  width: calc(100% + 5rem);
-  margin-left: -2.5rem;
-  background: #fff;
+  width: calc(100% + 4.3rem);
+  margin-left: -2.1rem;
+  margin-right: 2rem;
+  background: #f5f5f5;
 }
 
 .MainContent {
@@ -18,7 +19,7 @@
 }
 
 #looker-dashboard {
-  background: #fff;
+  background: #f5f5f5;
 }
 
 body {

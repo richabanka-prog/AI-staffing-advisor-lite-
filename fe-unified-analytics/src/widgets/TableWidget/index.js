@@ -25,26 +25,26 @@ const TableWidget = ({ data, config, filters }) => {
   const filteredData = useMemo(() => {
     if (data?.length) {
       return data
-        .filter(item => !!filters ? filters.find(i => item[config[0].dataTargetKey][config[0].dataValueKey].toLocaleLowerCase() === i.displayValue.toLocaleLowerCase()) : true)
+        .filter(item => !!filters ? filters.find(i => item[config.columns[0].dataTargetKey][config.columns[0].dataValueKey].toLocaleLowerCase() === i.displayValue.toLocaleLowerCase()) : true)
         .slice((page - 1) * 10, (page - 1) * 10 + 10);
     }
     return [];
-  }, [page, data, filters]);
+  }, [page, data, filters, config.columns]);
 
   const columns = useMemo(() => {
-    if (!config?.length) {
+    if (!config?.columns?.length) {
       return []
     }
-    return config.map((item) => item.title);
-  }, [config]);
+    return config.columns.map((item) => item.title);
+  }, [config.columns]);
 
   const tableData = useMemo(() => {
-    if (!!filteredData?.length && !!config?.length) {
+    if (!!filteredData?.length && !!config?.columns?.length) {
       let tData = [];
       filteredData.forEach((item) => {
         tData.push({
           id: JSON.stringify(item),
-          elements: config.map((md, mdi) => ({
+          elements: config.columns.map((md, mdi) => ({
             id: mdi + filteredData.length,
             element: formatValueWithUnits(item[md.dataTargetKey][md.dataValueKey], md.formatting)
           }))
@@ -54,7 +54,7 @@ const TableWidget = ({ data, config, filters }) => {
       return tData;
     }
     return null
-  }, [filteredData, config])
+  }, [filteredData, config.columns])
 
   const pageCount = useMemo(() => {
     if (data?.length) {
@@ -65,9 +65,9 @@ const TableWidget = ({ data, config, filters }) => {
 
   return (
     <TableWidgetContainer>
-      <Table columns={columns} data={tableData} />
+      <Table columns={columns} data={tableData} fillEmptyRows />
       {
-        pageCount > 0 && (
+        (config?.pagination && pageCount > 0) && (
           <PaginationContainer>
             <Pagination
               pageCount={pageCount}

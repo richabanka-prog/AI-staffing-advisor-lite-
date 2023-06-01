@@ -333,30 +333,34 @@ export const HIRING_FUNNEL_CONFIG = {
   }
 }
 
-export const HIRING_FUNNEL_TABLE_CONFIG = [
-  {
-    title: 'Funnel metric',
-    dataTargetKey: 'hiring_funnel.metric',
-    dataValueKey: 'value'
-  },
-  {
-    title: 'Number of events',
-    dataTargetKey: 'hiring_funnel.value',
-    dataValueKey: 'value'
-  },
-  {
-    title: 'Cost per event',
-    dataTargetKey: 'cost_per_event',
-    dataValueKey: 'value'
-  },
-  {
-    title: 'Drop from previous stage',
-    dataTargetKey: 'drop_from_previous',
-    dataValueKey: 'value'
-  },
-  {
-    title: 'Conversion from previous stage',
-    dataTargetKey: 'conversion_from_prev',
-    dataValueKey: 'value'
-  },
-]
+export const HIRING_FUNNEL_TABLE_CONFIG = {
+  pagination: true,
+  fillEmptyRows: true,
+  columns: [
+    {
+      title: 'Funnel metric',
+      dataTargetKey: 'hiring_funnel.metric',
+      dataValueKey: 'value'
+    },
+    {
+      title: 'Number of events',
+      dataTargetKey: 'hiring_funnel.value',
+      dataValueKey: 'value'
+    },
+    {
+      title: 'Cost per event',
+      dataTargetKey: 'cost_per_event',
+      dataValueKey: 'value'
+    },
+    {
+      title: 'Drop from previous stage',
+      dataTargetKey: 'drop_from_previous',
+      dataValueKey: 'value'
+    },
+    {
+      title: 'Conversion from previous stage',
+      dataTargetKey: 'conversion_from_prev',
+      dataValueKey: 'value'
+    },
+  ]
+}
