@@ -63,7 +63,7 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
         ].filter(Boolean).slice(0, config.maxSelection))
       }
     }
-  }, [filterConfig.maxSelection, filterConfig.groups, selected])
+  }, [filterConfig.maxSelection, filterConfig.groups])
 
   return (
     <FilterWidgetContainer>
