@@ -57,22 +57,22 @@ export const COMPARE_OPTIONS = [
     ],
     display: "Spend vs Job count",
   },
-  // {
-  //   keys: ['job_count_derived_table.Applies', 'job_count_derived_table.sponsored_jobs_count'],
-  //   display: 'Applies vs Job count',
-  // },
-  // {
-  //   keys: ['job_count_derived_table.Clicks', 'job_count_derived_table.sponsored_jobs_count'],
-  //   display: 'Clicks vs Jobs',
-  // },
-  // {
-  //   keys: ['job_count_derived_table.Spend', 'job_count_derived_table.CTA'],
-  //   display: 'Spend vs CTA',
-  // },
-  // {
-  //   keys: ['job_count_derived_table.Applies', 'job_count_derived_table.CTA'],
-  //   display: 'Applies vs CTA',
-  // },
+  {
+    keys: ['job_count_derived_table.Applies', 'job_count_derived_table.sponsored_jobs_count'],
+    display: 'Applies vs Job count',
+  },
+  {
+    keys: ['job_count_derived_table.Clicks', 'job_count_derived_table.sponsored_jobs_count'],
+    display: 'Clicks vs Jobs',
+  },
+  {
+    keys: ['job_count_derived_table.Spend', 'job_count_derived_table.CTA'],
+    display: 'Spend vs CTA',
+  },
+  {
+    keys: ['job_count_derived_table.Applies', 'job_count_derived_table.CTA'],
+    display: 'Applies vs CTA',
+  },
 ];
 
 export const PUBLISHER_ANALYSIS_OPTIONS = [

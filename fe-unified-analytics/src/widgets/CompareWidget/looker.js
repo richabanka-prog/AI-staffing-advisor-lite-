@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom'
 import CompareWidget from '.';
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { COMPARE_OPTIONS } from '../../constants/AppConstants';
+import { COMPARE_CONFIG } from '../../constants/AppConstants';
 
 looker.plugins.visualizations.add({
     // Id and Label are legacy properties that no longer have any function besides documenting
@@ -16,7 +16,7 @@ looker.plugins.visualizations.add({
             type: "string",
             label: "Filters",
             display: "text",
-            default: JSON.stringify(COMPARE_OPTIONS)
+            default: JSON.stringify(COMPARE_CONFIG)
         }
     },
     // Set up the initial state of the visualization
@@ -38,7 +38,7 @@ looker.plugins.visualizations.add({
 
         // Render to the target element
         this.chart = ReactDOM.render(
-            <CompareWidget options={COMPARE_OPTIONS} />,
+            <CompareWidget config={COMPARE_CONFIG} />,
             this._textElement
         );
 
@@ -78,7 +78,7 @@ looker.plugins.visualizations.add({
             <div style={{ width: '100%' }}>
                 <FontStyles />
                 <GlobalStyle />
-                <CompareWidget data={data} options={filters} />
+                <CompareWidget data={data} config={filters} />
             </div>,
             this._textElement
         );
