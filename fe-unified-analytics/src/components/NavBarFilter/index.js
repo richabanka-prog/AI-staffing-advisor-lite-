@@ -13,8 +13,11 @@ import {
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import MultiSelectDropdown from "../common/MultiSelectDropdown";
 
-const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-  marginTop: "0.6rem",
+const DROPDOWN_ENTITY = {
+  AGENCY: "agency",
+  CLIENT: "client",
+  CAMPAIGN: "campaign",
+  JOB_GROUP: "jobGroup",
 };
 
 const NavBarFilter = ({
@@ -25,7 +28,9 @@ const NavBarFilter = ({
   setIsFilterUpdated,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
-  const [lastChangedFilter, setLastChangedFilter] = useState("agency");
+  const [lastChangedFilter, setLastChangedFilter] = useState(
+    DROPDOWN_ENTITY.AGENCY
+  );
 
   const agencyOptions = useMemo(
     () => getAgencyOptions(hierarchyData),
@@ -81,6 +86,7 @@ const NavBarFilter = ({
     setClientFilter("");
     setCampaignFilter("");
     setJobGroupFilter("");
+    setLastChangedFilter(DROPDOWN_ENTITY.AGENCY);
   };
 
   const handleClientFilterChange = (selectedClientFilters) => {
@@ -91,6 +97,9 @@ const NavBarFilter = ({
 
     if (!allClientsSelected) {
       selectedIds = selectedClientFilters;
+      setLastChangedFilter(DROPDOWN_ENTITY.AGENCY);
+    } else {
+      setLastChangedFilter(DROPDOWN_ENTITY.CLIENT);
     }
 
     setIsFilterUpdated(true);
@@ -114,6 +123,9 @@ const NavBarFilter = ({
 
     if (!allCampaignsSelected) {
       selectedIds = selectedCampaignFilters;
+      setLastChangedFilter(DROPDOWN_ENTITY.CLIENT);
+    } else {
+      setLastChangedFilter(DROPDOWN_ENTITY.CAMPAIGN);
     }
 
     setIsFilterUpdated(true);
@@ -137,6 +149,9 @@ const NavBarFilter = ({
 
     if (!allJobGroupsSelected) {
       selectedIds = selectedJobGroupFilters;
+      setLastChangedFilter(DROPDOWN_ENTITY.CAMPAIGN);
+    } else {
+      setLastChangedFilter(DROPDOWN_ENTITY.JOB_GROUP);
     }
 
     setIsFilterUpdated(true);
@@ -168,7 +183,7 @@ const NavBarFilter = ({
           .map((agency) => agency.id)
           .join(",");
         setAgencyFilter(selectedAgencies);
-        setLastChangedFilter("agency");
+        setLastChangedFilter(DROPDOWN_ENTITY.AGENCY);
       } else {
         setAgencyFilter("");
       }
@@ -181,7 +196,7 @@ const NavBarFilter = ({
           .map((client) => client.id)
           .join(",");
         setClientFilter(selectedClients);
-        setLastChangedFilter("client");
+        setLastChangedFilter(DROPDOWN_ENTITY.CLIENT);
       } else {
         setClientFilter("");
       }
@@ -196,7 +211,7 @@ const NavBarFilter = ({
           .map((campaign) => campaign.id)
           .join(",");
         setCampaignFilter(selectedCampaigns);
-        setLastChangedFilter("campaign");
+        setLastChangedFilter(DROPDOWN_ENTITY.CAMPAIGN);
       } else {
         setCampaignFilter("");
       }
@@ -211,7 +226,7 @@ const NavBarFilter = ({
           .map((jobGroup) => jobGroup.id)
           .join(",");
         setJobGroupFilter(selectedJobGroups);
-        setLastChangedFilter("jobGroup");
+        setLastChangedFilter(DROPDOWN_ENTITY.JOB_GROUP);
       } else {
         setJobGroupFilter("");
       }
@@ -244,10 +259,7 @@ const NavBarFilter = ({
         onChange={handleAgencyFilterChange}
         dropdownSubtextVisible={isInstanceDropdownSubtextVisible()}
         placeholder="Search instances"
-        className={
-          lastChangedFilter === "agency" && "NavBarFilter__active_filter"
-        }
-        customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+        isLastChangedFilter={lastChangedFilter === DROPDOWN_ENTITY.AGENCY}
       />
       {isClientDropdownVisible() && (
         <>
@@ -259,10 +271,7 @@ const NavBarFilter = ({
             onChange={handleClientFilterChange}
             dropdownSubtextVisible={true}
             placeholder="Search Clients"
-            className={
-              lastChangedFilter === "client" && "NavBarFilter__active_filter"
-            }
-            customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+            isLastChangedFilter={lastChangedFilter === DROPDOWN_ENTITY.CLIENT}
           />
           {isCampaignDropdownVisible() && (
             <>
@@ -274,11 +283,9 @@ const NavBarFilter = ({
                 onChange={handleCampaignFilterChange}
                 dropdownSubtextVisible={true}
                 placeholder="Search Campaigns"
-                className={
-                  lastChangedFilter === "campaign" &&
-                  "NavBarFilter__active_filter"
+                isLastChangedFilter={
+                  lastChangedFilter === DROPDOWN_ENTITY.CAMPAIGN
                 }
-                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
               />
               {isJobGroupDropdownVisible() && (
                 <>
@@ -290,11 +297,9 @@ const NavBarFilter = ({
                     onChange={handleJobGroupFilterChange}
                     dropdownSubtextVisible={true}
                     placeholder="Search Job groups"
-                    className={
-                      lastChangedFilter === "jobGroup" &&
-                      "NavBarFilter__active_filter"
+                    isLastChangedFilter={
+                      lastChangedFilter === DROPDOWN_ENTITY.JOB_GROUP
                     }
-                    customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
                   />
                 </>
               )}
