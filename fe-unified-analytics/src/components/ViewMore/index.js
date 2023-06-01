@@ -15,6 +15,7 @@ const getLookerFilteWithoutDashboardId = (lookerFilter) => {
 const ViewMore = ({
   dashboards,
   dbDetails,
+  lookerFilter
 }) => {
   const [dashboard, setDashboard] = useState(null);
   const [lookerFilters, setLookerFilters] = useState(null);
@@ -33,16 +34,19 @@ const ViewMore = ({
   }, [dashboards, dbId])
 
   useEffect(() => {
-    if (!!dbId) {
-      setLookerFilters({
+    if (!!dbId && !!lookerFilter) {
+      const initFilters = {
+        ...getLookerFilteWithoutDashboardId(lookerFilter),
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dbId
-      })
+      }
+      setLookerFilters(initFilters)
       const lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
-      console.log("initialising view more dashboard", lookerUrl, dbId)
-      LookerEmbedSDK.init(`https://${lookerUrl}`);
+      console.log("initialising view more dashboard", lookerUrl, dbId, lookerFilter)
+      LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithId(dbId)
         .appendTo(document.getElementById("view-more-db"))
         .withClassName("embeddedDashboard-1")
+        .withFilters(getLookerFilteWithoutDashboardId(initFilters))
         .build()
         .connect()
         .then(setupDashboard)
@@ -50,7 +54,7 @@ const ViewMore = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [dbId])
+  }, [dbId, lookerFilter])
 
   useEffect(() => {
     console.log('looker filters', lookerFilters);
