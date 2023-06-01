@@ -154,6 +154,7 @@ function MainApp() {
                 <ViewMore
                   dbDetails={viewMoreDb}
                   dashboards={dashboards}
+                  lookerFilter={lookerFilter}
                 />
               </Dialog>
             </Modal>
