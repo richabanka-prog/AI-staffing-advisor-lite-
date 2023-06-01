@@ -28,13 +28,21 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
       })
     } else {
       filterConfig.options.forEach(item => {
-        if (selected.includes(JSON.stringify(item))) {
+        if (selected.includes(item.name)) {
           final.push(item);
         }
       })
     }
     if (onFilterChange) {
-      onFilterChange(final)
+      if (filterConfig.filterUpdate) {
+        const payload = {
+          custom: final,
+          filters: filterConfig.lookerFilters.reduce((acc, lf, index) => ({ ...acc, [lf.name]: selected[index] }), {})
+        }
+        onFilterChange("config&filter", payload)
+      } else {
+        onFilterChange("config", final)
+      }
     }
     console.log('selected', final)
   }
@@ -64,15 +72,11 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
 
   useEffect(() => {
     if (filterConfig.maxSelection && selected.length === 0) {
-      if (filterConfig?.groups[0].options && filterConfig?.groups[1].options) {
+      if (filterConfig?.groups?.[0]?.options && filterConfig?.groups?.[1]?.options) {
         setSelected([
           ...filterConfig.groups[0].options.map(item => item.displayValue),
           ...filterConfig.groups[1].options.map(item => item.displayValue)
         ].filter(Boolean).slice(0, config.maxSelection))
-      } else if (filterConfig?.options) {
-        const toSelect = filterConfig.options.map(i => JSON.stringify(i)).filter(Boolean).slice(0, config.maxSelection)
-        setSelected(toSelect)
-        onFilterChange(toSelect)
       }
     }
   }, [filterConfig.maxSelection, filterConfig.groups])
@@ -121,7 +125,7 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
       {
         !!data?.length && (
           (!filterConfig.groups && !!filterConfig?.options) && (
-            <Options style={{ padding: "1rem 0" }}>
+            <Options style={{ padding: "1rem 1.2rem" }}>
               {
                 filterConfig.options.map((option) => (
                   <Option key={option.name}>
@@ -129,17 +133,10 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
                       type={filterConfig.inputType}
                       id={option.name}
                       label={option.name}
-                      checked={selected.includes(JSON.stringify(option))}
+                      checked={selected.includes(option.name)}
                       name={option.name}
-                      disabled={!selected.includes(JSON.stringify(option)) && selected.length === filterConfig.maxSelection}
-                      onChange={() => {
-                        const optString = JSON.stringify(option)
-                        if (!selected.includes(optString)) {
-                          setSelected(sel => [...sel, optString])
-                        } else {
-                          setSelected(sel => sel.filter(item => item !== optString))
-                        }
-                      }}
+                      disabled={!selected.includes(option.name) && selected.length === filterConfig.maxSelection}
+                      onChange={() => handleSelect(option.name)}
                     />
                   </Option>
                 ))
@@ -152,7 +149,7 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
           <Footer>
             <Button
               type="submit"
-              disabled={selected.length === 0}
+              disabled={selected.length === 0 || (filterConfig.selectMax && selected.length !== filterConfig.maxSelection)}
               onClick={onSubmit}
             >
               Apply

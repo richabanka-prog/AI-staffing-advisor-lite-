@@ -20,11 +20,11 @@ export const onViewMore = (key) => {
   window.parent.parent.postMessage(eventData, "*");
 }
 
-export const onFilterChangeInViewMore = (config) => {
+export const onFilterChangeInViewMore = (type, payload) => {
   const eventData = {
-    type: "config",
-    payload: config
+    type,
+    payload
   }
-  console.log("Changing filters ", config);
+  console.log("Changing filters ", payload);
   window.parent.parent.postMessage(eventData, "*");
 }

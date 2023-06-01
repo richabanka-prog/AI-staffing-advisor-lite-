@@ -322,7 +322,7 @@ export const HIRING_FUNNEL_FILTER_CONFIG = {
 export const HIRING_FUNNEL_CONFIG = {
   showTitle: true,
   title: "Hiring funnel",
-  viewMore: true,
+  viewMore: false,
   dataConfig: {
     titleTargetKey: "hiring_funnel.metric",
     titleValueKey: "value",
@@ -334,8 +334,10 @@ export const HIRING_FUNNEL_CONFIG = {
 }
 
 export const HIRING_FUNNEL_TABLE_CONFIG = {
-  pagination: true,
+  pagination: false,
   fillEmptyRows: true,
+  dynamicRows: true,
+  dynamicColumns: false,
   columns: [
     {
       title: 'Funnel metric',
@@ -381,8 +383,18 @@ export const COMPARE_CONFIG = {
 export const PUBLISHER_ANALYSIS_FILTER_CONFIG = {
   title: "Performance metrics",
   maxSelection: 2,
+  selectMax: true,
   groups: null,
   inputType: "checkbox",
+  filterUpdate: true,
+  lookerFilters: [
+    {
+      name: "statsDisplayParameter1"
+    },
+    {
+      name: "statsDisplayParameter2"
+    }
+  ],
   options: [
     {
       name: "Spend",
@@ -428,7 +440,15 @@ export const PUBLISHER_ANALYSIS_FILTER_CONFIG = {
 }
 
 export const PUBLISHER_ANALYSIS_TABLE_CONFIG = {
-  parseFromData: true,
-  pagination: true,
+  pagination: false,
   fillEmptyRows: true,
+  dynamicColumns: true,
+  dynamicRows: false,
+  columns: [
+    {
+      title: 'Publisher',
+      dataTargetKey: "view_combined_event.final_publisher_name",
+      dataValueKey: 'value',
+    },
+  ]
 }
