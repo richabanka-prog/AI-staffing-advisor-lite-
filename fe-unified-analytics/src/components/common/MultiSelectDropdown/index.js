@@ -86,7 +86,7 @@ const MultiSelectDropdown = ({
     } else {
       setSelectedOptions(selected.split(","));
     }
-  }, [options, selected, idKey]);
+  }, [options, selected, idKey, isDropdownActive]);
 
   const handleOptionClick = (option) => {
     const isOptionSelected = selectedOptions.some(
