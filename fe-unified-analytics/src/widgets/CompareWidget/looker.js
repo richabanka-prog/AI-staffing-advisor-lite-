@@ -4,6 +4,7 @@ import CompareWidget from '.';
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { COMPARE_CONFIG } from '../../constants/AppConstants';
+import { onViewMore } from '../../Filters';
 
 looker.plugins.visualizations.add({
     // Id and Label are legacy properties that no longer have any function besides documenting
