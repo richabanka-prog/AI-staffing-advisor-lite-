@@ -387,6 +387,7 @@ export const PUBLISHER_ANALYSIS_FILTER_CONFIG = {
   groups: null,
   inputType: "checkbox",
   filterUpdate: true,
+  getInitFiltersFromData: true,
   lookerFilters: [
     {
       name: "statsDisplayParameter1"
