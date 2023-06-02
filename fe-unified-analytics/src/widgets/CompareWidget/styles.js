@@ -6,7 +6,6 @@ export const CompareContainer = styled.div`
   position: relative;
   padding-left: 0.6rem;
   padding-right: 0.6rem;
-  margin: 0 2rem;
 `;
 export const EmptyContainer = styled.div`
   width: 100%;
@@ -24,7 +23,6 @@ export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  padding-top: 0.8rem;
 `;
 export const HeaderContainer = styled.div`
   width: 100%;
