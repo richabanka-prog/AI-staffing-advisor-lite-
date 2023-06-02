@@ -8,6 +8,10 @@ import {
   formatNumberThousandSeparated,
 } from "../../utils/helpers";
 
+const COLORS = ["#7681E8", "#649EF5", "#82B2F9", "#59CEE0", "#7CE0F0", "#85CB8B", "#C5E08C", "#EAD485", "#FFC296", "#FFA996"]
+const COLUMN_COLOR = "#96A0FF";
+const LINE_COLOR = "#525DC2"
+
 export const parseData = (data) => {
   return data.map((d) => ({
     date: d["job_count_derived_table.event_publisher_date"].value,
@@ -50,48 +54,58 @@ export const constructChart = (
   displayKey2,
   valueKey1,
   valueKey2,
-  isRatio
+  isRatio,
+  xAxisKey,
+  xAxisKeyType,
+  multiColor
 ) => {
+  console.log({ displayKey1, displayKey2, valueKey1, valueKey2 })
   if (isDataNull(data, valueKey1) && isDataNull(data, valueKey2)) {
     return null;
   }
   const sortedData = data.sort(
     (a, b) =>
-      new Date(a["job_count_derived_table.event_publisher_date"].value) -
-      new Date(b["job_count_derived_table.event_publisher_date"].value)
+      xAxisKeyType === "date" ? new Date(a[xAxisKey].value) - new Date(b[xAxisKey].value)
+        : a[xAxisKey].value - b[xAxisKey].value
   );
-
+  console.log({ sortedData, val: sortedData[0][xAxisKey].value })
   let series = null;
   if (!isRatio) {
     series = [
       {
         name: displayKey1,
         type: "column",
-        color: "#96A0FF",
         yAxis: 0,
-        data: sortedData.map((spend) => ({
-          x: Date.parse(
-            spend["job_count_derived_table.event_publisher_date"].value
-          ),
-          y: spend[valueKey1].value || 0,
+        data: sortedData.map((item, index) => ({
+          ...(xAxisKeyType === "date" && {
+            x: Date.parse(
+              item[xAxisKey].value
+            )
+          }),
+          y: item[valueKey1].value || 0,
+          color: multiColor ? COLORS[index] : COLUMN_COLOR,
+          name: item[xAxisKey].value
         })),
       },
       {
         name: displayKey2,
         type: "spline",
-        color: "#525DC2",
+        color: LINE_COLOR,
         yAxis: 1,
         marker: {
           enabled: !!data && data.length === 1,
         },
-        data: sortedData.map((job) => ({
-          x: Date.parse(
-            job["job_count_derived_table.event_publisher_date"].value
-          ),
+        data: sortedData.map((item) => ({
+          ...(xAxisKeyType === "date" && {
+            x: Date.parse(
+              item[xAxisKey].value
+            )
+          }),
           y:
             (valueKey2.includes("CTA")
-              ? Number(job[valueKey2].rendered.split("%")[0])
-              : job[valueKey2].value) || 0,
+              ? Number(item[valueKey2].rendered.split("%")[0])
+              : item[valueKey2].value) || 0,
+          name: item[xAxisKey].value
         })),
       },
     ];
@@ -105,21 +119,22 @@ export const constructChart = (
           enabled: !!data && data.length === 1,
         },
         fillColor: "rgba(198, 208, 255, 0.3)",
-        data: sortedData.map((job) => ({
-          x: Date.parse(
-            job["job_count_derived_table.event_publisher_date"].value
-          ),
+        data: sortedData.map((item) => ({
+          x: xAxisKeyType === "date" ? Date.parse(
+            item[xAxisKey].value
+          ) : item[xAxisKey].value,
           y:
-            job[valueKey1].value && job[valueKey2].value
-              ? job[valueKey1].value /
+            item[valueKey1].value && item[valueKey2].value
+              ? item[valueKey1].value /
               (valueKey2.includes("CTA")
-                ? Number(job[valueKey2].rendered.split("%")[0])
-                : job[valueKey2].value)
+                ? Number(item[valueKey2].rendered.split("%")[0])
+                : item[valueKey2].value)
               : 0,
         })),
       },
     ];
   }
+  console.log({ series })
 
   return {
     chart: {
@@ -135,7 +150,7 @@ export const constructChart = (
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const formattedDate = formatDate(this.x);
+        const formattedDate = xAxisKeyType === "date" ? formatDate(this.x) : this.name;
         const value1 = Number(this.y.toFixed(2));
         if (this.series.name.includes("ratio")) {
           return renderToStaticMarkup(
@@ -150,9 +165,9 @@ export const constructChart = (
         const value2 =
           sortedData.find(
             (item) =>
-              Date.parse(
-                item["job_count_derived_table.event_publisher_date"].value
-              ) === this.x
+              xAxisKeyType === "date" ? Date.parse(
+                item[xAxisKey].value
+              ) === this.x : item[xAxisKey].value === this.key
           )[key][key.includes("CTA") ? "rendered" : "value"] || 0;
         const seriesValue1 = key === valueKey2 ? value1 : value2;
         const seriesValue2 = key === valueKey1 ? value1 : value2;
@@ -178,9 +193,10 @@ export const constructChart = (
     },
     xAxis: [
       {
-        type: "datetime",
+        type: xAxisKeyType === "date" ? "datetime" : "category",
         labels: {
           formatter: function () {
+            if (xAxisKeyType !== "date") return this.value
             const d = new Date(this.value);
             const month = d.toLocaleDateString("en-US", { month: "short" });
             return `${d.getDate()} ${month}`;

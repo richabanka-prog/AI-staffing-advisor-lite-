@@ -21,13 +21,15 @@ import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
 import EmptyText from "../../components/common/EmptyText";
 
+import { DASHBOARD_MAP } from "../../constants/AppConstants";
+
 HC_rounded(Highcharts);
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   width: "100%",
 };
 
-const getLegend = (option) => {
+const getLegendOption = (option) => {
   const [legend1, legend2] = option.split("vs");
   return (
     <Legend>
@@ -44,33 +46,62 @@ const getLegend = (option) => {
   );
 };
 
-const CompareWidget = ({ data, options, onOptionChange }) => {
+const getLegend = (key1, key2) => {
+  return (
+    <Legend space="wide">
+      <div>
+        <span className="l1" />
+        {key1}
+      </div>
+      <div>
+        <span className="l2" />
+        {key2}
+      </div>
+    </Legend>
+  );
+}
+
+const CompareWidget = ({ data, config, filters, onViewMore }) => {
   const [compareOption, setCompareOption] = useState(null);
   const [isRatioChecked, toggleRatio] = useState(false);
 
   const chartOptions = useMemo(() => {
-    if (!!data?.length && compareOption) {
-      const [displayKey1, displayKey2] = compareOption.display.split(" vs ");
-      const [valueKey1, valueKey2] = compareOption.keys;
-      const options = constructChart(
-        data,
-        displayKey1,
-        displayKey2,
-        valueKey1,
-        valueKey2,
-        isRatioChecked
-      );
-      return options;
+    if (!!data?.length) {
+      let displayKey1, displayKey2, valueKey1, valueKey2;
+      if (config.optionSelection) {
+        if (!!compareOption) {
+          [displayKey1, displayKey2] = compareOption.display.split(" vs ");
+          [valueKey1, valueKey2] = compareOption.keys;
+        }
+      } else {
+        displayKey1 = filters?.custom?.[0].name;
+        displayKey2 = filters?.custom?.[1].name;
+        valueKey1 = filters?.custom?.[0].titleTargetKey
+        valueKey2 = filters?.custom?.[1].titleTargetKey
+      }
+      const isValid = !!displayKey1 && !!displayKey2 && !!valueKey1 && !!valueKey2
+      if (isValid) {
+        const options = constructChart(
+          data,
+          displayKey1,
+          displayKey2,
+          valueKey1,
+          valueKey2,
+          isRatioChecked,
+          config.xAxisKey,
+          config.xAxisKeyType,
+          config.multiColor,
+        );
+        return options;
+      }
+      return null;
     }
 
     return null;
-  }, [data, compareOption, isRatioChecked]);
+  }, [data, compareOption, isRatioChecked, filters?.custom]);
 
   const onFilterChange = (option) => {
     setCompareOption(option);
-    if (onOptionChange) {
-      onOptionChange(option.value);
-    }
   };
 
   const ratioText = useMemo(() => {
@@ -82,10 +113,10 @@ const CompareWidget = ({ data, options, onOptionChange }) => {
   }, [compareOption]);
 
   useEffect(() => {
-    if (options?.length) {
-      setCompareOption(options[0]);
+    if (config.options?.length) {
+      setCompareOption(config.options[0]);
     }
-  }, [options]);
+  }, [config.options]);
 
   return (
     <CompareContainer>
@@ -93,26 +124,41 @@ const CompareWidget = ({ data, options, onOptionChange }) => {
         <HeaderContainer>
           <CompareinnerContainer>
             <Filters>
-              <Title text="Compare" />
-              <Dropdown
-                idKey="display"
-                valueKey="display"
-                options={options}
-                selected={compareOption}
-                onChange={onFilterChange}
-                displayFormatter={getLegend}
-                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-              />
+              {
+                !!config.showTitle && <Title text={config.title} />
+              }
+              {
+                config.optionSelection && (
+                  <Dropdown
+                    idKey="display"
+                    valueKey="display"
+                    options={config.options}
+                    selected={compareOption}
+                    onChange={onFilterChange}
+                    displayFormatter={getLegendOption}
+                    customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                  />
+                )
+              }
             </Filters>
-            <Label>
-              <input
-                type="checkbox"
-                onChange={(e) => toggleRatio(e.target.checked)}
-              />
-              {ratioText}
-            </Label>
+            {
+              config.plotRatio && (
+                <Label>
+                  <input
+                    type="checkbox"
+                    onChange={(e) => toggleRatio(e.target.checked)}
+                  />
+                  {ratioText}
+                </Label>
+              )
+            }
           </CompareinnerContainer>
-          {/* <Link>View more</Link> */}
+          {
+            config.viewMore && <Link onClick={() => onViewMore(DASHBOARD_MAP.publisherAnalysis.dashboardKey)}>View more</Link>
+          }
+          {
+            config.legends && getLegend(config.dataConfig[0].title, config.dataConfig[1].title)
+          }
         </HeaderContainer>
         {!chartOptions || !data || data.length === 0 ? (
           <EmptyContainer>

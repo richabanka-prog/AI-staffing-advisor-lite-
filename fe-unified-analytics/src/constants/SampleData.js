@@ -16500,3 +16500,301 @@ export const TIME_DISTRIBUTION = [
         }
     }
 ]
+
+export const PUBLISHER_ANALYSIS_TABLE = [
+    {
+        "view_combined_event.final_publisher_name": {
+            "value": "Pole_Emploi_DRH_RPO CPJ EUR",
+            "filterable_value": "\"Pole_Emploi_DRH_RPO CPJ EUR\""
+        },
+        "view_combined_event.Spend": {
+            "value": 43,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.9,
+            "filterable_value": "NULL"
+        },
+        "clicks_vs_cta_ratio": {
+            "value": null,
+            "rendered": "null"
+        }
+    },
+    {
+        "view_combined_event.final_publisher_name": {
+            "value": "LinkedIn Organic"
+        },
+        "view_combined_event.Spend": {
+            "value": 3545,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.5,
+            "filterable_value": "NULL"
+        },
+        "clicks_vs_cta_ratio": {
+            "value": 0.6,
+            "rendered": "null"
+        }
+    },
+    {
+        "view_combined_event.final_publisher_name": {
+            "value": "DirectEmployers.org - ORG",
+            "filterable_value": "\"DirectEmployers.org - ORG\""
+        },
+        "view_combined_event.Spend": {
+            "value": 345,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPC": {
+            "value": 3,
+            "filterable_value": "NULL"
+        },
+        "clicks_vs_cta_ratio": {
+            "value": 0.2,
+            "rendered": "null"
+        }
+    },
+    {
+        "view_combined_event.final_publisher_name": {
+            "value": "CV-Library CPC",
+            "filterable_value": "\"CV-Library CPC\""
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPC": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "clicks_vs_cta_ratio": {
+            "value": null,
+            "rendered": "null"
+        }
+    },
+    {
+        "view_combined_event.final_publisher_name": {
+            "value": "efinancialCareers - CPS",
+            "filterable_value": "\"efinancialCareers - CPS\""
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPC": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "clicks_vs_cta_ratio": {
+            "value": null,
+            "rendered": "null"
+        }
+    }
+]
+
+export const HIRING_FUNNEL_TABLE = [
+    {
+        "hiring_funnel.metric": {
+            "value": "CLICKS"
+        },
+        "hiring_funnel.metric_org": {
+            "value": "CLICKS"
+        },
+        "hiring_funnel.value": {
+            "value": 794107,
+            "rendered": "794,107",
+            "filterable_value": "794107.0"
+        },
+        "hiring_funnel.cdspend": {
+            "value": 454039.66255105817,
+            "rendered": "454,039.66255105817"
+        },
+        "cost_per_event": {
+            "rendered": "0.57",
+            "value": 0.5717613149752592
+        },
+        "conversion_from_prev": {
+            "rendered": "",
+            "value": null
+        },
+        "drop_from_previous": {
+            "rendered": "",
+            "value": null
+        },
+        "filter_order": {
+            "rendered": "1",
+            "value": 1
+        }
+    },
+    {
+        "hiring_funnel.metric": {
+            "value": "APPLIES"
+        },
+        "hiring_funnel.metric_org": {
+            "value": "APPLIES"
+        },
+        "hiring_funnel.value": {
+            "value": 64332,
+            "rendered": "64,332",
+            "filterable_value": "64332.0"
+        },
+        "hiring_funnel.cdspend": {
+            "value": 445102.4117897249,
+            "rendered": "445,102.4117897249"
+        },
+        "cost_per_event": {
+            "rendered": "6.92",
+            "value": 6.918833734218195
+        },
+        "conversion_from_prev": {
+            "rendered": "8.10%",
+            "value": 0.08101175282424157
+        },
+        "drop_from_previous": {
+            "rendered": "91.90%",
+            "value": 0.9189882471757584
+        },
+        "filter_order": {
+            "rendered": "2",
+            "value": 2
+        }
+    },
+    {
+        "hiring_funnel.metric": {
+            "value": "APPLY_STARTS",
+            "filterable_value": "\"APPLY_STARTS\""
+        },
+        "hiring_funnel.metric_org": {
+            "value": "APPLY_STARTS",
+            "filterable_value": "\"APPLY_STARTS\""
+        },
+        "hiring_funnel.value": {
+            "value": 83212,
+            "rendered": "83,212",
+            "filterable_value": "83212.0"
+        },
+        "hiring_funnel.cdspend": {
+            "value": 409148.8341913915,
+            "rendered": "409,148.8341913915"
+        },
+        "cost_per_event": {
+            "rendered": "4.92",
+            "value": 4.9169450823365795
+        },
+        "conversion_from_prev": {
+            "rendered": "129.35%",
+            "value": 1.293477585027669
+        },
+        "drop_from_previous": {
+            "rendered": "-29.35%",
+            "value": -0.29347758502766896
+        },
+        "filter_order": {
+            "rendered": "3",
+            "value": 3
+        }
+    },
+    {
+        "hiring_funnel.metric": {
+            "value": "Profile-signup",
+            "filterable_value": "\"Profile-signup\""
+        },
+        "hiring_funnel.metric_org": {
+            "value": "CUSTOM_CONV1",
+            "filterable_value": "\"CUSTOM_CONV1\""
+        },
+        "hiring_funnel.value": {
+            "value": 393,
+            "filterable_value": "393.0"
+        },
+        "hiring_funnel.cdspend": {
+            "value": 8436.835678023077,
+            "rendered": "8,436.835678023077"
+        },
+        "cost_per_event": {
+            "rendered": "21.47",
+            "value": 21.467775262145235
+        },
+        "conversion_from_prev": {
+            "rendered": "0.47%",
+            "value": 0.004722876508195933
+        },
+        "drop_from_previous": {
+            "rendered": "99.53%",
+            "value": 0.9952771234918041
+        },
+        "filter_order": {
+            "rendered": "4",
+            "value": 4
+        }
+    },
+    {
+        "hiring_funnel.metric": {
+            "value": "Profile Sign-up",
+            "filterable_value": "\"Profile Sign-up\""
+        },
+        "hiring_funnel.metric_org": {
+            "value": "CUSTOM_CONV1",
+            "filterable_value": "\"CUSTOM_CONV1\""
+        },
+        "hiring_funnel.value": {
+            "value": 92,
+            "filterable_value": "92.0"
+        },
+        "hiring_funnel.cdspend": {
+            "value": 4153.060883666667,
+            "rendered": "4,153.060883666667"
+        },
+        "cost_per_event": {
+            "rendered": "45.14",
+            "value": 45.141966126811596
+        },
+        "conversion_from_prev": {
+            "rendered": "23.41%",
+            "value": 0.2340966921119593
+        },
+        "drop_from_previous": {
+            "rendered": "76.59%",
+            "value": 0.7659033078880407
+        },
+        "filter_order": {
+            "rendered": "4",
+            "value": 4
+        }
+    },
+    {
+        "hiring_funnel.metric": {
+            "value": "CUSTOM_CONV1",
+            "filterable_value": "\"CUSTOM_CONV1\""
+        },
+        "hiring_funnel.metric_org": {
+            "value": "CUSTOM_CONV1",
+            "filterable_value": "\"CUSTOM_CONV1\""
+        },
+        "hiring_funnel.value": {
+            "value": 68,
+            "filterable_value": "68.0"
+        },
+        "hiring_funnel.cdspend": {
+            "value": 1587.3757689791667,
+            "rendered": "1,587.3757689791667"
+        },
+        "cost_per_event": {
+            "rendered": "23.34",
+            "value": 23.343761308517156
+        },
+        "conversion_from_prev": {
+            "rendered": "73.91%",
+            "value": 0.7391304347826086
+        },
+        "drop_from_previous": {
+            "rendered": "26.09%",
+            "value": 0.2608695652173913
+        },
+        "filter_order": {
+            "rendered": "4",
+            "value": 4
+        }
+    }
+]

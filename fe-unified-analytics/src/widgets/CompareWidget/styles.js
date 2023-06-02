@@ -4,10 +4,9 @@ export const CompareContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   position: relative;
-  /* border: 1px solid rgb(226, 232, 240); */
   padding-left: 0.6rem;
   padding-right: 0.6rem;
-  grid-area: three;
+  margin: 0 2rem;
 `;
 export const EmptyContainer = styled.div`
   width: 100%;
@@ -25,6 +24,7 @@ export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  padding-top: 0.8rem;
 `;
 export const HeaderContainer = styled.div`
   width: 100%;
@@ -48,7 +48,7 @@ export const Label = styled.label`
 export const Legend = styled.span`
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: ${props => props.space === "wide" ? "1rem" : "0.6rem"};
 
   div {
     display: flex;
