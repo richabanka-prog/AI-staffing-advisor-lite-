@@ -17,12 +17,23 @@ export const DialogContainer = styled.div`
       transform: translateX(0);
     }
   }
+
+  @media only screen and (min-width: 960px) and (max-width: 1080px) {
+    min-width: 90vw;
+  }
+  @media only screen and (min-width: 1080px) and (max-width: 1360px) {
+    min-width: 75vw;
+  }
+  @media only screen and (min-width: 1360px) {
+    min-width: 70vw;
+  }
 `;
 export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 1.5rem;
+  /* flex: 1; */
 `
 export const Title = styled.div`
   font-weight: 600;

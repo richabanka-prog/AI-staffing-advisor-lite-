@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 
-import { FilterWidgetContainer, Header, GroupContainer, GroupTitle, Option, Options, Selection, Button, Footer, EmptyContainer } from './styles'
+import { FilterWidgetContainer, Header, GroupContainer, GroupTitle, Option, Options, Selection, Footer, EmptyContainer } from './styles'
 
 import Checkbox from '../../components/common/Checkbox';
 import EmptyText from '../../components/common/EmptyText';
+import Button from '../../components/common/Button';
 
 const FilterWidget = ({ data, config, filters, onFilterChange }) => {
   const [selected, setSelected] = useState([]);
@@ -157,17 +158,15 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
         data?.length > 0 && (
           <Footer>
             <Button
+              text="Reset"
+              onClick={onReset}
+            />
+            <Button
+              text="Apply"
               type="submit"
               disabled={selected.length === 0 || (filterConfig.selectMax && selected.length !== filterConfig.maxSelection)}
               onClick={onSubmit}
-            >
-              Apply
-            </Button>
-            <Button
-              onClick={onReset}
-            >
-              Reset
-            </Button>
+            />
           </Footer>
         )
       }
