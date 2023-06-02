@@ -5,7 +5,7 @@ import { FilterWidgetContainer, Header, GroupContainer, GroupTitle, Option, Opti
 import Checkbox from '../../components/common/Checkbox';
 import EmptyText from '../../components/common/EmptyText';
 
-const FilterWidget = ({ data, config, onFilterChange }) => {
+const FilterWidget = ({ data, config, filters, onFilterChange }) => {
   const [selected, setSelected] = useState([]);
 
   const handleSelect = (option) => {
@@ -37,7 +37,7 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
       if (filterConfig.filterUpdate) {
         const payload = {
           custom: final,
-          filters: filterConfig.lookerFilters.reduce((acc, lf, index) => ({ ...acc, [lf.name]: selected[index] }), {})
+          filters: filterConfig.lookerFilters.reduce((acc, lf, index) => ({ ...acc, [lf.name]: selected[index].toLocaleLowerCase() }), {})
         }
         onFilterChange("config&filter", payload)
       } else {
@@ -79,7 +79,16 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
         ].filter(Boolean).slice(0, config.maxSelection))
       }
     }
-  }, [filterConfig.maxSelection, filterConfig.groups])
+    if (filterConfig.getInitFiltersFromData) {
+      console.log({ filters });
+      const filterValues = Object.values(filters);
+      console.log({ filterValues })
+      const initFilters = filterConfig.options.filter(item => filterValues.includes(item.name.toLocaleLowerCase()))
+      console.log({ initFilters })
+      setSelected(initFilters.map(i => i.name))
+      onFilterChange("config", { custom: initFilters })
+    }
+  }, [filterConfig.maxSelection, filterConfig.groups, filterConfig.getInitFiltersFromData, onFilterChange])
 
   return (
     <FilterWidgetContainer>

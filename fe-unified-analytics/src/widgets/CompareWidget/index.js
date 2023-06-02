@@ -66,7 +66,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
   const [isRatioChecked, toggleRatio] = useState(false);
 
   const chartOptions = useMemo(() => {
-    if (!!data?.length) {
+    if (!!data?.length && !!config) {
       let displayKey1, displayKey2, valueKey1, valueKey2;
       if (config.optionSelection) {
         if (!!compareOption) {
@@ -98,7 +98,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
     }
 
     return null;
-  }, [data, compareOption, isRatioChecked, filters?.custom]);
+  }, [data, compareOption, isRatioChecked, config, filters?.custom]);
 
   const onFilterChange = (option) => {
     setCompareOption(option);

@@ -67,18 +67,26 @@ looker.plugins.visualizations.add({
     // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
     console.log("data spend prediction >>>>>>", data);
 
-    let filters = null;
+    let configs = null;
     if (config.filtersConfig) {
-      filters = JSON.parse(config.filtersConfig);
+      configs = JSON.parse(config.filtersConfig);
     }
-    console.log("filter", filters);
+    console.log("configs", configs);
+
+    let filters = null
+    if (!!queryResponse.applied_filters?.["publisher_analysis.customConfig"]?.value) {
+      // let customFilters = JSON.parse(queryResponse.applied_filters["publisher_analysis.customConfig"].value)
+      let stat1 = queryResponse.applied_filters["publisher_analysis.statsDisplayParameter1"].value
+      let stat2 = queryResponse.applied_filters["publisher_analysis.statsDisplayParameter2"].value
+      filters = { stat1, stat2 }
+    }
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <FilterWidget data={data} config={filters} onFilterChange={onFilterChangeInViewMore} />
+        <FilterWidget data={data} config={configs} filters={filters} onFilterChange={onFilterChangeInViewMore} />
       </div>,
       this._textElement
     );
