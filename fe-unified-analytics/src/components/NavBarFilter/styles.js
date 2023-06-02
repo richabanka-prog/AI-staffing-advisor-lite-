@@ -10,10 +10,4 @@ export const FilterContainer = styled.div`
       filter: invert(75%);
     }
   }
-
-  .NavBarFilter__active_filter {
-      img {
-        filter: invert(100%);
-      }
-  }
 `;

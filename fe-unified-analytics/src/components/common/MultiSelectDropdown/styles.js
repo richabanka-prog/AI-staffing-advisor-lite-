@@ -21,6 +21,10 @@ export const DropdownControl = styled.button`
   img {
     transform: ${(props) => (props.active ? "rotateX(180deg)" : "initial")};
   }
+
+  .last-changed-filter {
+    font-weight: 500;
+  }
 `;
 
 export const DropdownMenu = styled.div`
@@ -62,7 +66,7 @@ export const SearchInput = styled.input`
 export const DropdownOptions = styled.ul`
   list-style: none;
   padding: 0;
-  max-height: 15rem;
+  max-height: 16rem;
   overflow: scroll;
 `;
 
@@ -211,7 +215,7 @@ export const DropdownSubText = styled.div`
   font-weight: 300;
   font-size: 0.75rem;
   line-height: 1.25rem;
-  color: #9fa6b2;
+  color: #ffffff;
 `;
 
 export const EmptySearchResult = styled.p`
@@ -220,4 +224,5 @@ export const EmptySearchResult = styled.p`
   display: flex;
   justify-content: center;
   align-items: center;
+  color: #9fa6b2;
 `;

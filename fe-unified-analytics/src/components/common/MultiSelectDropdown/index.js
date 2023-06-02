@@ -40,6 +40,7 @@ const MultiSelectDropdown = ({
   customOptionsContainerStyle = {},
   customOptionStyle = {},
   dropdownSubtextVisible,
+  isLastChangedFilter = false,
 }) => {
   const initialSelectedOptionIdList = selected.split(",");
   const [isDropdownActive, toggleDropdown] = useState(false);
@@ -62,7 +63,7 @@ const MultiSelectDropdown = ({
     }
 
     return true;
-  }, [selectedOptions.length, options.length]);
+  }, [selectedOptions.length, options.length, searchValue]);
 
   useEffect(() => {
     if (allOptionsRef.current) {
@@ -85,7 +86,7 @@ const MultiSelectDropdown = ({
     } else {
       setSelectedOptions(selected.split(","));
     }
-  }, [options, selected, idKey]);
+  }, [options, selected, idKey, isDropdownActive]);
 
   const handleOptionClick = (option) => {
     const isOptionSelected = selectedOptions.some(
@@ -189,11 +190,15 @@ const MultiSelectDropdown = ({
         active={isDropdownActive}
         onClick={() => toggleDropdown(!isDropdownActive)}
       >
-        <span>{getDropdownControlText()}</span>
+        <span className={isLastChangedFilter ? "last-changed-filter" : ""}>
+          {getDropdownControlText()}
+        </span>
         <img src={arrowDownSolid} alt="down arrow" />
       </DropdownControl>
       {isDropdownActive && (
-        <DropdownMenu className={dropdownSubtextVisible && "active-dropdown"}>
+        <DropdownMenu
+          className={dropdownSubtextVisible ? "active-dropdown" : ""}
+        >
           <DropdownTitle>
             <TitleText>{title}</TitleText>
             <img src={cross} onClick={closeDropdown} alt="cross" />
