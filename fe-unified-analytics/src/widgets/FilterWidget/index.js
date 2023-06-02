@@ -18,15 +18,31 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
 
   const onSubmit = () => {
     const final = [];
-    filterConfig.groups.forEach(item => {
-      item.options.forEach(option => {
-        if (selected.includes(option.displayValue)) {
-          final.push(option);
+    if (filterConfig.parseFromData) {
+      filterConfig.groups.forEach(item => {
+        item.options.forEach(option => {
+          if (selected.includes(option.displayValue)) {
+            final.push(option);
+          }
+        })
+      })
+    } else {
+      filterConfig.options.forEach(item => {
+        if (selected.includes(item.name)) {
+          final.push(item);
         }
       })
-    })
+    }
     if (onFilterChange) {
-      onFilterChange(final)
+      if (filterConfig.filterUpdate) {
+        const payload = {
+          custom: final,
+          filters: filterConfig.lookerFilters.reduce((acc, lf, index) => ({ ...acc, [lf.name]: selected[index] }), {})
+        }
+        onFilterChange("config&filter", payload)
+      } else {
+        onFilterChange("config", final)
+      }
     }
     console.log('selected', final)
   }
@@ -36,7 +52,7 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
   }
 
   const filterConfig = useMemo(() => {
-    if (config.type === "hiringFunnel" && data?.length > 0) {
+    if (config.parseFromData && data?.length > 0) {
       return {
         ...config,
         groups: [
@@ -55,8 +71,8 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
   }, [data, config])
 
   useEffect(() => {
-    if (filterConfig.maxSelection && !!filterConfig.groups && selected.length === 0) {
-      if (filterConfig.groups[0].options && filterConfig.groups[1].options) {
+    if (filterConfig.maxSelection && selected.length === 0) {
+      if (filterConfig?.groups?.[0]?.options && filterConfig?.groups?.[1]?.options) {
         setSelected([
           ...filterConfig.groups[0].options.map(item => item.displayValue),
           ...filterConfig.groups[1].options.map(item => item.displayValue)
@@ -80,7 +96,7 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
       }
       {
         !!data?.length && (
-          filterConfig && filterConfig.groups.map((item) => (
+          filterConfig?.groups && filterConfig.groups.map((item) => (
             <GroupContainer key={item.name}>
               {
                 item.name && <GroupTitle>{item.name}</GroupTitle>
@@ -96,7 +112,7 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
                           label={option.displayValue}
                           checked={selected.includes(option.displayValue)}
                           name={item.name}
-                          disabled={!selected.includes(option.displayValue) && selected.length === 8}
+                          disabled={!selected.includes(option.displayValue) && selected.length === filterConfig.maxSelection}
                           onChange={() => handleSelect(option.displayValue)}
                         />
                       </Option>
@@ -107,11 +123,33 @@ const FilterWidget = ({ data, config, onFilterChange }) => {
           )))
       }
       {
+        !!data?.length && (
+          (!filterConfig.groups && !!filterConfig?.options) && (
+            <Options style={{ padding: "1rem 1.2rem" }}>
+              {
+                filterConfig.options.map((option) => (
+                  <Option key={option.name}>
+                    <Checkbox
+                      type={filterConfig.inputType}
+                      id={option.name}
+                      label={option.name}
+                      checked={selected.includes(option.name)}
+                      name={option.name}
+                      disabled={!selected.includes(option.name) && selected.length === filterConfig.maxSelection}
+                      onChange={() => handleSelect(option.name)}
+                    />
+                  </Option>
+                ))
+              }
+            </Options>
+          ))
+      }
+      {
         data?.length > 0 && (
           <Footer>
             <Button
               type="submit"
-              disabled={selected.length === 0}
+              disabled={selected.length === 0 || (filterConfig.selectMax && selected.length !== filterConfig.maxSelection)}
               onClick={onSubmit}
             >
               Apply

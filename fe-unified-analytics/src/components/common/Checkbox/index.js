@@ -12,7 +12,7 @@ const Checkbox = ({ id, label, checked, onChange, disabled }) => {
         disabled={disabled}
         onChange={onChange}
       />
-      <Label htmlFor={id} disabled={false} />
+      <Label htmlFor={id} disabled={disabled} />
       <span htmlFor={id}>{label}</span>
     </CheckboxContainer>
   );

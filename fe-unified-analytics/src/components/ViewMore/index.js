@@ -78,6 +78,14 @@ const ViewMore = ({
           customConfig: JSON.stringify(event?.data?.payload),
         })
       }
+      if (event.data?.type === "config&filter") {
+        console.log("Filter and config change", event.data)
+        setLookerFilters({
+          ...lookerFilters,
+          customConfig: JSON.stringify(event?.data?.payload.custom),
+          ...event?.data?.payload.filters
+        })
+      }
     }
     window.addEventListener("message", listener);
     return () => {

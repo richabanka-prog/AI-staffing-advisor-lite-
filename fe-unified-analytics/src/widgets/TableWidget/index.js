@@ -24,29 +24,48 @@ const TableWidget = ({ data, config, filters }) => {
 
   const filteredData = useMemo(() => {
     if (data?.length) {
-      return data
-        .filter(item => !!filters ? filters.find(i => item[config.columns[0].dataTargetKey][config.columns[0].dataValueKey].toLocaleLowerCase() === i.displayValue.toLocaleLowerCase()) : true)
-        .slice((page - 1) * 10, (page - 1) * 10 + 10);
+      if (config.dynamicRows) {
+        return data
+          .filter(item => !!filters ? filters.find(i => item[config.columns[0].dataTargetKey][config.columns[0].dataValueKey].toLocaleLowerCase() === i.displayValue.toLocaleLowerCase()) : true)
+          .slice((page - 1) * 10, (page - 1) * 10 + 10);
+      }
+      if (config.dynamicColumns) {
+        return data
+          .slice((page - 1) * 10, (page - 1) * 10 + 10);
+      }
     }
     return [];
-  }, [page, data, filters, config.columns]);
+  }, [page, data, filters, config]);
 
   const columns = useMemo(() => {
-    if (!config?.columns?.length) {
+    if (config.dynamicRows && !config?.columns?.length) {
       return []
     }
-    return config.columns.map((item) => item.title);
-  }, [config.columns]);
+    if (config.dynamicRows) {
+      return config.columns.map((item) => ({ title: item.title, dataTargetKey: item.dataTargetKey }));
+    }
+    if (config.dynamicColumns) {
+      if (!data.length) return []
+      const colHeads = Object.keys(data[0])
+        .filter(col => !config?.columns.find(i => i.dataTargetKey === col))
+        .map(col => ({ title: col.includes(".") ? col.split(".")[1].replaceAll("_", " ") : col.replaceAll("_", " "), dataTargetKey: col }))
+      const cols = [
+        ...config?.columns ? config.columns.map(col => ({ title: col.title, dataTargetKey: col.dataTargetKey })) : [],
+        ...colHeads
+      ];
+      return cols;
+    }
+  }, [config, data]);
 
   const tableData = useMemo(() => {
-    if (!!filteredData?.length && !!config?.columns?.length) {
+    if (!!filteredData?.length && !!columns?.length) {
       let tData = [];
       filteredData.forEach((item) => {
         tData.push({
           id: JSON.stringify(item),
-          elements: config.columns.map((md, mdi) => ({
+          elements: columns.map((md, mdi) => ({
             id: mdi + filteredData.length,
-            element: formatValueWithUnits(item[md.dataTargetKey][md.dataValueKey], md.formatting)
+            element: formatValueWithUnits(item[md.dataTargetKey].value)
           }))
         })
       })
@@ -54,7 +73,7 @@ const TableWidget = ({ data, config, filters }) => {
       return tData;
     }
     return null
-  }, [filteredData, config.columns])
+  }, [filteredData, columns])
 
   const pageCount = useMemo(() => {
     if (data?.length) {
@@ -65,7 +84,7 @@ const TableWidget = ({ data, config, filters }) => {
 
   return (
     <TableWidgetContainer>
-      <Table columns={columns} data={tableData} fillEmptyRows />
+      <Table columns={columns.map(col => col.title)} data={tableData} fillEmptyRows />
       {
         (config?.pagination && pageCount > 0) && (
           <PaginationContainer>

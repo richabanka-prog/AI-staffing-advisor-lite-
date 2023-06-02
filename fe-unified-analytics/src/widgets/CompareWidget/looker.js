@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom'
 import CompareWidget from '.';
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { COMPARE_OPTIONS } from '../../constants/AppConstants';
+import { COMPARE_CONFIG } from '../../constants/AppConstants';
 
 looker.plugins.visualizations.add({
     // Id and Label are legacy properties that no longer have any function besides documenting
@@ -16,7 +16,7 @@ looker.plugins.visualizations.add({
             type: "string",
             label: "Filters",
             display: "text",
-            default: JSON.stringify(COMPARE_OPTIONS)
+            default: JSON.stringify(COMPARE_CONFIG)
         }
     },
     // Set up the initial state of the visualization
@@ -38,7 +38,7 @@ looker.plugins.visualizations.add({
 
         // Render to the target element
         this.chart = ReactDOM.render(
-            <CompareWidget options={COMPARE_OPTIONS} />,
+            <CompareWidget config={COMPARE_CONFIG} />,
             this._textElement
         );
 
@@ -67,18 +67,27 @@ looker.plugins.visualizations.add({
         // let firstRow = data[0];
         // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
         console.log("data compare >>>>>>", data);
-        let filters = null;
+        let configs = null;
         if (config.filtersConfig) {
-            filters = JSON.parse(config.filtersConfig)
+            configs = JSON.parse(config.filtersConfig)
         }
-        console.log('filter', filters)
+        console.log('configs', configs)
+
+        console.log("query response compare widget", queryResponse);
+        let filters = null
+        if (!!queryResponse.applied_filters?.["publisher_analysis.customConfig"]?.value) {
+            let customFilters = JSON.parse(queryResponse.applied_filters["publisher_analysis.customConfig"].value)
+            let stat1 = queryResponse.applied_filters["publisher_analysis.statsDisplayParameter1"].value
+            let stat2 = queryResponse.applied_filters["publisher_analysis.statsDisplayParameter2"].value
+            filters = { custom: customFilters, stat1, stat2 }
+        }
 
         // Finally update the state with our new data
         this.chart = ReactDOM.render(
             <div style={{ width: '100%' }}>
                 <FontStyles />
                 <GlobalStyle />
-                <CompareWidget data={data} options={filters} />
+                <CompareWidget data={data} config={configs} filters={filters} onViewMore={onViewMore} />
             </div>,
             this._textElement
         );
