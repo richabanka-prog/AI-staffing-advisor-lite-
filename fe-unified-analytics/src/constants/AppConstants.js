@@ -322,7 +322,7 @@ export const HIRING_FUNNEL_FILTER_CONFIG = {
 export const HIRING_FUNNEL_CONFIG = {
   showTitle: true,
   title: "Hiring funnel",
-  viewMore: false,
+  viewMore: true,
   dataConfig: {
     titleTargetKey: "hiring_funnel.metric",
     titleValueKey: "value",
@@ -375,8 +375,8 @@ export const COMPARE_CONFIG = {
   plotRatio: false,
   legends: false,
   viewMore: false,
-  xAxisKey: "publisher_analysis.publisher",
-  xAxisKeyType: "string",
+  xAxisKey: "job_count_derived_table.event_publisher_date",
+  xAxisKeyType: "date",
   multiColor: true,
 }
 
