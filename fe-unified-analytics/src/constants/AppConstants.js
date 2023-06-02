@@ -279,25 +279,31 @@ export const LOOKER_FILTER_KEYS = {
   DASHBOARD_ID: "dashboardId",
 };
 
-export const TABLE_WIDGET_CONFIG = [
-  {
-    title: 'Publisher',
-    dataTargetKey: 'publisher_analysis.publisher',
-    dataValueKey: 'value'
-  },
-  {
-    title: 'Spend',
-    dataTargetKey: 'publisher_analysis.Spend',
-    dataValueKey: 'value',
-    formatting: 'currency'
-  },
-  {
-    title: 'CPC',
-    dataTargetKey: 'publisher_analysis.CPC',
-    dataValueKey: 'value',
-    formatting: 'percentage'
-  }
-]
+export const TABLE_WIDGET_CONFIG = {
+  pagination: false,
+  fillEmptyRows: true,
+  dynamicRows: true,
+  dynamicColumns: false,
+  columns: [
+    {
+      title: 'Publisher',
+      dataTargetKey: 'publisher_analysis.publisher',
+      dataValueKey: 'value'
+    },
+    {
+      title: 'Spend',
+      dataTargetKey: 'publisher_analysis.Spend',
+      dataValueKey: 'value',
+      formatting: 'currency'
+    },
+    {
+      title: 'CPC',
+      dataTargetKey: 'publisher_analysis.CPC',
+      dataValueKey: 'value',
+      formatting: 'percentage'
+    }
+  ]
+}
 
 export const HIRING_FUNNEL_FILTER_CONFIG = {
   title: "Funnel metrics",

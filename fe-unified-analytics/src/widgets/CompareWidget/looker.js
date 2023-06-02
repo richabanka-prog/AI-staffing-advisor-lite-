@@ -77,10 +77,12 @@ looker.plugins.visualizations.add({
         console.log("query response compare widget", queryResponse);
         let filters = null
         if (!!queryResponse.applied_filters?.["publisher_analysis.customConfig"]?.value) {
-            let customFilters = JSON.parse(queryResponse.applied_filters["publisher_analysis.customConfig"].value)
+            let customFilters = JSON.parse(queryResponse.applied_filters["publisher_analysis.customConfig"]?.value)
             let stat1 = queryResponse.applied_filters["publisher_analysis.statsDisplayParameter1"].value
             let stat2 = queryResponse.applied_filters["publisher_analysis.statsDisplayParameter2"].value
-            filters = { custom: customFilters, stat1, stat2 }
+            filters = {
+                custom: customFilters, stat1, stat2
+            }
         }
 
         // Finally update the state with our new data
