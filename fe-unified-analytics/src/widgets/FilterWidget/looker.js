@@ -4,7 +4,7 @@ import FilterWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
-import { HIRING_FUNNEL_FILTER_CONFIG } from "../../constants/AppConstants";
+import { HIRING_FUNNEL_FILTER_CONFIG, PUBLISHER_ANALYSIS_FILTER_CONFIG } from "../../constants/AppConstants";
 import { onFilterChangeInViewMore } from "../../Filters";
 
 looker.plugins.visualizations.add({
@@ -70,17 +70,16 @@ looker.plugins.visualizations.add({
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
+      // configs = PUBLISHER_ANALYSIS_FILTER_CONFIG
     }
     console.log("configs", configs);
 
     console.log("query response filter widget", queryResponse)
     let filters = null
-    if (!!queryResponse.applied_filters?.["view_combined_event.publisher_analysis_parameter_details_1"]?.value) {
-      let stat1 = queryResponse.applied_filters["view_combined_event.publisher_analysis_parameter_details_1"].value
-      let stat2 = queryResponse.applied_filters["view_combined_event.publisher_analysis_parameter_details_2"].value
-      filters = { stat1, stat2 }
+    if (queryResponse?.applied_filters) {
+      filters = configs.lookerFilters.map(item => queryResponse.applied_filters[item.dataTargetKey][item.dataValueKey])
     }
-    console.log("filter", filters);
+    console.log("filters in filters", filters);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

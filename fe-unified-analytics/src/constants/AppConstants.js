@@ -279,6 +279,19 @@ export const LOOKER_FILTER_KEYS = {
   DASHBOARD_ID: "dashboardId",
 };
 
+export const COMPARE_CONFIG_HOME = {
+  options: [...COMPARE_OPTIONS],
+  showTitle: true,
+  title: "Compare",
+  optionSelection: true,
+  plotRatio: true,
+  legends: false,
+  viewMore: true,
+  xAxisKey: "job_count_derived_table.event_publisher_date",
+  xAxisKeyType: "date",
+  multiColor: false,
+}
+
 export const TABLE_WIDGET_CONFIG = {
   pagination: false,
   fillEmptyRows: true,
@@ -381,20 +394,39 @@ export const COMPARE_CONFIG = {
   plotRatio: false,
   legends: false,
   viewMore: false,
-  xAxisKey: "job_count_derived_table.event_publisher_date",
-  xAxisKeyType: "date",
+  xAxisKey: "view_combined_event.final_publisher_name",
+  xAxisKeyType: "string",
   multiColor: true,
+  dataColumns: [
+    {
+      dataTargetKey: "view_combined_event.publisher_analysis_dimension_details_1",
+      dataValueKey: "value"
+    },
+    {
+      dataTargetKey: "view_combined_event.publisher_analysis_dimension_details_2",
+      dataValueKey: "value"
+    }
+  ],
+  filters: [
+    {
+      dataTargetKey: "view_combined_event.publisher_analysis_parameter_details_1",
+      dataValueKey: "value"
+    },
+    {
+      dataTargetKey: "view_combined_event.publisher_analysis_parameter_details_2",
+      dataValueKey: "value"
+    }
+  ]
 }
 
 export const PUBLISHER_ANALYSIS_FILTER_CONFIG = {
   title: "Performance metrics",
   maxSelection: 2,
   selectMax: true,
-  groups: null,
   inputType: "checkbox",
   filterUpdate: true,
   getInitFiltersFromData: true,
-  lookerFilters: [
+  filtersToUpdate: [
     {
       name: "statsDisplayParameter1"
     },
@@ -402,46 +434,48 @@ export const PUBLISHER_ANALYSIS_FILTER_CONFIG = {
       name: "statsDisplayParameter2"
     }
   ],
+  lookerFilters: [
+    {
+      dataTargetKey: "view_combined_event.publisher_analysis_parameter_details_1",
+      dataValueKey: "value"
+    },
+    {
+      dataTargetKey: "view_combined_event.publisher_analysis_parameter_details_2",
+      dataValueKey: "value"
+    }
+  ],
   options: [
     {
-      name: "Spend",
-      titleTargetKey: "publisher_analysis.Spend",
-      titleValueKey: "value"
+      title: "Spend",
+      filterKey: "spend"
     },
     {
-      name: "Clicks",
-      titleTargetKey: "publisher_analysis.Clicks",
-      titleValueKey: "value"
+      title: "Clicks",
+      filterKey: "clicks"
     },
     {
-      name: "Applies",
-      titleTargetKey: "publisher_analysis.Applies",
-      titleValueKey: "value"
+      title: "Applies",
+      filterKey: "applies"
     },
     {
-      name: "CPC",
-      titleTargetKey: "publisher_analysis.CPC",
-      titleValueKey: "value"
+      title: "CPC",
+      filterKey: "cpc"
     },
     {
-      name: "CPA",
-      titleTargetKey: "publisher_analysis.CPA",
-      titleValueKey: "value"
+      title: "CPA",
+      filterKey: "cpa"
     },
     {
-      name: "CTA",
-      titleTargetKey: "publisher_analysis.CTA",
-      titleValueKey: "value"
+      title: "CTA",
+      filterKey: "cta"
     },
     {
-      name: "CPH",
-      titleTargetKey: "publisher_analysis.CPH",
-      titleValueKey: "value"
+      title: "CPH",
+      filterKey: "cph"
     },
     {
-      name: "ATH",
-      titleTargetKey: "publisher_analysis.ATH",
-      titleValueKey: "value"
+      title: "ATH",
+      filterKey: "ath"
     }
   ]
 }

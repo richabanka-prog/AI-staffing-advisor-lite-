@@ -74,10 +74,10 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
           [valueKey1, valueKey2] = compareOption.keys;
         }
       } else {
-        displayKey1 = filters?.custom?.[0].name;
-        displayKey2 = filters?.custom?.[1].name;
-        valueKey1 = filters?.custom?.[0].titleTargetKey
-        valueKey2 = filters?.custom?.[1].titleTargetKey
+        displayKey1 = filters[0];
+        displayKey2 = filters[1];
+        valueKey1 = config.dataColumns[0].dataTargetKey
+        valueKey2 = config.dataColumns[1].dataTargetKey
       }
       const isValid = !!displayKey1 && !!displayKey2 && !!valueKey1 && !!valueKey2
       if (isValid) {
