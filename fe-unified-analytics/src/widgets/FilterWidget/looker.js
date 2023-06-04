@@ -4,7 +4,7 @@ import FilterWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
-import { HIRING_FUNNEL_FILTER_CONFIG } from "../../constants/AppConstants";
+import { HIRING_FUNNEL_FILTER_CONFIG, PUBLISHER_ANALYSIS_FILTER_CONFIG } from "../../constants/AppConstants";
 import { onFilterChangeInViewMore } from "../../Filters";
 
 looker.plugins.visualizations.add({
@@ -65,21 +65,21 @@ looker.plugins.visualizations.add({
     // Grab the first cell of the data
     // let firstRow = data[0];
     // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
-    console.log("data spend prediction >>>>>>", data);
+    console.log("data filter widget >>>>>>", data);
 
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
+      // configs = PUBLISHER_ANALYSIS_FILTER_CONFIG
     }
     console.log("configs", configs);
 
+    console.log("query response filter widget", queryResponse)
     let filters = null
-    if (!!queryResponse.applied_filters?.["publisher_analysis.customConfig"]?.value) {
-      // let customFilters = JSON.parse(queryResponse.applied_filters["publisher_analysis.customConfig"].value)
-      let stat1 = queryResponse.applied_filters["publisher_analysis.statsDisplayParameter1"].value
-      let stat2 = queryResponse.applied_filters["publisher_analysis.statsDisplayParameter2"].value
-      filters = { stat1, stat2 }
+    if (queryResponse?.applied_filters) {
+      filters = configs.lookerFilters.map(item => queryResponse.applied_filters[item.dataTargetKey][item.dataValueKey])
     }
+    console.log("filters in filters", filters);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

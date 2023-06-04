@@ -59,7 +59,6 @@ export const constructChart = (
   xAxisKeyType,
   multiColor
 ) => {
-  console.log({ displayKey1, displayKey2, valueKey1, valueKey2 })
   if (isDataNull(data, valueKey1) && isDataNull(data, valueKey2)) {
     return null;
   }
