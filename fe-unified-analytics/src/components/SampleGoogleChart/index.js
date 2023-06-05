@@ -1,16 +1,15 @@
 import React from "react";
 import { Chart } from "react-google-charts";
-
 export const data = [
     ["From", "To", "Number of Jobs"],
     ["Medical and Health Services Managers", "", 31023],
     ["Nursing Assistants", "", 24081],
     ["Postsecondary Teachers", "", 17908],
-    ["Licensed Practical and Licensed Vocat...", "", 15806],
+    ["Licensed Practical and Licensed Vocational Nurses", "", 15806],
     ["Social and Human Service Assistants", "", 13513],
     ["Medical Assistants", "", 11628],
     ["Nurse Practitioners", "", 9892],
-    ["First-Line Supervisors of Office and A...", "", 9209],
+    ["First-Line Supervisors of Office and Administrative Support Workers ", "", 9209],
     ["Managers, All Other", "", 7185],
     ["Chief Executives", "", 6995],
     ["", "Medical and Health Services Managers ", 48352],
@@ -28,17 +27,15 @@ export const data = [
     ["", "Mental Health and Substance Abuse Social Workers ", 6141],
     ["", "Computer Systems Analysts ", 5800]
 ];
-
 export const options = {
     sankey: {
-        link: { color: { fill: "#202058" } },
+        link: { color: { fill: "#6BB5CF" } },
         node: {
-            colors: ["red", "red", "red", "red", "red", "red", "red", "red", "red", "red", "red", "red", "red", "red", "red", "red", "red", "red", "red", "red", "red"],
+            colors: ["#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058"],
             label: { color: "black" }
         }
     }
 };
-
 export function App() {
     return (
         <Chart
