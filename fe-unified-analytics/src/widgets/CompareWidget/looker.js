@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom'
 import CompareWidget from '.';
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { COMPARE_CONFIG } from '../../constants/AppConstants';
+import { COMPARE_CONFIG_HOME } from '../../constants/AppConstants';
 import { onViewMore } from '../../Filters';
 
 looker.plugins.visualizations.add({
@@ -17,7 +17,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(COMPARE_CONFIG)
+      default: JSON.stringify(COMPARE_CONFIG_HOME)
     }
   },
   // Set up the initial state of the visualization
@@ -39,7 +39,7 @@ looker.plugins.visualizations.add({
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <CompareWidget config={COMPARE_CONFIG} />,
+      <CompareWidget config={COMPARE_CONFIG_HOME} />,
       this._textElement
     );
 

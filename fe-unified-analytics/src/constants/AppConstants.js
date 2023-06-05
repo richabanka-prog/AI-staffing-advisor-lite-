@@ -25,6 +25,10 @@ export const DASHBOARD_MAP = {
   publisherAnalysis: {
     title: "Publisher Analysis",
     dashboardKey: "publisherAnalysis"
+  },
+  compareWidget: {
+    title: "Comparison Analysis",
+    dashboardKey: "comparisonAnalysis"
   }
 }
 
@@ -279,6 +283,21 @@ export const LOOKER_FILTER_KEYS = {
   DASHBOARD_ID: "dashboardId",
 };
 
+export const HIRING_FUNNEL_CONFIG_HOME = {
+  showTitle: true,
+  title: "Hiring funnel",
+  viewMore: true,
+  viewMoreDbKey: "hiringFunnel",
+  dataConfig: {
+    titleTargetKey: "hiring_funnel.metric",
+    titleValueKey: "value",
+    statTargetKey: "hiring_funnel.value",
+    statValueKey: "value",
+    dropTargetKey: "drop_from_previous",
+    dropValueKey: "rendered"
+  }
+}
+
 export const COMPARE_CONFIG_HOME = {
   options: [...COMPARE_OPTIONS],
   showTitle: true,
@@ -287,6 +306,7 @@ export const COMPARE_CONFIG_HOME = {
   plotRatio: true,
   legends: false,
   viewMore: true,
+  viewMoreDbKey: "comparisonAnalysis",
   xAxisKey: "job_count_derived_table.event_publisher_date",
   xAxisKeyType: "date",
   multiColor: false,
@@ -338,10 +358,10 @@ export const HIRING_FUNNEL_FILTER_CONFIG = {
   ]
 }
 
-export const HIRING_FUNNEL_CONFIG = {
+export const HIRING_FUNNEL_CONFIG_VIEW_MORE = {
   showTitle: true,
   title: "Hiring funnel",
-  viewMore: true,
+  viewMore: false,
   dataConfig: {
     titleTargetKey: "hiring_funnel.metric",
     titleValueKey: "value",
@@ -386,10 +406,17 @@ export const HIRING_FUNNEL_TABLE_CONFIG = {
   ]
 }
 
-export const COMPARE_CONFIG = {
-  options: [...COMPARE_OPTIONS],
+export const PUBLISHER_ANALYSIS_CONFIG_HOME = {
+  showTitle: true,
+  title: "Publisher comparison on",
+  viewMore: true,
+  viewMoreDbKey: "publisherAnalysis",
+  optionSelection: true,
+  options: [...PUBLISHER_ANALYSIS_OPTIONS]
+}
+
+export const COMPARE_CONFIG_PUBLISER_VIEW_MORE = {
   showTitle: false,
-  title: "Compare",
   optionSelection: false,
   plotRatio: false,
   legends: false,
@@ -489,6 +516,153 @@ export const PUBLISHER_ANALYSIS_TABLE_CONFIG = {
     {
       title: 'Publisher',
       dataTargetKey: "view_combined_event.final_publisher_name",
+      dataValueKey: 'value',
+    },
+  ]
+}
+
+export const COMPARE_VIEW_MORE_CONFIG = {
+  showTitle: false,
+  title: "Compare",
+  optionSelection: false,
+  plotRatio: true,
+  legends: true,
+  viewMore: false,
+  xAxisKey: "job_count_derived_table.event_publisher_date",
+  xAxisKeyType: "date",
+  multiColor: false,
+  dataColumns: [
+    {
+      dataTargetKey: "job_count_derived_table.Spend",
+      dataValueKey: "value"
+    },
+    {
+      dataTargetKey: "job_count_derived_table.Applies",
+      dataValueKey: "value"
+    }
+  ],
+  filters: [
+    {
+      dataTargetKey: "view_combined_event.publisher_analysis_parameter_details_1",
+      dataValueKey: "value"
+    },
+    {
+      dataTargetKey: "view_combined_event.publisher_analysis_parameter_details_2",
+      dataValueKey: "value"
+    }
+  ]
+}
+
+export const COMPARE_FILTER_CONFIG = {
+  title: "Comparison Analysis",
+  maxSelection: 2,
+  selectMax: true,
+  inputType: "checkbox",
+  filterUpdate: true,
+  getInitFiltersFromData: true,
+  filtersToUpdate: [
+    {
+      name: "statsDisplayParameter1"
+    },
+    {
+      name: "statsDisplayParameter2"
+    }
+  ],
+  lookerFilters: [
+    {
+      dataTargetKey: "view_combined_event.publisher_analysis_parameter_details_1",
+      dataValueKey: "value"
+    },
+    {
+      dataTargetKey: "view_combined_event.publisher_analysis_parameter_details_2",
+      dataValueKey: "value"
+    }
+  ],
+  options: [
+    {
+      title: "Sponsored Clicks",
+      filterKey: "spend"
+    },
+    {
+      title: "Total Clicks",
+      filterKey: "clicks"
+    },
+    {
+      title: "Latent Clicks",
+      filterKey: "applies"
+    },
+    {
+      title: "Sponsored applies",
+      filterKey: "cpc"
+    },
+    {
+      title: "Sponsored Bot clicks",
+      filterKey: "cpa"
+    },
+    {
+      title: "Sponsored Apply Starts",
+      filterKey: "cta"
+    },
+    {
+      title: "Sponsored Applies",
+      filterKey: "cph"
+    },
+    {
+      title: "Average Apply time (Minutes)",
+      filterKey: "ath"
+    },
+    {
+      title: "CD Spend",
+      filterKey: "ath"
+    },
+    {
+      title: "CPC",
+      filterKey: "ath"
+    },
+    {
+      title: "CPA",
+      filterKey: "ath"
+    },
+    {
+      title: "Sponsored CTA %",
+      filterKey: "ath"
+    },
+    {
+      title: "Total Jobs",
+      filterKey: "ath"
+    },
+    {
+      title: "Sponsored Jobs",
+      filterKey: "ath"
+    },
+    {
+      title: "CPH",
+      filterKey: "ath"
+    },
+    {
+      title: "Sponsored ATH%",
+      filterKey: "ath"
+    },
+    {
+      title: "Hires",
+      filterKey: "ath"
+    },
+    {
+      title: "Avg time to hire",
+      filterKey: "ath"
+    }
+  ]
+}
+
+export const COMPARE_TABLE_CONFIG = {
+  pagination: true,
+  fillEmptyRows: true,
+  dynamicColumns: true,
+  dynamicRows: false,
+  columns: [
+    {
+      title: 'Date',
+      dataTargetKey: "job_count_derived_table.event_publisher_date",
       dataValueKey: 'value',
     },
   ]

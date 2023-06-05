@@ -99,3 +99,10 @@ export const Text = styled.span`
   font-weight: 400;
   color: #6b7280;
 `;
+export const Link = styled.a`
+  color: #283593;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  line-height: 28px;
+`;
