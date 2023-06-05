@@ -11,6 +11,8 @@ server {
 
     # max upload size
     client_max_body_size 75M;   # adjust to taste
+    large_client_header_buffers 4 128K;
+
 
     gzip on;
     gzip_disable "msie6";
