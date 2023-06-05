@@ -81,3 +81,8 @@ export const CompareinnerContainer = styled.div`
   display: flex;
   gap: 16px;
 `;
+
+export const LegendContainer = styled.div`
+  display: flex;
+  justify-content: center;
+`;
