@@ -29,7 +29,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
       })
     } else {
       filterConfig.options.forEach(item => {
-        if (selected.includes(item.name)) {
+        if (selected.includes(item.filterKey)) {
           final.push(item);
         }
       })
@@ -38,7 +38,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
       if (filterConfig.filterUpdate) {
         const payload = {
           custom: final,
-          filters: filterConfig.lookerFilters.reduce((acc, lf, index) => ({ ...acc, [lf.name]: selected[index].toLocaleLowerCase() }), {})
+          filters: filterConfig.filtersToUpdate.reduce((acc, lf, index) => ({ ...acc, [lf.name]: final[index].filterKey }), {})
         }
         onFilterChange("config&filter", payload)
       } else {
@@ -81,15 +81,10 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
       }
     }
     if (filterConfig.getInitFiltersFromData) {
-      console.log({ filters });
-      const filterValues = Object.values(filters);
-      console.log({ filterValues })
-      const initFilters = filterConfig.options.filter(item => filterValues.includes(item.name.toLocaleLowerCase()))
-      console.log({ initFilters })
-      setSelected(initFilters.map(i => i.name))
-      onFilterChange("config", { custom: initFilters })
+      const initFilters = filterConfig.options.filter(item => filters.includes(item.filterKey))
+      setSelected(initFilters.map(i => i.filterKey))
     }
-  }, [filterConfig.maxSelection, filterConfig.groups, filterConfig.getInitFiltersFromData, onFilterChange])
+  }, [filterConfig.maxSelection, filterConfig.groups, filterConfig.getInitFiltersFromData])
 
   return (
     <FilterWidgetContainer>
@@ -138,15 +133,15 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
             <Options style={{ padding: "1rem 1.2rem" }}>
               {
                 filterConfig.options.map((option) => (
-                  <Option key={option.name}>
+                  <Option key={option.filterKey}>
                     <Checkbox
                       type={filterConfig.inputType}
-                      id={option.name}
-                      label={option.name}
-                      checked={selected.includes(option.name)}
-                      name={option.name}
-                      disabled={!selected.includes(option.name) && selected.length === filterConfig.maxSelection}
-                      onChange={() => handleSelect(option.name)}
+                      id={option.filterKey}
+                      label={option.title}
+                      checked={selected.includes(option.filterKey)}
+                      name={option.filterKey}
+                      disabled={!selected.includes(option.filterKey) && selected.length === filterConfig.maxSelection}
+                      onChange={() => handleSelect(option.filterKey)}
                     />
                   </Option>
                 ))

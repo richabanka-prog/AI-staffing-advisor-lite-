@@ -14,6 +14,7 @@ import {
   LegendsContainer,
   LegendContainer,
   Legend,
+  Link
 } from "./styles";
 import {
   constructChart,
@@ -27,13 +28,15 @@ import Dropdown from "../../components/common/Dropdown";
 import Tooltip from "../../components/common/Tooltip";
 import EmptyText from "../../components/common/EmptyText";
 
+import { DASHBOARD_MAP } from "../../constants/AppConstants";
+
 variablePie(Highcharts);
 
 const CUSTOM_OPTION_STYLE = {
   width: "auto",
 };
 
-const PublisherAnalysisWidget = ({ data, options }) => {
+const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
   const [compareOption, setCompareOption] = useState(null);
 
   const chartOptions = useMemo(() => {
@@ -69,27 +72,36 @@ const PublisherAnalysisWidget = ({ data, options }) => {
   }, []);
 
   useEffect(() => {
-    if (options?.length) {
-      setCompareOption(options[0]);
+    if (config?.options?.length) {
+      setCompareOption(config?.options[0]);
     }
-  }, [options]);
+  }, [config.options]);
 
   return (
     <PublisherAnalysisContainer>
       <TextContainer>
         <HeaderContainer>
           <Filters>
-            <Title text="Publisher comparison on" />
-            <Dropdown
-              options={options}
-              idKey="display"
-              valueKey="display"
-              selected={compareOption}
-              onChange={(option) => setCompareOption(option)}
-              customOptionStyle={CUSTOM_OPTION_STYLE}
-              className="Publisher__dropdown"
-            />
+            {
+              !!config?.showTitle && <Title text={config?.title} />
+            }
+            {
+              !!config?.optionSelection && (
+                <Dropdown
+                  options={config?.options}
+                  idKey="display"
+                  valueKey="display"
+                  selected={compareOption}
+                  onChange={(option) => setCompareOption(option)}
+                  customOptionStyle={CUSTOM_OPTION_STYLE}
+                  className="Publisher__dropdown"
+                />
+              )
+            }
           </Filters>
+          {
+            config.viewMore && <Link onClick={() => onViewMore(DASHBOARD_MAP[config?.viewMoreDbKey]?.dashboardKey)}>View more</Link>
+          }
         </HeaderContainer>
         {!chartOptions?.options && (
           <EmptyContainer>

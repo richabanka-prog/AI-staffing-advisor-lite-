@@ -24,12 +24,12 @@ const TableWidget = ({ data, config, filters }) => {
 
   const filteredData = useMemo(() => {
     if (data?.length) {
-      if (config.dynamicRows) {
+      if (config?.dynamicRows) {
         return data
           .filter(item => !!filters ? filters.find(i => item[config.columns[0].dataTargetKey][config.columns[0].dataValueKey].toLocaleLowerCase() === i.displayValue.toLocaleLowerCase()) : true)
           .slice((page - 1) * 10, (page - 1) * 10 + 10);
       }
-      if (config.dynamicColumns) {
+      if (config?.dynamicColumns) {
         return data
           .slice((page - 1) * 10, (page - 1) * 10 + 10);
       }
@@ -38,13 +38,13 @@ const TableWidget = ({ data, config, filters }) => {
   }, [page, data, filters, config]);
 
   const columns = useMemo(() => {
-    if (config.dynamicRows && !config?.columns?.length) {
+    if (config?.dynamicRows && !config?.columns?.length) {
       return []
     }
-    if (config.dynamicRows) {
+    if (config?.dynamicRows) {
       return config.columns.map((item) => ({ title: item.title, dataTargetKey: item.dataTargetKey }));
     }
-    if (config.dynamicColumns) {
+    if (config?.dynamicColumns) {
       if (!data.length) return []
       const colHeads = Object.keys(data[0])
         .filter(col => !config?.columns.find(i => i.dataTargetKey === col))
@@ -84,7 +84,7 @@ const TableWidget = ({ data, config, filters }) => {
 
   return (
     <TableWidgetContainer>
-      <Table columns={columns.map(col => col.title)} data={tableData} fillEmptyRows />
+      <Table columns={columns?.map(col => col.title) || []} data={tableData} fillEmptyRows />
       {
         (config?.pagination && pageCount > 0) && (
           <PaginationContainer>

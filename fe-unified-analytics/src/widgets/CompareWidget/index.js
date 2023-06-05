@@ -14,6 +14,7 @@ import {
   Filters,
   Legend,
   CompareinnerContainer,
+  LegendContainer
 } from "./styles";
 import { constructChart } from "./helpers";
 
@@ -74,10 +75,10 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
           [valueKey1, valueKey2] = compareOption.keys;
         }
       } else {
-        displayKey1 = filters?.custom?.[0].name;
-        displayKey2 = filters?.custom?.[1].name;
-        valueKey1 = filters?.custom?.[0].titleTargetKey
-        valueKey2 = filters?.custom?.[1].titleTargetKey
+        displayKey1 = filters[0];
+        displayKey2 = filters[1];
+        valueKey1 = config.dataColumns[0].dataTargetKey
+        valueKey2 = config.dataColumns[1].dataTargetKey
       }
       const isValid = !!displayKey1 && !!displayKey2 && !!valueKey1 && !!valueKey2
       if (isValid) {
@@ -105,9 +106,12 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
   };
 
   const ratioText = useMemo(() => {
-    if (!!compareOption) {
+    if (!!config?.optionSelection && !!compareOption) {
       const [displayKey1, displayKey2] = compareOption.display.split(" vs ");
       return `Plot ${displayKey1.toLowerCase()}/${displayKey2.toLowerCase()} ratio`;
+    } else if (!!filters) {
+      const [key1, key2] = filters;
+      return `Plot ${key1}/${key2} ratio`;
     }
     return "";
   }, [compareOption]);
@@ -156,9 +160,6 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
           {
             config.viewMore && <Link onClick={() => onViewMore(DASHBOARD_MAP.publisherAnalysis.dashboardKey)}>View more</Link>
           }
-          {
-            config.legends && getLegend(config.dataConfig[0].title, config.dataConfig[1].title)
-          }
         </HeaderContainer>
         {!chartOptions || !data || data.length === 0 ? (
           <EmptyContainer>
@@ -169,6 +170,13 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
       {!!chartOptions && (
         <HighchartsReact highcharts={Highcharts} options={chartOptions} />
       )}
+      {
+        config.legends && (
+          <LegendContainer>
+            {getLegend(filters?.[0], filters?.[1])}
+          </LegendContainer>
+        )
+      }
     </CompareContainer>
   );
 };
