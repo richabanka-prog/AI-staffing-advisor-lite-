@@ -8,12 +8,21 @@ import {
   TitleContainer,
   EmptyContainer,
 } from "./styles";
-import { constructDemographicChart } from "./helpers";
+import {
+  constructDemographicChart,
+  getCountriesList,
+  getDefaultCountry,
+} from "./helpers";
 
 import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
 import Loader from "../../components/common/Loader";
 import EmptyText from "../../components/common/EmptyText";
+
+const CUSTOM_OPTIONS_CONTAINER_STYLE = {
+  left: "auto",
+  right: 0,
+};
 
 const CUSTOM_OPTION_STYLE = {
   minWidth: "10rem",
@@ -23,9 +32,17 @@ const GeographicDistributionWidget = ({ data, options }) => {
   const [filter, setFilter] = useState(null);
   const [chartOptions, setChartOptions] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const countriesList = useMemo(() => getCountriesList(data), [data]);
+  const [selectedCountry, setSelectedCountry] = useState(
+    getDefaultCountry(countriesList)
+  );
 
   const onFilterChange = (option) => {
     setFilter(option);
+  };
+
+  const onCountryChange = (option) => {
+    setSelectedCountry(option);
   };
 
   useEffect(() => {
@@ -39,14 +56,15 @@ const GeographicDistributionWidget = ({ data, options }) => {
     const get = async () => {
       setIsLoading(true);
       const key = filter?.key;
-      res = await constructDemographicChart(data, "United States", key);
+      res = await constructDemographicChart(data, selectedCountry.display, key);
       setIsLoading(false);
       setChartOptions(res);
     };
     if (data?.length && filter) {
+      setChartOptions(null);
       get();
     }
-  }, [data, filter]);
+  }, [data, filter, selectedCountry]);
 
   return (
     <GeographicDistributionContainer>
@@ -62,7 +80,21 @@ const GeographicDistributionWidget = ({ data, options }) => {
             customOptionStyle={CUSTOM_OPTION_STYLE}
           />
         </TitleContainer>
-        <span className="Demographic__label">United States</span>
+        {countriesList && countriesList.length > 1 ? (
+          <Dropdown
+            idKey="display"
+            valueKey="display"
+            options={countriesList}
+            selected={selectedCountry}
+            onChange={onCountryChange}
+            customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+            customOptionStyle={CUSTOM_OPTION_STYLE}
+          />
+        ) : (
+          <span className="Demographic__label">
+            {selectedCountry?.display ?? ""}
+          </span>
+        )}
       </HeaderContainer>
       {isLoading && (
         <EmptyContainer>
