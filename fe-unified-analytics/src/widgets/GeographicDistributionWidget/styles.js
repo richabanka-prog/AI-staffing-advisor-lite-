@@ -10,7 +10,7 @@ export const GeographicDistributionContainer = styled.div`
 `;
 export const EmptyContainer = styled.div`
   width: 100%;
-  min-height: 40vh;
+  height: 22rem;
   display: flex;
   align-items: center;
   justify-content: center;
