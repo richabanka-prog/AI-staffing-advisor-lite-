@@ -26,7 +26,7 @@ import {
   SearchImg,
   DropdownSubText,
   EmptySearchResult,
-  SingleOption,
+  OptionText,
 } from "./styles";
 
 const MultiSelectDropdown = ({
@@ -181,7 +181,7 @@ const MultiSelectDropdown = ({
     const firstSelectedDropdownItem = options.find(
       (option) => option[idKey] === selectedIdList[0]
     );
-    return firstSelectedDropdownItem.length > 25
+    return firstSelectedDropdownItem.value.length > 25
       ? `${firstSelectedDropdownItem.value.substring(0, 25)}...`
       : `${firstSelectedDropdownItem.value} ${
           selectedIdList.length > 1 && isDropdownSubTextVisible()
@@ -244,7 +244,7 @@ const MultiSelectDropdown = ({
                       </span>
                     </CheckboxContainer>
                   ) : (
-                    <SingleOption>{option[valueKey]}</SingleOption>
+                    <OptionText>{option[valueKey]}</OptionText>
                   )}
                 </Option>
               ))
