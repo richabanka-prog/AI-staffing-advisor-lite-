@@ -5,6 +5,7 @@ import { FilterWidgetContainer, Header, GroupContainer, GroupTitle, Option, Opti
 import Checkbox from '../../components/common/Checkbox';
 import EmptyText from '../../components/common/EmptyText';
 import Button from '../../components/common/Button';
+import RadioButton from '../../components/common/RadioButton';
 
 const FilterWidget = ({ data, config, filters, onFilterChange }) => {
   const [selected, setSelected] = useState([]);
@@ -48,6 +49,13 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
         onFilterChange("viewMoreFilters", payload)
       }
     }
+  }
+
+  const handleRadioButtonSelect = (option) => {
+    const payload = {
+      [filterConfig.filtersToUpdate[0].name]: option
+    }
+    onFilterChange("viewMoreFilters", payload)
   }
 
   const onReset = () => {
@@ -136,15 +144,27 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
               {
                 filterConfig.options.map((option) => (
                   <Option key={option.filterKey}>
-                    <Checkbox
-                      type={filterConfig.inputType}
-                      id={option.filterKey}
-                      label={option.title}
-                      checked={selected.includes(option.filterKey)}
-                      name={option.filterKey}
-                      disabled={!selected.includes(option.filterKey) && selected.length === filterConfig.maxSelection}
-                      onChange={() => handleSelect(option.filterKey)}
-                    />
+                    {
+                      filterConfig?.inputType === "checkbox" ? (
+                        <Checkbox
+                          id={option.filterKey}
+                          label={option.title}
+                          checked={selected.includes(option.filterKey)}
+                          name={option.filterKey}
+                          disabled={!selected.includes(option.filterKey) && selected.length === filterConfig.maxSelection}
+                          onChange={() => handleSelect(option.filterKey)}
+                        />
+                      ) : (
+                        <RadioButton
+                          id={option.filterKey}
+                          label={option.title}
+                          checked={selected.includes(option.filterKey)}
+                          name={option.filterKey}
+                          disabled={!selected.includes(option.filterKey) && selected.length === filterConfig.maxSelection}
+                          onChange={() => handleRadioButtonSelect(option.filterKey)}
+                        />
+                      )
+                    }
                   </Option>
                 ))
               }
@@ -152,7 +172,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
           ))
       }
       {
-        data?.length > 0 && (
+        (data?.length > 0 && filterConfig?.inputType === "checkbox") && (
           <Footer>
             <Button
               text="Reset"

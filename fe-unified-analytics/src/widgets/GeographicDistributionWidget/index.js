@@ -124,7 +124,7 @@ const GeographicDistributionWidget = ({ data, config, onViewMore }) => {
             )
           }
           {
-            config?.viewMore && <Link onClick={() => onViewMore(DASHBOARD_MAP.timeDistribution.dashboardKey)}>View more</Link>
+            config?.viewMore && <Link onClick={() => onViewMore("geographicDistribution")}>View more</Link>
           }
         </HeaderRight>
       </HeaderContainer >

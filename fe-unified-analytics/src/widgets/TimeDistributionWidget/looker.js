@@ -3,7 +3,7 @@ import ReactDOM from "react-dom";
 import TimeDistributionWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { TIME_DISTRIBUTION_CONFIG } from "../../constants/AppConstants";
+import { TIME_DISTRIBUTION_CONFIG_HOME } from "../../constants/AppConstants";
 import { onViewMore } from '../../Filters';
 
 looker.plugins.visualizations.add({
@@ -17,7 +17,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(TIME_DISTRIBUTION_CONFIG),
+      default: JSON.stringify(TIME_DISTRIBUTION_CONFIG_HOME),
     },
   },
   // Set up the initial state of the visualization
