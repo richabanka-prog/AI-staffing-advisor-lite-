@@ -34,8 +34,7 @@ export const DropdownMenu = styled.div`
   overflow-y: auto;
   background-color: #fff;
   z-index: 2;
-  min-width: 16rem;
-  width: auto;
+  width: 16rem;
   border-bottom-left-radius: 0.5rem;
   border-bottom-right-radius: 0.5rem;
   margin-top: 0.9rem;
@@ -80,6 +79,10 @@ export const Option = styled.li`
   font-size: 18px;
   line-height: 18px;
   color: #4a5568;
+
+  &:hover {
+    background-color: #edf2f7;
+  }
 
   input[type="checkbox"] {
     display: none;
@@ -185,7 +188,7 @@ export const TitleText = styled.span`
 `;
 
 export const CheckboxContainer = styled.div`
-  padding: 0 0.7rem;
+  padding: 0 0.7rem 0 0;
   display: flex;
   align-items: center;
 
@@ -202,6 +205,13 @@ export const CheckboxContainer = styled.div`
   label:hover {
     background-color: #ededed;
     border-radius: 50%;
+  }
+
+  span {
+    word-break: break-all;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    width: 100%;
   }
 `;
 
@@ -225,4 +235,12 @@ export const EmptySearchResult = styled.p`
   justify-content: center;
   align-items: center;
   color: #9fa6b2;
+`;
+
+export const SingleOption = styled.div`
+  padding: 0.75rem 0 0.75rem 1.2rem;
+  display: flex;
+  -webkit-box-align: center;
+  align-items: center;
+  word-break: break-all;
 `;
