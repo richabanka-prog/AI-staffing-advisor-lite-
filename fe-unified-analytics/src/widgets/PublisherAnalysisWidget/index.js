@@ -75,7 +75,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
     if (config?.options?.length) {
       setCompareOption(config?.options[0]);
     }
-  }, [config.options]);
+  }, [config?.options]);
 
   return (
     <PublisherAnalysisContainer>

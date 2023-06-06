@@ -3,7 +3,7 @@ import ReactDOM from "react-dom";
 import TimeDistributionWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { TIME_DISTRIBUTION_CONFIG_HOME } from "../../constants/AppConstants";
+import { TIME_DISTRIBUTION_CONFIG_HOME, TIME_DISTRIBUTION_CONFIG_VIEW_MORE } from "../../constants/AppConstants";
 import { onViewMore } from '../../Filters';
 
 looker.plugins.visualizations.add({
@@ -63,17 +63,23 @@ looker.plugins.visualizations.add({
     // let firstRow = data[0];
     // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
     console.log("data time distribution >>>>>>", data);
-    let filters = null;
+    let configs = null;
     if (config.filtersConfig) {
-      filters = JSON.parse(config.filtersConfig);
+      configs = JSON.parse(config.filtersConfig);
+      // configs = TIME_DISTRIBUTION_CONFIG_VIEW_MORE
     }
-    console.log("filter", filters);
-    // Finally update the state with our new data
+    console.log("config in time distribution", configs);
+
+    console.log("query response in time distribution", queryResponse)
+    let filters = null
+    if (queryResponse.applied_filters[configs?.lookerFilterKey]) {
+      filters = queryResponse.applied_filters[configs.lookerFilterKey].value
+    }
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <TimeDistributionWidget data={data} config={filters} onViewMore={onViewMore} />
+        <TimeDistributionWidget data={data} config={configs} filters={filters} onViewMore={onViewMore} />
       </div>,
       this._textElement
     );

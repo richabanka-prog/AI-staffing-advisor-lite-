@@ -15,28 +15,40 @@ import Title from '../../components/common/Title'
 import Dropdown from '../../components/common/Dropdown'
 import EmptyText from "../../components/common/EmptyText";
 
-import { DASHBOARD_MAP } from "../../constants/AppConstants";
-
 const CUSTOM_OPTION_STYLE = {
   width: "auto",
 };
 
-const TimeDistributionWidget = ({ data, config, onViewMore }) => {
+const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
   const [timeFilter, setTimeFilter] = useState(null);
 
   useEffect(() => {
-    if (config.options?.length) {
+    if (config?.options?.length) {
       setTimeFilter(config.options[0]);
     }
-  }, [config.options]);
+  }, [config?.options]);
 
   const timeChartOptions = useMemo(() => {
-    if (!!data?.length && !!timeFilter) {
-      return constructTimeChart(data, config, timeFilter);
+    if (!!data?.length && !!config) {
+      if (config.optionSelection && !!timeFilter) {
+        return constructTimeChart(data,
+          config,
+          timeFilter.targetKey,
+          timeFilter.valueKey,
+          timeFilter.display
+        );
+      } else if (!config.optionSelection && !!filters) {
+        return constructTimeChart(data,
+          config,
+          config.metricTargetKey,
+          config.metricValueKey,
+          filters
+        );
+      }
     }
 
     return null;
-  }, [data, config, timeFilter]);
+  }, [data, config, timeFilter, filters]);
 
   const onFilterChange = (option) => {
     setTimeFilter(option);

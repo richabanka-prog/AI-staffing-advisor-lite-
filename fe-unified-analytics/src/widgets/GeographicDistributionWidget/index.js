@@ -32,7 +32,7 @@ const CUSTOM_OPTION_STYLE = {
   minWidth: "10rem",
 };
 
-const GeographicDistributionWidget = ({ data, config, onViewMore }) => {
+const GeographicDistributionWidget = ({ data, config, filters, onViewMore }) => {
   const [filter, setFilter] = useState(null);
   const [chartOptions, setChartOptions] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -61,15 +61,27 @@ const GeographicDistributionWidget = ({ data, config, onViewMore }) => {
       try {
         setIsLoading(true);
         console.log({ filter })
-        res = await constructDemographicChart(
-          data,
-          selectedCountry.display,
-          filter.targetKey,
-          filter.valueKey,
-          filter.display,
-          config.countryKey,
-          config.stateKey
-        );
+        if (config.optionSelection) {
+          res = await constructDemographicChart(
+            data,
+            selectedCountry.display,
+            filter.targetKey,
+            filter.valueKey,
+            filter.display,
+            config.countryKey,
+            config.stateKey
+          );
+        } else {
+          res = await constructDemographicChart(
+            data,
+            selectedCountry.display,
+            config.metricTargetKey,
+            config.metricValueKey,
+            filters,
+            config.countryTargetKey,
+            config.stateTargetKey
+          );
+        }
         setIsLoading(false);
         setChartOptions(res);
       } catch (e) {
@@ -78,10 +90,11 @@ const GeographicDistributionWidget = ({ data, config, onViewMore }) => {
         setChartOptions(null)
       }
     };
-    if (data?.length && filter && !!config) {
+    if (data?.length && !!config) {
       get();
     }
   }, [data, filter, config, selectedCountry]);
+
 
   return (
     <GeographicDistributionContainer>
@@ -105,20 +118,22 @@ const GeographicDistributionWidget = ({ data, config, onViewMore }) => {
         </TitleContainer>
         <HeaderRight>
           {
-            !!config?.countrySelection && countriesList && countriesList.length > 1 ? (
-              <Dropdown
-                idKey="display"
-                valueKey="display"
-                options={countriesList}
-                selected={selectedCountry}
-                onChange={onCountryChange}
-                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                customOptionStyle={CUSTOM_OPTION_STYLE}
-              />
-            ) : (
-              <span className="Demographic__label">
-                {selectedCountry?.display ?? ""}
-              </span>
+            !!config?.countrySelection && (
+              countriesList && countriesList.length > 1 ? (
+                <Dropdown
+                  idKey="display"
+                  valueKey="display"
+                  options={countriesList}
+                  selected={selectedCountry}
+                  onChange={onCountryChange}
+                  customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                  customOptionStyle={CUSTOM_OPTION_STYLE}
+                />
+              ) : (
+                <span className="Demographic__label">
+                  {selectedCountry?.display ?? ""}
+                </span>
+              )
             )
           }
           {

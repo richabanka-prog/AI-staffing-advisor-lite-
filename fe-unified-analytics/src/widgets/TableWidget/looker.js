@@ -3,7 +3,7 @@ import ReactDOM from "react-dom";
 import TableWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { TABLE_WIDGET_CONFIG } from '../../constants/AppConstants'
+import { GEOGRAPHIC_DISTRIBUTION_TABLE_CONFIG, TABLE_WIDGET_CONFIG } from '../../constants/AppConstants'
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -67,11 +67,12 @@ looker.plugins.visualizations.add({
     // let firstRow = data[0];
     // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
     console.log("data table widget >>>>>>", data);
-    let metadata = null;
+    let configs = null;
     if (config.filtersConfig) {
-      metadata = JSON.parse(config.filtersConfig);
+      configs = JSON.parse(config.filtersConfig);
+      // configs = GEOGRAPHIC_DISTRIBUTION_TABLE_CONFIG
     }
-    console.log("metadata", metadata);
+    console.log("metadata", configs);
 
     console.log("query response table widget", queryResponse);
     let filters = null
@@ -86,7 +87,7 @@ looker.plugins.visualizations.add({
         <GlobalStyle />
         <TableWidget
           data={data}
-          config={metadata}
+          config={configs}
           filters={filters}
         />
       </div>,
