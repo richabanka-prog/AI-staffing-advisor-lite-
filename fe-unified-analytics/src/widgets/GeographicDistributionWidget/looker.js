@@ -3,7 +3,7 @@ import ReactDOM from "react-dom";
 import GeographicDistributionWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { RATIONAL_DISTRIBUTION_OPTIONS } from "../../constants/AppConstants";
+import { GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME, GEOGRAPHIC_DISTRIBUTION_CONFIG_VIEW_MORE, RATIONAL_DISTRIBUTION_OPTIONS } from "../../constants/AppConstants";
 import { onViewMore } from '../../Filters';
 
 looker.plugins.visualizations.add({
@@ -38,7 +38,7 @@ looker.plugins.visualizations.add({
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <GeographicDistributionWidget />,
+      <GeographicDistributionWidget config={GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME} />,
       this._textElement
     );
   },
@@ -62,21 +62,25 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    // Grab the first cell of the data
-    // let firstRow = data[0];
-    // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
     console.log("data geographic distribution >>>>>>", data);
-    let filters = null;
+    let configs = null;
     if (config.filtersConfig) {
-      filters = JSON.parse(config.filtersConfig);
+      configs = JSON.parse(config.filtersConfig);
+      // configs = GEOGRAPHIC_DISTRIBUTION_CONFIG_VIEW_MORE
     }
-    console.log("filter", filters);
+    console.log("config in geographic distribution", configs);
+
+    console.log("query response in geographic distribution", queryResponse)
+    let filters = null
+    if (queryResponse.applied_filters[configs?.lookerFilterKey]) {
+      filters = queryResponse.applied_filters[configs.lookerFilterKey].value
+    }
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <GeographicDistributionWidget data={data} config={filters} onViewMore={onViewMore} />
+        <GeographicDistributionWidget data={data} config={configs} filters={filters} onViewMore={onViewMore} />
       </div>,
       this._textElement
     );
