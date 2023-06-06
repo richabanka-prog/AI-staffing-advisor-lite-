@@ -4,7 +4,7 @@ import HiringFunnelWidget from '.';
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
-import { HIRING_FUNNEL_CONFIG_HOME } from '../../constants/AppConstants';
+import { HIRING_FUNNEL_CONFIG_HOME, HIRING_FUNNEL_CONFIG_VIEW_MORE } from '../../constants/AppConstants';
 import { onViewMore } from '../../Filters';
 
 looker.plugins.visualizations.add({
@@ -75,20 +75,18 @@ looker.plugins.visualizations.add({
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig)
+      // configs = HIRING_FUNNEL_CONFIG_HOME
     }
     console.log('filter', configs)
 
     console.log("query response hiring funnel", queryResponse);
-    let filters = null
-    if (!!queryResponse.applied_filters?.["hiring_funnel.customConfig"]?.value) {
-      filters = JSON.parse(queryResponse.applied_filters["hiring_funnel.customConfig"].value)
-    }
+
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: '100%' }}>
         <FontStyles />
         <GlobalStyle />
-        <HiringFunnelWidget data={data} config={configs} filters={filters} onViewMore={onViewMore} />
+        <HiringFunnelWidget data={data} config={configs} onViewMore={onViewMore} />
       </div>,
       this._textElement
     );
