@@ -373,6 +373,7 @@ export const TABLE_WIDGET_CONFIG = {
 
 export const HIRING_FUNNEL_FILTER_CONFIG = {
   title: "Funnel metrics",
+  inputType: "checkbox",
   parseFromData: true,
   combineFilterValues: true,
   updateFilterOnSubmit: true,
@@ -705,5 +706,101 @@ export const COMPARE_TABLE_CONFIG = {
       dataTargetKey: "job_count_derived_table.event_publisher_date",
       dataValueKey: 'value',
     },
+  ]
+}
+
+export const TIME_DISTRIBUTION_TABLE_CONFIG = {
+  pagination: false,
+  fillEmptyRows: true,
+  dynamicRows: true,
+  dynamicColumns: false,
+  columns: [
+    {
+      title: 'Time vs Day',
+      dataTargetKey: "view_tracking_event_click_meter.time_split",
+      dataValueKey: 'value'
+    },
+    {
+      title: 'Sunday',
+      dataTargetKey: 'hiring_funnel.value',
+      dataValueKey: 'value'
+    },
+    {
+      title: 'Monday',
+      dataTargetKey: 'cost_per_event',
+      dataValueKey: 'value'
+    },
+    {
+      title: 'Tuesday',
+      dataTargetKey: 'drop_from_previous',
+      dataValueKey: 'value'
+    },
+    {
+      title: 'Wednesday',
+      dataTargetKey: 'conversion_from_prev',
+      dataValueKey: 'value'
+    },
+    {
+      title: 'Thursday',
+      dataTargetKey: 'conversion_from_prev',
+      dataValueKey: 'value'
+    },
+    {
+      title: 'Friday',
+      dataTargetKey: 'conversion_from_prev',
+      dataValueKey: 'value'
+    },
+    {
+      title: 'Saturday',
+      dataTargetKey: 'conversion_from_prev',
+      dataValueKey: 'value'
+    },
+  ]
+}
+
+export const GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG = {
+  title: "Performance metrics",
+  inputType: "radio",
+  updateFilterOnSubmit: true,
+  filtersToUpdate: [
+    {
+      name: "statSelection"
+    }
+  ],
+  lookerFilters: [
+    {
+      dataTargetKey: "view_combined_event.publisher_analysis_parameter_details_1",
+      dataValueKey: "value"
+    },
+  ],
+  options: [
+    {
+      title: "Spend",
+      filterKey: "spend"
+    },
+    {
+      title: "Clicks",
+      filterKey: "clicks"
+    },
+    {
+      title: "Applies",
+      filterKey: "applies"
+    },
+    {
+      title: "CPC",
+      filterKey: "cpc"
+    },
+    {
+      title: "CPA",
+      filterKey: "cpa"
+    },
+    {
+      title: "CPH",
+      filterKey: "cph"
+    },
+    {
+      title: "CTA",
+      filterKey: "cta"
+    }
   ]
 }

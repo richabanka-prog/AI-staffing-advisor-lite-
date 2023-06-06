@@ -58,7 +58,7 @@ looker.plugins.visualizations.add({
     console.log("data filter widget >>>>>>", data);
 
     let configs = null;
-    if (config.filtersConfig) {
+    if (!!data?.length) {
       const filterColumn = Object.keys(data[0]).find(item => item.includes("view_more_filter_json"));
       console.log({ filterColumn })
       if (!!filterColumn) {

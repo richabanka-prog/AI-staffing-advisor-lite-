@@ -14,10 +14,20 @@ import {
 } from "../../helpers/commonHelper";
 
 import { StyledContainer, MainAppContainer, EmptyContainer } from "./styles";
-import { LOOKER_FILTER_KEYS, DASHBOARD_MAP } from "../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS, DASHBOARD_MAP, HIRING_FUNNEL_CONFIG, HIRING_FUNNEL_FILTER_CONFIG, PUBLISHER_ANALYSIS_FILTER_CONFIG, COMPARE_CONFIG, PUBLISHER_ANALYSIS_TABLE_CONFIG, COMPARE_FILTER_CONFIG, COMPARE_VIEW_MORE_CONFIG, TIME_DISTRIBUTION_CONFIG, TIME_DISTRIBUTION_CONFIG_HOME, GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME } from "../../constants/AppConstants";
 
 import Modal from "../common/Modal";
 import Dialog from "../common/Dialog";
+
+import TableWidget from '../../widgets/TableWidget'
+import FilterWidget from '../../widgets/FilterWidget'
+import { COMPARE_DATA, GEOGRAPHIC_DISTRIBUTION, HIRING_FUNNEL_DATA, HIRING_FUNNEL_TABLE, PUBLISHER_ANALYSIS_DATA, PUBLISHER_ANALYSIS_TABLE, TIME_DISTRIBUTION } from '../../constants/SampleData'
+import { HIRING_FUNNEL_TABLE_CONFIG, GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG } from '../../constants/AppConstants'
+import CompareWidget from "../../widgets/CompareWidget";
+import { onFilterChangeInViewMore } from '../../Filters'
+import HiringFunnelWidget from "../../widgets/HiringFunnelWidget";
+import TimeDistributionWidget from "../../widgets/TimeDistributionWidget";
+import GeographicDistributionWidget from "../../widgets/GeographicDistributionWidget";
 
 function MainApp() {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -160,6 +170,17 @@ function MainApp() {
             </Modal>
           )
         }
+        {/* <HiringFunnelWidget data={HIRING_FUNNEL_DATA} config={HIRING_FUNNEL_CONFIG} filters={[{ displayValue: "CLICKS" }, { displayValue: "APPLIES" }]} /> */}
+        {/* <TableWidget data={HIRING_FUNNEL_TABLE} config={HIRING_FUNNEL_TABLE_CONFIG} filters={[{ displayValue: "CLICKS" }, { displayValue: "APPLIES" }]} /> */}
+        {/* <TableWidget data={PUBLISHER_ANALYSIS_TABLE} config={PUBLISHER_ANALYSIS_TABLE_CONFIG} /> */}
+        {/* <FilterWidget data={HIRING_FUNNEL_DATA} config={HIRING_FUNNEL_FILTER_CONFIG} /> */}
+        {/* <FilterWidget data={PUBLISHER_ANALYSIS_DATA} config={PUBLISHER_ANALYSIS_FILTER_CONFIG} onFilterChange={onFilterChangeInViewMore} filters={{ statsDisplayParameter1: "spend", statsDisplayParameter2: "cpc" }} /> */}
+        {/* <FilterWidget data={PUBLISHER_ANALYSIS_DATA} config={COMPARE_FILTER_CONFIG} onFilterChange={onFilterChangeInViewMore} filters={["spend", "cpc"]} /> */}
+        {/* <FilterWidget data={PUBLISHER_ANALYSIS_DATA} config={GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG} onFilterChange={onFilterChangeInViewMore} filters={["spend", "cpc"]} /> */}
+        {/* <CompareWidget data={COMPARE_DATA} config={COMPARE_CONFIG} /> */}
+        {/* <CompareWidget data={COMPARE_DATA} config={COMPARE_VIEW_MORE_CONFIG} filters={["spend", "applies"]} onViewMore={() => { }} /> */}
+        {/* <TimeDistributionWidget data={TIME_DISTRIBUTION} config={TIME_DISTRIBUTION_CONFIG_HOME} /> */}
+        {/* <GeographicDistributionWidget data={GEOGRAPHIC_DISTRIBUTION} config={GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME} /> */}
       </StyledContainer>
     </MainAppContainer>
   );

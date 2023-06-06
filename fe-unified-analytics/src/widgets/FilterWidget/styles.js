@@ -40,7 +40,7 @@ export const GroupTitle = styled.div`
 export const Options = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.8rem;
 `;
 export const Option = styled.div`
   display: flex;
