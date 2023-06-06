@@ -25,29 +25,37 @@ const getCountryTopoJsonLink = (country) => {
   return countryTopoJsonLink;
 };
 
-const parseDataForCountry = (data, mapData, country, key) => {
+const parseDataForCountry = (
+  data,
+  mapData,
+  country,
+  targetKey,
+  valueKey,
+  countryKey,
+  stateKey
+) => {
   const geometries = mapData.objects.default.geometries;
   return data
-    .filter((item) => item["loc_normalisation.joveo_country"].value === country)
+    .filter((item) => item[countryKey].value === country)
     .map((item) => {
       const stateObj = geometries.find(
         (i) =>
           i.properties["woe-name"] ===
-          item["loc_normalisation.joveo_state"].value
+          item[stateKey].value
       );
       if (stateObj) {
         return {
-          name: item["loc_normalisation.joveo_state"].value,
+          name: item[stateKey].value,
           code: geometries.find(
             (i) =>
               i.properties["woe-name"] ===
-              item["loc_normalisation.joveo_state"].value
+              item[stateKey].value
           ).properties["hc-key"],
-          value: item[key].value,
-          color: item[key].value === 0 ? MIN_COLOR : "",
+          value: item[targetKey][valueKey],
+          color: item[targetKey][valueKey] === 0 ? MIN_COLOR : "",
         };
       }
-      console.log("state error", item["loc_normalisation.joveo_state"].value);
+      console.log("state error", item[stateKey].value);
       return {};
     });
 };
@@ -60,9 +68,16 @@ const getColorAxisLabelPrefix = (displayKey) => {
   return "";
 };
 
-export const constructDemographicChart = async (data, country, key) => {
-  const splits = key.split(".");
-  const displayKey = splits[splits.length - 1];
+export const constructDemographicChart = async (
+  data,
+  country,
+  targetKey,
+  valueKey,
+  displayKey,
+  countryKey,
+  stateKey
+) => {
+  console.log({ targetKey, valueKey, displayKey })
 
   if (!country) {
     return null;
@@ -73,7 +88,7 @@ export const constructDemographicChart = async (data, country, key) => {
   const mapData = await fetch(countryTopoJsonLink).then((response) =>
     response.json()
   );
-  const demographicData = parseDataForCountry(data, mapData, country, key);
+  const demographicData = parseDataForCountry(data, mapData, country, targetKey, valueKey, countryKey, stateKey);
 
   const colorAxisRequired = isColorAxisRequired(demographicData);
 

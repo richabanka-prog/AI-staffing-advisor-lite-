@@ -19,7 +19,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
 
   const onSubmit = () => {
     const final = [];
-    if (filterConfig.parseFromData) {
+    if (!!filterConfig?.groups) {
       filterConfig.groups.forEach(item => {
         item.options.forEach(option => {
           if (selected.includes(option.displayValue)) {
@@ -35,17 +35,19 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
       })
     }
     if (onFilterChange) {
-      if (filterConfig.filterUpdate) {
-        const payload = {
-          custom: final,
-          filters: filterConfig.filtersToUpdate.reduce((acc, lf, index) => ({ ...acc, [lf.name]: final[index].filterKey }), {})
+      if (filterConfig.updateFilterOnSubmit) {
+        let payload = null;
+        if (filterConfig.combineFilterValues) {
+          payload = { [filterConfig.filtersToUpdate[0].name]: final.map(item => item.displayValue).join(",") }
+        } else {
+          payload = {
+            ...filterConfig.filtersToUpdate.reduce((acc, lf, index) => ({ ...acc, [lf.name]: final[index].filterKey }), {})
+          }
         }
-        onFilterChange("config&filter", payload)
-      } else {
-        onFilterChange("config", final)
+        console.log('filter payload', payload)
+        onFilterChange("viewMoreFilters", payload)
       }
     }
-    console.log('selected', final)
   }
 
   const onReset = () => {

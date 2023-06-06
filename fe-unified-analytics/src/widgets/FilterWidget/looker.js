@@ -13,14 +13,7 @@ looker.plugins.visualizations.add({
   // form within the admin/visualizations page of Looker
   id: "react_test",
   label: "React Test",
-  options: {
-    filtersConfig: {
-      type: "string",
-      label: "Filters",
-      display: "text",
-      default: JSON.stringify(HIRING_FUNNEL_FILTER_CONFIG),
-    },
-  },
+  options: {},
   // Set up the initial state of the visualization
   create: function (element, config) {
     // Insert a <style> tag with some styles we'll use later.
@@ -62,21 +55,21 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    // Grab the first cell of the data
-    // let firstRow = data[0];
-    // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
     console.log("data filter widget >>>>>>", data);
 
     let configs = null;
     if (config.filtersConfig) {
-      configs = JSON.parse(config.filtersConfig);
-      // configs = PUBLISHER_ANALYSIS_FILTER_CONFIG
+      const filterColumn = Object.keys(data[0]).find(item => item.includes("view_more_filter_json"));
+      console.log({ filterColumn })
+      if (!!filterColumn) {
+        configs = JSON.parse(data[0][filterColumn].value);
+      }
     }
     console.log("configs", configs);
 
     console.log("query response filter widget", queryResponse)
     let filters = null
-    if (queryResponse?.applied_filters) {
+    if (queryResponse?.applied_filters && !!configs?.lookerFilters) {
       filters = configs.lookerFilters.map(item => queryResponse.applied_filters[item.dataTargetKey][item.dataValueKey])
     }
     console.log("filters in filters", filters);

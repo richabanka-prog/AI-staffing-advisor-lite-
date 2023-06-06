@@ -7,18 +7,21 @@ import {
   HeaderContainer,
   EmptyContainer,
   Text,
+  Link,
+  Filters
 } from "./styles";
 import { constructTimeChart } from "./helpers";
 import Title from '../../components/common/Title'
 import Dropdown from '../../components/common/Dropdown'
 import EmptyText from "../../components/common/EmptyText";
 
+import { DASHBOARD_MAP } from "../../constants/AppConstants";
 
 const CUSTOM_OPTION_STYLE = {
   width: "auto",
 };
 
-const TimeDistributionWidget = ({ data, config }) => {
+const TimeDistributionWidget = ({ data, config, onViewMore }) => {
   const [timeFilter, setTimeFilter] = useState(null);
 
   useEffect(() => {
@@ -42,15 +45,26 @@ const TimeDistributionWidget = ({ data, config }) => {
   return (
     <TimeDistributionContainer>
       <HeaderContainer>
-        <Title text="Time distribution on" />
-        <Dropdown
-          idKey="display"
-          valueKey="display"
-          options={config.options}
-          selected={timeFilter}
-          onChange={onFilterChange}
-          customOptionStyle={CUSTOM_OPTION_STYLE}
-        />
+        <Filters>
+          {
+            !!config?.showTitle && <Title text={config?.title || ""} />
+          }
+          {
+            !!config?.optionSelection && (
+              <Dropdown
+                idKey="display"
+                valueKey="display"
+                options={config?.options}
+                selected={timeFilter}
+                onChange={onFilterChange}
+                customOptionStyle={CUSTOM_OPTION_STYLE}
+              />
+            )
+          }
+        </Filters>
+        {
+          config?.viewMore && <Link onClick={() => onViewMore(DASHBOARD_MAP.timeDistribution.dashboardKey)}>View more</Link>
+        }
       </HeaderContainer>
       {!timeChartOptions && (
         <EmptyContainer>

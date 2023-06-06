@@ -4,6 +4,7 @@ import GeographicDistributionWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { RATIONAL_DISTRIBUTION_OPTIONS } from "../../constants/AppConstants";
+import { onViewMore } from '../../Filters';
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -75,7 +76,7 @@ looker.plugins.visualizations.add({
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <GeographicDistributionWidget data={data} options={filters} />
+        <GeographicDistributionWidget data={data} config={filters} onViewMore={onViewMore} />
       </div>,
       this._textElement
     );

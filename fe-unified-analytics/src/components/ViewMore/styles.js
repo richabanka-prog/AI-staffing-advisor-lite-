@@ -1,8 +1,33 @@
 import styled from 'styled-components'
 
 export const ViewMoreContainer = styled.div`
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 2rem;
   background: #f5f5f5;
+  height: 90vh;
+
+  .view-more-db {
+    height: calc(100vh - 4rem);
+    width: calc(100% + 0.6rem);
+    margin: 0 0 0 -1rem;
+    background: #f5f5f5;
+  }
+
+  .view-more-filter-db {
+    height: 80vh;
+    width: 100%;
+  }
+`;
+export const FilterContainer = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0.6rem;
+  width: 20%;
+  height: 100%;
+`;
+export const ViewMoreDBContainer = styled.div`
+  width: 80%;
+  flex: 1;
+  margin-left: calc(20% + 0.6rem);
+  overflow-y: scroll;
 `;

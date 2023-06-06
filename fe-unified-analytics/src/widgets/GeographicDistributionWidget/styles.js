@@ -47,3 +47,14 @@ export const Text = styled.span`
   font-weight: 400;
   color: #7f7f7f;
 `;
+export const Link = styled.a`
+  color: #283593;
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+`;
+export const HeaderRight = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+`;
