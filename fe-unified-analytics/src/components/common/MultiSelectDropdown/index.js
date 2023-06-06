@@ -26,6 +26,7 @@ import {
   SearchImg,
   DropdownSubText,
   EmptySearchResult,
+  SingleOption,
 } from "./styles";
 
 const MultiSelectDropdown = ({
@@ -41,6 +42,7 @@ const MultiSelectDropdown = ({
   customOptionStyle = {},
   dropdownSubtextVisible,
   isLastChangedFilter = false,
+  isMultiple = false,
 }) => {
   const initialSelectedOptionIdList = selected.split(",");
   const [isDropdownActive, toggleDropdown] = useState(false);
@@ -89,6 +91,13 @@ const MultiSelectDropdown = ({
   }, [options, selected, idKey, isDropdownActive]);
 
   const handleOptionClick = (option) => {
+    if (!isMultiple) {
+      setSelectedOptions([option]);
+      onChange(option[idKey]);
+      closeDropdown();
+      return;
+    }
+
     const isOptionSelected = selectedOptions.some(
       (selectedOption) => selectedOption === option[idKey]
     );
@@ -220,35 +229,43 @@ const MultiSelectDropdown = ({
                   style={customOptionStyle}
                   onClick={() => handleOptionClick(option)}
                 >
-                  <CheckboxContainer>
-                    <Checkbox
-                      type="checkbox"
-                      checked={isOptionSelected(option)}
-                      id={"id" + option[idKey]}
-                      ref={option[idKey] === "" ? allOptionsRef : null}
-                      onChange={() => handleOptionClick(option)}
-                    />
-                    <label id={"id" + option[idKey]} />
-                    <span htmlFor={"id" + option[idKey]}>
-                      {option[valueKey]}
-                    </span>
-                  </CheckboxContainer>
+                  {isMultiple ? (
+                    <CheckboxContainer>
+                      <Checkbox
+                        type="checkbox"
+                        checked={isOptionSelected(option)}
+                        id={"id" + option[idKey]}
+                        ref={option[idKey] === "" ? allOptionsRef : null}
+                        onChange={() => handleOptionClick(option)}
+                      />
+                      <label id={"id" + option[idKey]} />
+                      <span htmlFor={"id" + option[idKey]}>
+                        {option[valueKey]}
+                      </span>
+                    </CheckboxContainer>
+                  ) : (
+                    <SingleOption>{option[valueKey]}</SingleOption>
+                  )}
                 </Option>
               ))
             ) : (
               <EmptySearchResult>No results found</EmptySearchResult>
             )}
           </DropdownOptions>
-          <ButtonsWrapper className={filteredOptions.length === 0 && "hidden"}>
-            <CancelButton onClick={handleCancel}>Cancel</CancelButton>
-            <ApplyButton
-              onClick={handleApply}
-              className={isApplyButtonDisabled() && "disabled"}
-              disabled={isApplyButtonDisabled()}
+          {isMultiple ? (
+            <ButtonsWrapper
+              className={filteredOptions.length === 0 && "hidden"}
             >
-              Apply
-            </ApplyButton>
-          </ButtonsWrapper>
+              <CancelButton onClick={handleCancel}>Cancel</CancelButton>
+              <ApplyButton
+                onClick={handleApply}
+                className={isApplyButtonDisabled() && "disabled"}
+                disabled={isApplyButtonDisabled()}
+              >
+                Apply
+              </ApplyButton>
+            </ButtonsWrapper>
+          ) : null}
         </DropdownMenu>
       )}
     </DropdownWrapper>
