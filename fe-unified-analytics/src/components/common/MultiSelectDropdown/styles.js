@@ -75,10 +75,10 @@ export const Option = styled.li`
   padding: 0 1rem 0 0.2rem;
   cursor: pointer;
   background-color: #fff;
-  font-weight: 400;
-  font-size: 18px;
   line-height: 18px;
   color: #4a5568;
+  font-weight: 400;
+  font-size: 0.9rem;
 
   &:hover {
     background-color: #edf2f7;
@@ -237,7 +237,7 @@ export const EmptySearchResult = styled.p`
   color: #9fa6b2;
 `;
 
-export const SingleOption = styled.div`
+export const OptionText = styled.div`
   padding: 0.75rem 0 0.75rem 1.2rem;
   display: flex;
   -webkit-box-align: center;
