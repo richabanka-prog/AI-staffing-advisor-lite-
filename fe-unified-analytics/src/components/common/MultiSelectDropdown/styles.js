@@ -20,6 +20,7 @@ export const DropdownControl = styled.button`
 
   img {
     transform: ${(props) => (props.active ? "rotateX(180deg)" : "initial")};
+    filter: invert(75%);
   }
 
   .last-changed-filter {
@@ -52,6 +53,15 @@ export const DropdownSearch = styled.div`
   border-bottom: 1px solid #edf2f7;
   display: flex;
   align-items: center;
+
+  input {
+    color: #4a5568;
+  }
+
+  input::placeholder {
+    color: #9fa6b2;
+    font-size: 14px;
+  }
 `;
 
 export const SearchInput = styled.input`
@@ -59,7 +69,7 @@ export const SearchInput = styled.input`
   padding: 0.375rem 0.5rem;
   border: none;
   border-radius: 0.25rem;
-  font-size: 1rem;
+  font-size: 0.9rem;
 `;
 
 export const DropdownOptions = styled.ul`
@@ -216,8 +226,8 @@ export const CheckboxContainer = styled.div`
 `;
 
 export const SearchImg = styled.img`
-  width: 1rem;
-  height: 1rem;
+  width: 14px;
+  height: 14px;
 `;
 
 export const DropdownSubText = styled.div`
