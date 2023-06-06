@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 
-import { ViewMoreContainer } from './styles'
+import { ViewMoreContainer, FilterContainer, ViewMoreDBContainer } from './styles'
 
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { LookerEmbedSDK } from '@looker/embed-sdk';
 
 const getLookerFilteWithoutDashboardId = (lookerFilter) => {
@@ -18,35 +18,43 @@ const ViewMore = ({
   lookerFilter
 }) => {
   const [dashboard, setDashboard] = useState(null);
+  const [filterDb, setFilterDb] = useState(null);
   const [lookerFilters, setLookerFilters] = useState(null);
-  const [dbId, setDbId] = useState("")
+  const [viewMoreDbId, setViewMoreDbId] = useState("")
+  const [filterDbId, setFilterDbId] = useState("");
 
   const setupDashboard = (d) => {
     console.log('view more dashboard setup done')
     setDashboard(d);
   }
 
-  useEffect(() => {
-    console.log('setting id for view more', dashboards?.[dbDetails.dashboardKey]?.id, dbDetails, dashboards)
-    if (!dbId) {
-      setDbId(dashboards?.[dbDetails.dashboardKey]?.id)
-    }
-  }, [dashboards, dbId])
+  const setupFilterDashboard = (d) => {
+    console.log('view more filter dashboard setup done')
+    setFilterDb(d);
+  }
 
   useEffect(() => {
-    if (!!dbId && !!lookerFilter) {
+    console.log('setting id for view more', dashboards?.[dbDetails.dashboardKey]?.id, dbDetails, dashboards)
+    if (!viewMoreDbId && !!dashboards) {
+      setViewMoreDbId(dashboards?.[dbDetails?.dashboardKey]?.id)
+      setFilterDb(dashboards[DASHBOARD_MAP.filter.dashboardKey].id)
+    }
+  }, [dashboards, viewMoreDbId])
+
+  useEffect(() => {
+    if (!!viewMoreDbId && !!lookerFilter) {
       const initFilters = {
         ...getLookerFilteWithoutDashboardId(lookerFilter),
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dbId
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: viewMoreDbId
       }
       setLookerFilters(initFilters)
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
-      console.log("initialising view more dashboard", lookerUrl, dbId, lookerFilter)
+      console.log("initialising view more dashboard", lookerUrl, viewMoreDbId, lookerFilter)
       LookerEmbedSDK.init(lookerUrl);
-      LookerEmbedSDK.createDashboardWithId(dbId)
+      LookerEmbedSDK.createDashboardWithId("ui_client_dashboard_prod::view_more_publisher_analysis_pre_prod")
         .appendTo(document.getElementById("view-more-db"))
-        .withClassName("embeddedDashboard-1")
+        .withClassName("view-more-db")
         .withFilters(getLookerFilteWithoutDashboardId(initFilters))
         .build()
         .connect()
@@ -55,7 +63,25 @@ const ViewMore = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [dbId, lookerFilter])
+  }, [viewMoreDbId, lookerFilter])
+
+  useEffect(() => {
+    if (!!filterDbId) {
+      let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
+      lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
+      console.log("initialising view more filter dashboard", filterDbId)
+      LookerEmbedSDK.init(lookerUrl);
+      LookerEmbedSDK.createDashboardWithId(filterDbId)
+        .appendTo(document.getElementById("view-more-filter-db"))
+        .withClassName("view-more-filter-db")
+        .build()
+        .connect()
+        .then(setupFilterDashboard)
+        .catch((error) => {
+          console.error("An unexpected error occurred", error);
+        });
+    }
+  }, [filterDbId])
 
   useEffect(() => {
     console.log('looker filters', lookerFilters);
@@ -70,20 +96,12 @@ const ViewMore = ({
 
   useEffect(() => {
     function listener(event) {
-      console.log("evn", event)
-      if (event.data?.type === "config") {
+      console.log("view more event", event)
+      if (event.data?.type === "viewMoreFilters") {
         console.log("Filter change", event.data)
         setLookerFilters({
           ...lookerFilters,
-          customConfig: JSON.stringify(event?.data?.payload),
-        })
-      }
-      if (event.data?.type === "config&filter") {
-        console.log("Filter and config change", event.data)
-        setLookerFilters({
-          ...lookerFilters,
-          customConfig: JSON.stringify(event?.data?.payload.custom),
-          ...event?.data?.payload.filters
+          ...event?.data?.payload,
         })
       }
     }
@@ -93,11 +111,16 @@ const ViewMore = ({
     }
   }, []);
 
-  if (!dbId) return null;
+  if (!viewMoreDbId && !filterDbId) return null;
 
   return (
     <ViewMoreContainer>
-      <div id="view-more-db" />
+      <FilterContainer>
+        <div id="view-more-filter-db" />
+      </FilterContainer>
+      <ViewMoreDBContainer>
+        <div id="view-more-db" />
+      </ViewMoreDBContainer>
     </ViewMoreContainer>
   );
 }

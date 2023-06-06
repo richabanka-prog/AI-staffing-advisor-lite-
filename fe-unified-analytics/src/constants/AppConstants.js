@@ -18,25 +18,33 @@ export const DASHBOARD_MAP = {
   campaign: 'campaign',
   client: 'client',
   jobGroup: 'jobGroup',
+  filter: {
+    dashboardKey: "filter"
+  },
   hiringFunnel: {
     title: "Hiring Funnel",
-    dashboardKey: "hiringFunnel"
+    dashboardKey: "hiringFunnel",
+    filterConfigKey: "hiringfunnel"
   },
   publisherAnalysis: {
     title: "Publisher Analysis",
-    dashboardKey: "publisherAnalysis"
+    dashboardKey: "publisherAnalysis",
+    filterConfigKey: "publisheranalysis"
   },
   compareWidget: {
     title: "Comparison Analysis",
-    dashboardKey: "comparisonAnalysis"
+    dashboardKey: "comparisonAnalysis",
+    filterConfigKey: "compare"
   },
   timeDistribution: {
     title: "Time Distribution",
-    dashboardKey: "rationalDistributionTime"
+    dashboardKey: "rationalDistributionTime",
+    filterConfigKey: "time"
   },
   geographicDistribution: {
     title: "Geographic Distribution",
-    dashboardKey: "rationalDistributionLocation"
+    dashboardKey: "rationalDistributionLocation",
+    filterConfigKey: "geographic"
   }
 }
 
@@ -92,30 +100,30 @@ export const PUBLISHER_ANALYSIS_OPTIONS = [
     keys: ["publisher_analysis.Spend", "publisher_analysis.CTA"],
     display: "Spend and CTA",
   },
-  // {
-  //   keys: ['publisher_analysis.Applies', 'publisher_analysis.CTA'],
-  //   display: 'Applies and CTA',
-  // },
-  // {
-  //   keys: ['publisher_analysis.Spend', 'publisher_analysis.CPA'],
-  //   display: 'Spend and CPA',
-  // },
-  // {
-  //   keys: ['publisher_analysis.Applies', 'publisher_analysis.CPA'],
-  //   display: 'Applies and CPA',
-  // },
-  // {
-  //   keys: ['publisher_analysis.Clicks', 'publisher_analysis.CPA'],
-  //   display: 'Clicks and CPA',
-  // },
-  // {
-  //   keys: ['publisher_analysis.Spend', 'publisher_analysis.CPC'],
-  //   display: 'Spend and CPC',
-  // },
-  // {
-  //   keys: ['publisher_analysis.Clicks', 'publisher_analysis.CPC'],
-  //   display: 'Clicks and CPC',
-  // },
+  {
+    keys: ['publisher_analysis.Applies', 'publisher_analysis.CTA'],
+    display: 'Applies and CTA',
+  },
+  {
+    keys: ['publisher_analysis.Spend', 'publisher_analysis.CPA'],
+    display: 'Spend and CPA',
+  },
+  {
+    keys: ['publisher_analysis.Applies', 'publisher_analysis.CPA'],
+    display: 'Applies and CPA',
+  },
+  {
+    keys: ['publisher_analysis.Clicks', 'publisher_analysis.CPA'],
+    display: 'Clicks and CPA',
+  },
+  {
+    keys: ['publisher_analysis.Spend', 'publisher_analysis.CPC'],
+    display: 'Spend and CPC',
+  },
+  {
+    keys: ['publisher_analysis.Clicks', 'publisher_analysis.CPC'],
+    display: 'Clicks and CPC',
+  },
 ];
 
 export const TRENDS_ANALYSIS_OPTIONS = [
@@ -366,13 +374,13 @@ export const TABLE_WIDGET_CONFIG = {
 export const HIRING_FUNNEL_FILTER_CONFIG = {
   title: "Funnel metrics",
   parseFromData: true,
+  combineFilterValues: true,
+  updateFilterOnSubmit: true,
   filtersToUpdate: [
     {
       name: "statSelection"
     }
   ],
-  combineFilterValues: true,
-  updateFilterOnSubmit: true,
   maxSelection: 8,
   groups: [
     {
