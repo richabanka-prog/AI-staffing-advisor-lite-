@@ -23,16 +23,20 @@ const TableWidget = ({ data, config, filters }) => {
   const [page, setPage] = useState(1);
 
   const filteredData = useMemo(() => {
+    let finalData = []
     if (data?.length) {
       if (config?.dynamicRows) {
-        return data
+        finalData = data
           .filter(item => !!filters ? filters.find(i => item[config.columns[0].dataTargetKey][config.columns[0].dataValueKey].toLocaleLowerCase() === i.displayValue.toLocaleLowerCase()) : true)
-          .slice((page - 1) * 10, (page - 1) * 10 + 10);
       }
       if (config?.dynamicColumns) {
-        return data
-          .slice((page - 1) * 10, (page - 1) * 10 + 10);
+        finalData = [...data]
       }
+      if (config?.pagination) {
+        finalData = finalData.slice((page - 1) * 10, (page - 1) * 10 + 10);
+      }
+      console.log({ config, finalData })
+      return finalData;
     }
     return [];
   }, [page, data, filters, config]);

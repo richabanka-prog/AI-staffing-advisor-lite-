@@ -166,8 +166,6 @@ export const GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME = {
   stateKey: "loc_normalisation.joveo_state",
   viewMore: true,
   options: [...RATIONAL_DISTRIBUTION_OPTIONS],
-  timeSlotTargetKey: "view_tracking_event_click_meter.time_split",
-  timeSlotValueKey: "value"
 }
 
 export const DATE_OPTIONS = [
@@ -709,6 +707,18 @@ export const COMPARE_TABLE_CONFIG = {
   ]
 }
 
+export const TIME_DISTRIBUTION_CONFIG_VIEW_MORE = {
+  showTitle: false,
+  title: "Time distribution on",
+  optionSelection: false,
+  viewMore: false,
+  timeSlotTargetKey: "view_tracking_event.time_split",
+  timeSlotValueKey: "value",
+  metricTargetKey: "view_tracking_event.rational_distribution_dimension",
+  metricValueKey: "value",
+  lookerFilterKey: "view_tracking_event.rational_distribution_parameter",
+}
+
 export const TIME_DISTRIBUTION_TABLE_CONFIG = {
   pagination: false,
   fillEmptyRows: true,
@@ -802,5 +812,34 @@ export const GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG = {
       title: "CTA",
       filterKey: "cta"
     }
+  ]
+}
+
+export const GEOGRAPHIC_DISTRIBUTION_CONFIG_VIEW_MORE = {
+  showTitle: false,
+  title: "Geographic distribution on",
+  optionSelection: false,
+  countrySelection: false,
+  countryTargetKey: "loc_normalisation.joveo_country",
+  countryValueKey: "value",
+  stateTargetKey: "loc_normalisation.joveo_state",
+  stateValueKey: "value",
+  metricTargetKey: "view_tracking_event.rational_distribution_dimension",
+  metricValueKey: "value",
+  lookerFilterKey: "view_tracking_event.rational_distribution_parameter",
+  viewMore: false,
+}
+
+export const GEOGRAPHIC_DISTRIBUTION_TABLE_CONFIG = {
+  pagination: false,
+  fillEmptyRows: true,
+  dynamicColumns: true,
+  dynamicRows: false,
+  columns: [
+    {
+      title: 'State',
+      dataTargetKey: "loc_normalisation.joveo_state",
+      dataValueKey: 'value',
+    },
   ]
 }
