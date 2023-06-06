@@ -29,6 +29,14 @@ export const DASHBOARD_MAP = {
   compareWidget: {
     title: "Comparison Analysis",
     dashboardKey: "comparisonAnalysis"
+  },
+  timeDistribution: {
+    title: "Time Distribution",
+    dashboardKey: "rationalDistributionTime"
+  },
+  geographicDistribution: {
+    title: "Geographic Distribution",
+    dashboardKey: "rationalDistributionLocation"
   }
 }
 
@@ -118,10 +126,10 @@ export const TRENDS_ANALYSIS_OPTIONS = [
 ];
 
 export const RATIONAL_DISTRIBUTION_OPTIONS = [
-  { key: "view_tracking_event.Spend", display: "Spend" },
-  { key: "view_tracking_event.Clicks", display: "Clicks" },
-  // { key: 'view_tracking_event.Applies', display: "Applies" },
-  // { key: 'view_tracking_event.Hires', display: "Hires" },
+  { targetKey: "view_tracking_event.Spend", valueKey: "value", display: "Spend" },
+  { targetKey: "view_tracking_event.Clicks", valueKey: "value", display: "Clicks" },
+  { targetKey: 'view_tracking_event.Applies', valueKey: "value", display: "Applies" },
+  { targetKey: 'view_tracking_event.Hires', valueKey: "value", display: "Hires" },
 ];
 
 export const TIME_DISTRIBUTION_OPTIONS = [
@@ -131,8 +139,25 @@ export const TIME_DISTRIBUTION_OPTIONS = [
   { targetKey: 'hires_percent', valueKey: "rendered", display: "Hires" },
 ];
 
-export const TIME_DISTRIBUTION_CONFIG = {
+export const TIME_DISTRIBUTION_CONFIG_HOME = {
+  showTitle: true,
+  title: "Time distribution on",
+  optionSelection: true,
+  viewMore: true,
   options: [...TIME_DISTRIBUTION_OPTIONS],
+  timeSlotTargetKey: "view_tracking_event_click_meter.time_split",
+  timeSlotValueKey: "value"
+}
+
+export const GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME = {
+  showTitle: true,
+  title: "Geographic distribution on",
+  optionSelection: true,
+  countrySelection: true,
+  countryKey: "loc_normalisation.joveo_country",
+  stateKey: "loc_normalisation.joveo_state",
+  viewMore: true,
+  options: [...RATIONAL_DISTRIBUTION_OPTIONS],
   timeSlotTargetKey: "view_tracking_event_click_meter.time_split",
   timeSlotValueKey: "value"
 }
@@ -341,6 +366,13 @@ export const TABLE_WIDGET_CONFIG = {
 export const HIRING_FUNNEL_FILTER_CONFIG = {
   title: "Funnel metrics",
   parseFromData: true,
+  filtersToUpdate: [
+    {
+      name: "statSelection"
+    }
+  ],
+  combineFilterValues: true,
+  updateFilterOnSubmit: true,
   maxSelection: 8,
   groups: [
     {
@@ -451,7 +483,7 @@ export const PUBLISHER_ANALYSIS_FILTER_CONFIG = {
   maxSelection: 2,
   selectMax: true,
   inputType: "checkbox",
-  filterUpdate: true,
+  updateFilterOnSubmit: true,
   getInitFiltersFromData: true,
   filtersToUpdate: [
     {
@@ -558,7 +590,7 @@ export const COMPARE_FILTER_CONFIG = {
   maxSelection: 2,
   selectMax: true,
   inputType: "checkbox",
-  filterUpdate: true,
+  updateFilterOnSubmit: true,
   getInitFiltersFromData: true,
   filtersToUpdate: [
     {

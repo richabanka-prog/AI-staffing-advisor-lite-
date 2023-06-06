@@ -4,38 +4,6 @@
   margin: 0 1.5rem 0 -1.5rem;
 }
 
-.embeddedDashboard-1 {
-  height: calc(100vh - 4rem);
-  width: calc(100% + 6rem);
-  margin: 0 3rem 0 -3rem;
-  background: #f5f5f5;
-}
-
-#view-more-db {
-  padding: 0 1rem;
-}
-
-@media only screen and (min-width: 960px) and (max-width: 1080px) {
-  .embeddedDashboard-1 {
-    width: calc(100% + 1.5rem);
-    margin: 0 1rem 0 -1rem;
-  }
-}
-
-@media only screen and (min-width: 1080px) and (max-width: 1360px) {
-  .embeddedDashboard-1 {
-    width: calc(100% + 1.5rem);
-    margin: 0 1rem 0 -1rem;
-  }
-}
-
-@media only screen and (min-width: 1360px) and (max-width: 1725px) {
-  .embeddedDashboard-1 {
-    width: calc(100% + 1.5rem);
-    margin: 0 1rem 0 -1rem;
-  }
-}
-
 .MainContent {
   display: flex;
   flex-direction: column;

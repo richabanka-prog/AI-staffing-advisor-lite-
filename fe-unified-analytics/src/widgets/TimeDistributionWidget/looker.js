@@ -4,6 +4,7 @@ import TimeDistributionWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { TIME_DISTRIBUTION_CONFIG } from "../../constants/AppConstants";
+import { onViewMore } from '../../Filters';
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -72,7 +73,7 @@ looker.plugins.visualizations.add({
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <TimeDistributionWidget data={data} config={filters} />
+        <TimeDistributionWidget data={data} config={filters} onViewMore={onViewMore} />
       </div>,
       this._textElement
     );

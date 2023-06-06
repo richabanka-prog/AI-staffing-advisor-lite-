@@ -82,7 +82,7 @@ export const constructChart = (
             )
           }),
           y: item[valueKey1].value || 0,
-          color: multiColor ? COLORS[index] : COLUMN_COLOR,
+          color: multiColor ? COLORS[index % COLORS.length] : COLUMN_COLOR,
           name: item[xAxisKey].value
         })),
       },

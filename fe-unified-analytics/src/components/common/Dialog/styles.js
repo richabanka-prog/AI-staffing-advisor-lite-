@@ -18,6 +18,10 @@ export const DialogContainer = styled.div`
     }
   }
 
+  @media only screen and (max-width: 960px) {
+    min-width: 95vw;
+  }
+
   @media only screen and (min-width: 960px) and (max-width: 1080px) {
     min-width: 90vw;
   }
