@@ -25,7 +25,8 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
 };
 
 const CUSTOM_OPTION_STYLE = {
-  minWidth: "10rem",
+  minWidth: "auto",
+  maxWidth: "auto",
 };
 
 const GeographicDistributionWidget = ({ data, options }) => {
