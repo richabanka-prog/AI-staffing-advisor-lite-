@@ -59,7 +59,7 @@ export const SearchInput = styled.input`
   padding: 0.375rem 0.5rem;
   border: none;
   border-radius: 0.25rem;
-  font-size: 0.9rem;
+  font-size: 1rem;
 `;
 
 export const DropdownOptions = styled.ul`
