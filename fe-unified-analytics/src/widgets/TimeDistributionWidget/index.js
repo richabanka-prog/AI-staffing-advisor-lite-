@@ -63,7 +63,7 @@ const TimeDistributionWidget = ({ data, config, onViewMore }) => {
           }
         </Filters>
         {
-          config?.viewMore && <Link onClick={() => onViewMore(DASHBOARD_MAP.timeDistribution.dashboardKey)}>View more</Link>
+          config?.viewMore && <Link onClick={() => onViewMore("timeDistribution")}>View more</Link>
         }
       </HeaderContainer>
       {!timeChartOptions && (
