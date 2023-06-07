@@ -32,16 +32,21 @@ const TableWidget = ({ data, config, filters }) => {
       if (config?.dynamicColumns) {
         finalData = [...data]
       }
+      if (!config?.dynamicColumns && !config?.dynamicRows) {
+        finalData = [...data]
+      }
       if (config?.pagination) {
         finalData = finalData.slice((page - 1) * 10, (page - 1) * 10 + 10);
       }
-      console.log({ config, finalData })
       return finalData;
     }
     return [];
   }, [page, data, filters, config]);
 
   const columns = useMemo(() => {
+    if (!config?.dynamicColumns && !config?.dynamicRows) {
+      return config?.columns.map((item) => ({ title: item.title, dataTargetKey: item.dataTargetKey, applyPrefix: item.applyPrefix }));
+    }
     if (config?.dynamicRows && !config?.columns?.length) {
       return []
     }
@@ -59,6 +64,7 @@ const TableWidget = ({ data, config, filters }) => {
       ];
       return cols;
     }
+    return [];
   }, [config, data]);
 
   const tableData = useMemo(() => {
@@ -69,11 +75,11 @@ const TableWidget = ({ data, config, filters }) => {
           id: JSON.stringify(item),
           elements: columns.map((md, mdi) => ({
             id: mdi + filteredData.length,
-            element: formatValueWithUnits(item[md.dataTargetKey].value)
+            element: formatValueWithUnits(md.applyPrefix ? item[config?.dataTargetColumn][md.dataTargetKey]?.value : item[md.dataTargetKey]?.value)
           }))
         })
       })
-
+      console.log({ tData })
       return tData;
     }
     return null
