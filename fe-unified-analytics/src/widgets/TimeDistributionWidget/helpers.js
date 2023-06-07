@@ -66,7 +66,7 @@ const CURRENCY_KEYS = ["Spend"];
 export const constructTimeChart = (data, config, targetKey, valueKey, display) => {
   const timeSlots = parseTimeChartData(data, config, targetKey, valueKey, display);
   const colorAxisRequired = isColorAxisRequired(timeSlots);
-  const displayKey = [display.charAt(0).toLowerCase(), ...display];
+  const displayKey = [display.charAt(0).toLowerCase(), ...display.slice(1)];
 
   return {
     chart: {
