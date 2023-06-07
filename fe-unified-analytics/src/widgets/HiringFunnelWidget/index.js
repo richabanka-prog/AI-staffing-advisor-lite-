@@ -26,7 +26,7 @@ import { DASHBOARD_MAP } from "../../constants/AppConstants";
 
 const HiringFunnelWidget = ({ data, config, onViewMore }) => {
   const chartData = useMemo(() => {
-    if (!!data?.length) {
+    if (!!data?.length && !!config) {
       const nullData = isNullData(data);
       if (nullData) {
         return null;
