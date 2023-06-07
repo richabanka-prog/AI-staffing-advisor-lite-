@@ -158,7 +158,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
             }
           </CompareinnerContainer>
           {
-            config.viewMore && <Link onClick={() => onViewMore(DASHBOARD_MAP.publisherAnalysis.dashboardKey)}>View more</Link>
+            config.viewMore && <Link onClick={() => onViewMore("compareWidget")}>View more</Link>
           }
         </HeaderContainer>
         {!chartOptions || !data || data.length === 0 ? (

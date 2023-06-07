@@ -712,11 +712,11 @@ export const TIME_DISTRIBUTION_CONFIG_VIEW_MORE = {
   title: "Time distribution on",
   optionSelection: false,
   viewMore: false,
-  timeSlotTargetKey: "view_tracking_event.time_split",
+  timeSlotTargetKey: "view_tracking_event_click_meter.time_split",
   timeSlotValueKey: "value",
-  metricTargetKey: "view_tracking_event.rational_distribution_dimension",
-  metricValueKey: "value",
-  lookerFilterKey: "view_tracking_event.rational_distribution_parameter",
+  metricTargetKey: "percent",
+  metricValueKey: "rendered",
+  lookerFilterKey: "view_tracking_event_click_meter.rational_distribution_parameter",
 }
 
 export const TIME_DISTRIBUTION_TABLE_CONFIG = {
