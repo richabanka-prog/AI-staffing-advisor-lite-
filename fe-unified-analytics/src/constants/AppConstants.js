@@ -567,26 +567,26 @@ export const COMPARE_VIEW_MORE_CONFIG = {
   plotRatio: true,
   legends: true,
   viewMore: false,
-  xAxisKey: "job_count_derived_table.event_publisher_date",
+  xAxisKey: "view_combined_event_view_more.event_publisher_date",
   xAxisKeyType: "date",
   multiColor: false,
   dataColumns: [
     {
-      dataTargetKey: "job_count_derived_table.Spend",
+      dataTargetKey: "view_combined_event_view_more.compare_analysis_dimension_1",
       dataValueKey: "value"
     },
     {
-      dataTargetKey: "job_count_derived_table.Applies",
+      dataTargetKey: "view_combined_event_view_more.compare_analysis_dimension_2",
       dataValueKey: "value"
     }
   ],
   filters: [
     {
-      dataTargetKey: "view_combined_event.publisher_analysis_parameter_details_1",
+      dataTargetKey: "view_combined_event_view_more.compare_analysis_parameter_1",
       dataValueKey: "value"
     },
     {
-      dataTargetKey: "view_combined_event.publisher_analysis_parameter_details_2",
+      dataTargetKey: "view_combined_event_view_more.compare_analysis_parameter_2",
       dataValueKey: "value"
     }
   ]
@@ -701,7 +701,7 @@ export const COMPARE_TABLE_CONFIG = {
   columns: [
     {
       title: 'Date',
-      dataTargetKey: "job_count_derived_table.event_publisher_date",
+      dataTargetKey: "view_combined_event_view_more.event_publisher_date",
       dataValueKey: 'value',
     },
   ]
@@ -722,48 +722,56 @@ export const TIME_DISTRIBUTION_CONFIG_VIEW_MORE = {
 export const TIME_DISTRIBUTION_TABLE_CONFIG = {
   pagination: false,
   fillEmptyRows: true,
-  dynamicRows: true,
+  dynamicRows: false,
   dynamicColumns: false,
+  dataTargetColumn: "view_tracking_event.rational_distribution_dimension",
   columns: [
     {
       title: 'Time vs Day',
-      dataTargetKey: "view_tracking_event_click_meter.time_split",
+      dataTargetKey: "view_tracking_event.time_split",
       dataValueKey: 'value'
     },
     {
       title: 'Sunday',
-      dataTargetKey: 'hiring_funnel.value',
-      dataValueKey: 'value'
+      dataTargetKey: 'Sun',
+      dataValueKey: 'value',
+      applyPrefix: true
     },
     {
       title: 'Monday',
-      dataTargetKey: 'cost_per_event',
-      dataValueKey: 'value'
+      dataTargetKey: 'Mon',
+      dataValueKey: 'value',
+      applyPrefix: true
     },
     {
       title: 'Tuesday',
-      dataTargetKey: 'drop_from_previous',
-      dataValueKey: 'value'
+      dataTargetKey: 'Tue',
+      dataValueKey: 'value',
+      applyPrefix: true
     },
     {
       title: 'Wednesday',
-      dataTargetKey: 'conversion_from_prev',
-      dataValueKey: 'value'
+      dataTargetKey: 'Wed',
+      dataValueKey: 'value',
+      applyPrefix: true
     },
     {
       title: 'Thursday',
-      dataTargetKey: 'conversion_from_prev',
-      dataValueKey: 'value'
+      dataTargetKey: 'Thu',
+      dataValueKey: 'value',
+      applyPrefix: true
     },
     {
       title: 'Friday',
-      dataTargetKey: 'conversion_from_prev',
-      dataValueKey: 'value'
+      dataTargetKey: 'Fri',
+      dataValueKey: 'value',
+      applyPrefix: true
     },
     {
       title: 'Saturday',
-      dataTargetKey: 'conversion_from_prev',
-      dataValueKey: 'value'
+      dataTargetKey: 'Sat',
+      dataValueKey: 'value',
+      applyPrefix: true
     },
   ]
 }
