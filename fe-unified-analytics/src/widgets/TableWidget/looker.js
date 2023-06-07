@@ -3,7 +3,7 @@ import ReactDOM from "react-dom";
 import TableWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { GEOGRAPHIC_DISTRIBUTION_TABLE_CONFIG, TABLE_WIDGET_CONFIG } from '../../constants/AppConstants'
+import { HIRING_FUNNEL_TABLE_CONFIG } from '../../constants/AppConstants'
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -16,7 +16,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(TABLE_WIDGET_CONFIG),
+      default: JSON.stringify(HIRING_FUNNEL_TABLE_CONFIG),
     },
   },
   // Set up the initial state of the visualization
@@ -63,14 +63,10 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    // Grab the first cell of the data
-    // let firstRow = data[0];
-    // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
     console.log("data table widget >>>>>>", data);
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
-      // configs = GEOGRAPHIC_DISTRIBUTION_TABLE_CONFIG
     }
     console.log("metadata", configs);
 

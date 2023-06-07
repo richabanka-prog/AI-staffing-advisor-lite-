@@ -9,7 +9,11 @@ export const data = [
     ["Social and Human Service Assistants", "", 13513],
     ["Medical Assistants", "", 11628],
     ["Nurse Practitioners", "", 9892],
-    ["First-Line Supervisors of Office and Administrative Support Workers ", "", 9209],
+    [
+        "First-Line Supervisors of Office and Administrative Support Workers ",
+        "",
+        9209
+    ],
     ["Managers, All Other", "", 7185],
     ["Chief Executives", "", 6995],
     ["", "Medical and Health Services Managers ", 48352],
@@ -31,19 +35,43 @@ export const options = {
     sankey: {
         link: { color: { fill: "#438765" } },
         node: {
-            colors: ["#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058"],
+            colors: [
+                "#202058",
+                "#202058",
+                "#202058",
+                "#202058",
+                "#202058",
+                "#202058",
+                "#202058",
+                "#202058",
+                "#202058",
+                "#202058",
+                "#202058",
+                "#202058",
+                "#202058",
+                "#202058",
+                "#202058",
+                "#202058",
+                "#202058",
+                "#202058",
+                "#202058",
+                "#202058",
+                "#202058"
+            ],
             label: { color: "black" }
         }
     }
 };
 export function App() {
     return (
-        <Chart
-            chartType="Sankey"
-            width="100%"
-            height="100%"
-            data={data}
-            options={options}
-        />
+        <div style={{ backgroundColor: "transparent" }}>
+            <Chart
+                chartType="Sankey"
+                width="100%"
+                height="95vh"
+                data={data}
+                options={options}
+            />
+        </div>
     );
 }

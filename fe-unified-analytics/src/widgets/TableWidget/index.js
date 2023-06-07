@@ -79,7 +79,7 @@ const TableWidget = ({ data, config, filters }) => {
           }))
         })
       })
-      console.log({ tData })
+
       return tData;
     }
     return null
