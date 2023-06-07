@@ -29,7 +29,7 @@ export const data = [
 ];
 export const options = {
     sankey: {
-        link: { color: { fill: "#6BB5CF" } },
+        link: { color: { fill: "#438765" } },
         node: {
             colors: ["#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058", "#202058"],
             label: { color: "black" }
@@ -41,7 +41,7 @@ export function App() {
         <Chart
             chartType="Sankey"
             width="100%"
-            height="500px"
+            height="100%"
             data={data}
             options={options}
         />
