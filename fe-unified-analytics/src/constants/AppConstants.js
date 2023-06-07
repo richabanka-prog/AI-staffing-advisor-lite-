@@ -19,7 +19,7 @@ export const DASHBOARD_MAP = {
   client: 'client',
   jobGroup: 'jobGroup',
   filter: {
-    dashboardKey: "filter"
+    dashboardKey: "viewMoreHiringFunnel"
   },
   hiringFunnel: {
     title: "Hiring Funnel",

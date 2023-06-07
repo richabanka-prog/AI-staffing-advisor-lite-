@@ -100,7 +100,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
             }
           </Filters>
           {
-            config.viewMore && <Link onClick={() => onViewMore(DASHBOARD_MAP[config?.viewMoreDbKey]?.dashboardKey)}>View more</Link>
+            !!config?.viewMore && <Link onClick={() => onViewMore(DASHBOARD_MAP[config?.viewMoreDbKey]?.dashboardKey)}>View more</Link>
           }
         </HeaderContainer>
         {!chartOptions?.options && (
