@@ -78,7 +78,7 @@ looker.plugins.visualizations.add({
     console.log("query response compare widget", queryResponse);
     let filters = null
     if (queryResponse?.applied_filters) {
-      filters = configs.filters.map(item => queryResponse.applied_filters[item.dataTargetKey][item.dataValueKey])
+      filters = configs?.filters.map(item => queryResponse.applied_filters[item.dataTargetKey][item.dataValueKey])
     }
     console.log("filters from looker", filters)
 
