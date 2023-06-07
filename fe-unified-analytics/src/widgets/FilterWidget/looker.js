@@ -4,7 +4,7 @@ import FilterWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
-import { HIRING_FUNNEL_FILTER_CONFIG, PUBLISHER_ANALYSIS_FILTER_CONFIG } from "../../constants/AppConstants";
+import { HIRING_FUNNEL_FILTER_CONFIG } from "../../constants/AppConstants";
 import { onFilterChangeInViewMore } from "../../Filters";
 
 looker.plugins.visualizations.add({
@@ -60,7 +60,6 @@ looker.plugins.visualizations.add({
     let configs = null;
     if (!!data?.length) {
       const filterColumn = Object.keys(data[0]).find(item => item.includes("view_more_filter_json"));
-      console.log({ filterColumn })
       if (!!filterColumn) {
         configs = JSON.parse(data[0][filterColumn].value);
       }
@@ -69,8 +68,8 @@ looker.plugins.visualizations.add({
 
     console.log("query response filter widget", queryResponse)
     let filters = null
-    if (queryResponse?.applied_filters && !!configs?.lookerFilters) {
-      filters = configs.lookerFilters.map(item => queryResponse.applied_filters[item.dataTargetKey][item.dataValueKey])
+    if (!!configs?.defaultFilters) {
+      filters = configs.defaultFilters.map(item => item.name)
     }
     console.log("filters in filters", filters);
 

@@ -72,7 +72,7 @@ looker.plugins.visualizations.add({
 
     console.log("query response in time distribution", queryResponse)
     let filters = null
-    if (queryResponse.applied_filters[configs?.lookerFilterKey]) {
+    if (queryResponse.applied_filters?.[configs?.lookerFilterKey]) {
       filters = queryResponse.applied_filters[configs.lookerFilterKey].value
     }
     this.chart = ReactDOM.render(

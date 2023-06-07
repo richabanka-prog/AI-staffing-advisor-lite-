@@ -372,9 +372,12 @@ export const TABLE_WIDGET_CONFIG = {
 export const HIRING_FUNNEL_FILTER_CONFIG = {
   title: "Funnel metrics",
   inputType: "checkbox",
-  parseFromData: true,
   combineFilterValues: true,
   updateFilterOnSubmit: true,
+  metricTargetKey: "filter_data.attributes",
+  metricValueKey: "value",
+  filterTargetKey: "filter_data.keys",
+  filterValueKey: "value",
   filtersToUpdate: [
     {
       name: "statSelection"
@@ -385,14 +388,11 @@ export const HIRING_FUNNEL_FILTER_CONFIG = {
     {
       name: "Click to apply",
       inputType: "checkbox",
-      titleTargetKey: "hiring_funnel.metric",
-      titleValueKey: "value"
+      length: 3
     },
     {
       name: "Apply to hire",
       inputType: "checkbox",
-      titleTargetKey: "hiring_funnel.metric",
-      titleValueKey: "value"
     }
   ]
 }
@@ -492,6 +492,10 @@ export const PUBLISHER_ANALYSIS_FILTER_CONFIG = {
   inputType: "checkbox",
   updateFilterOnSubmit: true,
   getInitFiltersFromData: true,
+  metricTargetKey: "filter_data.attributes",
+  metricValueKey: "value",
+  filterTargetKey: "filter_data.keys",
+  filterValueKey: "value",
   filtersToUpdate: [
     {
       name: "statsDisplayParameter1"
@@ -500,48 +504,12 @@ export const PUBLISHER_ANALYSIS_FILTER_CONFIG = {
       name: "statsDisplayParameter2"
     }
   ],
-  lookerFilters: [
+  defaultFilters: [
     {
-      dataTargetKey: "view_combined_event.publisher_analysis_parameter_details_1",
-      dataValueKey: "value"
+      name: "spend"
     },
     {
-      dataTargetKey: "view_combined_event.publisher_analysis_parameter_details_2",
-      dataValueKey: "value"
-    }
-  ],
-  options: [
-    {
-      title: "Spend",
-      filterKey: "spend"
-    },
-    {
-      title: "Clicks",
-      filterKey: "clicks"
-    },
-    {
-      title: "Applies",
-      filterKey: "applies"
-    },
-    {
-      title: "CPC",
-      filterKey: "cpc"
-    },
-    {
-      title: "CPA",
-      filterKey: "cpa"
-    },
-    {
-      title: "CTA",
-      filterKey: "cta"
-    },
-    {
-      title: "CPH",
-      filterKey: "cph"
-    },
-    {
-      title: "ATH",
-      filterKey: "ath"
+      name: "cpc"
     }
   ]
 }
@@ -593,12 +561,16 @@ export const COMPARE_VIEW_MORE_CONFIG = {
 }
 
 export const COMPARE_FILTER_CONFIG = {
-  title: "Comparison Analysis",
+  title: "Performance Metrics",
   maxSelection: 2,
   selectMax: true,
   inputType: "checkbox",
   updateFilterOnSubmit: true,
   getInitFiltersFromData: true,
+  metricTargetKey: "filter_data.attributes",
+  metricValueKey: "value",
+  filterTargetKey: "filter_data.keys",
+  filterValueKey: "value",
   filtersToUpdate: [
     {
       name: "statsDisplayParameter1"
@@ -607,88 +579,12 @@ export const COMPARE_FILTER_CONFIG = {
       name: "statsDisplayParameter2"
     }
   ],
-  lookerFilters: [
+  defaultFilters: [
     {
-      dataTargetKey: "view_combined_event.publisher_analysis_parameter_details_1",
-      dataValueKey: "value"
+      name: "sponsoredClicks"
     },
     {
-      dataTargetKey: "view_combined_event.publisher_analysis_parameter_details_2",
-      dataValueKey: "value"
-    }
-  ],
-  options: [
-    {
-      title: "Sponsored Clicks",
-      filterKey: "spend"
-    },
-    {
-      title: "Total Clicks",
-      filterKey: "clicks"
-    },
-    {
-      title: "Latent Clicks",
-      filterKey: "applies"
-    },
-    {
-      title: "Sponsored applies",
-      filterKey: "cpc"
-    },
-    {
-      title: "Sponsored Bot clicks",
-      filterKey: "cpa"
-    },
-    {
-      title: "Sponsored Apply Starts",
-      filterKey: "cta"
-    },
-    {
-      title: "Sponsored Applies",
-      filterKey: "cph"
-    },
-    {
-      title: "Average Apply time (Minutes)",
-      filterKey: "ath"
-    },
-    {
-      title: "CD Spend",
-      filterKey: "ath"
-    },
-    {
-      title: "CPC",
-      filterKey: "ath"
-    },
-    {
-      title: "CPA",
-      filterKey: "ath"
-    },
-    {
-      title: "Sponsored CTA %",
-      filterKey: "ath"
-    },
-    {
-      title: "Total Jobs",
-      filterKey: "ath"
-    },
-    {
-      title: "Sponsored Jobs",
-      filterKey: "ath"
-    },
-    {
-      title: "CPH",
-      filterKey: "ath"
-    },
-    {
-      title: "Sponsored ATH%",
-      filterKey: "ath"
-    },
-    {
-      title: "Hires",
-      filterKey: "ath"
-    },
-    {
-      title: "Avg time to hire",
-      filterKey: "ath"
+      name: "cpc"
     }
   ]
 }
@@ -719,16 +615,37 @@ export const TIME_DISTRIBUTION_CONFIG_VIEW_MORE = {
   lookerFilterKey: "view_tracking_event_click_meter.rational_distribution_parameter",
 }
 
+export const TIME_DISTRIBUTION_METRICS_FILTER_CONFIG = {
+  title: "Performance metrics",
+  inputType: "radio",
+  updateFilterOnSubmit: true,
+  getInitFiltersFromData: true,
+  metricTargetKey: "filter_data.attributes",
+  metricValueKey: "value",
+  filterTargetKey: "filter_data.keys",
+  filterValueKey: "value",
+  filtersToUpdate: [
+    {
+      name: "statDisplayParameter"
+    }
+  ],
+  defaultFilters: [
+    {
+      name: "spend"
+    }
+  ]
+}
+
 export const TIME_DISTRIBUTION_TABLE_CONFIG = {
   pagination: false,
   fillEmptyRows: true,
   dynamicRows: false,
   dynamicColumns: false,
-  dataTargetColumn: "view_tracking_event.rational_distribution_dimension",
+  dataTargetColumn: "view_tracking_event_click_meter.rational_distribution_dimension",
   columns: [
     {
       title: 'Time vs Day',
-      dataTargetKey: "view_tracking_event.time_split",
+      dataTargetKey: "view_tracking_event_click_meter.time_split",
       dataValueKey: 'value'
     },
     {
@@ -779,46 +696,20 @@ export const TIME_DISTRIBUTION_TABLE_CONFIG = {
 export const GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG = {
   title: "Performance metrics",
   inputType: "radio",
+  getInitFiltersFromData: true,
   updateFilterOnSubmit: true,
+  metricTargetKey: "filter_data.attributes",
+  metricValueKey: "value",
+  filterTargetKey: "filter_data.keys",
+  filterValueKey: "value",
   filtersToUpdate: [
     {
-      name: "statSelection"
+      name: "statDisplayParameter"
     }
   ],
-  lookerFilters: [
+  defaultFilters: [
     {
-      dataTargetKey: "view_combined_event.publisher_analysis_parameter_details_1",
-      dataValueKey: "value"
-    },
-  ],
-  options: [
-    {
-      title: "Spend",
-      filterKey: "spend"
-    },
-    {
-      title: "Clicks",
-      filterKey: "clicks"
-    },
-    {
-      title: "Applies",
-      filterKey: "applies"
-    },
-    {
-      title: "CPC",
-      filterKey: "cpc"
-    },
-    {
-      title: "CPA",
-      filterKey: "cpa"
-    },
-    {
-      title: "CPH",
-      filterKey: "cph"
-    },
-    {
-      title: "CTA",
-      filterKey: "cta"
+      name: "spend"
     }
   ]
 }

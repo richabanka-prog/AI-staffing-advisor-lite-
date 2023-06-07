@@ -55,6 +55,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
     const payload = {
       [filterConfig.filtersToUpdate[0].name]: option
     }
+    setSelected([option])
     onFilterChange("viewMoreFilters", payload)
   }
 
@@ -63,19 +64,26 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
   }
 
   const filterConfig = useMemo(() => {
-    if (config.parseFromData && data?.length > 0) {
-      return {
-        ...config,
-        groups: [
-          {
-            ...config.groups[0],
-            options: data?.slice(0, 3).map((item) => ({ displayValue: item[config.groups[0].titleTargetKey][config.groups[0].titleValueKey] }))
-          },
-          {
-            ...config.groups[1],
-            options: data?.slice(3).map((item) => ({ displayValue: item[config.groups[0].titleTargetKey][config.groups[0].titleValueKey] }))
-          }
-        ]
+    if (data?.length && !!config) {
+      if (!!config?.groups) {
+        return {
+          ...config,
+          groups: [
+            {
+              ...config.groups[0],
+              options: data?.slice(0, config.groups[0].length).map((item) => ({ displayValue: item[config.metricTargetKey][config.metricValueKey], filterKey: item[config.filterTargetKey][config.filterValueKey] }))
+            },
+            {
+              ...config.groups[1],
+              options: data?.slice(config.groups[0].length).map((item) => ({ displayValue: item[config.metricTargetKey][config.metricValueKey], filterKey: item[config.filterTargetKey][config.filterValueKey] }))
+            }
+          ]
+        }
+      } else {
+        return {
+          ...config,
+          options: data.map(item => ({ displayValue: item[config.metricTargetKey][config.metricValueKey], filterKey: item[config.filterTargetKey][config.filterValueKey] }))
+        }
       }
     }
     return config;
@@ -94,7 +102,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
       const initFilters = filterConfig.options.filter(item => filters.includes(item.filterKey))
       setSelected(initFilters.map(i => i.filterKey))
     }
-  }, [filterConfig.maxSelection, filterConfig.groups, filterConfig.getInitFiltersFromData])
+  }, [filterConfig.maxSelection, filterConfig.groups, filterConfig.getInitFiltersFromData, filterConfig.options, filters])
 
   return (
     <FilterWidgetContainer>
@@ -148,7 +156,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
                       filterConfig?.inputType === "checkbox" ? (
                         <Checkbox
                           id={option.filterKey}
-                          label={option.title}
+                          label={option.displayValue}
                           checked={selected.includes(option.filterKey)}
                           name={option.filterKey}
                           disabled={!selected.includes(option.filterKey) && selected.length === filterConfig.maxSelection}
@@ -157,7 +165,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
                       ) : (
                         <RadioButton
                           id={option.filterKey}
-                          label={option.title}
+                          label={option.displayValue}
                           checked={selected.includes(option.filterKey)}
                           name={option.filterKey}
                           disabled={!selected.includes(option.filterKey) && selected.length === filterConfig.maxSelection}
