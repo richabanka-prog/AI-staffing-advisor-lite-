@@ -14,7 +14,12 @@ export const ViewMoreContainer = styled.div`
   }
 
   .view-more-filter-db {
-    height: 80vh;
+    height: 100%;
+    width: 100%;
+  }
+
+  .view-more-filter-iframe {
+    height: 100%;
     width: 100%;
   }
 `;
@@ -23,7 +28,7 @@ export const FilterContainer = styled.div`
   top: 0;
   left: 0.6rem;
   width: 20%;
-  height: 100%;
+  height: 101%;
 `;
 export const ViewMoreDBContainer = styled.div`
   width: 80%;

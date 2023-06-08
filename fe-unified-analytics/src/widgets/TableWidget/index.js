@@ -7,8 +7,13 @@ import Pagination from '../../components/common/Pagination';
 
 import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency } from '../../utils/helpers'
 
+const camelCaseToString = (text) => {
+  const result = text.replace(/([A-Z])/g, " $1");
+  return result.charAt(0).toUpperCase() + result.slice(1);
+}
+
 const formatValueWithUnits = (value, type) => {
-  if (!value && value !== 0) return "--"
+  if (!value && value !== 0) return "-"
   if (typeof value === "string") return value
   if (type === 'currency') {
     return formatNumberThousandSeparated(value)
@@ -17,6 +22,20 @@ const formatValueWithUnits = (value, type) => {
     return `%${formatNumberThousandSeparatedWithoutCurrency(value)}`
   }
   return formatNumberThousandSeparatedWithoutCurrency(value);
+}
+
+const getColumnHead = (filters, column) => {
+  let title = column.title
+  if (title.includes("$$")) {
+    for (let i = 1; i < 10; i++) {
+      if (!title.includes("$$")) {
+        break;
+      }
+      const count = title.charAt(title.indexOf("$$") + 2)
+      title = title.replace(`$$${count}`, camelCaseToString(filters[Number(count) - 1]))
+    }
+  }
+  return { title, dataTargetKey: column.dataTargetKey }
 }
 
 const TableWidget = ({ data, config, filters }) => {
@@ -53,15 +72,12 @@ const TableWidget = ({ data, config, filters }) => {
     if (config?.dynamicRows) {
       return config.columns.map((item) => ({ title: item.title, dataTargetKey: item.dataTargetKey }));
     }
-    if (config?.dynamicColumns) {
+    if (config?.dynamicColumns && !!filters) {
       if (!data.length) return []
-      const colHeads = Object.keys(data[0])
-        .filter(col => !config?.columns.find(i => i.dataTargetKey === col))
-        .map(col => ({ title: col.includes(".") ? col.split(".")[1].replaceAll("_", " ") : col.replaceAll("_", " "), dataTargetKey: col }))
       const cols = [
-        ...config?.columns ? config.columns.map(col => ({ title: col.title, dataTargetKey: col.dataTargetKey })) : [],
-        ...colHeads
+        ...config?.columns ? config.columns.map(col => getColumnHead(filters, col)) : [],
       ];
+
       return cols;
     }
     return [];

@@ -72,9 +72,8 @@ const ViewMore = ({
       console.log("initialising view more filter dashboard", filterDbId)
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithId(filterDbId)
-        // LookerEmbedSDK.createDashboardWithId("ui_client_dashboard_prod::view_more_pre_prod_filter")
         .appendTo(document.getElementById("view-more-filter-db"))
-        .withClassName("view-more-filter-db")
+        .withClassName("view-more-filter-iframe")
         .withFilters({ viewMoreFilter: dbDetails.filterConfigKey })
         .build()
         .connect()
@@ -118,7 +117,7 @@ const ViewMore = ({
   return (
     <ViewMoreContainer>
       <FilterContainer>
-        <div id="view-more-filter-db" />
+        <div id="view-more-filter-db" className="view-more-filter-db" />
       </FilterContainer>
       <ViewMoreDBContainer>
         <div id="view-more-db" />

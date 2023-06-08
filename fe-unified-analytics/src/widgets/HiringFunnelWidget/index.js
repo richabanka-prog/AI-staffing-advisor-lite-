@@ -49,8 +49,8 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
     <HiringFunnelContainer>
       <TextContainer>
         <HeaderContainer>
-          {config.showTitle && <Title text={config.title} />}
-          {config.viewMore && !isNullData(data) && (
+          {!!config?.showTitle && <Title text={config.title} />}
+          {!!config?.viewMore && !isNullData(data) && (
             <Link
               onClick={() =>
                 onViewMore(DASHBOARD_MAP.hiringFunnel.dashboardKey)

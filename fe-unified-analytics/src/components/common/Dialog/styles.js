@@ -26,10 +26,10 @@ export const DialogContainer = styled.div`
     min-width: 90vw;
   }
   @media only screen and (min-width: 1080px) and (max-width: 1360px) {
-    min-width: 75vw;
+    min-width: 85vw;
   }
   @media only screen and (min-width: 1360px) {
-    min-width: 70vw;
+    min-width: 80vw;
   }
 `;
 export const Header = styled.div`
@@ -37,7 +37,6 @@ export const Header = styled.div`
   align-items: center;
   justify-content: space-between;
   padding: 1.5rem;
-  /* flex: 1; */
 `
 export const Title = styled.div`
   font-weight: 600;

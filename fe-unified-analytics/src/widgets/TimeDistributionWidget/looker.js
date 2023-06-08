@@ -66,7 +66,6 @@ looker.plugins.visualizations.add({
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
-      // configs = TIME_DISTRIBUTION_CONFIG_VIEW_MORE
     }
     console.log("config in time distribution", configs);
 
@@ -75,6 +74,9 @@ looker.plugins.visualizations.add({
     if (queryResponse.applied_filters?.[configs?.lookerFilterKey]) {
       filters = queryResponse.applied_filters[configs.lookerFilterKey].value
     }
+
+    console.log("filters in time distribution", filters)
+
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
         <FontStyles />

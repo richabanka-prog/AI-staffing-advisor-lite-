@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 
-import { FilterWidgetContainer, Header, GroupContainer, GroupTitle, Option, Options, Selection, Footer, EmptyContainer } from './styles'
+import { FilterWidgetContainer, Header, GroupContainer, GroupTitle, Option, Options, Selection, Footer, EmptyContainer, Body } from './styles'
 
 import Checkbox from '../../components/common/Checkbox';
 import EmptyText from '../../components/common/EmptyText';
@@ -39,7 +39,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
       if (filterConfig.updateFilterOnSubmit) {
         let payload = null;
         if (filterConfig.combineFilterValues) {
-          payload = { [filterConfig.filtersToUpdate[0].name]: final.map(item => item.displayValue).join(",") }
+          payload = { [filterConfig.filtersToUpdate[0].name]: final.map(item => item.filterKey).join(",") }
         } else {
           payload = {
             ...filterConfig.filtersToUpdate.reduce((acc, lf, index) => ({ ...acc, [lf.name]: final[index].filterKey }), {})
@@ -107,9 +107,9 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
   return (
     <FilterWidgetContainer>
       <Header>
-        {filterConfig.title && filterConfig.title}
+        <span>{filterConfig.title && filterConfig.title}</span>
+        {filterConfig.maxSelection && <Selection>{`Maximum selection : ${filterConfig.maxSelection}`}</Selection>}
       </Header>
-      {filterConfig.maxSelection && <Selection>{`Maximum selection : ${filterConfig.maxSelection}`}</Selection>}
       {
         !data?.length && (
           <EmptyContainer>
@@ -117,68 +117,71 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
           </EmptyContainer>
         )
       }
-      {
-        !!data?.length && (
-          filterConfig?.groups && filterConfig.groups.map((item) => (
-            <GroupContainer key={item.name}>
-              {
-                item.name && <GroupTitle>{item.name}</GroupTitle>
-              }
-              <Options>
+      <Body>
+
+        {
+          !!data?.length && (
+            filterConfig?.groups && filterConfig.groups.map((item) => (
+              <GroupContainer key={item.name}>
                 {
-                  !!item?.options && (
-                    item.options.map(option => (
-                      <Option key={option.displayValue}>
-                        <Checkbox
-                          type={item.inputType}
-                          id={option.displayValue}
-                          label={option.displayValue}
-                          checked={selected.includes(option.displayValue)}
-                          name={item.name}
-                          disabled={!selected.includes(option.displayValue) && selected.length === filterConfig.maxSelection}
-                          onChange={() => handleSelect(option.displayValue)}
-                        />
-                      </Option>
-                    )))
+                  item.name && <GroupTitle>{item.name}</GroupTitle>
+                }
+                <Options>
+                  {
+                    !!item?.options && (
+                      item.options.map(option => (
+                        <Option key={option.displayValue}>
+                          <Checkbox
+                            type={item.inputType}
+                            id={option.displayValue}
+                            label={option.displayValue}
+                            checked={selected.includes(option.displayValue)}
+                            name={item.name}
+                            disabled={!selected.includes(option.displayValue) && selected.length === filterConfig.maxSelection}
+                            onChange={() => handleSelect(option.displayValue)}
+                          />
+                        </Option>
+                      )))
+                  }
+                </Options>
+              </GroupContainer>
+            )))
+        }
+        {
+          !!data?.length && (
+            (!filterConfig.groups && !!filterConfig?.options) && (
+              <Options style={{ padding: !!filterConfig?.inputType === "checkbox" ? "1rem 1.2rem" : "1rem 0.8rem" }}>
+                {
+                  filterConfig.options.map((option) => (
+                    <Option key={option.filterKey}>
+                      {
+                        filterConfig?.inputType === "checkbox" ? (
+                          <Checkbox
+                            id={option.filterKey}
+                            label={option.displayValue}
+                            checked={selected.includes(option.filterKey)}
+                            name={option.filterKey}
+                            disabled={!selected.includes(option.filterKey) && selected.length === filterConfig.maxSelection}
+                            onChange={() => handleSelect(option.filterKey)}
+                          />
+                        ) : (
+                          <RadioButton
+                            id={option.filterKey}
+                            label={option.displayValue}
+                            checked={selected.includes(option.filterKey)}
+                            name={option.filterKey}
+                            disabled={!selected.includes(option.filterKey) && selected.length === filterConfig.maxSelection}
+                            onChange={() => handleRadioButtonSelect(option.filterKey)}
+                          />
+                        )
+                      }
+                    </Option>
+                  ))
                 }
               </Options>
-            </GroupContainer>
-          )))
-      }
-      {
-        !!data?.length && (
-          (!filterConfig.groups && !!filterConfig?.options) && (
-            <Options style={{ padding: "1rem 1.2rem" }}>
-              {
-                filterConfig.options.map((option) => (
-                  <Option key={option.filterKey}>
-                    {
-                      filterConfig?.inputType === "checkbox" ? (
-                        <Checkbox
-                          id={option.filterKey}
-                          label={option.displayValue}
-                          checked={selected.includes(option.filterKey)}
-                          name={option.filterKey}
-                          disabled={!selected.includes(option.filterKey) && selected.length === filterConfig.maxSelection}
-                          onChange={() => handleSelect(option.filterKey)}
-                        />
-                      ) : (
-                        <RadioButton
-                          id={option.filterKey}
-                          label={option.displayValue}
-                          checked={selected.includes(option.filterKey)}
-                          name={option.filterKey}
-                          disabled={!selected.includes(option.filterKey) && selected.length === filterConfig.maxSelection}
-                          onChange={() => handleRadioButtonSelect(option.filterKey)}
-                        />
-                      )
-                    }
-                  </Option>
-                ))
-              }
-            </Options>
-          ))
-      }
+            ))
+        }
+      </Body>
       {
         (data?.length > 0 && filterConfig?.inputType === "checkbox") && (
           <Footer>
