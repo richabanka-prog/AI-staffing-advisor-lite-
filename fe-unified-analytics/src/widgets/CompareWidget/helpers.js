@@ -149,7 +149,7 @@ export const constructChart = (
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const formattedDate = xAxisKeyType === "date" ? formatDate(this.x) : this.name;
+        const formattedDate = xAxisKeyType === "date" ? formatDate(this.x) : this.key;
         const value1 = Number(this.y.toFixed(2));
         if (this.series.name.includes("ratio")) {
           return renderToStaticMarkup(
