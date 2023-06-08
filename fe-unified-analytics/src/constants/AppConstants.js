@@ -525,6 +525,30 @@ export const PUBLISHER_ANALYSIS_TABLE_CONFIG = {
       dataTargetKey: "view_combined_event.final_publisher_name",
       dataValueKey: 'value',
     },
+    {
+      title: "$$1",
+      dataTargetKey: "view_combined_event.publisher_analysis_dimension_details_1",
+      dataValueKey: 'value',
+
+    },
+    {
+      title: "$$2",
+      dataTargetKey: "view_combined_event.publisher_analysis_dimension_details_2",
+      dataValueKey: 'value',
+    },
+    {
+      title: "$$1 vs $$2 ratio",
+      dataTargetKey: "ratio",
+      dataValueKey: 'value',
+    }
+  ],
+  lookerFilters: [
+    {
+      name: "view_combined_event.publisher_analysis_parameter_details_1"
+    },
+    {
+      name: "view_combined_event.publisher_analysis_parameter_details_2"
+    }
   ]
 }
 
@@ -600,6 +624,30 @@ export const COMPARE_TABLE_CONFIG = {
       dataTargetKey: "view_combined_event_view_more.event_publisher_date",
       dataValueKey: 'value',
     },
+    {
+      title: "$$1",
+      dataTargetKey: "view_combined_event_view_more.compare_analysis_dimension_1",
+      dataValueKey: 'value',
+
+    },
+    {
+      title: "$$2",
+      dataTargetKey: "view_combined_event_view_more.compare_analysis_dimension_2",
+      dataValueKey: 'value',
+    },
+    {
+      title: "$$1 vs $$2 ratio",
+      dataTargetKey: "ratio",
+      dataValueKey: 'value',
+    }
+  ],
+  lookerFilters: [
+    {
+      name: "view_combined_event_view_more.compare_analysis_parameter_1"
+    },
+    {
+      name: "view_combined_event_view_more.compare_analysis_parameter_2"
+    }
   ]
 }
 
@@ -626,7 +674,7 @@ export const TIME_DISTRIBUTION_METRICS_FILTER_CONFIG = {
   filterValueKey: "value",
   filtersToUpdate: [
     {
-      name: "statDisplayParameter"
+      name: "statsDisplayParameter"
     }
   ],
   defaultFilters: [
@@ -704,7 +752,7 @@ export const GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG = {
   filterValueKey: "value",
   filtersToUpdate: [
     {
-      name: "statDisplayParameter"
+      name: "statsDisplayParameter"
     }
   ],
   defaultFilters: [
@@ -740,5 +788,16 @@ export const GEOGRAPHIC_DISTRIBUTION_TABLE_CONFIG = {
       dataTargetKey: "loc_normalisation.joveo_state",
       dataValueKey: 'value',
     },
+    {
+      title: "$$1",
+      dataTargetKey: "view_tracking_event.rational_distribution_dimension",
+      dataValueKey: 'value',
+
+    },
+  ],
+  lookerFilters: [
+    {
+      name: "view_tracking_event.rational_distribution_parameter"
+    }
   ]
 }
