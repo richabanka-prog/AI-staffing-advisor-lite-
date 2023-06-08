@@ -117,8 +117,8 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
   }, [compareOption]);
 
   useEffect(() => {
-    if (config.options?.length) {
-      setCompareOption(config.options[0]);
+    if (!!config?.options?.length) {
+      setCompareOption(config?.options[0]);
     }
   }, [config?.options]);
 
@@ -129,10 +129,10 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
           <CompareinnerContainer>
             <Filters>
               {
-                !!config.showTitle && <Title text={config.title} />
+                !!config?.showTitle && <Title text={config.title} />
               }
               {
-                config.optionSelection && (
+                !!config?.optionSelection && (
                   <Dropdown
                     idKey="display"
                     valueKey="display"
@@ -146,7 +146,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
               }
             </Filters>
             {
-              config.plotRatio && (
+              !!config?.plotRatio && (
                 <Label>
                   <input
                     type="checkbox"
@@ -158,7 +158,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
             }
           </CompareinnerContainer>
           {
-            config.viewMore && <Link onClick={() => onViewMore("compareWidget")}>View more</Link>
+            !!config?.viewMore && <Link onClick={() => onViewMore("compareWidget")}>View more</Link>
           }
         </HeaderContainer>
         {!chartOptions || !data || data.length === 0 ? (
@@ -171,7 +171,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
         <HighchartsReact highcharts={Highcharts} options={chartOptions} />
       )}
       {
-        config.legends && (
+        !!config?.legends && (
           <LegendContainer>
             {getLegend(filters?.[0], filters?.[1])}
           </LegendContainer>
