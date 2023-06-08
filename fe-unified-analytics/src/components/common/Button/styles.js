@@ -4,7 +4,7 @@ export const ButtonContainer = styled.button`
   border-radius: 0.4rem;
   border: 1px solid #D0D5DD;
   box-shadow: 0px 1px 2px rgba(16, 24, 40, 0.05);
-  padding: 0.7rem 1rem;
+  padding: 0.7rem 1.9rem;
   font-style: normal;
   font-weight: 600;
   font-size: 0.9rem;

@@ -92,7 +92,7 @@ const GeographicDistributionWidget = ({ data, config, filters, onViewMore }) => 
         setChartOptions(null)
       }
     };
-    if (data?.length && !!config) {
+    if (data?.length && !!config && !!selectedCountry) {
       get();
     }
   }, [data, filter, config, selectedCountry]);

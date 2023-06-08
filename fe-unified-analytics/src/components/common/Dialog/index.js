@@ -9,7 +9,7 @@ const Dialog = ({ title, children, onClose }) => {
     <DialogContainer>
       <Header>
         <Title>{title}</Title>
-        <Icon name="close" width="12" height="12" style={{ cursor: 'pointer' }} onClick={onClose} />
+        <Icon name="close" width="14" height="14" style={{ cursor: 'pointer' }} onClick={onClose} />
       </Header>
       {children}
     </DialogContainer>

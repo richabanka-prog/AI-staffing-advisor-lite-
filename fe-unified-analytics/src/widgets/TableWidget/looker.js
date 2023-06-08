@@ -68,14 +68,15 @@ looker.plugins.visualizations.add({
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log("metadata", configs);
+    console.log("configs in table widget", configs);
 
     console.log("query response table widget", queryResponse);
     let filters = null
-    if (!!queryResponse.applied_filters?.["hiring_funnel.customConfig"]?.value) {
-      filters = JSON.parse(queryResponse.applied_filters["hiring_funnel.customConfig"].value)
+    if (queryResponse?.applied_filters) {
+      filters = configs?.lookerFilters?.map(item => queryResponse.applied_filters[item.name].value)
     }
 
+    console.log("filters in table widget", filters)
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "calc(100% + 1.3rem)", margin: "-0.65rem" }}>
