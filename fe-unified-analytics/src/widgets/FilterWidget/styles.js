@@ -4,7 +4,7 @@ export const FilterWidgetContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   position: relative;
-  height: 97vh;
+  height: 100vh;
   display: grid;
   grid-template-rows: auto 1fr auto;
 `;
@@ -57,9 +57,9 @@ export const Input = styled.input`
   cursor: ${props => props.disabled ? 'not-allowed' : 'pointer'};
 `;
 export const Footer = styled.div`
-  padding-top: 1rem;
+  padding: 2rem 0;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
   gap: 0.8rem;
   border-top: 0.5px solid #E0E0E0;

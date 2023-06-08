@@ -54,7 +54,7 @@ const ViewMore = ({
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithId(viewMoreDbId)
         .appendTo(document.getElementById("view-more-db"))
-        .withClassName("view-more-db")
+        .withClassName("view-more-db-iframe")
         .withFilters(getLookerFilteWithoutDashboardId(initFilters))
         .build()
         .connect()
@@ -120,7 +120,7 @@ const ViewMore = ({
         <div id="view-more-filter-db" className="view-more-filter-db" />
       </FilterContainer>
       <ViewMoreDBContainer>
-        <div id="view-more-db" />
+        <div id="view-more-db" className="view-more-db" />
       </ViewMoreDBContainer>
     </ViewMoreContainer>
   );
