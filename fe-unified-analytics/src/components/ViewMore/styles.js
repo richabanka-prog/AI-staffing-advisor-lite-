@@ -7,9 +7,15 @@ export const ViewMoreContainer = styled.div`
   height: 90vh;
 
   .view-more-db {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .view-more-db-iframe {
     height: calc(100vh - 4rem);
-    width: calc(100% + 0.6rem);
-    margin: 0 0 0 -1rem;
+    width: calc(100% + 5rem);
+    margin: 0 0 0 -3em;
     background: #f5f5f5;
   }
 
@@ -28,7 +34,7 @@ export const FilterContainer = styled.div`
   top: 0;
   left: 0.6rem;
   width: 20%;
-  height: 101%;
+  height: 100%;
 `;
 export const ViewMoreDBContainer = styled.div`
   width: 80%;

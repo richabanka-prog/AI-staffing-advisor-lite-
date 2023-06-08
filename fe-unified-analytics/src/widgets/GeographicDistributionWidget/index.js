@@ -63,7 +63,7 @@ const GeographicDistributionWidget = ({ data, config, filters, onViewMore }) => 
       try {
         setIsLoading(true);
         console.log({ filter })
-        if (config.optionSelection) {
+        if (config.optionSelection && !!filter) {
           res = await constructDemographicChart(
             data,
             selectedCountry.display,
