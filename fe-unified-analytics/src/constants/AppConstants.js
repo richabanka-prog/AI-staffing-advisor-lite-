@@ -773,7 +773,18 @@ export const GEOGRAPHIC_DISTRIBUTION_CONFIG_VIEW_MORE = {
   stateValueKey: "value",
   metricTargetKey: "view_tracking_event.rational_distribution_dimension",
   metricValueKey: "value",
-  lookerFilterKey: "view_tracking_event.rational_distribution_parameter",
+  lookerFilters: [
+    {
+      key: "metric",
+      filterTargetKey: "view_tracking_event.rational_distribution_parameter",
+      filterValueKey: "value"
+    },
+    {
+      key: "country",
+      filterTargetKey: "loc_normalisation.joveo_country",
+      filterValueKey: "value"
+    }
+  ],
   viewMore: false,
 }
 

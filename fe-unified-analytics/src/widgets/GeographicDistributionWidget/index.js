@@ -21,8 +21,6 @@ import Dropdown from "../../components/common/Dropdown";
 import Loader from "../../components/common/Loader";
 import EmptyText from "../../components/common/EmptyText";
 
-import { DASHBOARD_MAP } from "../../constants/AppConstants";
-
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: "auto",
   right: 0,
@@ -39,16 +37,16 @@ const GeographicDistributionWidget = ({ data, config, filters, onViewMore }) => 
   const [chartOptions, setChartOptions] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const countriesList = useMemo(() => getCountriesList(data), [data]);
-  const [selectedCountry, setSelectedCountry] = useState(
-    getDefaultCountry(countriesList)
-  );
+  const [selectedCountry, setSelectedCountry] = useState(null);
 
   const onFilterChange = (option) => {
     setFilter(option);
+    setChartOptions(null);
   };
 
   const onCountryChange = (option) => {
     setSelectedCountry(option);
+    setChartOptions(null);
   };
 
   useEffect(() => {
@@ -58,28 +56,42 @@ const GeographicDistributionWidget = ({ data, config, filters, onViewMore }) => 
   }, [config?.options]);
 
   useEffect(() => {
+    if (!!filters) {
+      if (!!filters?.country) {
+        setSelectedCountry({ display: filters.country })
+      } else {
+        setSelectedCountry(getDefaultCountry(countriesList))
+      }
+      setChartOptions(null);
+    } else if (!!countriesList && !!config?.optionSelection) {
+      setSelectedCountry(getDefaultCountry(countriesList))
+    }
+  }, [filters, countriesList, config?.optionSelection])
+
+  useEffect(() => {
     let res = null;
     const get = async () => {
       try {
         setIsLoading(true);
-        console.log({ filter })
-        if (config.optionSelection && !!filter) {
-          res = await constructDemographicChart(
-            data,
-            selectedCountry.display,
-            filter.targetKey,
-            filter.valueKey,
-            filter.display,
-            config.countryKey,
-            config.stateKey
-          );
-        } else {
+        if (config.optionSelection) {
+          if (!!filter) {
+            res = await constructDemographicChart(
+              data,
+              selectedCountry.display,
+              filter.targetKey,
+              filter.valueKey,
+              filter.display,
+              config.countryKey,
+              config.stateKey
+            );
+          }
+        } else if (!!filters) {
           res = await constructDemographicChart(
             data,
             selectedCountry.display,
             config.metricTargetKey,
             config.metricValueKey,
-            filters,
+            filters?.metric,
             config.countryTargetKey,
             config.stateTargetKey
           );
@@ -92,10 +104,10 @@ const GeographicDistributionWidget = ({ data, config, filters, onViewMore }) => 
         setChartOptions(null)
       }
     };
-    if (data?.length && !!config && !!selectedCountry) {
+    if (data?.length && !!config && !!selectedCountry?.display && !chartOptions) {
       get();
     }
-  }, [data, filter, config, selectedCountry]);
+  }, [data, filter, config, selectedCountry, filters, chartOptions]);
 
 
   return (
@@ -156,7 +168,7 @@ const GeographicDistributionWidget = ({ data, config, filters, onViewMore }) => 
         ) : null
       }
       {
-        !!chartOptions && !isLoading && (
+        !!chartOptions && !isLoading && !!data?.length && (
           <HighchartsReact
             highcharts={Highcharts}
             options={chartOptions}

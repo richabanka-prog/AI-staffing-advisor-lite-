@@ -72,9 +72,11 @@ looker.plugins.visualizations.add({
 
     console.log("query response in geographic distribution", queryResponse)
     let filters = null
-    if (queryResponse.applied_filters[configs?.lookerFilterKey]) {
-      filters = queryResponse.applied_filters[configs.lookerFilterKey].value
+    if (queryResponse?.applied_filters) {
+      filters = configs?.lookerFilters?.reduce((acc, item) => ({ ...acc, [item.key]: queryResponse.applied_filters[item.filterTargetKey][item.filterValueKey] }), {})
     }
+
+    console.log("filters in geographic distribution", filters)
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
