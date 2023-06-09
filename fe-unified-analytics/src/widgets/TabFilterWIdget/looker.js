@@ -68,7 +68,7 @@ looker.plugins.visualizations.add({
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig)
     }
-    console.log('configs', configs)
+    console.log('configs in tab filter widget', configs)
 
     console.log("query response tabfilter widget", queryResponse)
 
