@@ -71,7 +71,12 @@ const ViewMore = ({
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
       console.log("initialising view more filter dashboard", filterDbId)
       LookerEmbedSDK.init(lookerUrl);
-      LookerEmbedSDK.createDashboardWithId(filterDbId)
+      // LookerEmbedSDK.createDashboardWithId(filterDbId)
+      LookerEmbedSDK.createLookWithId("58")
+        .withParams({
+          show_title: false,
+          show_time: false,
+        })
         .appendTo(document.getElementById("view-more-filter-db"))
         .withClassName("view-more-filter-iframe")
         .withFilters({ viewMoreFilter: dbDetails.filterConfigKey })

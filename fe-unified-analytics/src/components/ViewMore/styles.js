@@ -14,8 +14,8 @@ export const ViewMoreContainer = styled.div`
 
   .view-more-db-iframe {
     height: calc(100vh - 4rem);
-    width: calc(100% + 5rem);
-    margin: 0 0 0 -3em;
+    width: calc(100% + 4rem);
+    margin: 0 0 0 -2rem;
     background: #f5f5f5;
   }
 
@@ -28,13 +28,42 @@ export const ViewMoreContainer = styled.div`
     height: 100%;
     width: 100%;
   }
+
+  @media only screen and (max-width: 960px) {
+    .view-more-db-iframe {
+      width: calc(100% - 1rem);
+      margin: 0 0 0 0.5rem;
+    }
+  }
+
+  @media only screen and (min-width: 960px) and (max-width: 1080px) {
+    .view-more-db-iframe {
+      width: calc(100% - 1rem);
+      margin: 0 0 0 0.5rem;
+    }
+  }
+  @media only screen and (min-width: 1080px) and (max-width: 1360px) {
+    .view-more-db-iframe {
+      width: calc(100% - 1rem);
+      margin: 0 0 0 0.5rem;
+    }
+  }
+  @media only screen and (min-width: 1360px) and (max-width: 1770px) {
+    .view-more-db-iframe {
+      width: calc(100% - 0.5rem);
+      margin: 0 0 0 0.5rem;
+    }
+  }
 `;
 export const FilterContainer = styled.div`
   position: absolute;
-  top: 0;
-  left: 0.6rem;
+  top: 0.5rem;
+  left: 1.2rem;
   width: 20%;
   height: 100%;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  overflow: hidden;
 `;
 export const ViewMoreDBContainer = styled.div`
   width: 80%;

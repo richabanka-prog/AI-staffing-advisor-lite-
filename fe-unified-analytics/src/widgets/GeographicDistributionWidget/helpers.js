@@ -40,16 +40,24 @@ const parseDataForCountry = (
     .map((item) => {
       const stateObj = geometries.find(
         (i) =>
-          i.properties["woe-name"] ===
-          item[stateKey].value
+          (i.properties["woe-name"] ===
+            item[stateKey].value) ||
+          (i.properties["woe-label"] ===
+            item[stateKey].value) ||
+          (i.properties["alt-name"] ===
+            item[stateKey].value)
       );
       if (stateObj) {
         return {
           name: item[stateKey].value,
           code: geometries.find(
             (i) =>
-              i.properties["woe-name"] ===
-              item[stateKey].value
+              (i.properties["woe-name"] ===
+                item[stateKey].value) ||
+              (i.properties["woe-label"] ===
+                item[stateKey].value) ||
+              (i.properties["alt-name"] ===
+                item[stateKey].value)
           ).properties["hc-key"],
           value: item[targetKey][valueKey],
           color: item[targetKey][valueKey] === 0 ? MIN_COLOR : "",
@@ -77,9 +85,9 @@ export const constructDemographicChart = async (
   countryKey,
   stateKey
 ) => {
-  console.log({ targetKey, valueKey, displayKey })
 
-  if (!country) {
+  const isValid = !!data?.length && !!country && !!targetKey && !!valueKey && !!displayKey && !!countryKey && !!stateKey;
+  if (!isValid) {
     return null;
   }
 
