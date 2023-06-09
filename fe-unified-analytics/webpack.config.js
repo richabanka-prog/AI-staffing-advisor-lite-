@@ -18,7 +18,8 @@ var webpackConfig = {
     geographic_distribution_widget: './src/widgets/GeographicDistributionWidget/looker.js',
     table_widget: './src/widgets/TableWidget/looker.js',
     filter_widget: './src/widgets/FilterWidget/looker.js',
-    sample_google_chart_widget: './src/components/SampleGoogleChart/looker.js'
+    sample_google_chart_widget: './src/components/SampleGoogleChart/looker.js',
+    tab_filter_widget: './src/widgets/TabFilterWidget/looker.js',
   },
   output: {
     filename: "[name].js",
