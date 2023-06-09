@@ -801,3 +801,15 @@ export const GEOGRAPHIC_DISTRIBUTION_TABLE_CONFIG = {
     }
   ]
 }
+
+export const COUNTRY_FILTER_CONFIG = {
+  title: "Country filter",
+  showTitle: true,
+  filtersToUpdate: [
+    {
+      name: "countryFilter"
+    }
+  ],
+  filterTargetKey: "loc_normalisation.joveo_country",
+  filterValueKey: "value",
+}

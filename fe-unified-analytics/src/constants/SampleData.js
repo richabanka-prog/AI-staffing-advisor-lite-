@@ -16798,3 +16798,212 @@ export const HIRING_FUNNEL_TABLE = [
         }
     }
 ]
+
+export const COUNTRY_LIST = [
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "American Samoa"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Argentina"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Australia"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Austria"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Belgium"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Brazil"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Canada"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "China"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Czechia"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "France"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Germany"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Guam"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Hong Kong"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "India"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Ireland"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Italy"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Japan"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Kuwait"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Liechtenstein"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Luxembourg"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Martinique"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Mayotte"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Monaco"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Netherlands"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Norway"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Philippines"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Poland"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Puerto Rico"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Reunion"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Russia"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Saudi Arabia"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Singapore"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "South Korea"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Spain"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Sweden"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Switzerland"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "Taiwan"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "United Arab Emirates"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "United Kingdom"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": "United States"
+        }
+    },
+    {
+        "loc_normalisation.joveo_country": {
+            "value": null,
+            "filterable_value": "NULL"
+        }
+    }
+]
