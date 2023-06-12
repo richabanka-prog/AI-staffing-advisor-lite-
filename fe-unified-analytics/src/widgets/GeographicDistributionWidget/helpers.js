@@ -4,13 +4,15 @@ import HSMap from "highcharts/modules/map";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import {
-  getFormattedSpend,
+  getFormattedAmount,
   formatNumberThousandSeparatedWithoutCurrency,
   formatNumber,
   isColorAxisRequired,
+  getCurrencyKey,
 } from "../../utils/helpers";
 import ChartTooltip from "../../components/common/ChartTooltip";
 import JOVEO_COUNTRIES_LIST from "../../constants/countriesList";
+import { CURRENCY_KEY_TO_SIGN_MAP } from "../../constants/AppConstants";
 
 HSMap(Highcharts);
 
@@ -40,24 +42,18 @@ const parseDataForCountry = (
     .map((item) => {
       const stateObj = geometries.find(
         (i) =>
-          (i.properties["woe-name"] ===
-            item[stateKey].value) ||
-          (i.properties["woe-label"] ===
-            item[stateKey].value) ||
-          (i.properties["alt-name"] ===
-            item[stateKey].value)
+          i.properties["woe-name"] === item[stateKey].value ||
+          i.properties["woe-label"] === item[stateKey].value ||
+          i.properties["alt-name"] === item[stateKey].value
       );
       if (stateObj) {
         return {
           name: item[stateKey].value,
           code: geometries.find(
             (i) =>
-              (i.properties["woe-name"] ===
-                item[stateKey].value) ||
-              (i.properties["woe-label"] ===
-                item[stateKey].value) ||
-              (i.properties["alt-name"] ===
-                item[stateKey].value)
+              i.properties["woe-name"] === item[stateKey].value ||
+              i.properties["woe-label"] === item[stateKey].value ||
+              i.properties["alt-name"] === item[stateKey].value
           ).properties["hc-key"],
           value: item[targetKey][valueKey],
           color: item[targetKey][valueKey] === 0 ? MIN_COLOR : "",
@@ -70,8 +66,9 @@ const parseDataForCountry = (
 
 const CURRENCY_KEYS = ["Spend"];
 
-const getColorAxisLabelPrefix = (displayKey) => {
-  if (CURRENCY_KEYS.includes(displayKey)) return "$";
+const getColorAxisLabelPrefix = (displayKey, currencyKey) => {
+  if (CURRENCY_KEYS.includes(displayKey))
+    return CURRENCY_KEY_TO_SIGN_MAP[currencyKey];
 
   return "";
 };
@@ -85,8 +82,14 @@ export const constructDemographicChart = async (
   countryKey,
   stateKey
 ) => {
-
-  const isValid = !!data?.length && !!country && !!targetKey && !!valueKey && !!displayKey && !!countryKey && !!stateKey;
+  const isValid =
+    !!data?.length &&
+    !!country &&
+    !!targetKey &&
+    !!valueKey &&
+    !!displayKey &&
+    !!countryKey &&
+    !!stateKey;
   if (!isValid) {
     return null;
   }
@@ -96,9 +99,19 @@ export const constructDemographicChart = async (
   const mapData = await fetch(countryTopoJsonLink).then((response) =>
     response.json()
   );
-  const demographicData = parseDataForCountry(data, mapData, country, targetKey, valueKey, countryKey, stateKey);
+  const demographicData = parseDataForCountry(
+    data,
+    mapData,
+    country,
+    targetKey,
+    valueKey,
+    countryKey,
+    stateKey
+  );
 
   const colorAxisRequired = isColorAxisRequired(demographicData);
+
+  const currencyKey = getCurrencyKey(data);
 
   return {
     chart: {
@@ -140,7 +153,7 @@ export const constructDemographicChart = async (
       formatter: function () {
         const value =
           displayKey.toLowerCase() === "spend"
-            ? getFormattedSpend(this.point.value)
+            ? getFormattedAmount(this.point.value, currencyKey)
             : formatNumberThousandSeparatedWithoutCurrency(this.point.value);
         return renderToStaticMarkup(
           <ChartTooltip title={this.key} label={displayKey} value={value} />
@@ -164,9 +177,10 @@ export const constructDemographicChart = async (
             return "";
           }
 
-          return `${getColorAxisLabelPrefix(displayKey)}${formatNumber(
-            this.value
-          )}`;
+          return `${getColorAxisLabelPrefix(
+            displayKey,
+            currencyKey
+          )}${formatNumber(this.value)}`;
         },
       },
     },

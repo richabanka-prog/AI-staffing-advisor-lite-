@@ -6,13 +6,12 @@ import {
   TimeDistributionContainer,
   HeaderContainer,
   EmptyContainer,
-  Text,
   Link,
-  Filters
+  Filters,
 } from "./styles";
 import { constructTimeChart } from "./helpers";
-import Title from '../../components/common/Title'
-import Dropdown from '../../components/common/Dropdown'
+import Title from "../../components/common/Title";
+import Dropdown from "../../components/common/Dropdown";
 import EmptyText from "../../components/common/EmptyText";
 
 const CUSTOM_OPTION_STYLE = {
@@ -31,14 +30,16 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
   const timeChartOptions = useMemo(() => {
     if (!!data?.length && !!config) {
       if (config.optionSelection && !!timeFilter) {
-        return constructTimeChart(data,
+        return constructTimeChart(
+          data,
           config,
           timeFilter.targetKey,
           timeFilter.valueKey,
           timeFilter.display
         );
       } else if (!config.optionSelection && !!filters) {
-        return constructTimeChart(data,
+        return constructTimeChart(
+          data,
           config,
           config.metricTargetKey,
           config.metricValueKey,
@@ -58,25 +59,21 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
     <TimeDistributionContainer>
       <HeaderContainer>
         <Filters>
-          {
-            !!config?.showTitle && <Title text={config?.title || ""} />
-          }
-          {
-            !!config?.optionSelection && (
-              <Dropdown
-                idKey="display"
-                valueKey="display"
-                options={config?.options}
-                selected={timeFilter}
-                onChange={onFilterChange}
-                customOptionStyle={CUSTOM_OPTION_STYLE}
-              />
-            )
-          }
+          {!!config?.showTitle && <Title text={config?.title || ""} />}
+          {!!config?.optionSelection && (
+            <Dropdown
+              idKey="display"
+              valueKey="display"
+              options={config?.options}
+              selected={timeFilter}
+              onChange={onFilterChange}
+              customOptionStyle={CUSTOM_OPTION_STYLE}
+            />
+          )}
         </Filters>
-        {
-          config?.viewMore && <Link onClick={() => onViewMore("timeDistribution")}>View more</Link>
-        }
+        {config?.viewMore && (
+          <Link onClick={() => onViewMore("timeDistribution")}>View more</Link>
+        )}
       </HeaderContainer>
       {!timeChartOptions && (
         <EmptyContainer>

@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 
-import { ViewMoreContainer, FilterContainer, ViewMoreDBContainer } from './styles'
+import { ViewMoreContainer, FilterContainer, ViewMoreDBContainer, ViewMoreDb, ViewMoreFilterDb } from './styles'
 
 import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { LookerEmbedSDK } from '@looker/embed-sdk';
+import { Loader } from '../common';
 
 const getLookerFilteWithoutDashboardId = (lookerFilter) => {
   if (!lookerFilter) return {};
@@ -22,10 +23,12 @@ const ViewMore = ({
   const [lookerFilters, setLookerFilters] = useState(null);
   const [viewMoreDbId, setViewMoreDbId] = useState("")
   const [filterDbId, setFilterDbId] = useState("");
+  const [isDbSetupDone, toggleDbSetup] = useState(false);
 
   const setupDashboard = (d) => {
     console.log('view more dashboard setup done')
     setDashboard(d);
+    toggleDbSetup(true)
   }
 
   const setupFilterDashboard = (d) => {
@@ -71,15 +74,14 @@ const ViewMore = ({
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
       console.log("initialising view more filter dashboard", filterDbId)
       LookerEmbedSDK.init(lookerUrl);
-      // LookerEmbedSDK.createDashboardWithId(filterDbId)
       LookerEmbedSDK.createLookWithId("58")
         .withParams({
           show_title: false,
           show_time: false,
+          "f[filter_data.view_more_filter]": dbDetails.filterConfigKey
         })
         .appendTo(document.getElementById("view-more-filter-db"))
         .withClassName("view-more-filter-iframe")
-        .withFilters({ viewMoreFilter: dbDetails.filterConfigKey })
         .build()
         .connect()
         .then(setupFilterDashboard)
@@ -122,10 +124,24 @@ const ViewMore = ({
   return (
     <ViewMoreContainer>
       <FilterContainer>
-        <div id="view-more-filter-db" className="view-more-filter-db" />
+        {
+          !isDbSetupDone && (
+            <div style={{ height: "100%", width: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Loader size='medium' />
+            </div>
+          )
+        }
+        <ViewMoreFilterDb id="view-more-filter-db" setupDone={isDbSetupDone} />
       </FilterContainer>
       <ViewMoreDBContainer>
-        <div id="view-more-db" className="view-more-db" />
+        {
+          !isDbSetupDone && (
+            <div style={{ height: "100%", width: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Loader size='medium' />
+            </div>
+          )
+        }
+        <ViewMoreDb id="view-more-db" setupDone={isDbSetupDone} />
       </ViewMoreDBContainer>
     </ViewMoreContainer>
   );

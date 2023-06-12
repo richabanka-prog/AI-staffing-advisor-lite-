@@ -3,12 +3,7 @@ import Highcharts from "highcharts";
 import Heat from "highcharts/modules/heatmap";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import {
-  getFormattedSpend,
-  formatNumberThousandSeparatedWithoutCurrency,
-  formatNumber,
-  isColorAxisRequired,
-} from "../../utils/helpers";
+import { formatNumber, isColorAxisRequired } from "../../utils/helpers";
 import ChartTooltip from "../../components/common/ChartTooltip";
 
 Heat(Highcharts);
@@ -63,10 +58,21 @@ const parseTimeChartData = (data, config, targetKey, valueKey) => {
 
 const CURRENCY_KEYS = ["Spend"];
 
-export const constructTimeChart = (data, config, targetKey, valueKey, display) => {
-  const timeSlots = parseTimeChartData(data, config, targetKey, valueKey, display);
+export const constructTimeChart = (
+  data,
+  config,
+  targetKey,
+  valueKey,
+  display
+) => {
+  const timeSlots = parseTimeChartData(
+    data,
+    config,
+    targetKey,
+    valueKey,
+  );
   const colorAxisRequired = isColorAxisRequired(timeSlots);
-  const displayKey = [display.charAt(0).toLowerCase(), ...display.slice(1)];
+  const displayKey = display;
 
   return {
     chart: {
@@ -112,10 +118,6 @@ export const constructTimeChart = (data, config, targetKey, valueKey, display) =
       formatter: function () {
         const day = getPointCategoryName(this.point, "x");
         const time = getPointCategoryName(this.point, "y");
-        // const value =
-        //   displayKey.toLowerCase() === "spend"
-        //     ? getFormattedSpend(this.point.value)
-        //     : formatNumberThousandSeparatedWithoutCurrency(this.point.value);
         const value = `${this.point.value}%`;
         return renderToStaticMarkup(
           <ChartTooltip

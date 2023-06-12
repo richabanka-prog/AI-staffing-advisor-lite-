@@ -2,7 +2,6 @@ import React, { useMemo, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
-import styled from "styled-components";
 
 import ChartTooltip from "../../components/common/ChartTooltip";
 
@@ -21,15 +20,19 @@ import {
   getBudgetCap,
   getFormattedDate,
   getMaxValue,
+  getCurrencySign,
 } from "./spendTrends.helper";
 
 import SpendIcon from "./assets/spend";
 import BudgetCapIcon from "./assets/budgetCap";
 import ProjectedSpendIcon from "./assets/projectedSpend";
-import { formatNumber, getFormattedSpend } from "../../utils/helpers";
+import { formatNumber, getFormattedAmount } from "../../utils/helpers";
 import EmptyText from "../../components/common/EmptyText";
 
-import { DATE_OPTIONS } from "../../constants/AppConstants";
+import {
+  CURRENCY_SIGN_TO_KEY_MAP,
+  DATE_OPTIONS,
+} from "../../constants/AppConstants";
 
 const TITLE = "Spend analysis";
 
@@ -56,6 +59,11 @@ const getYaxisMaxValue = (extremeValues, budgetCap) =>
   !!extremeValues?.max ? extremeValues?.max * 1.2 : budgetCap * 1.2;
 
 const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
+  const currencySign = useMemo(
+    () => getCurrencySign(spendTrendData),
+    [spendTrendData]
+  );
+
   const legendIcon = (icon) => {
     switch (icon) {
       case "SpendIcon":
@@ -104,12 +112,11 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
       return null;
     }
 
-    const shouldPlotBudget = (
+    const shouldPlotBudget =
       appliedDateFilter.startsWith("this month") ||
       DATE_OPTIONS.find(
         (item) => item.key === "this month"
-      ).getDateFilterStringTillEnd() === appliedDateFilter
-    )
+      ).getDateFilterStringTillEnd() === appliedDateFilter;
 
     return {
       chart: {
@@ -141,8 +148,9 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
         useHTML: true,
         backgroundColor: "rgba(31, 31, 31, 0.9)",
         formatter: function () {
+          const currencyKey = CURRENCY_SIGN_TO_KEY_MAP[currencySign];
           const formattedDate = getFormattedDate(this.x);
-          const formattedSpend = getFormattedSpend(this.y);
+          const formattedSpend = getFormattedAmount(this.y, currencyKey);
           return renderToStaticMarkup(
             <ChartTooltip
               title={formattedDate}
@@ -196,32 +204,38 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
             fontSize: "0.8rem",
           },
         },
-        plotLines: shouldPlotBudget ? [
-          {
-            color: "#656565",
-            value: Number(budgetCap),
-            width: 2,
-          },
-        ] : null,
-        plotBands: shouldPlotBudget ? [
-          {
-            color: "rgba(210, 214, 220, 0.3)",
-            from: !!budgetCap ? budgetCap : Number.MAX_SAFE_INTEGER,
-            to: Number.MAX_SAFE_INTEGER,
-            zIndex: 4,
-            label: {
-              text: !!budgetCap ? "Max Budget $" + formatNumber(budgetCap) : "", // Content of the label.
-              align: "left",
-              style: {
-                color: "#252F3F",
-                fontWeight: "500",
-                fontSize: "0.8rem",
-                lineHeight: "1rem",
-                marginLeft: "0.5rem",
+        plotLines: shouldPlotBudget
+          ? [
+              {
+                color: "#656565",
+                value: Number(budgetCap),
+                width: 2,
               },
-            },
-          },
-        ] : null,
+            ]
+          : null,
+        plotBands: shouldPlotBudget
+          ? [
+              {
+                color: "rgba(210, 214, 220, 0.3)",
+                from: !!budgetCap ? budgetCap : Number.MAX_SAFE_INTEGER,
+                to: Number.MAX_SAFE_INTEGER,
+                zIndex: 4,
+                label: {
+                  text: !!budgetCap
+                    ? "Max Budget " + currencySign + formatNumber(budgetCap)
+                    : "", // Content of the label.
+                  align: "left",
+                  style: {
+                    color: "#252F3F",
+                    fontWeight: "500",
+                    fontSize: "0.8rem",
+                    lineHeight: "1rem",
+                    marginLeft: "0.5rem",
+                  },
+                },
+              },
+            ]
+          : null,
         minPadding: 0,
         maxPadding: 0,
         startOnTick: true,

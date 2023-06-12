@@ -15,38 +15,38 @@ import {
 } from "date-fns";
 
 export const DASHBOARD_MAP = {
-  campaign: 'campaign',
-  client: 'client',
-  jobGroup: 'jobGroup',
+  campaign: "campaign",
+  client: "client",
+  jobGroup: "jobGroup",
   filter: {
-    dashboardKey: "viewMoreHiringFunnel"
+    dashboardKey: "viewMoreHiringFunnel",
   },
   hiringFunnel: {
     title: "Hiring Funnel",
     dashboardKey: "hiringFunnel",
-    filterConfigKey: "hiringfunnel"
+    filterConfigKey: "hiringfunnel",
   },
   publisherAnalysis: {
     title: "Publisher Analysis",
     dashboardKey: "publisherAnalysis",
-    filterConfigKey: "publisheranalysis"
+    filterConfigKey: "publisheranalysis",
   },
   compareWidget: {
     title: "Comparison Analysis",
     dashboardKey: "comparisonAnalysis",
-    filterConfigKey: "compare"
+    filterConfigKey: "compare",
   },
   timeDistribution: {
     title: "Time Distribution",
     dashboardKey: "rationalDistributionTime",
-    filterConfigKey: "time"
+    filterConfigKey: "time",
   },
   geographicDistribution: {
     title: "Geographic Distribution",
     dashboardKey: "rationalDistributionLocation",
-    filterConfigKey: "geographic"
-  }
-}
+    filterConfigKey: "geographic",
+  },
+};
 
 export const formatDate = (date, type) => {
   const month =
@@ -78,20 +78,26 @@ export const COMPARE_OPTIONS = [
     display: "Spend vs Job count",
   },
   {
-    keys: ['job_count_derived_table.Applies', 'job_count_derived_table.sponsored_jobs_count'],
-    display: 'Applies vs Job count',
+    keys: [
+      "job_count_derived_table.Applies",
+      "job_count_derived_table.sponsored_jobs_count",
+    ],
+    display: "Applies vs Job count",
   },
   {
-    keys: ['job_count_derived_table.Clicks', 'job_count_derived_table.sponsored_jobs_count'],
-    display: 'Clicks vs Jobs',
+    keys: [
+      "job_count_derived_table.Clicks",
+      "job_count_derived_table.sponsored_jobs_count",
+    ],
+    display: "Clicks vs Jobs",
   },
   {
-    keys: ['job_count_derived_table.Spend', 'job_count_derived_table.CTA'],
-    display: 'Spend vs CTA',
+    keys: ["job_count_derived_table.Spend", "job_count_derived_table.CTA"],
+    display: "Spend vs CTA",
   },
   {
-    keys: ['job_count_derived_table.Applies', 'job_count_derived_table.CTA'],
-    display: 'Applies vs CTA',
+    keys: ["job_count_derived_table.Applies", "job_count_derived_table.CTA"],
+    display: "Applies vs CTA",
   },
 ];
 
@@ -101,28 +107,28 @@ export const PUBLISHER_ANALYSIS_OPTIONS = [
     display: "Spend and CTA",
   },
   {
-    keys: ['publisher_analysis.Applies', 'publisher_analysis.CTA'],
-    display: 'Applies and CTA',
+    keys: ["publisher_analysis.Applies", "publisher_analysis.CTA"],
+    display: "Applies and CTA",
   },
   {
-    keys: ['publisher_analysis.Spend', 'publisher_analysis.CPA'],
-    display: 'Spend and CPA',
+    keys: ["publisher_analysis.Spend", "publisher_analysis.CPA"],
+    display: "Spend and CPA",
   },
   {
-    keys: ['publisher_analysis.Applies', 'publisher_analysis.CPA'],
-    display: 'Applies and CPA',
+    keys: ["publisher_analysis.Applies", "publisher_analysis.CPA"],
+    display: "Applies and CPA",
   },
   {
-    keys: ['publisher_analysis.Clicks', 'publisher_analysis.CPA'],
-    display: 'Clicks and CPA',
+    keys: ["publisher_analysis.Clicks", "publisher_analysis.CPA"],
+    display: "Clicks and CPA",
   },
   {
-    keys: ['publisher_analysis.Spend', 'publisher_analysis.CPC'],
-    display: 'Spend and CPC',
+    keys: ["publisher_analysis.Spend", "publisher_analysis.CPC"],
+    display: "Spend and CPC",
   },
   {
-    keys: ['publisher_analysis.Clicks', 'publisher_analysis.CPC'],
-    display: 'Clicks and CPC',
+    keys: ["publisher_analysis.Clicks", "publisher_analysis.CPC"],
+    display: "Clicks and CPC",
   },
 ];
 
@@ -134,17 +140,33 @@ export const TRENDS_ANALYSIS_OPTIONS = [
 ];
 
 export const RATIONAL_DISTRIBUTION_OPTIONS = [
-  { targetKey: "view_tracking_event.Spend", valueKey: "value", display: "Spend" },
-  { targetKey: "view_tracking_event.Clicks", valueKey: "value", display: "Clicks" },
-  { targetKey: 'view_tracking_event.Applies', valueKey: "value", display: "Applies" },
-  { targetKey: 'view_tracking_event.Hires', valueKey: "value", display: "Hires" },
+  {
+    targetKey: "view_tracking_event.Spend",
+    valueKey: "value",
+    display: "Spend",
+  },
+  {
+    targetKey: "view_tracking_event.Clicks",
+    valueKey: "value",
+    display: "Clicks",
+  },
+  {
+    targetKey: "view_tracking_event.Applies",
+    valueKey: "value",
+    display: "Applies",
+  },
+  {
+    targetKey: "view_tracking_event.Hires",
+    valueKey: "value",
+    display: "Hires",
+  },
 ];
 
 export const TIME_DISTRIBUTION_OPTIONS = [
   { targetKey: "spend_percent", valueKey: "rendered", display: "Spend" },
   { targetKey: "clicks_percent", valueKey: "rendered", display: "Clicks" },
-  { targetKey: 'applies_percent', valueKey: "rendered", display: "Applies" },
-  { targetKey: 'hires_percent', valueKey: "rendered", display: "Hires" },
+  { targetKey: "applies_percent", valueKey: "rendered", display: "Applies" },
+  { targetKey: "hires_percent", valueKey: "rendered", display: "Hires" },
 ];
 
 export const TIME_DISTRIBUTION_CONFIG_HOME = {
@@ -154,8 +176,8 @@ export const TIME_DISTRIBUTION_CONFIG_HOME = {
   viewMore: true,
   options: [...TIME_DISTRIBUTION_OPTIONS],
   timeSlotTargetKey: "view_tracking_event_click_meter.time_split",
-  timeSlotValueKey: "value"
-}
+  timeSlotValueKey: "value",
+};
 
 export const GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME = {
   showTitle: true,
@@ -166,7 +188,7 @@ export const GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME = {
   stateKey: "loc_normalisation.joveo_state",
   viewMore: true,
   options: [...RATIONAL_DISTRIBUTION_OPTIONS],
-}
+};
 
 export const DATE_OPTIONS = [
   {
@@ -248,7 +270,7 @@ export const DATE_OPTIONS = [
         endOfMonth(new Date()),
         "end"
       )}`;
-    }
+    },
   },
   {
     key: "last month",
@@ -312,6 +334,7 @@ export const LOOKER_FILTER_KEYS = {
   CAMPAIGN_ID: "campaignId",
   JOB_GROUP_ID: "jobgroupId",
   DASHBOARD_ID: "dashboardId",
+  CURRENCY_RATE: "currencyRate",
 };
 
 export const HIRING_FUNNEL_CONFIG_HOME = {
@@ -325,9 +348,9 @@ export const HIRING_FUNNEL_CONFIG_HOME = {
     statTargetKey: "hiring_funnel.value",
     statValueKey: "value",
     dropTargetKey: "drop_from_previous",
-    dropValueKey: "rendered"
-  }
-}
+    dropValueKey: "rendered",
+  },
+};
 
 export const COMPARE_CONFIG_HOME = {
   options: [...COMPARE_OPTIONS],
@@ -341,7 +364,7 @@ export const COMPARE_CONFIG_HOME = {
   xAxisKey: "job_count_derived_table.event_publisher_date",
   xAxisKeyType: "date",
   multiColor: false,
-}
+};
 
 export const TABLE_WIDGET_CONFIG = {
   pagination: false,
@@ -350,24 +373,24 @@ export const TABLE_WIDGET_CONFIG = {
   dynamicColumns: false,
   columns: [
     {
-      title: 'Publisher',
-      dataTargetKey: 'publisher_analysis.publisher',
-      dataValueKey: 'value'
+      title: "Publisher",
+      dataTargetKey: "publisher_analysis.publisher",
+      dataValueKey: "value",
     },
     {
-      title: 'Spend',
-      dataTargetKey: 'publisher_analysis.Spend',
-      dataValueKey: 'value',
-      formatting: 'currency'
+      title: "Spend",
+      dataTargetKey: "publisher_analysis.Spend",
+      dataValueKey: "value",
+      formatting: "currency",
     },
     {
-      title: 'CPC',
-      dataTargetKey: 'publisher_analysis.CPC',
-      dataValueKey: 'value',
-      formatting: 'percentage'
-    }
-  ]
-}
+      title: "CPC",
+      dataTargetKey: "publisher_analysis.CPC",
+      dataValueKey: "value",
+      formatting: "percentage",
+    },
+  ],
+};
 
 export const HIRING_FUNNEL_FILTER_CONFIG = {
   title: "Funnel metrics",
@@ -380,22 +403,22 @@ export const HIRING_FUNNEL_FILTER_CONFIG = {
   filterValueKey: "value",
   filtersToUpdate: [
     {
-      name: "statSelection"
-    }
+      name: "statSelection",
+    },
   ],
   maxSelection: 8,
   groups: [
     {
       name: "Click to apply",
       inputType: "checkbox",
-      length: 3
+      length: 3,
     },
     {
       name: "Apply to hire",
       inputType: "checkbox",
-    }
-  ]
-}
+    },
+  ],
+};
 
 export const HIRING_FUNNEL_CONFIG_VIEW_MORE = {
   showTitle: true,
@@ -407,9 +430,9 @@ export const HIRING_FUNNEL_CONFIG_VIEW_MORE = {
     statTargetKey: "hiring_funnel.value",
     statValueKey: "value",
     dropTargetKey: "drop_from_previous",
-    dropValueKey: "rendered"
-  }
-}
+    dropValueKey: "rendered",
+  },
+};
 
 export const HIRING_FUNNEL_TABLE_CONFIG = {
   pagination: false,
@@ -418,32 +441,32 @@ export const HIRING_FUNNEL_TABLE_CONFIG = {
   dynamicColumns: false,
   columns: [
     {
-      title: 'Funnel metric',
-      dataTargetKey: 'hiring_funnel.metric',
-      dataValueKey: 'value'
+      title: "Funnel metric",
+      dataTargetKey: "hiring_funnel.metric",
+      dataValueKey: "value",
     },
     {
-      title: 'Number of events',
-      dataTargetKey: 'hiring_funnel.value',
-      dataValueKey: 'value'
+      title: "Number of events",
+      dataTargetKey: "hiring_funnel.value",
+      dataValueKey: "value",
     },
     {
-      title: 'Cost per event',
-      dataTargetKey: 'cost_per_event',
-      dataValueKey: 'value'
+      title: "Cost per event",
+      dataTargetKey: "cost_per_event",
+      dataValueKey: "value",
     },
     {
-      title: 'Drop from previous stage',
-      dataTargetKey: 'drop_from_previous',
-      dataValueKey: 'value'
+      title: "Drop from previous stage",
+      dataTargetKey: "drop_from_previous",
+      dataValueKey: "value",
     },
     {
-      title: 'Conversion from previous stage',
-      dataTargetKey: 'conversion_from_prev',
-      dataValueKey: 'value'
+      title: "Conversion from previous stage",
+      dataTargetKey: "conversion_from_prev",
+      dataValueKey: "value",
     },
-  ]
-}
+  ],
+};
 
 export const PUBLISHER_ANALYSIS_CONFIG_HOME = {
   showTitle: true,
@@ -451,8 +474,8 @@ export const PUBLISHER_ANALYSIS_CONFIG_HOME = {
   viewMore: true,
   viewMoreDbKey: "publisherAnalysis",
   optionSelection: true,
-  options: [...PUBLISHER_ANALYSIS_OPTIONS]
-}
+  options: [...PUBLISHER_ANALYSIS_OPTIONS],
+};
 
 export const COMPARE_CONFIG_PUBLISER_VIEW_MORE = {
   showTitle: false,
@@ -465,25 +488,29 @@ export const COMPARE_CONFIG_PUBLISER_VIEW_MORE = {
   multiColor: true,
   dataColumns: [
     {
-      dataTargetKey: "view_combined_event.publisher_analysis_dimension_details_1",
-      dataValueKey: "value"
+      dataTargetKey:
+        "view_combined_event.publisher_analysis_dimension_details_1",
+      dataValueKey: "value",
     },
     {
-      dataTargetKey: "view_combined_event.publisher_analysis_dimension_details_2",
-      dataValueKey: "value"
-    }
+      dataTargetKey:
+        "view_combined_event.publisher_analysis_dimension_details_2",
+      dataValueKey: "value",
+    },
   ],
   filters: [
     {
-      dataTargetKey: "view_combined_event.publisher_analysis_parameter_details_1",
-      dataValueKey: "value"
+      dataTargetKey:
+        "view_combined_event.publisher_analysis_parameter_details_1",
+      dataValueKey: "value",
     },
     {
-      dataTargetKey: "view_combined_event.publisher_analysis_parameter_details_2",
-      dataValueKey: "value"
-    }
-  ]
-}
+      dataTargetKey:
+        "view_combined_event.publisher_analysis_parameter_details_2",
+      dataValueKey: "value",
+    },
+  ],
+};
 
 export const PUBLISHER_ANALYSIS_FILTER_CONFIG = {
   title: "Performance metrics",
@@ -498,21 +525,21 @@ export const PUBLISHER_ANALYSIS_FILTER_CONFIG = {
   filterValueKey: "value",
   filtersToUpdate: [
     {
-      name: "statsDisplayParameter1"
+      name: "statsDisplayParameter1",
     },
     {
-      name: "statsDisplayParameter2"
-    }
+      name: "statsDisplayParameter2",
+    },
   ],
   defaultFilters: [
     {
-      name: "spend"
+      name: "spend",
     },
     {
-      name: "cpc"
-    }
-  ]
-}
+      name: "cpc",
+    },
+  ],
+};
 
 export const PUBLISHER_ANALYSIS_TABLE_CONFIG = {
   pagination: false,
@@ -521,36 +548,37 @@ export const PUBLISHER_ANALYSIS_TABLE_CONFIG = {
   dynamicRows: false,
   columns: [
     {
-      title: 'Publisher',
+      title: "Publisher",
       dataTargetKey: "view_combined_event.final_publisher_name",
-      dataValueKey: 'value',
+      dataValueKey: "value",
     },
     {
       title: "$$1",
-      dataTargetKey: "view_combined_event.publisher_analysis_dimension_details_1",
-      dataValueKey: 'value',
-
+      dataTargetKey:
+        "view_combined_event.publisher_analysis_dimension_details_1",
+      dataValueKey: "value",
     },
     {
       title: "$$2",
-      dataTargetKey: "view_combined_event.publisher_analysis_dimension_details_2",
-      dataValueKey: 'value',
+      dataTargetKey:
+        "view_combined_event.publisher_analysis_dimension_details_2",
+      dataValueKey: "value",
     },
     {
       title: "$$1 vs $$2 ratio",
       dataTargetKey: "ratio",
-      dataValueKey: 'value',
-    }
+      dataValueKey: "value",
+    },
   ],
   lookerFilters: [
     {
-      name: "view_combined_event.publisher_analysis_parameter_details_1"
+      name: "view_combined_event.publisher_analysis_parameter_details_1",
     },
     {
-      name: "view_combined_event.publisher_analysis_parameter_details_2"
-    }
-  ]
-}
+      name: "view_combined_event.publisher_analysis_parameter_details_2",
+    },
+  ],
+};
 
 export const COMPARE_VIEW_MORE_CONFIG = {
   showTitle: false,
@@ -564,21 +592,12 @@ export const COMPARE_VIEW_MORE_CONFIG = {
   multiColor: false,
   dataColumns: [
     {
-      dataTargetKey: "view_combined_event_view_more.compare_analysis_dimension_1",
-      dataValueKey: "value"
+      dataTargetKey:
+        "view_combined_event_view_more.compare_analysis_dimension_1",
+      dataValueKey: "value",
     },
     {
       dataTargetKey: "view_combined_event_view_more.compare_analysis_dimension_2",
-      dataValueKey: "value"
-    }
-  ],
-  filters: [
-    {
-      dataTargetKey: "view_combined_event_view_more.compare_analysis_parameter_1",
-      dataValueKey: "value"
-    },
-    {
-      dataTargetKey: "view_combined_event_view_more.compare_analysis_parameter_2",
       dataValueKey: "value"
     }
   ]
@@ -597,21 +616,21 @@ export const COMPARE_FILTER_CONFIG = {
   filterValueKey: "value",
   filtersToUpdate: [
     {
-      name: "statsDisplayParameter1"
+      name: "statsDisplayParameter1",
     },
     {
-      name: "statsDisplayParameter2"
-    }
+      name: "statsDisplayParameter2",
+    },
   ],
   defaultFilters: [
     {
-      name: "sponsoredClicks"
+      name: "sponsoredClicks",
     },
     {
-      name: "cpc"
-    }
-  ]
-}
+      name: "cpc",
+    },
+  ],
+};
 
 export const COMPARE_TABLE_CONFIG = {
   pagination: true,
@@ -620,36 +639,37 @@ export const COMPARE_TABLE_CONFIG = {
   dynamicRows: false,
   columns: [
     {
-      title: 'Date',
+      title: "Date",
       dataTargetKey: "view_combined_event_view_more.event_publisher_date",
-      dataValueKey: 'value',
+      dataValueKey: "value",
     },
     {
       title: "$$1",
-      dataTargetKey: "view_combined_event_view_more.compare_analysis_dimension_1",
-      dataValueKey: 'value',
-
+      dataTargetKey:
+        "view_combined_event_view_more.compare_analysis_dimension_1",
+      dataValueKey: "value",
     },
     {
       title: "$$2",
-      dataTargetKey: "view_combined_event_view_more.compare_analysis_dimension_2",
-      dataValueKey: 'value',
+      dataTargetKey:
+        "view_combined_event_view_more.compare_analysis_dimension_2",
+      dataValueKey: "value",
     },
     {
       title: "$$1 vs $$2 ratio",
       dataTargetKey: "ratio",
-      dataValueKey: 'value',
-    }
+      dataValueKey: "value",
+    },
   ],
   lookerFilters: [
     {
-      name: "view_combined_event_view_more.compare_analysis_parameter_1"
+      name: "view_combined_event_view_more.compare_analysis_parameter_1",
     },
     {
-      name: "view_combined_event_view_more.compare_analysis_parameter_2"
-    }
-  ]
-}
+      name: "view_combined_event_view_more.compare_analysis_parameter_2",
+    },
+  ],
+};
 
 export const TIME_DISTRIBUTION_CONFIG_VIEW_MORE = {
   showTitle: false,
@@ -660,7 +680,6 @@ export const TIME_DISTRIBUTION_CONFIG_VIEW_MORE = {
   timeSlotValueKey: "value",
   metricTargetKey: "percent",
   metricValueKey: "rendered",
-  lookerFilterKey: "view_tracking_event_click_meter.rational_distribution_parameter",
 }
 
 export const TIME_DISTRIBUTION_METRICS_FILTER_CONFIG = {
@@ -674,72 +693,73 @@ export const TIME_DISTRIBUTION_METRICS_FILTER_CONFIG = {
   filterValueKey: "value",
   filtersToUpdate: [
     {
-      name: "statsDisplayParameter"
-    }
+      name: "statsDisplayParameter",
+    },
   ],
   defaultFilters: [
     {
-      name: "spend"
-    }
-  ]
-}
+      name: "spend",
+    },
+  ],
+};
 
 export const TIME_DISTRIBUTION_TABLE_CONFIG = {
   pagination: false,
   fillEmptyRows: true,
   dynamicRows: false,
   dynamicColumns: false,
-  dataTargetColumn: "view_tracking_event_click_meter.rational_distribution_dimension",
+  dataTargetColumn:
+    "view_tracking_event_click_meter.rational_distribution_dimension",
   columns: [
     {
-      title: 'Time vs Day',
+      title: "Time vs Day",
       dataTargetKey: "view_tracking_event_click_meter.time_split",
-      dataValueKey: 'value'
+      dataValueKey: "value",
     },
     {
-      title: 'Sunday',
-      dataTargetKey: 'Sun',
-      dataValueKey: 'value',
-      applyPrefix: true
+      title: "Sunday",
+      dataTargetKey: "Sun",
+      dataValueKey: "value",
+      applyPrefix: true,
     },
     {
-      title: 'Monday',
-      dataTargetKey: 'Mon',
-      dataValueKey: 'value',
-      applyPrefix: true
+      title: "Monday",
+      dataTargetKey: "Mon",
+      dataValueKey: "value",
+      applyPrefix: true,
     },
     {
-      title: 'Tuesday',
-      dataTargetKey: 'Tue',
-      dataValueKey: 'value',
-      applyPrefix: true
+      title: "Tuesday",
+      dataTargetKey: "Tue",
+      dataValueKey: "value",
+      applyPrefix: true,
     },
     {
-      title: 'Wednesday',
-      dataTargetKey: 'Wed',
-      dataValueKey: 'value',
-      applyPrefix: true
+      title: "Wednesday",
+      dataTargetKey: "Wed",
+      dataValueKey: "value",
+      applyPrefix: true,
     },
     {
-      title: 'Thursday',
-      dataTargetKey: 'Thu',
-      dataValueKey: 'value',
-      applyPrefix: true
+      title: "Thursday",
+      dataTargetKey: "Thu",
+      dataValueKey: "value",
+      applyPrefix: true,
     },
     {
-      title: 'Friday',
-      dataTargetKey: 'Fri',
-      dataValueKey: 'value',
-      applyPrefix: true
+      title: "Friday",
+      dataTargetKey: "Fri",
+      dataValueKey: "value",
+      applyPrefix: true,
     },
     {
-      title: 'Saturday',
-      dataTargetKey: 'Sat',
-      dataValueKey: 'value',
-      applyPrefix: true
+      title: "Saturday",
+      dataTargetKey: "Sat",
+      dataValueKey: "value",
+      applyPrefix: true,
     },
-  ]
-}
+  ],
+};
 
 export const GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG = {
   title: "Performance metrics",
@@ -752,15 +772,15 @@ export const GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG = {
   filterValueKey: "value",
   filtersToUpdate: [
     {
-      name: "statsDisplayParameter"
-    }
+      name: "statsDisplayParameter",
+    },
   ],
   defaultFilters: [
     {
-      name: "spend"
-    }
-  ]
-}
+      name: "spend",
+    },
+  ],
+};
 
 export const GEOGRAPHIC_DISTRIBUTION_CONFIG_VIEW_MORE = {
   showTitle: false,
@@ -775,18 +795,13 @@ export const GEOGRAPHIC_DISTRIBUTION_CONFIG_VIEW_MORE = {
   metricValueKey: "value",
   lookerFilters: [
     {
-      key: "metric",
-      filterTargetKey: "view_tracking_event.rational_distribution_parameter",
-      filterValueKey: "value"
-    },
-    {
       key: "country",
       filterTargetKey: "loc_normalisation.joveo_country",
-      filterValueKey: "value"
-    }
+      filterValueKey: "value",
+    },
   ],
   viewMore: false,
-}
+};
 
 export const GEOGRAPHIC_DISTRIBUTION_TABLE_CONFIG = {
   pagination: false,
@@ -795,32 +810,55 @@ export const GEOGRAPHIC_DISTRIBUTION_TABLE_CONFIG = {
   dynamicRows: false,
   columns: [
     {
-      title: 'State',
+      title: "State",
       dataTargetKey: "loc_normalisation.joveo_state",
-      dataValueKey: 'value',
+      dataValueKey: "value",
     },
     {
       title: "$$1",
       dataTargetKey: "view_tracking_event.rational_distribution_dimension",
-      dataValueKey: 'value',
-
+      dataValueKey: "value",
     },
   ],
   lookerFilters: [
     {
-      name: "view_tracking_event.rational_distribution_parameter"
-    }
-  ]
-}
+      name: "view_tracking_event.rational_distribution_parameter",
+    },
+  ],
+};
 
 export const COUNTRY_FILTER_CONFIG = {
   title: "Country filter",
   showTitle: true,
   filtersToUpdate: [
     {
-      name: "countryFilter"
-    }
+      name: "countryFilter",
+    },
   ],
   filterTargetKey: "loc_normalisation.joveo_country",
   filterValueKey: "value",
-}
+};
+
+export const CURRENCY_KEYS = {
+  DOLLAR: "usd",
+  EURO: "eur",
+  POUND: "gbp",
+};
+
+export const CURRENCY_SIGNS = {
+  DOLLAR: "$",
+  EURO: "€",
+  POUND: "£",
+};
+
+export const CURRENCY_KEY_TO_SIGN_MAP = {
+  [CURRENCY_KEYS.DOLLAR]: [CURRENCY_SIGNS.DOLLAR],
+  [CURRENCY_KEYS.EURO]: [CURRENCY_SIGNS.EURO],
+  [CURRENCY_KEYS.POUND]: [CURRENCY_SIGNS.POUND],
+};
+
+export const CURRENCY_SIGN_TO_KEY_MAP = {
+  [CURRENCY_SIGNS.DOLLAR]: [CURRENCY_KEYS.DOLLAR],
+  [CURRENCY_SIGNS.EURO]: [CURRENCY_KEYS.EURO],
+  [CURRENCY_SIGNS.POUND]: [CURRENCY_KEYS.POUND],
+};

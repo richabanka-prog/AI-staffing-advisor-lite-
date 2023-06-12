@@ -1,3 +1,8 @@
+import {
+  CURRENCY_KEYS,
+  CURRENCY_KEY_TO_SIGN_MAP,
+} from "../../constants/AppConstants";
+
 export const getCurrentSpendData = (spendTrendData) => {
   if (!spendTrendData?.length) return [];
   const currentData = [];
@@ -67,4 +72,19 @@ export const getMaxValue = (spendTrendData) => {
   );
   const maxValue = Math.max(...valuesList);
   return maxValue;
+};
+
+export const getCurrencySign = (spendTrendData) => {
+  if (!spendTrendData || spendTrendData.length === 0) {
+    return CURRENCY_KEY_TO_SIGN_MAP[CURRENCY_KEYS.DOLLAR];
+  }
+
+  const spendTrendObj = spendTrendData[0];
+
+  for (const key in spendTrendObj) {
+    if (key.endsWith("currency") && !key.includes("currency_rate")) {
+      return spendTrendObj[key].value;
+    }
+  }
+  return CURRENCY_KEY_TO_SIGN_MAP[CURRENCY_KEYS.DOLLAR];
 };

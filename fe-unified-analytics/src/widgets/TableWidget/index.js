@@ -7,11 +7,6 @@ import Pagination from '../../components/common/Pagination';
 
 import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency } from '../../utils/helpers'
 
-const camelCaseToString = (text) => {
-  const result = text.replace(/([A-Z])/g, " $1");
-  return result.charAt(0).toUpperCase() + result.slice(1);
-}
-
 const formatValueWithUnits = (value, type) => {
   if (!value && value !== 0) return "-"
   if (typeof value === "string") return value
@@ -32,13 +27,13 @@ const getColumnHead = (filters, column) => {
         break;
       }
       const count = title.charAt(title.indexOf("$$") + 2)
-      title = title.replace(`$$${count}`, camelCaseToString(filters[Number(count) - 1]))
+      title = title.replace(`$$${count}`, filters[Number(count) - 1])
     }
   }
   return { title, dataTargetKey: column.dataTargetKey }
 }
 
-const TableWidget = ({ data, config, filters }) => {
+const TableWidget = ({ data, config, filters, labels }) => {
   const [page, setPage] = useState(1);
 
   const filteredData = useMemo(() => {
@@ -72,16 +67,16 @@ const TableWidget = ({ data, config, filters }) => {
     if (config?.dynamicRows) {
       return config.columns.map((item) => ({ title: item.title, dataTargetKey: item.dataTargetKey }));
     }
-    if (config?.dynamicColumns && !!filters) {
+    if (config?.dynamicColumns && !!labels) {
       if (!data.length) return []
       const cols = [
-        ...config?.columns ? config.columns.map(col => getColumnHead(filters, col)) : [],
+        ...config?.columns ? config.columns.map(col => getColumnHead(labels, col)) : [],
       ];
 
       return cols;
     }
     return [];
-  }, [config, data]);
+  }, [config, data, labels]);
 
   const tableData = useMemo(() => {
     if (!!filteredData?.length && !!columns?.length) {

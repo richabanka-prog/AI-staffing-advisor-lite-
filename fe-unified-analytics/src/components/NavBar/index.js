@@ -16,6 +16,7 @@ const NavBar = ({
   username,
   dashboards,
   setIsFilterUpdated,
+  setLookerFilter,
 }) => {
   return (
     <NavBarContainer>
@@ -31,7 +32,11 @@ const NavBar = ({
         setIsFilterUpdated={setIsFilterUpdated}
       />
       <ProfileContainer>
-        <ProfileLogo username={username} />
+        <ProfileLogo
+          username={username}
+          lookerFilter={lookerFilter}
+          setLookerFilter={setLookerFilter}
+        />
       </ProfileContainer>
     </NavBarContainer>
   );

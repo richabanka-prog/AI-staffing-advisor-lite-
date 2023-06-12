@@ -11,14 +11,13 @@ import {
 
 import Title from "../../components/common/Title";
 import Table from "../../components/common/Table";
-import Dropdown from "../../components/common/Dropdown";
 import Pagination from "../../components/common/Pagination";
 import Bullet from "../../components/common/Bullet";
 
 import PerformanceFilters from "./PerformanceFilters";
-import BudgetSpend from "./BudgetSpend";
-import { parseColumns, parseMerticsData } from "./helper";
+import { parseMetricsData } from "./helper";
 import { DATE_OPTIONS } from "../../constants/AppConstants";
+import { getCurrencyKey } from "../../utils/helpers";
 
 const COMMON_COLUMNS = [
   "spend",
@@ -51,6 +50,8 @@ const PerformanceMetrics = ({
   const [page, setPage] = useState(1);
   // const [filter, setFilter] = useState('');
 
+  const currencyKey = getCurrencyKey(data);
+
   const onFilterChange = (option) => {
     // setFilter(option);
     setPage(1);
@@ -69,7 +70,7 @@ const PerformanceMetrics = ({
   const tableData = useMemo(() => {
     if (!!filteredData?.length) {
       let tData = [];
-      const parsedData = parseMerticsData(filteredData);
+      const parsedData = parseMetricsData(filteredData, currencyKey);
       parsedData.forEach((campaign, index) => {
         tData.push({
           id: JSON.stringify(campaign),
@@ -80,21 +81,21 @@ const PerformanceMetrics = ({
             },
             {
               id: 2,
-              element: campaign.spend === "N/A" ? "-" : `$${campaign.spend}`,
+              element: campaign.spend === "N/A" ? "-" : campaign.spend,
             },
             {
               id: 3,
               element:
-                campaign.budget === "N/A" || campaign.budget == 0
+                campaign.budget === "N/A" || campaign.budget === 0
                   ? "-"
-                  : `$${campaign.budget}`,
+                  : campaign.budget,
             },
             {
               id: 4,
               element:
                 campaign.projectedSpend === "N/A"
                   ? "-"
-                  : `$${campaign.projectedSpend}`,
+                  : campaign.projectedSpend,
             },
             {
               id: 5,
@@ -123,8 +124,7 @@ const PerformanceMetrics = ({
             },
             {
               id: 11,
-              element: `${campaign.cph !== "N/A" ? "$" : ""}${campaign.cph === "N/A" ? "-" : campaign.cph
-                }`,
+              element: campaign.cph === "N/A" ? "-" : campaign.cph,
             },
           ],
         });

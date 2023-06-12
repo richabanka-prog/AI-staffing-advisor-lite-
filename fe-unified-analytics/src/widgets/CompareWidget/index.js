@@ -9,20 +9,17 @@ import {
   HeaderContainer,
   Link,
   EmptyContainer,
-  Text,
   Label,
   Filters,
   Legend,
   CompareinnerContainer,
-  LegendContainer
+  LegendContainer,
 } from "./styles";
 import { constructChart } from "./helpers";
 
 import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
 import EmptyText from "../../components/common/EmptyText";
-
-import { DASHBOARD_MAP } from "../../constants/AppConstants";
 
 HC_rounded(Highcharts);
 
@@ -60,7 +57,7 @@ const getLegend = (key1, key2) => {
       </div>
     </Legend>
   );
-}
+};
 
 const CompareWidget = ({ data, config, filters, onViewMore }) => {
   const [compareOption, setCompareOption] = useState(null);
@@ -77,10 +74,11 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
       } else {
         displayKey1 = filters[0];
         displayKey2 = filters[1];
-        valueKey1 = config.dataColumns[0].dataTargetKey
-        valueKey2 = config.dataColumns[1].dataTargetKey
+        valueKey1 = config.dataColumns[0].dataTargetKey;
+        valueKey2 = config.dataColumns[1].dataTargetKey;
       }
-      const isValid = !!displayKey1 && !!displayKey2 && !!valueKey1 && !!valueKey2
+      const isValid =
+        !!displayKey1 && !!displayKey2 && !!valueKey1 && !!valueKey2;
       if (isValid) {
         const options = constructChart(
           data,
@@ -91,7 +89,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
           isRatioChecked,
           config.xAxisKey,
           config.xAxisKeyType,
-          config.multiColor,
+          config.multiColor
         );
         return options;
       }
@@ -114,7 +112,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
       return `Plot ${key1}/${key2} ratio`;
     }
     return "";
-  }, [compareOption]);
+  }, [compareOption, filters]);
 
   useEffect(() => {
     if (!!config?.options?.length) {
@@ -128,38 +126,32 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
         <HeaderContainer>
           <CompareinnerContainer>
             <Filters>
-              {
-                !!config?.showTitle && <Title text={config.title} />
-              }
-              {
-                !!config?.optionSelection && (
-                  <Dropdown
-                    idKey="display"
-                    valueKey="display"
-                    options={config.options}
-                    selected={compareOption}
-                    onChange={onFilterChange}
-                    displayFormatter={getLegendOption}
-                    customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                  />
-                )
-              }
+              {!!config?.showTitle && <Title text={config.title} />}
+              {!!config?.optionSelection && (
+                <Dropdown
+                  idKey="display"
+                  valueKey="display"
+                  options={config.options}
+                  selected={compareOption}
+                  onChange={onFilterChange}
+                  displayFormatter={getLegendOption}
+                  customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                />
+              )}
             </Filters>
-            {
-              !!config?.plotRatio && (
-                <Label>
-                  <input
-                    type="checkbox"
-                    onChange={(e) => toggleRatio(e.target.checked)}
-                  />
-                  {ratioText}
-                </Label>
-              )
-            }
+            {!!config?.plotRatio && (
+              <Label>
+                <input
+                  type="checkbox"
+                  onChange={(e) => toggleRatio(e.target.checked)}
+                />
+                {ratioText}
+              </Label>
+            )}
           </CompareinnerContainer>
-          {
-            !!config?.viewMore && <Link onClick={() => onViewMore("compareWidget")}>View more</Link>
-          }
+          {!!config?.viewMore && (
+            <Link onClick={() => onViewMore("compareWidget")}>View more</Link>
+          )}
         </HeaderContainer>
         {!chartOptions || !data || data.length === 0 ? (
           <EmptyContainer>
@@ -170,13 +162,11 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
       {!!chartOptions && (
         <HighchartsReact highcharts={Highcharts} options={chartOptions} />
       )}
-      {
-        !!config?.legends && (
-          <LegendContainer>
-            {getLegend(filters?.[0], filters?.[1])}
-          </LegendContainer>
-        )
-      }
+      {!!config?.legends && (
+        <LegendContainer>
+          {getLegend(filters?.[0], filters?.[1])}
+        </LegendContainer>
+      )}
     </CompareContainer>
   );
 };
