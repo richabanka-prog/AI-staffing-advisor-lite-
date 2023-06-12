@@ -8,7 +8,7 @@ import {
   TitleContainer,
   EmptyContainer,
   Link,
-  HeaderRight
+  HeaderRight,
 } from "./styles";
 import {
   constructDemographicChart,
@@ -24,6 +24,7 @@ import EmptyText from "../../components/common/EmptyText";
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: "auto",
   right: 0,
+  maxHeight: "50vh",
 };
 
 const CUSTOM_OPTION_STYLE = {
@@ -32,7 +33,12 @@ const CUSTOM_OPTION_STYLE = {
   width: "100%",
 };
 
-const GeographicDistributionWidget = ({ data, config, filters, onViewMore }) => {
+const GeographicDistributionWidget = ({
+  data,
+  config,
+  filters,
+  onViewMore,
+}) => {
   const [filter, setFilter] = useState(null);
   const [chartOptions, setChartOptions] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -58,15 +64,15 @@ const GeographicDistributionWidget = ({ data, config, filters, onViewMore }) => 
   useEffect(() => {
     if (!!filters) {
       if (!!filters?.country) {
-        setSelectedCountry({ display: filters.country })
+        setSelectedCountry({ display: filters.country });
       } else {
-        setSelectedCountry(getDefaultCountry(countriesList))
+        setSelectedCountry(getDefaultCountry(countriesList));
       }
       setChartOptions(null);
     } else if (!!countriesList && !!config?.optionSelection) {
-      setSelectedCountry(getDefaultCountry(countriesList))
+      setSelectedCountry(getDefaultCountry(countriesList));
     }
-  }, [filters, countriesList, config?.optionSelection])
+  }, [filters, countriesList, config?.optionSelection]);
 
   useEffect(() => {
     let res = null;
@@ -99,85 +105,80 @@ const GeographicDistributionWidget = ({ data, config, filters, onViewMore }) => 
         setIsLoading(false);
         setChartOptions(res);
       } catch (e) {
-        console.error("Error when constructing geographic chart", e)
+        console.error("Error when constructing geographic chart", e);
         setIsLoading(false);
-        setChartOptions(null)
+        setChartOptions(null);
       }
     };
-    if (data?.length && !!config && !!selectedCountry?.display && !chartOptions) {
+    if (
+      data?.length &&
+      !!config &&
+      !!selectedCountry?.display &&
+      !chartOptions
+    ) {
       get();
     }
   }, [data, filter, config, selectedCountry, filters, chartOptions]);
-
 
   return (
     <GeographicDistributionContainer>
       <HeaderContainer>
         <TitleContainer>
-          {
-            !!config?.showTitle && <Title text={config?.title || ""} />
-          }
-          {
-            !!config?.optionSelection && (
+          {!!config?.showTitle && <Title text={config?.title || ""} />}
+          {!!config?.optionSelection && (
+            <Dropdown
+              idKey="display"
+              valueKey="display"
+              options={config?.options}
+              selected={filter}
+              onChange={onFilterChange}
+              customOptionStyle={CUSTOM_OPTION_STYLE}
+            />
+          )}
+        </TitleContainer>
+        <HeaderRight>
+          {!!config?.countrySelection &&
+            (countriesList && countriesList.length > 1 ? (
               <Dropdown
                 idKey="display"
                 valueKey="display"
-                options={config?.options}
-                selected={filter}
-                onChange={onFilterChange}
+                options={countriesList}
+                selected={selectedCountry}
+                onChange={onCountryChange}
+                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
                 customOptionStyle={CUSTOM_OPTION_STYLE}
               />
-            )
-          }
-        </TitleContainer>
-        <HeaderRight>
-          {
-            !!config?.countrySelection && (
-              countriesList && countriesList.length > 1 ? (
-                <Dropdown
-                  idKey="display"
-                  valueKey="display"
-                  options={countriesList}
-                  selected={selectedCountry}
-                  onChange={onCountryChange}
-                  customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                  customOptionStyle={CUSTOM_OPTION_STYLE}
-                />
-              ) : (
-                <span className="Demographic__label">
-                  {selectedCountry?.display ?? ""}
-                </span>
-              )
-            )
-          }
-          {
-            config?.viewMore && <Link onClick={() => onViewMore("geographicDistribution")}>View more</Link>
-          }
+            ) : (
+              <span className="Demographic__label">
+                {selectedCountry?.display ?? ""}
+              </span>
+            ))}
+          {config?.viewMore && (
+            <Link onClick={() => onViewMore("geographicDistribution")}>
+              View more
+            </Link>
+          )}
         </HeaderRight>
-      </HeaderContainer >
+      </HeaderContainer>
       {isLoading && (
         <EmptyContainer>
           <Loader />
         </EmptyContainer>
       )}
-      {
-        (!data?.length || (!isLoading && !chartOptions)) ? (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
-        ) : null
-      }
-      {
-        !!chartOptions && !isLoading && !!data?.length && (
-          <HighchartsReact
-            highcharts={Highcharts}
-            options={chartOptions}
-            constructorType={"mapChart"}
-            key="mapChart"
-          />
-        )
-      }
-    </GeographicDistributionContainer >
+      {!data?.length || (!isLoading && !chartOptions) ? (
+        <EmptyContainer>
+          <EmptyText />
+        </EmptyContainer>
+      ) : null}
+      {!!chartOptions && !isLoading && !!data?.length && (
+        <HighchartsReact
+          highcharts={Highcharts}
+          options={chartOptions}
+          constructorType={"mapChart"}
+          key="mapChart"
+        />
+      )}
+    </GeographicDistributionContainer>
   );
 };
 

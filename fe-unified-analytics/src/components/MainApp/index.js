@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 
 import NavBar from "../NavBar";
 import MainContent from "../MainContent";
-import Loader from '../common/Loader'
+import Loader from "../common/Loader";
 import EmbeddedDashboard from "../EmbeddedDashboard";
 import ViewMore from "../ViewMore";
 
@@ -14,17 +14,41 @@ import {
 } from "../../helpers/commonHelper";
 
 import { StyledContainer, MainAppContainer, EmptyContainer } from "./styles";
-import { LOOKER_FILTER_KEYS, DASHBOARD_MAP, HIRING_FUNNEL_CONFIG, HIRING_FUNNEL_FILTER_CONFIG, PUBLISHER_ANALYSIS_FILTER_CONFIG, COMPARE_CONFIG, PUBLISHER_ANALYSIS_TABLE_CONFIG, COMPARE_FILTER_CONFIG, COMPARE_VIEW_MORE_CONFIG, TIME_DISTRIBUTION_CONFIG, TIME_DISTRIBUTION_CONFIG_HOME, GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME } from "../../constants/AppConstants";
+import {
+  LOOKER_FILTER_KEYS,
+  DASHBOARD_MAP,
+  HIRING_FUNNEL_CONFIG,
+  HIRING_FUNNEL_FILTER_CONFIG,
+  PUBLISHER_ANALYSIS_FILTER_CONFIG,
+  COMPARE_CONFIG,
+  PUBLISHER_ANALYSIS_TABLE_CONFIG,
+  COMPARE_FILTER_CONFIG,
+  COMPARE_VIEW_MORE_CONFIG,
+  TIME_DISTRIBUTION_CONFIG,
+  TIME_DISTRIBUTION_CONFIG_HOME,
+  GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME,
+} from "../../constants/AppConstants";
 
 import Modal from "../common/Modal";
 import Dialog from "../common/Dialog";
 
-import TableWidget from '../../widgets/TableWidget'
-import FilterWidget from '../../widgets/FilterWidget'
-import { COMPARE_DATA, GEOGRAPHIC_DISTRIBUTION, HIRING_FUNNEL_DATA, HIRING_FUNNEL_TABLE, PUBLISHER_ANALYSIS_DATA, PUBLISHER_ANALYSIS_TABLE, TIME_DISTRIBUTION } from '../../constants/SampleData'
-import { HIRING_FUNNEL_TABLE_CONFIG, GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG } from '../../constants/AppConstants'
+import TableWidget from "../../widgets/TableWidget";
+import FilterWidget from "../../widgets/FilterWidget";
+import {
+  COMPARE_DATA,
+  GEOGRAPHIC_DISTRIBUTION,
+  HIRING_FUNNEL_DATA,
+  HIRING_FUNNEL_TABLE,
+  PUBLISHER_ANALYSIS_DATA,
+  PUBLISHER_ANALYSIS_TABLE,
+  TIME_DISTRIBUTION,
+} from "../../constants/SampleData";
+import {
+  HIRING_FUNNEL_TABLE_CONFIG,
+  GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG,
+} from "../../constants/AppConstants";
 import CompareWidget from "../../widgets/CompareWidget";
-import { onFilterChangeInViewMore } from '../../Filters'
+import { onFilterChangeInViewMore } from "../../Filters";
 import HiringFunnelWidget from "../../widgets/HiringFunnelWidget";
 import TimeDistributionWidget from "../../widgets/TimeDistributionWidget";
 import GeographicDistributionWidget from "../../widgets/GeographicDistributionWidget";
@@ -41,12 +65,16 @@ function MainApp() {
   const [username, setUsername] = useState("");
   const [localWidgetFilters, setLocalWidgetFilters] = useState(null);
   const [isDialogOpen, toggleDialog] = useState(false);
-  const [viewMoreDb, setViewMoreDb] = useState(null)
+  const [viewMoreDb, setViewMoreDb] = useState(null);
 
   async function getEmbeddedURL(params) {
     const paramsToPass = {
-      ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && { clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID] }),
-      ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && { agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID] }),
+      ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
+        clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
+      }),
+      ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
+        agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
+      }),
     };
     const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
     setEmbedURL(lookerEmbedData.embedUrl);
@@ -69,7 +97,7 @@ function MainApp() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const params = Object.fromEntries([...searchParams])
+        const params = Object.fromEntries([...searchParams]);
         await handleFetchAndSaveAccessToken();
         await getEmbeddedURL(params);
         await getHierarchyData();
@@ -78,7 +106,7 @@ function MainApp() {
         if (Object.keys(params).length > 0) {
           setLookerFilter({
             ...params,
-          })
+          });
         }
       } catch (error) {
         console.log(error);
@@ -94,15 +122,15 @@ function MainApp() {
   };
 
   useEffect(() => {
-    const params = Object.fromEntries([...searchParams])
+    const params = Object.fromEntries([...searchParams]);
     if (!params[LOOKER_FILTER_KEYS.DASHBOARD_ID]) {
       params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.client.id;
     }
-    console.log("search params in url", params)
+    console.log("search params in url", params);
     setLookerFilter({
       ...params,
-    })
-    setIsFilterUpdated(true)
+    });
+    setIsFilterUpdated(true);
     setLocalWidgetFilters(null);
   }, [searchParams, dashboards]);
 
@@ -111,17 +139,17 @@ function MainApp() {
       if (event.data?.type === "filter") {
         console.log("Parent received successfully in main content.", event);
         console.log("Updating dashboard filters", event.data.payload);
-        setLocalWidgetFilters({ ...event.data.payload })
+        setLocalWidgetFilters({ ...event.data.payload });
       }
       if (event.data?.type === "viewMore") {
-        console.log("View more", event.data)
-        setViewMoreDb(event.data?.widget)
-        toggleDialog(true)
+        console.log("View more", event.data);
+        setViewMoreDb(event.data?.widget);
+        toggleDialog(true);
       }
     };
     return () => {
       window.onmessage = null;
-    }
+    };
   }, [dashboards]);
 
   if (!isDataLoaded) {
@@ -129,7 +157,7 @@ function MainApp() {
       <EmptyContainer>
         <Loader size="large" />
       </EmptyContainer>
-    )
+    );
   }
   return (
     <MainAppContainer>
@@ -141,6 +169,7 @@ function MainApp() {
         username={username}
         dashboards={dashboards}
         setIsFilterUpdated={setIsFilterUpdated}
+        setLookerFilter={setLookerFilter}
       />
       {/* <Sidebar
           className={`drawer_container ${!isOpen ? "exit" : ""}`}
@@ -157,19 +186,20 @@ function MainApp() {
           isFilterUpdated={isFilterUpdated}
           setIsFilterUpdated={setIsFilterUpdated}
         />
-        {
-          isDialogOpen && (
-            <Modal onClose={() => toggleDialog(false)}>
-              <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
-                <ViewMore
-                  dbDetails={viewMoreDb}
-                  dashboards={dashboards}
-                  lookerFilter={lookerFilter}
-                />
-              </Dialog>
-            </Modal>
-          )
-        }
+        {isDialogOpen && (
+          <Modal onClose={() => toggleDialog(false)}>
+            <Dialog
+              title={viewMoreDb?.title}
+              onClose={() => toggleDialog(false)}
+            >
+              <ViewMore
+                dbDetails={viewMoreDb}
+                dashboards={dashboards}
+                lookerFilter={lookerFilter}
+              />
+            </Dialog>
+          </Modal>
+        )}
         {/* <HiringFunnelWidget data={HIRING_FUNNEL_DATA} config={HIRING_FUNNEL_CONFIG} filters={[{ displayValue: "CLICKS" }, { displayValue: "APPLIES" }]} /> */}
         {/* <TableWidget data={HIRING_FUNNEL_TABLE} config={HIRING_FUNNEL_TABLE_CONFIG} filters={[{ displayValue: "CLICKS" }, { displayValue: "APPLIES" }]} /> */}
         {/* <TableWidget data={PUBLISHER_ANALYSIS_TABLE} config={PUBLISHER_ANALYSIS_TABLE_CONFIG} /> */}

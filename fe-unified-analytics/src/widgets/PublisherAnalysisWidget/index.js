@@ -14,7 +14,7 @@ import {
   LegendsContainer,
   LegendContainer,
   Legend,
-  Link
+  Link,
 } from "./styles";
 import {
   constructChart,
@@ -29,6 +29,7 @@ import Tooltip from "../../components/common/Tooltip";
 import EmptyText from "../../components/common/EmptyText";
 
 import { DASHBOARD_MAP } from "../../constants/AppConstants";
+import { getCurrencyKey } from "../../utils/helpers";
 
 variablePie(Highcharts);
 
@@ -38,6 +39,8 @@ const CUSTOM_OPTION_STYLE = {
 
 const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
   const [compareOption, setCompareOption] = useState(null);
+
+  const currencyKey = getCurrencyKey(data);
 
   const chartOptions = useMemo(() => {
     if (!!data?.length && compareOption) {
@@ -50,14 +53,15 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
         sorted,
         valueKey1,
         "publisher_analysis.publisher",
-        valueKey2
+        valueKey2,
+        currencyKey
       );
       const legends = getLegends(
         sorted,
         "publisher_analysis.publisher",
         valueKey1
       );
-      const circles = generateCircles(parsedData, valueKey2);
+      const circles = generateCircles(parsedData, valueKey2, currencyKey);
       return { options, legends, circles };
     }
 
@@ -82,26 +86,28 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
       <TextContainer>
         <HeaderContainer>
           <Filters>
-            {
-              !!config?.showTitle && <Title text={config?.title} />
-            }
-            {
-              !!config?.optionSelection && (
-                <Dropdown
-                  options={config?.options}
-                  idKey="display"
-                  valueKey="display"
-                  selected={compareOption}
-                  onChange={(option) => setCompareOption(option)}
-                  customOptionStyle={CUSTOM_OPTION_STYLE}
-                  className="Publisher__dropdown"
-                />
-              )
-            }
+            {!!config?.showTitle && <Title text={config?.title} />}
+            {!!config?.optionSelection && (
+              <Dropdown
+                options={config?.options}
+                idKey="display"
+                valueKey="display"
+                selected={compareOption}
+                onChange={(option) => setCompareOption(option)}
+                customOptionStyle={CUSTOM_OPTION_STYLE}
+                className="Publisher__dropdown"
+              />
+            )}
           </Filters>
-          {
-            !!config?.viewMore && <Link onClick={() => onViewMore(DASHBOARD_MAP[config?.viewMoreDbKey]?.dashboardKey)}>View more</Link>
-          }
+          {!!config?.viewMore && (
+            <Link
+              onClick={() =>
+                onViewMore(DASHBOARD_MAP[config?.viewMoreDbKey]?.dashboardKey)
+              }
+            >
+              View more
+            </Link>
+          )}
         </HeaderContainer>
         {!chartOptions?.options && (
           <EmptyContainer>

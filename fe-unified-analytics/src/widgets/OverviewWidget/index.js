@@ -1,5 +1,4 @@
 import React, { useMemo } from "react";
-import { Anchor } from "../../styles/Typography";
 
 import {
   SummaryWidgetWrapper,
@@ -7,7 +6,6 @@ import {
   Title,
   Widget,
   Label,
-  ValueH6,
   Span,
   ValueH7Med,
   EmptyData,
@@ -20,6 +18,7 @@ const MainSummaryWidget = ({ data }) => {
   const overviewData = useMemo(() => {
     const stats = data[0];
     const parsedData = parseOverviewData(stats);
+
     return parsedData;
   }, [data]);
 

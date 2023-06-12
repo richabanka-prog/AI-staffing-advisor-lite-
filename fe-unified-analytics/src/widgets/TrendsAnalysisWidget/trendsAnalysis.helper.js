@@ -5,6 +5,7 @@ import ChartTooltip from "../../components/common/ChartTooltip";
 import {
   formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
+  getCurrencyKey,
 } from "../../utils/helpers";
 
 const getDateString = (dateObj) => {
@@ -136,6 +137,8 @@ export const constructChart = (data, key, displayKeyValue) => {
     "trend_comparison.modified_date"
   );
 
+  const currencyKey = getCurrencyKey(data);
+
   return {
     chart: {
       type: "spline",
@@ -183,7 +186,7 @@ export const constructChart = (data, key, displayKeyValue) => {
             : getFormattedDate(currentDate),
           value:
             displayKeyValue.toLowerCase() === "spend"
-              ? formatNumberThousandSeparated(point.y)
+              ? formatNumberThousandSeparated(point.y, currencyKey)
               : formatNumberThousandSeparatedWithoutCurrency(point.y),
         }));
         return renderToStaticMarkup(
