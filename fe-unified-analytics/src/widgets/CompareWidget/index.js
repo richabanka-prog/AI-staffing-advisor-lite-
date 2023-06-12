@@ -112,7 +112,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
       return `Plot ${key1}/${key2} ratio`;
     }
     return "";
-  }, [compareOption]);
+  }, [compareOption, filters]);
 
   useEffect(() => {
     if (!!config?.options?.length) {

@@ -52,9 +52,8 @@ export const formatDate = (date, type) => {
   const month =
     date.getMonth() + 1 <= 9 ? `0${date.getMonth() + 1}` : date.getMonth() + 1;
   const day = date.getDate() <= 9 ? `0${date.getDate()}` : date.getDate();
-  return `${date.getFullYear()}-${month}-${day} ${
-    type === "start" ? "00:00:00" : "23:59:59"
-  }`;
+  return `${date.getFullYear()}-${month}-${day} ${type === "start" ? "00:00:00" : "23:59:59"
+    }`;
 };
 
 export const PERFORMANCE_METRICS_FILTERS = {
@@ -598,24 +597,11 @@ export const COMPARE_VIEW_MORE_CONFIG = {
       dataValueKey: "value",
     },
     {
-      dataTargetKey:
-        "view_combined_event_view_more.compare_analysis_dimension_2",
-      dataValueKey: "value",
-    },
-  ],
-  filters: [
-    {
-      dataTargetKey:
-        "view_combined_event_view_more.compare_analysis_parameter_1",
-      dataValueKey: "value",
-    },
-    {
-      dataTargetKey:
-        "view_combined_event_view_more.compare_analysis_parameter_2",
-      dataValueKey: "value",
-    },
-  ],
-};
+      dataTargetKey: "view_combined_event_view_more.compare_analysis_dimension_2",
+      dataValueKey: "value"
+    }
+  ]
+}
 
 export const COMPARE_FILTER_CONFIG = {
   title: "Performance Metrics",
@@ -694,9 +680,7 @@ export const TIME_DISTRIBUTION_CONFIG_VIEW_MORE = {
   timeSlotValueKey: "value",
   metricTargetKey: "percent",
   metricValueKey: "rendered",
-  lookerFilterKey:
-    "view_tracking_event_click_meter.rational_distribution_parameter",
-};
+}
 
 export const TIME_DISTRIBUTION_METRICS_FILTER_CONFIG = {
   title: "Performance metrics",
@@ -810,11 +794,6 @@ export const GEOGRAPHIC_DISTRIBUTION_CONFIG_VIEW_MORE = {
   metricTargetKey: "view_tracking_event.rational_distribution_dimension",
   metricValueKey: "value",
   lookerFilters: [
-    {
-      key: "metric",
-      filterTargetKey: "view_tracking_event.rational_distribution_parameter",
-      filterValueKey: "value",
-    },
     {
       key: "country",
       filterTargetKey: "loc_normalisation.joveo_country",
