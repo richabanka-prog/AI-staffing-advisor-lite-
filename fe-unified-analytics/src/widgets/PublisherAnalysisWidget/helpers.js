@@ -8,14 +8,16 @@ import {
   formatNumberThousandSeparatedWithoutCurrency,
 } from "../../utils/helpers";
 import { Circle } from "./styles";
-const colors = [
-  "#64B4F6",
-  "#5C6BC0",
-  "#4DCFE1",
-  "#7FC485",
-  "#9FA6B2",
-  "#96A0FF",
-];
+
+const COLORS = ["#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
+
+export const isNullData = (data, key) => {
+  if (!data || data.length === 0) {
+    return true;
+  }
+
+  return data.every((item) => item[key] === 0 || item[key] === null);
+};
 
 export const parseData = (data, sortKey) => {
   const publisherData = [];
@@ -43,7 +45,7 @@ export const getLegends = (data, nameKey, valueKey) => {
     .filter(pub => !!pub[valueKey])
     .map((pub, i) => ({
       name: pub[nameKey],
-      color: colors[i],
+      color: COLORS[i],
     }));
 };
 
@@ -60,6 +62,18 @@ const getCircleText = (item, key) => {
 };
 
 export const generateCircles = (data, key) => {
+  if (isNullData(data, key)) {
+    return [...Array.from({ length: 5 }).map((_, index) => (
+      <Circle
+        key={index}
+        text={getCircleText(index, key)}
+        style={{
+          height: `${(index + 1) * 50}px`,
+          width: `${(index + 1) * 50}px`,
+        }}
+      />
+    ))]
+  }
   const sorted = data.sort((a, b) => a[key] - b[key])
   const min = sorted[0][key] || 0;
   const max = sorted[sorted.length - 1][key] || 0;
@@ -166,7 +180,7 @@ export const constructChart = (data, x, nameKey1, nameKey2) => {
           name: pub[nameKey1],
           y: pub[x],
           z: pub[nameKey2] > 0 ? circles.length - circles.findIndex((item) => pub[nameKey2] > item) : 1,
-          color: colors[i],
+          color: COLORS[i],
         })),
       },
     ],
