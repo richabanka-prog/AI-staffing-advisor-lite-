@@ -11,7 +11,7 @@ import {
   Legend,
   Text,
 } from "./styles";
-import { parseSpends, constructChartOptions } from "./helpers";
+import { parseSpends, constructChartOptions, getCurrencyKey } from "./helpers";
 
 import Title from "../../components/common/Title";
 import Tooltip from "../../components/common/Tooltip";
@@ -21,7 +21,8 @@ const SourceWiseSpend = ({ data }) => {
   const chartData = useMemo(() => {
     if (!!data?.length) {
       const spendData = parseSpends(data);
-      const options = constructChartOptions(spendData);
+      const currencyKey = getCurrencyKey(data);
+      const options = constructChartOptions(spendData, currencyKey);
       const legends = spendData.map((spend) => ({
         name: spend.publisher,
         color: spend.color,

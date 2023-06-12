@@ -33,7 +33,7 @@ export const parseSpends = (data) => {
   return sortedData.map((d, i) => ({ ...d, color: colors[i] }));
 };
 
-const getCurrencyKey = (data) => {
+export const getCurrencyKey = (data) => {
   if (!data || data.length === 0) {
     return CURRENCY_KEYS.DOLLAR;
   }
@@ -48,9 +48,7 @@ const getCurrencyKey = (data) => {
   return CURRENCY_KEYS.DOLLAR;
 };
 
-export const constructChartOptions = (data) => {
-  const currencyKey = getCurrencyKey(data);
-
+export const constructChartOptions = (data, currencyKey) => {
   return {
     chart: {
       type: "areaspline",
