@@ -77,6 +77,13 @@ looker.plugins.visualizations.add({
     }
 
     console.log("filters in table widget", filters)
+
+    let labels = null
+    if (!!queryResponse?.fields?.measures) {
+      labels = queryResponse.fields.measures.map(item => item?.label)
+    }
+
+    console.log("labels in table widget", labels)
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "calc(100% + 1.3rem)", margin: "-0.65rem" }}>
@@ -86,6 +93,7 @@ looker.plugins.visualizations.add({
           data={data}
           config={configs}
           filters={filters}
+          labels={labels}
         />
       </div>,
       this._textElement

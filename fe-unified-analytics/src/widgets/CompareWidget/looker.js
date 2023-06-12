@@ -75,12 +75,12 @@ looker.plugins.visualizations.add({
     }
     console.log('configs', configs)
 
-    console.log("query response compare widget", queryResponse);
+    console.log("query response in compare widget", queryResponse);
     let filters = null
-    if (queryResponse?.applied_filters) {
-      filters = configs?.filters?.map(item => queryResponse.applied_filters[item.dataTargetKey][item.dataValueKey])
+    if (!!queryResponse?.fields?.measures) {
+      filters = queryResponse.fields.measures.map(item => item?.label)
     }
-    console.log("filters from looker", filters)
+    console.log("filters in compare widget", filters)
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

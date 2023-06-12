@@ -66,7 +66,6 @@ looker.plugins.visualizations.add({
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
-      // configs = GEOGRAPHIC_DISTRIBUTION_CONFIG_VIEW_MORE
     }
     console.log("config in geographic distribution", configs);
 
@@ -74,6 +73,9 @@ looker.plugins.visualizations.add({
     let filters = null
     if (queryResponse?.applied_filters) {
       filters = configs?.lookerFilters?.reduce((acc, item) => ({ ...acc, [item.key]: queryResponse.applied_filters[item.filterTargetKey][item.filterValueKey] }), {})
+      if (!!queryResponse?.fields?.measures) {
+        filters = { ...filters, metric: queryResponse.fields.measures[0].label }
+      }
     }
 
     console.log("filters in geographic distribution", filters)

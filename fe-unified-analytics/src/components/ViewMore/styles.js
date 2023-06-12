@@ -6,12 +6,6 @@ export const ViewMoreContainer = styled.div`
   background: #f5f5f5;
   height: 90vh;
 
-  .view-more-db {
-    height: 100%;
-    width: 100%;
-    overflow: hidden;
-  }
-
   .view-more-db-iframe {
     height: calc(100vh - 4rem);
     width: calc(100% + 4rem);
@@ -64,10 +58,30 @@ export const FilterContainer = styled.div`
   border: 1px solid #E2E8F0;
   border-radius: 6px;
   overflow: hidden;
+  box-shadow: rgba(0, 0, 0, 0.11) 0px 2px 12px, rgba(0, 0, 0, 0.04) 0px 1px 4px;
 `;
 export const ViewMoreDBContainer = styled.div`
   width: 80%;
   flex: 1;
   margin-left: calc(20% + 0.6rem);
   overflow-y: scroll;
+`;
+export const ViewMoreDb = styled.div`
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: ${props => !props.setupDone ? "rgba(0, 0, 0, 0.11) 0px 2px 12px, rgba(0, 0, 0, 0.04) 0px 1px 4px" : "none"};
+  background: #f5f5f5;
+  
+  iframe {
+    display: ${props => props.setupDone ? "initial" : "none"};
+  }
+`;
+export const ViewMoreFilterDb = styled.div`
+  height: 100%;
+  width: 100%;
+  
+  iframe {
+    display: ${props => props.setupDone ? "initial" : "none"};
+  }
 `;

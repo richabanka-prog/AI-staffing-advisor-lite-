@@ -70,10 +70,9 @@ export const constructTimeChart = (
     config,
     targetKey,
     valueKey,
-    display
   );
   const colorAxisRequired = isColorAxisRequired(timeSlots);
-  const displayKey = [display.charAt(0).toLowerCase(), ...display.slice(1)];
+  const displayKey = display;
 
   return {
     chart: {

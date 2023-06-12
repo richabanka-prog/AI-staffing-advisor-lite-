@@ -71,8 +71,8 @@ looker.plugins.visualizations.add({
 
     console.log("query response in time distribution", queryResponse)
     let filters = null
-    if (queryResponse.applied_filters?.[configs?.lookerFilterKey]) {
-      filters = queryResponse.applied_filters[configs.lookerFilterKey].value
+    if (!!queryResponse?.fields?.measures) {
+      filters = queryResponse.fields.measures[0]?.label
     }
 
     console.log("filters in time distribution", filters)
