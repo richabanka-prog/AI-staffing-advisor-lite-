@@ -1,11 +1,11 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
+import React from "react";
+import ReactDOM from "react-dom";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
-import { OVERVIEW } from '../../constants/SampleData';
+import { OVERVIEW } from "../../constants/SampleData";
 
-import MainSummaryWidget from '.';
+import MainSummaryWidget from ".";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -13,12 +13,9 @@ looker.plugins.visualizations.add({
   // form within the admin/visualizations page of Looker
   id: "react_test",
   label: "React Test",
-  options: {
-
-  },
+  options: {},
   // Set up the initial state of the visualization
   create: function (element, config) {
-
     // Insert a <style> tag with some styles we'll use later.
     element.innerHTML = `
       <style>
@@ -38,11 +35,9 @@ looker.plugins.visualizations.add({
       <MainSummaryWidget data={OVERVIEW} />,
       this._textElement
     );
-
   },
   // Render in response to the data or settings changing
   updateAsync: function (data, element, config, queryResponse, details, done) {
-
     // Clear any errors from previous updates
     this.clearErrors();
 
@@ -50,8 +45,10 @@ looker.plugins.visualizations.add({
     if (queryResponse.fields.dimensions.length == 0) {
       // this.addError({title: "No Dimensions", message: "This chart requires dimensions."});
       // return;
-      console.log('dimensions error');
+      console.log("dimensions error");
     }
+
+    console.log("query response overview", queryResponse);
 
     // Set the size to the user-selected size
     if (config.font_size == "small") {
@@ -67,7 +64,7 @@ looker.plugins.visualizations.add({
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: '100%' }}>
+      <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
         <MainSummaryWidget data={data} />
@@ -76,6 +73,6 @@ looker.plugins.visualizations.add({
     );
 
     // We are done rendering! Let Looker know.
-    done()
-  }
+    done();
+  },
 });

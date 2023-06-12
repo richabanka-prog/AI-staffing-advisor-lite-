@@ -20,3 +20,8 @@ export { default as checked } from "./checked.svg";
 export { default as uncheck } from "./uncheck.svg";
 export { default as indeterminate } from "./indeterminate.svg";
 export { default as ripple } from "./ripple.svg";
+export { default as dollar } from "./dollar.svg";
+export { default as world } from "./world.svg";
+export { default as left } from "./left.svg";
+export { default as profileOptionSelected } from "./profile-option-selected.svg";
+export { default as logout } from "./logout.svg";

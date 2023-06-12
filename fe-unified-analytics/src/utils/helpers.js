@@ -1,3 +1,8 @@
+import {
+  CURRENCY_KEYS,
+  CURRENCY_SIGN_TO_KEY_MAP,
+} from "../constants/AppConstants";
+
 export const formatNumber = (num) => {
   if (typeof num !== "number") return "N/A";
   return Intl.NumberFormat("en", { notation: "compact" }).format(
@@ -5,11 +10,14 @@ export const formatNumber = (num) => {
   );
 };
 
-export const formatNumberThousandSeparated = (num) => {
+export const formatNumberThousandSeparated = (
+  num,
+  currency = CURRENCY_KEYS.DOLLAR
+) => {
   if (typeof num !== "number") return "N/A";
   return new Intl.NumberFormat("en", {
     style: "currency",
-    currency: "USD",
+    currency,
     useGrouping: true,
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
@@ -38,12 +46,14 @@ export const getFormattedDate = (date) => {
   return formattedDay + " " + formattedMonth + ", " + formattedYear;
 };
 
-export const getFormattedSpend = (spendAmount) => {
-  if (spendAmount === null || spendAmount === undefined || spendAmount === "")
-    return "N/A";
+export const getFormattedAmount = (
+  amount,
+  currencyKey = CURRENCY_KEYS.DOLLAR
+) => {
+  if (amount === null || amount === undefined || amount === "") return "N/A";
 
-  const formattedSpend = formatNumberThousandSeparated(spendAmount);
-  return formattedSpend;
+  const formattedAmount = formatNumberThousandSeparated(amount, currencyKey);
+  return formattedAmount;
 };
 
 const notNil = (i) => !(typeof i === "undefined" || i === null);
@@ -80,4 +90,19 @@ export const isColorAxisRequired = (data) => {
   }
 
   return true;
+};
+
+export const getCurrencyKey = (data) => {
+  if (!data || data.length === 0) {
+    return CURRENCY_KEYS.DOLLAR;
+  }
+
+  const firstDataObj = data[0];
+
+  for (const key in firstDataObj) {
+    if (key.endsWith("currency") && firstDataObj[key].value) {
+      return CURRENCY_SIGN_TO_KEY_MAP[firstDataObj[key].value];
+    }
+  }
+  return CURRENCY_KEYS.DOLLAR;
 };

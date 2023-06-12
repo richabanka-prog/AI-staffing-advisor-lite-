@@ -46,12 +46,14 @@ export const DropdownMenuItem = styled.li`
   cursor: pointer;
   text-decoration: none;
   color: #374151;
-  padding: 15px 20px;
+  padding: 1rem 0 1rem 1.24rem;
   display: block;
-  font-size: 0.9rem;
+  font-size: 1rem;
   height: 2.5rem;
   display: flex;
   align-items: center;
+  letter-spacing: -0.028px;
+  line-height: 1.25rem;
 
   &:first-child {
     border-top-left-radius: 8px;
@@ -72,6 +74,19 @@ export const DropdownMenuItem = styled.li`
     background-color: #e3f2fd;
     color: #1565c0;
   }
+
+  .time-zone {
+    font-weight: 600;
+  }
+
+  .dropdown-menu-item-icon {
+    margin-right: 0.6rem;
+  }
+
+  .dropdown-menu-item-end-icon {
+    right: 1rem;
+    position: absolute;
+  }
 `;
 
 export const DropdownMenuItemList = styled.ul`
@@ -82,32 +97,58 @@ export const DropdownMenuItemList = styled.ul`
 
 export const DropdownMenuItemListContainer = styled.div`
   background: #ffffff;
-  border-radius: 8px;
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
   position: absolute;
-  top: 2.5rem;
+  top: 2.8rem;
   right: 0;
-  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+  width: 14rem;
+  box-shadow: 0 1px 0.5rem rgba(0, 0, 0, 0.3);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
-  z-index: 2;
+  z-index: 9999;
 
   &.active {
     opacity: 1;
     visibility: visible;
   }
+`;
 
-  overflow: hidden;
+export const Username = styled.p`
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.25rem;
+  color: #161e2e;
+  padding: 1rem 1rem 0;
+`;
 
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: #fff;
-    z-index: -1;
-    border-radius: 8px;
-  }
+export const Email = styled.p`
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.9rem;
+  line-height: 1.25rem;
+  letter-spacing: -0.028px;
+  color: #374151;
+  padding: 0rem 1rem 0.75rem;
+`;
+
+export const Separator = styled.div`
+  height: 1px;
+  background-color: #f4f5f7;
+`;
+
+export const TimezoneItem = styled.div`
+  position: relative;
+  text-decoration: none;
+  color: #374151;
+  padding: 1rem 0 1rem 1.24rem;
+  display: block;
+  font-size: 0.9rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  letter-spacing: -0.028px;
+  line-height: 1.25rem;
 `;

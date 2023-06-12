@@ -17,7 +17,7 @@ export const parseColumns = (data) => {
   return columns;
 };
 
-export const parseMerticsData = (data) => {
+export const parseMetricsData = (data, currencyKey) => {
   return data
     .filter(
       (item) =>
@@ -26,17 +26,32 @@ export const parseMerticsData = (data) => {
     )
     .map((d) => ({
       name: d["name"].value || "N/A",
-      budget: formatNumber(d["budget"].value),
-      spend: formatNumber(d["view_combined_event.Spend"].value),
+      budget: formatNumberThousandSeparated(d["budget"].value, currencyKey),
+      spend: formatNumberThousandSeparated(
+        d["view_combined_event.Spend"].value,
+        currencyKey
+      ),
       clicks: formatNumber(d["view_combined_event.Clicks"].value),
-      cpc: formatNumberThousandSeparated(d["view_combined_event.CPC"].value),
+      cpc: formatNumberThousandSeparated(
+        d["view_combined_event.CPC"].value,
+        currencyKey
+      ),
       applies: formatNumber(d["view_combined_event.Applies"].value),
-      cpa: formatNumberThousandSeparated(d["view_combined_event.CPA"].value),
+      cpa: formatNumberThousandSeparated(
+        d["view_combined_event.CPA"].value,
+        currencyKey
+      ),
       // cta: formatNumber(d["view_combined_event.CTA"].value),
       cta: d["view_combined_event.CTA"].rendered,
-      cph: formatNumber(d["view_combined_event.CPH"].value),
+      cph: formatNumberThousandSeparated(
+        d["view_combined_event.CPH"].value,
+        currencyKey
+      ),
       hires: formatNumber(d["view_combined_event.Hires"].value),
       status: d["status"].value,
-      projectedSpend: formatNumber(d["projected_spend"].value),
+      projectedSpend: formatNumberThousandSeparated(
+        d["projected_spend"].value,
+        currencyKey
+      ),
     }));
 };

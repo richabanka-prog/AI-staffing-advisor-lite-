@@ -1,18 +1,36 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 
 import { logoutAndInvalidate } from "../../helpers/authHelper";
 
+import { dollar, world, left, logout } from "../../assets/icons";
+
+import DropdownMenuItem from "../common/DropdownMenuItem";
+
+import {
+  CURRENCY_KEYS,
+  CURRENCY_KEY_TO_SIGN_MAP,
+  LOOKER_FILTER_KEYS,
+} from "../../constants/AppConstants";
+
 import {
   DropdownButton,
-  DropdownMenuItem,
   DropdownMenuItemList,
   DropdownMenuItemListContainer,
   ProfileLogoContainer,
+  Username,
+  Email,
+  Separator,
+  TimezoneItem,
 } from "./styles";
 
-const ProfileLogo = ({ username }) => {
+const ProfileLogo = ({ username, lookerFilter, setLookerFilter }) => {
+  let [searchParams, setSearchParams] = useSearchParams();
+
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
+
+  const email = localStorage.getItem("email");
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
@@ -53,14 +71,116 @@ const ProfileLogo = ({ username }) => {
       .toUpperCase();
   };
 
+  const handleUpdateCurrency = (currencyKey) => {
+    setLookerFilter({
+      ...lookerFilter,
+      [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currencyKey,
+    });
+    setIsOpen(!isOpen);
+
+    setSearchParams({
+      ...Object.fromEntries([...searchParams]),
+      [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currencyKey,
+    });
+  };
+
+  const isSelectedCurrency = (currencyKey) => {
+    const {
+      [LOOKER_FILTER_KEYS.CURRENCY_RATE]:
+        lookerCurrencyKey = CURRENCY_KEYS.DOLLAR,
+    } = lookerFilter;
+    return lookerCurrencyKey === currencyKey;
+  };
+
+  const getCurrencySymbol = () => {
+    const {
+      [LOOKER_FILTER_KEYS.CURRENCY_RATE]:
+        lookerCurrencyKey = CURRENCY_KEYS.DOLLAR,
+    } = lookerFilter;
+    return CURRENCY_KEY_TO_SIGN_MAP[lookerCurrencyKey];
+  };
+
+  const menuItems = [
+    {
+      text: "English",
+      prefixIconRequired: true,
+      prefixIconSrc: world,
+      prefixIconAltText: "world",
+      endIconSrc: left,
+      submenu: [
+        {
+          text: "English",
+          isSelected: true,
+          onClick: () => {
+            console.log("Clicked English");
+          },
+        },
+      ],
+    },
+    {
+      text: `Currency (${getCurrencySymbol()})`,
+      prefixIconRequired: true,
+      prefixIconSrc: dollar,
+      prefixIconAltText: "dollar",
+      isSeparatorRequired: true,
+      endIconSrc: left,
+      submenu: [
+        {
+          text: "Dollar",
+          isSelected: isSelectedCurrency(CURRENCY_KEYS.DOLLAR),
+          onClick: (event) => {
+            event.stopPropagation();
+            handleUpdateCurrency(CURRENCY_KEYS.DOLLAR);
+          },
+        },
+        {
+          text: "Euro",
+          isSelected: isSelectedCurrency(CURRENCY_KEYS.EURO),
+          onClick: (event) => {
+            event.stopPropagation();
+            handleUpdateCurrency(CURRENCY_KEYS.EURO);
+          },
+        },
+        {
+          text: "Pound",
+          isSelected: isSelectedCurrency(CURRENCY_KEYS.POUND),
+          onClick: (event) => {
+            event.stopPropagation();
+            handleUpdateCurrency(CURRENCY_KEYS.POUND);
+          },
+        },
+      ],
+    },
+    {
+      text: "Logout",
+      prefixIconRequired: true,
+      onClick: handleLogout,
+      prefixIconSrc: logout,
+      prefixIconAltText: "logout",
+    },
+  ];
+
   return (
     <ProfileLogoContainer ref={dropdownRef}>
       <DropdownButton onClick={toggleDropdown}>
         {getAvatarText(username)}
       </DropdownButton>
       <DropdownMenuItemListContainer className={isOpen ? "active" : ""}>
+        <Username>{username}</Username>
+        <Email>{email}</Email>
+        <Separator />
+        <TimezoneItem>
+          <span className="time-zone">Timezone: </span>
+          <span>&nbsp;IST (GMT +5:30)</span>
+        </TimezoneItem>
+        <Separator />
         <DropdownMenuItemList>
-          <DropdownMenuItem onClick={handleLogout}>Logout</DropdownMenuItem>
+          {menuItems.map((menuItem) => (
+            <>
+              <DropdownMenuItem menuItem={menuItem} onClick={handleLogout} />
+              {menuItem.isSeparatorRequired ? <Separator /> : null}
+            </>
+          ))}
         </DropdownMenuItemList>
       </DropdownMenuItemListContainer>
     </ProfileLogoContainer>

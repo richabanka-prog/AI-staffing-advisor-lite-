@@ -6,6 +6,10 @@ import {
   getFormattedDate,
 } from "../../utils/helpers";
 import ChartTooltip from "../../components/common/ChartTooltip";
+import {
+  CURRENCY_KEYS,
+  CURRENCY_SIGN_TO_KEY_MAP,
+} from "../../constants/AppConstants";
 
 const colors = ["#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
 
@@ -29,7 +33,24 @@ export const parseSpends = (data) => {
   return sortedData.map((d, i) => ({ ...d, color: colors[i] }));
 };
 
+const getCurrencyKey = (data) => {
+  if (!data || data.length === 0) {
+    return CURRENCY_KEYS.DOLLAR;
+  }
+
+  const firstDataObj = data[0];
+
+  for (const key in firstDataObj) {
+    if (key === "currency" && firstDataObj[key].value) {
+      return CURRENCY_SIGN_TO_KEY_MAP[firstDataObj[key].value];
+    }
+  }
+  return CURRENCY_KEYS.DOLLAR;
+};
+
 export const constructChartOptions = (data) => {
+  const currencyKey = getCurrencyKey(data);
+
   return {
     chart: {
       type: "areaspline",
@@ -71,11 +92,11 @@ export const constructChartOptions = (data) => {
         const totalSpend = this.points[0].total;
         const multiSeriesList = this.points.map((point) => ({
           label: point.series.name,
-          value: formatNumberThousandSeparated(point.y),
+          value: formatNumberThousandSeparated(point.y, currencyKey),
         }));
         multiSeriesList.unshift({
           label: "Total",
-          value: formatNumberThousandSeparated(totalSpend),
+          value: formatNumberThousandSeparated(totalSpend, currencyKey),
         });
         return renderToStaticMarkup(
           <ChartTooltip
