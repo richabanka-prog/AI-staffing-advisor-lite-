@@ -1,5 +1,4 @@
 import React from "react";
-import { FaBars } from "react-icons/fa";
 
 import { analytics } from "../../assets/logos";
 
@@ -17,6 +16,7 @@ const NavBar = ({
   dashboards,
   setIsFilterUpdated,
   setLookerFilter,
+  supportedCurrencies,
 }) => {
   return (
     <NavBarContainer>
@@ -36,6 +36,7 @@ const NavBar = ({
           username={username}
           lookerFilter={lookerFilter}
           setLookerFilter={setLookerFilter}
+          supportedCurrencies={supportedCurrencies}
         />
       </ProfileContainer>
     </NavBarContainer>

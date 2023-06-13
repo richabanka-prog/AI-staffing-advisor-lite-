@@ -133,6 +133,7 @@ const GeographicDistributionWidget = ({
               selected={filter}
               onChange={onFilterChange}
               customOptionStyle={CUSTOM_OPTION_STYLE}
+              customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
             />
           )}
         </TitleContainer>

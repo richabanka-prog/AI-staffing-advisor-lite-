@@ -27,9 +27,7 @@ const DropdownMenuItem = ({ menuItem, onClick = () => {} }) => {
     <DropdownMenuItemContainter
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={
-        menuItem.submenu && menuItem.submenu.length === 1 ? "disabled" : ""
-      }
+      className={menuItem.isDisabled ? "disabled" : ""}
     >
       <DropdownMenuItemElem onClick={onClick}>
         {menuItem.prefixIconRequired ? (
