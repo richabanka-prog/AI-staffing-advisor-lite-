@@ -66,6 +66,7 @@ function MainApp() {
   const [localWidgetFilters, setLocalWidgetFilters] = useState(null);
   const [isDialogOpen, toggleDialog] = useState(false);
   const [viewMoreDb, setViewMoreDb] = useState(null);
+  const [supportedCurrencies, setSupportedCurrencies] = useState(null);
 
   async function getEmbeddedURL(params) {
     const paramsToPass = {
@@ -79,6 +80,7 @@ function MainApp() {
     const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
     setEmbedURL(lookerEmbedData.embedUrl);
     setDashboards(lookerEmbedData.dashboards);
+    setSupportedCurrencies(lookerEmbedData.currencies);
   }
 
   async function getHierarchyData() {
@@ -170,6 +172,7 @@ function MainApp() {
         dashboards={dashboards}
         setIsFilterUpdated={setIsFilterUpdated}
         setLookerFilter={setLookerFilter}
+        supportedCurrencies={supportedCurrencies}
       />
       {/* <Sidebar
           className={`drawer_container ${!isOpen ? "exit" : ""}`}

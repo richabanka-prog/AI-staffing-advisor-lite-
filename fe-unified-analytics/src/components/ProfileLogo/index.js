@@ -4,6 +4,7 @@ import { useSearchParams } from "react-router-dom";
 import { logoutAndInvalidate } from "../../helpers/authHelper";
 
 import { dollar, world, left, logout } from "../../assets/icons";
+import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
 
 import DropdownMenuItem from "../common/DropdownMenuItem";
 
@@ -24,7 +25,12 @@ import {
   TimezoneItem,
 } from "./styles";
 
-const ProfileLogo = ({ username, lookerFilter, setLookerFilter }) => {
+const ProfileLogo = ({
+  username,
+  lookerFilter,
+  setLookerFilter,
+  supportedCurrencies,
+}) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -100,6 +106,27 @@ const ProfileLogo = ({ username, lookerFilter, setLookerFilter }) => {
     return CURRENCY_KEY_TO_SIGN_MAP[lookerCurrencyKey];
   };
 
+  const getCurrencySubmenuList = () => {
+    if (!supportedCurrencies) {
+      return null;
+    }
+
+    const currencySubmenuList = supportedCurrencies.map((currency) => ({
+      text: CURRENCY_LIST_OBJ[currency].currencyName,
+      isSelected: isSelectedCurrency(
+        CURRENCY_LIST_OBJ[currency].currencyKey.toLowerCase()
+      ),
+      onClick: (event) => {
+        event.stopPropagation();
+        handleUpdateCurrency(
+          CURRENCY_LIST_OBJ[currency].currencyKey.toLowerCase()
+        );
+      },
+    }));
+
+    return currencySubmenuList;
+  };
+
   const menuItems = [
     {
       text: "English",
@@ -107,6 +134,7 @@ const ProfileLogo = ({ username, lookerFilter, setLookerFilter }) => {
       prefixIconSrc: world,
       prefixIconAltText: "world",
       endIconSrc: left,
+      isDisabled: true,
       submenu: [
         {
           text: "English",
@@ -124,32 +152,9 @@ const ProfileLogo = ({ username, lookerFilter, setLookerFilter }) => {
       prefixIconAltText: "dollar",
       isSeparatorRequired: true,
       endIconSrc: left,
-      submenu: [
-        {
-          text: "Dollar",
-          isSelected: isSelectedCurrency(CURRENCY_KEYS.DOLLAR),
-          onClick: (event) => {
-            event.stopPropagation();
-            handleUpdateCurrency(CURRENCY_KEYS.DOLLAR);
-          },
-        },
-        {
-          text: "Euro",
-          isSelected: isSelectedCurrency(CURRENCY_KEYS.EURO),
-          onClick: (event) => {
-            event.stopPropagation();
-            handleUpdateCurrency(CURRENCY_KEYS.EURO);
-          },
-        },
-        {
-          text: "Pound",
-          isSelected: isSelectedCurrency(CURRENCY_KEYS.POUND),
-          onClick: (event) => {
-            event.stopPropagation();
-            handleUpdateCurrency(CURRENCY_KEYS.POUND);
-          },
-        },
-      ],
+      submenu: getCurrencySubmenuList(),
+      isDisabled:
+        !getCurrencySubmenuList() || getCurrencySubmenuList().length === 1,
     },
     {
       text: "Logout",
