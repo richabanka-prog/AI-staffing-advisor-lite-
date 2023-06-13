@@ -107,7 +107,7 @@ const ProfileLogo = ({
   };
 
   const getCurrencySubmenuList = () => {
-    if (!supportedCurrencies) {
+    if (!supportedCurrencies || supportedCurrencies.length === 0) {
       return null;
     }
 
@@ -135,6 +135,9 @@ const ProfileLogo = ({
       prefixIconAltText: "world",
       endIconSrc: left,
       isDisabled: true,
+      onClick: (event) => {
+        event.stopPropagation();
+      },
       submenu: [
         {
           text: "English",
@@ -153,8 +156,11 @@ const ProfileLogo = ({
       isSeparatorRequired: true,
       endIconSrc: left,
       submenu: getCurrencySubmenuList(),
+      onClick: (event) => {
+        event.stopPropagation();
+      },
       isDisabled:
-        !getCurrencySubmenuList() || getCurrencySubmenuList().length === 1,
+        !getCurrencySubmenuList() || getCurrencySubmenuList().length <= 1,
     },
     {
       text: "Logout",
@@ -182,7 +188,10 @@ const ProfileLogo = ({
         <DropdownMenuItemList>
           {menuItems.map((menuItem) => (
             <>
-              <DropdownMenuItem menuItem={menuItem} onClick={handleLogout} />
+              <DropdownMenuItem
+                menuItem={menuItem}
+                onClick={menuItem.onClick}
+              />
               {menuItem.isSeparatorRequired ? <Separator /> : null}
             </>
           ))}
