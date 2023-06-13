@@ -173,10 +173,6 @@ export const constructDemographicChart = async (
       visible: colorAxisRequired,
       labels: {
         formatter: function () {
-          if (!Number.isInteger(this.value)) {
-            return "";
-          }
-
           return `${getColorAxisLabelPrefix(
             displayKey,
             currencyKey
