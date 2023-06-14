@@ -1,24 +1,30 @@
 import styled from 'styled-components'
 
 export const TabFilterContainer = styled.div`
-  padding: 1rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  border: 1px solid #D0D5DD;
+  border-radius: 0.3rem;
 `;
 export const Option = styled.div`
   padding: 0.5rem 1rem;
   cursor: pointer;
-  border: 1px solid #CBD5E0;
-  border-radius: 0.3rem;
-  background-color: ${props => props.active ? '#EDF2F7' : 'initial'};
+  border-right: 1px solid #D0D5DD;
+  background-color: ${props => props.active ? '#F4F5F7' : '#FFFFFF'};
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
 
   &:hover {
     background-color: #EDF2F7;
   }
+
+  &:last-child {
+    border-right: none;
+  }
 `;
 export const Text = styled.span`
-  color: #4B5563;
-  font-weight: 500;
+  color: ${props => props.active ? '#1D2939' : '#344054'};
+  font-weight: ${props => props.active ? '600' : '400'};
   font-size: 0.9rem;
 `;

@@ -4,9 +4,6 @@ export const GeographicDistributionContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   position: relative;
-  padding-left: 0.6rem;
-  padding-right: 0.6rem;
-  grid-area: three;
 `;
 export const EmptyContainer = styled.div`
   width: 100%;
@@ -25,7 +22,7 @@ export const HeaderContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.4rem 0.4rem 0rem;
+  padding: 1rem 1rem 0rem;
 
   .Demographic__label {
     color: #374151;
@@ -57,4 +54,8 @@ export const HeaderRight = styled.div`
   display: flex;
   align-items: center;
   gap: 2rem;
+`;
+export const CountryFilterContainer = styled.div`
+  padding: 1rem;
+  border-bottom: 1px solid #E2E8F0;
 `;

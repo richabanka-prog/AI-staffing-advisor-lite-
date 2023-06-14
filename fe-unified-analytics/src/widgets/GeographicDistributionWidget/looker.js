@@ -4,7 +4,7 @@ import GeographicDistributionWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME, GEOGRAPHIC_DISTRIBUTION_CONFIG_VIEW_MORE, RATIONAL_DISTRIBUTION_OPTIONS } from "../../constants/AppConstants";
-import { onViewMore } from '../../Filters';
+import { onFilterChangeInViewMore, onViewMore } from '../../Filters';
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -66,6 +66,7 @@ looker.plugins.visualizations.add({
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
+      // configs = GEOGRAPHIC_DISTRIBUTION_CONFIG_VIEW_MORE
     }
     console.log("config in geographic distribution", configs);
 
@@ -84,7 +85,13 @@ looker.plugins.visualizations.add({
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <GeographicDistributionWidget data={data} config={configs} filters={filters} onViewMore={onViewMore} />
+        <GeographicDistributionWidget
+          data={data}
+          config={configs}
+          filters={filters}
+          onViewMore={onViewMore}
+          onCountryChange={onFilterChangeInViewMore}
+        />
       </div>,
       this._textElement
     );

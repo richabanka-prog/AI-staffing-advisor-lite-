@@ -12111,144 +12111,221 @@ export const PUBLISHER_ANALYSIS_DATA = [
             "value": "Others"
         },
         "publisher_analysis.Spend": {
-            "value": 121084.46437552804,
-            "rendered": "121,084.46437552804"
+            "value": 1947315.0236840553,
+            "rendered": "1,947,315.0236840553"
         },
         "publisher_analysis.Clicks": {
-            "value": 152112,
-            "rendered": "152,112"
+            "value": 3894417,
+            "rendered": "3,894,417"
         },
         "publisher_analysis.Applies": {
-            "value": 20144,
-            "rendered": "20,144"
+            "value": 425347,
+            "rendered": "425,347"
         },
         "publisher_analysis.CPC": {
-            "value": 0.7960217758988642,
-            "rendered": "0.8"
+            "value": 0.5000273529219021,
+            "rendered": "0.5"
         },
         "publisher_analysis.CPA": {
-            "value": 6.010944418959891,
-            "rendered": "6.01"
+            "value": 4.578179753669487,
+            "rendered": "4.58"
         },
         "publisher_analysis.CTA": {
-            "value": 0.132429,
-            "rendered": "13.24%"
+            "value": 10.921969,
+            "rendered": "1092.2%"
+        },
+        "publisher_analysis.CPA_Converted": {
+            "value": 4.450646501837668,
+            "rendered": "4.45"
+        },
+        "publisher_analysis.CPC_Converted": {
+            "value": 0.4860982112642654,
+            "rendered": "0.49"
+        },
+        "publisher_analysis.Spend_converted": {
+            "value": 1893069.1376171466,
+            "rendered": "1,893,069.1376171466"
+        },
+        "publisher_analysis.currency": {
+            "value": "$"
         }
     },
     {
         "publisher_analysis.publisher": {
-            "value": "Indeed Campaign"
+            "value": "Joveo Exchange CPC USD"
         },
         "publisher_analysis.Spend": {
-            "value": 19992.286799999998,
-            "rendered": "19,992.286799999998"
+            "value": 284547.0608987827,
+            "rendered": "284,547.0608987827"
         },
         "publisher_analysis.Clicks": {
-            "value": 29782,
-            "rendered": "29,782"
+            "value": 420362,
+            "rendered": "420,362"
         },
         "publisher_analysis.Applies": {
-            "value": 4076,
-            "rendered": "4,076"
+            "value": 94042,
+            "rendered": "94,042"
         },
         "publisher_analysis.CPC": {
-            "value": 0.6712875831038881,
-            "rendered": "0.67"
+            "value": 0.6769095705577162,
+            "rendered": "0.68"
         },
         "publisher_analysis.CPA": {
-            "value": 4.904878999018646,
-            "rendered": "4.9"
+            "value": 3.0257444641626368,
+            "rendered": "3.03"
         },
         "publisher_analysis.CTA": {
-            "value": 0.136861,
-            "rendered": "13.69%"
+            "value": 22.37167,
+            "rendered": "2237.17%"
+        },
+        "publisher_analysis.CPA_Converted": {
+            "value": 3.0257444641626368,
+            "rendered": "3.03"
+        },
+        "publisher_analysis.CPC_Converted": {
+            "value": 0.6769095705577162,
+            "rendered": "0.68"
+        },
+        "publisher_analysis.Spend_converted": {
+            "value": 284547.0608987827,
+            "rendered": "284,547.0608987827"
+        },
+        "publisher_analysis.currency": {
+            "value": "$"
         }
     },
     {
         "publisher_analysis.publisher": {
-            "value": "AllTheTopBananas JB Indv"
+            "value": "jobs.ch CPC"
         },
         "publisher_analysis.Spend": {
-            "value": 14989.512450980394,
-            "rendered": "14,989.512450980394"
+            "value": 237616.74,
+            "rendered": "237,616.74"
         },
         "publisher_analysis.Clicks": {
-            "value": 22893,
-            "rendered": "22,893"
+            "value": 208070,
+            "rendered": "208,070"
         },
         "publisher_analysis.Applies": {
-            "value": 1894,
-            "rendered": "1,894"
+            "value": 7131,
+            "rendered": "7,131"
         },
         "publisher_analysis.CPC": {
-            "value": 0.654764008691757,
-            "rendered": "0.65"
+            "value": 1.1420038448599028,
+            "rendered": "1.14"
         },
         "publisher_analysis.CPA": {
-            "value": 7.9142093194194265,
-            "rendered": "7.91"
+            "value": 33.321657551535544,
+            "rendered": "33.32"
         },
         "publisher_analysis.CTA": {
-            "value": 0.082733,
-            "rendered": "8.27%"
+            "value": 3.427212,
+            "rendered": "342.72%"
+        },
+        "publisher_analysis.CPA_Converted": {
+            "value": 36.66428014213634,
+            "rendered": "36.66"
+        },
+        "publisher_analysis.CPC_Converted": {
+            "value": 1.2565626072647391,
+            "rendered": "1.26"
+        },
+        "publisher_analysis.Spend_converted": {
+            "value": 261452.98169357426,
+            "rendered": "261,452.98169357426"
+        },
+        "publisher_analysis.currency": {
+            "value": "$"
         }
     },
     {
         "publisher_analysis.publisher": {
-            "value": "Upward - Indv. Feeds",
-            "filterable_value": "\"Upward - Indv. Feeds\""
+            "value": "jobs.ch (XML)"
         },
         "publisher_analysis.Spend": {
-            "value": 14370.55965292935,
-            "rendered": "14,370.55965292935"
+            "value": 237601.38,
+            "rendered": "237,601.38"
         },
         "publisher_analysis.Clicks": {
-            "value": 42086,
-            "rendered": "42,086"
+            "value": 257474,
+            "rendered": "257,474"
         },
         "publisher_analysis.Applies": {
-            "value": 4921,
-            "rendered": "4,921"
+            "value": 9343,
+            "rendered": "9,343"
         },
         "publisher_analysis.CPC": {
-            "value": 0.3414570083383869,
-            "rendered": "0.34"
+            "value": 0.9228169834624079,
+            "rendered": "0.92"
         },
         "publisher_analysis.CPA": {
-            "value": 2.920251910776133,
-            "rendered": "2.92"
+            "value": 25.430951514502837,
+            "rendered": "25.43"
         },
         "publisher_analysis.CTA": {
-            "value": 0.116927,
-            "rendered": "11.69%"
+            "value": 3.628716,
+            "rendered": "362.87%"
+        },
+        "publisher_analysis.CPA_Converted": {
+            "value": 27.98202727960785,
+            "rendered": "27.98"
+        },
+        "publisher_analysis.CPC_Converted": {
+            "value": 1.015388275605988,
+            "rendered": "1.02"
+        },
+        "publisher_analysis.Spend_converted": {
+            "value": 261436.08087337614,
+            "rendered": "261,436.08087337614"
+        },
+        "publisher_analysis.currency": {
+            "value": "$"
         }
     },
     {
         "publisher_analysis.publisher": {
-            "value": "Joveo Select CPA USD"
+            "value": "Talent CPC INR"
         },
         "publisher_analysis.Spend": {
-            "value": 13893.881077862467,
-            "rendered": "13,893.881077862467"
+            "value": 125771.75000000001,
+            "rendered": "125,771.75000000001"
         },
         "publisher_analysis.Clicks": {
-            "value": 0
+            "value": 66092,
+            "rendered": "66,092"
         },
         "publisher_analysis.Applies": {
-            "value": 4222,
-            "rendered": "4,222"
+            "value": 6845,
+            "rendered": "6,845"
         },
         "publisher_analysis.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 1.9029799370574354,
+            "rendered": "1.9"
         },
         "publisher_analysis.CPA": {
-            "value": 3.2908292462961786,
-            "rendered": "3.29"
+            "value": 18.374251278305334,
+            "rendered": "18.37"
         },
         "publisher_analysis.CTA": {
+            "value": 10.356775,
+            "rendered": "1035.68%"
+        },
+        "publisher_analysis.CPA_Converted": {
             "value": 0,
-            "rendered": "0.%"
+            "rendered": "0.",
+            "filterable_value": "0.0"
+        },
+        "publisher_analysis.CPC_Converted": {
+            "value": 0,
+            "rendered": "0.",
+            "filterable_value": "0.0"
+        },
+        "publisher_analysis.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "publisher_analysis.currency": {
+            "value": "$"
         }
     }
 ]
