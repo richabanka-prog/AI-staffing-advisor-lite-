@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-import { ViewMoreContainer, FilterContainer, ViewMoreDBContainer, ViewMoreDb, ViewMoreFilterDb } from './styles'
+import { ViewMoreContainer, FilterContainer, ViewMoreDBContainer, ViewMoreDb, ViewMoreFilterDb, LoaderContainer } from './styles'
 
 import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { LookerEmbedSDK } from '@looker/embed-sdk';
@@ -24,6 +24,7 @@ const ViewMore = ({
   const [viewMoreDbId, setViewMoreDbId] = useState("")
   const [filterDbId, setFilterDbId] = useState("");
   const [isDbSetupDone, toggleDbSetup] = useState(false);
+  const [isLookSetupDone, toggleLookSetup] = useState(false);
 
   const setupDashboard = (d) => {
     console.log('view more dashboard setup done')
@@ -67,7 +68,6 @@ const ViewMore = ({
           toggleDbSetup(true)
         }
         )
-        // Listen to messages that change dashboard
         .on("dashboard:edit:start", () => {
           console.log("Dashboard edit started")
         }
@@ -105,6 +105,25 @@ const ViewMore = ({
         })
         .appendTo(document.getElementById("view-more-filter-db"))
         .withClassName("view-more-filter-iframe")
+        .on("look:run:start", () => {
+          console.log("look run started")
+        })
+        .on("look:run:complete", () => {
+          console.log('look run complete')
+          toggleLookSetup(true)
+        })
+        .on("look:edit:start", () => {
+          console.log("look edit started")
+        })
+        .on("look:edit:cancel", () =>
+          console.log("look edit cancel")
+        )
+        .on("look:save:complete", () => {
+          console.log("look save complete")
+        })
+        .on("look:delete:complete", () =>
+          console.log("look delete complete")
+        )
         .build()
         .connect()
         .then(setupFilterDashboard)
@@ -144,20 +163,22 @@ const ViewMore = ({
 
   if (!viewMoreDbId && !filterDbId) return null;
 
+  const isSetupDone = isDbSetupDone && isLookSetupDone;
+
   return (
     <ViewMoreContainer>
-      <FilterContainer setupDone={isDbSetupDone}>
-        <ViewMoreFilterDb id="view-more-filter-db" setupDone={isDbSetupDone} />
+      <FilterContainer setupDone={isSetupDone}>
+        <ViewMoreFilterDb id="view-more-filter-db" setupDone={isSetupDone} />
       </FilterContainer>
       <ViewMoreDBContainer>
         {
-          !isDbSetupDone && (
-            <div style={{ height: "100%", width: "100%", display: "flex", alignItems: "center", paddingLeft: "30%" }}>
+          !isSetupDone && (
+            <LoaderContainer>
               <Loader size='medium' />
-            </div>
+            </LoaderContainer>
           )
         }
-        <ViewMoreDb id="view-more-db" setupDone={isDbSetupDone} />
+        <ViewMoreDb id="view-more-db" setupDone={isSetupDone} />
       </ViewMoreDBContainer>
     </ViewMoreContainer>
   );

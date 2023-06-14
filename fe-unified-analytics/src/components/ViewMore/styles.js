@@ -85,3 +85,10 @@ export const ViewMoreFilterDb = styled.div`
     display: ${props => props.setupDone ? "initial" : "none"};
   }
 `;
+export const LoaderContainer = styled.div`
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding-left: 30%;
+`;
