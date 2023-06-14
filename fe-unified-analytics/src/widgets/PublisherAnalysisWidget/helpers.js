@@ -125,7 +125,7 @@ export const constructChart = (
       formatter: function () {
         const name = this.key;
         const value1 = this.y;
-        const value2 = data.find((item) => item[valueKey1] === name)[valueKey2];
+        const value2 = data.find((item) => item[publisherKey].value === name)[valueKey2].value;
 
         const series = [
           {

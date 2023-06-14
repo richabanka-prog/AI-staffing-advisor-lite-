@@ -55,10 +55,10 @@ export const FilterContainer = styled.div`
   left: 1.2rem;
   width: 20%;
   height: 100%;
-  border: 1px solid #E2E8F0;
+  border: ${props => props.setupDone ? "1px solid #E2E8F0" : "none"};
   border-radius: 6px;
   overflow: hidden;
-  box-shadow: rgba(0, 0, 0, 0.11) 0px 2px 12px, rgba(0, 0, 0, 0.04) 0px 1px 4px;
+  box-shadow: ${props => props.setupDone ? "rgba(0, 0, 0, 0.11) 0px 2px 12px, rgba(0, 0, 0, 0.04) 0px 1px 4px" : "none"};
 `;
 export const ViewMoreDBContainer = styled.div`
   width: 80%;

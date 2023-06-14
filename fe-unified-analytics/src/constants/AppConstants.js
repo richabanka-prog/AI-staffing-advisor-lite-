@@ -831,11 +831,17 @@ export const GEOGRAPHIC_DISTRIBUTION_CONFIG_VIEW_MORE = {
   stateValueKey: "value",
   metricTargetKey: "view_tracking_event.rational_distribution_dimension",
   metricValueKey: "value",
+  countryFilter: true,
   lookerFilters: [
     {
       key: "country",
       filterTargetKey: "loc_normalisation.joveo_country",
       filterValueKey: "value",
+    },
+  ],
+  filtersToUpdate: [
+    {
+      name: "countryFilter",
     },
   ],
   viewMore: false,
@@ -863,18 +869,6 @@ export const GEOGRAPHIC_DISTRIBUTION_TABLE_CONFIG = {
       name: "view_tracking_event.rational_distribution_parameter",
     },
   ],
-};
-
-export const COUNTRY_FILTER_CONFIG = {
-  title: "Country filter",
-  showTitle: true,
-  filtersToUpdate: [
-    {
-      name: "countryFilter",
-    },
-  ],
-  filterTargetKey: "loc_normalisation.joveo_country",
-  filterValueKey: "value",
 };
 
 export const CURRENCY_KEYS = {
