@@ -22,7 +22,7 @@ export const HeaderContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem 1rem 0rem;
+  padding: 0.4rem 1rem 0.5rem;
 
   .Demographic__label {
     color: #374151;
