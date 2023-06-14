@@ -135,6 +135,24 @@ const ProfileLogo = ({
     return currencySubmenuList;
   };
 
+  const getCurrencyLabel = () => {
+    const { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: lookerCurrencyKey } =
+      lookerFilter;
+
+    let selectedCurrency = primaryCurrency;
+
+    if (
+      !!lookerCurrencyKey &&
+      supportedCurrencies.includes(lookerCurrencyKey)
+    ) {
+      selectedCurrency = lookerCurrencyKey;
+    }
+
+    return primaryCurrency === selectedCurrency
+      ? "Primary Currency"
+      : "Currency";
+  };
+
   const menuItems = [
     {
       text: "English",
@@ -157,7 +175,7 @@ const ProfileLogo = ({
       ],
     },
     {
-      text: `Currency (${getCurrencySymbol()})`,
+      text: `${getCurrencyLabel()} (${getCurrencySymbol()})`,
       prefixIconRequired: true,
       prefixIconSrc: dollar,
       prefixIconAltText: "dollar",
