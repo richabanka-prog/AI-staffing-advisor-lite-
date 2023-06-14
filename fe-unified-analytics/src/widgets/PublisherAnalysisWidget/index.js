@@ -43,26 +43,22 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
   const currencyKey = getCurrencyKey(data);
 
   const chartOptions = useMemo(() => {
-    if (!!data?.length && compareOption) {
+    if (!!data?.length && compareOption && !!config) {
       const [valueKey1, valueKey2] = compareOption.keys;
+      const [display1, display2] = compareOption.display;
       const parsedData = parseData(data, valueKey1);
-      const sorted = [...parsedData].sort(
-        (a, b) => b[valueKey1] - a[valueKey1]
-      );
+
       const options = constructChart(
-        sorted,
+        parsedData,
+        display1,
+        display2,
         valueKey1,
-        "publisher_analysis.publisher",
         valueKey2,
+        config.publisherTargetKey,
         currencyKey
       );
-      const legends = getLegends(
-        sorted,
-        "publisher_analysis.publisher",
-        valueKey1
-      );
       const circles = generateCircles(parsedData, valueKey2, currencyKey);
-      return { options, legends, circles };
+      return { options, circles };
     }
 
     return null;
@@ -90,8 +86,8 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
             {!!config?.optionSelection && (
               <Dropdown
                 options={config?.options}
-                idKey="display"
-                valueKey="display"
+                idKey="label"
+                valueKey="label"
                 selected={compareOption}
                 onChange={(option) => setCompareOption(option)}
                 customOptionStyle={CUSTOM_OPTION_STYLE}

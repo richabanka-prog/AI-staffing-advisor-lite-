@@ -15,30 +15,15 @@ export const isNullData = (data, key) => {
     return true;
   }
 
-  return data.every((item) => item[key] === 0 || item[key] === null);
+  return data.every((item) => item[key].value === 0 || item[key].value === null);
 };
 
 export const parseData = (data, sortKey) => {
-  const publisherData = [];
-  data.sort((a, b) => b[sortKey].value - a[sortKey].value);
-  data.forEach((pub) => {
-    if (!!pub["publisher_analysis.publisher"].value) {
-      publisherData.push({
-        "publisher_analysis.publisher":
-          pub["publisher_analysis.publisher"].value,
-        "publisher_analysis.Clicks": pub["publisher_analysis.Clicks"].value,
-        "publisher_analysis.Applies": pub["publisher_analysis.Applies"].value,
-        "publisher_analysis.Spend": pub["publisher_analysis.Spend"].value,
-        "publisher_analysis.CPC": pub["publisher_analysis.CPC"].value,
-        "publisher_analysis.CTA": pub["publisher_analysis.CTA"].value,
-        "publisher_analysis.CPA": pub["publisher_analysis.CPA"].value,
-      });
-    }
-  });
-  return publisherData;
+  return data.sort((a, b) => b[sortKey].value - a[sortKey].value);
 };
 
 export const getLegends = (data, nameKey, valueKey) => {
+  console.log({ nameKey, valueKey })
   return data
     .filter((pub) => !!pub[valueKey])
     .map((pub, i) => ({
@@ -74,9 +59,9 @@ export const generateCircles = (data, key, currencyKey) => {
       )),
     ];
   }
-  const sorted = data.sort((a, b) => a[key] - b[key]);
-  const min = sorted[0][key] || 0;
-  const max = sorted[sorted.length - 1][key] || 0;
+  const sorted = data.sort((a, b) => a[key].value - b[key].value);
+  const min = sorted[0][key].value || 0;
+  const max = sorted[sorted.length - 1][key].value || 0;
   const chunk = (max - min) / 5;
   return Array.from({ length: 5 }).map((_, index) => (
     <Circle
@@ -102,15 +87,21 @@ const formatValueWithUnits = (key, value, currencyKey) => {
   return formatNumberThousandSeparatedWithoutCurrency(value);
 };
 
-export const constructChart = (data, x, nameKey1, nameKey2, currencyKey) => {
-  if (data.every((item) => item[x] === null)) {
+export const constructChart = (
+  data,
+  display1,
+  display2,
+  valueKey1,
+  valueKey2,
+  publisherKey,
+  currencyKey
+) => {
+  if (data.every((item) => item[valueKey1] === null)) {
     return null;
   }
-  const splits = x.split(".");
-  const displayKey = splits[splits.length - 1];
-  const sortedByKey2 = [...data].sort((a, b) => a[nameKey2] - b[nameKey2]);
-  const min = sortedByKey2[0][nameKey2] || 0;
-  const max = sortedByKey2[sortedByKey2.length - 1][nameKey2] || 0;
+  const sortedByKey2 = [...data].sort((a, b) => a[valueKey2].value - b[valueKey2].value);
+  const min = sortedByKey2[0][valueKey2].value || 0;
+  const max = sortedByKey2[sortedByKey2.length - 1][valueKey2].value || 0;
   const chunk = (max - min) / 5;
   const circles = Array.from({ length: 5 })
     .map((_, index) => index * chunk)
@@ -133,19 +124,17 @@ export const constructChart = (data, x, nameKey1, nameKey2, currencyKey) => {
       backgroundColor: "rgb(31, 31, 31)",
       formatter: function () {
         const name = this.key;
-        const splits = nameKey2.split(".");
-        const displayKey2 = splits[splits.length - 1];
         const value1 = this.y;
-        const value2 = data.find((item) => item[nameKey1] === name)[nameKey2];
+        const value2 = data.find((item) => item[valueKey1] === name)[valueKey2];
 
         const series = [
           {
-            label: displayKey,
-            value: formatValueWithUnits(displayKey, value1, currencyKey),
+            label: display1,
+            value: formatValueWithUnits(display1, value1, currencyKey),
           },
           {
-            label: displayKey2,
-            value: formatValueWithUnits(displayKey2, value2, currencyKey),
+            label: display2,
+            value: formatValueWithUnits(display2, value2, currencyKey),
           },
         ];
         return renderToStaticMarkup(
@@ -178,12 +167,12 @@ export const constructChart = (data, x, nameKey1, nameKey2, currencyKey) => {
         minPointSize: 30,
         innerSize: "1%",
         data: data.map((pub, i) => ({
-          name: pub[nameKey1],
-          y: pub[x],
+          name: pub[publisherKey].value,
+          y: pub[valueKey1].value,
           z:
-            pub[nameKey2] > 0
+            pub[valueKey2].value > 0
               ? circles.length -
-                circles.findIndex((item) => pub[nameKey2] > item)
+              circles.findIndex((item) => pub[valueKey2].value > item)
               : 1,
           color: COLORS[i],
         })),
