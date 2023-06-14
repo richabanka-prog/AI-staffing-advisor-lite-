@@ -13,6 +13,8 @@ import {
   fetchHierarchyData,
 } from "../../helpers/commonHelper";
 
+import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
+
 import { StyledContainer, MainAppContainer, EmptyContainer } from "./styles";
 import {
   LOOKER_FILTER_KEYS,
@@ -27,6 +29,7 @@ import {
   TIME_DISTRIBUTION_CONFIG,
   TIME_DISTRIBUTION_CONFIG_HOME,
   GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME,
+  CURRENCY_KEYS,
 } from "../../constants/AppConstants";
 
 import Modal from "../common/Modal";
@@ -66,7 +69,8 @@ function MainApp() {
   const [localWidgetFilters, setLocalWidgetFilters] = useState(null);
   const [isDialogOpen, toggleDialog] = useState(false);
   const [viewMoreDb, setViewMoreDb] = useState(null);
-  const [supportedCurrencies, setSupportedCurrencies] = useState(null);
+  const supportedCurrencies = Object.keys(CURRENCY_LIST_OBJ);
+  const [primaryCurrency, setPrimaryCurrency] = useState(CURRENCY_KEYS.DOLLAR);
 
   async function getEmbeddedURL(params) {
     const paramsToPass = {
@@ -80,7 +84,7 @@ function MainApp() {
     const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
     setEmbedURL(lookerEmbedData.embedUrl);
     setDashboards(lookerEmbedData.dashboards);
-    setSupportedCurrencies(lookerEmbedData.currencies);
+    setPrimaryCurrency(lookerEmbedData.primaryCurrency.toLowerCase());
   }
 
   async function getHierarchyData() {
@@ -173,6 +177,7 @@ function MainApp() {
         setIsFilterUpdated={setIsFilterUpdated}
         setLookerFilter={setLookerFilter}
         supportedCurrencies={supportedCurrencies}
+        primaryCurrency={primaryCurrency}
       />
       {/* <Sidebar
           className={`drawer_container ${!isOpen ? "exit" : ""}`}
