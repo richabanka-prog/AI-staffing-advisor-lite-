@@ -9,7 +9,7 @@ import {
 
 import { profileOptionSelected } from "../../../assets/icons";
 
-const DropdownMenuItem = ({ menuItem, onClick = () => {} }) => {
+const DropdownMenuItem = ({ menuItem, onClick }) => {
   const [isSubMenuOpen, setIsSubMenuOpen] = useState(false);
   const [isSubMenuHovered, setIsSubMenuHovered] = useState(false);
 
@@ -27,9 +27,7 @@ const DropdownMenuItem = ({ menuItem, onClick = () => {} }) => {
     <DropdownMenuItemContainter
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={
-        menuItem.submenu && menuItem.submenu.length === 1 ? "disabled" : ""
-      }
+      className={menuItem.isDisabled ? "disabled" : ""}
     >
       <DropdownMenuItemElem onClick={onClick}>
         {menuItem.prefixIconRequired ? (

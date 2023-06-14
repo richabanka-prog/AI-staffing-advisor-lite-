@@ -4,11 +4,11 @@ import { useSearchParams } from "react-router-dom";
 import { logoutAndInvalidate } from "../../helpers/authHelper";
 
 import { dollar, world, left, logout } from "../../assets/icons";
+import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
 
 import DropdownMenuItem from "../common/DropdownMenuItem";
 
 import {
-  CURRENCY_KEYS,
   CURRENCY_KEY_TO_SIGN_MAP,
   LOOKER_FILTER_KEYS,
 } from "../../constants/AppConstants";
@@ -24,7 +24,13 @@ import {
   TimezoneItem,
 } from "./styles";
 
-const ProfileLogo = ({ username, lookerFilter, setLookerFilter }) => {
+const ProfileLogo = ({
+  username,
+  lookerFilter,
+  setLookerFilter,
+  supportedCurrencies,
+  primaryCurrency,
+}) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -85,19 +91,66 @@ const ProfileLogo = ({ username, lookerFilter, setLookerFilter }) => {
   };
 
   const isSelectedCurrency = (currencyKey) => {
-    const {
-      [LOOKER_FILTER_KEYS.CURRENCY_RATE]:
-        lookerCurrencyKey = CURRENCY_KEYS.DOLLAR,
-    } = lookerFilter;
-    return lookerCurrencyKey === currencyKey;
+    const { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: lookerCurrencyKey } =
+      lookerFilter;
+
+    if (
+      !!lookerCurrencyKey &&
+      supportedCurrencies.includes(lookerCurrencyKey)
+    ) {
+      return currencyKey === lookerCurrencyKey;
+    }
+
+    return currencyKey === primaryCurrency;
   };
 
   const getCurrencySymbol = () => {
-    const {
-      [LOOKER_FILTER_KEYS.CURRENCY_RATE]:
-        lookerCurrencyKey = CURRENCY_KEYS.DOLLAR,
-    } = lookerFilter;
-    return CURRENCY_KEY_TO_SIGN_MAP[lookerCurrencyKey];
+    const { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: lookerCurrencyKey } =
+      lookerFilter;
+
+    if (
+      !!lookerCurrencyKey &&
+      supportedCurrencies.includes(lookerCurrencyKey)
+    ) {
+      return CURRENCY_KEY_TO_SIGN_MAP[lookerCurrencyKey];
+    }
+
+    return CURRENCY_KEY_TO_SIGN_MAP[primaryCurrency];
+  };
+
+  const getCurrencySubmenuList = () => {
+    if (!supportedCurrencies || supportedCurrencies.length === 0) {
+      return null;
+    }
+
+    const currencySubmenuList = supportedCurrencies.map((currency) => ({
+      text: CURRENCY_LIST_OBJ[currency].currencyName,
+      isSelected: isSelectedCurrency(CURRENCY_LIST_OBJ[currency].currencyKey),
+      onClick: (event) => {
+        event.stopPropagation();
+        handleUpdateCurrency(CURRENCY_LIST_OBJ[currency].currencyKey);
+      },
+    }));
+
+    return currencySubmenuList;
+  };
+
+  const getCurrencyLabel = () => {
+    const { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: lookerCurrencyKey } =
+      lookerFilter;
+
+    let selectedCurrency = primaryCurrency;
+
+    if (
+      !!lookerCurrencyKey &&
+      supportedCurrencies.includes(lookerCurrencyKey)
+    ) {
+      selectedCurrency = lookerCurrencyKey;
+    }
+
+    return primaryCurrency === selectedCurrency
+      ? "Primary Currency"
+      : "Currency";
   };
 
   const menuItems = [
@@ -107,6 +160,10 @@ const ProfileLogo = ({ username, lookerFilter, setLookerFilter }) => {
       prefixIconSrc: world,
       prefixIconAltText: "world",
       endIconSrc: left,
+      isDisabled: true,
+      onClick: (event) => {
+        event.stopPropagation();
+      },
       submenu: [
         {
           text: "English",
@@ -118,38 +175,18 @@ const ProfileLogo = ({ username, lookerFilter, setLookerFilter }) => {
       ],
     },
     {
-      text: `Currency (${getCurrencySymbol()})`,
+      text: `${getCurrencyLabel()} (${getCurrencySymbol()})`,
       prefixIconRequired: true,
       prefixIconSrc: dollar,
       prefixIconAltText: "dollar",
       isSeparatorRequired: true,
       endIconSrc: left,
-      submenu: [
-        {
-          text: "Dollar",
-          isSelected: isSelectedCurrency(CURRENCY_KEYS.DOLLAR),
-          onClick: (event) => {
-            event.stopPropagation();
-            handleUpdateCurrency(CURRENCY_KEYS.DOLLAR);
-          },
-        },
-        {
-          text: "Euro",
-          isSelected: isSelectedCurrency(CURRENCY_KEYS.EURO),
-          onClick: (event) => {
-            event.stopPropagation();
-            handleUpdateCurrency(CURRENCY_KEYS.EURO);
-          },
-        },
-        {
-          text: "Pound",
-          isSelected: isSelectedCurrency(CURRENCY_KEYS.POUND),
-          onClick: (event) => {
-            event.stopPropagation();
-            handleUpdateCurrency(CURRENCY_KEYS.POUND);
-          },
-        },
-      ],
+      submenu: getCurrencySubmenuList(),
+      onClick: (event) => {
+        event.stopPropagation();
+      },
+      isDisabled:
+        !getCurrencySubmenuList() || getCurrencySubmenuList().length <= 1,
     },
     {
       text: "Logout",
@@ -177,7 +214,10 @@ const ProfileLogo = ({ username, lookerFilter, setLookerFilter }) => {
         <DropdownMenuItemList>
           {menuItems.map((menuItem) => (
             <>
-              <DropdownMenuItem menuItem={menuItem} onClick={handleLogout} />
+              <DropdownMenuItem
+                menuItem={menuItem}
+                onClick={menuItem.onClick}
+              />
               {menuItem.isSeparatorRequired ? <Separator /> : null}
             </>
           ))}

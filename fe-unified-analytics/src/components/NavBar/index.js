@@ -1,5 +1,4 @@
 import React from "react";
-import { FaBars } from "react-icons/fa";
 
 import { analytics } from "../../assets/logos";
 
@@ -17,6 +16,8 @@ const NavBar = ({
   dashboards,
   setIsFilterUpdated,
   setLookerFilter,
+  supportedCurrencies,
+  primaryCurrency,
 }) => {
   return (
     <NavBarContainer>
@@ -24,18 +25,22 @@ const NavBar = ({
         {/* <FaBars onClick={onMenuClick} /> */}
         <img src={analytics} alt="logo" />
       </LogoContainer>
-      <NavBarFilter
-        hierarchyData={hierarchyData}
-        lookerFilter={lookerFilter}
-        // updateLookerFilter={updateLookerFilter}
-        dashboards={dashboards}
-        setIsFilterUpdated={setIsFilterUpdated}
-      />
+      {!!hierarchyData ? (
+        <NavBarFilter
+          hierarchyData={hierarchyData}
+          lookerFilter={lookerFilter}
+          // updateLookerFilter={updateLookerFilter}
+          dashboards={dashboards}
+          setIsFilterUpdated={setIsFilterUpdated}
+        />
+      ) : null}
       <ProfileContainer>
         <ProfileLogo
           username={username}
           lookerFilter={lookerFilter}
           setLookerFilter={setLookerFilter}
+          supportedCurrencies={supportedCurrencies}
+          primaryCurrency={primaryCurrency}
         />
       </ProfileContainer>
     </NavBarContainer>
