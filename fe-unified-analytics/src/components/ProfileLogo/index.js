@@ -9,7 +9,6 @@ import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
 import DropdownMenuItem from "../common/DropdownMenuItem";
 
 import {
-  CURRENCY_KEYS,
   CURRENCY_KEY_TO_SIGN_MAP,
   LOOKER_FILTER_KEYS,
 } from "../../constants/AppConstants";
@@ -30,6 +29,7 @@ const ProfileLogo = ({
   lookerFilter,
   setLookerFilter,
   supportedCurrencies,
+  primaryCurrency,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
@@ -91,19 +91,31 @@ const ProfileLogo = ({
   };
 
   const isSelectedCurrency = (currencyKey) => {
-    const {
-      [LOOKER_FILTER_KEYS.CURRENCY_RATE]:
-        lookerCurrencyKey = CURRENCY_KEYS.DOLLAR,
-    } = lookerFilter;
-    return lookerCurrencyKey === currencyKey;
+    const { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: lookerCurrencyKey } =
+      lookerFilter;
+
+    if (
+      !!lookerCurrencyKey &&
+      supportedCurrencies.includes(lookerCurrencyKey)
+    ) {
+      return currencyKey === lookerCurrencyKey;
+    }
+
+    return currencyKey === primaryCurrency;
   };
 
   const getCurrencySymbol = () => {
-    const {
-      [LOOKER_FILTER_KEYS.CURRENCY_RATE]:
-        lookerCurrencyKey = CURRENCY_KEYS.DOLLAR,
-    } = lookerFilter;
-    return CURRENCY_KEY_TO_SIGN_MAP[lookerCurrencyKey];
+    const { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: lookerCurrencyKey } =
+      lookerFilter;
+
+    if (
+      !!lookerCurrencyKey &&
+      supportedCurrencies.includes(lookerCurrencyKey)
+    ) {
+      return CURRENCY_KEY_TO_SIGN_MAP[lookerCurrencyKey];
+    }
+
+    return CURRENCY_KEY_TO_SIGN_MAP[primaryCurrency];
   };
 
   const getCurrencySubmenuList = () => {
@@ -113,14 +125,10 @@ const ProfileLogo = ({
 
     const currencySubmenuList = supportedCurrencies.map((currency) => ({
       text: CURRENCY_LIST_OBJ[currency].currencyName,
-      isSelected: isSelectedCurrency(
-        CURRENCY_LIST_OBJ[currency].currencyKey.toLowerCase()
-      ),
+      isSelected: isSelectedCurrency(CURRENCY_LIST_OBJ[currency].currencyKey),
       onClick: (event) => {
         event.stopPropagation();
-        handleUpdateCurrency(
-          CURRENCY_LIST_OBJ[currency].currencyKey.toLowerCase()
-        );
+        handleUpdateCurrency(CURRENCY_LIST_OBJ[currency].currencyKey);
       },
     }));
 
