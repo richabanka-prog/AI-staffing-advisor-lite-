@@ -80,6 +80,9 @@ function MainApp() {
       ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
         agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
       }),
+      ...(params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && {
+        currencyRate: params[LOOKER_FILTER_KEYS.CURRENCY_RATE],
+      }),
     };
     const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
     setEmbedURL(lookerEmbedData.embedUrl);
