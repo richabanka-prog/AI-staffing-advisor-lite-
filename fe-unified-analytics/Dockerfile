@@ -20,6 +20,7 @@ RUN echo "Git Branch is " $GIT_BRANCH
 ENV REACT_APP_SENTRY_ENV=${ENVIRONMENT}
 ARG GIT_REVISION
 ENV REACT_APP_SENTRY_RELEASE=${GIT_REVISION}
+RUN ls -lrt src/widgets
 RUN npm run build-vis
 
 COPY .aws /root/.aws
