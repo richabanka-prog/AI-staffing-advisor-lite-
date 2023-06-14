@@ -8,16 +8,15 @@ const TabFilter = ({ options, selected, onChange }) => {
     <TabFilterContainer>
       {
         !!options && options.map((option) => (
-          <Button
-            type={selected === option.key ? "submit" : "button"}
+          <Option
+            active={selected.key === option.key}
             key={option.key}
-            text={option.display}
             onClick={() => {
-              onChange(option.key);
+              onChange(option);
             }}
           >
-            {/* <Text>{filter.display}</Text> */}
-          </Button>
+            <Text active={selected.key === option.key}>{option.display}</Text>
+          </Option>
         ))
       }
     </TabFilterContainer>

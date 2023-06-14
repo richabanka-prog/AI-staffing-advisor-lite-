@@ -469,13 +469,51 @@ export const HIRING_FUNNEL_TABLE_CONFIG = {
 };
 
 export const PUBLISHER_ANALYSIS_CONFIG_HOME = {
-  showTitle: true,
-  title: "Publisher comparison on",
-  viewMore: true,
-  viewMoreDbKey: "publisherAnalysis",
-  optionSelection: true,
-  options: [...PUBLISHER_ANALYSIS_OPTIONS],
-};
+  "showTitle": true,
+  "title": "Publisher comparison on",
+  "viewMore": true,
+  "viewMoreDbKey": "publisherAnalysis",
+  "optionSelection": true,
+  publisherTargetKey: "publisher_analysis.publisher",
+  publisherValueKey: "value",
+  "options": [
+    {
+      "keys": ["publisher_analysis.Spend_converted", "publisher_analysis.CTA"],
+      label: "Spend and CTA",
+      display: ["Spend", "CTA"]
+    },
+    {
+      "keys": ["publisher_analysis.Applies", "publisher_analysis.CTA"],
+      label: "Applies and CTA",
+      display: ["Applies", "CTA"]
+    },
+    {
+      "keys": ["publisher_analysis.Spend_converted", "publisher_analysis.CPA"],
+      label: "Spend and CPA",
+      display: ["Spend", "CPA"]
+    },
+    {
+      "keys": ["publisher_analysis.Applies", "publisher_analysis.CPA_Converted"],
+      label: "Applies and CPA",
+      display: ["Applies", "CPA"]
+    },
+    {
+      "keys": ["publisher_analysis.Clicks", "publisher_analysis.CPA_Converted"],
+      label: "Clicks and CPA",
+      display: ["Clicks", "CPA"]
+    },
+    {
+      "keys": ["publisher_analysis.Spend_converted", "publisher_analysis.CPC_Converted"],
+      label: "Spend and CPC",
+      display: ["Spend", "CPC"]
+    },
+    {
+      "keys": ["publisher_analysis.Clicks", "publisher_analysis.CPC_Converted"],
+      label: "Clicks and CPC",
+      display: ["Clicks", "CPC"]
+    }
+  ]
+}
 
 export const COMPARE_CONFIG_PUBLISER_VIEW_MORE = {
   showTitle: false,
@@ -793,11 +831,17 @@ export const GEOGRAPHIC_DISTRIBUTION_CONFIG_VIEW_MORE = {
   stateValueKey: "value",
   metricTargetKey: "view_tracking_event.rational_distribution_dimension",
   metricValueKey: "value",
+  countryFilter: true,
   lookerFilters: [
     {
       key: "country",
       filterTargetKey: "loc_normalisation.joveo_country",
       filterValueKey: "value",
+    },
+  ],
+  filtersToUpdate: [
+    {
+      name: "countryFilter",
     },
   ],
   viewMore: false,
@@ -825,18 +869,6 @@ export const GEOGRAPHIC_DISTRIBUTION_TABLE_CONFIG = {
       name: "view_tracking_event.rational_distribution_parameter",
     },
   ],
-};
-
-export const COUNTRY_FILTER_CONFIG = {
-  title: "Country filter",
-  showTitle: true,
-  filtersToUpdate: [
-    {
-      name: "countryFilter",
-    },
-  ],
-  filterTargetKey: "loc_normalisation.joveo_country",
-  filterValueKey: "value",
 };
 
 export const CURRENCY_KEYS = {

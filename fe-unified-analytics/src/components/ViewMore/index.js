@@ -28,7 +28,6 @@ const ViewMore = ({
   const setupDashboard = (d) => {
     console.log('view more dashboard setup done')
     setDashboard(d);
-    toggleDbSetup(true)
   }
 
   const setupFilterDashboard = (d) => {
@@ -59,6 +58,30 @@ const ViewMore = ({
         .appendTo(document.getElementById("view-more-db"))
         .withClassName("view-more-db-iframe")
         .withFilters(getLookerFilteWithoutDashboardId(initFilters))
+        .on("dashboard:run:start", () => {
+          console.log("Dashbaord run started")
+        }
+        )
+        .on("dashboard:run:complete", () => {
+          console.log('dashboard run complete')
+          toggleDbSetup(true)
+        }
+        )
+        // Listen to messages that change dashboard
+        .on("dashboard:edit:start", () => {
+          console.log("Dashboard edit started")
+        }
+        )
+        .on("dashboard:edit:cancel", () =>
+          console.log("dashboard edit cancel")
+        )
+        .on("dashboard:save:complete", () => {
+          console.log("Dashboard save complete")
+        }
+        )
+        .on("dashboard:delete:complete", () =>
+          console.log("dashboard delete complete")
+        )
         .build()
         .connect()
         .then(setupDashboard)
@@ -123,20 +146,13 @@ const ViewMore = ({
 
   return (
     <ViewMoreContainer>
-      <FilterContainer>
-        {
-          !isDbSetupDone && (
-            <div style={{ height: "100%", width: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <Loader size='medium' />
-            </div>
-          )
-        }
+      <FilterContainer setupDone={isDbSetupDone}>
         <ViewMoreFilterDb id="view-more-filter-db" setupDone={isDbSetupDone} />
       </FilterContainer>
       <ViewMoreDBContainer>
         {
           !isDbSetupDone && (
-            <div style={{ height: "100%", width: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ height: "100%", width: "100%", display: "flex", alignItems: "center", paddingLeft: "30%" }}>
               <Loader size='medium' />
             </div>
           )

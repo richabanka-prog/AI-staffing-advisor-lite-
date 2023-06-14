@@ -9,6 +9,7 @@ import {
   EmptyContainer,
   Link,
   HeaderRight,
+  CountryFilterContainer
 } from "./styles";
 import {
   constructDemographicChart,
@@ -20,6 +21,7 @@ import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
 import Loader from "../../components/common/Loader";
 import EmptyText from "../../components/common/EmptyText";
+import TabFilter from "../../components/common/TabFilter";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: "auto",
@@ -33,27 +35,67 @@ const CUSTOM_OPTION_STYLE = {
   width: "100%",
 };
 
+const MAX_COUNTRIES = 9
+
+const MORE_OPTION = {
+  key: "more",
+  display: "+More"
+}
+
 const GeographicDistributionWidget = ({
   data,
   config,
   filters,
   onViewMore,
+  onCountryChange
 }) => {
   const [filter, setFilter] = useState(null);
   const [chartOptions, setChartOptions] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const countriesList = useMemo(() => getCountriesList(data), [data]);
   const [selectedCountry, setSelectedCountry] = useState(null);
+  const [isCountryDropdownOpen, toggleCountryDropdown] = useState(false)
 
   const onFilterChange = (option) => {
     setFilter(option);
     setChartOptions(null);
   };
 
-  const onCountryChange = (option) => {
+  const onCountryChangeLocal = (option) => {
     setSelectedCountry(option);
     setChartOptions(null);
   };
+
+  const onCountryFilterChange = (option) => {
+    if (option.key === "more") {
+      toggleCountryDropdown(!isCountryDropdownOpen);
+    } else {
+      if (onCountryChange) {
+        const payload = {
+          ...config.filtersToUpdate.reduce((acc, lf) => ({ ...acc, [lf.name]: option.display }), {})
+        }
+        setSelectedCountry(option);
+        toggleCountryDropdown(false);
+        onCountryChange("viewMoreFilters", payload)
+      }
+    }
+  }
+
+  const countryOptions = useMemo(() => {
+    if (!!config?.countryFilter && !!countriesList?.length) {
+      if (countriesList.length > MAX_COUNTRIES) {
+        if (!!countriesList.slice(MAX_COUNTRIES).find(item => item.key === selectedCountry?.key)) {
+          const slice = countriesList.slice(0, MAX_COUNTRIES - 1)
+          const option = countriesList.slice(MAX_COUNTRIES).find(item => item.key === selectedCountry.key)
+          return [...slice, option, MORE_OPTION]
+        }
+        const slice = countriesList.slice(0, MAX_COUNTRIES)
+        return [...slice, MORE_OPTION]
+      }
+      return countriesList
+    }
+    return []
+  }, [countriesList, !!config?.countryFilter, selectedCountry])
 
   useEffect(() => {
     if (config?.options?.length) {
@@ -122,6 +164,29 @@ const GeographicDistributionWidget = ({
 
   return (
     <GeographicDistributionContainer>
+      {
+        (!!config?.countryFilter && !!countryOptions.length && !!selectedCountry) && (
+          <CountryFilterContainer>
+            <TabFilter options={countryOptions} selected={selectedCountry} onChange={onCountryFilterChange} />
+            {
+              isCountryDropdownOpen && (
+                <Dropdown
+                  idKey="key"
+                  valueKey="display"
+                  showSelected={false}
+                  isOpen
+                  options={countriesList.slice(MAX_COUNTRIES)}
+                  // selected={selectedCountry}
+                  onChange={onCountryFilterChange}
+                  onClose={() => toggleCountryDropdown(false)}
+                  customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                  customOptionStyle={CUSTOM_OPTION_STYLE}
+                />
+              )
+            }
+          </CountryFilterContainer>
+        )
+      }
       <HeaderContainer>
         <TitleContainer>
           {!!config?.showTitle && <Title text={config?.title || ""} />}
@@ -145,7 +210,7 @@ const GeographicDistributionWidget = ({
                 valueKey="display"
                 options={countriesList}
                 selected={selectedCountry}
-                onChange={onCountryChange}
+                onChange={onCountryChangeLocal}
                 customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
                 customOptionStyle={CUSTOM_OPTION_STYLE}
               />
