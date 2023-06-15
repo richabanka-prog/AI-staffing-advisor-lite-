@@ -105,6 +105,10 @@ const GeographicDistributionWidget = ({
   }, [config?.options]);
 
   useEffect(() => {
+    setChartOptions(null);
+  }, [filters?.metric])
+
+  useEffect(() => {
     if (!selectedCountry) {
       setSelectedCountry(getDefaultCountry(countriesList));
     }
