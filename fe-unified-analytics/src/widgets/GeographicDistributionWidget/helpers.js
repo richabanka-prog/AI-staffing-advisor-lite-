@@ -23,6 +23,11 @@ const getCountryTopoJsonLink = (country) => {
     (countryData) => countryData.name === country
   );
 
+  // for country India
+  if (country === "in") {
+    return "https://code.highcharts.com/mapdata/countries/in/custom/in-all-disputed.topo.json";
+  }
+
   const countryTopoJsonLink = `https://code.highcharts.com/mapdata/countries/${countryData.code.toLowerCase()}/${countryData.code.toLowerCase()}-all.topo.json`;
   return countryTopoJsonLink;
 };

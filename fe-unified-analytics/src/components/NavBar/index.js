@@ -8,16 +8,15 @@ import ProfileLogo from "../ProfileLogo";
 import NavBarFilter from "../NavBarFilter";
 
 const NavBar = ({
-  onMenuClick,
   hierarchyData,
   lookerFilter,
-  updateLookerFilter,
   username,
   dashboards,
   setIsFilterUpdated,
   setLookerFilter,
   supportedCurrencies,
   primaryCurrency,
+  timezone,
 }) => {
   return (
     <NavBarContainer>
@@ -29,7 +28,6 @@ const NavBar = ({
         <NavBarFilter
           hierarchyData={hierarchyData}
           lookerFilter={lookerFilter}
-          // updateLookerFilter={updateLookerFilter}
           dashboards={dashboards}
           setIsFilterUpdated={setIsFilterUpdated}
         />
@@ -41,6 +39,7 @@ const NavBar = ({
           setLookerFilter={setLookerFilter}
           supportedCurrencies={supportedCurrencies}
           primaryCurrency={primaryCurrency}
+          timezone={timezone}
         />
       </ProfileContainer>
     </NavBarContainer>

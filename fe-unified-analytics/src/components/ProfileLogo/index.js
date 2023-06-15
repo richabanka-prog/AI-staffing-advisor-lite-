@@ -30,6 +30,7 @@ const ProfileLogo = ({
   setLookerFilter,
   supportedCurrencies,
   primaryCurrency,
+  timezone,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
@@ -208,7 +209,7 @@ const ProfileLogo = ({
         <Separator />
         <TimezoneItem>
           <span className="time-zone">Timezone: </span>
-          <span>&nbsp;IST (GMT +5:30)</span>
+          <span>&nbsp;{timezone ? timezone : ""}</span>
         </TimezoneItem>
         <Separator />
         <DropdownMenuItemList>

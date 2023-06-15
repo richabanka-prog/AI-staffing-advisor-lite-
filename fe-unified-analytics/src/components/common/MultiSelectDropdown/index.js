@@ -37,6 +37,7 @@ const MultiSelectDropdown = ({
   dropdownSubtextVisible,
   isLastChangedFilter = false,
   isMultiple = false,
+  displayFormatter = (value) => value[valueKey],
 }) => {
   const initialSelectedOptionIdList = selected.split(",");
   const [isDropdownActive, toggleDropdown] = useState(false);
@@ -176,8 +177,8 @@ const MultiSelectDropdown = ({
       (option) => option[idKey] === selectedIdList[0]
     );
     return firstSelectedDropdownItem.value.length > 25
-      ? `${firstSelectedDropdownItem.value.substring(0, 25)}...`
-      : `${firstSelectedDropdownItem.value} ${
+      ? `${displayFormatter(firstSelectedDropdownItem).substring(0, 25)}...`
+      : `${displayFormatter(firstSelectedDropdownItem)} ${
           selectedIdList.length > 1 && isDropdownSubTextVisible()
             ? `+${selectedIdList.length - 1}`
             : ""
@@ -234,11 +235,11 @@ const MultiSelectDropdown = ({
                       />
                       <label id={"id" + option[idKey]} />
                       <span htmlFor={"id" + option[idKey]}>
-                        {option[valueKey]}
+                        {displayFormatter(option)}
                       </span>
                     </CheckboxContainer>
                   ) : (
-                    <OptionText>{option[valueKey]}</OptionText>
+                    <OptionText>{displayFormatter(option)}</OptionText>
                   )}
                 </Option>
               ))

@@ -26,6 +26,13 @@ export const campaignManagementClient = axios.create({
   },
 });
 
+export const fnaDashboardClient = axios.create({
+  baseURL: "/fna-dashboard/v1",
+  headers: {
+    accessToken: localStorage.getItem(ACCESS_TOKEN),
+  },
+});
+
 userClient.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -47,6 +54,16 @@ unifiedAnalyticsClient.interceptors.response.use(
 );
 
 campaignManagementClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response && error.response.status === 401) {
+      window.location.href = window.location.origin + "/error";
+    }
+    return Promise.reject(error);
+  }
+);
+
+fnaDashboardClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {

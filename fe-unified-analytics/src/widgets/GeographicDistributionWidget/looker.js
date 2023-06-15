@@ -73,7 +73,7 @@ looker.plugins.visualizations.add({
     console.log("query response in geographic distribution", queryResponse)
     let filters = null
     if (queryResponse?.applied_filters) {
-      filters = configs?.lookerFilters?.reduce((acc, item) => ({ ...acc, [item.key]: queryResponse.applied_filters[item.filterTargetKey][item.filterValueKey] }), {})
+      filters = configs?.lookerFilters?.reduce((acc, item) => ({ ...acc, [item.key]: queryResponse.applied_filters?.[item.filterTargetKey]?.[item.filterValueKey] }), {})
       if (!!queryResponse?.fields?.measures) {
         filters = { ...filters, metric: queryResponse.fields.measures[0].label }
       }

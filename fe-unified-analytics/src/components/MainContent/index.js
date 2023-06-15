@@ -2,8 +2,6 @@ import React, { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   parse,
-  isToday,
-  isFuture,
   startOfWeek,
   startOfMonth,
   endOfMonth,
@@ -22,17 +20,16 @@ function MainContent({
   embedURL,
   lookerFilter,
   localWidgetFilters,
-  updateFilter,
   username,
-  hierarchyData,
   isFilterUpdated,
   setIsFilterUpdated,
+  entityCountData,
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
   const [selectedDate, setSelectedDate] = useState(null);
 
   const onDateChange = (date, option) => {
-    console.log('in date change', date)
+    console.log("in date change", date);
     let toEndDate = date;
     if (option.key === "this week" || option.key === "this month") {
       const start =
@@ -46,9 +43,9 @@ function MainContent({
       toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
     }
     if (option.key === "custom") {
-      const dateOption = DATE_OPTIONS.find(item => item.key === "this month")
+      const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
       if (date === dateOption.getDateFilterString()) {
-        toEndDate = dateOption.getDateFilterStringTillEnd()
+        toEndDate = dateOption.getDateFilterStringTillEnd();
       }
     }
     setIsFilterUpdated(true);
@@ -73,10 +70,10 @@ function MainContent({
 
   return (
     <div className="MainContent">
-      {/* <SubheaderData
+      <SubheaderData
         lookerFilter={lookerFilter}
-        hierarchyData={hierarchyData}
-      /> */}
+        entityCountData={entityCountData}
+      />
       <Subheader
         name={username}
         selectedDate={selectedDate}

@@ -11,6 +11,7 @@ import {
   fetchLookerEmbededURL,
   handleFetchAndSaveAccessToken,
   fetchHierarchyData,
+  fetchEntityCountData,
 } from "../../helpers/commonHelper";
 
 import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
@@ -55,10 +56,10 @@ import { onFilterChangeInViewMore } from "../../Filters";
 import HiringFunnelWidget from "../../widgets/HiringFunnelWidget";
 import TimeDistributionWidget from "../../widgets/TimeDistributionWidget";
 import GeographicDistributionWidget from "../../widgets/GeographicDistributionWidget";
+import { getEntityCountPayload } from "./helpers";
 
 function MainApp() {
   let [searchParams, setSearchParams] = useSearchParams();
-  const [isOpen, setIsOpen] = useState(true);
   const [isDataLoaded, toggleDataLoaded] = useState(false);
   const [embedURL, setEmbedURL] = useState("");
   const [hierarchyData, setHierarchyData] = useState(null);
@@ -71,6 +72,15 @@ function MainApp() {
   const [viewMoreDb, setViewMoreDb] = useState(null);
   const supportedCurrencies = Object.keys(CURRENCY_LIST_OBJ);
   const [primaryCurrency, setPrimaryCurrency] = useState(CURRENCY_KEYS.DOLLAR);
+  const [entityCountData, setEntityCountData] = useState(null);
+  const [timezone, setTimezone] = useState(null);
+
+  const {
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
+    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
+    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
+  } = lookerFilter || {};
 
   async function getEmbeddedURL(params) {
     const paramsToPass = {
@@ -88,11 +98,28 @@ function MainApp() {
     setEmbedURL(lookerEmbedData.embedUrl);
     setDashboards(lookerEmbedData.dashboards);
     setPrimaryCurrency(lookerEmbedData.primaryCurrency.toLowerCase());
+    setTimezone(lookerEmbedData.timezone);
   }
 
   async function getHierarchyData() {
     const hierarchyData = await fetchHierarchyData();
     setHierarchyData(hierarchyData);
+  }
+
+  async function getEntityCount({
+    agencyId,
+    clientId,
+    campaignId,
+    jobGroupId,
+  }) {
+    const payload = getEntityCountPayload({
+      agencyId,
+      clientId,
+      campaignId,
+      jobGroupId,
+    });
+    const entityCountData = await fetchEntityCountData(payload);
+    setEntityCountData(entityCountData);
   }
 
   function saveUsername() {
@@ -102,6 +129,15 @@ function MainApp() {
       setUsername(parsed.name);
     }
   }
+
+  useEffect(() => {
+    if (!!hierarchyData) {
+      if (!!entityCountData) {
+        setEntityCountData(null);
+      }
+      getEntityCount({ agencyId, clientId, campaignId, jobGroupId });
+    }
+  }, [agencyId, clientId, campaignId, jobGroupId, hierarchyData]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -125,10 +161,6 @@ function MainApp() {
     fetchData();
     toggleDataLoaded(true);
   }, []);
-
-  const toggleDrawer = () => {
-    setIsOpen(!isOpen);
-  };
 
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
@@ -171,9 +203,7 @@ function MainApp() {
   return (
     <MainAppContainer>
       <NavBar
-        onMenuClick={toggleDrawer}
         hierarchyData={hierarchyData}
-        // updateLookerFilter={updateLookerFilter}
         lookerFilter={lookerFilter}
         username={username}
         dashboards={dashboards}
@@ -181,6 +211,7 @@ function MainApp() {
         setLookerFilter={setLookerFilter}
         supportedCurrencies={supportedCurrencies}
         primaryCurrency={primaryCurrency}
+        timezone={timezone}
       />
       {/* <Sidebar
           className={`drawer_container ${!isOpen ? "exit" : ""}`}
@@ -191,11 +222,10 @@ function MainApp() {
           embedURL={embedURL}
           lookerFilter={lookerFilter}
           localWidgetFilters={localWidgetFilters}
-          // updateFilter={setLookerFilter}
           username={username}
-          hierarchyData={hierarchyData}
           isFilterUpdated={isFilterUpdated}
           setIsFilterUpdated={setIsFilterUpdated}
+          entityCountData={entityCountData}
         />
         {isDialogOpen && (
           <Modal onClose={() => toggleDialog(false)}>
