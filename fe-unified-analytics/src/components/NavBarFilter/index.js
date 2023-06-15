@@ -250,6 +250,12 @@ const NavBarFilter = ({
     return null;
   }
 
+  const getInstanceDropdownDisplayLabel = (instanceOption) => {
+    return `${instanceOption.value}${
+      !!instanceOption.subAccount ? ` - ${instanceOption.subAccount}` : ""
+    }`;
+  };
+
   return (
     <FilterContainer>
       <MultiSelectDropdown
@@ -258,6 +264,7 @@ const NavBarFilter = ({
         selected={agencyFilter}
         onChange={handleAgencyFilterChange}
         dropdownSubtextVisible={isInstanceDropdownSubtextVisible()}
+        displayFormatter={getInstanceDropdownDisplayLabel}
         placeholder="Search instances"
         isLastChangedFilter={lastChangedFilter === DROPDOWN_ENTITY.AGENCY}
       />

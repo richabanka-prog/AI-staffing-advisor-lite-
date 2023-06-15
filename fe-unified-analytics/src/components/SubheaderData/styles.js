@@ -3,10 +3,6 @@ import styled from "styled-components";
 export const SubheaderDataContainer = styled.div`
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-basis: 100%;
-  padding-left: 5rem;
-  padding-right: 3.6rem;
   background-color: #f7fafc;
   border-bottom: 1px solid #e2e8f0;
   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.03);
@@ -34,18 +30,18 @@ export const TextContainer = styled.div`
 
 export const SubheaderDataDiv = styled.div`
   height: 2rem;
-  flex: 1;
   text-align: center;
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 100%;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
 
-  &:nth-child(3),
-  &:nth-child(4),
-  &:nth-child(5),
-  &:nth-child(7) {
-    border-left: 1px solid#CBD5E0;
+  &:first-child {
+    border-left: 1px solid #cbd5e0;
+  }
+
+  &:not(:first-child) {
+    padding-left: 0;
   }
 `;
 
@@ -62,4 +58,8 @@ export const SubheaderDataValue = styled.span`
   font-size: 0.9rem;
   line-height: 1.25rem;
   color: #161e2e;
+`;
+
+export const SubheaderDataContainerDiv = styled.div`
+  display: contents;
 `;
