@@ -239,12 +239,7 @@ const NavBarFilter = ({
     campaignOptions,
   ]);
 
-  const isInstanceDropdownSubtextVisible = () => {
-    const allInstanceSelected = agencyFilter
-      .split(",")
-      .some((id) => id === "").length;
-    return !allInstanceSelected;
-  };
+  const isInstanceDropdownSubtextVisible = () => agencyFilter !== "";
 
   if (!hierarchyData) {
     return null;
