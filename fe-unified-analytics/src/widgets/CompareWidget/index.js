@@ -125,20 +125,24 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
       <TextContainer>
         <HeaderContainer>
           <CompareinnerContainer>
-            <Filters>
-              {!!config?.showTitle && <Title text={config.title} />}
-              {!!config?.optionSelection && (
-                <Dropdown
-                  idKey="display"
-                  valueKey="display"
-                  options={config.options}
-                  selected={compareOption}
-                  onChange={onFilterChange}
-                  displayFormatter={getLegendOption}
-                  customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                />
-              )}
-            </Filters>
+            {
+              (!!config?.showTitle || !!config?.optionSelection) && (
+                <Filters>
+                  {!!config?.showTitle && <Title text={config.title} />}
+                  {!!config?.optionSelection && (
+                    <Dropdown
+                      idKey="display"
+                      valueKey="display"
+                      options={config.options}
+                      selected={compareOption}
+                      onChange={onFilterChange}
+                      displayFormatter={getLegendOption}
+                      customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                    />
+                  )}
+                </Filters>
+              )
+            }
             {!!config?.plotRatio && (
               <Label>
                 <input
@@ -152,6 +156,11 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
           {!!config?.viewMore && (
             <Link onClick={() => onViewMore("compareWidget")}>View more</Link>
           )}
+          {!!config?.legends && (
+            <LegendContainer>
+              {getLegend(filters?.[0], filters?.[1])}
+            </LegendContainer>
+          )}
         </HeaderContainer>
         {!chartOptions || !data || data.length === 0 ? (
           <EmptyContainer>
@@ -161,11 +170,6 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
       </TextContainer>
       {!!chartOptions && (
         <HighchartsReact highcharts={Highcharts} options={chartOptions} />
-      )}
-      {!!config?.legends && (
-        <LegendContainer>
-          {getLegend(filters?.[0], filters?.[1])}
-        </LegendContainer>
       )}
     </CompareContainer>
   );
