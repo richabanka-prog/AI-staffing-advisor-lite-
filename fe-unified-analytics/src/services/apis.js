@@ -28,5 +28,10 @@ export const getHierarchyData = () => {
 };
 
 export const getEntityCount = (payload) => {
-  return fnaDashboardClient.post("/entity-count/summary", payload);
+  return fnaDashboardClient.post("/entity-count/summary", payload,
+  {
+    headers: {
+      accessToken: localStorage.getItem("accessToken"),
+    },
+  });
 };
