@@ -67,9 +67,8 @@ const GeographicDistributionWidget = ({
   };
 
   const onCountryFilterChange = (option) => {
-    if (option.key === "more") {
+    if (option.key === MORE_OPTION.key) {
       toggleCountryDropdown(!isCountryDropdownOpen);
-      setSelectedCountry(option)
     } else {
       if (onCountryChange) {
         const payload = {
@@ -99,6 +98,18 @@ const GeographicDistributionWidget = ({
     return []
   }, [countriesList, !!config?.countryFilter, selectedCountry])
 
+  const dropdownOptions = useMemo(() => {
+    if (!!config?.countryFilter && !!countriesList?.length && !!selectedCountry) {
+      const slice = countriesList.slice(0, MAX_COUNTRIES - 1)
+      if (!!slice.find(item => item.key === selectedCountry.key)) {
+        return countriesList.slice(MAX_COUNTRIES)
+      } else {
+        return countriesList.slice(MAX_COUNTRIES - 1).filter(item => item.key !== selectedCountry.key)
+      }
+    }
+    return []
+  }, [countriesList, selectedCountry, !!config?.countryFilter])
+
   useEffect(() => {
     if (config?.options?.length) {
       setFilter(config?.options[0]);
@@ -111,9 +122,15 @@ const GeographicDistributionWidget = ({
 
   useEffect(() => {
     if (!selectedCountry) {
-      setSelectedCountry(getDefaultCountry(countriesList));
+      if (!!countriesList?.length && !!config) {
+        const defaultCountry = getDefaultCountry(countriesList)
+        setSelectedCountry(defaultCountry)
+        if (config.countryFilter) {
+          onCountryFilterChange(defaultCountry)
+        }
+      }
     }
-  }, [countriesList, selectedCountry]);
+  }, [countriesList, selectedCountry, config]);
 
   useEffect(() => {
     let res = null;
@@ -166,7 +183,7 @@ const GeographicDistributionWidget = ({
       {
         (!!config?.countryFilter && !!countryOptions.length && !!selectedCountry) && (
           <CountryFilterContainer>
-            <TabFilter options={countryOptions} selected={selectedCountry} onChange={onCountryFilterChange} />
+            <TabFilter options={countryOptions} selected={isCountryDropdownOpen ? MORE_OPTION : selectedCountry} onChange={onCountryFilterChange} />
             {
               isCountryDropdownOpen && (
                 <Dropdown
@@ -174,8 +191,7 @@ const GeographicDistributionWidget = ({
                   valueKey="display"
                   showSelected={false}
                   isOpen
-                  options={countriesList.slice(MAX_COUNTRIES)}
-                  // selected={selectedCountry}
+                  options={dropdownOptions}
                   onChange={onCountryFilterChange}
                   onClose={() => toggleCountryDropdown(false)}
                   customOptionsContainerStyle={{ ...CUSTOM_OPTIONS_CONTAINER_STYLE, minWidth: "14rem" }}
