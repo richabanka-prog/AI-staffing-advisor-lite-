@@ -31,7 +31,7 @@ export const RadioButtonContainer = styled.div`
 
   input[type="radio"]:checked + label:before {
     background-color: #3F51B5;
-    box-shadow: inset 0 0 0 1.5px #FFFFFF;
+    box-shadow: inset 0 0 0 2.5px #FFFFFF;
   }
 `
 export const Label = styled.label`
