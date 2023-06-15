@@ -4,7 +4,7 @@ export const ViewMoreContainer = styled.div`
   position: relative;
   display: flex;
   background: #f5f5f5;
-  height: 90vh;
+  height: 92.5vh;
 
   .view-more-db-iframe {
     height: calc(100vh - 4rem);

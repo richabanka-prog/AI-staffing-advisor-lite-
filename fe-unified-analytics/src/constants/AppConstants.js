@@ -22,27 +22,27 @@ export const DASHBOARD_MAP = {
     dashboardKey: "viewMoreHiringFunnel",
   },
   hiringFunnel: {
-    title: "Hiring Funnel",
+    title: "Hiring funnel",
     dashboardKey: "hiringFunnel",
     filterConfigKey: "hiringfunnel",
   },
   publisherAnalysis: {
-    title: "Publisher Analysis",
+    title: "Publisher analysis",
     dashboardKey: "publisherAnalysis",
     filterConfigKey: "publisheranalysis",
   },
   compareWidget: {
-    title: "Comparison Analysis",
+    title: "Comparison analysis",
     dashboardKey: "comparisonAnalysis",
     filterConfigKey: "compare",
   },
   timeDistribution: {
-    title: "Time Distribution",
+    title: "Time distribution",
     dashboardKey: "rationalDistributionTime",
     filterConfigKey: "time",
   },
   geographicDistribution: {
-    title: "Geographic Distribution",
+    title: "Geographic distribution",
     dashboardKey: "rationalDistributionLocation",
     filterConfigKey: "geographic",
   },

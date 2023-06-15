@@ -69,6 +69,7 @@ const GeographicDistributionWidget = ({
   const onCountryFilterChange = (option) => {
     if (option.key === "more") {
       toggleCountryDropdown(!isCountryDropdownOpen);
+      setSelectedCountry(option)
     } else {
       if (onCountryChange) {
         const payload = {
@@ -177,8 +178,8 @@ const GeographicDistributionWidget = ({
                   // selected={selectedCountry}
                   onChange={onCountryFilterChange}
                   onClose={() => toggleCountryDropdown(false)}
-                  customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                  customOptionStyle={CUSTOM_OPTION_STYLE}
+                  customOptionsContainerStyle={{ ...CUSTOM_OPTIONS_CONTAINER_STYLE, minWidth: "14rem" }}
+                  customOptionStyle={{ ...CUSTOM_OPTION_STYLE, padding: "1rem 0.8rem" }}
                 />
               )
             }
