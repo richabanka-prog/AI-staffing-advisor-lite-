@@ -29,6 +29,7 @@ export const HeaderContainer = styled.div`
   display: flex;
   justify-content: space-between;
   padding: 0.4rem 0.4rem 2rem;
+  padding-top: ${props => props.inViewMore ? "1rem" : "initial"};
 `;
 export const Filters = styled.div`
   display: flex;
