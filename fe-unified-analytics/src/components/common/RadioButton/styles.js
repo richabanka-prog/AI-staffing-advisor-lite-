@@ -21,8 +21,8 @@ export const RadioButtonContainer = styled.div`
     position: absolute;
     left: 6px;
     top: 6px;
-    width: 0.9rem;
-    height: 0.9rem;
+    width: 1.2rem;
+    height: 1.2rem;
     border-radius: 50%;
     background-color: transparent;
     border: 1.2px solid #808192;
@@ -35,7 +35,7 @@ export const RadioButtonContainer = styled.div`
   }
 `
 export const Label = styled.label`
-  padding: 0.8rem;
+  padding: 1rem;
   display: flex;
   justify-content: center;
   align-items: center;

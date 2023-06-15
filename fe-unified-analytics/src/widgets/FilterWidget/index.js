@@ -6,6 +6,7 @@ import Checkbox from '../../components/common/Checkbox';
 import EmptyText from '../../components/common/EmptyText';
 import Button from '../../components/common/Button';
 import RadioButton from '../../components/common/RadioButton';
+import Title from '../../components/common/Title';
 
 const FilterWidget = ({ data, config, filters, onFilterChange }) => {
   const [selected, setSelected] = useState([]);
@@ -107,7 +108,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
   return (
     <FilterWidgetContainer>
       <Header>
-        <span>{filterConfig.title && filterConfig.title}</span>
+        <Title text={!!filterConfig?.title ? filterConfig.title : ""} />
         {filterConfig.maxSelection && <Selection>{`Maximum selection : ${filterConfig.maxSelection}`}</Selection>}
       </Header>
       {

@@ -55,7 +55,7 @@ export const parseFunnelData = (data, config) => {
 export const constructFunnelChart = (data) => {
   return {
     chart: {
-      height: 320,
+      height: 310,
       margin: 0,
     },
     title: {

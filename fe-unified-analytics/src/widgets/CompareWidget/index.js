@@ -123,7 +123,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
   return (
     <CompareContainer>
       <TextContainer>
-        <HeaderContainer>
+        <HeaderContainer inViewMore={!!config?.optionSelection}>
           <CompareinnerContainer>
             {
               (!!config?.showTitle || !!config?.optionSelection) && (

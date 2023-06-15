@@ -121,7 +121,7 @@ export const constructDemographicChart = async (
   return {
     chart: {
       map: mapData,
-      height: 350,
+      height: 340,
       spacing: [32, 32, 0, 32],
       zoomType: "null",
       marginBottom: 50,
