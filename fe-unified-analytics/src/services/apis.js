@@ -2,6 +2,7 @@ import {
   userClient,
   unifiedAnalyticsClient,
   campaignManagementClient,
+  fnaDashboardClient,
 } from "../helpers/axiosClient";
 
 export const getAccessToken = (payload) => {
@@ -24,4 +25,8 @@ export const getHierarchyData = () => {
       accessToken: localStorage.getItem("accessToken"),
     },
   });
+};
+
+export const getEntityCount = (payload) => {
+  return fnaDashboardClient.post("/entity-count/summary", payload);
 };

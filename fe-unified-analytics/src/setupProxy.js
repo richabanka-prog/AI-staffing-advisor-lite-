@@ -29,4 +29,11 @@ module.exports = function (app) {
       changeOrigin: true, // enable/disable the host header
     })
   );
+  app.use(
+    "/fna-dashboard/v1",
+    createProxyMiddleware({
+      target: "http://fna-dashboard-service.staging.joveo.com:8079", // the target server
+      changeOrigin: true, // enable/disable the host header
+    })
+  );
 };
