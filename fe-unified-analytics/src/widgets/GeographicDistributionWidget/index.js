@@ -76,6 +76,7 @@ const GeographicDistributionWidget = ({
         }
         setSelectedCountry(option);
         toggleCountryDropdown(false);
+        setChartOptions(null)
         onCountryChange("viewMoreFilters", payload)
       }
     }
@@ -104,17 +105,10 @@ const GeographicDistributionWidget = ({
   }, [config?.options]);
 
   useEffect(() => {
-    if (!!filters) {
-      if (!!filters?.country) {
-        setSelectedCountry({ display: filters.country });
-      } else {
-        setSelectedCountry(getDefaultCountry(countriesList));
-      }
-      setChartOptions(null);
-    } else if (!!countriesList && !!config?.optionSelection) {
+    if (!selectedCountry) {
       setSelectedCountry(getDefaultCountry(countriesList));
     }
-  }, [filters, countriesList, config?.optionSelection]);
+  }, [countriesList, selectedCountry]);
 
   useEffect(() => {
     let res = null;
