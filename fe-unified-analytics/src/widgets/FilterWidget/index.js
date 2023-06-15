@@ -187,10 +187,12 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
         (data?.length > 0 && filterConfig?.inputType === "checkbox") && (
           <Footer>
             <Button
+              style={{ flex: "1" }}
               text="Reset"
               onClick={onReset}
             />
             <Button
+              style={{ flex: "1" }}
               text="Apply"
               type="submit"
               disabled={selected.length === 0 || (filterConfig.selectMax && selected.length !== filterConfig.maxSelection)}
