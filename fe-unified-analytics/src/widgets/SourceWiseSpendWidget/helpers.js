@@ -115,6 +115,7 @@ export const constructChartOptions = (data, currencyKey) => {
     series: data.map((d) => ({
       name: d.publisher,
       fillColor: d.color,
+      color: d.color,
       data: d.spends.map((spend) => ({
         y: spend.spend,
         x: Date.parse(spend.date.value),
