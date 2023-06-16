@@ -35,7 +35,7 @@ const CUSTOM_OPTION_STYLE = {
   width: "100%",
 };
 
-const MAX_COUNTRIES = 9
+const MAX_COUNTRIES = 7
 
 const MORE_OPTION = {
   key: "more",
