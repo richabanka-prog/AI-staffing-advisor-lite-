@@ -25,3 +25,5 @@ export { default as world } from "./world.svg";
 export { default as left } from "./left.svg";
 export { default as profileOptionSelected } from "./profile-option-selected.svg";
 export { default as logout } from "./logout.svg";
+export { default as increasingTrend } from "./increasingTrend.svg";
+export { default as decreasingTrend } from "./decreasingTrend.svg";
