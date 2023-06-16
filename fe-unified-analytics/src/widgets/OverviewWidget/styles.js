@@ -43,7 +43,6 @@ export const Label = styled.div`
   font-size: 14px;
   line-height: 24px;
   color: #374151;
-  margin-left: 0.6rem;
 `;
 export const Title = styled.div`
   font-style: normal;
@@ -81,4 +80,23 @@ export const EmptyData = styled.p`
   align-items: center;
   text-align: right;
   color: #9fa6b2;
+`;
+
+export const LabelInfo = styled.div`
+  margin-left: 0.6rem;
+`;
+
+export const CalulatedInfo = styled.div`
+  display: flex;
+  align-items: center;
+`;
+
+export const DescriptionIcon = styled.img``;
+
+export const Description = styled.span`
+  margin-left: 0.25rem;
+  color: #6b7280;
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 0.9rem;
 `;

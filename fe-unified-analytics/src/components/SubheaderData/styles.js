@@ -38,6 +38,7 @@ export const SubheaderDataDiv = styled.div`
 
   &:first-child {
     border-left: 1px solid #cbd5e0;
+    padding-left: 2.3rem;
   }
 
   &:not(:first-child) {
