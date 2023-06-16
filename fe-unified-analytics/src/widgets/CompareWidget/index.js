@@ -149,8 +149,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
                   type="checkbox"
                   onChange={(e) => toggleRatio(e.target.checked)}
                 />
-                {/* {ratioText} */}
-                Plot ratio
+                {!!config?.optionSelection ? "Plot ratio" : ratioText}
               </Label>
             )}
           </CompareinnerContainer>
