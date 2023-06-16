@@ -9,6 +9,10 @@ import {
   Span,
   ValueH7Med,
   EmptyData,
+  LabelInfo,
+  CalulatedInfo,
+  DescriptionIcon,
+  Description,
 } from "./styles";
 import Icon from "../../components/common/Icon";
 
@@ -16,7 +20,7 @@ import { parseOverviewData } from "./helper";
 
 const MainSummaryWidget = ({ data }) => {
   const overviewData = useMemo(() => {
-    const stats = data[0];
+    const stats = data[1];
     const parsedData = parseOverviewData(stats);
 
     return parsedData;
@@ -32,7 +36,16 @@ const MainSummaryWidget = ({ data }) => {
         <Widget key={item.title}>
           <Span>
             <Icon name={item.title.toLowerCase()} />
-            <Label>{item.title}</Label>
+            <LabelInfo>
+              <Label>{item.title}</Label>
+              <CalulatedInfo>
+                <DescriptionIcon
+                  src={item.descriptionImgSrc}
+                  alt={item.title}
+                />
+                <Description>{item.description}</Description>
+              </CalulatedInfo>
+            </LabelInfo>
             {/* <ValueH6>{e.stats}</ValueH6> */}
           </Span>
           <ValueH7Med>

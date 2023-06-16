@@ -4,13 +4,15 @@ import {
 } from "../../constants/AppConstants";
 import { formatNumber } from "../../utils/helpers";
 
+import { increasingTrend, decreasingTrend } from "../../assets/icons";
+
 const getConvertedObject = (obj) => {
   const convertedObject = {};
 
   for (const key in obj) {
-    if (key.includes("_converted")) {
+    if (key.endsWith("_converted")) {
       const originalKey = key.replace("_converted", "");
-      const originalValue = obj[originalKey];
+      const originalValue = obj[key];
 
       convertedObject[originalKey] = {
         value: originalValue.value,
@@ -31,17 +33,35 @@ const getCurrencySign = (data) => {
   return CURRENCY_KEY_TO_SIGN_MAP[CURRENCY_KEYS.DOLLAR];
 };
 
+const convertNegativePercentageToPositive = (percentage) =>
+  percentage.replace("-", "");
+
 export const parseOverviewData = (data) => {
   const parsedData = [];
   const currencySign = getCurrencySign(data);
   const convertedObj = getConvertedObject(data);
   for (const [key, value] of Object.entries(convertedObj)) {
     const displayKey = key.split(".")[1];
-    parsedData.push({
+    const overviewObj = {
       title: displayKey,
       value: formatNumber(value.value),
       unit: !!value.value ? currencySign : "",
-    });
+    };
+    const diffObjKey = displayKey + "_converted_diff";
+    const diffObj = data[diffObjKey];
+    overviewObj["descriptionImgSrc"] =
+      diffObj.value >= 0 ? increasingTrend : decreasingTrend;
+
+    if (displayKey.includes("Spend")) {
+      overviewObj["description"] = `${
+        diffObj.value >= 0 ? "Overpacing" : "Underpacing"
+      } by ${convertNegativePercentageToPositive(diffObj.rendered)}`;
+    } else {
+      overviewObj["description"] = `${convertNegativePercentageToPositive(
+        diffObj.rendered
+      )} from last month `;
+    }
+    parsedData.push(overviewObj);
   }
   return parsedData;
 };
