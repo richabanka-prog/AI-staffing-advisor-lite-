@@ -4,7 +4,7 @@ export const ViewMoreContainer = styled.div`
   position: relative;
   display: flex;
   background: #f5f5f5;
-  height: 92.5vh;
+  height: calc(100vh - 6rem);
 
   .view-more-db-iframe {
     height: calc(100vh - 4rem);
@@ -80,10 +80,20 @@ export const ViewMoreDb = styled.div`
 export const ViewMoreFilterDb = styled.div`
   height: 100%;
   width: 100%;
+  position: relative;
   
   iframe {
     display: ${props => props.setupDone ? "initial" : "none"};
   }
+  `;
+export const HeaderMask = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2.5rem;
+  width: 95%;
+  background-color: #FFFFFF;
+  display: ${props => props.setupDone ? "initial" : "none"};
 `;
 export const LoaderContainer = styled.div`
   height: 100%;

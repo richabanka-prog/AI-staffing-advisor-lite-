@@ -123,7 +123,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
   return (
     <CompareContainer>
       <TextContainer>
-        <HeaderContainer inViewMore={!!config?.optionSelection}>
+        <HeaderContainer inViewMore={!(!!config?.optionSelection)}>
           <CompareinnerContainer>
             {
               (!!config?.showTitle || !!config?.optionSelection) && (
@@ -149,7 +149,8 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
                   type="checkbox"
                   onChange={(e) => toggleRatio(e.target.checked)}
                 />
-                {ratioText}
+                {/* {ratioText} */}
+                Plot ratio
               </Label>
             )}
           </CompareinnerContainer>

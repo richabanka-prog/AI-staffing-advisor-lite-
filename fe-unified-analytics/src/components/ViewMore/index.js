@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-import { ViewMoreContainer, FilterContainer, ViewMoreDBContainer, ViewMoreDb, ViewMoreFilterDb, LoaderContainer } from './styles'
+import { ViewMoreContainer, FilterContainer, ViewMoreDBContainer, ViewMoreDb, ViewMoreFilterDb, LoaderContainer, HeaderMask } from './styles'
 
 import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { LookerEmbedSDK } from '@looker/embed-sdk';
@@ -100,7 +100,8 @@ const ViewMore = ({
       LookerEmbedSDK.createLookWithId("58")
         .withParams({
           show_title: false,
-          show_time: false,
+          // show_time: false,
+          toggle: "pik",
           "f[filter_data.view_more_filter]": dbDetails.filterConfigKey
         })
         .appendTo(document.getElementById("view-more-filter-db"))
@@ -168,7 +169,9 @@ const ViewMore = ({
   return (
     <ViewMoreContainer>
       <FilterContainer setupDone={isSetupDone}>
-        <ViewMoreFilterDb id="view-more-filter-db" setupDone={isSetupDone} />
+        <ViewMoreFilterDb id="view-more-filter-db" setupDone={isSetupDone}>
+          <HeaderMask setupDone={isSetupDone} />
+        </ViewMoreFilterDb>
       </FilterContainer>
       <ViewMoreDBContainer>
         {
