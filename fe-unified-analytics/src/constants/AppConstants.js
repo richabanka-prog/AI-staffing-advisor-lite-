@@ -337,6 +337,25 @@ export const LOOKER_FILTER_KEYS = {
   CURRENCY_RATE: "currencyRate",
 };
 
+export const UNITS_CONFIG = [
+  {
+    name: "spend",
+    type: "currency"
+  },
+  {
+    name: "cta",
+    type: "percentage"
+  },
+  {
+    name: "cpc",
+    type: "currency"
+  },
+  {
+    name: "cpa",
+    type: "currency"
+  }
+]
+
 export const HIRING_FUNNEL_CONFIG_HOME = {
   showTitle: true,
   title: "Hiring funnel",
@@ -437,8 +456,11 @@ export const HIRING_FUNNEL_CONFIG_VIEW_MORE = {
 export const HIRING_FUNNEL_TABLE_CONFIG = {
   pagination: false,
   fillEmptyRows: true,
+  maxRows: 8,
   dynamicRows: true,
   dynamicColumns: false,
+  currencyTargetKey: "hiring_funnel.currency",
+  currencyValueKey: "value",
   columns: [
     {
       title: "Funnel metric",
@@ -454,16 +476,17 @@ export const HIRING_FUNNEL_TABLE_CONFIG = {
       title: "Cost per event",
       dataTargetKey: "cost_per_event",
       dataValueKey: "value",
+      type: "currency"
     },
     {
       title: "Drop from previous stage",
       dataTargetKey: "drop_from_previous",
-      dataValueKey: "value",
+      dataValueKey: "rendered",
     },
     {
       title: "Conversion from previous stage",
       dataTargetKey: "conversion_from_prev",
-      dataValueKey: "value",
+      dataValueKey: "rendered",
     },
   ],
 };
@@ -519,7 +542,7 @@ export const COMPARE_CONFIG_PUBLISER_VIEW_MORE = {
   showTitle: false,
   optionSelection: false,
   plotRatio: false,
-  legends: false,
+  legends: true,
   viewMore: false,
   xAxisKey: "view_combined_event.final_publisher_name",
   xAxisKeyType: "string",
@@ -584,6 +607,8 @@ export const PUBLISHER_ANALYSIS_TABLE_CONFIG = {
   fillEmptyRows: true,
   dynamicColumns: true,
   dynamicRows: false,
+  currencyTargetKey: "view_combined_event.currency",
+  currencyValueKey: "value",
   columns: [
     {
       title: "Publisher",
@@ -616,6 +641,7 @@ export const PUBLISHER_ANALYSIS_TABLE_CONFIG = {
       name: "view_combined_event.publisher_analysis_parameter_details_2",
     },
   ],
+  units: [...UNITS_CONFIG]
 };
 
 export const COMPARE_VIEW_MORE_CONFIG = {
@@ -675,6 +701,8 @@ export const COMPARE_TABLE_CONFIG = {
   fillEmptyRows: true,
   dynamicColumns: true,
   dynamicRows: false,
+  currencyTargetKey: "view_combined_event_view_more.currency",
+  currencyValueKey: "value",
   columns: [
     {
       title: "Date",
@@ -707,6 +735,7 @@ export const COMPARE_TABLE_CONFIG = {
       name: "view_combined_event_view_more.compare_analysis_parameter_2",
     },
   ],
+  units: [...UNITS_CONFIG]
 };
 
 export const TIME_DISTRIBUTION_CONFIG_VIEW_MORE = {
@@ -852,6 +881,8 @@ export const GEOGRAPHIC_DISTRIBUTION_TABLE_CONFIG = {
   fillEmptyRows: true,
   dynamicColumns: true,
   dynamicRows: false,
+  currencyTargetKey: "view_tracking_event.currency",
+  currencyValueKey: "value",
   columns: [
     {
       title: "State",
@@ -869,6 +900,7 @@ export const GEOGRAPHIC_DISTRIBUTION_TABLE_CONFIG = {
       name: "view_tracking_event.rational_distribution_parameter",
     },
   ],
+  units: [...UNITS_CONFIG]
 };
 
 export const CURRENCY_KEYS = {
