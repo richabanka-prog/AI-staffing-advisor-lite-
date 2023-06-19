@@ -51,6 +51,7 @@ export const Table = styled.div`
     font-size: 0.9rem;
     font-weight: 500;
     white-space: nowrap;
+    text-transform: capitalize;
 
     &::first-letter {
       text-transform: uppercase;
