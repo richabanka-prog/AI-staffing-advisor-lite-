@@ -1,805 +1,938 @@
 export const SPEND_TRENDS_DATA = [
     {
         "view_combined_event.date": {
-            "value": "2023-05-01"
+            "value": "2023-06-01"
         },
         "view_combined_event.Spend": {
-            "value": 11410.935572296396,
-            "rendered": "11,410.94"
+            "value": 7861.239117197522,
+            "rendered": "7,861.24"
         },
         "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
+            "value": 1565000,
+            "rendered": "1,565,000",
+            "filterable_value": "1565000.0"
+        },
+        "view_combined_event.currency_rate": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
         },
         "cumulative_spend": {
-            "rendered": "11410.935572296396",
-            "value": 11410.935572296396
+            "rendered": "7861.239117197522",
+            "value": 7861.239117197522
         },
         "date_difference": {
             "rendered": "0",
             "value": 0
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "11410.935572296396",
-            "value": 11410.935572296396
+            "rendered": "7861.239117197522",
+            "value": 7861.239117197522
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-02"
+            "value": "2023-06-02"
         },
         "view_combined_event.Spend": {
-            "value": 12639.40001786265,
-            "rendered": "12,639.40"
+            "value": 4321.8877388383835,
+            "rendered": "4,321.89"
         },
         "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
+            "value": 1565000,
+            "rendered": "1,565,000",
+            "filterable_value": "1565000.0"
+        },
+        "view_combined_event.currency_rate": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
         },
         "cumulative_spend": {
-            "rendered": "24050.335590159048",
-            "value": 24050.335590159048
+            "rendered": "12183.126856035906",
+            "value": 12183.126856035906
         },
         "date_difference": {
             "rendered": "0",
             "value": 0
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "24050.335590159048",
-            "value": 24050.335590159048
+            "rendered": "12183.126856035906",
+            "value": 12183.126856035906
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-03"
+            "value": "2023-06-03"
         },
         "view_combined_event.Spend": {
-            "value": 15219.056819011625,
-            "rendered": "15,219.06"
+            "value": 5065.112492409926,
+            "rendered": "5,065.11"
         },
         "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
+            "value": 1565000,
+            "rendered": "1,565,000",
+            "filterable_value": "1565000.0"
+        },
+        "view_combined_event.currency_rate": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
         },
         "cumulative_spend": {
-            "rendered": "39269.39240917067",
-            "value": 39269.39240917067
+            "rendered": "17248.23934844583",
+            "value": 17248.23934844583
         },
         "date_difference": {
             "rendered": "0",
             "value": 0
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "39269.39240917067",
-            "value": 39269.39240917067
+            "rendered": "17248.23934844583",
+            "value": 17248.23934844583
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-04"
+            "value": "2023-06-04"
         },
         "view_combined_event.Spend": {
-            "value": 12293.097588456387,
-            "rendered": "12,293.10"
+            "value": 4457.9108765080555,
+            "rendered": "4,457.91"
         },
         "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
+            "value": 1565000,
+            "rendered": "1,565,000",
+            "filterable_value": "1565000.0"
+        },
+        "view_combined_event.currency_rate": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
         },
         "cumulative_spend": {
-            "rendered": "51562.48999762706",
-            "value": 51562.48999762706
+            "rendered": "21706.150224953886",
+            "value": 21706.150224953886
         },
         "date_difference": {
             "rendered": "0",
             "value": 0
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "51562.48999762706",
-            "value": 51562.48999762706
+            "rendered": "21706.150224953886",
+            "value": 21706.150224953886
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-05"
+            "value": "2023-06-05"
         },
         "view_combined_event.Spend": {
-            "value": 8410.431436529285,
-            "rendered": "8,410.43"
+            "value": 7065.709533898385,
+            "rendered": "7,065.71"
         },
         "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
+            "value": 1565000,
+            "rendered": "1,565,000",
+            "filterable_value": "1565000.0"
+        },
+        "view_combined_event.currency_rate": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
         },
         "cumulative_spend": {
-            "rendered": "59972.92143415635",
-            "value": 59972.92143415635
+            "rendered": "28771.85975885227",
+            "value": 28771.85975885227
         },
         "date_difference": {
             "rendered": "0",
             "value": 0
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "59972.92143415635",
-            "value": 59972.92143415635
+            "rendered": "28771.85975885227",
+            "value": 28771.85975885227
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-06"
+            "value": "2023-06-06"
         },
         "view_combined_event.Spend": {
-            "value": 5131.864399995553,
-            "rendered": "5,131.86"
+            "value": 6828.89690550505,
+            "rendered": "6,828.90"
         },
         "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
+            "value": 1565000,
+            "rendered": "1,565,000",
+            "filterable_value": "1565000.0"
+        },
+        "view_combined_event.currency_rate": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
         },
         "cumulative_spend": {
-            "rendered": "65104.7858341519",
-            "value": 65104.7858341519
+            "rendered": "35600.75666435732",
+            "value": 35600.75666435732
         },
         "date_difference": {
             "rendered": "0",
             "value": 0
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "65104.7858341519",
-            "value": 65104.7858341519
+            "rendered": "35600.75666435732",
+            "value": 35600.75666435732
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-07"
+            "value": "2023-06-07"
         },
         "view_combined_event.Spend": {
-            "value": 6983.807063975592,
-            "rendered": "6,983.81"
+            "value": 6753.500263838384,
+            "rendered": "6,753.50"
         },
         "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
+            "value": 1565000,
+            "rendered": "1,565,000",
+            "filterable_value": "1565000.0"
+        },
+        "view_combined_event.currency_rate": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
         },
         "cumulative_spend": {
-            "rendered": "72088.59289812749",
-            "value": 72088.59289812749
+            "rendered": "42354.256928195704",
+            "value": 42354.256928195704
         },
         "date_difference": {
             "rendered": "0",
             "value": 0
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "72088.59289812749",
-            "value": 72088.59289812749
+            "rendered": "42354.256928195704",
+            "value": 42354.256928195704
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-08"
+            "value": "2023-06-08"
         },
         "view_combined_event.Spend": {
-            "value": 9409.797226441939,
-            "rendered": "9,409.80"
+            "value": 5883.310462171717,
+            "rendered": "5,883.31"
         },
         "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
+            "value": 1565000,
+            "rendered": "1,565,000",
+            "filterable_value": "1565000.0"
+        },
+        "view_combined_event.currency_rate": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
         },
         "cumulative_spend": {
-            "rendered": "81498.39012456943",
-            "value": 81498.39012456943
+            "rendered": "48237.56739036742",
+            "value": 48237.56739036742
         },
         "date_difference": {
             "rendered": "0",
             "value": 0
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "81498.39012456943",
-            "value": 81498.39012456943
+            "rendered": "48237.56739036742",
+            "value": 48237.56739036742
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-09"
+            "value": "2023-06-09"
         },
         "view_combined_event.Spend": {
-            "value": 8321.167400000362,
-            "rendered": "8,321.17"
+            "value": 5011.096673838384,
+            "rendered": "5,011.10"
         },
         "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
+            "value": 1565000,
+            "rendered": "1,565,000",
+            "filterable_value": "1565000.0"
+        },
+        "view_combined_event.currency_rate": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
         },
         "cumulative_spend": {
-            "rendered": "89819.5575245698",
-            "value": 89819.5575245698
+            "rendered": "53248.664064205805",
+            "value": 53248.664064205805
         },
         "date_difference": {
             "rendered": "0",
             "value": 0
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "89819.5575245698",
-            "value": 89819.5575245698
+            "rendered": "53248.664064205805",
+            "value": 53248.664064205805
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-10"
+            "value": "2023-06-10"
         },
         "view_combined_event.Spend": {
-            "value": 9926.23574380494,
-            "rendered": "9,926.24"
+            "value": 4521.591823333333,
+            "rendered": "4,521.59"
         },
         "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
+            "value": 1565000,
+            "rendered": "1,565,000",
+            "filterable_value": "1565000.0"
+        },
+        "view_combined_event.currency_rate": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
         },
         "cumulative_spend": {
-            "rendered": "99745.79326837473",
-            "value": 99745.79326837473
+            "rendered": "57770.25588753914",
+            "value": 57770.25588753914
         },
         "date_difference": {
             "rendered": "0",
             "value": 0
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "99745.79326837473",
-            "value": 99745.79326837473
+            "rendered": "57770.25588753914",
+            "value": 57770.25588753914
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-11"
+            "value": "2023-06-11"
         },
         "view_combined_event.Spend": {
-            "value": 7522.2664224863875,
-            "rendered": "7,522.27"
+            "value": 4480.668081666667,
+            "rendered": "4,480.67"
         },
         "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
+            "value": 1565000,
+            "rendered": "1,565,000",
+            "filterable_value": "1565000.0"
+        },
+        "view_combined_event.currency_rate": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
         },
         "cumulative_spend": {
-            "rendered": "107268.05969086112",
-            "value": 107268.05969086112
+            "rendered": "62250.9239692058",
+            "value": 62250.9239692058
         },
         "date_difference": {
             "rendered": "0",
             "value": 0
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "107268.05969086112",
-            "value": 107268.05969086112
+            "rendered": "62250.9239692058",
+            "value": 62250.9239692058
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-12"
+            "value": "2023-06-12"
         },
         "view_combined_event.Spend": {
-            "value": 8531.224200022438,
-            "rendered": "8,531.22"
+            "value": 7134.877896985068,
+            "rendered": "7,134.88"
         },
         "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
+            "value": 1565000,
+            "rendered": "1,565,000",
+            "filterable_value": "1565000.0"
+        },
+        "view_combined_event.currency_rate": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
         },
         "cumulative_spend": {
-            "rendered": "115799.28389088355",
-            "value": 115799.28389088355
+            "rendered": "69385.80186619087",
+            "value": 69385.80186619087
         },
         "date_difference": {
             "rendered": "0",
             "value": 0
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "115799.28389088355",
-            "value": 115799.28389088355
+            "rendered": "69385.80186619087",
+            "value": 69385.80186619087
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-13"
+            "value": "2023-06-13"
         },
         "view_combined_event.Spend": {
-            "value": 9473.05704983617,
-            "rendered": "9,473.06"
+            "value": 6721.674488952963,
+            "rendered": "6,721.67"
         },
         "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
+            "value": 1565000,
+            "rendered": "1,565,000",
+            "filterable_value": "1565000.0"
+        },
+        "view_combined_event.currency_rate": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
         },
         "cumulative_spend": {
-            "rendered": "125272.34094071973",
-            "value": 125272.34094071973
+            "rendered": "76107.47635514384",
+            "value": 76107.47635514384
         },
         "date_difference": {
             "rendered": "0",
             "value": 0
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "125272.34094071973",
-            "value": 125272.34094071973
+            "rendered": "76107.47635514384",
+            "value": 76107.47635514384
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-14"
+            "value": "2023-06-14"
         },
         "view_combined_event.Spend": {
-            "value": 9071.726610354033,
-            "rendered": "9,071.73"
+            "value": 6151.743628838384,
+            "rendered": "6,151.74"
         },
         "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
+            "value": 1565000,
+            "rendered": "1,565,000",
+            "filterable_value": "1565000.0"
+        },
+        "view_combined_event.currency_rate": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
         },
         "cumulative_spend": {
-            "rendered": "134344.06755107376",
-            "value": 134344.06755107376
+            "rendered": "82259.21998398223",
+            "value": 82259.21998398223
         },
         "date_difference": {
             "rendered": "0",
             "value": 0
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "134344.06755107376",
-            "value": 134344.06755107376
+            "rendered": "82259.21998398223",
+            "value": 82259.21998398223
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-15"
+            "value": "2023-06-15"
         },
         "view_combined_event.Spend": {
-            "value": 18529.5959170873,
-            "rendered": "18,529.60"
+            "value": 5084.732156573968,
+            "rendered": "5,084.73"
         },
         "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
+            "value": 1565000,
+            "rendered": "1,565,000",
+            "filterable_value": "1565000.0"
+        },
+        "view_combined_event.currency_rate": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
         },
         "cumulative_spend": {
-            "rendered": "152873.66346816107",
-            "value": 152873.66346816107
+            "rendered": "87343.9521405562",
+            "value": 87343.9521405562
         },
         "date_difference": {
             "rendered": "0",
             "value": 0
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "152873.66346816107",
-            "value": 152873.66346816107
+            "rendered": "87343.9521405562",
+            "value": 87343.9521405562
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-16"
+            "value": "2023-06-16"
         },
         "view_combined_event.Spend": {
-            "value": 22351.87844816025,
-            "rendered": "22,351.88"
+            "value": 4146.92578040922,
+            "rendered": "4,146.93"
         },
         "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
+            "value": 1565000,
+            "rendered": "1,565,000",
+            "filterable_value": "1565000.0"
+        },
+        "view_combined_event.currency_rate": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
         },
         "cumulative_spend": {
-            "rendered": "175225.54191632132",
-            "value": 175225.54191632132
+            "rendered": "91490.87792096542",
+            "value": 91490.87792096542
         },
         "date_difference": {
             "rendered": "0",
             "value": 0
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "175225.54191632132",
-            "value": 175225.54191632132
+            "rendered": "91490.87792096542",
+            "value": 91490.87792096542
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-17"
+            "value": "2023-06-17"
         },
         "view_combined_event.Spend": {
-            "value": 16920.609598693987,
-            "rendered": "16,920.61"
+            "value": 3010.2593055050506,
+            "rendered": "3,010.26"
         },
         "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
+            "value": 1565000,
+            "rendered": "1,565,000",
+            "filterable_value": "1565000.0"
+        },
+        "view_combined_event.currency_rate": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
         },
         "cumulative_spend": {
-            "rendered": "192146.1515150153",
-            "value": 192146.1515150153
+            "rendered": "94501.13722647047",
+            "value": 94501.13722647047
         },
         "date_difference": {
             "rendered": "0",
             "value": 0
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "192146.1515150153",
-            "value": 192146.1515150153
+            "rendered": "94501.13722647047",
+            "value": 94501.13722647047
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-18"
+            "value": "2023-06-18"
         },
         "view_combined_event.Spend": {
-            "value": 13943.1877,
-            "rendered": "13,943.19"
+            "value": 3004.164997171717,
+            "rendered": "3,004.16"
         },
         "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
+            "value": 1565000,
+            "rendered": "1,565,000",
+            "filterable_value": "1565000.0"
+        },
+        "view_combined_event.currency_rate": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
         },
         "cumulative_spend": {
-            "rendered": "206089.33921501532",
-            "value": 206089.33921501532
+            "rendered": "97505.30222364218",
+            "value": 97505.30222364218
         },
         "date_difference": {
             "rendered": "0",
             "value": 0
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "206089.33921501532",
-            "value": 206089.33921501532
+            "rendered": "97505.30222364218",
+            "value": 97505.30222364218
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-19"
+            "value": "2023-06-19"
         },
         "view_combined_event.Spend": {
-            "value": 9681.06955,
-            "rendered": "9,681.07"
+            "value": 372.98900383838384,
+            "rendered": "372.99"
         },
         "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
+            "value": 1565000,
+            "rendered": "1,565,000",
+            "filterable_value": "1565000.0"
+        },
+        "view_combined_event.currency_rate": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
         },
         "cumulative_spend": {
-            "rendered": "215770.4087650153",
-            "value": 215770.4087650153
+            "rendered": "97878.29122748057",
+            "value": 97878.29122748057
         },
         "date_difference": {
             "rendered": "0",
             "value": 0
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "215770.4087650153",
-            "value": 215770.4087650153
+            "rendered": "97878.29122748057",
+            "value": 97878.29122748057
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-20"
-        },
-        "view_combined_event.Spend": {
-            "value": 8734.49704,
-            "rendered": "8,734.50"
-        },
-        "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
-        },
-        "cumulative_spend": {
-            "rendered": "224504.9058050153",
-            "value": 224504.9058050153
-        },
-        "date_difference": {
-            "rendered": "0",
-            "value": 0
-        },
-        "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
-        },
-        "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
-        },
-        "final_spend_calc": {
-            "rendered": "224504.9058050153",
-            "value": 224504.9058050153
-        },
-        "budget": {
-            "rendered": "328000",
-            "value": 328000
-        }
-    },
-    {
-        "view_combined_event.date": {
-            "value": "2023-05-21"
-        },
-        "view_combined_event.Spend": {
-            "value": 77.41,
-            "rendered": "77.41"
-        },
-        "client_info.total_client_budget": {
-            "value": 328000,
-            "rendered": "328,000",
-            "filterable_value": "328000.0"
-        },
-        "cumulative_spend": {
-            "rendered": "224582.3158050153",
-            "value": 224582.3158050153
-        },
-        "date_difference": {
-            "rendered": "0",
-            "value": 0
-        },
-        "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
-        },
-        "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
-        },
-        "final_spend_calc": {
-            "rendered": "224582.3158050153",
-            "value": 224582.3158050153
-        },
-        "budget": {
-            "rendered": "328000",
-            "value": 328000
-        }
-    },
-    {
-        "view_combined_event.date": {
-            "value": "2023-05-22"
+            "value": "2023-06-20"
         },
         "view_combined_event.Spend": {
             "value": null,
@@ -809,34 +942,46 @@ export const SPEND_TRENDS_DATA = [
             "value": null,
             "filterable_value": "NULL"
         },
+        "view_combined_event.currency_rate": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.currency": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
         "cumulative_spend": {
-            "rendered": "224582.3158050153",
-            "value": 224582.3158050153
+            "rendered": "97878.29122748057",
+            "value": 97878.29122748057
         },
         "date_difference": {
             "rendered": "1",
             "value": 1
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "236934.34317429113",
-            "value": 236934.34317429113
+            "rendered": "103810.3088776309",
+            "value": 103810.3088776309
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-23"
+            "value": "2023-06-21"
         },
         "view_combined_event.Spend": {
             "value": null,
@@ -846,34 +991,46 @@ export const SPEND_TRENDS_DATA = [
             "value": null,
             "filterable_value": "NULL"
         },
+        "view_combined_event.currency_rate": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.currency": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
         "cumulative_spend": {
-            "rendered": "224582.3158050153",
-            "value": 224582.3158050153
+            "rendered": "97878.29122748057",
+            "value": 97878.29122748057
         },
         "date_difference": {
             "rendered": "2",
             "value": 2
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "249286.370543567",
-            "value": 249286.370543567
+            "rendered": "109742.32652778125",
+            "value": 109742.32652778125
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-24"
+            "value": "2023-06-22"
         },
         "view_combined_event.Spend": {
             "value": null,
@@ -883,34 +1040,46 @@ export const SPEND_TRENDS_DATA = [
             "value": null,
             "filterable_value": "NULL"
         },
+        "view_combined_event.currency_rate": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.currency": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
         "cumulative_spend": {
-            "rendered": "224582.3158050153",
-            "value": 224582.3158050153
+            "rendered": "97878.29122748057",
+            "value": 97878.29122748057
         },
         "date_difference": {
             "rendered": "3",
             "value": 3
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "261638.39791284283",
-            "value": 261638.39791284283
+            "rendered": "115674.34417793158",
+            "value": 115674.34417793158
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-25"
+            "value": "2023-06-23"
         },
         "view_combined_event.Spend": {
             "value": null,
@@ -920,34 +1089,46 @@ export const SPEND_TRENDS_DATA = [
             "value": null,
             "filterable_value": "NULL"
         },
+        "view_combined_event.currency_rate": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.currency": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
         "cumulative_spend": {
-            "rendered": "224582.3158050153",
-            "value": 224582.3158050153
+            "rendered": "97878.29122748057",
+            "value": 97878.29122748057
         },
         "date_difference": {
             "rendered": "4",
             "value": 4
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "273990.42528211867",
-            "value": 273990.42528211867
+            "rendered": "121606.36182808192",
+            "value": 121606.36182808192
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-26"
+            "value": "2023-06-24"
         },
         "view_combined_event.Spend": {
             "value": null,
@@ -957,34 +1138,46 @@ export const SPEND_TRENDS_DATA = [
             "value": null,
             "filterable_value": "NULL"
         },
+        "view_combined_event.currency_rate": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.currency": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
         "cumulative_spend": {
-            "rendered": "224582.3158050153",
-            "value": 224582.3158050153
+            "rendered": "97878.29122748057",
+            "value": 97878.29122748057
         },
         "date_difference": {
             "rendered": "5",
             "value": 5
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "286342.45265139453",
-            "value": 286342.45265139453
+            "rendered": "127538.37947823225",
+            "value": 127538.37947823225
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-27"
+            "value": "2023-06-25"
         },
         "view_combined_event.Spend": {
             "value": null,
@@ -994,34 +1187,46 @@ export const SPEND_TRENDS_DATA = [
             "value": null,
             "filterable_value": "NULL"
         },
+        "view_combined_event.currency_rate": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.currency": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
         "cumulative_spend": {
-            "rendered": "224582.3158050153",
-            "value": 224582.3158050153
+            "rendered": "97878.29122748057",
+            "value": 97878.29122748057
         },
         "date_difference": {
             "rendered": "6",
             "value": 6
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "298694.48002067034",
-            "value": 298694.48002067034
+            "rendered": "133470.39712838258",
+            "value": 133470.39712838258
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-28"
+            "value": "2023-06-26"
         },
         "view_combined_event.Spend": {
             "value": null,
@@ -1031,34 +1236,46 @@ export const SPEND_TRENDS_DATA = [
             "value": null,
             "filterable_value": "NULL"
         },
+        "view_combined_event.currency_rate": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.currency": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
         "cumulative_spend": {
-            "rendered": "224582.3158050153",
-            "value": 224582.3158050153
+            "rendered": "97878.29122748057",
+            "value": 97878.29122748057
         },
         "date_difference": {
             "rendered": "7",
             "value": 7
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "311046.5073899462",
-            "value": 311046.5073899462
+            "rendered": "139402.41477853293",
+            "value": 139402.41477853293
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-29"
+            "value": "2023-06-27"
         },
         "view_combined_event.Spend": {
             "value": null,
@@ -1068,34 +1285,46 @@ export const SPEND_TRENDS_DATA = [
             "value": null,
             "filterable_value": "NULL"
         },
+        "view_combined_event.currency_rate": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.currency": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
         "cumulative_spend": {
-            "rendered": "224582.3158050153",
-            "value": 224582.3158050153
+            "rendered": "97878.29122748057",
+            "value": 97878.29122748057
         },
         "date_difference": {
             "rendered": "8",
             "value": 8
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "323398.53475922206",
-            "value": 323398.53475922206
+            "rendered": "145334.43242868327",
+            "value": 145334.43242868327
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-30"
+            "value": "2023-06-28"
         },
         "view_combined_event.Spend": {
             "value": null,
@@ -1105,34 +1334,46 @@ export const SPEND_TRENDS_DATA = [
             "value": null,
             "filterable_value": "NULL"
         },
+        "view_combined_event.currency_rate": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.currency": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
         "cumulative_spend": {
-            "rendered": "224582.3158050153",
-            "value": 224582.3158050153
+            "rendered": "97878.29122748057",
+            "value": 97878.29122748057
         },
         "date_difference": {
             "rendered": "9",
             "value": 9
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "335750.56212849787",
-            "value": 335750.56212849787
+            "rendered": "151266.45007883362",
+            "value": 151266.45007883362
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     },
     {
         "view_combined_event.date": {
-            "value": "2023-05-31"
+            "value": "2023-06-29"
         },
         "view_combined_event.Spend": {
             "value": null,
@@ -1142,33 +1383,93 @@ export const SPEND_TRENDS_DATA = [
             "value": null,
             "filterable_value": "NULL"
         },
+        "view_combined_event.currency_rate": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.currency": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
         "cumulative_spend": {
-            "rendered": "224582.3158050153",
-            "value": 224582.3158050153
+            "rendered": "97878.29122748057",
+            "value": 97878.29122748057
         },
         "date_difference": {
             "rendered": "10",
             "value": 10
         },
         "projected_spend": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
         },
         "slope": {
-            "rendered": "123520.27369275843",
-            "value": 123520.27369275843
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
         },
         "final_spend_calc": {
-            "rendered": "348102.58949777373",
-            "value": 348102.58949777373
+            "rendered": "157198.46772898393",
+            "value": 157198.46772898393
         },
         "budget": {
-            "rendered": "328000",
-            "value": 328000
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
+        }
+    },
+    {
+        "view_combined_event.date": {
+            "value": "2023-06-30"
+        },
+        "view_combined_event.Spend": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "client_info.total_client_budget": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.currency_rate": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.currency": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "cumulative_spend": {
+            "rendered": "97878.29122748057",
+            "value": 97878.29122748057
+        },
+        "date_difference": {
+            "rendered": "11",
+            "value": 11
+        },
+        "projected_spend": {
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
+        },
+        "slope": {
+            "rendered": "65252.194151653704",
+            "value": 65252.194151653704
+        },
+        "final_spend_calc": {
+            "rendered": "163130.48537913428",
+            "value": 163130.48537913428
+        },
+        "budget": {
+            "rendered": "1565000",
+            "value": 1565000
+        },
+        "currency": {
+            "rendered": "$",
+            "value": "$"
         }
     }
 ]
-
 export const PERFORMANCE_METRICS = [
     {
         "view_combined_event.campaignid": {
