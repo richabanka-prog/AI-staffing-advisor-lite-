@@ -12,7 +12,7 @@ export const SummaryWidgetWrapper = styled.div`
 export const Widget = styled.div`
   display: flex;
   width: 100%;
-  padding: 1.3rem 1rem;
+  padding: 1rem 1rem;
   background: #ffffff;
   border-bottom: 1px solid #e2e8f0;
   align-items: center;
@@ -83,7 +83,7 @@ export const EmptyData = styled.p`
 `;
 
 export const LabelInfo = styled.div`
-  margin-left: 0.6rem;
+  margin-left: 1.2rem;
 `;
 
 export const CalulatedInfo = styled.div`
@@ -91,10 +91,11 @@ export const CalulatedInfo = styled.div`
   align-items: center;
 `;
 
-export const DescriptionIcon = styled.img``;
+export const DescriptionIcon = styled.img`
+  margin-right: 0.25rem;
+`;
 
 export const Description = styled.span`
-  margin-left: 0.25rem;
   color: #6b7280;
   font-weight: 400;
   font-size: 0.75rem;
