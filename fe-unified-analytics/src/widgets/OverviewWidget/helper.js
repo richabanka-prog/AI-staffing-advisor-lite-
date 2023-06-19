@@ -51,7 +51,7 @@ export const parseOverviewData = (data) => {
     const diffObj = data[diffObjKey];
 
     if (diffObj.value === 0) {
-      overviewObj["description"] = "No change from previous";
+      overviewObj["description"] = "No change from last month";
     } else if (!!diffObj.value) {
       if (displayKey.includes("Spend")) {
         overviewObj["descriptionImgSrc"] =
