@@ -29,3 +29,7 @@ export { default as greenUp } from "./greenUp.svg";
 export { default as greenDown } from "./greenDown.svg";
 export { default as redUp } from "./redUp.svg";
 export { default as redDown } from "./redDown.svg";
+export { default as chf } from "./chf.svg";
+export { default as euro } from "./euro.svg";
+export { default as gbp } from "./gbp.svg";
+export { default as rupee } from "./rupee.svg";

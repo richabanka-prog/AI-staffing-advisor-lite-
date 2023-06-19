@@ -32,16 +32,18 @@ const NavBar = ({
           setIsFilterUpdated={setIsFilterUpdated}
         />
       ) : null}
-      <ProfileContainer>
-        <ProfileLogo
-          username={username}
-          lookerFilter={lookerFilter}
-          setLookerFilter={setLookerFilter}
-          supportedCurrencies={supportedCurrencies}
-          primaryCurrency={primaryCurrency}
-          timezone={timezone}
-        />
-      </ProfileContainer>
+      {!!username ? (
+        <ProfileContainer>
+          <ProfileLogo
+            username={username}
+            lookerFilter={lookerFilter}
+            setLookerFilter={setLookerFilter}
+            supportedCurrencies={supportedCurrencies}
+            primaryCurrency={primaryCurrency}
+            timezone={timezone}
+          />
+        </ProfileContainer>
+      ) : null}
     </NavBarContainer>
   );
 };
