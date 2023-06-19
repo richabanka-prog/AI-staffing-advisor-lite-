@@ -18,10 +18,12 @@ const SubheaderData = ({ lookerFilter, entityCountData }) => {
 
   return (
     <SubheaderDataContainer>
-      {stats.map((statSectionData) => (
+      {stats.map((statSectionData, index1) => (
         <SubheaderDataContainerDiv>
-          {statSectionData.list.map((stat) => (
-            <SubheaderDataDiv>
+          {statSectionData.list.map((stat, index2) => (
+            <SubheaderDataDiv
+              className={index1 === 0 && index2 === 0 ? "first-child" : ""}
+            >
               <SubheaderDataLabel>{stat.label}</SubheaderDataLabel>
               <SubheaderDataValue>
                 {stat.value.toLocaleString()}

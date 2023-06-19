@@ -38,13 +38,17 @@ const MainSummaryWidget = ({ data }) => {
             <Icon name={item.title.toLowerCase()} />
             <LabelInfo>
               <Label>{item.title}</Label>
-              <CalulatedInfo>
-                <DescriptionIcon
-                  src={item.descriptionImgSrc}
-                  alt={item.title}
-                />
-                <Description>{item.description}</Description>
-              </CalulatedInfo>
+              {item.description ? (
+                <CalulatedInfo>
+                  {item.descriptionImgSrc ? (
+                    <DescriptionIcon
+                      src={item.descriptionImgSrc}
+                      alt={item.title}
+                    />
+                  ) : null}
+                  <Description>{item.description}</Description>
+                </CalulatedInfo>
+              ) : null}
             </LabelInfo>
             {/* <ValueH6>{e.stats}</ValueH6> */}
           </Span>
