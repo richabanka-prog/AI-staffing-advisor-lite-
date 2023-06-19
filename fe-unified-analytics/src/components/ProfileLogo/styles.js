@@ -151,4 +151,8 @@ export const TimezoneItem = styled.div`
   align-items: center;
   letter-spacing: -0.028px;
   line-height: 1.25rem;
+
+  .time-zone {
+    font-weight: 600;
+  }
 `;
