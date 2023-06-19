@@ -126,7 +126,7 @@ const ProfileLogo = ({
     }
 
     const currencySubmenuList = supportedCurrencies.map((currency) => ({
-      text: CURRENCY_LIST_OBJ[currency].currencyName,
+      text: `${CURRENCY_LIST_OBJ[currency].currencyName} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`,
       isSelected: isSelectedCurrency(CURRENCY_LIST_OBJ[currency].currencyKey),
       onClick: (event) => {
         event.stopPropagation();

@@ -101,3 +101,8 @@ export const Description = styled.span`
   font-size: 0.75rem;
   line-height: 0.9rem;
 `;
+
+export const OverwidgetDataContainer = styled.div`
+  height: 290px;
+  overflow: scroll;
+`;
