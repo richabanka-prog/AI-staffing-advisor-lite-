@@ -19,7 +19,7 @@ export const Widget = styled.div`
   justify-content: space-between;
   gap: 0.6rem;
 
-  &:nth-child(even) {
+  &:nth-child(odd) {
     background-color: #f7fafc;
   }
 
