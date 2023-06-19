@@ -99,31 +99,38 @@ const PerformanceMetrics = ({
             },
             {
               id: 5,
-              element: campaign.clicks === "N/A" ? "-" : campaign.clicks,
+              element:
+                campaign.pacing === "N/A" || campaign.pacing === 0
+                  ? "-"
+                  : campaign.pacing,
             },
             {
               id: 6,
-              element: campaign.cpc !== "N/A" ? campaign.cpc : "-",
+              element: campaign.clicks === "N/A" ? "-" : campaign.clicks,
             },
             {
               id: 7,
-              element: campaign.applies === "N/A" ? "-" : campaign.applies,
+              element: campaign.cpc !== "N/A" ? campaign.cpc : "-",
             },
             {
               id: 8,
-              element: campaign.cpa !== "N/A" ? campaign.cpa : "-",
+              element: campaign.applies === "N/A" ? "-" : campaign.applies,
             },
             {
               id: 9,
+              element: campaign.cpa !== "N/A" ? campaign.cpa : "-",
+            },
+            {
+              id: 10,
               // element: campaign.cta !== "N/A" ? campaign.cta : "-",
               element: campaign.cta || "-",
             },
             {
-              id: 10,
+              id: 11,
               element: campaign.hires === "N/A" ? "-" : campaign.hires,
             },
             {
-              id: 11,
+              id: 12,
               element: campaign.cph === "N/A" ? "-" : campaign.cph,
             },
           ],
@@ -141,7 +148,7 @@ const PerformanceMetrics = ({
       return tData.map((item) => ({
         id: item.id,
         elements: item.elements.filter(
-          (_, index) => index !== 2 && index !== 3
+          (_, index) => index !== 2 && index !== 3 && index !== 4
         ),
       }));
     }
@@ -165,7 +172,7 @@ const PerformanceMetrics = ({
     ) {
       return cols;
     }
-    return cols.filter((_, index) => index !== 2 && index !== 3);
+    return cols.filter((_, index) => index !== 2 && index !== 3 && index !== 4);
   }, [metricOption, appliedDateFilter]);
 
   useEffect(() => {
