@@ -1473,30 +1473,31 @@ export const SPEND_TRENDS_DATA = [
 export const PERFORMANCE_METRICS = [
     {
         "view_combined_event.campaignid": {
-            "value": "5e709e00-06c2-4d3e-8d75-1e911e3b2881",
-            "filterable_value": "\"5e709e00-06c2-4d3e-8d75-1e911e3b2881\""
+            "value": "2c694c9e-f294-459d-8d9f-8c169f941456",
+            "filterable_value": "\"2c694c9e-f294-459d-8d9f-8c169f941456\""
         },
         "campaign_info.campaign_name": {
-            "value": "Corporate"
+            "value": "Z-2022 - Tech ",
+            "filterable_value": "\"Z-2022 - Tech \""
         },
         "campaign_info.campaign_status": {
             "value": "P"
         },
         "view_combined_event.Clicks": {
-            "value": 1,
-            "rendered": "1"
+            "value": 6,
+            "rendered": "6"
         },
         "view_combined_event.Applies": {
-            "value": 1,
-            "rendered": "1"
+            "value": 7,
+            "rendered": "7"
         },
         "view_combined_event.CPC": {
-            "value": 3.44,
-            "rendered": "3.44"
+            "value": 7.651666666666665,
+            "rendered": "7.65"
         },
         "view_combined_event.CPA": {
-            "value": 3.44,
-            "rendered": "3.44"
+            "value": 6.558571428571427,
+            "rendered": "6.56"
         },
         "view_combined_event.Hires": {
             "value": null,
@@ -1507,115 +1508,67 @@ export const PERFORMANCE_METRICS = [
             "filterable_value": "NULL"
         },
         "view_combined_event.Spend": {
-            "value": 3.44,
-            "rendered": "3.44"
+            "value": 45.90999999999999,
+            "rendered": "45.91"
         },
         "view_combined_event.sorting_dimension1": {
-            "value": -1
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 16500,
-            "rendered": "16,500",
-            "filterable_value": "16500.0"
+            "value": -6
         },
         "view_combined_event.CTA": {
-            "value": 100,
-            "rendered": "100.00%",
-            "filterable_value": "100.0"
+            "value": 116.666667,
+            "rendered": "116.67%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 7.651666666666665,
+            "rendered": "7.65"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 45.90999999999999
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 6.558571428571427,
+            "rendered": "6.56"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 1,
+            "filterable_value": "1.0"
         },
         "budget": {
-            "rendered": "16500",
-            "value": 16500
+            "rendered": "1",
+            "value": 1
         },
         "name": {
-            "rendered": "Corporate",
-            "value": "Corporate"
+            "rendered": "Z-2022 - Tech ",
+            "value": "Z-2022 - Tech "
         },
         "status": {
             "rendered": "P",
             "value": "P"
         },
         "projected_spend": {
-            "rendered": "5.332",
-            "value": 5.332
+            "rendered": "72.48947368421051",
+            "value": 72.48947368421051
+        },
+        "pacing": {
+            "rendered": "7,248.95%",
+            "value": 72.48947368421051
         }
     },
     {
         "view_combined_event.campaignid": {
-            "value": "e43ab35a-ece3-455a-b71b-98f0591ee38a",
-            "filterable_value": "\"e43ab35a-ece3-455a-b71b-98f0591ee38a\""
+            "value": "52b5f8b4-97e5-4a7d-b9bd-c9ee69f65291",
+            "filterable_value": "\"52b5f8b4-97e5-4a7d-b9bd-c9ee69f65291\""
         },
         "campaign_info.campaign_name": {
-            "value": "Schulenburg_Boost Jobs",
-            "filterable_value": "\"Schulenburg_Boost Jobs\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 5,
-            "rendered": "5"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.5714319999999999,
-            "rendered": "0.57"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2.85716,
-            "rendered": "2.86"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -5
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 3500,
-            "rendered": "3,500",
-            "filterable_value": "3500.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "3500",
-            "value": 3500
-        },
-        "name": {
-            "rendered": "Schulenburg_Boost Jobs",
-            "value": "Schulenburg_Boost Jobs"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "4.428598",
-            "value": 4.428598
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6cb7529e-884e-48dd-bed6-2c18414d6b72$campaign$default",
-            "filterable_value": "\"6cb7529e-884e-48dd-bed6-2c18414d6b72$campaign$default\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Default Campaign"
+            "value": "Z-2022 - LOG (Logistics)",
+            "filterable_value": "\"Z-2022 - LOG (Logistics)\""
         },
         "campaign_info.campaign_status": {
             "value": "P"
@@ -1625,16 +1578,16 @@ export const PERFORMANCE_METRICS = [
             "rendered": "7"
         },
         "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 2,
+            "rendered": "2"
         },
         "view_combined_event.CPC": {
-            "value": 2.1471428571428572,
-            "rendered": "2.15"
+            "value": 1.0071428571428571,
+            "rendered": "1.01"
         },
         "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 3.525,
+            "rendered": "3.53"
         },
         "view_combined_event.Hires": {
             "value": null,
@@ -1645,64 +1598,86 @@ export const PERFORMANCE_METRICS = [
             "filterable_value": "NULL"
         },
         "view_combined_event.Spend": {
-            "value": 15.030000000000001,
-            "rendered": "15.03"
+            "value": 7.05,
+            "rendered": "7.05"
         },
         "view_combined_event.sorting_dimension1": {
             "value": -7
         },
-        "campaign_info.total_campaign_budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
         "view_combined_event.CTA": {
+            "value": 28.571429,
+            "rendered": "28.57%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 1.0071428571428571,
+            "rendered": "1.01"
+        },
+        "view_combined_event.CPH_converted": {
             "value": null,
             "filterable_value": "NULL"
         },
+        "view_combined_event.Spend_converted": {
+            "value": 7.05
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 3.525,
+            "rendered": "3.53"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
         "budget": {
-            "rendered": "0",
-            "value": 0
+            "rendered": "1",
+            "value": 1
         },
         "name": {
-            "rendered": "Default Campaign",
-            "value": "Default Campaign"
+            "rendered": "Z-2022 - LOG (Logistics)",
+            "value": "Z-2022 - LOG (Logistics)"
         },
         "status": {
             "rendered": "P",
             "value": "P"
         },
         "projected_spend": {
-            "rendered": "23.2965",
-            "value": 23.2965
+            "rendered": "11.131578947368421",
+            "value": 11.131578947368421
+        },
+        "pacing": {
+            "rendered": "1,113.16%",
+            "value": 11.131578947368421
         }
     },
     {
         "view_combined_event.campaignid": {
-            "value": "8f8d52b7-93cc-49d9-a94b-20034d573f7e",
-            "filterable_value": "\"8f8d52b7-93cc-49d9-a94b-20034d573f7e\""
+            "value": "3719c043-b69e-484b-965c-fc2687ac3db4",
+            "filterable_value": "\"3719c043-b69e-484b-965c-fc2687ac3db4\""
         },
         "campaign_info.campaign_name": {
-            "value": "Zip 36867 - 35020 (Alabama)",
-            "filterable_value": "\"Zip 36867 - 35020 (Alabama)\""
+            "value": "Z-2022 - Medical and Science",
+            "filterable_value": "\"Z-2022 - Medical and Science\""
         },
         "campaign_info.campaign_status": {
             "value": "P"
         },
         "view_combined_event.Clicks": {
-            "value": 1230,
-            "rendered": "1,230"
+            "value": 8,
+            "rendered": "8"
         },
         "view_combined_event.Applies": {
-            "value": 91,
-            "rendered": "91"
+            "value": 4,
+            "rendered": "4"
         },
         "view_combined_event.CPC": {
-            "value": 3.2924366666666667,
-            "rendered": "3.29"
+            "value": 4.407916666666666,
+            "rendered": "4.41"
         },
         "view_combined_event.CPA": {
-            "value": 44.502165934065935,
-            "rendered": "44.5"
+            "value": 8.815833333333332,
+            "rendered": "8.82"
         },
         "view_combined_event.Hires": {
             "value": null,
@@ -1713,134 +1688,268 @@ export const PERFORMANCE_METRICS = [
             "filterable_value": "NULL"
         },
         "view_combined_event.Spend": {
-            "value": 4049.6971,
-            "rendered": "4,049.70"
+            "value": 35.26333333333333,
+            "rendered": "35.26"
         },
         "view_combined_event.sorting_dimension1": {
-            "value": -1230,
-            "rendered": "-1,230"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 4000,
-            "rendered": "4,000",
-            "filterable_value": "4000.0"
+            "value": -8
         },
         "view_combined_event.CTA": {
-            "value": 7.398374,
-            "rendered": "7.40%"
+            "value": 50,
+            "rendered": "50.00%",
+            "filterable_value": "50.0"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 4.407916666666666,
+            "rendered": "4.41"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 35.26333333333333
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 8.815833333333332,
+            "rendered": "8.82"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 1,
+            "filterable_value": "1.0"
         },
         "budget": {
-            "rendered": "4000",
-            "value": 4000
+            "rendered": "1",
+            "value": 1
         },
         "name": {
-            "rendered": "Zip 36867 - 35020 (Alabama)",
-            "value": "Zip 36867 - 35020 (Alabama)"
+            "rendered": "Z-2022 - Medical and Science",
+            "value": "Z-2022 - Medical and Science"
         },
         "status": {
             "rendered": "P",
             "value": "P"
         },
         "projected_spend": {
-            "rendered": "6277.030505",
-            "value": 6277.030505
+            "rendered": "55.67894736842104",
+            "value": 55.67894736842104
+        },
+        "pacing": {
+            "rendered": "5,567.89%",
+            "value": 55.67894736842104
         }
     },
     {
         "view_combined_event.campaignid": {
-            "value": "c1e2d9d3-1dd8-4968-a5ed-1f21d96ff935",
-            "filterable_value": "\"c1e2d9d3-1dd8-4968-a5ed-1f21d96ff935\""
+            "value": "4487fea0-1e99-448c-9917-ecb78c525475",
+            "filterable_value": "\"4487fea0-1e99-448c-9917-ecb78c525475\""
         },
         "campaign_info.campaign_name": {
-            "value": "Aged Reqs"
+            "value": "Z-2022 - MSP (MSP / Customer Excellence)",
+            "filterable_value": "\"Z-2022 - MSP (MSP / Customer Excellence)\""
         },
         "campaign_info.campaign_status": {
             "value": "P"
         },
         "view_combined_event.Clicks": {
-            "value": 1673,
-            "rendered": "1,673"
+            "value": 17,
+            "rendered": "17"
         },
         "view_combined_event.Applies": {
+            "value": 2,
+            "rendered": "2"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.6474509803921569,
+            "rendered": "0.65"
+        },
+        "view_combined_event.CPA": {
+            "value": 5.503333333333333,
+            "rendered": "5.5"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 11.006666666666666,
+            "rendered": "11.01"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -17
+        },
+        "view_combined_event.CTA": {
+            "value": 11.764706,
+            "rendered": "11.76%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.6474509803921569,
+            "rendered": "0.65"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 11.006666666666666
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 5.503333333333333,
+            "rendered": "5.5"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "budget": {
+            "rendered": "1",
+            "value": 1
+        },
+        "name": {
+            "rendered": "Z-2022 - MSP (MSP / Customer Excellence)",
+            "value": "Z-2022 - MSP (MSP / Customer Excellence)"
+        },
+        "status": {
+            "rendered": "P",
+            "value": "P"
+        },
+        "projected_spend": {
+            "rendered": "17.378947368421052",
+            "value": 17.378947368421052
+        },
+        "pacing": {
+            "rendered": "1,737.89%",
+            "value": 17.378947368421052
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "235d0a55-8cb3-4d4c-81a3-f37a6e0680af",
+            "filterable_value": "\"235d0a55-8cb3-4d4c-81a3-f37a6e0680af\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "Z-2022 - PFI (Professional Finance and Insurance)",
+            "filterable_value": "\"Z-2022 - PFI (Professional Finance and Insurance)\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "P"
+        },
+        "view_combined_event.Clicks": {
+            "value": 20,
+            "rendered": "20"
+        },
+        "view_combined_event.Applies": {
+            "value": 12,
+            "rendered": "12"
+        },
+        "view_combined_event.CPC": {
+            "value": 5.178833333333333,
+            "rendered": "5.18"
+        },
+        "view_combined_event.CPA": {
+            "value": 8.631388888888889,
+            "rendered": "8.63"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 103.57666666666667,
+            "rendered": "103.58"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -20
+        },
+        "view_combined_event.CTA": {
             "value": 60,
-            "rendered": "60"
+            "rendered": "60.00%",
+            "filterable_value": "60.0"
         },
-        "view_combined_event.CPC": {
-            "value": 1.4434648336321978,
-            "rendered": "1.44"
+        "view_combined_event.currency": {
+            "value": "$"
         },
-        "view_combined_event.CPA": {
-            "value": 40.24861111111112,
-            "rendered": "40.25"
+        "view_combined_event.CPC_converted": {
+            "value": 5.178833333333333,
+            "rendered": "5.18"
         },
-        "view_combined_event.Hires": {
+        "view_combined_event.CPH_converted": {
             "value": null,
             "filterable_value": "NULL"
         },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
+        "view_combined_event.Spend_converted": {
+            "value": 103.57666666666667
         },
-        "view_combined_event.Spend": {
-            "value": 2414.916666666667,
-            "rendered": "2,414.92"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1673,
-            "rendered": "-1,673"
+        "view_combined_event.CPA_converted": {
+            "value": 8.631388888888889,
+            "rendered": "8.63"
         },
         "campaign_info.total_campaign_budget": {
-            "value": 10000,
-            "rendered": "10,000",
-            "filterable_value": "10000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 3.586372,
-            "rendered": "3.59%"
+            "value": 1,
+            "filterable_value": "1.0"
         },
         "budget": {
-            "rendered": "10000",
-            "value": 10000
+            "rendered": "1",
+            "value": 1
         },
         "name": {
-            "rendered": "Aged Reqs",
-            "value": "Aged Reqs"
+            "rendered": "Z-2022 - PFI (Professional Finance and Insurance)",
+            "value": "Z-2022 - PFI (Professional Finance and Insurance)"
         },
         "status": {
             "rendered": "P",
             "value": "P"
         },
         "projected_spend": {
-            "rendered": "3743.1208333333334",
-            "value": 3743.1208333333334
+            "rendered": "163.5421052631579",
+            "value": 163.5421052631579
+        },
+        "pacing": {
+            "rendered": "16,354.21%",
+            "value": 163.5421052631579
         }
     },
     {
         "view_combined_event.campaignid": {
-            "value": "4ee1cf01-8179-4583-a933-fe19b21d82f0",
-            "filterable_value": "\"4ee1cf01-8179-4583-a933-fe19b21d82f0\""
+            "value": "97380ade-55c3-4aba-9acd-d91335f5d8b6",
+            "filterable_value": "\"97380ade-55c3-4aba-9acd-d91335f5d8b6\""
         },
         "campaign_info.campaign_name": {
-            "value": "Anthem and RevCog"
+            "value": "Z-2022 - Search",
+            "filterable_value": "\"Z-2022 - Search\""
         },
         "campaign_info.campaign_status": {
             "value": "P"
         },
         "view_combined_event.Clicks": {
-            "value": 2553,
-            "rendered": "2,553"
+            "value": 33,
+            "rendered": "33"
         },
         "view_combined_event.Applies": {
-            "value": 106,
-            "rendered": "106"
+            "value": 8,
+            "rendered": "8"
         },
         "view_combined_event.CPC": {
-            "value": 1.056328692667823,
-            "rendered": "1.06"
+            "value": 5.292929292929292,
+            "rendered": "5.29"
         },
         "view_combined_event.CPA": {
-            "value": 25.441576909254266,
-            "rendered": "25.44"
+            "value": 21.833333333333332,
+            "rendered": "21.83"
         },
         "view_combined_event.Hires": {
             "value": null,
@@ -1851,65 +1960,86 @@ export const PERFORMANCE_METRICS = [
             "filterable_value": "NULL"
         },
         "view_combined_event.Spend": {
-            "value": 2696.807152380952,
-            "rendered": "2,696.81"
+            "value": 174.66666666666666,
+            "rendered": "174.67"
         },
         "view_combined_event.sorting_dimension1": {
-            "value": -2553,
-            "rendered": "-2,553"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 6000,
-            "rendered": "6,000",
-            "filterable_value": "6000.0"
+            "value": -33
         },
         "view_combined_event.CTA": {
-            "value": 4.151978,
-            "rendered": "4.15%"
+            "value": 24.242424,
+            "rendered": "24.24%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 5.292929292929292,
+            "rendered": "5.29"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 174.66666666666666
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 21.833333333333332,
+            "rendered": "21.83"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 1,
+            "filterable_value": "1.0"
         },
         "budget": {
-            "rendered": "6000",
-            "value": 6000
+            "rendered": "1",
+            "value": 1
         },
         "name": {
-            "rendered": "Anthem and RevCog",
-            "value": "Anthem and RevCog"
+            "rendered": "Z-2022 - Search",
+            "value": "Z-2022 - Search"
         },
         "status": {
             "rendered": "P",
             "value": "P"
         },
         "projected_spend": {
-            "rendered": "4180.051086190476",
-            "value": 4180.051086190476
+            "rendered": "275.7894736842105",
+            "value": 275.7894736842105
+        },
+        "pacing": {
+            "rendered": "27,578.95%",
+            "value": 275.7894736842105
         }
     },
     {
         "view_combined_event.campaignid": {
-            "value": "9fddbbaf-70d3-4b52-82e8-528d490323dd",
-            "filterable_value": "\"9fddbbaf-70d3-4b52-82e8-528d490323dd\""
+            "value": "91ead8f9-ef4d-4429-b812-3bbf05a68389",
+            "filterable_value": "\"91ead8f9-ef4d-4429-b812-3bbf05a68389\""
         },
         "campaign_info.campaign_name": {
-            "value": "Nimble"
+            "value": "Z-2022 - RCG (Retail Consumer Goods)",
+            "filterable_value": "\"Z-2022 - RCG (Retail Consumer Goods)\""
         },
         "campaign_info.campaign_status": {
-            "value": "A"
+            "value": "P"
         },
         "view_combined_event.Clicks": {
-            "value": 7774,
-            "rendered": "7,774"
+            "value": 121,
+            "rendered": "121"
         },
         "view_combined_event.Applies": {
-            "value": 1309,
-            "rendered": "1,309"
+            "value": 44,
+            "rendered": "44"
         },
         "view_combined_event.CPC": {
-            "value": 1.0623175639310523,
-            "rendered": "1.06"
+            "value": 0.8031129476584022,
+            "rendered": "0.8"
         },
         "view_combined_event.CPA": {
-            "value": 6.30898146829641,
-            "rendered": "6.31"
+            "value": 2.2085606060606064,
+            "rendered": "2.21"
         },
         "view_combined_event.Hires": {
             "value": null,
@@ -1920,66 +2050,86 @@ export const PERFORMANCE_METRICS = [
             "filterable_value": "NULL"
         },
         "view_combined_event.Spend": {
-            "value": 8258.456742,
-            "rendered": "8,258.46"
+            "value": 97.17666666666668,
+            "rendered": "97.18"
         },
         "view_combined_event.sorting_dimension1": {
-            "value": -7774,
-            "rendered": "-7,774"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 4000,
-            "rendered": "4,000",
-            "filterable_value": "4000.0"
+            "value": -121
         },
         "view_combined_event.CTA": {
-            "value": 16.838179,
-            "rendered": "16.84%"
+            "value": 36.363636,
+            "rendered": "36.36%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.8031129476584022,
+            "rendered": "0.8"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 97.17666666666668
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 2.2085606060606064,
+            "rendered": "2.21"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 1,
+            "filterable_value": "1.0"
         },
         "budget": {
-            "rendered": "4000",
-            "value": 4000
+            "rendered": "1",
+            "value": 1
         },
         "name": {
-            "rendered": "Nimble",
-            "value": "Nimble"
+            "rendered": "Z-2022 - RCG (Retail Consumer Goods)",
+            "value": "Z-2022 - RCG (Retail Consumer Goods)"
         },
         "status": {
-            "rendered": "A",
-            "value": "A"
+            "rendered": "P",
+            "value": "P"
         },
         "projected_spend": {
-            "rendered": "12800.6079501",
-            "value": 12800.6079501
+            "rendered": "153.43684210526317",
+            "value": 153.43684210526317
+        },
+        "pacing": {
+            "rendered": "15,343.68%",
+            "value": 153.43684210526317
         }
     },
     {
         "view_combined_event.campaignid": {
-            "value": "6ce2550a-c794-4771-9c4e-6dd09dbf8eb2",
-            "filterable_value": "\"6ce2550a-c794-4771-9c4e-6dd09dbf8eb2\""
+            "value": "6729c0c3-3843-4bc6-a6c5-374685446ec3",
+            "filterable_value": "\"6729c0c3-3843-4bc6-a6c5-374685446ec3\""
         },
         "campaign_info.campaign_name": {
-            "value": "Claims/CSR/ICS + Bilingual\t\t",
-            "filterable_value": "\"Claims/CSR/ICS + Bilingual\t\t\""
+            "value": "Z-2022 - MAT (Manufacturing Automotive Transportation)",
+            "filterable_value": "\"Z-2022 - MAT (Manufacturing Automotive Transportation)\""
         },
         "campaign_info.campaign_status": {
-            "value": "A"
+            "value": "P"
         },
         "view_combined_event.Clicks": {
-            "value": 40011,
-            "rendered": "40,011"
+            "value": 194,
+            "rendered": "194"
         },
         "view_combined_event.Applies": {
-            "value": 2418,
-            "rendered": "2,418"
+            "value": 70,
+            "rendered": "70"
         },
         "view_combined_event.CPC": {
-            "value": 3.339943467492962,
-            "rendered": "3.34"
+            "value": 1.3634536082474227,
+            "rendered": "1.36"
         },
         "view_combined_event.CPA": {
-            "value": 55.26653353095984,
-            "rendered": "55.27"
+            "value": 3.7787142857142855,
+            "rendered": "3.78"
         },
         "view_combined_event.Hires": {
             "value": null,
@@ -1990,66 +2140,86 @@ export const PERFORMANCE_METRICS = [
             "filterable_value": "NULL"
         },
         "view_combined_event.Spend": {
-            "value": 133634.4780778609,
-            "rendered": "133,634.48"
+            "value": 264.51,
+            "rendered": "264.51"
         },
         "view_combined_event.sorting_dimension1": {
-            "value": -40011,
-            "rendered": "-40,011"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 80000,
-            "rendered": "80,000",
-            "filterable_value": "80000.0"
+            "value": -194
         },
         "view_combined_event.CTA": {
-            "value": 6.043338,
-            "rendered": "6.04%"
+            "value": 36.082474,
+            "rendered": "36.08%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 1.3634536082474227,
+            "rendered": "1.36"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 264.51
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 3.7787142857142855,
+            "rendered": "3.78"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 1,
+            "filterable_value": "1.0"
         },
         "budget": {
-            "rendered": "80000",
-            "value": 80000
+            "rendered": "1",
+            "value": 1
         },
         "name": {
-            "rendered": "Claims/CSR/ICS + Bilingual\t\t",
-            "value": "Claims/CSR/ICS + Bilingual\t\t"
+            "rendered": "Z-2022 - MAT (Manufacturing Automotive Transportation)",
+            "value": "Z-2022 - MAT (Manufacturing Automotive Transportation)"
         },
         "status": {
-            "rendered": "A",
-            "value": "A"
+            "rendered": "P",
+            "value": "P"
         },
         "projected_spend": {
-            "rendered": "207133.44102068437",
-            "value": 207133.44102068437
+            "rendered": "417.6473684210526",
+            "value": 417.6473684210526
+        },
+        "pacing": {
+            "rendered": "41,764.74%",
+            "value": 417.6473684210526
         }
     },
     {
         "view_combined_event.campaignid": {
-            "value": "b0f912ef-070b-4d2b-9d29-026b4b97edbd",
-            "filterable_value": "\"b0f912ef-070b-4d2b-9d29-026b4b97edbd\""
+            "value": "dbd2892b-ba08-4a24-9337-218d0fa819a6",
+            "filterable_value": "\"dbd2892b-ba08-4a24-9337-218d0fa819a6\""
         },
         "campaign_info.campaign_name": {
-            "value": "Sales (Auto, MOAT, and Special)\t\t",
-            "filterable_value": "\"Sales (Auto, MOAT, and Special)\t\t\""
+            "value": "Search - Project Delivery",
+            "filterable_value": "\"Search - Project Delivery\""
         },
         "campaign_info.campaign_status": {
             "value": "A"
         },
         "view_combined_event.Clicks": {
-            "value": 42600,
-            "rendered": "42,600"
+            "value": 201,
+            "rendered": "201"
         },
         "view_combined_event.Applies": {
-            "value": 2715,
-            "rendered": "2,715"
+            "value": 27,
+            "rendered": "27"
         },
         "view_combined_event.CPC": {
-            "value": 3.8879605941892392,
-            "rendered": "3.89"
+            "value": 0.17791044776119402,
+            "rendered": "0.18"
         },
         "view_combined_event.CPA": {
-            "value": 61.00446457180906,
-            "rendered": "61."
+            "value": 1.3244444444444443,
+            "rendered": "1.32"
         },
         "view_combined_event.Hires": {
             "value": null,
@@ -2060,66 +2230,538 @@ export const PERFORMANCE_METRICS = [
             "filterable_value": "NULL"
         },
         "view_combined_event.Spend": {
-            "value": 165627.1213124616,
-            "rendered": "165,627.12"
+            "value": 35.76,
+            "rendered": "35.76"
         },
         "view_combined_event.sorting_dimension1": {
-            "value": -42600,
-            "rendered": "-42,600"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 69604,
-            "rendered": "69,604",
-            "filterable_value": "69604.0"
+            "value": -201
         },
         "view_combined_event.CTA": {
-            "value": 6.373239,
-            "rendered": "6.37%"
+            "value": 13.432836,
+            "rendered": "13.43%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.17791044776119402,
+            "rendered": "0.18"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 35.76
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 1.3244444444444443,
+            "rendered": "1.32"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 1640.34,
+            "rendered": "1,640.34"
         },
         "budget": {
-            "rendered": "69604",
-            "value": 69604
+            "rendered": "1640.34",
+            "value": 1640.34
         },
         "name": {
-            "rendered": "Sales (Auto, MOAT, and Special)\t\t",
-            "value": "Sales (Auto, MOAT, and Special)\t\t"
+            "rendered": "Search - Project Delivery",
+            "value": "Search - Project Delivery"
         },
         "status": {
             "rendered": "A",
             "value": "A"
         },
         "projected_spend": {
-            "rendered": "256722.03803431545",
-            "value": 256722.03803431545
+            "rendered": "56.46315789473684",
+            "value": 56.46315789473684
+        },
+        "pacing": {
+            "rendered": "3.44%",
+            "value": 0.03442161862463687
         }
     },
     {
         "view_combined_event.campaignid": {
-            "value": "6c08c52c-3f02-4e30-a975-8b887da00c8d",
-            "filterable_value": "\"6c08c52c-3f02-4e30-a975-8b887da00c8d\""
+            "value": "89c05979-f847-4ff4-bcec-006ffaa0262f",
+            "filterable_value": "\"89c05979-f847-4ff4-bcec-006ffaa0262f\""
         },
         "campaign_info.campaign_name": {
-            "value": "Sponsored"
+            "value": "Z-Affiliated Business",
+            "filterable_value": "\"Z-Affiliated Business\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "P"
+        },
+        "view_combined_event.Clicks": {
+            "value": 203,
+            "rendered": "203"
+        },
+        "view_combined_event.Applies": {
+            "value": 52,
+            "rendered": "52"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.49807881773399015,
+            "rendered": "0.5"
+        },
+        "view_combined_event.CPA": {
+            "value": 1.9444230769230768,
+            "rendered": "1.94"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 101.11,
+            "rendered": "101.11"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -203
+        },
+        "view_combined_event.CTA": {
+            "value": 25.615764,
+            "rendered": "25.62%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.49807881773399015,
+            "rendered": "0.5"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 101.11
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 1.9444230769230768,
+            "rendered": "1.94"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 1,
+            "filterable_value": "1.0"
+        },
+        "budget": {
+            "rendered": "1",
+            "value": 1
+        },
+        "name": {
+            "rendered": "Z-Affiliated Business",
+            "value": "Z-Affiliated Business"
+        },
+        "status": {
+            "rendered": "P",
+            "value": "P"
+        },
+        "projected_spend": {
+            "rendered": "159.64736842105265",
+            "value": 159.64736842105265
+        },
+        "pacing": {
+            "rendered": "15,964.74%",
+            "value": 159.64736842105265
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "1254ea16-320e-4154-bf90-cb0cbe80ca3c",
+            "filterable_value": "\"1254ea16-320e-4154-bf90-cb0cbe80ca3c\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "Retail"
         },
         "campaign_info.campaign_status": {
             "value": "A"
         },
         "view_combined_event.Clicks": {
-            "value": 51834,
-            "rendered": "51,834"
+            "value": 276,
+            "rendered": "276"
         },
         "view_combined_event.Applies": {
-            "value": 2722,
-            "rendered": "2,722"
+            "value": 11,
+            "rendered": "11"
         },
         "view_combined_event.CPC": {
-            "value": 2.7592459537281746,
+            "value": 5.335595591891919,
+            "rendered": "5.34"
+        },
+        "view_combined_event.CPA": {
+            "value": 133.87494394201542,
+            "rendered": "133.87"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 1472.6243833621697,
+            "rendered": "1,472.62"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -276
+        },
+        "view_combined_event.CTA": {
+            "value": 3.985507,
+            "rendered": "3.99%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 5.335595591891919,
+            "rendered": "5.34"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 1472.6243833621697,
+            "rendered": "1,472.6243833621697"
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 133.87494394201542,
+            "rendered": "133.87"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 20000,
+            "rendered": "20,000",
+            "filterable_value": "20000.0"
+        },
+        "budget": {
+            "rendered": "20000",
+            "value": 20000
+        },
+        "name": {
+            "rendered": "Retail",
+            "value": "Retail"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "2325.1963947823733",
+            "value": 2325.1963947823733
+        },
+        "pacing": {
+            "rendered": "11.63%",
+            "value": 0.11625981973911867
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "fc4bf593-a1c3-422d-8199-6b15a5c636df",
+            "filterable_value": "\"fc4bf593-a1c3-422d-8199-6b15a5c636df\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "Affiliated - Olsten 041755",
+            "filterable_value": "\"Affiliated - Olsten 041755\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 458,
+            "rendered": "458"
+        },
+        "view_combined_event.Applies": {
+            "value": 82,
+            "rendered": "82"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.7884061135371179,
+            "rendered": "0.79"
+        },
+        "view_combined_event.CPA": {
+            "value": 4.4035365853658535,
+            "rendered": "4.4"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 361.09,
+            "rendered": "361.09"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -458
+        },
+        "view_combined_event.CTA": {
+            "value": 17.90393,
+            "rendered": "17.90%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.7884061135371179,
+            "rendered": "0.79"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 361.09
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 4.4035365853658535,
+            "rendered": "4.4"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 500,
+            "filterable_value": "500.0"
+        },
+        "budget": {
+            "rendered": "500",
+            "value": 500
+        },
+        "name": {
+            "rendered": "Affiliated - Olsten 041755",
+            "value": "Affiliated - Olsten 041755"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "570.1421052631579",
+            "value": 570.1421052631579
+        },
+        "pacing": {
+            "rendered": "114.03%",
+            "value": 1.1402842105263158
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "df83587c-bc4e-474c-ba72-f38d7f6a0767",
+            "filterable_value": "\"df83587c-bc4e-474c-ba72-f38d7f6a0767\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "Enterprise"
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 508,
+            "rendered": "508"
+        },
+        "view_combined_event.Applies": {
+            "value": 8,
+            "rendered": "8"
+        },
+        "view_combined_event.CPC": {
+            "value": 5.519340967106516,
+            "rendered": "5.52"
+        },
+        "view_combined_event.CPA": {
+            "value": 350.4781514112638,
+            "rendered": "350.48"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 2803.8252112901105,
+            "rendered": "2,803.83"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -508
+        },
+        "view_combined_event.CTA": {
+            "value": 1.574803,
+            "rendered": "1.57%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 5.519340967106516,
+            "rendered": "5.52"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 2803.8252112901105,
+            "rendered": "2,803.8252112901105"
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 350.4781514112638,
+            "rendered": "350.48"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 15000,
+            "rendered": "15,000",
+            "filterable_value": "15000.0"
+        },
+        "budget": {
+            "rendered": "15000",
+            "value": 15000
+        },
+        "name": {
+            "rendered": "Enterprise",
+            "value": "Enterprise"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "4427.092438879122",
+            "value": 4427.092438879122
+        },
+        "pacing": {
+            "rendered": "29.51%",
+            "value": 0.2951394959252748
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "269d5577-25c9-45ca-80d0-aecebd439e9f",
+            "filterable_value": "\"269d5577-25c9-45ca-80d0-aecebd439e9f\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "MSP - 027401",
+            "filterable_value": "\"MSP - 027401\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 588,
+            "rendered": "588"
+        },
+        "view_combined_event.Applies": {
+            "value": 84,
+            "rendered": "84"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.20178571428571426,
+            "rendered": "0.2"
+        },
+        "view_combined_event.CPA": {
+            "value": 1.4124999999999999,
+            "rendered": "1.41"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 118.64999999999999,
+            "rendered": "118.65"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -588
+        },
+        "view_combined_event.CTA": {
+            "value": 14.285714,
+            "rendered": "14.29%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.20178571428571426,
+            "rendered": "0.2"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 118.64999999999999
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 1.4124999999999999,
+            "rendered": "1.41"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 262.11
+        },
+        "budget": {
+            "rendered": "262.11",
+            "value": 262.11
+        },
+        "name": {
+            "rendered": "MSP - 027401",
+            "value": "MSP - 027401"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "187.34210526315786",
+            "value": 187.34210526315786
+        },
+        "pacing": {
+            "rendered": "71.47%",
+            "value": 0.7147461190460411
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "70dc7bff-a3a5-46e9-ad04-efc6acc89697",
+            "filterable_value": "\"70dc7bff-a3a5-46e9-ad04-efc6acc89697\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "Central - Med/Sci",
+            "filterable_value": "\"Central - Med/Sci\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 659,
+            "rendered": "659"
+        },
+        "view_combined_event.Applies": {
+            "value": 81,
+            "rendered": "81"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.3398330804248862,
+            "rendered": "0.34"
+        },
+        "view_combined_event.CPA": {
+            "value": 2.7648148148148146,
             "rendered": "2.76"
         },
-        "view_combined_event.CPA": {
-            "value": 52.54326038410956,
-            "rendered": "52.54"
-        },
         "view_combined_event.Hires": {
             "value": null,
             "filterable_value": "NULL"
@@ -2129,66 +2771,85 @@ export const PERFORMANCE_METRICS = [
             "filterable_value": "NULL"
         },
         "view_combined_event.Spend": {
-            "value": 143022.7547655462,
-            "rendered": "143,022.75"
+            "value": 223.95,
+            "rendered": "223.95"
         },
         "view_combined_event.sorting_dimension1": {
-            "value": -51834,
-            "rendered": "-51,834"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 50000,
-            "rendered": "50,000",
-            "filterable_value": "50000.0"
+            "value": -659
         },
         "view_combined_event.CTA": {
-            "value": 5.251379,
-            "rendered": "5.25%"
+            "value": 12.291351,
+            "rendered": "12.29%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.3398330804248862,
+            "rendered": "0.34"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 223.95
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 2.7648148148148146,
+            "rendered": "2.76"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 833.03
         },
         "budget": {
-            "rendered": "50000",
-            "value": 50000
+            "rendered": "833.03",
+            "value": 833.03
         },
         "name": {
-            "rendered": "Sponsored",
-            "value": "Sponsored"
+            "rendered": "Central - Med/Sci",
+            "value": "Central - Med/Sci"
         },
         "status": {
             "rendered": "A",
             "value": "A"
         },
         "projected_spend": {
-            "rendered": "221685.26988659665",
-            "value": 221685.26988659665
+            "rendered": "353.60526315789474",
+            "value": 353.60526315789474
+        },
+        "pacing": {
+            "rendered": "42.45%",
+            "value": 0.4244808268104327
         }
     },
     {
         "view_combined_event.campaignid": {
-            "value": "b5fdbd08-f4a6-413c-8e07-65a22942db1e",
-            "filterable_value": "\"b5fdbd08-f4a6-413c-8e07-65a22942db1e\""
+            "value": "4699220a-1a2a-4a53-bf06-e923ea88adb5",
+            "filterable_value": "\"4699220a-1a2a-4a53-bf06-e923ea88adb5\""
         },
         "campaign_info.campaign_name": {
-            "value": "Service (Auto, MOAT, and Special)",
-            "filterable_value": "\"Service (Auto, MOAT, and Special)\""
+            "value": "Affiliated - Franchise 115786",
+            "filterable_value": "\"Affiliated - Franchise 115786\""
         },
         "campaign_info.campaign_status": {
-            "value": "A"
+            "value": "P"
         },
         "view_combined_event.Clicks": {
-            "value": 54138,
-            "rendered": "54,138"
+            "value": 671,
+            "rendered": "671"
         },
         "view_combined_event.Applies": {
-            "value": 3357,
-            "rendered": "3,357"
+            "value": 109,
+            "rendered": "109"
         },
         "view_combined_event.CPC": {
-            "value": 3.002935972200996,
-            "rendered": "3."
+            "value": 0.1961102831594635,
+            "rendered": "0.2"
         },
         "view_combined_event.CPA": {
-            "value": 48.42804517814046,
-            "rendered": "48.43"
+            "value": 1.2072477064220184,
+            "rendered": "1.21"
         },
         "view_combined_event.Hires": {
             "value": null,
@@ -2199,65 +2860,177 @@ export const PERFORMANCE_METRICS = [
             "filterable_value": "NULL"
         },
         "view_combined_event.Spend": {
-            "value": 162572.94766301752,
-            "rendered": "162,572.95"
+            "value": 131.59,
+            "rendered": "131.59"
         },
         "view_combined_event.sorting_dimension1": {
-            "value": -54138,
-            "rendered": "-54,138"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 95613,
-            "rendered": "95,613",
-            "filterable_value": "95613.0"
+            "value": -671
         },
         "view_combined_event.CTA": {
-            "value": 6.20082,
-            "rendered": "6.20%"
+            "value": 16.244411,
+            "rendered": "16.24%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.1961102831594635,
+            "rendered": "0.2"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 131.59
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 1.2072477064220184,
+            "rendered": "1.21"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 1200,
+            "rendered": "1,200",
+            "filterable_value": "1200.0"
         },
         "budget": {
-            "rendered": "95613",
-            "value": 95613
+            "rendered": "1200",
+            "value": 1200
         },
         "name": {
-            "rendered": "Service (Auto, MOAT, and Special)",
-            "value": "Service (Auto, MOAT, and Special)"
+            "rendered": "Affiliated - Franchise 115786",
+            "value": "Affiliated - Franchise 115786"
+        },
+        "status": {
+            "rendered": "P",
+            "value": "P"
+        },
+        "projected_spend": {
+            "rendered": "207.77368421052634",
+            "value": 207.77368421052634
+        },
+        "pacing": {
+            "rendered": "17.31%",
+            "value": 0.1731447368421053
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "a91f8738-e0c5-4a2d-8ed3-3536e1bcdaf0",
+            "filterable_value": "\"a91f8738-e0c5-4a2d-8ed3-3536e1bcdaf0\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "Affiliated - Olsten 140443",
+            "filterable_value": "\"Affiliated - Olsten 140443\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 708,
+            "rendered": "708"
+        },
+        "view_combined_event.Applies": {
+            "value": 129,
+            "rendered": "129"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.211638418079096,
+            "rendered": "0.21"
+        },
+        "view_combined_event.CPA": {
+            "value": 1.161550387596899,
+            "rendered": "1.16"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 149.83999999999997,
+            "rendered": "149.84"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -708
+        },
+        "view_combined_event.CTA": {
+            "value": 18.220339,
+            "rendered": "18.22%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.211638418079096,
+            "rendered": "0.21"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 149.83999999999997
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 1.161550387596899,
+            "rendered": "1.16"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 190,
+            "filterable_value": "190.0"
+        },
+        "budget": {
+            "rendered": "190",
+            "value": 190
+        },
+        "name": {
+            "rendered": "Affiliated - Olsten 140443",
+            "value": "Affiliated - Olsten 140443"
         },
         "status": {
             "rendered": "A",
             "value": "A"
         },
         "projected_spend": {
-            "rendered": "251988.06887767714",
-            "value": 251988.06887767714
+            "rendered": "236.58947368421047",
+            "value": 236.58947368421047
+        },
+        "pacing": {
+            "rendered": "124.52%",
+            "value": 1.2452077562326866
         }
     },
     {
         "view_combined_event.campaignid": {
-            "value": "1200b975-148f-492b-8ce3-4df057f98c37",
-            "filterable_value": "\"1200b975-148f-492b-8ce3-4df057f98c37\""
+            "value": "f0bc7cc5-b093-45ea-bc65-39a909f4dc6e",
+            "filterable_value": "\"f0bc7cc5-b093-45ea-bc65-39a909f4dc6e\""
         },
         "campaign_info.campaign_name": {
-            "value": "January Sponsored Jobs"
+            "value": "West - Med/Sci",
+            "filterable_value": "\"West - Med/Sci\""
         },
         "campaign_info.campaign_status": {
             "value": "A"
         },
         "view_combined_event.Clicks": {
-            "value": 59560,
-            "rendered": "59,560"
+            "value": 968,
+            "rendered": "968"
         },
         "view_combined_event.Applies": {
-            "value": 4499,
-            "rendered": "4,499"
+            "value": 165,
+            "rendered": "165"
         },
         "view_combined_event.CPC": {
-            "value": 0.9838144274324411,
-            "rendered": "0.98"
+            "value": 0.24558195592286503,
+            "rendered": "0.25"
         },
         "view_combined_event.CPA": {
-            "value": 13.024224782813112,
-            "rendered": "13.02"
+            "value": 1.4407474747474749,
+            "rendered": "1.44"
         },
         "view_combined_event.Hires": {
             "value": null,
@@ -2268,66 +3041,85 @@ export const PERFORMANCE_METRICS = [
             "filterable_value": "NULL"
         },
         "view_combined_event.Spend": {
-            "value": 58595.98729787619,
-            "rendered": "58,595.99"
+            "value": 237.72333333333336,
+            "rendered": "237.72"
         },
         "view_combined_event.sorting_dimension1": {
-            "value": -59560,
-            "rendered": "-59,560"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 36000,
-            "rendered": "36,000",
-            "filterable_value": "36000.0"
+            "value": -968
         },
         "view_combined_event.CTA": {
-            "value": 7.553727,
-            "rendered": "7.55%"
+            "value": 17.045455,
+            "rendered": "17.05%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.24558195592286503,
+            "rendered": "0.25"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 237.72333333333336
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 1.4407474747474749,
+            "rendered": "1.44"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 521.39
         },
         "budget": {
-            "rendered": "36000",
-            "value": 36000
+            "rendered": "521.39",
+            "value": 521.39
         },
         "name": {
-            "rendered": "January Sponsored Jobs",
-            "value": "January Sponsored Jobs"
+            "rendered": "West - Med/Sci",
+            "value": "West - Med/Sci"
         },
         "status": {
             "rendered": "A",
             "value": "A"
         },
         "projected_spend": {
-            "rendered": "90823.78031170809",
-            "value": 90823.78031170809
+            "rendered": "375.3526315789474",
+            "value": 375.3526315789474
+        },
+        "pacing": {
+            "rendered": "71.99%",
+            "value": 0.7199076153722692
         }
     },
     {
         "view_combined_event.campaignid": {
-            "value": "6a75a672-1761-4413-8680-dd29896dd665",
-            "filterable_value": "\"6a75a672-1761-4413-8680-dd29896dd665\""
+            "value": "c312b8d3-8c7a-4545-9b71-6ae8b7c45c2f",
+            "filterable_value": "\"c312b8d3-8c7a-4545-9b71-6ae8b7c45c2f\""
         },
         "campaign_info.campaign_name": {
-            "value": "Claims Service Specialist - Renton, WA ( R0035005 )",
-            "filterable_value": "\"Claims Service Specialist - Renton, WA ( R0035005 )\""
+            "value": "Search - MidAtlantic",
+            "filterable_value": "\"Search - MidAtlantic\""
         },
         "campaign_info.campaign_status": {
-            "value": "P"
+            "value": "A"
         },
         "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 991,
+            "rendered": "991"
         },
         "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 117,
+            "rendered": "117"
         },
         "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 0.6456037672384797,
+            "rendered": "0.65"
         },
         "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 5.468319088319089,
+            "rendered": "5.47"
         },
         "view_combined_event.Hires": {
             "value": null,
@@ -2338,65 +3130,86 @@ export const PERFORMANCE_METRICS = [
             "filterable_value": "NULL"
         },
         "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 639.7933333333334,
+            "rendered": "639.79"
         },
         "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 8000,
-            "rendered": "8,000",
-            "filterable_value": "8000.0"
+            "value": -991
         },
         "view_combined_event.CTA": {
+            "value": 11.806256,
+            "rendered": "11.81%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.6456037672384797,
+            "rendered": "0.65"
+        },
+        "view_combined_event.CPH_converted": {
             "value": null,
             "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 639.7933333333334
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 5.468319088319089,
+            "rendered": "5.47"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 1654.46,
+            "rendered": "1,654.46"
         },
         "budget": {
-            "rendered": "8000",
-            "value": 8000
+            "rendered": "1654.46",
+            "value": 1654.46
         },
         "name": {
-            "rendered": "Claims Service Specialist - Renton, WA ( R0035005 )",
-            "value": "Claims Service Specialist - Renton, WA ( R0035005 )"
+            "rendered": "Search - MidAtlantic",
+            "value": "Search - MidAtlantic"
         },
         "status": {
-            "rendered": "P",
-            "value": "P"
+            "rendered": "A",
+            "value": "A"
         },
         "projected_spend": {
-            "rendered": "null",
-            "value": null
+            "rendered": "1010.2000000000002",
+            "value": 1010.2000000000002
+        },
+        "pacing": {
+            "rendered": "61.06%",
+            "value": 0.6105919756295106
         }
     },
     {
         "view_combined_event.campaignid": {
-            "value": "d6cde9f7-4715-4303-aac4-a7ffa23ce252",
-            "filterable_value": "\"d6cde9f7-4715-4303-aac4-a7ffa23ce252\""
+            "value": "991c8604-cfff-47cf-a057-c82ecbc8dbf5",
+            "filterable_value": "\"991c8604-cfff-47cf-a057-c82ecbc8dbf5\""
         },
         "campaign_info.campaign_name": {
-            "value": "LTC Per Deim Mature"
+            "value": "Central - Forklift",
+            "filterable_value": "\"Central - Forklift\""
         },
         "campaign_info.campaign_status": {
-            "value": "P"
+            "value": "A"
         },
         "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 1206,
+            "rendered": "1,206"
         },
         "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 342,
+            "rendered": "342"
         },
         "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 0.44312050856826973,
+            "rendered": "0.44"
         },
         "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 1.5625828460038986,
+            "rendered": "1.56"
         },
         "view_combined_event.Hires": {
             "value": null,
@@ -2407,65 +3220,86 @@ export const PERFORMANCE_METRICS = [
             "filterable_value": "NULL"
         },
         "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 534.4033333333333,
+            "rendered": "534.40"
         },
         "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 60000,
-            "rendered": "60,000",
-            "filterable_value": "60000.0"
+            "value": -1206,
+            "rendered": "-1,206"
         },
         "view_combined_event.CTA": {
+            "value": 28.358209,
+            "rendered": "28.36%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.44312050856826973,
+            "rendered": "0.44"
+        },
+        "view_combined_event.CPH_converted": {
             "value": null,
             "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 534.4033333333333
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 1.5625828460038986,
+            "rendered": "1.56"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 946.6
         },
         "budget": {
-            "rendered": "60000",
-            "value": 60000
+            "rendered": "946.6",
+            "value": 946.6
         },
         "name": {
-            "rendered": "LTC Per Deim Mature",
-            "value": "LTC Per Deim Mature"
+            "rendered": "Central - Forklift",
+            "value": "Central - Forklift"
         },
         "status": {
-            "rendered": "P",
-            "value": "P"
+            "rendered": "A",
+            "value": "A"
         },
         "projected_spend": {
-            "rendered": "null",
-            "value": null
+            "rendered": "843.7947368421052",
+            "value": 843.7947368421052
+        },
+        "pacing": {
+            "rendered": "89.14%",
+            "value": 0.8913952428080553
         }
     },
     {
         "view_combined_event.campaignid": {
-            "value": "597538d9-8237-49df-9c5b-a4377c2ed3d7$campaign$default",
-            "filterable_value": "\"597538d9-8237-49df-9c5b-a4377c2ed3d7$campaign$default\""
+            "value": "276971bc-c318-4b72-b82e-953b1e6e8c7a",
+            "filterable_value": "\"276971bc-c318-4b72-b82e-953b1e6e8c7a\""
         },
         "campaign_info.campaign_name": {
-            "value": "Default Campaign"
+            "value": "Search - Life Sciences",
+            "filterable_value": "\"Search - Life Sciences\""
         },
         "campaign_info.campaign_status": {
-            "value": "P"
+            "value": "A"
         },
         "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 1360,
+            "rendered": "1,360"
         },
         "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 198,
+            "rendered": "198"
         },
         "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 0.7025122549019608,
+            "rendered": "0.7"
         },
         "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 4.8253367003367,
+            "rendered": "4.83"
         },
         "view_combined_event.Hires": {
             "value": null,
@@ -2476,64 +3310,87 @@ export const PERFORMANCE_METRICS = [
             "filterable_value": "NULL"
         },
         "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
+            "value": 955.4166666666666,
+            "rendered": "955.42"
         },
         "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 0,
-            "filterable_value": "0.0"
+            "value": -1360,
+            "rendered": "-1,360"
         },
         "view_combined_event.CTA": {
+            "value": 14.558824,
+            "rendered": "14.56%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.7025122549019608,
+            "rendered": "0.7"
+        },
+        "view_combined_event.CPH_converted": {
             "value": null,
             "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 955.4166666666666
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 4.8253367003367,
+            "rendered": "4.83"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 1833.17,
+            "rendered": "1,833.17"
         },
         "budget": {
-            "rendered": "0",
-            "value": 0
+            "rendered": "1833.17",
+            "value": 1833.17
         },
         "name": {
-            "rendered": "Default Campaign",
-            "value": "Default Campaign"
+            "rendered": "Search - Life Sciences",
+            "value": "Search - Life Sciences"
         },
         "status": {
-            "rendered": "P",
-            "value": "P"
+            "rendered": "A",
+            "value": "A"
         },
         "projected_spend": {
-            "rendered": "null",
-            "value": null
+            "rendered": "1508.5526315789473",
+            "value": 1508.5526315789473
+        },
+        "pacing": {
+            "rendered": "82.29%",
+            "value": 0.8229202046612956
         }
     },
     {
         "view_combined_event.campaignid": {
-            "value": "5e709e00-06c2-4d3e-8d75-1e911e3b2881",
-            "filterable_value": "\"5e709e00-06c2-4d3e-8d75-1e911e3b2881\""
+            "value": "dbebc0aa-6220-4fd2-9f9d-0f0a75dc5b10",
+            "filterable_value": "\"dbebc0aa-6220-4fd2-9f9d-0f0a75dc5b10\""
         },
         "campaign_info.campaign_name": {
-            "value": "Corporate"
+            "value": "Central - BOOST",
+            "filterable_value": "\"Central - BOOST\""
         },
         "campaign_info.campaign_status": {
-            "value": "P"
+            "value": "A"
         },
         "view_combined_event.Clicks": {
-            "value": 1,
-            "rendered": "1"
+            "value": 1554,
+            "rendered": "1,554"
         },
         "view_combined_event.Applies": {
-            "value": 1,
-            "rendered": "1"
+            "value": 355,
+            "rendered": "355"
         },
         "view_combined_event.CPC": {
-            "value": 3.44,
-            "rendered": "3.44"
+            "value": 0.19182754182754183,
+            "rendered": "0.19"
         },
         "view_combined_event.CPA": {
-            "value": 3.44,
-            "rendered": "3.44"
+            "value": 0.839718309859155,
+            "rendered": "0.84"
         },
         "view_combined_event.Hires": {
             "value": null,
@@ -2544,479 +3401,2284 @@ export const PERFORMANCE_METRICS = [
             "filterable_value": "NULL"
         },
         "view_combined_event.Spend": {
-            "value": 3.44,
-            "rendered": "3.44"
+            "value": 298.1,
+            "rendered": "298.10"
         },
         "view_combined_event.sorting_dimension1": {
-            "value": -1
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 16500,
-            "rendered": "16,500",
-            "filterable_value": "16500.0"
+            "value": -1554,
+            "rendered": "-1,554"
         },
         "view_combined_event.CTA": {
+            "value": 22.844273,
+            "rendered": "22.84%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.19182754182754183,
+            "rendered": "0.19"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 298.1
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 0.839718309859155,
+            "rendered": "0.84"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 1200,
+            "rendered": "1,200",
+            "filterable_value": "1200.0"
+        },
+        "budget": {
+            "rendered": "1200",
+            "value": 1200
+        },
+        "name": {
+            "rendered": "Central - BOOST",
+            "value": "Central - BOOST"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "470.6842105263158",
+            "value": 470.6842105263158
+        },
+        "pacing": {
+            "rendered": "39.22%",
+            "value": 0.39223684210526316
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "33387754-d098-458f-8f6f-1f7fbc5fcb2b",
+            "filterable_value": "\"33387754-d098-458f-8f6f-1f7fbc5fcb2b\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "MSP - 020181",
+            "filterable_value": "\"MSP - 020181\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 1662,
+            "rendered": "1,662"
+        },
+        "view_combined_event.Applies": {
+            "value": 450,
+            "rendered": "450"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.12929602888086644,
+            "rendered": "0.13"
+        },
+        "view_combined_event.CPA": {
+            "value": 0.47753333333333337,
+            "rendered": "0.48"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 214.89000000000001,
+            "rendered": "214.89"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -1662,
+            "rendered": "-1,662"
+        },
+        "view_combined_event.CTA": {
+            "value": 27.075812,
+            "rendered": "27.08%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.12929602888086644,
+            "rendered": "0.13"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 214.89000000000001
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 0.47753333333333337,
+            "rendered": "0.48"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 309.46
+        },
+        "budget": {
+            "rendered": "309.46",
+            "value": 309.46
+        },
+        "name": {
+            "rendered": "MSP - 020181",
+            "value": "MSP - 020181"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "339.3",
+            "value": 339.3
+        },
+        "pacing": {
+            "rendered": "109.64%",
+            "value": 1.0964260324436115
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "c9644ba9-9afe-455d-97c1-71f3bafa6d89",
+            "filterable_value": "\"c9644ba9-9afe-455d-97c1-71f3bafa6d89\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "East - Forklift",
+            "filterable_value": "\"East - Forklift\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 1685,
+            "rendered": "1,685"
+        },
+        "view_combined_event.Applies": {
+            "value": 489,
+            "rendered": "489"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.36407121661721065,
+            "rendered": "0.36"
+        },
+        "view_combined_event.CPA": {
+            "value": 1.2545194274028628,
+            "rendered": "1.25"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 613.4599999999999,
+            "rendered": "613.46"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -1685,
+            "rendered": "-1,685"
+        },
+        "view_combined_event.CTA": {
+            "value": 29.020772,
+            "rendered": "29.02%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.36407121661721065,
+            "rendered": "0.36"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 613.4599999999999
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 1.2545194274028628,
+            "rendered": "1.25"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 1294.86,
+            "rendered": "1,294.86"
+        },
+        "budget": {
+            "rendered": "1294.86",
+            "value": 1294.86
+        },
+        "name": {
+            "rendered": "East - Forklift",
+            "value": "East - Forklift"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "968.6210526315789",
+            "value": 968.6210526315789
+        },
+        "pacing": {
+            "rendered": "74.81%",
+            "value": 0.7480507951682644
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "111df069-7cc9-4154-9a88-89f8767e4364",
+            "filterable_value": "\"111df069-7cc9-4154-9a88-89f8767e4364\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "Affiliated - Olsten 040497",
+            "filterable_value": "\"Affiliated - Olsten 040497\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 2210,
+            "rendered": "2,210"
+        },
+        "view_combined_event.Applies": {
+            "value": 527,
+            "rendered": "527"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.3328823529411765,
+            "rendered": "0.33"
+        },
+        "view_combined_event.CPA": {
+            "value": 1.3959582542694497,
+            "rendered": "1.4"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 735.6700000000001,
+            "rendered": "735.67"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -2210,
+            "rendered": "-2,210"
+        },
+        "view_combined_event.CTA": {
+            "value": 23.846154,
+            "rendered": "23.85%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.3328823529411765,
+            "rendered": "0.33"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 735.6700000000001
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 1.3959582542694497,
+            "rendered": "1.4"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 1082.18,
+            "rendered": "1,082.18"
+        },
+        "budget": {
+            "rendered": "1082.18",
+            "value": 1082.18
+        },
+        "name": {
+            "rendered": "Affiliated - Olsten 040497",
+            "value": "Affiliated - Olsten 040497"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "1161.584210526316",
+            "value": 1161.584210526316
+        },
+        "pacing": {
+            "rendered": "107.34%",
+            "value": 1.0733743097509802
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "22720f39-d503-4b80-85f6-148cbe050149",
+            "filterable_value": "\"22720f39-d503-4b80-85f6-148cbe050149\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "West - Forklift",
+            "filterable_value": "\"West - Forklift\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 2232,
+            "rendered": "2,232"
+        },
+        "view_combined_event.Applies": {
+            "value": 615,
+            "rendered": "615"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.17159199522102747,
+            "rendered": "0.17"
+        },
+        "view_combined_event.CPA": {
+            "value": 0.6227533875338753,
+            "rendered": "0.62"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 382.99333333333334,
+            "rendered": "382.99"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -2232,
+            "rendered": "-2,232"
+        },
+        "view_combined_event.CTA": {
+            "value": 27.553763,
+            "rendered": "27.55%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.17159199522102747,
+            "rendered": "0.17"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 382.99333333333334
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 0.6227533875338753,
+            "rendered": "0.62"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 640.17
+        },
+        "budget": {
+            "rendered": "640.17",
+            "value": 640.17
+        },
+        "name": {
+            "rendered": "West - Forklift",
+            "value": "West - Forklift"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "604.7263157894737",
+            "value": 604.7263157894737
+        },
+        "pacing": {
+            "rendered": "94.46%",
+            "value": 0.9446339500280765
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "9d683c63-a00a-47dd-98b4-2b36fb9cac67",
+            "filterable_value": "\"9d683c63-a00a-47dd-98b4-2b36fb9cac67\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "East - BOOST",
+            "filterable_value": "\"East - BOOST\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 2359,
+            "rendered": "2,359"
+        },
+        "view_combined_event.Applies": {
+            "value": 632,
+            "rendered": "632"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.42841034336583295,
+            "rendered": "0.43"
+        },
+        "view_combined_event.CPA": {
+            "value": 1.5990822784810126,
+            "rendered": "1.6"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 1010.6199999999999,
+            "rendered": "1,010.62"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -2359,
+            "rendered": "-2,359"
+        },
+        "view_combined_event.CTA": {
+            "value": 26.791013,
+            "rendered": "26.79%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.42841034336583295,
+            "rendered": "0.43"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 1010.6199999999999,
+            "rendered": "1,010.6199999999999"
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 1.5990822784810126,
+            "rendered": "1.6"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 2277.26,
+            "rendered": "2,277.26"
+        },
+        "budget": {
+            "rendered": "2277.26",
+            "value": 2277.26
+        },
+        "name": {
+            "rendered": "East - BOOST",
+            "value": "East - BOOST"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "1595.715789473684",
+            "value": 1595.715789473684
+        },
+        "pacing": {
+            "rendered": "70.07%",
+            "value": 0.7007174365130393
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "8be8f181-6368-4bb3-ba5e-66cba094538d",
+            "filterable_value": "\"8be8f181-6368-4bb3-ba5e-66cba094538d\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "MSP - 027389",
+            "filterable_value": "\"MSP - 027389\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 3982,
+            "rendered": "3,982"
+        },
+        "view_combined_event.Applies": {
+            "value": 928,
+            "rendered": "928"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.0991511803114013,
+            "rendered": "0.1"
+        },
+        "view_combined_event.CPA": {
+            "value": 0.4254525862068965,
+            "rendered": "0.43"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 394.82,
+            "rendered": "394.82"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -3982,
+            "rendered": "-3,982"
+        },
+        "view_combined_event.CTA": {
+            "value": 23.304872,
+            "rendered": "23.30%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.0991511803114013,
+            "rendered": "0.1"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 394.82
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 0.4254525862068965,
+            "rendered": "0.43"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 681.45
+        },
+        "budget": {
+            "rendered": "681.45",
+            "value": 681.45
+        },
+        "name": {
+            "rendered": "MSP - 027389",
+            "value": "MSP - 027389"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "623.4",
+            "value": 623.4
+        },
+        "pacing": {
+            "rendered": "91.48%",
+            "value": 0.9148139995597622
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "842ead7d-847f-481d-9e57-719ac6c66e10",
+            "filterable_value": "\"842ead7d-847f-481d-9e57-719ac6c66e10\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "Search - West",
+            "filterable_value": "\"Search - West\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 4268,
+            "rendered": "4,268"
+        },
+        "view_combined_event.Applies": {
+            "value": 921,
+            "rendered": "921"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.47720868478600437,
+            "rendered": "0.48"
+        },
+        "view_combined_event.CPA": {
+            "value": 2.2114296055012668,
+            "rendered": "2.21"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 2036.7266666666667,
+            "rendered": "2,036.73"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -4268,
+            "rendered": "-4,268"
+        },
+        "view_combined_event.CTA": {
+            "value": 21.579194,
+            "rendered": "21.58%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.47720868478600437,
+            "rendered": "0.48"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 2036.7266666666667,
+            "rendered": "2,036.7266666666667"
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 2.2114296055012668,
+            "rendered": "2.21"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 3485.06,
+            "rendered": "3,485.06"
+        },
+        "budget": {
+            "rendered": "3485.06",
+            "value": 3485.06
+        },
+        "name": {
+            "rendered": "Search - West",
+            "value": "Search - West"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "3215.884210526316",
+            "value": 3215.884210526316
+        },
+        "pacing": {
+            "rendered": "92.28%",
+            "value": 0.922762939669996
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "3c66fa8a-1ea7-486f-a85b-48fe2b66e0ed",
+            "filterable_value": "\"3c66fa8a-1ea7-486f-a85b-48fe2b66e0ed\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "MSP - 027406",
+            "filterable_value": "\"MSP - 027406\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 6143,
+            "rendered": "6,143"
+        },
+        "view_combined_event.Applies": {
+            "value": 1323,
+            "rendered": "1,323"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.09097183786423572,
+            "rendered": "0.09"
+        },
+        "view_combined_event.CPA": {
+            "value": 0.4224036281179139,
+            "rendered": "0.42"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 558.84,
+            "rendered": "558.84"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -6143,
+            "rendered": "-6,143"
+        },
+        "view_combined_event.CTA": {
+            "value": 21.536708,
+            "rendered": "21.54%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.09097183786423572,
+            "rendered": "0.09"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 558.84
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 0.4224036281179139,
+            "rendered": "0.42"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 912.48
+        },
+        "budget": {
+            "rendered": "912.48",
+            "value": 912.48
+        },
+        "name": {
+            "rendered": "MSP - 027406",
+            "value": "MSP - 027406"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "882.3789473684211",
+            "value": 882.3789473684211
+        },
+        "pacing": {
+            "rendered": "96.70%",
+            "value": 0.9670118220327252
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "2201e4a6-ce62-4f01-9867-2f9f2b4bed70",
+            "filterable_value": "\"2201e4a6-ce62-4f01-9867-2f9f2b4bed70\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "Affiliated - Olsten 043800",
+            "filterable_value": "\"Affiliated - Olsten 043800\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 6502,
+            "rendered": "6,502"
+        },
+        "view_combined_event.Applies": {
+            "value": 1383,
+            "rendered": "1,383"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.1299015687480775,
+            "rendered": "0.13"
+        },
+        "view_combined_event.CPA": {
+            "value": 0.6107158351409978,
+            "rendered": "0.61"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 844.62,
+            "rendered": "844.62"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -6502,
+            "rendered": "-6,502"
+        },
+        "view_combined_event.CTA": {
+            "value": 21.270378,
+            "rendered": "21.27%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.1299015687480775,
+            "rendered": "0.13"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 844.62
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 0.6107158351409978,
+            "rendered": "0.61"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 1293.12,
+            "rendered": "1,293.12"
+        },
+        "budget": {
+            "rendered": "1293.12",
+            "value": 1293.12
+        },
+        "name": {
+            "rendered": "Affiliated - Olsten 043800",
+            "value": "Affiliated - Olsten 043800"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "1333.6105263157895",
+            "value": 1333.6105263157895
+        },
+        "pacing": {
+            "rendered": "103.13%",
+            "value": 1.0313122728871176
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "273f2751-827b-4908-8883-573dd75c5e67",
+            "filterable_value": "\"273f2751-827b-4908-8883-573dd75c5e67\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "West - Tech/Fin/Specialty",
+            "filterable_value": "\"West - Tech/Fin/Specialty\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 7161,
+            "rendered": "7,161"
+        },
+        "view_combined_event.Applies": {
+            "value": 1337,
+            "rendered": "1,337"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.1722319973932877,
+            "rendered": "0.17"
+        },
+        "view_combined_event.CPA": {
+            "value": 0.9224781849912739,
+            "rendered": "0.92"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 1233.3533333333332,
+            "rendered": "1,233.35"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -7161,
+            "rendered": "-7,161"
+        },
+        "view_combined_event.CTA": {
+            "value": 18.670577,
+            "rendered": "18.67%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.1722319973932877,
+            "rendered": "0.17"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 1233.3533333333332,
+            "rendered": "1,233.3533333333332"
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 0.9224781849912739,
+            "rendered": "0.92"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 1935.31,
+            "rendered": "1,935.31"
+        },
+        "budget": {
+            "rendered": "1935.31",
+            "value": 1935.31
+        },
+        "name": {
+            "rendered": "West - Tech/Fin/Specialty",
+            "value": "West - Tech/Fin/Specialty"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "1947.3999999999999",
+            "value": 1947.3999999999999
+        },
+        "pacing": {
+            "rendered": "100.62%",
+            "value": 1.0062470611943306
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "ca5292a9-6894-46a9-8a77-7ec9ad93c6f3",
+            "filterable_value": "\"ca5292a9-6894-46a9-8a77-7ec9ad93c6f3\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "Affiliated - Olsten 040235",
+            "filterable_value": "\"Affiliated - Olsten 040235\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 7226,
+            "rendered": "7,226"
+        },
+        "view_combined_event.Applies": {
+            "value": 1921,
+            "rendered": "1,921"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.12927345696097425,
+            "rendered": "0.13"
+        },
+        "view_combined_event.CPA": {
+            "value": 0.4862727745965642,
+            "rendered": "0.49"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 934.1299999999999,
+            "rendered": "934.13"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -7226,
+            "rendered": "-7,226"
+        },
+        "view_combined_event.CTA": {
+            "value": 26.584556,
+            "rendered": "26.58%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.12927345696097425,
+            "rendered": "0.13"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 934.1299999999999
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 0.4862727745965642,
+            "rendered": "0.49"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 1410,
+            "rendered": "1,410",
+            "filterable_value": "1410.0"
+        },
+        "budget": {
+            "rendered": "1410",
+            "value": 1410
+        },
+        "name": {
+            "rendered": "Affiliated - Olsten 040235",
+            "value": "Affiliated - Olsten 040235"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "1474.9421052631578",
+            "value": 1474.9421052631578
+        },
+        "pacing": {
+            "rendered": "104.61%",
+            "value": 1.0460582306830906
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "3459d991-6bda-4b13-966c-03c897a6400e",
+            "filterable_value": "\"3459d991-6bda-4b13-966c-03c897a6400e\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "Central - Tech/Fin/Specialty",
+            "filterable_value": "\"Central - Tech/Fin/Specialty\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 8621,
+            "rendered": "8,621"
+        },
+        "view_combined_event.Applies": {
+            "value": 2038,
+            "rendered": "2,038"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.24112593279975256,
+            "rendered": "0.24"
+        },
+        "view_combined_event.CPA": {
+            "value": 1.0199934576382075,
+            "rendered": "1.02"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 2078.746666666667,
+            "rendered": "2,078.75"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -8621,
+            "rendered": "-8,621"
+        },
+        "view_combined_event.CTA": {
+            "value": 23.639949,
+            "rendered": "23.64%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.24112593279975256,
+            "rendered": "0.24"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 2078.746666666667,
+            "rendered": "2,078.746666666667"
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 1.0199934576382075,
+            "rendered": "1.02"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 3319.11,
+            "rendered": "3,319.11"
+        },
+        "budget": {
+            "rendered": "3319.11",
+            "value": 3319.11
+        },
+        "name": {
+            "rendered": "Central - Tech/Fin/Specialty",
+            "value": "Central - Tech/Fin/Specialty"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "3282.2315789473687",
+            "value": 3282.2315789473687
+        },
+        "pacing": {
+            "rendered": "98.89%",
+            "value": 0.9888890633173859
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "b7d7b1ba-5b3c-4f79-8787-6d13b9472747",
+            "filterable_value": "\"b7d7b1ba-5b3c-4f79-8787-6d13b9472747\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "Affiliated - Olsten 040542",
+            "filterable_value": "\"Affiliated - Olsten 040542\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 8930,
+            "rendered": "8,930"
+        },
+        "view_combined_event.Applies": {
+            "value": 2572,
+            "rendered": "2,572"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.1459070548712206,
+            "rendered": "0.15"
+        },
+        "view_combined_event.CPA": {
+            "value": 0.506590202177294,
+            "rendered": "0.51"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 1302.95,
+            "rendered": "1,302.95"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -8930,
+            "rendered": "-8,930"
+        },
+        "view_combined_event.CTA": {
+            "value": 28.801792,
+            "rendered": "28.80%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.1459070548712206,
+            "rendered": "0.15"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 1302.95,
+            "rendered": "1,302.95"
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 0.506590202177294,
+            "rendered": "0.51"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 1949.03,
+            "rendered": "1,949.03"
+        },
+        "budget": {
+            "rendered": "1949.03",
+            "value": 1949.03
+        },
+        "name": {
+            "rendered": "Affiliated - Olsten 040542",
+            "value": "Affiliated - Olsten 040542"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "2057.2894736842104",
+            "value": 2057.2894736842104
+        },
+        "pacing": {
+            "rendered": "105.55%",
+            "value": 1.0555453090430678
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "efeddbc8-9178-43d0-8f67-3da70c4c24ff",
+            "filterable_value": "\"efeddbc8-9178-43d0-8f67-3da70c4c24ff\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "Catch All ",
+            "filterable_value": "\"Catch All \""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 10494,
+            "rendered": "10,494"
+        },
+        "view_combined_event.Applies": {
+            "value": 2504,
+            "rendered": "2,504"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.4824818467695825,
+            "rendered": "0.48"
+        },
+        "view_combined_event.CPA": {
+            "value": 2.0220305511182106,
+            "rendered": "2.02"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 5063.164499999999,
+            "rendered": "5,063.16"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -10494,
+            "rendered": "-10,494"
+        },
+        "view_combined_event.CTA": {
+            "value": 23.861254,
+            "rendered": "23.86%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.4824818467695825,
+            "rendered": "0.48"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 5063.164499999999,
+            "rendered": "5,063.164499999999"
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 2.0220305511182106,
+            "rendered": "2.02"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 7000,
+            "rendered": "7,000",
+            "filterable_value": "7000.0"
+        },
+        "budget": {
+            "rendered": "7000",
+            "value": 7000
+        },
+        "name": {
+            "rendered": "Catch All ",
+            "value": "Catch All "
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "7994.470263157893",
+            "value": 7994.470263157893
+        },
+        "pacing": {
+            "rendered": "114.21%",
+            "value": 1.1420671804511275
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "7b0ed926-5829-485b-b242-daeee0b31cb0",
+            "filterable_value": "\"7b0ed926-5829-485b-b242-daeee0b31cb0\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "Central - Clerical",
+            "filterable_value": "\"Central - Clerical\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 11352,
+            "rendered": "11,352"
+        },
+        "view_combined_event.Applies": {
+            "value": 2753,
+            "rendered": "2,753"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.19332687338501292,
+            "rendered": "0.19"
+        },
+        "view_combined_event.CPA": {
+            "value": 0.7971836784114299,
+            "rendered": "0.8"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 2194.6466666666665,
+            "rendered": "2,194.65"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -11352,
+            "rendered": "-11,352"
+        },
+        "view_combined_event.CTA": {
+            "value": 24.251233,
+            "rendered": "24.25%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.19332687338501292,
+            "rendered": "0.19"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 2194.6466666666665,
+            "rendered": "2,194.6466666666665"
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 0.7971836784114299,
+            "rendered": "0.8"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 3554.47,
+            "rendered": "3,554.47"
+        },
+        "budget": {
+            "rendered": "3554.47",
+            "value": 3554.47
+        },
+        "name": {
+            "rendered": "Central - Clerical",
+            "value": "Central - Clerical"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "3465.2315789473682",
+            "value": 3465.2315789473682
+        },
+        "pacing": {
+            "rendered": "97.49%",
+            "value": 0.9748940289121496
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "f047e24d-ec09-445c-8a96-6606043daf85",
+            "filterable_value": "\"f047e24d-ec09-445c-8a96-6606043daf85\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "East - Med/Sci",
+            "filterable_value": "\"East - Med/Sci\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 13638,
+            "rendered": "13,638"
+        },
+        "view_combined_event.Applies": {
+            "value": 1843,
+            "rendered": "1,843"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.07884073911130665,
+            "rendered": "0.08"
+        },
+        "view_combined_event.CPA": {
+            "value": 0.583412913727618,
+            "rendered": "0.58"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 1075.23,
+            "rendered": "1,075.23"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -13638,
+            "rendered": "-13,638"
+        },
+        "view_combined_event.CTA": {
+            "value": 13.513712,
+            "rendered": "13.51%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.07884073911130665,
+            "rendered": "0.08"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 1075.23,
+            "rendered": "1,075.23"
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 0.583412913727618,
+            "rendered": "0.58"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 1761.61,
+            "rendered": "1,761.61"
+        },
+        "budget": {
+            "rendered": "1761.61",
+            "value": 1761.61
+        },
+        "name": {
+            "rendered": "East - Med/Sci",
+            "value": "East - Med/Sci"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "1697.7315789473685",
+            "value": 1697.7315789473685
+        },
+        "pacing": {
+            "rendered": "96.37%",
+            "value": 0.9637386135111452
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "743de440-387c-4f6f-934a-c7a7e7dbad41",
+            "filterable_value": "\"743de440-387c-4f6f-934a-c7a7e7dbad41\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "Search - MedSci",
+            "filterable_value": "\"Search - MedSci\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 14059,
+            "rendered": "14,059"
+        },
+        "view_combined_event.Applies": {
+            "value": 1609,
+            "rendered": "1,609"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.2551587358038741,
+            "rendered": "0.26"
+        },
+        "view_combined_event.CPA": {
+            "value": 2.2295069401284437,
+            "rendered": "2.23"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 3587.276666666666,
+            "rendered": "3,587.28"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -14059,
+            "rendered": "-14,059"
+        },
+        "view_combined_event.CTA": {
+            "value": 11.444626,
+            "rendered": "11.44%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.2551587358038741,
+            "rendered": "0.26"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 3587.276666666666,
+            "rendered": "3,587.276666666666"
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 2.2295069401284437,
+            "rendered": "2.23"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 5460.49,
+            "rendered": "5,460.49"
+        },
+        "budget": {
+            "rendered": "5460.49",
+            "value": 5460.49
+        },
+        "name": {
+            "rendered": "Search - MedSci",
+            "value": "Search - MedSci"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "5664.121052631578",
+            "value": 5664.121052631578
+        },
+        "pacing": {
+            "rendered": "103.73%",
+            "value": 1.0372917178919068
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "6ea43ef8-1c07-4600-a903-c26544770e0a",
+            "filterable_value": "\"6ea43ef8-1c07-4600-a903-c26544770e0a\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "West - Clerical",
+            "filterable_value": "\"West - Clerical\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 14691,
+            "rendered": "14,691"
+        },
+        "view_combined_event.Applies": {
+            "value": 4357,
+            "rendered": "4,357"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.0936258026456107,
+            "rendered": "0.09"
+        },
+        "view_combined_event.CPA": {
+            "value": 0.3156889296916839,
+            "rendered": "0.32"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 1375.4566666666667,
+            "rendered": "1,375.46"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -14691,
+            "rendered": "-14,691"
+        },
+        "view_combined_event.CTA": {
+            "value": 29.657614,
+            "rendered": "29.66%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.0936258026456107,
+            "rendered": "0.09"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 1375.4566666666667,
+            "rendered": "1,375.4566666666667"
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 0.3156889296916839,
+            "rendered": "0.32"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 2111.23,
+            "rendered": "2,111.23"
+        },
+        "budget": {
+            "rendered": "2111.23",
+            "value": 2111.23
+        },
+        "name": {
+            "rendered": "West - Clerical",
+            "value": "West - Clerical"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "2171.7736842105264",
+            "value": 2171.7736842105264
+        },
+        "pacing": {
+            "rendered": "102.87%",
+            "value": 1.0286769722912834
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "35782b60-aac7-49cb-91a1-936b0c064d4f",
+            "filterable_value": "\"35782b60-aac7-49cb-91a1-936b0c064d4f\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "Search - North East",
+            "filterable_value": "\"Search - North East\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 15089,
+            "rendered": "15,089"
+        },
+        "view_combined_event.Applies": {
+            "value": 2962,
+            "rendered": "2,962"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.30417368060618116,
+            "rendered": "0.3"
+        },
+        "view_combined_event.CPA": {
+            "value": 1.549519468827369,
+            "rendered": "1.55"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 4589.676666666667,
+            "rendered": "4,589.68"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -15089,
+            "rendered": "-15,089"
+        },
+        "view_combined_event.CTA": {
+            "value": 19.630194,
+            "rendered": "19.63%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.30417368060618116,
+            "rendered": "0.3"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 4589.676666666667,
+            "rendered": "4,589.676666666667"
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 1.549519468827369,
+            "rendered": "1.55"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 6561.36,
+            "rendered": "6,561.36"
+        },
+        "budget": {
+            "rendered": "6561.36",
+            "value": 6561.36
+        },
+        "name": {
+            "rendered": "Search - North East",
+            "value": "Search - North East"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "7246.857894736843",
+            "value": 7246.857894736843
+        },
+        "pacing": {
+            "rendered": "110.45%",
+            "value": 1.1044749708500743
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "9677e5ee-f621-4081-a785-bfc8ca38374c",
+            "filterable_value": "\"9677e5ee-f621-4081-a785-bfc8ca38374c\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "East - Tech/Fin/Specialty",
+            "filterable_value": "\"East - Tech/Fin/Specialty\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 21758,
+            "rendered": "21,758"
+        },
+        "view_combined_event.Applies": {
+            "value": 5193,
+            "rendered": "5,193"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.13856497227073566,
+            "rendered": "0.14"
+        },
+        "view_combined_event.CPA": {
+            "value": 0.5805693561846075,
+            "rendered": "0.58"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 3014.8966666666665,
+            "rendered": "3,014.90"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -21758,
+            "rendered": "-21,758"
+        },
+        "view_combined_event.CTA": {
+            "value": 23.867083,
+            "rendered": "23.87%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.13856497227073566,
+            "rendered": "0.14"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 3014.8966666666665,
+            "rendered": "3,014.8966666666665"
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 0.5805693561846075,
+            "rendered": "0.58"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 4529.48,
+            "rendered": "4,529.48"
+        },
+        "budget": {
+            "rendered": "4529.48",
+            "value": 4529.48
+        },
+        "name": {
+            "rendered": "East - Tech/Fin/Specialty",
+            "value": "East - Tech/Fin/Specialty"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "4760.363157894736",
+            "value": 4760.363157894736
+        },
+        "pacing": {
+            "rendered": "105.10%",
+            "value": 1.0509734357795457
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "6d07602c-102a-4cea-9e94-34048b01f4b8",
+            "filterable_value": "\"6d07602c-102a-4cea-9e94-34048b01f4b8\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "East - Clerical",
+            "filterable_value": "\"East - Clerical\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 23065,
+            "rendered": "23,065"
+        },
+        "view_combined_event.Applies": {
+            "value": 5076,
+            "rendered": "5,076"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.12755256882722737,
+            "rendered": "0.13"
+        },
+        "view_combined_event.CPA": {
+            "value": 0.5795902285263986,
+            "rendered": "0.58"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 2941.9999999999995,
+            "rendered": "2,942.00"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -23065,
+            "rendered": "-23,065"
+        },
+        "view_combined_event.CTA": {
+            "value": 22.00737,
+            "rendered": "22.01%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.12755256882722737,
+            "rendered": "0.13"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 2941.9999999999995,
+            "rendered": "2,941.9999999999995"
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 0.5795902285263986,
+            "rendered": "0.58"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 4604.46,
+            "rendered": "4,604.46"
+        },
+        "budget": {
+            "rendered": "4604.46",
+            "value": 4604.46
+        },
+        "name": {
+            "rendered": "East - Clerical",
+            "value": "East - Clerical"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "4645.263157894736",
+            "value": 4645.263157894736
+        },
+        "pacing": {
+            "rendered": "100.89%",
+            "value": 1.008861659759176
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "90b422ee-8983-4d26-ad3e-72e4ec34fbcb",
+            "filterable_value": "\"90b422ee-8983-4d26-ad3e-72e4ec34fbcb\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "West - Light Industrial",
+            "filterable_value": "\"West - Light Industrial\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 24778,
+            "rendered": "24,778"
+        },
+        "view_combined_event.Applies": {
+            "value": 7337,
+            "rendered": "7,337"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.1814947399574892,
+            "rendered": "0.18"
+        },
+        "view_combined_event.CPA": {
+            "value": 0.6129312616419064,
+            "rendered": "0.61"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 4497.076666666667,
+            "rendered": "4,497.08"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -24778,
+            "rendered": "-24,778"
+        },
+        "view_combined_event.CTA": {
+            "value": 29.610945,
+            "rendered": "29.61%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.1814947399574892,
+            "rendered": "0.18"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 4497.076666666667,
+            "rendered": "4,497.076666666667"
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 0.6129312616419064,
+            "rendered": "0.61"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 6659.4,
+            "rendered": "6,659.4"
+        },
+        "budget": {
+            "rendered": "6659.4",
+            "value": 6659.4
+        },
+        "name": {
+            "rendered": "West - Light Industrial",
+            "value": "West - Light Industrial"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "7100.647368421053",
+            "value": 7100.647368421053
+        },
+        "pacing": {
+            "rendered": "106.63%",
+            "value": 1.0662593279306023
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "f6aad3a8-e43f-4932-afac-1d7da55890c3",
+            "filterable_value": "\"f6aad3a8-e43f-4932-afac-1d7da55890c3\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "Search - Central",
+            "filterable_value": "\"Search - Central\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 29219,
+            "rendered": "29,219"
+        },
+        "view_combined_event.Applies": {
+            "value": 5524,
+            "rendered": "5,524"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.33454989333424595,
+            "rendered": "0.33"
+        },
+        "view_combined_event.CPA": {
+            "value": 1.7695896693217474,
+            "rendered": "1.77"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 9775.213333333333,
+            "rendered": "9,775.21"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -29219,
+            "rendered": "-29,219"
+        },
+        "view_combined_event.CTA": {
+            "value": 18.905507,
+            "rendered": "18.91%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.33454989333424595,
+            "rendered": "0.33"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 9775.213333333333,
+            "rendered": "9,775.213333333333"
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 1.7695896693217474,
+            "rendered": "1.77"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 15548.7,
+            "rendered": "15,548.7"
+        },
+        "budget": {
+            "rendered": "15548.7",
+            "value": 15548.7
+        },
+        "name": {
+            "rendered": "Search - Central",
+            "value": "Search - Central"
+        },
+        "status": {
+            "rendered": "A",
+            "value": "A"
+        },
+        "projected_spend": {
+            "rendered": "15434.547368421054",
+            "value": 15434.547368421054
+        },
+        "pacing": {
+            "rendered": "99.27%",
+            "value": 0.9926583809849732
+        }
+    },
+    {
+        "view_combined_event.campaignid": {
+            "value": "aaa59828-0ecb-4fad-9f98-290dbdc3a567",
+            "filterable_value": "\"aaa59828-0ecb-4fad-9f98-290dbdc3a567\""
+        },
+        "campaign_info.campaign_name": {
+            "value": "2022 - Tier 0-ORG (ALL VERTICALS)",
+            "filterable_value": "\"2022 - Tier 0-ORG (ALL VERTICALS)\""
+        },
+        "campaign_info.campaign_status": {
+            "value": "A"
+        },
+        "view_combined_event.Clicks": {
+            "value": 37357,
+            "rendered": "37,357"
+        },
+        "view_combined_event.Applies": {
+            "value": 9421,
+            "rendered": "9,421"
+        },
+        "view_combined_event.CPC": {
+            "value": 0.008098705285042517,
+            "rendered": "0.01"
+        },
+        "view_combined_event.CPA": {
+            "value": 0.03211371758129002,
+            "rendered": "0.03"
+        },
+        "view_combined_event.Hires": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.CPH": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend": {
+            "value": 302.5433333333333,
+            "rendered": "302.54"
+        },
+        "view_combined_event.sorting_dimension1": {
+            "value": -37357,
+            "rendered": "-37,357"
+        },
+        "view_combined_event.CTA": {
+            "value": 25.218834,
+            "rendered": "25.22%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.008098705285042517,
+            "rendered": "0.01"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 302.5433333333333
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 0.03211371758129002,
+            "rendered": "0.03"
+        },
+        "campaign_info.total_campaign_budget": {
             "value": 100,
-            "rendered": "100.00%",
             "filterable_value": "100.0"
         },
         "budget": {
-            "rendered": "16500",
-            "value": 16500
+            "rendered": "100",
+            "value": 100
         },
         "name": {
-            "rendered": "Corporate",
-            "value": "Corporate"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "5.332",
-            "value": 5.332
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "e43ab35a-ece3-455a-b71b-98f0591ee38a",
-            "filterable_value": "\"e43ab35a-ece3-455a-b71b-98f0591ee38a\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Schulenburg_Boost Jobs",
-            "filterable_value": "\"Schulenburg_Boost Jobs\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 5,
-            "rendered": "5"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.5714319999999999,
-            "rendered": "0.57"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2.85716,
-            "rendered": "2.86"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -5
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 3500,
-            "rendered": "3,500",
-            "filterable_value": "3500.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "3500",
-            "value": 3500
-        },
-        "name": {
-            "rendered": "Schulenburg_Boost Jobs",
-            "value": "Schulenburg_Boost Jobs"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "4.428598",
-            "value": 4.428598
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6cb7529e-884e-48dd-bed6-2c18414d6b72$campaign$default",
-            "filterable_value": "\"6cb7529e-884e-48dd-bed6-2c18414d6b72$campaign$default\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Default Campaign"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 7,
-            "rendered": "7"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": 2.1471428571428572,
-            "rendered": "2.15"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 15.030000000000001,
-            "rendered": "15.03"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -7
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "0",
-            "value": 0
-        },
-        "name": {
-            "rendered": "Default Campaign",
-            "value": "Default Campaign"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "23.2965",
-            "value": 23.2965
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "8f8d52b7-93cc-49d9-a94b-20034d573f7e",
-            "filterable_value": "\"8f8d52b7-93cc-49d9-a94b-20034d573f7e\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Zip 36867 - 35020 (Alabama)",
-            "filterable_value": "\"Zip 36867 - 35020 (Alabama)\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1230,
-            "rendered": "1,230"
-        },
-        "view_combined_event.Applies": {
-            "value": 91,
-            "rendered": "91"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.2924366666666667,
-            "rendered": "3.29"
-        },
-        "view_combined_event.CPA": {
-            "value": 44.502165934065935,
-            "rendered": "44.5"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 4049.6971,
-            "rendered": "4,049.70"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1230,
-            "rendered": "-1,230"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 4000,
-            "rendered": "4,000",
-            "filterable_value": "4000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 7.398374,
-            "rendered": "7.40%"
-        },
-        "budget": {
-            "rendered": "4000",
-            "value": 4000
-        },
-        "name": {
-            "rendered": "Zip 36867 - 35020 (Alabama)",
-            "value": "Zip 36867 - 35020 (Alabama)"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "6277.030505",
-            "value": 6277.030505
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "c1e2d9d3-1dd8-4968-a5ed-1f21d96ff935",
-            "filterable_value": "\"c1e2d9d3-1dd8-4968-a5ed-1f21d96ff935\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Aged Reqs"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1673,
-            "rendered": "1,673"
-        },
-        "view_combined_event.Applies": {
-            "value": 60,
-            "rendered": "60"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.4434648336321978,
-            "rendered": "1.44"
-        },
-        "view_combined_event.CPA": {
-            "value": 40.24861111111112,
-            "rendered": "40.25"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2414.916666666667,
-            "rendered": "2,414.92"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1673,
-            "rendered": "-1,673"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 10000,
-            "rendered": "10,000",
-            "filterable_value": "10000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 3.586372,
-            "rendered": "3.59%"
-        },
-        "budget": {
-            "rendered": "10000",
-            "value": 10000
-        },
-        "name": {
-            "rendered": "Aged Reqs",
-            "value": "Aged Reqs"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "3743.1208333333334",
-            "value": 3743.1208333333334
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "4ee1cf01-8179-4583-a933-fe19b21d82f0",
-            "filterable_value": "\"4ee1cf01-8179-4583-a933-fe19b21d82f0\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Anthem and RevCog"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 2553,
-            "rendered": "2,553"
-        },
-        "view_combined_event.Applies": {
-            "value": 106,
-            "rendered": "106"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.056328692667823,
-            "rendered": "1.06"
-        },
-        "view_combined_event.CPA": {
-            "value": 25.441576909254266,
-            "rendered": "25.44"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2696.807152380952,
-            "rendered": "2,696.81"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -2553,
-            "rendered": "-2,553"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 6000,
-            "rendered": "6,000",
-            "filterable_value": "6000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 4.151978,
-            "rendered": "4.15%"
-        },
-        "budget": {
-            "rendered": "6000",
-            "value": 6000
-        },
-        "name": {
-            "rendered": "Anthem and RevCog",
-            "value": "Anthem and RevCog"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "4180.051086190476",
-            "value": 4180.051086190476
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "9fddbbaf-70d3-4b52-82e8-528d490323dd",
-            "filterable_value": "\"9fddbbaf-70d3-4b52-82e8-528d490323dd\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Nimble"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 7774,
-            "rendered": "7,774"
-        },
-        "view_combined_event.Applies": {
-            "value": 1309,
-            "rendered": "1,309"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.0623175639310523,
-            "rendered": "1.06"
-        },
-        "view_combined_event.CPA": {
-            "value": 6.30898146829641,
-            "rendered": "6.31"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 8258.456742,
-            "rendered": "8,258.46"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -7774,
-            "rendered": "-7,774"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 4000,
-            "rendered": "4,000",
-            "filterable_value": "4000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 16.838179,
-            "rendered": "16.84%"
-        },
-        "budget": {
-            "rendered": "4000",
-            "value": 4000
-        },
-        "name": {
-            "rendered": "Nimble",
-            "value": "Nimble"
+            "rendered": "2022 - Tier 0-ORG (ALL VERTICALS)",
+            "value": "2022 - Tier 0-ORG (ALL VERTICALS)"
         },
         "status": {
             "rendered": "A",
             "value": "A"
         },
         "projected_spend": {
-            "rendered": "12800.6079501",
-            "value": 12800.6079501
+            "rendered": "477.7",
+            "value": 477.7
+        },
+        "pacing": {
+            "rendered": "477.70%",
+            "value": 4.777
         }
     },
     {
         "view_combined_event.campaignid": {
-            "value": "6ce2550a-c794-4771-9c4e-6dd09dbf8eb2",
-            "filterable_value": "\"6ce2550a-c794-4771-9c4e-6dd09dbf8eb2\""
+            "value": "dc775621-79db-4638-bcba-751685a95bcf$campaign$default",
+            "filterable_value": "\"dc775621-79db-4638-bcba-751685a95bcf$campaign$default\""
         },
         "campaign_info.campaign_name": {
-            "value": "Claims/CSR/ICS + Bilingual\t\t",
-            "filterable_value": "\"Claims/CSR/ICS + Bilingual\t\t\""
+            "value": "Tiered Job Groups"
         },
         "campaign_info.campaign_status": {
             "value": "A"
         },
         "view_combined_event.Clicks": {
-            "value": 40011,
-            "rendered": "40,011"
+            "value": 50265,
+            "rendered": "50,265"
         },
         "view_combined_event.Applies": {
-            "value": 2418,
-            "rendered": "2,418"
+            "value": 10784,
+            "rendered": "10,784"
         },
         "view_combined_event.CPC": {
-            "value": 3.339943467492962,
-            "rendered": "3.34"
+            "value": 0.167263304486223,
+            "rendered": "0.17"
         },
         "view_combined_event.CPA": {
-            "value": 55.26653353095984,
-            "rendered": "55.27"
+            "value": 0.7796262982195845,
+            "rendered": "0.78"
         },
         "view_combined_event.Hires": {
             "value": null,
@@ -3027,135 +5689,89 @@ export const PERFORMANCE_METRICS = [
             "filterable_value": "NULL"
         },
         "view_combined_event.Spend": {
-            "value": 133634.4780778609,
-            "rendered": "133,634.48"
+            "value": 8407.49,
+            "rendered": "8,407.49"
         },
         "view_combined_event.sorting_dimension1": {
-            "value": -40011,
-            "rendered": "-40,011"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 80000,
-            "rendered": "80,000",
-            "filterable_value": "80000.0"
+            "value": -50265,
+            "rendered": "-50,265"
         },
         "view_combined_event.CTA": {
-            "value": 6.043338,
-            "rendered": "6.04%"
+            "value": 21.454292,
+            "rendered": "21.45%"
         },
-        "budget": {
-            "rendered": "80000",
-            "value": 80000
+        "view_combined_event.currency": {
+            "value": "$"
         },
-        "name": {
-            "rendered": "Claims/CSR/ICS + Bilingual\t\t",
-            "value": "Claims/CSR/ICS + Bilingual\t\t"
+        "view_combined_event.CPC_converted": {
+            "value": 0.167263304486223,
+            "rendered": "0.17"
         },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "207133.44102068437",
-            "value": 207133.44102068437
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "b0f912ef-070b-4d2b-9d29-026b4b97edbd",
-            "filterable_value": "\"b0f912ef-070b-4d2b-9d29-026b4b97edbd\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Sales (Auto, MOAT, and Special)\t\t",
-            "filterable_value": "\"Sales (Auto, MOAT, and Special)\t\t\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 42600,
-            "rendered": "42,600"
-        },
-        "view_combined_event.Applies": {
-            "value": 2715,
-            "rendered": "2,715"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.8879605941892392,
-            "rendered": "3.89"
-        },
-        "view_combined_event.CPA": {
-            "value": 61.00446457180906,
-            "rendered": "61."
-        },
-        "view_combined_event.Hires": {
+        "view_combined_event.CPH_converted": {
             "value": null,
             "filterable_value": "NULL"
         },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
+        "view_combined_event.Spend_converted": {
+            "value": 8407.49,
+            "rendered": "8,407.49"
         },
-        "view_combined_event.Spend": {
-            "value": 165627.1213124616,
-            "rendered": "165,627.12"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -42600,
-            "rendered": "-42,600"
+        "view_combined_event.CPA_converted": {
+            "value": 0.7796262982195845,
+            "rendered": "0.78"
         },
         "campaign_info.total_campaign_budget": {
-            "value": 69604,
-            "rendered": "69,604",
-            "filterable_value": "69604.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.373239,
-            "rendered": "6.37%"
+            "value": 25000,
+            "rendered": "25,000",
+            "filterable_value": "25000.0"
         },
         "budget": {
-            "rendered": "69604",
-            "value": 69604
+            "rendered": "25000",
+            "value": 25000
         },
         "name": {
-            "rendered": "Sales (Auto, MOAT, and Special)\t\t",
-            "value": "Sales (Auto, MOAT, and Special)\t\t"
+            "rendered": "Tiered Job Groups",
+            "value": "Tiered Job Groups"
         },
         "status": {
             "rendered": "A",
             "value": "A"
         },
         "projected_spend": {
-            "rendered": "256722.03803431545",
-            "value": 256722.03803431545
+            "rendered": "13274.984210526314",
+            "value": 13274.984210526314
+        },
+        "pacing": {
+            "rendered": "53.10%",
+            "value": 0.5309993684210526
         }
     },
     {
         "view_combined_event.campaignid": {
-            "value": "6c08c52c-3f02-4e30-a975-8b887da00c8d",
-            "filterable_value": "\"6c08c52c-3f02-4e30-a975-8b887da00c8d\""
+            "value": "705aeb58-a440-49b2-8480-85e905bff54c",
+            "filterable_value": "\"705aeb58-a440-49b2-8480-85e905bff54c\""
         },
         "campaign_info.campaign_name": {
-            "value": "Sponsored"
+            "value": "East - Light Industrial",
+            "filterable_value": "\"East - Light Industrial\""
         },
         "campaign_info.campaign_status": {
             "value": "A"
         },
         "view_combined_event.Clicks": {
-            "value": 51834,
-            "rendered": "51,834"
+            "value": 62712,
+            "rendered": "62,712"
         },
         "view_combined_event.Applies": {
-            "value": 2722,
-            "rendered": "2,722"
+            "value": 16222,
+            "rendered": "16,222"
         },
         "view_combined_event.CPC": {
-            "value": 2.7592459537281746,
-            "rendered": "2.76"
+            "value": 0.15921551430879785,
+            "rendered": "0.16"
         },
         "view_combined_event.CPA": {
-            "value": 52.54326038410956,
-            "rendered": "52.54"
+            "value": 0.6155050754119918,
+            "rendered": "0.62"
         },
         "view_combined_event.Hires": {
             "value": null,
@@ -3166,135 +5782,88 @@ export const PERFORMANCE_METRICS = [
             "filterable_value": "NULL"
         },
         "view_combined_event.Spend": {
-            "value": 143022.7547655462,
-            "rendered": "143,022.75"
+            "value": 9984.723333333332,
+            "rendered": "9,984.72"
         },
         "view_combined_event.sorting_dimension1": {
-            "value": -51834,
-            "rendered": "-51,834"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 50000,
-            "rendered": "50,000",
-            "filterable_value": "50000.0"
+            "value": -62712,
+            "rendered": "-62,712"
         },
         "view_combined_event.CTA": {
-            "value": 5.251379,
-            "rendered": "5.25%"
+            "value": 25.867458,
+            "rendered": "25.87%"
         },
-        "budget": {
-            "rendered": "50000",
-            "value": 50000
+        "view_combined_event.currency": {
+            "value": "$"
         },
-        "name": {
-            "rendered": "Sponsored",
-            "value": "Sponsored"
+        "view_combined_event.CPC_converted": {
+            "value": 0.15921551430879785,
+            "rendered": "0.16"
         },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "221685.26988659665",
-            "value": 221685.26988659665
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "b5fdbd08-f4a6-413c-8e07-65a22942db1e",
-            "filterable_value": "\"b5fdbd08-f4a6-413c-8e07-65a22942db1e\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Service (Auto, MOAT, and Special)",
-            "filterable_value": "\"Service (Auto, MOAT, and Special)\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 54138,
-            "rendered": "54,138"
-        },
-        "view_combined_event.Applies": {
-            "value": 3357,
-            "rendered": "3,357"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.002935972200996,
-            "rendered": "3."
-        },
-        "view_combined_event.CPA": {
-            "value": 48.42804517814046,
-            "rendered": "48.43"
-        },
-        "view_combined_event.Hires": {
+        "view_combined_event.CPH_converted": {
             "value": null,
             "filterable_value": "NULL"
         },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
+        "view_combined_event.Spend_converted": {
+            "value": 9984.723333333332,
+            "rendered": "9,984.723333333332"
         },
-        "view_combined_event.Spend": {
-            "value": 162572.94766301752,
-            "rendered": "162,572.95"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -54138,
-            "rendered": "-54,138"
+        "view_combined_event.CPA_converted": {
+            "value": 0.6155050754119918,
+            "rendered": "0.62"
         },
         "campaign_info.total_campaign_budget": {
-            "value": 95613,
-            "rendered": "95,613",
-            "filterable_value": "95613.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.20082,
-            "rendered": "6.20%"
+            "value": 15210.3,
+            "rendered": "15,210.3"
         },
         "budget": {
-            "rendered": "95613",
-            "value": 95613
+            "rendered": "15210.3",
+            "value": 15210.3
         },
         "name": {
-            "rendered": "Service (Auto, MOAT, and Special)",
-            "value": "Service (Auto, MOAT, and Special)"
+            "rendered": "East - Light Industrial",
+            "value": "East - Light Industrial"
         },
         "status": {
             "rendered": "A",
             "value": "A"
         },
         "projected_spend": {
-            "rendered": "251988.06887767714",
-            "value": 251988.06887767714
+            "rendered": "15765.352631578944",
+            "value": 15765.352631578944
+        },
+        "pacing": {
+            "rendered": "103.65%",
+            "value": 1.036491892439922
         }
     },
     {
         "view_combined_event.campaignid": {
-            "value": "1200b975-148f-492b-8ce3-4df057f98c37",
-            "filterable_value": "\"1200b975-148f-492b-8ce3-4df057f98c37\""
+            "value": "a48b1f4b-d0df-4ddf-a996-dba73cbc406c",
+            "filterable_value": "\"a48b1f4b-d0df-4ddf-a996-dba73cbc406c\""
         },
         "campaign_info.campaign_name": {
-            "value": "January Sponsored Jobs"
+            "value": "Central - Light Industrial",
+            "filterable_value": "\"Central - Light Industrial\""
         },
         "campaign_info.campaign_status": {
             "value": "A"
         },
         "view_combined_event.Clicks": {
-            "value": 59560,
-            "rendered": "59,560"
+            "value": 62990,
+            "rendered": "62,990"
         },
         "view_combined_event.Applies": {
-            "value": 4499,
-            "rendered": "4,499"
+            "value": 16740,
+            "rendered": "16,740"
         },
         "view_combined_event.CPC": {
-            "value": 0.9838144274324411,
-            "rendered": "0.98"
+            "value": 0.18439551251521408,
+            "rendered": "0.18"
         },
         "view_combined_event.CPA": {
-            "value": 13.024224782813112,
-            "rendered": "13.02"
+            "value": 0.6938514536041419,
+            "rendered": "0.69"
         },
         "view_combined_event.Hires": {
             "value": null,
@@ -3305,685 +5874,88 @@ export const PERFORMANCE_METRICS = [
             "filterable_value": "NULL"
         },
         "view_combined_event.Spend": {
-            "value": 58595.98729787619,
-            "rendered": "58,595.99"
+            "value": 11615.073333333336,
+            "rendered": "11,615.07"
         },
         "view_combined_event.sorting_dimension1": {
-            "value": -59560,
-            "rendered": "-59,560"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 36000,
-            "rendered": "36,000",
-            "filterable_value": "36000.0"
+            "value": -62990,
+            "rendered": "-62,990"
         },
         "view_combined_event.CTA": {
-            "value": 7.553727,
-            "rendered": "7.55%"
+            "value": 26.575647,
+            "rendered": "26.58%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.18439551251521408,
+            "rendered": "0.18"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 11615.073333333336,
+            "rendered": "11,615.073333333336"
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 0.6938514536041419,
+            "rendered": "0.69"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 14321,
+            "rendered": "14,321",
+            "filterable_value": "14321.0"
         },
         "budget": {
-            "rendered": "36000",
-            "value": 36000
+            "rendered": "14321",
+            "value": 14321
         },
         "name": {
-            "rendered": "January Sponsored Jobs",
-            "value": "January Sponsored Jobs"
+            "rendered": "Central - Light Industrial",
+            "value": "Central - Light Industrial"
         },
         "status": {
             "rendered": "A",
             "value": "A"
         },
         "projected_spend": {
-            "rendered": "90823.78031170809",
-            "value": 90823.78031170809
+            "rendered": "18339.589473684213",
+            "value": 18339.589473684213
+        },
+        "pacing": {
+            "rendered": "128.06%",
+            "value": 1.2806081610002245
         }
     },
     {
         "view_combined_event.campaignid": {
-            "value": "6a75a672-1761-4413-8680-dd29896dd665",
-            "filterable_value": "\"6a75a672-1761-4413-8680-dd29896dd665\""
+            "value": "f6bae710-7032-499a-88d7-0f3762b22242",
+            "filterable_value": "\"f6bae710-7032-499a-88d7-0f3762b22242\""
         },
         "campaign_info.campaign_name": {
-            "value": "Claims Service Specialist - Renton, WA ( R0035005 )",
-            "filterable_value": "\"Claims Service Specialist - Renton, WA ( R0035005 )\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 8000,
-            "rendered": "8,000",
-            "filterable_value": "8000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "8000",
-            "value": 8000
-        },
-        "name": {
-            "rendered": "Claims Service Specialist - Renton, WA ( R0035005 )",
-            "value": "Claims Service Specialist - Renton, WA ( R0035005 )"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "d6cde9f7-4715-4303-aac4-a7ffa23ce252",
-            "filterable_value": "\"d6cde9f7-4715-4303-aac4-a7ffa23ce252\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "LTC Per Deim Mature"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 60000,
-            "rendered": "60,000",
-            "filterable_value": "60000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "60000",
-            "value": 60000
-        },
-        "name": {
-            "rendered": "LTC Per Deim Mature",
-            "value": "LTC Per Deim Mature"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "597538d9-8237-49df-9c5b-a4377c2ed3d7$campaign$default",
-            "filterable_value": "\"597538d9-8237-49df-9c5b-a4377c2ed3d7$campaign$default\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Default Campaign"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "0",
-            "value": 0
-        },
-        "name": {
-            "rendered": "Default Campaign",
-            "value": "Default Campaign"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "5e709e00-06c2-4d3e-8d75-1e911e3b2881",
-            "filterable_value": "\"5e709e00-06c2-4d3e-8d75-1e911e3b2881\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Corporate"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1,
-            "rendered": "1"
-        },
-        "view_combined_event.Applies": {
-            "value": 1,
-            "rendered": "1"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.CPA": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 16500,
-            "rendered": "16,500",
-            "filterable_value": "16500.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 100,
-            "rendered": "100.00%",
-            "filterable_value": "100.0"
-        },
-        "budget": {
-            "rendered": "16500",
-            "value": 16500
-        },
-        "name": {
-            "rendered": "Corporate",
-            "value": "Corporate"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "5.332",
-            "value": 5.332
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "e43ab35a-ece3-455a-b71b-98f0591ee38a",
-            "filterable_value": "\"e43ab35a-ece3-455a-b71b-98f0591ee38a\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Schulenburg_Boost Jobs",
-            "filterable_value": "\"Schulenburg_Boost Jobs\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 5,
-            "rendered": "5"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.5714319999999999,
-            "rendered": "0.57"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2.85716,
-            "rendered": "2.86"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -5
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 3500,
-            "rendered": "3,500",
-            "filterable_value": "3500.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "3500",
-            "value": 3500
-        },
-        "name": {
-            "rendered": "Schulenburg_Boost Jobs",
-            "value": "Schulenburg_Boost Jobs"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "4.428598",
-            "value": 4.428598
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6cb7529e-884e-48dd-bed6-2c18414d6b72$campaign$default",
-            "filterable_value": "\"6cb7529e-884e-48dd-bed6-2c18414d6b72$campaign$default\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Default Campaign"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 7,
-            "rendered": "7"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": 2.1471428571428572,
-            "rendered": "2.15"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 15.030000000000001,
-            "rendered": "15.03"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -7
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "0",
-            "value": 0
-        },
-        "name": {
-            "rendered": "Default Campaign",
-            "value": "Default Campaign"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "23.2965",
-            "value": 23.2965
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "8f8d52b7-93cc-49d9-a94b-20034d573f7e",
-            "filterable_value": "\"8f8d52b7-93cc-49d9-a94b-20034d573f7e\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Zip 36867 - 35020 (Alabama)",
-            "filterable_value": "\"Zip 36867 - 35020 (Alabama)\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1230,
-            "rendered": "1,230"
-        },
-        "view_combined_event.Applies": {
-            "value": 91,
-            "rendered": "91"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.2924366666666667,
-            "rendered": "3.29"
-        },
-        "view_combined_event.CPA": {
-            "value": 44.502165934065935,
-            "rendered": "44.5"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 4049.6971,
-            "rendered": "4,049.70"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1230,
-            "rendered": "-1,230"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 4000,
-            "rendered": "4,000",
-            "filterable_value": "4000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 7.398374,
-            "rendered": "7.40%"
-        },
-        "budget": {
-            "rendered": "4000",
-            "value": 4000
-        },
-        "name": {
-            "rendered": "Zip 36867 - 35020 (Alabama)",
-            "value": "Zip 36867 - 35020 (Alabama)"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "6277.030505",
-            "value": 6277.030505
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "c1e2d9d3-1dd8-4968-a5ed-1f21d96ff935",
-            "filterable_value": "\"c1e2d9d3-1dd8-4968-a5ed-1f21d96ff935\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Aged Reqs"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1673,
-            "rendered": "1,673"
-        },
-        "view_combined_event.Applies": {
-            "value": 60,
-            "rendered": "60"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.4434648336321978,
-            "rendered": "1.44"
-        },
-        "view_combined_event.CPA": {
-            "value": 40.24861111111112,
-            "rendered": "40.25"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2414.916666666667,
-            "rendered": "2,414.92"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1673,
-            "rendered": "-1,673"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 10000,
-            "rendered": "10,000",
-            "filterable_value": "10000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 3.586372,
-            "rendered": "3.59%"
-        },
-        "budget": {
-            "rendered": "10000",
-            "value": 10000
-        },
-        "name": {
-            "rendered": "Aged Reqs",
-            "value": "Aged Reqs"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "3743.1208333333334",
-            "value": 3743.1208333333334
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "4ee1cf01-8179-4583-a933-fe19b21d82f0",
-            "filterable_value": "\"4ee1cf01-8179-4583-a933-fe19b21d82f0\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Anthem and RevCog"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 2553,
-            "rendered": "2,553"
-        },
-        "view_combined_event.Applies": {
-            "value": 106,
-            "rendered": "106"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.056328692667823,
-            "rendered": "1.06"
-        },
-        "view_combined_event.CPA": {
-            "value": 25.441576909254266,
-            "rendered": "25.44"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2696.807152380952,
-            "rendered": "2,696.81"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -2553,
-            "rendered": "-2,553"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 6000,
-            "rendered": "6,000",
-            "filterable_value": "6000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 4.151978,
-            "rendered": "4.15%"
-        },
-        "budget": {
-            "rendered": "6000",
-            "value": 6000
-        },
-        "name": {
-            "rendered": "Anthem and RevCog",
-            "value": "Anthem and RevCog"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "4180.051086190476",
-            "value": 4180.051086190476
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "9fddbbaf-70d3-4b52-82e8-528d490323dd",
-            "filterable_value": "\"9fddbbaf-70d3-4b52-82e8-528d490323dd\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Nimble"
+            "value": "Sponsored Campaign"
         },
         "campaign_info.campaign_status": {
             "value": "A"
         },
         "view_combined_event.Clicks": {
-            "value": 7774,
-            "rendered": "7,774"
+            "value": 99438,
+            "rendered": "99,438"
         },
         "view_combined_event.Applies": {
-            "value": 1309,
-            "rendered": "1,309"
+            "value": 21147,
+            "rendered": "21,147"
         },
         "view_combined_event.CPC": {
-            "value": 1.0623175639310523,
-            "rendered": "1.06"
+            "value": 0.13232858665701241,
+            "rendered": "0.13"
         },
         "view_combined_event.CPA": {
-            "value": 6.30898146829641,
-            "rendered": "6.31"
+            "value": 0.6222390882867546,
+            "rendered": "0.62"
         },
         "view_combined_event.Hires": {
             "value": null,
@@ -3994,7851 +5966,60 @@ export const PERFORMANCE_METRICS = [
             "filterable_value": "NULL"
         },
         "view_combined_event.Spend": {
-            "value": 8258.456742,
-            "rendered": "8,258.46"
+            "value": 13158.49,
+            "rendered": "13,158.49"
         },
         "view_combined_event.sorting_dimension1": {
-            "value": -7774,
-            "rendered": "-7,774"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 4000,
-            "rendered": "4,000",
-            "filterable_value": "4000.0"
+            "value": -99438,
+            "rendered": "-99,438"
         },
         "view_combined_event.CTA": {
-            "value": 16.838179,
-            "rendered": "16.84%"
+            "value": 21.266518,
+            "rendered": "21.27%"
+        },
+        "view_combined_event.currency": {
+            "value": "$"
+        },
+        "view_combined_event.CPC_converted": {
+            "value": 0.13232858665701241,
+            "rendered": "0.13"
+        },
+        "view_combined_event.CPH_converted": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "view_combined_event.Spend_converted": {
+            "value": 13158.49,
+            "rendered": "13,158.49"
+        },
+        "view_combined_event.CPA_converted": {
+            "value": 0.6222390882867546,
+            "rendered": "0.62"
+        },
+        "campaign_info.total_campaign_budget": {
+            "value": 16000,
+            "rendered": "16,000",
+            "filterable_value": "16000.0"
         },
         "budget": {
-            "rendered": "4000",
-            "value": 4000
+            "rendered": "16000",
+            "value": 16000
         },
         "name": {
-            "rendered": "Nimble",
-            "value": "Nimble"
+            "rendered": "Sponsored Campaign",
+            "value": "Sponsored Campaign"
         },
         "status": {
             "rendered": "A",
             "value": "A"
         },
         "projected_spend": {
-            "rendered": "12800.6079501",
-            "value": 12800.6079501
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6ce2550a-c794-4771-9c4e-6dd09dbf8eb2",
-            "filterable_value": "\"6ce2550a-c794-4771-9c4e-6dd09dbf8eb2\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Claims/CSR/ICS + Bilingual\t\t",
-            "filterable_value": "\"Claims/CSR/ICS + Bilingual\t\t\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 40011,
-            "rendered": "40,011"
-        },
-        "view_combined_event.Applies": {
-            "value": 2418,
-            "rendered": "2,418"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.339943467492962,
-            "rendered": "3.34"
-        },
-        "view_combined_event.CPA": {
-            "value": 55.26653353095984,
-            "rendered": "55.27"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 133634.4780778609,
-            "rendered": "133,634.48"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -40011,
-            "rendered": "-40,011"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 80000,
-            "rendered": "80,000",
-            "filterable_value": "80000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.043338,
-            "rendered": "6.04%"
-        },
-        "budget": {
-            "rendered": "80000",
-            "value": 80000
-        },
-        "name": {
-            "rendered": "Claims/CSR/ICS + Bilingual\t\t",
-            "value": "Claims/CSR/ICS + Bilingual\t\t"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "207133.44102068437",
-            "value": 207133.44102068437
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "b0f912ef-070b-4d2b-9d29-026b4b97edbd",
-            "filterable_value": "\"b0f912ef-070b-4d2b-9d29-026b4b97edbd\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Sales (Auto, MOAT, and Special)\t\t",
-            "filterable_value": "\"Sales (Auto, MOAT, and Special)\t\t\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 42600,
-            "rendered": "42,600"
-        },
-        "view_combined_event.Applies": {
-            "value": 2715,
-            "rendered": "2,715"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.8879605941892392,
-            "rendered": "3.89"
-        },
-        "view_combined_event.CPA": {
-            "value": 61.00446457180906,
-            "rendered": "61."
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 165627.1213124616,
-            "rendered": "165,627.12"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -42600,
-            "rendered": "-42,600"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 69604,
-            "rendered": "69,604",
-            "filterable_value": "69604.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.373239,
-            "rendered": "6.37%"
-        },
-        "budget": {
-            "rendered": "69604",
-            "value": 69604
-        },
-        "name": {
-            "rendered": "Sales (Auto, MOAT, and Special)\t\t",
-            "value": "Sales (Auto, MOAT, and Special)\t\t"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "256722.03803431545",
-            "value": 256722.03803431545
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6c08c52c-3f02-4e30-a975-8b887da00c8d",
-            "filterable_value": "\"6c08c52c-3f02-4e30-a975-8b887da00c8d\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Sponsored"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 51834,
-            "rendered": "51,834"
-        },
-        "view_combined_event.Applies": {
-            "value": 2722,
-            "rendered": "2,722"
-        },
-        "view_combined_event.CPC": {
-            "value": 2.7592459537281746,
-            "rendered": "2.76"
-        },
-        "view_combined_event.CPA": {
-            "value": 52.54326038410956,
-            "rendered": "52.54"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 143022.7547655462,
-            "rendered": "143,022.75"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -51834,
-            "rendered": "-51,834"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 50000,
-            "rendered": "50,000",
-            "filterable_value": "50000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 5.251379,
-            "rendered": "5.25%"
-        },
-        "budget": {
-            "rendered": "50000",
-            "value": 50000
-        },
-        "name": {
-            "rendered": "Sponsored",
-            "value": "Sponsored"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "221685.26988659665",
-            "value": 221685.26988659665
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "b5fdbd08-f4a6-413c-8e07-65a22942db1e",
-            "filterable_value": "\"b5fdbd08-f4a6-413c-8e07-65a22942db1e\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Service (Auto, MOAT, and Special)",
-            "filterable_value": "\"Service (Auto, MOAT, and Special)\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 54138,
-            "rendered": "54,138"
-        },
-        "view_combined_event.Applies": {
-            "value": 3357,
-            "rendered": "3,357"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.002935972200996,
-            "rendered": "3."
-        },
-        "view_combined_event.CPA": {
-            "value": 48.42804517814046,
-            "rendered": "48.43"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 162572.94766301752,
-            "rendered": "162,572.95"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -54138,
-            "rendered": "-54,138"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 95613,
-            "rendered": "95,613",
-            "filterable_value": "95613.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.20082,
-            "rendered": "6.20%"
-        },
-        "budget": {
-            "rendered": "95613",
-            "value": 95613
-        },
-        "name": {
-            "rendered": "Service (Auto, MOAT, and Special)",
-            "value": "Service (Auto, MOAT, and Special)"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "251988.06887767714",
-            "value": 251988.06887767714
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "1200b975-148f-492b-8ce3-4df057f98c37",
-            "filterable_value": "\"1200b975-148f-492b-8ce3-4df057f98c37\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "January Sponsored Jobs"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 59560,
-            "rendered": "59,560"
-        },
-        "view_combined_event.Applies": {
-            "value": 4499,
-            "rendered": "4,499"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.9838144274324411,
-            "rendered": "0.98"
-        },
-        "view_combined_event.CPA": {
-            "value": 13.024224782813112,
-            "rendered": "13.02"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 58595.98729787619,
-            "rendered": "58,595.99"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -59560,
-            "rendered": "-59,560"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 36000,
-            "rendered": "36,000",
-            "filterable_value": "36000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 7.553727,
-            "rendered": "7.55%"
-        },
-        "budget": {
-            "rendered": "36000",
-            "value": 36000
-        },
-        "name": {
-            "rendered": "January Sponsored Jobs",
-            "value": "January Sponsored Jobs"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "90823.78031170809",
-            "value": 90823.78031170809
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6a75a672-1761-4413-8680-dd29896dd665",
-            "filterable_value": "\"6a75a672-1761-4413-8680-dd29896dd665\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Claims Service Specialist - Renton, WA ( R0035005 )",
-            "filterable_value": "\"Claims Service Specialist - Renton, WA ( R0035005 )\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 8000,
-            "rendered": "8,000",
-            "filterable_value": "8000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "8000",
-            "value": 8000
-        },
-        "name": {
-            "rendered": "Claims Service Specialist - Renton, WA ( R0035005 )",
-            "value": "Claims Service Specialist - Renton, WA ( R0035005 )"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "d6cde9f7-4715-4303-aac4-a7ffa23ce252",
-            "filterable_value": "\"d6cde9f7-4715-4303-aac4-a7ffa23ce252\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "LTC Per Deim Mature"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 60000,
-            "rendered": "60,000",
-            "filterable_value": "60000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "60000",
-            "value": 60000
-        },
-        "name": {
-            "rendered": "LTC Per Deim Mature",
-            "value": "LTC Per Deim Mature"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "597538d9-8237-49df-9c5b-a4377c2ed3d7$campaign$default",
-            "filterable_value": "\"597538d9-8237-49df-9c5b-a4377c2ed3d7$campaign$default\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Default Campaign"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "0",
-            "value": 0
-        },
-        "name": {
-            "rendered": "Default Campaign",
-            "value": "Default Campaign"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "5e709e00-06c2-4d3e-8d75-1e911e3b2881",
-            "filterable_value": "\"5e709e00-06c2-4d3e-8d75-1e911e3b2881\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Corporate"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1,
-            "rendered": "1"
-        },
-        "view_combined_event.Applies": {
-            "value": 1,
-            "rendered": "1"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.CPA": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 16500,
-            "rendered": "16,500",
-            "filterable_value": "16500.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 100,
-            "rendered": "100.00%",
-            "filterable_value": "100.0"
-        },
-        "budget": {
-            "rendered": "16500",
-            "value": 16500
-        },
-        "name": {
-            "rendered": "Corporate",
-            "value": "Corporate"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "5.332",
-            "value": 5.332
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "e43ab35a-ece3-455a-b71b-98f0591ee38a",
-            "filterable_value": "\"e43ab35a-ece3-455a-b71b-98f0591ee38a\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Schulenburg_Boost Jobs",
-            "filterable_value": "\"Schulenburg_Boost Jobs\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 5,
-            "rendered": "5"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.5714319999999999,
-            "rendered": "0.57"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2.85716,
-            "rendered": "2.86"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -5
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 3500,
-            "rendered": "3,500",
-            "filterable_value": "3500.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "3500",
-            "value": 3500
-        },
-        "name": {
-            "rendered": "Schulenburg_Boost Jobs",
-            "value": "Schulenburg_Boost Jobs"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "4.428598",
-            "value": 4.428598
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6cb7529e-884e-48dd-bed6-2c18414d6b72$campaign$default",
-            "filterable_value": "\"6cb7529e-884e-48dd-bed6-2c18414d6b72$campaign$default\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Default Campaign"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 7,
-            "rendered": "7"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": 2.1471428571428572,
-            "rendered": "2.15"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 15.030000000000001,
-            "rendered": "15.03"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -7
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "0",
-            "value": 0
-        },
-        "name": {
-            "rendered": "Default Campaign",
-            "value": "Default Campaign"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "23.2965",
-            "value": 23.2965
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "8f8d52b7-93cc-49d9-a94b-20034d573f7e",
-            "filterable_value": "\"8f8d52b7-93cc-49d9-a94b-20034d573f7e\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Zip 36867 - 35020 (Alabama)",
-            "filterable_value": "\"Zip 36867 - 35020 (Alabama)\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1230,
-            "rendered": "1,230"
-        },
-        "view_combined_event.Applies": {
-            "value": 91,
-            "rendered": "91"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.2924366666666667,
-            "rendered": "3.29"
-        },
-        "view_combined_event.CPA": {
-            "value": 44.502165934065935,
-            "rendered": "44.5"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 4049.6971,
-            "rendered": "4,049.70"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1230,
-            "rendered": "-1,230"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 4000,
-            "rendered": "4,000",
-            "filterable_value": "4000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 7.398374,
-            "rendered": "7.40%"
-        },
-        "budget": {
-            "rendered": "4000",
-            "value": 4000
-        },
-        "name": {
-            "rendered": "Zip 36867 - 35020 (Alabama)",
-            "value": "Zip 36867 - 35020 (Alabama)"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "6277.030505",
-            "value": 6277.030505
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "c1e2d9d3-1dd8-4968-a5ed-1f21d96ff935",
-            "filterable_value": "\"c1e2d9d3-1dd8-4968-a5ed-1f21d96ff935\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Aged Reqs"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1673,
-            "rendered": "1,673"
-        },
-        "view_combined_event.Applies": {
-            "value": 60,
-            "rendered": "60"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.4434648336321978,
-            "rendered": "1.44"
-        },
-        "view_combined_event.CPA": {
-            "value": 40.24861111111112,
-            "rendered": "40.25"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2414.916666666667,
-            "rendered": "2,414.92"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1673,
-            "rendered": "-1,673"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 10000,
-            "rendered": "10,000",
-            "filterable_value": "10000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 3.586372,
-            "rendered": "3.59%"
-        },
-        "budget": {
-            "rendered": "10000",
-            "value": 10000
-        },
-        "name": {
-            "rendered": "Aged Reqs",
-            "value": "Aged Reqs"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "3743.1208333333334",
-            "value": 3743.1208333333334
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "4ee1cf01-8179-4583-a933-fe19b21d82f0",
-            "filterable_value": "\"4ee1cf01-8179-4583-a933-fe19b21d82f0\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Anthem and RevCog"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 2553,
-            "rendered": "2,553"
-        },
-        "view_combined_event.Applies": {
-            "value": 106,
-            "rendered": "106"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.056328692667823,
-            "rendered": "1.06"
-        },
-        "view_combined_event.CPA": {
-            "value": 25.441576909254266,
-            "rendered": "25.44"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2696.807152380952,
-            "rendered": "2,696.81"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -2553,
-            "rendered": "-2,553"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 6000,
-            "rendered": "6,000",
-            "filterable_value": "6000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 4.151978,
-            "rendered": "4.15%"
-        },
-        "budget": {
-            "rendered": "6000",
-            "value": 6000
-        },
-        "name": {
-            "rendered": "Anthem and RevCog",
-            "value": "Anthem and RevCog"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "4180.051086190476",
-            "value": 4180.051086190476
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "9fddbbaf-70d3-4b52-82e8-528d490323dd",
-            "filterable_value": "\"9fddbbaf-70d3-4b52-82e8-528d490323dd\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Nimble"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 7774,
-            "rendered": "7,774"
-        },
-        "view_combined_event.Applies": {
-            "value": 1309,
-            "rendered": "1,309"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.0623175639310523,
-            "rendered": "1.06"
-        },
-        "view_combined_event.CPA": {
-            "value": 6.30898146829641,
-            "rendered": "6.31"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 8258.456742,
-            "rendered": "8,258.46"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -7774,
-            "rendered": "-7,774"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 4000,
-            "rendered": "4,000",
-            "filterable_value": "4000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 16.838179,
-            "rendered": "16.84%"
-        },
-        "budget": {
-            "rendered": "4000",
-            "value": 4000
-        },
-        "name": {
-            "rendered": "Nimble",
-            "value": "Nimble"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "12800.6079501",
-            "value": 12800.6079501
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6ce2550a-c794-4771-9c4e-6dd09dbf8eb2",
-            "filterable_value": "\"6ce2550a-c794-4771-9c4e-6dd09dbf8eb2\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Claims/CSR/ICS + Bilingual\t\t",
-            "filterable_value": "\"Claims/CSR/ICS + Bilingual\t\t\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 40011,
-            "rendered": "40,011"
-        },
-        "view_combined_event.Applies": {
-            "value": 2418,
-            "rendered": "2,418"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.339943467492962,
-            "rendered": "3.34"
-        },
-        "view_combined_event.CPA": {
-            "value": 55.26653353095984,
-            "rendered": "55.27"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 133634.4780778609,
-            "rendered": "133,634.48"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -40011,
-            "rendered": "-40,011"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 80000,
-            "rendered": "80,000",
-            "filterable_value": "80000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.043338,
-            "rendered": "6.04%"
-        },
-        "budget": {
-            "rendered": "80000",
-            "value": 80000
-        },
-        "name": {
-            "rendered": "Claims/CSR/ICS + Bilingual\t\t",
-            "value": "Claims/CSR/ICS + Bilingual\t\t"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "207133.44102068437",
-            "value": 207133.44102068437
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "b0f912ef-070b-4d2b-9d29-026b4b97edbd",
-            "filterable_value": "\"b0f912ef-070b-4d2b-9d29-026b4b97edbd\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Sales (Auto, MOAT, and Special)\t\t",
-            "filterable_value": "\"Sales (Auto, MOAT, and Special)\t\t\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 42600,
-            "rendered": "42,600"
-        },
-        "view_combined_event.Applies": {
-            "value": 2715,
-            "rendered": "2,715"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.8879605941892392,
-            "rendered": "3.89"
-        },
-        "view_combined_event.CPA": {
-            "value": 61.00446457180906,
-            "rendered": "61."
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 165627.1213124616,
-            "rendered": "165,627.12"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -42600,
-            "rendered": "-42,600"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 69604,
-            "rendered": "69,604",
-            "filterable_value": "69604.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.373239,
-            "rendered": "6.37%"
-        },
-        "budget": {
-            "rendered": "69604",
-            "value": 69604
-        },
-        "name": {
-            "rendered": "Sales (Auto, MOAT, and Special)\t\t",
-            "value": "Sales (Auto, MOAT, and Special)\t\t"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "256722.03803431545",
-            "value": 256722.03803431545
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6c08c52c-3f02-4e30-a975-8b887da00c8d",
-            "filterable_value": "\"6c08c52c-3f02-4e30-a975-8b887da00c8d\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Sponsored"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 51834,
-            "rendered": "51,834"
-        },
-        "view_combined_event.Applies": {
-            "value": 2722,
-            "rendered": "2,722"
-        },
-        "view_combined_event.CPC": {
-            "value": 2.7592459537281746,
-            "rendered": "2.76"
-        },
-        "view_combined_event.CPA": {
-            "value": 52.54326038410956,
-            "rendered": "52.54"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 143022.7547655462,
-            "rendered": "143,022.75"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -51834,
-            "rendered": "-51,834"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 50000,
-            "rendered": "50,000",
-            "filterable_value": "50000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 5.251379,
-            "rendered": "5.25%"
-        },
-        "budget": {
-            "rendered": "50000",
-            "value": 50000
-        },
-        "name": {
-            "rendered": "Sponsored",
-            "value": "Sponsored"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "221685.26988659665",
-            "value": 221685.26988659665
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "b5fdbd08-f4a6-413c-8e07-65a22942db1e",
-            "filterable_value": "\"b5fdbd08-f4a6-413c-8e07-65a22942db1e\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Service (Auto, MOAT, and Special)",
-            "filterable_value": "\"Service (Auto, MOAT, and Special)\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 54138,
-            "rendered": "54,138"
-        },
-        "view_combined_event.Applies": {
-            "value": 3357,
-            "rendered": "3,357"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.002935972200996,
-            "rendered": "3."
-        },
-        "view_combined_event.CPA": {
-            "value": 48.42804517814046,
-            "rendered": "48.43"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 162572.94766301752,
-            "rendered": "162,572.95"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -54138,
-            "rendered": "-54,138"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 95613,
-            "rendered": "95,613",
-            "filterable_value": "95613.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.20082,
-            "rendered": "6.20%"
-        },
-        "budget": {
-            "rendered": "95613",
-            "value": 95613
-        },
-        "name": {
-            "rendered": "Service (Auto, MOAT, and Special)",
-            "value": "Service (Auto, MOAT, and Special)"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "251988.06887767714",
-            "value": 251988.06887767714
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "1200b975-148f-492b-8ce3-4df057f98c37",
-            "filterable_value": "\"1200b975-148f-492b-8ce3-4df057f98c37\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "January Sponsored Jobs"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 59560,
-            "rendered": "59,560"
-        },
-        "view_combined_event.Applies": {
-            "value": 4499,
-            "rendered": "4,499"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.9838144274324411,
-            "rendered": "0.98"
-        },
-        "view_combined_event.CPA": {
-            "value": 13.024224782813112,
-            "rendered": "13.02"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 58595.98729787619,
-            "rendered": "58,595.99"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -59560,
-            "rendered": "-59,560"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 36000,
-            "rendered": "36,000",
-            "filterable_value": "36000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 7.553727,
-            "rendered": "7.55%"
-        },
-        "budget": {
-            "rendered": "36000",
-            "value": 36000
-        },
-        "name": {
-            "rendered": "January Sponsored Jobs",
-            "value": "January Sponsored Jobs"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "90823.78031170809",
-            "value": 90823.78031170809
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6a75a672-1761-4413-8680-dd29896dd665",
-            "filterable_value": "\"6a75a672-1761-4413-8680-dd29896dd665\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Claims Service Specialist - Renton, WA ( R0035005 )",
-            "filterable_value": "\"Claims Service Specialist - Renton, WA ( R0035005 )\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 8000,
-            "rendered": "8,000",
-            "filterable_value": "8000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "8000",
-            "value": 8000
-        },
-        "name": {
-            "rendered": "Claims Service Specialist - Renton, WA ( R0035005 )",
-            "value": "Claims Service Specialist - Renton, WA ( R0035005 )"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "d6cde9f7-4715-4303-aac4-a7ffa23ce252",
-            "filterable_value": "\"d6cde9f7-4715-4303-aac4-a7ffa23ce252\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "LTC Per Deim Mature"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 60000,
-            "rendered": "60,000",
-            "filterable_value": "60000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "60000",
-            "value": 60000
-        },
-        "name": {
-            "rendered": "LTC Per Deim Mature",
-            "value": "LTC Per Deim Mature"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "597538d9-8237-49df-9c5b-a4377c2ed3d7$campaign$default",
-            "filterable_value": "\"597538d9-8237-49df-9c5b-a4377c2ed3d7$campaign$default\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Default Campaign"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "0",
-            "value": 0
-        },
-        "name": {
-            "rendered": "Default Campaign",
-            "value": "Default Campaign"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "5e709e00-06c2-4d3e-8d75-1e911e3b2881",
-            "filterable_value": "\"5e709e00-06c2-4d3e-8d75-1e911e3b2881\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Corporate"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1,
-            "rendered": "1"
-        },
-        "view_combined_event.Applies": {
-            "value": 1,
-            "rendered": "1"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.CPA": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 16500,
-            "rendered": "16,500",
-            "filterable_value": "16500.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 100,
-            "rendered": "100.00%",
-            "filterable_value": "100.0"
-        },
-        "budget": {
-            "rendered": "16500",
-            "value": 16500
-        },
-        "name": {
-            "rendered": "Corporate",
-            "value": "Corporate"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "5.332",
-            "value": 5.332
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "e43ab35a-ece3-455a-b71b-98f0591ee38a",
-            "filterable_value": "\"e43ab35a-ece3-455a-b71b-98f0591ee38a\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Schulenburg_Boost Jobs",
-            "filterable_value": "\"Schulenburg_Boost Jobs\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 5,
-            "rendered": "5"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.5714319999999999,
-            "rendered": "0.57"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2.85716,
-            "rendered": "2.86"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -5
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 3500,
-            "rendered": "3,500",
-            "filterable_value": "3500.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "3500",
-            "value": 3500
-        },
-        "name": {
-            "rendered": "Schulenburg_Boost Jobs",
-            "value": "Schulenburg_Boost Jobs"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "4.428598",
-            "value": 4.428598
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6cb7529e-884e-48dd-bed6-2c18414d6b72$campaign$default",
-            "filterable_value": "\"6cb7529e-884e-48dd-bed6-2c18414d6b72$campaign$default\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Default Campaign"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 7,
-            "rendered": "7"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": 2.1471428571428572,
-            "rendered": "2.15"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 15.030000000000001,
-            "rendered": "15.03"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -7
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "0",
-            "value": 0
-        },
-        "name": {
-            "rendered": "Default Campaign",
-            "value": "Default Campaign"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "23.2965",
-            "value": 23.2965
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "8f8d52b7-93cc-49d9-a94b-20034d573f7e",
-            "filterable_value": "\"8f8d52b7-93cc-49d9-a94b-20034d573f7e\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Zip 36867 - 35020 (Alabama)",
-            "filterable_value": "\"Zip 36867 - 35020 (Alabama)\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1230,
-            "rendered": "1,230"
-        },
-        "view_combined_event.Applies": {
-            "value": 91,
-            "rendered": "91"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.2924366666666667,
-            "rendered": "3.29"
-        },
-        "view_combined_event.CPA": {
-            "value": 44.502165934065935,
-            "rendered": "44.5"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 4049.6971,
-            "rendered": "4,049.70"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1230,
-            "rendered": "-1,230"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 4000,
-            "rendered": "4,000",
-            "filterable_value": "4000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 7.398374,
-            "rendered": "7.40%"
-        },
-        "budget": {
-            "rendered": "4000",
-            "value": 4000
-        },
-        "name": {
-            "rendered": "Zip 36867 - 35020 (Alabama)",
-            "value": "Zip 36867 - 35020 (Alabama)"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "6277.030505",
-            "value": 6277.030505
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "c1e2d9d3-1dd8-4968-a5ed-1f21d96ff935",
-            "filterable_value": "\"c1e2d9d3-1dd8-4968-a5ed-1f21d96ff935\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Aged Reqs"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1673,
-            "rendered": "1,673"
-        },
-        "view_combined_event.Applies": {
-            "value": 60,
-            "rendered": "60"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.4434648336321978,
-            "rendered": "1.44"
-        },
-        "view_combined_event.CPA": {
-            "value": 40.24861111111112,
-            "rendered": "40.25"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2414.916666666667,
-            "rendered": "2,414.92"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1673,
-            "rendered": "-1,673"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 10000,
-            "rendered": "10,000",
-            "filterable_value": "10000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 3.586372,
-            "rendered": "3.59%"
-        },
-        "budget": {
-            "rendered": "10000",
-            "value": 10000
-        },
-        "name": {
-            "rendered": "Aged Reqs",
-            "value": "Aged Reqs"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "3743.1208333333334",
-            "value": 3743.1208333333334
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "4ee1cf01-8179-4583-a933-fe19b21d82f0",
-            "filterable_value": "\"4ee1cf01-8179-4583-a933-fe19b21d82f0\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Anthem and RevCog"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 2553,
-            "rendered": "2,553"
-        },
-        "view_combined_event.Applies": {
-            "value": 106,
-            "rendered": "106"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.056328692667823,
-            "rendered": "1.06"
-        },
-        "view_combined_event.CPA": {
-            "value": 25.441576909254266,
-            "rendered": "25.44"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2696.807152380952,
-            "rendered": "2,696.81"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -2553,
-            "rendered": "-2,553"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 6000,
-            "rendered": "6,000",
-            "filterable_value": "6000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 4.151978,
-            "rendered": "4.15%"
-        },
-        "budget": {
-            "rendered": "6000",
-            "value": 6000
-        },
-        "name": {
-            "rendered": "Anthem and RevCog",
-            "value": "Anthem and RevCog"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "4180.051086190476",
-            "value": 4180.051086190476
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "9fddbbaf-70d3-4b52-82e8-528d490323dd",
-            "filterable_value": "\"9fddbbaf-70d3-4b52-82e8-528d490323dd\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Nimble"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 7774,
-            "rendered": "7,774"
-        },
-        "view_combined_event.Applies": {
-            "value": 1309,
-            "rendered": "1,309"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.0623175639310523,
-            "rendered": "1.06"
-        },
-        "view_combined_event.CPA": {
-            "value": 6.30898146829641,
-            "rendered": "6.31"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 8258.456742,
-            "rendered": "8,258.46"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -7774,
-            "rendered": "-7,774"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 4000,
-            "rendered": "4,000",
-            "filterable_value": "4000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 16.838179,
-            "rendered": "16.84%"
-        },
-        "budget": {
-            "rendered": "4000",
-            "value": 4000
-        },
-        "name": {
-            "rendered": "Nimble",
-            "value": "Nimble"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "12800.6079501",
-            "value": 12800.6079501
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6ce2550a-c794-4771-9c4e-6dd09dbf8eb2",
-            "filterable_value": "\"6ce2550a-c794-4771-9c4e-6dd09dbf8eb2\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Claims/CSR/ICS + Bilingual\t\t",
-            "filterable_value": "\"Claims/CSR/ICS + Bilingual\t\t\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 40011,
-            "rendered": "40,011"
-        },
-        "view_combined_event.Applies": {
-            "value": 2418,
-            "rendered": "2,418"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.339943467492962,
-            "rendered": "3.34"
-        },
-        "view_combined_event.CPA": {
-            "value": 55.26653353095984,
-            "rendered": "55.27"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 133634.4780778609,
-            "rendered": "133,634.48"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -40011,
-            "rendered": "-40,011"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 80000,
-            "rendered": "80,000",
-            "filterable_value": "80000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.043338,
-            "rendered": "6.04%"
-        },
-        "budget": {
-            "rendered": "80000",
-            "value": 80000
-        },
-        "name": {
-            "rendered": "Claims/CSR/ICS + Bilingual\t\t",
-            "value": "Claims/CSR/ICS + Bilingual\t\t"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "207133.44102068437",
-            "value": 207133.44102068437
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "b0f912ef-070b-4d2b-9d29-026b4b97edbd",
-            "filterable_value": "\"b0f912ef-070b-4d2b-9d29-026b4b97edbd\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Sales (Auto, MOAT, and Special)\t\t",
-            "filterable_value": "\"Sales (Auto, MOAT, and Special)\t\t\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 42600,
-            "rendered": "42,600"
-        },
-        "view_combined_event.Applies": {
-            "value": 2715,
-            "rendered": "2,715"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.8879605941892392,
-            "rendered": "3.89"
-        },
-        "view_combined_event.CPA": {
-            "value": 61.00446457180906,
-            "rendered": "61."
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 165627.1213124616,
-            "rendered": "165,627.12"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -42600,
-            "rendered": "-42,600"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 69604,
-            "rendered": "69,604",
-            "filterable_value": "69604.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.373239,
-            "rendered": "6.37%"
-        },
-        "budget": {
-            "rendered": "69604",
-            "value": 69604
-        },
-        "name": {
-            "rendered": "Sales (Auto, MOAT, and Special)\t\t",
-            "value": "Sales (Auto, MOAT, and Special)\t\t"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "256722.03803431545",
-            "value": 256722.03803431545
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6c08c52c-3f02-4e30-a975-8b887da00c8d",
-            "filterable_value": "\"6c08c52c-3f02-4e30-a975-8b887da00c8d\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Sponsored"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 51834,
-            "rendered": "51,834"
-        },
-        "view_combined_event.Applies": {
-            "value": 2722,
-            "rendered": "2,722"
-        },
-        "view_combined_event.CPC": {
-            "value": 2.7592459537281746,
-            "rendered": "2.76"
-        },
-        "view_combined_event.CPA": {
-            "value": 52.54326038410956,
-            "rendered": "52.54"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 143022.7547655462,
-            "rendered": "143,022.75"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -51834,
-            "rendered": "-51,834"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 50000,
-            "rendered": "50,000",
-            "filterable_value": "50000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 5.251379,
-            "rendered": "5.25%"
-        },
-        "budget": {
-            "rendered": "50000",
-            "value": 50000
-        },
-        "name": {
-            "rendered": "Sponsored",
-            "value": "Sponsored"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "221685.26988659665",
-            "value": 221685.26988659665
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "b5fdbd08-f4a6-413c-8e07-65a22942db1e",
-            "filterable_value": "\"b5fdbd08-f4a6-413c-8e07-65a22942db1e\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Service (Auto, MOAT, and Special)",
-            "filterable_value": "\"Service (Auto, MOAT, and Special)\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 54138,
-            "rendered": "54,138"
-        },
-        "view_combined_event.Applies": {
-            "value": 3357,
-            "rendered": "3,357"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.002935972200996,
-            "rendered": "3."
-        },
-        "view_combined_event.CPA": {
-            "value": 48.42804517814046,
-            "rendered": "48.43"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 162572.94766301752,
-            "rendered": "162,572.95"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -54138,
-            "rendered": "-54,138"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 95613,
-            "rendered": "95,613",
-            "filterable_value": "95613.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.20082,
-            "rendered": "6.20%"
-        },
-        "budget": {
-            "rendered": "95613",
-            "value": 95613
-        },
-        "name": {
-            "rendered": "Service (Auto, MOAT, and Special)",
-            "value": "Service (Auto, MOAT, and Special)"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "251988.06887767714",
-            "value": 251988.06887767714
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "1200b975-148f-492b-8ce3-4df057f98c37",
-            "filterable_value": "\"1200b975-148f-492b-8ce3-4df057f98c37\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "January Sponsored Jobs"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 59560,
-            "rendered": "59,560"
-        },
-        "view_combined_event.Applies": {
-            "value": 4499,
-            "rendered": "4,499"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.9838144274324411,
-            "rendered": "0.98"
-        },
-        "view_combined_event.CPA": {
-            "value": 13.024224782813112,
-            "rendered": "13.02"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 58595.98729787619,
-            "rendered": "58,595.99"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -59560,
-            "rendered": "-59,560"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 36000,
-            "rendered": "36,000",
-            "filterable_value": "36000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 7.553727,
-            "rendered": "7.55%"
-        },
-        "budget": {
-            "rendered": "36000",
-            "value": 36000
-        },
-        "name": {
-            "rendered": "January Sponsored Jobs",
-            "value": "January Sponsored Jobs"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "90823.78031170809",
-            "value": 90823.78031170809
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6a75a672-1761-4413-8680-dd29896dd665",
-            "filterable_value": "\"6a75a672-1761-4413-8680-dd29896dd665\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Claims Service Specialist - Renton, WA ( R0035005 )",
-            "filterable_value": "\"Claims Service Specialist - Renton, WA ( R0035005 )\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 8000,
-            "rendered": "8,000",
-            "filterable_value": "8000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "8000",
-            "value": 8000
-        },
-        "name": {
-            "rendered": "Claims Service Specialist - Renton, WA ( R0035005 )",
-            "value": "Claims Service Specialist - Renton, WA ( R0035005 )"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "d6cde9f7-4715-4303-aac4-a7ffa23ce252",
-            "filterable_value": "\"d6cde9f7-4715-4303-aac4-a7ffa23ce252\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "LTC Per Deim Mature"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 60000,
-            "rendered": "60,000",
-            "filterable_value": "60000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "60000",
-            "value": 60000
-        },
-        "name": {
-            "rendered": "LTC Per Deim Mature",
-            "value": "LTC Per Deim Mature"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "597538d9-8237-49df-9c5b-a4377c2ed3d7$campaign$default",
-            "filterable_value": "\"597538d9-8237-49df-9c5b-a4377c2ed3d7$campaign$default\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Default Campaign"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "0",
-            "value": 0
-        },
-        "name": {
-            "rendered": "Default Campaign",
-            "value": "Default Campaign"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "5e709e00-06c2-4d3e-8d75-1e911e3b2881",
-            "filterable_value": "\"5e709e00-06c2-4d3e-8d75-1e911e3b2881\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Corporate"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1,
-            "rendered": "1"
-        },
-        "view_combined_event.Applies": {
-            "value": 1,
-            "rendered": "1"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.CPA": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 16500,
-            "rendered": "16,500",
-            "filterable_value": "16500.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 100,
-            "rendered": "100.00%",
-            "filterable_value": "100.0"
-        },
-        "budget": {
-            "rendered": "16500",
-            "value": 16500
-        },
-        "name": {
-            "rendered": "Corporate",
-            "value": "Corporate"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "5.332",
-            "value": 5.332
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "e43ab35a-ece3-455a-b71b-98f0591ee38a",
-            "filterable_value": "\"e43ab35a-ece3-455a-b71b-98f0591ee38a\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Schulenburg_Boost Jobs",
-            "filterable_value": "\"Schulenburg_Boost Jobs\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 5,
-            "rendered": "5"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.5714319999999999,
-            "rendered": "0.57"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2.85716,
-            "rendered": "2.86"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -5
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 3500,
-            "rendered": "3,500",
-            "filterable_value": "3500.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "3500",
-            "value": 3500
-        },
-        "name": {
-            "rendered": "Schulenburg_Boost Jobs",
-            "value": "Schulenburg_Boost Jobs"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "4.428598",
-            "value": 4.428598
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6cb7529e-884e-48dd-bed6-2c18414d6b72$campaign$default",
-            "filterable_value": "\"6cb7529e-884e-48dd-bed6-2c18414d6b72$campaign$default\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Default Campaign"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 7,
-            "rendered": "7"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": 2.1471428571428572,
-            "rendered": "2.15"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 15.030000000000001,
-            "rendered": "15.03"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -7
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "0",
-            "value": 0
-        },
-        "name": {
-            "rendered": "Default Campaign",
-            "value": "Default Campaign"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "23.2965",
-            "value": 23.2965
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "8f8d52b7-93cc-49d9-a94b-20034d573f7e",
-            "filterable_value": "\"8f8d52b7-93cc-49d9-a94b-20034d573f7e\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Zip 36867 - 35020 (Alabama)",
-            "filterable_value": "\"Zip 36867 - 35020 (Alabama)\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1230,
-            "rendered": "1,230"
-        },
-        "view_combined_event.Applies": {
-            "value": 91,
-            "rendered": "91"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.2924366666666667,
-            "rendered": "3.29"
-        },
-        "view_combined_event.CPA": {
-            "value": 44.502165934065935,
-            "rendered": "44.5"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 4049.6971,
-            "rendered": "4,049.70"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1230,
-            "rendered": "-1,230"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 4000,
-            "rendered": "4,000",
-            "filterable_value": "4000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 7.398374,
-            "rendered": "7.40%"
-        },
-        "budget": {
-            "rendered": "4000",
-            "value": 4000
-        },
-        "name": {
-            "rendered": "Zip 36867 - 35020 (Alabama)",
-            "value": "Zip 36867 - 35020 (Alabama)"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "6277.030505",
-            "value": 6277.030505
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "c1e2d9d3-1dd8-4968-a5ed-1f21d96ff935",
-            "filterable_value": "\"c1e2d9d3-1dd8-4968-a5ed-1f21d96ff935\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Aged Reqs"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1673,
-            "rendered": "1,673"
-        },
-        "view_combined_event.Applies": {
-            "value": 60,
-            "rendered": "60"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.4434648336321978,
-            "rendered": "1.44"
-        },
-        "view_combined_event.CPA": {
-            "value": 40.24861111111112,
-            "rendered": "40.25"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2414.916666666667,
-            "rendered": "2,414.92"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1673,
-            "rendered": "-1,673"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 10000,
-            "rendered": "10,000",
-            "filterable_value": "10000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 3.586372,
-            "rendered": "3.59%"
-        },
-        "budget": {
-            "rendered": "10000",
-            "value": 10000
-        },
-        "name": {
-            "rendered": "Aged Reqs",
-            "value": "Aged Reqs"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "3743.1208333333334",
-            "value": 3743.1208333333334
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "4ee1cf01-8179-4583-a933-fe19b21d82f0",
-            "filterable_value": "\"4ee1cf01-8179-4583-a933-fe19b21d82f0\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Anthem and RevCog"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 2553,
-            "rendered": "2,553"
-        },
-        "view_combined_event.Applies": {
-            "value": 106,
-            "rendered": "106"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.056328692667823,
-            "rendered": "1.06"
-        },
-        "view_combined_event.CPA": {
-            "value": 25.441576909254266,
-            "rendered": "25.44"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2696.807152380952,
-            "rendered": "2,696.81"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -2553,
-            "rendered": "-2,553"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 6000,
-            "rendered": "6,000",
-            "filterable_value": "6000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 4.151978,
-            "rendered": "4.15%"
-        },
-        "budget": {
-            "rendered": "6000",
-            "value": 6000
-        },
-        "name": {
-            "rendered": "Anthem and RevCog",
-            "value": "Anthem and RevCog"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "4180.051086190476",
-            "value": 4180.051086190476
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "9fddbbaf-70d3-4b52-82e8-528d490323dd",
-            "filterable_value": "\"9fddbbaf-70d3-4b52-82e8-528d490323dd\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Nimble"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 7774,
-            "rendered": "7,774"
-        },
-        "view_combined_event.Applies": {
-            "value": 1309,
-            "rendered": "1,309"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.0623175639310523,
-            "rendered": "1.06"
-        },
-        "view_combined_event.CPA": {
-            "value": 6.30898146829641,
-            "rendered": "6.31"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 8258.456742,
-            "rendered": "8,258.46"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -7774,
-            "rendered": "-7,774"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 4000,
-            "rendered": "4,000",
-            "filterable_value": "4000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 16.838179,
-            "rendered": "16.84%"
-        },
-        "budget": {
-            "rendered": "4000",
-            "value": 4000
-        },
-        "name": {
-            "rendered": "Nimble",
-            "value": "Nimble"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "12800.6079501",
-            "value": 12800.6079501
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6ce2550a-c794-4771-9c4e-6dd09dbf8eb2",
-            "filterable_value": "\"6ce2550a-c794-4771-9c4e-6dd09dbf8eb2\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Claims/CSR/ICS + Bilingual\t\t",
-            "filterable_value": "\"Claims/CSR/ICS + Bilingual\t\t\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 40011,
-            "rendered": "40,011"
-        },
-        "view_combined_event.Applies": {
-            "value": 2418,
-            "rendered": "2,418"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.339943467492962,
-            "rendered": "3.34"
-        },
-        "view_combined_event.CPA": {
-            "value": 55.26653353095984,
-            "rendered": "55.27"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 133634.4780778609,
-            "rendered": "133,634.48"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -40011,
-            "rendered": "-40,011"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 80000,
-            "rendered": "80,000",
-            "filterable_value": "80000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.043338,
-            "rendered": "6.04%"
-        },
-        "budget": {
-            "rendered": "80000",
-            "value": 80000
-        },
-        "name": {
-            "rendered": "Claims/CSR/ICS + Bilingual\t\t",
-            "value": "Claims/CSR/ICS + Bilingual\t\t"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "207133.44102068437",
-            "value": 207133.44102068437
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "b0f912ef-070b-4d2b-9d29-026b4b97edbd",
-            "filterable_value": "\"b0f912ef-070b-4d2b-9d29-026b4b97edbd\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Sales (Auto, MOAT, and Special)\t\t",
-            "filterable_value": "\"Sales (Auto, MOAT, and Special)\t\t\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 42600,
-            "rendered": "42,600"
-        },
-        "view_combined_event.Applies": {
-            "value": 2715,
-            "rendered": "2,715"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.8879605941892392,
-            "rendered": "3.89"
-        },
-        "view_combined_event.CPA": {
-            "value": 61.00446457180906,
-            "rendered": "61."
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 165627.1213124616,
-            "rendered": "165,627.12"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -42600,
-            "rendered": "-42,600"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 69604,
-            "rendered": "69,604",
-            "filterable_value": "69604.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.373239,
-            "rendered": "6.37%"
-        },
-        "budget": {
-            "rendered": "69604",
-            "value": 69604
-        },
-        "name": {
-            "rendered": "Sales (Auto, MOAT, and Special)\t\t",
-            "value": "Sales (Auto, MOAT, and Special)\t\t"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "256722.03803431545",
-            "value": 256722.03803431545
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6c08c52c-3f02-4e30-a975-8b887da00c8d",
-            "filterable_value": "\"6c08c52c-3f02-4e30-a975-8b887da00c8d\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Sponsored"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 51834,
-            "rendered": "51,834"
-        },
-        "view_combined_event.Applies": {
-            "value": 2722,
-            "rendered": "2,722"
-        },
-        "view_combined_event.CPC": {
-            "value": 2.7592459537281746,
-            "rendered": "2.76"
-        },
-        "view_combined_event.CPA": {
-            "value": 52.54326038410956,
-            "rendered": "52.54"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 143022.7547655462,
-            "rendered": "143,022.75"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -51834,
-            "rendered": "-51,834"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 50000,
-            "rendered": "50,000",
-            "filterable_value": "50000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 5.251379,
-            "rendered": "5.25%"
-        },
-        "budget": {
-            "rendered": "50000",
-            "value": 50000
-        },
-        "name": {
-            "rendered": "Sponsored",
-            "value": "Sponsored"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "221685.26988659665",
-            "value": 221685.26988659665
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "b5fdbd08-f4a6-413c-8e07-65a22942db1e",
-            "filterable_value": "\"b5fdbd08-f4a6-413c-8e07-65a22942db1e\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Service (Auto, MOAT, and Special)",
-            "filterable_value": "\"Service (Auto, MOAT, and Special)\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 54138,
-            "rendered": "54,138"
-        },
-        "view_combined_event.Applies": {
-            "value": 3357,
-            "rendered": "3,357"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.002935972200996,
-            "rendered": "3."
-        },
-        "view_combined_event.CPA": {
-            "value": 48.42804517814046,
-            "rendered": "48.43"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 162572.94766301752,
-            "rendered": "162,572.95"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -54138,
-            "rendered": "-54,138"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 95613,
-            "rendered": "95,613",
-            "filterable_value": "95613.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.20082,
-            "rendered": "6.20%"
-        },
-        "budget": {
-            "rendered": "95613",
-            "value": 95613
-        },
-        "name": {
-            "rendered": "Service (Auto, MOAT, and Special)",
-            "value": "Service (Auto, MOAT, and Special)"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "251988.06887767714",
-            "value": 251988.06887767714
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "1200b975-148f-492b-8ce3-4df057f98c37",
-            "filterable_value": "\"1200b975-148f-492b-8ce3-4df057f98c37\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "January Sponsored Jobs"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 59560,
-            "rendered": "59,560"
-        },
-        "view_combined_event.Applies": {
-            "value": 4499,
-            "rendered": "4,499"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.9838144274324411,
-            "rendered": "0.98"
-        },
-        "view_combined_event.CPA": {
-            "value": 13.024224782813112,
-            "rendered": "13.02"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 58595.98729787619,
-            "rendered": "58,595.99"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -59560,
-            "rendered": "-59,560"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 36000,
-            "rendered": "36,000",
-            "filterable_value": "36000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 7.553727,
-            "rendered": "7.55%"
-        },
-        "budget": {
-            "rendered": "36000",
-            "value": 36000
-        },
-        "name": {
-            "rendered": "January Sponsored Jobs",
-            "value": "January Sponsored Jobs"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "90823.78031170809",
-            "value": 90823.78031170809
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6a75a672-1761-4413-8680-dd29896dd665",
-            "filterable_value": "\"6a75a672-1761-4413-8680-dd29896dd665\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Claims Service Specialist - Renton, WA ( R0035005 )",
-            "filterable_value": "\"Claims Service Specialist - Renton, WA ( R0035005 )\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 8000,
-            "rendered": "8,000",
-            "filterable_value": "8000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "8000",
-            "value": 8000
-        },
-        "name": {
-            "rendered": "Claims Service Specialist - Renton, WA ( R0035005 )",
-            "value": "Claims Service Specialist - Renton, WA ( R0035005 )"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "d6cde9f7-4715-4303-aac4-a7ffa23ce252",
-            "filterable_value": "\"d6cde9f7-4715-4303-aac4-a7ffa23ce252\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "LTC Per Deim Mature"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 60000,
-            "rendered": "60,000",
-            "filterable_value": "60000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "60000",
-            "value": 60000
-        },
-        "name": {
-            "rendered": "LTC Per Deim Mature",
-            "value": "LTC Per Deim Mature"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "597538d9-8237-49df-9c5b-a4377c2ed3d7$campaign$default",
-            "filterable_value": "\"597538d9-8237-49df-9c5b-a4377c2ed3d7$campaign$default\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Default Campaign"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "0",
-            "value": 0
-        },
-        "name": {
-            "rendered": "Default Campaign",
-            "value": "Default Campaign"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "5e709e00-06c2-4d3e-8d75-1e911e3b2881",
-            "filterable_value": "\"5e709e00-06c2-4d3e-8d75-1e911e3b2881\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Corporate"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1,
-            "rendered": "1"
-        },
-        "view_combined_event.Applies": {
-            "value": 1,
-            "rendered": "1"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.CPA": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 16500,
-            "rendered": "16,500",
-            "filterable_value": "16500.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 100,
-            "rendered": "100.00%",
-            "filterable_value": "100.0"
-        },
-        "budget": {
-            "rendered": "16500",
-            "value": 16500
-        },
-        "name": {
-            "rendered": "Corporate",
-            "value": "Corporate"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "5.332",
-            "value": 5.332
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "e43ab35a-ece3-455a-b71b-98f0591ee38a",
-            "filterable_value": "\"e43ab35a-ece3-455a-b71b-98f0591ee38a\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Schulenburg_Boost Jobs",
-            "filterable_value": "\"Schulenburg_Boost Jobs\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 5,
-            "rendered": "5"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.5714319999999999,
-            "rendered": "0.57"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2.85716,
-            "rendered": "2.86"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -5
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 3500,
-            "rendered": "3,500",
-            "filterable_value": "3500.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "3500",
-            "value": 3500
-        },
-        "name": {
-            "rendered": "Schulenburg_Boost Jobs",
-            "value": "Schulenburg_Boost Jobs"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "4.428598",
-            "value": 4.428598
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6cb7529e-884e-48dd-bed6-2c18414d6b72$campaign$default",
-            "filterable_value": "\"6cb7529e-884e-48dd-bed6-2c18414d6b72$campaign$default\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Default Campaign"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 7,
-            "rendered": "7"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": 2.1471428571428572,
-            "rendered": "2.15"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 15.030000000000001,
-            "rendered": "15.03"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -7
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "0",
-            "value": 0
-        },
-        "name": {
-            "rendered": "Default Campaign",
-            "value": "Default Campaign"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "23.2965",
-            "value": 23.2965
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "8f8d52b7-93cc-49d9-a94b-20034d573f7e",
-            "filterable_value": "\"8f8d52b7-93cc-49d9-a94b-20034d573f7e\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Zip 36867 - 35020 (Alabama)",
-            "filterable_value": "\"Zip 36867 - 35020 (Alabama)\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1230,
-            "rendered": "1,230"
-        },
-        "view_combined_event.Applies": {
-            "value": 91,
-            "rendered": "91"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.2924366666666667,
-            "rendered": "3.29"
-        },
-        "view_combined_event.CPA": {
-            "value": 44.502165934065935,
-            "rendered": "44.5"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 4049.6971,
-            "rendered": "4,049.70"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1230,
-            "rendered": "-1,230"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 4000,
-            "rendered": "4,000",
-            "filterable_value": "4000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 7.398374,
-            "rendered": "7.40%"
-        },
-        "budget": {
-            "rendered": "4000",
-            "value": 4000
-        },
-        "name": {
-            "rendered": "Zip 36867 - 35020 (Alabama)",
-            "value": "Zip 36867 - 35020 (Alabama)"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "6277.030505",
-            "value": 6277.030505
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "c1e2d9d3-1dd8-4968-a5ed-1f21d96ff935",
-            "filterable_value": "\"c1e2d9d3-1dd8-4968-a5ed-1f21d96ff935\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Aged Reqs"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1673,
-            "rendered": "1,673"
-        },
-        "view_combined_event.Applies": {
-            "value": 60,
-            "rendered": "60"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.4434648336321978,
-            "rendered": "1.44"
-        },
-        "view_combined_event.CPA": {
-            "value": 40.24861111111112,
-            "rendered": "40.25"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2414.916666666667,
-            "rendered": "2,414.92"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1673,
-            "rendered": "-1,673"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 10000,
-            "rendered": "10,000",
-            "filterable_value": "10000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 3.586372,
-            "rendered": "3.59%"
-        },
-        "budget": {
-            "rendered": "10000",
-            "value": 10000
-        },
-        "name": {
-            "rendered": "Aged Reqs",
-            "value": "Aged Reqs"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "3743.1208333333334",
-            "value": 3743.1208333333334
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "4ee1cf01-8179-4583-a933-fe19b21d82f0",
-            "filterable_value": "\"4ee1cf01-8179-4583-a933-fe19b21d82f0\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Anthem and RevCog"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 2553,
-            "rendered": "2,553"
-        },
-        "view_combined_event.Applies": {
-            "value": 106,
-            "rendered": "106"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.056328692667823,
-            "rendered": "1.06"
-        },
-        "view_combined_event.CPA": {
-            "value": 25.441576909254266,
-            "rendered": "25.44"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2696.807152380952,
-            "rendered": "2,696.81"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -2553,
-            "rendered": "-2,553"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 6000,
-            "rendered": "6,000",
-            "filterable_value": "6000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 4.151978,
-            "rendered": "4.15%"
-        },
-        "budget": {
-            "rendered": "6000",
-            "value": 6000
-        },
-        "name": {
-            "rendered": "Anthem and RevCog",
-            "value": "Anthem and RevCog"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "4180.051086190476",
-            "value": 4180.051086190476
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "9fddbbaf-70d3-4b52-82e8-528d490323dd",
-            "filterable_value": "\"9fddbbaf-70d3-4b52-82e8-528d490323dd\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Nimble"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 7774,
-            "rendered": "7,774"
-        },
-        "view_combined_event.Applies": {
-            "value": 1309,
-            "rendered": "1,309"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.0623175639310523,
-            "rendered": "1.06"
-        },
-        "view_combined_event.CPA": {
-            "value": 6.30898146829641,
-            "rendered": "6.31"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 8258.456742,
-            "rendered": "8,258.46"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -7774,
-            "rendered": "-7,774"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 4000,
-            "rendered": "4,000",
-            "filterable_value": "4000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 16.838179,
-            "rendered": "16.84%"
-        },
-        "budget": {
-            "rendered": "4000",
-            "value": 4000
-        },
-        "name": {
-            "rendered": "Nimble",
-            "value": "Nimble"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "12800.6079501",
-            "value": 12800.6079501
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6ce2550a-c794-4771-9c4e-6dd09dbf8eb2",
-            "filterable_value": "\"6ce2550a-c794-4771-9c4e-6dd09dbf8eb2\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Claims/CSR/ICS + Bilingual\t\t",
-            "filterable_value": "\"Claims/CSR/ICS + Bilingual\t\t\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 40011,
-            "rendered": "40,011"
-        },
-        "view_combined_event.Applies": {
-            "value": 2418,
-            "rendered": "2,418"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.339943467492962,
-            "rendered": "3.34"
-        },
-        "view_combined_event.CPA": {
-            "value": 55.26653353095984,
-            "rendered": "55.27"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 133634.4780778609,
-            "rendered": "133,634.48"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -40011,
-            "rendered": "-40,011"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 80000,
-            "rendered": "80,000",
-            "filterable_value": "80000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.043338,
-            "rendered": "6.04%"
-        },
-        "budget": {
-            "rendered": "80000",
-            "value": 80000
-        },
-        "name": {
-            "rendered": "Claims/CSR/ICS + Bilingual\t\t",
-            "value": "Claims/CSR/ICS + Bilingual\t\t"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "207133.44102068437",
-            "value": 207133.44102068437
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "b0f912ef-070b-4d2b-9d29-026b4b97edbd",
-            "filterable_value": "\"b0f912ef-070b-4d2b-9d29-026b4b97edbd\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Sales (Auto, MOAT, and Special)\t\t",
-            "filterable_value": "\"Sales (Auto, MOAT, and Special)\t\t\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 42600,
-            "rendered": "42,600"
-        },
-        "view_combined_event.Applies": {
-            "value": 2715,
-            "rendered": "2,715"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.8879605941892392,
-            "rendered": "3.89"
-        },
-        "view_combined_event.CPA": {
-            "value": 61.00446457180906,
-            "rendered": "61."
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 165627.1213124616,
-            "rendered": "165,627.12"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -42600,
-            "rendered": "-42,600"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 69604,
-            "rendered": "69,604",
-            "filterable_value": "69604.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.373239,
-            "rendered": "6.37%"
-        },
-        "budget": {
-            "rendered": "69604",
-            "value": 69604
-        },
-        "name": {
-            "rendered": "Sales (Auto, MOAT, and Special)\t\t",
-            "value": "Sales (Auto, MOAT, and Special)\t\t"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "256722.03803431545",
-            "value": 256722.03803431545
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6c08c52c-3f02-4e30-a975-8b887da00c8d",
-            "filterable_value": "\"6c08c52c-3f02-4e30-a975-8b887da00c8d\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Sponsored"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 51834,
-            "rendered": "51,834"
-        },
-        "view_combined_event.Applies": {
-            "value": 2722,
-            "rendered": "2,722"
-        },
-        "view_combined_event.CPC": {
-            "value": 2.7592459537281746,
-            "rendered": "2.76"
-        },
-        "view_combined_event.CPA": {
-            "value": 52.54326038410956,
-            "rendered": "52.54"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 143022.7547655462,
-            "rendered": "143,022.75"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -51834,
-            "rendered": "-51,834"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 50000,
-            "rendered": "50,000",
-            "filterable_value": "50000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 5.251379,
-            "rendered": "5.25%"
-        },
-        "budget": {
-            "rendered": "50000",
-            "value": 50000
-        },
-        "name": {
-            "rendered": "Sponsored",
-            "value": "Sponsored"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "221685.26988659665",
-            "value": 221685.26988659665
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "b5fdbd08-f4a6-413c-8e07-65a22942db1e",
-            "filterable_value": "\"b5fdbd08-f4a6-413c-8e07-65a22942db1e\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Service (Auto, MOAT, and Special)",
-            "filterable_value": "\"Service (Auto, MOAT, and Special)\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 54138,
-            "rendered": "54,138"
-        },
-        "view_combined_event.Applies": {
-            "value": 3357,
-            "rendered": "3,357"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.002935972200996,
-            "rendered": "3."
-        },
-        "view_combined_event.CPA": {
-            "value": 48.42804517814046,
-            "rendered": "48.43"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 162572.94766301752,
-            "rendered": "162,572.95"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -54138,
-            "rendered": "-54,138"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 95613,
-            "rendered": "95,613",
-            "filterable_value": "95613.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.20082,
-            "rendered": "6.20%"
-        },
-        "budget": {
-            "rendered": "95613",
-            "value": 95613
-        },
-        "name": {
-            "rendered": "Service (Auto, MOAT, and Special)",
-            "value": "Service (Auto, MOAT, and Special)"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "251988.06887767714",
-            "value": 251988.06887767714
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "1200b975-148f-492b-8ce3-4df057f98c37",
-            "filterable_value": "\"1200b975-148f-492b-8ce3-4df057f98c37\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "January Sponsored Jobs"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 59560,
-            "rendered": "59,560"
-        },
-        "view_combined_event.Applies": {
-            "value": 4499,
-            "rendered": "4,499"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.9838144274324411,
-            "rendered": "0.98"
-        },
-        "view_combined_event.CPA": {
-            "value": 13.024224782813112,
-            "rendered": "13.02"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 58595.98729787619,
-            "rendered": "58,595.99"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -59560,
-            "rendered": "-59,560"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 36000,
-            "rendered": "36,000",
-            "filterable_value": "36000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 7.553727,
-            "rendered": "7.55%"
-        },
-        "budget": {
-            "rendered": "36000",
-            "value": 36000
-        },
-        "name": {
-            "rendered": "January Sponsored Jobs",
-            "value": "January Sponsored Jobs"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "90823.78031170809",
-            "value": 90823.78031170809
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6a75a672-1761-4413-8680-dd29896dd665",
-            "filterable_value": "\"6a75a672-1761-4413-8680-dd29896dd665\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Claims Service Specialist - Renton, WA ( R0035005 )",
-            "filterable_value": "\"Claims Service Specialist - Renton, WA ( R0035005 )\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 8000,
-            "rendered": "8,000",
-            "filterable_value": "8000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "8000",
-            "value": 8000
-        },
-        "name": {
-            "rendered": "Claims Service Specialist - Renton, WA ( R0035005 )",
-            "value": "Claims Service Specialist - Renton, WA ( R0035005 )"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "d6cde9f7-4715-4303-aac4-a7ffa23ce252",
-            "filterable_value": "\"d6cde9f7-4715-4303-aac4-a7ffa23ce252\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "LTC Per Deim Mature"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 60000,
-            "rendered": "60,000",
-            "filterable_value": "60000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "60000",
-            "value": 60000
-        },
-        "name": {
-            "rendered": "LTC Per Deim Mature",
-            "value": "LTC Per Deim Mature"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "597538d9-8237-49df-9c5b-a4377c2ed3d7$campaign$default",
-            "filterable_value": "\"597538d9-8237-49df-9c5b-a4377c2ed3d7$campaign$default\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Default Campaign"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "0",
-            "value": 0
-        },
-        "name": {
-            "rendered": "Default Campaign",
-            "value": "Default Campaign"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "5e709e00-06c2-4d3e-8d75-1e911e3b2881",
-            "filterable_value": "\"5e709e00-06c2-4d3e-8d75-1e911e3b2881\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Corporate"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1,
-            "rendered": "1"
-        },
-        "view_combined_event.Applies": {
-            "value": 1,
-            "rendered": "1"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.CPA": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 16500,
-            "rendered": "16,500",
-            "filterable_value": "16500.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 100,
-            "rendered": "100.00%",
-            "filterable_value": "100.0"
-        },
-        "budget": {
-            "rendered": "16500",
-            "value": 16500
-        },
-        "name": {
-            "rendered": "Corporate",
-            "value": "Corporate"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "5.332",
-            "value": 5.332
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "e43ab35a-ece3-455a-b71b-98f0591ee38a",
-            "filterable_value": "\"e43ab35a-ece3-455a-b71b-98f0591ee38a\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Schulenburg_Boost Jobs",
-            "filterable_value": "\"Schulenburg_Boost Jobs\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 5,
-            "rendered": "5"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.5714319999999999,
-            "rendered": "0.57"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2.85716,
-            "rendered": "2.86"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -5
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 3500,
-            "rendered": "3,500",
-            "filterable_value": "3500.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "3500",
-            "value": 3500
-        },
-        "name": {
-            "rendered": "Schulenburg_Boost Jobs",
-            "value": "Schulenburg_Boost Jobs"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "4.428598",
-            "value": 4.428598
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6cb7529e-884e-48dd-bed6-2c18414d6b72$campaign$default",
-            "filterable_value": "\"6cb7529e-884e-48dd-bed6-2c18414d6b72$campaign$default\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Default Campaign"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 7,
-            "rendered": "7"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": 2.1471428571428572,
-            "rendered": "2.15"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 15.030000000000001,
-            "rendered": "15.03"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -7
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "0",
-            "value": 0
-        },
-        "name": {
-            "rendered": "Default Campaign",
-            "value": "Default Campaign"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "23.2965",
-            "value": 23.2965
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "8f8d52b7-93cc-49d9-a94b-20034d573f7e",
-            "filterable_value": "\"8f8d52b7-93cc-49d9-a94b-20034d573f7e\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Zip 36867 - 35020 (Alabama)",
-            "filterable_value": "\"Zip 36867 - 35020 (Alabama)\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1230,
-            "rendered": "1,230"
-        },
-        "view_combined_event.Applies": {
-            "value": 91,
-            "rendered": "91"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.2924366666666667,
-            "rendered": "3.29"
-        },
-        "view_combined_event.CPA": {
-            "value": 44.502165934065935,
-            "rendered": "44.5"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 4049.6971,
-            "rendered": "4,049.70"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1230,
-            "rendered": "-1,230"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 4000,
-            "rendered": "4,000",
-            "filterable_value": "4000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 7.398374,
-            "rendered": "7.40%"
-        },
-        "budget": {
-            "rendered": "4000",
-            "value": 4000
-        },
-        "name": {
-            "rendered": "Zip 36867 - 35020 (Alabama)",
-            "value": "Zip 36867 - 35020 (Alabama)"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "6277.030505",
-            "value": 6277.030505
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "c1e2d9d3-1dd8-4968-a5ed-1f21d96ff935",
-            "filterable_value": "\"c1e2d9d3-1dd8-4968-a5ed-1f21d96ff935\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Aged Reqs"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1673,
-            "rendered": "1,673"
-        },
-        "view_combined_event.Applies": {
-            "value": 60,
-            "rendered": "60"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.4434648336321978,
-            "rendered": "1.44"
-        },
-        "view_combined_event.CPA": {
-            "value": 40.24861111111112,
-            "rendered": "40.25"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2414.916666666667,
-            "rendered": "2,414.92"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1673,
-            "rendered": "-1,673"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 10000,
-            "rendered": "10,000",
-            "filterable_value": "10000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 3.586372,
-            "rendered": "3.59%"
-        },
-        "budget": {
-            "rendered": "10000",
-            "value": 10000
-        },
-        "name": {
-            "rendered": "Aged Reqs",
-            "value": "Aged Reqs"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "3743.1208333333334",
-            "value": 3743.1208333333334
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "4ee1cf01-8179-4583-a933-fe19b21d82f0",
-            "filterable_value": "\"4ee1cf01-8179-4583-a933-fe19b21d82f0\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Anthem and RevCog"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 2553,
-            "rendered": "2,553"
-        },
-        "view_combined_event.Applies": {
-            "value": 106,
-            "rendered": "106"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.056328692667823,
-            "rendered": "1.06"
-        },
-        "view_combined_event.CPA": {
-            "value": 25.441576909254266,
-            "rendered": "25.44"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2696.807152380952,
-            "rendered": "2,696.81"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -2553,
-            "rendered": "-2,553"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 6000,
-            "rendered": "6,000",
-            "filterable_value": "6000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 4.151978,
-            "rendered": "4.15%"
-        },
-        "budget": {
-            "rendered": "6000",
-            "value": 6000
-        },
-        "name": {
-            "rendered": "Anthem and RevCog",
-            "value": "Anthem and RevCog"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "4180.051086190476",
-            "value": 4180.051086190476
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "9fddbbaf-70d3-4b52-82e8-528d490323dd",
-            "filterable_value": "\"9fddbbaf-70d3-4b52-82e8-528d490323dd\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Nimble"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 7774,
-            "rendered": "7,774"
-        },
-        "view_combined_event.Applies": {
-            "value": 1309,
-            "rendered": "1,309"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.0623175639310523,
-            "rendered": "1.06"
-        },
-        "view_combined_event.CPA": {
-            "value": 6.30898146829641,
-            "rendered": "6.31"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 8258.456742,
-            "rendered": "8,258.46"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -7774,
-            "rendered": "-7,774"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 4000,
-            "rendered": "4,000",
-            "filterable_value": "4000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 16.838179,
-            "rendered": "16.84%"
-        },
-        "budget": {
-            "rendered": "4000",
-            "value": 4000
-        },
-        "name": {
-            "rendered": "Nimble",
-            "value": "Nimble"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "12800.6079501",
-            "value": 12800.6079501
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6ce2550a-c794-4771-9c4e-6dd09dbf8eb2",
-            "filterable_value": "\"6ce2550a-c794-4771-9c4e-6dd09dbf8eb2\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Claims/CSR/ICS + Bilingual\t\t",
-            "filterable_value": "\"Claims/CSR/ICS + Bilingual\t\t\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 40011,
-            "rendered": "40,011"
-        },
-        "view_combined_event.Applies": {
-            "value": 2418,
-            "rendered": "2,418"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.339943467492962,
-            "rendered": "3.34"
-        },
-        "view_combined_event.CPA": {
-            "value": 55.26653353095984,
-            "rendered": "55.27"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 133634.4780778609,
-            "rendered": "133,634.48"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -40011,
-            "rendered": "-40,011"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 80000,
-            "rendered": "80,000",
-            "filterable_value": "80000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.043338,
-            "rendered": "6.04%"
-        },
-        "budget": {
-            "rendered": "80000",
-            "value": 80000
-        },
-        "name": {
-            "rendered": "Claims/CSR/ICS + Bilingual\t\t",
-            "value": "Claims/CSR/ICS + Bilingual\t\t"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "207133.44102068437",
-            "value": 207133.44102068437
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "b0f912ef-070b-4d2b-9d29-026b4b97edbd",
-            "filterable_value": "\"b0f912ef-070b-4d2b-9d29-026b4b97edbd\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Sales (Auto, MOAT, and Special)\t\t",
-            "filterable_value": "\"Sales (Auto, MOAT, and Special)\t\t\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 42600,
-            "rendered": "42,600"
-        },
-        "view_combined_event.Applies": {
-            "value": 2715,
-            "rendered": "2,715"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.8879605941892392,
-            "rendered": "3.89"
-        },
-        "view_combined_event.CPA": {
-            "value": 61.00446457180906,
-            "rendered": "61."
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 165627.1213124616,
-            "rendered": "165,627.12"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -42600,
-            "rendered": "-42,600"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 69604,
-            "rendered": "69,604",
-            "filterable_value": "69604.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.373239,
-            "rendered": "6.37%"
-        },
-        "budget": {
-            "rendered": "69604",
-            "value": 69604
-        },
-        "name": {
-            "rendered": "Sales (Auto, MOAT, and Special)\t\t",
-            "value": "Sales (Auto, MOAT, and Special)\t\t"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "256722.03803431545",
-            "value": 256722.03803431545
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6c08c52c-3f02-4e30-a975-8b887da00c8d",
-            "filterable_value": "\"6c08c52c-3f02-4e30-a975-8b887da00c8d\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Sponsored"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 51834,
-            "rendered": "51,834"
-        },
-        "view_combined_event.Applies": {
-            "value": 2722,
-            "rendered": "2,722"
-        },
-        "view_combined_event.CPC": {
-            "value": 2.7592459537281746,
-            "rendered": "2.76"
-        },
-        "view_combined_event.CPA": {
-            "value": 52.54326038410956,
-            "rendered": "52.54"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 143022.7547655462,
-            "rendered": "143,022.75"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -51834,
-            "rendered": "-51,834"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 50000,
-            "rendered": "50,000",
-            "filterable_value": "50000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 5.251379,
-            "rendered": "5.25%"
-        },
-        "budget": {
-            "rendered": "50000",
-            "value": 50000
-        },
-        "name": {
-            "rendered": "Sponsored",
-            "value": "Sponsored"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "221685.26988659665",
-            "value": 221685.26988659665
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "b5fdbd08-f4a6-413c-8e07-65a22942db1e",
-            "filterable_value": "\"b5fdbd08-f4a6-413c-8e07-65a22942db1e\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Service (Auto, MOAT, and Special)",
-            "filterable_value": "\"Service (Auto, MOAT, and Special)\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 54138,
-            "rendered": "54,138"
-        },
-        "view_combined_event.Applies": {
-            "value": 3357,
-            "rendered": "3,357"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.002935972200996,
-            "rendered": "3."
-        },
-        "view_combined_event.CPA": {
-            "value": 48.42804517814046,
-            "rendered": "48.43"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 162572.94766301752,
-            "rendered": "162,572.95"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -54138,
-            "rendered": "-54,138"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 95613,
-            "rendered": "95,613",
-            "filterable_value": "95613.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.20082,
-            "rendered": "6.20%"
-        },
-        "budget": {
-            "rendered": "95613",
-            "value": 95613
-        },
-        "name": {
-            "rendered": "Service (Auto, MOAT, and Special)",
-            "value": "Service (Auto, MOAT, and Special)"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "251988.06887767714",
-            "value": 251988.06887767714
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "1200b975-148f-492b-8ce3-4df057f98c37",
-            "filterable_value": "\"1200b975-148f-492b-8ce3-4df057f98c37\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "January Sponsored Jobs"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 59560,
-            "rendered": "59,560"
-        },
-        "view_combined_event.Applies": {
-            "value": 4499,
-            "rendered": "4,499"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.9838144274324411,
-            "rendered": "0.98"
-        },
-        "view_combined_event.CPA": {
-            "value": 13.024224782813112,
-            "rendered": "13.02"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 58595.98729787619,
-            "rendered": "58,595.99"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -59560,
-            "rendered": "-59,560"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 36000,
-            "rendered": "36,000",
-            "filterable_value": "36000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 7.553727,
-            "rendered": "7.55%"
-        },
-        "budget": {
-            "rendered": "36000",
-            "value": 36000
-        },
-        "name": {
-            "rendered": "January Sponsored Jobs",
-            "value": "January Sponsored Jobs"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "90823.78031170809",
-            "value": 90823.78031170809
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6a75a672-1761-4413-8680-dd29896dd665",
-            "filterable_value": "\"6a75a672-1761-4413-8680-dd29896dd665\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Claims Service Specialist - Renton, WA ( R0035005 )",
-            "filterable_value": "\"Claims Service Specialist - Renton, WA ( R0035005 )\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 8000,
-            "rendered": "8,000",
-            "filterable_value": "8000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "8000",
-            "value": 8000
-        },
-        "name": {
-            "rendered": "Claims Service Specialist - Renton, WA ( R0035005 )",
-            "value": "Claims Service Specialist - Renton, WA ( R0035005 )"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "d6cde9f7-4715-4303-aac4-a7ffa23ce252",
-            "filterable_value": "\"d6cde9f7-4715-4303-aac4-a7ffa23ce252\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "LTC Per Deim Mature"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 60000,
-            "rendered": "60,000",
-            "filterable_value": "60000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "60000",
-            "value": 60000
-        },
-        "name": {
-            "rendered": "LTC Per Deim Mature",
-            "value": "LTC Per Deim Mature"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "597538d9-8237-49df-9c5b-a4377c2ed3d7$campaign$default",
-            "filterable_value": "\"597538d9-8237-49df-9c5b-a4377c2ed3d7$campaign$default\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Default Campaign"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "0",
-            "value": 0
-        },
-        "name": {
-            "rendered": "Default Campaign",
-            "value": "Default Campaign"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "5e709e00-06c2-4d3e-8d75-1e911e3b2881",
-            "filterable_value": "\"5e709e00-06c2-4d3e-8d75-1e911e3b2881\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Corporate"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1,
-            "rendered": "1"
-        },
-        "view_combined_event.Applies": {
-            "value": 1,
-            "rendered": "1"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.CPA": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 16500,
-            "rendered": "16,500",
-            "filterable_value": "16500.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 100,
-            "rendered": "100.00%",
-            "filterable_value": "100.0"
-        },
-        "budget": {
-            "rendered": "16500",
-            "value": 16500
-        },
-        "name": {
-            "rendered": "Corporate",
-            "value": "Corporate"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "5.332",
-            "value": 5.332
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "e43ab35a-ece3-455a-b71b-98f0591ee38a",
-            "filterable_value": "\"e43ab35a-ece3-455a-b71b-98f0591ee38a\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Schulenburg_Boost Jobs",
-            "filterable_value": "\"Schulenburg_Boost Jobs\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 5,
-            "rendered": "5"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.5714319999999999,
-            "rendered": "0.57"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2.85716,
-            "rendered": "2.86"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -5
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 3500,
-            "rendered": "3,500",
-            "filterable_value": "3500.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "3500",
-            "value": 3500
-        },
-        "name": {
-            "rendered": "Schulenburg_Boost Jobs",
-            "value": "Schulenburg_Boost Jobs"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "4.428598",
-            "value": 4.428598
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6cb7529e-884e-48dd-bed6-2c18414d6b72$campaign$default",
-            "filterable_value": "\"6cb7529e-884e-48dd-bed6-2c18414d6b72$campaign$default\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Default Campaign"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 7,
-            "rendered": "7"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": 2.1471428571428572,
-            "rendered": "2.15"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 15.030000000000001,
-            "rendered": "15.03"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -7
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "0",
-            "value": 0
-        },
-        "name": {
-            "rendered": "Default Campaign",
-            "value": "Default Campaign"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "23.2965",
-            "value": 23.2965
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "8f8d52b7-93cc-49d9-a94b-20034d573f7e",
-            "filterable_value": "\"8f8d52b7-93cc-49d9-a94b-20034d573f7e\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Zip 36867 - 35020 (Alabama)",
-            "filterable_value": "\"Zip 36867 - 35020 (Alabama)\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1230,
-            "rendered": "1,230"
-        },
-        "view_combined_event.Applies": {
-            "value": 91,
-            "rendered": "91"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.2924366666666667,
-            "rendered": "3.29"
-        },
-        "view_combined_event.CPA": {
-            "value": 44.502165934065935,
-            "rendered": "44.5"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 4049.6971,
-            "rendered": "4,049.70"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1230,
-            "rendered": "-1,230"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 4000,
-            "rendered": "4,000",
-            "filterable_value": "4000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 7.398374,
-            "rendered": "7.40%"
-        },
-        "budget": {
-            "rendered": "4000",
-            "value": 4000
-        },
-        "name": {
-            "rendered": "Zip 36867 - 35020 (Alabama)",
-            "value": "Zip 36867 - 35020 (Alabama)"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "6277.030505",
-            "value": 6277.030505
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "c1e2d9d3-1dd8-4968-a5ed-1f21d96ff935",
-            "filterable_value": "\"c1e2d9d3-1dd8-4968-a5ed-1f21d96ff935\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Aged Reqs"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1673,
-            "rendered": "1,673"
-        },
-        "view_combined_event.Applies": {
-            "value": 60,
-            "rendered": "60"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.4434648336321978,
-            "rendered": "1.44"
-        },
-        "view_combined_event.CPA": {
-            "value": 40.24861111111112,
-            "rendered": "40.25"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2414.916666666667,
-            "rendered": "2,414.92"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1673,
-            "rendered": "-1,673"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 10000,
-            "rendered": "10,000",
-            "filterable_value": "10000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 3.586372,
-            "rendered": "3.59%"
-        },
-        "budget": {
-            "rendered": "10000",
-            "value": 10000
-        },
-        "name": {
-            "rendered": "Aged Reqs",
-            "value": "Aged Reqs"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "3743.1208333333334",
-            "value": 3743.1208333333334
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "4ee1cf01-8179-4583-a933-fe19b21d82f0",
-            "filterable_value": "\"4ee1cf01-8179-4583-a933-fe19b21d82f0\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Anthem and RevCog"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 2553,
-            "rendered": "2,553"
-        },
-        "view_combined_event.Applies": {
-            "value": 106,
-            "rendered": "106"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.056328692667823,
-            "rendered": "1.06"
-        },
-        "view_combined_event.CPA": {
-            "value": 25.441576909254266,
-            "rendered": "25.44"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2696.807152380952,
-            "rendered": "2,696.81"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -2553,
-            "rendered": "-2,553"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 6000,
-            "rendered": "6,000",
-            "filterable_value": "6000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 4.151978,
-            "rendered": "4.15%"
-        },
-        "budget": {
-            "rendered": "6000",
-            "value": 6000
-        },
-        "name": {
-            "rendered": "Anthem and RevCog",
-            "value": "Anthem and RevCog"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "4180.051086190476",
-            "value": 4180.051086190476
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "9fddbbaf-70d3-4b52-82e8-528d490323dd",
-            "filterable_value": "\"9fddbbaf-70d3-4b52-82e8-528d490323dd\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Nimble"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 7774,
-            "rendered": "7,774"
-        },
-        "view_combined_event.Applies": {
-            "value": 1309,
-            "rendered": "1,309"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.0623175639310523,
-            "rendered": "1.06"
-        },
-        "view_combined_event.CPA": {
-            "value": 6.30898146829641,
-            "rendered": "6.31"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 8258.456742,
-            "rendered": "8,258.46"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -7774,
-            "rendered": "-7,774"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 4000,
-            "rendered": "4,000",
-            "filterable_value": "4000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 16.838179,
-            "rendered": "16.84%"
-        },
-        "budget": {
-            "rendered": "4000",
-            "value": 4000
-        },
-        "name": {
-            "rendered": "Nimble",
-            "value": "Nimble"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "12800.6079501",
-            "value": 12800.6079501
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6ce2550a-c794-4771-9c4e-6dd09dbf8eb2",
-            "filterable_value": "\"6ce2550a-c794-4771-9c4e-6dd09dbf8eb2\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Claims/CSR/ICS + Bilingual\t\t",
-            "filterable_value": "\"Claims/CSR/ICS + Bilingual\t\t\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 40011,
-            "rendered": "40,011"
-        },
-        "view_combined_event.Applies": {
-            "value": 2418,
-            "rendered": "2,418"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.339943467492962,
-            "rendered": "3.34"
-        },
-        "view_combined_event.CPA": {
-            "value": 55.26653353095984,
-            "rendered": "55.27"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 133634.4780778609,
-            "rendered": "133,634.48"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -40011,
-            "rendered": "-40,011"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 80000,
-            "rendered": "80,000",
-            "filterable_value": "80000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.043338,
-            "rendered": "6.04%"
-        },
-        "budget": {
-            "rendered": "80000",
-            "value": 80000
-        },
-        "name": {
-            "rendered": "Claims/CSR/ICS + Bilingual\t\t",
-            "value": "Claims/CSR/ICS + Bilingual\t\t"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "207133.44102068437",
-            "value": 207133.44102068437
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "b0f912ef-070b-4d2b-9d29-026b4b97edbd",
-            "filterable_value": "\"b0f912ef-070b-4d2b-9d29-026b4b97edbd\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Sales (Auto, MOAT, and Special)\t\t",
-            "filterable_value": "\"Sales (Auto, MOAT, and Special)\t\t\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 42600,
-            "rendered": "42,600"
-        },
-        "view_combined_event.Applies": {
-            "value": 2715,
-            "rendered": "2,715"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.8879605941892392,
-            "rendered": "3.89"
-        },
-        "view_combined_event.CPA": {
-            "value": 61.00446457180906,
-            "rendered": "61."
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 165627.1213124616,
-            "rendered": "165,627.12"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -42600,
-            "rendered": "-42,600"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 69604,
-            "rendered": "69,604",
-            "filterable_value": "69604.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.373239,
-            "rendered": "6.37%"
-        },
-        "budget": {
-            "rendered": "69604",
-            "value": 69604
-        },
-        "name": {
-            "rendered": "Sales (Auto, MOAT, and Special)\t\t",
-            "value": "Sales (Auto, MOAT, and Special)\t\t"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "256722.03803431545",
-            "value": 256722.03803431545
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6c08c52c-3f02-4e30-a975-8b887da00c8d",
-            "filterable_value": "\"6c08c52c-3f02-4e30-a975-8b887da00c8d\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Sponsored"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 51834,
-            "rendered": "51,834"
-        },
-        "view_combined_event.Applies": {
-            "value": 2722,
-            "rendered": "2,722"
-        },
-        "view_combined_event.CPC": {
-            "value": 2.7592459537281746,
-            "rendered": "2.76"
-        },
-        "view_combined_event.CPA": {
-            "value": 52.54326038410956,
-            "rendered": "52.54"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 143022.7547655462,
-            "rendered": "143,022.75"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -51834,
-            "rendered": "-51,834"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 50000,
-            "rendered": "50,000",
-            "filterable_value": "50000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 5.251379,
-            "rendered": "5.25%"
-        },
-        "budget": {
-            "rendered": "50000",
-            "value": 50000
-        },
-        "name": {
-            "rendered": "Sponsored",
-            "value": "Sponsored"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "221685.26988659665",
-            "value": 221685.26988659665
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "b5fdbd08-f4a6-413c-8e07-65a22942db1e",
-            "filterable_value": "\"b5fdbd08-f4a6-413c-8e07-65a22942db1e\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Service (Auto, MOAT, and Special)",
-            "filterable_value": "\"Service (Auto, MOAT, and Special)\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 54138,
-            "rendered": "54,138"
-        },
-        "view_combined_event.Applies": {
-            "value": 3357,
-            "rendered": "3,357"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.002935972200996,
-            "rendered": "3."
-        },
-        "view_combined_event.CPA": {
-            "value": 48.42804517814046,
-            "rendered": "48.43"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 162572.94766301752,
-            "rendered": "162,572.95"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -54138,
-            "rendered": "-54,138"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 95613,
-            "rendered": "95,613",
-            "filterable_value": "95613.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.20082,
-            "rendered": "6.20%"
-        },
-        "budget": {
-            "rendered": "95613",
-            "value": 95613
-        },
-        "name": {
-            "rendered": "Service (Auto, MOAT, and Special)",
-            "value": "Service (Auto, MOAT, and Special)"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "251988.06887767714",
-            "value": 251988.06887767714
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "1200b975-148f-492b-8ce3-4df057f98c37",
-            "filterable_value": "\"1200b975-148f-492b-8ce3-4df057f98c37\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "January Sponsored Jobs"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 59560,
-            "rendered": "59,560"
-        },
-        "view_combined_event.Applies": {
-            "value": 4499,
-            "rendered": "4,499"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.9838144274324411,
-            "rendered": "0.98"
-        },
-        "view_combined_event.CPA": {
-            "value": 13.024224782813112,
-            "rendered": "13.02"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 58595.98729787619,
-            "rendered": "58,595.99"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -59560,
-            "rendered": "-59,560"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 36000,
-            "rendered": "36,000",
-            "filterable_value": "36000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 7.553727,
-            "rendered": "7.55%"
-        },
-        "budget": {
-            "rendered": "36000",
-            "value": 36000
-        },
-        "name": {
-            "rendered": "January Sponsored Jobs",
-            "value": "January Sponsored Jobs"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "90823.78031170809",
-            "value": 90823.78031170809
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6a75a672-1761-4413-8680-dd29896dd665",
-            "filterable_value": "\"6a75a672-1761-4413-8680-dd29896dd665\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Claims Service Specialist - Renton, WA ( R0035005 )",
-            "filterable_value": "\"Claims Service Specialist - Renton, WA ( R0035005 )\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 8000,
-            "rendered": "8,000",
-            "filterable_value": "8000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "8000",
-            "value": 8000
-        },
-        "name": {
-            "rendered": "Claims Service Specialist - Renton, WA ( R0035005 )",
-            "value": "Claims Service Specialist - Renton, WA ( R0035005 )"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "d6cde9f7-4715-4303-aac4-a7ffa23ce252",
-            "filterable_value": "\"d6cde9f7-4715-4303-aac4-a7ffa23ce252\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "LTC Per Deim Mature"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 60000,
-            "rendered": "60,000",
-            "filterable_value": "60000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "60000",
-            "value": 60000
-        },
-        "name": {
-            "rendered": "LTC Per Deim Mature",
-            "value": "LTC Per Deim Mature"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "597538d9-8237-49df-9c5b-a4377c2ed3d7$campaign$default",
-            "filterable_value": "\"597538d9-8237-49df-9c5b-a4377c2ed3d7$campaign$default\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Default Campaign"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "0",
-            "value": 0
-        },
-        "name": {
-            "rendered": "Default Campaign",
-            "value": "Default Campaign"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "5e709e00-06c2-4d3e-8d75-1e911e3b2881",
-            "filterable_value": "\"5e709e00-06c2-4d3e-8d75-1e911e3b2881\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Corporate"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1,
-            "rendered": "1"
-        },
-        "view_combined_event.Applies": {
-            "value": 1,
-            "rendered": "1"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.CPA": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 3.44,
-            "rendered": "3.44"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 16500,
-            "rendered": "16,500",
-            "filterable_value": "16500.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 100,
-            "rendered": "100.00%",
-            "filterable_value": "100.0"
-        },
-        "budget": {
-            "rendered": "16500",
-            "value": 16500
-        },
-        "name": {
-            "rendered": "Corporate",
-            "value": "Corporate"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "5.332",
-            "value": 5.332
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "e43ab35a-ece3-455a-b71b-98f0591ee38a",
-            "filterable_value": "\"e43ab35a-ece3-455a-b71b-98f0591ee38a\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Schulenburg_Boost Jobs",
-            "filterable_value": "\"Schulenburg_Boost Jobs\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 5,
-            "rendered": "5"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.5714319999999999,
-            "rendered": "0.57"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2.85716,
-            "rendered": "2.86"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -5
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 3500,
-            "rendered": "3,500",
-            "filterable_value": "3500.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "3500",
-            "value": 3500
-        },
-        "name": {
-            "rendered": "Schulenburg_Boost Jobs",
-            "value": "Schulenburg_Boost Jobs"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "4.428598",
-            "value": 4.428598
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6cb7529e-884e-48dd-bed6-2c18414d6b72$campaign$default",
-            "filterable_value": "\"6cb7529e-884e-48dd-bed6-2c18414d6b72$campaign$default\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Default Campaign"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 7,
-            "rendered": "7"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": 2.1471428571428572,
-            "rendered": "2.15"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 15.030000000000001,
-            "rendered": "15.03"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -7
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "0",
-            "value": 0
-        },
-        "name": {
-            "rendered": "Default Campaign",
-            "value": "Default Campaign"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "23.2965",
-            "value": 23.2965
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "8f8d52b7-93cc-49d9-a94b-20034d573f7e",
-            "filterable_value": "\"8f8d52b7-93cc-49d9-a94b-20034d573f7e\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Zip 36867 - 35020 (Alabama)",
-            "filterable_value": "\"Zip 36867 - 35020 (Alabama)\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1230,
-            "rendered": "1,230"
-        },
-        "view_combined_event.Applies": {
-            "value": 91,
-            "rendered": "91"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.2924366666666667,
-            "rendered": "3.29"
-        },
-        "view_combined_event.CPA": {
-            "value": 44.502165934065935,
-            "rendered": "44.5"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 4049.6971,
-            "rendered": "4,049.70"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1230,
-            "rendered": "-1,230"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 4000,
-            "rendered": "4,000",
-            "filterable_value": "4000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 7.398374,
-            "rendered": "7.40%"
-        },
-        "budget": {
-            "rendered": "4000",
-            "value": 4000
-        },
-        "name": {
-            "rendered": "Zip 36867 - 35020 (Alabama)",
-            "value": "Zip 36867 - 35020 (Alabama)"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "6277.030505",
-            "value": 6277.030505
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "c1e2d9d3-1dd8-4968-a5ed-1f21d96ff935",
-            "filterable_value": "\"c1e2d9d3-1dd8-4968-a5ed-1f21d96ff935\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Aged Reqs"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 1673,
-            "rendered": "1,673"
-        },
-        "view_combined_event.Applies": {
-            "value": 60,
-            "rendered": "60"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.4434648336321978,
-            "rendered": "1.44"
-        },
-        "view_combined_event.CPA": {
-            "value": 40.24861111111112,
-            "rendered": "40.25"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2414.916666666667,
-            "rendered": "2,414.92"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -1673,
-            "rendered": "-1,673"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 10000,
-            "rendered": "10,000",
-            "filterable_value": "10000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 3.586372,
-            "rendered": "3.59%"
-        },
-        "budget": {
-            "rendered": "10000",
-            "value": 10000
-        },
-        "name": {
-            "rendered": "Aged Reqs",
-            "value": "Aged Reqs"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "3743.1208333333334",
-            "value": 3743.1208333333334
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "4ee1cf01-8179-4583-a933-fe19b21d82f0",
-            "filterable_value": "\"4ee1cf01-8179-4583-a933-fe19b21d82f0\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Anthem and RevCog"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": 2553,
-            "rendered": "2,553"
-        },
-        "view_combined_event.Applies": {
-            "value": 106,
-            "rendered": "106"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.056328692667823,
-            "rendered": "1.06"
-        },
-        "view_combined_event.CPA": {
-            "value": 25.441576909254266,
-            "rendered": "25.44"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 2696.807152380952,
-            "rendered": "2,696.81"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -2553,
-            "rendered": "-2,553"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 6000,
-            "rendered": "6,000",
-            "filterable_value": "6000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 4.151978,
-            "rendered": "4.15%"
-        },
-        "budget": {
-            "rendered": "6000",
-            "value": 6000
-        },
-        "name": {
-            "rendered": "Anthem and RevCog",
-            "value": "Anthem and RevCog"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "4180.051086190476",
-            "value": 4180.051086190476
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "9fddbbaf-70d3-4b52-82e8-528d490323dd",
-            "filterable_value": "\"9fddbbaf-70d3-4b52-82e8-528d490323dd\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Nimble"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 7774,
-            "rendered": "7,774"
-        },
-        "view_combined_event.Applies": {
-            "value": 1309,
-            "rendered": "1,309"
-        },
-        "view_combined_event.CPC": {
-            "value": 1.0623175639310523,
-            "rendered": "1.06"
-        },
-        "view_combined_event.CPA": {
-            "value": 6.30898146829641,
-            "rendered": "6.31"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 8258.456742,
-            "rendered": "8,258.46"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -7774,
-            "rendered": "-7,774"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 4000,
-            "rendered": "4,000",
-            "filterable_value": "4000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 16.838179,
-            "rendered": "16.84%"
-        },
-        "budget": {
-            "rendered": "4000",
-            "value": 4000
-        },
-        "name": {
-            "rendered": "Nimble",
-            "value": "Nimble"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "12800.6079501",
-            "value": 12800.6079501
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6ce2550a-c794-4771-9c4e-6dd09dbf8eb2",
-            "filterable_value": "\"6ce2550a-c794-4771-9c4e-6dd09dbf8eb2\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Claims/CSR/ICS + Bilingual\t\t",
-            "filterable_value": "\"Claims/CSR/ICS + Bilingual\t\t\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 40011,
-            "rendered": "40,011"
-        },
-        "view_combined_event.Applies": {
-            "value": 2418,
-            "rendered": "2,418"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.339943467492962,
-            "rendered": "3.34"
-        },
-        "view_combined_event.CPA": {
-            "value": 55.26653353095984,
-            "rendered": "55.27"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 133634.4780778609,
-            "rendered": "133,634.48"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -40011,
-            "rendered": "-40,011"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 80000,
-            "rendered": "80,000",
-            "filterable_value": "80000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.043338,
-            "rendered": "6.04%"
-        },
-        "budget": {
-            "rendered": "80000",
-            "value": 80000
-        },
-        "name": {
-            "rendered": "Claims/CSR/ICS + Bilingual\t\t",
-            "value": "Claims/CSR/ICS + Bilingual\t\t"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "207133.44102068437",
-            "value": 207133.44102068437
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "b0f912ef-070b-4d2b-9d29-026b4b97edbd",
-            "filterable_value": "\"b0f912ef-070b-4d2b-9d29-026b4b97edbd\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Sales (Auto, MOAT, and Special)\t\t",
-            "filterable_value": "\"Sales (Auto, MOAT, and Special)\t\t\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 42600,
-            "rendered": "42,600"
-        },
-        "view_combined_event.Applies": {
-            "value": 2715,
-            "rendered": "2,715"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.8879605941892392,
-            "rendered": "3.89"
-        },
-        "view_combined_event.CPA": {
-            "value": 61.00446457180906,
-            "rendered": "61."
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 165627.1213124616,
-            "rendered": "165,627.12"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -42600,
-            "rendered": "-42,600"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 69604,
-            "rendered": "69,604",
-            "filterable_value": "69604.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.373239,
-            "rendered": "6.37%"
-        },
-        "budget": {
-            "rendered": "69604",
-            "value": 69604
-        },
-        "name": {
-            "rendered": "Sales (Auto, MOAT, and Special)\t\t",
-            "value": "Sales (Auto, MOAT, and Special)\t\t"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "256722.03803431545",
-            "value": 256722.03803431545
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6c08c52c-3f02-4e30-a975-8b887da00c8d",
-            "filterable_value": "\"6c08c52c-3f02-4e30-a975-8b887da00c8d\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Sponsored"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 51834,
-            "rendered": "51,834"
-        },
-        "view_combined_event.Applies": {
-            "value": 2722,
-            "rendered": "2,722"
-        },
-        "view_combined_event.CPC": {
-            "value": 2.7592459537281746,
-            "rendered": "2.76"
-        },
-        "view_combined_event.CPA": {
-            "value": 52.54326038410956,
-            "rendered": "52.54"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 143022.7547655462,
-            "rendered": "143,022.75"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -51834,
-            "rendered": "-51,834"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 50000,
-            "rendered": "50,000",
-            "filterable_value": "50000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 5.251379,
-            "rendered": "5.25%"
-        },
-        "budget": {
-            "rendered": "50000",
-            "value": 50000
-        },
-        "name": {
-            "rendered": "Sponsored",
-            "value": "Sponsored"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "221685.26988659665",
-            "value": 221685.26988659665
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "b5fdbd08-f4a6-413c-8e07-65a22942db1e",
-            "filterable_value": "\"b5fdbd08-f4a6-413c-8e07-65a22942db1e\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Service (Auto, MOAT, and Special)",
-            "filterable_value": "\"Service (Auto, MOAT, and Special)\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 54138,
-            "rendered": "54,138"
-        },
-        "view_combined_event.Applies": {
-            "value": 3357,
-            "rendered": "3,357"
-        },
-        "view_combined_event.CPC": {
-            "value": 3.002935972200996,
-            "rendered": "3."
-        },
-        "view_combined_event.CPA": {
-            "value": 48.42804517814046,
-            "rendered": "48.43"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 162572.94766301752,
-            "rendered": "162,572.95"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -54138,
-            "rendered": "-54,138"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 95613,
-            "rendered": "95,613",
-            "filterable_value": "95613.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 6.20082,
-            "rendered": "6.20%"
-        },
-        "budget": {
-            "rendered": "95613",
-            "value": 95613
-        },
-        "name": {
-            "rendered": "Service (Auto, MOAT, and Special)",
-            "value": "Service (Auto, MOAT, and Special)"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "251988.06887767714",
-            "value": 251988.06887767714
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "1200b975-148f-492b-8ce3-4df057f98c37",
-            "filterable_value": "\"1200b975-148f-492b-8ce3-4df057f98c37\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "January Sponsored Jobs"
-        },
-        "campaign_info.campaign_status": {
-            "value": "A"
-        },
-        "view_combined_event.Clicks": {
-            "value": 59560,
-            "rendered": "59,560"
-        },
-        "view_combined_event.Applies": {
-            "value": 4499,
-            "rendered": "4,499"
-        },
-        "view_combined_event.CPC": {
-            "value": 0.9838144274324411,
-            "rendered": "0.98"
-        },
-        "view_combined_event.CPA": {
-            "value": 13.024224782813112,
-            "rendered": "13.02"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": 58595.98729787619,
-            "rendered": "58,595.99"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -59560,
-            "rendered": "-59,560"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 36000,
-            "rendered": "36,000",
-            "filterable_value": "36000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": 7.553727,
-            "rendered": "7.55%"
-        },
-        "budget": {
-            "rendered": "36000",
-            "value": 36000
-        },
-        "name": {
-            "rendered": "January Sponsored Jobs",
-            "value": "January Sponsored Jobs"
-        },
-        "status": {
-            "rendered": "A",
-            "value": "A"
-        },
-        "projected_spend": {
-            "rendered": "90823.78031170809",
-            "value": 90823.78031170809
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "6a75a672-1761-4413-8680-dd29896dd665",
-            "filterable_value": "\"6a75a672-1761-4413-8680-dd29896dd665\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Claims Service Specialist - Renton, WA ( R0035005 )",
-            "filterable_value": "\"Claims Service Specialist - Renton, WA ( R0035005 )\""
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 8000,
-            "rendered": "8,000",
-            "filterable_value": "8000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "8000",
-            "value": 8000
-        },
-        "name": {
-            "rendered": "Claims Service Specialist - Renton, WA ( R0035005 )",
-            "value": "Claims Service Specialist - Renton, WA ( R0035005 )"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "d6cde9f7-4715-4303-aac4-a7ffa23ce252",
-            "filterable_value": "\"d6cde9f7-4715-4303-aac4-a7ffa23ce252\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "LTC Per Deim Mature"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 60000,
-            "rendered": "60,000",
-            "filterable_value": "60000.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "60000",
-            "value": 60000
-        },
-        "name": {
-            "rendered": "LTC Per Deim Mature",
-            "value": "LTC Per Deim Mature"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
-        }
-    },
-    {
-        "view_combined_event.campaignid": {
-            "value": "597538d9-8237-49df-9c5b-a4377c2ed3d7$campaign$default",
-            "filterable_value": "\"597538d9-8237-49df-9c5b-a4377c2ed3d7$campaign$default\""
-        },
-        "campaign_info.campaign_name": {
-            "value": "Default Campaign"
-        },
-        "campaign_info.campaign_status": {
-            "value": "P"
-        },
-        "view_combined_event.Clicks": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Applies": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPC": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Hires": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.CPH": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.Spend": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "view_combined_event.sorting_dimension1": {
-            "value": -99999,
-            "rendered": "-99,999"
-        },
-        "campaign_info.total_campaign_budget": {
-            "value": 0,
-            "filterable_value": "0.0"
-        },
-        "view_combined_event.CTA": {
-            "value": null,
-            "filterable_value": "NULL"
-        },
-        "budget": {
-            "rendered": "0",
-            "value": 0
-        },
-        "name": {
-            "rendered": "Default Campaign",
-            "value": "Default Campaign"
-        },
-        "status": {
-            "rendered": "P",
-            "value": "P"
-        },
-        "projected_spend": {
-            "rendered": "null",
-            "value": null
+            "rendered": "20776.563157894736",
+            "value": 20776.563157894736
+        },
+        "pacing": {
+            "rendered": "129.85%",
+            "value": 1.298535197368421
         }
     }
 ]

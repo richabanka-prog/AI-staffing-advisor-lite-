@@ -58,12 +58,13 @@ const PerformanceMetrics = ({
   };
 
   const getCampaignElement = useCallback((data) => {
-    console.log({ data, [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data?.["view_combined_event.campaignid"]?.value })
     return (
       <Campaign onClick={() => {
+        console.log("in on click")
+        console.log({ data, [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.campaignId })
         if (onGlobalFilterChange && !!options?.mainDashboardFilter.toLocaleLowerCase().includes("campaign")) {
           onGlobalFilterChange({
-            [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data?.["view_combined_event.campaignid"]?.value
+            [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.campaignId
           })
         }
       }}>
