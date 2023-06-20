@@ -82,9 +82,10 @@ export const getCurrencySign = (spendTrendData) => {
   const spendTrendObj = spendTrendData[0];
 
   for (const key in spendTrendObj) {
-    if (key === "currency") {
+    if (key.endsWith("currency") && spendTrendObj[key].value) {
       return spendTrendObj[key].value;
     }
   }
+
   return CURRENCY_KEY_TO_SIGN_MAP[CURRENCY_KEYS.DOLLAR];
 };
