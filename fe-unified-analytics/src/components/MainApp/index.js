@@ -177,15 +177,23 @@ function MainApp() {
 
   useEffect(() => {
     window.onmessage = (event) => {
-      if (event.data?.type === "filter") {
+      if (event.data?.type === "localFilter") {
         console.log("Parent received successfully in main content.", event);
-        console.log("Updating dashboard filters", event.data.payload);
+        console.log("Updating dashboard local filters", event.data.payload);
         setLocalWidgetFilters({ ...event.data.payload });
       }
       if (event.data?.type === "viewMore") {
         console.log("View more", event.data);
         setViewMoreDb(event.data?.widget);
         toggleDialog(true);
+      }
+      if (event.data?.type === "filter") {
+        console.log("Updating global filters", event.data);
+        const params = Object.fromEntries([...searchParams]);
+        setSearchParams({
+          ...params,
+          ...event.data.payload
+        })
       }
     };
     return () => {

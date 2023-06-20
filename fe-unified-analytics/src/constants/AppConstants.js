@@ -52,8 +52,9 @@ export const formatDate = (date, type) => {
   const month =
     date.getMonth() + 1 <= 9 ? `0${date.getMonth() + 1}` : date.getMonth() + 1;
   const day = date.getDate() <= 9 ? `0${date.getDate()}` : date.getDate();
-  return `${date.getFullYear()}-${month}-${day} ${type === "start" ? "00:00:00" : "23:59:59"
-    }`;
+  return `${date.getFullYear()}-${month}-${day} ${
+    type === "start" ? "00:00:00" : "23:59:59"
+  }`;
 };
 
 export const PERFORMANCE_METRICS_FILTERS = {
@@ -340,21 +341,21 @@ export const LOOKER_FILTER_KEYS = {
 export const UNITS_CONFIG = [
   {
     name: "spend",
-    type: "currency"
+    type: "currency",
   },
   {
     name: "cta",
-    type: "percentage"
+    type: "percentage",
   },
   {
     name: "cpc",
-    type: "currency"
+    type: "currency",
   },
   {
     name: "cpa",
-    type: "currency"
-  }
-]
+    type: "currency",
+  },
+];
 
 export const HIRING_FUNNEL_CONFIG_HOME = {
   showTitle: true,
@@ -476,7 +477,7 @@ export const HIRING_FUNNEL_TABLE_CONFIG = {
       title: "Cost per event",
       dataTargetKey: "cost_per_event",
       dataValueKey: "value",
-      type: "currency"
+      type: "currency",
     },
     {
       title: "Drop from previous stage",
@@ -492,51 +493,54 @@ export const HIRING_FUNNEL_TABLE_CONFIG = {
 };
 
 export const PUBLISHER_ANALYSIS_CONFIG_HOME = {
-  "showTitle": true,
-  "title": "Publisher comparison on",
-  "viewMore": true,
-  "viewMoreDbKey": "publisherAnalysis",
-  "optionSelection": true,
+  showTitle: true,
+  title: "Publisher comparison on",
+  viewMore: true,
+  viewMoreDbKey: "publisherAnalysis",
+  optionSelection: true,
   publisherTargetKey: "publisher_analysis.publisher",
   publisherValueKey: "value",
-  "options": [
+  options: [
     {
-      "keys": ["publisher_analysis.Spend_converted", "publisher_analysis.CTA"],
+      keys: ["publisher_analysis.Spend_converted", "publisher_analysis.CTA"],
       label: "Spend and CTA",
-      display: ["Spend", "CTA"]
+      display: ["Spend", "CTA"],
     },
     {
-      "keys": ["publisher_analysis.Applies", "publisher_analysis.CTA"],
+      keys: ["publisher_analysis.Applies", "publisher_analysis.CTA"],
       label: "Applies and CTA",
-      display: ["Applies", "CTA"]
+      display: ["Applies", "CTA"],
     },
     {
-      "keys": ["publisher_analysis.Spend_converted", "publisher_analysis.CPA"],
+      keys: ["publisher_analysis.Spend_converted", "publisher_analysis.CPA"],
       label: "Spend and CPA",
-      display: ["Spend", "CPA"]
+      display: ["Spend", "CPA"],
     },
     {
-      "keys": ["publisher_analysis.Applies", "publisher_analysis.CPA_Converted"],
+      keys: ["publisher_analysis.Applies", "publisher_analysis.CPA_Converted"],
       label: "Applies and CPA",
-      display: ["Applies", "CPA"]
+      display: ["Applies", "CPA"],
     },
     {
-      "keys": ["publisher_analysis.Clicks", "publisher_analysis.CPA_Converted"],
+      keys: ["publisher_analysis.Clicks", "publisher_analysis.CPA_Converted"],
       label: "Clicks and CPA",
-      display: ["Clicks", "CPA"]
+      display: ["Clicks", "CPA"],
     },
     {
-      "keys": ["publisher_analysis.Spend_converted", "publisher_analysis.CPC_Converted"],
+      keys: [
+        "publisher_analysis.Spend_converted",
+        "publisher_analysis.CPC_Converted",
+      ],
       label: "Spend and CPC",
-      display: ["Spend", "CPC"]
+      display: ["Spend", "CPC"],
     },
     {
-      "keys": ["publisher_analysis.Clicks", "publisher_analysis.CPC_Converted"],
+      keys: ["publisher_analysis.Clicks", "publisher_analysis.CPC_Converted"],
       label: "Clicks and CPC",
-      display: ["Clicks", "CPC"]
-    }
-  ]
-}
+      display: ["Clicks", "CPC"],
+    },
+  ],
+};
 
 export const COMPARE_CONFIG_PUBLISER_VIEW_MORE = {
   showTitle: false,
@@ -641,7 +645,7 @@ export const PUBLISHER_ANALYSIS_TABLE_CONFIG = {
       name: "view_combined_event.publisher_analysis_parameter_details_2",
     },
   ],
-  units: [...UNITS_CONFIG]
+  units: [...UNITS_CONFIG],
 };
 
 export const COMPARE_VIEW_MORE_CONFIG = {
@@ -661,11 +665,12 @@ export const COMPARE_VIEW_MORE_CONFIG = {
       dataValueKey: "value",
     },
     {
-      dataTargetKey: "view_combined_event_view_more.compare_analysis_dimension_2",
-      dataValueKey: "value"
-    }
-  ]
-}
+      dataTargetKey:
+        "view_combined_event_view_more.compare_analysis_dimension_2",
+      dataValueKey: "value",
+    },
+  ],
+};
 
 export const COMPARE_FILTER_CONFIG = {
   title: "Performance Metrics",
@@ -735,7 +740,7 @@ export const COMPARE_TABLE_CONFIG = {
       name: "view_combined_event_view_more.compare_analysis_parameter_2",
     },
   ],
-  units: [...UNITS_CONFIG]
+  units: [...UNITS_CONFIG],
 };
 
 export const TIME_DISTRIBUTION_CONFIG_VIEW_MORE = {
@@ -747,7 +752,7 @@ export const TIME_DISTRIBUTION_CONFIG_VIEW_MORE = {
   timeSlotValueKey: "value",
   metricTargetKey: "percent",
   metricValueKey: "rendered",
-}
+};
 
 export const TIME_DISTRIBUTION_METRICS_FILTER_CONFIG = {
   title: "Performance metrics",
@@ -900,7 +905,7 @@ export const GEOGRAPHIC_DISTRIBUTION_TABLE_CONFIG = {
       name: "view_tracking_event.rational_distribution_parameter",
     },
   ],
-  units: [...UNITS_CONFIG]
+  units: [...UNITS_CONFIG],
 };
 
 export const CURRENCY_KEYS = {
@@ -930,27 +935,27 @@ export const CURRENCY_SIGNS = {
 };
 
 export const CURRENCY_KEY_TO_SIGN_MAP = {
-  [CURRENCY_KEYS.DOLLAR]: [CURRENCY_SIGNS.DOLLAR],
-  [CURRENCY_KEYS.EURO]: [CURRENCY_SIGNS.EURO],
-  [CURRENCY_KEYS.POUND]: [CURRENCY_SIGNS.POUND],
-  [CURRENCY_KEYS.CANADIAN_DOLLAR]: [CURRENCY_SIGNS.CANADIAN_DOLLAR],
-  [CURRENCY_KEYS.SWISS_FRANC]: [CURRENCY_SIGNS.SWISS_FRANC],
-  [CURRENCY_KEYS.AUSTRALIAN_DOLLAR]: [CURRENCY_SIGNS.AUSTRALIAN_DOLLAR],
-  [CURRENCY_KEYS.INDIAN_RUPEE]: [CURRENCY_SIGNS.INDIAN_RUPEE],
-  [CURRENCY_KEYS.SINGAPORE_DOLLAR]: [CURRENCY_SIGNS.SINGAPORE_DOLLAR],
-  [CURRENCY_KEYS.MEXICAN_PESO]: [CURRENCY_SIGNS.MEXICAN_PESO],
-  [CURRENCY_KEYS.BRAZILLIAN_REAL]: [CURRENCY_SIGNS.BRAZILLIAN_REAL],
+  [CURRENCY_KEYS.DOLLAR]: CURRENCY_SIGNS.DOLLAR,
+  [CURRENCY_KEYS.EURO]: CURRENCY_SIGNS.EURO,
+  [CURRENCY_KEYS.POUND]: CURRENCY_SIGNS.POUND,
+  [CURRENCY_KEYS.CANADIAN_DOLLAR]: CURRENCY_SIGNS.CANADIAN_DOLLAR,
+  [CURRENCY_KEYS.SWISS_FRANC]: CURRENCY_SIGNS.SWISS_FRANC,
+  [CURRENCY_KEYS.AUSTRALIAN_DOLLAR]: CURRENCY_SIGNS.AUSTRALIAN_DOLLAR,
+  [CURRENCY_KEYS.INDIAN_RUPEE]: CURRENCY_SIGNS.INDIAN_RUPEE,
+  [CURRENCY_KEYS.SINGAPORE_DOLLAR]: CURRENCY_SIGNS.SINGAPORE_DOLLAR,
+  [CURRENCY_KEYS.MEXICAN_PESO]: CURRENCY_SIGNS.MEXICAN_PESO,
+  [CURRENCY_KEYS.BRAZILLIAN_REAL]: CURRENCY_SIGNS.BRAZILLIAN_REAL,
 };
 
 export const CURRENCY_SIGN_TO_KEY_MAP = {
-  [CURRENCY_SIGNS.DOLLAR]: [CURRENCY_KEYS.DOLLAR],
-  [CURRENCY_SIGNS.EURO]: [CURRENCY_KEYS.EURO],
-  [CURRENCY_SIGNS.POUND]: [CURRENCY_KEYS.POUND],
-  [CURRENCY_SIGNS.CANADIAN_DOLLAR]: [CURRENCY_KEYS.CANADIAN_DOLLAR],
-  [CURRENCY_SIGNS.SWISS_FRANC]: [CURRENCY_KEYS.SWISS_FRANC],
-  [CURRENCY_SIGNS.AUSTRALIAN_DOLLAR]: [CURRENCY_KEYS.AUSTRALIAN_DOLLAR],
-  [CURRENCY_SIGNS.INDIAN_RUPEE]: [CURRENCY_KEYS.INDIAN_RUPEE],
-  [CURRENCY_SIGNS.SINGAPORE_DOLLAR]: [CURRENCY_KEYS.SINGAPORE_DOLLAR],
-  [CURRENCY_SIGNS.MEXICAN_PESO]: [CURRENCY_KEYS.MEXICAN_PESO],
-  [CURRENCY_SIGNS.BRAZILLIAN_REAL]: [CURRENCY_KEYS.BRAZILLIAN_REAL],
+  [CURRENCY_SIGNS.DOLLAR]: CURRENCY_KEYS.DOLLAR,
+  [CURRENCY_SIGNS.EURO]: CURRENCY_KEYS.EURO,
+  [CURRENCY_SIGNS.POUND]: CURRENCY_KEYS.POUND,
+  [CURRENCY_SIGNS.CANADIAN_DOLLAR]: CURRENCY_KEYS.CANADIAN_DOLLAR,
+  [CURRENCY_SIGNS.SWISS_FRANC]: CURRENCY_KEYS.SWISS_FRANC,
+  [CURRENCY_SIGNS.AUSTRALIAN_DOLLAR]: CURRENCY_KEYS.AUSTRALIAN_DOLLAR,
+  [CURRENCY_SIGNS.INDIAN_RUPEE]: CURRENCY_KEYS.INDIAN_RUPEE,
+  [CURRENCY_SIGNS.SINGAPORE_DOLLAR]: CURRENCY_KEYS.SINGAPORE_DOLLAR,
+  [CURRENCY_SIGNS.MEXICAN_PESO]: CURRENCY_KEYS.MEXICAN_PESO,
+  [CURRENCY_SIGNS.BRAZILLIAN_REAL]: CURRENCY_KEYS.BRAZILLIAN_REAL,
 };

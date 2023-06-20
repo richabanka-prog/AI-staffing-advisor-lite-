@@ -14,8 +14,10 @@ import {
   DescriptionIcon,
   Description,
   OverwidgetDataContainer,
+  EmptyContainer,
 } from "./styles";
 import Icon from "../../components/common/Icon";
+import EmptyText from "../../components/common/EmptyText";
 
 import { parseOverviewData } from "./helper";
 
@@ -33,37 +35,43 @@ const MainSummaryWidget = ({ data }) => {
         <Title>Overview</Title>
         {/* <Anchor>View more</Anchor> */}
       </SummaryWidgetHeader>
-      <OverwidgetDataContainer>
-        {overviewData.map((item) => (
-          <Widget key={item.title}>
-            <Span>
-              <Icon name={item.title.toLowerCase()} />
-              <LabelInfo>
-                <Label>{item.title}</Label>
-                {item.description ? (
-                  <CalulatedInfo>
-                    {item.descriptionImgSrc ? (
-                      <DescriptionIcon
-                        src={item.descriptionImgSrc}
-                        alt={item.title}
-                      />
-                    ) : null}
-                    <Description>{item.description}</Description>
-                  </CalulatedInfo>
-                ) : null}
-              </LabelInfo>
-              {/* <ValueH6>{e.stats}</ValueH6> */}
-            </Span>
-            <ValueH7Med>
-              {item.value ? (
-                `${item?.unit || ""}${item.value}`
-              ) : (
-                <EmptyData>No data</EmptyData>
-              )}
-            </ValueH7Med>
-          </Widget>
-        ))}
-      </OverwidgetDataContainer>
+      {data.length > 0 && !!data[1] ? (
+        <OverwidgetDataContainer>
+          {overviewData.map((item) => (
+            <Widget key={item.title}>
+              <Span>
+                <Icon name={item.title.toLowerCase()} />
+                <LabelInfo>
+                  <Label>{item.title}</Label>
+                  {item.description ? (
+                    <CalulatedInfo>
+                      {item.descriptionImgSrc ? (
+                        <DescriptionIcon
+                          src={item.descriptionImgSrc}
+                          alt={item.title}
+                        />
+                      ) : null}
+                      <Description>{item.description}</Description>
+                    </CalulatedInfo>
+                  ) : null}
+                </LabelInfo>
+                {/* <ValueH6>{e.stats}</ValueH6> */}
+              </Span>
+              <ValueH7Med>
+                {item.value ? (
+                  `${item?.unit || ""}${item.value}`
+                ) : (
+                  <EmptyData>No data</EmptyData>
+                )}
+              </ValueH7Med>
+            </Widget>
+          ))}
+        </OverwidgetDataContainer>
+      ) : (
+        <EmptyContainer>
+          <EmptyText />
+        </EmptyContainer>
+      )}
     </SummaryWidgetWrapper>
   );
 };

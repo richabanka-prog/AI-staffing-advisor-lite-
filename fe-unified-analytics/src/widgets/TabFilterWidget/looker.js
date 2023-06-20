@@ -4,7 +4,6 @@ import TabFilterWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
-import { COUNTRY_FILTER_CONFIG } from "../../constants/AppConstants";
 import { onFilterChangeInViewMore } from "../../Filters";
 
 looker.plugins.visualizations.add({
@@ -13,14 +12,7 @@ looker.plugins.visualizations.add({
   // form within the admin/visualizations page of Looker
   id: "react_test",
   label: "React Test",
-  options: {
-    filtersConfig: {
-      type: "string",
-      label: "Filters",
-      display: "text",
-      default: JSON.stringify(COUNTRY_FILTER_CONFIG)
-    }
-  },
+  options: {},
   // Set up the initial state of the visualization
   create: function (element, config) {
     // Insert a <style> tag with some styles we'll use later.

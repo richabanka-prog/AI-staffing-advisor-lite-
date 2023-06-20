@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 
 import {
   Campaign,
@@ -16,7 +16,7 @@ import Bullet from "../../components/common/Bullet";
 
 import PerformanceFilters from "./PerformanceFilters";
 import { parseMetricsData } from "./helper";
-import { DATE_OPTIONS } from "../../constants/AppConstants";
+import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { getCurrencyKey } from "../../utils/helpers";
 
 const COMMON_COLUMNS = [
@@ -33,19 +33,13 @@ const COMMON_COLUMNS = [
   "CPH",
 ];
 
-const getCampaignElement = (data) => (
-  <Campaign>
-    <Bullet type={data.status === "A" ? "success" : "info"} />
-    {data.name}
-  </Campaign>
-);
-
 const PerformanceMetrics = ({
   data,
   options,
   appliedFilter,
   appliedDateFilter,
-  onOptionChange,
+  onLocalFilterChange,
+  onGlobalFilterChange,
 }) => {
   const [metricOption, setMetricOption] = useState("");
   const [page, setPage] = useState(1);
@@ -56,10 +50,29 @@ const PerformanceMetrics = ({
   const onFilterChange = (option) => {
     // setFilter(option);
     setPage(1);
-    if (onOptionChange) {
-      onOptionChange(option);
+    if (onLocalFilterChange) {
+      onLocalFilterChange({
+        performanceMetricSort: option
+      });
     }
   };
+
+  const getCampaignElement = useCallback((data) => {
+    return (
+      <Campaign onClick={() => {
+        console.log("in on click")
+        console.log({ data, [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.campaignId })
+        if (onGlobalFilterChange && !!options?.mainDashboardFilter.toLocaleLowerCase().includes("campaign")) {
+          onGlobalFilterChange({
+            [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.campaignId
+          })
+        }
+      }}>
+        <Bullet type={data.status === "A" ? "success" : "info"} />
+        {data.name}
+      </Campaign>
+    );
+  }, [data])
 
   const filteredData = useMemo(() => {
     if (data?.length) {
@@ -142,7 +155,7 @@ const PerformanceMetrics = ({
         appliedDateFilter === "this month" ||
         DATE_OPTIONS.find(
           (item) => item.key === "this month"
-        ).getDateFilterString() === appliedDateFilter
+        ).getDateFilterStringTillEnd() === appliedDateFilter
       ) {
         return tData;
       }
@@ -169,7 +182,7 @@ const PerformanceMetrics = ({
       appliedDateFilter === "this month" ||
       DATE_OPTIONS.find(
         (item) => item.key === "this month"
-      ).getDateFilterString() === appliedDateFilter
+      ).getDateFilterStringTillEnd() === appliedDateFilter
     ) {
       return cols;
     }
@@ -188,11 +201,11 @@ const PerformanceMetrics = ({
         <TitleContainer>
           <Title text="Performance breakdown" />
           {/* <Dropdown
-                        options={METRICS_OPTIONS}
-                        selected={metricOption}
-                        className="Table-dropdown"
-                        onChange={(option) => setMetricOption(option)}
-                    /> */}
+            options={METRICS_OPTIONS}
+            selected={metricOption}
+            className="Table-dropdown"
+            onChange={(option) => setMetricOption(option)}
+          /> */}
         </TitleContainer>
         <PerformanceFilters
           options={options?.options}

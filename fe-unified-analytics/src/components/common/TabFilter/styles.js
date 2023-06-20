@@ -2,7 +2,7 @@ import styled from 'styled-components'
 
 export const TabFilterContainer = styled.div`
   display: flex;
-  flex-wrap: wrap;
+  /* flex-wrap: wrap; */
   border: 1px solid #D0D5DD;
   border-radius: 0.3rem;
 `;
@@ -11,7 +11,7 @@ export const Option = styled.div`
   cursor: pointer;
   border-right: 1px solid #D0D5DD;
   background-color: ${props => props.active ? '#F4F5F7' : '#FFFFFF'};
-  flex: 1;
+  width: 5.5rem;
   text-align: center;
   white-space: nowrap;
 
