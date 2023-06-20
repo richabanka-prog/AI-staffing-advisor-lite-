@@ -15,13 +15,19 @@ export const formatNumberThousandSeparated = (
   currency = CURRENCY_KEYS.DOLLAR
 ) => {
   if (typeof num !== "number") return "N/A";
-  return new Intl.NumberFormat("en", {
+  const formattedNumber = new Intl.NumberFormat("en", {
     style: "currency",
     currency,
     useGrouping: true,
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   }).format(num);
+
+  if (currency === "cad" || currency === "CAD") {
+    return formattedNumber.replace("CA$", "C$");
+  }
+
+  return formattedNumber;
 };
 
 export const formatNumberThousandSeparatedWithoutCurrency = (num) => {
