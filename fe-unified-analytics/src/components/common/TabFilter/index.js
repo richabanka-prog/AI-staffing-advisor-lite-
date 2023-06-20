@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { TabFilterContainer, Option, Text } from './styles'
-import Button from '../Button';
+import Tooltip from '../Tooltip';
 
 const TabFilter = ({ options, selected, onChange }) => {
   return (
@@ -15,7 +15,9 @@ const TabFilter = ({ options, selected, onChange }) => {
               onChange(option);
             }}
           >
-            <Text active={selected.key === option.key}>{option.display}</Text>
+            <Tooltip text={option.display} position="top">
+              <Text active={selected.key === option.key}>{option.display.length > 13 ? `${option.display.substring(0, 13)}...` : option.display}</Text>
+            </Tooltip>
           </Option>
         ))
       }

@@ -4,9 +4,8 @@ import PerformanceMetricsWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
-import { PERFORMANCE_METRICS } from "../../constants/SampleData";
 import { PERFORMANCE_METRICS_FILTERS } from "../../constants/AppConstants";
-import { onPerformanceMetricsFilterChange } from "../../Filters";
+import { onLocalFilterChange, onGlobalFilterChange } from "../../Filters";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -89,7 +88,8 @@ looker.plugins.visualizations.add({
         <GlobalStyle />
         <PerformanceMetricsWidget
           data={data}
-          onOptionChange={onPerformanceMetricsFilterChange}
+          onLocalFilterChange={onLocalFilterChange}
+          onGlobalFilterChange={onGlobalFilterChange}
           options={filters}
           appliedFilter={sortyBy}
           appliedDateFilter={dateFilter}
