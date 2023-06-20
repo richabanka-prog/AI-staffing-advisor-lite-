@@ -82,7 +82,7 @@ export const getCurrencySign = (spendTrendData) => {
   const spendTrendObj = spendTrendData[0];
 
   for (const key in spendTrendObj) {
-    if (key.endsWith("currency") && !key.includes("currency_rate")) {
+    if (key === "currency") {
       return spendTrendObj[key].value;
     }
   }

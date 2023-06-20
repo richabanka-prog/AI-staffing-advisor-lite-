@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 
 import { logoutAndInvalidate } from "../../helpers/authHelper";
 
-import { dollar, world, left, logout } from "../../assets/icons";
+import { world, left, logout } from "../../assets/icons";
 import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
 
 import DropdownMenuItem from "../common/DropdownMenuItem";
@@ -23,6 +23,7 @@ import {
   Separator,
   TimezoneItem,
 } from "./styles";
+import { getCurrencySymbolImg } from "./helper";
 
 const ProfileLogo = ({
   username,
@@ -125,7 +126,7 @@ const ProfileLogo = ({
     }
 
     const currencySubmenuList = supportedCurrencies.map((currency) => ({
-      text: CURRENCY_LIST_OBJ[currency].currencyName,
+      text: `${CURRENCY_LIST_OBJ[currency].currencyName} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`,
       isSelected: isSelectedCurrency(CURRENCY_LIST_OBJ[currency].currencyKey),
       onClick: (event) => {
         event.stopPropagation();
@@ -178,8 +179,12 @@ const ProfileLogo = ({
     {
       text: `${getCurrencyLabel()} (${getCurrencySymbol()})`,
       prefixIconRequired: true,
-      prefixIconSrc: dollar,
-      prefixIconAltText: "dollar",
+      prefixIconSrc: getCurrencySymbolImg({
+        lookerFilter,
+        primaryCurrency,
+        supportedCurrencies,
+      }),
+      prefixIconAltText: "currencyIcon",
       isSeparatorRequired: true,
       endIconSrc: left,
       submenu: getCurrencySubmenuList(),

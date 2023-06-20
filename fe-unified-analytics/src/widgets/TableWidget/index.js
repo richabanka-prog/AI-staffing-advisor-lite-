@@ -27,7 +27,7 @@ const formatValueWithUnits = (value, currency, column, unitsConfig) => {
         return formatNumberThousandSeparated(value, getCurrencyKey(currency))
       }
       case "percentage": {
-        return `%${formatNumberThousandSeparatedWithoutCurrency(value)}`
+        return `${formatNumberThousandSeparatedWithoutCurrency(value)}%`
       }
       default: {
         return formatNumberThousandSeparatedWithoutCurrency(value);

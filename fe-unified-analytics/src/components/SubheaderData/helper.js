@@ -1,19 +1,19 @@
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 
 const ENTITY_KEYS = {
-  TOTAL_CLIENTS: "total_clients",
-  ACTIVE_CLIENTS: "active_clients",
-  INACTIVE_CLIENTS: "inactive_clients",
-  TOTAL_CAMPAIGNS: "total_campaigns",
-  ACTIVE_CAMPAIGNS: "active_campaigns",
-  INACTIVE_CAMPAIGNS: "inactive_campaigns",
-  TOTAL_JOB_GROUPS: "total_jobGroups",
-  ACTIVE_JOB_GROUPS: "active_jobGroups",
-  INACTIVE_JOB_GROUPS: "inactive_jobGroups",
+  TOTAL_CLIENTS: "totalClients",
+  ACTIVE_CLIENTS: "activeClients",
+  PAUSED_CLIENTS: "pausedClients",
+  TOTAL_CAMPAIGNS: "totalCampaigns",
+  ACTIVE_CAMPAIGNS: "activeCampaigns",
+  PAUSED_CAMPAIGNS: "pausedCampaigns",
+  TOTAL_JOB_GROUPS: "totalJobGroups",
+  ACTIVE_JOB_GROUPS: "activeJobGroups",
+  PAUSED_JOB_GROUPS: "pausedJobGroups",
   JOB_STATS: "jobStats",
   TOTAL_JOBS: "totalJobCount",
   SPONSORED_JOBS: "sponsoredJobCount",
-  TOTAL_PUBLISHERS: "total_publishers",
+  TOTAL_PUBLISHERS: "totalPublishers",
 };
 
 const getTotalClients = (entityCountData) =>
@@ -23,7 +23,7 @@ const getActiveClients = (entityCountData) =>
   entityCountData[ENTITY_KEYS.ACTIVE_CLIENTS] ?? 0;
 
 const getPausedClients = (entityCountData) =>
-  entityCountData[ENTITY_KEYS.INACTIVE_CLIENTS] ?? 0;
+  entityCountData[ENTITY_KEYS.PAUSED_CLIENTS] ?? 0;
 
 const getTotalCampaigns = (entityCountData) =>
   entityCountData[ENTITY_KEYS.TOTAL_CAMPAIGNS] ?? 0;
@@ -32,7 +32,7 @@ const getActiveCampaigns = (entityCountData) =>
   entityCountData[ENTITY_KEYS.ACTIVE_CAMPAIGNS] ?? 0;
 
 const getPausedCampaigns = (entityCountData) =>
-  entityCountData[ENTITY_KEYS.INACTIVE_CAMPAIGNS] ?? 0;
+  entityCountData[ENTITY_KEYS.PAUSED_CAMPAIGNS] ?? 0;
 
 const getTotalJobGroups = (entityCountData) =>
   entityCountData[ENTITY_KEYS.TOTAL_JOB_GROUPS] ?? 0;
@@ -41,7 +41,7 @@ const getActiveJobGroups = (entityCountData) =>
   entityCountData[ENTITY_KEYS.ACTIVE_JOB_GROUPS] ?? 0;
 
 const getPausedJobGroups = (entityCountData) =>
-  entityCountData[ENTITY_KEYS.INACTIVE_JOB_GROUPS] ?? 0;
+  entityCountData[ENTITY_KEYS.PAUSED_JOB_GROUPS] ?? 0;
 
 const getTotalJobs = (entityCountData) =>
   entityCountData?.[ENTITY_KEYS.JOB_STATS]?.[ENTITY_KEYS.TOTAL_JOBS] ?? 0;

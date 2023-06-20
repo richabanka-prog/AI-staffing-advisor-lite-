@@ -4,7 +4,7 @@ import {
 } from "../../constants/AppConstants";
 import { formatNumber } from "../../utils/helpers";
 
-import { increasingTrend, decreasingTrend } from "../../assets/icons";
+import { greenUp, greenDown, redUp, redDown } from "../../assets/icons";
 
 const getConvertedObject = (obj) => {
   const convertedObject = {};
@@ -49,17 +49,23 @@ export const parseOverviewData = (data) => {
     };
     const diffObjKey = displayKey + "_converted_diff";
     const diffObj = data[diffObjKey];
-    overviewObj["descriptionImgSrc"] =
-      diffObj.value >= 0 ? increasingTrend : decreasingTrend;
 
-    if (displayKey.includes("Spend")) {
-      overviewObj["description"] = `${
-        diffObj.value >= 0 ? "Overpacing" : "Underpacing"
-      } by ${convertNegativePercentageToPositive(diffObj.rendered)}`;
-    } else {
-      overviewObj["description"] = `${convertNegativePercentageToPositive(
-        diffObj.rendered
-      )} from last month `;
+    if (diffObj.value === 0) {
+      overviewObj["description"] = "No change from last month";
+    } else if (!!diffObj.value) {
+      if (displayKey.includes("Spend")) {
+        overviewObj["descriptionImgSrc"] =
+          diffObj.value >= 0 ? greenUp : redDown;
+        overviewObj["description"] = `${
+          diffObj.value >= 0 ? "Overpacing" : "Underpacing"
+        } by ${convertNegativePercentageToPositive(diffObj.rendered)}`;
+      } else {
+        overviewObj["descriptionImgSrc"] =
+          diffObj.value >= 0 ? redUp : greenDown;
+        overviewObj["description"] = `${convertNegativePercentageToPositive(
+          diffObj.rendered
+        )} from last month `;
+      }
     }
     parsedData.push(overviewObj);
   }

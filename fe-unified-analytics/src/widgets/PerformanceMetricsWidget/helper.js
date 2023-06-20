@@ -53,5 +53,6 @@ export const parseMetricsData = (data, currencyKey) => {
         d["projected_spend"].value,
         currencyKey
       ),
+      pacing: formatNumber(d["pacing"].value),
     }));
 };
