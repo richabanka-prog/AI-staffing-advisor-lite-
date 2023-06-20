@@ -205,13 +205,15 @@ function MainApp() {
         console.log({ clientId, agencyId, campaignId })
         console.log("Updating global filters", event.data);
         const params = Object.fromEntries([...searchParams]);
-        setSearchParams({
-          ...params,
-          [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
-          [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-          [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.campaign?.id
-        })
+        if (!!clientId && !!agencyId && !!campaignId) {
+          setSearchParams({
+            ...params,
+            [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+            [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+            [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+            [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.campaign?.id
+          })
+        }
       }
     };
     return () => {
