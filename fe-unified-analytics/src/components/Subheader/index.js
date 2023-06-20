@@ -10,6 +10,10 @@ import { wave } from "../../assets/icons";
 import { Datepicker } from "../common";
 
 const Subheader = ({ name, selectedDate, onDateChange }) => {
+  if (!name) {
+    return null;
+  }
+
   return (
     <SubheaderContainer>
       <TextContainer>
