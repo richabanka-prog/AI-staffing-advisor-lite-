@@ -34,9 +34,9 @@ export const SummaryWidgetHeader = styled.div`
   justify-content: space-between;
   padding: 0.5rem 1rem 0.8rem 1rem;
   align-items: center;
-  border-bottom: 1px solid #e2e8f0;
   padding-top: 0.5rem;
 `;
+
 export const Label = styled.div`
   font-style: normal;
   font-weight: 600;
@@ -103,6 +103,20 @@ export const Description = styled.span`
 `;
 
 export const OverwidgetDataContainer = styled.div`
+  border-top: 1px solid #e2e8f0;
   height: 290px;
-  overflow: scroll;
+  overflow-y: scroll;
+`;
+
+export const EmptyContainer = styled.div`
+  width: 100%;
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    color: #9fa6b2;
+    font-size: 1rem;
+  }
 `;
