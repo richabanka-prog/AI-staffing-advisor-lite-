@@ -188,18 +188,36 @@ function MainApp() {
         toggleDialog(true);
       }
       if (event.data?.type === "filter") {
+        let agencyId, clientId
+        let campaignId = event.data.payload[LOOKER_FILTER_KEYS.CAMPAIGN_ID]
+        for (let item of hierarchyData) {
+          const clients = item.clients;
+          const client = clients.find(cl => {
+            const campaigns = cl.campaigns;
+            return !!campaigns.find(c => c.id === campaignId)
+          })
+          if (!!client) {
+            clientId = client.id
+            agencyId = item.id
+            break;
+          }
+        }
+        console.log({ clientId, agencyId, campaignId })
         console.log("Updating global filters", event.data);
         const params = Object.fromEntries([...searchParams]);
         setSearchParams({
           ...params,
-          ...event.data.payload
+          [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+          [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+          [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.campaign?.id
         })
       }
     };
     return () => {
       window.onmessage = null;
     };
-  }, [dashboards]);
+  }, [dashboards, hierarchyData]);
 
   if (!isDataLoaded) {
     return (
