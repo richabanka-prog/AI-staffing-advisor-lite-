@@ -54,5 +54,6 @@ export const parseMetricsData = (data, currencyKey) => {
         currencyKey
       ),
       pacing: formatNumber(d["pacing"].value),
+      campaignId: d["view_combined_event.campaignid"]?.value
     }));
 };
