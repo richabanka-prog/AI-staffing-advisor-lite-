@@ -23,6 +23,7 @@ const COMMON_COLUMNS = [
   "spend",
   "budget",
   "projected spend",
+  "pacing",
   "clicks",
   "CPC",
   "applies",
@@ -138,7 +139,7 @@ const PerformanceMetrics = ({
       });
 
       if (
-        appliedDateFilter === "this month to day" ||
+        appliedDateFilter === "this month" ||
         DATE_OPTIONS.find(
           (item) => item.key === "this month"
         ).getDateFilterString() === appliedDateFilter
@@ -165,7 +166,7 @@ const PerformanceMetrics = ({
   const columns = useMemo(() => {
     let cols = [metricOption, ...COMMON_COLUMNS];
     if (
-      appliedDateFilter === "this month to day" ||
+      appliedDateFilter === "this month" ||
       DATE_OPTIONS.find(
         (item) => item.key === "this month"
       ).getDateFilterString() === appliedDateFilter
