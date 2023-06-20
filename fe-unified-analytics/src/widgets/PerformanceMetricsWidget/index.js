@@ -60,8 +60,6 @@ const PerformanceMetrics = ({
   const getCampaignElement = useCallback((data) => {
     return (
       <Campaign onClick={() => {
-        console.log("in on click")
-        console.log({ data, [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.campaignId })
         if (onGlobalFilterChange && !!options?.mainDashboardFilter.toLocaleLowerCase().includes("campaign")) {
           onGlobalFilterChange({
             [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.campaignId

@@ -11,7 +11,6 @@ export const Option = styled.div`
   cursor: pointer;
   border-right: 1px solid #D0D5DD;
   background-color: ${props => props.active ? '#F4F5F7' : '#FFFFFF'};
-  width: 5.5rem;
   text-align: center;
   white-space: nowrap;
 
