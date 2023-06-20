@@ -40,6 +40,7 @@ export const Campaign = styled.div`
   font-size: 0.9rem;
   font-weight: 500;
   padding-left: 1rem;
+  cursor: pointer;
 `;
 export const PaginationContainer = styled.div`
   display: flex;

@@ -1,11 +1,18 @@
 import { DASHBOARD_MAP } from "./constants/AppConstants"
 
-export const onPerformanceMetricsFilterChange = (option) => {
+export const onLocalFilterChange = (payload) => {
+  const eventData = {
+    type: 'localFilter',
+    payload
+  }
+  console.log('localFilter', eventData)
+  window.parent.parent.postMessage(eventData, '*')
+}
+
+export const onGlobalFilterChange = (payload) => {
   const eventData = {
     type: 'filter',
-    payload: {
-      'performanceMetricSort': option
-    }
+    payload
   }
   console.log('filter', eventData)
   window.parent.parent.postMessage(eventData, '*')
