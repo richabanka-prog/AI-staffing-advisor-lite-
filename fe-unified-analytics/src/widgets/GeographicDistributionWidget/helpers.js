@@ -238,7 +238,11 @@ export const getCountriesList = (data) => {
   const countriesList = data
     .reduce((acc, curr) => {
       const countryValue = curr["loc_normalisation.joveo_country"].value;
-      if (!!countryValue && !acc.includes(countryValue)) {
+      if (
+        !!countryValue &&
+        countryValue === "United States" &&
+        !acc.includes(countryValue)
+      ) {
         acc.push(countryValue);
       }
       return acc;
