@@ -24,7 +24,7 @@ import EmptyText from "../../components/common/EmptyText";
 HC_rounded(Highcharts);
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-  width: "20rem",
+  width: "18rem",
 };
 
 const getLegendOption = (option) => {
