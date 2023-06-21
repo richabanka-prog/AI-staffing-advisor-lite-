@@ -9,7 +9,7 @@ import {
   EmptyContainer,
   Link,
   HeaderRight,
-  CountryFilterContainer
+  CountryFilterContainer,
 } from "./styles";
 import {
   constructDemographicChart,
@@ -35,26 +35,26 @@ const CUSTOM_OPTION_STYLE = {
   width: "100%",
 };
 
-const MAX_COUNTRIES = 7
+const MAX_COUNTRIES = 7;
 
 const MORE_OPTION = {
   key: "more",
-  display: "+More"
-}
+  display: "+More",
+};
 
 const GeographicDistributionWidget = ({
   data,
   config,
   filters,
   onViewMore,
-  onCountryChange
+  onCountryChange,
 }) => {
   const [filter, setFilter] = useState(null);
   const [chartOptions, setChartOptions] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const countriesList = useMemo(() => getCountriesList(data), [data]);
   const [selectedCountry, setSelectedCountry] = useState(null);
-  const [isCountryDropdownOpen, toggleCountryDropdown] = useState(false)
+  const [isCountryDropdownOpen, toggleCountryDropdown] = useState(false);
 
   const onFilterChange = (option) => {
     setFilter(option);
@@ -72,43 +72,58 @@ const GeographicDistributionWidget = ({
     } else {
       if (onCountryChange) {
         const payload = {
-          ...config.filtersToUpdate.reduce((acc, lf) => ({ ...acc, [lf.name]: option.display }), {})
-        }
+          ...config.filtersToUpdate.reduce(
+            (acc, lf) => ({ ...acc, [lf.name]: option.display }),
+            {}
+          ),
+        };
         setSelectedCountry(option);
         toggleCountryDropdown(false);
-        setChartOptions(null)
-        onCountryChange("viewMoreFilters", payload)
+        setChartOptions(null);
+        onCountryChange("viewMoreFilters", payload);
       }
     }
-  }
+  };
 
   const countryOptions = useMemo(() => {
     if (!!config?.countryFilter && !!countriesList?.length) {
       if (countriesList.length > MAX_COUNTRIES) {
-        if (!!countriesList.slice(MAX_COUNTRIES).find(item => item.key === selectedCountry?.key)) {
-          const slice = countriesList.slice(0, MAX_COUNTRIES - 1)
-          const option = countriesList.slice(MAX_COUNTRIES).find(item => item.key === selectedCountry.key)
-          return [...slice, option, MORE_OPTION]
+        if (
+          !!countriesList
+            .slice(MAX_COUNTRIES)
+            .find((item) => item.key === selectedCountry?.key)
+        ) {
+          const slice = countriesList.slice(0, MAX_COUNTRIES - 1);
+          const option = countriesList
+            .slice(MAX_COUNTRIES)
+            .find((item) => item.key === selectedCountry.key);
+          return [...slice, option, MORE_OPTION];
         }
-        const slice = countriesList.slice(0, MAX_COUNTRIES)
-        return [...slice, MORE_OPTION]
+        const slice = countriesList.slice(0, MAX_COUNTRIES);
+        return [...slice, MORE_OPTION];
       }
-      return countriesList
+      return countriesList;
     }
-    return []
-  }, [countriesList, !!config?.countryFilter, selectedCountry])
+    return [];
+  }, [countriesList, !!config?.countryFilter, selectedCountry]);
 
   const dropdownOptions = useMemo(() => {
-    if (!!config?.countryFilter && !!countriesList?.length && !!selectedCountry) {
-      const slice = countriesList.slice(0, MAX_COUNTRIES - 1)
-      if (!!slice.find(item => item.key === selectedCountry.key)) {
-        return countriesList.slice(MAX_COUNTRIES)
+    if (
+      !!config?.countryFilter &&
+      !!countriesList?.length &&
+      !!selectedCountry
+    ) {
+      const slice = countriesList.slice(0, MAX_COUNTRIES - 1);
+      if (!!slice.find((item) => item.key === selectedCountry.key)) {
+        return countriesList.slice(MAX_COUNTRIES);
       } else {
-        return countriesList.slice(MAX_COUNTRIES - 1).filter(item => item.key !== selectedCountry.key)
+        return countriesList
+          .slice(MAX_COUNTRIES - 1)
+          .filter((item) => item.key !== selectedCountry.key);
       }
     }
-    return []
-  }, [countriesList, selectedCountry, !!config?.countryFilter])
+    return [];
+  }, [countriesList, selectedCountry, !!config?.countryFilter]);
 
   useEffect(() => {
     if (config?.options?.length) {
@@ -118,15 +133,15 @@ const GeographicDistributionWidget = ({
 
   useEffect(() => {
     setChartOptions(null);
-  }, [filters?.metric])
+  }, [filters?.metric]);
 
   useEffect(() => {
     if (!selectedCountry) {
       if (!!countriesList?.length && !!config) {
-        const defaultCountry = getDefaultCountry(countriesList)
-        setSelectedCountry(defaultCountry)
+        const defaultCountry = getDefaultCountry(countriesList);
+        setSelectedCountry(defaultCountry);
         if (config.countryFilter) {
-          onCountryFilterChange(defaultCountry)
+          onCountryFilterChange(defaultCountry);
         }
       }
     }
@@ -180,28 +195,36 @@ const GeographicDistributionWidget = ({
 
   return (
     <GeographicDistributionContainer>
-      {
-        (!!config?.countryFilter && !!countryOptions.length && !!selectedCountry) && (
+      {!!config?.countryFilter &&
+        !!countryOptions.length &&
+        !!selectedCountry && (
           <CountryFilterContainer>
-            <TabFilter options={countryOptions} selected={isCountryDropdownOpen ? MORE_OPTION : selectedCountry} onChange={onCountryFilterChange} />
-            {
-              isCountryDropdownOpen && (
-                <Dropdown
-                  idKey="key"
-                  valueKey="display"
-                  showSelected={false}
-                  isOpen
-                  options={dropdownOptions}
-                  onChange={onCountryFilterChange}
-                  onClose={() => toggleCountryDropdown(false)}
-                  customOptionsContainerStyle={{ ...CUSTOM_OPTIONS_CONTAINER_STYLE, minWidth: "14rem" }}
-                  customOptionStyle={{ ...CUSTOM_OPTION_STYLE, padding: "1rem 0.8rem" }}
-                />
-              )
-            }
+            <TabFilter
+              options={countryOptions}
+              selected={isCountryDropdownOpen ? MORE_OPTION : selectedCountry}
+              onChange={onCountryFilterChange}
+            />
+            {isCountryDropdownOpen && (
+              <Dropdown
+                idKey="key"
+                valueKey="display"
+                showSelected={false}
+                isOpen
+                options={dropdownOptions}
+                onChange={onCountryFilterChange}
+                onClose={() => toggleCountryDropdown(false)}
+                customOptionsContainerStyle={{
+                  ...CUSTOM_OPTIONS_CONTAINER_STYLE,
+                  minWidth: "14rem",
+                }}
+                customOptionStyle={{
+                  ...CUSTOM_OPTION_STYLE,
+                  padding: "1rem 0.8rem",
+                }}
+              />
+            )}
           </CountryFilterContainer>
-        )
-      }
+        )}
       <HeaderContainer>
         <TitleContainer>
           {!!config?.showTitle && <Title text={config?.title || ""} />}
@@ -229,11 +252,11 @@ const GeographicDistributionWidget = ({
                 customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
                 customOptionStyle={CUSTOM_OPTION_STYLE}
               />
-            ) : (
+            ) : selectedCountry && !!selectedCountry.display ? (
               <span className="Demographic__label">
-                {selectedCountry?.display ?? ""}
+                {selectedCountry.display}
               </span>
-            ))}
+            ) : null)}
           {config?.viewMore && (
             <Link onClick={() => onViewMore("geographicDistribution")}>
               View more
