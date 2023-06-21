@@ -66,7 +66,7 @@ export const parseMetricsData = (data, currencyKey) => {
         d[METRICS_KEYS.CPH].value,
         currencyKey
       ),
-      hires: formatNumber(d[METRICS_KEYS.hires].value),
+      hires: formatNumber(d[METRICS_KEYS.HIRES].value),
       status: d[METRICS_KEYS.STATUS].value,
       projectedSpend: formatNumberThousandSeparated(
         d[METRICS_KEYS.PROJECTED_SPEND].value,
