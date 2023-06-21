@@ -24,7 +24,7 @@ import EmptyText from "../../components/common/EmptyText";
 HC_rounded(Highcharts);
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-  width: "100%",
+  width: "20rem",
 };
 
 const getLegendOption = (option) => {
@@ -123,26 +123,24 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
   return (
     <CompareContainer>
       <TextContainer>
-        <HeaderContainer inViewMore={!(!!config?.optionSelection)}>
+        <HeaderContainer inViewMore={!!!config?.optionSelection}>
           <CompareinnerContainer>
-            {
-              (!!config?.showTitle || !!config?.optionSelection) && (
-                <Filters>
-                  {!!config?.showTitle && <Title text={config.title} />}
-                  {!!config?.optionSelection && (
-                    <Dropdown
-                      idKey="display"
-                      valueKey="display"
-                      options={config.options}
-                      selected={compareOption}
-                      onChange={onFilterChange}
-                      displayFormatter={getLegendOption}
-                      customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                    />
-                  )}
-                </Filters>
-              )
-            }
+            {(!!config?.showTitle || !!config?.optionSelection) && (
+              <Filters>
+                {!!config?.showTitle && <Title text={config.title} />}
+                {!!config?.optionSelection && (
+                  <Dropdown
+                    idKey="display"
+                    valueKey="display"
+                    options={config.options}
+                    selected={compareOption}
+                    onChange={onFilterChange}
+                    displayFormatter={getLegendOption}
+                    customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                  />
+                )}
+              </Filters>
+            )}
             {!!config?.plotRatio && (
               <Label>
                 <input

@@ -51,7 +51,7 @@ export const parseOverviewData = (data) => {
     const diffObj = data[diffObjKey];
 
     if (diffObj.value === 0) {
-      overviewObj["description"] = "No change from last month";
+      overviewObj["description"] = "No change from previous period";
     } else if (!!diffObj.value) {
       if (displayKey.includes("Spend")) {
         overviewObj["descriptionImgSrc"] =
@@ -64,7 +64,7 @@ export const parseOverviewData = (data) => {
           diffObj.value >= 0 ? redUp : greenDown;
         overviewObj["description"] = `${convertNegativePercentageToPositive(
           diffObj.rendered
-        )} from last month `;
+        )} from previous period `;
       }
     }
     parsedData.push(overviewObj);
