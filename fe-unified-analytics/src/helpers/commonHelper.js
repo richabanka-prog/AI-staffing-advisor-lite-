@@ -62,9 +62,9 @@ export const fetchHierarchyData = async () => {
   }
 };
 
-export const fetchEntityCountData = async (payload) => {
+export const fetchEntityCountData = async (payload, pageType) => {
   try {
-    const apiResponse = await getEntityCount(payload);
+    const apiResponse = await getEntityCount(payload, pageType);
     return apiResponse?.data;
   } catch (error) {
     console.log("error", error);
