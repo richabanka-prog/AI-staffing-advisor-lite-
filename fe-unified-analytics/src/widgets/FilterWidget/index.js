@@ -64,6 +64,10 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
     setSelected([])
   }
 
+  useEffect(() => {
+    console.time("perf::filter-start")
+  }, [])
+
   const filterConfig = useMemo(() => {
     if (data?.length && !!config) {
       if (!!config?.groups) {
@@ -97,11 +101,13 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
           ...filterConfig.groups[0].options.map(item => item.displayValue),
           ...filterConfig.groups[1].options.map(item => item.displayValue)
         ].filter(Boolean).slice(0, config.maxSelection))
+        console.timeEnd("perf::filter-start")
       }
     }
     if (filterConfig.getInitFiltersFromData) {
       const initFilters = filterConfig.options.filter(item => filters.includes(item.filterKey))
       setSelected(initFilters.map(i => i.filterKey))
+      console.timeEnd("perf::filter-start")
     }
   }, [filterConfig.maxSelection, filterConfig.groups, filterConfig.getInitFiltersFromData, filterConfig.options, filters])
 
