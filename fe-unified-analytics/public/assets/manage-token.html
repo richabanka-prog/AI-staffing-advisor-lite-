@@ -12,9 +12,11 @@
       if (event.data.type && event.data.type === "logout") {
         localStorage.removeItem("refreshToken");
         localStorage.removeItem("email");
+        localStorage.removeItem("identityProvider");
       } else {
         localStorage.setItem("refreshToken", event.data.refreshToken);
         localStorage.setItem("email", event.data.email);
+        localStorage.setItem("identityProvider", event.data.identityProvider);
       }
 
       localStorage.removeItem("tokens");

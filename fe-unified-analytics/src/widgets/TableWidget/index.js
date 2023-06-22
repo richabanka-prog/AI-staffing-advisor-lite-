@@ -23,7 +23,6 @@ const formatValueWithUnits = (value, currency, column, unitsConfig) => {
   if (!!type) {
     switch (type) {
       case "currency": {
-
         return formatNumberThousandSeparated(value, getCurrencyKey(currency))
       }
       case "percentage": {

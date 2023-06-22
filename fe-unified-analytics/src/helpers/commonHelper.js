@@ -32,6 +32,10 @@ export const fetchAndSaveAccessToken = async () => {
     email: localStorage.getItem("email"),
     productId: "unifiedanalytics",
   };
+  const identityProvider = localStorage.getItem('identityProvider')
+    if(typeof identityProvider !== 'undefined' && identityProvider !== 'null') {
+      payload['identityProvider'] = identityProvider
+    }
   const apiResponse = await getAccessToken(payload);
   const accessToken = apiResponse?.data?.accessToken;
   await setKeyValueLocalStorage("accessToken", accessToken);

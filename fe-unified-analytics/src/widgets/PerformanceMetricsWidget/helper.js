@@ -19,7 +19,7 @@ export const parseColumns = (data) => {
 
 const METRICS_KEYS = {
   NAME: "name",
-  BUDGET: "budget_converted",
+  BUDGET: "budget",
   SPEND: "view_combined_event.Spend_converted",
   CLICKS: "view_combined_event.Clicks",
   CPC: "view_combined_event.CPC_converted",
@@ -42,37 +42,37 @@ export const parseMetricsData = (data, currencyKey) => {
         !!item["name"].value
     )
     .map((d) => ({
-      name: d[METRICS_KEYS.NAME].value || "N/A",
+      name: d[METRICS_KEYS.NAME]?.value || "N/A",
       budget: formatNumberThousandSeparated(
-        d[METRICS_KEYS.BUDGET].value,
+        d[METRICS_KEYS.BUDGET]?.value,
         currencyKey
       ),
       spend: formatNumberThousandSeparated(
-        d[METRICS_KEYS.SPEND].value,
+        d[METRICS_KEYS.SPEND]?.value,
         currencyKey
       ),
-      clicks: formatNumber(d[METRICS_KEYS.CLICKS].value),
+      clicks: formatNumber(d[METRICS_KEYS.CLICKS]?.value),
       cpc: formatNumberThousandSeparated(
-        d[METRICS_KEYS.CPC].value,
+        d[METRICS_KEYS.CPC]?.value,
         currencyKey
       ),
-      applies: formatNumber(d[METRICS_KEYS.APPLIES].value),
+      applies: formatNumber(d[METRICS_KEYS.APPLIES]?.value),
       cpa: formatNumberThousandSeparated(
-        d[METRICS_KEYS.CPA].value,
+        d[METRICS_KEYS.CPA]?.value,
         currencyKey
       ),
-      cta: d[METRICS_KEYS.CTA].rendered,
+      cta: d[METRICS_KEYS.CTA]?.rendered,
       cph: formatNumberThousandSeparated(
-        d[METRICS_KEYS.CPH].value,
+        d[METRICS_KEYS.CPH]?.value,
         currencyKey
       ),
-      hires: formatNumber(d[METRICS_KEYS.HIRES].value),
-      status: d[METRICS_KEYS.STATUS].value,
+      hires: formatNumber(d[METRICS_KEYS.HIRES]?.value),
+      status: d[METRICS_KEYS.STATUS]?.value,
       projectedSpend: formatNumberThousandSeparated(
-        d[METRICS_KEYS.PROJECTED_SPEND].value,
+        d[METRICS_KEYS.PROJECTED_SPEND]?.value,
         currencyKey
       ),
-      pacing: formatNumber(d[METRICS_KEYS.PACING].value),
+      pacing: d[METRICS_KEYS.PACING].rendered,
       campaignId: d[METRICS_KEYS.CAMPAIGN_ID]?.value,
     }));
 };
