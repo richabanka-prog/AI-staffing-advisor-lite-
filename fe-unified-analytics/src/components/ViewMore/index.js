@@ -121,7 +121,7 @@ const ViewMore = ({
         })
         .on("look:run:complete", () => {
           console.log('look run complete')
-          console.timeEnd("perf::look:init")
+          console.timeEnd("perf::look:run")
           toggleLookSetup(true)
         })
         .on("look:edit:start", () => {
