@@ -138,6 +138,9 @@ export const TRENDS_ANALYSIS_OPTIONS = [
   { key: 'trend_comparison.Applies', display: "Applies" },
   { key: 'trend_comparison.Hires', display: "Hires" },
   { key: 'trend_comparison.CTA', display: "CTA" },
+  { key: 'trend_comparison.CPC_converted', display: "CPC" },
+  { key: 'trend_comparison.CPA_converted', display: "CPA" },
+
 ];
 
 export const RATIONAL_DISTRIBUTION_OPTIONS = [
@@ -427,6 +430,7 @@ export const HIRING_FUNNEL_FILTER_CONFIG = {
     },
   ],
   maxSelection: 8,
+  selectionText: "Maximum selection : 8",
   groups: [
     {
       name: "Click to apply",
@@ -580,6 +584,7 @@ export const COMPARE_CONFIG_PUBLISER_VIEW_MORE = {
 export const PUBLISHER_ANALYSIS_FILTER_CONFIG = {
   title: "Performance metrics",
   maxSelection: 2,
+  selectionText: "Select any 2 metrics",
   selectMax: true,
   inputType: "checkbox",
   updateFilterOnSubmit: true,
@@ -675,6 +680,7 @@ export const COMPARE_VIEW_MORE_CONFIG = {
 export const COMPARE_FILTER_CONFIG = {
   title: "Performance Metrics",
   maxSelection: 2,
+  selectionText: "Select any 2 metrics",
   selectMax: true,
   inputType: "checkbox",
   updateFilterOnSubmit: true,
@@ -780,8 +786,7 @@ export const TIME_DISTRIBUTION_TABLE_CONFIG = {
   fillEmptyRows: true,
   dynamicRows: false,
   dynamicColumns: false,
-  dataTargetColumn:
-    "view_tracking_event_click_meter.rational_distribution_dimension",
+  dataTargetColumn: "percent",
   columns: [
     {
       title: "Time vs Day",
@@ -793,42 +798,49 @@ export const TIME_DISTRIBUTION_TABLE_CONFIG = {
       dataTargetKey: "Sun",
       dataValueKey: "value",
       applyPrefix: true,
+      type: "percentage"
     },
     {
       title: "Monday",
       dataTargetKey: "Mon",
       dataValueKey: "value",
       applyPrefix: true,
+      type: "percentage"
     },
     {
       title: "Tuesday",
       dataTargetKey: "Tue",
       dataValueKey: "value",
       applyPrefix: true,
+      type: "percentage"
     },
     {
       title: "Wednesday",
       dataTargetKey: "Wed",
       dataValueKey: "value",
       applyPrefix: true,
+      type: "percentage"
     },
     {
       title: "Thursday",
       dataTargetKey: "Thu",
       dataValueKey: "value",
       applyPrefix: true,
+      type: "percentage"
     },
     {
       title: "Friday",
       dataTargetKey: "Fri",
       dataValueKey: "value",
       applyPrefix: true,
+      type: "percentage"
     },
     {
       title: "Saturday",
       dataTargetKey: "Sat",
       dataValueKey: "value",
       applyPrefix: true,
+      type: "percentage"
     },
   ],
 };

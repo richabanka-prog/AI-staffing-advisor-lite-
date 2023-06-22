@@ -28289,81 +28289,40 @@ export const TRENDS_ANALYSIS_DATA = [
             "value": "Current"
         },
         "trend_comparison.modified_date": {
-            "value": "2023-06-01"
+            "value": "2023-06-22"
         },
         "trend_comparison.date_output": {
-            "value": "2023-06-01"
+            "value": "2023-06-22"
         },
         "trend_comparison.Applies": {
-            "value": 13664,
-            "rendered": "13,664"
+            "value": 1436,
+            "rendered": "1,436"
         },
         "trend_comparison.Clicks": {
-            "value": 77835,
-            "rendered": "77,835"
-        },
-        "trend_comparison.Hires": {
-            "value": 2
-        },
-        "trend_comparison.CTA": {
-            "value": 0.175551,
-            "rendered": "17.56%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.6619930625923713,
-            "rendered": "0.66"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 3.7709477478686493,
-            "rendered": "3.77"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 51526.23002687722,
-            "rendered": "51,526.23002687722"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Previous"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-01"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-05-11"
-        },
-        "trend_comparison.Applies": {
-            "value": 8112,
-            "rendered": "8,112"
-        },
-        "trend_comparison.Clicks": {
-            "value": 65343,
-            "rendered": "65,343"
+            "value": 10139,
+            "rendered": "10,139"
         },
         "trend_comparison.Hires": {
             "value": 0
         },
         "trend_comparison.CTA": {
-            "value": 0.124145,
-            "rendered": "12.41%"
+            "value": 0.141631,
+            "rendered": "14.16%"
         },
         "trend_comparison.currency": {
             "value": "$"
         },
         "trend_comparison.CPC_converted": {
-            "value": 0.712600116932511,
-            "rendered": "0.71"
+            "value": 0.6253540560427651,
+            "rendered": "0.63"
         },
         "trend_comparison.CPA_converted": {
-            "value": 5.740067731844313,
-            "rendered": "5.74"
+            "value": 4.415365441655707,
+            "rendered": "4.42"
         },
         "trend_comparison.Spend_converted": {
-            "value": 46563.42944072107,
-            "rendered": "46,563.42944072107"
+            "value": 6340.464774217595,
+            "rendered": "6,340.464774217595"
         }
     },
     {
@@ -28371,81 +28330,737 @@ export const TRENDS_ANALYSIS_DATA = [
             "value": "Current"
         },
         "trend_comparison.modified_date": {
-            "value": "2023-06-02"
+            "value": "2023-06-21"
         },
         "trend_comparison.date_output": {
-            "value": "2023-06-02"
+            "value": "2023-06-21"
         },
         "trend_comparison.Applies": {
-            "value": 13466,
-            "rendered": "13,466"
+            "value": 14066,
+            "rendered": "14,066"
         },
         "trend_comparison.Clicks": {
-            "value": 75557,
-            "rendered": "75,557"
+            "value": 86672,
+            "rendered": "86,672"
         },
         "trend_comparison.Hires": {
             "value": 0
         },
         "trend_comparison.CTA": {
-            "value": 0.178223,
-            "rendered": "17.82%"
+            "value": 0.16229,
+            "rendered": "16.23%"
         },
         "trend_comparison.currency": {
             "value": "$"
         },
         "trend_comparison.CPC_converted": {
-            "value": 0.7101367382948327,
-            "rendered": "0.71"
+            "value": 0.6123410860915403,
+            "rendered": "0.61"
         },
         "trend_comparison.CPA_converted": {
-            "value": 3.984538952572603,
-            "rendered": "3.98"
+            "value": 3.77312858052936,
+            "rendered": "3.77"
         },
         "trend_comparison.Spend_converted": {
-            "value": 53655.801535342674,
-            "rendered": "53,655.801535342674"
+            "value": 53072.82661372598,
+            "rendered": "53,072.82661372598"
         }
     },
     {
         "trend_comparison.Prev_Current": {
-            "value": "Previous"
+            "value": "Current"
         },
         "trend_comparison.modified_date": {
-            "value": "2023-06-02"
+            "value": "2023-06-20"
         },
         "trend_comparison.date_output": {
-            "value": "2023-05-12"
+            "value": "2023-06-20"
         },
         "trend_comparison.Applies": {
-            "value": 7563,
-            "rendered": "7,563"
+            "value": 14090,
+            "rendered": "14,090"
         },
         "trend_comparison.Clicks": {
-            "value": 57849,
-            "rendered": "57,849"
+            "value": 87571,
+            "rendered": "87,571"
         },
         "trend_comparison.Hires": {
             "value": 0
         },
         "trend_comparison.CTA": {
-            "value": 0.130737,
-            "rendered": "13.07%"
+            "value": 0.160898,
+            "rendered": "16.09%"
         },
         "trend_comparison.currency": {
             "value": "$"
         },
         "trend_comparison.CPC_converted": {
-            "value": 0.7941537246822541,
+            "value": 0.6583674669986531,
+            "rendered": "0.66"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 4.091830905077292,
+            "rendered": "4.09"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 57653.89745253905,
+            "rendered": "57,653.89745253905"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-19"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-06-19"
+        },
+        "trend_comparison.Applies": {
+            "value": 13413,
+            "rendered": "13,413"
+        },
+        "trend_comparison.Clicks": {
+            "value": 90603,
+            "rendered": "90,603"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.148041,
+            "rendered": "14.8%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.6803540565957914,
+            "rendered": "0.68"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 4.5956995891857515,
+            "rendered": "4.6"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 61642.11858974849,
+            "rendered": "61,642.11858974849"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-18"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-06-18"
+        },
+        "trend_comparison.Applies": {
+            "value": 5803,
+            "rendered": "5,803"
+        },
+        "trend_comparison.Clicks": {
+            "value": 36750,
+            "rendered": "36,750"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.157905,
+            "rendered": "15.79%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.7597031285825573,
+            "rendered": "0.76"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 4.811147677995688,
+            "rendered": "4.81"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 27919.08997540898,
+            "rendered": "27,919.08997540898"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-17"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-06-17"
+        },
+        "trend_comparison.Applies": {
+            "value": 6691,
+            "rendered": "6,691"
+        },
+        "trend_comparison.Clicks": {
+            "value": 44871,
+            "rendered": "44,871"
+        },
+        "trend_comparison.Hires": {
+            "value": 1
+        },
+        "trend_comparison.CTA": {
+            "value": 0.149116,
+            "rendered": "14.91%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.710108774337985,
+            "rendered": "0.71"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 4.7621119135136345,
+            "rendered": "4.76"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 31863.290813319727,
+            "rendered": "31,863.290813319727"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-16"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-06-16"
+        },
+        "trend_comparison.Applies": {
+            "value": 10185,
+            "rendered": "10,185"
+        },
+        "trend_comparison.Clicks": {
+            "value": 61117,
+            "rendered": "61,117"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.166648,
+            "rendered": "16.66%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.6896687558744153,
+            "rendered": "0.69"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 4.138486534391423,
+            "rendered": "4.14"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 42150.48535277664,
+            "rendered": "42,150.48535277664"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-15"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-06-15"
+        },
+        "trend_comparison.Applies": {
+            "value": 12604,
+            "rendered": "12,604"
+        },
+        "trend_comparison.Clicks": {
+            "value": 73679,
+            "rendered": "73,679"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.171066,
+            "rendered": "17.11%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.6973885947611536,
+            "rendered": "0.7"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 4.076713287322043,
+            "rendered": "4.08"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 51382.89427340703,
+            "rendered": "51,382.89427340703"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-14"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-06-14"
+        },
+        "trend_comparison.Applies": {
+            "value": 13461,
+            "rendered": "13,461"
+        },
+        "trend_comparison.Clicks": {
+            "value": 75759,
+            "rendered": "75,759"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.177682,
+            "rendered": "17.77%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.6992843416999881,
+            "rendered": "0.7"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 3.9355978339535995,
+            "rendered": "3.94"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 52977.0824428494,
+            "rendered": "52,977.0824428494"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-13"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-06-13"
+        },
+        "trend_comparison.Applies": {
+            "value": 13110,
+            "rendered": "13,110"
+        },
+        "trend_comparison.Clicks": {
+            "value": 81540,
+            "rendered": "81,540"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.16078,
+            "rendered": "16.08%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.6709539649345796,
+            "rendered": "0.67"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 4.173118710966104,
+            "rendered": "4.17"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 54709.58630076562,
+            "rendered": "54,709.58630076562"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-12"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-06-12"
+        },
+        "trend_comparison.Applies": {
+            "value": 16571,
+            "rendered": "16,571"
+        },
+        "trend_comparison.Clicks": {
+            "value": 98575,
+            "rendered": "98,575"
+        },
+        "trend_comparison.Hires": {
+            "value": 1
+        },
+        "trend_comparison.CTA": {
+            "value": 0.168106,
+            "rendered": "16.81%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.6723224677513266,
+            "rendered": "0.67"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 3.999407836496713,
+            "rendered": "4."
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 66274.18725858703,
+            "rendered": "66,274.18725858703"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-11"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-06-11"
+        },
+        "trend_comparison.Applies": {
+            "value": 6204,
+            "rendered": "6,204"
+        },
+        "trend_comparison.Clicks": {
+            "value": 34401,
+            "rendered": "34,401"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.180344,
+            "rendered": "18.03%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.794800993931053,
             "rendered": "0.79"
         },
         "trend_comparison.CPA_converted": {
-            "value": 6.074441203113013,
-            "rendered": "6.07"
+            "value": 4.4071484513575365,
+            "rendered": "4.41"
         },
         "trend_comparison.Spend_converted": {
-            "value": 45940.998819143715,
-            "rendered": "45,940.998819143715"
+            "value": 27341.948992222155,
+            "rendered": "27,341.948992222155"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-10"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-06-10"
+        },
+        "trend_comparison.Applies": {
+            "value": 6927,
+            "rendered": "6,927"
+        },
+        "trend_comparison.Clicks": {
+            "value": 40856,
+            "rendered": "40,856"
+        },
+        "trend_comparison.Hires": {
+            "value": 2
+        },
+        "trend_comparison.CTA": {
+            "value": 0.169547,
+            "rendered": "16.95%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.8028673074775554,
+            "rendered": "0.8"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 4.735375590342573,
+            "rendered": "4.74"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 32801.946714303005,
+            "rendered": "32,801.946714303005"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-09"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-06-09"
+        },
+        "trend_comparison.Applies": {
+            "value": 11093,
+            "rendered": "11,093"
+        },
+        "trend_comparison.Clicks": {
+            "value": 64166,
+            "rendered": "64,166"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.17288,
+            "rendered": "17.29%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.7315064799282578,
+            "rendered": "0.73"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 4.231303055176832,
+            "rendered": "4.23"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 46937.84479107659,
+            "rendered": "46,937.84479107659"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-08"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-06-08"
+        },
+        "trend_comparison.Applies": {
+            "value": 12667,
+            "rendered": "12,667"
+        },
+        "trend_comparison.Clicks": {
+            "value": 74666,
+            "rendered": "74,666"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.169649,
+            "rendered": "16.96%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.7439714879269176,
+            "rendered": "0.74"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 4.3853615787125,
+            "rendered": "4.39"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 55549.37511755123,
+            "rendered": "55,549.37511755123"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-07"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-06-07"
+        },
+        "trend_comparison.Applies": {
+            "value": 13945,
+            "rendered": "13,945"
+        },
+        "trend_comparison.Clicks": {
+            "value": 92606,
+            "rendered": "92,606"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.150584,
+            "rendered": "15.06%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.7398975376905998,
+            "rendered": "0.74"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 4.913513902859497,
+            "rendered": "4.91"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 68518.95137537569,
+            "rendered": "68,518.95137537569"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-06"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-06-06"
+        },
+        "trend_comparison.Applies": {
+            "value": 15666,
+            "rendered": "15,666"
+        },
+        "trend_comparison.Clicks": {
+            "value": 87138,
+            "rendered": "87,138"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.179784,
+            "rendered": "17.98%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.7413631379237478,
+            "rendered": "0.74"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 4.1236372470572915,
+            "rendered": "4.12"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 64600.90111239953,
+            "rendered": "64,600.90111239953"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-05"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-06-05"
+        },
+        "trend_comparison.Applies": {
+            "value": 15878,
+            "rendered": "15,878"
+        },
+        "trend_comparison.Clicks": {
+            "value": 85170,
+            "rendered": "85,170"
+        },
+        "trend_comparison.Hires": {
+            "value": 1
+        },
+        "trend_comparison.CTA": {
+            "value": 0.186427,
+            "rendered": "18.64%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.7316930741174145,
+            "rendered": "0.73"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 3.9248204511009064,
+            "rendered": "3.92"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 62318.29912258019,
+            "rendered": "62,318.29912258019"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Current"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-04"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-06-04"
+        },
+        "trend_comparison.Applies": {
+            "value": 7373,
+            "rendered": "7,373"
+        },
+        "trend_comparison.Clicks": {
+            "value": 43794,
+            "rendered": "43,794"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.168356,
+            "rendered": "16.84%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.9083930307874483,
+            "rendered": "0.91"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 5.395655010213686,
+            "rendered": "5.4"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 39782.16439030551,
+            "rendered": "39,782.16439030551"
         }
     },
     {
@@ -28491,43 +29106,43 @@ export const TRENDS_ANALYSIS_DATA = [
     },
     {
         "trend_comparison.Prev_Current": {
-            "value": "Previous"
+            "value": "Current"
         },
         "trend_comparison.modified_date": {
-            "value": "2023-06-03"
+            "value": "2023-06-02"
         },
         "trend_comparison.date_output": {
-            "value": "2023-05-13"
+            "value": "2023-06-02"
         },
         "trend_comparison.Applies": {
-            "value": 5291,
-            "rendered": "5,291"
+            "value": 13466,
+            "rendered": "13,466"
         },
         "trend_comparison.Clicks": {
-            "value": 43930,
-            "rendered": "43,930"
+            "value": 75557,
+            "rendered": "75,557"
         },
         "trend_comparison.Hires": {
-            "value": 1
+            "value": 0
         },
         "trend_comparison.CTA": {
-            "value": 0.120442,
-            "rendered": "12.04%"
+            "value": 0.178223,
+            "rendered": "17.82%"
         },
         "trend_comparison.currency": {
             "value": "$"
         },
         "trend_comparison.CPC_converted": {
-            "value": 0.9314403402923109,
-            "rendered": "0.93"
+            "value": 0.7101367382948327,
+            "rendered": "0.71"
         },
         "trend_comparison.CPA_converted": {
-            "value": 7.733542647711437,
-            "rendered": "7.73"
+            "value": 3.984538952572603,
+            "rendered": "3.98"
         },
         "trend_comparison.Spend_converted": {
-            "value": 40918.17414904122,
-            "rendered": "40,918.17414904122"
+            "value": 53655.801535342674,
+            "rendered": "53,655.801535342674"
         }
     },
     {
@@ -28535,532 +29150,40 @@ export const TRENDS_ANALYSIS_DATA = [
             "value": "Current"
         },
         "trend_comparison.modified_date": {
-            "value": "2023-06-04"
+            "value": "2023-06-01"
         },
         "trend_comparison.date_output": {
-            "value": "2023-06-04"
+            "value": "2023-06-01"
         },
         "trend_comparison.Applies": {
-            "value": 7373,
-            "rendered": "7,373"
+            "value": 13664,
+            "rendered": "13,664"
         },
         "trend_comparison.Clicks": {
-            "value": 43796,
-            "rendered": "43,796"
-        },
-        "trend_comparison.Hires": {
-            "value": 0
-        },
-        "trend_comparison.CTA": {
-            "value": 0.168349,
-            "rendered": "16.83%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.9083515478652274,
-            "rendered": "0.91"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 5.3956550102136855,
-            "rendered": "5.4"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 39782.1643903055,
-            "rendered": "39,782.1643903055"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Previous"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-04"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-05-14"
-        },
-        "trend_comparison.Applies": {
-            "value": 4926,
-            "rendered": "4,926"
-        },
-        "trend_comparison.Clicks": {
-            "value": 41688,
-            "rendered": "41,688"
-        },
-        "trend_comparison.Hires": {
-            "value": 0
-        },
-        "trend_comparison.CTA": {
-            "value": 0.118164,
-            "rendered": "11.82%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.8930069010042774,
-            "rendered": "0.89"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 7.557383615319999,
-            "rendered": "7.56"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 37227.671689066316,
-            "rendered": "37,227.671689066316"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Current"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-05"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-06-05"
-        },
-        "trend_comparison.Applies": {
-            "value": 15878,
-            "rendered": "15,878"
-        },
-        "trend_comparison.Clicks": {
-            "value": 85173,
-            "rendered": "85,173"
-        },
-        "trend_comparison.Hires": {
-            "value": 1
-        },
-        "trend_comparison.CTA": {
-            "value": 0.186421,
-            "rendered": "18.64%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.7316673021095909,
-            "rendered": "0.73"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 3.924820451100906,
-            "rendered": "3.92"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 62318.29912258018,
-            "rendered": "62,318.29912258018"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Previous"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-05"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-05-15"
-        },
-        "trend_comparison.Applies": {
-            "value": 10563,
-            "rendered": "10,563"
-        },
-        "trend_comparison.Clicks": {
-            "value": 89199,
-            "rendered": "89,199"
-        },
-        "trend_comparison.Hires": {
-            "value": 0
-        },
-        "trend_comparison.CTA": {
-            "value": 0.118421,
-            "rendered": "11.84%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.8071834208856481,
-            "rendered": "0.81"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 6.816241026183747,
-            "rendered": "6.82"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 71999.95395957892,
-            "rendered": "71,999.95395957892"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Current"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-06"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-06-06"
-        },
-        "trend_comparison.Applies": {
-            "value": 15667,
-            "rendered": "15,667"
-        },
-        "trend_comparison.Clicks": {
-            "value": 87138,
-            "rendered": "87,138"
-        },
-        "trend_comparison.Hires": {
-            "value": 0
-        },
-        "trend_comparison.CTA": {
-            "value": 0.179795,
-            "rendered": "17.98%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.7415330117920463,
-            "rendered": "0.74"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 4.124318860122253,
-            "rendered": "4.12"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 64615.70358153534,
-            "rendered": "64,615.70358153534"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Previous"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-06"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-05-16"
-        },
-        "trend_comparison.Applies": {
-            "value": 9891,
-            "rendered": "9,891"
-        },
-        "trend_comparison.Clicks": {
-            "value": 81304,
-            "rendered": "81,304"
-        },
-        "trend_comparison.Hires": {
-            "value": 1
-        },
-        "trend_comparison.CTA": {
-            "value": 0.121655,
-            "rendered": "12.17%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.9989125016914222,
-            "rendered": "1."
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 8.211058744062218,
-            "rendered": "8.21"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 81215.58203751939,
-            "rendered": "81,215.58203751939"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Current"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-07"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-06-07"
-        },
-        "trend_comparison.Applies": {
-            "value": 13945,
-            "rendered": "13,945"
-        },
-        "trend_comparison.Clicks": {
-            "value": 92608,
-            "rendered": "92,608"
-        },
-        "trend_comparison.Hires": {
-            "value": 0
-        },
-        "trend_comparison.CTA": {
-            "value": 0.150581,
-            "rendered": "15.06%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.7398836915411182,
-            "rendered": "0.74"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 4.913528067855136,
-            "rendered": "4.91"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 68519.14890623988,
-            "rendered": "68,519.14890623988"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Previous"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-07"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-05-17"
-        },
-        "trend_comparison.Applies": {
-            "value": 10192,
-            "rendered": "10,192"
-        },
-        "trend_comparison.Clicks": {
-            "value": 72513,
-            "rendered": "72,513"
-        },
-        "trend_comparison.Hires": {
-            "value": 0
-        },
-        "trend_comparison.CTA": {
-            "value": 0.140554,
-            "rendered": "14.06%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.9314311568540995,
-            "rendered": "0.93"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 6.626851204568418,
-            "rendered": "6.63"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 67540.86747696131,
-            "rendered": "67,540.86747696131"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Current"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-08"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-06-08"
-        },
-        "trend_comparison.Applies": {
-            "value": 12667,
-            "rendered": "12,667"
-        },
-        "trend_comparison.Clicks": {
-            "value": 74668,
-            "rendered": "74,668"
-        },
-        "trend_comparison.Hires": {
-            "value": 0
-        },
-        "trend_comparison.CTA": {
-            "value": 0.169644,
-            "rendered": "16.96%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.7439961578929559,
-            "rendered": "0.74"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 4.385624466531241,
-            "rendered": "4.39"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 55552.70511755123,
-            "rendered": "55,552.70511755123"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Previous"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-08"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-05-18"
-        },
-        "trend_comparison.Applies": {
-            "value": 11111,
-            "rendered": "11,111"
-        },
-        "trend_comparison.Clicks": {
-            "value": 64984,
-            "rendered": "64,984"
-        },
-        "trend_comparison.Hires": {
-            "value": 0
-        },
-        "trend_comparison.CTA": {
-            "value": 0.170981,
-            "rendered": "17.1%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.9249480112013398,
-            "rendered": "0.92"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 5.409668037072079,
-            "rendered": "5.41"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 60106.82155990787,
-            "rendered": "60,106.82155990787"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Current"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-09"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-06-09"
-        },
-        "trend_comparison.Applies": {
-            "value": 11091,
-            "rendered": "11,091"
-        },
-        "trend_comparison.Clicks": {
-            "value": 64167,
-            "rendered": "64,167"
-        },
-        "trend_comparison.Hires": {
-            "value": 0
-        },
-        "trend_comparison.CTA": {
-            "value": 0.172846,
-            "rendered": "17.28%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.7314950798864929,
-            "rendered": "0.73"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 4.232066070785014,
-            "rendered": "4.23"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 46937.84479107659,
-            "rendered": "46,937.84479107659"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Previous"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-09"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-05-19"
-        },
-        "trend_comparison.Applies": {
-            "value": 9008,
-            "rendered": "9,008"
-        },
-        "trend_comparison.Clicks": {
-            "value": 50141,
-            "rendered": "50,141"
-        },
-        "trend_comparison.Hires": {
-            "value": 0
-        },
-        "trend_comparison.CTA": {
-            "value": 0.179653,
-            "rendered": "17.97%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.8434050618977171,
-            "rendered": "0.84"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 4.694624024046784,
-            "rendered": "4.69"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 42289.173208613436,
-            "rendered": "42,289.173208613436"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Current"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-10"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-06-10"
-        },
-        "trend_comparison.Applies": {
-            "value": 6927,
-            "rendered": "6,927"
-        },
-        "trend_comparison.Clicks": {
-            "value": 40856,
-            "rendered": "40,856"
+            "value": 77832,
+            "rendered": "77,832"
         },
         "trend_comparison.Hires": {
             "value": 2
         },
         "trend_comparison.CTA": {
-            "value": 0.169547,
-            "rendered": "16.95%"
+            "value": 0.175558,
+            "rendered": "17.56%"
         },
         "trend_comparison.currency": {
             "value": "$"
         },
         "trend_comparison.CPC_converted": {
-            "value": 0.8028673074775556,
-            "rendered": "0.8"
+            "value": 0.661880262549831,
+            "rendered": "0.66"
         },
         "trend_comparison.CPA_converted": {
-            "value": 4.735375590342574,
-            "rendered": "4.74"
+            "value": 3.7701598795944413,
+            "rendered": "3.77"
         },
         "trend_comparison.Spend_converted": {
-            "value": 32801.94671430301,
-            "rendered": "32,801.94671430301"
+            "value": 51515.464594778445,
+            "rendered": "51,515.464594778445"
         }
     },
     {
@@ -29068,81 +29191,40 @@ export const TRENDS_ANALYSIS_DATA = [
             "value": "Previous"
         },
         "trend_comparison.modified_date": {
-            "value": "2023-06-10"
+            "value": "2023-06-22"
         },
         "trend_comparison.date_output": {
-            "value": "2023-05-20"
+            "value": "2023-05-31"
         },
         "trend_comparison.Applies": {
-            "value": 6540,
-            "rendered": "6,540"
+            "value": 11361,
+            "rendered": "11,361"
         },
         "trend_comparison.Clicks": {
-            "value": 42758,
-            "rendered": "42,758"
-        },
-        "trend_comparison.Hires": {
-            "value": 1
-        },
-        "trend_comparison.CTA": {
-            "value": 0.152954,
-            "rendered": "15.3%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.9020583787019092,
-            "rendered": "0.9"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 5.897585956656917,
-            "rendered": "5.9"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 38570.21215653623,
-            "rendered": "38,570.21215653623"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Current"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-11"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-06-11"
-        },
-        "trend_comparison.Applies": {
-            "value": 6202,
-            "rendered": "6,202"
-        },
-        "trend_comparison.Clicks": {
-            "value": 34402,
-            "rendered": "34,402"
+            "value": 62386,
+            "rendered": "62,386"
         },
         "trend_comparison.Hires": {
             "value": 0
         },
         "trend_comparison.CTA": {
-            "value": 0.18028,
-            "rendered": "18.03%"
+            "value": 0.182108,
+            "rendered": "18.21%"
         },
         "trend_comparison.currency": {
             "value": "$"
         },
         "trend_comparison.CPC_converted": {
-            "value": 0.7934701537171446,
-            "rendered": "0.79"
+            "value": 0.7439822019091353,
+            "rendered": "0.74"
         },
         "trend_comparison.CPA_converted": {
-            "value": 4.401315741402323,
-            "rendered": "4.4"
+            "value": 4.085386290670128,
+            "rendered": "4.09"
         },
         "trend_comparison.Spend_converted": {
-            "value": 27296.96022817721,
-            "rendered": "27,296.96022817721"
+            "value": 46414.07364830332,
+            "rendered": "46,414.07364830332"
         }
     },
     {
@@ -29150,245 +29232,40 @@ export const TRENDS_ANALYSIS_DATA = [
             "value": "Previous"
         },
         "trend_comparison.modified_date": {
-            "value": "2023-06-11"
+            "value": "2023-06-21"
         },
         "trend_comparison.date_output": {
-            "value": "2023-05-21"
+            "value": "2023-05-30"
         },
         "trend_comparison.Applies": {
-            "value": 5942,
-            "rendered": "5,942"
+            "value": 13612,
+            "rendered": "13,612"
         },
         "trend_comparison.Clicks": {
-            "value": 39837,
-            "rendered": "39,837"
-        },
-        "trend_comparison.Hires": {
-            "value": 1
-        },
-        "trend_comparison.CTA": {
-            "value": 0.149158,
-            "rendered": "14.92%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.8719564054816131,
-            "rendered": "0.87"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 5.845864578453555,
-            "rendered": "5.85"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 34736.12732517102,
-            "rendered": "34,736.12732517102"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Current"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-12"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-06-12"
-        },
-        "trend_comparison.Applies": {
-            "value": 16569,
-            "rendered": "16,569"
-        },
-        "trend_comparison.Clicks": {
-            "value": 98576,
-            "rendered": "98,576"
-        },
-        "trend_comparison.Hires": {
-            "value": 1
-        },
-        "trend_comparison.CTA": {
-            "value": 0.168084,
-            "rendered": "16.81%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.6723124011786543,
-            "rendered": "0.67"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 3.9998712812231894,
-            "rendered": "4."
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 66273.86725858702,
-            "rendered": "66,273.86725858702"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Previous"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-12"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-05-22"
-        },
-        "trend_comparison.Applies": {
-            "value": 14094,
-            "rendered": "14,094"
-        },
-        "trend_comparison.Clicks": {
-            "value": 78143,
-            "rendered": "78,143"
+            "value": 72251,
+            "rendered": "72,251"
         },
         "trend_comparison.Hires": {
             "value": 0
         },
         "trend_comparison.CTA": {
-            "value": 0.180362,
-            "rendered": "18.04%"
+            "value": 0.188399,
+            "rendered": "18.84%"
         },
         "trend_comparison.currency": {
             "value": "$"
         },
         "trend_comparison.CPC_converted": {
-            "value": 0.8503221860691648,
-            "rendered": "0.85"
+            "value": 0.7431352896943066,
+            "rendered": "0.74"
         },
         "trend_comparison.CPA_converted": {
-            "value": 4.714539987654516,
-            "rendered": "4.71"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 66446.72658600274,
-            "rendered": "66,446.72658600274"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Current"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-13"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-06-13"
-        },
-        "trend_comparison.Applies": {
-            "value": 13111,
-            "rendered": "13,111"
-        },
-        "trend_comparison.Clicks": {
-            "value": 81543,
-            "rendered": "81,543"
-        },
-        "trend_comparison.Hires": {
-            "value": 0
-        },
-        "trend_comparison.CTA": {
-            "value": 0.160786,
-            "rendered": "16.08%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.6709332045763048,
-            "rendered": "0.67"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 4.172824826539975,
-            "rendered": "4.17"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 54709.90630076562,
-            "rendered": "54,709.90630076562"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Previous"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-13"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-05-23"
-        },
-        "trend_comparison.Applies": {
-            "value": 12826,
-            "rendered": "12,826"
-        },
-        "trend_comparison.Clicks": {
-            "value": 70767,
-            "rendered": "70,767"
-        },
-        "trend_comparison.Hires": {
-            "value": 1
-        },
-        "trend_comparison.CTA": {
-            "value": 0.181243,
-            "rendered": "18.12%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.9826722126998686,
-            "rendered": "0.98"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 5.421859073454827,
-            "rendered": "5.42"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 69540.7644761316,
-            "rendered": "69,540.7644761316"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Current"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-14"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-06-14"
-        },
-        "trend_comparison.Applies": {
-            "value": 13461,
-            "rendered": "13,461"
-        },
-        "trend_comparison.Clicks": {
-            "value": 75762,
-            "rendered": "75,762"
-        },
-        "trend_comparison.Hires": {
-            "value": 0
-        },
-        "trend_comparison.CTA": {
-            "value": 0.177675,
-            "rendered": "17.77%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.6992566516571553,
-            "rendered": "0.7"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 3.9355978339535995,
+            "value": 3.944480444879764,
             "rendered": "3.94"
         },
         "trend_comparison.Spend_converted": {
-            "value": 52977.0824428494,
-            "rendered": "52,977.0824428494"
+            "value": 53692.26781570335,
+            "rendered": "53,692.26781570335"
         }
     },
     {
@@ -29396,245 +29273,40 @@ export const TRENDS_ANALYSIS_DATA = [
             "value": "Previous"
         },
         "trend_comparison.modified_date": {
-            "value": "2023-06-14"
+            "value": "2023-06-20"
         },
         "trend_comparison.date_output": {
-            "value": "2023-05-24"
+            "value": "2023-05-29"
         },
         "trend_comparison.Applies": {
-            "value": 12015,
-            "rendered": "12,015"
+            "value": 11911,
+            "rendered": "11,911"
         },
         "trend_comparison.Clicks": {
-            "value": 70990,
-            "rendered": "70,990"
+            "value": 76035,
+            "rendered": "76,035"
         },
         "trend_comparison.Hires": {
             "value": 1
         },
         "trend_comparison.CTA": {
-            "value": 0.169249,
-            "rendered": "16.92%"
+            "value": 0.156652,
+            "rendered": "15.67%"
         },
         "trend_comparison.currency": {
             "value": "$"
         },
         "trend_comparison.CPC_converted": {
-            "value": 0.9180212343140682,
-            "rendered": "0.92"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 5.424080518015456,
-            "rendered": "5.42"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 65170.32742395571,
-            "rendered": "65,170.32742395571"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Current"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-15"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-06-15"
-        },
-        "trend_comparison.Applies": {
-            "value": 12604,
-            "rendered": "12,604"
-        },
-        "trend_comparison.Clicks": {
-            "value": 73685,
-            "rendered": "73,685"
-        },
-        "trend_comparison.Hires": {
-            "value": 0
-        },
-        "trend_comparison.CTA": {
-            "value": 0.171052,
-            "rendered": "17.11%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.6973406879879851,
-            "rendered": "0.7"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 4.076765201078601,
-            "rendered": "4.08"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 51383.548594394684,
-            "rendered": "51,383.548594394684"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Previous"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-15"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-05-25"
-        },
-        "trend_comparison.Applies": {
-            "value": 11176,
-            "rendered": "11,176"
-        },
-        "trend_comparison.Clicks": {
-            "value": 64962,
-            "rendered": "64,962"
-        },
-        "trend_comparison.Hires": {
-            "value": 1
-        },
-        "trend_comparison.CTA": {
-            "value": 0.172039,
-            "rendered": "17.2%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.8205587537043376,
-            "rendered": "0.82"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 4.769607888165818,
-            "rendered": "4.77"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 53305.13775814118,
-            "rendered": "53,305.13775814118"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Current"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-16"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-06-16"
-        },
-        "trend_comparison.Applies": {
-            "value": 10184,
-            "rendered": "10,184"
-        },
-        "trend_comparison.Clicks": {
-            "value": 61122,
-            "rendered": "61,122"
-        },
-        "trend_comparison.Hires": {
-            "value": 0
-        },
-        "trend_comparison.CTA": {
-            "value": 0.166618,
-            "rendered": "16.66%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.6896123384833062,
-            "rendered": "0.69"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 4.138892905810746,
-            "rendered": "4.14"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 42150.48535277664,
-            "rendered": "42,150.48535277664"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Previous"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-16"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-05-26"
-        },
-        "trend_comparison.Applies": {
-            "value": 9982,
-            "rendered": "9,982"
-        },
-        "trend_comparison.Clicks": {
-            "value": 51070,
-            "rendered": "51,070"
-        },
-        "trend_comparison.Hires": {
-            "value": 1
-        },
-        "trend_comparison.CTA": {
-            "value": 0.195457,
-            "rendered": "19.55%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.8268673566920645,
-            "rendered": "0.83"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 4.2304263580709005,
-            "rendered": "4.23"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 42228.11590626373,
-            "rendered": "42,228.11590626373"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Current"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-17"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-06-17"
-        },
-        "trend_comparison.Applies": {
-            "value": 6690,
-            "rendered": "6,690"
-        },
-        "trend_comparison.Clicks": {
-            "value": 44872,
-            "rendered": "44,872"
-        },
-        "trend_comparison.Hires": {
-            "value": 1
-        },
-        "trend_comparison.CTA": {
-            "value": 0.149091,
-            "rendered": "14.91%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.7100929491290722,
+            "value": 0.7057407845507685,
             "rendered": "0.71"
         },
         "trend_comparison.CPA_converted": {
-            "value": 4.762823738911768,
-            "rendered": "4.76"
+            "value": 4.50516334088806,
+            "rendered": "4.51"
         },
         "trend_comparison.Spend_converted": {
-            "value": 31863.290813319727,
-            "rendered": "31,863.290813319727"
+            "value": 53661.00055331768,
+            "rendered": "53,661.00055331768"
         }
     },
     {
@@ -29642,7 +29314,48 @@ export const TRENDS_ANALYSIS_DATA = [
             "value": "Previous"
         },
         "trend_comparison.modified_date": {
-            "value": "2023-06-17"
+            "value": "2023-06-19"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-05-28"
+        },
+        "trend_comparison.Applies": {
+            "value": 6103,
+            "rendered": "6,103"
+        },
+        "trend_comparison.Clicks": {
+            "value": 35100,
+            "rendered": "35,100"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.173875,
+            "rendered": "17.39%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.7808689562204185,
+            "rendered": "0.78"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 4.490988098203619,
+            "rendered": "4.49"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 27408.50036333669,
+            "rendered": "27,408.50036333669"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-18"
         },
         "trend_comparison.date_output": {
             "value": "2023-05-27"
@@ -29680,207 +29393,658 @@ export const TRENDS_ANALYSIS_DATA = [
     },
     {
         "trend_comparison.Prev_Current": {
-            "value": "Current"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-18"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-06-18"
-        },
-        "trend_comparison.Applies": {
-            "value": 5804,
-            "rendered": "5,804"
-        },
-        "trend_comparison.Clicks": {
-            "value": 36751,
-            "rendered": "36,751"
-        },
-        "trend_comparison.Hires": {
-            "value": 0
-        },
-        "trend_comparison.CTA": {
-            "value": 0.157928,
-            "rendered": "15.79%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.7596824569510756,
-            "rendered": "0.76"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 4.810318741455717,
-            "rendered": "4.81"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 27919.08997540898,
-            "rendered": "27,919.08997540898"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
             "value": "Previous"
         },
         "trend_comparison.modified_date": {
-            "value": "2023-06-18"
+            "value": "2023-06-17"
         },
         "trend_comparison.date_output": {
-            "value": "2023-05-28"
+            "value": "2023-05-26"
         },
         "trend_comparison.Applies": {
-            "value": 6103,
-            "rendered": "6,103"
+            "value": 9982,
+            "rendered": "9,982"
         },
         "trend_comparison.Clicks": {
-            "value": 35100,
-            "rendered": "35,100"
-        },
-        "trend_comparison.Hires": {
-            "value": 0
-        },
-        "trend_comparison.CTA": {
-            "value": 0.173875,
-            "rendered": "17.39%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.7808689562204186,
-            "rendered": "0.78"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 4.49098809820362,
-            "rendered": "4.49"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 27408.500363336694,
-            "rendered": "27,408.500363336694"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Current"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-19"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-06-19"
-        },
-        "trend_comparison.Applies": {
-            "value": 13412,
-            "rendered": "13,412"
-        },
-        "trend_comparison.Clicks": {
-            "value": 90747,
-            "rendered": "90,747"
-        },
-        "trend_comparison.Hires": {
-            "value": 0
-        },
-        "trend_comparison.CTA": {
-            "value": 0.147796,
-            "rendered": "14.78%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.6790532202631173,
-            "rendered": "0.68"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 4.5945453757245085,
-            "rendered": "4.59"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 61622.04257921711,
-            "rendered": "61,622.04257921711"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Previous"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-19"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-05-29"
-        },
-        "trend_comparison.Applies": {
-            "value": 11911,
-            "rendered": "11,911"
-        },
-        "trend_comparison.Clicks": {
-            "value": 76035,
-            "rendered": "76,035"
+            "value": 51070,
+            "rendered": "51,070"
         },
         "trend_comparison.Hires": {
             "value": 1
         },
         "trend_comparison.CTA": {
-            "value": 0.156652,
-            "rendered": "15.67%"
+            "value": 0.195457,
+            "rendered": "19.55%"
         },
         "trend_comparison.currency": {
             "value": "$"
         },
         "trend_comparison.CPC_converted": {
-            "value": 0.7057407845507686,
+            "value": 0.8268673566920645,
+            "rendered": "0.83"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 4.2304263580709005,
+            "rendered": "4.23"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 42228.11590626373,
+            "rendered": "42,228.11590626373"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-16"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-05-25"
+        },
+        "trend_comparison.Applies": {
+            "value": 11176,
+            "rendered": "11,176"
+        },
+        "trend_comparison.Clicks": {
+            "value": 64962,
+            "rendered": "64,962"
+        },
+        "trend_comparison.Hires": {
+            "value": 1
+        },
+        "trend_comparison.CTA": {
+            "value": 0.172039,
+            "rendered": "17.2%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.8205587537043376,
+            "rendered": "0.82"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 4.769607888165818,
+            "rendered": "4.77"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 53305.13775814118,
+            "rendered": "53,305.13775814118"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-15"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-05-24"
+        },
+        "trend_comparison.Applies": {
+            "value": 12015,
+            "rendered": "12,015"
+        },
+        "trend_comparison.Clicks": {
+            "value": 70990,
+            "rendered": "70,990"
+        },
+        "trend_comparison.Hires": {
+            "value": 1
+        },
+        "trend_comparison.CTA": {
+            "value": 0.169249,
+            "rendered": "16.92%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.9180212343140683,
+            "rendered": "0.92"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 5.424080518015457,
+            "rendered": "5.42"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 65170.327423955714,
+            "rendered": "65,170.327423955714"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-14"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-05-23"
+        },
+        "trend_comparison.Applies": {
+            "value": 12826,
+            "rendered": "12,826"
+        },
+        "trend_comparison.Clicks": {
+            "value": 70767,
+            "rendered": "70,767"
+        },
+        "trend_comparison.Hires": {
+            "value": 1
+        },
+        "trend_comparison.CTA": {
+            "value": 0.181243,
+            "rendered": "18.12%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.9826722126998685,
+            "rendered": "0.98"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 5.421859073454826,
+            "rendered": "5.42"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 69540.76447613159,
+            "rendered": "69,540.76447613159"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-13"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-05-22"
+        },
+        "trend_comparison.Applies": {
+            "value": 14094,
+            "rendered": "14,094"
+        },
+        "trend_comparison.Clicks": {
+            "value": 78143,
+            "rendered": "78,143"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.180362,
+            "rendered": "18.04%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.8503221860691648,
+            "rendered": "0.85"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 4.714539987654516,
+            "rendered": "4.71"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 66446.72658600274,
+            "rendered": "66,446.72658600274"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-12"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-05-21"
+        },
+        "trend_comparison.Applies": {
+            "value": 5942,
+            "rendered": "5,942"
+        },
+        "trend_comparison.Clicks": {
+            "value": 39837,
+            "rendered": "39,837"
+        },
+        "trend_comparison.Hires": {
+            "value": 1
+        },
+        "trend_comparison.CTA": {
+            "value": 0.149158,
+            "rendered": "14.92%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.8719564054816131,
+            "rendered": "0.87"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 5.845864578453555,
+            "rendered": "5.85"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 34736.12732517102,
+            "rendered": "34,736.12732517102"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-11"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-05-20"
+        },
+        "trend_comparison.Applies": {
+            "value": 6540,
+            "rendered": "6,540"
+        },
+        "trend_comparison.Clicks": {
+            "value": 42758,
+            "rendered": "42,758"
+        },
+        "trend_comparison.Hires": {
+            "value": 1
+        },
+        "trend_comparison.CTA": {
+            "value": 0.152954,
+            "rendered": "15.3%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.9020583787019092,
+            "rendered": "0.9"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 5.897585956656917,
+            "rendered": "5.9"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 38570.21215653623,
+            "rendered": "38,570.21215653623"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-10"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-05-19"
+        },
+        "trend_comparison.Applies": {
+            "value": 9008,
+            "rendered": "9,008"
+        },
+        "trend_comparison.Clicks": {
+            "value": 50141,
+            "rendered": "50,141"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.179653,
+            "rendered": "17.97%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.8434050618977171,
+            "rendered": "0.84"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 4.694624024046784,
+            "rendered": "4.69"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 42289.173208613436,
+            "rendered": "42,289.173208613436"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-09"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-05-18"
+        },
+        "trend_comparison.Applies": {
+            "value": 11111,
+            "rendered": "11,111"
+        },
+        "trend_comparison.Clicks": {
+            "value": 64984,
+            "rendered": "64,984"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.170981,
+            "rendered": "17.1%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.92494801120134,
+            "rendered": "0.92"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 5.4096680370720795,
+            "rendered": "5.41"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 60106.821559907876,
+            "rendered": "60,106.821559907876"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-08"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-05-17"
+        },
+        "trend_comparison.Applies": {
+            "value": 10192,
+            "rendered": "10,192"
+        },
+        "trend_comparison.Clicks": {
+            "value": 72513,
+            "rendered": "72,513"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.140554,
+            "rendered": "14.06%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.9314311568540995,
+            "rendered": "0.93"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 6.626851204568418,
+            "rendered": "6.63"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 67540.86747696131,
+            "rendered": "67,540.86747696131"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-07"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-05-16"
+        },
+        "trend_comparison.Applies": {
+            "value": 9891,
+            "rendered": "9,891"
+        },
+        "trend_comparison.Clicks": {
+            "value": 81304,
+            "rendered": "81,304"
+        },
+        "trend_comparison.Hires": {
+            "value": 1
+        },
+        "trend_comparison.CTA": {
+            "value": 0.121655,
+            "rendered": "12.17%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.9989125016914223,
+            "rendered": "1."
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 8.211058744062218,
+            "rendered": "8.21"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 81215.5820375194,
+            "rendered": "81,215.5820375194"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-06"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-05-15"
+        },
+        "trend_comparison.Applies": {
+            "value": 10563,
+            "rendered": "10,563"
+        },
+        "trend_comparison.Clicks": {
+            "value": 89199,
+            "rendered": "89,199"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.118421,
+            "rendered": "11.84%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.8071834208856481,
+            "rendered": "0.81"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 6.816241026183747,
+            "rendered": "6.82"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 71999.95395957892,
+            "rendered": "71,999.95395957892"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-05"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-05-14"
+        },
+        "trend_comparison.Applies": {
+            "value": 4926,
+            "rendered": "4,926"
+        },
+        "trend_comparison.Clicks": {
+            "value": 41688,
+            "rendered": "41,688"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.118164,
+            "rendered": "11.82%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.8930069010042773,
+            "rendered": "0.89"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 7.557383615319997,
+            "rendered": "7.56"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 37227.67168906631,
+            "rendered": "37,227.67168906631"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-04"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-05-13"
+        },
+        "trend_comparison.Applies": {
+            "value": 5291,
+            "rendered": "5,291"
+        },
+        "trend_comparison.Clicks": {
+            "value": 43930,
+            "rendered": "43,930"
+        },
+        "trend_comparison.Hires": {
+            "value": 1
+        },
+        "trend_comparison.CTA": {
+            "value": 0.120442,
+            "rendered": "12.04%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.9314403402923107,
+            "rendered": "0.93"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 7.733542647711436,
+            "rendered": "7.73"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 40918.17414904121,
+            "rendered": "40,918.17414904121"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-03"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-05-12"
+        },
+        "trend_comparison.Applies": {
+            "value": 7563,
+            "rendered": "7,563"
+        },
+        "trend_comparison.Clicks": {
+            "value": 57849,
+            "rendered": "57,849"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.130737,
+            "rendered": "13.07%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.7941537246822541,
+            "rendered": "0.79"
+        },
+        "trend_comparison.CPA_converted": {
+            "value": 6.074441203113013,
+            "rendered": "6.07"
+        },
+        "trend_comparison.Spend_converted": {
+            "value": 45940.998819143715,
+            "rendered": "45,940.998819143715"
+        }
+    },
+    {
+        "trend_comparison.Prev_Current": {
+            "value": "Previous"
+        },
+        "trend_comparison.modified_date": {
+            "value": "2023-06-02"
+        },
+        "trend_comparison.date_output": {
+            "value": "2023-05-11"
+        },
+        "trend_comparison.Applies": {
+            "value": 8112,
+            "rendered": "8,112"
+        },
+        "trend_comparison.Clicks": {
+            "value": 65343,
+            "rendered": "65,343"
+        },
+        "trend_comparison.Hires": {
+            "value": 0
+        },
+        "trend_comparison.CTA": {
+            "value": 0.124145,
+            "rendered": "12.41%"
+        },
+        "trend_comparison.currency": {
+            "value": "$"
+        },
+        "trend_comparison.CPC_converted": {
+            "value": 0.7126001169325109,
             "rendered": "0.71"
         },
         "trend_comparison.CPA_converted": {
-            "value": 4.5051633408880605,
-            "rendered": "4.51"
+            "value": 5.740067731844312,
+            "rendered": "5.74"
         },
         "trend_comparison.Spend_converted": {
-            "value": 53661.00055331769,
-            "rendered": "53,661.00055331769"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Current"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-20"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-06-20"
-        },
-        "trend_comparison.Applies": {
-            "value": 14071,
-            "rendered": "14,071"
-        },
-        "trend_comparison.Clicks": {
-            "value": 86488,
-            "rendered": "86,488"
-        },
-        "trend_comparison.Hires": {
-            "value": 0
-        },
-        "trend_comparison.CTA": {
-            "value": 0.162693,
-            "rendered": "16.27%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.64896843166407,
-            "rendered": "0.65"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 3.988912068634929,
-            "rendered": "3.99"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 56127.981717762086,
-            "rendered": "56,127.981717762086"
+            "value": 46563.42944072106,
+            "rendered": "46,563.42944072106"
         }
     },
     {
@@ -29888,122 +30052,40 @@ export const TRENDS_ANALYSIS_DATA = [
             "value": "Previous"
         },
         "trend_comparison.modified_date": {
-            "value": "2023-06-20"
+            "value": "2023-06-01"
         },
         "trend_comparison.date_output": {
-            "value": "2023-05-30"
+            "value": "2023-05-10"
         },
         "trend_comparison.Applies": {
-            "value": 13612,
-            "rendered": "13,612"
+            "value": 10607,
+            "rendered": "10,607"
         },
         "trend_comparison.Clicks": {
-            "value": 72251,
-            "rendered": "72,251"
+            "value": 70674,
+            "rendered": "70,674"
         },
         "trend_comparison.Hires": {
-            "value": 0
+            "value": 1
         },
         "trend_comparison.CTA": {
-            "value": 0.188399,
-            "rendered": "18.84%"
+            "value": 0.150083,
+            "rendered": "15.01%"
         },
         "trend_comparison.currency": {
             "value": "$"
         },
         "trend_comparison.CPC_converted": {
-            "value": 0.7431352896943068,
-            "rendered": "0.74"
+            "value": 0.762303726942937,
+            "rendered": "0.76"
         },
         "trend_comparison.CPA_converted": {
-            "value": 3.944480444879765,
-            "rendered": "3.94"
+            "value": 5.079198038838987,
+            "rendered": "5.08"
         },
         "trend_comparison.Spend_converted": {
-            "value": 53692.26781570336,
-            "rendered": "53,692.26781570336"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Current"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-21"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-06-21"
-        },
-        "trend_comparison.Applies": {
-            "value": 3926,
-            "rendered": "3,926"
-        },
-        "trend_comparison.Clicks": {
-            "value": 29009,
-            "rendered": "29,009"
-        },
-        "trend_comparison.Hires": {
-            "value": 0
-        },
-        "trend_comparison.CTA": {
-            "value": 0.135337,
-            "rendered": "13.53%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.6058742013154473,
-            "rendered": "0.61"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 4.476771448283191,
-            "rendered": "4.48"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 17575.80470595981,
-            "rendered": "17,575.80470595981"
-        }
-    },
-    {
-        "trend_comparison.Prev_Current": {
-            "value": "Previous"
-        },
-        "trend_comparison.modified_date": {
-            "value": "2023-06-21"
-        },
-        "trend_comparison.date_output": {
-            "value": "2023-05-31"
-        },
-        "trend_comparison.Applies": {
-            "value": 11361,
-            "rendered": "11,361"
-        },
-        "trend_comparison.Clicks": {
-            "value": 62386,
-            "rendered": "62,386"
-        },
-        "trend_comparison.Hires": {
-            "value": 0
-        },
-        "trend_comparison.CTA": {
-            "value": 0.182108,
-            "rendered": "18.21%"
-        },
-        "trend_comparison.currency": {
-            "value": "$"
-        },
-        "trend_comparison.CPC_converted": {
-            "value": 0.7439822019091353,
-            "rendered": "0.74"
-        },
-        "trend_comparison.CPA_converted": {
-            "value": 4.085386290670128,
-            "rendered": "4.09"
-        },
-        "trend_comparison.Spend_converted": {
-            "value": 46414.07364830332,
-            "rendered": "46,414.07364830332"
+            "value": 53875.05359796513,
+            "rendered": "53,875.05359796513"
         }
     }
 ]
