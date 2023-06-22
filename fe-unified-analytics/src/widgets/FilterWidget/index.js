@@ -109,7 +109,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
     <FilterWidgetContainer>
       <Header>
         <Title text={!!filterConfig?.title ? filterConfig.title : ""} />
-        {filterConfig.maxSelection && <Selection>{`Maximum selection : ${filterConfig.maxSelection}`}</Selection>}
+        {!!filterConfig?.selectionText && <Selection>{filterConfig.selectionText}</Selection>}
       </Header>
       {
         !data?.length && (
