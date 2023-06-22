@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
 import { TableWidgetContainer, PaginationContainer } from "./styles";
 
@@ -52,6 +52,10 @@ const getColumnHead = (filters, column) => {
 
 const TableWidget = ({ data, config, filters, labels }) => {
   const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    console.time("perf::table-start")
+  }, [])
 
   const filteredData = useMemo(() => {
     let finalData = []
@@ -107,18 +111,18 @@ const TableWidget = ({ data, config, filters, labels }) => {
           }))
         })
       })
-
+      console.timeEnd("perf::table-start")
       return tData;
     }
     return null
   }, [filteredData, columns])
 
   const pageCount = useMemo(() => {
-    if (data?.length) {
-      return Math.ceil(data.length / 10) || 1;
+    if (filteredData?.length) {
+      return Math.ceil(filteredData.length / 10) || 1;
     }
     return 0;
-  }, [data]);
+  }, [filteredData]);
 
   return (
     <TableWidgetContainer>
