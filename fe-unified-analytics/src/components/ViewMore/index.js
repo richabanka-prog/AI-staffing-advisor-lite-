@@ -92,16 +92,18 @@ const ViewMore = ({
   }, [viewMoreDbId, lookerFilter])
 
   useEffect(() => {
-    if (!!filterDbId && !!dbDetails) {
+    if (!!filterDbId && !!dbDetails && !!lookerFilter) {
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
-      console.log("initialising view more filter dashboard", filterDbId)
+      const initFilters = {
+        ...getLookerFilteWithoutDashboardId(lookerFilter),
+      }
+      console.log("initialising view more filter dashboard", filterDbId, initFilters)
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createLookWithId("58")
+        .withFilters(initFilters)
         .withParams({
           show_title: false,
-          // show_time: false,
-          toggle: "pik",
           "f[filter_data.view_more_filter]": dbDetails.filterConfigKey
         })
         .appendTo(document.getElementById("view-more-filter-db"))
@@ -132,7 +134,7 @@ const ViewMore = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [filterDbId, dbDetails])
+  }, [filterDbId, dbDetails, lookerFilter])
 
   useEffect(() => {
     console.log('looker filters', lookerFilters);

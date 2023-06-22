@@ -117,7 +117,7 @@ export const constructChart = (
   } else {
     series = [
       {
-        name: `${displayKey1}/${displayKey2.toLowerCase()} ratio`,
+        name: `${displayKey1}/${displayKey2} ratio`,
         type: "area",
         lineWidth: 3,
         marker: {
@@ -132,9 +132,9 @@ export const constructChart = (
           y:
             item[valueKey1].value && item[valueKey2].value
               ? item[valueKey1].value /
-                (valueKey2.includes("CTA")
-                  ? Number(item[valueKey2].rendered.split("%")[0])
-                  : item[valueKey2].value)
+              (valueKey2.includes("CTA")
+                ? Number(item[valueKey2].rendered.split("%")[0])
+                : item[valueKey2].value)
               : 0,
         })),
       },

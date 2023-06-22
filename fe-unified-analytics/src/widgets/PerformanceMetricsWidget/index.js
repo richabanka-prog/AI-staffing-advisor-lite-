@@ -7,6 +7,8 @@ import {
   TitleContainer,
   PaginationContainer,
   Body,
+  ProjectedSpend,
+  Pacing
 } from "./styles";
 
 import Title from "../../components/common/Title";
@@ -23,7 +25,6 @@ const COMMON_COLUMNS = [
   "spend",
   "budget",
   "projected spend",
-  "pacing",
   "clicks",
   "CPC",
   "applies",
@@ -59,18 +60,32 @@ const PerformanceMetrics = ({
 
   const getCampaignElement = useCallback((data) => {
     return (
-      <Campaign onClick={() => {
-        if (onGlobalFilterChange && !!options?.mainDashboardFilter.toLocaleLowerCase().includes("campaign")) {
-          onGlobalFilterChange({
-            [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.campaignId
-          })
-        }
-      }}>
+      <Campaign
+        active={!!options?.mainDashboardFilter.toLocaleLowerCase().includes("campaign")}
+        onClick={() => {
+          if (onGlobalFilterChange && !!options?.mainDashboardFilter.toLocaleLowerCase().includes("campaign")) {
+            onGlobalFilterChange({
+              [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.campaignId
+            })
+          }
+        }}>
         <Bullet type={data.status === "A" ? "success" : "info"} />
         {data.name}
       </Campaign>
     );
   }, [data])
+
+  const getProjectedSpend = useCallback((data) => {
+    if (data.projectedSpend === "N/A") return "-";
+    const { projectedSpend, pacing } = data;
+    return (
+      <ProjectedSpend>
+        {projectedSpend}&nbsp;
+        (<Pacing red={Number(pacing.split("%")[0]) < 100}>{pacing}</Pacing>)
+      </ProjectedSpend>
+    )
+
+  }, [data]);
 
   const filteredData = useMemo(() => {
     if (data?.length) {
@@ -104,45 +119,35 @@ const PerformanceMetrics = ({
             },
             {
               id: 4,
-              element:
-                campaign.projectedSpend === "N/A"
-                  ? "-"
-                  : campaign.projectedSpend,
+              element: getProjectedSpend(campaign)
             },
             {
               id: 5,
-              element:
-                campaign.pacing === "N/A" || campaign.pacing === 0
-                  ? "-"
-                  : campaign.pacing,
-            },
-            {
-              id: 6,
               element: campaign.clicks === "N/A" ? "-" : campaign.clicks,
             },
             {
-              id: 7,
+              id: 6,
               element: campaign.cpc !== "N/A" ? campaign.cpc : "-",
             },
             {
-              id: 8,
+              id: 7,
               element: campaign.applies === "N/A" ? "-" : campaign.applies,
             },
             {
-              id: 9,
+              id: 8,
               element: campaign.cpa !== "N/A" ? campaign.cpa : "-",
             },
             {
-              id: 10,
+              id: 9,
               // element: campaign.cta !== "N/A" ? campaign.cta : "-",
               element: campaign.cta || "-",
             },
             {
-              id: 11,
+              id: 10,
               element: campaign.hires === "N/A" ? "-" : campaign.hires,
             },
             {
-              id: 12,
+              id: 11,
               element: campaign.cph === "N/A" ? "-" : campaign.cph,
             },
           ],

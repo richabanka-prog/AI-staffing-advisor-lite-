@@ -17,6 +17,23 @@ export const parseColumns = (data) => {
   return columns;
 };
 
+const METRICS_KEYS = {
+  NAME: "name",
+  BUDGET: "budget_converted",
+  SPEND: "view_combined_event.Spend_converted",
+  CLICKS: "view_combined_event.Clicks",
+  CPC: "view_combined_event.CPC_converted",
+  APPLIES: "view_combined_event.Applies",
+  CPA: "view_combined_event.CPA_converted",
+  CTA: "view_combined_event.CTA",
+  CPH: "view_combined_event.CPH_converted",
+  HIRES: "view_combined_event.Hires",
+  STATUS: "status",
+  PROJECTED_SPEND: "projected_spend_converted",
+  PACING: "pacing",
+  CAMPAIGN_ID: "view_combined_event.campaignid",
+};
+
 export const parseMetricsData = (data, currencyKey) => {
   return data
     .filter(
@@ -25,35 +42,37 @@ export const parseMetricsData = (data, currencyKey) => {
         !!item["name"].value
     )
     .map((d) => ({
-      name: d["name"].value || "N/A",
-      budget: formatNumberThousandSeparated(d["budget"].value, currencyKey),
+      name: d[METRICS_KEYS.NAME].value || "N/A",
+      budget: formatNumberThousandSeparated(
+        d[METRICS_KEYS.BUDGET].value,
+        currencyKey
+      ),
       spend: formatNumberThousandSeparated(
-        d["view_combined_event.Spend"].value,
+        d[METRICS_KEYS.SPEND].value,
         currencyKey
       ),
-      clicks: formatNumber(d["view_combined_event.Clicks"].value),
+      clicks: formatNumber(d[METRICS_KEYS.CLICKS].value),
       cpc: formatNumberThousandSeparated(
-        d["view_combined_event.CPC"].value,
+        d[METRICS_KEYS.CPC].value,
         currencyKey
       ),
-      applies: formatNumber(d["view_combined_event.Applies"].value),
+      applies: formatNumber(d[METRICS_KEYS.APPLIES].value),
       cpa: formatNumberThousandSeparated(
-        d["view_combined_event.CPA"].value,
+        d[METRICS_KEYS.CPA].value,
         currencyKey
       ),
-      // cta: formatNumber(d["view_combined_event.CTA"].value),
-      cta: d["view_combined_event.CTA"].rendered,
+      cta: d[METRICS_KEYS.CTA].rendered,
       cph: formatNumberThousandSeparated(
-        d["view_combined_event.CPH"].value,
+        d[METRICS_KEYS.CPH].value,
         currencyKey
       ),
-      hires: formatNumber(d["view_combined_event.Hires"].value),
-      status: d["status"].value,
+      hires: formatNumber(d[METRICS_KEYS.HIRES].value),
+      status: d[METRICS_KEYS.STATUS].value,
       projectedSpend: formatNumberThousandSeparated(
-        d["projected_spend"].value,
+        d[METRICS_KEYS.PROJECTED_SPEND].value,
         currencyKey
       ),
-      pacing: formatNumber(d["pacing"].value),
-      campaignId: d["view_combined_event.campaignid"]?.value
+      pacing: formatNumber(d[METRICS_KEYS.PACING].value),
+      campaignId: d[METRICS_KEYS.CAMPAIGN_ID]?.value,
     }));
 };
