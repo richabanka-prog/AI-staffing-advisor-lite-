@@ -8,6 +8,8 @@ import {
   getCurrencyKey,
 } from "../../utils/helpers";
 
+const CURRENCY_KEYS = ["spend", "cpa", "cpc"]
+
 const getDateString = (dateObj) => {
   const dateString = dateObj?.["Date"]?.["value"];
   return dateString;
@@ -203,11 +205,11 @@ export const constructChart = (data, key, displayKeyValue) => {
             ? getFormattedDate(prevDate)
             : getFormattedDate(currentDate),
           value:
-            displayKeyValue.toLowerCase() === "spend"
+            CURRENCY_KEYS.includes(displayKeyValue.toLowerCase())
               ? formatNumberThousandSeparated(point.y, currencyKey)
               : displayKeyValue.toLowerCase() === "cta"
-              ? `${formatNumberThousandSeparatedWithoutCurrency(point.y)}%`
-              : formatNumberThousandSeparatedWithoutCurrency(point.y),
+                ? `${formatNumberThousandSeparatedWithoutCurrency(point.y)}%`
+                : formatNumberThousandSeparatedWithoutCurrency(point.y),
         }));
         return renderToStaticMarkup(
           <ChartTooltip
