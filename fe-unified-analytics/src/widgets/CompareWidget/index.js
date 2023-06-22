@@ -106,7 +106,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
   const ratioText = useMemo(() => {
     if (!!config?.optionSelection && !!compareOption) {
       const [displayKey1, displayKey2] = compareOption.display.split(" vs ");
-      return `Plot ${displayKey1.toLowerCase()}/${displayKey2.toLowerCase()} ratio`;
+      return `Plot ${displayKey1}/${displayKey2} ratio`;
     } else if (!!filters) {
       const [key1, key2] = filters;
       return `Plot ${key1}/${key2} ratio`;
