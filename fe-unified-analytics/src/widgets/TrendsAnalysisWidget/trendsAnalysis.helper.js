@@ -17,10 +17,9 @@ const formatNumber = (num) => {
   if (Number.isInteger(num)) {
     return num;
   } else {
-    console.log(typeof num.toFixed(2))
     return parseFloat(num.toFixed(2));
   }
-}
+};
 
 const getCumulativeSpend = (dateObj) => {
   return dateObj?.["cumulative_spend"]?.["value"];
@@ -117,7 +116,13 @@ const getPreviousData = (data, key) => {
     .filter(
       (item) => item["trend_comparison.Prev_Current"]?.value === "Previous"
     )
-    .map((item) => ({ y: formatNumber((key.toLocaleLowerCase().includes("cta") ? Number(item[key]?.rendered.split("%")[0]) : item[key]?.value) || 0) }));
+    .map((item) => ({
+      y: formatNumber(
+        (key.toLocaleLowerCase().includes("cta")
+          ? Number(item[key]?.rendered.split("%")[0])
+          : item[key]?.value) || 0
+      ),
+    }));
 };
 
 const getCurrentData = (data, key) => {
@@ -125,7 +130,13 @@ const getCurrentData = (data, key) => {
     .filter(
       (item) => item["trend_comparison.Prev_Current"]?.value === "Current"
     )
-    .map((item) => ({ y: formatNumber((key.toLocaleLowerCase().includes("cta") ? Number(item[key]?.rendered.split("%")[0]) : item[key]?.value) || 0) }));
+    .map((item) => ({
+      y: formatNumber(
+        (key.toLocaleLowerCase().includes("cta")
+          ? Number(item[key]?.rendered.split("%")[0])
+          : item[key]?.value) || 0
+      ),
+    }));
 };
 
 export const constructChart = (data, key, displayKeyValue) => {
@@ -194,7 +205,9 @@ export const constructChart = (data, key, displayKeyValue) => {
           value:
             displayKeyValue.toLowerCase() === "spend"
               ? formatNumberThousandSeparated(point.y, currencyKey)
-              : displayKeyValue.toLowerCase() === "cta" ? `${formatNumberThousandSeparatedWithoutCurrency(point.y)}%` : formatNumberThousandSeparatedWithoutCurrency(point.y),
+              : displayKeyValue.toLowerCase() === "cta"
+              ? `${formatNumberThousandSeparatedWithoutCurrency(point.y)}%`
+              : formatNumberThousandSeparatedWithoutCurrency(point.y),
         }));
         return renderToStaticMarkup(
           <ChartTooltip
