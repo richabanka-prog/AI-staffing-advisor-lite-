@@ -28,11 +28,13 @@ const ViewMore = ({
 
   const setupDashboard = (d) => {
     console.log('view more dashboard setup done')
+    console.timeEnd("perf::dashboard:init")
     setDashboard(d);
   }
 
   const setupFilterDashboard = (d) => {
     console.log('view more filter dashboard setup done')
+    console.timeEnd("perf::look:init")
     setFilterDb(d);
   }
 
@@ -41,6 +43,7 @@ const ViewMore = ({
     if (!viewMoreDbId && !!dashboards) {
       setViewMoreDbId(dashboards?.[dbDetails?.dashboardKey]?.id)
       setFilterDbId(dashboards[DASHBOARD_MAP.filter.dashboardKey]?.id)
+      console.time("perf::complete-setup")
     }
   }, [dashboards, viewMoreDbId])
 
@@ -54,6 +57,7 @@ const ViewMore = ({
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
       console.log("initialising view more dashboard", lookerUrl, viewMoreDbId, lookerFilter)
+      console.time("perf::dashboard:init")
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithId(viewMoreDbId)
         .appendTo(document.getElementById("view-more-db"))
@@ -61,11 +65,13 @@ const ViewMore = ({
         .withFilters(getLookerFilteWithoutDashboardId(initFilters))
         .on("dashboard:run:start", () => {
           console.log("Dashbaord run started")
+          console.time("perf::dashboard:run")
         }
         )
         .on("dashboard:run:complete", () => {
           console.log('dashboard run complete')
           toggleDbSetup(true)
+          console.timeEnd("perf::dashboard:run")
         }
         )
         .on("dashboard:edit:start", () => {
@@ -99,6 +105,7 @@ const ViewMore = ({
         ...getLookerFilteWithoutDashboardId(lookerFilter),
       }
       console.log("initialising view more filter dashboard", filterDbId, initFilters)
+      console.time("perf::look:init")
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createLookWithId("58")
         .withFilters(initFilters)
@@ -110,9 +117,11 @@ const ViewMore = ({
         .withClassName("view-more-filter-iframe")
         .on("look:run:start", () => {
           console.log("look run started")
+          console.time("perf::look:run")
         })
         .on("look:run:complete", () => {
           console.log('look run complete')
+          console.timeEnd("perf::look:init")
           toggleLookSetup(true)
         })
         .on("look:edit:start", () => {
@@ -163,6 +172,12 @@ const ViewMore = ({
       window.removeEventListener("message", listener);
     }
   }, []);
+
+  useEffect(() => {
+    if (isDbSetupDone && isLookSetupDone) {
+      console.timeEnd("perf::complete-setup")
+    }
+  }, [isDbSetupDone, isLookSetupDone])
 
   if (!viewMoreDbId && !filterDbId) return null;
 

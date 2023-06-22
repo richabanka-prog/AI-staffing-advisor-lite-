@@ -81,7 +81,11 @@ const PerformanceMetrics = ({
     return (
       <ProjectedSpend>
         {projectedSpend}&nbsp;
-        (<Pacing red={Number(pacing.split("%")[0]) < 100}>{pacing}</Pacing>)
+        {
+          !!pacing && (
+            <span>(<Pacing red={Number(pacing.split("%")[0]) < 100}>{pacing}</Pacing>)</span>
+          )
+        }
       </ProjectedSpend>
     )
 

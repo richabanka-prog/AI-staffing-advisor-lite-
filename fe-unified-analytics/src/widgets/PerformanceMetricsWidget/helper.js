@@ -19,7 +19,7 @@ export const parseColumns = (data) => {
 
 const METRICS_KEYS = {
   NAME: "name",
-  BUDGET: "budget_converted",
+  BUDGET: "budget",
   SPEND: "view_combined_event.Spend_converted",
   CLICKS: "view_combined_event.Clicks",
   CPC: "view_combined_event.CPC_converted",
@@ -72,7 +72,7 @@ export const parseMetricsData = (data, currencyKey) => {
         d[METRICS_KEYS.PROJECTED_SPEND]?.value,
         currencyKey
       ),
-      pacing: formatNumber(d[METRICS_KEYS.PACING]?.value),
+      pacing: d[METRICS_KEYS.PACING].rendered,
       campaignId: d[METRICS_KEYS.CAMPAIGN_ID]?.value,
     }));
 };
