@@ -56,9 +56,9 @@ export const parseOverviewData = (data) => {
       if (displayKey.includes("Spend")) {
         overviewObj["descriptionImgSrc"] =
           diffObj.value >= 0 ? greenUp : redDown;
-        overviewObj["description"] = `${
-          diffObj.value >= 0 ? "Overpacing" : "Underpacing"
-        } by ${convertNegativePercentageToPositive(diffObj.rendered)}`;
+        overviewObj["description"] = `${convertNegativePercentageToPositive(
+          diffObj.rendered
+        )} from previous period `;
       } else {
         overviewObj["descriptionImgSrc"] =
           diffObj.value >= 0 ? redUp : greenDown;
