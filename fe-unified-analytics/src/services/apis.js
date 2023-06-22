@@ -27,11 +27,14 @@ export const getHierarchyData = () => {
   });
 };
 
-export const getEntityCount = (payload) => {
-  return fnaDashboardClient.post("/entity-count/summary", payload,
-  {
-    headers: {
-      accessToken: localStorage.getItem("accessToken"),
-    },
-  });
+export const getEntityCount = (payload, pageType) => {
+  return fnaDashboardClient.post(
+    `/entity-count/summary?pageType=${pageType}`,
+    payload,
+    {
+      headers: {
+        accessToken: localStorage.getItem("accessToken"),
+      },
+    }
+  );
 };

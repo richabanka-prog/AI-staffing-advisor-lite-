@@ -56,7 +56,7 @@ import { onFilterChangeInViewMore } from "../../Filters";
 import HiringFunnelWidget from "../../widgets/HiringFunnelWidget";
 import TimeDistributionWidget from "../../widgets/TimeDistributionWidget";
 import GeographicDistributionWidget from "../../widgets/GeographicDistributionWidget";
-import { getEntityCountPayload } from "./helpers";
+import { getEntityCountPayload, getPageType } from "./helpers";
 
 function MainApp() {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -118,7 +118,12 @@ function MainApp() {
       campaignId,
       jobGroupId,
     });
-    const entityCountData = await fetchEntityCountData(payload);
+    const pageType = getPageType({
+      clientId,
+      campaignId,
+      jobGroupId,
+    });
+    const entityCountData = await fetchEntityCountData(payload, pageType);
     setEntityCountData(entityCountData);
   }
 
@@ -188,21 +193,21 @@ function MainApp() {
         toggleDialog(true);
       }
       if (event.data?.type === "filter") {
-        let agencyId, clientId
-        let campaignId = event.data.payload[LOOKER_FILTER_KEYS.CAMPAIGN_ID]
+        let agencyId, clientId;
+        let campaignId = event.data.payload[LOOKER_FILTER_KEYS.CAMPAIGN_ID];
         for (let item of hierarchyData) {
           const clients = item.clients;
-          const client = clients.find(cl => {
+          const client = clients.find((cl) => {
             const campaigns = cl.campaigns;
-            return !!campaigns.find(c => c.id === campaignId)
-          })
+            return !!campaigns.find((c) => c.id === campaignId);
+          });
           if (!!client) {
-            clientId = client.id
-            agencyId = item.id
+            clientId = client.id;
+            agencyId = item.id;
             break;
           }
         }
-        console.log({ clientId, agencyId, campaignId })
+        console.log({ clientId, agencyId, campaignId });
         console.log("Updating global filters", event.data);
         const params = Object.fromEntries([...searchParams]);
         if (!!clientId && !!agencyId && !!campaignId) {
@@ -211,8 +216,8 @@ function MainApp() {
             [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
             [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
             [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-            [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.campaign?.id
-          })
+            [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.campaign?.id,
+          });
         }
       }
     };
