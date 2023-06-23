@@ -13,7 +13,6 @@ const ENTITY_KEYS = {
   JOB_STATS: "jobStats",
   TOTAL_JOBS: "totalJobCount",
   SPONSORED_JOBS: "sponsoredJobCount",
-  TOTAL_PUBLISHERS: "totalPublishers",
 };
 
 const getTotalClients = (entityCountData) =>
@@ -97,14 +96,6 @@ const getInstanceStats = (entityCountData) => [
       },
     ],
   },
-  // {
-  //   list: [
-  //     {
-  //       label: "Total Publishers",
-  //       value: getTotalPublishers(entityCountData),
-  //     },
-  //   ],
-  // },
 ];
 
 const getClientStats = (entityCountData) => [
@@ -144,14 +135,6 @@ const getClientStats = (entityCountData) => [
       },
     ],
   },
-  // {
-  //   list: [
-  //     {
-  //       label: "Total Publishers",
-  //       value: getTotalPublishers(entityCountData),
-  //     },
-  //   ],
-  // },
 ];
 
 const getCampaignStats = (entityCountData) => [
@@ -183,14 +166,6 @@ const getCampaignStats = (entityCountData) => [
       },
     ],
   },
-  // {
-  //   list: [
-  //     {
-  //       label: "Total Publishers",
-  //       value: getTotalPublishers(entityCountData),
-  //     },
-  //   ],
-  // },
 ];
 
 const getJobGroupStats = (entityCountData) => [
@@ -206,14 +181,6 @@ const getJobGroupStats = (entityCountData) => [
       },
     ],
   },
-  // {
-  //   list: [
-  //     {
-  //       label: "Total Publishers",
-  //       value: getTotalPublishers(entityCountData),
-  //     },
-  //   ],
-  // },
 ];
 
 export const getStats = ({ lookerFilter, entityCountData }) => {
