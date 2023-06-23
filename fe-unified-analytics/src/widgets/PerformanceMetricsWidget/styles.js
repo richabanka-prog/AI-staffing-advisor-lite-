@@ -53,11 +53,10 @@ export const Body = styled.div`
   border: 1px solid #EDF2F7
 `;
 export const ProjectedSpend = styled.div`
-  /* display: flex; */
   color: #374151;
   font-weight: 400;
   font-size: 0.9rem;
 `;
 export const Pacing = styled.span`
-  color: ${props => props.red ? "#EF5350" : "inherit"};
+  color: ${props => props.color};
 `;

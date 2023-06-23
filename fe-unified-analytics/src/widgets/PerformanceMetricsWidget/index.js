@@ -78,12 +78,19 @@ const PerformanceMetrics = ({
   const getProjectedSpend = useCallback((data) => {
     if (data.projectedSpend === "N/A") return "-";
     const { projectedSpend, pacing } = data;
+    const pacingNum = Number(pacing.split("%")[0]);
+    let color = (() => {
+      if (pacingNum < 70 || pacingNum > 105) return "#E06553";
+      if ((pacingNum > 70 && pacingNum <= 85) || (pacingNum > 100 && pacingNum <= 105)) return "#EC9135"
+      if (pacingNum > 85 && pacingNum <= 100) return "#5D9D52";
+    })()
+    console.log({ color })
     return (
       <ProjectedSpend>
         {projectedSpend}&nbsp;
         {
           !!pacing && (
-            <span>(<Pacing red={Number(pacing.split("%")[0]) < 100}>{pacing}</Pacing>)</span>
+            <span>(<Pacing color={color}>{pacing}</Pacing>)</span>
           )
         }
       </ProjectedSpend>
