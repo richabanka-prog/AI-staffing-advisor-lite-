@@ -17,7 +17,7 @@ import {
   LegendContainer
 } from "./styles";
 import { Text } from "../../components/common/Title/styles";
-import { DATE_OPTIONS, TREND_ANALYSIS_PERIOD_COMPARE_OPTIONS } from "../../constants/AppConstants";
+import { DATE_OPTIONS } from "../../constants/AppConstants";
 import EmptyText from "../../components/common/EmptyText";
 
 const getTrendsAnalysisLegend = (option) => {
@@ -126,7 +126,7 @@ const TrendAnalysis = ({
           <span className="l1" />
           <span>Compare:&nbsp;</span>
           <Dropdown
-            options={TREND_ANALYSIS_PERIOD_COMPARE_OPTIONS}
+            options={options?.period}
             idKey="value"
             valueKey="display"
             selected={periodCompareOption}
@@ -139,10 +139,10 @@ const TrendAnalysis = ({
   }, [periodCompareOption, onCompareChange, filters?.date])
 
   useEffect(() => {
-    if (options?.length) {
-      setTrendAnalysisOption(options[0]);
+    if (options?.metric?.length) {
+      setTrendAnalysisOption(options.metrics[0]);
     }
-  }, [options]);
+  }, [options?.metrics]);
 
   useEffect(() => {
     if (filters?.period) {
@@ -158,7 +158,7 @@ const TrendAnalysis = ({
           <HeaderLeft>
             <Title text="Period over period comparison on" />
             <Dropdown
-              options={options}
+              options={options?.metrics}
               idKey="key"
               valueKey="display"
               selected={trendAnalysisOption}
