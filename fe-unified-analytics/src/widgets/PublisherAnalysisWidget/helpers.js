@@ -15,7 +15,9 @@ export const isNullData = (data, key) => {
     return true;
   }
 
-  return data.every((item) => item[key].value === 0 || item[key].value === null);
+  return data.every(
+    (item) => item[key].value === 0 || item[key].value === null
+  );
 };
 
 export const parseData = (data, sortKey) => {
@@ -23,7 +25,6 @@ export const parseData = (data, sortKey) => {
 };
 
 export const getLegends = (data, nameKey, valueKey) => {
-  console.log({ nameKey, valueKey })
   return data
     .filter((pub) => !!pub[valueKey])
     .map((pub, i) => ({
@@ -99,7 +100,9 @@ export const constructChart = (
   if (data.every((item) => item[valueKey1] === null)) {
     return null;
   }
-  const sortedByKey2 = [...data].sort((a, b) => a[valueKey2].value - b[valueKey2].value);
+  const sortedByKey2 = [...data].sort(
+    (a, b) => a[valueKey2].value - b[valueKey2].value
+  );
   const min = sortedByKey2[0][valueKey2].value || 0;
   const max = sortedByKey2[sortedByKey2.length - 1][valueKey2].value || 0;
   const chunk = (max - min) / 5;
@@ -125,7 +128,9 @@ export const constructChart = (
       formatter: function () {
         const name = this.key;
         const value1 = this.y;
-        const value2 = data.find((item) => item[publisherKey].value === name)[valueKey2].value;
+        const value2 = data.find((item) => item[publisherKey].value === name)[
+          valueKey2
+        ].value;
 
         const series = [
           {
@@ -172,7 +177,7 @@ export const constructChart = (
           z:
             pub[valueKey2].value > 0
               ? circles.length -
-              circles.findIndex((item) => pub[valueKey2].value > item)
+                circles.findIndex((item) => pub[valueKey2].value > item)
               : 1,
           color: COLORS[i],
         })),
