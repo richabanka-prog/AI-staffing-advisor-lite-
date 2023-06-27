@@ -52,7 +52,7 @@ const GeographicDistributionWidget = ({
   const [filter, setFilter] = useState(null);
   const [chartOptions, setChartOptions] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const countriesList = useMemo(() => getCountriesList(data), [data]);
+  const countriesList = useMemo(() => getCountriesList(data, config?.countryTargetKey), [data, config?.countryTargetKey]);
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [isCountryDropdownOpen, toggleCountryDropdown] = useState(false);
 
@@ -160,8 +160,8 @@ const GeographicDistributionWidget = ({
               filter.targetKey,
               filter.valueKey,
               filter.display,
-              config.countryKey,
-              config.stateKey
+              config.countryTargetKey,
+              config.stateTargetKey
             );
           }
         } else if (!!filters) {

@@ -31297,1182 +31297,155 @@ export const RATIONAL_DISTRIBUTION = [
 
 export const GEOGRAPHIC_DISTRIBUTION = [
     {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
+        "normalised_loc_stats.joveo_state": {
             "value": "California"
         },
-        "view_tracking_event.Clicks": {
-            "value": 246081,
-            "rendered": "246,081"
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
         },
-        "view_tracking_event.Applies": {
-            "value": 32210,
-            "rendered": "32,210"
+        "normalised_loc_stats.hc_key": {
+            "value": "us-ca",
+            "filterable_value": "\"us-ca\""
         },
-        "view_tracking_event.Spend": {
-            "value": 201426.5904584746,
-            "rendered": "201,426.5904584746"
+        "normalised_loc_stats.clicks": {
+            "value": 430104,
+            "rendered": "430,104"
         },
-        "view_tracking_event.Hires": {
-            "value": 0
+        "normalised_loc_stats.applies": {
+            "value": 53657,
+            "rendered": "53,657"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 117
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 329125.47250591853,
+            "rendered": "329,125.47250591853"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "$"
         }
     },
     {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Texas"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 207289,
-            "rendered": "207,289"
-        },
-        "view_tracking_event.Applies": {
-            "value": 29515,
-            "rendered": "29,515"
-        },
-        "view_tracking_event.Spend": {
-            "value": 155495.56319189045,
-            "rendered": "155,495.56319189045"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Florida"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 174409,
-            "rendered": "174,409"
-        },
-        "view_tracking_event.Applies": {
-            "value": 25424,
-            "rendered": "25,424"
-        },
-        "view_tracking_event.Spend": {
-            "value": 106540.09530820478,
-            "rendered": "106,540.09530820478"
-        },
-        "view_tracking_event.Hires": {
-            "value": 2
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "North Carolina"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 133784,
-            "rendered": "133,784"
-        },
-        "view_tracking_event.Applies": {
-            "value": 22249,
-            "rendered": "22,249"
-        },
-        "view_tracking_event.Spend": {
-            "value": 42451.64655518955,
-            "rendered": "42,451.64655518955"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "New York"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 130949,
-            "rendered": "130,949"
-        },
-        "view_tracking_event.Applies": {
-            "value": 17106,
-            "rendered": "17,106"
-        },
-        "view_tracking_event.Spend": {
-            "value": 114263.85812517139,
-            "rendered": "114,263.85812517139"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Arizona"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 109391,
-            "rendered": "109,391"
-        },
-        "view_tracking_event.Applies": {
-            "value": 14454,
-            "rendered": "14,454"
-        },
-        "view_tracking_event.Spend": {
-            "value": 94179.49136791084,
-            "rendered": "94,179.49136791084"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Georgia"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 82708,
-            "rendered": "82,708"
-        },
-        "view_tracking_event.Applies": {
-            "value": 13434,
-            "rendered": "13,434"
-        },
-        "view_tracking_event.Spend": {
-            "value": 51983.187221244705,
-            "rendered": "51,983.187221244705"
-        },
-        "view_tracking_event.Hires": {
-            "value": 1
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Pennsylvania"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 78929,
-            "rendered": "78,929"
-        },
-        "view_tracking_event.Applies": {
-            "value": 9614,
-            "rendered": "9,614"
-        },
-        "view_tracking_event.Spend": {
-            "value": 38731.19227879707,
-            "rendered": "38,731.19227879707"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Ohio"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 76104,
-            "rendered": "76,104"
-        },
-        "view_tracking_event.Applies": {
-            "value": 11195,
-            "rendered": "11,195"
-        },
-        "view_tracking_event.Spend": {
-            "value": 49799.64790790768,
-            "rendered": "49,799.64790790768"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "New Jersey"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 74674,
-            "rendered": "74,674"
-        },
-        "view_tracking_event.Applies": {
-            "value": 10789,
-            "rendered": "10,789"
-        },
-        "view_tracking_event.Spend": {
-            "value": 52696.03512662423,
-            "rendered": "52,696.03512662423"
-        },
-        "view_tracking_event.Hires": {
-            "value": 1
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Illinois"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 74257,
-            "rendered": "74,257"
-        },
-        "view_tracking_event.Applies": {
-            "value": 9179,
-            "rendered": "9,179"
-        },
-        "view_tracking_event.Spend": {
-            "value": 47677.23129703378,
-            "rendered": "47,677.23129703378"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Virginia"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 64476,
-            "rendered": "64,476"
-        },
-        "view_tracking_event.Applies": {
-            "value": 7274,
-            "rendered": "7,274"
-        },
-        "view_tracking_event.Spend": {
-            "value": 94515.87994264482,
-            "rendered": "94,515.87994264482"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "South Carolina"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 56915,
-            "rendered": "56,915"
-        },
-        "view_tracking_event.Applies": {
-            "value": 10968,
-            "rendered": "10,968"
-        },
-        "view_tracking_event.Spend": {
-            "value": 27300.93637186515,
-            "rendered": "27,300.93637186515"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Tennessee"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 51211,
-            "rendered": "51,211"
-        },
-        "view_tracking_event.Applies": {
-            "value": 9095,
-            "rendered": "9,095"
-        },
-        "view_tracking_event.Spend": {
-            "value": 42688.79203603086,
-            "rendered": "42,688.79203603086"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Indiana"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 49672,
-            "rendered": "49,672"
-        },
-        "view_tracking_event.Applies": {
-            "value": 8985,
-            "rendered": "8,985"
-        },
-        "view_tracking_event.Spend": {
-            "value": 48093.4845511665,
-            "rendered": "48,093.4845511665"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Michigan"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 46513,
-            "rendered": "46,513"
-        },
-        "view_tracking_event.Applies": {
-            "value": 7430,
-            "rendered": "7,430"
-        },
-        "view_tracking_event.Spend": {
-            "value": 27037.60371093801,
-            "rendered": "27,037.60371093801"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Minnesota"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 38896,
-            "rendered": "38,896"
-        },
-        "view_tracking_event.Applies": {
-            "value": 5003,
-            "rendered": "5,003"
-        },
-        "view_tracking_event.Spend": {
-            "value": 15818.973827584938,
-            "rendered": "15,818.973827584938"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Nevada"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 37470,
-            "rendered": "37,470"
-        },
-        "view_tracking_event.Applies": {
-            "value": 9011,
-            "rendered": "9,011"
-        },
-        "view_tracking_event.Spend": {
-            "value": 25743.436110036488,
-            "rendered": "25,743.436110036488"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Massachusetts"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 37110,
-            "rendered": "37,110"
-        },
-        "view_tracking_event.Applies": {
-            "value": 3688,
-            "rendered": "3,688"
-        },
-        "view_tracking_event.Spend": {
-            "value": 24209.399555321208,
-            "rendered": "24,209.399555321208"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Washington"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 36762,
-            "rendered": "36,762"
-        },
-        "view_tracking_event.Applies": {
-            "value": 3588,
-            "rendered": "3,588"
-        },
-        "view_tracking_event.Spend": {
-            "value": 32892.83369847359,
-            "rendered": "32,892.83369847359"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Missouri"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 32881,
-            "rendered": "32,881"
-        },
-        "view_tracking_event.Applies": {
-            "value": 4531,
-            "rendered": "4,531"
-        },
-        "view_tracking_event.Spend": {
-            "value": 15537.503254619258,
-            "rendered": "15,537.503254619258"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Maryland"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 30867,
-            "rendered": "30,867"
-        },
-        "view_tracking_event.Applies": {
-            "value": 4013,
-            "rendered": "4,013"
-        },
-        "view_tracking_event.Spend": {
-            "value": 19646.64397884997,
-            "rendered": "19,646.64397884997"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Oregon"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 28099,
-            "rendered": "28,099"
-        },
-        "view_tracking_event.Applies": {
-            "value": 2952,
-            "rendered": "2,952"
-        },
-        "view_tracking_event.Spend": {
-            "value": 14114.845920678781,
-            "rendered": "14,114.845920678781"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Connecticut"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 27129,
-            "rendered": "27,129"
-        },
-        "view_tracking_event.Applies": {
-            "value": 3411,
-            "rendered": "3,411"
-        },
-        "view_tracking_event.Spend": {
-            "value": 15652.136784747407,
-            "rendered": "15,652.136784747407"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Colorado"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 26975,
-            "rendered": "26,975"
-        },
-        "view_tracking_event.Applies": {
-            "value": 2934,
-            "rendered": "2,934"
-        },
-        "view_tracking_event.Spend": {
-            "value": 22426.772586928637,
-            "rendered": "22,426.772586928637"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Alabama"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 26336,
-            "rendered": "26,336"
-        },
-        "view_tracking_event.Applies": {
-            "value": 3658,
-            "rendered": "3,658"
-        },
-        "view_tracking_event.Spend": {
-            "value": 17797.3142108208,
-            "rendered": "17,797.3142108208"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Kansas"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 22828,
-            "rendered": "22,828"
-        },
-        "view_tracking_event.Applies": {
-            "value": 1529,
-            "rendered": "1,529"
-        },
-        "view_tracking_event.Spend": {
-            "value": 53882.65211106913,
-            "rendered": "53,882.65211106913"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Wisconsin"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 21057,
-            "rendered": "21,057"
-        },
-        "view_tracking_event.Applies": {
-            "value": 2424,
-            "rendered": "2,424"
-        },
-        "view_tracking_event.Spend": {
-            "value": 11232.583078525302,
-            "rendered": "11,232.583078525302"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Kentucky"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 20847,
-            "rendered": "20,847"
-        },
-        "view_tracking_event.Applies": {
-            "value": 2569,
-            "rendered": "2,569"
-        },
-        "view_tracking_event.Spend": {
-            "value": 12851.195563461692,
-            "rendered": "12,851.195563461692"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Oklahoma"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 19609,
-            "rendered": "19,609"
-        },
-        "view_tracking_event.Applies": {
-            "value": 1998,
-            "rendered": "1,998"
-        },
-        "view_tracking_event.Spend": {
-            "value": 13737.413106966158,
-            "rendered": "13,737.413106966158"
-        },
-        "view_tracking_event.Hires": {
-            "value": 1
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Louisiana"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 18758,
-            "rendered": "18,758"
-        },
-        "view_tracking_event.Applies": {
-            "value": 2868,
-            "rendered": "2,868"
-        },
-        "view_tracking_event.Spend": {
-            "value": 12073.82714621949,
-            "rendered": "12,073.82714621949"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Iowa"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 18177,
-            "rendered": "18,177"
-        },
-        "view_tracking_event.Applies": {
-            "value": 1764,
-            "rendered": "1,764"
-        },
-        "view_tracking_event.Spend": {
-            "value": 13466.169354011661,
-            "rendered": "13,466.169354011661"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Utah"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 16046,
-            "rendered": "16,046"
-        },
-        "view_tracking_event.Applies": {
-            "value": 1637,
-            "rendered": "1,637"
-        },
-        "view_tracking_event.Spend": {
-            "value": 10645.49934322099,
-            "rendered": "10,645.49934322099"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Washington, D.C.",
-            "filterable_value": "\"Washington, D.C.\""
-        },
-        "view_tracking_event.Clicks": {
-            "value": 10252,
-            "rendered": "10,252"
-        },
-        "view_tracking_event.Applies": {
-            "value": 1691,
-            "rendered": "1,691"
-        },
-        "view_tracking_event.Spend": {
-            "value": 5698.111833729801,
-            "rendered": "5,698.111833729801"
-        },
-        "view_tracking_event.Hires": {
-            "value": 1
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Delaware"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 9913,
-            "rendered": "9,913"
-        },
-        "view_tracking_event.Applies": {
-            "value": 1447,
-            "rendered": "1,447"
-        },
-        "view_tracking_event.Spend": {
-            "value": 4056.4976100394265,
-            "rendered": "4,056.4976100394265"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Mississippi"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 9803,
-            "rendered": "9,803"
-        },
-        "view_tracking_event.Applies": {
-            "value": 1201,
-            "rendered": "1,201"
-        },
-        "view_tracking_event.Spend": {
-            "value": 7971.193694921534,
-            "rendered": "7,971.193694921534"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Arkansas"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 8995,
-            "rendered": "8,995"
-        },
-        "view_tracking_event.Applies": {
-            "value": 1290,
-            "rendered": "1,290"
-        },
-        "view_tracking_event.Spend": {
-            "value": 5698.072362181908,
-            "rendered": "5,698.072362181908"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "New Mexico"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 8215,
-            "rendered": "8,215"
-        },
-        "view_tracking_event.Applies": {
-            "value": 998
-        },
-        "view_tracking_event.Spend": {
-            "value": 3671.4178206638703,
-            "rendered": "3,671.4178206638703"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "New Hampshire"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 7604,
-            "rendered": "7,604"
-        },
-        "view_tracking_event.Applies": {
-            "value": 951
-        },
-        "view_tracking_event.Spend": {
-            "value": 2865.6355513355466,
-            "rendered": "2,865.6355513355466"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Idaho"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 4775,
-            "rendered": "4,775"
-        },
-        "view_tracking_event.Applies": {
-            "value": 295
-        },
-        "view_tracking_event.Spend": {
-            "value": 2766.2066422868706,
-            "rendered": "2,766.2066422868706"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Nebraska"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 4438,
-            "rendered": "4,438"
-        },
-        "view_tracking_event.Applies": {
-            "value": 304
-        },
-        "view_tracking_event.Spend": {
-            "value": 2195.6722160105132,
-            "rendered": "2,195.6722160105132"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "West Virginia"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 4159,
-            "rendered": "4,159"
-        },
-        "view_tracking_event.Applies": {
-            "value": 570
-        },
-        "view_tracking_event.Spend": {
-            "value": 1655.1997299008829,
-            "rendered": "1,655.1997299008829"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Maine"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 3986,
-            "rendered": "3,986"
-        },
-        "view_tracking_event.Applies": {
-            "value": 331
-        },
-        "view_tracking_event.Spend": {
-            "value": 1616.8284303893033,
-            "rendered": "1,616.8284303893033"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Rhode Island"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 3240,
-            "rendered": "3,240"
-        },
-        "view_tracking_event.Applies": {
-            "value": 278
-        },
-        "view_tracking_event.Spend": {
-            "value": 1246.6645335992002,
-            "rendered": "1,246.6645335992002"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Montana"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 3142,
-            "rendered": "3,142"
-        },
-        "view_tracking_event.Applies": {
-            "value": 169
-        },
-        "view_tracking_event.Spend": {
-            "value": 1958.6546425020579,
-            "rendered": "1,958.6546425020579"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Hawaii"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 3006,
-            "rendered": "3,006"
-        },
-        "view_tracking_event.Applies": {
-            "value": 142
-        },
-        "view_tracking_event.Spend": {
-            "value": 1575.241067275461,
-            "rendered": "1,575.241067275461"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Wyoming"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 2841,
-            "rendered": "2,841"
-        },
-        "view_tracking_event.Applies": {
-            "value": 613
-        },
-        "view_tracking_event.Spend": {
-            "value": 1440.8240910387467,
-            "rendered": "1,440.8240910387467"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Vermont"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 2722,
-            "rendered": "2,722"
-        },
-        "view_tracking_event.Applies": {
-            "value": 366
-        },
-        "view_tracking_event.Spend": {
-            "value": 932.3126306431059
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "Alaska"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 1988,
-            "rendered": "1,988"
-        },
-        "view_tracking_event.Applies": {
-            "value": 160
-        },
-        "view_tracking_event.Spend": {
-            "value": 1239.7672504756092,
-            "rendered": "1,239.7672504756092"
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "South Dakota"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 1877,
-            "rendered": "1,877"
-        },
-        "view_tracking_event.Applies": {
-            "value": 160
-        },
-        "view_tracking_event.Spend": {
-            "value": 909.3275347333954
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
-            "value": "North Dakota"
-        },
-        "view_tracking_event.Clicks": {
-            "value": 1429,
-            "rendered": "1,429"
-        },
-        "view_tracking_event.Applies": {
-            "value": 90
-        },
-        "view_tracking_event.Spend": {
-            "value": 757.2486958753628
-        },
-        "view_tracking_event.Hires": {
-            "value": 0
-        }
-    },
-    {
-        "loc_normalisation.joveo_country": {
-            "value": "United States"
-        },
-        "loc_normalisation.joveo_state": {
+        "normalised_loc_stats.joveo_state": {
+            "value": "",
+            "filterable_value": "EMPTY"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "",
+            "filterable_value": "EMPTY"
+        },
+        "normalised_loc_stats.hc_key": {
             "value": null,
             "filterable_value": "NULL"
         },
-        "view_tracking_event.Clicks": {
+        "normalised_loc_stats.clicks": {
+            "value": 400326,
+            "rendered": "400,326"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 174002,
+            "rendered": "174,002"
+        },
+        "normalised_loc_stats.hires": {
             "value": 0
         },
-        "view_tracking_event.Applies": {
+        "normalised_loc_stats.Spend_converted": {
+            "value": 144031.38080443806,
+            "rendered": "144,031.38080443806"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "$"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Fribourg"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Switzerland"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ch-fr",
+            "filterable_value": "\"ch-fr\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 370862,
+            "rendered": "370,862"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 16196,
+            "rendered": "16,196"
+        },
+        "normalised_loc_stats.hires": {
             "value": 0
         },
-        "view_tracking_event.Spend": {
-            "value": 0,
-            "filterable_value": "0.0"
+        "normalised_loc_stats.Spend_converted": {
+            "value": 253669.58434820338,
+            "rendered": "253,669.58434820338"
         },
-        "view_tracking_event.Hires": {
+        "normalised_loc_stats.currency": {
+            "value": "$"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Zurich"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Switzerland"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ch-zh",
+            "filterable_value": "\"ch-zh\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 337862,
+            "rendered": "337,862"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 11476,
+            "rendered": "11,476"
+        },
+        "normalised_loc_stats.hires": {
             "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 256917.58258900206,
+            "rendered": "256,917.58258900206"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "$"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Texas"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-tx",
+            "filterable_value": "\"us-tx\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 314652,
+            "rendered": "314,652"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 57462,
+            "rendered": "57,462"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 174610.6665938356,
+            "rendered": "174,610.6665938356"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "$"
         }
     }
 ]
