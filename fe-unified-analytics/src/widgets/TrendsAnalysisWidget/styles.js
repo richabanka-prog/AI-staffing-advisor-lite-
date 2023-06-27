@@ -1,12 +1,11 @@
 import styled from "styled-components";
 
-export const CompareContainer = styled.div`
-  width: 100%;
-  background: #ffffff;
-  border-radius: 0.5rem;
-  padding: 0.5rem;
-  position: relative;
+export const TrendsAnalysisContainer = styled.div`
+  padding: 0 1rem;
+  background-color: white;
   grid-area: seven;
+  max-height: 500px;
+  border-radius: 0.5rem;
 `;
 
 export const EmptyContainer = styled.div`
@@ -56,12 +55,6 @@ export const Legend = styled.span`
   align-items: center;
   gap: 0.8rem;
 
-  div {
-    display: flex;
-    align-items: center;
-    gap: 0.3rem;
-  }
-
   .l1 {
     width: 0.8rem;
     height: 0.8rem;
@@ -77,6 +70,12 @@ export const Legend = styled.span`
     background-color: #3e5193;
   }
 `;
+
+export const LegendContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`
 
 export const Link = styled.a`
   color: #283593;
