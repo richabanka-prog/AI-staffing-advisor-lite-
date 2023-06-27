@@ -49,7 +49,8 @@ const parseDataForCountry = (
         (i) =>
           i.properties["woe-name"] === item[stateKey].value ||
           i.properties["woe-label"] === item[stateKey].value ||
-          i.properties["alt-name"] === item[stateKey].value
+          i.properties["alt-name"] === item[stateKey].value ||
+          i.properties["hc-key"] === item["normalised_loc_stats.hc_key"].value
       );
       if (stateObj) {
         return {
@@ -58,7 +59,8 @@ const parseDataForCountry = (
             (i) =>
               i.properties["woe-name"] === item[stateKey].value ||
               i.properties["woe-label"] === item[stateKey].value ||
-              i.properties["alt-name"] === item[stateKey].value
+              i.properties["alt-name"] === item[stateKey].value ||
+              i.properties["hc-key"] === item["normalised_loc_stats.hc_key"].value
           ).properties["hc-key"],
           value: item[targetKey][valueKey],
           color: item[targetKey][valueKey] === 0 ? MIN_COLOR : "",
@@ -239,9 +241,7 @@ export const getCountriesList = (data, countryKey) => {
     .reduce((acc, curr) => {
       const countryValue = curr[countryKey].value;
       if (
-        !!countryValue &&
-        countryValue === "United States" &&
-        !acc.includes(countryValue)
+        !!countryValue && !acc.includes(countryValue)
       ) {
         acc.push(countryValue);
       }
