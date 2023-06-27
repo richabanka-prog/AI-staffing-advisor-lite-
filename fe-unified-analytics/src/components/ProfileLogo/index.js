@@ -170,9 +170,7 @@ const ProfileLogo = ({
         {
           text: "English",
           isSelected: true,
-          onClick: () => {
-            console.log("Clicked English");
-          },
+          onClick: () => {},
         },
       ],
     },

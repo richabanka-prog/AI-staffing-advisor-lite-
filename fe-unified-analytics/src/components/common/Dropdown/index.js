@@ -17,7 +17,7 @@ const Dropdown = ({
   showSelected = true,
   isOpen = false,
   onChange,
-  onClose = () => { },
+  onClose = () => {},
   displayFormatter = (value) => value,
   customOptionsContainerStyle = {},
   customOptionStyle = {},
@@ -27,7 +27,6 @@ const Dropdown = ({
 
   const displayValue = useMemo(() => {
     if (!!selected) {
-      console.log({ options, selected })
       return options.find((option) => option[valueKey] === selected[valueKey])[
         valueKey
       ];
@@ -37,41 +36,39 @@ const Dropdown = ({
 
   useEffect(() => {
     if (isOpen) {
-      toggleDropdown(true)
+      toggleDropdown(true);
     }
-  }, [isOpen])
+  }, [isOpen]);
 
   useOnClickOutside(wrapperRef, () => {
     if (isDropdownActive) {
       toggleDropdown(false);
-      onClose()
+      onClose();
     }
   });
 
   return (
     <DropdownContainer className={className ? className : ""} ref={wrapperRef}>
-      {
-        showSelected && (
-          <Button
-            active={isDropdownActive}
-            onClick={() => {
-              if (isDropdownActive) {
-                onClose()
-              }
-              toggleDropdown(!isDropdownActive)
-            }}
-          >
-            <Tooltip text={displayValue} position="bottom">
-              {typeof displayFormatter(displayValue) === "string"
-                ? displayValue.length > 25
-                  ? `${displayValue.substring(0, 25)}...`
-                  : displayValue
-                : displayFormatter(displayValue)}
-            </Tooltip>
-            <img src={arrowDownSolid} alt="down arrow" />
-          </Button>
-        )
-      }
+      {showSelected && (
+        <Button
+          active={isDropdownActive}
+          onClick={() => {
+            if (isDropdownActive) {
+              onClose();
+            }
+            toggleDropdown(!isDropdownActive);
+          }}
+        >
+          <Tooltip text={displayValue} position="bottom">
+            {typeof displayFormatter(displayValue) === "string"
+              ? displayValue.length > 25
+                ? `${displayValue.substring(0, 25)}...`
+                : displayValue
+              : displayFormatter(displayValue)}
+          </Tooltip>
+          <img src={arrowDownSolid} alt="down arrow" />
+        </Button>
+      )}
       {isDropdownActive && (
         <OptionsContainer style={customOptionsContainerStyle}>
           {options.map((option) => (
