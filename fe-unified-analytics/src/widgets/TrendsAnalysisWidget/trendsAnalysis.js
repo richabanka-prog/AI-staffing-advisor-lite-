@@ -1,7 +1,6 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
-import styled from "styled-components";
 import { differenceInDays, sub, format } from "date-fns";
 
 import Title from "../../components/common/Title";
@@ -9,26 +8,17 @@ import Dropdown from "../../components/common/Dropdown";
 
 import { constructChart } from "./trendsAnalysis.helper";
 import {
+  TrendsAnalysisContainer,
   EmptyContainer,
   HeaderLeft,
   HeaderContainer,
   Legend,
   TextContainer,
+  LegendContainer
 } from "./styles";
 import { Text } from "../../components/common/Title/styles";
-import { DATE_OPTIONS } from "../../constants/AppConstants";
+import { DATE_OPTIONS, TREND_ANALYSIS_PERIOD_COMPARE_OPTIONS } from "../../constants/AppConstants";
 import EmptyText from "../../components/common/EmptyText";
-
-//For looker customisation
-const TrendsAnalysisContainer = styled.div`
-  padding: 0 1rem;
-  background-color: white;
-  /* flex: 1; */
-  grid-area: seven;
-  max-height: 500px;
-  /* border: 1px solid rgb(226, 232, 240); */
-  border-radius: 0.5rem;
-`;
 
 const getTrendsAnalysisLegend = (option) => {
   return (
@@ -37,54 +27,6 @@ const getTrendsAnalysisLegend = (option) => {
     </Legend>
   );
 };
-
-const getPeriodCompareLegend = (option, dateFilter) => {
-  let periodString = "";
-  let dateFilterStr = "";
-  if (!!dateFilter) {
-    if (dateFilter === "this month to day") {
-      const option = DATE_OPTIONS.find((item) => item.key === "this month");
-      dateFilterStr = option.getDateFilterString();
-    } else {
-      dateFilterStr = dateFilter;
-    }
-    const [d1, d2] = dateFilterStr.split(" to ");
-    const date1 = new Date(d1.split(" ")[0]);
-    const date2 = new Date(d2.split(" ")[0]);
-    const diff = differenceInDays(date2, date1) + 1;
-    const start = sub(date1, { days: diff });
-    const end = sub(date2, { days: diff });
-    periodString = `${format(start, "dd MMM")} - ${format(
-      end,
-      "dd MMM"
-    )}, ${end.getFullYear()}`;
-  }
-
-  return (
-    <Legend>
-      <div>
-        <span className="l1" />
-        &nbsp;
-        <span>Compare:&nbsp;</span> {option} &nbsp;{periodString}
-      </div>
-    </Legend>
-  );
-};
-
-const PERIOD_COMPARE_OPTIONS = [
-  {
-    id: 1,
-    value: `Preceding period 
-  (match day of week)`,
-  },
-  {
-    id: 2,
-    value: `Same period last year
-  (match day of week)`,
-  },
-  { id: 3, value: "Preceding period" },
-  { id: 4, value: "Same period last year" },
-];
 
 const CUSTOM_OPTION_STYLE = {
   width: "auto",
@@ -107,20 +49,24 @@ const getDateRangeString = (label, dateFilterString) => {
 const TrendAnalysis = ({
   data: trendAnalysisData,
   options,
-  appliedDateFilter,
+  filters,
   onFilterChange,
 }) => {
   const [trendAnalysisOption, setTrendAnalysisOption] = useState(null);
-  const [periodcompareOption, setPeriodCompareOption] = useState(
-    PERIOD_COMPARE_OPTIONS[0]
-  );
+  const [periodCompareOption, setPeriodCompareOption] = useState(null);
 
-  const onOptionChange = (option) => {
+  const onMetricChange = (option) => {
     setTrendAnalysisOption(option);
-    if (onFilterChange) {
-      onFilterChange(option);
-    }
   };
+
+  const onCompareChange = useCallback((option) => {
+    setPeriodCompareOption(option);
+    if (onFilterChange) {
+      onFilterChange({
+        periodSelection: option.value
+      });
+    }
+  }, [onFilterChange])
 
   const chartOptions = useMemo(() => {
     if (trendAnalysisData?.length && trendAnalysisOption?.key) {
@@ -134,8 +80,8 @@ const TrendAnalysis = ({
   }, [trendAnalysisData, trendAnalysisOption]);
 
   const dateString = useMemo(() => {
-    if (!!appliedDateFilter) {
-      if (appliedDateFilter === "this month to day") {
+    if (!!filters?.date) {
+      if (filters.date === "this month to day") {
         const option = DATE_OPTIONS.find((item) => item.key === "this month");
         let label = option ? option.display : "Custom";
         const dateFilterString = option.getDateFilterString();
@@ -143,20 +89,67 @@ const TrendAnalysis = ({
         return dateRangeString;
       }
       const option = DATE_OPTIONS.find(
-        (item) => item.getDateFilterString() === appliedDateFilter
+        (item) => item.getDateFilterString() === filters.date
       );
       let label = option ? option.display : "Custom";
-      const dateRangeString = getDateRangeString(label, appliedDateFilter);
+      const dateRangeString = getDateRangeString(label, filters.date);
       return dateRangeString;
     }
     return "";
-  }, [appliedDateFilter]);
+  }, [filters?.date]);
+
+  const compareLegend = useMemo(() => {
+    let periodString = "";
+    let dateFilterStr = "";
+    if (!!filters?.date) {
+      if (filters.date === "this month to day") {
+        const option = DATE_OPTIONS.find((item) => item.key === "this month");
+        dateFilterStr = option.getDateFilterString();
+      } else {
+        dateFilterStr = filters.date;
+      }
+      const [d1, d2] = dateFilterStr.split(" to ");
+      const date1 = new Date(d1.split(" ")[0]);
+      const date2 = new Date(d2.split(" ")[0]);
+      const diff = differenceInDays(date2, date1) + 1;
+      const start = sub(date1, { days: diff });
+      const end = sub(date2, { days: diff });
+      periodString = `${format(start, "dd MMM")} - ${format(
+        end,
+        "dd MMM"
+      )}, ${end.getFullYear()}`;
+    }
+
+    return (
+      <Legend>
+        <LegendContainer>
+          <span className="l1" />
+          <span>Compare:&nbsp;</span>
+          <Dropdown
+            options={TREND_ANALYSIS_PERIOD_COMPARE_OPTIONS}
+            idKey="value"
+            valueKey="display"
+            selected={periodCompareOption}
+            onChange={onCompareChange}
+          />
+          <span>{periodString}</span>
+        </LegendContainer>
+      </Legend>
+    );
+  }, [periodCompareOption, onCompareChange, filters?.date])
 
   useEffect(() => {
     if (options?.length) {
       setTrendAnalysisOption(options[0]);
     }
   }, [options]);
+
+  useEffect(() => {
+    if (filters?.period) {
+      const option = TREND_ANALYSIS_PERIOD_COMPARE_OPTIONS.find(opt => opt.value === filters.period);
+      setPeriodCompareOption(option)
+    }
+  }, [filters?.period])
 
   return (
     <TrendsAnalysisContainer>
@@ -169,7 +162,7 @@ const TrendAnalysis = ({
               idKey="key"
               valueKey="display"
               selected={trendAnalysisOption}
-              onChange={onOptionChange}
+              onChange={onMetricChange}
               displayFormatter={getTrendsAnalysisLegend}
               customOptionStyle={CUSTOM_OPTION_STYLE}
             />
@@ -179,11 +172,7 @@ const TrendAnalysis = ({
               <Legend>
                 <span className="l2" />
                 {dateString}
-                {getPeriodCompareLegend(
-                  "Preceding period",
-                  appliedDateFilter,
-                  trendAnalysisData?.length / 2
-                )}
+                {compareLegend}
               </Legend>
             </Text>
           </HeaderLeft>
