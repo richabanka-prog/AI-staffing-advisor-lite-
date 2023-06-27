@@ -146,7 +146,7 @@ const TrendAnalysis = ({
 
   useEffect(() => {
     if (filters?.period) {
-      const option = TREND_ANALYSIS_PERIOD_COMPARE_OPTIONS.find(opt => opt.value === filters.period);
+      const option = filters.period.find(opt => opt.value === filters.period);
       setPeriodCompareOption(option)
     }
   }, [filters?.period])
