@@ -13,6 +13,7 @@ export const Option = styled.div`
   background-color: ${props => props.active ? '#F4F5F7' : '#FFFFFF'};
   text-align: center;
   white-space: nowrap;
+  flex: 1;
 
   &:hover {
     background-color: #EDF2F7;
