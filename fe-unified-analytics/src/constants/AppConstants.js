@@ -132,34 +132,35 @@ export const PUBLISHER_ANALYSIS_OPTIONS = [
   },
 ];
 
-export const TRENDS_ANALYSIS_OPTIONS = [
-  { key: "trend_comparison.Spend_converted", display: "Spend" },
-  { key: "trend_comparison.Clicks", display: "Clicks" },
-  { key: 'trend_comparison.Applies', display: "Applies" },
-  { key: 'trend_comparison.Hires', display: "Hires" },
-  { key: 'trend_comparison.CTA', display: "CTA" },
-  { key: 'trend_comparison.CPC_converted', display: "CPC" },
-  { key: 'trend_comparison.CPA_converted', display: "CPA" },
-];
-
-export const TREND_ANALYSIS_PERIOD_COMPARE_OPTIONS = [
-  {
-    display: `Preceding period (Match day of week)`,
-    value: "pp_mdw"
-  },
-  {
-    display: `Same period last year (Match day of week)`,
-    value: "sp_mdw"
-  },
-  {
-    display: "Preceding period",
-    value: "pp"
-  },
-  {
-    display: "Same period last year",
-    value: "sp"
-  },
-];
+export const TRENDS_ANALYSIS_OPTIONS = {
+  metrics: [
+    { key: "trend_comparison.Spend_converted", display: "Spend" },
+    { key: "trend_comparison.Clicks", display: "Clicks" },
+    { key: 'trend_comparison.Applies', display: "Applies" },
+    { key: 'trend_comparison.Hires', display: "Hires" },
+    { key: 'trend_comparison.CTA', display: "CTA" },
+    { key: 'trend_comparison.CPC_converted', display: "CPC" },
+    { key: 'trend_comparison.CPA_converted', display: "CPA" },
+  ],
+  period: [
+    {
+      display: `Preceding period (Match day of week)`,
+      value: "pp_mdw"
+    },
+    {
+      display: `Same period last year (Match day of week)`,
+      value: "sp_mdw"
+    },
+    {
+      display: "Preceding period",
+      value: "pp"
+    },
+    {
+      display: "Same period last year",
+      value: "sp"
+    },
+  ]
+}
 
 export const RATIONAL_DISTRIBUTION_OPTIONS = [
   {
