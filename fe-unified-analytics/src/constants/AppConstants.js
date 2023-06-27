@@ -898,23 +898,23 @@ export const GEOGRAPHIC_DISTRIBUTION_TABLE_CONFIG = {
   fillEmptyRows: true,
   dynamicColumns: true,
   dynamicRows: false,
-  currencyTargetKey: "view_tracking_event.currency",
+  currencyTargetKey: "normalised_loc_stats.currency",
   currencyValueKey: "value",
   columns: [
     {
       title: "State",
-      dataTargetKey: "loc_normalisation.joveo_state",
+      dataTargetKey: "normalised_loc_stats.joveo_state",
       dataValueKey: "value",
     },
     {
       title: "$$1",
-      dataTargetKey: "view_tracking_event.rational_distribution_dimension",
+      dataTargetKey: "normalised_loc_stats.rational_distribution_dimension",
       dataValueKey: "value",
     },
   ],
   lookerFilters: [
     {
-      name: "view_tracking_event.rational_distribution_parameter",
+      name: "normalised_loc_stats.rational_distribution_parameter",
     },
   ],
   units: [...UNITS_CONFIG],
