@@ -145,22 +145,22 @@ export const TRENDS_ANALYSIS_OPTIONS = [
 
 export const RATIONAL_DISTRIBUTION_OPTIONS = [
   {
-    targetKey: "view_tracking_event.Spend",
+    targetKey: "normalised_loc_stats.Spend_converted",
     valueKey: "value",
     display: "Spend",
   },
   {
-    targetKey: "view_tracking_event.Clicks",
+    targetKey: "normalised_loc_stats.clicks",
     valueKey: "value",
     display: "Clicks",
   },
   {
-    targetKey: "view_tracking_event.Applies",
+    targetKey: "normalised_loc_stats.applies",
     valueKey: "value",
     display: "Applies",
   },
   {
-    targetKey: "view_tracking_event.Hires",
+    targetKey: "normalised_loc_stats.hires",
     valueKey: "value",
     display: "Hires",
   },
@@ -188,8 +188,8 @@ export const GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME = {
   title: "Geographic distribution on",
   optionSelection: true,
   countrySelection: true,
-  countryKey: "loc_normalisation.joveo_country",
-  stateKey: "loc_normalisation.joveo_state",
+  countryTargetKey: "normalised_loc_stats.joveo_country",
+  stateTargetKey: "normalised_loc_stats.joveo_state",
   viewMore: true,
   options: [...RATIONAL_DISTRIBUTION_OPTIONS],
 };
@@ -871,17 +871,17 @@ export const GEOGRAPHIC_DISTRIBUTION_CONFIG_VIEW_MORE = {
   title: "Geographic distribution on",
   optionSelection: false,
   countrySelection: false,
-  countryTargetKey: "loc_normalisation.joveo_country",
+  countryTargetKey: "normalised_loc_stats.joveo_country",
   countryValueKey: "value",
-  stateTargetKey: "loc_normalisation.joveo_state",
+  stateTargetKey: "normalised_loc_stats.joveo_state",
   stateValueKey: "value",
-  metricTargetKey: "view_tracking_event.rational_distribution_dimension",
+  metricTargetKey: "normalised_loc_stats.rational_distribution_dimension",
   metricValueKey: "value",
   countryFilter: true,
   lookerFilters: [
     {
       key: "country",
-      filterTargetKey: "loc_normalisation.joveo_country",
+      filterTargetKey: "normalised_loc_stats.joveo_country",
       filterValueKey: "value",
     },
   ],

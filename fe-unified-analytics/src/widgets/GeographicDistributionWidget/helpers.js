@@ -230,14 +230,14 @@ export const constructDemographicChart = async (
   };
 };
 
-export const getCountriesList = (data) => {
-  if (!data || data.length === 0) {
+export const getCountriesList = (data, countryKey) => {
+  if (!data || data.length === 0 || !countryKey) {
     return [];
   }
 
   const countriesList = data
     .reduce((acc, curr) => {
-      const countryValue = curr["loc_normalisation.joveo_country"].value;
+      const countryValue = curr[countryKey].value;
       if (
         !!countryValue &&
         countryValue === "United States" &&
