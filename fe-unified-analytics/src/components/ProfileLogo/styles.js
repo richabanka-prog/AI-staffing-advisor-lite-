@@ -46,7 +46,7 @@ export const DropdownMenuItem = styled.li`
   cursor: pointer;
   text-decoration: none;
   color: #374151;
-  padding: 1rem 0 1rem 1.24rem;
+  padding: 1rem 0 1rem 1rem;
   display: block;
   font-size: 1rem;
   height: 2.5rem;
@@ -143,16 +143,15 @@ export const TimezoneItem = styled.div`
   position: relative;
   text-decoration: none;
   color: #374151;
-  padding: 1rem 0 1rem 1.24rem;
+  padding: 0.4rem 0 0.4rem 1rem;
   display: block;
   font-size: 0.9rem;
-  height: 2.5rem;
   display: flex;
   align-items: center;
   letter-spacing: -0.028px;
   line-height: 1.25rem;
-
-  .time-zone {
-    font-weight: 600;
-  }
+  background-color: #f4f5f7;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  word-break: break-all;
 `;

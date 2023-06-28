@@ -209,12 +209,7 @@ const ProfileLogo = ({
       <DropdownMenuItemListContainer className={isOpen ? "active" : ""}>
         <Username>{username}</Username>
         <Email>{email}</Email>
-        <Separator />
-        <TimezoneItem>
-          <span className="time-zone">Timezone: </span>
-          <span>&nbsp;{timezone ? timezone : ""}</span>
-        </TimezoneItem>
-        <Separator />
+        {timezone ? <TimezoneItem>{timezone}</TimezoneItem> : null}
         <DropdownMenuItemList>
           {menuItems.map((menuItem) => (
             <>
