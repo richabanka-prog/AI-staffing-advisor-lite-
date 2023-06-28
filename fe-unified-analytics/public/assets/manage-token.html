@@ -7,7 +7,7 @@
     window.addEventListener("message", addData);
 
     function addData(event) {
-      console.log("data from accounts app", JSON.stringify(event.data));
+      console.log("data from accounts app", event);
 
       if (event.data.type && event.data.type === "logout") {
         localStorage.removeItem("refreshToken");
@@ -17,14 +17,7 @@
         localStorage.setItem("refreshToken", event.data.refreshToken);
         localStorage.setItem("email", event.data.email);
         localStorage.setItem("identityProvider", event.data.identityProvider);
-        
-        console.log("start");
-        console.log(JSON.stringify(event.data));
-        console.log(localStorage.getItem("identityProvider"));
-        console.log("end");
       }
-      console.log("==END==");
-      
 
       localStorage.removeItem("tokens");
       localStorage.removeItem("UAUser");
