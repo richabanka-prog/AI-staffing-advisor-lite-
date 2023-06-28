@@ -118,11 +118,11 @@ const TableWidget = ({ data, config, filters, labels }) => {
   }, [filteredData, columns])
 
   const pageCount = useMemo(() => {
-    if (filteredData?.length) {
-      return Math.ceil(filteredData.length / 10) || 1;
+    if (data?.length) {
+      return Math.ceil(data.length / 10) || 1;
     }
     return 0;
-  }, [filteredData]);
+  }, [data]);
 
   return (
     <TableWidgetContainer>
