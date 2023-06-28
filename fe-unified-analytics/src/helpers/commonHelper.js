@@ -34,8 +34,7 @@ export const fetchAndSaveAccessToken = async () => {
   };
   const identityProvider = localStorage.getItem('identityProvider')
     if(
-    typeof identityProvider !== 'undefined'
-        && identityProvider !== null
+        identityProvider
         && identityProvider !== 'undefined'
         && identityProvider !== 'null'
     ) {
