@@ -17,7 +17,14 @@
         localStorage.setItem("refreshToken", event.data.refreshToken);
         localStorage.setItem("email", event.data.email);
         localStorage.setItem("identityProvider", event.data.identityProvider);
+        
+        console.log("start");
+        console.log(JSON.stringify(event.data));
+        console.log(localStorage.getItem("identityProvider"));
+        console.log("end");
       }
+      console.log("==END==");
+      
 
       localStorage.removeItem("tokens");
       localStorage.removeItem("UAUser");
