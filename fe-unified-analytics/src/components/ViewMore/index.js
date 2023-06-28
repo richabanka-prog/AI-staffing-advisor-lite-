@@ -111,7 +111,8 @@ const ViewMore = ({
         .withFilters(initFilters)
         .withParams({
           show_title: false,
-          "f[filter_data.view_more_filter]": dbDetails.filterConfigKey
+          "f[filter_data.view_more_filter]": dbDetails.filterConfigKey,
+          ...initFilters
         })
         .appendTo(document.getElementById("view-more-filter-db"))
         .withClassName("view-more-filter-iframe")
