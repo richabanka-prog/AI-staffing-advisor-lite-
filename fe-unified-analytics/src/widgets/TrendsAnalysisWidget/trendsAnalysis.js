@@ -139,7 +139,7 @@ const TrendAnalysis = ({
   }, [periodCompareOption, onCompareChange, filters?.date])
 
   useEffect(() => {
-    if (options?.metric?.length) {
+    if (options?.metrics?.length) {
       setTrendAnalysisOption(options.metrics[0]);
     }
   }, [options?.metrics]);
