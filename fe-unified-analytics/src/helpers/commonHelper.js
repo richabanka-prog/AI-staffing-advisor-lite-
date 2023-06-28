@@ -34,7 +34,10 @@ export const fetchAndSaveAccessToken = async () => {
     productId: "unifiedanalytics",
   };
   const identityProvider = localStorage.getItem('identityProvider');
-  if(typeof identityProvider !== 'undefined' && identityProvider !== 'null') {
+  if( 
+    identityProvider
+    && identityProvider !== 'undefined' 
+    && identityProvider !== 'null') {
     payload['identityProvider'] = identityProvider
   }
 
