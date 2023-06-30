@@ -145,11 +145,11 @@ export const TRENDS_ANALYSIS_OPTIONS = {
   period: [
     {
       display: `Preceding period (Match day of week)`,
-      value: "pp_mdw"
+      value: "ppmdw"
     },
     {
       display: `Same period last year (Match day of week)`,
-      value: "sp_mdw"
+      value: "spmdw"
     },
     {
       display: "Preceding period",

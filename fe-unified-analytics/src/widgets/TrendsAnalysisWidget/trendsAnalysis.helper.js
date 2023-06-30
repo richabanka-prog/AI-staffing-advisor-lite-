@@ -1,5 +1,6 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { format } from "date-fns";
 
 import ChartTooltip from "../../components/common/ChartTooltip";
 import {
@@ -139,6 +140,24 @@ const getCurrentData = (data, key) => {
           : item[key]?.value) || 0
       ),
     }));
+};
+
+export const getPeriodDateRangeString = (data) => {
+  const prevData = data
+    .filter(
+      (item) => item["trend_comparison.Prev_Current"]?.value === "Previous"
+    )
+    .sort((a, b) => new Date(a["trend_comparison.date_output"].value) -
+      new Date(b["trend_comparison.date_output"].value)
+    )
+  const start = new Date(prevData[0]["trend_comparison.date_output"].value);
+  const end = new Date(prevData[prevData.length - 1]["trend_comparison.date_output"].value);
+  const periodString = `${format(start, "dd MMM")} - ${format(
+    end,
+    "dd MMM"
+  )}, ${end.getFullYear()}`;
+
+  return periodString
 };
 
 export const constructChart = (data, key, displayKeyValue) => {
