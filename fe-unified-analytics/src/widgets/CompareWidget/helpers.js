@@ -48,7 +48,7 @@ const isDataNull = (data, key) => {
 
 const formatValueWithUnits = (key, value, currencyKey) => {
   if (value.includes?.("%")) return value;
-  const currencyKeys = ["spend", "cpa", "cpc"];
+  const currencyKeys = ["spend", "cpa", "cpc", "cph"];
   const percentKeys = ["cta"];
   if (currencyKeys.includes(key.toLowerCase())) {
     return formatNumberThousandSeparated(value, currencyKey);
@@ -146,6 +146,9 @@ export const constructChart = (
   return {
     chart: {
       height: 250,
+      panning: true,
+      panKey: "shift",
+      zoomType: 'x'
     },
     credits: {
       enabled: false,
@@ -201,6 +204,7 @@ export const constructChart = (
     xAxis: [
       {
         type: xAxisKeyType === "date" ? "datetime" : "category",
+        tickLength: 0.8,
         labels: {
           formatter: function () {
             if (xAxisKeyType !== "date") return this.value;
@@ -242,8 +246,7 @@ export const constructChart = (
     series,
     plotOptions: {
       series: {
-        lineWidth: 3,
-        pointWidth: 20,
+        lineWidth: 2,
         borderRadiusTopLeft: "5px",
         borderRadiusTopRight: "5px",
         states: {
@@ -251,7 +254,7 @@ export const constructChart = (
             opacity: 1,
           },
         },
-      },
+      }
     },
   };
 };
