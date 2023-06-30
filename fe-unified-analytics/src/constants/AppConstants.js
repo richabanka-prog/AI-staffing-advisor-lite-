@@ -377,6 +377,10 @@ export const UNITS_CONFIG = [
     name: "cpa",
     type: "currency",
   },
+  {
+    name: "cph",
+    type: "currency",
+  },
 ];
 
 export const HIRING_FUNNEL_CONFIG_HOME = {

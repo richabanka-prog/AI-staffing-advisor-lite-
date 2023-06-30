@@ -30532,345 +30532,2693 @@ export const HIRING_FUNNEL_DATA = [
 export const SOURCE_WISE_SPEND = [
     {
         "top_5_publishers.event_publisher_date": {
-            "value": "2023-05-01"
+            "value": "2023-06-01"
         },
         "top_5_publishers.cd_spend": {
-            "AllTheTopBananas JB Indv": {
-                "value": 877.3612804878048
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
             },
-            "Indeed Campaign": {
-                "value": 3268.913,
-                "rendered": "3,268.913"
-            },
-            "Joveo Select CPA USD": {
-                "value": 2587.1420569954826,
-                "rendered": "2,587.1420569954826"
+            "JoveoExchange": {
+                "value": 6488.755541654948,
+                "rendered": "6,488.755541654948"
             },
             "Others": {
-                "value": 18970.711835357797,
-                "rendered": "18,970.711835357797"
+                "value": 0.3
             },
-            "ZipRecruiter CPC USD - DE - Indv.": {
-                "value": 2550.630917303285,
-                "rendered": "2,550.630917303285"
+            "Snagajob": {
+                "value": 691.26
+            },
+            "Talroo": {
+                "value": 2699.0900000000006,
+                "rendered": "2,699.0900000000006"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 5199.556613127859,
+                "rendered": "5,199.556613127859"
+            },
+            "Others": {
+                "value": 0.24039539999999998
+            },
+            "Snagajob": {
+                "value": 553.91908068
+            },
+            "Talroo": {
+                "value": 2162.8294006200003,
+                "rendered": "2,162.8294006200003"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
             }
         },
         "cumulat_spend": {
-            "AllTheTopBananas JB Indv": {
-                "value": 877.3612804878048,
-                "rendered": "877.3612804878048"
+            "Galois": {
+                "rendered": "0",
+                "value": 0
             },
-            "Indeed Campaign": {
-                "value": 3268.913,
-                "rendered": "3268.913"
-            },
-            "Joveo Select CPA USD": {
-                "value": 2587.1420569954826,
-                "rendered": "2587.1420569954826"
+            "JoveoExchange": {
+                "rendered": "5199.556613127859",
+                "value": 5199.556613127859
             },
             "Others": {
-                "value": 18970.711835357797,
-                "rendered": "18970.711835357797"
+                "rendered": "0.24039539999999998",
+                "value": 0.24039539999999998
             },
-            "ZipRecruiter CPC USD - DE - Indv.": {
-                "value": 2550.630917303285,
-                "rendered": "2550.630917303285"
+            "Snagajob": {
+                "rendered": "553.91908068",
+                "value": 553.91908068
+            },
+            "Talroo": {
+                "rendered": "2162.8294006200003",
+                "value": 2162.8294006200003
             }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
         }
     },
     {
         "top_5_publishers.event_publisher_date": {
-            "value": "2023-05-02"
+            "value": "2023-06-02"
         },
         "top_5_publishers.cd_spend": {
-            "AllTheTopBananas JB Indv": {
-                "value": 1323.7235294117647,
-                "rendered": "1,323.7235294117647"
+            "Galois": {
+                "value": 120,
+                "filterable_value": "120.0"
             },
-            "Indeed Campaign": {
-                "value": 4799.8369999999995,
-                "rendered": "4,799.8369999999995"
-            },
-            "Joveo Select CPA USD": {
-                "value": 4074,
-                "rendered": "4,074",
-                "filterable_value": "4074.0"
+            "JoveoExchange": {
+                "value": 4458.383417602996,
+                "rendered": "4,458.383417602996"
             },
             "Others": {
-                "value": 21109.902382905886,
-                "rendered": "21,109.902382905886"
+                "value": 4.799999999999999
             },
-            "ZipRecruiter CPC USD - DE - Indv.": {
-                "value": 2829.102078431373,
-                "rendered": "2,829.102078431373"
+            "Snagajob": {
+                "value": 681.8499999999999
+            },
+            "Talroo": {
+                "value": 2683.45,
+                "rendered": "2,683.45"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": 96.15816
+            },
+            "JoveoExchange": {
+                "value": 3572.5828834267977,
+                "rendered": "3,572.5828834267977"
+            },
+            "Others": {
+                "value": 3.846326399999999
+            },
+            "Snagajob": {
+                "value": 546.3786782999999
+            },
+            "Talroo": {
+                "value": 2150.2967871,
+                "rendered": "2,150.2967871"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": "£"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
             }
         },
         "cumulat_spend": {
-            "AllTheTopBananas JB Indv": {
-                "value": 2201.0848098995693,
-                "rendered": "2201.0848098995693"
+            "Galois": {
+                "rendered": "96.15816",
+                "value": 96.15816
             },
-            "Indeed Campaign": {
-                "value": 8068.75,
-                "rendered": "8068.75"
-            },
-            "Joveo Select CPA USD": {
-                "value": 6661.142056995483,
-                "rendered": "6661.142056995483"
+            "JoveoExchange": {
+                "rendered": "8772.139496554657",
+                "value": 8772.139496554657
             },
             "Others": {
-                "value": 40080.61421826368,
-                "rendered": "40080.61421826368"
+                "rendered": "4.0867217999999985",
+                "value": 4.0867217999999985
             },
-            "ZipRecruiter CPC USD - DE - Indv.": {
-                "value": 5379.732995734657,
-                "rendered": "5379.732995734657"
+            "Snagajob": {
+                "rendered": "1100.2977589799998",
+                "value": 1100.2977589799998
+            },
+            "Talroo": {
+                "rendered": "4313.12618772",
+                "value": 4313.12618772
             }
+        },
+        "currency": {
+            "rendered": "£",
+            "value": "£"
         }
     },
     {
         "top_5_publishers.event_publisher_date": {
-            "value": "2023-05-03"
+            "value": "2023-06-03"
         },
         "top_5_publishers.cd_spend": {
-            "AllTheTopBananas JB Indv": {
-                "value": 1132.3198529411766,
-                "rendered": "1,132.3198529411766"
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
             },
-            "Indeed Campaign": {
-                "value": 2972.9919999999997,
-                "rendered": "2,972.9919999999997"
-            },
-            "Joveo Select CPA USD": {
-                "value": 4417,
-                "rendered": "4,417",
-                "filterable_value": "4417.0"
+            "JoveoExchange": {
+                "value": 4640.729165250452,
+                "rendered": "4,640.729165250452"
             },
             "Others": {
-                "value": 27409.963266350933,
-                "rendered": "27,409.963266350933"
+                "value": 1.5
             },
-            "ZipRecruiter CPC USD - DE - Indv.": {
-                "value": 4433.623882352942,
-                "rendered": "4,433.623882352942"
+            "Snagajob": {
+                "value": 917.32
+            },
+            "Talroo": {
+                "value": 2941.34,
+                "rendered": "2,941.34"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 3718.699813240162,
+                "rendered": "3,718.699813240162"
+            },
+            "Others": {
+                "value": 1.2019769999999999
+            },
+            "Snagajob": {
+                "value": 735.06502776
+            },
+            "Talroo": {
+                "value": 2356.94868612,
+                "rendered": "2,356.94868612"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
             }
         },
         "cumulat_spend": {
-            "AllTheTopBananas JB Indv": {
-                "value": 3333.404662840746,
-                "rendered": "3333.404662840746"
+            "Galois": {
+                "rendered": "96.15816",
+                "value": 96.15816
             },
-            "Indeed Campaign": {
-                "value": 11041.742,
-                "rendered": "11041.742"
-            },
-            "Joveo Select CPA USD": {
-                "value": 11078.142056995483,
-                "rendered": "11078.142056995483"
+            "JoveoExchange": {
+                "rendered": "12490.83930979482",
+                "value": 12490.83930979482
             },
             "Others": {
-                "value": 67490.57748461462,
-                "rendered": "67490.57748461462"
+                "rendered": "5.288698799999999",
+                "value": 5.288698799999999
             },
-            "ZipRecruiter CPC USD - DE - Indv.": {
-                "value": 9813.3568780876,
-                "rendered": "9813.3568780876"
+            "Snagajob": {
+                "rendered": "1835.3627867399998",
+                "value": 1835.3627867399998
+            },
+            "Talroo": {
+                "rendered": "6670.07487384",
+                "value": 6670.07487384
             }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
         }
     },
     {
         "top_5_publishers.event_publisher_date": {
-            "value": "2023-05-04"
+            "value": "2023-06-04"
         },
         "top_5_publishers.cd_spend": {
-            "AllTheTopBananas JB Indv": {
-                "value": 7629.998480392156,
-                "rendered": "7,629.998480392156"
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
             },
-            "Indeed Campaign": {
-                "value": 2209.6119999999996,
-                "rendered": "2,209.6119999999996"
-            },
-            "Joveo Select CPA USD": {
-                "value": 4263.7,
-                "rendered": "4,263.7"
+            "JoveoExchange": {
+                "value": 4146.500631314365,
+                "rendered": "4,146.500631314365"
             },
             "Others": {
-                "value": 26568.945764326407,
-                "rendered": "26,568.945764326407"
+                "value": 2.1
             },
-            "ZipRecruiter CPC USD - DE - Indv.": {
-                "value": 3010.032980392157,
-                "rendered": "3,010.032980392157"
+            "Snagajob": {
+                "value": 1377.8400000000001,
+                "rendered": "1,377.8400000000001"
+            },
+            "Talroo": {
+                "value": 3246.91,
+                "rendered": "3,246.91"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 3322.6655928835635,
+                "rendered": "3,322.6655928835635"
+            },
+            "Others": {
+                "value": 1.6827678
+            },
+            "Snagajob": {
+                "value": 1104.08799312,
+                "rendered": "1,104.08799312"
+            },
+            "Talroo": {
+                "value": 2601.80742738,
+                "rendered": "2,601.80742738"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
             }
         },
         "cumulat_spend": {
-            "AllTheTopBananas JB Indv": {
-                "value": 10963.403143232903,
-                "rendered": "10963.403143232903"
+            "Galois": {
+                "rendered": "96.15816",
+                "value": 96.15816
             },
-            "Indeed Campaign": {
-                "value": 13251.354,
-                "rendered": "13251.354"
-            },
-            "Joveo Select CPA USD": {
-                "value": 15341.842056995483,
-                "rendered": "15341.842056995483"
+            "JoveoExchange": {
+                "rendered": "15813.504902678382",
+                "value": 15813.504902678382
             },
             "Others": {
-                "value": 94059.52324894103,
-                "rendered": "94059.52324894103"
+                "rendered": "6.9714665999999985",
+                "value": 6.9714665999999985
             },
-            "ZipRecruiter CPC USD - DE - Indv.": {
-                "value": 12823.389858479757,
-                "rendered": "12823.389858479757"
+            "Snagajob": {
+                "rendered": "2939.45077986",
+                "value": 2939.45077986
+            },
+            "Talroo": {
+                "rendered": "9271.88230122",
+                "value": 9271.88230122
             }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
         }
     },
     {
         "top_5_publishers.event_publisher_date": {
-            "value": "2023-05-05"
+            "value": "2023-06-05"
         },
         "top_5_publishers.cd_spend": {
-            "AllTheTopBananas JB Indv": {
-                "value": 12050.755098039217,
-                "rendered": "12,050.755098039217"
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
             },
-            "Indeed Campaign": {
-                "value": 2917.2914,
-                "rendered": "2,917.2914"
-            },
-            "Joveo Select CPA USD": {
-                "value": 4873.727705766203,
-                "rendered": "4,873.727705766203"
+            "JoveoExchange": {
+                "value": 5667.089974349373,
+                "rendered": "5,667.089974349373"
             },
             "Others": {
-                "value": 23997.057700471596,
-                "rendered": "23,997.057700471596"
+                "value": 1.7999999999999998
             },
-            "ZipRecruiter CPC USD - DE - Indv.": {
-                "value": 2565.597187618102,
-                "rendered": "2,565.597187618102"
+            "Snagajob": {
+                "value": 2378.6000000000004,
+                "rendered": "2,378.6000000000004"
+            },
+            "Talroo": {
+                "value": 3696.54,
+                "rendered": "3,696.54"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 4541.1412040656905,
+                "rendered": "4,541.1412040656905"
+            },
+            "Others": {
+                "value": 1.4423723999999998
+            },
+            "Snagajob": {
+                "value": 1906.0149948,
+                "rendered": "1,906.0149948"
+            },
+            "Talroo": {
+                "value": 2962.10403972,
+                "rendered": "2,962.10403972"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
             }
         },
         "cumulat_spend": {
-            "AllTheTopBananas JB Indv": {
-                "value": 23014.158241272118,
-                "rendered": "23014.158241272118"
+            "Galois": {
+                "rendered": "96.15816",
+                "value": 96.15816
             },
-            "Indeed Campaign": {
-                "value": 16168.6454,
-                "rendered": "16168.6454"
-            },
-            "Joveo Select CPA USD": {
-                "value": 20215.569762761686,
-                "rendered": "20215.569762761686"
+            "JoveoExchange": {
+                "rendered": "20354.646106744072",
+                "value": 20354.646106744072
             },
             "Others": {
-                "value": 118056.58094941263,
-                "rendered": "118056.58094941263"
+                "rendered": "8.413838999999998",
+                "value": 8.413838999999998
             },
-            "ZipRecruiter CPC USD - DE - Indv.": {
-                "value": 15388.98704609786,
-                "rendered": "15388.98704609786"
+            "Snagajob": {
+                "rendered": "4845.46577466",
+                "value": 4845.46577466
+            },
+            "Talroo": {
+                "rendered": "12233.986340939999",
+                "value": 12233.986340939999
             }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
         }
     },
     {
         "top_5_publishers.event_publisher_date": {
-            "value": "2023-05-06"
+            "value": "2023-06-06"
         },
         "top_5_publishers.cd_spend": {
-            "AllTheTopBananas JB Indv": {
-                "value": 388.40147058823527
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
             },
-            "Indeed Campaign": {
-                "value": 2981.0855999999994,
-                "rendered": "2,981.0855999999994"
-            },
-            "Joveo Select CPA USD": {
-                "value": 2000.4038564622097,
-                "rendered": "2,000.4038564622097"
+            "JoveoExchange": {
+                "value": 7720.815964490359,
+                "rendered": "7,720.815964490359"
             },
             "Others": {
-                "value": 17521.192675780065,
-                "rendered": "17,521.192675780065"
+                "value": 3,
+                "filterable_value": "3.0"
             },
-            "ZipRecruiter CPC USD - DE - Indv.": {
-                "value": 1709.9087364115544,
-                "rendered": "1,709.9087364115544"
+            "Snagajob": {
+                "value": 1902.2800000000002,
+                "rendered": "1,902.2800000000002"
+            },
+            "Talroo": {
+                "value": 2366.64,
+                "rendered": "2,366.64"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 6186.828807033486,
+                "rendered": "6,186.828807033486"
+            },
+            "Others": {
+                "value": 2.4039539999999997
+            },
+            "Snagajob": {
+                "value": 1524.33120504,
+                "rendered": "1,524.33120504"
+            },
+            "Talroo": {
+                "value": 1896.4312315199998,
+                "rendered": "1,896.4312315199998"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
             }
         },
         "cumulat_spend": {
-            "AllTheTopBananas JB Indv": {
-                "value": 23402.559711860355,
-                "rendered": "23402.559711860355"
+            "Galois": {
+                "rendered": "96.15816",
+                "value": 96.15816
             },
-            "Indeed Campaign": {
-                "value": 19149.731,
-                "rendered": "19149.731"
-            },
-            "Joveo Select CPA USD": {
-                "value": 22215.973619223896,
-                "rendered": "22215.973619223896"
+            "JoveoExchange": {
+                "rendered": "26541.474913777558",
+                "value": 26541.474913777558
             },
             "Others": {
-                "value": 135577.7736251927,
-                "rendered": "135577.7736251927"
+                "rendered": "10.817792999999998",
+                "value": 10.817792999999998
             },
-            "ZipRecruiter CPC USD - DE - Indv.": {
-                "value": 17098.895782509415,
-                "rendered": "17098.895782509415"
+            "Snagajob": {
+                "rendered": "6369.7969797",
+                "value": 6369.7969797
+            },
+            "Talroo": {
+                "rendered": "14130.417572459999",
+                "value": 14130.417572459999
             }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
         }
     },
     {
         "top_5_publishers.event_publisher_date": {
-            "value": "2023-05-07"
+            "value": "2023-06-07"
         },
         "top_5_publishers.cd_spend": {
-            "AllTheTopBananas JB Indv": {
-                "value": 960.1036764705882
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
             },
-            "Indeed Campaign": {
-                "value": 1853.9796,
-                "rendered": "1,853.9796"
-            },
-            "Joveo Select CPA USD": {
-                "value": 1987,
-                "rendered": "1,987",
-                "filterable_value": "1987.0"
+            "JoveoExchange": {
+                "value": 7878.290325750028,
+                "rendered": "7,878.290325750028"
             },
             "Others": {
-                "value": 14362.307212721957,
-                "rendered": "14,362.307212721957"
+                "value": 0.8999999999999999
             },
-            "ZipRecruiter CPC USD - DE - Indv.": {
-                "value": 1419.5549735499044,
-                "rendered": "1,419.5549735499044"
+            "Snagajob": {
+                "value": 1599.6299999999999,
+                "rendered": "1,599.6299999999999"
+            },
+            "Talroo": {
+                "value": 2423.52,
+                "rendered": "2,423.52"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 6313.01584724936,
+                "rendered": "6,313.01584724936"
+            },
+            "Others": {
+                "value": 0.7211861999999999
+            },
+            "Snagajob": {
+                "value": 1281.81231234,
+                "rendered": "1,281.81231234"
+            },
+            "Talroo": {
+                "value": 1942.01019936,
+                "rendered": "1,942.01019936"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
             }
         },
         "cumulat_spend": {
-            "AllTheTopBananas JB Indv": {
-                "value": 24362.663388330944,
-                "rendered": "24362.663388330944"
+            "Galois": {
+                "rendered": "96.15816",
+                "value": 96.15816
             },
-            "Indeed Campaign": {
-                "value": 21003.7106,
-                "rendered": "21003.7106"
-            },
-            "Joveo Select CPA USD": {
-                "value": 24202.973619223896,
-                "rendered": "24202.973619223896"
+            "JoveoExchange": {
+                "rendered": "32854.490761026915",
+                "value": 32854.490761026915
             },
             "Others": {
-                "value": 149940.08083791466,
-                "rendered": "149940.08083791466"
+                "rendered": "11.538979199999998",
+                "value": 11.538979199999998
             },
-            "ZipRecruiter CPC USD - DE - Indv.": {
-                "value": 18518.45075605932,
-                "rendered": "18518.45075605932"
+            "Snagajob": {
+                "rendered": "7651.60929204",
+                "value": 7651.60929204
+            },
+            "Talroo": {
+                "rendered": "16072.42777182",
+                "value": 16072.42777182
             }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-08"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 7277.399065626088,
+                "rendered": "7,277.399065626088"
+            },
+            "Others": {
+                "value": 3.3
+            },
+            "Snagajob": {
+                "value": 1547.71,
+                "rendered": "1,547.71"
+            },
+            "Talroo": {
+                "value": 3280.09,
+                "rendered": "3,280.09"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 5831.510864469365,
+                "rendered": "5,831.510864469365"
+            },
+            "Others": {
+                "value": 2.6443494
+            },
+            "Snagajob": {
+                "value": 1240.20788178,
+                "rendered": "1,240.20788178"
+            },
+            "Talroo": {
+                "value": 2628.3951586199996,
+                "rendered": "2,628.3951586199996"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "96.15816",
+                "value": 96.15816
+            },
+            "JoveoExchange": {
+                "rendered": "38686.00162549628",
+                "value": 38686.00162549628
+            },
+            "Others": {
+                "rendered": "14.183328599999998",
+                "value": 14.183328599999998
+            },
+            "Snagajob": {
+                "rendered": "8891.81717382",
+                "value": 8891.81717382
+            },
+            "Talroo": {
+                "rendered": "18700.822930439997",
+                "value": 18700.822930439997
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-09"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 9254.006724450577,
+                "rendered": "9,254.006724450577"
+            },
+            "Others": {
+                "value": 2.6999999999999997
+            },
+            "Snagajob": {
+                "value": 1165.71,
+                "rendered": "1,165.71"
+            },
+            "Talroo": {
+                "value": 4286.38,
+                "rendered": "4,286.38"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 7415.402160423287,
+                "rendered": "7,415.402160423287"
+            },
+            "Others": {
+                "value": 2.1635585999999996
+            },
+            "Snagajob": {
+                "value": 934.1044057800001
+            },
+            "Talroo": {
+                "value": 3434.75344884,
+                "rendered": "3,434.75344884"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "96.15816",
+                "value": 96.15816
+            },
+            "JoveoExchange": {
+                "rendered": "46101.40378591957",
+                "value": 46101.40378591957
+            },
+            "Others": {
+                "rendered": "16.346887199999998",
+                "value": 16.346887199999998
+            },
+            "Snagajob": {
+                "rendered": "9825.9215796",
+                "value": 9825.9215796
+            },
+            "Talroo": {
+                "rendered": "22135.57637928",
+                "value": 22135.57637928
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-10"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": 60,
+                "filterable_value": "60.0"
+            },
+            "JoveoExchange": {
+                "value": 7337.226738183409,
+                "rendered": "7,337.226738183409"
+            },
+            "Others": {
+                "value": 3.9
+            },
+            "Snagajob": {
+                "value": 850.9399999999999
+            },
+            "Talroo": {
+                "value": 2974.2099999999996,
+                "rendered": "2,974.2099999999996"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": 48.07908
+            },
+            "JoveoExchange": {
+                "value": 5879.451855387653,
+                "rendered": "5,879.451855387653"
+            },
+            "Others": {
+                "value": 3.1251401999999997
+            },
+            "Snagajob": {
+                "value": 681.87353892
+            },
+            "Talroo": {
+                "value": 2383.2880087799995,
+                "rendered": "2,383.2880087799995"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": "£"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "51980.85564130722",
+                "value": 51980.85564130722
+            },
+            "Others": {
+                "rendered": "19.472027399999998",
+                "value": 19.472027399999998
+            },
+            "Snagajob": {
+                "rendered": "10507.79511852",
+                "value": 10507.79511852
+            },
+            "Talroo": {
+                "rendered": "24518.86438806",
+                "value": 24518.86438806
+            }
+        },
+        "currency": {
+            "rendered": "£",
+            "value": "£"
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-11"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 6655.5875632042425,
+                "rendered": "6,655.5875632042425"
+            },
+            "Others": {
+                "value": 1.2
+            },
+            "Snagajob": {
+                "value": 873.9399999999999
+            },
+            "Talroo": {
+                "value": 3622.3900000000003,
+                "rendered": "3,622.3900000000003"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 5333.242114971697,
+                "rendered": "5,333.242114971697"
+            },
+            "Others": {
+                "value": 0.9615815999999999
+            },
+            "Snagajob": {
+                "value": 700.3038529199999
+            },
+            "Talroo": {
+                "value": 2902.68631002,
+                "rendered": "2,902.68631002"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "57314.09775627892",
+                "value": 57314.09775627892
+            },
+            "Others": {
+                "rendered": "20.433608999999997",
+                "value": 20.433608999999997
+            },
+            "Snagajob": {
+                "rendered": "11208.09897144",
+                "value": 11208.09897144
+            },
+            "Talroo": {
+                "rendered": "27421.55069808",
+                "value": 27421.55069808
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-12"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 12128.662401080783,
+                "rendered": "12,128.662401080783"
+            },
+            "Others": {
+                "value": 3.6
+            },
+            "Snagajob": {
+                "value": 2005.34,
+                "rendered": "2,005.34"
+            },
+            "Talroo": {
+                "value": 4831.53,
+                "rendered": "4,831.53"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 9718.915497909251,
+                "rendered": "9,718.915497909251"
+            },
+            "Others": {
+                "value": 2.8847448
+            },
+            "Snagajob": {
+                "value": 1606.91503812,
+                "rendered": "1,606.91503812"
+            },
+            "Talroo": {
+                "value": 3871.5919565399995,
+                "rendered": "3,871.5919565399995"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "67033.01325418818",
+                "value": 67033.01325418818
+            },
+            "Others": {
+                "rendered": "23.318353799999997",
+                "value": 23.318353799999997
+            },
+            "Snagajob": {
+                "rendered": "12815.01400956",
+                "value": 12815.01400956
+            },
+            "Talroo": {
+                "rendered": "31293.14265462",
+                "value": 31293.14265462
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-13"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 9706.16554148732,
+                "rendered": "9,706.16554148732"
+            },
+            "Others": {
+                "value": 1.8000000000000003
+            },
+            "Snagajob": {
+                "value": 1541.4299999999998,
+                "rendered": "1,541.4299999999998"
+            },
+            "Talroo": {
+                "value": 4824.55,
+                "rendered": "4,824.55"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 7777.725159373537,
+                "rendered": "7,777.725159373537"
+            },
+            "Others": {
+                "value": 1.4423724000000002
+            },
+            "Snagajob": {
+                "value": 1235.17560474,
+                "rendered": "1,235.17560474"
+            },
+            "Talroo": {
+                "value": 3865.9987569000004,
+                "rendered": "3,865.9987569000004"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "74810.73841356172",
+                "value": 74810.73841356172
+            },
+            "Others": {
+                "rendered": "24.760726199999997",
+                "value": 24.760726199999997
+            },
+            "Snagajob": {
+                "rendered": "14050.1896143",
+                "value": 14050.1896143
+            },
+            "Talroo": {
+                "rendered": "35159.14141152",
+                "value": 35159.14141152
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-14"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 10716.274668494932,
+                "rendered": "10,716.274668494932"
+            },
+            "Others": {
+                "value": 1.7999999999999998
+            },
+            "Snagajob": {
+                "value": 1631.1799999999998,
+                "rendered": "1,631.1799999999998"
+            },
+            "Talroo": {
+                "value": 3643.9700000000003,
+                "rendered": "3,643.9700000000003"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 8587.14378480902,
+                "rendered": "8,587.14378480902"
+            },
+            "Others": {
+                "value": 1.4423723999999998
+            },
+            "Snagajob": {
+                "value": 1307.09389524,
+                "rendered": "1,307.09389524"
+            },
+            "Talroo": {
+                "value": 2919.9787524599997,
+                "rendered": "2,919.9787524599997"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "83397.88219837073",
+                "value": 83397.88219837073
+            },
+            "Others": {
+                "rendered": "26.203098599999997",
+                "value": 26.203098599999997
+            },
+            "Snagajob": {
+                "rendered": "15357.283509539999",
+                "value": 15357.283509539999
+            },
+            "Talroo": {
+                "rendered": "38079.12016398",
+                "value": 38079.12016398
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-15"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 13286.462808797927,
+                "rendered": "13,286.462808797927"
+            },
+            "Others": {
+                "value": 2.9999999999999996
+            },
+            "Snagajob": {
+                "value": 1404.6799999999998,
+                "rendered": "1,404.6799999999998"
+            },
+            "Talroo": {
+                "value": 2941.7200000000003,
+                "rendered": "2,941.7200000000003"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 10646.681805020336,
+                "rendered": "10,646.681805020336"
+            },
+            "Others": {
+                "value": 2.4039539999999997
+            },
+            "Snagajob": {
+                "value": 1125.59536824,
+                "rendered": "1,125.59536824"
+            },
+            "Talroo": {
+                "value": 2357.25318696,
+                "rendered": "2,357.25318696"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "94044.56400339107",
+                "value": 94044.56400339107
+            },
+            "Others": {
+                "rendered": "28.607052599999996",
+                "value": 28.607052599999996
+            },
+            "Snagajob": {
+                "rendered": "16482.87887778",
+                "value": 16482.87887778
+            },
+            "Talroo": {
+                "rendered": "40436.37335094",
+                "value": 40436.37335094
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-16"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 12210.023481355049,
+                "rendered": "12,210.023481355049"
+            },
+            "Others": {
+                "value": 0.8999999999999999
+            },
+            "Snagajob": {
+                "value": 1036.73,
+                "rendered": "1,036.73"
+            },
+            "Talroo": {
+                "value": 3440.89,
+                "rendered": "3,440.89"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 9784.111596032464,
+                "rendered": "9,784.111596032464"
+            },
+            "Others": {
+                "value": 0.7211861999999999
+            },
+            "Snagajob": {
+                "value": 830.75041014
+            },
+            "Talroo": {
+                "value": 2757.2470930199997,
+                "rendered": "2,757.2470930199997"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "103828.67559942354",
+                "value": 103828.67559942354
+            },
+            "Others": {
+                "rendered": "29.328238799999994",
+                "value": 29.328238799999994
+            },
+            "Snagajob": {
+                "rendered": "17313.62928792",
+                "value": 17313.62928792
+            },
+            "Talroo": {
+                "rendered": "43193.62044396",
+                "value": 43193.62044396
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-17"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 10198.007566096581,
+                "rendered": "10,198.007566096581"
+            },
+            "Others": {
+                "value": 2.6999999999999997
+            },
+            "Snagajob": {
+                "value": 801.62
+            },
+            "Talroo": {
+                "value": 2052.04,
+                "rendered": "2,052.04"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 8171.84702684938,
+                "rendered": "8,171.84702684938"
+            },
+            "Others": {
+                "value": 2.1635585999999996
+            },
+            "Snagajob": {
+                "value": 642.3525351599999
+            },
+            "Talroo": {
+                "value": 1644.3365887199998,
+                "rendered": "1,644.3365887199998"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "112000.52262627293",
+                "value": 112000.52262627293
+            },
+            "Others": {
+                "rendered": "31.491797399999992",
+                "value": 31.491797399999992
+            },
+            "Snagajob": {
+                "rendered": "17955.98182308",
+                "value": 17955.98182308
+            },
+            "Talroo": {
+                "rendered": "44837.957032679995",
+                "value": 44837.957032679995
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-18"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 10064.064257636965,
+                "rendered": "10,064.064257636965"
+            },
+            "Others": {
+                "value": 1.2
+            },
+            "Snagajob": {
+                "value": 643.93
+            },
+            "Talroo": {
+                "value": 2342.02,
+                "rendered": "2,342.02"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 8064.515842801137,
+                "rendered": "8,064.515842801137"
+            },
+            "Others": {
+                "value": 0.9615815999999999
+            },
+            "Snagajob": {
+                "value": 515.9926997399999
+            },
+            "Talroo": {
+                "value": 1876.70278236,
+                "rendered": "1,876.70278236"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "120065.03846907406",
+                "value": 120065.03846907406
+            },
+            "Others": {
+                "rendered": "32.45337899999999",
+                "value": 32.45337899999999
+            },
+            "Snagajob": {
+                "rendered": "18471.97452282",
+                "value": 18471.97452282
+            },
+            "Talroo": {
+                "rendered": "46714.659815039995",
+                "value": 46714.659815039995
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-19"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 16213.655768760222,
+                "rendered": "16,213.655768760222"
+            },
+            "Others": {
+                "value": 3.3
+            },
+            "Snagajob": {
+                "value": 1362.2600000000002,
+                "rendered": "1,362.2600000000002"
+            },
+            "Talroo": {
+                "value": 4833.16,
+                "rendered": "4,833.16"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 12992.294213311405,
+                "rendered": "12,992.294213311405"
+            },
+            "Others": {
+                "value": 2.6443494
+            },
+            "Snagajob": {
+                "value": 1091.6034586800001,
+                "rendered": "1,091.6034586800001"
+            },
+            "Talroo": {
+                "value": 3872.8981048799997,
+                "rendered": "3,872.8981048799997"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "133057.33268238546",
+                "value": 133057.33268238546
+            },
+            "Others": {
+                "rendered": "35.097728399999994",
+                "value": 35.097728399999994
+            },
+            "Snagajob": {
+                "rendered": "19563.577981500002",
+                "value": 19563.577981500002
+            },
+            "Talroo": {
+                "rendered": "50587.55791991999",
+                "value": 50587.55791991999
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-20"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 16464.42568019389,
+                "rendered": "16,464.42568019389"
+            },
+            "Others": {
+                "value": 3.3
+            },
+            "Snagajob": {
+                "value": 1547.8400000000001,
+                "rendered": "1,547.8400000000001"
+            },
+            "Talroo": {
+                "value": 5098.76,
+                "rendered": "5,098.76"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 13193.240657201606,
+                "rendered": "13,193.240657201606"
+            },
+            "Others": {
+                "value": 2.6443494
+            },
+            "Snagajob": {
+                "value": 1240.3120531200002,
+                "rendered": "1,240.3120531200002"
+            },
+            "Talroo": {
+                "value": 4085.72816568,
+                "rendered": "4,085.72816568"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "146250.57333958708",
+                "value": 146250.57333958708
+            },
+            "Others": {
+                "rendered": "37.7420778",
+                "value": 37.7420778
+            },
+            "Snagajob": {
+                "rendered": "20803.890034620003",
+                "value": 20803.890034620003
+            },
+            "Talroo": {
+                "rendered": "54673.28608559999",
+                "value": 54673.28608559999
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-21"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 15500.367882998182,
+                "rendered": "15,500.367882998182"
+            },
+            "Others": {
+                "value": 0.8999999999999999
+            },
+            "Snagajob": {
+                "value": 1282.1,
+                "rendered": "1,282.1"
+            },
+            "Talroo": {
+                "value": 4673.5,
+                "rendered": "4,673.5"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 12420.723791268336,
+                "rendered": "12,420.723791268336"
+            },
+            "Others": {
+                "value": 0.7211861999999999
+            },
+            "Snagajob": {
+                "value": 1027.3698078,
+                "rendered": "1,027.3698078"
+            },
+            "Talroo": {
+                "value": 3744.959673,
+                "rendered": "3,744.959673"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "158671.2971308554",
+                "value": 158671.2971308554
+            },
+            "Others": {
+                "rendered": "38.463263999999995",
+                "value": 38.463263999999995
+            },
+            "Snagajob": {
+                "rendered": "21831.259842420004",
+                "value": 21831.259842420004
+            },
+            "Talroo": {
+                "rendered": "58418.24575859999",
+                "value": 58418.24575859999
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-22"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 15098.415428528106,
+                "rendered": "15,098.415428528106"
+            },
+            "Others": {
+                "value": 2.1
+            },
+            "Snagajob": {
+                "value": 1056.0700000000002,
+                "rendered": "1,056.0700000000002"
+            },
+            "Talroo": {
+                "value": 5171.719999999999,
+                "rendered": "5,171.719999999999"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 12098.632054357284,
+                "rendered": "12,098.632054357284"
+            },
+            "Others": {
+                "value": 1.6827678
+            },
+            "Snagajob": {
+                "value": 846.24790026
+            },
+            "Talroo": {
+                "value": 4144.192326959999,
+                "rendered": "4,144.192326959999"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "170769.9291852127",
+                "value": 170769.9291852127
+            },
+            "Others": {
+                "rendered": "40.146031799999996",
+                "value": 40.146031799999996
+            },
+            "Snagajob": {
+                "rendered": "22677.507742680005",
+                "value": 22677.507742680005
+            },
+            "Talroo": {
+                "rendered": "62562.43808555999",
+                "value": 62562.43808555999
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-23"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 20426.788376974386,
+                "rendered": "20,426.788376974386"
+            },
+            "Others": {
+                "value": 2.4
+            },
+            "Snagajob": {
+                "value": 671.53
+            },
+            "Talroo": {
+                "value": 3175.71,
+                "rendered": "3,175.71"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 16368.35320866036,
+                "rendered": "16,368.35320866036"
+            },
+            "Others": {
+                "value": 1.9231631999999999
+            },
+            "Snagajob": {
+                "value": 538.1090765399999
+            },
+            "Talroo": {
+                "value": 2544.7535857800003,
+                "rendered": "2,544.7535857800003"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "187138.28239387306",
+                "value": 187138.28239387306
+            },
+            "Others": {
+                "rendered": "42.06919499999999",
+                "value": 42.06919499999999
+            },
+            "Snagajob": {
+                "rendered": "23215.616819220006",
+                "value": 23215.616819220006
+            },
+            "Talroo": {
+                "rendered": "65107.19167133999",
+                "value": 65107.19167133999
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-24"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 14848.349859391501,
+                "rendered": "14,848.349859391501"
+            },
+            "Others": {
+                "value": 1.7999999999999998
+            },
+            "Snagajob": {
+                "value": 591.85
+            },
+            "Talroo": {
+                "value": 2156.17,
+                "rendered": "2,156.17"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 11898.25001262788,
+                "rendered": "11,898.25001262788"
+            },
+            "Others": {
+                "value": 1.4423723999999998
+            },
+            "Snagajob": {
+                "value": 474.2600583
+            },
+            "Talroo": {
+                "value": 1727.77783206,
+                "rendered": "1,727.77783206"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "199036.53240650095",
+                "value": 199036.53240650095
+            },
+            "Others": {
+                "rendered": "43.51156739999999",
+                "value": 43.51156739999999
+            },
+            "Snagajob": {
+                "rendered": "23689.876877520004",
+                "value": 23689.876877520004
+            },
+            "Talroo": {
+                "rendered": "66834.96950339999",
+                "value": 66834.96950339999
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-25"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 9399.093982799879,
+                "rendered": "9,399.093982799879"
+            },
+            "Others": {
+                "value": 1.8
+            },
+            "Snagajob": {
+                "value": 363.08
+            },
+            "Talroo": {
+                "value": 2986.66,
+                "rendered": "2,986.66"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 7531.663192109233,
+                "rendered": "7,531.663192109233"
+            },
+            "Others": {
+                "value": 1.4423724
+            },
+            "Snagajob": {
+                "value": 290.94253943999996
+            },
+            "Talroo": {
+                "value": 2393.26441788,
+                "rendered": "2,393.26441788"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "206568.19559861018",
+                "value": 206568.19559861018
+            },
+            "Others": {
+                "rendered": "44.953939799999986",
+                "value": 44.953939799999986
+            },
+            "Snagajob": {
+                "rendered": "23980.819416960003",
+                "value": 23980.819416960003
+            },
+            "Talroo": {
+                "rendered": "69228.23392127999",
+                "value": 69228.23392127999
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-26"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 21862.36238769383,
+                "rendered": "21,862.36238769383"
+            },
+            "Others": {
+                "value": 1.5
+            },
+            "Snagajob": {
+                "value": 915.59
+            },
+            "Talroo": {
+                "value": 4941.84,
+                "rendered": "4,941.84"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 17518.704503782043,
+                "rendered": "17,518.704503782043"
+            },
+            "Others": {
+                "value": 1.2019769999999999
+            },
+            "Snagajob": {
+                "value": 733.67874762
+            },
+            "Talroo": {
+                "value": 3959.9853451200006,
+                "rendered": "3,959.9853451200006"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "224086.90010239222",
+                "value": 224086.90010239222
+            },
+            "Others": {
+                "rendered": "46.155916799999986",
+                "value": 46.155916799999986
+            },
+            "Snagajob": {
+                "rendered": "24714.498164580004",
+                "value": 24714.498164580004
+            },
+            "Talroo": {
+                "rendered": "73188.21926639999",
+                "value": 73188.21926639999
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-27"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 14952.343397192022,
+                "rendered": "14,952.343397192022"
+            },
+            "Others": {
+                "value": 3.3
+            },
+            "Snagajob": {
+                "value": 980.2700000000001
+            },
+            "Talroo": {
+                "value": 3028.57,
+                "rendered": "3,028.57"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 11981.581906351117,
+                "rendered": "11,981.581906351117"
+            },
+            "Others": {
+                "value": 2.6443494
+            },
+            "Snagajob": {
+                "value": 785.50799586
+            },
+            "Talroo": {
+                "value": 2426.8476552600005,
+                "rendered": "2,426.8476552600005"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "236068.48200874333",
+                "value": 236068.48200874333
+            },
+            "Others": {
+                "rendered": "48.80026619999999",
+                "value": 48.80026619999999
+            },
+            "Snagajob": {
+                "rendered": "25500.006160440003",
+                "value": 25500.006160440003
+            },
+            "Talroo": {
+                "rendered": "75615.06692165999",
+                "value": 75615.06692165999
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-28"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 19069.548514195078,
+                "rendered": "19,069.548514195078"
+            },
+            "Others": {
+                "value": 3.3
+            },
+            "Snagajob": {
+                "value": 555.0600000000001
+            },
+            "Talroo": {
+                "value": 5464.21,
+                "rendered": "5,464.21"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 15280.77247629777,
+                "rendered": "15,280.77247629777"
+            },
+            "Others": {
+                "value": 2.6443494
+            },
+            "Snagajob": {
+                "value": 444.77956908
+            },
+            "Talroo": {
+                "value": 4378.56982878,
+                "rendered": "4,378.56982878"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "251349.2544850411",
+                "value": 251349.2544850411
+            },
+            "Others": {
+                "rendered": "51.44461559999999",
+                "value": 51.44461559999999
+            },
+            "Snagajob": {
+                "rendered": "25944.785729520005",
+                "value": 25944.785729520005
+            },
+            "Talroo": {
+                "rendered": "79993.63675044",
+                "value": 79993.63675044
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-29"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 15116.27878053948,
+                "rendered": "15,116.27878053948"
+            },
+            "Others": {
+                "value": 2.0999999999999996
+            },
+            "Snagajob": {
+                "value": 591.6800000000001
+            },
+            "Talroo": {
+                "value": 4634.77,
+                "rendered": "4,634.77"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 12112.946279864334,
+                "rendered": "12,112.946279864334"
+            },
+            "Others": {
+                "value": 1.6827677999999997
+            },
+            "Snagajob": {
+                "value": 474.12383424
+            },
+            "Talroo": {
+                "value": 3713.9246268600004,
+                "rendered": "3,713.9246268600004"
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "263462.2007649054",
+                "value": 263462.2007649054
+            },
+            "Others": {
+                "rendered": "53.12738339999999",
+                "value": 53.12738339999999
+            },
+            "Snagajob": {
+                "rendered": "26418.909563760004",
+                "value": 26418.909563760004
+            },
+            "Talroo": {
+                "rendered": "83707.5613773",
+                "value": 83707.5613773
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
+        }
+    },
+    {
+        "top_5_publishers.event_publisher_date": {
+            "value": "2023-06-30"
+        },
+        "top_5_publishers.cd_spend": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 890.2306663824951
+            },
+            "Others": {
+                "value": 0.3
+            },
+            "Snagajob": {
+                "value": 17.44
+            },
+            "Talroo": {
+                "value": 169,
+                "filterable_value": "169.0"
+            }
+        },
+        "top_5_publishers.Spend_converted": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": 713.3578571242881
+            },
+            "Others": {
+                "value": 0.24039539999999998
+            },
+            "Snagajob": {
+                "value": 13.974985919999998
+            },
+            "Talroo": {
+                "value": 135.422742
+            }
+        },
+        "top_5_publishers.currency": {
+            "Galois": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "JoveoExchange": {
+                "value": "£"
+            },
+            "Others": {
+                "value": "£"
+            },
+            "Snagajob": {
+                "value": "£"
+            },
+            "Talroo": {
+                "value": "£"
+            }
+        },
+        "cumulat_spend": {
+            "Galois": {
+                "rendered": "144.23723999999999",
+                "value": 144.23723999999999
+            },
+            "JoveoExchange": {
+                "rendered": "264175.5586220297",
+                "value": 264175.5586220297
+            },
+            "Others": {
+                "rendered": "53.36777879999999",
+                "value": 53.36777879999999
+            },
+            "Snagajob": {
+                "rendered": "26432.884549680002",
+                "value": 26432.884549680002
+            },
+            "Talroo": {
+                "rendered": "83842.98411929999",
+                "value": 83842.98411929999
+            }
+        },
+        "currency": {
+            "rendered": "null",
+            "value": null
         }
     }
 ]
@@ -31308,22 +33656,1273 @@ export const GEOGRAPHIC_DISTRIBUTION = [
             "filterable_value": "\"us-ca\""
         },
         "normalised_loc_stats.clicks": {
-            "value": 430104,
-            "rendered": "430,104"
+            "value": 188840,
+            "rendered": "188,840"
         },
         "normalised_loc_stats.applies": {
-            "value": 53657,
-            "rendered": "53,657"
+            "value": 19574,
+            "rendered": "19,574"
         },
         "normalised_loc_stats.hires": {
-            "value": 117
+            "value": 0
         },
         "normalised_loc_stats.Spend_converted": {
-            "value": 329125.47250591853,
-            "rendered": "329,125.47250591853"
+            "value": 140257.84177206684,
+            "rendered": "140,257.84177206684"
         },
         "normalised_loc_stats.currency": {
-            "value": "$"
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Florida"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-fl",
+            "filterable_value": "\"us-fl\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 140721,
+            "rendered": "140,721"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 21956,
+            "rendered": "21,956"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 83933.08039821043,
+            "rendered": "83,933.08039821043"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Texas"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-tx",
+            "filterable_value": "\"us-tx\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 130827,
+            "rendered": "130,827"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 20617,
+            "rendered": "20,617"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 90287.90405125925,
+            "rendered": "90,287.90405125925"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "New York"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-ny",
+            "filterable_value": "\"us-ny\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 129669,
+            "rendered": "129,669"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 29796,
+            "rendered": "29,796"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 86559.77040409466,
+            "rendered": "86,559.77040409466"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Ontario"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Canada"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ca-on",
+            "filterable_value": "\"ca-on\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 99705,
+            "rendered": "99,705"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 21058,
+            "rendered": "21,058"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 14619.85297409047,
+            "rendered": "14,619.85297409047"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Illinois"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-il",
+            "filterable_value": "\"us-il\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 62948,
+            "rendered": "62,948"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 5736,
+            "rendered": "5,736"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 40271.37836540511,
+            "rendered": "40,271.37836540511"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "New Jersey"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-nj",
+            "filterable_value": "\"us-nj\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 60972,
+            "rendered": "60,972"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 4719,
+            "rendered": "4,719"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 47946.960302871645,
+            "rendered": "47,946.960302871645"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Georgia"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-ga",
+            "filterable_value": "\"us-ga\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 60686,
+            "rendered": "60,686"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 8580,
+            "rendered": "8,580"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 1
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 47602.16125258017,
+            "rendered": "47,602.16125258017"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Ohio"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-oh",
+            "filterable_value": "\"us-oh\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 53109,
+            "rendered": "53,109"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 6846,
+            "rendered": "6,846"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 35214.64196745189,
+            "rendered": "35,214.64196745189"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Arizona"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-az",
+            "filterable_value": "\"us-az\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 51819,
+            "rendered": "51,819"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 6623,
+            "rendered": "6,623"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 28480.051085395884,
+            "rendered": "28,480.051085395884"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Pennsylvania"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-pa",
+            "filterable_value": "\"us-pa\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 51566,
+            "rendered": "51,566"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 4854,
+            "rendered": "4,854"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 26856.91078313316,
+            "rendered": "26,856.91078313316"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Virginia"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-va",
+            "filterable_value": "\"us-va\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 49064,
+            "rendered": "49,064"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 5932,
+            "rendered": "5,932"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 57906.83608540039,
+            "rendered": "57,906.83608540039"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "North Carolina"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-nc",
+            "filterable_value": "\"us-nc\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 46349,
+            "rendered": "46,349"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 5389,
+            "rendered": "5,389"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 1
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 28951.245803635833,
+            "rendered": "28,951.245803635833"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Maryland"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-md",
+            "filterable_value": "\"us-md\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 37481,
+            "rendered": "37,481"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 4699,
+            "rendered": "4,699"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 26176.131403125513,
+            "rendered": "26,176.131403125513"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Quebec"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Canada"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ca-qc",
+            "filterable_value": "\"ca-qc\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 34916,
+            "rendered": "34,916"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 4278,
+            "rendered": "4,278"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 5478.812590264931,
+            "rendered": "5,478.812590264931"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Michigan"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-mi",
+            "filterable_value": "\"us-mi\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 34907,
+            "rendered": "34,907"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 3287,
+            "rendered": "3,287"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 21737.78787857163,
+            "rendered": "21,737.78787857163"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "British Columbia"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Canada"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ca-bc",
+            "filterable_value": "\"ca-bc\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 34761,
+            "rendered": "34,761"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 4211,
+            "rendered": "4,211"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 3104.20087878291,
+            "rendered": "3,104.20087878291"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Massachusetts"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-ma",
+            "filterable_value": "\"us-ma\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 30827,
+            "rendered": "30,827"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2700,
+            "rendered": "2,700"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 21182.773687643577,
+            "rendered": "21,182.773687643577"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Tennessee"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-tn",
+            "filterable_value": "\"us-tn\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 30315,
+            "rendered": "30,315"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 3953,
+            "rendered": "3,953"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 22908.059332769637,
+            "rendered": "22,908.059332769637"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Wallonia"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Belgium"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "be-489",
+            "filterable_value": "\"be-489\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 29035,
+            "rendered": "29,035"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1669,
+            "rendered": "1,669"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 2742.09263965,
+            "rendered": "2,742.09263965"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Alberta"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Canada"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ca-ab",
+            "filterable_value": "\"ca-ab\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 27562,
+            "rendered": "27,562"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 3600,
+            "rendered": "3,600"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 3439.005615875273,
+            "rendered": "3,439.005615875273"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Flanders"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Belgium"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "be-3535",
+            "filterable_value": "\"be-3535\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 27395,
+            "rendered": "27,395"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 837
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 3790.9405581208944,
+            "rendered": "3,790.9405581208944"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Flanders"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Belgium"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "be-3534",
+            "filterable_value": "\"be-3534\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 26964,
+            "rendered": "26,964"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 686
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 3573.1896601414287,
+            "rendered": "3,573.1896601414287"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Flanders"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Belgium"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "be-3533",
+            "filterable_value": "\"be-3533\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 25930,
+            "rendered": "25,930"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 716
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 3358.1788353023076,
+            "rendered": "3,358.1788353023076"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Connecticut"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-ct",
+            "filterable_value": "\"us-ct\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 25086,
+            "rendered": "25,086"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2159,
+            "rendered": "2,159"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 17766.64364722382,
+            "rendered": "17,766.64364722382"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Wallonia"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Belgium"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "be-3528",
+            "filterable_value": "\"be-3528\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 24268,
+            "rendered": "24,268"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1211,
+            "rendered": "1,211"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 1884.0178589069865,
+            "rendered": "1,884.0178589069865"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Colorado"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-co",
+            "filterable_value": "\"us-co\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 23751,
+            "rendered": "23,751"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 3028,
+            "rendered": "3,028"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 17154.310818638405,
+            "rendered": "17,154.310818638405"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "South Carolina"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-sc",
+            "filterable_value": "\"us-sc\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 23529,
+            "rendered": "23,529"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2723,
+            "rendered": "2,723"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 14164.294970517241,
+            "rendered": "14,164.294970517241"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Indiana"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-in",
+            "filterable_value": "\"us-in\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 21787,
+            "rendered": "21,787"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2823,
+            "rendered": "2,823"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 16797.407819465774,
+            "rendered": "16,797.407819465774"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Flanders"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Belgium"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "be-3532",
+            "filterable_value": "\"be-3532\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 18195,
+            "rendered": "18,195"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 755
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 2945.281082078187,
+            "rendered": "2,945.281082078187"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Alabama"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-al",
+            "filterable_value": "\"us-al\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 18062,
+            "rendered": "18,062"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2603,
+            "rendered": "2,603"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 11719.379662727006,
+            "rendered": "11,719.379662727006"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Nevada"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-nv",
+            "filterable_value": "\"us-nv\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 17874,
+            "rendered": "17,874"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2411,
+            "rendered": "2,411"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 8788.454858571551,
+            "rendered": "8,788.454858571551"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Louisiana"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-la",
+            "filterable_value": "\"us-la\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 17513,
+            "rendered": "17,513"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2368,
+            "rendered": "2,368"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 10021.87667939563,
+            "rendered": "10,021.87667939563"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Minnesota"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-mn",
+            "filterable_value": "\"us-mn\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 17488,
+            "rendered": "17,488"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1736,
+            "rendered": "1,736"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 12374.91124363622,
+            "rendered": "12,374.91124363622"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Flanders"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Belgium"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "be-490",
+            "filterable_value": "\"be-490\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 17127,
+            "rendered": "17,127"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 313
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 1799.2938090351647,
+            "rendered": "1,799.2938090351647"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Missouri"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-mo",
+            "filterable_value": "\"us-mo\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 16841,
+            "rendered": "16,841"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2401,
+            "rendered": "2,401"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 9518.682047093615,
+            "rendered": "9,518.682047093615"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Kentucky"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-ky",
+            "filterable_value": "\"us-ky\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 16544,
+            "rendered": "16,544"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2357,
+            "rendered": "2,357"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 9922.353967731166,
+            "rendered": "9,922.353967731166"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Washington"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-wa",
+            "filterable_value": "\"us-wa\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 16283,
+            "rendered": "16,283"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2017,
+            "rendered": "2,017"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 1
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 11037.264033145098,
+            "rendered": "11,037.264033145098"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Wisconsin"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-wi",
+            "filterable_value": "\"us-wi\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 15732,
+            "rendered": "15,732"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1622,
+            "rendered": "1,622"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 9251.531576595069,
+            "rendered": "9,251.531576595069"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 15441,
+            "rendered": "15,441"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 399
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 10878.828767775809,
+            "rendered": "10,878.828767775809"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Wallonia"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Belgium"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "be-3527",
+            "filterable_value": "\"be-3527\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 12582,
+            "rendered": "12,582"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 477
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 1071.9719738299998,
+            "rendered": "1,071.9719738299998"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Wallonia"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Belgium"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "be-3526",
+            "filterable_value": "\"be-3526\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 12360,
+            "rendered": "12,360"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 651
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 932.5321521899999
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Iowa"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-ia",
+            "filterable_value": "\"us-ia\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 12096,
+            "rendered": "12,096"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1107,
+            "rendered": "1,107"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 14700.206550419334,
+            "rendered": "14,700.206550419334"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
         }
     },
     {
@@ -31340,112 +34939,5219 @@ export const GEOGRAPHIC_DISTRIBUTION = [
             "filterable_value": "NULL"
         },
         "normalised_loc_stats.clicks": {
-            "value": 400326,
-            "rendered": "400,326"
+            "value": 11640,
+            "rendered": "11,640"
         },
         "normalised_loc_stats.applies": {
-            "value": 174002,
-            "rendered": "174,002"
+            "value": 88667,
+            "rendered": "88,667"
         },
         "normalised_loc_stats.hires": {
             "value": 0
         },
         "normalised_loc_stats.Spend_converted": {
-            "value": 144031.38080443806,
-            "rendered": "144,031.38080443806"
+            "value": 6876.238251637207,
+            "rendered": "6,876.238251637207"
         },
         "normalised_loc_stats.currency": {
-            "value": "$"
+            "value": "£"
         }
     },
     {
         "normalised_loc_stats.joveo_state": {
-            "value": "Fribourg"
-        },
-        "normalised_loc_stats.joveo_country": {
-            "value": "Switzerland"
-        },
-        "normalised_loc_stats.hc_key": {
-            "value": "ch-fr",
-            "filterable_value": "\"ch-fr\""
-        },
-        "normalised_loc_stats.clicks": {
-            "value": 370862,
-            "rendered": "370,862"
-        },
-        "normalised_loc_stats.applies": {
-            "value": 16196,
-            "rendered": "16,196"
-        },
-        "normalised_loc_stats.hires": {
-            "value": 0
-        },
-        "normalised_loc_stats.Spend_converted": {
-            "value": 253669.58434820338,
-            "rendered": "253,669.58434820338"
-        },
-        "normalised_loc_stats.currency": {
-            "value": "$"
-        }
-    },
-    {
-        "normalised_loc_stats.joveo_state": {
-            "value": "Zurich"
-        },
-        "normalised_loc_stats.joveo_country": {
-            "value": "Switzerland"
-        },
-        "normalised_loc_stats.hc_key": {
-            "value": "ch-zh",
-            "filterable_value": "\"ch-zh\""
-        },
-        "normalised_loc_stats.clicks": {
-            "value": 337862,
-            "rendered": "337,862"
-        },
-        "normalised_loc_stats.applies": {
-            "value": 11476,
-            "rendered": "11,476"
-        },
-        "normalised_loc_stats.hires": {
-            "value": 0
-        },
-        "normalised_loc_stats.Spend_converted": {
-            "value": 256917.58258900206,
-            "rendered": "256,917.58258900206"
-        },
-        "normalised_loc_stats.currency": {
-            "value": "$"
-        }
-    },
-    {
-        "normalised_loc_stats.joveo_state": {
-            "value": "Texas"
+            "value": "Utah"
         },
         "normalised_loc_stats.joveo_country": {
             "value": "United States"
         },
         "normalised_loc_stats.hc_key": {
-            "value": "us-tx",
-            "filterable_value": "\"us-tx\""
+            "value": "us-ut",
+            "filterable_value": "\"us-ut\""
         },
         "normalised_loc_stats.clicks": {
-            "value": 314652,
-            "rendered": "314,652"
+            "value": 11521,
+            "rendered": "11,521"
         },
         "normalised_loc_stats.applies": {
-            "value": 57462,
-            "rendered": "57,462"
+            "value": 1670,
+            "rendered": "1,670"
         },
         "normalised_loc_stats.hires": {
             "value": 0
         },
         "normalised_loc_stats.Spend_converted": {
-            "value": 174610.6665938356,
-            "rendered": "174,610.6665938356"
+            "value": 5977.577871988289,
+            "rendered": "5,977.577871988289"
         },
         "normalised_loc_stats.currency": {
-            "value": "$"
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Wallonia"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Belgium"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "be-3529",
+            "filterable_value": "\"be-3529\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 10983,
+            "rendered": "10,983"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 618
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 994.1497616399997
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Oklahoma"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-ok",
+            "filterable_value": "\"us-ok\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 10642,
+            "rendered": "10,642"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1348,
+            "rendered": "1,348"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 6192.18245529587,
+            "rendered": "6,192.18245529587"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Oregon"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-or",
+            "filterable_value": "\"us-or\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 10603,
+            "rendered": "10,603"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1065,
+            "rendered": "1,065"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 7146.721143250776,
+            "rendered": "7,146.721143250776"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Arkansas"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-ar",
+            "filterable_value": "\"us-ar\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 10152,
+            "rendered": "10,152"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1124,
+            "rendered": "1,124"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 4976.073264132745,
+            "rendered": "4,976.073264132745"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "North Holland"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Netherlands"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "nl-nh",
+            "filterable_value": "\"nl-nh\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 10066,
+            "rendered": "10,066"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2400,
+            "rendered": "2,400"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 6482.370178941913,
+            "rendered": "6,482.370178941913"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Mississippi"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-ms",
+            "filterable_value": "\"us-ms\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 9964,
+            "rendered": "9,964"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1419,
+            "rendered": "1,419"
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 5151.696996992989,
+            "rendered": "5,151.696996992989"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Washington, D.C.",
+            "filterable_value": "\"Washington, D.C.\""
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-dc",
+            "filterable_value": "\"us-dc\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 8980,
+            "rendered": "8,980"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 803
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 7333.671202434967,
+            "rendered": "7,333.671202434967"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Kansas"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-ks",
+            "filterable_value": "\"us-ks\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 7512,
+            "rendered": "7,512"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 736
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 3289.1178904789635,
+            "rendered": "3,289.1178904789635"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Brussels Capital"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Belgium"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 7247,
+            "rendered": "7,247"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 328
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 598.2707934099999
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-nf",
+            "filterable_value": "\"gb-nf\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 6927,
+            "rendered": "6,927"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 100
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 1626.6736088405019,
+            "rendered": "1,626.6736088405019"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Nova Scotia"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Canada"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ca-ns",
+            "filterable_value": "\"ca-ns\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 6443,
+            "rendered": "6,443"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 530
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 589.9932976864391
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Esch-sur-Alzette",
+            "filterable_value": "\"Esch-sur-Alzette\""
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Luxembourg"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 6346,
+            "rendered": "6,346"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 348
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 236.51045054
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "New Mexico"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-nm",
+            "filterable_value": "\"us-nm\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 5912,
+            "rendered": "5,912"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 813
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 3595.4429938610465,
+            "rendered": "3,595.4429938610465"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Delaware"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-de",
+            "filterable_value": "\"us-de\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 5430,
+            "rendered": "5,430"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 516
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 2038.8916301900051,
+            "rendered": "2,038.8916301900051"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "New Brunswick"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Canada"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ca-nb",
+            "filterable_value": "\"ca-nb\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 5375,
+            "rendered": "5,375"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 558
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 507.57731938
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Saskatchewan"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Canada"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ca-sk",
+            "filterable_value": "\"ca-sk\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 4965,
+            "rendered": "4,965"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 887
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 578.8969667329999
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Luxembourg"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Luxembourg"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "lu-lu",
+            "filterable_value": "\"lu-lu\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 4166,
+            "rendered": "4,166"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 390
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 196.68794455999998
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Nebraska"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-ne",
+            "filterable_value": "\"us-ne\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 4101,
+            "rendered": "4,101"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 458
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 1815.2628357883923,
+            "rendered": "1,815.2628357883923"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Rhode Island"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-ri",
+            "filterable_value": "\"us-ri\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 3517,
+            "rendered": "3,517"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 547
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 2004.8451100176185,
+            "rendered": "2,004.8451100176185"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "West Virginia"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-wv",
+            "filterable_value": "\"us-wv\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 3480,
+            "rendered": "3,480"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 406
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 1216.8840507114614,
+            "rendered": "1,216.8840507114614"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "New Hampshire"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-nh",
+            "filterable_value": "\"us-nh\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 3363,
+            "rendered": "3,363"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 372
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 1199.081285714094,
+            "rendered": "1,199.081285714094"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Newfoundland and Labrador"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Canada"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ca-nl",
+            "filterable_value": "\"ca-nl\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 3331,
+            "rendered": "3,331"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 214
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 25.423294720000005
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Hawaii"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-hi",
+            "filterable_value": "\"us-hi\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 3302,
+            "rendered": "3,302"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 327
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 1394.822551116087,
+            "rendered": "1,394.822551116087"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Idaho"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-id",
+            "filterable_value": "\"us-id\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 3075,
+            "rendered": "3,075"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 333
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 1295.8466322097502,
+            "rendered": "1,295.8466322097502"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-7134",
+            "filterable_value": "\"gb-7134\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 2590,
+            "rendered": "2,590"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 48
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 656.21663873
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Maine"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-me",
+            "filterable_value": "\"us-me\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 2353,
+            "rendered": "2,353"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 209
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 873.1938885794611
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Montana"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-mt",
+            "filterable_value": "\"us-mt\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 2081,
+            "rendered": "2,081"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 172
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 1991.0761245584038,
+            "rendered": "1,991.0761245584038"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-yk",
+            "filterable_value": "\"gb-yk\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1967,
+            "rendered": "1,967"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 25
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 532.66744475
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Scotland"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-gg",
+            "filterable_value": "\"gb-gg\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1877,
+            "rendered": "1,877"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 44
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 1365.5705153545946,
+            "rendered": "1,365.5705153545946"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Manitoba"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Canada"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ca-mb",
+            "filterable_value": "\"ca-mb\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1807,
+            "rendered": "1,807"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 96
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 693.6307975982
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-bu",
+            "filterable_value": "\"gb-bu\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1584,
+            "rendered": "1,584"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 41
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 433.44259794
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Davao"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Philippines"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ph-cl",
+            "filterable_value": "\"ph-cl\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1487,
+            "rendered": "1,487"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 615
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 443.3503704344977
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Alaska"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-ak",
+            "filterable_value": "\"us-ak\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1468,
+            "rendered": "1,468"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 220
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 678.1922909719954
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Munster"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Ireland"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1399,
+            "rendered": "1,399"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 23
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 966.3543298381232
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "South Dakota"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-sd",
+            "filterable_value": "\"us-sd\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1336,
+            "rendered": "1,336"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 161
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 598.9657573986012
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-bs",
+            "filterable_value": "\"gb-bs\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1268,
+            "rendered": "1,268"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 36
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 527.406348358723
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Scotland"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-2458",
+            "filterable_value": "\"gb-2458\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1235,
+            "rendered": "1,235"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 38
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 346.46277925
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "North Dakota"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-nd",
+            "filterable_value": "\"us-nd\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1233,
+            "rendered": "1,233"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 146
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 496.6214368173829
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Clervaux"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Luxembourg"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1211,
+            "rendered": "1,211"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 42
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 62.838623649999995
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Rio de Janeiro"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Brazil"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "br-rj",
+            "filterable_value": "\"br-rj\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1091,
+            "rendered": "1,091"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 31
+        },
+        "normalised_loc_stats.hires": {
+            "value": 1
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 174.6307603764706
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Wyoming"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-wy",
+            "filterable_value": "\"us-wy\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1029,
+            "rendered": "1,029"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 154
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 454.61075938728527
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-sr",
+            "filterable_value": "\"gb-sr\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1016,
+            "rendered": "1,016"
+        },
+        "normalised_loc_stats.applies": {
+            "value": 4
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 116.67662834
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Vermont"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "us-vt",
+            "filterable_value": "\"us-vt\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 983
+        },
+        "normalised_loc_stats.applies": {
+            "value": 84
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 561.2321547277618
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Connacht"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Ireland"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 946
+        },
+        "normalised_loc_stats.applies": {
+            "value": 33
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 418.64545826834006
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Caguas"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Puerto Rico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 826
+        },
+        "normalised_loc_stats.applies": {
+            "value": 30
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 152.73686943633356
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Wiltz"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Luxembourg"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 820
+        },
+        "normalised_loc_stats.applies": {
+            "value": 39
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 29.871240250000003
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Leinster"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Ireland"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ie-wx",
+            "filterable_value": "\"ie-wx\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 775
+        },
+        "normalised_loc_stats.applies": {
+            "value": 21
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 650.03502758272
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Guaynabo"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Puerto Rico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 726
+        },
+        "normalised_loc_stats.applies": {
+            "value": 41
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 124.88335936472777
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Vaestra Goetaland"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Sweden"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "se-vg",
+            "filterable_value": "\"se-vg\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 698
+        },
+        "normalised_loc_stats.applies": {
+            "value": 150
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 2412.53218554,
+            "rendered": "2,412.53218554"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Capellen"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Luxembourg"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 653
+        },
+        "normalised_loc_stats.applies": {
+            "value": 27
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 29.55726517
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Mersch"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Luxembourg"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 595
+        },
+        "normalised_loc_stats.applies": {
+            "value": 41
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 26.112260819999996
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Remich"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Luxembourg"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 567
+        },
+        "normalised_loc_stats.applies": {
+            "value": 25
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 24.769145199999997
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Prince Edward Island"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Canada"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ca-pe",
+            "filterable_value": "\"ca-pe\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 450
+        },
+        "normalised_loc_stats.applies": {
+            "value": 127
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 59.300875585464674
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Leinster"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Ireland"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 416
+        },
+        "normalised_loc_stats.applies": {
+            "value": 51
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 370.08712275846966
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "South Holland"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Netherlands"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "nl-zh",
+            "filterable_value": "\"nl-zh\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 388
+        },
+        "normalised_loc_stats.applies": {
+            "value": 11
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 429.21849931509996
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-gc",
+            "filterable_value": "\"gb-gc\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 375
+        },
+        "normalised_loc_stats.applies": {
+            "value": 95
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 9443.383227105694,
+            "rendered": "9,443.383227105694"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Diekirch"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Luxembourg"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "lu-di",
+            "filterable_value": "\"lu-di\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 359
+        },
+        "normalised_loc_stats.applies": {
+            "value": 19
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 28.72871982
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "North Brabant"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Netherlands"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "nl-nb",
+            "filterable_value": "\"nl-nb\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 341
+        },
+        "normalised_loc_stats.applies": {
+            "value": 122
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 239.34996121616163
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Mayagueez"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Puerto Rico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 285
+        },
+        "normalised_loc_stats.applies": {
+            "value": 23
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 69.23589797892518
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Normandy"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "France"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "fr-nor",
+            "filterable_value": "\"fr-nor\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 284
+        },
+        "normalised_loc_stats.applies": {
+            "value": 20
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 23.57429559
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Taiwan"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Taiwan"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "tw-th",
+            "filterable_value": "\"tw-th\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 284
+        },
+        "normalised_loc_stats.applies": {
+            "value": 10
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 193.2883826071739
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Arecibo"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Puerto Rico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 219
+        },
+        "normalised_loc_stats.applies": {
+            "value": 17
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 28.696840151529376
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Aguadilla"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Puerto Rico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 212
+        },
+        "normalised_loc_stats.applies": {
+            "value": 15
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 325.1187903107555
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Bavaria"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Germany"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "de-by",
+            "filterable_value": "\"de-by\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 197
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 2009.1818241181875,
+            "rendered": "2,009.1818241181875"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Trujillo Alto"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Puerto Rico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 181
+        },
+        "normalised_loc_stats.applies": {
+            "value": 26
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 31.8433441333359
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Riyadh Region"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Saudi Arabia"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "sa-ri",
+            "filterable_value": "\"sa-ri\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 165
+        },
+        "normalised_loc_stats.applies": {
+            "value": 6
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 6.7910488921447785
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Jakarta"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Indonesia"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "id-jk",
+            "filterable_value": "\"id-jk\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 164
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 44.57448946961788
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Sao Paulo"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Brazil"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "br-sp",
+            "filterable_value": "\"br-sp\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 150
+        },
+        "normalised_loc_stats.applies": {
+            "value": 5
+        },
+        "normalised_loc_stats.hires": {
+            "value": 1
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 29.783534376724067
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Grand Est"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "France"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "fr-ges",
+            "filterable_value": "\"fr-ges\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 137
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 261.97533073333335
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Haryana"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "India"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "in-hr",
+            "filterable_value": "\"in-hr\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 133
+        },
+        "normalised_loc_stats.applies": {
+            "value": 10
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 74.16120685308843
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Humacao"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Puerto Rico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 133
+        },
+        "normalised_loc_stats.applies": {
+            "value": 19
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 31.22873277576997
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Redange"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Luxembourg"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 133
+        },
+        "normalised_loc_stats.applies": {
+            "value": 8
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 9.84660737
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Echternach"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Luxembourg"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 121
+        },
+        "normalised_loc_stats.applies": {
+            "value": 5
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 6.54986903
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Groningen"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Netherlands"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "nl-gr",
+            "filterable_value": "\"nl-gr\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 118
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 280.435411605225
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Maharashtra"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "India"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "in-mh",
+            "filterable_value": "\"in-mh\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 117
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 30.993324466724147
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-ha",
+            "filterable_value": "\"gb-ha\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 113
+        },
+        "normalised_loc_stats.applies": {
+            "value": 11
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 312.242488759096
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Grevenmacher"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Luxembourg"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "lu-gr",
+            "filterable_value": "\"lu-gr\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 99
+        },
+        "normalised_loc_stats.applies": {
+            "value": 14
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 3.88108085
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Australian Capital Territory"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Australia"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "au-act",
+            "filterable_value": "\"au-act\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 96
+        },
+        "normalised_loc_stats.applies": {
+            "value": 17
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 2.0502083291834334
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "",
+            "filterable_value": "EMPTY"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Singapore"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 96
+        },
+        "normalised_loc_stats.applies": {
+            "value": 4
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 35.44295786065405
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-ex",
+            "filterable_value": "\"gb-ex\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 91
+        },
+        "normalised_loc_stats.applies": {
+            "value": 3
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 18.56163594255172
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Kuala Lumpur"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Malaysia"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "my-kl",
+            "filterable_value": "\"my-kl\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 91
+        },
+        "normalised_loc_stats.applies": {
+            "value": 6
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 16.867448026400258
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-7128",
+            "filterable_value": "\"gb-7128\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 89
+        },
+        "normalised_loc_stats.applies": {
+            "value": 9
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 3866.24406689831,
+            "rendered": "3,866.24406689831"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Mecca Region"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Saudi Arabia"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "sa-mk",
+            "filterable_value": "\"sa-mk\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 85
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 25.98817192146923
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Coamo"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Puerto Rico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 85
+        },
+        "normalised_loc_stats.applies": {
+            "value": 16
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 16.733092144230813
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Thuringia"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Germany"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "de-th",
+            "filterable_value": "\"de-th\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 81
+        },
+        "normalised_loc_stats.applies": {
+            "value": 16
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 2.57285135
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Vega Baja"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Puerto Rico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 77
+        },
+        "normalised_loc_stats.applies": {
+            "value": 11
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 17.73483497097133
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Metro Manila"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Philippines"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 76
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 35.21223012510788
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Gujarat"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "India"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "in-2984",
+            "filterable_value": "\"in-2984\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 70
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 41.40903753930689
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "West Bengal"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "India"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "in-wb",
+            "filterable_value": "\"in-wb\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 69
+        },
+        "normalised_loc_stats.applies": {
+            "value": 4
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 39.24746923287486
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Carolina"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Puerto Rico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 69
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 12.621273621006052
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Cayey"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Puerto Rico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 67
+        },
+        "normalised_loc_stats.applies": {
+            "value": 13
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 17.637737529714997
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "New South Wales"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Australia"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "au-nsw",
+            "filterable_value": "\"au-nsw\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 64
+        },
+        "normalised_loc_stats.applies": {
+            "value": 23
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 2.8382214401669286
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Queensland"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Australia"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "au-qld",
+            "filterable_value": "\"au-qld\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 62
+        },
+        "normalised_loc_stats.applies": {
+            "value": 15
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 2.280181766037064
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Scotland"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-nn",
+            "filterable_value": "\"gb-nn\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 61
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 4.82524143522718
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-ws",
+            "filterable_value": "\"gb-ws\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 58
+        },
+        "normalised_loc_stats.applies": {
+            "value": 5
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 48.06725727953351
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-sp",
+            "filterable_value": "\"gb-sp\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 57
+        },
+        "normalised_loc_stats.applies": {
+            "value": 5
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 17.999528952495123
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Connacht"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Ireland"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ie-mo",
+            "filterable_value": "\"ie-mo\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 55
+        },
+        "normalised_loc_stats.applies": {
+            "value": 3
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 97.46244654242668
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Veneto"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Italy"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "it-pd",
+            "filterable_value": "\"it-pd\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 48
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "San Jose"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Costa Rica"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "cr-sj",
+            "filterable_value": "\"cr-sj\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 45
+        },
+        "normalised_loc_stats.applies": {
+            "value": 7
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 10.39827945882353
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Friesland"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Netherlands"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "nl-fr",
+            "filterable_value": "\"nl-fr\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 44
+        },
+        "normalised_loc_stats.applies": {
+            "value": 52
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 108.45920277399999
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 42
+        },
+        "normalised_loc_stats.applies": {
+            "value": 3
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 2.0232606680392156
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Scotland"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 40
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 3.681265043380856
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Grand Bassa"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Liberia"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "lr-586",
+            "filterable_value": "\"lr-586\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 39
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 13.672488375
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Victoria"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Australia"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "au-vic",
+            "filterable_value": "\"au-vic\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 37
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 3.5654441306896576
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-sm",
+            "filterable_value": "\"gb-sm\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 34
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 1.7509878892375637
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Vienna"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Austria"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "at-wi",
+            "filterable_value": "\"at-wi\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 33
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 17.732695976470588
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Rheinland-Pfalz",
+            "filterable_value": "\"Rheinland-Pfalz\""
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Germany"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "de-rp",
+            "filterable_value": "\"de-rp\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 32
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 1.33439409
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Utrecht"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Netherlands"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "nl-ut",
+            "filterable_value": "\"nl-ut\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 32
+        },
+        "normalised_loc_stats.applies": {
+            "value": 4
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 80.99253195265
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Guayama"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Puerto Rico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 32
+        },
+        "normalised_loc_stats.applies": {
+            "value": 10
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 9.344329502367234
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Al Asimah"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Kuwait"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "kw-ku",
+            "filterable_value": "\"kw-ku\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 31
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 28.405818211111143
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "South Australia"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Australia"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "au-sa",
+            "filterable_value": "\"au-sa\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 30
+        },
+        "normalised_loc_stats.applies": {
+            "value": 4
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 4.788437415453953
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-2393",
+            "filterable_value": "\"gb-2393\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 30
+        },
+        "normalised_loc_stats.applies": {
+            "value": 4
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0.27036742999999996
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "North Rhine-Westphalia",
+            "filterable_value": "\"North Rhine-Westphalia\""
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Germany"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "de-nw",
+            "filterable_value": "\"de-nw\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 29
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 14.000227437
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Saxony-Anhalt",
+            "filterable_value": "\"Saxony-Anhalt\""
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Germany"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "de-st",
+            "filterable_value": "\"de-st\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 29
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 16.515564638999994
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Yauco"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Puerto Rico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 29
+        },
+        "normalised_loc_stats.applies": {
+            "value": 3
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 4.659612437009871
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Trenciansky kraj"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Slovakia"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "sk-tc",
+            "filterable_value": "\"sk-tc\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 26
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 33.183118891185934
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Tasmania"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Australia"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "au-tas",
+            "filterable_value": "\"au-tas\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 24
+        },
+        "normalised_loc_stats.applies": {
+            "value": 3
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 6.3598755776767515
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "",
+            "filterable_value": "EMPTY"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United States"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 23
+        },
+        "normalised_loc_stats.applies": {
+            "value": 5
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 5.969384906622834
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Khanty-Mansia",
+            "filterable_value": "\"Khanty-Mansia\""
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Russia"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ru-km",
+            "filterable_value": "\"ru-km\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 21
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 5.343629729565217
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Overijssel"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Netherlands"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "nl-ov",
+            "filterable_value": "\"nl-ov\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 20
+        },
+        "normalised_loc_stats.applies": {
+            "value": 8
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 128.79530329412498
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Fajardo"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Puerto Rico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 19
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 2.7647936441199676
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Toa Baja"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Puerto Rico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 19
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 4.9540755453297205
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Hormigueros"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Puerto Rico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 19
+        },
+        "normalised_loc_stats.applies": {
+            "value": 6
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 7.570972583565515
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Eastern Province"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Saudi Arabia"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "sa-sh",
+            "filterable_value": "\"sa-sh\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 19
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 11.110132859564555
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Sicily"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Italy"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "it-sr",
+            "filterable_value": "\"it-sr\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 18
+        },
+        "normalised_loc_stats.applies": {
+            "value": 9
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0.5522406868180331
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Dubai"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Arab Emirates"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ae-du",
+            "filterable_value": "\"ae-du\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 17
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 3.033859421842756
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Madrid"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Spain"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "es-m",
+            "filterable_value": "\"es-m\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 17
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 3.7307116973794723
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Moca"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Puerto Rico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 15
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-st",
+            "filterable_value": "\"gb-st\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 14
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Auckland"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "New Zealand"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "nz-au",
+            "filterable_value": "\"nz-au\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 13
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0.8053310951805575
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Ile-de-France",
+            "filterable_value": "\"Ile-de-France\""
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "France"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "fr-idf",
+            "filterable_value": "\"fr-idf\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 12
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 1.9420177411764703
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Western Australia"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Australia"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "au-wa",
+            "filterable_value": "\"au-wa\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 11
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 2
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 4.026655475902787
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Aomori"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Japan"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "jp-ao",
+            "filterable_value": "\"jp-ao\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 9
+        },
+        "normalised_loc_stats.applies": {
+            "value": 6
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0.7262091812060241
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Flevoland"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Netherlands"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "nl-fl",
+            "filterable_value": "\"nl-fl\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 8
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 46.269569975125
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-7132",
+            "filterable_value": "\"gb-7132\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 8
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Basque Country"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Spain"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "es-ss",
+            "filterable_value": "\"es-ss\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 8
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 1.8044531682982525
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-2377",
+            "filterable_value": "\"gb-2377\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 8
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Bangkok"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Thailand"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 8
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Istanbul"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Turkey"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "tr-ib",
+            "filterable_value": "\"tr-ib\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 7
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 8.185001261273404
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-ke",
+            "filterable_value": "\"gb-ke\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 7
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Irkutsk Oblast"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Russia"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ru-ir",
+            "filterable_value": "\"ru-ir\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 7
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Hesse"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Germany"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "de-he",
+            "filterable_value": "\"de-he\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 7
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 2.0091812471546784
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Aibonito"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Puerto Rico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 6
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 1.645102717253839
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Northern Territory"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Australia"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "au-jb",
+            "filterable_value": "\"au-jb\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 5
+        },
+        "normalised_loc_stats.applies": {
+            "value": 4
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 3.151178253200217
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-ht",
+            "filterable_value": "\"gb-ht\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 5
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-la",
+            "filterable_value": "\"gb-la\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 5
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Canterbury"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "New Zealand"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "nz-ca",
+            "filterable_value": "\"nz-ca\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 4
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Timis"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Romania"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ro-tm",
+            "filterable_value": "\"ro-tm\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 4
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Southwest Finland"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Finland"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "fi-3272",
+            "filterable_value": "\"fi-3272\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 4
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0.8019791859103343
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Murcia"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Spain"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "es-mu",
+            "filterable_value": "\"es-mu\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 4
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "District of Setubal"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Portugal"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "pt-se",
+            "filterable_value": "\"pt-se\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 4
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Takao"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Taiwan"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "tw-kh",
+            "filterable_value": "\"tw-kh\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 4
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Gelderland"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Netherlands"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "nl-ge",
+            "filterable_value": "\"nl-ge\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 4
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 51.7266967076
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Uusimaa"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Finland"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "fi-3275",
+            "filterable_value": "\"fi-3275\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 3
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Olomoucky"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Czechia"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "cz-6307",
+            "filterable_value": "\"cz-6307\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 3
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "England"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "United Kingdom"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gb-tr",
+            "filterable_value": "\"gb-tr\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 3
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Buenos Aires F.D."
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Argentina"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ar-df",
+            "filterable_value": "\"ar-df\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 3
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 3.9905636400000004
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Yigo"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Guam"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 2
+        },
+        "normalised_loc_stats.applies": {
+            "value": 4
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0.34550458545666857
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Sicily"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Italy"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 2
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0.06926627167279137
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Attica"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Greece"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "gr-at",
+            "filterable_value": "\"gr-at\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 2
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0.6787634823529411
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "North Savo"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Finland"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "fi-3287",
+            "filterable_value": "\"fi-3287\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 2
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Bucuresti"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Romania"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "ro-bi",
+            "filterable_value": "\"ro-bi\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 2
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Kowloon City"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Hong Kong"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 2
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Agana Heights"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Guam"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 2
+        },
+        "normalised_loc_stats.applies": {
+            "value": 2
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0.5494751999999999
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Tamaulipas"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Mexico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "mx-tm",
+            "filterable_value": "\"mx-tm\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 2
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0.6410543999999999
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Seoul"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "South Korea"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "kr-so",
+            "filterable_value": "\"kr-so\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 2
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Lombardy"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Italy"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "it-mi",
+            "filterable_value": "\"it-mi\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 2
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Eastern District"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "American Samoa"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "as-6515",
+            "filterable_value": "\"as-6515\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 2
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0.31657007407407406
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Barrigada"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Guam"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0.16827678
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Catalonia"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Spain"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "es-b",
+            "filterable_value": "\"es-b\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Taiwan"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Taiwan"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "tw-hh",
+            "filterable_value": "\"tw-hh\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0.26710599999999995
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Fujian"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "China"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "cn-fj",
+            "filterable_value": "\"cn-fj\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Brandenburg"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Germany"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "de-bb",
+            "filterable_value": "\"de-bb\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Berlin"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Germany"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "de-be",
+            "filterable_value": "\"de-be\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Shanghai"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "China"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "cn-sh",
+            "filterable_value": "\"cn-sh\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Viken"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Norway"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "no-vi",
+            "filterable_value": "\"no-vi\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Silesia"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Poland"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "pl-sl",
+            "filterable_value": "\"pl-sl\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Budapest"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Hungary"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "hu-bu",
+            "filterable_value": "\"hu-bu\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Hagatna"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Guam"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": null,
+            "filterable_value": "NULL"
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0.500544655149277
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Auvergne-Rhone-Alpes",
+            "filterable_value": "\"Auvergne-Rhone-Alpes\""
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "France"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "fr-ara",
+            "filterable_value": "\"fr-ara\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Baden-Wurttemberg",
+            "filterable_value": "\"Baden-Wurttemberg\""
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Germany"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "de-bw",
+            "filterable_value": "\"de-bw\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 1
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0.8053310951805575
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Oaxaca"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Mexico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "mx-oa",
+            "filterable_value": "\"mx-oa\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 0
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 1
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Baja California"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Mexico"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "mx-bc",
+            "filterable_value": "\"mx-bc\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 0
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Santa Catarina"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Brazil"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "br-sc",
+            "filterable_value": "\"br-sc\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 0
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 1
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0,
+            "filterable_value": "0.0"
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Gyeonggi-do",
+            "filterable_value": "\"Gyeonggi-do\""
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "South Korea"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "kr-kg",
+            "filterable_value": "\"kr-kg\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 0
+        },
+        "normalised_loc_stats.applies": {
+            "value": 0
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 0.05168798545666852
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Ibaraki"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Japan"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "jp-ib",
+            "filterable_value": "\"jp-ib\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 0
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 48.07908
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
+        }
+    },
+    {
+        "normalised_loc_stats.joveo_state": {
+            "value": "Aichi"
+        },
+        "normalised_loc_stats.joveo_country": {
+            "value": "Japan"
+        },
+        "normalised_loc_stats.hc_key": {
+            "value": "jp-ai",
+            "filterable_value": "\"jp-ai\""
+        },
+        "normalised_loc_stats.clicks": {
+            "value": 0
+        },
+        "normalised_loc_stats.applies": {
+            "value": 1
+        },
+        "normalised_loc_stats.hires": {
+            "value": 0
+        },
+        "normalised_loc_stats.Spend_converted": {
+            "value": 96.15816
+        },
+        "normalised_loc_stats.currency": {
+            "value": "£"
         }
     }
 ]
