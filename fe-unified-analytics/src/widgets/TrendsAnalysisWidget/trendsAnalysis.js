@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
+import { differenceInDays, sub, format } from 'date-fns'
 
 import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
@@ -43,6 +44,38 @@ const getDateRangeString = (label, dateFilterString) => {
   const month2 = date2.toLocaleString("default", { month: "short" }); // "Apr"
   const day2 = date2.getDate().toString().padStart(2, "0");
   return `${label} ${day1} ${month1} ${year1} - ${day2} ${month2} ${year2}`;
+};
+
+const getPeriodCompareLegend = (dateFilter) => {
+  let periodString = "";
+  let dateFilterStr = "";
+  if (!!dateFilter) {
+    if (dateFilter === "this month to day") {
+      const option = DATE_OPTIONS.find((item) => item.key === "this month");
+      dateFilterStr = option.getDateFilterString();
+    } else {
+      dateFilterStr = dateFilter;
+    }
+    const [d1, d2] = dateFilterStr.split(" to ");
+    const date1 = new Date(d1.split(" ")[0]);
+    const date2 = new Date(d2.split(" ")[0]);
+    const diff = differenceInDays(date2, date1) + 1;
+    const start = sub(date1, { days: diff });
+    const end = sub(date2, { days: diff });
+    periodString = `${format(start, "dd MMM")} - ${format(
+      end,
+      "dd MMM"
+    )}, ${end.getFullYear()}`;
+  }
+
+  return (
+    <Legend>
+      <div>
+        <span className="l1" />
+        Compare : Preceeding period {periodString}
+      </div>
+    </Legend>
+  );
 };
 
 const TrendAnalysis = ({
@@ -98,27 +131,27 @@ const TrendAnalysis = ({
   }, [filters?.date]);
 
   const compareLegend = useMemo(() => {
-    if (!!trendAnalysisData.length && !!options?.period.length && !!periodCompareOption) {
-      const periodString = getPeriodDateRangeString(trendAnalysisData)
+    if (!!filters?.date) {
+      // const periodString = getPeriodDateRangeString(trendAnalysisData)
 
       return (
         <Legend>
           <LegendContainer>
             <span className="l1" />
-            <span>Compare:&nbsp;</span>
-            <Dropdown
+            {/* <span>Compare:&nbsp;</span> */}
+            {/* <Dropdown
               options={options?.period}
               idKey="value"
               valueKey="display"
               selected={periodCompareOption}
               onChange={onCompareChange}
-            />
-            <span>{periodString}</span>
+            /> */}
+            <span>{getPeriodCompareLegend(filters?.date)}</span>
           </LegendContainer>
         </Legend>
       );
     }
-  }, [trendAnalysisData, onCompareChange, periodCompareOption, options?.period])
+  }, [filters?.date])
 
   useEffect(() => {
     if (options?.metrics?.length) {
