@@ -25,10 +25,10 @@ export const DialogContainer = styled.div`
   @media only screen and (min-width: 960px) and (max-width: 1080px) {
     min-width: 90vw;
   }
-  @media only screen and (min-width: 1080px) and (max-width: 1360px) {
-    min-width: 85vw;
+  @media only screen and (min-width: 1080px) and (max-width: 1440px) {
+    min-width: 90vw;
   }
-  @media only screen and (min-width: 1360px) {
+  @media only screen and (min-width: 1440px) {
     min-width: 80vw;
   }
 `;
