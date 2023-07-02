@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 
@@ -12,6 +12,8 @@ import {
   Stats,
   StatsContainer,
   Value,
+  InfoContainer,
+  Arrow
 } from "./styles";
 import {
   constructFunnelChart,
@@ -25,6 +27,8 @@ import EmptyText from "../../components/common/EmptyText";
 import { DASHBOARD_MAP } from "../../constants/AppConstants";
 
 const HiringFunnelWidget = ({ data, config, onViewMore }) => {
+  const [isInfoOpen, toggleInfo] = useState(false)
+
   const chartData = useMemo(() => {
     if (!!data?.length && !!config) {
       const nullData = isNullData(data);
@@ -52,9 +56,14 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
           {!!config?.showTitle && <Title text={config.title} />}
           {!!config?.viewMore && !isNullData(data) && (
             <Link
-              onClick={() =>
-                onViewMore(DASHBOARD_MAP.hiringFunnel.dashboardKey)
-              }
+              disabled={config?.viewMoreDisabled}
+              onClick={() => {
+                if (config?.viewMoreDisabled) {
+                  toggleInfo(!isInfoOpen)
+                } else {
+                  onViewMore(DASHBOARD_MAP.hiringFunnel.dashboardKey)
+                }
+              }}
             >
               View more
             </Link>
@@ -85,6 +94,16 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
       {!!chartData?.options && (
         <HighchartsReact highcharts={Highcharts} options={chartData.options} />
       )}
+      {
+        isInfoOpen && (
+          <>
+            <Arrow />
+            <InfoContainer>
+              Kindly choose a specific client to access detailed analytics. The Hiring Funnel details cannot be merged across multiple MoJo clients or instances.
+            </InfoContainer>
+          </>
+        )
+      }
     </HiringFunnelContainer>
   );
 };

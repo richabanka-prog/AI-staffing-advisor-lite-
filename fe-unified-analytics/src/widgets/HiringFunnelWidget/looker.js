@@ -70,16 +70,20 @@ looker.plugins.visualizations.add({
     // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
     console.log("data hiring funnel >>>>>>", data);
 
-    console.log("filters", config);
+    console.log("query response hiring funnel", queryResponse);
+    const viewMoreDisabled = (() => {
+      if (!queryResponse.applied_filters.hiring_funnel.agency_id.value) return true
+      if (!queryResponse.applied_filters.hiring_funnel.hiring_funnel.client_id.value) return true;
+      return false
+    })()
+
 
     let configs = null;
     if (config.filtersConfig) {
-      configs = JSON.parse(config.filtersConfig)
-      // configs = HIRING_FUNNEL_CONFIG_HOME
+      configs = { ...JSON.parse(config.filtersConfig), viewMoreDisabled }
     }
-    console.log('filter', configs)
+    console.log('config in hiring funnel', configs)
 
-    console.log("query response hiring funnel", queryResponse);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
