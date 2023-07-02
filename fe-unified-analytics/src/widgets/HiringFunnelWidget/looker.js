@@ -65,15 +65,12 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    // Grab the first cell of the data
-    // let firstRow = data[0];
-    // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
     console.log("data hiring funnel >>>>>>", data);
 
     console.log("query response hiring funnel", queryResponse);
     const viewMoreDisabled = (() => {
-      if (!queryResponse.applied_filters.hiring_funnel.agency_id.value) return true
-      if (!queryResponse.applied_filters.hiring_funnel.hiring_funnel.client_id.value) return true;
+      if (!queryResponse.applied_filters["hiring_funnel.agency_id"].value) return true
+      if (!queryResponse.applied_filters["hiring_funnel.client_id"].value) return true;
       return false
     })()
 
