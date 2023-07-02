@@ -5,7 +5,6 @@ export const HiringFunnelContainer = styled.div`
   border-radius: 0.5rem;
   padding: 0rem;
   position: relative;
-  grid-area: two;
 `;
 export const EmptyContainer = styled.div`
   width: 100%;
@@ -21,6 +20,7 @@ export const TextContainer = styled.div`
 `;
 export const HeaderContainer = styled.div`
   width: 100%;
+  position: relative;
   display: flex;
   justify-content: space-between;
   padding: 0.8rem 1rem 0.8rem;
@@ -30,6 +30,7 @@ export const Link = styled.a`
   font-weight: 500;
   font-size: 0.9rem;
   cursor: pointer;
+  opacity: ${props => props.disabled ? "0.3" : "1"};
 `;
 export const StatsContainer = styled.div`
   width: 100%;
@@ -59,3 +60,29 @@ export const Stat = styled.span`
   font-weight: 400;
   color: #7f7f7f;
 `;
+export const InfoContainer = styled.div`
+  border: 1px solid #E2E8F0;
+  border-radius: 0.5rem;
+  color: #252F3F;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  position: absolute;
+  top: 2.5rem;
+  right: 1rem;
+  width: 20rem;
+  padding: 1rem 1.2rem;
+  z-index: 1;
+  background-color: #FFFFFF;
+`;
+export const Arrow = styled.div`
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  width: 0; 
+  height: 0; 
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 10px solid #E2E8F0;
+`
+

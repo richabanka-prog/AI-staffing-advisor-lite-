@@ -9,7 +9,7 @@ import {
   getCurrencyKey,
 } from "../../utils/helpers";
 
-const CURRENCY_KEYS = ["spend", "cpa", "cpc"]
+const CURRENCY_KEYS = ["spend", "cpa", "cpc", "cph"]
 
 const getDateString = (dateObj) => {
   const dateString = dateObj?.["Date"]?.["value"];
@@ -89,8 +89,14 @@ export const getSeriesValuesList = (trendAnalysisData, key) => {
     .filter(
       (item) => item["trend_comparison.Prev_Current"]?.value === "Current"
     )
-    .map((trendAnalysisObj) => trendAnalysisObj[key].value);
-  return currentValuesList;
+  const prevValueList = trendAnalysisData
+    .filter(
+      (item) => item["trend_comparison.Prev_Current"]?.value === "Previous"
+    )
+  if (currentValuesList.length > prevValueList.length) {
+    return currentValuesList.map((trendAnalysisObj) => trendAnalysisObj[key].value);
+  }
+  return prevValueList.map((trendAnalysisObj) => trendAnalysisObj[key].value);
 };
 
 const getFormattedDate = (date) => {

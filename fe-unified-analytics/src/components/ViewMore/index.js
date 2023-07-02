@@ -13,6 +13,22 @@ const getLookerFilteWithoutDashboardId = (lookerFilter) => {
   return lookerFilterCopy;
 };
 
+const LOOKER_KEYS_CONV = {
+  "agencyId": "agency_id",
+  "clientId": "client_id",
+  "campaignId": "campaign_id",
+  "jobgroupId": "job_group_id"
+}
+const getLookFilters = (filters) => {
+  const finalFilters = {}
+  for (let [key, value] of Object.entries(filters)) {
+    if (!!LOOKER_KEYS_CONV[key]) {
+      finalFilters[`f[filter_data.${LOOKER_KEYS_CONV[key]}]`] = value
+    }
+  }
+  return finalFilters
+}
+
 const ViewMore = ({
   dashboards,
   dbDetails,
@@ -104,7 +120,8 @@ const ViewMore = ({
       const initFilters = {
         ...getLookerFilteWithoutDashboardId(lookerFilter),
       }
-      console.log("initialising view more filter dashboard", filterDbId, initFilters)
+      const finalFilters = getLookFilters(initFilters)
+      console.log("initialising view more filter dashboard", filterDbId, finalFilters)
       console.time("perf::look:init")
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createLookWithId("58")
@@ -112,7 +129,8 @@ const ViewMore = ({
         .withParams({
           show_title: false,
           "f[filter_data.view_more_filter]": dbDetails.filterConfigKey,
-          ...initFilters
+          // "f[filter_data.agency_id]": "ripple",
+          ...finalFilters
         })
         .appendTo(document.getElementById("view-more-filter-db"))
         .withClassName("view-more-filter-iframe")
