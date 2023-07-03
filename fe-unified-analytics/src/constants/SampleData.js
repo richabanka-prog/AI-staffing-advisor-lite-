@@ -30093,43 +30093,131 @@ export const TRENDS_ANALYSIS_DATA = [
 export const PUBLISHER_ANALYSIS_DATA = [
     {
         "publisher_analysis.publisher": {
+            "value": "Indeed Campaign"
+        },
+        "publisher_analysis.Spend": {
+            "value": 73158.17975709989,
+            "rendered": "73,158.17975709989"
+        },
+        "publisher_analysis.Clicks": {
+            "value": 121278,
+            "rendered": "121,278"
+        },
+        "publisher_analysis.Applies": {
+            "value": 20143,
+            "rendered": "20,143"
+        },
+        "publisher_analysis.CPC": {
+            "value": 0.6032271290514346,
+            "rendered": "0.6"
+        },
+        "publisher_analysis.CPA": {
+            "value": 3.6319406124757925,
+            "rendered": "3.63"
+        },
+        "publisher_analysis.CTA": {
+            "value": 16.608948,
+            "rendered": "1660.89%"
+        },
+        "publisher_analysis.CPA_Converted": {
+            "value": 3.6319406124757925,
+            "rendered": "3.63"
+        },
+        "publisher_analysis.CPC_Converted": {
+            "value": 0.6032271290514346,
+            "rendered": "0.6"
+        },
+        "publisher_analysis.Spend_converted": {
+            "value": 73158.17975709989,
+            "rendered": "73,158.17975709989"
+        },
+        "publisher_analysis.currency": {
+            "value": "$"
+        }
+    },
+    {
+        "publisher_analysis.publisher": {
+            "value": "Talent.com Monster"
+        },
+        "publisher_analysis.Spend": {
+            "value": 63016.01736965588,
+            "rendered": "63,016.01736965588"
+        },
+        "publisher_analysis.Clicks": {
+            "value": 170789,
+            "rendered": "170,789"
+        },
+        "publisher_analysis.Applies": {
+            "value": 33204,
+            "rendered": "33,204"
+        },
+        "publisher_analysis.CPC": {
+            "value": 0.36897000023219223,
+            "rendered": "0.37"
+        },
+        "publisher_analysis.CPA": {
+            "value": 1.8978441564165727,
+            "rendered": "1.9"
+        },
+        "publisher_analysis.CTA": {
+            "value": 19.441533,
+            "rendered": "1944.15%"
+        },
+        "publisher_analysis.CPA_Converted": {
+            "value": 1.8978441564165727,
+            "rendered": "1.9"
+        },
+        "publisher_analysis.CPC_Converted": {
+            "value": 0.36897000023219223,
+            "rendered": "0.37"
+        },
+        "publisher_analysis.Spend_converted": {
+            "value": 63016.01736965588,
+            "rendered": "63,016.01736965588"
+        },
+        "publisher_analysis.currency": {
+            "value": "$"
+        }
+    },
+    {
+        "publisher_analysis.publisher": {
             "value": "Others"
         },
         "publisher_analysis.Spend": {
-            "value": 1947315.0236840553,
-            "rendered": "1,947,315.0236840553"
+            "value": 549704.1446804943,
+            "rendered": "549,704.1446804943"
         },
         "publisher_analysis.Clicks": {
-            "value": 3894417,
-            "rendered": "3,894,417"
+            "value": 643250,
+            "rendered": "643,250"
         },
         "publisher_analysis.Applies": {
-            "value": 425347,
-            "rendered": "425,347"
+            "value": 150032,
+            "rendered": "150,032"
         },
         "publisher_analysis.CPC": {
-            "value": 0.5000273529219021,
-            "rendered": "0.5"
+            "value": 0.854573097054791,
+            "rendered": "0.85"
         },
         "publisher_analysis.CPA": {
-            "value": 4.578179753669487,
-            "rendered": "4.58"
+            "value": 3.663912663168486,
+            "rendered": "3.66"
         },
         "publisher_analysis.CTA": {
-            "value": 10.921969,
-            "rendered": "1092.2%"
+            "value": 23.324058,
+            "rendered": "2332.41%"
         },
         "publisher_analysis.CPA_Converted": {
-            "value": 4.450646501837668,
-            "rendered": "4.45"
+            "value": 3.663912663168486,
+            "rendered": "3.66"
         },
         "publisher_analysis.CPC_Converted": {
-            "value": 0.4860982112642654,
-            "rendered": "0.49"
+            "value": 0.854573097054791,
+            "rendered": "0.85"
         },
         "publisher_analysis.Spend_converted": {
-            "value": 1893069.1376171466,
-            "rendered": "1,893,069.1376171466"
+            "value": 549704.1446804943,
+            "rendered": "549,704.1446804943"
         },
         "publisher_analysis.currency": {
             "value": "$"
@@ -30137,43 +30225,44 @@ export const PUBLISHER_ANALYSIS_DATA = [
     },
     {
         "publisher_analysis.publisher": {
-            "value": "Joveo Exchange CPC USD"
+            "value": "Snagajob CPC USD - DE - ST",
+            "filterable_value": "\"Snagajob CPC USD - DE - ST\""
         },
         "publisher_analysis.Spend": {
-            "value": 284547.0608987827,
-            "rendered": "284,547.0608987827"
+            "value": 57899.00025728013,
+            "rendered": "57,899.00025728013"
         },
         "publisher_analysis.Clicks": {
-            "value": 420362,
-            "rendered": "420,362"
+            "value": 9695,
+            "rendered": "9,695"
         },
         "publisher_analysis.Applies": {
-            "value": 94042,
-            "rendered": "94,042"
+            "value": 2502,
+            "rendered": "2,502"
         },
         "publisher_analysis.CPC": {
-            "value": 0.6769095705577162,
-            "rendered": "0.68"
+            "value": 5.9720474736751035,
+            "rendered": "5.97"
         },
         "publisher_analysis.CPA": {
-            "value": 3.0257444641626368,
-            "rendered": "3.03"
+            "value": 23.141087233125553,
+            "rendered": "23.14"
         },
         "publisher_analysis.CTA": {
-            "value": 22.37167,
-            "rendered": "2237.17%"
+            "value": 25.807117,
+            "rendered": "2580.71%"
         },
         "publisher_analysis.CPA_Converted": {
-            "value": 3.0257444641626368,
-            "rendered": "3.03"
+            "value": 23.141087233125553,
+            "rendered": "23.14"
         },
         "publisher_analysis.CPC_Converted": {
-            "value": 0.6769095705577162,
-            "rendered": "0.68"
+            "value": 5.9720474736751035,
+            "rendered": "5.97"
         },
         "publisher_analysis.Spend_converted": {
-            "value": 284547.0608987827,
-            "rendered": "284,547.0608987827"
+            "value": 57899.00025728013,
+            "rendered": "57,899.00025728013"
         },
         "publisher_analysis.currency": {
             "value": "$"
@@ -30181,133 +30270,44 @@ export const PUBLISHER_ANALYSIS_DATA = [
     },
     {
         "publisher_analysis.publisher": {
-            "value": "jobs.ch CPC"
+            "value": "Upward - Indv. Feeds",
+            "filterable_value": "\"Upward - Indv. Feeds\""
         },
         "publisher_analysis.Spend": {
-            "value": 237616.74,
-            "rendered": "237,616.74"
+            "value": 82504.74890967205,
+            "rendered": "82,504.74890967205"
         },
         "publisher_analysis.Clicks": {
-            "value": 208070,
-            "rendered": "208,070"
+            "value": 242094,
+            "rendered": "242,094"
         },
         "publisher_analysis.Applies": {
-            "value": 7131,
-            "rendered": "7,131"
+            "value": 75667,
+            "rendered": "75,667"
         },
         "publisher_analysis.CPC": {
-            "value": 1.1420038448599028,
-            "rendered": "1.14"
+            "value": 0.3407963390652889,
+            "rendered": "0.34"
         },
         "publisher_analysis.CPA": {
-            "value": 33.321657551535544,
-            "rendered": "33.32"
+            "value": 1.0903663275889364,
+            "rendered": "1.09"
         },
         "publisher_analysis.CTA": {
-            "value": 3.427212,
-            "rendered": "342.72%"
+            "value": 31.255215,
+            "rendered": "3125.52%"
         },
         "publisher_analysis.CPA_Converted": {
-            "value": 36.66428014213634,
-            "rendered": "36.66"
+            "value": 1.0903663275889364,
+            "rendered": "1.09"
         },
         "publisher_analysis.CPC_Converted": {
-            "value": 1.2565626072647391,
-            "rendered": "1.26"
+            "value": 0.3407963390652889,
+            "rendered": "0.34"
         },
         "publisher_analysis.Spend_converted": {
-            "value": 261452.98169357426,
-            "rendered": "261,452.98169357426"
-        },
-        "publisher_analysis.currency": {
-            "value": "$"
-        }
-    },
-    {
-        "publisher_analysis.publisher": {
-            "value": "jobs.ch (XML)"
-        },
-        "publisher_analysis.Spend": {
-            "value": 237601.38,
-            "rendered": "237,601.38"
-        },
-        "publisher_analysis.Clicks": {
-            "value": 257474,
-            "rendered": "257,474"
-        },
-        "publisher_analysis.Applies": {
-            "value": 9343,
-            "rendered": "9,343"
-        },
-        "publisher_analysis.CPC": {
-            "value": 0.9228169834624079,
-            "rendered": "0.92"
-        },
-        "publisher_analysis.CPA": {
-            "value": 25.430951514502837,
-            "rendered": "25.43"
-        },
-        "publisher_analysis.CTA": {
-            "value": 3.628716,
-            "rendered": "362.87%"
-        },
-        "publisher_analysis.CPA_Converted": {
-            "value": 27.98202727960785,
-            "rendered": "27.98"
-        },
-        "publisher_analysis.CPC_Converted": {
-            "value": 1.015388275605988,
-            "rendered": "1.02"
-        },
-        "publisher_analysis.Spend_converted": {
-            "value": 261436.08087337614,
-            "rendered": "261,436.08087337614"
-        },
-        "publisher_analysis.currency": {
-            "value": "$"
-        }
-    },
-    {
-        "publisher_analysis.publisher": {
-            "value": "Talent CPC INR"
-        },
-        "publisher_analysis.Spend": {
-            "value": 125771.75000000001,
-            "rendered": "125,771.75000000001"
-        },
-        "publisher_analysis.Clicks": {
-            "value": 66092,
-            "rendered": "66,092"
-        },
-        "publisher_analysis.Applies": {
-            "value": 6845,
-            "rendered": "6,845"
-        },
-        "publisher_analysis.CPC": {
-            "value": 1.9029799370574354,
-            "rendered": "1.9"
-        },
-        "publisher_analysis.CPA": {
-            "value": 18.374251278305334,
-            "rendered": "18.37"
-        },
-        "publisher_analysis.CTA": {
-            "value": 10.356775,
-            "rendered": "1035.68%"
-        },
-        "publisher_analysis.CPA_Converted": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "publisher_analysis.CPC_Converted": {
-            "value": 0,
-            "rendered": "0.",
-            "filterable_value": "0.0"
-        },
-        "publisher_analysis.Spend_converted": {
-            "value": 0,
-            "filterable_value": "0.0"
+            "value": 82504.74890967205,
+            "rendered": "82,504.74890967205"
         },
         "publisher_analysis.currency": {
             "value": "$"

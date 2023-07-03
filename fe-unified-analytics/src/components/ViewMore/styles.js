@@ -91,7 +91,7 @@ export const HeaderMask = styled.div`
   top: 0;
   left: 0;
   height: 2.5rem;
-  width: 95%;
+  width: 105%;
   background-color: #FFFFFF;
   display: ${props => props.setupDone ? "initial" : "none"};
 `;
