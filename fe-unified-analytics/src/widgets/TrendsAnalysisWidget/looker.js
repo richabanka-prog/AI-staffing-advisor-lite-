@@ -6,8 +6,6 @@ import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { TRENDS_ANALYSIS_OPTIONS } from "../../constants/AppConstants";
 import { onLocalFilterChange } from "../../Filters";
 
-// import { PERFORMANCE_METRICS } from '../../constants/SampleData';
-
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
   // what the visualization used to have. The properties are now set via the manifest
