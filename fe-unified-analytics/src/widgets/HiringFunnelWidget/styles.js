@@ -65,7 +65,7 @@ export const InfoContainer = styled.div`
   border-radius: 0.5rem;
   color: #252F3F;
   font-weight: 400;
-  font-size: 1rem;
+  font-size: 0.8rem;
   line-height: 1.5rem;
   position: absolute;
   top: 2.5rem;

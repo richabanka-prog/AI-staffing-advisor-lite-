@@ -254,6 +254,9 @@ export const constructChart = (
             opacity: 1,
           },
         },
+      },
+      column: {
+        maxPointWidth: 40
       }
     },
   };
