@@ -1,5 +1,5 @@
 .embeddedDashboard {
-  height: 100vh;
+  height: calc(100vh - 10rem);
   width: calc(100% + 3rem);
   margin: 0 1.5rem 0 -1.5rem;
 }
