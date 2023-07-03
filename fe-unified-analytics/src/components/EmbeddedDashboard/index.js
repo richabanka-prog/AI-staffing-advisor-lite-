@@ -158,7 +158,7 @@ const EmbeddedDashboard = ({
     window.lookerDashboardRef = d;
   };
 
-  return <div style={{ height: "80vh" }} id={id}></div>;
+  return <div id={id}></div>;
 };
 
 export default EmbeddedDashboard;
