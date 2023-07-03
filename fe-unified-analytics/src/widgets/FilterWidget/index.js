@@ -131,7 +131,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
             filterConfig?.groups && filterConfig.groups.map((item) => (
               <GroupContainer key={item.name}>
                 {
-                  item.name && <GroupTitle>{item.name}</GroupTitle>
+                  (item.name && item?.options?.length) ? <GroupTitle>{item.name}</GroupTitle> : null
                 }
                 <Options>
                   {
