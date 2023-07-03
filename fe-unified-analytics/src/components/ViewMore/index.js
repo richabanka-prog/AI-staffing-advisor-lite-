@@ -17,7 +17,8 @@ const LOOKER_KEYS_CONV = {
   "agencyId": "agency_id",
   "clientId": "client_id",
   "campaignId": "campaign_id",
-  "jobgroupId": "job_group_id"
+  "jobgroupId": "job_group_id",
+  "Date": "event_publisher_date"
 }
 const getLookFilters = (filters) => {
   const finalFilters = {}
