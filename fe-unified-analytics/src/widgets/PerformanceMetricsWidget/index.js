@@ -84,7 +84,6 @@ const PerformanceMetrics = ({
       if ((pacingNum > 70 && pacingNum <= 85) || (pacingNum > 100 && pacingNum <= 105)) return "#EC9135"
       if (pacingNum > 85 && pacingNum <= 100) return "#5D9D52";
     })()
-    console.log({ color })
     return (
       <ProjectedSpend>
         {projectedSpend}&nbsp;
@@ -176,7 +175,7 @@ const PerformanceMetrics = ({
       return tData.map((item) => ({
         id: item.id,
         elements: item.elements.filter(
-          (_, index) => index !== 2 && index !== 3 && index !== 4
+          (_, index) => index !== 2 && index !== 3
         ),
       }));
     }
@@ -200,7 +199,7 @@ const PerformanceMetrics = ({
     ) {
       return cols;
     }
-    return cols.filter((_, index) => index !== 2 && index !== 3 && index !== 4);
+    return cols.filter((_, index) => index !== 2 && index !== 3);
   }, [metricOption, appliedDateFilter]);
 
   useEffect(() => {
