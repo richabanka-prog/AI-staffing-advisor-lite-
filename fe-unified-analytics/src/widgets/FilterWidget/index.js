@@ -95,7 +95,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
   }, [data, config])
 
   useEffect(() => {
-    if (filterConfig.maxSelection && selected.length === 0) {
+    if (filterConfig?.maxSelection && selected.length === 0) {
       if (filterConfig?.groups?.[0]?.options && filterConfig?.groups?.[1]?.options) {
         setSelected([
           ...filterConfig.groups[0].options.map(item => item.displayValue),
@@ -109,7 +109,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
       setSelected(initFilters.map(i => i.filterKey))
       console.timeEnd("perf::filter-start")
     }
-  }, [filterConfig.maxSelection, filterConfig.groups, filterConfig.getInitFiltersFromData, filterConfig.options, filters])
+  }, [filterConfig?.maxSelection, filterConfig?.groups, filterConfig?.getInitFiltersFromData, filterConfig?.options, filters])
 
   return (
     <FilterWidgetContainer>
@@ -144,7 +144,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
                             label={option.displayValue}
                             checked={selected.includes(option.displayValue)}
                             name={item.name}
-                            disabled={!selected.includes(option.displayValue) && selected.length === filterConfig.maxSelection}
+                            disabled={!selected.includes(option.displayValue) && selected.length === filterConfig?.maxSelection}
                             onChange={() => handleSelect(option.displayValue)}
                           />
                         </Option>
@@ -168,7 +168,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
                             label={option.displayValue}
                             checked={selected.includes(option.filterKey)}
                             name={option.filterKey}
-                            disabled={!selected.includes(option.filterKey) && selected.length === filterConfig.maxSelection}
+                            disabled={!selected.includes(option.filterKey) && selected.length === filterConfig?.maxSelection}
                             onChange={() => handleSelect(option.filterKey)}
                           />
                         ) : (
@@ -177,7 +177,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
                             label={option.displayValue}
                             checked={selected.includes(option.filterKey)}
                             name={option.filterKey}
-                            disabled={!selected.includes(option.filterKey) && selected.length === filterConfig.maxSelection}
+                            disabled={!selected.includes(option.filterKey) && selected.length === filterConfig?.maxSelection}
                             onChange={() => handleRadioButtonSelect(option.filterKey)}
                           />
                         )

@@ -26,6 +26,8 @@ import Title from "../../components/common/Title";
 import EmptyText from "../../components/common/EmptyText";
 import { DASHBOARD_MAP } from "../../constants/AppConstants";
 
+const VIEW_MORE_DISABLED_TEXT = "Kindly choose a specific client to access detailed analytics. The Hiring Funnel details cannot be merged across multiple Mojo clients or instances."
+
 const HiringFunnelWidget = ({ data, config, onViewMore }) => {
   const [isInfoOpen, toggleInfo] = useState(false)
 
@@ -57,10 +59,18 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
           {!!config?.viewMore && !isNullData(data) && (
             <Link
               disabled={config?.viewMoreDisabled}
-              onClick={() => {
+              onMouseEnter={() => {
                 if (config?.viewMoreDisabled) {
-                  toggleInfo(!isInfoOpen)
-                } else {
+                  toggleInfo(true)
+                }
+              }}
+              onMouseLeave={() => {
+                if (config?.viewMoreDisabled) {
+                  toggleInfo(false)
+                }
+              }}
+              onClick={() => {
+                if (!config?.viewMoreDisabled) {
                   onViewMore(DASHBOARD_MAP.hiringFunnel.dashboardKey)
                 }
               }}
@@ -99,7 +109,7 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
           <>
             <Arrow />
             <InfoContainer>
-              Kindly choose a specific client to access detailed analytics. The Hiring Funnel details cannot be merged across multiple MoJo clients or instances.
+              {VIEW_MORE_DISABLED_TEXT}
             </InfoContainer>
           </>
         )
