@@ -228,7 +228,7 @@ function MainApp() {
     return () => {
       window.onmessage = null;
     };
-  }, [dashboards, hierarchyData]);
+  }, [dashboards, hierarchyData, searchParams, setSearchParams]);
 
   if (!isDataLoaded) {
     return (
