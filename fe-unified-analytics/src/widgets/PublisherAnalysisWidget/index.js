@@ -58,7 +58,8 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
         currencyKey
       );
       const circles = generateCircles(parsedData, valueKey2, currencyKey);
-      return { options, circles };
+      const legends = getLegends(data, config.publisherTargetKey, "value", valueKey1)
+      return { options, circles, legends };
     }
 
     return null;

@@ -31,6 +31,7 @@ import {
   TIME_DISTRIBUTION_CONFIG_HOME,
   GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME,
   CURRENCY_KEYS,
+  PUBLISHER_ANALYSIS_CONFIG_HOME,
 } from "../../constants/AppConstants";
 
 import Modal from "../common/Modal";
@@ -55,8 +56,10 @@ import CompareWidget from "../../widgets/CompareWidget";
 import { onFilterChangeInViewMore } from "../../Filters";
 import HiringFunnelWidget from "../../widgets/HiringFunnelWidget";
 import TimeDistributionWidget from "../../widgets/TimeDistributionWidget";
+import PublisherAnalysisWidget from "../../widgets/PublisherAnalysisWidget";
 import GeographicDistributionWidget from "../../widgets/GeographicDistributionWidget";
 import { getEntityCountPayload, getPageType } from "./helpers";
+import MainSummaryWidget from "../../widgets/OverviewWidget";
 
 function MainApp() {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -210,6 +213,7 @@ function MainApp() {
         console.log({ clientId, agencyId, campaignId });
         console.log("Updating global filters", event.data);
         const params = Object.fromEntries([...searchParams]);
+        console.log("Existing filter params", params)
         if (!!clientId && !!agencyId && !!campaignId) {
           setSearchParams({
             ...params,
@@ -285,6 +289,8 @@ function MainApp() {
         {/* <CompareWidget data={COMPARE_DATA} config={COMPARE_VIEW_MORE_CONFIG} filters={["spend", "applies"]} onViewMore={() => { }} /> */}
         {/* <TimeDistributionWidget data={TIME_DISTRIBUTION} config={TIME_DISTRIBUTION_CONFIG_HOME} /> */}
         {/* <GeographicDistributionWidget data={GEOGRAPHIC_DISTRIBUTION} config={GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME} /> */}
+        {/* <MainSummaryWidget data={} /> */}
+        {/* <PublisherAnalysisWidget data={PUBLISHER_ANALYSIS_DATA} config={PUBLISHER_ANALYSIS_CONFIG_HOME} /> */}
       </StyledContainer>
     </MainAppContainer>
   );

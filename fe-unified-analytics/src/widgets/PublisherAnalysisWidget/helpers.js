@@ -24,11 +24,14 @@ export const parseData = (data, sortKey) => {
   return data.sort((a, b) => b[sortKey].value - a[sortKey].value);
 };
 
-export const getLegends = (data, nameKey, valueKey) => {
-  return data
-    .filter((pub) => !!pub[valueKey])
+export const getLegends = (data, nameKey, valueKey, valueKey2) => {
+  const sortedByKey2 = [...data].sort(
+    (a, b) => b[valueKey2].value - a[valueKey2].value
+  );
+  return sortedByKey2
+    .filter((pub) => !!pub?.[nameKey]?.[valueKey])
     .map((pub, i) => ({
-      name: pub[nameKey],
+      name: pub[nameKey][valueKey],
       color: COLORS[i],
     }));
 };
