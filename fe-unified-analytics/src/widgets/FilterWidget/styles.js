@@ -57,7 +57,7 @@ export const Input = styled.input`
   cursor: ${props => props.disabled ? 'not-allowed' : 'pointer'};
 `;
 export const Footer = styled.div`
-  padding: 2rem 0 2.7rem 0;
+  padding: 0.7rem 0 1.3rem 0;
   display: flex;
   align-items: center;
   justify-content: center;
