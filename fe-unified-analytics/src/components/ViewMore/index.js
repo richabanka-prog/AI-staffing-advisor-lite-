@@ -39,7 +39,6 @@ const ViewMore = ({
   const [filterDb, setFilterDb] = useState(null);
   const [lookerFilters, setLookerFilters] = useState(null);
   const [viewMoreDbId, setViewMoreDbId] = useState("")
-  const [filterDbId, setFilterDbId] = useState("");
   const [isDbSetupDone, toggleDbSetup] = useState(false);
   const [isLookSetupDone, toggleLookSetup] = useState(false);
 
@@ -59,7 +58,6 @@ const ViewMore = ({
     console.log('setting id for view more', dashboards?.[dbDetails?.dashboardKey]?.id, dbDetails, dashboards)
     if (!viewMoreDbId && !!dashboards) {
       setViewMoreDbId(dashboards?.[dbDetails?.dashboardKey]?.id)
-      setFilterDbId(dashboards[DASHBOARD_MAP.filter.dashboardKey]?.id)
       console.time("perf::complete-setup")
     }
   }, [dashboards, viewMoreDbId])
@@ -115,55 +113,58 @@ const ViewMore = ({
   }, [viewMoreDbId, lookerFilter])
 
   useEffect(() => {
-    if (!!filterDbId && !!dbDetails && !!lookerFilter) {
+    console.log("Initialising filter look", dbDetails, lookerFilter)
+    if (!!dbDetails && !!lookerFilter) {
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
       const initFilters = {
         ...getLookerFilteWithoutDashboardId(lookerFilter),
       }
       const finalFilters = getLookFilters(initFilters)
-      console.log("initialising view more filter dashboard", filterDbId, finalFilters)
+      console.log("initialising view more filter dashboard", finalFilters)
       console.time("perf::look:init")
-      LookerEmbedSDK.init(lookerUrl);
-      LookerEmbedSDK.createLookWithId("58")
-        .withFilters(initFilters)
-        .withParams({
-          show_title: false,
-          "f[filter_data.view_more_filter]": dbDetails.filterConfigKey,
-          // "f[filter_data.agency_id]": "ripple",
-          ...finalFilters
-        })
-        .appendTo(document.getElementById("view-more-filter-db"))
-        .withClassName("view-more-filter-iframe")
-        .on("look:run:start", () => {
-          console.log("look run started")
-          console.time("perf::look:run")
-        })
-        .on("look:run:complete", () => {
-          console.log('look run complete')
-          console.timeEnd("perf::look:run")
-          toggleLookSetup(true)
-        })
-        .on("look:edit:start", () => {
-          console.log("look edit started")
-        })
-        .on("look:edit:cancel", () =>
-          console.log("look edit cancel")
-        )
-        .on("look:save:complete", () => {
-          console.log("look save complete")
-        })
-        .on("look:delete:complete", () =>
-          console.log("look delete complete")
-        )
-        .build()
-        .connect()
-        .then(setupFilterDashboard)
-        .catch((error) => {
-          console.error("An unexpected error occurred", error);
-        });
+      setTimeout(() => {
+        LookerEmbedSDK.init(lookerUrl);
+        LookerEmbedSDK.createLookWithId("58")
+          .withFilters(initFilters)
+          .withParams({
+            show_title: false,
+            "f[filter_data.view_more_filter]": dbDetails.filterConfigKey,
+            // "f[filter_data.agency_id]": "ripple",
+            ...finalFilters
+          })
+          .appendTo(document.getElementById("view-more-filter-db"))
+          .withClassName("view-more-filter-iframe")
+          .on("look:run:start", () => {
+            console.log("look run started")
+            console.time("perf::look:run")
+          })
+          .on("look:run:complete", () => {
+            console.log('look run complete')
+            console.timeEnd("perf::look:run")
+            toggleLookSetup(true)
+          })
+          .on("look:edit:start", () => {
+            console.log("look edit started")
+          })
+          .on("look:edit:cancel", () =>
+            console.log("look edit cancel")
+          )
+          .on("look:save:complete", () => {
+            console.log("look save complete")
+          })
+          .on("look:delete:complete", () =>
+            console.log("look delete complete")
+          )
+          .build()
+          .connect()
+          .then(setupFilterDashboard)
+          .catch((error) => {
+            console.error("An unexpected error occurred", error);
+          });
+      }, 100)
     }
-  }, [filterDbId, dbDetails, lookerFilter])
+  }, [dbDetails, lookerFilter])
 
   useEffect(() => {
     console.log('looker filters', lookerFilters);
@@ -199,7 +200,7 @@ const ViewMore = ({
     }
   }, [isDbSetupDone, isLookSetupDone])
 
-  if (!viewMoreDbId && !filterDbId) return null;
+  if (!viewMoreDbId) return null;
 
   const isSetupDone = isDbSetupDone && isLookSetupDone;
 
