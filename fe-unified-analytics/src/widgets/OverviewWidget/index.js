@@ -19,11 +19,11 @@ import {
 import Icon from "../../components/common/Icon";
 import EmptyText from "../../components/common/EmptyText";
 
-import { parseOverviewData } from "./helper";
+import { parseOverviewData, getStats } from "./helper";
 
 const MainSummaryWidget = ({ data }) => {
   const overviewData = useMemo(() => {
-    const stats = data[1];
+    const stats = getStats(data);
     const parsedData = parseOverviewData(stats);
 
     return parsedData;
@@ -35,7 +35,7 @@ const MainSummaryWidget = ({ data }) => {
         <Title>Overview</Title>
         {/* <Anchor>View more</Anchor> */}
       </SummaryWidgetHeader>
-      {data.length > 0 && !!data[1] ? (
+      {data.length > 0 ? (
         <OverwidgetDataContainer>
           {overviewData.map((item) => (
             <Widget key={item.title}>
