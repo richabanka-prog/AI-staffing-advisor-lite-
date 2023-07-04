@@ -9,11 +9,11 @@ import {
   HeaderContainer,
   Link,
   EmptyContainer,
-  Text,
   Label,
   Filters,
   Legend,
   CompareinnerContainer,
+  LegendContainer,
 } from "./styles";
 import { constructChart } from "./helpers";
 
@@ -24,10 +24,10 @@ import EmptyText from "../../components/common/EmptyText";
 HC_rounded(Highcharts);
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-  width: "100%",
+  width: "18rem",
 };
 
-const getLegend = (option) => {
+const getLegendOption = (option) => {
   const [legend1, legend2] = option.split("vs");
   return (
     <Legend>
@@ -44,75 +44,126 @@ const getLegend = (option) => {
   );
 };
 
-const CompareWidget = ({ data, options, onOptionChange }) => {
+const getLegend = (key1, key2) => {
+  return (
+    <Legend space="wide">
+      <div>
+        <span className="l1" />
+        {key1}
+      </div>
+      <div>
+        <span className="l2" />
+        {key2}
+      </div>
+    </Legend>
+  );
+};
+
+const CompareWidget = ({ data, config, filters, onViewMore }) => {
   const [compareOption, setCompareOption] = useState(null);
   const [isRatioChecked, toggleRatio] = useState(false);
 
   const chartOptions = useMemo(() => {
-    if (!!data?.length && compareOption) {
-      const [displayKey1, displayKey2] = compareOption.display.split(" vs ");
-      const [valueKey1, valueKey2] = compareOption.keys;
-      const options = constructChart(
-        data,
-        displayKey1,
-        displayKey2,
-        valueKey1,
-        valueKey2,
-        isRatioChecked
-      );
-      return options;
+    if (!!data?.length && !!config) {
+      let displayKey1, displayKey2, valueKey1, valueKey2;
+      if (config.optionSelection) {
+        if (!!compareOption) {
+          [displayKey1, displayKey2] = compareOption.display.split(" vs ");
+          [valueKey1, valueKey2] = compareOption.keys;
+        }
+      } else {
+        displayKey1 = filters[0];
+        displayKey2 = filters[1];
+        valueKey1 = config.dataColumns[0].dataTargetKey;
+        valueKey2 = config.dataColumns[1].dataTargetKey;
+      }
+      const isValid =
+        !!displayKey1 && !!displayKey2 && !!valueKey1 && !!valueKey2;
+      if (isValid) {
+        const options = constructChart(
+          data,
+          displayKey1,
+          displayKey2,
+          valueKey1,
+          valueKey2,
+          isRatioChecked,
+          config.xAxisKey,
+          config.xAxisKeyType,
+          config.multiColor
+        );
+        return options;
+      }
+      return null;
     }
 
     return null;
-  }, [data, compareOption, isRatioChecked]);
+  }, [data, compareOption, isRatioChecked, config, filters?.custom]);
 
   const onFilterChange = (option) => {
     setCompareOption(option);
-    if (onOptionChange) {
-      onOptionChange(option.value);
-    }
   };
 
   const ratioText = useMemo(() => {
-    if (!!compareOption) {
+    if (!!config?.optionSelection && !!compareOption) {
       const [displayKey1, displayKey2] = compareOption.display.split(" vs ");
-      return `Plot ${displayKey1.toLowerCase()}/${displayKey2.toLowerCase()} ratio`;
+      return `Plot ${displayKey1}/${displayKey2} ratio`;
+    } else if (!!filters) {
+      const [key1, key2] = filters;
+      return `Plot ${key1}/${key2} ratio`;
     }
     return "";
-  }, [compareOption]);
+  }, [compareOption, filters]);
 
   useEffect(() => {
-    if (options?.length) {
-      setCompareOption(options[0]);
+    if (!!config?.options?.length) {
+      setCompareOption(config?.options[0]);
     }
-  }, [options]);
+  }, [config?.options]);
 
   return (
     <CompareContainer>
       <TextContainer>
-        <HeaderContainer>
+        <HeaderContainer inViewMore={!!!config?.optionSelection}>
           <CompareinnerContainer>
-            <Filters>
-              <Title text="Compare" />
-              <Dropdown
-                idKey="display"
-                valueKey="display"
-                options={options}
-                selected={compareOption}
-                onChange={onFilterChange}
-                displayFormatter={getLegend}
-                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-              />
-            </Filters>
-            <Label>
-              <input
-                type="checkbox"
-                onChange={(e) => toggleRatio(e.target.checked)}
-              />
-              {ratioText}
-            </Label>
+            {(!!config?.showTitle || !!config?.optionSelection) && (
+              <Filters>
+                {!!config?.showTitle && <Title text={config.title} />}
+                {!!config?.optionSelection && (
+                  <Dropdown
+                    idKey="display"
+                    valueKey="display"
+                    options={config.options}
+                    selected={compareOption}
+                    onChange={onFilterChange}
+                    displayFormatter={getLegendOption}
+                    customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                  />
+                )}
+              </Filters>
+            )}
+            {!!config?.plotRatio && (
+              <Label>
+                <input
+                  type="checkbox"
+                  onChange={(e) => toggleRatio(e.target.checked)}
+                />
+                {!!config?.optionSelection ? "Plot ratio" : ratioText}
+              </Label>
+            )}
+            {
+              (!config?.viewMore && !!config?.legends) && (
+                <Label>Zoom in the chart by dragging in the plot area. Hold down shift key to pan</Label>
+              )
+            }
           </CompareinnerContainer>
-          {/* <Link>View more</Link> */}
+          {!!config?.viewMore && (
+            <Link onClick={() => onViewMore("compareWidget")}>View more</Link>
+          )}
+          {!!config?.legends && (
+            <LegendContainer>
+              {getLegend(filters?.[0], filters?.[1])}
+            </LegendContainer>
+          )}
         </HeaderContainer>
         {!chartOptions || !data || data.length === 0 ? (
           <EmptyContainer>

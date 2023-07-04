@@ -12,14 +12,14 @@ export const SummaryWidgetWrapper = styled.div`
 export const Widget = styled.div`
   display: flex;
   width: 100%;
-  padding: 1.3rem 1rem;
+  padding: 1rem 1rem;
   background: #ffffff;
   border-bottom: 1px solid #e2e8f0;
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
 
-  &:nth-child(even) {
+  &:nth-child(odd) {
     background-color: #f7fafc;
   }
 
@@ -34,16 +34,15 @@ export const SummaryWidgetHeader = styled.div`
   justify-content: space-between;
   padding: 0.5rem 1rem 0.8rem 1rem;
   align-items: center;
-  border-bottom: 1px solid #e2e8f0;
   padding-top: 0.5rem;
 `;
+
 export const Label = styled.div`
   font-style: normal;
   font-weight: 600;
   font-size: 14px;
   line-height: 24px;
   color: #374151;
-  margin-left: 0.6rem;
 `;
 export const Title = styled.div`
   font-style: normal;
@@ -81,4 +80,43 @@ export const EmptyData = styled.p`
   align-items: center;
   text-align: right;
   color: #9fa6b2;
+`;
+
+export const LabelInfo = styled.div`
+  margin-left: 1.2rem;
+`;
+
+export const CalulatedInfo = styled.div`
+  display: flex;
+  align-items: center;
+`;
+
+export const DescriptionIcon = styled.img`
+  margin-right: 0.25rem;
+`;
+
+export const Description = styled.span`
+  color: #6b7280;
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 0.9rem;
+`;
+
+export const OverwidgetDataContainer = styled.div`
+  border-top: 1px solid #e2e8f0;
+  height: 290px;
+  overflow-y: scroll;
+`;
+
+export const EmptyContainer = styled.div`
+  width: 100%;
+  min-height: 15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    color: #9fa6b2;
+    font-size: 1rem;
+  }
 `;

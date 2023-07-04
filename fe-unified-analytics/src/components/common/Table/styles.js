@@ -12,10 +12,13 @@ export const Table = styled.div`
 
   thead {
     background-color: #f9fafb;
-    text-transform: capitalize;
     position: sticky;
     top: -1px;
     z-index: 1;
+
+    thead::first-letter {
+      text-transform: uppercase;
+    }
   }
 
   td {
@@ -23,6 +26,7 @@ export const Table = styled.div`
     text-align: left;
     padding: 0.7rem 0.5rem;
     min-width: 8rem;
+    height: 3rem;
     text-indent: 12px;
     white-space: nowrap;
   }
@@ -47,6 +51,11 @@ export const Table = styled.div`
     font-size: 0.9rem;
     font-weight: 500;
     white-space: nowrap;
+    text-transform: capitalize;
+
+    &::first-letter {
+      text-transform: uppercase;
+    }
   }
   .Table__text {
     color: #374151;

@@ -2,8 +2,6 @@ import React, { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   parse,
-  isToday,
-  isFuture,
   startOfWeek,
   startOfMonth,
   endOfMonth,
@@ -15,22 +13,23 @@ import Subheader from "../Subheader";
 import SubheaderData from "../SubheaderData";
 import EmbeddedDashboard from "../EmbeddedDashboard";
 
-import { formatDate } from "../../constants/AppConstants";
+import { DATE_OPTIONS, formatDate } from "../../constants/AppConstants";
 
 function MainContent({
+  id,
   embedURL,
   lookerFilter,
   localWidgetFilters,
-  updateFilter,
   username,
-  hierarchyData,
   isFilterUpdated,
   setIsFilterUpdated,
+  entityCountData,
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
   const [selectedDate, setSelectedDate] = useState(null);
 
   const onDateChange = (date, option) => {
+    console.log("in date change", date);
     let toEndDate = date;
     if (option.key === "this week" || option.key === "this month") {
       const start =
@@ -43,17 +42,21 @@ function MainContent({
           : endOfMonth(new Date());
       toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
     }
+    if (option.key === "custom") {
+      const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
+      if (date === dateOption.getDateFilterString()) {
+        toEndDate = dateOption.getDateFilterStringTillEnd();
+      }
+    }
     setIsFilterUpdated(true);
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
       Date: date,
       dateProjectedSpend: toEndDate,
-      // dummyVariable: JSON.stringify({ data: 'dummy' }),
     });
   };
 
   useEffect(() => {
-    // const params = Object.fromEntries([...searchParams]);
     const date = lookerFilter?.Date;
     if (date) {
       const [d1, d2] = date.split(" to ");
@@ -67,16 +70,17 @@ function MainContent({
 
   return (
     <div className="MainContent">
-      {/* <SubheaderData
+      <SubheaderData
         lookerFilter={lookerFilter}
-        hierarchyData={hierarchyData}
-      /> */}
+        entityCountData={entityCountData}
+      />
       <Subheader
         name={username}
         selectedDate={selectedDate}
         onDateChange={onDateChange}
       />
       <EmbeddedDashboard
+        id={id}
         embedURL={embedURL}
         lookerFilter={lookerFilter}
         localWidgetFilters={localWidgetFilters}

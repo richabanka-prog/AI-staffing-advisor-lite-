@@ -4,10 +4,8 @@ export const CompareContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   position: relative;
-  /* border: 1px solid rgb(226, 232, 240); */
   padding-left: 0.6rem;
   padding-right: 0.6rem;
-  grid-area: three;
 `;
 export const EmptyContainer = styled.div`
   width: 100%;
@@ -31,6 +29,7 @@ export const HeaderContainer = styled.div`
   display: flex;
   justify-content: space-between;
   padding: 0.4rem 0.4rem 2rem;
+  padding-top: ${props => props.inViewMore ? "1rem" : "0.4rem"};
 `;
 export const Filters = styled.div`
   display: flex;
@@ -48,7 +47,7 @@ export const Label = styled.label`
 export const Legend = styled.span`
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: ${props => props.space === "wide" ? "1rem" : "0.6rem"};
 
   div {
     display: flex;
@@ -82,4 +81,9 @@ export const Text = styled.span`
 export const CompareinnerContainer = styled.div`
   display: flex;
   gap: 16px;
+`;
+
+export const LegendContainer = styled.div`
+  display: flex;
+  justify-content: center;
 `;

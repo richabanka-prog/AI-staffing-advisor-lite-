@@ -3,12 +3,7 @@ import Highcharts from "highcharts";
 import Heat from "highcharts/modules/heatmap";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import {
-  getFormattedSpend,
-  formatNumberThousandSeparatedWithoutCurrency,
-  formatNumber,
-  isColorAxisRequired,
-} from "../../utils/helpers";
+import { formatNumber, isColorAxisRequired } from "../../utils/helpers";
 import ChartTooltip from "../../components/common/ChartTooltip";
 
 Heat(Highcharts);
@@ -35,7 +30,7 @@ const DAY_SLOTS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 const MIN_COLOR = "#E8E8E8";
 
-const parseTimeChartData = (data, config, filter) => {
+const parseTimeChartData = (data, config, targetKey, valueKey) => {
   const timeSlots = [];
   DAY_SLOTS.forEach((_, di) => {
     TIME_SLOTS.forEach((_, ti) => {
@@ -46,11 +41,11 @@ const parseTimeChartData = (data, config, filter) => {
     const timeStart =
       item[config.timeSlotTargetKey][config.timeSlotValueKey].split(" - ")[0];
     const timeIndex = TIME_SLOTS.findIndex((slot) => slot === timeStart);
-    const target = item[filter.targetKey];
+    const target = item[targetKey];
     for (let [day, value] of Object.entries(target)) {
       const dayIndex = DAY_SLOTS.findIndex((slot) => slot === day);
-      const targetValue = !isNaN(value[filter.valueKey].split("%")[0])
-        ? Number(value[filter.valueKey].split("%")[0])
+      const targetValue = !isNaN(value[valueKey].split("%")[0])
+        ? Number(value[valueKey].split("%")[0])
         : 0;
       const slotIndex = dayIndex * TIME_SLOTS.length + timeIndex;
       timeSlots[slotIndex].value += targetValue;
@@ -63,10 +58,21 @@ const parseTimeChartData = (data, config, filter) => {
 
 const CURRENCY_KEYS = ["Spend"];
 
-export const constructTimeChart = (data, config, filter) => {
-  const timeSlots = parseTimeChartData(data, config, filter);
+export const constructTimeChart = (
+  data,
+  config,
+  targetKey,
+  valueKey,
+  display
+) => {
+  const timeSlots = parseTimeChartData(
+    data,
+    config,
+    targetKey,
+    valueKey,
+  );
   const colorAxisRequired = isColorAxisRequired(timeSlots);
-  const displayKey = filter.display;
+  const displayKey = display;
 
   return {
     chart: {
@@ -112,10 +118,6 @@ export const constructTimeChart = (data, config, filter) => {
       formatter: function () {
         const day = getPointCategoryName(this.point, "x");
         const time = getPointCategoryName(this.point, "y");
-        // const value =
-        //   displayKey.toLowerCase() === "spend"
-        //     ? getFormattedSpend(this.point.value)
-        //     : formatNumberThousandSeparatedWithoutCurrency(this.point.value);
         const value = `${this.point.value}%`;
         return renderToStaticMarkup(
           <ChartTooltip

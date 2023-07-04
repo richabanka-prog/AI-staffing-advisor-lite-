@@ -1,14 +1,80 @@
+import {
+  CURRENCY_KEYS,
+  CURRENCY_KEY_TO_SIGN_MAP,
+} from "../../constants/AppConstants";
 import { formatNumber } from "../../utils/helpers";
+
+import { greenUp, greenDown, redUp, redDown } from "../../assets/icons";
+
+const getConvertedObject = (obj) => {
+  const convertedObject = {};
+
+  for (const key in obj) {
+    if (key.endsWith("_converted")) {
+      const originalKey = key.replace("_converted", "");
+      const originalValue = obj[key];
+
+      convertedObject[originalKey] = {
+        value: originalValue.value,
+        rendered: originalValue.rendered,
+      };
+    }
+  }
+
+  return convertedObject;
+};
+
+const getCurrencySign = (data) => {
+  for (const key in data) {
+    if (key.includes("currency")) {
+      return data[key].value;
+    }
+  }
+  return CURRENCY_KEY_TO_SIGN_MAP[CURRENCY_KEYS.DOLLAR];
+};
+
+const convertNegativePercentageToPositive = (percentage) =>
+  percentage.replace("-", "");
 
 export const parseOverviewData = (data) => {
   const parsedData = [];
-  for (const [key, value] of Object.entries(data)) {
+  const currencySign = getCurrencySign(data);
+  const convertedObj = getConvertedObject(data);
+  for (const [key, value] of Object.entries(convertedObj)) {
     const displayKey = key.split(".")[1];
-    parsedData.push({
+    const overviewObj = {
       title: displayKey,
       value: formatNumber(value.value),
-      unit: !!value.value ? "$" : "",
-    });
+      unit: !!value.value ? currencySign : "",
+    };
+    const diffObjKey = displayKey + "_converted_diff";
+    const diffObj = data[diffObjKey];
+
+    if (diffObj.value === 0) {
+      overviewObj["description"] = "No change from previous period";
+    } else if (!!diffObj.value) {
+      if (displayKey.includes("Spend")) {
+        overviewObj["descriptionImgSrc"] =
+          diffObj.value >= 0 ? greenUp : redDown;
+        overviewObj["description"] = `${convertNegativePercentageToPositive(
+          diffObj.rendered
+        )} from previous period `;
+      } else {
+        overviewObj["descriptionImgSrc"] =
+          diffObj.value >= 0 ? redUp : greenDown;
+        overviewObj["description"] = `${convertNegativePercentageToPositive(
+          diffObj.rendered
+        )} from previous period `;
+      }
+    }
+    parsedData.push(overviewObj);
   }
   return parsedData;
+};
+
+export const getStats = (data) => {
+  if (data.length === 1) {
+    return data[0];
+  }
+  return data[1];
 };

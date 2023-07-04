@@ -1,5 +1,4 @@
 import React from "react";
-import { FaBars } from "react-icons/fa";
 
 import { analytics } from "../../assets/logos";
 
@@ -9,13 +8,15 @@ import ProfileLogo from "../ProfileLogo";
 import NavBarFilter from "../NavBarFilter";
 
 const NavBar = ({
-  onMenuClick,
   hierarchyData,
   lookerFilter,
-  updateLookerFilter,
   username,
   dashboards,
   setIsFilterUpdated,
+  setLookerFilter,
+  supportedCurrencies,
+  primaryCurrency,
+  timezone,
 }) => {
   return (
     <NavBarContainer>
@@ -23,16 +24,26 @@ const NavBar = ({
         {/* <FaBars onClick={onMenuClick} /> */}
         <img src={analytics} alt="logo" />
       </LogoContainer>
-      <NavBarFilter
-        hierarchyData={hierarchyData}
-        lookerFilter={lookerFilter}
-        // updateLookerFilter={updateLookerFilter}
-        dashboards={dashboards}
-        setIsFilterUpdated={setIsFilterUpdated}
-      />
-      <ProfileContainer>
-        <ProfileLogo username={username} />
-      </ProfileContainer>
+      {!!hierarchyData ? (
+        <NavBarFilter
+          hierarchyData={hierarchyData}
+          lookerFilter={lookerFilter}
+          dashboards={dashboards}
+          setIsFilterUpdated={setIsFilterUpdated}
+        />
+      ) : null}
+      {!!username ? (
+        <ProfileContainer>
+          <ProfileLogo
+            username={username}
+            lookerFilter={lookerFilter}
+            setLookerFilter={setLookerFilter}
+            supportedCurrencies={supportedCurrencies}
+            primaryCurrency={primaryCurrency}
+            timezone={timezone}
+          />
+        </ProfileContainer>
+      ) : null}
     </NavBarContainer>
   );
 };

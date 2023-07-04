@@ -4,9 +4,24 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../components/common/ChartTooltip";
 import {
   formatNumberThousandSeparatedWithoutCurrency,
-  getFormattedSpend,
   formatNumberThousandSeparated,
+  getCurrencyKey,
 } from "../../utils/helpers";
+
+const COLORS = [
+  "#7681E8",
+  "#649EF5",
+  "#82B2F9",
+  "#59CEE0",
+  "#7CE0F0",
+  "#85CB8B",
+  "#C5E08C",
+  "#EAD485",
+  "#FFC296",
+  "#FFA996",
+];
+const COLUMN_COLOR = "#96A0FF";
+const LINE_COLOR = "#525DC2";
 
 export const parseData = (data) => {
   return data.map((d) => ({
@@ -31,12 +46,12 @@ const isDataNull = (data, key) => {
   return data.every((item) => item[key]?.value === null);
 };
 
-const formatValueWithUnits = (key, value) => {
+const formatValueWithUnits = (key, value, currencyKey) => {
   if (value.includes?.("%")) return value;
-  const currencyKeys = ["spend", "cpa", "cpc"];
+  const currencyKeys = ["spend", "cpa", "cpc", "cph"];
   const percentKeys = ["cta"];
   if (currencyKeys.includes(key.toLowerCase())) {
-    return formatNumberThousandSeparated(value);
+    return formatNumberThousandSeparated(value, currencyKey);
   }
   if (percentKeys.includes(key.toLowerCase())) {
     return `${formatNumberThousandSeparatedWithoutCurrency(value)}%`;
@@ -50,79 +65,90 @@ export const constructChart = (
   displayKey2,
   valueKey1,
   valueKey2,
-  isRatio
+  isRatio,
+  xAxisKey,
+  xAxisKeyType,
+  multiColor
 ) => {
   if (isDataNull(data, valueKey1) && isDataNull(data, valueKey2)) {
     return null;
   }
-  const sortedData = data.sort(
-    (a, b) =>
-      new Date(a["job_count_derived_table.event_publisher_date"].value) -
-      new Date(b["job_count_derived_table.event_publisher_date"].value)
+  const sortedData = data.sort((a, b) =>
+    xAxisKeyType === "date"
+      ? new Date(a[xAxisKey].value) - new Date(b[xAxisKey].value)
+      : a[xAxisKey].value - b[xAxisKey].value
   );
-
   let series = null;
   if (!isRatio) {
     series = [
       {
         name: displayKey1,
         type: "column",
-        color: "#96A0FF",
-        yAxis: 1,
-        data: sortedData.map((spend) => ({
-          x: Date.parse(
-            spend["job_count_derived_table.event_publisher_date"].value
-          ),
-          y: spend[valueKey1].value || 0,
+        yAxis: 0,
+        data: sortedData.map((item, index) => ({
+          ...(xAxisKeyType === "date" && {
+            x: Date.parse(item[xAxisKey].value),
+          }),
+          y: item[valueKey1].value || 0,
+          color: multiColor ? COLORS[index % COLORS.length] : COLUMN_COLOR,
+          name: item[xAxisKey].value,
         })),
       },
       {
         name: displayKey2,
         type: "spline",
-        color: "#525DC2",
+        color: LINE_COLOR,
+        yAxis: 1,
         marker: {
           enabled: !!data && data.length === 1,
         },
-        data: sortedData.map((job) => ({
-          x: Date.parse(
-            job["job_count_derived_table.event_publisher_date"].value
-          ),
+        data: sortedData.map((item) => ({
+          ...(xAxisKeyType === "date" && {
+            x: Date.parse(item[xAxisKey].value),
+          }),
           y:
             (valueKey2.includes("CTA")
-              ? Number(job[valueKey2].rendered.split("%")[0])
-              : job[valueKey2].value) || 0,
+              ? Number(item[valueKey2].rendered.split("%")[0])
+              : item[valueKey2].value) || 0,
+          name: item[xAxisKey].value,
         })),
       },
     ];
   } else {
     series = [
       {
-        name: `${displayKey1}/${displayKey2.toLowerCase()} ratio`,
+        name: `${displayKey1}/${displayKey2} ratio`,
         type: "area",
         lineWidth: 3,
         marker: {
           enabled: !!data && data.length === 1,
         },
         fillColor: "rgba(198, 208, 255, 0.3)",
-        data: sortedData.map((job) => ({
-          x: Date.parse(
-            job["job_count_derived_table.event_publisher_date"].value
-          ),
+        data: sortedData.map((item) => ({
+          x:
+            xAxisKeyType === "date"
+              ? Date.parse(item[xAxisKey].value)
+              : item[xAxisKey].value,
           y:
-            job[valueKey1].value && job[valueKey2].value
-              ? job[valueKey1].value /
-                (valueKey2.includes("CTA")
-                  ? Number(job[valueKey2].rendered.split("%")[0])
-                  : job[valueKey2].value)
+            item[valueKey1].value && item[valueKey2].value
+              ? item[valueKey1].value /
+              (valueKey2.includes("CTA")
+                ? Number(item[valueKey2].rendered.split("%")[0])
+                : item[valueKey2].value)
               : 0,
         })),
       },
     ];
   }
 
+  const currencyKey = getCurrencyKey(data);
+
   return {
     chart: {
       height: 250,
+      panning: true,
+      panKey: "shift",
+      zoomType: 'x'
     },
     credits: {
       enabled: false,
@@ -134,7 +160,8 @@ export const constructChart = (
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const formattedDate = formatDate(this.x);
+        const formattedDate =
+          xAxisKeyType === "date" ? formatDate(this.x) : this.key;
         const value1 = Number(this.y.toFixed(2));
         if (this.series.name.includes("ratio")) {
           return renderToStaticMarkup(
@@ -147,11 +174,10 @@ export const constructChart = (
         }
         const key = this.series.name === displayKey1 ? valueKey2 : valueKey1;
         const value2 =
-          sortedData.find(
-            (item) =>
-              Date.parse(
-                item["job_count_derived_table.event_publisher_date"].value
-              ) === this.x
+          sortedData.find((item) =>
+            xAxisKeyType === "date"
+              ? Date.parse(item[xAxisKey].value) === this.x
+              : item[xAxisKey].value === this.key
           )[key][key.includes("CTA") ? "rendered" : "value"] || 0;
         const seriesValue1 = key === valueKey2 ? value1 : value2;
         const seriesValue2 = key === valueKey1 ? value1 : value2;
@@ -159,11 +185,11 @@ export const constructChart = (
         const multiSeriesList = [
           {
             label: displayKey1,
-            value: formatValueWithUnits(displayKey1, seriesValue1),
+            value: formatValueWithUnits(displayKey1, seriesValue1, currencyKey),
           },
           {
             label: displayKey2,
-            value: formatValueWithUnits(displayKey2, seriesValue2),
+            value: formatValueWithUnits(displayKey2, seriesValue2, currencyKey),
           },
         ];
 
@@ -177,9 +203,11 @@ export const constructChart = (
     },
     xAxis: [
       {
-        type: "datetime",
+        type: xAxisKeyType === "date" ? "datetime" : "category",
+        tickLength: 0.8,
         labels: {
           formatter: function () {
+            if (xAxisKeyType !== "date") return this.value;
             const d = new Date(this.value);
             const month = d.toLocaleDateString("en-US", { month: "short" });
             return `${d.getDate()} ${month}`;
@@ -195,20 +223,21 @@ export const constructChart = (
           },
         },
         title: {
-          enabled: false,
+          text: displayKey1,
+          enabled: !isRatio,
         },
-        opposite: true,
       },
       {
         title: {
-          enabled: false,
+          text: displayKey2,
+          enabled: !isRatio,
         },
         labels: {
           style: {
             color: "#777777",
           },
         },
-        opposite: false,
+        opposite: true,
       },
     ],
     legend: {
@@ -217,8 +246,7 @@ export const constructChart = (
     series,
     plotOptions: {
       series: {
-        lineWidth: 3,
-        pointWidth: 20,
+        lineWidth: 2,
         borderRadiusTopLeft: "5px",
         borderRadiusTopRight: "5px",
         states: {
@@ -227,6 +255,9 @@ export const constructChart = (
           },
         },
       },
+      column: {
+        maxPointWidth: 40
+      }
     },
   };
 };

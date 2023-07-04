@@ -3,7 +3,7 @@ import ReactDOM from "react-dom";
 import TableWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { TABLE_WIDGET_CONFIG } from '../../constants/AppConstants'
+import { HIRING_FUNNEL_TABLE_CONFIG } from '../../constants/AppConstants'
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -16,7 +16,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(TABLE_WIDGET_CONFIG),
+      default: JSON.stringify(HIRING_FUNNEL_TABLE_CONFIG),
     },
   },
   // Set up the initial state of the visualization
@@ -63,24 +63,37 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    // Grab the first cell of the data
-    // let firstRow = data[0];
-    // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
     console.log("data table widget >>>>>>", data);
-    let metadata = null;
+    let configs = null;
     if (config.filtersConfig) {
-      metadata = JSON.parse(config.filtersConfig);
+      configs = JSON.parse(config.filtersConfig);
     }
-    console.log("metadata", metadata);
+    console.log("configs in table widget", configs);
 
+    console.log("query response table widget", queryResponse);
+    let filters = null
+    if (queryResponse?.applied_filters) {
+      filters = configs?.lookerFilters?.map(item => queryResponse.applied_filters[item.name].value)
+    }
+
+    console.log("filters in table widget", filters)
+
+    let labels = null
+    if (!!queryResponse?.fields?.measures) {
+      labels = queryResponse.fields.measures.map(item => item?.label)
+    }
+
+    console.log("labels in table widget", labels)
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: "100%", padding: "0.4rem 1.5rem 0.8rem" }}>
+      <div style={{ width: "calc(100% + 1.3rem)", margin: "-0.65rem" }}>
         <FontStyles />
         <GlobalStyle />
         <TableWidget
           data={data}
-          config={metadata}
+          config={configs}
+          filters={filters}
+          labels={labels}
         />
       </div>,
       this._textElement

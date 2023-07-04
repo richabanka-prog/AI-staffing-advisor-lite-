@@ -12,6 +12,7 @@ const updateStatus = (selector, state) => {
 };
 
 const EmbeddedDashboard = ({
+  id = "looker-dashboard",
   embedURL,
   lookerFilter,
   updateFilter,
@@ -30,38 +31,36 @@ const EmbeddedDashboard = ({
   };
 
   useEffect(() => {
-    const lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
-    console.log('embed url effect', embedURL)
+    const lookerUrl = window.__RUNTIME_CONFIG__
+      ? window.__RUNTIME_CONFIG__.LOOKER_URL
+      : "";
+    console.log("embed url effect", embedURL);
     if (!!embedURL) {
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithUrl(embedURL)
-        .appendTo(document.getElementById("ng-dashboard"))
+        .appendTo(document.getElementById(id))
         .withClassName("embeddedDashboard")
         .on("dashboard:run:start", () => {
-          console.log("Dashbaord run started")
-          updateStatus("#dashboard-state", "Running")
-        }
-        )
+          console.log("Dashbaord run started");
+          updateStatus("#dashboard-state", "Running");
+        })
         .on("dashboard:run:complete", () => {
-          console.log('dashboard loaded')
-          updateStatus("#dashboard-state", "Done")
-          toggleDashboardLoaded(true)
-        }
-        )
+          console.log("dashboard loaded");
+          updateStatus("#dashboard-state", "Done");
+          toggleDashboardLoaded(true);
+        })
         // Listen to messages that change dashboard
         .on("dashboard:edit:start", () => {
-          console.log("Dashboard edit started")
-          updateStatus("#dashboard-state", "Editing")
-        }
-        )
+          console.log("Dashboard edit started");
+          updateStatus("#dashboard-state", "Editing");
+        })
         .on("dashboard:edit:cancel", () =>
           updateStatus("#dashboard-state", "Editing cancelled")
         )
         .on("dashboard:save:complete", () => {
-          console.log("Dashboard save complete")
-          updateStatus("#dashboard-state", "Saved")
-        }
-        )
+          console.log("Dashboard save complete");
+          updateStatus("#dashboard-state", "Saved");
+        })
         .on("dashboard:delete:complete", () =>
           updateStatus("#dashboard-state", "Deleted")
         )
@@ -72,29 +71,30 @@ const EmbeddedDashboard = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [embedURL]);
+  }, [embedURL, id]);
 
   useEffect(() => {
-    const lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
+    const lookerUrl = window.__RUNTIME_CONFIG__
+      ? window.__RUNTIME_CONFIG__.LOOKER_URL
+      : "";
 
-    console.log('filter update effect', isFilterUpdated, lookerFilter)
+    console.log("filter update effect", isFilterUpdated, lookerFilter);
     if (dashboard && isFilterUpdated && lookerFilter?.dashboardId) {
-      console.log('Updating dashboard filters');
-      document.getElementById("ng-dashboard").innerHTML = "";
+      console.log("Updating dashboard filters");
+      document.getElementById(id).innerHTML = "";
       LookerEmbedSDK.init(`https://${lookerUrl}`);
 
       // Change dashboard id accordingly
       LookerEmbedSDK.createDashboardWithId(lookerFilter.dashboardId)
-        .appendTo(document.getElementById("ng-dashboard"))
+        .appendTo(document.getElementById(id))
         .withClassName("embeddedDashboard")
         .on("dashboard:run:start", () =>
           updateStatus("#dashboard-state", "Running")
         )
         .on("dashboard:run:complete", () => {
-          console.log("Dashboard loaded during update")
-          updateStatus("#dashboard-state", "Done")
-        }
-        )
+          console.log("Dashboard loaded during update");
+          updateStatus("#dashboard-state", "Done");
+        })
         // Listen to messages that change dashboard
         .on("dashboard:edit:start", () =>
           updateStatus("#dashboard-state", "Editing")
@@ -119,37 +119,46 @@ const EmbeddedDashboard = ({
   }, [lookerFilter, isFilterUpdated]);
 
   useEffect(() => {
-    console.log('local widget filters', localWidgetFilters);
-    console.log('dashboard', dashboard);
+    console.log("local widget filters", localWidgetFilters);
+    console.log("dashboard", dashboard);
     if (!!localWidgetFilters && !!dashboard) {
-      console.log('update fn', dashboard.updateFilters)
       dashboard.updateFilters({
         ...lookerFilter,
-        ...localWidgetFilters
-      })
-      dashboard.run()
+        ...localWidgetFilters,
+      });
+      dashboard.run();
     }
-  }, [localWidgetFilters, dashboard, lookerFilter])
+  }, [localWidgetFilters, dashboard, lookerFilter]);
 
   useEffect(() => {
-    console.log("About to set initial filters")
-    console.log({ isDashboardLoaded, isInitialFiltersSet, lookerFilter, dashboard })
-    if (!isInitialFiltersSet && !!lookerFilter && !!dashboard && isDashboardLoaded) {
-      console.log('setting initial filters', lookerFilter)
-      dashboard.updateFilters(getLookerFilteWithoutDashboardId(lookerFilter))
-      dashboard.run()
-      toggleInitialFilters(true)
+    console.log("About to set initial filters");
+    console.log({
+      isDashboardLoaded,
+      isInitialFiltersSet,
+      lookerFilter,
+      dashboard,
+    });
+    if (
+      !isInitialFiltersSet &&
+      !!lookerFilter &&
+      !!dashboard &&
+      isDashboardLoaded
+    ) {
+      console.log("setting initial filters", lookerFilter);
+      dashboard.updateFilters(getLookerFilteWithoutDashboardId(lookerFilter));
+      dashboard.run();
+      toggleInitialFilters(true);
     }
-  }, [lookerFilter, dashboard, isInitialFiltersSet, isDashboardLoaded])
+  }, [lookerFilter, dashboard, isInitialFiltersSet, isDashboardLoaded]);
 
   const setupDashboard = (d) => {
-    console.log('dashboard setup done')
+    console.log("dashboard setup done");
     setDashboard(d);
     // toggleDashboardLoaded(true)
     window.lookerDashboardRef = d;
   };
 
-  return <div id="ng-dashboard"></div>;
-}
+  return <div id={id}></div>;
+};
 
 export default EmbeddedDashboard;

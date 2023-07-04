@@ -1,15 +1,27 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { format } from "date-fns";
 
 import ChartTooltip from "../../components/common/ChartTooltip";
 import {
   formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
+  getCurrencyKey,
 } from "../../utils/helpers";
+
+const CURRENCY_KEYS = ["spend", "cpa", "cpc", "cph"]
 
 const getDateString = (dateObj) => {
   const dateString = dateObj?.["Date"]?.["value"];
   return dateString;
+};
+
+const formatNumber = (num) => {
+  if (Number.isInteger(num)) {
+    return num;
+  } else {
+    return parseFloat(num.toFixed(2));
+  }
 };
 
 const getCumulativeSpend = (dateObj) => {
@@ -77,8 +89,14 @@ export const getSeriesValuesList = (trendAnalysisData, key) => {
     .filter(
       (item) => item["trend_comparison.Prev_Current"]?.value === "Current"
     )
-    .map((trendAnalysisObj) => trendAnalysisObj[key].value);
-  return currentValuesList;
+  const prevValueList = trendAnalysisData
+    .filter(
+      (item) => item["trend_comparison.Prev_Current"]?.value === "Previous"
+    )
+  if (currentValuesList.length > prevValueList.length) {
+    return currentValuesList.map((trendAnalysisObj) => trendAnalysisObj[key].value);
+  }
+  return prevValueList.map((trendAnalysisObj) => trendAnalysisObj[key].value);
 };
 
 const getFormattedDate = (date) => {
@@ -103,21 +121,49 @@ export const parseData = (data) => {
 };
 
 const getPreviousData = (data, key) => {
-  // return data.map((item) => item[key]["Previous"]?.value || 0);
   return data
     .filter(
       (item) => item["trend_comparison.Prev_Current"]?.value === "Previous"
     )
-    .map((item) => ({ y: item[key]?.value || 0 }));
+    .map((item) => ({
+      y: formatNumber(
+        (key.toLocaleLowerCase().includes("cta")
+          ? Number(item[key]?.rendered.split("%")[0])
+          : item[key]?.value) || 0
+      ),
+    }));
 };
 
 const getCurrentData = (data, key) => {
-  // return data.map((item) => item[key]["Current"]?.value || 0);
   return data
     .filter(
       (item) => item["trend_comparison.Prev_Current"]?.value === "Current"
     )
-    .map((item) => ({ y: item[key]?.value || 0 }));
+    .map((item) => ({
+      y: formatNumber(
+        (key.toLocaleLowerCase().includes("cta")
+          ? Number(item[key]?.rendered.split("%")[0])
+          : item[key]?.value) || 0
+      ),
+    }));
+};
+
+export const getPeriodDateRangeString = (data) => {
+  const prevData = data
+    .filter(
+      (item) => item["trend_comparison.Prev_Current"]?.value === "Previous"
+    )
+    .sort((a, b) => new Date(a["trend_comparison.date_output"].value) -
+      new Date(b["trend_comparison.date_output"].value)
+    )
+  const start = new Date(prevData[0]["trend_comparison.date_output"].value);
+  const end = new Date(prevData[prevData.length - 1]["trend_comparison.date_output"].value);
+  const periodString = `${format(start, "dd MMM")} - ${format(
+    end,
+    "dd MMM"
+  )}, ${end.getFullYear()}`;
+
+  return periodString
 };
 
 export const constructChart = (data, key, displayKeyValue) => {
@@ -135,6 +181,8 @@ export const constructChart = (data, key, displayKeyValue) => {
     data,
     "trend_comparison.modified_date"
   );
+
+  const currencyKey = getCurrencyKey(data);
 
   return {
     chart: {
@@ -182,9 +230,11 @@ export const constructChart = (data, key, displayKeyValue) => {
             ? getFormattedDate(prevDate)
             : getFormattedDate(currentDate),
           value:
-            displayKeyValue.toLowerCase() === "spend"
-              ? formatNumberThousandSeparated(point.y)
-              : formatNumberThousandSeparatedWithoutCurrency(point.y),
+            CURRENCY_KEYS.includes(displayKeyValue.toLowerCase())
+              ? formatNumberThousandSeparated(point.y, currencyKey)
+              : displayKeyValue.toLowerCase() === "cta"
+                ? `${formatNumberThousandSeparatedWithoutCurrency(point.y)}%`
+                : formatNumberThousandSeparatedWithoutCurrency(point.y),
         }));
         return renderToStaticMarkup(
           <ChartTooltip

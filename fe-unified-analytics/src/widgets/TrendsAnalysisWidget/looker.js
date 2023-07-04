@@ -4,8 +4,7 @@ import TrendAnalysisWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { TRENDS_ANALYSIS_OPTIONS } from "../../constants/AppConstants";
-
-// import { PERFORMANCE_METRICS } from '../../constants/SampleData';
+import { onLocalFilterChange } from "../../Filters";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -51,7 +50,12 @@ looker.plugins.visualizations.add({
     const dateFilter =
       queryResponse.applied_filters["trend_comparison.event_publisher_date"]
         ?.value;
-    console.log("date filter", dateFilter);
+    const periodFilter = queryResponse.applied_filters["trend_comparison.period_selection"]?.value
+    const trendAnalysisFilters = {
+      date: dateFilter,
+      period: periodFilter
+    }
+    console.log("filters in trend analysis widget", trendAnalysisFilters);
 
     // Throw some errors and exit if the shape of the data isn't what this chart needs
     if (queryResponse.fields.dimensions.length == 0) {
@@ -67,15 +71,12 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    // Grab the first cell of the data
-    // let firstRow = data[0];
-    // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
     console.log("data trend analysis widget >>>>>>", data);
-    let filters = null;
+    let configs = null;
     if (config.filtersConfig) {
-      filters = JSON.parse(config.filtersConfig);
+      configs = JSON.parse(config.filtersConfig);
     }
-    console.log("filter", filters);
+    console.log("config in trend analysis widget", configs);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
@@ -84,8 +85,9 @@ looker.plugins.visualizations.add({
         <GlobalStyle />
         <TrendAnalysisWidget
           data={data}
-          options={filters}
-          appliedDateFilter={dateFilter}
+          options={configs}
+          filters={trendAnalysisFilters}
+          onFilterChange={onLocalFilterChange}
         />
       </div>,
       this._textElement

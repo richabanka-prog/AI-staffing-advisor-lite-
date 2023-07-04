@@ -6,7 +6,6 @@ export const TimeDistributionContainer = styled.div`
   position: relative;
   padding-left: 0.6rem;
   padding-right: 0.6rem;
-  grid-area: three;
 `;
 export const EmptyContainer = styled.div`
   width: 100%;
@@ -24,6 +23,7 @@ export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
   padding: 0.4rem 0.4rem 0.5rem;
 `;
@@ -31,4 +31,15 @@ export const Text = styled.span`
   font-size: 0.9rem;
   font-weight: 400;
   color: #7f7f7f;
+`;
+export const Link = styled.a`
+  color: #283593;
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+`;
+export const Filters = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 `;

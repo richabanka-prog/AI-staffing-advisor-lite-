@@ -1,280 +1,200 @@
-import {
-  LOOKER_FILTER_KEYS,
-  STATUS_OPTIONS,
-} from "../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 
-const getTotalClients = ({ lookerFilter, hierarchyData }) => {
-  if (!hierarchyData || hierarchyData.length === 0) {
-    return 0;
-  }
-
-  if (!lookerFilter[LOOKER_FILTER_KEYS.AGENCY_ID]) {
-    const totalClients = hierarchyData.reduce((acc, curr) => {
-      return acc + curr?.clients?.length ?? 0;
-    }, 0);
-    return totalClients;
-  }
-
-  const selectedInstanceData = hierarchyData.find(
-    (hierarchyDataObj) =>
-      hierarchyDataObj.id === lookerFilter[LOOKER_FILTER_KEYS.AGENCY_ID]
-  );
-  const totalClients = selectedInstanceData?.clients?.length ?? 0;
-  return totalClients;
+const ENTITY_KEYS = {
+  TOTAL_CLIENTS: "totalClients",
+  ACTIVE_CLIENTS: "activeClients",
+  PAUSED_CLIENTS: "pausedClients",
+  TOTAL_CAMPAIGNS: "totalCampaigns",
+  ACTIVE_CAMPAIGNS: "activeCampaigns",
+  PAUSED_CAMPAIGNS: "pausedCampaigns",
+  TOTAL_JOB_GROUPS: "totalJobGroups",
+  ACTIVE_JOB_GROUPS: "activeJobGroups",
+  PAUSED_JOB_GROUPS: "pausedJobGroups",
+  JOB_STATS: "jobStats",
+  TOTAL_JOBS: "totalJobCount",
+  SPONSORED_JOBS: "sponsoredJobCount",
 };
 
-const getActiveClients = ({ lookerFilter, hierarchyData }) => {
-  if (!hierarchyData || hierarchyData.length === 0) {
-    return 0;
-  }
+const getTotalClients = (entityCountData) =>
+  entityCountData[ENTITY_KEYS.TOTAL_CLIENTS] ?? 0;
 
-  if (!lookerFilter[LOOKER_FILTER_KEYS.AGENCY_ID]) {
-    const totalActiveClients = hierarchyData.reduce((acc, curr) => {
-      const activeClients = curr.clients.filter(
-        (client) => client.status === STATUS_OPTIONS.ACTIVE
-      );
+const getActiveClients = (entityCountData) =>
+  entityCountData[ENTITY_KEYS.ACTIVE_CLIENTS] ?? 0;
 
-      return acc + activeClients?.length ?? 0;
-    }, 0);
-    return totalActiveClients;
-  }
+const getPausedClients = (entityCountData) =>
+  entityCountData[ENTITY_KEYS.PAUSED_CLIENTS] ?? 0;
 
-  const selectedInstanceData = hierarchyData.find(
-    (hierarchyDataObj) =>
-      hierarchyDataObj.id === lookerFilter[LOOKER_FILTER_KEYS.AGENCY_ID]
-  );
-  const activeClients = selectedInstanceData.clients.filter(
-    (client) => client.status === STATUS_OPTIONS.ACTIVE
-  );
-  const totalActiveClients = activeClients?.length ?? 0;
-  return totalActiveClients;
-};
+const getTotalCampaigns = (entityCountData) =>
+  entityCountData[ENTITY_KEYS.TOTAL_CAMPAIGNS] ?? 0;
 
-const getInactiveClients = ({ lookerFilter, hierarchyData }) => {
-  if (!hierarchyData || hierarchyData.length === 0) {
-    return 0;
-  }
+const getActiveCampaigns = (entityCountData) =>
+  entityCountData[ENTITY_KEYS.ACTIVE_CAMPAIGNS] ?? 0;
 
-  if (!lookerFilter[LOOKER_FILTER_KEYS.AGENCY_ID]) {
-    const totalInactiveClients = hierarchyData.reduce((acc, curr) => {
-      const inactiveClients = curr.clients.filter(
-        (client) => client.status === STATUS_OPTIONS.PAUSED
-      );
+const getPausedCampaigns = (entityCountData) =>
+  entityCountData[ENTITY_KEYS.PAUSED_CAMPAIGNS] ?? 0;
 
-      return acc + inactiveClients?.length ?? 0;
-    }, 0);
-    return totalInactiveClients;
-  }
+const getTotalJobGroups = (entityCountData) =>
+  entityCountData[ENTITY_KEYS.TOTAL_JOB_GROUPS] ?? 0;
 
-  const selectedInstanceData = hierarchyData.find(
-    (hierarchyDataObj) =>
-      hierarchyDataObj.id === lookerFilter[LOOKER_FILTER_KEYS.AGENCY_ID]
-  );
-  const inactiveClients = selectedInstanceData.clients.filter(
-    (client) => client.status === STATUS_OPTIONS.PAUSED
-  );
-  const totalInactiveClients = inactiveClients?.length ?? 0;
-  return totalInactiveClients;
-};
+const getActiveJobGroups = (entityCountData) =>
+  entityCountData[ENTITY_KEYS.ACTIVE_JOB_GROUPS] ?? 0;
 
-const getCampaigns = ({ lookerFilter, hierarchyData }) => {
-  if (!hierarchyData || hierarchyData.length === 0) {
-    return 0;
-  }
+const getPausedJobGroups = (entityCountData) =>
+  entityCountData[ENTITY_KEYS.PAUSED_JOB_GROUPS] ?? 0;
 
-  if (!!lookerFilter[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) {
-    return 1;
-  }
+const getTotalJobs = (entityCountData) =>
+  entityCountData?.[ENTITY_KEYS.JOB_STATS]?.[ENTITY_KEYS.TOTAL_JOBS] ?? 0;
 
-  if (!lookerFilter[LOOKER_FILTER_KEYS.AGENCY_ID]) {
-    const totalActiveCampaigns = hierarchyData.reduce((acc, curr) => {
-      const activeClients = curr.clients.filter(
-        (client) => client.status === STATUS_OPTIONS.ACTIVE
-      );
+const getSponsoredJobs = (entityCountData) =>
+  entityCountData?.[ENTITY_KEYS.JOB_STATS]?.[ENTITY_KEYS.SPONSORED_JOBS] ?? 0;
 
-      const totalCampaigns = activeClients.reduce(
-        (totalClients, currentClient) => {
-          const activeCampaigns = currentClient.campaigns.filter(
-            (campaign) =>
-              campaign.status === STATUS_OPTIONS.ACTIVE ||
-              campaign.status === STATUS_OPTIONS.PAUSED
-          );
-          return totalClients + activeCampaigns.length;
-        },
-        0
-      );
+const getTotalPublishers = (entityCountData) =>
+  entityCountData[ENTITY_KEYS.TOTAL_PUBLISHERS] ?? 0;
 
-      return acc + totalCampaigns;
-    }, 0);
-    return totalActiveCampaigns;
-  }
-
-  const selectedInstanceData = hierarchyData.find(
-    (hierarchyDataObj) =>
-      hierarchyDataObj.id === lookerFilter[LOOKER_FILTER_KEYS.AGENCY_ID]
-  );
-
-  if (!lookerFilter[LOOKER_FILTER_KEYS.CLIENT_ID]) {
-    const activeClients = selectedInstanceData.clients.filter(
-      (client) => client.status === STATUS_OPTIONS.ACTIVE
-    );
-
-    const totalCampaigns = activeClients.reduce(
-      (totalClients, currentClient) => {
-        const activeCampaigns = currentClient.campaigns.filter(
-          (campaign) =>
-            campaign.status === STATUS_OPTIONS.ACTIVE ||
-            campaign.status === STATUS_OPTIONS.PAUSED
-        );
-        return totalClients + activeCampaigns.length;
+const getInstanceStats = (entityCountData) => [
+  {
+    list: [
+      {
+        label: "Total Clients",
+        value: getTotalClients(entityCountData),
       },
-      0
-    );
-
-    return totalCampaigns;
-  }
-
-  const activeClient = selectedInstanceData.clients.find(
-    (client) => client.id === lookerFilter[LOOKER_FILTER_KEYS.CLIENT_ID]
-  );
-
-  const totalActiveCampaigns = activeClient.campaigns.filter(
-    (client) =>
-      client.status === STATUS_OPTIONS.ACTIVE ||
-      client.status === STATUS_OPTIONS.PAUSED
-  );
-  return totalActiveCampaigns.length;
-};
-
-const getJobGroups = ({ lookerFilter, hierarchyData }) => {
-  if (!hierarchyData || hierarchyData.length === 0) {
-    return 0;
-  }
-
-  if (!!lookerFilter[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
-    return 1;
-  }
-
-  if (!lookerFilter[LOOKER_FILTER_KEYS.AGENCY_ID]) {
-    const totalActiveCampaigns = hierarchyData.reduce((acc, curr) => {
-      const activeClients = curr.clients.filter(
-        (client) => client.status === STATUS_OPTIONS.ACTIVE
-      );
-
-      const totalCampaigns = activeClients.reduce(
-        (totalClients, currentClient) => {
-          const activeCampaigns = currentClient.campaigns.filter(
-            (campaign) => campaign.status === STATUS_OPTIONS.ACTIVE
-          );
-          const totalCampaigns = activeCampaigns.reduce(
-            (totalCampaign, currentCampaign) => {
-              const activeJobGroups = currentCampaign.jobGroups.filter(
-                (jobGroup) =>
-                  jobGroup.status === STATUS_OPTIONS.ACTIVE ||
-                  jobGroup.status === STATUS_OPTIONS.PAUSED
-              );
-              return totalCampaign + activeJobGroups.length;
-            },
-            0
-          );
-          return totalClients + totalCampaigns;
-        },
-        0
-      );
-
-      return acc + totalCampaigns;
-    }, 0);
-    return totalActiveCampaigns;
-  }
-
-  const selectedInstanceData = hierarchyData.find(
-    (hierarchyDataObj) =>
-      hierarchyDataObj.id === lookerFilter[LOOKER_FILTER_KEYS.AGENCY_ID]
-  );
-
-  if (!lookerFilter[LOOKER_FILTER_KEYS.CLIENT_ID]) {
-    const activeClients = selectedInstanceData.clients.filter(
-      (client) => client.status === STATUS_OPTIONS.ACTIVE
-    );
-
-    const totalCampaigns = activeClients.reduce(
-      (totalClients, currentClient) => {
-        const activeCampaigns = currentClient.campaigns.filter(
-          (campaign) => campaign.status === STATUS_OPTIONS.ACTIVE
-        );
-        const totalCampaigns = activeCampaigns.reduce(
-          (totalCampaign, currentCampaign) => {
-            const activeJobGroups = currentCampaign.jobGroups.filter(
-              (jobGroup) =>
-                jobGroup.status === STATUS_OPTIONS.ACTIVE ||
-                jobGroup.status === STATUS_OPTIONS.PAUSED
-            );
-            return totalCampaign + activeJobGroups.length;
-          },
-          0
-        );
-        return totalClients + totalCampaigns;
+      {
+        label: "Active Clients",
+        value: getActiveClients(entityCountData),
       },
-      0
-    );
+      {
+        label: "Paused Clients",
+        value: getPausedClients(entityCountData),
+      },
+    ],
+  },
+  {
+    list: [
+      {
+        label: "Campaigns",
+        value: getTotalCampaigns(entityCountData),
+      },
+    ],
+  },
+  {
+    list: [
+      {
+        label: "Job groups",
+        value: getTotalJobGroups(entityCountData),
+      },
+    ],
+  },
+  {
+    list: [
+      {
+        label: "Total Jobs",
+        value: getTotalJobs(entityCountData),
+      },
+      {
+        label: "Sponsored Jobs",
+        value: getSponsoredJobs(entityCountData),
+      },
+    ],
+  },
+];
 
-    return totalCampaigns;
+const getClientStats = (entityCountData) => [
+  {
+    list: [
+      {
+        label: "Total campaigns",
+        value: getTotalCampaigns(entityCountData),
+      },
+      {
+        label: "Active campaigns",
+        value: getActiveCampaigns(entityCountData),
+      },
+      {
+        label: "Paused campaigns",
+        value: getPausedCampaigns(entityCountData),
+      },
+    ],
+  },
+  {
+    list: [
+      {
+        label: "Job groups",
+        value: getTotalJobGroups(entityCountData),
+      },
+    ],
+  },
+  {
+    list: [
+      {
+        label: "Total Jobs",
+        value: getTotalJobs(entityCountData),
+      },
+      {
+        label: "Sponsored Jobs",
+        value: getSponsoredJobs(entityCountData),
+      },
+    ],
+  },
+];
+
+const getCampaignStats = (entityCountData) => [
+  {
+    list: [
+      {
+        label: "Total job groups",
+        value: getTotalJobGroups(entityCountData),
+      },
+      {
+        label: "Active job groups",
+        value: getActiveJobGroups(entityCountData),
+      },
+      {
+        label: "Paused job groups",
+        value: getPausedJobGroups(entityCountData),
+      },
+    ],
+  },
+  {
+    list: [
+      {
+        label: "Total Jobs",
+        value: getTotalJobs(entityCountData),
+      },
+      {
+        label: "Sponsored Jobs",
+        value: getSponsoredJobs(entityCountData),
+      },
+    ],
+  },
+];
+
+const getJobGroupStats = (entityCountData) => [
+  {
+    list: [
+      {
+        label: "Total Jobs",
+        value: getTotalJobs(entityCountData),
+      },
+      {
+        label: "Sponsored Jobs",
+        value: getSponsoredJobs(entityCountData),
+      },
+    ],
+  },
+];
+
+export const getStats = ({ lookerFilter, entityCountData }) => {
+  if (lookerFilter[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
+    return getJobGroupStats(entityCountData);
   }
 
-  const activeClient = selectedInstanceData.clients.find(
-    (client) => client.id === lookerFilter[LOOKER_FILTER_KEYS.CLIENT_ID]
-  );
+  if (lookerFilter[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) {
+    return getCampaignStats(entityCountData);
+  }
 
-  const activeCampaigns = activeClient.campaigns.filter(
-    (campaign) => campaign.status === STATUS_OPTIONS.ACTIVE
-  );
-  const totalJobGroups = activeCampaigns.reduce(
-    (totalCampaign, currentCampaign) => {
-      const activeJobGroups = currentCampaign.jobGroups.filter(
-        (jobGroup) =>
-          jobGroup.status === STATUS_OPTIONS.ACTIVE ||
-          jobGroup.status === STATUS_OPTIONS.PAUSED
-      );
-      return totalCampaign + activeJobGroups.length;
-    },
-    0
-  );
-  return totalJobGroups;
-};
+  if (lookerFilter[LOOKER_FILTER_KEYS.CLIENT_ID]) {
+    return getClientStats(entityCountData);
+  }
 
-export const getStats = ({ lookerFilter, hierarchyData }) => {
-  return [
-    {
-      label: "Total Clients",
-      value: getTotalClients({ lookerFilter, hierarchyData }),
-    },
-    {
-      label: "Active Clients",
-      value: getActiveClients({ lookerFilter, hierarchyData }),
-    },
-    {
-      label: "Inactive Clients",
-      value: getInactiveClients({ lookerFilter, hierarchyData }),
-    },
-    {
-      label: "Campaigns",
-      value: getCampaigns({ lookerFilter, hierarchyData }),
-    },
-    {
-      label: "Job groups",
-      value: getJobGroups({ lookerFilter, hierarchyData }),
-    },
-    {
-      label: "Total Jobs",
-      value: 7200,
-    },
-    {
-      label: "Sponsored Jobs",
-      value: 6840,
-    },
-    {
-      label: "Publishers",
-      value: 24,
-    },
-  ];
+  return getInstanceStats(entityCountData);
 };

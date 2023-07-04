@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 
 import {
   Campaign,
@@ -7,18 +7,19 @@ import {
   TitleContainer,
   PaginationContainer,
   Body,
+  ProjectedSpend,
+  Pacing
 } from "./styles";
 
 import Title from "../../components/common/Title";
 import Table from "../../components/common/Table";
-import Dropdown from "../../components/common/Dropdown";
 import Pagination from "../../components/common/Pagination";
 import Bullet from "../../components/common/Bullet";
 
 import PerformanceFilters from "./PerformanceFilters";
-import BudgetSpend from "./BudgetSpend";
-import { parseColumns, parseMerticsData } from "./helper";
-import { DATE_OPTIONS } from "../../constants/AppConstants";
+import { parseMetricsData } from "./helper";
+import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { getCurrencyKey } from "../../utils/helpers";
 
 const COMMON_COLUMNS = [
   "spend",
@@ -33,31 +34,68 @@ const COMMON_COLUMNS = [
   "CPH",
 ];
 
-const getCampaignElement = (data) => (
-  <Campaign>
-    <Bullet type={data.status === "A" ? "success" : "info"} />
-    {data.name}
-  </Campaign>
-);
-
 const PerformanceMetrics = ({
   data,
   options,
   appliedFilter,
   appliedDateFilter,
-  onOptionChange,
+  onLocalFilterChange,
+  onGlobalFilterChange,
 }) => {
   const [metricOption, setMetricOption] = useState("");
   const [page, setPage] = useState(1);
   // const [filter, setFilter] = useState('');
 
+  const currencyKey = getCurrencyKey(data);
+
   const onFilterChange = (option) => {
     // setFilter(option);
     setPage(1);
-    if (onOptionChange) {
-      onOptionChange(option);
+    if (onLocalFilterChange) {
+      onLocalFilterChange({
+        performanceMetricSort: option
+      });
     }
   };
+
+  const getCampaignElement = useCallback((data) => {
+    return (
+      <Campaign
+        active={!!options?.mainDashboardFilter.toLocaleLowerCase().includes("campaign")}
+        onClick={() => {
+          if (onGlobalFilterChange && !!options?.mainDashboardFilter.toLocaleLowerCase().includes("campaign")) {
+            onGlobalFilterChange({
+              [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.campaignId
+            })
+          }
+        }}>
+        <Bullet type={data.status === "A" ? "success" : "info"} />
+        {data.name}
+      </Campaign>
+    );
+  }, [data])
+
+  const getProjectedSpend = useCallback((data) => {
+    if (data.projectedSpend === "N/A") return "-";
+    const { projectedSpend, pacing } = data;
+    const pacingNum = Number(pacing.split("%")[0]);
+    let color = (() => {
+      if (pacingNum < 70 || pacingNum > 105) return "#E06553";
+      if ((pacingNum > 70 && pacingNum <= 85) || (pacingNum > 100 && pacingNum <= 105)) return "#EC9135"
+      if (pacingNum > 85 && pacingNum <= 100) return "#5D9D52";
+    })()
+    return (
+      <ProjectedSpend>
+        {projectedSpend}&nbsp;
+        {
+          !!pacing && (
+            <span>(<Pacing color={color}>{pacing}</Pacing>)</span>
+          )
+        }
+      </ProjectedSpend>
+    )
+
+  }, [data]);
 
   const filteredData = useMemo(() => {
     if (data?.length) {
@@ -69,7 +107,7 @@ const PerformanceMetrics = ({
   const tableData = useMemo(() => {
     if (!!filteredData?.length) {
       let tData = [];
-      const parsedData = parseMerticsData(filteredData);
+      const parsedData = parseMetricsData(filteredData, currencyKey);
       parsedData.forEach((campaign, index) => {
         tData.push({
           id: JSON.stringify(campaign),
@@ -80,21 +118,18 @@ const PerformanceMetrics = ({
             },
             {
               id: 2,
-              element: campaign.spend === "N/A" ? "-" : `$${campaign.spend}`,
+              element: campaign.spend === "N/A" ? "-" : campaign.spend,
             },
             {
               id: 3,
               element:
-                campaign.budget === "N/A" || campaign.budget == 0
+                campaign.budget === "N/A" || campaign.budget === 0
                   ? "-"
-                  : `$${campaign.budget}`,
+                  : campaign.budget,
             },
             {
               id: 4,
-              element:
-                campaign.projectedSpend === "N/A"
-                  ? "-"
-                  : `$${campaign.projectedSpend}`,
+              element: getProjectedSpend(campaign)
             },
             {
               id: 5,
@@ -123,18 +158,17 @@ const PerformanceMetrics = ({
             },
             {
               id: 11,
-              element: `${campaign.cph !== "N/A" ? "$" : ""}${campaign.cph === "N/A" ? "-" : campaign.cph
-                }`,
+              element: campaign.cph === "N/A" ? "-" : campaign.cph,
             },
           ],
         });
       });
 
       if (
-        appliedDateFilter === "this month to day" ||
+        appliedDateFilter === "this month" ||
         DATE_OPTIONS.find(
           (item) => item.key === "this month"
-        ).getDateFilterString() === appliedDateFilter
+        ).getDateFilterStringTillEnd() === appliedDateFilter
       ) {
         return tData;
       }
@@ -158,10 +192,10 @@ const PerformanceMetrics = ({
   const columns = useMemo(() => {
     let cols = [metricOption, ...COMMON_COLUMNS];
     if (
-      appliedDateFilter === "this month to day" ||
+      appliedDateFilter === "this month" ||
       DATE_OPTIONS.find(
         (item) => item.key === "this month"
-      ).getDateFilterString() === appliedDateFilter
+      ).getDateFilterStringTillEnd() === appliedDateFilter
     ) {
       return cols;
     }
@@ -180,11 +214,11 @@ const PerformanceMetrics = ({
         <TitleContainer>
           <Title text="Performance breakdown" />
           {/* <Dropdown
-                        options={METRICS_OPTIONS}
-                        selected={metricOption}
-                        className="Table-dropdown"
-                        onChange={(option) => setMetricOption(option)}
-                    /> */}
+            options={METRICS_OPTIONS}
+            selected={metricOption}
+            className="Table-dropdown"
+            onChange={(option) => setMetricOption(option)}
+          /> */}
         </TitleContainer>
         <PerformanceFilters
           options={options?.options}

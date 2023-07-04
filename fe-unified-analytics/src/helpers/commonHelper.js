@@ -2,8 +2,8 @@ import {
   getAccessToken,
   getLookerEmbeddedURL,
   getHierarchyData,
+  getEntityCount,
 } from "../services/apis";
-import { logoutFromUAApp } from "./authHelper";
 
 export const getFormattedDate = (date) => {
   const formattedDay = new Date(date).toLocaleDateString(undefined, {
@@ -24,7 +24,6 @@ export const setKeyValueLocalStorage = (key, value) =>
   localStorage.setItem(key, value);
 
 export const fetchAndSaveAccessToken = async () => {
-
   if (localStorage.getItem("accessToken")) {
     return localStorage.getItem("accessToken");
   }
@@ -33,6 +32,7 @@ export const fetchAndSaveAccessToken = async () => {
     email: localStorage.getItem("email"),
     productId: "unifiedanalytics",
   };
+
   const identityProvider = localStorage.getItem('identityProvider');
   if( 
     identityProvider
@@ -66,6 +66,15 @@ export const fetchHierarchyData = async () => {
   try {
     const apiResponse = await getHierarchyData();
     return apiResponse?.data?.data;
+  } catch (error) {
+    console.log("error", error);
+  }
+};
+
+export const fetchEntityCountData = async (payload, pageType) => {
+  try {
+    const apiResponse = await getEntityCount(payload, pageType);
+    return apiResponse?.data;
   } catch (error) {
     console.log("error", error);
   }

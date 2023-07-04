@@ -1,16 +1,18 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
-import { cleanUp, logout } from "../../helpers/authHelper";
+import { logout } from "../../helpers/authHelper";
 
 import { uaLogo } from "../../assets/icons";
 import { UnauthorizedAccessContainer, ContentContainer } from "./styles";
+import { removeItemFromLocalStorage } from "../../helpers/commonHelper";
 
 const UnauthorizedAccess = () => {
   const navigate = useNavigate();
 
   const handleRefresh = () => {
-    cleanUp();
+    removeItemFromLocalStorage("accessToken");
+    removeItemFromLocalStorage("refreshToken");
     navigate("/");
   };
 

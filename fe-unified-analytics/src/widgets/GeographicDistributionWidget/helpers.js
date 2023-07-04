@@ -4,72 +4,126 @@ import HSMap from "highcharts/modules/map";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import {
-  getFormattedSpend,
+  getFormattedAmount,
   formatNumberThousandSeparatedWithoutCurrency,
   formatNumber,
   isColorAxisRequired,
+  getCurrencyKey,
 } from "../../utils/helpers";
 import ChartTooltip from "../../components/common/ChartTooltip";
+import JOVEO_COUNTRIES_LIST from "../../constants/countriesList";
+import { CURRENCY_KEY_TO_SIGN_MAP } from "../../constants/AppConstants";
 
 HSMap(Highcharts);
 
 const MIN_COLOR = "#E8E8E8";
 
-const parseDataForCountry = (data, mapData, country, key) => {
+const getCountryTopoJsonLink = (country) => {
+  const countryData = JOVEO_COUNTRIES_LIST.find(
+    (countryData) => countryData.name === country
+  );
+
+  // for country India
+  if (country === "in") {
+    return "https://code.highcharts.com/mapdata/countries/in/custom/in-all-disputed.topo.json";
+  }
+
+  const countryTopoJsonLink = `https://code.highcharts.com/mapdata/countries/${countryData.code.toLowerCase()}/${countryData.code.toLowerCase()}-all.topo.json`;
+  return countryTopoJsonLink;
+};
+
+const parseDataForCountry = (
+  data,
+  mapData,
+  country,
+  targetKey,
+  valueKey,
+  countryKey,
+  stateKey
+) => {
   const geometries = mapData.objects.default.geometries;
   return data
-    .filter((item) => item["loc_normalisation.joveo_country"].value === country)
+    .filter((item) => item[countryKey].value === country)
     .map((item) => {
       const stateObj = geometries.find(
         (i) =>
-          i.properties["woe-name"] ===
-          item["loc_normalisation.joveo_state"].value
+          i.properties["woe-name"] === item[stateKey].value ||
+          i.properties["woe-label"] === item[stateKey].value ||
+          i.properties["alt-name"] === item[stateKey].value ||
+          i.properties["hc-key"] === item["normalised_loc_stats.hc_key"].value
       );
       if (stateObj) {
         return {
-          name: item["loc_normalisation.joveo_state"].value,
+          name: item[stateKey].value,
           code: geometries.find(
             (i) =>
-              i.properties["woe-name"] ===
-              item["loc_normalisation.joveo_state"].value
+              i.properties["woe-name"] === item[stateKey].value ||
+              i.properties["woe-label"] === item[stateKey].value ||
+              i.properties["alt-name"] === item[stateKey].value ||
+              i.properties["hc-key"] === item["normalised_loc_stats.hc_key"].value
           ).properties["hc-key"],
-          value: item[key].value,
-          color: item[key].value === 0 ? MIN_COLOR : "",
+          value: item[targetKey][valueKey],
+          color: item[targetKey][valueKey] === 0 ? MIN_COLOR : "",
         };
       }
-      console.log("state error", item["loc_normalisation.joveo_state"].value);
+      console.log("state error", item[stateKey].value);
       return {};
     });
 };
 
 const CURRENCY_KEYS = ["Spend"];
 
-const getColorAxisLabelPrefix = (displayKey) => {
-  if (CURRENCY_KEYS.includes(displayKey)) return "$";
+const getColorAxisLabelPrefix = (displayKey, currencyKey) => {
+  if (CURRENCY_KEYS.includes(displayKey))
+    return CURRENCY_KEY_TO_SIGN_MAP[currencyKey];
 
   return "";
 };
 
-export const constructDemographicChart = async (data, country, key) => {
-  const splits = key.split(".");
-  const displayKey = splits[splits.length - 1];
-
-  if (!country) {
+export const constructDemographicChart = async (
+  data,
+  country,
+  targetKey,
+  valueKey,
+  displayKey,
+  countryKey,
+  stateKey
+) => {
+  const isValid =
+    !!data?.length &&
+    !!country &&
+    !!targetKey &&
+    !!valueKey &&
+    !!displayKey &&
+    !!countryKey &&
+    !!stateKey;
+  if (!isValid) {
     return null;
   }
 
-  const mapData = await fetch(
-    "https://code.highcharts.com/mapdata/countries/us/us-all.topo.json"
-  ).then((response) => response.json());
+  const countryTopoJsonLink = getCountryTopoJsonLink(country);
 
-  const demographicData = parseDataForCountry(data, mapData, country, key);
+  const mapData = await fetch(countryTopoJsonLink).then((response) =>
+    response.json()
+  );
+  const demographicData = parseDataForCountry(
+    data,
+    mapData,
+    country,
+    targetKey,
+    valueKey,
+    countryKey,
+    stateKey
+  );
 
   const colorAxisRequired = isColorAxisRequired(demographicData);
+
+  const currencyKey = getCurrencyKey(data);
 
   return {
     chart: {
       map: mapData,
-      height: 350,
+      height: 340,
       spacing: [32, 32, 0, 32],
       zoomType: "null",
       marginBottom: 50,
@@ -106,7 +160,7 @@ export const constructDemographicChart = async (data, country, key) => {
       formatter: function () {
         const value =
           displayKey.toLowerCase() === "spend"
-            ? getFormattedSpend(this.point.value)
+            ? getFormattedAmount(this.point.value, currencyKey)
             : formatNumberThousandSeparatedWithoutCurrency(this.point.value);
         return renderToStaticMarkup(
           <ChartTooltip title={this.key} label={displayKey} value={value} />
@@ -126,13 +180,10 @@ export const constructDemographicChart = async (data, country, key) => {
       visible: colorAxisRequired,
       labels: {
         formatter: function () {
-          if (!Number.isInteger(this.value)) {
-            return "";
-          }
-
-          return `${getColorAxisLabelPrefix(displayKey)}${formatNumber(
-            this.value
-          )}`;
+          return `${getColorAxisLabelPrefix(
+            displayKey,
+            currencyKey
+          )}${formatNumber(this.value)}`;
         },
       },
     },
@@ -179,4 +230,42 @@ export const constructDemographicChart = async (data, country, key) => {
       },
     ],
   };
+};
+
+export const getCountriesList = (data, countryKey) => {
+  if (!data || data.length === 0 || !countryKey) {
+    return [];
+  }
+
+  const countriesList = data
+    .reduce((acc, curr) => {
+      const countryValue = curr[countryKey].value;
+      if (
+        !!countryValue && !acc.includes(countryValue)
+      ) {
+        acc.push(countryValue);
+      }
+      return acc;
+    }, [])
+    .map((country) => ({
+      key: country.split(" ").join("_"),
+      display: country,
+    }));
+
+  return countriesList;
+};
+
+export const getDefaultCountry = (countriesList) => {
+  if (!countriesList || countriesList.length === 0) {
+    return "";
+  }
+
+  const usOption = countriesList.find(
+    (country) => country.display === "United States"
+  );
+
+  if (!usOption) {
+    return countriesList[0];
+  }
+  return usOption;
 };

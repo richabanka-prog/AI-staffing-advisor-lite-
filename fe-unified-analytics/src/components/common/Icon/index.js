@@ -4,7 +4,7 @@ import * as icons from '../../../assets/icons';
 
 const Icon = ({ name, ...props }) => {
     return (
-        <img src={icons[name]} {...props} />
+        <img src={icons[name]} {...props} alt={name} />
     );
 }
 

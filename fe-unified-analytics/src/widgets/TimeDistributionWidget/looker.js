@@ -3,7 +3,8 @@ import ReactDOM from "react-dom";
 import TimeDistributionWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { TIME_DISTRIBUTION_CONFIG } from "../../constants/AppConstants";
+import { TIME_DISTRIBUTION_CONFIG_HOME, TIME_DISTRIBUTION_CONFIG_VIEW_MORE } from "../../constants/AppConstants";
+import { onViewMore } from '../../Filters';
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -16,7 +17,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(TIME_DISTRIBUTION_CONFIG),
+      default: JSON.stringify(TIME_DISTRIBUTION_CONFIG_HOME),
     },
   },
   // Set up the initial state of the visualization
@@ -62,17 +63,25 @@ looker.plugins.visualizations.add({
     // let firstRow = data[0];
     // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
     console.log("data time distribution >>>>>>", data);
-    let filters = null;
+    let configs = null;
     if (config.filtersConfig) {
-      filters = JSON.parse(config.filtersConfig);
+      configs = JSON.parse(config.filtersConfig);
     }
-    console.log("filter", filters);
-    // Finally update the state with our new data
+    console.log("config in time distribution", configs);
+
+    console.log("query response in time distribution", queryResponse)
+    let filters = null
+    if (!!queryResponse?.fields?.measures) {
+      filters = queryResponse.fields.measures[0]?.label
+    }
+
+    console.log("filters in time distribution", filters)
+
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <TimeDistributionWidget data={data} config={filters} />
+        <TimeDistributionWidget data={data} config={configs} filters={filters} onViewMore={onViewMore} />
       </div>,
       this._textElement
     );

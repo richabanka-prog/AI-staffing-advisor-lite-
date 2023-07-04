@@ -2,10 +2,19 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../components/common/ChartTooltip";
-import {
-  formatNumber,
-  formatNumberThousandSeparatedWithoutCurrency,
-} from "../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../utils/helpers";
+
+const PARTIAL_DATA_COLORS = ["#525DC2", "#649EF5", "#59CEE0", "#85CB8B"];
+const COMPLETE_DATA_COLORS = [
+  "#525DC2",
+  "#7681E8",
+  "#649EF5",
+  "#82B2F9",
+  "#59CEE0",
+  "#7CE0F0",
+  "#85CB8B",
+  "#C5E08C",
+];
 
 export const parseFunneData = (data) => {
   const parsedData = [];
@@ -19,59 +28,34 @@ export const parseFunneData = (data) => {
   return parsedData;
 };
 
-const getDroppedByPercentage = (totalValue, currentValue) => {
-  if (currentValue >= totalValue) {
-    return "No drop";
+export const getDrop = (value) => {
+  if (!value || value === "null") {
+    return "";
   }
 
-  return `${formatNumber(
-    ((totalValue - currentValue) / totalValue) * 100
-  )}% drop`;
+  return `${value} Drop`;
 };
 
-export const parseFunnelData = (data) => {
-  const event = data[0];
-  const clicks = event["view_combined_event.Clicks"].value || 0;
-  const apply_start = event["view_combined_event.Apply_Starts"].value || 0;
-  const applies = event["view_combined_event.Applies"].value || 0;
-  const hires = event["view_combined_event.Hires"].value || 0;
-  // const cta = formatNumber(event["view_combined_event.CTA"].value);
-  const cta = event["view_combined_event.CTA"].rendered;
-  // const ctas = formatNumber(event["view_combined_event.CTAS"].value);
-  const ctas = event["view_combined_event.CTAS"].rendered;
-  const ath = formatNumber(event["view_combined_event.ath"].value);
-
+export const parseFunnelData = (data, config) => {
   return {
-    stats: [
-      { title: "Clicks", value: formatNumber(clicks) },
-      {
-        title: "Apply starts",
-        value: formatNumber(apply_start),
-        // stat: ctas !== "N/A" ? `${ctas}% CTAS` : "CTAS N/A",
-        stat: !!ctas ? getDroppedByPercentage(clicks, apply_start) : "",
-      },
-      {
-        title: "Applies",
-        value: formatNumber(applies),
-        // stat: cta !== "N/A" ? `${cta}% CTA` : "CTA N/A",
-        stat: !!cta ? getDroppedByPercentage(apply_start, applies) : "",
-      },
-      {
-        title: "Hires",
-        value: formatNumber(hires),
-        stat: ath !== "N/A" ? getDroppedByPercentage(applies, hires) : "",
-      },
-    ],
-    parsedData: { clicks, apply_start, applies, hires },
+    stats: data
+      .map((item) => ({
+        title: item[config.titleTargetKey][config.titleValueKey],
+        value: item[config.statTargetKey][config.statValueKey],
+        drop: item[config.dropTargetKey][config.dropValueKey],
+      })),
+    parsedData: data
+      .map((item) => ({
+        name: item[config.titleTargetKey][config.titleValueKey],
+        value: item[config.statTargetKey][config.statValueKey],
+      })),
   };
 };
 
 export const constructFunnelChart = (data) => {
-  const { clicks, apply_start, applies, hires } = data;
-
   return {
     chart: {
-      height: 320,
+      height: 310,
       margin: 0,
     },
     title: {
@@ -85,7 +69,7 @@ export const constructFunnelChart = (data) => {
     },
     yAxis: {
       visible: false,
-      min: 0 - clicks,
+      min: 0 - data[0].value,
       legend: {
         enabled: false,
       },
@@ -119,59 +103,50 @@ export const constructFunnelChart = (data) => {
     series: [
       {
         type: "areaspline",
-        fillColor: "rgba(79, 91, 192, 0.15)",
-        color: "#ffffff",
-        enableMouseTracking: false,
         data: [
-          clicks / 100,
-          clicks / 100,
-          clicks / 100,
-          clicks / 100,
-          clicks / 100,
+          ...data.map((item) => ({ y: item.value, name: item.name })),
+          { y: data[data.length - 1].value, name: data[data.length - 1].name },
         ],
+        zoneAxis: "x",
+        zones: data.map((_, index) => ({
+          value: index + 1,
+          color:
+            data.length <= 4
+              ? PARTIAL_DATA_COLORS[index]
+              : COMPLETE_DATA_COLORS[index],
+        })),
+        states: {
+          inactive: {
+            opacity: 1,
+          },
+        },
       },
       {
         type: "areaspline",
         data: [
+          ...data.map((item) => ({
+            y: Math.floor(-data[0].value / 10),
+            name: item.name,
+          })),
           {
-            y: clicks,
-            name: "Clicks",
-          },
-          {
-            y: apply_start,
-            name: "Apply starts",
-          },
-          {
-            y: applies,
-            name: "Applies",
-          },
-          {
-            y: hires,
-            name: "Hires",
-          },
-          {
-            y: hires,
-            name: "Hires",
+            y: Math.floor(-data[0].value / 10),
+            name: data[data.length - 1].name,
           },
         ],
+        enableMouseTracking: false, // Disable hover for this series
         zoneAxis: "x",
-        zones: [
-          {
-            value: 1,
-            color: "#4f5bc0",
+        zones: data.map((_, index) => ({
+          value: index + 1,
+          color:
+            data.length <= 4
+              ? PARTIAL_DATA_COLORS[index]
+              : COMPLETE_DATA_COLORS[index],
+        })),
+        states: {
+          inactive: {
+            opacity: 1,
           },
-          {
-            value: 2,
-            color: "#64acf2",
-          },
-          {
-            value: 3,
-            color: "#57c2df",
-          },
-          {
-            color: "#86b98f",
-          },
-        ],
+        },
       },
     ],
   };

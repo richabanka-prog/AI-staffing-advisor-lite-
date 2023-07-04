@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 
@@ -12,21 +12,33 @@ import {
   Stats,
   StatsContainer,
   Value,
+  InfoContainer,
+  Arrow
 } from "./styles";
-import { constructFunnelChart, parseFunnelData, isNullData } from "./helper";
+import {
+  constructFunnelChart,
+  parseFunnelData,
+  isNullData,
+  getDrop,
+} from "./helper";
 
 import Title from "../../components/common/Title";
 import EmptyText from "../../components/common/EmptyText";
+import { DASHBOARD_MAP } from "../../constants/AppConstants";
 
-const HiringFunnelWidget = ({ data }) => {
+const VIEW_MORE_DISABLED_TEXT = "Kindly choose a specific client to access detailed analytics. The Hiring Funnel details cannot be merged across multiple Mojo clients or instances."
+
+const HiringFunnelWidget = ({ data, config, onViewMore }) => {
+  const [isInfoOpen, toggleInfo] = useState(false)
+
   const chartData = useMemo(() => {
-    if (!!data?.length) {
+    if (!!data?.length && !!config) {
       const nullData = isNullData(data);
       if (nullData) {
         return null;
       }
 
-      const parsed = parseFunnelData(data);
+      const parsed = parseFunnelData(data, config?.dataConfig);
       const stats = parsed.stats;
       const options = constructFunnelChart(parsed.parsedData);
 
@@ -37,14 +49,35 @@ const HiringFunnelWidget = ({ data }) => {
     }
 
     return null;
-  }, [data]);
+  }, [data, config]);
 
   return (
     <HiringFunnelContainer>
       <TextContainer>
         <HeaderContainer>
-          <Title text="Hiring funnel" />
-          {/* <Link>View more</Link> */}
+          {!!config?.showTitle && <Title text={config.title} />}
+          {!!config?.viewMore && !isNullData(data) && (
+            <Link
+              disabled={config?.viewMoreDisabled}
+              onMouseEnter={() => {
+                if (config?.viewMoreDisabled) {
+                  toggleInfo(true)
+                }
+              }}
+              onMouseLeave={() => {
+                if (config?.viewMoreDisabled) {
+                  toggleInfo(false)
+                }
+              }}
+              onClick={() => {
+                if (!config?.viewMoreDisabled) {
+                  onViewMore(DASHBOARD_MAP.hiringFunnel.dashboardKey)
+                }
+              }}
+            >
+              View more
+            </Link>
+          )}
         </HeaderContainer>
         {!chartData ? (
           <EmptyContainer>
@@ -59,7 +92,7 @@ const HiringFunnelWidget = ({ data }) => {
                 {stat.value !== 0 ? (
                   <>
                     <Value>{stat.value.toLocaleString("en-US")}</Value>
-                    <Stat>{stat.stat || ""}</Stat>
+                    <Stat>{getDrop(stat.drop)}</Stat>
                   </>
                 ) : (
                   <EmptyText text="No data" />
@@ -71,6 +104,16 @@ const HiringFunnelWidget = ({ data }) => {
       {!!chartData?.options && (
         <HighchartsReact highcharts={Highcharts} options={chartData.options} />
       )}
+      {
+        isInfoOpen && (
+          <>
+            <Arrow />
+            <InfoContainer>
+              {VIEW_MORE_DISABLED_TEXT}
+            </InfoContainer>
+          </>
+        )
+      }
     </HiringFunnelContainer>
   );
 };

@@ -1,5 +1,4 @@
 import React, { useMemo } from "react";
-import { Anchor } from "../../styles/Typography";
 
 import {
   SummaryWidgetWrapper,
@@ -7,19 +6,26 @@ import {
   Title,
   Widget,
   Label,
-  ValueH6,
   Span,
   ValueH7Med,
   EmptyData,
+  LabelInfo,
+  CalulatedInfo,
+  DescriptionIcon,
+  Description,
+  OverwidgetDataContainer,
+  EmptyContainer,
 } from "./styles";
 import Icon from "../../components/common/Icon";
+import EmptyText from "../../components/common/EmptyText";
 
-import { parseOverviewData } from "./helper";
+import { parseOverviewData, getStats } from "./helper";
 
 const MainSummaryWidget = ({ data }) => {
   const overviewData = useMemo(() => {
-    const stats = data[0];
+    const stats = getStats(data);
     const parsedData = parseOverviewData(stats);
+
     return parsedData;
   }, [data]);
 
@@ -29,22 +35,43 @@ const MainSummaryWidget = ({ data }) => {
         <Title>Overview</Title>
         {/* <Anchor>View more</Anchor> */}
       </SummaryWidgetHeader>
-      {overviewData.map((item) => (
-        <Widget key={item.title}>
-          <Span>
-            <Icon name={item.title.toLowerCase()} />
-            <Label>{item.title}</Label>
-            {/* <ValueH6>{e.stats}</ValueH6> */}
-          </Span>
-          <ValueH7Med>
-            {item.value ? (
-              `${item?.unit || ""}${item.value}`
-            ) : (
-              <EmptyData>No data</EmptyData>
-            )}
-          </ValueH7Med>
-        </Widget>
-      ))}
+      {data.length > 0 ? (
+        <OverwidgetDataContainer>
+          {overviewData.map((item) => (
+            <Widget key={item.title}>
+              <Span>
+                <Icon name={item.title.toLowerCase()} />
+                <LabelInfo>
+                  <Label>{item.title}</Label>
+                  {item.description ? (
+                    <CalulatedInfo>
+                      {item.descriptionImgSrc ? (
+                        <DescriptionIcon
+                          src={item.descriptionImgSrc}
+                          alt={item.title}
+                        />
+                      ) : null}
+                      <Description>{item.description}</Description>
+                    </CalulatedInfo>
+                  ) : null}
+                </LabelInfo>
+                {/* <ValueH6>{e.stats}</ValueH6> */}
+              </Span>
+              <ValueH7Med>
+                {item.value ? (
+                  `${item?.unit || ""}${item.value}`
+                ) : (
+                  <EmptyData>No data</EmptyData>
+                )}
+              </ValueH7Med>
+            </Widget>
+          ))}
+        </OverwidgetDataContainer>
+      ) : (
+        <EmptyContainer>
+          <EmptyText />
+        </EmptyContainer>
+      )}
     </SummaryWidgetWrapper>
   );
 };
