@@ -67,10 +67,10 @@ export const Table = styled.div`
 
   table,
 .divTable {
-  /* border: 1px solid lightgray; */
-  width: 100% !important;
+  /* width: 100% !important; */
   border-collapse: collapse;
   background-color: #FFFFFF;
+  border-top: 1px solid #E8E8E8
 }
 
 .tr {

@@ -10,7 +10,7 @@ import {
 
 import { Table } from './styles'
 
-import expand from '../../assets/icons/expand.svg'
+import Th from "../common/Th";
 
 const DIMENSIONS = [
   {
@@ -140,8 +140,6 @@ const ReportsTable = ({
     getCoreRowModel: getCoreRowModel(),
   });
 
-  console.log(dimensions?.includes(table.getHeaderGroups()[0].headers[0].column.columnDef.header))
-
   return (
     <Table>
       <table
@@ -169,23 +167,7 @@ const ReportsTable = ({
                     },
                   }}
                 >
-                  {
-                    header.isPlaceholder
-                      ? null
-                      : flexRender(
-                        header.column.columnDef.header,
-                        header.getContext()
-                      )
-                  }
-                  <div
-                    {...{
-                      onMouseDown: header.getResizeHandler(),
-                      onTouchStart: header.getResizeHandler(),
-                      className: `resizer ${header.column.getIsResizing() ? "isResizing" : ""}`,
-                    }}
-                  >
-                    {/* <img src={expand} alt="expand" /> */}
-                  </div>
+                  <Th header={header} render={flexRender} />
                 </th>
               ))}
             </tr>
