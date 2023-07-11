@@ -15,4 +15,6 @@ export const EmptyContainer = styled.div`
   justify-content: center;
 `;
 
-export const StyledContainer = styled.div``;
+export const StyledContainer = styled.div`
+  margin-left: 4rem;
+`;

@@ -56,11 +56,11 @@ const ViewMore = ({
 
   useEffect(() => {
     console.log('setting id for view more', dashboards?.[dbDetails?.dashboardKey]?.id, dbDetails, dashboards)
-    if (!viewMoreDbId && !!dashboards) {
+    if (!!dashboards && dbDetails) {
       setViewMoreDbId(dashboards?.[dbDetails?.dashboardKey]?.id)
       console.time("perf::complete-setup")
     }
-  }, [dashboards, viewMoreDbId])
+  }, [dashboards, dbDetails])
 
   useEffect(() => {
     if (!!viewMoreDbId && !!lookerFilter) {
@@ -175,7 +175,7 @@ const ViewMore = ({
       })
       dashboard.run()
     }
-  }, [lookerFilters])
+  }, [lookerFilters, dashboard])
 
   useEffect(() => {
     async function listener(event) {

@@ -6,6 +6,7 @@
     "@looker/embed-sdk": "^1.8.0",
     "@sentry/react": "^7.5.0",
     "@sentry/tracing": "^7.5.0",
+    "@tanstack/react-table": "^8.9.3",
     "@testing-library/jest-dom": "^5.11.4",
     "@testing-library/react": "^11.1.0",
     "@testing-library/user-event": "^12.1.10",

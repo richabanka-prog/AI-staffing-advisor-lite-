@@ -6,6 +6,7 @@ import MainContent from "../MainContent";
 import Loader from "../common/Loader";
 import EmbeddedDashboard from "../EmbeddedDashboard";
 import ViewMore from "../ViewMore";
+import Sidebar from "../Sidebar"
 
 import {
   fetchLookerEmbededURL,
@@ -60,10 +61,13 @@ import PublisherAnalysisWidget from "../../widgets/PublisherAnalysisWidget";
 import GeographicDistributionWidget from "../../widgets/GeographicDistributionWidget";
 import { getEntityCountPayload, getPageType } from "./helpers";
 import MainSummaryWidget from "../../widgets/OverviewWidget";
+import Tab from "../common/Tab";
+import Reports from "../../pages/Reports";
 
 function MainApp() {
   let [searchParams, setSearchParams] = useSearchParams();
   const [isDataLoaded, toggleDataLoaded] = useState(false);
+  const [isSidebarOpen, toggleSidebar] = useState(false)
   const [embedURL, setEmbedURL] = useState("");
   const [hierarchyData, setHierarchyData] = useState(null);
   const [dashboards, setDashboards] = useState(null);
@@ -272,23 +276,24 @@ function MainApp() {
   }
   return (
     <MainAppContainer>
-      <NavBar
-        hierarchyData={hierarchyData}
-        lookerFilter={lookerFilter}
-        username={username}
-        dashboards={dashboards}
-        setIsFilterUpdated={setIsFilterUpdated}
-        setLookerFilter={setLookerFilter}
-        supportedCurrencies={supportedCurrencies}
-        primaryCurrency={primaryCurrency}
-        timezone={timezone}
+      <Sidebar
+        className={`drawer_container ${!isSidebarOpen ? "exit" : ""}`}
+        isOpen={isSidebarOpen}
       />
-      {/* <Sidebar
-          className={`drawer_container ${!isOpen ? "exit" : ""}`}
-          isOpen={isOpen}
-        /> */}
       <StyledContainer>
-        <MainContent
+        <NavBar
+          hierarchyData={hierarchyData}
+          lookerFilter={lookerFilter}
+          username={username}
+          dashboards={dashboards}
+          setIsFilterUpdated={setIsFilterUpdated}
+          setLookerFilter={setLookerFilter}
+          supportedCurrencies={supportedCurrencies}
+          primaryCurrency={primaryCurrency}
+          timezone={timezone}
+        />
+        <Reports />
+        {/* <MainContent
           embedURL={embedURL}
           lookerFilter={lookerFilter}
           localWidgetFilters={localWidgetFilters}
@@ -310,7 +315,7 @@ function MainApp() {
               />
             </Dialog>
           </Modal>
-        )}
+        )} */}
         {/* <HiringFunnelWidget data={HIRING_FUNNEL_DATA} config={HIRING_FUNNEL_CONFIG} filters={[{ displayValue: "CLICKS" }, { displayValue: "APPLIES" }]} /> */}
         {/* <TableWidget data={HIRING_FUNNEL_TABLE} config={HIRING_FUNNEL_TABLE_CONFIG} filters={[{ displayValue: "CLICKS" }, { displayValue: "APPLIES" }]} /> */}
         {/* <TableWidget data={PUBLISHER_ANALYSIS_TABLE} config={PUBLISHER_ANALYSIS_TABLE_CONFIG} /> */}

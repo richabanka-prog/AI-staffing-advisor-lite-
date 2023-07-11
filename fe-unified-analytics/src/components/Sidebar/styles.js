@@ -4,7 +4,12 @@ export const SidebarContainer = styled.div`
   width: 4rem;
   background: #fff;
   color: #e2e8f0;
-  border-right: 1px solid #e2e8f0;
+  /* border-right: 1px solid #e2e8f0; */
+  border-width: 0px, 1px, 0px, 0px;
+  border-style: solid;
+  border-color: #E2E8F0;
+
+
   padding: 0.8rem;
   display: flex;
   flex-direction: column;

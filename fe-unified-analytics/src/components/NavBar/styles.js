@@ -20,4 +20,11 @@ export const LogoContainer = styled.div`
   gap: 2rem;
 `;
 
+export const Title = styled.span`
+  font-style: normal;
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: #E8EAF6;
+`;
+
 export const ProfileContainer = styled.div``;
