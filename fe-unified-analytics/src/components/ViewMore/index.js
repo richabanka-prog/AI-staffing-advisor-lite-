@@ -189,60 +189,96 @@ const ViewMore = ({
         const lookerApiUrl = `${lookerUrl}/api/3.1`;
         console.log({ lookerApiUrl })
 
-        // const lookerBaseUrl = 'https://your-looker-instance.com';
-        const clientId = 'npZ6jvHPJZqPCmzw6cBp';
-        const clientSecret = '46zK9P4xtPYBxzZ2Dz7PFS8y';
+        // const lookerApiUrl = 'https://your-looker-instance.com/api/3.1';
 
-        // Fetch the access token using client credentials
-        const response = await fetch(`${lookerUrl}/api/3.1/login`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            client_id: clientId,
-            client_secret: clientSecret,
-          }),
-          mode: "no-cors"
-        });
+        // Set up the API request headers
+        const headers = {
+          'Content-Type': 'application/json',
+        };
 
-        if (response.ok) {
-          const { access_token } = await response.json();
-          console.log({ access_token })
-          // Make an API call to Looker to fetch the data for the Look
-          const lookResponse = await fetch(`${lookerUrl}/api/3.1/looks/58/run/json`, {
-            headers: {
-              Authorization: `Bearer ${access_token}`,
-            },
-            mode: "no-cors"
+        // Make the API call using Fetch or your preferred HTTP library
+        fetch(`${lookerApiUrl}/looks/58/run/json`, { headers })
+          .then((response) => {
+            if (response.ok) {
+              console.log("response ok", { response })
+              response.json().then(json => {
+                console.log("repsonse json", { json })
+              })
+            } else {
+              throw new Error('Failed to fetch Look data');
+            }
+          })
+          .then((lookData) => {
+            // Handle the response data
+            console.log('Look data:', lookData);
+          })
+          .catch((error) => {
+            console.error('API call failed:', error);
           });
 
-          if (lookResponse.ok) {
-            // Extract the content-disposition header to get the file name
-            const contentDisposition = lookResponse.headers.get('content-disposition');
-            const fileName = contentDisposition
-              ? contentDisposition.split('filename=')[1].replace(/"/g, '')
-              : 'my_report.csv'; // Default file name if not provided
 
-            // Convert the response body to blob
-            const blob = await lookResponse.blob();
 
-            // Create a temporary download link
-            const downloadLink = document.createElement('a');
-            downloadLink.href = URL.createObjectURL(blob);
-            downloadLink.download = fileName;
 
-            // Trigger the download
-            downloadLink.click();
 
-            // Clean up the temporary download link
-            URL.revokeObjectURL(downloadLink.href);
-          } else {
-            console.error('Failed to fetch Look data:', lookResponse.statusText);
-          }
-        } else {
-          console.error('Failed to obtain access token:', response.statusText);
-        }
+
+
+
+
+
+        // const lookerBaseUrl = 'https://your-looker-instance.com';
+        // const clientId = 'npZ6jvHPJZqPCmzw6cBp';
+        // const clientSecret = '46zK9P4xtPYBxzZ2Dz7PFS8y';
+
+        // // Fetch the access token using client credentials
+        // const response = await fetch(`${lookerUrl}/api/3.1/login`, {
+        //   method: 'POST',
+        //   headers: {
+        //     'Content-Type': 'application/json',
+        //   },
+        //   body: JSON.stringify({
+        //     client_id: clientId,
+        //     client_secret: clientSecret,
+        //   }),
+        //   mode: "no-cors"
+        // });
+
+        // if (response.ok) {
+        //   const { access_token } = await response.json();
+        //   console.log({ access_token })
+        //   // Make an API call to Looker to fetch the data for the Look
+        //   const lookResponse = await fetch(`${lookerUrl}/api/3.1/looks/58/run/json`, {
+        //     headers: {
+        //       Authorization: `Bearer ${access_token}`,
+        //     },
+        //     mode: "no-cors"
+        //   });
+
+        //   if (lookResponse.ok) {
+        //     // Extract the content-disposition header to get the file name
+        //     const contentDisposition = lookResponse.headers.get('content-disposition');
+        //     const fileName = contentDisposition
+        //       ? contentDisposition.split('filename=')[1].replace(/"/g, '')
+        //       : 'my_report.csv'; // Default file name if not provided
+
+        //     // Convert the response body to blob
+        //     const blob = await lookResponse.blob();
+
+        //     // Create a temporary download link
+        //     const downloadLink = document.createElement('a');
+        //     downloadLink.href = URL.createObjectURL(blob);
+        //     downloadLink.download = fileName;
+
+        //     // Trigger the download
+        //     downloadLink.click();
+
+        //     // Clean up the temporary download link
+        //     URL.revokeObjectURL(downloadLink.href);
+        //   } else {
+        //     console.error('Failed to fetch Look data:', lookResponse.statusText);
+        //   }
+        // } else {
+        //   console.error('Failed to obtain access token:', response.statusText);
+        // }
         setLookerFilters(lf => ({
           ...lf,
           ...event?.data?.payload,
