@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 import {
   SearchFilterContainer,
@@ -12,26 +12,34 @@ import {
 } from './styles'
 
 import { search } from "../../../assets/icons";
+import useOnClickOutside from '../../../utils/useOnClickOutside';
 
 const SearchFilter = ({
   options,
   placeholder,
   idKey,
   valueKey,
-  className
+  className,
+  onSelect,
+  onClose
 }) => {
   const [searchValue, setSearchValue] = useState("")
+  const wrapperRef = useRef(null)
 
   const handleInputChange = (input) => {
     setSearchValue(input)
   }
 
-  const handleOptionClick = () => {
-
+  const handleOptionClick = (option) => {
+    onSelect(option)
   }
 
+  useOnClickOutside(wrapperRef, () => {
+    onClose();
+  });
+
   return (
-    <SearchFilterContainer className={className}>
+    <SearchFilterContainer className={className} ref={wrapperRef}>
       <DropdownSearch>
         <SearchImg src={search} alt="search" />
         <SearchInput

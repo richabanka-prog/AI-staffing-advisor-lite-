@@ -1,9 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { TabContainer, Option } from './styles'
 
 const Tab = ({
   options,
+  idKey = "id",
+  displayKey = "title",
+  selected,
   onTabChange
 }) => {
   const [active, setActive] = useState('')
@@ -11,17 +14,21 @@ const Tab = ({
   const onTabClick = (option) => {
     setActive(option)
     if (onTabChange) {
-      onTabChange(option)
+      onTabChange(option[displayKey])
     }
   }
+
+  useEffect(() => {
+    setActive(selected)
+  }, [selected])
 
   return (
     <TabContainer>
       {
         !!options.length && (
           options.map(item => (
-            <Option key={item} onClick={() => onTabClick(item)} active={active === item}>
-              {item}
+            <Option key={item[idKey]} onClick={() => onTabClick(item)} active={active === item[displayKey]}>
+              {item[displayKey]}
             </Option>
           ))
         )

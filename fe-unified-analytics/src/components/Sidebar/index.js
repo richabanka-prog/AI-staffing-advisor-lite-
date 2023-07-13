@@ -1,24 +1,37 @@
 import React from 'react';
+import { Link, useLocation } from 'react-router-dom'
 
-import { dashboard, report, users } from '../../assets/icons';
+import { dashboard, report, dashboardActive, reportActive, users } from '../../assets/icons';
+import { SidebarContainer } from './styles';
 
-import { SidebarContainer, NavButton } from './styles';
+import NavButton from '../common/NavButton';
 
 const Sidebar = () => {
-    return (
-        <SidebarContainer>
-            <NavButton active>
-                {" "}
-                <img src={dashboard} alt="dashboard" />
-            </NavButton>
-            <NavButton>
-                <img src={report} alt="report" />
-            </NavButton>
-            <NavButton>
-                <img src={users} alt="users" />
-            </NavButton>
-        </SidebarContainer>
-    );
+  const location = useLocation()
+
+  return (
+    <SidebarContainer>
+      <Link to="/">
+        <NavButton
+          img={dashboard}
+          activeImg={dashboardActive}
+          active={location.pathname !== "/reports"}
+          onClick={() => { }}
+        />
+      </Link>
+      <Link to="/reports">
+        <NavButton
+          img={report}
+          activeImg={reportActive}
+          active={location.pathname === "/reports"}
+          onClick={() => { }}
+        />
+      </Link>
+      {/* <NavButton>
+          <img src={users} alt="users" />
+      </NavButton> */}
+    </SidebarContainer>
+  );
 }
 
 export default Sidebar;

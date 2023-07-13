@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, Route, Routes, Outlet } from "react-router-dom";
 
 import NavBar from "../NavBar";
 import MainContent from "../MainContent";
@@ -17,7 +17,12 @@ import {
 
 import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
 
-import { StyledContainer, MainAppContainer, EmptyContainer } from "./styles";
+import {
+  Wrapper,
+  MainAppContainer,
+  EmptyContainer,
+  ContentContainer
+} from "./styles";
 import {
   LOOKER_FILTER_KEYS,
   DASHBOARD_MAP,
@@ -33,6 +38,7 @@ import {
   GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME,
   CURRENCY_KEYS,
   PUBLISHER_ANALYSIS_CONFIG_HOME,
+  PERFORMANCE_METRICS_FILTERS,
 } from "../../constants/AppConstants";
 
 import Modal from "../common/Modal";
@@ -45,6 +51,7 @@ import {
   GEOGRAPHIC_DISTRIBUTION,
   HIRING_FUNNEL_DATA,
   HIRING_FUNNEL_TABLE,
+  PERFORMANCE_METRICS,
   PUBLISHER_ANALYSIS_DATA,
   PUBLISHER_ANALYSIS_TABLE,
   TIME_DISTRIBUTION,
@@ -54,11 +61,12 @@ import {
   GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG,
 } from "../../constants/AppConstants";
 import CompareWidget from "../../widgets/CompareWidget";
-import { onFilterChangeInViewMore } from "../../Filters";
+import { onFilterChangeInViewMore, onGlobalFilterChange, onLocalFilterChange } from "../../Filters";
 import HiringFunnelWidget from "../../widgets/HiringFunnelWidget";
 import TimeDistributionWidget from "../../widgets/TimeDistributionWidget";
 import PublisherAnalysisWidget from "../../widgets/PublisherAnalysisWidget";
 import GeographicDistributionWidget from "../../widgets/GeographicDistributionWidget";
+import PerformanceMetrics from "../../widgets/PerformanceMetricsWidget";
 import { getEntityCountPayload, getPageType } from "./helpers";
 import MainSummaryWidget from "../../widgets/OverviewWidget";
 import Tab from "../common/Tab";
@@ -276,60 +284,52 @@ function MainApp() {
   }
   return (
     <MainAppContainer>
-      <Sidebar
-        className={`drawer_container ${!isSidebarOpen ? "exit" : ""}`}
-        isOpen={isSidebarOpen}
+      <NavBar
+        hierarchyData={hierarchyData}
+        lookerFilter={lookerFilter}
+        username={username}
+        dashboards={dashboards}
+        setIsFilterUpdated={setIsFilterUpdated}
+        setLookerFilter={setLookerFilter}
+        supportedCurrencies={supportedCurrencies}
+        primaryCurrency={primaryCurrency}
+        timezone={timezone}
       />
-      <StyledContainer>
-        <NavBar
-          hierarchyData={hierarchyData}
-          lookerFilter={lookerFilter}
-          username={username}
-          dashboards={dashboards}
-          setIsFilterUpdated={setIsFilterUpdated}
-          setLookerFilter={setLookerFilter}
-          supportedCurrencies={supportedCurrencies}
-          primaryCurrency={primaryCurrency}
-          timezone={timezone}
+      <Wrapper>
+        <Sidebar
+          className={`drawer_container ${!isSidebarOpen ? "exit" : ""}`}
+          isOpen={isSidebarOpen}
         />
-        <Reports />
-        {/* <MainContent
-          embedURL={embedURL}
-          lookerFilter={lookerFilter}
-          localWidgetFilters={localWidgetFilters}
-          username={username}
-          isFilterUpdated={isFilterUpdated}
-          setIsFilterUpdated={setIsFilterUpdated}
-          entityCountData={entityCountData}
-        />
-        {isDialogOpen && (
-          <Modal onClose={() => toggleDialog(false)}>
-            <Dialog
-              title={viewMoreDb?.title}
-              onClose={() => toggleDialog(false)}
-            >
-              <ViewMore
-                dbDetails={viewMoreDb}
-                dashboards={dashboards}
-                lookerFilter={lookerFilter}
-              />
-            </Dialog>
-          </Modal>
-        )} */}
-        {/* <HiringFunnelWidget data={HIRING_FUNNEL_DATA} config={HIRING_FUNNEL_CONFIG} filters={[{ displayValue: "CLICKS" }, { displayValue: "APPLIES" }]} /> */}
-        {/* <TableWidget data={HIRING_FUNNEL_TABLE} config={HIRING_FUNNEL_TABLE_CONFIG} filters={[{ displayValue: "CLICKS" }, { displayValue: "APPLIES" }]} /> */}
-        {/* <TableWidget data={PUBLISHER_ANALYSIS_TABLE} config={PUBLISHER_ANALYSIS_TABLE_CONFIG} /> */}
-        {/* <FilterWidget data={HIRING_FUNNEL_DATA} config={HIRING_FUNNEL_FILTER_CONFIG} /> */}
-        {/* <FilterWidget data={PUBLISHER_ANALYSIS_DATA} config={PUBLISHER_ANALYSIS_FILTER_CONFIG} onFilterChange={onFilterChangeInViewMore} filters={{ statsDisplayParameter1: "spend", statsDisplayParameter2: "cpc" }} /> */}
-        {/* <FilterWidget data={PUBLISHER_ANALYSIS_DATA} config={COMPARE_FILTER_CONFIG} onFilterChange={onFilterChangeInViewMore} filters={["spend", "cpc"]} /> */}
-        {/* <FilterWidget data={PUBLISHER_ANALYSIS_DATA} config={GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG} onFilterChange={onFilterChangeInViewMore} filters={["spend", "cpc"]} /> */}
-        {/* <CompareWidget data={COMPARE_DATA} config={COMPARE_CONFIG} /> */}
-        {/* <CompareWidget data={COMPARE_DATA} config={COMPARE_VIEW_MORE_CONFIG} filters={["spend", "applies"]} onViewMore={() => { }} /> */}
-        {/* <TimeDistributionWidget data={TIME_DISTRIBUTION} config={TIME_DISTRIBUTION_CONFIG_HOME} /> */}
-        {/* <GeographicDistributionWidget data={GEOGRAPHIC_DISTRIBUTION} config={GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME} /> */}
-        {/* <MainSummaryWidget data={} /> */}
-        {/* <PublisherAnalysisWidget data={PUBLISHER_ANALYSIS_DATA} config={PUBLISHER_ANALYSIS_CONFIG_HOME} /> */}
-      </StyledContainer>
+        <ContentContainer>
+          <Routes>
+            <Route path="/" element={<MainContent
+              embedURL={embedURL}
+              lookerFilter={lookerFilter}
+              localWidgetFilters={localWidgetFilters}
+              username={username}
+              isFilterUpdated={isFilterUpdated}
+              setIsFilterUpdated={setIsFilterUpdated}
+              entityCountData={entityCountData}
+            />} />
+            <Route path="/reports" element={<Reports />} />
+          </Routes>
+          <Outlet />
+          {isDialogOpen && (
+            <Modal onClose={() => toggleDialog(false)}>
+              <Dialog
+                title={viewMoreDb?.title}
+                onClose={() => toggleDialog(false)}
+              >
+                <ViewMore
+                  dbDetails={viewMoreDb}
+                  dashboards={dashboards}
+                  lookerFilter={lookerFilter}
+                />
+              </Dialog>
+            </Modal>
+          )}
+        </ContentContainer>
+      </Wrapper>
     </MainAppContainer>
   );
 }

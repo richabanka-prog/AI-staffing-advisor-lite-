@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const Table = styled.div`
   /* height: 467px; */
   overflow: auto;
-  width: 100%;
+  /* width: 100%; */
   flex: 1;
 
   table {
@@ -23,7 +23,7 @@ export const Table = styled.div`
     }
   }
 
-  td {
+  /* td {
     border: 1px solid #edf2f7;
     text-align: left;
     padding: 0.7rem 0.5rem;
@@ -31,7 +31,7 @@ export const Table = styled.div`
     height: 3rem;
     text-indent: 12px;
     white-space: nowrap;
-  }
+  } */
 
   /* thead tr > :first-child {
     background: #f9fafb;
@@ -67,10 +67,10 @@ export const Table = styled.div`
 
   table,
 .divTable {
-  /* width: 100% !important; */
+  width: 100%!important;
   border-collapse: collapse;
   background-color: #FFFFFF;
-  border-top: 1px solid #E8E8E8
+  border: 1px solid #E8E8E8
 }
 
 .tr {
@@ -87,26 +87,22 @@ th,
 .th,
 td,
 .td {
-  padding: 1rem;
+  /* padding: 1rem;
   border: 1px solid #EDF2F7;
   font-size: 0.9rem;
   font-weight: 400;
-  color: #374151;
+  color: #374151; */
 }
 
 th,
 .th {
-  padding: 2px 4px;
+  /* padding: 2px 4px;
   position: relative;
   font-weight: bold;
   text-align: center;
-  height: 30px;
+  height: 30px; */
 }
 
-td,
-.td {
-  height: 30px;
-}
 
   .resizer {
   position: absolute;
@@ -120,7 +116,6 @@ td,
 }
 
 .resizer.isResizing {
-  /* background: blue; */
   opacity: 1;
 }
 

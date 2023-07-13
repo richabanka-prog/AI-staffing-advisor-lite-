@@ -11,8 +11,9 @@ function App() {
     <AuthenticatedRoute>
       <Router>
         <Routes>
-          <Route path="/" element={<MainApp />} end />
-          <Route path="/error" element={<UnauthorizedAccess />} end />
+          <Route index element={<MainApp />} />
+          <Route path="error" element={<UnauthorizedAccess />} />
+          <Route path="/*" element={<MainApp />} />
         </Routes>
       </Router>
     </AuthenticatedRoute>

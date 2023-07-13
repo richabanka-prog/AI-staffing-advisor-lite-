@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import {
   Header,
@@ -18,9 +18,39 @@ const MultiselectList = ({
   type = "dimension",
   title,
   max,
-  options
+  options,
+  value,
+  idKey = "id",
+  valueKey = "name",
+  onChange
 }) => {
   const [openSections, setOpenSections] = useState([])
+  const [selected, setSelected] = useState([])
+
+  const handleSelect = (option, title) => {
+    const isSelected = selected.find(item => item.title === title)
+    if (!!isSelected) {
+      const isOptSelected = isSelected.options.find(item => item[idKey] === option[idKey] && item[valueKey] === item[valueKey])
+      if (!!isOptSelected) {
+        setSelected(s => [...s.filter(item => item.title === title), { title, options: [...isSelected.options.filter(item => item[idKey] !== option[idKey] && item[valueKey] !== item[valueKey]), option] }])
+      } else {
+        setSelected(s => [...s.filter(item => item.title === title), { title, options: [...isSelected.options, option] }])
+      }
+    } else {
+      setSelected(s => [...s, { title, options: [option] }])
+    }
+  }
+
+  useEffect(() => {
+    onChange(selected)
+  }, [selected])
+
+  useEffect(() => {
+    if (value?.length) {
+      setOpenSections(value.map(item => item.title))
+      setSelected(value)
+    }
+  }, [value])
 
   return (
     <MultiselectContainer>
@@ -31,7 +61,7 @@ const MultiselectList = ({
       <SectionContainer>
         {
           !!options.length && options.map(option => (
-            <Section>
+            <Section key={option.title}>
               <SectionTitle onClick={() => {
                 if (!openSections.includes(option.title)) {
                   setOpenSections(os => [...os, option.title])
@@ -47,7 +77,13 @@ const MultiselectList = ({
                   <SectionBody>
                     {
                       !!option.options.length && option.options.map(item => (
-                        <Checkbox id={item.name} label={item.name} checked={false} />
+                        <Checkbox
+                          key={item[idKey]}
+                          id={item[idKey]}
+                          label={item[valueKey]}
+                          checked={selected.find(s => s.title === option.title)?.options.some(o => o[idKey] === item[idKey] && o[valueKey] === item[valueKey])}
+                          onChange={() => handleSelect(item, option.title)}
+                        />
                       ))
                     }
                   </SectionBody>

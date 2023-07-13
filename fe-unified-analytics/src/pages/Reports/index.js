@@ -23,6 +23,7 @@ import AutocompleteSearch from '../../components/common/AutocompleteSearch';
 import MultiSelectDropdown from '../../components/common/MultiSelectDropdown';
 import SearchBox from '../../components/common/SearchBox';
 import ReportsTable from '../../components/ReportsTable';
+import ReportsFilters from '../../components/ReportsFilters';
 
 const FILTER_OPTIONS = [
   { id: 1, name: "Campaign name" },
@@ -148,36 +149,42 @@ const DATA = [
   },
 ]
 
+const TABS = [
+  { id: 1, title: "Job performance analysis" },
+  { id: 2, title: "Performance" }
+]
+
 const Reports = () => {
+  const [selectedTab, setSelectedTab] = useState("Job performance analysis")
   const [selectedDate, setSelectedDate] = useState(null);
   const [isColumnSelectionOpen, toggleColumnSelection] = useState(false)
-  const [isFilterSelectionOpen, toggleFilterSelection] = useState(false)
-  const [isExtendedFiltersOpen, toggleExtendedFilters] = useState(false)
   const [selectedDimensions, setSelectedDimensions] = useState(["Client", "Campaign", "Date"])
   const [selectedMetrics, setSelectedMetrics] = useState(["Clicks", "CPC", "Applies", "CPA", "Hires"])
+  const [searchText, setSearchText] = useState("")
+  const [columnSelections, setColumnSelections] = useState(null)
 
   const onDateChange = (date) => {
     console.log({ date })
     setSelectedDate(date)
   }
 
+  const handleSearchTextChange = (text) => {
+    setSearchText(text)
+  }
+
+  const handleColumnSelection = (columns) => {
+    console.log({ columns })
+    setColumnSelections(columns)
+    toggleColumnSelection(false)
+  }
+
   return (
     <ReportsContainer>
-      <Tab options={["Job performance analysis", "Performance"]} />
+      <Tab options={TABS} selected={selectedTab} onTabChange={setSelectedTab} />
       <Content>
         <FilterContainer>
           <LeftFilters>
-            <img src={filter} alt="filter" />
-            {
-              SELECTED_FILTERS.map(item => (
-                <FilterLabel key={item.label} label={item.label} text={item.text} onClick={() => {
-                  toggleExtendedFilters(!isExtendedFiltersOpen)
-                }} />
-              ))
-            }
-            <MoreFilter onClick={() => {
-              toggleFilterSelection(!isFilterSelectionOpen)
-            }}>+ More filters</MoreFilter>
+            <ReportsFilters />
           </LeftFilters>
           <RightFilters>
             <Datepicker selected={selectedDate} onChange={onDateChange} />
@@ -190,54 +197,21 @@ const Reports = () => {
           </RightFilters>
         </FilterContainer>
         <div>
-          <SearchBox placeholder="Search" onChange={() => { }} />
+          <SearchBox placeholder="Search" value={searchText} onChange={handleSearchTextChange} />
           <ReportsTable data={DATA} dimensions={selectedDimensions} metrics={selectedMetrics} />
         </div>
       </Content>
       {
         isColumnSelectionOpen && (
           <Modal position="center" className="ColumnSelectionModal">
-            <ColumnSelection onClose={() => {
-              toggleColumnSelection(false)
-            }} />
+            <ColumnSelection
+              selections={columnSelections}
+              onSubmit={handleColumnSelection}
+              onClose={() => {
+                toggleColumnSelection(false)
+              }} />
           </Modal>
         )
-      }
-      {
-        isFilterSelectionOpen && (
-          <SearchFilter
-            options={FILTER_OPTIONS}
-            idKey="id"
-            valueKey="name"
-            className="SearchFilter"
-            placeholder="Search filter"
-          />
-        )
-      }
-      {
-        // isExtendedFiltersOpen && (
-        // <AutocompleteSearch
-        //   title="Campaign name"
-        //   filters={EXTENDED_FILTERS}
-        //   className="ExtendedFilter"
-        //   onClose={() => {
-        //     toggleExtendedFilters(false)
-        //   }}
-        //   onSubmit={() => {
-        //     toggleExtendedFilters(false)
-        //   }}
-        // />
-        <MultiSelectDropdown
-          title="Publisher type"
-          options={[{ id: "1", value: "All" }, { id: "2", value: "Pub 1" }, { id: "3", value: "Pub 2" }]}
-          selected={"2,1"}
-          // onChange={handleAgencyFilterChange}
-          // dropdownSubtextVisible={isInstanceDropdownSubtextVisible()}
-          // displayFormatter={getInstanceDropdownDisplayLabel}
-          placeholder="Search publishers"
-        // isLastChangedFilter={lastChangedFilter === DROPDOWN_ENTITY.AGENCY}
-        />
-        // )
       }
     </ReportsContainer>
   );

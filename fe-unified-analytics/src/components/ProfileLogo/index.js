@@ -170,7 +170,7 @@ const ProfileLogo = ({
         {
           text: "English",
           isSelected: true,
-          onClick: () => {},
+          onClick: () => { },
         },
       ],
     },
@@ -212,13 +212,13 @@ const ProfileLogo = ({
         <Separator />
         <DropdownMenuItemList>
           {menuItems.map((menuItem) => (
-            <>
+            <div key={menuItem.text}>
               <DropdownMenuItem
                 menuItem={menuItem}
                 onClick={menuItem.onClick}
               />
               {menuItem.isSeparatorRequired ? <Separator /> : null}
-            </>
+            </div>
           ))}
         </DropdownMenuItemList>
       </DropdownMenuItemListContainer>

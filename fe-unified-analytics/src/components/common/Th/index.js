@@ -1,6 +1,10 @@
 import React, { useState } from 'react';
 
-import { ThContainer } from './styles'
+import {
+  ThContainer,
+  OptionsContainer,
+  ImageContainer
+} from './styles'
 
 import threeDots from '../../../assets/icons/three-dots.svg'
 import sort from '../../../assets/icons/up-down.svg'
@@ -17,11 +21,12 @@ const Th = ({
   render,
   onSort,
   onOptionSelect,
+  ...props
 }) => {
   const [isOptionsOpen, toggleOptions] = useState(false)
 
   return (
-    <ThContainer>
+    <ThContainer {...props}>
       {
         header.isPlaceholder
           ? null
@@ -30,13 +35,16 @@ const Th = ({
             header.getContext()
           )
       }
-      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-        <img src={threeDots} alt="options" style={{ cursor: "pointer" }} onClick={() => {
+      <OptionsContainer>
+        <ImageContainer active={isOptionsOpen} onClick={() => {
           toggleOptions(!isOptionsOpen)
-        }}
-        />
-        <img src={sort} alt="sort" style={{ cursor: "pointer" }} />
-      </div>
+        }}>
+          <img src={threeDots} alt="options" />
+        </ImageContainer>
+        <ImageContainer>
+          <img src={sort} alt="sort" />
+        </ImageContainer>
+      </OptionsContainer>
       <div
         {...{
           onMouseDown: header.getResizeHandler(),

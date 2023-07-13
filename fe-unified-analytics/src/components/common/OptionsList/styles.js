@@ -14,6 +14,7 @@ export const Option = styled.div`
   color: #252F3F;
   padding: 0.5rem 1rem;
   cursor: pointer;
+  text-align: left;
 
   &:hover {
     background-color: rgb(237, 242, 247);

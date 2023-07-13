@@ -21,6 +21,15 @@ const AutocompleteSearch = ({
   onSubmit
 }) => {
   const [expandedFilter, setExpandedFilter] = useState("")
+  const [selections, setSelections] = useState(["Engineering Manager", "Engineering"])
+
+  const handleSubmit = () => {
+    onSubmit({
+      key: title,
+      matcher: expandedFilter,
+      value: selections[0]
+    })
+  }
 
   useEffect(() => {
     if (!!filters?.length) {
@@ -45,7 +54,7 @@ const AutocompleteSearch = ({
                 }}>{item.title}</FilterName>
               {
                 expandedFilter === item.title && (
-                  <MultiselectArea />
+                  <MultiselectArea selections={selections} />
                 )
               }
             </>
@@ -53,7 +62,7 @@ const AutocompleteSearch = ({
         }
       </Body>
       <Footer>
-        <Submit onClick={onSubmit}>DONE</Submit>
+        <Submit onClick={handleSubmit}>DONE</Submit>
       </Footer>
     </AutocompleteContainer>
   );

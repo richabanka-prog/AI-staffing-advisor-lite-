@@ -14,7 +14,7 @@ export const onGlobalFilterChange = (payload) => {
     type: 'filter',
     payload
   }
-  console.log('filter', eventData)
+  console.log('global filter', eventData)
   window.parent.parent.postMessage(eventData, '*')
 }
 

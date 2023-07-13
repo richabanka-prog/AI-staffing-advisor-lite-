@@ -11,6 +11,7 @@ import {
 import { Table } from './styles'
 
 import Th from "../common/Th";
+import Td from "../common/Td";
 
 const DIMENSIONS = [
   {
@@ -122,7 +123,6 @@ const ReportsTable = ({
         header: item,
         accessorFn: (row) => `${row[item].value}`,
         id: `${item} - ${index}`,
-        fixed: "left"
       })),
       ...metrics.map((item, index) => ({
         header: item,
@@ -159,11 +159,7 @@ const ReportsTable = ({
                     colSpan: header.colSpan,
                     style: {
                       background: dimensions.includes(header.column.columnDef.header) ? "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)" : "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
-                      fontSize: "0.9rem",
-                      fontWeight: "510",
-                      color: "#374151",
-                      padding: "1rem",
-                      textAlign: "left"
+                      border: "1px solid #CBD5E0"
                     },
                   }}
                 >
@@ -177,7 +173,7 @@ const ReportsTable = ({
           {table.getRowModel().rows.map((row) => (
             <tr key={row.id}>
               {row.getVisibleCells().map((cell) => (
-                <td
+                <Td
                   {...{
                     key: cell.id,
                     style: {
@@ -186,7 +182,7 @@ const ReportsTable = ({
                   }}
                 >
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </td>
+                </Td>
               ))}
             </tr>
           ))}

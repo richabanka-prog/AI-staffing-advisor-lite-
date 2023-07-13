@@ -20,7 +20,7 @@ const SearchBox = ({
         type="text"
         placeholder={placeholder}
         value={value}
-        onChange={onChange}
+        onChange={(e) => onChange(e.target.value)}
       />
     </SearchBoxContainer>
   );

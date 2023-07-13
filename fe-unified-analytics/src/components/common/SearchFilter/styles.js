@@ -9,7 +9,7 @@ export const SearchFilterContainer = styled.div`
 
 `
 export const DropdownSearch = styled.div`
-  padding: 0.7rem 1.5rem;
+  padding: 0.6rem 1rem;
   border-top: 1px solid #edf2f7;
   border-bottom: 1px solid #E4E4E4;
   display: flex;
@@ -45,11 +45,12 @@ export const DropdownOptions = styled.ul`
 export const Option = styled.li`
   display: flex;
   align-items: center;
-  padding: 0.5rem 1rem;
+  padding: 1rem;
   cursor: pointer;
   background-color: #fff;
   font-size: 0.9rem;
   font-weight: 400;
+  color: #374151;
 
   &:hover {
     background-color: #edf2f7;
@@ -68,9 +69,7 @@ export const SearchImg = styled.img`
   height: 14px;
 `;
 export const OptionText = styled.div`
-  padding: 0.75rem 0 0.75rem 1.2rem;
   display: flex;
-  -webkit-box-align: center;
   align-items: center;
   word-break: break-all;
 `;

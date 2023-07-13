@@ -16,7 +16,6 @@ export const NavBarContainer = styled.div`
 export const LogoContainer = styled.div`
   display: flex;
   align-items: center;
-  margin-left: 1rem;
   gap: 2rem;
 `;
 
