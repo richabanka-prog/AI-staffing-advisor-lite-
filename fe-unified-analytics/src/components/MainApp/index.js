@@ -75,7 +75,6 @@ import Reports from "../../pages/Reports";
 function MainApp() {
   let [searchParams, setSearchParams] = useSearchParams();
   const [isDataLoaded, toggleDataLoaded] = useState(false);
-  const [isSidebarOpen, toggleSidebar] = useState(false)
   const [embedURL, setEmbedURL] = useState("");
   const [hierarchyData, setHierarchyData] = useState(null);
   const [dashboards, setDashboards] = useState(null);
@@ -296,10 +295,7 @@ function MainApp() {
         timezone={timezone}
       />
       <Wrapper>
-        <Sidebar
-          className={`drawer_container ${!isSidebarOpen ? "exit" : ""}`}
-          isOpen={isSidebarOpen}
-        />
+        <Sidebar />
         <ContentContainer>
           <Routes>
             <Route path="/" element={<MainContent

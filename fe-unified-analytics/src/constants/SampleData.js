@@ -42748,3 +42748,628 @@ export const COUNTRY_LIST = [
         }
     }
 ]
+
+export const REPORTS_TABLE = [
+    {
+        "reports_performance.agency_id": {
+            "value": "uber"
+        },
+        "reports_performance.client_id": {
+            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
+            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
+        },
+        "reports_performance.client": {
+            "value": "Uber"
+        },
+        "reports_performance.campaign_id": {
+            "value": "5f3c99d2-4e6f-4e1a-a345-690cee25b63e",
+            "filterable_value": "\"5f3c99d2-4e6f-4e1a-a345-690cee25b63e\""
+        },
+        "reports_performance.campaign": {
+            "value": "USA - Tier 4",
+            "filterable_value": "\"USA - Tier 4\""
+        },
+        "reports_performance.jg_id": {
+            "value": "2272d075-66b3-4a00-a108-2be406b0bc59",
+            "filterable_value": "\"2272d075-66b3-4a00-a108-2be406b0bc59\""
+        },
+        "reports_performance.jg": {
+            "value": "US-FresnoCA",
+            "filterable_value": "\"US-FresnoCA\""
+        },
+        "reports_performance.publisher_id": {
+            "value": "JAX"
+        },
+        "reports_performance.publisher_name": {
+            "value": "JoveoExchange"
+        },
+        "reports_performance.month": {
+            "value": "Jul"
+        },
+        "reports_performance.day_of_week": {
+            "value": "Thu"
+        },
+        "reports_performance.date": {
+            "value": "2023-07-13"
+        },
+        "reports_performance.attribute_values": {
+            "Applies": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Clicks": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Spend": {
+                "value": null,
+                "filterable_value": "NULL"
+            }
+        }
+    },
+    {
+        "reports_performance.agency_id": {
+            "value": "uber"
+        },
+        "reports_performance.client_id": {
+            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
+            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
+        },
+        "reports_performance.client": {
+            "value": "Uber"
+        },
+        "reports_performance.campaign_id": {
+            "value": "5f3c99d2-4e6f-4e1a-a345-690cee25b63e",
+            "filterable_value": "\"5f3c99d2-4e6f-4e1a-a345-690cee25b63e\""
+        },
+        "reports_performance.campaign": {
+            "value": "USA - Tier 4",
+            "filterable_value": "\"USA - Tier 4\""
+        },
+        "reports_performance.jg_id": {
+            "value": "53ca101b-87e9-4d3a-a8f3-43a6b720ef4e",
+            "filterable_value": "\"53ca101b-87e9-4d3a-a8f3-43a6b720ef4e\""
+        },
+        "reports_performance.jg": {
+            "value": "US-SpringfieldIL",
+            "filterable_value": "\"US-SpringfieldIL\""
+        },
+        "reports_performance.publisher_id": {
+            "value": "Talroo_CPC_USD",
+            "filterable_value": "\"Talroo_CPC_USD\""
+        },
+        "reports_performance.publisher_name": {
+            "value": "Talroo"
+        },
+        "reports_performance.month": {
+            "value": "Jul"
+        },
+        "reports_performance.day_of_week": {
+            "value": "Thu"
+        },
+        "reports_performance.date": {
+            "value": "2023-07-13"
+        },
+        "reports_performance.attribute_values": {
+            "Applies": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Clicks": {
+                "value": 2,
+                "filterable_value": "2.0"
+            },
+            "Spend": {
+                "value": 9.65
+            }
+        }
+    },
+    {
+        "reports_performance.agency_id": {
+            "value": "uber"
+        },
+        "reports_performance.client_id": {
+            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
+            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
+        },
+        "reports_performance.client": {
+            "value": "Uber"
+        },
+        "reports_performance.campaign_id": {
+            "value": "5f3c99d2-4e6f-4e1a-a345-690cee25b63e",
+            "filterable_value": "\"5f3c99d2-4e6f-4e1a-a345-690cee25b63e\""
+        },
+        "reports_performance.campaign": {
+            "value": "USA - Tier 4",
+            "filterable_value": "\"USA - Tier 4\""
+        },
+        "reports_performance.jg_id": {
+            "value": "53ea3696-1144-4c3b-a5c7-191a787caff9",
+            "filterable_value": "\"53ea3696-1144-4c3b-a5c7-191a787caff9\""
+        },
+        "reports_performance.jg": {
+            "value": "US-WichitaKS",
+            "filterable_value": "\"US-WichitaKS\""
+        },
+        "reports_performance.publisher_id": {
+            "value": "Talroo_CPC_USD",
+            "filterable_value": "\"Talroo_CPC_USD\""
+        },
+        "reports_performance.publisher_name": {
+            "value": "Talroo"
+        },
+        "reports_performance.month": {
+            "value": "Jul"
+        },
+        "reports_performance.day_of_week": {
+            "value": "Thu"
+        },
+        "reports_performance.date": {
+            "value": "2023-07-13"
+        },
+        "reports_performance.attribute_values": {
+            "Applies": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Clicks": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Spend": {
+                "value": 5,
+                "filterable_value": "5.0"
+            }
+        }
+    },
+    {
+        "reports_performance.agency_id": {
+            "value": "uber"
+        },
+        "reports_performance.client_id": {
+            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
+            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
+        },
+        "reports_performance.client": {
+            "value": "Uber"
+        },
+        "reports_performance.campaign_id": {
+            "value": "5f3c99d2-4e6f-4e1a-a345-690cee25b63e",
+            "filterable_value": "\"5f3c99d2-4e6f-4e1a-a345-690cee25b63e\""
+        },
+        "reports_performance.campaign": {
+            "value": "USA - Tier 4",
+            "filterable_value": "\"USA - Tier 4\""
+        },
+        "reports_performance.jg_id": {
+            "value": "8b507311-b343-4419-961b-f0d2c4f46adf",
+            "filterable_value": "\"8b507311-b343-4419-961b-f0d2c4f46adf\""
+        },
+        "reports_performance.jg": {
+            "value": "US-AtlantaGA",
+            "filterable_value": "\"US-AtlantaGA\""
+        },
+        "reports_performance.publisher_id": {
+            "value": "JAX"
+        },
+        "reports_performance.publisher_name": {
+            "value": "JoveoExchange"
+        },
+        "reports_performance.month": {
+            "value": "Jul"
+        },
+        "reports_performance.day_of_week": {
+            "value": "Thu"
+        },
+        "reports_performance.date": {
+            "value": "2023-07-13"
+        },
+        "reports_performance.attribute_values": {
+            "Applies": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Clicks": {
+                "value": 5,
+                "filterable_value": "5.0"
+            },
+            "Spend": {
+                "value": 28.34722222222222
+            }
+        }
+    },
+    {
+        "reports_performance.agency_id": {
+            "value": "uber"
+        },
+        "reports_performance.client_id": {
+            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
+            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
+        },
+        "reports_performance.client": {
+            "value": "Uber"
+        },
+        "reports_performance.campaign_id": {
+            "value": "5f3c99d2-4e6f-4e1a-a345-690cee25b63e",
+            "filterable_value": "\"5f3c99d2-4e6f-4e1a-a345-690cee25b63e\""
+        },
+        "reports_performance.campaign": {
+            "value": "USA - Tier 4",
+            "filterable_value": "\"USA - Tier 4\""
+        },
+        "reports_performance.jg_id": {
+            "value": "bf583e47-295d-4cf7-b75e-9f2a84f0acc2",
+            "filterable_value": "\"bf583e47-295d-4cf7-b75e-9f2a84f0acc2\""
+        },
+        "reports_performance.jg": {
+            "value": "US-PhoenixAZ",
+            "filterable_value": "\"US-PhoenixAZ\""
+        },
+        "reports_performance.publisher_id": {
+            "value": "Talroo_CPC_USD",
+            "filterable_value": "\"Talroo_CPC_USD\""
+        },
+        "reports_performance.publisher_name": {
+            "value": "Talroo"
+        },
+        "reports_performance.month": {
+            "value": "Jul"
+        },
+        "reports_performance.day_of_week": {
+            "value": "Thu"
+        },
+        "reports_performance.date": {
+            "value": "2023-07-13"
+        },
+        "reports_performance.attribute_values": {
+            "Applies": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Clicks": {
+                "value": 4,
+                "filterable_value": "4.0"
+            },
+            "Spend": {
+                "value": 17.1
+            }
+        }
+    },
+    {
+        "reports_performance.agency_id": {
+            "value": "uber"
+        },
+        "reports_performance.client_id": {
+            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
+            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
+        },
+        "reports_performance.client": {
+            "value": "Uber"
+        },
+        "reports_performance.campaign_id": {
+            "value": "9c403a81-01e3-4e08-a68a-631da897bf51",
+            "filterable_value": "\"9c403a81-01e3-4e08-a68a-631da897bf51\""
+        },
+        "reports_performance.campaign": {
+            "value": "USA - Tier 2",
+            "filterable_value": "\"USA - Tier 2\""
+        },
+        "reports_performance.jg_id": {
+            "value": "01d50edb-c7df-40b6-9357-d70e02f8297b",
+            "filterable_value": "\"01d50edb-c7df-40b6-9357-d70e02f8297b\""
+        },
+        "reports_performance.jg": {
+            "value": "US-ColumbusOH",
+            "filterable_value": "\"US-ColumbusOH\""
+        },
+        "reports_performance.publisher_id": {
+            "value": "JAX"
+        },
+        "reports_performance.publisher_name": {
+            "value": "JoveoExchange"
+        },
+        "reports_performance.month": {
+            "value": "Jul"
+        },
+        "reports_performance.day_of_week": {
+            "value": "Thu"
+        },
+        "reports_performance.date": {
+            "value": "2023-07-13"
+        },
+        "reports_performance.attribute_values": {
+            "Applies": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Clicks": {
+                "value": 41,
+                "filterable_value": "41.0"
+            },
+            "Spend": {
+                "value": 4.99768115942029
+            }
+        }
+    },
+    {
+        "reports_performance.agency_id": {
+            "value": "uber"
+        },
+        "reports_performance.client_id": {
+            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
+            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
+        },
+        "reports_performance.client": {
+            "value": "Uber"
+        },
+        "reports_performance.campaign_id": {
+            "value": "b160b203-a5f2-4340-8196-06d2d6e351bc",
+            "filterable_value": "\"b160b203-a5f2-4340-8196-06d2d6e351bc\""
+        },
+        "reports_performance.campaign": {
+            "value": "USA - Tier 1",
+            "filterable_value": "\"USA - Tier 1\""
+        },
+        "reports_performance.jg_id": {
+            "value": "0999b492-5a54-4a08-a1f1-9007204481a9",
+            "filterable_value": "\"0999b492-5a54-4a08-a1f1-9007204481a9\""
+        },
+        "reports_performance.jg": {
+            "value": "US-BostonMA",
+            "filterable_value": "\"US-BostonMA\""
+        },
+        "reports_performance.publisher_id": {
+            "value": "JAX"
+        },
+        "reports_performance.publisher_name": {
+            "value": "JoveoExchange"
+        },
+        "reports_performance.month": {
+            "value": "Jul"
+        },
+        "reports_performance.day_of_week": {
+            "value": "Thu"
+        },
+        "reports_performance.date": {
+            "value": "2023-07-13"
+        },
+        "reports_performance.attribute_values": {
+            "Applies": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Clicks": {
+                "value": 51,
+                "filterable_value": "51.0"
+            },
+            "Spend": {
+                "value": 50.4340579710145
+            }
+        }
+    },
+    {
+        "reports_performance.agency_id": {
+            "value": "uber"
+        },
+        "reports_performance.client_id": {
+            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
+            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
+        },
+        "reports_performance.client": {
+            "value": "Uber"
+        },
+        "reports_performance.campaign_id": {
+            "value": "b160b203-a5f2-4340-8196-06d2d6e351bc",
+            "filterable_value": "\"b160b203-a5f2-4340-8196-06d2d6e351bc\""
+        },
+        "reports_performance.campaign": {
+            "value": "USA - Tier 1",
+            "filterable_value": "\"USA - Tier 1\""
+        },
+        "reports_performance.jg_id": {
+            "value": "413d6967-76e5-45ce-8026-edd5a4a6ec1c",
+            "filterable_value": "\"413d6967-76e5-45ce-8026-edd5a4a6ec1c\""
+        },
+        "reports_performance.jg": {
+            "value": "US-OrangeCountyCA",
+            "filterable_value": "\"US-OrangeCountyCA\""
+        },
+        "reports_performance.publisher_id": {
+            "value": "JAX"
+        },
+        "reports_performance.publisher_name": {
+            "value": "JoveoExchange"
+        },
+        "reports_performance.month": {
+            "value": "Jul"
+        },
+        "reports_performance.day_of_week": {
+            "value": "Thu"
+        },
+        "reports_performance.date": {
+            "value": "2023-07-13"
+        },
+        "reports_performance.attribute_values": {
+            "Applies": {
+                "value": 2,
+                "filterable_value": "2.0"
+            },
+            "Clicks": {
+                "value": 43,
+                "filterable_value": "43.0"
+            },
+            "Spend": {
+                "value": 180.1006763285024
+            }
+        }
+    },
+    {
+        "reports_performance.agency_id": {
+            "value": "uber"
+        },
+        "reports_performance.client_id": {
+            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
+            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
+        },
+        "reports_performance.client": {
+            "value": "Uber"
+        },
+        "reports_performance.campaign_id": {
+            "value": "b160b203-a5f2-4340-8196-06d2d6e351bc",
+            "filterable_value": "\"b160b203-a5f2-4340-8196-06d2d6e351bc\""
+        },
+        "reports_performance.campaign": {
+            "value": "USA - Tier 1",
+            "filterable_value": "\"USA - Tier 1\""
+        },
+        "reports_performance.jg_id": {
+            "value": "538c61db-48f8-46b5-9693-a2535b7812bc",
+            "filterable_value": "\"538c61db-48f8-46b5-9693-a2535b7812bc\""
+        },
+        "reports_performance.jg": {
+            "value": "US-SanDiegoCA",
+            "filterable_value": "\"US-SanDiegoCA\""
+        },
+        "reports_performance.publisher_id": {
+            "value": "JAX"
+        },
+        "reports_performance.publisher_name": {
+            "value": "JoveoExchange"
+        },
+        "reports_performance.month": {
+            "value": "Jul"
+        },
+        "reports_performance.day_of_week": {
+            "value": "Thu"
+        },
+        "reports_performance.date": {
+            "value": "2023-07-13"
+        },
+        "reports_performance.attribute_values": {
+            "Applies": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Clicks": {
+                "value": 44,
+                "filterable_value": "44.0"
+            },
+            "Spend": {
+                "value": 39.11033816425121
+            }
+        }
+    },
+    {
+        "reports_performance.agency_id": {
+            "value": "uber"
+        },
+        "reports_performance.client_id": {
+            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
+            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
+        },
+        "reports_performance.client": {
+            "value": "Uber"
+        },
+        "reports_performance.campaign_id": {
+            "value": "b160b203-a5f2-4340-8196-06d2d6e351bc",
+            "filterable_value": "\"b160b203-a5f2-4340-8196-06d2d6e351bc\""
+        },
+        "reports_performance.campaign": {
+            "value": "USA - Tier 1",
+            "filterable_value": "\"USA - Tier 1\""
+        },
+        "reports_performance.jg_id": {
+            "value": "a079f040-90de-4a99-9735-92c3bba91539",
+            "filterable_value": "\"a079f040-90de-4a99-9735-92c3bba91539\""
+        },
+        "reports_performance.jg": {
+            "value": "US-ChicagoIL",
+            "filterable_value": "\"US-ChicagoIL\""
+        },
+        "reports_performance.publisher_id": {
+            "value": "JAX"
+        },
+        "reports_performance.publisher_name": {
+            "value": "JoveoExchange"
+        },
+        "reports_performance.month": {
+            "value": "Jul"
+        },
+        "reports_performance.day_of_week": {
+            "value": "Thu"
+        },
+        "reports_performance.date": {
+            "value": "2023-07-13"
+        },
+        "reports_performance.attribute_values": {
+            "Applies": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Clicks": {
+                "value": 299,
+                "filterable_value": "299.0"
+            },
+            "Spend": {
+                "value": 279.8896618357488
+            }
+        }
+    },
+    {
+        "reports_performance.agency_id": {
+            "value": "uber"
+        },
+        "reports_performance.client_id": {
+            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
+            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
+        },
+        "reports_performance.client": {
+            "value": "Uber"
+        },
+        "reports_performance.campaign_id": {
+            "value": "b160b203-a5f2-4340-8196-06d2d6e351bc",
+            "filterable_value": "\"b160b203-a5f2-4340-8196-06d2d6e351bc\""
+        },
+        "reports_performance.campaign": {
+            "value": "USA - Tier 1",
+            "filterable_value": "\"USA - Tier 1\""
+        },
+        "reports_performance.jg_id": {
+            "value": "a079f040-90de-4a99-9735-92c3bba91539",
+            "filterable_value": "\"a079f040-90de-4a99-9735-92c3bba91539\""
+        },
+        "reports_performance.jg": {
+            "value": "US-ChicagoIL",
+            "filterable_value": "\"US-ChicagoIL\""
+        },
+        "reports_performance.publisher_id": {
+            "value": "Snagajob_-_CPC",
+            "filterable_value": "\"Snagajob_-_CPC\""
+        },
+        "reports_performance.publisher_name": {
+            "value": "Snagajob"
+        },
+        "reports_performance.month": {
+            "value": "Jul"
+        },
+        "reports_performance.day_of_week": {
+            "value": "Thu"
+        },
+        "reports_performance.date": {
+            "value": "2023-07-13"
+        },
+        "reports_performance.attribute_values": {
+            "Applies": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Clicks": {
+                "value": 5,
+                "filterable_value": "5.0"
+            },
+            "Spend": {
+                "value": 30.400000000000002
+            }
+        }
+    }
+]

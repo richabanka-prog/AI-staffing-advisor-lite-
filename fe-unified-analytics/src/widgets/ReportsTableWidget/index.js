@@ -1,0 +1,67 @@
+import React, { useMemo, useState } from "react";
+
+import { PaginationContainer } from './styles'
+
+import DataTable from "../../components/common/DataTable";
+import SearchBox from "../../components/common/SearchBox";
+import Pagination from "../../components/common/Pagination";
+
+const ReportsTableWidget = ({
+  data,
+  dimensions,
+  metrics,
+  config
+}) => {
+  const [searchText, setSearchText] = useState("")
+  const [page, setPage] = useState(1)
+
+  const columns = useMemo(() => {
+    if (!dimensions.length || !metrics.length || !config) return []
+
+    return [
+      ...dimensions.map((item, index) => ({
+        header: item.label,
+        accessorFn: (row) => `${row[item.dataTargetKey][item.dataValueKey]}`,
+        id: `${JSON.stringify(item)} - ${index}`,
+        backgroundColor: "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)"
+      })),
+      ...metrics.map((item, index) => ({
+        header: item.label,
+        accessorFn: (row) => `${row[config.metricsDataTargetKey][item.dataTargetKey][item.dataValueKey]}`,
+        id: `${JSON.stringify(item)}-${index}`,
+        backgroundColor: "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)"
+      }))
+    ]
+  }, [dimensions, metrics, config])
+
+  const pageCount = useMemo(() => {
+    if (data?.length) {
+      return Math.ceil(data.length / 10) || 1;
+    }
+    return 0;
+  }, [data]);
+
+  return (
+    <>
+      {
+        !!config?.search && (
+          <SearchBox placeholder="Search" value={searchText} onChange={setSearchText} />
+        )
+      }
+      <DataTable data={data} columns={columns} searchText={searchText} page={page} onPageChange={(page) => console.log({ page })} />
+      {
+        (!!config?.pagination && pageCount > 0) && (
+          <PaginationContainer>
+            <Pagination
+              pageCount={pageCount}
+              currentPage={page}
+              onPageChange={setPage}
+            />
+          </PaginationContainer>
+        )
+      }
+    </>
+  );
+}
+
+export default ReportsTableWidget;

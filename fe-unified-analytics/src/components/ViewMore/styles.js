@@ -85,7 +85,7 @@ export const ViewMoreFilterDb = styled.div`
   iframe {
     display: ${props => props.setupDone ? "initial" : "none"};
   }
-  `;
+`;
 export const HeaderMask = styled.div`
   position: absolute;
   top: 0;

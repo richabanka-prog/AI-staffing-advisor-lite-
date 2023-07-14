@@ -186,12 +186,13 @@ const ViewMore = ({
         let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
         lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
         console.log({ lookerUrl })
-        const lookerApiUrl = `${lookerUrl}/api/3.1`;
+        const lookerApiUrl = `${lookerUrl}/api/4.0`;
         console.log({ lookerApiUrl })
 
         // Set up the API request headers
         const headers = {
           'Content-Type': 'application/json',
+          'Access-Control-Allow-Origin': '*'
         };
 
         // Make the API call using Fetch or your preferred HTTP library
@@ -227,7 +228,7 @@ const ViewMore = ({
         const clientSecret = '46zK9P4xtPYBxzZ2Dz7PFS8y';
 
         // Fetch the access token using client credentials
-        const response = await fetch(`${lookerUrl}/api/3.1/login`, {
+        const response = await fetch(`${lookerUrl}/api/4.0/login`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -242,7 +243,7 @@ const ViewMore = ({
           const { access_token } = await response.json();
           console.log({ access_token })
           // Make an API call to Looker to fetch the data for the Look
-          const lookResponse = await fetch(`${lookerUrl}/api/3.1/looks/58/run/json`, {
+          const lookResponse = await fetch(`${lookerUrl}/api/4.0/looks/58/run/json`, {
             headers: {
               Authorization: `Bearer ${access_token}`,
             },

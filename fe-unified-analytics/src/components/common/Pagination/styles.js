@@ -27,4 +27,5 @@ export const Button = styled.button`
     cursor: ${props => props.disabled ? 'not-allowed' : 'pointer'};
     padding: 0;
     background-color: #FFFFFF;
+    border: 1px solid #EDF2F7;
 `;

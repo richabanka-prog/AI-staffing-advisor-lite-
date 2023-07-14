@@ -23,8 +23,8 @@ const DIMENSION_OPTIONS = [
   {
     title: "Campaign",
     options: [
-      { id: 3, name: "Campaigb name" },
-      { id: 4, name: "Campaigb ID" }
+      { id: 3, name: "Campaign name" },
+      { id: 4, name: "Campaign ID" }
     ]
   },
   {

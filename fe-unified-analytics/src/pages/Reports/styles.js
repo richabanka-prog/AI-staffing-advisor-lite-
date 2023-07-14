@@ -69,3 +69,29 @@ export const Content = styled.div`
   flex-direction: column;
   gap: 0.5rem;
 `
+export const WidgetContainer = styled.div`
+  height: calc(100vh - 12rem);
+`
+export const ReportsTableContainer = styled.div`
+  height: 100%;
+  width: 100%;
+  position: relative;
+  
+  iframe {
+    display: ${props => props.setupDone ? "initial" : "none"};
+  }
+
+  .reports-table-iframe {
+    height: 100%;
+    width: 100%;
+  }
+`;
+export const HeaderMask = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2.5rem;
+  width: 105%;
+  background-color: #FFFFFF;
+  display: ${props => props.setupDone ? "initial" : "none"};
+`;

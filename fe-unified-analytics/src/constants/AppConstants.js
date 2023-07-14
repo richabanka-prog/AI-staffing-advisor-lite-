@@ -994,3 +994,15 @@ export const CURRENCY_SIGN_TO_KEY_MAP = {
   [CURRENCY_SIGNS.MEXICAN_PESO]: CURRENCY_KEYS.MEXICAN_PESO,
   [CURRENCY_SIGNS.BRAZILLIAN_REAL]: CURRENCY_KEYS.BRAZILLIAN_REAL,
 };
+
+export const REPORTS_TABLE_CONFIG = {
+  search: true,
+  pagination: true,
+  dimensionTargetKey: ["fields", "dimensions"],
+  dimensionValueKey: "label_short",
+  dimensionColumnKey: "name",
+  metricsTargetKey: "pivots",
+  metricsValueKey: "key",
+  metricsDataTargetKey: "reports_performance.attribute_values",
+  metricsDataValueKey: "value"
+}

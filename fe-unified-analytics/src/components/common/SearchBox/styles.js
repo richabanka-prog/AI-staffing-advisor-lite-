@@ -7,7 +7,8 @@ export const SearchBoxContainer = styled.div`
   align-items: center;
   flex: 1;
   background-color: #FFFFFF;
-  border-radius: 0.5rem;
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
 
   input {
     color: #4a5568;

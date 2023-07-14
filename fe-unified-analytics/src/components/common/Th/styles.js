@@ -8,8 +8,8 @@ export const ThContainer = styled.div`
   font-size: 0.9rem;
   font-weight: 510;
   color: #374151;
-  padding: 1rem;
-  padding-right: 0;
+  padding: 0.6rem 0 0.6rem 1rem;
+  position: ${props => props.isPinned ? "sticky" : "relative"};
 
   .OptionsPosition {
     position: absolute;
@@ -28,6 +28,7 @@ export const ImageContainer = styled.div`
   padding: 0.3rem;
   border-radius: 0.2rem;
   background-color: ${props => props.active ? "#D8DBEF" : "initial"};
+  transform: ${(props) => (props.sort === "desc" ? "rotateX(180deg)" : "initial")};
 
   &:hover {
     background-color: #D8DBEF;
