@@ -54,7 +54,7 @@ looker.plugins.visualizations.add({
     console.log("query response reports table widget", queryResponse)
 
     if (!!configs) {
-      const { dimensionTargetKey, dimensionValueKey, metricsTargetKey, metricsValueKey, dimensionColumnKey } = configs
+      const { dimensionTargetKey, dimensionValueKey, dimensionColumnKey, metricsTargetKey, metricsValueKey, metricsDataValueKey } = configs
 
       let dimensions = [], metrics = []
       if (!!queryResponse?.[dimensionTargetKey[0]]?.[dimensionTargetKey[1]]?.length) {
@@ -67,8 +67,8 @@ looker.plugins.visualizations.add({
       if (!!queryResponse[metricsTargetKey].length) {
         metrics = queryResponse[metricsTargetKey].map(item => ({
           label: item[metricsValueKey],
-          dataTargetKey: item[columnTargetKey],
-          dataValueKey: "value"
+          dataTargetKey: item[metricsValueKey],
+          dataValueKey: item[metricsDataValueKey]
         }))
       }
 
