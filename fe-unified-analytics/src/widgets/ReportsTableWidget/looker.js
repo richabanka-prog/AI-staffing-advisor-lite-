@@ -44,11 +44,11 @@ looker.plugins.visualizations.add({
 
     console.log("query response reports table widget", queryResponse)
 
-    const { dimensionTargetKey, dimensionValueKey, metricsTargetKey, metricsValueKey } = configs
+    const { dimensionTargetKey, dimensionValueKey, metricsTargetKey, metricsValueKey, dimensionColumnKey } = configs
 
     let dimensions = [], metrics = []
     if (!!queryResponse?.[dimensionTargetKey[0]]?.[dimensionTargetKey[1]]?.length) {
-      dimensions = queryResponse[dimensionTargetKey].dimensions.map(item => ({
+      dimensions = queryResponse[dimensionTargetKey[0]][dimensionTargetKey[1]].map(item => ({
         label: item[dimensionValueKey],
         dataTargetKey: item[dimensionColumnKey],
         dataValueKey: "value"
