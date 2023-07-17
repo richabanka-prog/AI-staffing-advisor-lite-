@@ -4,7 +4,7 @@ import ReportsTableWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
-import { HIRING_FUNNEL_FILTER_CONFIG } from "../../constants/AppConstants";
+import { REPORTS_TABLE_CONFIG } from "../../constants/AppConstants";
 import { onFilterChangeInViewMore } from "../../Filters";
 
 looker.plugins.visualizations.add({
@@ -15,7 +15,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(PUBLISHER_ANALYSIS_CONFIG_HOME)
+      default: JSON.stringify(REPORTS_TABLE_CONFIG)
     }
   },
 
@@ -25,7 +25,7 @@ looker.plugins.visualizations.add({
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
 
-    this.chart = ReactDOM.render(<ReportsTableWidget config={HIRING_FUNNEL_FILTER_CONFIG} />, this._textElement);
+    this.chart = ReactDOM.render(<ReportsTableWidget config={REPORTS_TABLE_CONFIG} />, this._textElement);
   },
   updateAsync: function (data, element, config, queryResponse, details, done) {
 

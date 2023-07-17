@@ -55,7 +55,7 @@ const Reports = () => {
     console.time("perf::look:init")
     setTimeout(() => {
       LookerEmbedSDK.init(lookerUrl);
-      LookerEmbedSDK.createLookWithId("58")
+      LookerEmbedSDK.createLookWithId("211")
         // .withFilters(initFilters)
         .withParams({
           show_title: false,
