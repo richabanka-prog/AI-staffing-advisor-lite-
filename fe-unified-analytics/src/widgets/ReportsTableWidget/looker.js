@@ -46,7 +46,7 @@ looker.plugins.visualizations.add({
 
     let configs = null;
     if (config.filtersConfig) {
-      config = JSON.parse(config.filtersConfig)
+      configs = JSON.parse(config.filtersConfig)
     }
 
     console.log("configs in reports table widget", configs);
