@@ -20,7 +20,14 @@ looker.plugins.visualizations.add({
   },
 
   create: function (element, config) {
+
+    element.innerHTML = `
+      <style>
+      </style>
+    `;
+
     let container = element.appendChild(document.createElement("div"));
+    container.className = "hello-world-vis";
 
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
@@ -30,6 +37,8 @@ looker.plugins.visualizations.add({
   updateAsync: function (data, element, config, queryResponse, details, done) {
 
     this.clearErrors();
+
+    console.log("config in reports table widget", config)
 
     console.log("query response reports table widget", queryResponse);
 
