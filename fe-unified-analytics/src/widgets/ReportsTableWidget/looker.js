@@ -68,7 +68,7 @@ looker.plugins.visualizations.add({
         metrics = queryResponse[metricsTargetKey].map(item => ({
           label: item[metricsValueKey],
           dataTargetKey: item[metricsValueKey],
-          dataValueKey: item[metricsDataValueKey]
+          dataValueKey: metricsDataValueKey
         }))
       }
 
