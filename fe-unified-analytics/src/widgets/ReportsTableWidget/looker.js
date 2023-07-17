@@ -53,35 +53,38 @@ looker.plugins.visualizations.add({
 
     console.log("query response reports table widget", queryResponse)
 
-    const { dimensionTargetKey, dimensionValueKey, metricsTargetKey, metricsValueKey, dimensionColumnKey } = configs
+    if (!!configs) {
+      const { dimensionTargetKey, dimensionValueKey, metricsTargetKey, metricsValueKey, dimensionColumnKey } = configs
 
-    let dimensions = [], metrics = []
-    if (!!queryResponse?.[dimensionTargetKey[0]]?.[dimensionTargetKey[1]]?.length) {
-      dimensions = queryResponse[dimensionTargetKey[0]][dimensionTargetKey[1]].map(item => ({
-        label: item[dimensionValueKey],
-        dataTargetKey: item[dimensionColumnKey],
-        dataValueKey: "value"
-      }))
+      let dimensions = [], metrics = []
+      if (!!queryResponse?.[dimensionTargetKey[0]]?.[dimensionTargetKey[1]]?.length) {
+        dimensions = queryResponse[dimensionTargetKey[0]][dimensionTargetKey[1]].map(item => ({
+          label: item[dimensionValueKey],
+          dataTargetKey: item[dimensionColumnKey],
+          dataValueKey: "value"
+        }))
+      }
+      if (!!queryResponse[metricsTargetKey].length) {
+        metrics = queryResponse[metricsTargetKey].map(item => ({
+          label: item[metricsValueKey],
+          dataTargetKey: item[columnTargetKey],
+          dataValueKey: "value"
+        }))
+      }
+
+      console.log("Dimension config in reports table widget", dimensions)
+      console.log("Metrics config in reports table widget", metrics)
+
+      this.chart = ReactDOM.render(
+        <div style={{ width: "100%" }}>
+          <FontStyles />
+          <GlobalStyle />
+          <ReportsTableWidget data={data} dimensions={dimensions} metrics={metrics} config={configs} />
+        </div>,
+        this._textElement
+      );
     }
-    if (!!queryResponse[metricsTargetKey].length) {
-      metrics = queryResponse[metricsTargetKey].map(item => ({
-        label: item[metricsValueKey],
-        dataTargetKey: item[columnTargetKey],
-        dataValueKey: "value"
-      }))
-    }
 
-    console.log("Dimension config in reports table widget", dimensions)
-    console.log("Metrics config in reports table widget", metrics)
-
-    this.chart = ReactDOM.render(
-      <div style={{ width: "100%" }}>
-        <FontStyles />
-        <GlobalStyle />
-        <ReportsTableWidget data={data} dimensions={dimensions} metrics={metrics} config={config} />
-      </div>,
-      this._textElement
-    );
 
     done();
   },

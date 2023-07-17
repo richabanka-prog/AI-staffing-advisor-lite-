@@ -16,7 +16,7 @@ const ReportsTableWidget = ({
   const [page, setPage] = useState(1)
 
   const columns = useMemo(() => {
-    if (!dimensions.length || !metrics.length || !config) return []
+    if (!dimensions?.length || !metrics?.length || !config) return []
 
     return [
       ...dimensions.map((item, index) => ({
