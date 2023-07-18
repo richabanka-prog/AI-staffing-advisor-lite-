@@ -9,19 +9,14 @@ const Table = ({ data, columns, fillEmptyRows = false, maxRows = 10 }) => (
     <table>
       <thead>
         <tr>
-          {columns.map((column, index) => {
-            const key = !!column ? index : column;
+          {columns.map((column, i) => {
+            const key = !!column ? i : column;
             return typeof column === "string" && !!column ? (
-              <td
-                className={`col-head ${index > 0 && "right-aligned"}`}
-                key={key}
-              >
+              <td className="col-head" key={key}>
                 <span className="Table__title">{column}</span>
               </td>
             ) : (
-              <td key={key} className={index > 0 && "right-aligned"}>
-                {column}
-              </td>
+              <td key={key}>{column}</td>
             );
           })}
         </tr>
@@ -30,8 +25,8 @@ const Table = ({ data, columns, fillEmptyRows = false, maxRows = 10 }) => (
         {!!data?.length &&
           data.map(({ id, elements }) => (
             <tr key={id}>
-              {elements.map(({ id: uuid, element }, index) => (
-                <td key={uuid} className={index > 0 && "right-aligned"}>
+              {elements.map(({ id: uuid, element }) => (
+                <td key={uuid}>
                   {typeof element === "string" ||
                   typeof element === "number" ? (
                     <span className="Table__text">{element}</span>
