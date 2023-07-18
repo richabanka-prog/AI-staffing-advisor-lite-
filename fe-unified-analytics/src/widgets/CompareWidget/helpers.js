@@ -132,9 +132,9 @@ export const constructChart = (
           y:
             item[valueKey1].value && item[valueKey2].value
               ? item[valueKey1].value /
-                (valueKey2.includes("CTA")
-                  ? Number(item[valueKey2].rendered.split("%")[0])
-                  : item[valueKey2].value)
+              (valueKey2.includes("CTA")
+                ? Number(item[valueKey2].rendered.split("%")[0])
+                : item[valueKey2].value)
               : 0,
         })),
       },
@@ -148,7 +148,7 @@ export const constructChart = (
       height: 250,
       panning: true,
       panKey: "shift",
-      zoomType: 'x'
+      zoomType: "x",
     },
     credits: {
       enabled: false,
@@ -258,8 +258,8 @@ export const constructChart = (
         },
       },
       column: {
-        maxPointWidth: 40
-      }
+        maxPointWidth: 40,
+      },
     },
   };
 };
