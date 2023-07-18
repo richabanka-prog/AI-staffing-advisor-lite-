@@ -81,6 +81,8 @@ const getColumnHead = (filters, column) => {
 const TableWidget = ({ data, config, filters, labels }) => {
   const [page, setPage] = useState(1);
 
+  console.log("data, config, filters, labels", data, config, filters, labels);
+
   useEffect(() => {
     console.time("perf::table-start");
   }, []);
