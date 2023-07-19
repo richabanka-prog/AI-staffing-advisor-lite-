@@ -60,6 +60,7 @@ const PerformanceMetrics = ({
 
   const getCampaignElement = useCallback(
     (data) => {
+      console.log("data, options", data, options);
       return (
         <Campaign
           active={
@@ -80,6 +81,7 @@ const PerformanceMetrics = ({
               onGlobalFilterChange({
                 [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.campaignId,
               });
+              return;
             }
             if (
               onGlobalFilterChange &&

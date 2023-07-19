@@ -82,8 +82,6 @@ looker.plugins.visualizations.add({
       labels = queryResponse.fields.measures.map((item) => item?.label);
     }
 
-    console.log("data, config, filters, labels", data, config, filters, labels);
-
     console.log("labels in table widget", labels);
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
