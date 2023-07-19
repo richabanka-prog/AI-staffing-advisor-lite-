@@ -60,7 +60,6 @@ const PerformanceMetrics = ({
 
   const getCampaignElement = useCallback(
     (data) => {
-      console.log("data, options", data, options);
       return (
         <Campaign
           active={
@@ -72,6 +71,7 @@ const PerformanceMetrics = ({
               .includes("job group")
           }
           onClick={() => {
+            console.log("data, options", data, options);
             if (
               onGlobalFilterChange &&
               !!options?.mainDashboardFilter
