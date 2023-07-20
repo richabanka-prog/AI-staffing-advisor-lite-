@@ -32,6 +32,7 @@ const ProfileLogo = ({
   supportedCurrencies,
   primaryCurrency,
   timezone,
+  onCurrencyChange
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
@@ -90,6 +91,7 @@ const ProfileLogo = ({
       ...Object.fromEntries([...searchParams]),
       [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currencyKey,
     });
+    onCurrencyChange(currencyKey)
   };
 
   const isSelectedCurrency = (currencyKey) => {

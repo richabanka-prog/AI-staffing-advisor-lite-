@@ -1113,5 +1113,6 @@ export const ADVANCED_FILTER_MAP = [
   { key: "Publisher type", filter: "reports_performance.publisher_bid_type_filter" },
   { key: "date", filter: "reports_performance.date_filter" },
   { key: "metrics", filter: "reports_performance.attribute" },
-  { key: "dimensions", filter: "" }
+  { key: "dimensions", filter: "" },
+  { key: "currency", filter: "reports_performance.currency_rate" }
 ]

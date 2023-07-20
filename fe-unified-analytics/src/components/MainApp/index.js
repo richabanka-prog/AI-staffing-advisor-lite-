@@ -88,6 +88,7 @@ function MainApp() {
   const [primaryCurrency, setPrimaryCurrency] = useState(CURRENCY_KEYS.DOLLAR);
   const [entityCountData, setEntityCountData] = useState(null);
   const [timezone, setTimezone] = useState(null);
+  const [currency, setCurrency] = useState(CURRENCY_KEYS.DOLLAR)
 
   const {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
@@ -112,6 +113,7 @@ function MainApp() {
     setEmbedURL(lookerEmbedData.embedUrl);
     setDashboards(lookerEmbedData.dashboards);
     setPrimaryCurrency(lookerEmbedData.primaryCurrency.toLowerCase());
+    setCurrency(lookerEmbedData.primaryCurrency.toLowerCase())
     setTimezone(lookerEmbedData.timezone);
   }
 
@@ -293,6 +295,7 @@ function MainApp() {
         supportedCurrencies={supportedCurrencies}
         primaryCurrency={primaryCurrency}
         timezone={timezone}
+        onCurrencyChange={(cur) => setCurrency(cur)}
       />
       <Wrapper>
         <Sidebar />
@@ -307,7 +310,7 @@ function MainApp() {
               setIsFilterUpdated={setIsFilterUpdated}
               entityCountData={entityCountData}
             />} />
-            <Route path="/reports/*" element={<Reports />} />
+            <Route path="/reports/*" element={<Reports currency={currency} />} />
             <Route path="/*" element={<MainContent
               embedURL={embedURL}
               lookerFilter={lookerFilter}

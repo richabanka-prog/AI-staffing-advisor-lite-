@@ -107,7 +107,9 @@ const parseFilterExpressions = ({ key, matcher, value }) => {
   }
 }
 
-const Reports = () => {
+const Reports = ({
+  currency
+}) => {
   let [searchParams, setSearchParams] = useSearchParams();
   const [look, setLook] = useState(null)
   const [metricKeys, setMetricKeys] = useState([])
@@ -168,63 +170,67 @@ const Reports = () => {
   }
 
   useEffect(() => {
-    console.log("Initialising reports table look")
-    let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
-    lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
-    console.log("initialising view more reports table dashboard")
-    console.time("perf::look:init")
-    LookerEmbedSDK.init(lookerUrl);
-    LookerEmbedSDK.createLookWithId("211")
-      .withFilters({
-        // "reports_performance.publisher_name_filter": "%Snag%",
-        // "reports_performance.attribute": "Clicks,Applies,Apply Starts,Spend",
-        // "reports_performance.fields": "Campaign",
-        // "fields": "reports_performance.agency_id,reports_performance.attribute_values,reports_performance.attribute",
-        // "pivots": "reports_performance.attribute"
-      })
-      .withParams({
-        show_title: false,
-        // "f[reports_performance.fields]": "reports_performance.agency_id,reports_performance.campaign_id",
-        // "fields": ["reports_performance.client_id"]
-        // ...lookFilters
-        // "f[reports_performance.agency_id]": "%ade%",
-        // "f[reports_performance.agency_id_filter]": "%uber%"
-        // "f[fields]": "reports_performance.agency_id,reports_performance.attribute_values,reports_performance.attribute",
-        // "f[pivots]": "reports_performance.attribute"
-        // ...finalFilters
-      })
-      .appendTo(document.getElementById("performance-reports-table-look"))
-      .withClassName("performance-reports-table-iframe")
-      .on("look:run:start", () => {
-        console.log("look run started")
-        console.time("perf::look:run")
-      })
-      .on("look:run:complete", () => {
-        console.log('look run complete')
-        console.timeEnd("perf::look:run")
-        toggleLookSetup(true)
-      })
-      .on("look:edit:start", () => {
-        console.log("look edit started")
-      })
-      .on("look:edit:cancel", () =>
-        console.log("look edit cancel")
-      )
-      .on("look:save:complete", () => {
-        console.log("look save complete")
-      })
-      .on("look:delete:complete", () =>
-        console.log("look delete complete")
-      )
-      .build()
-      .connect()
-      .then((l) => {
-        setLook(l)
-      })
-      .catch((error) => {
-        console.error("An unexpected error occurred", error);
-      });
-  }, [])
+    if (!!currency && !look) {
+      console.log("Initialising reports table look")
+      let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
+      lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
+      console.log("initialising view more reports table dashboard")
+      console.log("currency", currency)
+      console.time("perf::look:init")
+      LookerEmbedSDK.init(lookerUrl);
+      LookerEmbedSDK.createLookWithId("211")
+        .withFilters({
+          "reports_performance.currency_rate": currency
+          // "reports_performance.publisher_name_filter": "%Snag%",
+          // "reports_performance.attribute": "Clicks,Applies,Apply Starts,Spend",
+          // "reports_performance.fields": "Campaign",
+          // "fields": "reports_performance.agency_id,reports_performance.attribute_values,reports_performance.attribute",
+          // "pivots": "reports_performance.attribute"
+        })
+        .withParams({
+          show_title: false,
+          // "f[reports_performance.fields]": "reports_performance.agency_id,reports_performance.campaign_id",
+          // "fields": ["reports_performance.client_id"]
+          // ...lookFilters
+          // "f[reports_performance.agency_id]": "%ade%",
+          // "f[reports_performance.agency_id_filter]": "%uber%"
+          // "f[fields]": "reports_performance.agency_id,reports_performance.attribute_values,reports_performance.attribute",
+          // "f[pivots]": "reports_performance.attribute"
+          // ...finalFilters
+        })
+        .appendTo(document.getElementById("performance-reports-table-look"))
+        .withClassName("performance-reports-table-iframe")
+        .on("look:run:start", () => {
+          console.log("look run started")
+          console.time("perf::look:run")
+        })
+        .on("look:run:complete", () => {
+          console.log('look run complete')
+          console.timeEnd("perf::look:run")
+          toggleLookSetup(true)
+        })
+        .on("look:edit:start", () => {
+          console.log("look edit started")
+        })
+        .on("look:edit:cancel", () =>
+          console.log("look edit cancel")
+        )
+        .on("look:save:complete", () => {
+          console.log("look save complete")
+        })
+        .on("look:delete:complete", () =>
+          console.log("look delete complete")
+        )
+        .build()
+        .connect()
+        .then((l) => {
+          setLook(l)
+        })
+        .catch((error) => {
+          console.error("An unexpected error occurred", error);
+        });
+    }
+  }, [currency, look])
 
   useEffect(() => {
     console.log("filters change effect", lookFilters)
@@ -248,6 +254,11 @@ const Reports = () => {
     };
     fetchData();
   }, [])
+
+  useEffect(() => {
+    const filterKey = ADVANCED_FILTER_MAP.find(item => item.key === "currency").filter
+    setLookFilters(lf => ({ ...lf, [filterKey]: currency }))
+  }, [currency])
 
   return (
     <ReportsContainer>

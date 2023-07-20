@@ -23,17 +23,29 @@ const ReportsTableWidget = ({
     return [
       ...dimensions.map((item, index) => ({
         header: item.label,
-        accessorFn: (row) => row[item.dataTargetKey][item.dataValueKey],
+        accessorFn: (row) => row[item.dataTargetKey]?.[item.dataValueKey] || "",
         id: `${JSON.stringify(item)} - ${index}`,
         backgroundColor: "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
-        cell: (cell) => `${formatTableData(cell.getValue(), "$", cell.column.columnDef.header)}`,
+        cell: (cell) => {
+          const formatted = `${formatTableData(cell.getValue(), "$", cell.column.columnDef.header)}`
+          if (typeof cell.getValue() === "number") {
+            return <div style={{ textAlign: "right" }}>{formatted}</div>
+          }
+          return formatted
+        },
       })),
       ...metrics.map((item, index) => ({
         header: item.label,
-        accessorFn: (row) => row[config.metricsDataTargetKey][item.dataTargetKey][item.dataValueKey],
+        accessorFn: (row) => row[config.metricsDataTargetKey]?.[item.dataTargetKey]?.[item.dataValueKey] || "",
         id: `${JSON.stringify(item)} - ${index}`,
         backgroundColor: "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
-        cell: (cell) => `${formatTableData(cell.getValue(), "$", cell.column.columnDef.header)}`,
+        cell: (cell) => {
+          const formatted = `${formatTableData(cell.getValue(), "$", cell.column.columnDef.header)}`
+          if (typeof cell.getValue() === "number") {
+            return <div style={{ textAlign: "right" }}>{formatted}</div>
+          }
+          return formatted
+        },
       }))
     ]
   }, [dimensions, metrics, config])
