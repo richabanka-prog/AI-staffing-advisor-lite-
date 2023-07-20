@@ -1,6 +1,8 @@
 import {
   CURRENCY_KEYS,
   CURRENCY_SIGN_TO_KEY_MAP,
+  CURRENCY_SIGNS,
+  UNITS_CONFIG
 } from "../constants/AppConstants";
 
 export const formatNumber = (num) => {
@@ -113,3 +115,28 @@ export const getCurrencyKey = (data) => {
   }
   return CURRENCY_KEYS.DOLLAR;
 };
+
+const parseCurrency = (symbol) => {
+  const sign = [...Object.entries(CURRENCY_SIGNS)].find(([key, value]) => value === symbol)
+  const key = CURRENCY_KEYS[sign[0]]
+  return key
+}
+
+export const formatTableData = (value, currency, column) => {
+  if (!value && value !== 0) return "-"
+  if (typeof value === "string") return value
+  if (!column) return value
+
+  const type = UNITS_CONFIG.find(item => column.toLocaleLowerCase().includes(item.name))?.type
+  switch (type) {
+    case "currency": {
+      return formatNumberThousandSeparated(value, parseCurrency(currency))
+    }
+    case "percentage": {
+      return `${formatNumberThousandSeparatedWithoutCurrency(value)}%`
+    }
+    default: {
+      return formatNumberThousandSeparatedWithoutCurrency(value);
+    }
+  }
+}

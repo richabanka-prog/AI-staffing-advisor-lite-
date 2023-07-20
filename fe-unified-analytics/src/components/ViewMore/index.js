@@ -178,103 +178,10 @@ const ViewMore = ({
   }, [lookerFilters, dashboard])
 
   useEffect(() => {
-    async function listener(event) {
+    function listener(event) {
       console.log("view more event", event)
       if (event.data?.type === "viewMoreFilters") {
         console.log("Filter change", event.data)
-        // Fetch the Looker API endpoint URL
-        let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
-        lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
-        console.log({ lookerUrl })
-        const lookerApiUrl = `${lookerUrl}/api/4.0`;
-        console.log({ lookerApiUrl })
-
-        // Set up the API request headers
-        const headers = {
-          'Content-Type': 'application/json',
-          'Access-Control-Allow-Origin': '*'
-        };
-
-        // Make the API call using Fetch or your preferred HTTP library
-        fetch(`${lookerApiUrl}/looks/58/run/json`, { headers })
-          .then((response) => {
-            if (response.ok) {
-              console.log("response ok", { response })
-              response.json().then(json => {
-                console.log("repsonse json", { json })
-              })
-            } else {
-              throw new Error('Failed to fetch Look data');
-            }
-          })
-          .then((lookData) => {
-            // Handle the response data
-            console.log('Look data:', lookData);
-          })
-          .catch((error) => {
-            console.error('API call failed:', error);
-          });
-
-
-
-
-
-
-
-
-
-
-        const clientId = 'npZ6jvHPJZqPCmzw6cBp';
-        const clientSecret = '46zK9P4xtPYBxzZ2Dz7PFS8y';
-
-        // Fetch the access token using client credentials
-        const response = await fetch(`${lookerUrl}/api/4.0/login`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            client_id: clientId,
-            client_secret: clientSecret,
-          }),
-        });
-
-        if (response.ok) {
-          const { access_token } = await response.json();
-          console.log({ access_token })
-          // Make an API call to Looker to fetch the data for the Look
-          const lookResponse = await fetch(`${lookerUrl}/api/4.0/looks/58/run/json`, {
-            headers: {
-              Authorization: `Bearer ${access_token}`,
-            },
-          });
-
-          if (lookResponse.ok) {
-            // Extract the content-disposition header to get the file name
-            const contentDisposition = lookResponse.headers.get('content-disposition');
-            const fileName = contentDisposition
-              ? contentDisposition.split('filename=')[1].replace(/"/g, '')
-              : 'my_report.csv'; // Default file name if not provided
-
-            // Convert the response body to blob
-            const blob = await lookResponse.blob();
-
-            // Create a temporary download link
-            const downloadLink = document.createElement('a');
-            downloadLink.href = URL.createObjectURL(blob);
-            downloadLink.download = fileName;
-
-            // Trigger the download
-            downloadLink.click();
-
-            // Clean up the temporary download link
-            URL.revokeObjectURL(downloadLink.href);
-          } else {
-            console.error('Failed to fetch Look data:', lookResponse.statusText);
-          }
-        } else {
-          console.error('Failed to obtain access token:', response.statusText);
-        }
         setLookerFilters(lf => ({
           ...lf,
           ...event?.data?.payload,

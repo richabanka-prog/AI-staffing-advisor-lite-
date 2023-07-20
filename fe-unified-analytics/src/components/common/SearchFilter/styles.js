@@ -6,7 +6,6 @@ export const SearchFilterContainer = styled.div`
   box-shadow: 0px 5px 5px 0px #00000033;
   box-shadow: 0px 3px 14px 0px #0000001F;
   box-shadow: 0px 8px 10px 0px #00000024;
-
 `
 export const DropdownSearch = styled.div`
   padding: 0.6rem 1rem;

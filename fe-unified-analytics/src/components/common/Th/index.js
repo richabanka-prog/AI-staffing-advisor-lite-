@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 
 import {
   ThContainer,
@@ -11,6 +11,8 @@ import sort from '../../../assets/icons/up-down.svg'
 import sorting from '../../../assets/icons/sorting.svg'
 
 import OptionsList from '../OptionsList';
+
+import useOnClickOutside from '../../../utils/useOnClickOutside';
 
 const OPTIONS = [
   { id: 1, title: "Freeze" },
@@ -26,6 +28,7 @@ const Th = ({
   ...props
 }) => {
   const [isOptionsOpen, toggleOptions] = useState(false)
+  const optionsRef = useRef(null)
 
   const getSortSrc = (state) => {
     switch (state) {
@@ -42,6 +45,10 @@ const Th = ({
     onOptionSelect(opt)
     toggleOptions(false)
   }
+
+  useOnClickOutside(optionsRef, () => {
+    toggleOptions(false)
+  });
 
   return (
     <ThContainer isPinned={isPinned} {...props}>
@@ -73,8 +80,9 @@ const Th = ({
       {
         isOptionsOpen && (
           <OptionsList
+            ref={optionsRef}
             className="OptionsPosition"
-            options={OPTIONS}
+            options={OPTIONS.map(item => (item.title === "Freeze" && isPinned) ? ({ ...item, title: "Unfreeze" }) : item)}
             onSelect={handleOptionSelect}
           />
         )

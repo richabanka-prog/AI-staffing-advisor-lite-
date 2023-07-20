@@ -33,6 +33,7 @@
   },
   "devDependencies": {
     "file-loader": "^6.2.0",
+    "html-webpack-plugin": "^5.5.1",
     "url-loader": "^4.1.1",
     "webpack": "^5.75.0",
     "webpack-cli": "^5.0.1"
@@ -46,6 +47,7 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "build-vis": "webpack --config webpack.config.js",
+    "start-local": "webpack-dev-server --config webpack.dev.config.js --mode development --open --hot --https",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },

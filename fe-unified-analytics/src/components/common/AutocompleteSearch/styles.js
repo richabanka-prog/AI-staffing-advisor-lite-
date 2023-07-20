@@ -10,6 +10,8 @@ export const AutocompleteContainer = styled.div`
   min-width: 25vw;
   display: flex;
   flex-direction: column;
+  cursor: default;
+  border: 1px solid #CED4DA;
 `
 export const Header = styled.div`
   font-size: 1.1rem;
@@ -40,15 +42,15 @@ export const Footer = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
 `
 export const Submit = styled.span`
   font-size: 0.9rem;
   font-weight: 500;
   color: #3F51B5;
-  cursor: pointer;
 `
 export const FilterName = styled.div`
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: ${props => props.selected ? "600" : "400"};
   color: #252F3F;
   cursor: pointer;

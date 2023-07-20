@@ -2,7 +2,8 @@ import styled from "styled-components";
 
 export const SearchBoxContainer = styled.div`
   padding: 0.5rem 1.5rem;
-  border-top: 1px solid #E8E8E8;
+  border: 1px solid #E8E8E8;
+  border-bottom: none;
   display: flex;
   align-items: center;
   flex: 1;

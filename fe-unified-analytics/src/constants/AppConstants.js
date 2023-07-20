@@ -1006,3 +1006,112 @@ export const REPORTS_TABLE_CONFIG = {
   metricsDataTargetKey: "reports_performance.attribute_values",
   metricsDataValueKey: "value"
 }
+
+export const REPORTS_DIMENSION_OPTIONS = [
+  {
+    title: "Client",
+    options: [
+      { id: 1, name: "Client name" },
+      { id: 2, name: "Client ID" }
+    ]
+  },
+  {
+    title: "Campaign",
+    options: [
+      { id: 3, name: "Campaign name" },
+      { id: 4, name: "Campaign ID" }
+    ]
+  },
+  {
+    title: "Job group",
+    options: [
+      { id: 5, name: "Job group name" },
+      { id: 6, name: "Job group ID" }
+    ]
+  },
+  {
+    title: "Publisher",
+    options: [
+      { id: 7, name: "Publisher name" },
+      { id: 8, name: "Publisher ID" }
+    ]
+  },
+  {
+    title: "Date",
+    options: [
+      { id: 10, name: "Day wise" },
+      { id: 11, name: "Week wise" },
+      { id: 12, name: "Month wise" }
+    ]
+  }
+]
+
+export const REPORTS_METRIC_GROUPS = [
+  {
+    title: "Clicks",
+    options: [
+      "Total Bot Clicks",
+      "Total Clicks",
+      "Latent Clicks",
+      "Foreign Clicks",
+      "Bot Clicks",
+      "Clicks",
+      "CPC",
+      "CTA",
+      "Duplicate Clicks",
+    ]
+  },
+  {
+    title: "Applies",
+    options: [
+      "Applies",
+      "Apply Starts",
+      "Total Applies",
+      "Total Apply Starts",
+      "Avg Apply Duration(mins)",
+      "CPA",
+    ]
+  },
+  {
+    title: "Hires",
+    options: [
+      "ATH",
+      "CPH",
+      "Hires",
+      "Background Check"
+    ]
+  },
+  {
+    title: "Spend",
+    options: ["Spend"]
+  },
+  {
+    title: "Job detail",
+    options: [
+      "Sponsored Jobs Count",
+      "Total Jobs Count"
+    ]
+  }
+]
+
+export const PUBLISYER_TYPES = [
+  { id: 1, name: "CPS" },
+  { id: 2, name: "CPC" },
+  { id: 3, name: "CPJ" },
+  { id: 4, name: "ORGANIC" },
+  { id: 5, name: "PPP" },
+  { id: 6, name: "Organic" },
+  { id: 7, name: "CPA" },
+  { id: 8, name: "TARGET_CPA" },
+  { id: 9, name: "FLAT_CPC" },
+]
+
+export const ADVANCED_FILTER_MAP = [
+  { key: "Campaign name", filter: "reports_performance.campaign_filter" },
+  { key: "Job group name", filter: "reports_performance.jg_filter" },
+  { key: "Publisher name", filter: "reports_performance.publisher_name_filter" },
+  { key: "Publisher type", filter: "reports_performance.publisher_bid_type_filter" },
+  { key: "date", filter: "reports_performance.date_filter" },
+  { key: "metrics", filter: "reports_performance.attribute" },
+  { key: "dimensions", filter: "" }
+]

@@ -6,6 +6,8 @@ import DataTable from "../../components/common/DataTable";
 import SearchBox from "../../components/common/SearchBox";
 import Pagination from "../../components/common/Pagination";
 
+import { formatTableData } from '../../utils/helpers'
+
 const ReportsTableWidget = ({
   data,
   dimensions,
@@ -21,15 +23,17 @@ const ReportsTableWidget = ({
     return [
       ...dimensions.map((item, index) => ({
         header: item.label,
-        accessorFn: (row) => `${row[item.dataTargetKey][item.dataValueKey]}`,
+        accessorFn: (row) => row[item.dataTargetKey][item.dataValueKey],
         id: `${JSON.stringify(item)} - ${index}`,
-        backgroundColor: "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)"
+        backgroundColor: "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
+        cell: (cell) => `${formatTableData(cell.getValue(), "$", cell.column.columnDef.header)}`,
       })),
       ...metrics.map((item, index) => ({
         header: item.label,
-        accessorFn: (row) => `${row[config.metricsDataTargetKey][item.dataTargetKey][item.dataValueKey]}`,
-        id: `${JSON.stringify(item)}-${index}`,
-        backgroundColor: "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)"
+        accessorFn: (row) => row[config.metricsDataTargetKey][item.dataTargetKey][item.dataValueKey],
+        id: `${JSON.stringify(item)} - ${index}`,
+        backgroundColor: "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
+        cell: (cell) => `${formatTableData(cell.getValue(), "$", cell.column.columnDef.header)}`,
       }))
     ]
   }, [dimensions, metrics, config])

@@ -10,6 +10,7 @@ export const ThContainer = styled.div`
   color: #374151;
   padding: 0.6rem 0 0.6rem 1rem;
   position: ${props => props.isPinned ? "sticky" : "relative"};
+  white-space: nowrap;
 
   .OptionsPosition {
     position: absolute;

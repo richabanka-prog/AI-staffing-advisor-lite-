@@ -42752,623 +42752,499 @@ export const COUNTRY_LIST = [
 export const REPORTS_TABLE = [
     {
         "reports_performance.agency_id": {
-            "value": "uber"
+            "value": "ripple"
         },
         "reports_performance.client_id": {
-            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
-            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
+            "value": "06823c01-3768-4c69-b7a0-e480edcf23f6",
+            "filterable_value": "\"06823c01-3768-4c69-b7a0-e480edcf23f6\""
         },
         "reports_performance.client": {
-            "value": "Uber"
+            "value": "TAG - Modis - USA",
+            "filterable_value": "\"TAG - Modis - USA\""
         },
         "reports_performance.campaign_id": {
-            "value": "5f3c99d2-4e6f-4e1a-a345-690cee25b63e",
-            "filterable_value": "\"5f3c99d2-4e6f-4e1a-a345-690cee25b63e\""
+            "value": "c6a825d2-9202-4c55-a0d9-ad8992cc93ae",
+            "filterable_value": "\"c6a825d2-9202-4c55-a0d9-ad8992cc93ae\""
         },
         "reports_performance.campaign": {
-            "value": "USA - Tier 4",
-            "filterable_value": "\"USA - Tier 4\""
+            "value": "USA"
         },
         "reports_performance.jg_id": {
-            "value": "2272d075-66b3-4a00-a108-2be406b0bc59",
-            "filterable_value": "\"2272d075-66b3-4a00-a108-2be406b0bc59\""
+            "value": "eaba8d75-9afe-4780-8748-7de5425dffc1",
+            "filterable_value": "\"eaba8d75-9afe-4780-8748-7de5425dffc1\""
         },
         "reports_performance.jg": {
-            "value": "US-FresnoCA",
-            "filterable_value": "\"US-FresnoCA\""
+            "value": "Hot Jobs - Modis",
+            "filterable_value": "\"Hot Jobs - Modis\""
+        },
+        "reports_performance.date": {
+            "value": "2023-07-01"
         },
         "reports_performance.publisher_id": {
-            "value": "JAX"
+            "value": "Neuvoo_EU",
+            "filterable_value": "\"Neuvoo_EU\""
+        },
+        "reports_performance.day_of_week": {
+            "value": "2023-06-26 - 2023-07-02",
+            "filterable_value": "\"2023-06-26 - 2023-07-02\""
         },
         "reports_performance.publisher_name": {
-            "value": "JoveoExchange"
+            "value": "Talent.com CPC USD - Indv.",
+            "filterable_value": "\"Talent.com CPC USD - Indv.\""
         },
         "reports_performance.month": {
             "value": "Jul"
         },
-        "reports_performance.day_of_week": {
-            "value": "Thu"
-        },
-        "reports_performance.date": {
-            "value": "2023-07-13"
-        },
         "reports_performance.attribute_values": {
             "Applies": {
-                "value": 1,
-                "filterable_value": "1.0"
-            },
-            "Clicks": {
-                "value": 1,
-                "filterable_value": "1.0"
-            },
-            "Spend": {
-                "value": null,
-                "filterable_value": "NULL"
-            }
-        }
-    },
-    {
-        "reports_performance.agency_id": {
-            "value": "uber"
-        },
-        "reports_performance.client_id": {
-            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
-            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
-        },
-        "reports_performance.client": {
-            "value": "Uber"
-        },
-        "reports_performance.campaign_id": {
-            "value": "5f3c99d2-4e6f-4e1a-a345-690cee25b63e",
-            "filterable_value": "\"5f3c99d2-4e6f-4e1a-a345-690cee25b63e\""
-        },
-        "reports_performance.campaign": {
-            "value": "USA - Tier 4",
-            "filterable_value": "\"USA - Tier 4\""
-        },
-        "reports_performance.jg_id": {
-            "value": "53ca101b-87e9-4d3a-a8f3-43a6b720ef4e",
-            "filterable_value": "\"53ca101b-87e9-4d3a-a8f3-43a6b720ef4e\""
-        },
-        "reports_performance.jg": {
-            "value": "US-SpringfieldIL",
-            "filterable_value": "\"US-SpringfieldIL\""
-        },
-        "reports_performance.publisher_id": {
-            "value": "Talroo_CPC_USD",
-            "filterable_value": "\"Talroo_CPC_USD\""
-        },
-        "reports_performance.publisher_name": {
-            "value": "Talroo"
-        },
-        "reports_performance.month": {
-            "value": "Jul"
-        },
-        "reports_performance.day_of_week": {
-            "value": "Thu"
-        },
-        "reports_performance.date": {
-            "value": "2023-07-13"
-        },
-        "reports_performance.attribute_values": {
-            "Applies": {
-                "value": 1,
-                "filterable_value": "1.0"
-            },
-            "Clicks": {
                 "value": 2,
                 "filterable_value": "2.0"
             },
-            "Spend": {
-                "value": 9.65
-            }
-        }
-    },
-    {
-        "reports_performance.agency_id": {
-            "value": "uber"
-        },
-        "reports_performance.client_id": {
-            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
-            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
-        },
-        "reports_performance.client": {
-            "value": "Uber"
-        },
-        "reports_performance.campaign_id": {
-            "value": "5f3c99d2-4e6f-4e1a-a345-690cee25b63e",
-            "filterable_value": "\"5f3c99d2-4e6f-4e1a-a345-690cee25b63e\""
-        },
-        "reports_performance.campaign": {
-            "value": "USA - Tier 4",
-            "filterable_value": "\"USA - Tier 4\""
-        },
-        "reports_performance.jg_id": {
-            "value": "53ea3696-1144-4c3b-a5c7-191a787caff9",
-            "filterable_value": "\"53ea3696-1144-4c3b-a5c7-191a787caff9\""
-        },
-        "reports_performance.jg": {
-            "value": "US-WichitaKS",
-            "filterable_value": "\"US-WichitaKS\""
-        },
-        "reports_performance.publisher_id": {
-            "value": "Talroo_CPC_USD",
-            "filterable_value": "\"Talroo_CPC_USD\""
-        },
-        "reports_performance.publisher_name": {
-            "value": "Talroo"
-        },
-        "reports_performance.month": {
-            "value": "Jul"
-        },
-        "reports_performance.day_of_week": {
-            "value": "Thu"
-        },
-        "reports_performance.date": {
-            "value": "2023-07-13"
-        },
-        "reports_performance.attribute_values": {
-            "Applies": {
-                "value": 1,
-                "filterable_value": "1.0"
+            "Apply Starts": {
+                "value": 7,
+                "filterable_value": "7.0"
             },
-            "Clicks": {
-                "value": 1,
-                "filterable_value": "1.0"
-            },
-            "Spend": {
-                "value": 5,
-                "filterable_value": "5.0"
-            }
-        }
-    },
-    {
-        "reports_performance.agency_id": {
-            "value": "uber"
-        },
-        "reports_performance.client_id": {
-            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
-            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
-        },
-        "reports_performance.client": {
-            "value": "Uber"
-        },
-        "reports_performance.campaign_id": {
-            "value": "5f3c99d2-4e6f-4e1a-a345-690cee25b63e",
-            "filterable_value": "\"5f3c99d2-4e6f-4e1a-a345-690cee25b63e\""
-        },
-        "reports_performance.campaign": {
-            "value": "USA - Tier 4",
-            "filterable_value": "\"USA - Tier 4\""
-        },
-        "reports_performance.jg_id": {
-            "value": "8b507311-b343-4419-961b-f0d2c4f46adf",
-            "filterable_value": "\"8b507311-b343-4419-961b-f0d2c4f46adf\""
-        },
-        "reports_performance.jg": {
-            "value": "US-AtlantaGA",
-            "filterable_value": "\"US-AtlantaGA\""
-        },
-        "reports_performance.publisher_id": {
-            "value": "JAX"
-        },
-        "reports_performance.publisher_name": {
-            "value": "JoveoExchange"
-        },
-        "reports_performance.month": {
-            "value": "Jul"
-        },
-        "reports_performance.day_of_week": {
-            "value": "Thu"
-        },
-        "reports_performance.date": {
-            "value": "2023-07-13"
-        },
-        "reports_performance.attribute_values": {
-            "Applies": {
-                "value": 1,
-                "filterable_value": "1.0"
-            },
-            "Clicks": {
+            "Avg Apply Duration(mins)": {
                 "value": 5,
                 "filterable_value": "5.0"
             },
+            "Bot Clicks": {
+                "value": 39,
+                "filterable_value": "39.0"
+            },
+            "Clicks": {
+                "value": 422,
+                "filterable_value": "422.0"
+            },
+            "CPA": {
+                "value": 159.63125000000002
+            },
+            "CPC": {
+                "value": 0.7565462085308058
+            },
+            "CTA": {
+                "value": 0.004739
+            },
+            "Duplicate Clicks": {
+                "value": 2,
+                "filterable_value": "2.0"
+            },
+            "Foreign Clicks": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Latent Clicks": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
             "Spend": {
-                "value": 28.34722222222222
+                "value": 319.26250000000005
+            },
+            "Sponsored Jobs Count": {
+                "value": 342,
+                "filterable_value": "342.0"
+            },
+            "Total Jobs Count": {
+                "value": 342,
+                "filterable_value": "342.0"
             }
         }
     },
     {
         "reports_performance.agency_id": {
-            "value": "uber"
+            "value": "ripple"
         },
         "reports_performance.client_id": {
-            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
-            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
+            "value": "06823c01-3768-4c69-b7a0-e480edcf23f6",
+            "filterable_value": "\"06823c01-3768-4c69-b7a0-e480edcf23f6\""
         },
         "reports_performance.client": {
-            "value": "Uber"
+            "value": "TAG - Modis - USA",
+            "filterable_value": "\"TAG - Modis - USA\""
         },
         "reports_performance.campaign_id": {
-            "value": "5f3c99d2-4e6f-4e1a-a345-690cee25b63e",
-            "filterable_value": "\"5f3c99d2-4e6f-4e1a-a345-690cee25b63e\""
+            "value": "c6a825d2-9202-4c55-a0d9-ad8992cc93ae",
+            "filterable_value": "\"c6a825d2-9202-4c55-a0d9-ad8992cc93ae\""
         },
         "reports_performance.campaign": {
-            "value": "USA - Tier 4",
-            "filterable_value": "\"USA - Tier 4\""
+            "value": "USA"
         },
         "reports_performance.jg_id": {
-            "value": "bf583e47-295d-4cf7-b75e-9f2a84f0acc2",
-            "filterable_value": "\"bf583e47-295d-4cf7-b75e-9f2a84f0acc2\""
+            "value": "eaba8d75-9afe-4780-8748-7de5425dffc1",
+            "filterable_value": "\"eaba8d75-9afe-4780-8748-7de5425dffc1\""
         },
         "reports_performance.jg": {
-            "value": "US-PhoenixAZ",
-            "filterable_value": "\"US-PhoenixAZ\""
+            "value": "Hot Jobs - Modis",
+            "filterable_value": "\"Hot Jobs - Modis\""
+        },
+        "reports_performance.date": {
+            "value": "2023-07-02"
         },
         "reports_performance.publisher_id": {
-            "value": "Talroo_CPC_USD",
-            "filterable_value": "\"Talroo_CPC_USD\""
+            "value": "JobGet_CPA_USD",
+            "filterable_value": "\"JobGet_CPA_USD\""
+        },
+        "reports_performance.day_of_week": {
+            "value": "2023-06-26 - 2023-07-02",
+            "filterable_value": "\"2023-06-26 - 2023-07-02\""
         },
         "reports_performance.publisher_name": {
-            "value": "Talroo"
+            "value": "JobGet CPA USD - DE - ST",
+            "filterable_value": "\"JobGet CPA USD - DE - ST\""
         },
         "reports_performance.month": {
             "value": "Jul"
-        },
-        "reports_performance.day_of_week": {
-            "value": "Thu"
-        },
-        "reports_performance.date": {
-            "value": "2023-07-13"
         },
         "reports_performance.attribute_values": {
             "Applies": {
                 "value": 1,
                 "filterable_value": "1.0"
             },
+            "Apply Starts": {
+                "value": 2,
+                "filterable_value": "2.0"
+            },
+            "Avg Apply Duration(mins)": {
+                "value": 7,
+                "filterable_value": "7.0"
+            },
+            "Bot Clicks": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
             "Clicks": {
-                "value": 4,
-                "filterable_value": "4.0"
+                "value": 10,
+                "filterable_value": "10.0"
+            },
+            "CPA": {
+                "value": 18.75
+            },
+            "CPC": {
+                "value": 1.875
+            },
+            "CTA": {
+                "value": 0.1
+            },
+            "Duplicate Clicks": {
+                "value": 2,
+                "filterable_value": "2.0"
+            },
+            "Foreign Clicks": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Latent Clicks": {
+                "value": null,
+                "filterable_value": "NULL"
             },
             "Spend": {
-                "value": 17.1
+                "value": 18.75
+            },
+            "Sponsored Jobs Count": {
+                "value": 172,
+                "filterable_value": "172.0"
+            },
+            "Total Jobs Count": {
+                "value": 172,
+                "filterable_value": "172.0"
             }
         }
     },
     {
         "reports_performance.agency_id": {
-            "value": "uber"
+            "value": "ripple"
         },
         "reports_performance.client_id": {
-            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
-            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
+            "value": "06823c01-3768-4c69-b7a0-e480edcf23f6",
+            "filterable_value": "\"06823c01-3768-4c69-b7a0-e480edcf23f6\""
         },
         "reports_performance.client": {
-            "value": "Uber"
+            "value": "TAG - Modis - USA",
+            "filterable_value": "\"TAG - Modis - USA\""
         },
         "reports_performance.campaign_id": {
-            "value": "9c403a81-01e3-4e08-a68a-631da897bf51",
-            "filterable_value": "\"9c403a81-01e3-4e08-a68a-631da897bf51\""
+            "value": "c6a825d2-9202-4c55-a0d9-ad8992cc93ae",
+            "filterable_value": "\"c6a825d2-9202-4c55-a0d9-ad8992cc93ae\""
         },
         "reports_performance.campaign": {
-            "value": "USA - Tier 2",
-            "filterable_value": "\"USA - Tier 2\""
+            "value": "USA"
         },
         "reports_performance.jg_id": {
-            "value": "01d50edb-c7df-40b6-9357-d70e02f8297b",
-            "filterable_value": "\"01d50edb-c7df-40b6-9357-d70e02f8297b\""
+            "value": "eaba8d75-9afe-4780-8748-7de5425dffc1",
+            "filterable_value": "\"eaba8d75-9afe-4780-8748-7de5425dffc1\""
         },
         "reports_performance.jg": {
-            "value": "US-ColumbusOH",
-            "filterable_value": "\"US-ColumbusOH\""
+            "value": "Hot Jobs - Modis",
+            "filterable_value": "\"Hot Jobs - Modis\""
+        },
+        "reports_performance.date": {
+            "value": "2023-07-03"
         },
         "reports_performance.publisher_id": {
-            "value": "JAX"
+            "value": "JobGet_CPA_USD",
+            "filterable_value": "\"JobGet_CPA_USD\""
+        },
+        "reports_performance.day_of_week": {
+            "value": "2023-07-03 - 2023-07-09",
+            "filterable_value": "\"2023-07-03 - 2023-07-09\""
         },
         "reports_performance.publisher_name": {
-            "value": "JoveoExchange"
+            "value": "JobGet CPA USD - DE - ST",
+            "filterable_value": "\"JobGet CPA USD - DE - ST\""
         },
         "reports_performance.month": {
             "value": "Jul"
-        },
-        "reports_performance.day_of_week": {
-            "value": "Thu"
-        },
-        "reports_performance.date": {
-            "value": "2023-07-13"
         },
         "reports_performance.attribute_values": {
             "Applies": {
                 "value": 1,
                 "filterable_value": "1.0"
             },
+            "Apply Starts": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Avg Apply Duration(mins)": {
+                "value": 13,
+                "filterable_value": "13.0"
+            },
+            "Bot Clicks": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
             "Clicks": {
-                "value": 41,
-                "filterable_value": "41.0"
+                "value": 10,
+                "filterable_value": "10.0"
+            },
+            "CPA": {
+                "value": 18.75
+            },
+            "CPC": {
+                "value": 1.875
+            },
+            "CTA": {
+                "value": 0.1
+            },
+            "Duplicate Clicks": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Foreign Clicks": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Latent Clicks": {
+                "value": null,
+                "filterable_value": "NULL"
             },
             "Spend": {
-                "value": 4.99768115942029
+                "value": 18.75
+            },
+            "Sponsored Jobs Count": {
+                "value": 215,
+                "filterable_value": "215.0"
+            },
+            "Total Jobs Count": {
+                "value": 215,
+                "filterable_value": "215.0"
             }
         }
     },
     {
         "reports_performance.agency_id": {
-            "value": "uber"
+            "value": "ripple"
         },
         "reports_performance.client_id": {
-            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
-            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
+            "value": "06823c01-3768-4c69-b7a0-e480edcf23f6",
+            "filterable_value": "\"06823c01-3768-4c69-b7a0-e480edcf23f6\""
         },
         "reports_performance.client": {
-            "value": "Uber"
+            "value": "TAG - Modis - USA",
+            "filterable_value": "\"TAG - Modis - USA\""
         },
         "reports_performance.campaign_id": {
-            "value": "b160b203-a5f2-4340-8196-06d2d6e351bc",
-            "filterable_value": "\"b160b203-a5f2-4340-8196-06d2d6e351bc\""
+            "value": "c6a825d2-9202-4c55-a0d9-ad8992cc93ae",
+            "filterable_value": "\"c6a825d2-9202-4c55-a0d9-ad8992cc93ae\""
         },
         "reports_performance.campaign": {
-            "value": "USA - Tier 1",
-            "filterable_value": "\"USA - Tier 1\""
+            "value": "USA"
         },
         "reports_performance.jg_id": {
-            "value": "0999b492-5a54-4a08-a1f1-9007204481a9",
-            "filterable_value": "\"0999b492-5a54-4a08-a1f1-9007204481a9\""
+            "value": "eaba8d75-9afe-4780-8748-7de5425dffc1",
+            "filterable_value": "\"eaba8d75-9afe-4780-8748-7de5425dffc1\""
         },
         "reports_performance.jg": {
-            "value": "US-BostonMA",
-            "filterable_value": "\"US-BostonMA\""
+            "value": "Hot Jobs - Modis",
+            "filterable_value": "\"Hot Jobs - Modis\""
+        },
+        "reports_performance.date": {
+            "value": "2023-07-03"
         },
         "reports_performance.publisher_id": {
-            "value": "JAX"
+            "value": "Monster"
+        },
+        "reports_performance.day_of_week": {
+            "value": "2023-07-03 - 2023-07-09",
+            "filterable_value": "\"2023-07-03 - 2023-07-09\""
         },
         "reports_performance.publisher_name": {
-            "value": "JoveoExchange"
+            "value": "Monster CPC USD - DE - ST",
+            "filterable_value": "\"Monster CPC USD - DE - ST\""
         },
         "reports_performance.month": {
             "value": "Jul"
-        },
-        "reports_performance.day_of_week": {
-            "value": "Thu"
-        },
-        "reports_performance.date": {
-            "value": "2023-07-13"
         },
         "reports_performance.attribute_values": {
             "Applies": {
                 "value": 1,
                 "filterable_value": "1.0"
             },
+            "Apply Starts": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Avg Apply Duration(mins)": {
+                "value": 5,
+                "filterable_value": "5.0"
+            },
+            "Bot Clicks": {
+                "value": 25,
+                "filterable_value": "25.0"
+            },
             "Clicks": {
+                "value": 30,
+                "filterable_value": "30.0"
+            },
+            "CPA": {
+                "value": 15.838249999999999
+            },
+            "CPC": {
+                "value": 0.5279416666666666
+            },
+            "CTA": {
+                "value": 0.033333
+            },
+            "Duplicate Clicks": {
+                "value": 6,
+                "filterable_value": "6.0"
+            },
+            "Foreign Clicks": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Latent Clicks": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Spend": {
+                "value": 15.838249999999999
+            },
+            "Sponsored Jobs Count": {
+                "value": 344,
+                "filterable_value": "344.0"
+            },
+            "Total Jobs Count": {
+                "value": 344,
+                "filterable_value": "344.0"
+            }
+        }
+    },
+    {
+        "reports_performance.agency_id": {
+            "value": "ripple"
+        },
+        "reports_performance.client_id": {
+            "value": "06823c01-3768-4c69-b7a0-e480edcf23f6",
+            "filterable_value": "\"06823c01-3768-4c69-b7a0-e480edcf23f6\""
+        },
+        "reports_performance.client": {
+            "value": "TAG - Modis - USA",
+            "filterable_value": "\"TAG - Modis - USA\""
+        },
+        "reports_performance.campaign_id": {
+            "value": "c6a825d2-9202-4c55-a0d9-ad8992cc93ae",
+            "filterable_value": "\"c6a825d2-9202-4c55-a0d9-ad8992cc93ae\""
+        },
+        "reports_performance.campaign": {
+            "value": "USA"
+        },
+        "reports_performance.jg_id": {
+            "value": "eaba8d75-9afe-4780-8748-7de5425dffc1",
+            "filterable_value": "\"eaba8d75-9afe-4780-8748-7de5425dffc1\""
+        },
+        "reports_performance.jg": {
+            "value": "Hot Jobs - Modis",
+            "filterable_value": "\"Hot Jobs - Modis\""
+        },
+        "reports_performance.date": {
+            "value": "2023-07-04"
+        },
+        "reports_performance.publisher_id": {
+            "value": "Monster"
+        },
+        "reports_performance.day_of_week": {
+            "value": "2023-07-03 - 2023-07-09",
+            "filterable_value": "\"2023-07-03 - 2023-07-09\""
+        },
+        "reports_performance.publisher_name": {
+            "value": "Monster CPC USD - DE - ST",
+            "filterable_value": "\"Monster CPC USD - DE - ST\""
+        },
+        "reports_performance.month": {
+            "value": "Jul"
+        },
+        "reports_performance.attribute_values": {
+            "Applies": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Apply Starts": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Avg Apply Duration(mins)": {
+                "value": 11,
+                "filterable_value": "11.0"
+            },
+            "Bot Clicks": {
                 "value": 51,
                 "filterable_value": "51.0"
             },
-            "Spend": {
-                "value": 50.4340579710145
-            }
-        }
-    },
-    {
-        "reports_performance.agency_id": {
-            "value": "uber"
-        },
-        "reports_performance.client_id": {
-            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
-            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
-        },
-        "reports_performance.client": {
-            "value": "Uber"
-        },
-        "reports_performance.campaign_id": {
-            "value": "b160b203-a5f2-4340-8196-06d2d6e351bc",
-            "filterable_value": "\"b160b203-a5f2-4340-8196-06d2d6e351bc\""
-        },
-        "reports_performance.campaign": {
-            "value": "USA - Tier 1",
-            "filterable_value": "\"USA - Tier 1\""
-        },
-        "reports_performance.jg_id": {
-            "value": "413d6967-76e5-45ce-8026-edd5a4a6ec1c",
-            "filterable_value": "\"413d6967-76e5-45ce-8026-edd5a4a6ec1c\""
-        },
-        "reports_performance.jg": {
-            "value": "US-OrangeCountyCA",
-            "filterable_value": "\"US-OrangeCountyCA\""
-        },
-        "reports_performance.publisher_id": {
-            "value": "JAX"
-        },
-        "reports_performance.publisher_name": {
-            "value": "JoveoExchange"
-        },
-        "reports_performance.month": {
-            "value": "Jul"
-        },
-        "reports_performance.day_of_week": {
-            "value": "Thu"
-        },
-        "reports_performance.date": {
-            "value": "2023-07-13"
-        },
-        "reports_performance.attribute_values": {
-            "Applies": {
-                "value": 2,
-                "filterable_value": "2.0"
-            },
             "Clicks": {
-                "value": 43,
-                "filterable_value": "43.0"
+                "value": 26,
+                "filterable_value": "26.0"
             },
-            "Spend": {
-                "value": 180.1006763285024
-            }
-        }
-    },
-    {
-        "reports_performance.agency_id": {
-            "value": "uber"
-        },
-        "reports_performance.client_id": {
-            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
-            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
-        },
-        "reports_performance.client": {
-            "value": "Uber"
-        },
-        "reports_performance.campaign_id": {
-            "value": "b160b203-a5f2-4340-8196-06d2d6e351bc",
-            "filterable_value": "\"b160b203-a5f2-4340-8196-06d2d6e351bc\""
-        },
-        "reports_performance.campaign": {
-            "value": "USA - Tier 1",
-            "filterable_value": "\"USA - Tier 1\""
-        },
-        "reports_performance.jg_id": {
-            "value": "538c61db-48f8-46b5-9693-a2535b7812bc",
-            "filterable_value": "\"538c61db-48f8-46b5-9693-a2535b7812bc\""
-        },
-        "reports_performance.jg": {
-            "value": "US-SanDiegoCA",
-            "filterable_value": "\"US-SanDiegoCA\""
-        },
-        "reports_performance.publisher_id": {
-            "value": "JAX"
-        },
-        "reports_performance.publisher_name": {
-            "value": "JoveoExchange"
-        },
-        "reports_performance.month": {
-            "value": "Jul"
-        },
-        "reports_performance.day_of_week": {
-            "value": "Thu"
-        },
-        "reports_performance.date": {
-            "value": "2023-07-13"
-        },
-        "reports_performance.attribute_values": {
-            "Applies": {
-                "value": 1,
-                "filterable_value": "1.0"
+            "CPA": {
+                "value": 12.925
             },
-            "Clicks": {
-                "value": 44,
-                "filterable_value": "44.0"
+            "CPC": {
+                "value": 0.4971153846153846
             },
-            "Spend": {
-                "value": 39.11033816425121
-            }
-        }
-    },
-    {
-        "reports_performance.agency_id": {
-            "value": "uber"
-        },
-        "reports_performance.client_id": {
-            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
-            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
-        },
-        "reports_performance.client": {
-            "value": "Uber"
-        },
-        "reports_performance.campaign_id": {
-            "value": "b160b203-a5f2-4340-8196-06d2d6e351bc",
-            "filterable_value": "\"b160b203-a5f2-4340-8196-06d2d6e351bc\""
-        },
-        "reports_performance.campaign": {
-            "value": "USA - Tier 1",
-            "filterable_value": "\"USA - Tier 1\""
-        },
-        "reports_performance.jg_id": {
-            "value": "a079f040-90de-4a99-9735-92c3bba91539",
-            "filterable_value": "\"a079f040-90de-4a99-9735-92c3bba91539\""
-        },
-        "reports_performance.jg": {
-            "value": "US-ChicagoIL",
-            "filterable_value": "\"US-ChicagoIL\""
-        },
-        "reports_performance.publisher_id": {
-            "value": "JAX"
-        },
-        "reports_performance.publisher_name": {
-            "value": "JoveoExchange"
-        },
-        "reports_performance.month": {
-            "value": "Jul"
-        },
-        "reports_performance.day_of_week": {
-            "value": "Thu"
-        },
-        "reports_performance.date": {
-            "value": "2023-07-13"
-        },
-        "reports_performance.attribute_values": {
-            "Applies": {
-                "value": 1,
-                "filterable_value": "1.0"
+            "CTA": {
+                "value": 0.038462
             },
-            "Clicks": {
-                "value": 299,
-                "filterable_value": "299.0"
-            },
-            "Spend": {
-                "value": 279.8896618357488
-            }
-        }
-    },
-    {
-        "reports_performance.agency_id": {
-            "value": "uber"
-        },
-        "reports_performance.client_id": {
-            "value": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
-            "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
-        },
-        "reports_performance.client": {
-            "value": "Uber"
-        },
-        "reports_performance.campaign_id": {
-            "value": "b160b203-a5f2-4340-8196-06d2d6e351bc",
-            "filterable_value": "\"b160b203-a5f2-4340-8196-06d2d6e351bc\""
-        },
-        "reports_performance.campaign": {
-            "value": "USA - Tier 1",
-            "filterable_value": "\"USA - Tier 1\""
-        },
-        "reports_performance.jg_id": {
-            "value": "a079f040-90de-4a99-9735-92c3bba91539",
-            "filterable_value": "\"a079f040-90de-4a99-9735-92c3bba91539\""
-        },
-        "reports_performance.jg": {
-            "value": "US-ChicagoIL",
-            "filterable_value": "\"US-ChicagoIL\""
-        },
-        "reports_performance.publisher_id": {
-            "value": "Snagajob_-_CPC",
-            "filterable_value": "\"Snagajob_-_CPC\""
-        },
-        "reports_performance.publisher_name": {
-            "value": "Snagajob"
-        },
-        "reports_performance.month": {
-            "value": "Jul"
-        },
-        "reports_performance.day_of_week": {
-            "value": "Thu"
-        },
-        "reports_performance.date": {
-            "value": "2023-07-13"
-        },
-        "reports_performance.attribute_values": {
-            "Applies": {
-                "value": 1,
-                "filterable_value": "1.0"
-            },
-            "Clicks": {
+            "Duplicate Clicks": {
                 "value": 5,
                 "filterable_value": "5.0"
             },
+            "Foreign Clicks": {
+                "value": 2,
+                "filterable_value": "2.0"
+            },
+            "Latent Clicks": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
             "Spend": {
-                "value": 30.400000000000002
+                "value": 12.925
+            },
+            "Sponsored Jobs Count": {
+                "value": 301,
+                "filterable_value": "301.0"
+            },
+            "Total Jobs Count": {
+                "value": 301,
+                "filterable_value": "301.0"
             }
         }
     }

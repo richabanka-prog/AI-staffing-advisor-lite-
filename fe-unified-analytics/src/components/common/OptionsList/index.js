@@ -1,14 +1,14 @@
-import React from 'react';
+import React, { forwardRef } from 'react';
 
 import { Option, OptionsListContainer } from './styles'
 
-const OptionsList = ({
+const OptionsList = forwardRef(({
   options,
   className,
-  onSelect
-}) => {
+  onSelect,
+}, ref) => {
   return (
-    <OptionsListContainer className={className}>
+    <OptionsListContainer className={className} ref={ref}>
       {
         !!options.length && options.map(option => (
           <Option key={option.id} onClick={() => onSelect(option)}>
@@ -16,8 +16,8 @@ const OptionsList = ({
           </Option>
         ))
       }
-    </OptionsListContainer>
+    </OptionsListContainer >
   );
-}
+})
 
 export default OptionsList;

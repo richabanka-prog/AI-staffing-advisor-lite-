@@ -25,30 +25,32 @@ const MultiselectList = ({
   onChange
 }) => {
   const [openSections, setOpenSections] = useState([])
-  const [selected, setSelected] = useState([])
 
   const handleSelect = (option, title) => {
-    const isSelected = selected.find(item => item.title === title)
+    const isSelected = value.find(item => item.title === title)
     if (!!isSelected) {
-      const isOptSelected = isSelected.options.find(item => item[idKey] === option[idKey] && item[valueKey] === item[valueKey])
+      const isOptSelected = isSelected.options.find(item => item[idKey] === option[idKey] && item[valueKey] === option[valueKey])
       if (!!isOptSelected) {
-        setSelected(s => [...s.filter(item => item.title === title), { title, options: [...isSelected.options.filter(item => item[idKey] !== option[idKey] && item[valueKey] !== item[valueKey]), option] }])
+        const toUpdate = (() => {
+          if (isSelected.options.length === 1) {
+            return value.filter(item => item.title !== title)
+          }
+          return [...value.filter(item => item.title !== title), { title, options: [...isSelected.options.filter(item => item[idKey] !== option[idKey] && item[valueKey] !== option[valueKey])] }]
+        })()
+        onChange(toUpdate)
       } else {
-        setSelected(s => [...s.filter(item => item.title === title), { title, options: [...isSelected.options, option] }])
+        const toUpdate = [...value.filter(item => item.title !== title), { title, options: [...isSelected.options, option] }]
+        onChange(toUpdate)
       }
     } else {
-      setSelected(s => [...s, { title, options: [option] }])
+      const toUpdate = [...value, { title, options: [option] }]
+      onChange(toUpdate)
     }
   }
 
   useEffect(() => {
-    onChange(selected)
-  }, [selected])
-
-  useEffect(() => {
     if (value?.length) {
       setOpenSections(value.map(item => item.title))
-      setSelected(value)
     }
   }, [value])
 
@@ -81,7 +83,7 @@ const MultiselectList = ({
                           key={item[idKey]}
                           id={item[idKey]}
                           label={item[valueKey]}
-                          checked={selected.find(s => s.title === option.title)?.options.some(o => o[idKey] === item[idKey] && o[valueKey] === item[valueKey])}
+                          checked={!!value.find(s => s.title === option.title)?.options.some(o => o[idKey] === item[idKey] && o[valueKey] === item[valueKey])}
                           onChange={() => handleSelect(item, option.title)}
                         />
                       ))

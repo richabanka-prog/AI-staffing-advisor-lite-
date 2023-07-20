@@ -12,90 +12,34 @@ import Icon from '../common/Icon'
 import Button from '../common/Button'
 import MultiselectList from '../common/MultiselectList';
 
-const DIMENSION_OPTIONS = [
-  {
-    title: "Client",
-    options: [
-      { id: 1, name: "Client name" },
-      { id: 2, name: "Client ID" }
-    ]
-  },
-  {
-    title: "Campaign",
-    options: [
-      { id: 3, name: "Campaign name" },
-      { id: 4, name: "Campaign ID" }
-    ]
-  },
-  {
-    title: "Job group",
-    options: [
-      { id: 5, name: "Job group name" },
-      { id: 6, name: "Job group ID" }
-    ]
-  },
-  {
-    title: "Publisher",
-    options: [
-      { id: 7, name: "Publisher name" },
-      { id: 8, name: "Publisher ID" }
-    ]
-  },
-  {
-    title: "Date",
-    options: [
-      { id: 10, name: "Day wise" },
-      { id: 11, name: "Week wise" },
-      { id: 12, name: "Month wise" }
-    ]
-  }
-]
-
-const METRIC_OPTIONS = [
-  {
-    title: "Clicks",
-    options: [
-      { id: 13, name: "Sponsored clicks" },
-      { id: 14, name: "Total clicks " },
-    ]
-  },
-  {
-    title: "Applies",
-    options: [
-      { id: 15, name: "Sponsored applies" },
-      { id: 16, name: "Total applies " },
-    ]
-  },
-  {
-    title: "Hires",
-    options: [
-      { id: 17, name: "Sponsored hires" },
-      { id: 18, name: "Total hires " },
-    ]
-  }
-]
-
 const ColumnSelection = ({
+  dimensions,
+  metrics,
   selections,
   onSubmit,
   onClose
 }) => {
-  const [dimensions, setDimensions] = useState([])
-  const [metrics, setMetrics] = useState([])
+  const [selectedDimensions, setSelectedDimensions] = useState([])
+  const [selectedMetrics, setSelectedMetrics] = useState([])
 
   const handleSubmit = () => {
     onSubmit({
-      dimensions,
-      metrics
+      dimensions: selectedDimensions,
+      metrics: selectedMetrics,
     })
+  }
+
+  const handleReset = () => {
+    setSelectedDimensions([])
+    setSelectedMetrics([])
   }
 
   useEffect(() => {
     if (!!selections?.dimensions?.length) {
-      setDimensions(selections.dimensions)
+      setSelectedDimensions(selections.dimensions)
     }
     if (!!selections?.metrics?.length) {
-      setMetrics(selections.metrics)
+      setSelectedMetrics(selections.metrics)
     }
   }, [selections])
 
@@ -108,25 +52,25 @@ const ColumnSelection = ({
       <Body>
         <MultiselectList
           type="dimension"
-          options={DIMENSION_OPTIONS}
-          value={dimensions}
+          options={dimensions}
+          value={selectedDimensions}
           title="Dimensions"
           max={3}
-          onChange={(dimension) => setDimensions(dimension)}
+          onChange={(dimension) => setSelectedDimensions(dimension)}
         />
         <MultiselectList
           type="metric"
-          options={METRIC_OPTIONS}
-          value={metrics}
+          options={metrics}
+          value={selectedMetrics}
           title="Metrics"
           max={5}
-          onChange={(metric) => setMetrics(metric)}
+          onChange={(metric) => setSelectedMetrics(metric)}
         />
       </Body>
       <Footer>
         <Button
           text="Reset"
-          onClick={onClose}
+          onClick={handleReset}
         />
         <Button
           text="Apply changes"

@@ -3,6 +3,10 @@ import styled from 'styled-components'
 export const TabContainer = styled.div`
   display: flex;
   background-color: #FFFFFF;
+
+  a {
+    text-decoration: none;
+  }
 `
 
 export const Option = styled.div`

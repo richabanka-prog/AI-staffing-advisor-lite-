@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import {
   AutocompleteContainer,
@@ -13,32 +13,50 @@ import {
 import Icon from '../Icon'
 import MultiselectArea from '../MultiselectArea';
 
+import useOnClickOutside from '../../../utils/useOnClickOutside';
+import Tooltip from '../Tooltip';
+
+const AUTOMCOMPLETE_FILTERS = ["is", "is not"]
+
 const AutocompleteSearch = ({
   title,
+  suggestions,
   filters,
+  selected,
   className,
+  isLoading,
   onClose,
-  onSubmit
+  onSubmit,
+  onTextChange,
+  ...props
 }) => {
   const [expandedFilter, setExpandedFilter] = useState("")
-  const [selections, setSelections] = useState(["Engineering Manager", "Engineering"])
+  const [selections, setSelections] = useState([])
+  const wrapperRef = useRef(null);
 
   const handleSubmit = () => {
     onSubmit({
       key: title,
       matcher: expandedFilter,
-      value: selections[0]
+      value: selections.join(",")
     })
   }
 
   useEffect(() => {
-    if (!!filters?.length) {
+    if (!!selected) {
+      setExpandedFilter(selected.matcher)
+      setSelections(selected.value.split(","))
+    } else if (!!filters?.length) {
       setExpandedFilter(filters[0].title)
     }
-  }, [filters]);
+  }, [filters, selected]);
+
+  useOnClickOutside(wrapperRef, () => {
+    onClose()
+  });
 
   return (
-    <AutocompleteContainer className={className}>
+    <AutocompleteContainer className={className} ref={wrapperRef} {...props}>
       <Header>
         <Title>{title}</Title>
         <Icon name="close" width="16" height="16" style={{ cursor: 'pointer' }} onClick={onClose} />
@@ -46,23 +64,34 @@ const AutocompleteSearch = ({
       <Body>
         {
           !!filters?.length && filters.map(item => (
-            <>
+            <div key={JSON.stringify(item)} style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
               <FilterName
                 selected={expandedFilter === item.title}
                 onClick={() => {
                   setExpandedFilter(item.title)
+                  setSelections([])
                 }}>{item.title}</FilterName>
               {
                 expandedFilter === item.title && (
-                  <MultiselectArea selections={selections} />
+                  <MultiselectArea
+                    suggestions={suggestions}
+                    type={AUTOMCOMPLETE_FILTERS.includes(item.title) ? "autocomplete" : "input"}
+                    selections={selections}
+                    isLoading={isLoading}
+                    onSelect={(input) => setSelections(s => [...s, input])}
+                    onRemove={(opt) => setSelections(s => s.filter(item => item !== opt))}
+                    onTextChange={onTextChange}
+                  />
                 )
               }
-            </>
+            </div>
           ))
         }
       </Body>
-      <Footer>
-        <Submit onClick={handleSubmit}>DONE</Submit>
+      <Footer onClick={!!selections.length ? handleSubmit : null} disabled={!selections.length}>
+        <Tooltip text={!selections.length ? "Select atleast 1 option" : ""}>
+          <Submit>DONE</Submit>
+        </Tooltip>
       </Footer>
     </AutocompleteContainer>
   );

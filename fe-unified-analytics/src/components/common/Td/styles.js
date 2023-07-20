@@ -7,4 +7,5 @@ export const TdContainer = styled.td`
   font-weight: 400;
   color: #374151;
   position: ${props => props.isPinned ? "sticky" : "initial"};
+  background-color: #FFFFFF;
 `

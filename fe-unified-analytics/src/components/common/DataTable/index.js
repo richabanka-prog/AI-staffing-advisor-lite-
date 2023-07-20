@@ -38,15 +38,22 @@ const DataTable = ({
     onSortingChange: setSorting,
   });
 
+
   const handleOptionSelect = (id, opt) => {
     switch (opt.title) {
       case "Freeze":
         onPinColumn(id)
+        break
+      case "Unfreeze":
+        onPinColumn(id, false)
+        break
+      case "Autosize column":
+        table.resetColumnSizing()
+        break
     }
   }
 
   const onPinColumn = (id, isPinned = true) => {
-    console.log({ id, columns })
     const newCols = columns.map((col) => {
       if (col.id === id) {
         return {
@@ -65,15 +72,24 @@ const DataTable = ({
     setColumns([...newCols]);
   };
 
-  const getLeftStickyPos = (index) => {
-    if (!index) return 0;
-
-    const prevColumnsTotalWidth = columns
-      .slice(0, index)
-      .reduce((curr, column) => {
-        return curr + column.width;
-      }, 0);
-    return prevColumnsTotalWidth;
+  const getLeftStickyPos = (index, header, type) => {
+    if (index === 0 || !index) return 0;
+    if (type === "cell") {
+      let left = 0
+      const cells = header.getVisibleCells()
+      for (let i = 0; i < index; i++) {
+        left += cells[i].column.getSize()
+      }
+      return left
+    } else if (type === "header") {
+      let left = 0
+      const cells = header.headers
+      for (let i = 0; i < index; i++) {
+        left += cells[i].getSize()
+      }
+      return left
+    }
+    return 0;
   };
 
   useEffect(() => {
@@ -84,7 +100,6 @@ const DataTable = ({
     setColumns(cols)
   }, [cols])
 
-  console.log(table.getRowModel().rows[0].getVisibleCells(), columns)
   return (
     <TableContainer>
       <table
@@ -105,8 +120,9 @@ const DataTable = ({
                     style: {
                       border: "1px solid #CBD5E0",
                       background: columns[index].backgroundColor,
-                      left: getLeftStickyPos(index),
-                      position: columns.find(col => col.id === header.id).isPinned ? "sticky" : "static"
+                      left: getLeftStickyPos(index, headerGroup, "header"),
+                      position: columns.find(col => col.id === header.id).isPinned ? "sticky" : "static",
+                      zIndex: columns.find(col => col.id === header.id).isPinned ? "4" : "initial"
                     },
                   }}
                 >
@@ -125,7 +141,7 @@ const DataTable = ({
                     key: cell.id,
                     style: {
                       width: cell.column.getSize(),
-                      left: getLeftStickyPos(columns.findIndex(col => col.id === cell.column.id)),
+                      left: getLeftStickyPos(columns.findIndex(col => col.id === cell.column.id), row, "cell"),
                       position: columns.find(col => col.id === cell.column.id)?.isPinned ? "sticky" : "static"
                     },
                     isPinned: columns.find(col => col.id === cell.column.id)?.isPinned

@@ -307,7 +307,16 @@ function MainApp() {
               setIsFilterUpdated={setIsFilterUpdated}
               entityCountData={entityCountData}
             />} />
-            <Route path="/reports" element={<Reports />} />
+            <Route path="/reports/*" element={<Reports />} />
+            <Route path="/*" element={<MainContent
+              embedURL={embedURL}
+              lookerFilter={lookerFilter}
+              localWidgetFilters={localWidgetFilters}
+              username={username}
+              isFilterUpdated={isFilterUpdated}
+              setIsFilterUpdated={setIsFilterUpdated}
+              entityCountData={entityCountData}
+            />} />
           </Routes>
           <Outlet />
           {isDialogOpen && (

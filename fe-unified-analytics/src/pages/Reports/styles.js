@@ -67,7 +67,7 @@ export const Content = styled.div`
   padding: 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 1rem;
 `
 export const WidgetContainer = styled.div`
   height: calc(100vh - 12rem);
@@ -81,7 +81,7 @@ export const ReportsTableContainer = styled.div`
     display: ${props => props.setupDone ? "initial" : "none"};
   }
 
-  .reports-table-iframe {
+  .performance-reports-table-iframe {
     height: 100%;
     width: 100%;
   }
@@ -91,7 +91,14 @@ export const HeaderMask = styled.div`
   top: 0;
   left: 0;
   height: 2.5rem;
-  width: 105%;
+  width: 100%;
   background-color: #FFFFFF;
   display: ${props => props.setupDone ? "initial" : "none"};
+`;
+export const LoaderContainer = styled.div`
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `;

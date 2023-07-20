@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 
 import {
   SearchFilterContainer,
@@ -21,13 +21,20 @@ const SearchFilter = ({
   valueKey,
   className,
   onSelect,
-  onClose
+  onClose,
+  ...props
 }) => {
   const [searchValue, setSearchValue] = useState("")
   const wrapperRef = useRef(null)
 
-  const handleInputChange = (input) => {
-    setSearchValue(input)
+  const filteredOptions = useMemo(() => {
+    if (!searchValue) return options
+
+    return options.filter(option => option[valueKey].toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))
+  }, [searchValue, options])
+
+  const handleInputChange = (e) => {
+    setSearchValue(e.target.value)
   }
 
   const handleOptionClick = (option) => {
@@ -39,7 +46,7 @@ const SearchFilter = ({
   });
 
   return (
-    <SearchFilterContainer className={className} ref={wrapperRef}>
+    <SearchFilterContainer className={className} ref={wrapperRef} {...props}>
       <DropdownSearch>
         <SearchImg src={search} alt="search" />
         <SearchInput
@@ -50,8 +57,8 @@ const SearchFilter = ({
         />
       </DropdownSearch>
       <DropdownOptions>
-        {options.length > 0 ? (
-          options.map((option) => (
+        {filteredOptions.length > 0 ? (
+          filteredOptions.map((option) => (
             <Option
               key={option[idKey]}
               onClick={() => handleOptionClick(option)}

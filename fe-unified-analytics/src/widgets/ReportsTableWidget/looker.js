@@ -64,7 +64,7 @@ looker.plugins.visualizations.add({
           dataValueKey: "value"
         }))
       }
-      if (!!queryResponse[metricsTargetKey].length) {
+      if (!!queryResponse[metricsTargetKey]?.length) {
         metrics = queryResponse[metricsTargetKey].map(item => ({
           label: item[metricsValueKey],
           dataTargetKey: item[metricsValueKey],
@@ -76,7 +76,7 @@ looker.plugins.visualizations.add({
       console.log("Metrics config in reports table widget", metrics)
 
       this.chart = ReactDOM.render(
-        <div style={{ width: "100%" }}>
+        <div style={{ width: "100%", paddingTop: "1.3rem" }}>
           <FontStyles />
           <GlobalStyle />
           <ReportsTableWidget data={data} dimensions={dimensions} metrics={metrics} config={configs} />
