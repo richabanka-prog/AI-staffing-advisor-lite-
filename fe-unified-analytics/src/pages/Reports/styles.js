@@ -7,20 +7,6 @@ export const ReportsContainer = styled.div`
     justify-content: center;
     align-items: center;
   }
-
-  .SearchFilter {
-    position: absolute;
-    top: 150px;
-    left: 100px;
-    max-width: 15rem;
-  }
-
-  .ExtendedFilter {
-    position: absolute;
-    top: 150px;
-    left: 100px;
-    max-width: 15rem;
-  }
 `
 export const FilterContainer = styled.div`
   display: flex;

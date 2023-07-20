@@ -31,6 +31,7 @@ const EXTENDED_FILTERS = [
 ]
 
 const AdvancedFilters = ({
+  className,
   onChange,
 }) => {
   const [isFilterSelectionOpen, toggleFilterSelection] = useState(false)
@@ -123,7 +124,7 @@ const AdvancedFilters = ({
   }, [searchText])
 
   return (
-    <AdvancedFilterContainer ref={containerRef}>
+    <AdvancedFilterContainer ref={containerRef} className={className}>
       <img src={filter} alt="filter" />
       {
         selectedFilters?.map((item, index) => (
@@ -136,12 +137,14 @@ const AdvancedFilters = ({
           />
         ))
       }
-      <MoreFilter>
-        <span onClick={() => {
+      <MoreFilter
+        active={isFilterSelectionOpen || isExtendedFiltersOpen}
+        onClick={() => {
           toggleFilterSelection(true)
           setClickedLabelIndex(selectedFilters.length)
           setClickedLabel(null)
-        }}>+ More filters</span>
+        }}>
+        + More filters
       </MoreFilter>
       {
         isFilterSelectionOpen && (

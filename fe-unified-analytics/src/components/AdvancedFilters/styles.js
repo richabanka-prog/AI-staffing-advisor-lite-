@@ -9,7 +9,6 @@ export const AdvancedFilterContainer = styled.div`
   .SearchFilter {
     position: absolute;
     top: 130%;
-    /* left: 0; */
     max-width: 10rem;
     min-width: 10rem;
     z-index: 2;
@@ -18,7 +17,6 @@ export const AdvancedFilterContainer = styled.div`
   .ExtendedFilter {
     position: absolute;
     top: 130%;
-    /* left: 0; */
     max-width: 18rem;
     min-width: 18rem;
     z-index: 2;
@@ -27,7 +25,6 @@ export const AdvancedFilterContainer = styled.div`
   .Multiselect {
     position: absolute;
     top: 130%;
-    /* left: 0; */
     max-width: 18rem;
     min-width: 18rem;
     z-index: 2;
@@ -39,4 +36,11 @@ export const MoreFilter = styled.span`
   font-weight: 500;
   color: #283593;
   cursor: pointer;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.4rem;
+  background-color: ${props => props.active ? "#EBEDFF" : "initail"};
+
+  &:hover {
+    background: #EBEDFF;
+  }
 `

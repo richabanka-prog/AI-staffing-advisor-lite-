@@ -8,12 +8,16 @@ import {
   endOfWeek,
 } from "date-fns";
 
-import "./styles.css";
+import {
+  MainContentContainer
+} from './styles'
+
 import Subheader from "../Subheader";
 import SubheaderData from "../SubheaderData";
 import EmbeddedDashboard from "../EmbeddedDashboard";
 
 import { DATE_OPTIONS, formatDate } from "../../constants/AppConstants";
+import AdvancedFilters from "../AdvancedFilters";
 
 function MainContent({
   id,
@@ -56,6 +60,16 @@ function MainContent({
     });
   };
 
+  const handleFilterSelection = (filters) => {
+    console.log({ filters })
+    // setFilters(filters)
+    // const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item) }), {})
+    // setLookFilters(lf => ({
+    //   ...lf,
+    //   ...combined
+    // }))
+  }
+
   useEffect(() => {
     const date = lookerFilter?.Date;
     if (date) {
@@ -69,7 +83,7 @@ function MainContent({
   }, [lookerFilter]);
 
   return (
-    <div className="MainContent">
+    <MainContentContainer>
       <SubheaderData
         lookerFilter={lookerFilter}
         entityCountData={entityCountData}
@@ -79,6 +93,7 @@ function MainContent({
         selectedDate={selectedDate}
         onDateChange={onDateChange}
       />
+      <AdvancedFilters onChange={handleFilterSelection} className="AdvancedFilters_Main" dropdownStyles="AdvancedFilters_Dropdown" />
       <EmbeddedDashboard
         id={id}
         embedURL={embedURL}
@@ -88,7 +103,7 @@ function MainContent({
         isFilterUpdated={isFilterUpdated}
         setIsFilterUpdated={setIsFilterUpdated}
       />
-    </div>
+    </MainContentContainer>
   );
 }
 
