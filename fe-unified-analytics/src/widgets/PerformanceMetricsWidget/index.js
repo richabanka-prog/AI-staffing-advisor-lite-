@@ -71,14 +71,12 @@ const PerformanceMetrics = ({
               .includes("job group")
           }
           onClick={() => {
-            console.log("data, options", data, options);
             if (
               onGlobalFilterChange &&
               !!options?.mainDashboardFilter
                 .toLocaleLowerCase()
                 .includes("campaign")
             ) {
-              console.log("campaign", data, options);
               onGlobalFilterChange({
                 [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.campaignId,
               });
@@ -90,7 +88,6 @@ const PerformanceMetrics = ({
                 .toLocaleLowerCase()
                 .includes("job group")
             ) {
-              console.log("job group", data, options);
               onGlobalFilterChange({
                 [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: data.jobGroupId,
               });
