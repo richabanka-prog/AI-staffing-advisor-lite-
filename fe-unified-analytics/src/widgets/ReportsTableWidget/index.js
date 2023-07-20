@@ -1,12 +1,13 @@
 import React, { useMemo, useState } from "react";
 
-import { PaginationContainer } from './styles'
+import { EmptyContainer, PaginationContainer } from './styles'
 
 import DataTable from "../../components/common/DataTable";
 import SearchBox from "../../components/common/SearchBox";
 import Pagination from "../../components/common/Pagination";
 
 import { formatTableData } from '../../utils/helpers'
+import EmptyText from "../../components/common/EmptyText";
 
 const ReportsTableWidget = ({
   data,
@@ -64,16 +65,29 @@ const ReportsTableWidget = ({
           <SearchBox placeholder="Search" value={searchText} onChange={setSearchText} />
         )
       }
-      <DataTable data={data} columns={columns} searchText={searchText} page={page} onPageChange={(page) => console.log({ page })} />
       {
-        (!!config?.pagination && pageCount > 0) && (
-          <PaginationContainer>
-            <Pagination
-              pageCount={pageCount}
-              currentPage={page}
-              onPageChange={setPage}
-            />
-          </PaginationContainer>
+        (!data || !data?.length) && (
+          <EmptyContainer>
+            <EmptyText />
+          </EmptyContainer>
+        )
+      }
+      {
+        !!data?.length && (
+          <>
+            <DataTable data={data} columns={columns} searchText={searchText} page={page} onPageChange={(page) => console.log({ page })} />
+            {
+              (!!config?.pagination && pageCount > 0) && (
+                <PaginationContainer>
+                  <Pagination
+                    pageCount={pageCount}
+                    currentPage={page}
+                    onPageChange={setPage}
+                  />
+                </PaginationContainer>
+              )
+            }
+          </>
         )
       }
     </>

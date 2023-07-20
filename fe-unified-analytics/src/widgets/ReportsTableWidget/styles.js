@@ -13,3 +13,11 @@ export const PaginationContainer = styled.div`
     overflow-y: auto;
   }
 `;
+export const EmptyContainer = styled.div`
+  height: 60vh;
+  width: 100%;
+  background-color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`

@@ -62,6 +62,7 @@ const MultiselectArea = ({
       <MultiselectContainer>
         <ContentWrapper>
           <SearchInput
+            autoFocus
             type="text"
             placeholder={""}
             value={textInput}

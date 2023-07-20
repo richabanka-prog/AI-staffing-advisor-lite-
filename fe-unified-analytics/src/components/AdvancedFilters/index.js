@@ -55,7 +55,8 @@ const AdvancedFilters = ({
   const handleExtendedFilterSelection = (payload) => {
     const doesExist = !!selectedFilters.find(item => item.key === payload.key)
     if (doesExist) {
-      setSelectedFilters(sf => [...sf.filter(item => item.key !== payload.key), payload])
+      const index = selectedFilters.findIndex(item => item.key === payload.key)
+      setSelectedFilters(sf => [...sf.slice(0, index), payload, ...sf.slice(index + 1)])
     } else {
       setSelectedFilters(sf => [...sf, payload])
     }
@@ -66,12 +67,17 @@ const AdvancedFilters = ({
     const doesExist = !!selectedFilters.find(item => item.key === "Publisher type")
     const entry = { key: "Publisher type", matcher: "is", value: selections.map(item => item.name).join(",") }
     if (doesExist) {
-      setSelectedFilters(sf => [...sf.filter(item => item.key !== "Publisher type"), entry])
+      const index = selectedFilters.findIndex(item => item.key === "Publisher type")
+      setSelectedFilters(sf => [...sf.slice(0, index), entry, ...sf.slice(index + 1)])
     } else {
       setSelectedFilters(sf => [...sf, entry])
     }
     toggleExtendedFilters(false)
     setPublisherSelections(selections)
+  }
+
+  const handleRemoveFilter = (filter) => {
+    setSelectedFilters(sf => sf.filter(item => item.key !== filter.key))
   }
 
   async function getSuggestions(search) {
@@ -116,14 +122,18 @@ const AdvancedFilters = ({
     }
   }, [searchText])
 
-  console.log({ selectedFilters })
-
   return (
     <AdvancedFilterContainer ref={containerRef}>
       <img src={filter} alt="filter" />
       {
         selectedFilters?.map((item, index) => (
-          <FilterLabel key={item.key} label={`${item.key} ${item.matcher}`} text={item.value} onClick={() => handleLabelClick(item, index)} />
+          <FilterLabel
+            key={item.key}
+            label={`${item.key} ${item.matcher}`}
+            text={item.value}
+            onClick={() => handleLabelClick(item, index)}
+            onRemove={() => handleRemoveFilter(item)}
+          />
         ))
       }
       <MoreFilter>

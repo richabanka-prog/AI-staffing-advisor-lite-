@@ -1,6 +1,7 @@
 import styled from 'styled-components'
 
 export const FilterLabelContainer = styled.div`
+  position: relative;
   background-color: #FFFFFF;
   padding: 0.5rem 1rem;
   display: flex;
@@ -14,4 +15,23 @@ export const Text = styled.span`
   font-size: 0.9rem;
   font-weight: ${props => props.bold ? "600" : "400"};
   color: #374151;
+`
+export const RemoveContainer = styled.div`
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: #ECEFF1;
+  display: ${props => props.show ? "flex" : "none"};
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  img {
+    width: 0.7rem;
+    height: 0.7rem;
+  }
 `

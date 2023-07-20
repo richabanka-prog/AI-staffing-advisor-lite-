@@ -69,7 +69,11 @@ const AutocompleteSearch = ({
                 selected={expandedFilter === item.title}
                 onClick={() => {
                   setExpandedFilter(item.title)
-                  setSelections([])
+                  if (selected?.matcher !== item.title) {
+                    setSelections([])
+                  } else {
+                    setSelections(selected.value.split(","))
+                  }
                 }}>{item.title}</FilterName>
               {
                 expandedFilter === item.title && (
