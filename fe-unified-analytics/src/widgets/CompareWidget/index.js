@@ -151,11 +151,12 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
                 {!!config?.optionSelection ? "Plot ratio" : ratioText}
               </Label>
             )}
-            {
-              (!config?.viewMore && !!config?.legends) && (
-                <Label>Zoom in the chart by dragging in the plot area. Hold down shift key to pan</Label>
-              )
-            }
+            {!config?.viewMore && !!config?.legends && (
+              <Label>
+                Zoom in the chart by dragging in the plot area. Hold down shift
+                key to pan
+              </Label>
+            )}
           </CompareinnerContainer>
           {!!config?.viewMore && (
             <Link onClick={() => onViewMore("compareWidget")}>

@@ -60,7 +60,8 @@ const parseDataForCountry = (
               i.properties["woe-name"] === item[stateKey].value ||
               i.properties["woe-label"] === item[stateKey].value ||
               i.properties["alt-name"] === item[stateKey].value ||
-              i.properties["hc-key"] === item["normalised_loc_stats.hc_key"].value
+              i.properties["hc-key"] ===
+              item["normalised_loc_stats.hc_key"].value
           ).properties["hc-key"],
           value: item[targetKey][valueKey],
           color: item[targetKey][valueKey] === 0 ? MIN_COLOR : "",

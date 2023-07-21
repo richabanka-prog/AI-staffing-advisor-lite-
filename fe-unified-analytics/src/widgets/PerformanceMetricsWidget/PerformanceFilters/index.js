@@ -1,12 +1,12 @@
 import React from "react";
 
-import { PerformanceFiltersContainer, Filter, Text } from './styles';
+import { PerformanceFiltersContainer, Filter, Text } from "./styles";
 
 const PerformanceFilters = ({ onFilterChange, options, selected }) => {
   return (
     <PerformanceFiltersContainer>
-      {
-        !!options && options.map((filter) => (
+      {!!options &&
+        options.map((filter) => (
           <Filter
             active={selected === filter.key}
             key={filter.key}
@@ -17,10 +17,9 @@ const PerformanceFilters = ({ onFilterChange, options, selected }) => {
           >
             <Text>{filter.display}</Text>
           </Filter>
-        ))
-      }
+        ))}
     </PerformanceFiltersContainer>
   );
-}
+};
 
 export default PerformanceFilters;

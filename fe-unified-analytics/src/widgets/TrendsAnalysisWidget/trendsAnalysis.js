@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
-import { differenceInDays, sub, format } from 'date-fns'
+import { differenceInDays, sub, format } from "date-fns";
 
 import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
@@ -15,7 +15,7 @@ import {
   HeaderContainer,
   Legend,
   TextContainer,
-  LegendContainer
+  LegendContainer,
 } from "./styles";
 import { Text } from "../../components/common/Title/styles";
 import { DATE_OPTIONS } from "../../constants/AppConstants";
@@ -91,7 +91,6 @@ const TrendAnalysis = ({
     setTrendAnalysisOption(option);
   };
 
-
   const chartOptions = useMemo(() => {
     if (trendAnalysisData?.length && trendAnalysisOption?.key) {
       const key = trendAnalysisOption.key;
@@ -150,7 +149,6 @@ const TrendAnalysis = ({
       setTrendAnalysisOption(options.metrics[0]);
     }
   }, [options?.metrics]);
-
 
   return (
     <TrendsAnalysisContainer>
