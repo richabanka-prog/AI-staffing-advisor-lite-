@@ -111,6 +111,12 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
       {!!chartData?.options && (
         <HighchartsReact highcharts={Highcharts} options={chartData.options} />
       )}
+      {isInfoOpen && (
+        <>
+          <Arrow />
+          <InfoContainer>{VIEW_MORE_DISABLED_TEXT}</InfoContainer>
+        </>
+      )}
     </HiringFunnelContainer>
   );
 };
