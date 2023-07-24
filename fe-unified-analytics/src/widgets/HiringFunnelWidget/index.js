@@ -31,7 +31,7 @@ const VIEW_MORE_DISABLED_TEXT =
   "Kindly choose a specific client to access detailed analytics. The Hiring Funnel details cannot be merged across multiple Mojo clients or instances.";
 
 const HiringFunnelWidget = ({ data, config, onViewMore }) => {
-  const [isInfoOpen, toggleInfo] = useState(false);
+  const [isInfoOpen, toggleInfo] = useState(true);
 
   const chartData = useMemo(() => {
     if (!!data?.length && !!config) {
@@ -67,7 +67,7 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
               }}
               onMouseLeave={() => {
                 if (config?.viewMoreDisabled) {
-                  toggleInfo(false);
+                  toggleInfo(true);
                 }
               }}
               onClick={() => {
