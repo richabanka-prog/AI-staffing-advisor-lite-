@@ -1,5 +1,9 @@
 import styled from 'styled-components'
 
+export const ReportsTableWidgetContainer = styled.div`
+  margin-top: -1.4rem;
+`
+
 export const PaginationContainer = styled.div`
   display: flex;
   align-items: center;

@@ -79,6 +79,9 @@ const AdvancedFilters = ({
 
   const handleRemoveFilter = (filter) => {
     setSelectedFilters(sf => sf.filter(item => item.key !== filter.key))
+    if (filter.key === "Publisher type") {
+      setPublisherSelections([])
+    }
   }
 
   async function getSuggestions(search) {

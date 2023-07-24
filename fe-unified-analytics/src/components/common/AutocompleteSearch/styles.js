@@ -4,7 +4,7 @@ export const AutocompleteContainer = styled.div`
   box-shadow: 0px 5px 5px 0px #00000033;
   box-shadow: 0px 3px 14px 0px #0000001F;
   box-shadow: 0px 8px 10px 0px #00000024;
-  border-radius: 1rem;
+  border-radius: 0.6rem;
   background-color: #FFFFFF;
   min-height: 40vh;
   min-width: 25vw;

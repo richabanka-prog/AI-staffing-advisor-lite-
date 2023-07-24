@@ -74,7 +74,9 @@ const AutocompleteSearch = ({
                   } else {
                     setSelections(selected.value.split(","))
                   }
-                }}>{item.title}</FilterName>
+                }}>
+                {item.title}
+              </FilterName>
               {
                 expandedFilter === item.title && (
                   <MultiselectArea

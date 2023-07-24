@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 
-import { EmptyContainer, PaginationContainer } from './styles'
+import { EmptyContainer, PaginationContainer, ReportsTableWidgetContainer } from './styles'
 
 import DataTable from "../../components/common/DataTable";
 import SearchBox from "../../components/common/SearchBox";
@@ -59,9 +59,9 @@ const ReportsTableWidget = ({
   }, [data]);
 
   return (
-    <>
+    <ReportsTableWidgetContainer>
       {
-        !!config?.search && (
+        (!!config?.search && !!data?.length) && (
           <SearchBox placeholder="Search" value={searchText} onChange={setSearchText} />
         )
       }
@@ -90,7 +90,7 @@ const ReportsTableWidget = ({
           </>
         )
       }
-    </>
+    </ReportsTableWidgetContainer>
   );
 }
 

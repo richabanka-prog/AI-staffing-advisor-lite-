@@ -22,6 +22,7 @@ const SubheaderData = ({ lookerFilter, entityCountData }) => {
         <SubheaderDataContainerDiv>
           {statSectionData.list.map((stat, index2) => (
             <SubheaderDataDiv
+              key={JSON.stringify(stat)}
               className={index1 === 0 && index2 === 0 ? "first-child" : ""}
             >
               <SubheaderDataLabel>{stat.label}</SubheaderDataLabel>

@@ -21,17 +21,18 @@ export const RemoveContainer = styled.div`
   right: 0;
   top: 50%;
   transform: translateY(-50%);
-  width: 2rem;
-  height: 2rem;
+  width: 1.6rem;
+  height: 1.6rem;
   border-radius: 50%;
-  background-color: #ECEFF1;
+  /* background-color: #ECEFF1; */
+  background-color: #F7F7F7;
   display: ${props => props.show ? "flex" : "none"};
   align-items: center;
   justify-content: center;
   cursor: pointer;
 
   img {
-    width: 0.7rem;
-    height: 0.7rem;
+    width: 0.6rem;
+    height: 0.6rem;
   }
 `

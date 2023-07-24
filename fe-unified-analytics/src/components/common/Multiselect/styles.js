@@ -4,9 +4,9 @@ export const MultiselectContainer = styled.div`
   box-shadow: 0px 5px 5px 0px #00000033;
   box-shadow: 0px 3px 14px 0px #0000001F;
   box-shadow: 0px 8px 10px 0px #00000024;
-  border-radius: 1rem;
+  border-radius: 0.6rem;
   background-color: #FFFFFF;
-  min-height: 40vh;
+  min-height: 32vh;
   min-width: 25vw;
   display: flex;
   flex-direction: column;
@@ -38,7 +38,7 @@ export const Title = styled.span`
   color: #252F3F;
 `
 export const Body = styled.div`
-  min-height: 30vh;
+  min-height: 20vh;
   padding: 1rem 0;
   padding-top: 0;
   display: flex;
@@ -52,7 +52,7 @@ export const Options = styled.div`
   overflow: scroll;
 `;
 export const CheckboxContainer = styled.div`
-  padding: 0.3rem 1rem;
+  padding: 0.3rem 1.5rem;
   display: flex;
   align-items: center;
   font-size: 0.9rem;

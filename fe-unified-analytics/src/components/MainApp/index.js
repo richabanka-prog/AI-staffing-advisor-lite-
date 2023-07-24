@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { useSearchParams, Route, Routes, Outlet } from "react-router-dom";
+import React, { useEffect, useState, useRef } from "react";
+import { useSearchParams, Route, Routes, Outlet, useLocation } from "react-router-dom";
 
 import NavBar from "../NavBar";
 import MainContent from "../MainContent";
@@ -71,9 +71,19 @@ import { getEntityCountPayload, getPageType } from "./helpers";
 import MainSummaryWidget from "../../widgets/OverviewWidget";
 import Tab from "../common/Tab";
 import Reports from "../../pages/Reports";
+import { saveLookerAccessToken } from "../../helpers/authHelper";
+
+const usePreviousLocation = (value) => {
+  const ref = useRef()
+  useEffect(() => { ref.current = value })
+
+  return ref.current
+}
 
 function MainApp() {
   let [searchParams, setSearchParams] = useSearchParams();
+  let location = useLocation()
+  let prevLocation = usePreviousLocation(location)
   const [isDataLoaded, toggleDataLoaded] = useState(false);
   const [embedURL, setEmbedURL] = useState("");
   const [hierarchyData, setHierarchyData] = useState(null);
@@ -89,6 +99,7 @@ function MainApp() {
   const [entityCountData, setEntityCountData] = useState(null);
   const [timezone, setTimezone] = useState(null);
   const [currency, setCurrency] = useState(CURRENCY_KEYS.DOLLAR)
+  const [initialLoad, toggleInitialLoad] = useState(false)
 
   const {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
@@ -115,6 +126,9 @@ function MainApp() {
     setPrimaryCurrency(lookerEmbedData.primaryCurrency.toLowerCase());
     setCurrency(lookerEmbedData.primaryCurrency.toLowerCase())
     setTimezone(lookerEmbedData.timezone);
+    if (!!lookerEmbedData.authToken) {
+      saveLookerAccessToken(lookerEmbedData.authToken)
+    }
   }
 
   async function getHierarchyData() {
@@ -276,6 +290,20 @@ function MainApp() {
     };
   }, [dashboards, hierarchyData, searchParams, setSearchParams]);
 
+  useEffect(() => {
+    console.log("location", location, prevLocation)
+    if (location?.key === "default") {
+      toggleInitialLoad(true)
+    } else
+      if (!prevLocation) {
+        toggleInitialLoad(true)
+      } else if (!location.pathname.includes("report")) {
+        toggleInitialLoad(true)
+      } else {
+        toggleInitialLoad(false)
+      }
+  }, [location])
+
   if (!isDataLoaded) {
     return (
       <EmptyContainer>
@@ -301,15 +329,6 @@ function MainApp() {
         <Sidebar />
         <ContentContainer>
           <Routes>
-            <Route path="/" element={<MainContent
-              embedURL={embedURL}
-              lookerFilter={lookerFilter}
-              localWidgetFilters={localWidgetFilters}
-              username={username}
-              isFilterUpdated={isFilterUpdated}
-              setIsFilterUpdated={setIsFilterUpdated}
-              entityCountData={entityCountData}
-            />} />
             <Route path="/reports/*" element={<Reports currency={currency} />} />
             <Route path="/*" element={<MainContent
               embedURL={embedURL}
@@ -319,6 +338,7 @@ function MainApp() {
               isFilterUpdated={isFilterUpdated}
               setIsFilterUpdated={setIsFilterUpdated}
               entityCountData={entityCountData}
+              initialLoad={initialLoad}
             />} />
           </Routes>
           <Outlet />

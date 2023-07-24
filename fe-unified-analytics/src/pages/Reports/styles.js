@@ -54,6 +54,7 @@ export const Content = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  overflow-y: scroll;
 `
 export const WidgetContainer = styled.div`
   height: calc(100vh - 12rem);
@@ -74,10 +75,10 @@ export const ReportsTableContainer = styled.div`
 `;
 export const HeaderMask = styled.div`
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 10px;
+  right: 10px;
   height: 2.5rem;
-  width: 100%;
+  width: 20%;
   background-color: #FFFFFF;
   display: ${props => props.setupDone ? "initial" : "none"};
 `;

@@ -1011,37 +1011,37 @@ export const REPORTS_DIMENSION_OPTIONS = [
   {
     title: "Client",
     options: [
-      { id: 1, name: "Client name" },
-      { id: 2, name: "Client ID" }
+      { id: 1, name: "Client name", key: "reports_performance.client" },
+      { id: 2, name: "Client ID", key: "reports_performance.client_id" }
     ]
   },
   {
     title: "Campaign",
     options: [
-      { id: 3, name: "Campaign name" },
-      { id: 4, name: "Campaign ID" }
+      { id: 3, name: "Campaign name", key: "reports_performance.campaign" },
+      { id: 4, name: "Campaign ID", key: "reports_performance.campaign_id" }
     ]
   },
   {
     title: "Job group",
     options: [
-      { id: 5, name: "Job group name" },
-      { id: 6, name: "Job group ID" }
+      { id: 5, name: "Job group name", key: "reports_performance.jg" },
+      { id: 6, name: "Job group ID", key: "reports_performance.jg_id" }
     ]
   },
   {
     title: "Publisher",
     options: [
-      { id: 7, name: "Publisher name" },
-      { id: 8, name: "Publisher ID" }
+      { id: 7, name: "Publisher name", key: "reports_performance.publisher_name" },
+      { id: 8, name: "Publisher ID", key: "reports_performance.publisher_id" }
     ]
   },
   {
     title: "Date",
     options: [
-      { id: 10, name: "Day wise" },
-      { id: 11, name: "Week wise" },
-      { id: 12, name: "Month wise" }
+      { id: 10, name: "Day wise", key: "reports_performance.date" },
+      { id: 11, name: "Week wise", key: "reports_performance.day_of_week" },
+      { id: 12, name: "Month wise", key: "reports_performance.month" }
     ]
   }
 ]
@@ -1113,6 +1113,6 @@ export const ADVANCED_FILTER_MAP = [
   { key: "Publisher type", filter: "reports_performance.publisher_bid_type_filter" },
   { key: "date", filter: "reports_performance.date_filter" },
   { key: "metrics", filter: "reports_performance.attribute" },
-  { key: "dimensions", filter: "" },
+  { key: "dimensions", filter: "fields" },
   { key: "currency", filter: "reports_performance.currency_rate" }
 ]

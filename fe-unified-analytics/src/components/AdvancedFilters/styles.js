@@ -17,7 +17,7 @@ export const AdvancedFilterContainer = styled.div`
   .ExtendedFilter {
     position: absolute;
     top: 130%;
-    /* max-width: 18rem; */
+    max-width: 20rem;
     min-width: 18rem;
     z-index: 2;
   }
@@ -25,7 +25,7 @@ export const AdvancedFilterContainer = styled.div`
   .Multiselect {
     position: absolute;
     top: 130%;
-    /* max-width: 18rem; */
+    max-width: 20rem;
     min-width: 18rem;
     z-index: 2;
     background-color: #FFFFFF;

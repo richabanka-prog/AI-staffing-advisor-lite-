@@ -4,7 +4,7 @@ import { logoutAndInvalidate } from "./authHelper";
 
 const REFRESH_TOKEN = "refreshToken";
 const ACCESS_TOKEN = "accessToken";
-const LOOKER_ACCESS_TOKEN = "lookerAccessToken"
+export const LOOKER_ACCESS_TOKEN = "lookerAccessToken"
 
 let LOOKER_URL = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "https://looker.analytics.joveo.com";
 LOOKER_URL = LOOKER_URL.startsWith("https") ? LOOKER_URL : `https://${LOOKER_URL}`
@@ -40,7 +40,7 @@ export const fnaDashboardClient = axios.create({
 export const lookerApiClient = axios.create({
   baseURL: `${LOOKER_URL}/api/4.0`,
   headers: {
-    Authorization: `Bearer ${localStorage.getItem(LOOKER_ACCESS_TOKEN)}`
+    Authorization: `${localStorage.getItem(LOOKER_ACCESS_TOKEN)}`
   }
 })
 
@@ -83,3 +83,13 @@ fnaDashboardClient.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
+lookerApiClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response && error.response.status === 401) {
+      window.location.href = window.location.origin + "/error";
+    }
+    return Promise.reject(error);
+  }
+)

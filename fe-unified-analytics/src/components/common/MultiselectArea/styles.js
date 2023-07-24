@@ -52,28 +52,27 @@ export const SearchInput = styled.input`
 export const DropdownOptions = styled.ul`
   padding: 0;
   max-height: 16rem;
+  max-width: 9rem;
   overflow: scroll;
   width: 100%;
   position: absolute;
   top: 2rem;
   left: 0;
   z-index: 2;
-  box-shadow: 0px 5px 5px 0px #00000033;
-  box-shadow: 0px 3px 14px 0px #0000001F;
-  box-shadow: 0px 8px 10px 0px #00000024;
   border-radius: 0.5rem;
-  border: 1px solid #CED4DA;
+  box-shadow: 0px 1px 2px 0px #00000033;
+
+  .Empty {
+    background-color: #ECEFF1;
+  }
 `;
 
 export const Option = styled.li`
   display: flex;
   align-items: center;
-  padding: 1rem;
+  padding: 0.8rem 1rem;
   cursor: pointer;
-  background-color: #fff;
-  font-size: 0.9rem;
-  font-weight: 400;
-  color: #374151;
+  background-color: #F6F6F6;
 
   &:hover {
     background-color: #edf2f7;
@@ -81,7 +80,7 @@ export const Option = styled.li`
 `;
 export const EmptySearchResult = styled.p`
   padding: 0.5rem;
-  background-color: #FFFFFF;
+  background-color: #F6F6F6;
   height: 16rem;
   display: flex;
   justify-content: center;
@@ -92,4 +91,7 @@ export const OptionText = styled.div`
   display: flex;
   align-items: center;
   word-break: break-all;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #374151;
 `;

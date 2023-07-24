@@ -1,3 +1,4 @@
+import { LOOKER_ACCESS_TOKEN } from "./axiosClient";
 import { removeItemFromLocalStorage } from "./commonHelper";
 
 const getAccountAppUrl = () => {
@@ -6,7 +7,7 @@ const getAccountAppUrl = () => {
   }
 
   let runtimeConf = window.__RUNTIME_CONFIG__;
-  return  runtimeConf ? runtimeConf.ACCOUNTS_APP_URL : window.location.origin.replace("analytics", "accounts");
+  return runtimeConf ? runtimeConf.ACCOUNTS_APP_URL : window.location.origin.replace("analytics", "accounts");
 };
 
 export const redirectToAccountApp = () => {
@@ -29,9 +30,8 @@ export const logoutFromUAApp = () => {
 
 export const logoutAndInvalidate = () => {
   cleanUp();
-  const url = `${getAccountAppUrl()}/validate?redirect=${
-    window.location.origin
-  }&productId=unifiedanalytics&invalidate=true`;
+  const url = `${getAccountAppUrl()}/validate?redirect=${window.location.origin
+    }&productId=unifiedanalytics&invalidate=true`;
   window.location.href = url;
 };
 
@@ -40,3 +40,7 @@ export const logout = () => {
   const url = getAccountAppUrl();
   window.location.href = url;
 };
+
+export const saveLookerAccessToken = (token) => {
+  localStorage.setItem(LOOKER_ACCESS_TOKEN, token)
+}

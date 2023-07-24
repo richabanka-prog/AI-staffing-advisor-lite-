@@ -44,16 +44,6 @@ const LOOKER_KEYS_CONV = {
   "Date": "event_publisher_date"
 }
 
-const getLookFilters = (filters) => {
-  const finalFilters = {}
-  for (let [key, value] of Object.entries(filters)) {
-    if (!!LOOKER_KEYS_CONV[key]) {
-      finalFilters[`f[reports_performance.${LOOKER_KEYS_CONV[key]}]`] = value
-    }
-  }
-  return finalFilters
-}
-
 const parseMetrics = (metrics) => {
   const keys = metrics.map((item, i) => ({ id: `${JSON.stringify(item)}-${i}`, name: item["reports_performance.attribute"] }))
   const finalMetrics = keys.reduce((acc, item) => {
@@ -107,6 +97,8 @@ const parseFilterExpressions = ({ key, matcher, value }) => {
   }
 }
 
+const M1 = ["Clicks", "Applies", "Apply Starts", "Spend"]
+const M2 = "Clicks,Applies,Apply Starts"
 const Reports = ({
   currency
 }) => {
@@ -120,6 +112,8 @@ const Reports = ({
   const [filters, setFilters] = useState(null)
   const [isLookSetupDone, toggleLookSetup] = useState(false)
   const [lookFilters, setLookFilters] = useState(null)
+  const [showIframe, toggleShow] = useState(true)
+  const [colSelections, setColSelections] = useState(null)
 
   async function getMetrics() {
     const metricsData = await fetchReportsMetrics({
@@ -127,7 +121,7 @@ const Reports = ({
       "view": "reports_performance",
       "fields": ["reports_performance.attribute"],
       "filters": {
-        "reports_performance.date": "this week"
+        "reports_performance.date": "7 days"
       }
     });
     console.log("metrics", metricsData)
@@ -147,17 +141,24 @@ const Reports = ({
     setColumnSelections(columns)
     toggleColumnSelection(false)
     const m = columns.metrics.flatMap(item => item.options.map(i => i.name))
-    const d = columns.dimensions.flatMap(item => item.options.map(i => i.name))
-    console.log({ m, d })
+    const d = columns.dimensions.flatMap(item => item.options.map(i => i.key))
     const combined = {
-      [ADVANCED_FILTER_MAP.find(item => item.key === "metrics").filter]: "Clicks,Applies,Apply Starts,Spend"
-      // DO it for dimensions
+      // [ADVANCED_FILTER_MAP.find(item => item.key === "metrics").filter]: "Clicks,Applies,Apply Starts,Spend",
+      "metrics": {
+        [ADVANCED_FILTER_MAP.find(item => item.key === "metrics").filter]: M1.join(",")
+      },
+      "dimensions": {
+        [ADVANCED_FILTER_MAP.find(item => item.key === "dimensions").filter]: [...d, "reports_performance.attribute"].join(",")
+      }
     }
-    setLookFilters(lf => ({
-      ...lf,
-      ...combined
-    })
-    )
+    console.log({ combined })
+    setColSelections(combined)
+    setLook(null)
+    toggleShow(false)
+    toggleLookSetup(false)
+    setTimeout(() => {
+      toggleShow(true)
+    }, 100)
   }
 
   const handleFilterSelection = (filters) => {
@@ -170,33 +171,26 @@ const Reports = ({
   }
 
   useEffect(() => {
-    if (!!currency && !look) {
+    if (!!currency && !look && showIframe) {
       console.log("Initialising reports table look")
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
-      console.log("initialising view more reports table dashboard")
+      console.log("initialising reports table look", "lf", colSelections)
       console.log("currency", currency)
       console.time("perf::look:init")
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createLookWithId("211")
         .withFilters({
-          "reports_performance.currency_rate": currency
-          // "reports_performance.publisher_name_filter": "%Snag%",
-          // "reports_performance.attribute": "Clicks,Applies,Apply Starts,Spend",
-          // "reports_performance.fields": "Campaign",
-          // "fields": "reports_performance.agency_id,reports_performance.attribute_values,reports_performance.attribute",
-          // "pivots": "reports_performance.attribute"
+          "reports_performance.currency_rate": currency,
+          ...((!!colSelections?.metrics) && { ...colSelections.metrics }),
+          // "reports_performance.attribute": "Clicks,Applies,Apply Starts,Spend,CPC,CTA",
+          "pivots": "reports_performance.attribute",
+          ...lookFilters
         })
         .withParams({
           show_title: false,
-          // "f[reports_performance.fields]": "reports_performance.agency_id,reports_performance.campaign_id",
-          // "fields": ["reports_performance.client_id"]
-          // ...lookFilters
-          // "f[reports_performance.agency_id]": "%ade%",
-          // "f[reports_performance.agency_id_filter]": "%uber%"
-          // "f[fields]": "reports_performance.agency_id,reports_performance.attribute_values,reports_performance.attribute",
-          // "f[pivots]": "reports_performance.attribute"
-          // ...finalFilters
+          ...((!!colSelections?.dimensions) && { ...colSelections.dimensions }),
+          // "fields": "reports_performance.agency_id,reports_performance.campaign_id,reports_performance.attribute"
         })
         .appendTo(document.getElementById("performance-reports-table-look"))
         .withClassName("performance-reports-table-iframe")
@@ -215,6 +209,9 @@ const Reports = ({
         .on("look:edit:cancel", () =>
           console.log("look edit cancel")
         )
+        .on("look:filters:changed", () =>
+          console.log("Look filters changed")
+        )
         .on("look:save:complete", () => {
           console.log("look save complete")
         })
@@ -230,7 +227,7 @@ const Reports = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [currency, look])
+  }, [currency, look, showIframe, colSelections, lookFilters])
 
   useEffect(() => {
     console.log("filters change effect", lookFilters)
@@ -286,9 +283,13 @@ const Reports = ({
               </LoaderContainer>
             )
           }
-          <ReportsTableContainer id="performance-reports-table-look" setupDone={isLookSetupDone}>
-            <HeaderMask setupDone={isLookSetupDone} />
-          </ReportsTableContainer>
+          {
+            showIframe && (
+              <ReportsTableContainer id="performance-reports-table-look" setupDone={isLookSetupDone}>
+                <HeaderMask setupDone={isLookSetupDone} />
+              </ReportsTableContainer>
+            )
+          }
           {/* <Routes>
             <Route path="performance" element={<PerformanceReport setupDone={isLookSetupDone} metricKeys={metricKeys} />} />
             <Route path="job-performance" element={<JobPerformanceReport />} />

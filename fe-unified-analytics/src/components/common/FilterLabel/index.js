@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 
 import {
   FilterLabelContainer,
@@ -18,13 +18,31 @@ const FilterLabel = ({
 }) => {
   const [isHovering, toggleHovering] = useState(false)
 
+  const labelText = useMemo(() => {
+    const split = text.split(",")
+    let finalString = ""
+    for (let i = 0; i < split.length; i++) {
+      if ((finalString.length + split[i].length) >= 10) {
+        const slice = split[i].slice(0, 10)
+        if (!!finalString) {
+          return `${finalString} + ${(split.length - 1) - i + 1} more`
+        } else {
+          return `${slice} ${i < (split.length - 1) ? `${finalString} + ${(split.length - 1) - i} more` : ""}`
+        }
+      } else {
+        finalString = !!finalString ? `${finalString},${split[i]}` : split[i]
+      }
+    }
+    return finalString
+  }, [text])
+
   return (
     <FilterLabelContainer onClick={onClick} onMouseEnter={() => toggleHovering(true)} onMouseLeave={() => toggleHovering(false)}>
       <Text bold>{label}</Text>
       <Tooltip text={text}>
-        <Text>{text.slice(0, 10)}</Text>
+        <Text>{labelText}</Text>
       </Tooltip>
-      <img src={down} alt="down arrow" />
+      {/* <img src={down} alt="down arrow" /> */}
       <RemoveContainer show={isHovering} onClick={(e) => {
         e.stopPropagation()
         onRemove()
