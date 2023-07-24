@@ -13,7 +13,7 @@ import {
   StatsContainer,
   Value,
   InfoContainer,
-  Arrow
+  Arrow,
 } from "./styles";
 import {
   constructFunnelChart,
@@ -27,10 +27,11 @@ import EmptyText from "../../components/common/EmptyText";
 import { DASHBOARD_MAP } from "../../constants/AppConstants";
 import DetailedInsights from "../../components/common/DetailedInsights";
 
-const VIEW_MORE_DISABLED_TEXT = "Kindly choose a specific client to access detailed analytics. The Hiring Funnel details cannot be merged across multiple Mojo clients or instances."
+const VIEW_MORE_DISABLED_TEXT =
+  "Kindly choose a specific client to access detailed analytics. The Hiring Funnel details cannot be merged across multiple Mojo clients or instances.";
 
 const HiringFunnelWidget = ({ data, config, onViewMore }) => {
-  const [isInfoOpen, toggleInfo] = useState(false)
+  const [isInfoOpen, toggleInfo] = useState(false);
 
   const chartData = useMemo(() => {
     if (!!data?.length && !!config) {
@@ -61,17 +62,17 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
             <Link
               onMouseEnter={() => {
                 if (config?.viewMoreDisabled) {
-                  toggleInfo(true)
+                  toggleInfo(true);
                 }
               }}
               onMouseLeave={() => {
                 if (config?.viewMoreDisabled) {
-                  toggleInfo(false)
+                  toggleInfo(false);
                 }
               }}
               onClick={() => {
                 if (!config?.viewMoreDisabled) {
-                  onViewMore(DASHBOARD_MAP.hiringFunnel.dashboardKey)
+                  onViewMore(DASHBOARD_MAP.hiringFunnel.dashboardKey);
                 }
               }}
             >

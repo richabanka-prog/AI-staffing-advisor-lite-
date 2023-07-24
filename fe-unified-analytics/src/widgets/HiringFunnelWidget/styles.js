@@ -66,9 +66,9 @@ export const Stat = styled.span`
   color: #7f7f7f;
 `;
 export const InfoContainer = styled.div`
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   border-radius: 0.5rem;
-  color: #252F3F;
+  color: #252f3f;
   font-weight: 400;
   font-size: 0.8rem;
   line-height: 1.5rem;
@@ -78,7 +78,7 @@ export const InfoContainer = styled.div`
   width: 20rem;
   padding: 1rem 1.2rem;
   z-index: 1;
-  background-color: #FFFFFF;
+  background-color: #ffffff;
 `;
 export const Arrow = styled.div`
   position: absolute;
