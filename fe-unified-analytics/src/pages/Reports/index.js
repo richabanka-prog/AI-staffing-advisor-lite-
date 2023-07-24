@@ -32,7 +32,7 @@ import { fetchReportsMetrics } from '../../helpers/commonHelper';
 import JobPerformanceReport from './JobPerformance';
 
 const TABS = [
-  { id: 1, title: "Job performance analysis", route: "job-performance" },
+  // { id: 1, title: "Job performance analysis", route: "job-performance" },
   { id: 2, title: "Performance", route: "performance" },
 ]
 

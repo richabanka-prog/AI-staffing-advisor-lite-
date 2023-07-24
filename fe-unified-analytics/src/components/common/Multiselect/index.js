@@ -59,7 +59,7 @@ const MultiSelect = ({
     <MultiselectContainer className={className ? className : ""} ref={wrapperRef} {...props}>
       <Header>
         <Title>{title}</Title>
-        <Icon name="close" width="16" height="16" style={{ cursor: 'pointer' }} onClick={onClose} />
+        <Icon name="close" className="Close_Icon" onClick={onClose} />
       </Header>
       <Body>
         <Options>

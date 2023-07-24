@@ -8,7 +8,7 @@ export const FilterLabelContainer = styled.div`
   align-items: center;
   gap: 0.4rem;
   cursor: pointer;
-  border: 1px solid #CED4DA;
+  /* border: 1px solid #CED4DA; */
   border-radius: 0.4rem;
 `
 export const Text = styled.span`

@@ -11,7 +11,17 @@ export const AutocompleteContainer = styled.div`
   display: flex;
   flex-direction: column;
   cursor: default;
-  border: 1px solid #CED4DA;
+  /* border: 1px solid #CED4DA; */
+
+  .Close_Icon {
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
 `
 export const Header = styled.div`
   font-size: 1.1rem;
@@ -37,12 +47,15 @@ export const Body = styled.div`
 `
 export const Footer = styled.div`
   padding: 1.2rem 1rem;
-  background-color: #F9FAFB;
   border: 1px solid #E5E7EB;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
+
+  &:hover {
+    background-color: #F9FAFB;
+  }
 `
 export const Submit = styled.span`
   font-size: 0.9rem;

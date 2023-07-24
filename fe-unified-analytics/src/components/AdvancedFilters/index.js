@@ -123,6 +123,8 @@ const AdvancedFilters = ({
     }
   }, [searchText])
 
+  console.log({ selectedFilters })
+
   return (
     <AdvancedFilterContainer ref={containerRef} className={className}>
       <img src={filter} alt="filter" />
@@ -137,19 +139,23 @@ const AdvancedFilters = ({
           />
         ))
       }
-      <MoreFilter
-        active={isFilterSelectionOpen || isExtendedFiltersOpen}
-        onClick={() => {
-          toggleFilterSelection(true)
-          setClickedLabelIndex(selectedFilters.length)
-          setClickedLabel(null)
-        }}>
-        + More filters
-      </MoreFilter>
+      {
+        (selectedFilters.length !== FILTER_OPTIONS.length) && (
+          <MoreFilter
+            active={isFilterSelectionOpen || isExtendedFiltersOpen}
+            onClick={() => {
+              toggleFilterSelection(true)
+              setClickedLabelIndex(selectedFilters.length)
+              setClickedLabel(null)
+            }}>
+            + More filters
+          </MoreFilter>
+        )
+      }
       {
         isFilterSelectionOpen && (
           <SearchFilter
-            options={FILTER_OPTIONS}
+            options={FILTER_OPTIONS.filter(item => !selectedFilters.find(i => i.key === item.name))}
             style={{ left: getPosition() }}
             idKey="id"
             valueKey="name"
