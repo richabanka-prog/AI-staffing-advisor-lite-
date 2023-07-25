@@ -1,37 +1,44 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 
-import { AuthenticatedRouteContainer } from './styles';
+import { AuthenticatedRouteContainer } from "./styles";
 
-import { Loader } from '..'
-import { logoutFromUAApp } from "../../../helpers/authHelper";
+import { Loader } from "..";
+import {
+  logoutFromUAApp,
+  setLocalStorageFromCookies,
+} from "../../../helpers/authHelper";
 
 const AuthenticatedRoute = ({ children }) => {
-    const [isLoggedIn, toggleLoggedIn] = useState(false);
+  const [isLoggedIn, toggleLoggedIn] = useState(false);
 
-    useEffect(() => {
-        if (
-            !localStorage.getItem("refreshToken") &&
-            !localStorage.getItem("accessToken")
-        ) {
-            logoutFromUAApp();
-            return;
-        }
-
-        if (!localStorage.getItem("refreshToken")) {
-            logoutFromUAApp();
-            return;
-        }
-        toggleLoggedIn(true)
-    }, []);
-
-    if (!isLoggedIn) {
-        return (
-            <AuthenticatedRouteContainer>
-                <Loader size='large' />
-            </AuthenticatedRouteContainer>
-        );
+  useEffect(() => {
+    if (window["safari"] !== undefined) {
+      setLocalStorageFromCookies();
     }
-    return <>{children}</>
-}
+
+    if (
+      !localStorage.getItem("refreshToken") &&
+      !localStorage.getItem("accessToken")
+    ) {
+      logoutFromUAApp();
+      return;
+    }
+
+    if (!localStorage.getItem("refreshToken")) {
+      logoutFromUAApp();
+      return;
+    }
+    toggleLoggedIn(true);
+  }, []);
+
+  if (!isLoggedIn) {
+    return (
+      <AuthenticatedRouteContainer>
+        <Loader size="large" />
+      </AuthenticatedRouteContainer>
+    );
+  }
+  return <>{children}</>;
+};
 
 export default AuthenticatedRoute;
