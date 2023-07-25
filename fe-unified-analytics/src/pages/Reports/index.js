@@ -27,7 +27,7 @@ import AdvancedFilters from '../../components/AdvancedFilters';
 import ReportsTableWidget from '../../widgets/ReportsTableWidget';
 
 import { REPORTS_TABLE } from '../../constants/SampleData';
-import { REPORTS_TABLE_CONFIG, REPORTS_METRIC_GROUPS, REPORTS_DIMENSION_OPTIONS, ADVANCED_FILTER_MAP } from '../../constants/AppConstants';
+import { REPORTS_METRIC_GROUPS, REPORTS_DIMENSION_OPTIONS, REPORTS_ADVANCED_FILTERS, REPORTS_FILTERS } from '../../constants/AppConstants';
 import { fetchReportsMetrics } from '../../helpers/commonHelper';
 import JobPerformanceReport from './JobPerformance';
 
@@ -35,14 +35,6 @@ const TABS = [
   // { id: 1, title: "Job performance analysis", route: "job-performance" },
   { id: 2, title: "Performance", route: "performance" },
 ]
-
-const LOOKER_KEYS_CONV = {
-  "agencyId": "agency_id",
-  "clientId": "client_id",
-  "campaignId": "campaign_id",
-  "jobgroupId": "job_group_id",
-  "Date": "event_publisher_date"
-}
 
 const parseMetrics = (metrics) => {
   const keys = metrics.map((item, i) => ({ id: `${JSON.stringify(item)}-${i}`, name: item["reports_performance.attribute"] }))
@@ -70,7 +62,7 @@ const parseMetrics = (metrics) => {
 }
 
 const parseFilterExpressions = ({ key, matcher, value }) => {
-  const filterKey = ADVANCED_FILTER_MAP.find(item => item.key === key).filter
+  const filterKey = REPORTS_ADVANCED_FILTERS.find(item => item.key === key).filter
   const split = value.split(",")
   switch (matcher) {
     case "is":
@@ -97,8 +89,6 @@ const parseFilterExpressions = ({ key, matcher, value }) => {
   }
 }
 
-const M1 = ["Clicks", "Applies", "Apply Starts", "Spend"]
-const M2 = "Clicks,Applies,Apply Starts"
 const Reports = ({
   currency
 }) => {
@@ -120,9 +110,8 @@ const Reports = ({
       "model": "ui_client_dashboard_prod",
       "view": "reports_performance",
       "fields": ["reports_performance.attribute"],
-      "filters": {
-        "reports_performance.date": "7 days"
-      }
+      "filters": { "reports_performance.date_filter": selectedDate || "this month" },
+      "total": false
     });
     console.log("metrics", metricsData)
 
@@ -132,7 +121,7 @@ const Reports = ({
   const onDateChange = (date) => {
     console.log("in date change look", date);
     setSelectedDate(date)
-    const filterKey = ADVANCED_FILTER_MAP.find(item => item.key === "date").filter
+    const filterKey = REPORTS_FILTERS.find(item => item.key === "date").filter
     setLookFilters(lf => ({ ...lf, [filterKey]: date }))
   };
 
@@ -143,31 +132,46 @@ const Reports = ({
     const m = columns.metrics.flatMap(item => item.options.map(i => i.name))
     const d = columns.dimensions.flatMap(item => item.options.map(i => i.key))
     const combined = {
-      // [ADVANCED_FILTER_MAP.find(item => item.key === "metrics").filter]: "Clicks,Applies,Apply Starts,Spend",
       "metrics": {
-        [ADVANCED_FILTER_MAP.find(item => item.key === "metrics").filter]: M1.join(",")
+        [REPORTS_FILTERS.find(item => item.key === "metrics").filter]: m.join(",")
       },
       "dimensions": {
-        [ADVANCED_FILTER_MAP.find(item => item.key === "dimensions").filter]: [...d, "reports_performance.attribute"].join(",")
+        [REPORTS_FILTERS.find(item => item.key === "dimensions").filter]: [...d, "reports_performance.attribute", "reports_performance.currency"].join(",")
       }
     }
     console.log({ combined })
     setColSelections(combined)
+
     setLook(null)
     toggleShow(false)
     toggleLookSetup(false)
     setTimeout(() => {
       toggleShow(true)
+      toggleLookSetup(true)
     }, 100)
   }
 
   const handleFilterSelection = (filters) => {
+    console.log("filter selection", { filters })
     setFilters(filters)
-    const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item) }), {})
-    setLookFilters(lf => ({
-      ...lf,
-      ...combined
-    }))
+    if (!!filters?.length) {
+      const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item) }), {})
+      console.log({ combined })
+      setLookFilters(lf => ({
+        ...lf,
+        ...combined
+      }))
+    } else {
+      setLookFilters(lf => {
+        const final = {}
+        for (let key in lf) {
+          if (!REPORTS_ADVANCED_FILTERS.find(i => i.filter === key)) {
+            final[key] = lf[key]
+          }
+        }
+        return final
+      })
+    }
   }
 
   useEffect(() => {
@@ -175,8 +179,8 @@ const Reports = ({
       console.log("Initialising reports table look")
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
-      console.log("initialising reports table look", "lf", colSelections)
-      console.log("currency", currency)
+      console.log("Applying filters", lookFilters)
+      console.log("Columns selected", colSelections)
       console.time("perf::look:init")
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createLookWithId("211")
@@ -221,6 +225,7 @@ const Reports = ({
         .build()
         .connect()
         .then((l) => {
+          console.log("init setup", l)
           setLook(l)
         })
         .catch((error) => {
@@ -231,14 +236,14 @@ const Reports = ({
 
   useEffect(() => {
     console.log("filters change effect", lookFilters)
-    if (!!look) {
-      console.log("look filters", look, lookFilters)
-      look.updateFilters({
-        ...lookFilters,
-      })
-      look.run()
-    }
-  }, [lookFilters, look]);
+    setLook(null)
+    toggleShow(false)
+    toggleLookSetup(false)
+    setTimeout(() => {
+      toggleShow(true)
+      toggleLookSetup(true)
+    }, 100)
+  }, [lookFilters]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -253,7 +258,7 @@ const Reports = ({
   }, [])
 
   useEffect(() => {
-    const filterKey = ADVANCED_FILTER_MAP.find(item => item.key === "currency").filter
+    const filterKey = REPORTS_FILTERS.find(item => item.key === "currency").filter
     setLookFilters(lf => ({ ...lf, [filterKey]: currency }))
   }, [currency])
 

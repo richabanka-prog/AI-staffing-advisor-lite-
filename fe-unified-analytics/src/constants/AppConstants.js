@@ -1107,11 +1107,21 @@ export const PUBLISYER_TYPES = [
   { id: 9, name: "FLAT_CPC" },
 ]
 
-export const ADVANCED_FILTER_MAP = [
+export const REPORTS_ADVANCED_FILTERS = [
   { key: "Campaign name", filter: "reports_performance.campaign_filter" },
   { key: "Job group name", filter: "reports_performance.jg_filter" },
   { key: "Publisher name", filter: "reports_performance.publisher_name_filter" },
   { key: "Publisher type", filter: "reports_performance.publisher_bid_type_filter" },
+]
+
+export const HOME_ADVANCED_FILTERS = [
+  { key: "Campaign name", filter: "campaignName" },
+  { key: "Job group name", filter: "jobgroupName" },
+  { key: "Publisher name", filter: "publisherName" },
+  { key: "Publisher type", filter: "publisherType" },
+]
+
+export const REPORTS_FILTERS = [
   { key: "date", filter: "reports_performance.date_filter" },
   { key: "metrics", filter: "reports_performance.attribute" },
   { key: "dimensions", filter: "fields" },

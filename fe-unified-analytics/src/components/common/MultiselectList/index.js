@@ -7,12 +7,14 @@ import {
   SectionTitle,
   SectionBody,
   SectionContainer,
-  Arrow
+  Arrow,
+  EmptyContainer
 } from './styles'
 
 import down from "../../../assets/icons/down.svg"
 
 import Checkbox from '../Checkbox';
+import Loader from '../Loader';
 
 const MultiselectList = ({
   type = "dimension",
@@ -58,7 +60,7 @@ const MultiselectList = ({
     <MultiselectContainer>
       <Header type={type}>
         <span>{title}</span>
-        <span>{max}</span>
+        {/* <span>{max}</span> */}
       </Header>
       <SectionContainer>
         {
@@ -93,6 +95,13 @@ const MultiselectList = ({
               }
             </Section>
           ))
+        }
+        {
+          !options?.length && (
+            <EmptyContainer className='Empty'>
+              <Loader size='small' />
+            </EmptyContainer>
+          )
         }
       </SectionContainer>
     </MultiselectContainer>

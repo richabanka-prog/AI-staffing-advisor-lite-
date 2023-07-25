@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   parse,
@@ -16,8 +16,36 @@ import Subheader from "../Subheader";
 import SubheaderData from "../SubheaderData";
 import EmbeddedDashboard from "../EmbeddedDashboard";
 
-import { DATE_OPTIONS, formatDate } from "../../constants/AppConstants";
+import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, formatDate } from "../../constants/AppConstants";
 import AdvancedFilters from "../AdvancedFilters";
+
+const parseFilterExpressions = ({ key, matcher, value }) => {
+  const filterKey = HOME_ADVANCED_FILTERS.find(item => item.key === key).filter
+  const split = value.split(",")
+  switch (matcher) {
+    case "is":
+      return { [filterKey]: value }
+      break
+    case "is not":
+      return { [filterKey]: `-${value}` }
+      break
+    case "contains":
+      return { [filterKey]: split.map(item => `%${item}%`).join(",") }
+      break
+    case `doesn't contain`:
+      return { [filterKey]: split.map(item => `-%${item}%`).join(",") }
+      break
+    case "starts with":
+      return { [filterKey]: split.map(item => `${item}%`).join(",") }
+      break
+    case "ends with":
+      return { [filterKey]: split.map(item => `%${item}`).join(",") }
+      break
+    default:
+      return value
+
+  }
+}
 
 function MainContent({
   id,
@@ -25,12 +53,14 @@ function MainContent({
   lookerFilter,
   localWidgetFilters,
   username,
+  initialLoad,
   isFilterUpdated,
   setIsFilterUpdated,
   entityCountData,
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
   const [selectedDate, setSelectedDate] = useState(null);
+  const [advancedFilters, setAdvancedFilters] = useState([])
 
   const onDateChange = (date, option) => {
     console.log("in date change", date);
@@ -61,14 +91,22 @@ function MainContent({
   };
 
   const handleFilterSelection = (filters) => {
-    console.log({ filters })
-    // setFilters(filters)
-    // const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item) }), {})
-    // setLookFilters(lf => ({
-    //   ...lf,
-    //   ...combined
-    // }))
+    console.log("filter selection", { filters })
+    setAdvancedFilters(filters)
   }
+
+  const localFilters = useMemo(() => {
+    if (!advancedFilters.length) return localWidgetFilters
+    const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item) }), {})
+    console.log("localfilters", {
+      ...localWidgetFilters,
+      ...combined
+    })
+    return {
+      ...localWidgetFilters,
+      ...combined
+    }
+  }, [localWidgetFilters, advancedFilters])
 
   useEffect(() => {
     const date = lookerFilter?.Date;
@@ -93,12 +131,13 @@ function MainContent({
         selectedDate={selectedDate}
         onDateChange={onDateChange}
       />
-      <AdvancedFilters onChange={handleFilterSelection} className="AdvancedFilters_Main" dropdownStyles="AdvancedFilters_Dropdown" />
+      <AdvancedFilters onChange={handleFilterSelection} className="AdvancedFilters_Main" />
       <EmbeddedDashboard
         id={id}
         embedURL={embedURL}
         lookerFilter={lookerFilter}
-        localWidgetFilters={localWidgetFilters}
+        localWidgetFilters={localFilters}
+        initialLoad={initialLoad}
         // updateFilter={updateFilter}
         isFilterUpdated={isFilterUpdated}
         setIsFilterUpdated={setIsFilterUpdated}

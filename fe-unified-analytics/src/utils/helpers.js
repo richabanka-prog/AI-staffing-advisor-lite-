@@ -122,7 +122,7 @@ const parseCurrency = (symbol) => {
   return key
 }
 
-export const formatTableData = (value, currency, column) => {
+export const formatTableData = (value, currency = "$", column) => {
   if (!value && value !== 0) return "-"
   if (typeof value === "string") return value
   if (!column) return value

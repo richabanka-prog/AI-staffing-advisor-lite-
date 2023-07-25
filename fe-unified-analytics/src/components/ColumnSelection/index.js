@@ -11,6 +11,7 @@ import {
 import Icon from '../common/Icon'
 import Button from '../common/Button'
 import MultiselectList from '../common/MultiselectList';
+import { Tooltip } from '../common';
 
 const ColumnSelection = ({
   dimensions,
@@ -43,6 +44,8 @@ const ColumnSelection = ({
     }
   }, [selections])
 
+  const disabled = selectedDimensions.length === 0 || selectedMetrics.length === 0
+
   return (
     <ColumnSelectionContainer>
       <Header>
@@ -72,12 +75,14 @@ const ColumnSelection = ({
           text="Reset"
           onClick={handleReset}
         />
+        {/* <Tooltip text={disabled ? "Select ateast 1 column in each type" : ""}> */}
         <Button
           text="Apply changes"
           type="submit"
-          // disabled={selected.length === 0 || (filterConfig.selectMax && selected.length !== filterConfig.maxSelection)}
+          disabled={disabled}
           onClick={handleSubmit}
         />
+        {/* </Tooltip> */}
       </Footer>
     </ColumnSelectionContainer>
   );
