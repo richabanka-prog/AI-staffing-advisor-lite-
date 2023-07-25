@@ -154,7 +154,6 @@ const Reports = ({
     toggleLookSetup(false)
     setTimeout(() => {
       toggleShow(true)
-      toggleLookSetup(true)
     }, 100)
   }
 
@@ -248,7 +247,6 @@ const Reports = ({
     toggleLookSetup(false)
     setTimeout(() => {
       toggleShow(true)
-      toggleLookSetup(true)
     }, 100)
   }, [lookFilters]);
 
