@@ -360,6 +360,13 @@ export const LOOKER_FILTER_KEYS = {
   CURRENCY_RATE: "currencyRate",
 };
 
+export const REPORTS_LOOKER_FILTER_KEYS = {
+  AGENCY_ID: "reports_performance.agency_id_filter",
+  CLIENT_ID: "reports_performance.client_filter",
+  CAMPAIGN_ID: "reports_performance.campaign_id_filter",
+  JOB_GROUP_ID: "reports_performance.jg_filter",
+};
+
 export const UNITS_CONFIG = [
   {
     name: "spend",

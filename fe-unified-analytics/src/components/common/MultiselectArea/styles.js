@@ -21,7 +21,7 @@ export const ContentWrapper = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
-  max-height: 5rem;
+  height: 5rem;
   overflow-y: scroll;
 `
 export const MultiselectItem = styled.div`

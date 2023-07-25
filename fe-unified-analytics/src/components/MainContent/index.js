@@ -15,9 +15,10 @@ import {
 import Subheader from "../Subheader";
 import SubheaderData from "../SubheaderData";
 import EmbeddedDashboard from "../EmbeddedDashboard";
-
-import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, formatDate } from "../../constants/AppConstants";
 import AdvancedFilters from "../AdvancedFilters";
+
+import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, formatDate, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { fetchLookerEmbededURL } from "../../helpers/commonHelper";
 
 const parseFilterExpressions = ({ key, matcher, value }) => {
   const filterKey = HOME_ADVANCED_FILTERS.find(item => item.key === key).filter
@@ -57,10 +58,28 @@ function MainContent({
   isFilterUpdated,
   setIsFilterUpdated,
   entityCountData,
+  onEmbeddedUrlLoad,
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
   const [selectedDate, setSelectedDate] = useState(null);
   const [advancedFilters, setAdvancedFilters] = useState([])
+
+  async function getEmbeddedURL(params) {
+    const paramsToPass = {
+      ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
+        clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
+      }),
+      ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
+        agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
+      }),
+      ...(params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && {
+        currencyRate: params[LOOKER_FILTER_KEYS.CURRENCY_RATE],
+      }),
+    };
+    const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
+    console.log({ lookerEmbedData })
+    onEmbeddedUrlLoad(lookerEmbedData)
+  }
 
   const onDateChange = (date, option) => {
     console.log("in date change", date);
@@ -109,6 +128,20 @@ function MainContent({
   }, [localWidgetFilters, advancedFilters])
 
   useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const params = Object.fromEntries([...searchParams]);
+        await getEmbeddedURL(params);
+
+      } catch (error) {
+        console.log(error);
+      } finally {
+      }
+    };
+    fetchData();
+  }, []);
+
+  useEffect(() => {
     const date = lookerFilter?.Date;
     if (date) {
       const [d1, d2] = date.split(" to ");
@@ -138,9 +171,7 @@ function MainContent({
         lookerFilter={lookerFilter}
         localWidgetFilters={localFilters}
         initialLoad={initialLoad}
-        // updateFilter={updateFilter}
         isFilterUpdated={isFilterUpdated}
-        setIsFilterUpdated={setIsFilterUpdated}
       />
     </MainContentContainer>
   );

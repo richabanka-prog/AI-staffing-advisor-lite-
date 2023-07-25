@@ -26,8 +26,14 @@ import ColumnSelection from '../../components/ColumnSelection';
 import AdvancedFilters from '../../components/AdvancedFilters';
 import ReportsTableWidget from '../../widgets/ReportsTableWidget';
 
-import { REPORTS_TABLE } from '../../constants/SampleData';
-import { REPORTS_METRIC_GROUPS, REPORTS_DIMENSION_OPTIONS, REPORTS_ADVANCED_FILTERS, REPORTS_FILTERS } from '../../constants/AppConstants';
+import {
+  REPORTS_METRIC_GROUPS,
+  REPORTS_DIMENSION_OPTIONS,
+  REPORTS_ADVANCED_FILTERS,
+  REPORTS_FILTERS,
+  LOOKER_FILTER_KEYS,
+  REPORTS_LOOKER_FILTER_KEYS
+} from '../../constants/AppConstants';
 import { fetchReportsMetrics } from '../../helpers/commonHelper';
 import JobPerformanceReport from './JobPerformance';
 
@@ -131,6 +137,7 @@ const Reports = ({
     toggleColumnSelection(false)
     const m = columns.metrics.flatMap(item => item.options.map(i => i.name))
     const d = columns.dimensions.flatMap(item => item.options.map(i => i.key))
+    console.log({ m, d })
     const combined = {
       "metrics": {
         [REPORTS_FILTERS.find(item => item.key === "metrics").filter]: m.join(",")
@@ -180,7 +187,7 @@ const Reports = ({
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
       console.log("Applying filters", lookFilters)
-      console.log("Columns selected", colSelections)
+      console.log("Columns selected", colSelections?.dimensions, colSelections?.metrics)
       console.time("perf::look:init")
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createLookWithId("211")
@@ -256,6 +263,24 @@ const Reports = ({
     };
     fetchData();
   }, [])
+
+  useEffect(() => {
+    const params = Object.fromEntries([...searchParams]);
+    console.log("params in url", params)
+    const {
+      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
+      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
+    } = params || {};
+    setLookFilters(lf => ({
+      ...lf,
+      ...((!!agencyId) && { [REPORTS_LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }),
+      ...((!!clientId) && { [REPORTS_LOOKER_FILTER_KEYS.CLIENT_ID]: clientId }),
+      ...((!!campaignId) && { [REPORTS_LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId }),
+      ...((!!jobGroupId) && { [REPORTS_LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId }),
+    }));
+  }, [searchParams]);
 
   useEffect(() => {
     const filterKey = REPORTS_FILTERS.find(item => item.key === "currency").filter

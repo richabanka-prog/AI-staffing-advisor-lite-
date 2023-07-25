@@ -4,12 +4,10 @@ import { useSearchParams, Route, Routes, Outlet, useLocation } from "react-route
 import NavBar from "../NavBar";
 import MainContent from "../MainContent";
 import Loader from "../common/Loader";
-import EmbeddedDashboard from "../EmbeddedDashboard";
 import ViewMore from "../ViewMore";
 import Sidebar from "../Sidebar"
 
 import {
-  fetchLookerEmbededURL,
   handleFetchAndSaveAccessToken,
   fetchHierarchyData,
   fetchEntityCountData,
@@ -23,67 +21,22 @@ import {
   EmptyContainer,
   ContentContainer
 } from "./styles";
-import {
-  LOOKER_FILTER_KEYS,
-  DASHBOARD_MAP,
-  HIRING_FUNNEL_CONFIG,
-  HIRING_FUNNEL_FILTER_CONFIG,
-  PUBLISHER_ANALYSIS_FILTER_CONFIG,
-  COMPARE_CONFIG,
-  PUBLISHER_ANALYSIS_TABLE_CONFIG,
-  COMPARE_FILTER_CONFIG,
-  COMPARE_VIEW_MORE_CONFIG,
-  TIME_DISTRIBUTION_CONFIG,
-  TIME_DISTRIBUTION_CONFIG_HOME,
-  GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME,
-  CURRENCY_KEYS,
-  PUBLISHER_ANALYSIS_CONFIG_HOME,
-  PERFORMANCE_METRICS_FILTERS,
-} from "../../constants/AppConstants";
 
 import Modal from "../common/Modal";
 import Dialog from "../common/Dialog";
 
-import TableWidget from "../../widgets/TableWidget";
-import FilterWidget from "../../widgets/FilterWidget";
-import {
-  COMPARE_DATA,
-  GEOGRAPHIC_DISTRIBUTION,
-  HIRING_FUNNEL_DATA,
-  HIRING_FUNNEL_TABLE,
-  PERFORMANCE_METRICS,
-  PUBLISHER_ANALYSIS_DATA,
-  PUBLISHER_ANALYSIS_TABLE,
-  TIME_DISTRIBUTION,
-} from "../../constants/SampleData";
-import {
-  HIRING_FUNNEL_TABLE_CONFIG,
-  GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG,
-} from "../../constants/AppConstants";
-import CompareWidget from "../../widgets/CompareWidget";
-import { onFilterChangeInViewMore, onGlobalFilterChange, onLocalFilterChange } from "../../Filters";
-import HiringFunnelWidget from "../../widgets/HiringFunnelWidget";
-import TimeDistributionWidget from "../../widgets/TimeDistributionWidget";
-import PublisherAnalysisWidget from "../../widgets/PublisherAnalysisWidget";
-import GeographicDistributionWidget from "../../widgets/GeographicDistributionWidget";
-import PerformanceMetrics from "../../widgets/PerformanceMetricsWidget";
-import { getEntityCountPayload, getPageType } from "./helpers";
-import MainSummaryWidget from "../../widgets/OverviewWidget";
-import Tab from "../common/Tab";
 import Reports from "../../pages/Reports";
+
+import { getEntityCountPayload, getPageType } from "./helpers";
 import { saveLookerAccessToken } from "../../helpers/authHelper";
-
-const usePreviousLocation = (value) => {
-  const ref = useRef()
-  useEffect(() => { ref.current = value })
-
-  return ref.current
-}
+import {
+  LOOKER_FILTER_KEYS,
+  CURRENCY_KEYS,
+} from "../../constants/AppConstants";
 
 function MainApp() {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation()
-  let prevLocation = usePreviousLocation(location)
   const [isDataLoaded, toggleDataLoaded] = useState(false);
   const [embedURL, setEmbedURL] = useState("");
   const [hierarchyData, setHierarchyData] = useState(null);
@@ -99,7 +52,6 @@ function MainApp() {
   const [entityCountData, setEntityCountData] = useState(null);
   const [timezone, setTimezone] = useState(null);
   const [currency, setCurrency] = useState(CURRENCY_KEYS.DOLLAR)
-  const [initialLoad, toggleInitialLoad] = useState(false)
 
   const {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
@@ -107,29 +59,6 @@ function MainApp() {
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
   } = lookerFilter || {};
-
-  async function getEmbeddedURL(params) {
-    const paramsToPass = {
-      ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
-        clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
-      }),
-      ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
-        agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
-      }),
-      ...(params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && {
-        currencyRate: params[LOOKER_FILTER_KEYS.CURRENCY_RATE],
-      }),
-    };
-    const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
-    setEmbedURL(lookerEmbedData.embedUrl);
-    setDashboards(lookerEmbedData.dashboards);
-    setPrimaryCurrency(lookerEmbedData.primaryCurrency.toLowerCase());
-    setCurrency(lookerEmbedData.primaryCurrency.toLowerCase())
-    setTimezone(lookerEmbedData.timezone);
-    if (!!lookerEmbedData.authToken) {
-      saveLookerAccessToken(lookerEmbedData.authToken)
-    }
-  }
 
   async function getHierarchyData() {
     const hierarchyData = await fetchHierarchyData();
@@ -166,6 +95,25 @@ function MainApp() {
   }
 
   useEffect(() => {
+    console.log("loc", location)
+    if (location.pathname !== "/") {
+      setEmbedURL("");
+    }
+  }, [location])
+
+  const onEmbeddedUrlLoad = (embedData) => {
+    setEmbedURL(embedData.embedUrl);
+    setDashboards(embedData.dashboards);
+    setPrimaryCurrency(embedData.primaryCurrency.toLowerCase());
+    setCurrency(embedData.primaryCurrency.toLowerCase())
+    setTimezone(embedData.timezone);
+    if (!!embedData.authToken) {
+      saveLookerAccessToken(embedData.authToken)
+    }
+    // toggleDataLoaded(true);
+  }
+
+  useEffect(() => {
     if (!!hierarchyData) {
       if (!!entityCountData) {
         setEntityCountData(null);
@@ -179,7 +127,7 @@ function MainApp() {
       try {
         const params = Object.fromEntries([...searchParams]);
         await handleFetchAndSaveAccessToken();
-        await getEmbeddedURL(params);
+        // await getEmbeddedURL(params);
         await getHierarchyData();
         saveUsername();
         toggleDataLoaded(true);
@@ -194,7 +142,6 @@ function MainApp() {
       }
     };
     fetchData();
-    toggleDataLoaded(true);
   }, []);
 
   useEffect(() => {
@@ -290,27 +237,14 @@ function MainApp() {
     };
   }, [dashboards, hierarchyData, searchParams, setSearchParams]);
 
-  useEffect(() => {
-    console.log("location", location, prevLocation)
-    if (location?.key === "default") {
-      toggleInitialLoad(true)
-    } else
-      if (!prevLocation) {
-        toggleInitialLoad(true)
-      } else if (!location.pathname.includes("report")) {
-        toggleInitialLoad(true)
-      } else {
-        toggleInitialLoad(false)
-      }
-  }, [location])
+  // if (!isDataLoaded) {
+  //   return (
+  //     <EmptyContainer>
+  //       <Loader size="large" />
+  //     </EmptyContainer>
+  //   );
+  // }
 
-  if (!isDataLoaded) {
-    return (
-      <EmptyContainer>
-        <Loader size="large" />
-      </EmptyContainer>
-    );
-  }
   return (
     <MainAppContainer>
       <NavBar
@@ -338,7 +272,7 @@ function MainApp() {
               isFilterUpdated={isFilterUpdated}
               setIsFilterUpdated={setIsFilterUpdated}
               entityCountData={entityCountData}
-              initialLoad={initialLoad}
+              onEmbeddedUrlLoad={onEmbeddedUrlLoad}
             />} />
           </Routes>
           <Outlet />

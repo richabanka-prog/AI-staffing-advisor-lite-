@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 
 import {
   ContentWrapper,
@@ -29,12 +29,15 @@ const MultiselectArea = ({
   const [isSuggestionOpen, toggleSuggestion] = useState(false)
 
   const suggestionsRef = useRef(null);
+  const contentRef = useRef(null)
 
   const handleTextChange = (e) => {
     if (type === "input") {
       if (e.keyCode === 13) {
         onSelect(textInput)
         setTextInput("")
+        const textarea = contentRef.current;
+        textarea.scrollTop = textarea.scrollHeight;
       } else {
         setTextInput(e.target.value)
       }
@@ -60,15 +63,7 @@ const MultiselectArea = ({
   return (
     <Container>
       <MultiselectContainer>
-        <ContentWrapper>
-          <SearchInput
-            autoFocus
-            type="text"
-            placeholder={""}
-            value={textInput}
-            onKeyDown={handleTextChange}
-            onChange={handleTextChange}
-          />
+        <ContentWrapper ref={contentRef}>
           {
             !!selections.length && selections.map(selection => (
               <MultiselectItem key={selection}>
@@ -77,13 +72,21 @@ const MultiselectArea = ({
               </MultiselectItem>
             ))
           }
+          <SearchInput
+            autoFocus
+            type="text"
+            placeholder={""}
+            value={textInput}
+            onKeyDown={handleTextChange}
+            onChange={handleTextChange}
+          />
         </ContentWrapper>
         {
           isSuggestionOpen && (
             <DropdownOptions ref={suggestionsRef}>
               {
                 isLoading && (
-                  <EmptySearchResult>
+                  <EmptySearchResult className='Empty'>
                     <Loader size='small' />
                   </EmptySearchResult>
                 )
@@ -102,7 +105,7 @@ const MultiselectArea = ({
               }
               {
                 (!isLoading && suggestions.length === 0) && (
-                  <EmptySearchResult>No results found</EmptySearchResult>
+                  <EmptySearchResult className='Empty'>No results found</EmptySearchResult>
                 )
               }
             </DropdownOptions>
