@@ -5,6 +5,7 @@ export const PublisherAnalysisContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   grid-area: six;
+  position: relative;
 `;
 export const EmptyContainer = styled.div`
   flex: 0.2;
@@ -105,4 +106,8 @@ export const Link = styled.a`
   font-weight: 500;
   cursor: pointer;
   line-height: 28px;
+  position: fixed;
+  z-index: 2;
+  bottom: 0.6rem;
+  right: 1rem;
 `;

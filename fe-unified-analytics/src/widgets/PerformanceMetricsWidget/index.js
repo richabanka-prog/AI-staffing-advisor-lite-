@@ -58,22 +58,46 @@ const PerformanceMetrics = ({
     }
   };
 
-  const getCampaignElement = useCallback((data) => {
-    return (
-      <Campaign
-        active={!!options?.mainDashboardFilter.toLocaleLowerCase().includes("campaign")}
-        onClick={() => {
-          if (onGlobalFilterChange && !!options?.mainDashboardFilter.toLocaleLowerCase().includes("campaign")) {
-            onGlobalFilterChange({
-              [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.campaignId
-            })
+  const getCampaignElement = useCallback(
+    (data) => {
+      return (
+        <Campaign
+          active={
+            !!options?.mainDashboardFilter
+              .toLocaleLowerCase()
+              .includes("campaign") ||
+            !!options?.mainDashboardFilter
+              .toLocaleLowerCase()
+              .includes("job group")
           }
-        }}>
-        <Bullet type={data.status === "A" ? "success" : "info"} />
-        {data.name}
-      </Campaign>
-    );
-  }, [data])
+          onClick={() => {
+            if (
+              onGlobalFilterChange &&
+              !!options?.mainDashboardFilter
+                .toLocaleLowerCase()
+                .includes("campaign")
+            ) {
+              onGlobalFilterChange({
+                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.campaignId,
+              });
+            }
+            if (
+              onGlobalFilterChange &&
+              !!options?.mainDashboardFilter
+                .toLocaleLowerCase()
+                .includes("job group")
+            ) {
+              onGlobalFilterChange({
+                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: data.jobGroupId,
+              });
+            }
+          }}
+        >
+          <Bullet type={data.status === "A" ? "success" : "info"} />
+          {data.name}
+        </Campaign>
+      );
+    }, [data])
 
   const getProjectedSpend = useCallback((data) => {
     if (data.projectedSpend === "N/A") return "-";
@@ -118,47 +142,85 @@ const PerformanceMetrics = ({
             },
             {
               id: 2,
-              element: campaign.spend === "N/A" ? "-" : campaign.spend,
+              element: (
+                <div className="right-aligned Table__text">
+                  {campaign.spend === "N/A" ? "-" : campaign.spend}
+                </div>
+              ),
             },
             {
               id: 3,
-              element:
-                campaign.budget === "N/A" || campaign.budget === 0
-                  ? "-"
-                  : campaign.budget,
+              element: (
+                <div className="right-aligned Table__text">
+                  {campaign.budget === "N/A" || campaign.budget === 0
+                    ? "-"
+                    : campaign.budget}
+                </div>
+              ),
             },
             {
               id: 4,
-              element: getProjectedSpend(campaign)
+              element: (
+                <div className="right-aligned Table__text">
+                  {getProjectedSpend(campaign)}
+                </div>
+              ),
             },
             {
               id: 5,
-              element: campaign.clicks === "N/A" ? "-" : campaign.clicks,
+              element: (
+                <div className="right-aligned Table__text">
+                  {campaign.clicks === "N/A" ? "-" : campaign.clicks}
+                </div>
+              ),
             },
             {
               id: 6,
-              element: campaign.cpc !== "N/A" ? campaign.cpc : "-",
+              element: (
+                <div className="right-aligned Table__text">
+                  {campaign.cpc !== "N/A" ? campaign.cpc : "-"}
+                </div>
+              ),
             },
             {
               id: 7,
-              element: campaign.applies === "N/A" ? "-" : campaign.applies,
+              element: (
+                <div className="right-aligned Table__text">
+                  {campaign.applies === "N/A" ? "-" : campaign.applies}
+                </div>
+              ),
             },
             {
               id: 8,
-              element: campaign.cpa !== "N/A" ? campaign.cpa : "-",
+              element: (
+                <div className="right-aligned Table__text">
+                  {campaign.cpa !== "N/A" ? campaign.cpa : "-"}
+                </div>
+              ),
             },
             {
               id: 9,
-              // element: campaign.cta !== "N/A" ? campaign.cta : "-",
-              element: campaign.cta || "-",
+              element: (
+                <div className="right-aligned Table__text">
+                  {campaign.cta || "-"}
+                </div>
+              ),
             },
             {
               id: 10,
-              element: campaign.hires === "N/A" ? "-" : campaign.hires,
+              element: (
+                <div className="right-aligned Table__text">
+                  {campaign.hires === "N/A" ? "-" : campaign.hires}
+                </div>
+              ),
             },
             {
               id: 11,
-              element: campaign.cph === "N/A" ? "-" : campaign.cph,
+              element: (
+                <div className="right-aligned Table__text">
+                  {campaign.cph === "N/A" ? "-" : campaign.cph}
+                </div>
+              ),
             },
           ],
         });

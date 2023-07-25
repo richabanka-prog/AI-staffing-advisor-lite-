@@ -31,6 +31,7 @@ export const formatNumberThousandSeparated = (
 };
 
 export const formatNumberThousandSeparatedWithoutCurrency = (num) => {
+  if (typeof num !== "number") return "N/A";
   const options = {
     maximumFractionDigits: 2,
     useGrouping: true,

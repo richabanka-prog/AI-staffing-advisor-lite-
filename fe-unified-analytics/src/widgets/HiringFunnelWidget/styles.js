@@ -30,12 +30,17 @@ export const Link = styled.a`
   font-weight: 500;
   font-size: 0.9rem;
   cursor: pointer;
-  opacity: ${props => props.disabled ? "0.3" : "1"};
+  position: fixed;
+  z-index: 2;
+  bottom: 1rem;
+  right: 1rem;
 `;
 export const StatsContainer = styled.div`
   width: 100%;
   display: flex;
   justify-content: space-between;
+  margin-bottom: 1rem;
+  margin-top: 1rem;
 `;
 export const Stats = styled.div`
   display: flex;
@@ -68,7 +73,7 @@ export const InfoContainer = styled.div`
   font-size: 0.8rem;
   line-height: 1.5rem;
   position: absolute;
-  top: 2.5rem;
+  bottom: 1.5rem;
   right: 1rem;
   width: 20rem;
   padding: 1rem 1.2rem;
@@ -77,12 +82,11 @@ export const InfoContainer = styled.div`
 `;
 export const Arrow = styled.div`
   position: absolute;
-  top: 2rem;
+  bottom: 1rem;
   right: 2rem;
-  width: 0; 
-  height: 0; 
+  width: 0;
+  height: 0;
   border-left: 10px solid transparent;
   border-right: 10px solid transparent;
-  border-bottom: 10px solid #E2E8F0;
-`
-
+  border-top: 10px solid #e2e8f0;
+`;

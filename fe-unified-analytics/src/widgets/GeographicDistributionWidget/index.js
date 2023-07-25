@@ -22,6 +22,7 @@ import Dropdown from "../../components/common/Dropdown";
 import Loader from "../../components/common/Loader";
 import EmptyText from "../../components/common/EmptyText";
 import TabFilter from "../../components/common/TabFilter";
+import DetailedInsights from "../../components/common/DetailedInsights";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: "auto",
@@ -161,7 +162,8 @@ const GeographicDistributionWidget = ({
               filter.valueKey,
               filter.display,
               config.countryTargetKey,
-              config.stateTargetKey
+              config.stateTargetKey,
+              config?.viewMore
             );
           }
         } else if (!!filters) {
@@ -172,7 +174,8 @@ const GeographicDistributionWidget = ({
             config.metricValueKey,
             filters?.metric,
             config.countryTargetKey,
-            config.stateTargetKey
+            config.stateTargetKey,
+            config?.viewMore
           );
         }
         setIsLoading(false);
@@ -259,7 +262,7 @@ const GeographicDistributionWidget = ({
             ) : null)}
           {config?.viewMore && (
             <Link onClick={() => onViewMore("geographicDistribution")}>
-              View more
+              <DetailedInsights />
             </Link>
           )}
         </HeaderRight>

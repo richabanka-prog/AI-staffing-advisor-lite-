@@ -4,11 +4,12 @@ export const PerformanceFiltersContainer = styled.div`
     display: flex;
     border-radius: 0.3rem;
     border: 1px solid #CBD5E0;
+    margin-left: 2rem;
 `;
 export const Filter = styled.div`
-    padding: 0.5rem 1rem;
-    cursor: pointer;
-    border-right: 1px solid #CBD5E0;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+   border-right: 1px solid #CBD5E0;
     background-color: ${props => props.active ? '#EDF2F7' : 'initial'};
 
     &:hover {

@@ -33,3 +33,4 @@ export { default as chf } from "./chf.svg";
 export { default as euro } from "./euro.svg";
 export { default as gbp } from "./gbp.svg";
 export { default as rupee } from "./rupee.svg";
+export { default as blueLeft } from "./blueLeft.svg";

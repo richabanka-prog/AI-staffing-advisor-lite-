@@ -111,6 +111,12 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
     }
   }, [filterConfig?.maxSelection, filterConfig?.groups, filterConfig?.getInitFiltersFromData, filterConfig?.options, filters])
 
+  const isInitialAndCurrentFiltersSame = useMemo(() => {
+    const initialFiltersString = filters.slice().sort().join(", ");
+    const selectedFiltersString = selected.slice().sort().join(", ");
+    return initialFiltersString === selectedFiltersString;
+  }, [selected, filters]);
+
   return (
     <FilterWidgetContainer>
       <Header>
@@ -201,7 +207,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
               style={{ flex: "1" }}
               text="Apply"
               type="submit"
-              disabled={selected.length === 0 || (filterConfig.selectMax && selected.length !== filterConfig.maxSelection)}
+              disabled={selected.length === 0 || (filterConfig.selectMax && selected.length !== filterConfig.maxSelection) || isInitialAndCurrentFiltersSame}
               onClick={onSubmit}
             />
           </Footer>

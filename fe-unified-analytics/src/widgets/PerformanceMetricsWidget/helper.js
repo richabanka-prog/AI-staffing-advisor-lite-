@@ -1,6 +1,6 @@
 import {
-  formatNumber,
   formatNumberThousandSeparated,
+  formatNumberThousandSeparatedWithoutCurrency,
 } from "../../utils/helpers";
 
 export const parseColumns = (data) => {
@@ -32,6 +32,7 @@ const METRICS_KEYS = {
   PROJECTED_SPEND: "projected_spend_converted",
   PACING: "pacing",
   CAMPAIGN_ID: "view_combined_event.campaignid",
+  JOB_GROUP_ID: "view_combined_event.jobgroupid",
 };
 
 export const parseMetricsData = (data, currencyKey) => {
@@ -51,12 +52,16 @@ export const parseMetricsData = (data, currencyKey) => {
         d[METRICS_KEYS.SPEND]?.value,
         currencyKey
       ),
-      clicks: formatNumber(d[METRICS_KEYS.CLICKS]?.value),
+      clicks: formatNumberThousandSeparatedWithoutCurrency(
+        d[METRICS_KEYS.CLICKS]?.value
+      ),
       cpc: formatNumberThousandSeparated(
         d[METRICS_KEYS.CPC]?.value,
         currencyKey
       ),
-      applies: formatNumber(d[METRICS_KEYS.APPLIES]?.value),
+      applies: formatNumberThousandSeparatedWithoutCurrency(
+        d[METRICS_KEYS.APPLIES]?.value
+      ),
       cpa: formatNumberThousandSeparated(
         d[METRICS_KEYS.CPA]?.value,
         currencyKey
@@ -66,7 +71,9 @@ export const parseMetricsData = (data, currencyKey) => {
         d[METRICS_KEYS.CPH]?.value,
         currencyKey
       ),
-      hires: formatNumber(d[METRICS_KEYS.HIRES]?.value),
+      hires: formatNumberThousandSeparatedWithoutCurrency(
+        d[METRICS_KEYS.HIRES]?.value
+      ),
       status: d[METRICS_KEYS.STATUS]?.value,
       projectedSpend: formatNumberThousandSeparated(
         d[METRICS_KEYS.PROJECTED_SPEND]?.value,
@@ -74,5 +81,6 @@ export const parseMetricsData = (data, currencyKey) => {
       ),
       pacing: d[METRICS_KEYS.PACING].rendered,
       campaignId: d[METRICS_KEYS.CAMPAIGN_ID]?.value,
+      jobGroupId: d[METRICS_KEYS.JOB_GROUP_ID]?.value,
     }));
 };

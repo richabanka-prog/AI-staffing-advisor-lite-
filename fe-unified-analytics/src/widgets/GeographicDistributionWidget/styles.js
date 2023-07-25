@@ -21,7 +21,6 @@ export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   padding: 0.4rem 1rem 0.5rem;
 
   .Demographic__label {
@@ -49,13 +48,18 @@ export const Link = styled.a`
   font-weight: 500;
   font-size: 0.9rem;
   cursor: pointer;
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 2;
 `;
 export const HeaderRight = styled.div`
   display: flex;
   align-items: center;
   gap: 2rem;
+  margin-left: 0.5rem;
 `;
 export const CountryFilterContainer = styled.div`
   padding: 1rem;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid #e2e8f0;
 `;

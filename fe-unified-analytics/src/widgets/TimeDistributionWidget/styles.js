@@ -37,6 +37,10 @@ export const Link = styled.a`
   font-weight: 500;
   font-size: 0.9rem;
   cursor: pointer;
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 2;
 `;
 export const Filters = styled.div`
   display: flex;

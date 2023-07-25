@@ -31,14 +31,20 @@ export const TextContainer = styled.div`
 export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
-  justify-content: space-between;
-  padding: 0.4rem 0rem 1rem 0rem;
+  padding: 0.4rem 0rem 1rem;
 `;
 
 export const HeaderLeft = styled.div`
   display: flex;
   align-items: center;
   gap: 1.2rem;
+`;
+
+export const HeaderRight = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-left: 1.25rem;
 `;
 
 export const Label = styled.label`
@@ -75,7 +81,7 @@ export const LegendContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
-`
+`;
 
 export const Link = styled.a`
   color: #283593;

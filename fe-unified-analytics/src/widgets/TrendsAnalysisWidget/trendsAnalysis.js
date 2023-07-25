@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import { differenceInDays, sub, format } from 'date-fns'
@@ -6,11 +6,12 @@ import { differenceInDays, sub, format } from 'date-fns'
 import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
 
-import { constructChart, getPeriodDateRangeString } from "./trendsAnalysis.helper";
+import { constructChart } from "./trendsAnalysis.helper";
 import {
   TrendsAnalysisContainer,
   EmptyContainer,
   HeaderLeft,
+  HeaderRight,
   HeaderContainer,
   Legend,
   TextContainer,
@@ -85,20 +86,11 @@ const TrendAnalysis = ({
   onFilterChange,
 }) => {
   const [trendAnalysisOption, setTrendAnalysisOption] = useState(null);
-  const [periodCompareOption, setPeriodCompareOption] = useState(null);
 
   const onMetricChange = (option) => {
     setTrendAnalysisOption(option);
   };
 
-  const onCompareChange = useCallback((option) => {
-    setPeriodCompareOption(option);
-    if (onFilterChange) {
-      onFilterChange({
-        periodSelection: option.value
-      });
-    }
-  }, [onFilterChange])
 
   const chartOptions = useMemo(() => {
     if (trendAnalysisData?.length && trendAnalysisOption?.key) {
@@ -151,7 +143,7 @@ const TrendAnalysis = ({
         </Legend>
       );
     }
-  }, [filters?.date])
+  }, [filters?.date]);
 
   useEffect(() => {
     if (options?.metrics?.length) {
@@ -159,12 +151,6 @@ const TrendAnalysis = ({
     }
   }, [options?.metrics]);
 
-  useEffect(() => {
-    if (!!filters?.period && !!options?.period?.length) {
-      const option = options.period.find(opt => opt.value === filters.period);
-      setPeriodCompareOption(option)
-    }
-  }, [filters?.period, options?.period])
 
   return (
     <TrendsAnalysisContainer>
@@ -182,7 +168,7 @@ const TrendAnalysis = ({
               customOptionStyle={CUSTOM_OPTION_STYLE}
             />
           </HeaderLeft>
-          <HeaderLeft>
+          <HeaderRight>
             <Text>
               <Legend>
                 <span className="l2" />
@@ -190,7 +176,7 @@ const TrendAnalysis = ({
                 {compareLegend}
               </Legend>
             </Text>
-          </HeaderLeft>
+          </HeaderRight>
         </HeaderContainer>
         {!chartOptions && (
           <EmptyContainer>

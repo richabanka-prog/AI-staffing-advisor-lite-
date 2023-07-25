@@ -56,23 +56,27 @@ const parseTimeChartData = (data, config, targetKey, valueKey) => {
   return timeSlots;
 };
 
-const CURRENCY_KEYS = ["Spend"];
-
 export const constructTimeChart = (
   data,
   config,
   targetKey,
   valueKey,
-  display
+  display,
+  isNormalWidget
 ) => {
-  const timeSlots = parseTimeChartData(
-    data,
-    config,
-    targetKey,
-    valueKey,
-  );
+  const timeSlots = parseTimeChartData(data, config, targetKey, valueKey);
   const colorAxisRequired = isColorAxisRequired(timeSlots);
   const displayKey = display;
+
+  const getColorAxisConfig = () => {
+    if (isNormalWidget) {
+      return {
+        align: "left",
+        x: -30,
+      };
+    }
+    return null;
+  };
 
   return {
     chart: {
@@ -110,6 +114,7 @@ export const constructTimeChart = (
       floating: true,
       verticalAlign: "bottom",
       y: 0,
+      ...getColorAxisConfig(),
     },
 
     tooltip: {
@@ -151,15 +156,6 @@ export const constructTimeChart = (
         name: `${displayKey} during days`,
         borderWidth: 5,
         color: "white",
-        // data: [
-        //     [0, 0, 10], [0, 1, 19], [0, 2, 8], [0, 3, 24], [0, 4, 67], [0, 5, 34], [0, 6, 98], [0, 7, 12], [0, 8, 45],
-        //     [1, 0, 92], [1, 1, 58], [1, 2, 78], [1, 3, 117], [1, 4, 48], [1, 5, 34], [1, 6, 98], [1, 7, 12], [1, 8, 45],
-        //     [2, 0, 35], [2, 1, 15], [2, 2, 123], [2, 3, 64], [2, 4, 52], [2, 5, 34], [2, 6, 98], [2, 7, 12], [2, 8, 45],
-        //     [3, 0, 72], [3, 1, 132], [3, 2, 114], [3, 3, 19], [3, 4, 16], [3, 5, 34], [3, 6, 98], [3, 7, 12], [3, 8, 45],
-        //     [4, 0, 38], [4, 1, 5], [4, 2, 8], [4, 3, 117], [4, 4, 115], [4, 5, 34], [4, 6, 98], [4, 7, 12], [4, 8, 45],
-        //     [5, 0, 88], [5, 1, 32], [5, 2, 12], [5, 3, 6], [5, 4, 120], [5, 5, 34], [5, 6, 98], [5, 7, 12], [5, 8, 45],
-        //     [6, 0, 13], [6, 1, 44], [6, 2, 88], [6, 3, 98], [6, 4, 96], [6, 5, 34], [6, 6, 98], [6, 7, 12], [6, 8, 45],
-        // ],
         data: timeSlots,
         dataLabels: {
           enabled: false,

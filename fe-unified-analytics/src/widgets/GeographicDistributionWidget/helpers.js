@@ -87,7 +87,8 @@ export const constructDemographicChart = async (
   valueKey,
   displayKey,
   countryKey,
-  stateKey
+  stateKey,
+  isNormalWidget
 ) => {
   const isValid =
     !!data?.length &&
@@ -119,6 +120,16 @@ export const constructDemographicChart = async (
   const colorAxisRequired = isColorAxisRequired(demographicData);
 
   const currencyKey = getCurrencyKey(data);
+
+  const getColorAxisConfig = () => {
+    if (isNormalWidget) {
+      return {
+        align: "left",
+        x: -22,
+      };
+    }
+    return null;
+  };
 
   return {
     chart: {
@@ -152,6 +163,7 @@ export const constructDemographicChart = async (
       floating: true,
       verticalAlign: "bottom",
       y: 0,
+      ...getColorAxisConfig(),
     },
 
     tooltip: {
@@ -240,9 +252,7 @@ export const getCountriesList = (data, countryKey) => {
   const countriesList = data
     .reduce((acc, curr) => {
       const countryValue = curr[countryKey].value;
-      if (
-        !!countryValue && !acc.includes(countryValue)
-      ) {
+      if (!!countryValue && !acc.includes(countryValue)) {
         acc.push(countryValue);
       }
       return acc;

@@ -62,4 +62,8 @@ export const Table = styled.div`
     font-size: 0.9rem;
     font-weight: 400;
   }
+
+  .right-aligned {
+    text-align: right;
+  }
 `;

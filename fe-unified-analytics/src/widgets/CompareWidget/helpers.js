@@ -132,9 +132,9 @@ export const constructChart = (
           y:
             item[valueKey1].value && item[valueKey2].value
               ? item[valueKey1].value /
-              (valueKey2.includes("CTA")
-                ? Number(item[valueKey2].rendered.split("%")[0])
-                : item[valueKey2].value)
+                (valueKey2.includes("CTA")
+                  ? Number(item[valueKey2].rendered.split("%")[0])
+                  : item[valueKey2].value)
               : 0,
         })),
       },
@@ -217,17 +217,19 @@ export const constructChart = (
     ],
     yAxis: [
       {
+        min: 0,
+        title: {
+          text: displayKey1,
+          enabled: !isRatio,
+        },
         labels: {
           style: {
             color: "#777777",
           },
         },
-        title: {
-          text: displayKey1,
-          enabled: !isRatio,
-        },
       },
       {
+        min: 0,
         title: {
           text: displayKey2,
           enabled: !isRatio,
