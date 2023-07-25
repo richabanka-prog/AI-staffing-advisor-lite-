@@ -21,6 +21,15 @@ const ReportsTableWidget = ({
   const columns = useMemo(() => {
     if (!dimensions?.length || !metrics?.length || !config) return []
 
+    const currency = (() => {
+      for (let i = 0; i < data.length; i++) {
+        if (!!data[i][config?.currencyKey].value) {
+          return data[i][config?.currencyKey].value
+          break;
+        }
+      }
+    })()
+
     return [
       ...dimensions.map((item, index) => ({
         header: item.label,
@@ -28,7 +37,7 @@ const ReportsTableWidget = ({
         id: `${JSON.stringify(item)} - ${index}`,
         backgroundColor: "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
         cell: (cell) => {
-          const formatted = `${formatTableData(cell.getValue(), "$", cell.column.columnDef.header)}`
+          const formatted = `${formatTableData(cell.getValue(), currency, cell.column.columnDef.header)}`
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>
           }
@@ -41,7 +50,8 @@ const ReportsTableWidget = ({
         id: `${JSON.stringify(item)} - ${index}`,
         backgroundColor: "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
         cell: (cell) => {
-          const formatted = `${formatTableData(cell.getValue(), "$", cell.column.columnDef.header)}`
+          console.log()
+          const formatted = `${formatTableData(cell.getValue(), currency, cell.column.columnDef.header)}`
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>
           }

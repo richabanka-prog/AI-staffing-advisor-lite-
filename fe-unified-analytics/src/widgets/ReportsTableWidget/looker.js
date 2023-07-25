@@ -46,7 +46,7 @@ looker.plugins.visualizations.add({
 
     let configs = null;
     if (config.filtersConfig) {
-      configs = JSON.parse(config.filtersConfig)
+      configs = { ...JSON.parse(config.filtersConfig), currencyKey: "reports_performance.currency" }
     }
 
     console.log("configs in reports table widget", configs);
@@ -62,7 +62,7 @@ looker.plugins.visualizations.add({
           label: item[dimensionValueKey],
           dataTargetKey: item[dimensionColumnKey],
           dataValueKey: "value"
-        }))
+        })).filter(item => item.label.toLocaleLowerCase() !== "currency")
       }
       if (!!queryResponse[metricsTargetKey]?.length) {
         metrics = queryResponse[metricsTargetKey].map(item => ({

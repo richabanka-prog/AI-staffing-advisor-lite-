@@ -1004,7 +1004,8 @@ export const REPORTS_TABLE_CONFIG = {
   metricsTargetKey: "pivots",
   metricsValueKey: "key",
   metricsDataTargetKey: "reports_performance.attribute_values",
-  metricsDataValueKey: "value"
+  metricsDataValueKey: "value",
+  currencyKey: "reports_performance.currency"
 }
 
 export const REPORTS_DIMENSION_OPTIONS = [
