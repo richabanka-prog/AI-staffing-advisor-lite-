@@ -275,10 +275,10 @@ const Reports = ({
     } = params || {};
     setLookFilters(lf => ({
       ...lf,
-      ...((!!agencyId) && { [REPORTS_LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }),
-      ...((!!clientId) && { [REPORTS_LOOKER_FILTER_KEYS.CLIENT_ID]: clientId }),
-      ...((!!campaignId) && { [REPORTS_LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId }),
-      ...((!!jobGroupId) && { [REPORTS_LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId }),
+      [REPORTS_LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+      [REPORTS_LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+      [REPORTS_LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+      [REPORTS_LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId
     }));
   }, [searchParams]);
 
