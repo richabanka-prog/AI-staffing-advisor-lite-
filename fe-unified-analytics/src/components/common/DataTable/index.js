@@ -5,7 +5,7 @@ import {
   flexRender,
   getFilteredRowModel,
   getPaginationRowModel,
-  getSortedRowModel
+  getSortedRowModel,
 } from "@tanstack/react-table";
 
 import { TableContainer } from './styles'
@@ -78,14 +78,27 @@ const DataTable = ({
       let left = 0
       const cells = header.getVisibleCells()
       for (let i = 0; i < index; i++) {
-        left += cells[i].column.getSize()
+
+        const isPinned = columns[index].isPinned
+        const size = cells[i].column.getSize()
+        if (isPinned) {
+          left += (size - (size * 0.11))
+        } else {
+          left += size
+        }
       }
       return left
     } else if (type === "header") {
       let left = 0
       const cells = header.headers
       for (let i = 0; i < index; i++) {
-        left += cells[i].getSize()
+        const isPinned = columns[index].isPinned
+        const size = cells[i].column.getSize()
+        if (isPinned) {
+          left += (size - (size * 0.11))
+        } else {
+          left += size
+        }
       }
       return left
     }
@@ -122,7 +135,7 @@ const DataTable = ({
                       background: columns[index].backgroundColor,
                       left: getLeftStickyPos(index, headerGroup, "header"),
                       position: columns.find(col => col.id === header.id).isPinned ? "sticky" : "static",
-                      zIndex: columns.find(col => col.id === header.id).isPinned ? "4" : "initial"
+                      zIndex: columns.find(col => col.id === header.id).isPinned ? "4" : "initial",
                     },
                   }}
                 >
