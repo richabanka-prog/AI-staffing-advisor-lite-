@@ -21,6 +21,7 @@ const Sidebar = () => {
       [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
       [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId = "",
     } = params || {};
+    if (!agencyId && !clientId && !campaignId && !jobGroupId && !dashboard) return "";
     return '?' + new URLSearchParams({ agencyId, clientId, campaignId, jobGroupId, dashboardId }).toString();
   }
 

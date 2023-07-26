@@ -79,6 +79,7 @@ function MainContent({
     const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
     console.log({ lookerEmbedData })
     const hierarchyData = await fetchHierarchyData();
+    console.log({ hierarchyData })
     const token = localStorage.getItem("accessToken");
     let username = ""
     if (token) {

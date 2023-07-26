@@ -143,7 +143,7 @@ const Reports = ({
         [REPORTS_FILTERS.find(item => item.key === "metrics").filter]: m.join(",")
       },
       "dimensions": {
-        [REPORTS_FILTERS.find(item => item.key === "dimensions").filter]: [...d, "reports_performance.attribute", "reports_performance.currency"].join(",")
+        [REPORTS_FILTERS.find(item => item.key === "dimensions").filter]: [...d, "reports_performance.attribute_values", "reports_performance.attribute", "reports_performance.currency"].join(",")
       }
     }
     console.log({ combined })
@@ -193,14 +193,14 @@ const Reports = ({
         .withFilters({
           "reports_performance.currency_rate": currency,
           ...((!!colSelections?.metrics) && { ...colSelections.metrics }),
-          // "reports_performance.attribute": "Clicks,Applies,Apply Starts,Spend,CPC,CTA",
-          "pivots": "reports_performance.attribute",
+          // "reports_performance.attribute": "CPA,CPC,Spend,Applies,CTA",
           ...lookFilters
         })
         .withParams({
           show_title: false,
           ...((!!colSelections?.dimensions) && { ...colSelections.dimensions }),
-          // "fields": "reports_performance.agency_id,reports_performance.campaign_id,reports_performance.attribute"
+          // "fields": "reports_performance.attribute_values,reports_performance.attribute,reports_performance.client",
+          "pivots": "reports_performance.attribute"
         })
         .appendTo(document.getElementById("performance-reports-table-look"))
         .withClassName("performance-reports-table-iframe")

@@ -40,7 +40,7 @@ export const fnaDashboardClient = axios.create({
 export const lookerApiClient = axios.create({
   baseURL: `${LOOKER_URL}/api/4.0`,
   headers: {
-    Authorization: `${localStorage.getItem(LOOKER_ACCESS_TOKEN)}`
+    Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN)
   }
 })
 

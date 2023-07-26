@@ -210,14 +210,6 @@ function MainApp() {
     };
   }, [dashboards, hierarchyData, searchParams, setSearchParams]);
 
-  // if (!isDataLoaded) {
-  //   return (
-  //     <EmptyContainer>
-  //       <Loader size="large" />
-  //     </EmptyContainer>
-  //   );
-  // }
-
   return (
     <MainAppContainer>
       <NavBar
