@@ -112,6 +112,10 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
   }, [filterConfig?.maxSelection, filterConfig?.groups, filterConfig?.getInitFiltersFromData, filterConfig?.options, filters])
 
   const isInitialAndCurrentFiltersSame = useMemo(() => {
+    if (!filters || !selected) {
+      return false;
+    }
+
     const initialFiltersString = filters.slice().sort().join(", ");
     const selectedFiltersString = selected.slice().sort().join(", ");
     return initialFiltersString === selectedFiltersString;
