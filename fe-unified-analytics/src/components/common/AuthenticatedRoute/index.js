@@ -12,9 +12,9 @@ const AuthenticatedRoute = ({ children }) => {
   const [isLoggedIn, toggleLoggedIn] = useState(false);
 
   useEffect(() => {
-    // if (window["safari"] !== undefined) {
-    //   setLocalStorageFromCookies();
-    // }
+    if (window["safari"] !== undefined) {
+      setLocalStorageFromCookies();
+    }
 
     if (
       !localStorage.getItem("refreshToken") &&
