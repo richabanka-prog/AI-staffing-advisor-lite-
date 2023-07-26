@@ -19,7 +19,7 @@ const ReportsTableWidget = ({
   const [page, setPage] = useState(1)
 
   const columns = useMemo(() => {
-    if (!dimensions?.length || !metrics?.length || !config) return []
+    if (!dimensions?.length || !metrics?.length || !config || !data?.length) return []
 
     const currency = (() => {
       for (let i = 0; i < data.length; i++) {
@@ -59,7 +59,7 @@ const ReportsTableWidget = ({
         sortingFn: "alphanumeric"
       }))
     ]
-  }, [dimensions, metrics, config])
+  }, [dimensions, metrics, config, data])
 
   const pageCount = useMemo(() => {
     if (data?.length) {

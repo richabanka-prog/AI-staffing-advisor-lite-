@@ -126,7 +126,7 @@ function MainApp() {
     const fetchData = async () => {
       try {
         const params = Object.fromEntries([...searchParams]);
-        await handleFetchAndSaveAccessToken();
+        // await handleFetchAndSaveAccessToken();
         // await getEmbeddedURL(params);
         await getHierarchyData();
         saveUsername();

@@ -1,16 +1,32 @@
 import styled from "styled-components";
 
+export const OptionsContainer = styled.div`
+  display: none;
+  align-items: center;
+  gap: 0.1rem;
+`
+
 export const ThContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.6rem;
   position: relative;
   font-size: 0.9rem;
   font-weight: 510;
   color: #374151;
-  padding: 0.6rem 0 0.6rem 1rem;
+  padding: 0.6rem 1rem 0.6rem 1rem;
   position: ${props => props.isPinned ? "sticky" : "relative"};
   white-space: nowrap;
+  min-height: 3rem;
+
+  &:hover {
+    padding-right: 0%;
+  }
+
+  &:hover ${OptionsContainer} {
+    display: flex;
+  }
 
   .OptionsPosition {
     position: absolute;
@@ -18,11 +34,6 @@ export const ThContainer = styled.div`
     right: -5.5rem;
     z-index: 2;
   }
-`
-export const OptionsContainer = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.1rem;
 `
 export const ImageContainer = styled.div`
   cursor: pointer;

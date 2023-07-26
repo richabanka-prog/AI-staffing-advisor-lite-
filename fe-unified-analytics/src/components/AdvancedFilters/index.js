@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import {
   AdvancedFilterContainer,
@@ -34,6 +35,7 @@ const AdvancedFilters = ({
   className,
   onChange,
 }) => {
+  let [searchParams, setSearchParams] = useSearchParams();
   const [isFilterSelectionOpen, toggleFilterSelection] = useState(false)
   const [isExtendedFiltersOpen, toggleExtendedFilters] = useState(false)
   const [currentFilter, setCurrentFilter] = useState(null)
@@ -126,7 +128,10 @@ const AdvancedFilters = ({
     }
   }, [searchText])
 
-  console.log({ selectedFilters })
+  useEffect(() => {
+    setSelectedFilters([])
+    setPublisherSelections([])
+  }, [searchParams]);
 
   return (
     <AdvancedFilterContainer ref={containerRef} className={className}>

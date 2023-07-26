@@ -18,7 +18,7 @@ import EmbeddedDashboard from "../EmbeddedDashboard";
 import AdvancedFilters from "../AdvancedFilters";
 
 import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, formatDate, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
-import { fetchLookerEmbededURL } from "../../helpers/commonHelper";
+import { fetchLookerEmbededURL, handleFetchAndSaveAccessToken } from "../../helpers/commonHelper";
 
 const parseFilterExpressions = ({ key, matcher, value }) => {
   const filterKey = HOME_ADVANCED_FILTERS.find(item => item.key === key).filter
@@ -131,8 +131,8 @@ function MainContent({
     const fetchData = async () => {
       try {
         const params = Object.fromEntries([...searchParams]);
+        await handleFetchAndSaveAccessToken();
         await getEmbeddedURL(params);
-
       } catch (error) {
         console.log(error);
       } finally {
