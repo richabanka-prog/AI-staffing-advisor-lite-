@@ -16,7 +16,7 @@ import MultiselectArea from '../MultiselectArea';
 import useOnClickOutside from '../../../utils/useOnClickOutside';
 import Tooltip from '../Tooltip';
 
-const AUTOMCOMPLETE_FILTERS = ["is", "is not"]
+const AUTOMCOMPLETE_FILTERS = ["is"]
 
 const AutocompleteSearch = ({
   title,
