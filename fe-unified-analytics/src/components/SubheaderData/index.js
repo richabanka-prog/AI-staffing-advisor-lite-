@@ -19,7 +19,7 @@ const SubheaderData = ({ lookerFilter, entityCountData }) => {
   return (
     <SubheaderDataContainer>
       {stats.map((statSectionData, index1) => (
-        <SubheaderDataContainerDiv>
+        <SubheaderDataContainerDiv key={JSON.stringify(statSectionData)}>
           {statSectionData.list.map((stat, index2) => (
             <SubheaderDataDiv
               key={JSON.stringify(stat)}

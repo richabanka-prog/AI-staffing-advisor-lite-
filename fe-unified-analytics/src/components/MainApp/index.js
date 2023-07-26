@@ -60,11 +60,6 @@ function MainApp() {
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
   } = lookerFilter || {};
 
-  async function getHierarchyData() {
-    const hierarchyData = await fetchHierarchyData();
-    setHierarchyData(hierarchyData);
-  }
-
   async function getEntityCount({
     agencyId,
     clientId,
@@ -121,28 +116,6 @@ function MainApp() {
       getEntityCount({ agencyId, clientId, campaignId, jobGroupId });
     }
   }, [agencyId, clientId, campaignId, jobGroupId, hierarchyData]);
-
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     try {
-  //       const params = Object.fromEntries([...searchParams]);
-  //       // await handleFetchAndSaveAccessToken();
-  //       // await getEmbeddedURL(params);
-  //       // await getHierarchyData();
-  //       // saveUsername();
-  //       // toggleDataLoaded(true);
-  //       if (Object.keys(params).length > 0) {
-  //         setLookerFilter({
-  //           ...params,
-  //         });
-  //       }
-  //     } catch (error) {
-  //       console.log(error);
-  //     } finally {
-  //     }
-  //   };
-  //   fetchData();
-  // }, []);
 
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);

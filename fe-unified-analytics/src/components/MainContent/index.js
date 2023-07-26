@@ -82,7 +82,7 @@ function MainContent({
     const token = localStorage.getItem("accessToken");
     let username = ""
     if (token) {
-      username = JSON.parse(atob(token.split(".")[1]));
+      username = JSON.parse(atob(token.split(".")[1]))?.name;
     }
     onEmbeddedUrlLoad(lookerEmbedData, hierarchyData, username)
   }
