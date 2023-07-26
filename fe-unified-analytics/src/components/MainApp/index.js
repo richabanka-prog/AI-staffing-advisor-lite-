@@ -86,14 +86,6 @@ function MainApp() {
     setEntityCountData(entityCountData);
   }
 
-  function saveUsername() {
-    const token = localStorage.getItem("accessToken");
-    if (token) {
-      const parsed = JSON.parse(atob(token.split(".")[1]));
-      setUsername(parsed.name);
-    }
-  }
-
   useEffect(() => {
     console.log("loc", location)
     if (location.pathname !== "/") {
@@ -101,7 +93,8 @@ function MainApp() {
     }
   }, [location])
 
-  const onEmbeddedUrlLoad = (embedData) => {
+  const onEmbeddedUrlLoad = (embedData, hierarchyData, username) => {
+    const params = Object.fromEntries([...searchParams]);
     setEmbedURL(embedData.embedUrl);
     setDashboards(embedData.dashboards);
     setPrimaryCurrency(embedData.primaryCurrency.toLowerCase());
@@ -110,7 +103,14 @@ function MainApp() {
     if (!!embedData.authToken) {
       saveLookerAccessToken(embedData.authToken)
     }
-    // toggleDataLoaded(true);
+    setHierarchyData(hierarchyData)
+    setUsername(username)
+    toggleDataLoaded(true);
+    if (Object.keys(params).length > 0) {
+      setLookerFilter({
+        ...params,
+      });
+    }
   }
 
   useEffect(() => {
@@ -122,27 +122,27 @@ function MainApp() {
     }
   }, [agencyId, clientId, campaignId, jobGroupId, hierarchyData]);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const params = Object.fromEntries([...searchParams]);
-        // await handleFetchAndSaveAccessToken();
-        // await getEmbeddedURL(params);
-        await getHierarchyData();
-        saveUsername();
-        toggleDataLoaded(true);
-        if (Object.keys(params).length > 0) {
-          setLookerFilter({
-            ...params,
-          });
-        }
-      } catch (error) {
-        console.log(error);
-      } finally {
-      }
-    };
-    fetchData();
-  }, []);
+  // useEffect(() => {
+  //   const fetchData = async () => {
+  //     try {
+  //       const params = Object.fromEntries([...searchParams]);
+  //       // await handleFetchAndSaveAccessToken();
+  //       // await getEmbeddedURL(params);
+  //       // await getHierarchyData();
+  //       // saveUsername();
+  //       // toggleDataLoaded(true);
+  //       if (Object.keys(params).length > 0) {
+  //         setLookerFilter({
+  //           ...params,
+  //         });
+  //       }
+  //     } catch (error) {
+  //       console.log(error);
+  //     } finally {
+  //     }
+  //   };
+  //   fetchData();
+  // }, []);
 
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);

@@ -18,7 +18,7 @@ import EmbeddedDashboard from "../EmbeddedDashboard";
 import AdvancedFilters from "../AdvancedFilters";
 
 import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, formatDate, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
-import { fetchLookerEmbededURL, handleFetchAndSaveAccessToken } from "../../helpers/commonHelper";
+import { fetchLookerEmbededURL, handleFetchAndSaveAccessToken, fetchHierarchyData } from "../../helpers/commonHelper";
 
 const parseFilterExpressions = ({ key, matcher, value }) => {
   const filterKey = HOME_ADVANCED_FILTERS.find(item => item.key === key).filter
@@ -78,7 +78,13 @@ function MainContent({
     };
     const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
     console.log({ lookerEmbedData })
-    onEmbeddedUrlLoad(lookerEmbedData)
+    const hierarchyData = await fetchHierarchyData();
+    const token = localStorage.getItem("accessToken");
+    let username = ""
+    if (token) {
+      username = JSON.parse(atob(token.split(".")[1]));
+    }
+    onEmbeddedUrlLoad(lookerEmbedData, hierarchyData, username)
   }
 
   const onDateChange = (date, option) => {
