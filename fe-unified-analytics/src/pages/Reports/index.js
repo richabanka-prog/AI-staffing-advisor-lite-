@@ -271,23 +271,20 @@ const Reports = ({
       [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
       [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
       [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
+      [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currency = "",
     } = params || {};
     setLookFilters(lf => ({
       ...lf,
       [REPORTS_LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
       [REPORTS_LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
       [REPORTS_LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-      [REPORTS_LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId
+      [REPORTS_LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+      [REPORTS_LOOKER_FILTER_KEYS.CURRENCY_RATE]: currency
     }));
   }, [searchParams]);
 
-  useEffect(() => {
-    const filterKey = REPORTS_FILTERS.find(item => item.key === "currency").filter
-    setLookFilters(lf => ({ ...lf, [filterKey]: currency }))
-  }, [currency])
-
-  const  getDimensions = () => {
-    if(showPublisherFilter){
+  const getDimensions = () => {
+    if (showPublisherFilter) {
       return REPORTS_DIMENSION_OPTIONS
     }
     return REPORTS_DIMENSION_OPTIONS.filter(dimensionOption => dimensionOption.title.toLowerCase() !== 'publisher')

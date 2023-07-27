@@ -19,7 +19,7 @@ export const Header = styled.div`
 export const SectionContainer = styled.div`
   overflow-y: scroll;
   /* flex: 1; */
-  height: 50vh;
+  height: 40vh;
   background-color: #FAFAFA;
 `
 export const Section = styled.div`

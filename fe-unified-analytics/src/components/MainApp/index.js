@@ -11,6 +11,7 @@ import {
   handleFetchAndSaveAccessToken,
   fetchHierarchyData,
   fetchEntityCountData,
+  fetchLookerEmbededURL
 } from "../../helpers/commonHelper";
 
 import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
@@ -34,12 +35,24 @@ import {
   CURRENCY_KEYS,
 } from "../../constants/AppConstants";
 
+const usePrevLocation = (location) => {
+  const prevLocRef = useRef(location)
+  useEffect(() => {
+    prevLocRef.current = location
+  }, [location])
+
+  return prevLocRef.current
+
+}
+
 function MainApp() {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation()
+  const prevLocation = usePrevLocation(location)
   const [embedURL, setEmbedURL] = useState("");
   const [hierarchyData, setHierarchyData] = useState(null);
   const [dashboards, setDashboards] = useState(null);
+  const [isDataLoaded, toggleDataLoaded] = useState(false)
   const [isFilterUpdated, setIsFilterUpdated] = useState(false);
   const [lookerFilter, setLookerFilter] = useState(null);
   const [username, setUsername] = useState("");
@@ -59,6 +72,46 @@ function MainApp() {
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
   } = lookerFilter || {};
+
+
+  async function getEmbeddedURL(params) {
+    const paramsToPass = {
+      ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
+        clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
+      }),
+      ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
+        agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
+      }),
+      ...(params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && {
+        currencyRate: params[LOOKER_FILTER_KEYS.CURRENCY_RATE],
+      }),
+    };
+    const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
+    setEmbedURL(lookerEmbedData.embedUrl);
+    setDashboards(lookerEmbedData.dashboards);
+    setPrimaryCurrency(lookerEmbedData.primaryCurrency.toLowerCase());
+    setCurrency(lookerEmbedData.primaryCurrency.toLowerCase())
+    setTimezone(lookerEmbedData.timezone);
+    setShowPublisherFilter(lookerEmbedData.showPublisherFilter);
+    if (!!lookerEmbedData.authToken) {
+      saveLookerAccessToken(lookerEmbedData.authToken)
+    }
+  }
+
+  async function getHierarchyData() {
+    const hierarchyData = await fetchHierarchyData();
+    setHierarchyData(hierarchyData);
+  }
+
+  const saveUsername = () => {
+    const token = localStorage.getItem("accessToken");
+    let username = ""
+    if (token) {
+      username = JSON.parse(atob(token.split(".")[1]))?.name;
+    }
+    setUsername(username)
+  }
+
 
   async function getEntityCount({
     agencyId,
@@ -82,34 +135,47 @@ function MainApp() {
   }
 
   useEffect(() => {
-    console.log("loc", location)
-    if (location.pathname !== "/") {
-      setEmbedURL("");
+    const fetchData = async () => {
+      try {
+        const params = Object.fromEntries([...searchParams]);
+        await handleFetchAndSaveAccessToken();
+        saveUsername();
+        await getEmbeddedURL(params);
+        toggleDataLoaded(true);
+        await getHierarchyData();
+        if (Object.keys(params).length > 0) {
+          setLookerFilter({
+            ...params,
+          });
+        }
+      } catch (error) {
+        console.log(error);
+      } finally {
+      }
+    };
+    if (!hierarchyData) {
+      fetchData();
+      toggleDataLoaded(true);
     }
-  }, [location])
+  }, []);
 
-  const onEmbeddedUrlLoad = (embedData, username) => {
-    const params = Object.fromEntries([...searchParams]);
-    setEmbedURL(embedData.embedUrl);
-    setDashboards(embedData.dashboards);
-    setPrimaryCurrency(embedData.primaryCurrency.toLowerCase());
-    setCurrency(embedData.primaryCurrency.toLowerCase())
-    setTimezone(embedData.timezone);
-    setShowPublisherFilter(embedData.showPublisherFilter);
-    if (!!embedData.authToken) {
-      saveLookerAccessToken(embedData.authToken)
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const params = Object.fromEntries([...searchParams]);
+        toggleDataLoaded(false)
+        await getEmbeddedURL(params);
+        toggleDataLoaded(true);
+      } catch (error) {
+        console.log(error);
+      } finally {
+      }
     }
-    setUsername(username)
-    if (Object.keys(params).length > 0) {
-      setLookerFilter({
-        ...params,
-      });
+    if ((location.pathname !== prevLocation?.pathname) && (location.pathname === "/")) {
+      setEmbedURL("")
+      fetchData()
     }
-  }
-
-  const onHierarchyDataLoad = (hierarchyData) => {
-    setHierarchyData(hierarchyData)
-  }
+  }, [location, prevLocation])
 
   useEffect(() => {
     if (!!hierarchyData) {
@@ -240,12 +306,21 @@ function MainApp() {
               isFilterUpdated={isFilterUpdated}
               setIsFilterUpdated={setIsFilterUpdated}
               entityCountData={entityCountData}
-              onEmbeddedUrlLoad={onEmbeddedUrlLoad}
-              onHierarchyDataLoad={onHierarchyDataLoad}
               showPublisherFilter={showPublisherFilter}
             />} />
           </Routes>
-          <Outlet />
+          {
+            !isDataLoaded && (
+              <EmptyContainer>
+                <Loader size="medium" />
+              </EmptyContainer>
+            )
+          }
+          {
+            !!isDataLoaded && (
+              <Outlet />
+            )
+          }
           {isDialogOpen && (
             <Modal onClose={() => toggleDialog(false)}>
               <Dialog

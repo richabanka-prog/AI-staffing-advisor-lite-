@@ -365,6 +365,7 @@ export const REPORTS_LOOKER_FILTER_KEYS = {
   CLIENT_ID: "reports_performance.client_filter",
   CAMPAIGN_ID: "reports_performance.campaign_id_filter",
   JOB_GROUP_ID: "reports_performance.jg_filter",
+  CURRENCY_RATE: "reports_performance.currency_rate"
 };
 
 export const UNITS_CONFIG = [

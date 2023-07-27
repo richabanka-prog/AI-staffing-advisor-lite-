@@ -38,6 +38,7 @@ export const DropdownOptions = styled.ul`
   padding: 0;
   max-height: 16rem;
   overflow: scroll;
+  background-color: #FFFFFF;
   /* border-radius: 0.5rem; */
 `;
 

@@ -59,40 +59,11 @@ function MainContent({
   isFilterUpdated,
   setIsFilterUpdated,
   entityCountData,
-  onEmbeddedUrlLoad,
-  onHierarchyDataLoad,
   showPublisherFilter,
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
   const [selectedDate, setSelectedDate] = useState(null);
   const [advancedFilters, setAdvancedFilters] = useState([])
-  const [isDataLoaded, toggleDataLoaded] = useState(false)
-
-  async function getEmbeddedURL(params) {
-    const paramsToPass = {
-      ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
-        clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
-      }),
-      ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
-        agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
-      }),
-      ...(params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && {
-        currencyRate: params[LOOKER_FILTER_KEYS.CURRENCY_RATE],
-      }),
-    };
-    const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
-    console.log({ lookerEmbedData })
-    toggleDataLoaded(true)
-    const token = localStorage.getItem("accessToken");
-    let username = ""
-    if (token) {
-      username = JSON.parse(atob(token.split(".")[1]))?.name;
-    }
-    onEmbeddedUrlLoad(lookerEmbedData, username)
-    const hierarchyData = await fetchHierarchyData();
-    console.log({ hierarchyData })
-    onHierarchyDataLoad(hierarchyData)
-  }
 
   const onDateChange = (date, option) => {
     console.log("in date change", date);
@@ -141,20 +112,6 @@ function MainContent({
   }, [localWidgetFilters, advancedFilters])
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const params = Object.fromEntries([...searchParams]);
-        await handleFetchAndSaveAccessToken();
-        await getEmbeddedURL(params);
-      } catch (error) {
-        console.log(error);
-      } finally {
-      }
-    };
-    fetchData();
-  }, []);
-
-  useEffect(() => {
     const date = lookerFilter?.Date;
     if (date) {
       const [d1, d2] = date.split(" to ");
@@ -166,13 +123,7 @@ function MainContent({
     }
   }, [lookerFilter]);
 
-  if (!isDataLoaded) {
-    return (
-      <EmptyContainer>
-        <Loader size="medium" />
-      </EmptyContainer>
-    )
-  }
+  if (!embedURL) return null
 
   return (
     <MainContentContainer>
