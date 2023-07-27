@@ -37,12 +37,22 @@ const EXTENDED_FILTERS = [
   { title: "ends with" },
 ]
 
+const usePrevQueryParams = (params) => {
+  const prevQuerycRef = useRef(params)
+  useEffect(() => {
+    prevQuerycRef.current = params
+  }, [params])
+
+  return prevQuerycRef.current
+}
+
 const AdvancedFilters = ({
   className,
   onChange,
   showPublisherFilter
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
+  let prevQuery = usePrevQueryParams(Object.fromEntries([...searchParams]))
   const [isFilterSelectionOpen, toggleFilterSelection] = useState(false)
   const [isExtendedFiltersOpen, toggleExtendedFilters] = useState(false)
   const [currentFilter, setCurrentFilter] = useState(null)
@@ -153,9 +163,19 @@ const AdvancedFilters = ({
   }, [searchText])
 
   useEffect(() => {
-    setSelectedFilters([])
-    setPublisherSelections([])
-  }, [searchParams]);
+    const params = Object.fromEntries([...searchParams]);
+    console.log({ searchParams, prevQuery })
+    const shouldClear = (
+      (params?.agencyId !== prevQuery?.agencyId) ||
+      (params?.clientId !== prevQuery?.clientId) ||
+      (params?.campaignId !== prevQuery?.campaignId) ||
+      (params?.jobgroupId !== prevQuery?.jobgroupId)
+    )
+    if (shouldClear) {
+      setSelectedFilters([])
+      setPublisherSelections([])
+    }
+  }, [searchParams, prevQuery]);
 
   const filterOptions = getFilterOptions(showPublisherFilter).filter(
     (item) => !!item.enabled

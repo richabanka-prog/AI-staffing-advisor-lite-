@@ -38,8 +38,9 @@ const MultiSelect = ({
     const doesExist = selectedOptions.find(item => item[idKey] === option[idKey])
     if (!!doesExist) {
       setSelectedOptions(so => so.filter(item => item[idKey] !== option[idKey]))
+    } else {
+      setSelectedOptions(so => [...so, option])
     }
-    setSelectedOptions(so => [...so, option])
   }
 
   useEffect(() => {
@@ -53,7 +54,6 @@ const MultiSelect = ({
   useOnClickOutside(wrapperRef, () => {
     onClose()
   });
-
 
   return (
     <MultiselectContainer className={className ? className : ""} ref={wrapperRef} {...props}>
@@ -70,7 +70,7 @@ const MultiSelect = ({
                   key={option[idKey]}
                   id={option[idKey]}
                   label={option[valueKey]}
-                  checked={!!selectedOptions.find(s => s[idKey] === option[idKey] && s[valueKey] === option[valueKey])}
+                  checked={!!selectedOptions.find(s => s[idKey] === option[idKey])}
                   onChange={() => handleOnChange(option)}
                 />
               </CheckboxContainer>

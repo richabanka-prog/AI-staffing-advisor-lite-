@@ -42,6 +42,12 @@ const AutocompleteSearch = ({
     })
   }
 
+  const handleSelect = (option) => {
+    if (!selections.includes(option)) {
+      setSelections(s => [...s, option])
+    }
+  }
+
   useEffect(() => {
     if (!!selected) {
       setExpandedFilter(selected.matcher)
@@ -84,7 +90,7 @@ const AutocompleteSearch = ({
                     type={AUTOMCOMPLETE_FILTERS.includes(item.title) ? "autocomplete" : "input"}
                     selections={selections}
                     isLoading={isLoading}
-                    onSelect={(input) => setSelections(s => [...s, input])}
+                    onSelect={handleSelect}
                     onRemove={(opt) => setSelections(s => s.filter(item => item !== opt))}
                     onTextChange={onTextChange}
                   />

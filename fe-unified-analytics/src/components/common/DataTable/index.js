@@ -8,10 +8,11 @@ import {
   getSortedRowModel,
 } from "@tanstack/react-table";
 
-import { TableContainer } from './styles'
+import { EmptyContainer, TableContainer } from './styles'
 
 import Th from "../Th";
 import Td from "../Td";
+import EmptyText from '../EmptyText';
 
 const DataTable = ({
   data,
@@ -146,25 +147,41 @@ const DataTable = ({
           ))}
         </thead>
         <tbody>
-          {table.getRowModel().rows.map((row) => (
-            <tr key={row.id}>
-              {row.getVisibleCells().map((cell) => (
-                <Td
-                  {...{
-                    key: cell.id,
-                    style: {
-                      width: cell.column.getSize(),
-                      left: getLeftStickyPos(columns.findIndex(col => col.id === cell.column.id), row, "cell"),
-                      position: columns.find(col => col.id === cell.column.id)?.isPinned ? "sticky" : "static"
-                    },
-                    isPinned: columns.find(col => col.id === cell.column.id)?.isPinned
-                  }}
-                >
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </Td>
-              ))}
-            </tr>
-          ))}
+          {
+            !table.getRowModel().rows.length && (
+              <tr>
+                <td colSpan={columns.length}>
+
+                  <EmptyContainer>
+                    <EmptyText />
+                  </EmptyContainer>
+                </td>
+              </tr>
+            )
+          }
+          {
+            !!table.getRowModel().rows.length && (
+              table.getRowModel().rows.map((row) => (
+                <tr key={row.id}>
+                  {row.getVisibleCells().map((cell) => (
+                    <Td
+                      {...{
+                        key: cell.id,
+                        style: {
+                          width: cell.column.getSize(),
+                          left: getLeftStickyPos(columns.findIndex(col => col.id === cell.column.id), row, "cell"),
+                          position: columns.find(col => col.id === cell.column.id)?.isPinned ? "sticky" : "static"
+                        },
+                        isPinned: columns.find(col => col.id === cell.column.id)?.isPinned
+                      }}
+                    >
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </Td>
+                  ))}
+                </tr>
+              ))
+            )
+          }
         </tbody>
       </table>
     </TableContainer>

@@ -42,7 +42,6 @@ const usePrevLocation = (location) => {
   }, [location])
 
   return prevLocRef.current
-
 }
 
 function MainApp() {

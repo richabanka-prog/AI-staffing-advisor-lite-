@@ -1018,6 +1018,13 @@ export const REPORTS_TABLE_CONFIG = {
 
 export const REPORTS_DIMENSION_OPTIONS = [
   {
+    title: "Agency",
+    options: [
+      { id: 13, name: "Agency name", key: "reports_performance.agency" },
+      { id: 14, name: "Agency ID", key: "reports_performance.agency_id" }
+    ]
+  },
+  {
     title: "Client",
     options: [
       { id: 1, name: "Client name", key: "reports_performance.client" },
