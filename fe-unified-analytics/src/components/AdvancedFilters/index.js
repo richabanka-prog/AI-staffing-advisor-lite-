@@ -11,15 +11,22 @@ import FilterLabel from '../common/FilterLabel';
 import SearchFilter from '../common/SearchFilter';
 import AutocompleteSearch from '../common/AutocompleteSearch';
 import MultiSelect from '../common/Multiselect';
-import { PUBLISYER_TYPES } from '../../constants/AppConstants';
+import { PUBLISYER_TYPES, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
 import { fetchSuggestions } from '../../helpers/commonHelper';
 
-const getFilterOptions = (showPublisherFilter) => [
-  { id: 1, name: "Campaign name", enabled: true },
-  { id: 2, name: "Job group name", enabled: true },
-  { id: 3, name: "Publisher name", enabled: showPublisherFilter },
-  { id: 4, name: "Publisher type", enabled: showPublisherFilter },
+const getFilterOptions = (showPublisherFilter = true) => [
+  { id: 1, name: "Campaign name", enabled: true, field: "campaign_info.campaign_name" },
+  { id: 2, name: "Job group name", enabled: true, field: "jg_info.job_group_name" },
+  { id: 3, name: "Publisher name", enabled: showPublisherFilter, field: "view_combined_event.final_publisher_name" },
+  { id: 4, name: "Publisher type", enabled: showPublisherFilter, field: "view_combined_event.publisher_bid_type" },
 ];
+
+const GLOBAL_FILTERS_SUGGESTIONS_MAP = {
+  [LOOKER_FILTER_KEYS.AGENCY_ID]: "f[view_combined_event.agencyid]",
+  [LOOKER_FILTER_KEYS.CLIENT_ID]: "f[view_combined_event.clientid]",
+  [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "f[view_combined_event.campaignid]",
+  [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "f[view_combined_event.jobgroupid]",
+}
 
 const EXTENDED_FILTERS = [
   { title: "is" },
@@ -87,8 +94,25 @@ const AdvancedFilters = ({
   }
 
   async function getSuggestions(search) {
-    const apiResponse = await fetchSuggestions(search);
-    console.log("suggestions", apiResponse.suggestions)
+    const params = Object.fromEntries([...searchParams]);
+    const {
+      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
+      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
+    } = params || {};
+    const final = {
+      ...(!!agencyId && { [GLOBAL_FILTERS_SUGGESTIONS_MAP[LOOKER_FILTER_KEYS.AGENCY_ID]]: agencyId }),
+      ...(!!clientId && { [GLOBAL_FILTERS_SUGGESTIONS_MAP[LOOKER_FILTER_KEYS.CLIENT_ID]]: clientId }),
+      ...(!!campaignId && { [GLOBAL_FILTERS_SUGGESTIONS_MAP[LOOKER_FILTER_KEYS.CAMPAIGN_ID]]: campaignId }),
+      ...(!!jobGroupId && { [GLOBAL_FILTERS_SUGGESTIONS_MAP[LOOKER_FILTER_KEYS.JOB_GROUP_ID]]: jobGroupId }),
+    }
+    const queryParams = {
+      term: search,
+      ...final
+    }
+    const field = getFilterOptions().find(item => item.name === currentFilter).field
+    const apiResponse = await fetchSuggestions(field, queryParams);
     setSuggestions(apiResponse.suggestions)
   }
 
@@ -122,7 +146,7 @@ const AdvancedFilters = ({
       }
     };
     console.log("getting suggestions for ", searchText)
-    if (searchText.length >= 2) {
+    if (searchText.length > 2) {
       toggleLoading(true)
       fetchData(searchText);
     }

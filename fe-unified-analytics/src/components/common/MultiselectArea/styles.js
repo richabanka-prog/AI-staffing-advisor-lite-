@@ -49,14 +49,14 @@ export const SearchInput = styled.input`
   background-color: #FFFFFF;
 `;
 
-export const DropdownOptions = styled.ul`
+export const DropdownOptions = styled.div`
   padding: 0;
   max-height: 16rem;
   max-width: 9rem;
   overflow: scroll;
   width: 100%;
   position: absolute;
-  top: 2rem;
+  top: 6rem;
   left: 0;
   z-index: 2;
   border-radius: 0.5rem;

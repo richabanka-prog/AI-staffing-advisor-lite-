@@ -44,7 +44,7 @@ const MultiselectArea = ({
     } else if (type === "autocomplete") {
       setTextInput(e.target.value)
       onTextChange(e.target.value)
-      if (e.target.value.length >= 2) {
+      if (e.target.value.length > 2) {
         toggleSuggestion(true)
       }
     }

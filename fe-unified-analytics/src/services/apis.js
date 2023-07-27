@@ -4,6 +4,7 @@ import {
   campaignManagementClient,
   fnaDashboardClient,
   lookerApiClient,
+  LOOKER_ACCESS_TOKEN,
 } from "../helpers/axiosClient";
 
 export const getAccessToken = (payload) => {
@@ -45,12 +46,25 @@ export const getEntityCount = (payload, pageType) => {
 };
 
 export const getReportsMetrics = (payload) => {
-  return lookerApiClient.post("queries/run/json", payload);
+  return lookerApiClient.post(
+    "queries/run/json",
+    payload,
+    {
+      headers: {
+        Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN)
+      }
+    }
+  );
 };
 
-export const getSuggestions = (text) => {
+export const getSuggestions = (field, params) => {
   return lookerApiClient.get(
-    "models/ui_client_dashboard_prod/views/view_combined_event/fields/client_info.client_name/suggestions",
-    { params: { term: text } }
+    `models/ui_client_dashboard_prod/views/view_combined_event/fields/${field}/suggestions`,
+    {
+      params,
+      headers: {
+        Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN)
+      }
+    }
   );
 };
