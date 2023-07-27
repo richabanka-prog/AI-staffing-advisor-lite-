@@ -37,7 +37,6 @@ import {
 function MainApp() {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation()
-  const [isDataLoaded, toggleDataLoaded] = useState(false);
   const [embedURL, setEmbedURL] = useState("");
   const [hierarchyData, setHierarchyData] = useState(null);
   const [dashboards, setDashboards] = useState(null);
@@ -100,7 +99,6 @@ function MainApp() {
     }
     setHierarchyData(hierarchyData)
     setUsername(username)
-    toggleDataLoaded(true);
     if (Object.keys(params).length > 0) {
       setLookerFilter({
         ...params,

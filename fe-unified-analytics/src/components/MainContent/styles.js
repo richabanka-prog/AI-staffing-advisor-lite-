@@ -36,3 +36,10 @@ export const MainContentContainer = styled.div`
     top: 4rem !important;
   }
 `
+export const EmptyContainer = styled.div`
+  height: 90vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;

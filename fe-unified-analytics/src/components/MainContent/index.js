@@ -9,6 +9,7 @@ import {
 } from "date-fns";
 
 import {
+  EmptyContainer,
   MainContentContainer
 } from './styles'
 
@@ -16,6 +17,7 @@ import Subheader from "../Subheader";
 import SubheaderData from "../SubheaderData";
 import EmbeddedDashboard from "../EmbeddedDashboard";
 import AdvancedFilters from "../AdvancedFilters";
+import Loader from "../common/Loader";
 
 import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, formatDate, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { fetchLookerEmbededURL, handleFetchAndSaveAccessToken, fetchHierarchyData } from "../../helpers/commonHelper";
@@ -63,6 +65,7 @@ function MainContent({
   let [searchParams, setSearchParams] = useSearchParams();
   const [selectedDate, setSelectedDate] = useState(null);
   const [advancedFilters, setAdvancedFilters] = useState([])
+  const [isDataLoaded, toggleDataLoaded] = useState(false)
 
   async function getEmbeddedURL(params) {
     const paramsToPass = {
@@ -86,6 +89,7 @@ function MainContent({
       username = JSON.parse(atob(token.split(".")[1]))?.name;
     }
     onEmbeddedUrlLoad(lookerEmbedData, hierarchyData, username)
+    toggleDataLoaded(true)
   }
 
   const onDateChange = (date, option) => {
@@ -159,6 +163,14 @@ function MainContent({
       setSelectedDate(null);
     }
   }, [lookerFilter]);
+
+  if (!isDataLoaded) {
+    return (
+      <EmptyContainer>
+        <Loader size="medium" />
+      </EmptyContainer>
+    )
+  }
 
   return (
     <MainContentContainer>
