@@ -10,17 +10,16 @@ import filter from '../../assets/icons/filter.svg'
 import FilterLabel from '../common/FilterLabel';
 import SearchFilter from '../common/SearchFilter';
 import AutocompleteSearch from '../common/AutocompleteSearch';
-import MultiSelectDropdown from '../common/MultiSelectDropdown';
 import MultiSelect from '../common/Multiselect';
 import { PUBLISYER_TYPES } from '../../constants/AppConstants';
 import { fetchSuggestions } from '../../helpers/commonHelper';
 
-const FILTER_OPTIONS = [
-  { id: 1, name: "Campaign name" },
-  { id: 2, name: "Job group name" },
-  { id: 3, name: "Publisher name" },
-  { id: 4, name: "Publisher type" },
-]
+const getFilterOptions = (showPublisherFilter) => [
+  { id: 1, name: "Campaign name", enabled: true },
+  { id: 2, name: "Job group name", enabled: true },
+  { id: 3, name: "Publisher name", enabled: showPublisherFilter },
+  { id: 4, name: "Publisher type", enabled: showPublisherFilter },
+];
 
 const EXTENDED_FILTERS = [
   { title: "is" },
@@ -34,6 +33,7 @@ const EXTENDED_FILTERS = [
 const AdvancedFilters = ({
   className,
   onChange,
+  showPublisherFilter
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   const [isFilterSelectionOpen, toggleFilterSelection] = useState(false)
@@ -133,6 +133,10 @@ const AdvancedFilters = ({
     setPublisherSelections([])
   }, [searchParams]);
 
+  const filterOptions = getFilterOptions(showPublisherFilter).filter(
+    (item) => !!item.enabled
+  );
+
   return (
     <AdvancedFilterContainer ref={containerRef} className={className}>
       <img src={filter} alt="filter" />
@@ -148,7 +152,7 @@ const AdvancedFilters = ({
         ))
       }
       {
-        (selectedFilters.length !== FILTER_OPTIONS.length) && (
+        (selectedFilters.length !== filterOptions.length) && (
           <MoreFilter
             active={isFilterSelectionOpen || isExtendedFiltersOpen}
             onClick={() => {
@@ -163,7 +167,7 @@ const AdvancedFilters = ({
       {
         isFilterSelectionOpen && (
           <SearchFilter
-            options={FILTER_OPTIONS.filter(item => !selectedFilters.find(i => i.key === item.name))}
+            options={filterOptions.filter(item => !selectedFilters.find(i => i.key === item.name))}
             style={{ left: getPosition() }}
             idKey="id"
             valueKey="name"

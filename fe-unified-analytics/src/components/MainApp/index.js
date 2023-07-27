@@ -50,7 +50,8 @@ function MainApp() {
   const [primaryCurrency, setPrimaryCurrency] = useState(CURRENCY_KEYS.DOLLAR);
   const [entityCountData, setEntityCountData] = useState(null);
   const [timezone, setTimezone] = useState(null);
-  const [currency, setCurrency] = useState(CURRENCY_KEYS.DOLLAR)
+  const [currency, setCurrency] = useState(CURRENCY_KEYS.DOLLAR);
+  const [showPublisherFilter, setShowPublisherFilter] = useState(true);
 
   const {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
@@ -94,6 +95,7 @@ function MainApp() {
     setPrimaryCurrency(embedData.primaryCurrency.toLowerCase());
     setCurrency(embedData.primaryCurrency.toLowerCase())
     setTimezone(embedData.timezone);
+    setShowPublisherFilter(embedData.showPublisherFilter);
     if (!!embedData.authToken) {
       saveLookerAccessToken(embedData.authToken)
     }
@@ -229,7 +231,7 @@ function MainApp() {
         <Sidebar />
         <ContentContainer>
           <Routes>
-            <Route path="/reports/*" element={<Reports currency={currency} />} />
+            <Route path="/reports/*" element={<Reports currency={currency} showPublisherFilter={showPublisherFilter} />} />
             <Route path="/*" element={<MainContent
               embedURL={embedURL}
               lookerFilter={lookerFilter}
@@ -240,6 +242,7 @@ function MainApp() {
               entityCountData={entityCountData}
               onEmbeddedUrlLoad={onEmbeddedUrlLoad}
               onHierarchyDataLoad={onHierarchyDataLoad}
+              showPublisherFilter={showPublisherFilter}
             />} />
           </Routes>
           <Outlet />

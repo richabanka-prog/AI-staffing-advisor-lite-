@@ -96,7 +96,8 @@ const parseFilterExpressions = ({ key, matcher, value }) => {
 }
 
 const Reports = ({
-  currency
+  currency,
+  showPublisherFilter,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   const [look, setLook] = useState(null)
@@ -291,7 +292,7 @@ const Reports = ({
       <Content>
         <FilterContainer>
           <LeftFilters>
-            <AdvancedFilters onChange={handleFilterSelection} />
+            <AdvancedFilters onChange={handleFilterSelection} showPublisherFilter={showPublisherFilter} />
           </LeftFilters>
           <RightFilters>
             <Datepicker onChange={onDateChange} />

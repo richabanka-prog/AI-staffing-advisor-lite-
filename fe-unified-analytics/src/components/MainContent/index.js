@@ -60,7 +60,8 @@ function MainContent({
   setIsFilterUpdated,
   entityCountData,
   onEmbeddedUrlLoad,
-  onHierarchyDataLoad
+  onHierarchyDataLoad,
+  showPublisherFilter,
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
   const [selectedDate, setSelectedDate] = useState(null);
@@ -184,7 +185,11 @@ function MainContent({
         selectedDate={selectedDate}
         onDateChange={onDateChange}
       />
-      <AdvancedFilters onChange={handleFilterSelection} className="AdvancedFilters_Main" />
+      <AdvancedFilters
+        onChange={handleFilterSelection}
+        showPublisherFilter={showPublisherFilter}
+        className="AdvancedFilters_Main"
+      />
       <EmbeddedDashboard
         id={id}
         embedURL={embedURL}
