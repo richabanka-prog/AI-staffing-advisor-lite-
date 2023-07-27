@@ -13,6 +13,7 @@ const AuthenticatedRoute = ({ children }) => {
 
   useEffect(() => {
     if (window["safari"] !== undefined) {
+      console.log("window[safari]", window["safari"]);
       setLocalStorageFromCookies();
     }
 
