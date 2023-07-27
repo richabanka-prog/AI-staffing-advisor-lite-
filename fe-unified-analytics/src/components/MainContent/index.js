@@ -56,11 +56,11 @@ function MainContent({
   lookerFilter,
   localWidgetFilters,
   username,
-  initialLoad,
   isFilterUpdated,
   setIsFilterUpdated,
   entityCountData,
   onEmbeddedUrlLoad,
+  onHierarchyDataLoad
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
   const [selectedDate, setSelectedDate] = useState(null);
@@ -81,15 +81,16 @@ function MainContent({
     };
     const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
     console.log({ lookerEmbedData })
-    const hierarchyData = await fetchHierarchyData();
-    console.log({ hierarchyData })
+    toggleDataLoaded(true)
     const token = localStorage.getItem("accessToken");
     let username = ""
     if (token) {
       username = JSON.parse(atob(token.split(".")[1]))?.name;
     }
-    onEmbeddedUrlLoad(lookerEmbedData, hierarchyData, username)
-    toggleDataLoaded(true)
+    onEmbeddedUrlLoad(lookerEmbedData, username)
+    const hierarchyData = await fetchHierarchyData();
+    console.log({ hierarchyData })
+    onHierarchyDataLoad(hierarchyData)
   }
 
   const onDateChange = (date, option) => {
@@ -189,7 +190,6 @@ function MainContent({
         embedURL={embedURL}
         lookerFilter={lookerFilter}
         localWidgetFilters={localFilters}
-        initialLoad={initialLoad}
         isFilterUpdated={isFilterUpdated}
       />
     </MainContentContainer>

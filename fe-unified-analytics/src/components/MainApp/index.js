@@ -87,7 +87,7 @@ function MainApp() {
     }
   }, [location])
 
-  const onEmbeddedUrlLoad = (embedData, hierarchyData, username) => {
+  const onEmbeddedUrlLoad = (embedData, username) => {
     const params = Object.fromEntries([...searchParams]);
     setEmbedURL(embedData.embedUrl);
     setDashboards(embedData.dashboards);
@@ -97,13 +97,16 @@ function MainApp() {
     if (!!embedData.authToken) {
       saveLookerAccessToken(embedData.authToken)
     }
-    setHierarchyData(hierarchyData)
     setUsername(username)
     if (Object.keys(params).length > 0) {
       setLookerFilter({
         ...params,
       });
     }
+  }
+
+  const onHierarchyDataLoad = (hierarchyData) => {
+    setHierarchyData(hierarchyData)
   }
 
   useEffect(() => {
@@ -236,6 +239,7 @@ function MainApp() {
               setIsFilterUpdated={setIsFilterUpdated}
               entityCountData={entityCountData}
               onEmbeddedUrlLoad={onEmbeddedUrlLoad}
+              onHierarchyDataLoad={onHierarchyDataLoad}
             />} />
           </Routes>
           <Outlet />
