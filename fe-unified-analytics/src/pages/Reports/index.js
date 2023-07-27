@@ -286,6 +286,13 @@ const Reports = ({
     setLookFilters(lf => ({ ...lf, [filterKey]: currency }))
   }, [currency])
 
+  const  getDimensions = () => {
+    if(showPublisherFilter){
+      return REPORTS_DIMENSION_OPTIONS
+    }
+    return REPORTS_DIMENSION_OPTIONS.filter(dimensionOption => dimensionOption.title.toLowerCase() !== 'publisher')
+  }
+
   return (
     <ReportsContainer>
       <Tab options={TABS} selected={selectedTab} onTabChange={setSelectedTab} />
@@ -332,7 +339,7 @@ const Reports = ({
         isColumnSelectionOpen && (
           <Modal position="center" className="ColumnSelectionModal">
             <ColumnSelection
-              dimensions={REPORTS_DIMENSION_OPTIONS}
+              dimensions={getDimensions()}
               metrics={metricKeys}
               selections={columnSelections}
               onSubmit={handleColumnSelection}
