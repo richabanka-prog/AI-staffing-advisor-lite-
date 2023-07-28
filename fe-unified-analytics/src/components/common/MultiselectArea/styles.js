@@ -6,7 +6,7 @@ export const Container = styled.div`
   gap: 0.7rem;
   border: 1px solid #CED4DA;
   padding: 0.5rem;
-  min-height: 5rem;
+  max-height: 5rem;
   border-radius: 0.5rem;
   width: 100%;
 `
@@ -21,7 +21,7 @@ export const ContentWrapper = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
-  height: 5rem;
+  max-height: 5rem;
   overflow-y: scroll;
 `
 export const MultiselectItem = styled.div`
@@ -51,20 +51,25 @@ export const SearchInput = styled.input`
 
 export const DropdownOptions = styled.div`
   padding: 0;
-  max-height: 16rem;
+  max-height: 8rem;
   max-width: 9rem;
   overflow: scroll;
   width: 100%;
   position: absolute;
-  top: 6rem;
+  bottom: -3rem;
   left: 0;
   z-index: 2;
   border-radius: 0.5rem;
   box-shadow: 0px 1px 2px 0px #00000033;
 
   .Empty {
-    background-color: #ECEFF1;
+    background-color: #eceff1;
   }
+
+  &.suggestionList {
+    bottom: -8rem;
+  }
+
 `;
 
 export const Option = styled.li`
@@ -81,7 +86,7 @@ export const Option = styled.li`
 export const EmptySearchResult = styled.p`
   padding: 0.5rem;
   background-color: #F6F6F6;
-  height: 16rem;
+  height: 3rem;
   display: flex;
   justify-content: center;
   align-items: center;
