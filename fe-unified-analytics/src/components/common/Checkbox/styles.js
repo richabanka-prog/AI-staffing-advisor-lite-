@@ -2,11 +2,10 @@ import styled from "styled-components";
 
 import { checked, uncheck } from "../../../assets/icons";
 
-export const CheckboxContainer = styled.label`
+export const CheckboxContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  cursor: pointer;
 
   input[type="checkbox"] {
     display: none;
