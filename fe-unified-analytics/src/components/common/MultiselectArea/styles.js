@@ -6,7 +6,7 @@ export const Container = styled.div`
   gap: 0.7rem;
   border: 1px solid #CED4DA;
   padding: 0.5rem;
-  max-height: 5rem;
+  min-height: 5rem;
   border-radius: 0.5rem;
   width: 100%;
 `
@@ -21,7 +21,7 @@ export const ContentWrapper = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
-  max-height: 5rem;
+  height: 5rem;
   overflow-y: scroll;
 `
 export const MultiselectItem = styled.div`
@@ -51,7 +51,7 @@ export const SearchInput = styled.input`
 
 export const DropdownOptions = styled.div`
   padding: 0;
-  max-height: 8rem;
+  max-height: 16rem;
   max-width: 9rem;
   overflow: scroll;
   width: 100%;
@@ -98,7 +98,7 @@ export const Option = styled.li`
 export const EmptySearchResult = styled.p`
   padding: 0.5rem;
   background-color: #F6F6F6;
-  height: 3rem;
+  height: 16rem;
   display: flex;
   justify-content: center;
   align-items: center;
