@@ -7,9 +7,13 @@ export const getCurrentSpendData = (spendTrendData) => {
   if (!spendTrendData?.length) return [];
   const currentData = [];
 
-  const lastIndex = spendTrendData.findIndex(
+  let lastIndex = spendTrendData.findIndex(
     (item) => item["date_difference"].value !== 0
   );
+
+  if (lastIndex === -1) {
+    lastIndex = spendTrendData.length;
+  }
 
   for (let i = 0; i < lastIndex; i++) {
     currentData.push({

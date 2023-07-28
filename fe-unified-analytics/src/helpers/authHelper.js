@@ -50,7 +50,7 @@ export const redirectToAccountApp = () => {
 };
 
 export const cleanUp = () => {
-  cleanUpCookies();
+  // cleanUpCookies();
   removeItemFromLocalStorage("accessToken");
   removeItemFromLocalStorage("email");
   removeItemFromLocalStorage("refreshToken");
