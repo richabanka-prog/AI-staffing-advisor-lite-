@@ -15,6 +15,7 @@ import {
 import Icon from '../Icon'
 import Loader from '../Loader';
 import useOnClickOutside from '../../../utils/useOnClickOutside';
+import useDebounce from '../../../utils/useDebounce';
 
 const MultiselectArea = ({
   selections,
@@ -26,6 +27,7 @@ const MultiselectArea = ({
   onTextChange
 }) => {
   const [textInput, setTextInput] = useState("")
+  const debouncedInputValue = useDebounce(textInput, 600);
   const [isSuggestionOpen, toggleSuggestion] = useState(false)
 
   const suggestionsRef = useRef(null);
@@ -43,12 +45,17 @@ const MultiselectArea = ({
       }
     } else if (type === "autocomplete") {
       setTextInput(e.target.value)
-      onTextChange(e.target.value)
-      if (e.target.value.length > 2) {
+    }
+  }
+
+  useEffect(() => {
+    if (type === "autocomplete") {
+      onTextChange(debouncedInputValue)
+      if (debouncedInputValue.length > 2) {
         toggleSuggestion(true)
       }
     }
-  }
+  }, [debouncedInputValue])
 
   const handleOptionSelect = (option) => {
     onSelect(option)
