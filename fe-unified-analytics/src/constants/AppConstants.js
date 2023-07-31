@@ -1114,12 +1114,12 @@ export const PUBLISYER_TYPES = [
   { id: 1, name: "CPS" },
   { id: 2, name: "CPC" },
   { id: 3, name: "CPJ" },
-  { id: 4, name: "ORGANIC" },
+  { id: 4, name: "Target CPA" },
   { id: 5, name: "PPP" },
   { id: 6, name: "Organic" },
   { id: 7, name: "CPA" },
-  { id: 8, name: "TARGET_CPA" },
-  { id: 9, name: "FLAT_CPC" },
+  { id: 8, name: "Flat CPC" },
+  { id: 9, name: "Flat CPH" },
 ]
 
 export const REPORTS_ADVANCED_FILTERS = [

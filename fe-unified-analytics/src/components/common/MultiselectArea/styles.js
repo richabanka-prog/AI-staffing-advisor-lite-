@@ -66,7 +66,19 @@ export const DropdownOptions = styled.div`
     background-color: #eceff1;
   }
 
-  &.suggestionList {
+  &.suggestionList1 {
+    bottom: -2.6rem;
+  }
+
+  &.suggestionList2 {
+    bottom: -5.1rem;
+  }
+
+  &.suggestionList3 {
+    bottom: -7.7rem;
+  }
+
+  &.suggestionList4 {
     bottom: -8rem;
   }
 
