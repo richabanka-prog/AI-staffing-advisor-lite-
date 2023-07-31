@@ -9,7 +9,8 @@ export const LOOKER_ACCESS_TOKEN = "lookerAccessToken"
 let LOOKER_URL = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "https://looker.analytics.joveo.com";
 LOOKER_URL = LOOKER_URL.startsWith("https") ? LOOKER_URL : `https://${LOOKER_URL}`
 
-const BASE_URL = window.location.host.includes(".prod") ? "http://fna-heimdall-pre-prod.prod.joveo.com:8080" : ""
+// const BASE_URL = window.location.host.includes(".prod") ? "http://fna-heimdall-pre-prod.prod.joveo.com:8080" : ""
+const BASE_URL = ""
 
 console.log("host", window.location.host, BASE_URL)
 
