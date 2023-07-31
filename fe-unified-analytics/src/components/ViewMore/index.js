@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 
 import { ViewMoreContainer, FilterContainer, ViewMoreDBContainer, ViewMoreDb, ViewMoreFilterDb, LoaderContainer, HeaderMask } from './styles'
 
-import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, HOME_ADVANCED_FILTERS } from "../../constants/AppConstants";
 import { LookerEmbedSDK } from '@looker/embed-sdk';
 import { Loader } from '../common';
 
@@ -12,6 +12,34 @@ const getLookerFilteWithoutDashboardId = (lookerFilter) => {
   delete lookerFilterCopy[LOOKER_FILTER_KEYS.DASHBOARD_ID];
   return lookerFilterCopy;
 };
+
+const parseFilterExpressions = ({ key, matcher, value }) => {
+  const filterKey = HOME_ADVANCED_FILTERS.find(item => item.key === key).filter
+  const split = value.split(",")
+  switch (matcher) {
+    case "is":
+      return { [filterKey]: value }
+      break
+    case "is not":
+      return { [filterKey]: `-${value}` }
+      break
+    case "contains":
+      return { [filterKey]: split.map(item => `%${item}%`).join(",") }
+      break
+    case `doesn't contain`:
+      return { [filterKey]: split.map(item => `-%${item}%`).join(",") }
+      break
+    case "starts with":
+      return { [filterKey]: split.map(item => `${item}%`).join(",") }
+      break
+    case "ends with":
+      return { [filterKey]: split.map(item => `%${item}`).join(",") }
+      break
+    default:
+      return value
+
+  }
+}
 
 const LOOKER_KEYS_CONV = {
   "agencyId": "agency_id",
@@ -33,7 +61,8 @@ const getLookFilters = (filters) => {
 const ViewMore = ({
   dashboards,
   dbDetails,
-  lookerFilter
+  lookerFilter,
+  advancedFilters,
 }) => {
   const [dashboard, setDashboard] = useState(null);
   const [filterDb, setFilterDb] = useState(null);
@@ -63,15 +92,18 @@ const ViewMore = ({
   }, [dashboards, dbDetails])
 
   useEffect(() => {
+    console.log("view more db", viewMoreDbId, lookerFilter)
     if (!!viewMoreDbId && !!lookerFilter) {
+      const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item) }), {})
       const initFilters = {
         ...getLookerFilteWithoutDashboardId(lookerFilter),
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: viewMoreDbId
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: viewMoreDbId,
+        ...combined
       }
       setLookerFilters(initFilters)
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
-      console.log("initialising view more dashboard", lookerUrl, viewMoreDbId, lookerFilter)
+      console.log("initialising view more dashboard", lookerUrl, viewMoreDbId, initFilters)
       console.time("perf::dashboard:init")
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithId(viewMoreDbId)
@@ -110,7 +142,7 @@ const ViewMore = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [viewMoreDbId, lookerFilter])
+  }, [viewMoreDbId, lookerFilter, advancedFilters])
 
   useEffect(() => {
     console.log("Initialising filter look", dbDetails, lookerFilter)

@@ -111,7 +111,6 @@ function MainApp() {
     setUsername(username)
   }
 
-
   async function getEntityCount({
     agencyId,
     clientId,
@@ -200,6 +199,7 @@ function MainApp() {
 
   useEffect(() => {
     window.onmessage = (event) => {
+      console.log("window meessage", event.data)
       if (event.data?.type === "localFilter") {
         console.log("Parent received successfully in main content.", event);
         console.log("Updating dashboard local filters", event.data.payload);
@@ -208,7 +208,7 @@ function MainApp() {
       if (event.data?.type === "viewMore") {
         console.log("View more", event.data);
         setViewMoreDb(event.data?.widget);
-        toggleDialog(true);
+        // toggleDialog(true);
       }
       if (event.data?.type === "filter") {
         let agencyId, clientId, campaignId, jobGroupId;
@@ -306,6 +306,8 @@ function MainApp() {
               setIsFilterUpdated={setIsFilterUpdated}
               entityCountData={entityCountData}
               showPublisherFilter={showPublisherFilter}
+              viewMoreDb={viewMoreDb}
+              dashboards={dashboards}
             />} />
           </Routes>
           {
@@ -320,7 +322,7 @@ function MainApp() {
               <Outlet />
             )
           }
-          {isDialogOpen && (
+          {/* {isDialogOpen && (
             <Modal onClose={() => toggleDialog(false)}>
               <Dialog
                 title={viewMoreDb?.title}
@@ -333,7 +335,7 @@ function MainApp() {
                 />
               </Dialog>
             </Modal>
-          )}
+          )} */}
         </ContentContainer>
       </Wrapper>
     </MainAppContainer>

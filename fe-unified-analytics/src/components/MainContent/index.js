@@ -18,6 +18,9 @@ import SubheaderData from "../SubheaderData";
 import EmbeddedDashboard from "../EmbeddedDashboard";
 import AdvancedFilters from "../AdvancedFilters";
 import Loader from "../common/Loader";
+import Modal from "../common/Modal";
+import Dialog from "../common/Dialog"
+import ViewMore from "../ViewMore";
 
 import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, formatDate, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { fetchLookerEmbededURL, handleFetchAndSaveAccessToken, fetchHierarchyData } from "../../helpers/commonHelper";
@@ -60,9 +63,13 @@ function MainContent({
   setIsFilterUpdated,
   entityCountData,
   showPublisherFilter,
+  viewMoreDb,
+  dashboards
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
   const [selectedDate, setSelectedDate] = useState(null);
+  const [isDialogOpen, toggleDialog] = useState(false);
+  // const [viewMoreDb, setViewMoreDb] = useState(null);
   const [advancedFilters, setAdvancedFilters] = useState([])
 
   const onDateChange = (date, option) => {
@@ -123,6 +130,12 @@ function MainContent({
     }
   }, [lookerFilter]);
 
+  useEffect(() => {
+    if (viewMoreDb) {
+      toggleDialog(true)
+    }
+  }, [viewMoreDb]);
+
   if (!embedURL) return null
 
   return (
@@ -147,7 +160,23 @@ function MainContent({
         lookerFilter={lookerFilter}
         localWidgetFilters={localFilters}
         isFilterUpdated={isFilterUpdated}
+        advancedFilters={advancedFilters}
       />
+      {isDialogOpen && (
+        <Modal onClose={() => toggleDialog(false)}>
+          <Dialog
+            title={viewMoreDb?.title}
+            onClose={() => toggleDialog(false)}
+          >
+            <ViewMore
+              dbDetails={viewMoreDb}
+              dashboards={dashboards}
+              lookerFilter={lookerFilter}
+              advancedFilters={advancedFilters}
+            />
+          </Dialog>
+        </Modal>
+      )}
     </MainContentContainer>
   );
 }

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { LookerEmbedSDK } from "@looker/embed-sdk";
 
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS, HOME_ADVANCED_FILTERS } from "../../constants/AppConstants";
 
 const updateStatus = (selector, state) => {
   console.log("Status .....", state);
@@ -11,12 +11,41 @@ const updateStatus = (selector, state) => {
   }
 };
 
+const parseFilterExpressions = ({ key, matcher, value }) => {
+  const filterKey = HOME_ADVANCED_FILTERS.find(item => item.key === key).filter
+  const split = value.split(",")
+  switch (matcher) {
+    case "is":
+      return { [filterKey]: value }
+      break
+    case "is not":
+      return { [filterKey]: `-${value}` }
+      break
+    case "contains":
+      return { [filterKey]: split.map(item => `%${item}%`).join(",") }
+      break
+    case `doesn't contain`:
+      return { [filterKey]: split.map(item => `-%${item}%`).join(",") }
+      break
+    case "starts with":
+      return { [filterKey]: split.map(item => `${item}%`).join(",") }
+      break
+    case "ends with":
+      return { [filterKey]: split.map(item => `%${item}`).join(",") }
+      break
+    default:
+      return value
+
+  }
+}
+
 const EmbeddedDashboard = ({
   id = "looker-dashboard",
   embedURL,
   lookerFilter,
   localWidgetFilters,
   isFilterUpdated,
+  advancedFilters
 }) => {
   const [dashboard, setDashboard] = useState(null);
   const [isInitialFiltersSet, toggleInitialFilters] = useState(false);
@@ -81,7 +110,8 @@ const EmbeddedDashboard = ({
 
     console.log("filter update effect", isFilterUpdated, lookerFilter, dashboard);
     if (isFilterUpdated && lookerFilter?.dashboardId && dashboard) {
-      console.log("Updating dashboard filters");
+      console.log("Updating dashboard filters", lookerFilter, advancedFilters);
+      const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item) }), {})
       document.getElementById(id).innerHTML = "";
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithId(lookerFilter.dashboardId)
@@ -107,7 +137,7 @@ const EmbeddedDashboard = ({
         .on("dashboard:delete:complete", () =>
           updateStatus("#dashboard-state", "Deleted")
         )
-        .withFilters(getLookerFilteWithoutDashboardId(lookerFilter))
+        .withFilters(getLookerFilteWithoutDashboardId({ ...lookerFilter, ...combined }))
         .build()
         .connect()
         .then(setupDashboard)
@@ -115,20 +145,20 @@ const EmbeddedDashboard = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [lookerFilter, isFilterUpdated]);
+  }, [lookerFilter, isFilterUpdated, advancedFilters]);
 
   useEffect(() => {
     console.log("local widget filters", localWidgetFilters);
     console.log("dashboard", dashboard);
     if (!!dashboard) {
-      console.log("Filters applied", { ...localWidgetFilters, ...lookerFilter })
+      console.log("Filters applied", { ...localWidgetFilters, ...lookerFilter, ...advancedFilters })
       dashboard.updateFilters({
         ...lookerFilter,
         ...localWidgetFilters,
       });
       dashboard.run();
     }
-  }, [localWidgetFilters, dashboard, lookerFilter]);
+  }, [localWidgetFilters, dashboard, lookerFilter, advancedFilters]);
 
   useEffect(() => {
     console.log("About to set initial filters");
