@@ -70,11 +70,11 @@ const EmbeddedDashboard = ({
         .appendTo(document.getElementById(id))
         .withClassName("embeddedDashboard")
         .on("dashboard:run:start", () => {
-          console.log("Dashbaord run started");
+          console.log("Dashboard run started");
           updateStatus("#dashboard-state", "Running");
         })
         .on("dashboard:run:complete", () => {
-          console.log("dashboard loaded");
+          console.log("Dashboard run complete");
           updateStatus("#dashboard-state", "Done");
           toggleDashboardLoaded(true);
         })
