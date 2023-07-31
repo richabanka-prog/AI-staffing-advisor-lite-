@@ -67,6 +67,13 @@ const MultiselectArea = ({
     toggleSuggestion(false)
   });
 
+  const getSuggestListClassName = (length) => {
+    if (length <= 3) {
+      return `suggestionList${length}`;
+    }
+    return "suggestionList4";
+  };
+
   return (
     <Container>
       <MultiselectContainer>
