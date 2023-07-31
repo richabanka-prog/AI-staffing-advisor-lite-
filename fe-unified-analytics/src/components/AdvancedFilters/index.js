@@ -48,6 +48,7 @@ const usePrevQueryParams = (params) => {
 
 const AdvancedFilters = ({
   className,
+  disabled,
   onChange,
   showPublisherFilter
 }) => {
@@ -190,6 +191,7 @@ const AdvancedFilters = ({
             key={item.key}
             label={`${item.key} ${item.matcher}`}
             text={item.value}
+            disabled={disabled}
             onClick={() => handleLabelClick(item, index)}
             onRemove={() => handleRemoveFilter(item)}
           />
@@ -199,10 +201,13 @@ const AdvancedFilters = ({
         (selectedFilters.length !== filterOptions.length) && (
           <MoreFilter
             active={isFilterSelectionOpen || isExtendedFiltersOpen}
+            disabled={disabled}
             onClick={() => {
-              toggleFilterSelection(true)
-              setClickedLabelIndex(selectedFilters.length)
-              setClickedLabel(null)
+              if (!disabled) {
+                toggleFilterSelection(true)
+                setClickedLabelIndex(selectedFilters.length)
+                setClickedLabel(null)
+              }
             }}>
             + More filters
           </MoreFilter>

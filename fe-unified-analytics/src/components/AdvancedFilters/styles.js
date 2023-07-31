@@ -35,7 +35,7 @@ export const MoreFilter = styled.span`
   font-size: 1rem;
   font-weight: 500;
   color: #283593;
-  cursor: pointer;
+  cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
   padding: 0.5rem 0.8rem;
   border-radius: 0.4rem;
   background-color: ${props => props.active ? "#EBEDFF" : "initail"};

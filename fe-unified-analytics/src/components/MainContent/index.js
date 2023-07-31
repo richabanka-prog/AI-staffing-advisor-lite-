@@ -9,7 +9,6 @@ import {
 } from "date-fns";
 
 import {
-  EmptyContainer,
   MainContentContainer
 } from './styles'
 
@@ -17,13 +16,11 @@ import Subheader from "../Subheader";
 import SubheaderData from "../SubheaderData";
 import EmbeddedDashboard from "../EmbeddedDashboard";
 import AdvancedFilters from "../AdvancedFilters";
-import Loader from "../common/Loader";
 import Modal from "../common/Modal";
 import Dialog from "../common/Dialog"
 import ViewMore from "../ViewMore";
 
-import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, formatDate, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
-import { fetchLookerEmbededURL, handleFetchAndSaveAccessToken, fetchHierarchyData } from "../../helpers/commonHelper";
+import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, formatDate } from "../../constants/AppConstants";
 
 const parseFilterExpressions = ({ key, matcher, value }) => {
   const filterKey = HOME_ADVANCED_FILTERS.find(item => item.key === key).filter
@@ -69,8 +66,8 @@ function MainContent({
   let [searchParams, setSearchParams] = useSearchParams();
   const [selectedDate, setSelectedDate] = useState(null);
   const [isDialogOpen, toggleDialog] = useState(false);
-  // const [viewMoreDb, setViewMoreDb] = useState(null);
   const [advancedFilters, setAdvancedFilters] = useState([])
+  const [isDbLoading, toggleDbLoad] = useState(false)
 
   const onDateChange = (date, option) => {
     console.log("in date change", date);
@@ -153,6 +150,7 @@ function MainContent({
         onChange={handleFilterSelection}
         showPublisherFilter={showPublisherFilter}
         className="AdvancedFilters_Main"
+        disabled={isDbLoading}
       />
       <EmbeddedDashboard
         id={id}
@@ -161,6 +159,7 @@ function MainContent({
         localWidgetFilters={localFilters}
         isFilterUpdated={isFilterUpdated}
         advancedFilters={advancedFilters}
+        onDbLoad={toggleDbLoad}
       />
       {isDialogOpen && (
         <Modal onClose={() => toggleDialog(false)}>

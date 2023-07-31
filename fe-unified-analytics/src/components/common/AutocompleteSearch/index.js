@@ -43,8 +43,8 @@ const AutocompleteSearch = ({
   }
 
   const handleSelect = (option) => {
-    if (!selections.includes(option)) {
-      setSelections(s => [...s, option])
+    if (!selections.includes(option.toLocaleLowerCase())) {
+      setSelections(s => [...s, option.toLocaleLowerCase()])
     }
   }
 

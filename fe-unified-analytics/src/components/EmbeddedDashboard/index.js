@@ -45,7 +45,8 @@ const EmbeddedDashboard = ({
   lookerFilter,
   localWidgetFilters,
   isFilterUpdated,
-  advancedFilters
+  advancedFilters,
+  onDbLoad,
 }) => {
   const [dashboard, setDashboard] = useState(null);
   const [isInitialFiltersSet, toggleInitialFilters] = useState(false);
@@ -72,11 +73,13 @@ const EmbeddedDashboard = ({
         .on("dashboard:run:start", () => {
           console.log("Dashboard run started");
           updateStatus("#dashboard-state", "Running");
+          onDbLoad(true)
         })
         .on("dashboard:run:complete", () => {
           console.log("Dashboard run complete");
           updateStatus("#dashboard-state", "Done");
           toggleDashboardLoaded(true);
+          onDbLoad(false)
         })
         .on("dashboard:edit:start", () => {
           console.log("Dashboard edit started");
@@ -111,18 +114,23 @@ const EmbeddedDashboard = ({
     console.log("filter update effect", isFilterUpdated, lookerFilter, dashboard);
     if (isFilterUpdated && lookerFilter?.dashboardId && dashboard) {
       console.log("Updating dashboard filters", lookerFilter, advancedFilters);
+      onDbLoad(true)
       const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item) }), {})
       document.getElementById(id).innerHTML = "";
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithId(lookerFilter.dashboardId)
         .appendTo(document.getElementById(id))
         .withClassName("embeddedDashboard")
-        .on("dashboard:run:start", () =>
+        .on("dashboard:run:start", () => {
           updateStatus("#dashboard-state", "Running")
+          onDbLoad(true)
+        }
         )
         .on("dashboard:run:complete", () => {
           console.log("Dashboard loaded during update");
           updateStatus("#dashboard-state", "Done");
+          updateStatus("#dashboard-state", "Running")
+          onDbLoad(false)
         })
         // Listen to messages that change dashboard
         .on("dashboard:edit:start", () =>

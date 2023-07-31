@@ -13,6 +13,7 @@ import Icon from '../Icon';
 const FilterLabel = ({
   label,
   text,
+  disabled,
   onClick,
   onRemove
 }) => {
@@ -37,13 +38,22 @@ const FilterLabel = ({
   }, [text])
 
   return (
-    <FilterLabelContainer onClick={onClick} onMouseEnter={() => toggleHovering(true)} onMouseLeave={() => toggleHovering(false)}>
+    <FilterLabelContainer
+      disabled={disabled}
+      onClick={() => {
+        if (!disabled) {
+          onClick()
+        }
+      }}
+      onMouseEnter={() => toggleHovering(true)}
+      onMouseLeave={() => toggleHovering(false)}
+    >
       <Text bold>{label}</Text>
       <Tooltip text={text}>
         <Text>{labelText}</Text>
       </Tooltip>
       {/* <img src={down} alt="down arrow" /> */}
-      <RemoveContainer show={isHovering} onClick={(e) => {
+      <RemoveContainer show={!disabled && isHovering} onClick={(e) => {
         e.stopPropagation()
         onRemove()
       }}>

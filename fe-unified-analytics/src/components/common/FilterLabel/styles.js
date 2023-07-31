@@ -7,7 +7,7 @@ export const FilterLabelContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  cursor: pointer;
+  cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
   /* border: 1px solid #CED4DA; */
   border-radius: 0.4rem;
 `
