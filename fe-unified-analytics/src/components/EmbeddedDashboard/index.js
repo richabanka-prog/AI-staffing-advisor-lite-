@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { LookerEmbedSDK } from "@looker/embed-sdk";
 
 import { LOOKER_FILTER_KEYS, HOME_ADVANCED_FILTERS } from "../../constants/AppConstants";
+import { parseFilterExpressions } from "../../utils/helpers"
 
 const updateStatus = (selector, state) => {
   console.log("Status .....", state);
@@ -10,34 +11,6 @@ const updateStatus = (selector, state) => {
     stateElement.textContent = state;
   }
 };
-
-const parseFilterExpressions = ({ key, matcher, value }) => {
-  const filterKey = HOME_ADVANCED_FILTERS.find(item => item.key === key).filter
-  const split = value.split(",")
-  switch (matcher) {
-    case "is":
-      return { [filterKey]: value }
-      break
-    case "is not":
-      return { [filterKey]: `-${value}` }
-      break
-    case "contains":
-      return { [filterKey]: split.map(item => `%${item}%`).join(",") }
-      break
-    case `doesn't contain`:
-      return { [filterKey]: split.map(item => `-%${item}%`).join(",") }
-      break
-    case "starts with":
-      return { [filterKey]: split.map(item => `${item}%`).join(",") }
-      break
-    case "ends with":
-      return { [filterKey]: split.map(item => `%${item}`).join(",") }
-      break
-    default:
-      return value
-
-  }
-}
 
 const EmbeddedDashboard = ({
   id = "looker-dashboard",

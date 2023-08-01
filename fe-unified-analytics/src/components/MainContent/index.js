@@ -21,34 +21,8 @@ import Dialog from "../common/Dialog"
 import ViewMore from "../ViewMore";
 
 import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, formatDate } from "../../constants/AppConstants";
+import { parseFilterExpressions } from "../../utils/helpers"
 
-const parseFilterExpressions = ({ key, matcher, value }) => {
-  const filterKey = HOME_ADVANCED_FILTERS.find(item => item.key === key).filter
-  const split = value.split(",")
-  switch (matcher) {
-    case "is":
-      return { [filterKey]: value }
-      break
-    case "is not":
-      return { [filterKey]: `-${value}` }
-      break
-    case "contains":
-      return { [filterKey]: split.map(item => `%${item}%`).join(",") }
-      break
-    case `doesn't contain`:
-      return { [filterKey]: split.map(item => `-%${item}%`).join(",") }
-      break
-    case "starts with":
-      return { [filterKey]: split.map(item => `${item}%`).join(",") }
-      break
-    case "ends with":
-      return { [filterKey]: split.map(item => `%${item}`).join(",") }
-      break
-    default:
-      return value
-
-  }
-}
 
 function MainContent({
   id,

@@ -25,6 +25,7 @@ import Loader from "../../components/common/Loader";
 import ColumnSelection from '../../components/ColumnSelection';
 import AdvancedFilters from '../../components/AdvancedFilters';
 import ReportsTableWidget from '../../widgets/ReportsTableWidget';
+import JobPerformanceReport from './JobPerformance';
 
 import {
   REPORTS_METRIC_GROUPS,
@@ -35,7 +36,8 @@ import {
   REPORTS_LOOKER_FILTER_KEYS
 } from '../../constants/AppConstants';
 import { fetchReportsMetrics } from '../../helpers/commonHelper';
-import JobPerformanceReport from './JobPerformance';
+import { parseFilterExpressions } from "../../utils/helpers"
+
 
 const TABS = [
   // { id: 1, title: "Job performance analysis", route: "job-performance" },
@@ -65,34 +67,6 @@ const parseMetrics = (metrics) => {
   }, [])
   console.log({ finalMetrics })
   return finalMetrics
-}
-
-const parseFilterExpressions = ({ key, matcher, value }) => {
-  const filterKey = REPORTS_ADVANCED_FILTERS.find(item => item.key === key).filter
-  const split = value.split(",")
-  switch (matcher) {
-    case "is":
-      return { [filterKey]: value }
-      break
-    case "is not":
-      return { [filterKey]: `-${value}` }
-      break
-    case "contains":
-      return { [filterKey]: split.map(item => `%${item}%`).join(",") }
-      break
-    case `doesn't contain`:
-      return { [filterKey]: split.map(item => `-%${item}%`).join(",") }
-      break
-    case "starts with":
-      return { [filterKey]: split.map(item => `${item}%`).join(",") }
-      break
-    case "ends with":
-      return { [filterKey]: split.map(item => `%${item}`).join(",") }
-      break
-    default:
-      return value
-
-  }
 }
 
 const Reports = ({

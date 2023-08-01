@@ -11,7 +11,7 @@ import FilterLabel from '../common/FilterLabel';
 import SearchFilter from '../common/SearchFilter';
 import AutocompleteSearch from '../common/AutocompleteSearch';
 import MultiSelect from '../common/Multiselect';
-import { PUBLISHER_TYPES, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
+import { PUBLISYER_TYPES, LOOKER_FILTER_KEYS, STRING_SEPARATOR } from '../../constants/AppConstants';
 import { fetchSuggestions } from '../../helpers/commonHelper';
 
 const getFilterOptions = (showPublisherFilter = true) => [
@@ -157,7 +157,7 @@ const AdvancedFilters = ({
       }
     };
     console.log("getting suggestions for ", searchText)
-    if (searchText.length > 2) {
+    if (searchText.length >= 2) {
       toggleLoading(true)
       fetchData(searchText);
     }

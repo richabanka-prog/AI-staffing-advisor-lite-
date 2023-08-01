@@ -12,9 +12,11 @@ import {
 
 import Icon from '../Icon'
 import MultiselectArea from '../MultiselectArea';
+import Tooltip from '../Tooltip';
 
 import useOnClickOutside from '../../../utils/useOnClickOutside';
-import Tooltip from '../Tooltip';
+
+import { STRING_SEPARATOR } from '../../../constants/AppConstants';
 
 const AUTOMCOMPLETE_FILTERS = ["is"]
 
@@ -38,20 +40,21 @@ const AutocompleteSearch = ({
     onSubmit({
       key: title,
       matcher: expandedFilter,
-      value: selections.join(",")
+      value: selections.join(STRING_SEPARATOR)
     })
   }
 
   const handleSelect = (option) => {
-    if (!selections.includes(option.toLocaleLowerCase())) {
-      setSelections(s => [...s, option.toLocaleLowerCase()])
+    const doesExist = selections.find(item => item.toLocaleLowerCase() === option.toLocaleLowerCase())
+    if (!doesExist) {
+      setSelections(s => [...s, option])
     }
   }
 
   useEffect(() => {
     if (!!selected) {
       setExpandedFilter(selected.matcher)
-      setSelections(selected.value.split(","))
+      setSelections(selected.value.split(STRING_SEPARATOR))
     } else if (!!filters?.length) {
       setExpandedFilter(filters[0].title)
     }

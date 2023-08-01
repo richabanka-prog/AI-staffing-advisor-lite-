@@ -14,6 +14,8 @@ import {
   add,
 } from "date-fns";
 
+export const STRING_SEPARATOR = "$$$"
+
 export const DASHBOARD_MAP = {
   campaign: "campaign",
   client: "client",

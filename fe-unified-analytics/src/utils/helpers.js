@@ -2,6 +2,8 @@ import {
   CURRENCY_KEYS,
   CURRENCY_SIGN_TO_KEY_MAP,
   CURRENCY_SIGNS,
+  HOME_ADVANCED_FILTERS,
+  STRING_SEPARATOR,
   UNITS_CONFIG
 } from "../constants/AppConstants";
 
@@ -138,5 +140,33 @@ export const formatTableData = (value, currency = "$", column) => {
     default: {
       return formatNumberThousandSeparatedWithoutCurrency(value);
     }
+  }
+}
+
+export const parseFilterExpressions = ({ key, matcher, value }) => {
+  const filterKey = HOME_ADVANCED_FILTERS.find(item => item.key === key).filter
+  const split = value.split(STRING_SEPARATOR)
+  switch (matcher) {
+    case "is":
+      return { [filterKey]: value }
+      break
+    case "is not":
+      return { [filterKey]: `-${value}` }
+      break
+    case "contains":
+      return { [filterKey]: split.map(item => `%${item}%`).join(",") }
+      break
+    case `doesn't contain`:
+      return { [filterKey]: split.map(item => `-%${item}%`).join(",") }
+      break
+    case "starts with":
+      return { [filterKey]: split.map(item => `${item}%`).join(",") }
+      break
+    case "ends with":
+      return { [filterKey]: split.map(item => `%${item}`).join(",") }
+      break
+    default:
+      return value
+
   }
 }

@@ -51,7 +51,7 @@ const MultiselectArea = ({
   useEffect(() => {
     if (type === "autocomplete") {
       onTextChange(debouncedInputValue)
-      if (debouncedInputValue.length > 2) {
+      if (debouncedInputValue.length >= 2) {
         toggleSuggestion(true)
       }
     }

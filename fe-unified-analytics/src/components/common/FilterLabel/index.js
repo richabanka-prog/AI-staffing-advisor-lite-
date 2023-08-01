@@ -9,6 +9,7 @@ import down from '../../../assets/icons/down.svg'
 
 import Tooltip from '../Tooltip';
 import Icon from '../Icon';
+import { STRING_SEPARATOR } from '../../../constants/AppConstants';
 
 const FilterLabel = ({
   label,
@@ -20,7 +21,7 @@ const FilterLabel = ({
   const [isHovering, toggleHovering] = useState(false)
 
   const labelText = useMemo(() => {
-    const split = text.split(",")
+    const split = text.split(STRING_SEPARATOR)
     let finalString = ""
     for (let i = 0; i < split.length; i++) {
       if ((finalString.length + split[i].length) >= 10) {
@@ -49,10 +50,9 @@ const FilterLabel = ({
       onMouseLeave={() => toggleHovering(false)}
     >
       <Text bold>{label}</Text>
-      <Tooltip text={text}>
+      <Tooltip text={text.replaceAll(STRING_SEPARATOR, ", ")}>
         <Text>{labelText}</Text>
       </Tooltip>
-      {/* <img src={down} alt="down arrow" /> */}
       <RemoveContainer show={!disabled && isHovering} onClick={(e) => {
         e.stopPropagation()
         onRemove()
