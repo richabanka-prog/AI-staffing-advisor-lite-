@@ -148,10 +148,10 @@ export const parseFilterExpressions = ({ key, matcher, value }) => {
   const split = value.split(STRING_SEPARATOR)
   switch (matcher) {
     case "is":
-      return { [filterKey]: value }
+      return { [filterKey]: value.replaceAll(STRING_SEPARATOR, ",") }
       break
     case "is not":
-      return { [filterKey]: `-${value}` }
+      return { [filterKey]: `-${value.replaceAll(STRING_SEPARATOR, ",")}` }
       break
     case "contains":
       return { [filterKey]: split.map(item => `%${item}%`).join(",") }
