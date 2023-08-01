@@ -23,9 +23,6 @@ import {
   ContentContainer
 } from "./styles";
 
-import Modal from "../common/Modal";
-import Dialog from "../common/Dialog";
-
 import Reports from "../../pages/Reports";
 
 import { getEntityCountPayload, getPageType } from "./helpers";
@@ -322,20 +319,6 @@ function MainApp() {
               <Outlet />
             )
           }
-          {/* {isDialogOpen && (
-            <Modal onClose={() => toggleDialog(false)}>
-              <Dialog
-                title={viewMoreDb?.title}
-                onClose={() => toggleDialog(false)}
-              >
-                <ViewMore
-                  dbDetails={viewMoreDb}
-                  dashboards={dashboards}
-                  lookerFilter={lookerFilter}
-                />
-              </Dialog>
-            </Modal>
-          )} */}
         </ContentContainer>
       </Wrapper>
     </MainAppContainer>
