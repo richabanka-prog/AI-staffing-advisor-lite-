@@ -86,7 +86,7 @@ const AdvancedFilters = ({
 
   const handlePublisherSelection = (selections) => {
     const doesExist = !!selectedFilters.find(item => item.key === "Publisher type")
-    const entry = { key: "Publisher type", matcher: "is", value: selections.map(item => item.name).join(",") }
+    const entry = { key: "Publisher type", matcher: "is", value: selections.map(item => item.value).join(",") }
     if (doesExist) {
       const index = selectedFilters.findIndex(item => item.key === "Publisher type")
       setSelectedFilters(sf => [...sf.slice(0, index), entry, ...sf.slice(index + 1)])
