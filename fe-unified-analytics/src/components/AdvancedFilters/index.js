@@ -11,7 +11,7 @@ import FilterLabel from '../common/FilterLabel';
 import SearchFilter from '../common/SearchFilter';
 import AutocompleteSearch from '../common/AutocompleteSearch';
 import MultiSelect from '../common/Multiselect';
-import { PUBLISYER_TYPES, LOOKER_FILTER_KEYS, STRING_SEPARATOR } from '../../constants/AppConstants';
+import { PUBLISHER_TYPES, LOOKER_FILTER_KEYS, STRING_SEPARATOR } from '../../constants/AppConstants';
 import { fetchSuggestions } from '../../helpers/commonHelper';
 
 const getFilterOptions = (showPublisherFilter = true) => [
