@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import {
@@ -139,6 +139,18 @@ const AdvancedFilters = ({
     return `${nodes[clickedLabelIndex + 1].offsetLeft}px`
   }
 
+  const filtersToDisplay = useMemo(() => {
+    const others = selectedFilters.filter(item => item.key !== "Publisher type")
+    if (!publisherSelections.length) {
+      return others
+    }
+    const entry = { key: "Publisher type", matcher: "is", value: publisherSelections.map(item => item.name).join(STRING_SEPARATOR) }
+    return [
+      ...others,
+      entry
+    ]
+  }, [selectedFilters, publisherSelections])
+
   useEffect(() => {
     if (onChange) {
       onChange(selectedFilters)
@@ -186,7 +198,7 @@ const AdvancedFilters = ({
     <AdvancedFilterContainer ref={containerRef} className={className}>
       <img src={filter} alt="filter" />
       {
-        selectedFilters?.map((item, index) => (
+        filtersToDisplay?.map((item, index) => (
           <FilterLabel
             key={item.key}
             label={`${item.key} ${item.matcher}`}
