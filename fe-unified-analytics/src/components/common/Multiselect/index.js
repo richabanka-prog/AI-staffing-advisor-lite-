@@ -23,7 +23,8 @@ const MultiSelect = ({
   title = "",
   selected,
   idKey = "id",
-  valueKey = "name",
+  displayKey = "name",
+  valueKey = "value",
   className = "",
   onSubmit,
   isMultiple = false,
@@ -69,7 +70,7 @@ const MultiSelect = ({
                 <Checkbox
                   key={option[idKey]}
                   id={option[idKey]}
-                  label={option[valueKey]}
+                  label={option[displayKey]}
                   checked={!!selectedOptions.find(s => s[idKey] === option[idKey])}
                   onChange={() => handleOnChange(option)}
                 />

@@ -156,8 +156,8 @@ const AdvancedFilters = ({
       } finally {
       }
     };
-    console.log("getting suggestions for ", searchText)
     if (searchText.length >= 2) {
+      console.log("getting suggestions for ", searchText)
       toggleLoading(true)
       fetchData(searchText);
     }

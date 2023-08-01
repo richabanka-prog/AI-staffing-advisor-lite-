@@ -1113,15 +1113,15 @@ export const REPORTS_METRIC_GROUPS = [
 ]
 
 export const PUBLISHER_TYPES = [
-  { id: 6, name: "Organic" },
-  { id: 2, name: "CPC" },
-  { id: 7, name: "CPA" },
-  { id: 4, name: "Target CPA" },
-  { id: 8, name: "Flat CPC" },
-  { id: 9, name: "Flat CPH" },
-  { id: 1, name: "Job Slots" },
-  { id: 3, name: "Job Postings" },
-  { id: 5, name: "Pay per posting" },
+  { id: 6, name: "Organic", value: "Organic" },
+  { id: 2, name: "CPC", value: "CPC" },
+  { id: 7, name: "CPA", value: "CPA" },
+  { id: 4, name: "Target CPA", value: "TARGET_CPA" },
+  { id: 8, name: "Flat CPC", value: "FLAT_CPC" },
+  { id: 9, name: "Flat CPH", value: "FLAT_CPH" },
+  { id: 1, name: "Job Slots", value: "CPS" },
+  { id: 3, name: "Job Postings", value: "CPJ" },
+  { id: 5, name: "Pay per posting", value: "PPP" },
 ]
 
 export const REPORTS_ADVANCED_FILTERS = [
