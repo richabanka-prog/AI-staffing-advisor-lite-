@@ -85,11 +85,11 @@ const getSeriesData = (data) => {
       type: "areaspline",
       data: [
         ...data.map((item) => ({
-          y: Math.floor(-data[0].value / 10),
+          y: -data[0].value / 10,
           name: item.name,
         })),
         {
-          y: Math.floor(-data[0].value / 10),
+          y: -data[0].value / 10,
           name: data[data.length - 1].name,
         },
       ],
