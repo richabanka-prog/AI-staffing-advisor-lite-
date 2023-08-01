@@ -67,13 +67,6 @@ const MultiselectArea = ({
     toggleSuggestion(false)
   });
 
-  const getSuggestListClassName = (length) => {
-    if (length <= 3) {
-      return `suggestionList${length}`;
-    }
-    return "suggestionList4";
-  };
-
   return (
     <Container>
       <MultiselectContainer>
@@ -97,7 +90,7 @@ const MultiselectArea = ({
         </ContentWrapper>
         {
           isSuggestionOpen && (
-            <DropdownOptions className={suggestions.length > 0 && !isLoading ? getSuggestListClassName(suggestions.length) : ''} ref={suggestionsRef}>
+            <DropdownOptions ref={suggestionsRef}>
               {
                 isLoading && (
                   <EmptySearchResult className='Empty'>

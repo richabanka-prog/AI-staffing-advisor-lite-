@@ -9,6 +9,7 @@ export const Container = styled.div`
   max-height: 5rem;
   border-radius: 0.5rem;
   width: 100%;
+  position: relative;
 `
 export const MultiselectContainer = styled.div`
   display: flex;
@@ -39,7 +40,7 @@ export const MultiselectItem = styled.div`
   img {
     cursor: pointer;
   }
-`
+`;
 export const SearchInput = styled.input`
   width: 100%;
   padding: 0.375rem 0.5rem;
@@ -52,11 +53,12 @@ export const SearchInput = styled.input`
 export const DropdownOptions = styled.div`
   padding: 0;
   max-height: 8rem;
-  max-width: 9rem;
   overflow: scroll;
   width: 100%;
   position: absolute;
-  bottom: -3rem;
+  top: 100%;
+  width: 100%;
+  max-width: 14rem;
   left: 0;
   z-index: 2;
   border-radius: 0.5rem;
@@ -65,23 +67,6 @@ export const DropdownOptions = styled.div`
   .Empty {
     background-color: #eceff1;
   }
-
-  &.suggestionList1 {
-    bottom: -2.6rem;
-  }
-
-  &.suggestionList2 {
-    bottom: -5.1rem;
-  }
-
-  &.suggestionList3 {
-    bottom: -7.7rem;
-  }
-
-  &.suggestionList4 {
-    bottom: -8rem;
-  }
-
 `;
 
 export const Option = styled.li`
