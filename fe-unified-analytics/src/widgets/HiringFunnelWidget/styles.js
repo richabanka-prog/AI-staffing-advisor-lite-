@@ -32,7 +32,7 @@ export const Link = styled.a`
   cursor: pointer;
   position: fixed;
   z-index: 2;
-  bottom: 1rem;
+  bottom: 0.8rem;
   right: 1rem;
 `;
 export const StatsContainer = styled.div`
