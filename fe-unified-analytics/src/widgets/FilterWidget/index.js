@@ -52,7 +52,6 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
         setFiltersAfterApply(Object.values(payload));
         console.log('isInitialAndCurrentFiltersSame, filters, selected, filtersAfterApply', isInitialAndCurrentFiltersSame, filters, selected, filtersAfterApply, Object.values(payload))
       }
-      setFiltersAfterApply(selected);
     }
   }
 
@@ -116,14 +115,21 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
   }, [filterConfig?.maxSelection, filterConfig?.groups, filterConfig?.getInitFiltersFromData, filterConfig?.options, filters])
 
   const isInitialAndCurrentFiltersSame = useMemo(() => {
-    if (!filtersAfterApply || !selected) {
+    if (!filters || !selected) {
       return false;
     }
 
-    const initialFiltersString = filtersAfterApply.slice().sort().join(", ");
-    const selectedFiltersString = selected.slice().sort().join(", ");
-    return initialFiltersString === selectedFiltersString;
-  }, [selected, filtersAfterApply]);
+    if (filtersAfterApply.length > 0) {
+      const initialFiltersString = filtersAfterApply.slice().sort().join(", ");
+      const selectedFiltersString = selected.slice().sort().join(", ");
+      return initialFiltersString === selectedFiltersString;
+    }
+    else {
+      const initialFiltersString = filters.slice().sort().join(", ");
+      const selectedFiltersString = selected.slice().sort().join(", ");
+      return initialFiltersString === selectedFiltersString;
+    }
+  }, [selected, filtersAfterApply, filters]);
 
   console.log('isInitialAndCurrentFiltersSame, filters, selected, filtersAfterApply', isInitialAndCurrentFiltersSame, filters, selected, filtersAfterApply)
 
