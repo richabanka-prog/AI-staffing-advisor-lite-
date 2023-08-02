@@ -90,7 +90,7 @@ const MultiselectArea = ({
         </ContentWrapper>
         {
           isSuggestionOpen && (
-            <DropdownOptions className={suggestions.length > 0 && !isLoading ? 'suggestionList' : ''} ref={suggestionsRef}>
+            <DropdownOptions ref={suggestionsRef}>
               {
                 isLoading && (
                   <EmptySearchResult className='Empty'>

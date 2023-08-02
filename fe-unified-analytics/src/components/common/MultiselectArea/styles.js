@@ -67,11 +67,6 @@ export const DropdownOptions = styled.div`
   .Empty {
     background-color: #eceff1;
   }
-
-  &.suggestionList {
-    bottom: -8rem;
-  }
-
 `;
 
 export const Option = styled.li`
