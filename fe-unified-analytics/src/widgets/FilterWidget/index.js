@@ -124,6 +124,8 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
     return initialFiltersString === selectedFiltersString;
   }, [selected, filtersAfterApply]);
 
+  console.log('filters, selected, filtersAfterApply',filters, selected, filtersAfterApply)
+
   return (
     <FilterWidgetContainer>
       <Header>
