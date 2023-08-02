@@ -47,11 +47,10 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
             ...filterConfig.filtersToUpdate.reduce((acc, lf, index) => ({ ...acc, [lf.name]: final[index].filterKey }), {})
           }
         }
-        console.log('filter payload', payload)
-        onFilterChange("viewMoreFilters", payload)
+        console.log("filter payload", payload);
+        onFilterChange("viewMoreFilters", payload);
         setFiltersAfterApply(Object.values(payload));
       }
-      setFiltersAfterApply(selected);
     }
   }
 
@@ -115,16 +114,23 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
   }, [filterConfig?.maxSelection, filterConfig?.groups, filterConfig?.getInitFiltersFromData, filterConfig?.options, filters])
 
   const isInitialAndCurrentFiltersSame = useMemo(() => {
-    if (!filtersAfterApply || !selected) {
+    if (!filters || !selected) {
       return false;
     }
 
-    const initialFiltersString = filtersAfterApply.slice().sort().join(", ");
-    const selectedFiltersString = selected.slice().sort().join(", ");
-    return initialFiltersString === selectedFiltersString;
-  }, [selected, filtersAfterApply]);
+    if (filtersAfterApply.length > 0) {
+      const initialFiltersString = filtersAfterApply.slice().sort().join(", ");
+      const selectedFiltersString = selected.slice().sort().join(", ");
+      return initialFiltersString === selectedFiltersString;
+    }
+    else {
+      const initialFiltersString = filters.slice().sort().join(", ");
+      const selectedFiltersString = selected.slice().sort().join(", ");
+      return initialFiltersString === selectedFiltersString;
+    }
+  }, [selected, filtersAfterApply, filters]);
 
-  console.log('filters, selected, filtersAfterApply',filters, selected, filtersAfterApply)
+  console.log('filters, selected, filtersAfterApply', filters, selected, filtersAfterApply)
 
   return (
     <FilterWidgetContainer>
