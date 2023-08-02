@@ -290,7 +290,7 @@ function MainApp() {
         onCurrencyChange={(cur) => setCurrency(cur)}
       />
       <Wrapper>
-        <Sidebar />
+        {/* <Sidebar /> */}
         <ContentContainer>
           <Routes>
             <Route path="/reports/*" element={<Reports currency={currency} showPublisherFilter={showPublisherFilter} />} />
