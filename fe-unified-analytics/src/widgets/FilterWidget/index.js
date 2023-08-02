@@ -52,6 +52,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
         setFiltersAfterApply(Object.values(payload));
         console.log('isInitialAndCurrentFiltersSame, filters, selected, filtersAfterApply', isInitialAndCurrentFiltersSame, filters, selected, filtersAfterApply, Object.values(payload))
       }
+      setFiltersAfterApply(selected);
     }
   }
 
