@@ -12,7 +12,6 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
   const [selected, setSelected] = useState([]);
   const [filtersAfterApply, setFiltersAfterApply] = useState(filters);
 
-
   const handleSelect = (option) => {
     if (!selected.includes(option)) {
       setSelected(sel => [...sel, option])
@@ -52,6 +51,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
         onFilterChange("viewMoreFilters", payload)
         setFiltersAfterApply(Object.values(payload));
       }
+      setFiltersAfterApply(selected);
     }
   }
 
@@ -123,8 +123,6 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
     const selectedFiltersString = selected.slice().sort().join(", ");
     return initialFiltersString === selectedFiltersString;
   }, [selected, filtersAfterApply]);
-
-  console.log('isInitialAndCurrentFiltersSame, filters, filtersAfterApply, selected',isInitialAndCurrentFiltersSame, filters, filtersAfterApply, selected)
 
   return (
     <FilterWidgetContainer>
