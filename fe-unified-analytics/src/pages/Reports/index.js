@@ -164,7 +164,7 @@ const Reports = ({
       console.log("Columns selected", colSelections?.dimensions, colSelections?.metrics)
       console.time("perf::look:init")
       LookerEmbedSDK.init(lookerUrl);
-      LookerEmbedSDK.createLookWithId("211")
+      LookerEmbedSDK.createLookWithId("208")
         .withFilters({
           "reports_performance.currency_rate": currency,
           ...((!!colSelections?.metrics) && { ...colSelections.metrics }),
