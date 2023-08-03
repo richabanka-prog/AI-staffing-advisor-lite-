@@ -30,34 +30,18 @@ const formatValueWithUnits = (value, currency, column, unitsConfig) => {
   if (!!type) {
     switch (type) {
       case "currency": {
-        return (
-          <div className="right-aligned Table__text">
-            {formatNumberThousandSeparated(value, getCurrencyKey(currency))}
-          </div>
-        );
+        return formatNumberThousandSeparated(value, getCurrencyKey(currency))
       }
       case "percentage": {
-        return (
-          <div className="right-aligned Table__text">
-            {`${formatNumberThousandSeparatedWithoutCurrency(value)}%`}
-          </div>
-        );
+        return `${formatNumberThousandSeparatedWithoutCurrency(value)}%`
       }
       default: {
-        return (
-          <div className="right-aligned Table__text">
-            {formatNumberThousandSeparatedWithoutCurrency(value)}
-          </div>
-        );
+        return formatNumberThousandSeparatedWithoutCurrency(value);
       }
     }
   }
-  return (
-    <div className="right-aligned Table__text">
-      {formatNumberThousandSeparatedWithoutCurrency(value)}
-    </div>
-  );
-};
+  return formatNumberThousandSeparatedWithoutCurrency(value)
+}
 
 const getColumnHead = (filters, column) => {
   let title = column.title;

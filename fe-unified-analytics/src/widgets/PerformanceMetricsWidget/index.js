@@ -149,85 +149,47 @@ const PerformanceMetrics = ({
             },
             {
               id: 2,
-              element: (
-                <div className="right-aligned Table__text">
-                  {campaign.spend === "N/A" ? "-" : campaign.spend}
-                </div>
-              ),
+              element: campaign.spend === "N/A" ? "-" : campaign.spend,
             },
             {
               id: 3,
-              element: (
-                <div className="right-aligned Table__text">
-                  {campaign.budget === "N/A" || campaign.budget === 0
-                    ? "-"
-                    : campaign.budget}
-                </div>
-              ),
+              element:
+                campaign.budget === "N/A" || campaign.budget === 0
+                  ? "-"
+                  : campaign.budget,
             },
             {
               id: 4,
-              element: (
-                <div className="right-aligned Table__text">
-                  {getProjectedSpend(campaign)}
-                </div>
-              ),
+              element: getProjectedSpend(campaign)
             },
             {
               id: 5,
-              element: (
-                <div className="right-aligned Table__text">
-                  {campaign.clicks === "N/A" ? "-" : campaign.clicks}
-                </div>
-              ),
+              element: campaign.clicks === "N/A" ? "-" : campaign.clicks,
             },
             {
               id: 6,
-              element: (
-                <div className="right-aligned Table__text">
-                  {campaign.cpc !== "N/A" ? campaign.cpc : "-"}
-                </div>
-              ),
+              element: campaign.cpc !== "N/A" ? campaign.cpc : "-",
             },
             {
               id: 7,
-              element: (
-                <div className="right-aligned Table__text">
-                  {campaign.applies === "N/A" ? "-" : campaign.applies}
-                </div>
-              ),
+              element: campaign.applies === "N/A" ? "-" : campaign.applies,
             },
             {
               id: 8,
-              element: (
-                <div className="right-aligned Table__text">
-                  {campaign.cpa !== "N/A" ? campaign.cpa : "-"}
-                </div>
-              ),
+              element: campaign.cpa !== "N/A" ? campaign.cpa : "-",
             },
             {
               id: 9,
-              element: (
-                <div className="right-aligned Table__text">
-                  {campaign.cta || "-"}
-                </div>
-              ),
+              // element: campaign.cta !== "N/A" ? campaign.cta : "-",
+              element: campaign.cta || "-",
             },
             {
               id: 10,
-              element: (
-                <div className="right-aligned Table__text">
-                  {campaign.hires === "N/A" ? "-" : campaign.hires}
-                </div>
-              ),
+              element: campaign.hires === "N/A" ? "-" : campaign.hires,
             },
             {
               id: 11,
-              element: (
-                <div className="right-aligned Table__text">
-                  {campaign.cph === "N/A" ? "-" : campaign.cph}
-                </div>
-              ),
+              element: campaign.cph === "N/A" ? "-" : campaign.cph,
             },
           ],
         });
