@@ -3,6 +3,8 @@ import {
   getLookerEmbeddedURL,
   getHierarchyData,
   getEntityCount,
+  getReportsMetrics,
+  getSuggestions
 } from "../services/apis";
 
 export const getFormattedDate = (date) => {
@@ -34,9 +36,9 @@ export const fetchAndSaveAccessToken = async () => {
   };
 
   const identityProvider = localStorage.getItem('identityProvider');
-  if( 
+  if (
     identityProvider
-    && identityProvider !== 'undefined' 
+    && identityProvider !== 'undefined'
     && identityProvider !== 'null') {
     payload['identityProvider'] = identityProvider
   }
@@ -79,3 +81,21 @@ export const fetchEntityCountData = async (payload, pageType) => {
     console.log("error", error);
   }
 };
+
+export const fetchReportsMetrics = async (payload) => {
+  try {
+    const apiResponse = await getReportsMetrics(payload);
+    return apiResponse?.data;
+  } catch (error) {
+    console.log("error", error);
+  }
+}
+
+export const fetchSuggestions = async (field, params) => {
+  try {
+    const apiResponse = await getSuggestions(field, params);
+    return apiResponse?.data;
+  } catch (error) {
+    console.log("error", error);
+  }
+}

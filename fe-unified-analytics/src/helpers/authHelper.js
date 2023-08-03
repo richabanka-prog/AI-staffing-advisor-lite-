@@ -1,3 +1,4 @@
+import { LOOKER_ACCESS_TOKEN } from "./axiosClient";
 import { removeItemFromLocalStorage } from "./commonHelper";
 
 const getAccountAppUrl = () => {
@@ -6,7 +7,39 @@ const getAccountAppUrl = () => {
   }
 
   let runtimeConf = window.__RUNTIME_CONFIG__;
-  return  runtimeConf ? runtimeConf.ACCOUNTS_APP_URL : window.location.origin.replace("analytics", "accounts");
+  return runtimeConf
+    ? runtimeConf.ACCOUNTS_APP_URL
+    : window.location.origin.replace("analytics", "accounts");
+};
+
+const cleanUpCookies = () => {
+  if (window["safari"] !== undefined) {
+    document.cookie = `refreshToken=; expires=${new Date(
+      0
+    ).toUTCString()};  domain=joveo.com`;
+    document.cookie = `email=; expires=${new Date(
+      0
+    ).toUTCString()};  domain=joveo.com`;
+    document.cookie = `identityProvider=; expires=${new Date(
+      0
+    ).toUTCString()};  domain=joveo.com`;
+  }
+};
+
+const getCookie = (cname) => {
+  const name = cname + "=";
+  const decodedCookie = decodeURIComponent(document.cookie);
+  const ca = decodedCookie.split(";");
+  for (let i = 0; i < ca.length; i++) {
+    let c = ca[i];
+    while (c.charAt(0) === " ") {
+      c = c.substring(1);
+    }
+    if (c.indexOf(name) === 0) {
+      return c.substring(name.length, c.length);
+    }
+  }
+  return "";
 };
 
 export const redirectToAccountApp = () => {
@@ -17,6 +50,7 @@ export const redirectToAccountApp = () => {
 };
 
 export const cleanUp = () => {
+  // cleanUpCookies();
   removeItemFromLocalStorage("accessToken");
   removeItemFromLocalStorage("email");
   removeItemFromLocalStorage("refreshToken");
@@ -39,4 +73,20 @@ export const logout = () => {
   cleanUp();
   const url = getAccountAppUrl();
   window.location.href = url;
+};
+
+export const saveLookerAccessToken = (token) => {
+  localStorage.setItem(LOOKER_ACCESS_TOKEN, token);
+};
+
+export const setLocalStorageFromCookies = () => {
+  if (getCookie("refreshToken")) {
+    localStorage.setItem("refreshToken", getCookie("refreshToken"));
+  }
+  if (getCookie("email")) {
+    localStorage.setItem("email", getCookie("email"));
+  }
+  if (getCookie("identityProvider")) {
+    localStorage.setItem("identityProvider", getCookie("identityProvider"));
+  }
 };

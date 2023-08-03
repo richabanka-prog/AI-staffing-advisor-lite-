@@ -25,7 +25,7 @@ export const HeaderContainer = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.4rem 0.4rem 0.5rem;
+  padding: 0.4rem 1.5rem 0.5rem 0.4rem;
 `;
 export const Text = styled.span`
   font-size: 0.9rem;
@@ -37,6 +37,10 @@ export const Link = styled.a`
   font-weight: 500;
   font-size: 0.9rem;
   cursor: pointer;
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 2;
 `;
 export const Filters = styled.div`
   display: flex;

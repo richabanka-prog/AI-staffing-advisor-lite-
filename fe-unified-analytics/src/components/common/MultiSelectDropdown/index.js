@@ -21,6 +21,7 @@ import {
   DropdownSubText,
   EmptySearchResult,
   OptionText,
+  Footer, Submit
 } from "./styles";
 
 const MultiSelectDropdown = ({
@@ -37,6 +38,7 @@ const MultiSelectDropdown = ({
   dropdownSubtextVisible,
   isLastChangedFilter = false,
   isMultiple = false,
+  submitButton = false,
   displayFormatter = (value) => value[valueKey],
 }) => {
   const initialSelectedOptionIdList = selected.split(",");
@@ -178,11 +180,10 @@ const MultiSelectDropdown = ({
     );
     return firstSelectedDropdownItem.value.length > 25
       ? `${displayFormatter(firstSelectedDropdownItem).substring(0, 25)}...`
-      : `${displayFormatter(firstSelectedDropdownItem)} ${
-          selectedIdList.length > 1 && isDropdownSubTextVisible()
-            ? `+${selectedIdList.length - 1}`
-            : ""
-        }`;
+      : `${displayFormatter(firstSelectedDropdownItem)} ${selectedIdList.length > 1 && isDropdownSubTextVisible()
+        ? `+${selectedIdList.length - 1}`
+        : ""
+      }`;
   };
 
   return (
@@ -263,6 +264,13 @@ const MultiSelectDropdown = ({
           ) : null}
         </DropdownMenu>
       )}
+      {
+        submitButton && (
+          <Footer>
+            <Submit onClick={handleApply}>DONE</Submit>
+          </Footer>
+        )
+      }
     </DropdownWrapper>
   );
 };

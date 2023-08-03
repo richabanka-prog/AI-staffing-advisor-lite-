@@ -21,7 +21,6 @@ import {
   Username,
   Email,
   Separator,
-  TimezoneItem,
 } from "./styles";
 import { getCurrencySymbolImg } from "./helper";
 
@@ -32,6 +31,7 @@ const ProfileLogo = ({
   supportedCurrencies,
   primaryCurrency,
   timezone,
+  onCurrencyChange,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
@@ -90,6 +90,7 @@ const ProfileLogo = ({
       ...Object.fromEntries([...searchParams]),
       [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currencyKey,
     });
+    onCurrencyChange(currencyKey);
   };
 
   const isSelectedCurrency = (currencyKey) => {
@@ -170,7 +171,7 @@ const ProfileLogo = ({
         {
           text: "English",
           isSelected: true,
-          onClick: () => {},
+          onClick: () => { },
         },
       ],
     },
@@ -209,16 +210,17 @@ const ProfileLogo = ({
       <DropdownMenuItemListContainer className={isOpen ? "active" : ""}>
         <Username>{username}</Username>
         <Email>{email}</Email>
-        {timezone ? <TimezoneItem>{timezone}</TimezoneItem> : null}
+        <Separator />
         <DropdownMenuItemList>
           {menuItems.map((menuItem) => (
-            <>
+            <span key={menuItem.text}>
               <DropdownMenuItem
+                key={menuItem.text}
                 menuItem={menuItem}
                 onClick={menuItem.onClick}
               />
               {menuItem.isSeparatorRequired ? <Separator /> : null}
-            </>
+            </span>
           ))}
         </DropdownMenuItemList>
       </DropdownMenuItemListContainer>

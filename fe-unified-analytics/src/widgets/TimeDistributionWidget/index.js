@@ -13,6 +13,7 @@ import { constructTimeChart } from "./helpers";
 import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
 import EmptyText from "../../components/common/EmptyText";
+import DetailedInsights from "../../components/common/DetailedInsights";
 
 const CUSTOM_OPTION_STYLE = {
   width: "auto",
@@ -35,7 +36,8 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
           config,
           timeFilter.targetKey,
           timeFilter.valueKey,
-          timeFilter.display
+          timeFilter.display,
+          config?.viewMore
         );
       } else if (!config.optionSelection && !!filters) {
         return constructTimeChart(
@@ -43,7 +45,8 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
           config,
           config.metricTargetKey,
           config.metricValueKey,
-          filters
+          filters,
+          config?.viewMore
         );
       }
     }
@@ -72,7 +75,9 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
           )}
         </Filters>
         {config?.viewMore && (
-          <Link onClick={() => onViewMore("timeDistribution")}>View more</Link>
+          <Link onClick={() => onViewMore("timeDistribution")}>
+            <DetailedInsights />
+          </Link>
         )}
       </HeaderContainer>
       {!timeChartOptions && (

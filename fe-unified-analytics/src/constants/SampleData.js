@@ -42748,3 +42748,504 @@ export const COUNTRY_LIST = [
         }
     }
 ]
+
+export const REPORTS_TABLE = [
+    {
+        "reports_performance.agency_id": {
+            "value": "ripple"
+        },
+        "reports_performance.client_id": {
+            "value": "06823c01-3768-4c69-b7a0-e480edcf23f6",
+            "filterable_value": "\"06823c01-3768-4c69-b7a0-e480edcf23f6\""
+        },
+        "reports_performance.client": {
+            "value": "TAG - Modis - USA",
+            "filterable_value": "\"TAG - Modis - USA\""
+        },
+        "reports_performance.campaign_id": {
+            "value": "c6a825d2-9202-4c55-a0d9-ad8992cc93ae",
+            "filterable_value": "\"c6a825d2-9202-4c55-a0d9-ad8992cc93ae\""
+        },
+        "reports_performance.campaign": {
+            "value": "USA"
+        },
+        "reports_performance.jg_id": {
+            "value": "eaba8d75-9afe-4780-8748-7de5425dffc1",
+            "filterable_value": "\"eaba8d75-9afe-4780-8748-7de5425dffc1\""
+        },
+        "reports_performance.jg": {
+            "value": "Hot Jobs - Modis",
+            "filterable_value": "\"Hot Jobs - Modis\""
+        },
+        "reports_performance.date": {
+            "value": "2023-07-01"
+        },
+        "reports_performance.publisher_id": {
+            "value": "Neuvoo_EU",
+            "filterable_value": "\"Neuvoo_EU\""
+        },
+        "reports_performance.day_of_week": {
+            "value": "2023-06-26 - 2023-07-02",
+            "filterable_value": "\"2023-06-26 - 2023-07-02\""
+        },
+        "reports_performance.publisher_name": {
+            "value": "Talent.com CPC USD - Indv.",
+            "filterable_value": "\"Talent.com CPC USD - Indv.\""
+        },
+        "reports_performance.month": {
+            "value": "Jul"
+        },
+        "reports_performance.attribute_values": {
+            "Applies": {
+                "value": 2,
+                "filterable_value": "2.0"
+            },
+            "Apply Starts": {
+                "value": 7,
+                "filterable_value": "7.0"
+            },
+            "Avg Apply Duration(mins)": {
+                "value": 5,
+                "filterable_value": "5.0"
+            },
+            "Bot Clicks": {
+                "value": 39,
+                "filterable_value": "39.0"
+            },
+            "Clicks": {
+                "value": 422,
+                "filterable_value": "422.0"
+            },
+            "CPA": {
+                "value": 159.63125000000002
+            },
+            "CPC": {
+                "value": 0.7565462085308058
+            },
+            "CTA": {
+                "value": 0.004739
+            },
+            "Duplicate Clicks": {
+                "value": 2,
+                "filterable_value": "2.0"
+            },
+            "Foreign Clicks": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Latent Clicks": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Spend": {
+                "value": 319.26250000000005
+            },
+            "Sponsored Jobs Count": {
+                "value": 342,
+                "filterable_value": "342.0"
+            },
+            "Total Jobs Count": {
+                "value": 342,
+                "filterable_value": "342.0"
+            }
+        }
+    },
+    {
+        "reports_performance.agency_id": {
+            "value": "ripple"
+        },
+        "reports_performance.client_id": {
+            "value": "06823c01-3768-4c69-b7a0-e480edcf23f6",
+            "filterable_value": "\"06823c01-3768-4c69-b7a0-e480edcf23f6\""
+        },
+        "reports_performance.client": {
+            "value": "TAG - Modis - USA",
+            "filterable_value": "\"TAG - Modis - USA\""
+        },
+        "reports_performance.campaign_id": {
+            "value": "c6a825d2-9202-4c55-a0d9-ad8992cc93ae",
+            "filterable_value": "\"c6a825d2-9202-4c55-a0d9-ad8992cc93ae\""
+        },
+        "reports_performance.campaign": {
+            "value": "USA"
+        },
+        "reports_performance.jg_id": {
+            "value": "eaba8d75-9afe-4780-8748-7de5425dffc1",
+            "filterable_value": "\"eaba8d75-9afe-4780-8748-7de5425dffc1\""
+        },
+        "reports_performance.jg": {
+            "value": "Hot Jobs - Modis",
+            "filterable_value": "\"Hot Jobs - Modis\""
+        },
+        "reports_performance.date": {
+            "value": "2023-07-02"
+        },
+        "reports_performance.publisher_id": {
+            "value": "JobGet_CPA_USD",
+            "filterable_value": "\"JobGet_CPA_USD\""
+        },
+        "reports_performance.day_of_week": {
+            "value": "2023-06-26 - 2023-07-02",
+            "filterable_value": "\"2023-06-26 - 2023-07-02\""
+        },
+        "reports_performance.publisher_name": {
+            "value": "JobGet CPA USD - DE - ST",
+            "filterable_value": "\"JobGet CPA USD - DE - ST\""
+        },
+        "reports_performance.month": {
+            "value": "Jul"
+        },
+        "reports_performance.attribute_values": {
+            "Applies": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Apply Starts": {
+                "value": 2,
+                "filterable_value": "2.0"
+            },
+            "Avg Apply Duration(mins)": {
+                "value": 7,
+                "filterable_value": "7.0"
+            },
+            "Bot Clicks": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Clicks": {
+                "value": 10,
+                "filterable_value": "10.0"
+            },
+            "CPA": {
+                "value": 18.75
+            },
+            "CPC": {
+                "value": 1.875
+            },
+            "CTA": {
+                "value": 0.1
+            },
+            "Duplicate Clicks": {
+                "value": 2,
+                "filterable_value": "2.0"
+            },
+            "Foreign Clicks": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Latent Clicks": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Spend": {
+                "value": 18.75
+            },
+            "Sponsored Jobs Count": {
+                "value": 172,
+                "filterable_value": "172.0"
+            },
+            "Total Jobs Count": {
+                "value": 172,
+                "filterable_value": "172.0"
+            }
+        }
+    },
+    {
+        "reports_performance.agency_id": {
+            "value": "ripple"
+        },
+        "reports_performance.client_id": {
+            "value": "06823c01-3768-4c69-b7a0-e480edcf23f6",
+            "filterable_value": "\"06823c01-3768-4c69-b7a0-e480edcf23f6\""
+        },
+        "reports_performance.client": {
+            "value": "TAG - Modis - USA",
+            "filterable_value": "\"TAG - Modis - USA\""
+        },
+        "reports_performance.campaign_id": {
+            "value": "c6a825d2-9202-4c55-a0d9-ad8992cc93ae",
+            "filterable_value": "\"c6a825d2-9202-4c55-a0d9-ad8992cc93ae\""
+        },
+        "reports_performance.campaign": {
+            "value": "USA"
+        },
+        "reports_performance.jg_id": {
+            "value": "eaba8d75-9afe-4780-8748-7de5425dffc1",
+            "filterable_value": "\"eaba8d75-9afe-4780-8748-7de5425dffc1\""
+        },
+        "reports_performance.jg": {
+            "value": "Hot Jobs - Modis",
+            "filterable_value": "\"Hot Jobs - Modis\""
+        },
+        "reports_performance.date": {
+            "value": "2023-07-03"
+        },
+        "reports_performance.publisher_id": {
+            "value": "JobGet_CPA_USD",
+            "filterable_value": "\"JobGet_CPA_USD\""
+        },
+        "reports_performance.day_of_week": {
+            "value": "2023-07-03 - 2023-07-09",
+            "filterable_value": "\"2023-07-03 - 2023-07-09\""
+        },
+        "reports_performance.publisher_name": {
+            "value": "JobGet CPA USD - DE - ST",
+            "filterable_value": "\"JobGet CPA USD - DE - ST\""
+        },
+        "reports_performance.month": {
+            "value": "Jul"
+        },
+        "reports_performance.attribute_values": {
+            "Applies": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Apply Starts": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Avg Apply Duration(mins)": {
+                "value": 13,
+                "filterable_value": "13.0"
+            },
+            "Bot Clicks": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Clicks": {
+                "value": 10,
+                "filterable_value": "10.0"
+            },
+            "CPA": {
+                "value": 18.75
+            },
+            "CPC": {
+                "value": 1.875
+            },
+            "CTA": {
+                "value": 0.1
+            },
+            "Duplicate Clicks": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Foreign Clicks": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Latent Clicks": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Spend": {
+                "value": 18.75
+            },
+            "Sponsored Jobs Count": {
+                "value": 215,
+                "filterable_value": "215.0"
+            },
+            "Total Jobs Count": {
+                "value": 215,
+                "filterable_value": "215.0"
+            }
+        }
+    },
+    {
+        "reports_performance.agency_id": {
+            "value": "ripple"
+        },
+        "reports_performance.client_id": {
+            "value": "06823c01-3768-4c69-b7a0-e480edcf23f6",
+            "filterable_value": "\"06823c01-3768-4c69-b7a0-e480edcf23f6\""
+        },
+        "reports_performance.client": {
+            "value": "TAG - Modis - USA",
+            "filterable_value": "\"TAG - Modis - USA\""
+        },
+        "reports_performance.campaign_id": {
+            "value": "c6a825d2-9202-4c55-a0d9-ad8992cc93ae",
+            "filterable_value": "\"c6a825d2-9202-4c55-a0d9-ad8992cc93ae\""
+        },
+        "reports_performance.campaign": {
+            "value": "USA"
+        },
+        "reports_performance.jg_id": {
+            "value": "eaba8d75-9afe-4780-8748-7de5425dffc1",
+            "filterable_value": "\"eaba8d75-9afe-4780-8748-7de5425dffc1\""
+        },
+        "reports_performance.jg": {
+            "value": "Hot Jobs - Modis",
+            "filterable_value": "\"Hot Jobs - Modis\""
+        },
+        "reports_performance.date": {
+            "value": "2023-07-03"
+        },
+        "reports_performance.publisher_id": {
+            "value": "Monster"
+        },
+        "reports_performance.day_of_week": {
+            "value": "2023-07-03 - 2023-07-09",
+            "filterable_value": "\"2023-07-03 - 2023-07-09\""
+        },
+        "reports_performance.publisher_name": {
+            "value": "Monster CPC USD - DE - ST",
+            "filterable_value": "\"Monster CPC USD - DE - ST\""
+        },
+        "reports_performance.month": {
+            "value": "Jul"
+        },
+        "reports_performance.attribute_values": {
+            "Applies": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Apply Starts": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Avg Apply Duration(mins)": {
+                "value": 5,
+                "filterable_value": "5.0"
+            },
+            "Bot Clicks": {
+                "value": 25,
+                "filterable_value": "25.0"
+            },
+            "Clicks": {
+                "value": 30,
+                "filterable_value": "30.0"
+            },
+            "CPA": {
+                "value": 15.838249999999999
+            },
+            "CPC": {
+                "value": 0.5279416666666666
+            },
+            "CTA": {
+                "value": 0.033333
+            },
+            "Duplicate Clicks": {
+                "value": 6,
+                "filterable_value": "6.0"
+            },
+            "Foreign Clicks": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Latent Clicks": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Spend": {
+                "value": 15.838249999999999
+            },
+            "Sponsored Jobs Count": {
+                "value": 344,
+                "filterable_value": "344.0"
+            },
+            "Total Jobs Count": {
+                "value": 344,
+                "filterable_value": "344.0"
+            }
+        }
+    },
+    {
+        "reports_performance.agency_id": {
+            "value": "ripple"
+        },
+        "reports_performance.client_id": {
+            "value": "06823c01-3768-4c69-b7a0-e480edcf23f6",
+            "filterable_value": "\"06823c01-3768-4c69-b7a0-e480edcf23f6\""
+        },
+        "reports_performance.client": {
+            "value": "TAG - Modis - USA",
+            "filterable_value": "\"TAG - Modis - USA\""
+        },
+        "reports_performance.campaign_id": {
+            "value": "c6a825d2-9202-4c55-a0d9-ad8992cc93ae",
+            "filterable_value": "\"c6a825d2-9202-4c55-a0d9-ad8992cc93ae\""
+        },
+        "reports_performance.campaign": {
+            "value": "USA"
+        },
+        "reports_performance.jg_id": {
+            "value": "eaba8d75-9afe-4780-8748-7de5425dffc1",
+            "filterable_value": "\"eaba8d75-9afe-4780-8748-7de5425dffc1\""
+        },
+        "reports_performance.jg": {
+            "value": "Hot Jobs - Modis",
+            "filterable_value": "\"Hot Jobs - Modis\""
+        },
+        "reports_performance.date": {
+            "value": "2023-07-04"
+        },
+        "reports_performance.publisher_id": {
+            "value": "Monster"
+        },
+        "reports_performance.day_of_week": {
+            "value": "2023-07-03 - 2023-07-09",
+            "filterable_value": "\"2023-07-03 - 2023-07-09\""
+        },
+        "reports_performance.publisher_name": {
+            "value": "Monster CPC USD - DE - ST",
+            "filterable_value": "\"Monster CPC USD - DE - ST\""
+        },
+        "reports_performance.month": {
+            "value": "Jul"
+        },
+        "reports_performance.attribute_values": {
+            "Applies": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Apply Starts": {
+                "value": 1,
+                "filterable_value": "1.0"
+            },
+            "Avg Apply Duration(mins)": {
+                "value": 11,
+                "filterable_value": "11.0"
+            },
+            "Bot Clicks": {
+                "value": 51,
+                "filterable_value": "51.0"
+            },
+            "Clicks": {
+                "value": 26,
+                "filterable_value": "26.0"
+            },
+            "CPA": {
+                "value": 12.925
+            },
+            "CPC": {
+                "value": 0.4971153846153846
+            },
+            "CTA": {
+                "value": 0.038462
+            },
+            "Duplicate Clicks": {
+                "value": 5,
+                "filterable_value": "5.0"
+            },
+            "Foreign Clicks": {
+                "value": 2,
+                "filterable_value": "2.0"
+            },
+            "Latent Clicks": {
+                "value": null,
+                "filterable_value": "NULL"
+            },
+            "Spend": {
+                "value": 12.925
+            },
+            "Sponsored Jobs Count": {
+                "value": 301,
+                "filterable_value": "301.0"
+            },
+            "Total Jobs Count": {
+                "value": 301,
+                "filterable_value": "301.0"
+            }
+        }
+    }
+]

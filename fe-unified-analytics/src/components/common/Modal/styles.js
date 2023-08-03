@@ -14,7 +14,7 @@ export const ModalContainer = styled.div`
 export const ModalDialog = styled.div`
   display: flex;
   align-items: center;
-  justify-content: ${props => props.position === "right" ? "flex-end" : "flex-start"};
+  justify-content: ${props => props.position === "right" ? "flex-end" : props.position === "left" ? "flex-start" : "center"};
 `
 export const ModalContent = styled.div`
   z-index: 1001;

@@ -148,7 +148,7 @@ export const constructChart = (
       height: 250,
       panning: true,
       panKey: "shift",
-      zoomType: 'x'
+      zoomType: "x",
     },
     credits: {
       enabled: false,
@@ -217,17 +217,19 @@ export const constructChart = (
     ],
     yAxis: [
       {
+        min: 0,
+        title: {
+          text: displayKey1,
+          enabled: !isRatio,
+        },
         labels: {
           style: {
             color: "#777777",
           },
         },
-        title: {
-          text: displayKey1,
-          enabled: !isRatio,
-        },
       },
       {
+        min: 0,
         title: {
           text: displayKey2,
           enabled: !isRatio,
@@ -256,8 +258,8 @@ export const constructChart = (
         },
       },
       column: {
-        maxPointWidth: 40
-      }
+        maxPointWidth: 40,
+      },
     },
   };
 };

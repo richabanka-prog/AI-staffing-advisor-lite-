@@ -3,7 +3,7 @@ import ReactDOM from "react-dom";
 import TableWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { HIRING_FUNNEL_TABLE_CONFIG } from '../../constants/AppConstants'
+import { HIRING_FUNNEL_TABLE_CONFIG } from "../../constants/AppConstants";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -36,10 +36,7 @@ looker.plugins.visualizations.add({
     this._textElement.setAttribute("id", "chart");
 
     // Render to the target element
-    this.chart = ReactDOM.render(
-      <TableWidget />,
-      this._textElement
-    );
+    this.chart = ReactDOM.render(<TableWidget />, this._textElement);
   },
   // Render in response to the data or settings changing
   updateAsync: function (data, element, config, queryResponse, details, done) {
@@ -71,19 +68,21 @@ looker.plugins.visualizations.add({
     console.log("configs in table widget", configs);
 
     console.log("query response table widget", queryResponse);
-    let filters = null
+    let filters = null;
     if (queryResponse?.applied_filters) {
-      filters = configs?.lookerFilters?.map(item => queryResponse.applied_filters[item.name].value)
+      filters = configs?.lookerFilters?.map(
+        (item) => queryResponse.applied_filters[item.name].value
+      );
     }
 
-    console.log("filters in table widget", filters)
+    console.log("filters in table widget", filters);
 
-    let labels = null
+    let labels = null;
     if (!!queryResponse?.fields?.measures) {
-      labels = queryResponse.fields.measures.map(item => item?.label)
+      labels = queryResponse.fields.measures.map((item) => item?.label);
     }
 
-    console.log("labels in table widget", labels)
+    console.log("labels in table widget", labels);
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "calc(100% + 1.3rem)", margin: "-0.65rem" }}>

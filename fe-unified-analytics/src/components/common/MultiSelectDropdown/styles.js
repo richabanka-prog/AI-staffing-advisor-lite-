@@ -254,3 +254,17 @@ export const OptionText = styled.div`
   align-items: center;
   word-break: break-all;
 `;
+export const Footer = styled.div`
+  padding: 1.2rem 1rem;
+  background-color: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`
+export const Submit = styled.span`
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #3F51B5;
+  cursor: pointer;
+`

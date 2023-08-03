@@ -30,6 +30,7 @@ import EmptyText from "../../components/common/EmptyText";
 
 import { DASHBOARD_MAP } from "../../constants/AppConstants";
 import { getCurrencyKey } from "../../utils/helpers";
+import DetailedInsights from "../../components/common/DetailedInsights";
 
 variablePie(Highcharts);
 
@@ -58,7 +59,12 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
         currencyKey
       );
       const circles = generateCircles(parsedData, valueKey2, currencyKey);
-      const legends = getLegends(data, config.publisherTargetKey, "value", valueKey1)
+      const legends = getLegends(
+        data,
+        config.publisherTargetKey,
+        "value",
+        valueKey1
+      );
       return { options, circles, legends };
     }
 
@@ -102,7 +108,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
                 onViewMore(DASHBOARD_MAP[config?.viewMoreDbKey]?.dashboardKey)
               }
             >
-              View more
+              <DetailedInsights />
             </Link>
           )}
         </HeaderContainer>

@@ -1,8 +1,7 @@
 import React from "react";
 
-import { analytics } from "../../assets/logos";
-
-import { NavBarContainer, LogoContainer, ProfileContainer } from "./styles";
+import { NavBarContainer, Title, ProfileContainer, LogoContainer } from "./styles";
+import { ua } from "../../assets/logos";
 
 import ProfileLogo from "../ProfileLogo";
 import NavBarFilter from "../NavBarFilter";
@@ -17,12 +16,13 @@ const NavBar = ({
   supportedCurrencies,
   primaryCurrency,
   timezone,
+  onCurrencyChange
 }) => {
   return (
     <NavBarContainer>
       <LogoContainer>
-        {/* <FaBars onClick={onMenuClick} /> */}
-        <img src={analytics} alt="logo" />
+        <img src={ua} alt="logo" />
+        <Title>Analytics</Title>
       </LogoContainer>
       {!!hierarchyData ? (
         <NavBarFilter
@@ -41,6 +41,7 @@ const NavBar = ({
             supportedCurrencies={supportedCurrencies}
             primaryCurrency={primaryCurrency}
             timezone={timezone}
+            onCurrencyChange={onCurrencyChange}
           />
         </ProfileContainer>
       ) : null}

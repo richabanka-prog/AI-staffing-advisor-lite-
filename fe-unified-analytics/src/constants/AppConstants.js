@@ -14,6 +14,8 @@ import {
   add,
 } from "date-fns";
 
+export const STRING_SEPARATOR = "$$$"
+
 export const DASHBOARD_MAP = {
   campaign: "campaign",
   client: "client",
@@ -358,6 +360,14 @@ export const LOOKER_FILTER_KEYS = {
   JOB_GROUP_ID: "jobgroupId",
   DASHBOARD_ID: "dashboardId",
   CURRENCY_RATE: "currencyRate",
+};
+
+export const REPORTS_LOOKER_FILTER_KEYS = {
+  AGENCY_ID: "reports_performance.agency_id_filter",
+  CLIENT_ID: "reports_performance.client_filter",
+  CAMPAIGN_ID: "reports_performance.campaign_id_filter",
+  JOB_GROUP_ID: "reports_performance.jg_filter",
+  CURRENCY_RATE: "reports_performance.currency_rate"
 };
 
 export const UNITS_CONFIG = [
@@ -994,3 +1004,143 @@ export const CURRENCY_SIGN_TO_KEY_MAP = {
   [CURRENCY_SIGNS.MEXICAN_PESO]: CURRENCY_KEYS.MEXICAN_PESO,
   [CURRENCY_SIGNS.BRAZILLIAN_REAL]: CURRENCY_KEYS.BRAZILLIAN_REAL,
 };
+
+export const REPORTS_TABLE_CONFIG = {
+  search: true,
+  pagination: true,
+  dimensionTargetKey: ["fields", "dimensions"],
+  dimensionValueKey: "label_short",
+  dimensionColumnKey: "name",
+  metricsTargetKey: "pivots",
+  metricsValueKey: "key",
+  metricsDataTargetKey: "reports_performance.attribute_values",
+  metricsDataValueKey: "value",
+  currencyKey: "reports_performance.currency"
+}
+
+export const REPORTS_DIMENSION_OPTIONS = [
+  {
+    title: "Agency",
+    options: [
+      { id: 13, name: "Agency name", key: "reports_performance.agency" },
+      { id: 14, name: "Agency ID", key: "reports_performance.agency_id" }
+    ]
+  },
+  {
+    title: "Client",
+    options: [
+      { id: 1, name: "Client name", key: "reports_performance.client" },
+      { id: 2, name: "Client ID", key: "reports_performance.client_id" }
+    ]
+  },
+  {
+    title: "Campaign",
+    options: [
+      { id: 3, name: "Campaign name", key: "reports_performance.campaign" },
+      { id: 4, name: "Campaign ID", key: "reports_performance.campaign_id" }
+    ]
+  },
+  {
+    title: "Job group",
+    options: [
+      { id: 5, name: "Job group name", key: "reports_performance.jg" },
+      { id: 6, name: "Job group ID", key: "reports_performance.jg_id" }
+    ]
+  },
+  {
+    title: "Publisher",
+    options: [
+      { id: 7, name: "Publisher name", key: "reports_performance.publisher_name" },
+      { id: 8, name: "Publisher ID", key: "reports_performance.publisher_id" }
+    ]
+  },
+  {
+    title: "Date",
+    options: [
+      { id: 10, name: "Day wise", key: "reports_performance.date" },
+      { id: 11, name: "Week wise", key: "reports_performance.day_of_week" },
+      { id: 12, name: "Month wise", key: "reports_performance.month" }
+    ]
+  }
+]
+
+export const REPORTS_METRIC_GROUPS = [
+  {
+    title: "Clicks",
+    options: [
+      "Total Bot Clicks",
+      "Total Clicks",
+      "Latent Clicks",
+      "Foreign Clicks",
+      "Bot Clicks",
+      "Clicks",
+      "CPC",
+      "CTA",
+      "Duplicate Clicks",
+    ]
+  },
+  {
+    title: "Applies",
+    options: [
+      "Applies",
+      "Apply Starts",
+      "Total Applies",
+      "Total Apply Starts",
+      "Avg Apply Duration(mins)",
+      "CPA",
+    ]
+  },
+  {
+    title: "Hires",
+    options: [
+      "ATH",
+      "CPH",
+      "Hires",
+      "Background Check"
+    ]
+  },
+  {
+    title: "Spend",
+    options: ["Spend"]
+  },
+  {
+    title: "Job detail",
+    options: [
+      "Sponsored Jobs Count",
+      "Total Jobs Count"
+    ]
+  }
+]
+
+export const PUBLISHER_TYPES = [
+  { id: 6, name: "Organic", value: "Organic" },
+  { id: 2, name: "CPC", value: "CPC" },
+  { id: 7, name: "CPA", value: "CPA" },
+  { id: 4, name: "Target CPA", value: "TARGET_CPA" },
+  { id: 8, name: "Flat CPC", value: "FLAT_CPC" },
+  { id: 9, name: "Flat CPH", value: "FLAT_CPH" },
+  { id: 1, name: "Job Slots", value: "CPS" },
+  { id: 3, name: "Job Postings", value: "CPJ" },
+  { id: 5, name: "Pay per posting", value: "PPP" },
+]
+
+export const REPORTS_ADVANCED_FILTERS = [
+  { key: "Campaign name", filter: "reports_performance.campaign_filter" },
+  { key: "Job group name", filter: "reports_performance.jg_filter" },
+  { key: "Publisher name", filter: "reports_performance.publisher_name_filter" },
+  { key: "Publisher type", filter: "reports_performance.publisher_bid_type_filter" },
+]
+
+export const HOME_ADVANCED_FILTERS = [
+  { key: "Campaign name", filter: "campaignName" },
+  { key: "Job group name", filter: "jobgroupName" },
+  { key: "Publisher name", filter: "publisherName" },
+  { key: "Publisher type", filter: "publisherType" },
+]
+
+export const REPORTS_FILTERS = [
+  { key: "date", filter: "reports_performance.date_filter" },
+  { key: "metrics", filter: "reports_performance.attribute" },
+  { key: "dimensions", filter: "fields" },
+  { key: "currency", filter: "reports_performance.currency_rate" }
+]

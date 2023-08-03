@@ -37,8 +37,10 @@ export const getCurrencyKey = (data) => {
   if (!data || data.length === 0) {
     return CURRENCY_KEYS.DOLLAR;
   }
-  const currency = data.find(item => !!item.currency?.value)
-  return !!currency ? CURRENCY_SIGN_TO_KEY_MAP[currency.currency.value] : CURRENCY_KEYS.DOLLAR
+  const currency = data.find((item) => !!item.currency?.value);
+  return !!currency
+    ? CURRENCY_SIGN_TO_KEY_MAP[currency.currency.value]
+    : CURRENCY_KEYS.DOLLAR;
 };
 
 export const constructChartOptions = (data, currencyKey) => {
@@ -46,6 +48,7 @@ export const constructChartOptions = (data, currencyKey) => {
     chart: {
       type: "areaspline",
       height: 300,
+      marginRight: 80,
     },
     title: {
       text: "",

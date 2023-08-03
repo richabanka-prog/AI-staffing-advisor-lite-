@@ -4,6 +4,7 @@ export const SourceWiseSpendContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   grid-area: five;
+  position: relative;
 
   .highcharts-area.zone-1 {
     fill: #5c6bc0;
@@ -43,6 +44,10 @@ export const LegendsContainer = styled.div`
   display: flex;
   gap: 0.7rem;
   flex-wrap: wrap;
+  position: fixed;
+  z-index: 2;
+  left: 1rem;
+  bottom: 1rem;
 `;
 
 export const LegendContainer = styled.div`

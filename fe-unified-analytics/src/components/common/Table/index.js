@@ -28,7 +28,7 @@ const Table = ({ data, columns, fillEmptyRows = false, maxRows = 10 }) => (
               {elements.map(({ id: uuid, element }) => (
                 <td key={uuid}>
                   {typeof element === "string" ||
-                    typeof element === "number" ? (
+                  typeof element === "number" ? (
                     <span className="Table__text">{element}</span>
                   ) : (
                     element
@@ -37,17 +37,16 @@ const Table = ({ data, columns, fillEmptyRows = false, maxRows = 10 }) => (
               ))}
             </tr>
           ))}
-        {
-          (!!data?.length && data.length < maxRows && fillEmptyRows) && (
-            Array.from({ length: maxRows - data.length }).map((_, index) => (
-              <tr key={maxRows + index}>
-                {columns.map((_, index) => (
-                  <td key={index + maxRows * 2}>&nbsp;</td>
-                ))}
-              </tr>
-            ))
-          )
-        }
+        {!!data?.length &&
+          data.length < maxRows &&
+          fillEmptyRows &&
+          Array.from({ length: maxRows - data.length }).map((_, index) => (
+            <tr key={maxRows + index}>
+              {columns.map((_, index) => (
+                <td key={index + maxRows * 2}>&nbsp;</td>
+              ))}
+            </tr>
+          ))}
         {!data?.length && (
           <tr style={{ height: "40vh" }}>
             <td colSpan={columns?.length} style={{ textAlign: "center" }}>

@@ -1,9 +1,9 @@
 import React from 'react';
 import { Text } from './styles';
 
-const EmptyText = ({ text = 'No data to display' }) => {
+const EmptyText = ({ text = 'No data to display', className }) => {
   return (
-    <Text>
+    <Text className={className}>
       {text}
     </Text>
   );

@@ -15,7 +15,7 @@ const Modal = ({
   return (
     <ModalContainer className={className}>
       <ModalDialog position={position}>
-        <ModalContent ref={modalRef}>
+        <ModalContent ref={modalRef} position={position}>
           {children}
         </ModalContent>
       </ModalDialog>

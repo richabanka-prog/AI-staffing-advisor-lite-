@@ -60,7 +60,8 @@ const parseDataForCountry = (
               i.properties["woe-name"] === item[stateKey].value ||
               i.properties["woe-label"] === item[stateKey].value ||
               i.properties["alt-name"] === item[stateKey].value ||
-              i.properties["hc-key"] === item["normalised_loc_stats.hc_key"].value
+              i.properties["hc-key"] ===
+              item["normalised_loc_stats.hc_key"].value
           ).properties["hc-key"],
           value: item[targetKey][valueKey],
           color: item[targetKey][valueKey] === 0 ? MIN_COLOR : "",
@@ -87,7 +88,8 @@ export const constructDemographicChart = async (
   valueKey,
   displayKey,
   countryKey,
-  stateKey
+  stateKey,
+  isNormalWidget
 ) => {
   const isValid =
     !!data?.length &&
@@ -119,6 +121,16 @@ export const constructDemographicChart = async (
   const colorAxisRequired = isColorAxisRequired(demographicData);
 
   const currencyKey = getCurrencyKey(data);
+
+  const getColorAxisConfig = () => {
+    if (isNormalWidget) {
+      return {
+        align: "left",
+        x: -22,
+      };
+    }
+    return null;
+  };
 
   return {
     chart: {
@@ -152,6 +164,7 @@ export const constructDemographicChart = async (
       floating: true,
       verticalAlign: "bottom",
       y: 0,
+      ...getColorAxisConfig(),
     },
 
     tooltip: {
@@ -240,9 +253,7 @@ export const getCountriesList = (data, countryKey) => {
   const countriesList = data
     .reduce((acc, curr) => {
       const countryValue = curr[countryKey].value;
-      if (
-        !!countryValue && !acc.includes(countryValue)
-      ) {
+      if (!!countryValue && !acc.includes(countryValue)) {
         acc.push(countryValue);
       }
       return acc;

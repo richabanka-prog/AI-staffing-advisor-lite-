@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   parse,
@@ -8,12 +8,21 @@ import {
   endOfWeek,
 } from "date-fns";
 
-import "./styles.css";
+import {
+  MainContentContainer
+} from './styles'
+
 import Subheader from "../Subheader";
 import SubheaderData from "../SubheaderData";
 import EmbeddedDashboard from "../EmbeddedDashboard";
+import AdvancedFilters from "../AdvancedFilters";
+import Modal from "../common/Modal";
+import Dialog from "../common/Dialog"
+import ViewMore from "../ViewMore";
 
-import { DATE_OPTIONS, formatDate } from "../../constants/AppConstants";
+import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, formatDate } from "../../constants/AppConstants";
+import { parseFilterExpressions } from "../../utils/helpers"
+
 
 function MainContent({
   id,
@@ -24,9 +33,15 @@ function MainContent({
   isFilterUpdated,
   setIsFilterUpdated,
   entityCountData,
+  showPublisherFilter,
+  viewMoreDb,
+  dashboards
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
   const [selectedDate, setSelectedDate] = useState(null);
+  const [isDialogOpen, toggleDialog] = useState(false);
+  const [advancedFilters, setAdvancedFilters] = useState([])
+  const [isDbLoading, toggleDbLoad] = useState(false)
 
   const onDateChange = (date, option) => {
     console.log("in date change", date);
@@ -56,6 +71,24 @@ function MainContent({
     });
   };
 
+  const handleFilterSelection = (filters) => {
+    console.log("filter selection", { filters })
+    setAdvancedFilters(filters)
+  }
+
+  const localFilters = useMemo(() => {
+    if (!advancedFilters.length) return localWidgetFilters
+    const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item) }), {})
+    console.log("localfilters", {
+      ...localWidgetFilters,
+      ...combined
+    })
+    return {
+      ...localWidgetFilters,
+      ...combined
+    }
+  }, [localWidgetFilters, advancedFilters])
+
   useEffect(() => {
     const date = lookerFilter?.Date;
     if (date) {
@@ -68,8 +101,16 @@ function MainContent({
     }
   }, [lookerFilter]);
 
+  useEffect(() => {
+    if (viewMoreDb) {
+      toggleDialog(true)
+    }
+  }, [viewMoreDb]);
+
+  if (!embedURL) return null
+
   return (
-    <div className="MainContent">
+    <MainContentContainer>
       <SubheaderData
         lookerFilter={lookerFilter}
         entityCountData={entityCountData}
@@ -79,16 +120,37 @@ function MainContent({
         selectedDate={selectedDate}
         onDateChange={onDateChange}
       />
+      <AdvancedFilters
+        onChange={handleFilterSelection}
+        showPublisherFilter={showPublisherFilter}
+        className="AdvancedFilters_Main"
+        disabled={isDbLoading}
+      />
       <EmbeddedDashboard
         id={id}
         embedURL={embedURL}
         lookerFilter={lookerFilter}
-        localWidgetFilters={localWidgetFilters}
-        // updateFilter={updateFilter}
+        localWidgetFilters={localFilters}
         isFilterUpdated={isFilterUpdated}
-        setIsFilterUpdated={setIsFilterUpdated}
+        advancedFilters={advancedFilters}
+        onDbLoad={toggleDbLoad}
       />
-    </div>
+      {isDialogOpen && (
+        <Modal onClose={() => toggleDialog(false)}>
+          <Dialog
+            title={viewMoreDb?.title}
+            onClose={() => toggleDialog(false)}
+          >
+            <ViewMore
+              dbDetails={viewMoreDb}
+              dashboards={dashboards}
+              lookerFilter={lookerFilter}
+              advancedFilters={advancedFilters}
+            />
+          </Dialog>
+        </Modal>
+      )}
+    </MainContentContainer>
   );
 }
 

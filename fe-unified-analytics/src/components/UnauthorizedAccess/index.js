@@ -10,11 +10,11 @@ import { removeItemFromLocalStorage } from "../../helpers/commonHelper";
 const UnauthorizedAccess = () => {
   const navigate = useNavigate();
 
-  const handleRefresh = () => {
-    removeItemFromLocalStorage("accessToken");
-    removeItemFromLocalStorage("refreshToken");
-    navigate("/");
-  };
+  // const handleRefresh = () => {
+  //   removeItemFromLocalStorage("accessToken");
+  //   removeItemFromLocalStorage("refreshToken");
+  //   navigate("/");
+  // };
 
   const handleLogin = () => {
     logout();
@@ -31,9 +31,9 @@ const UnauthorizedAccess = () => {
           administrator to send you an invite through our product.
         </p>
         <div className="buttons-container">
-          <button className="refresh-button" onClick={handleRefresh}>
+          {/* <button className="refresh-button" onClick={handleRefresh}>
             Refresh
-          </button>
+          </button> */}
           <button className="login-button" onClick={handleLogin}>
             Login
           </button>

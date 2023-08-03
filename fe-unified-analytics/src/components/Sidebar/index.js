@@ -1,24 +1,54 @@
 import React from 'react';
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 
-import { dashboard, report, users } from '../../assets/icons';
+import { dashboard, report, dashboardActive, reportActive, users } from '../../assets/icons';
+import { SidebarContainer } from './styles';
 
-import { SidebarContainer, NavButton } from './styles';
+import NavButton from '../common/NavButton';
+
+import { LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
 
 const Sidebar = () => {
-    return (
-        <SidebarContainer>
-            <NavButton active>
-                {" "}
-                <img src={dashboard} alt="dashboard" />
-            </NavButton>
-            <NavButton>
-                <img src={report} alt="report" />
-            </NavButton>
-            <NavButton>
-                <img src={users} alt="users" />
-            </NavButton>
-        </SidebarContainer>
-    );
+  const location = useLocation()
+  let [searchParams] = useSearchParams()
+
+  const getQueryParams = () => {
+    const params = Object.fromEntries([...searchParams]);
+    const {
+      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
+      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
+      [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId = "",
+      [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currencyRate = "",
+    } = params || {};
+    if (!agencyId && !clientId && !campaignId && !jobGroupId && !dashboardId && !currencyRate) return "";
+    return '?' + new URLSearchParams({ agencyId, clientId, campaignId, jobGroupId, dashboardId, currencyRate }).toString();
+  }
+
+  return (
+    <SidebarContainer>
+      <Link to={{ pathname: "/", search: getQueryParams() }}>
+        <NavButton
+          img={dashboard}
+          activeImg={dashboardActive}
+          active={location.pathname !== "/reports"}
+          onClick={() => { }}
+        />
+      </Link>
+      {/* <Link to={{ pathname: "/reports", search: getQueryParams() }}>
+        <NavButton
+          img={report}
+          activeImg={reportActive}
+          active={location.pathname === "/reports"}
+          onClick={() => { }}
+        />
+      </Link> */}
+      {/* <NavButton>
+          <img src={users} alt="users" />
+      </NavButton> */}
+    </SidebarContainer>
+  );
 }
 
 export default Sidebar;

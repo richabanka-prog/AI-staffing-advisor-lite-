@@ -20,6 +20,7 @@ import { constructChart } from "./helpers";
 import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
 import EmptyText from "../../components/common/EmptyText";
+import DetailedInsights from "../../components/common/DetailedInsights";
 
 HC_rounded(Highcharts);
 
@@ -142,7 +143,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
               </Filters>
             )}
             {!!config?.plotRatio && (
-              <Label>
+              <Label className={config?.viewMore && "normalWidget"}>
                 <input
                   type="checkbox"
                   onChange={(e) => toggleRatio(e.target.checked)}
@@ -150,14 +151,17 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
                 {!!config?.optionSelection ? "Plot ratio" : ratioText}
               </Label>
             )}
-            {
-              (!config?.viewMore && !!config?.legends) && (
-                <Label>Zoom in the chart by dragging in the plot area. Hold down shift key to pan</Label>
-              )
-            }
+            {!config?.viewMore && !!config?.legends && (
+              <Label>
+                Zoom in the chart by dragging in the plot area. Hold down shift
+                key to pan
+              </Label>
+            )}
           </CompareinnerContainer>
           {!!config?.viewMore && (
-            <Link onClick={() => onViewMore("compareWidget")}>View more</Link>
+            <Link onClick={() => onViewMore("compareWidget")}>
+              <DetailedInsights />
+            </Link>
           )}
           {!!config?.legends && (
             <LegendContainer>

@@ -38,18 +38,79 @@ export const getDrop = (value) => {
 
 export const parseFunnelData = (data, config) => {
   return {
-    stats: data
-      .map((item) => ({
-        title: item[config.titleTargetKey][config.titleValueKey],
-        value: item[config.statTargetKey][config.statValueKey],
-        drop: item[config.dropTargetKey][config.dropValueKey],
-      })),
-    parsedData: data
-      .map((item) => ({
-        name: item[config.titleTargetKey][config.titleValueKey],
-        value: item[config.statTargetKey][config.statValueKey],
-      })),
+    stats: data.map((item) => ({
+      title: item[config.titleTargetKey][config.titleValueKey],
+      value: item[config.statTargetKey][config.statValueKey],
+      drop: item[config.dropTargetKey][config.dropValueKey],
+    })),
+    parsedData: data.map((item) => ({
+      name: item[config.titleTargetKey][config.titleValueKey],
+      value: item[config.statTargetKey][config.statValueKey],
+    })),
   };
+};
+
+const getSeriesData = (data) => {
+  if (!data) {
+    return null;
+  }
+
+  const seriesData = [
+    {
+      type: "areaspline",
+      data: [
+        ...data.map((item) => ({ y: item.value, name: item.name })),
+        { y: data[data.length - 1].value, name: data[data.length - 1].name },
+      ],
+      zoneAxis: "x",
+      zones: data.map((_, index) => ({
+        value: index + 1,
+        color:
+          data.length <= 4
+            ? PARTIAL_DATA_COLORS[index]
+            : COMPLETE_DATA_COLORS[index],
+      })),
+      states: {
+        inactive: {
+          opacity: 1,
+        },
+      },
+    },
+  ];
+
+  const seriesMinValue = Math.min(...data.map((dataObj) => dataObj.value));
+
+  if (seriesMinValue <= 0) {
+    seriesData.push({
+      type: "areaspline",
+      data: [
+        ...data.map((item) => ({
+          y: -data[0].value / 10,
+          name: item.name,
+        })),
+        {
+          y: -data[0].value / 10,
+          name: data[data.length - 1].name,
+        },
+      ],
+      enableMouseTracking: false, // Disable hover for this series
+      zoneAxis: "x",
+      zones: data.map((_, index) => ({
+        value: index + 1,
+        color:
+          data.length <= 4
+            ? PARTIAL_DATA_COLORS[index]
+            : COMPLETE_DATA_COLORS[index],
+      })),
+      states: {
+        inactive: {
+          opacity: 1,
+        },
+      },
+    });
+  }
+
+  return seriesData;
 };
 
 export const constructFunnelChart = (data) => {
@@ -100,55 +161,7 @@ export const constructFunnelChart = (data) => {
         },
       },
     },
-    series: [
-      {
-        type: "areaspline",
-        data: [
-          ...data.map((item) => ({ y: item.value, name: item.name })),
-          { y: data[data.length - 1].value, name: data[data.length - 1].name },
-        ],
-        zoneAxis: "x",
-        zones: data.map((_, index) => ({
-          value: index + 1,
-          color:
-            data.length <= 4
-              ? PARTIAL_DATA_COLORS[index]
-              : COMPLETE_DATA_COLORS[index],
-        })),
-        states: {
-          inactive: {
-            opacity: 1,
-          },
-        },
-      },
-      {
-        type: "areaspline",
-        data: [
-          ...data.map((item) => ({
-            y: Math.floor(-data[0].value / 10),
-            name: item.name,
-          })),
-          {
-            y: Math.floor(-data[0].value / 10),
-            name: data[data.length - 1].name,
-          },
-        ],
-        enableMouseTracking: false, // Disable hover for this series
-        zoneAxis: "x",
-        zones: data.map((_, index) => ({
-          value: index + 1,
-          color:
-            data.length <= 4
-              ? PARTIAL_DATA_COLORS[index]
-              : COMPLETE_DATA_COLORS[index],
-        })),
-        states: {
-          inactive: {
-            opacity: 1,
-          },
-        },
-      },
-    ],
+    series: getSeriesData(data),
   };
 };
 
