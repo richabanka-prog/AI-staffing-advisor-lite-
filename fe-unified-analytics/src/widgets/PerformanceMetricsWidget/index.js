@@ -58,47 +58,39 @@ const PerformanceMetrics = ({
     }
   };
 
-  const getCampaignElement = useCallback(
-    (data) => {
-      return (
-        <Campaign
-          active={
+  const getCampaignElement = useCallback((data) => {
+    return (
+      <Campaign
+        active={!!options?.mainDashboardFilter.toLocaleLowerCase().includes("campaign")}
+        onClick={() => {
+          if (
+            onGlobalFilterChange &&
             !!options?.mainDashboardFilter
               .toLocaleLowerCase()
-              .includes("campaign") ||
+              .includes("campaign")
+          ) {
+            onGlobalFilterChange({
+              [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.campaignId,
+            });
+            return;
+          }
+          if (
+            onGlobalFilterChange &&
             !!options?.mainDashboardFilter
               .toLocaleLowerCase()
               .includes("job group")
+          ) {
+            onGlobalFilterChange({
+              [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: data.jobGroupId,
+            });
           }
-          onClick={() => {
-            if (
-              onGlobalFilterChange &&
-              !!options?.mainDashboardFilter
-                .toLocaleLowerCase()
-                .includes("campaign")
-            ) {
-              onGlobalFilterChange({
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.campaignId,
-              });
-              return;
-            }
-            if (
-              onGlobalFilterChange &&
-              !!options?.mainDashboardFilter
-                .toLocaleLowerCase()
-                .includes("job group")
-            ) {
-              onGlobalFilterChange({
-                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: data.jobGroupId,
-              });
-            }
-          }}
-        >
-          <Bullet type={data.status === "A" ? "success" : "info"} />
-          {data.name}
-        </Campaign>
-      );
-    }, [onGlobalFilterChange, options?.mainDashboardFilter])
+        }}
+      >
+        <Bullet type={data.status === "A" ? "success" : "info"} />
+        {data.name}
+      </Campaign>
+    );
+  }, [onGlobalFilterChange, options?.mainDashboardFilter])
 
   const getProjectedSpend = useCallback(
     (data) => {
