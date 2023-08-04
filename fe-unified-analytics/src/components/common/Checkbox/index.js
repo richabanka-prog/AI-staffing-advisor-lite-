@@ -4,7 +4,7 @@ import { CheckboxContainer, Label } from './styles'
 
 const Checkbox = ({ id, label, checked, onChange, disabled }) => {
   return (
-    <CheckboxContainer>
+    <CheckboxContainer htmlFor={id}>
       <input
         type="checkbox"
         checked={checked}

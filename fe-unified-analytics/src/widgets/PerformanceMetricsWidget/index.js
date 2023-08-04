@@ -98,7 +98,7 @@ const PerformanceMetrics = ({
           {data.name}
         </Campaign>
       );
-    }, [onGlobalFilterChange, options?.mainDashboardFilter])
+    }, [data])
 
   const getProjectedSpend = useCallback(
     (data) => {
