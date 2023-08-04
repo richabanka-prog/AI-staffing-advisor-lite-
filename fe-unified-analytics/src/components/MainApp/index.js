@@ -264,7 +264,7 @@ function MainApp() {
               [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
               [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
               [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
-              [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.campaign?.id,
+              [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.jobGroup?.id,
             });
           }
         }
