@@ -78,7 +78,7 @@ function MainContent({
 
   const localFilters = useMemo(() => {
     if (!advancedFilters.length) return localWidgetFilters
-    const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item) }), {})
+    const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, HOME_ADVANCED_FILTERS) }), {})
     console.log("localfilters", {
       ...localWidgetFilters,
       ...combined

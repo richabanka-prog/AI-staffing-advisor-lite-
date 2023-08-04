@@ -69,7 +69,7 @@ const ViewMore = ({
   useEffect(() => {
     console.log("view more db", viewMoreDbId, lookerFilter)
     if (!!viewMoreDbId && !!lookerFilter) {
-      const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item) }), {})
+      const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, HOME_ADVANCED_FILTERS) }), {})
       const initFilters = {
         ...getLookerFilteWithoutDashboardId(lookerFilter),
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: viewMoreDbId,

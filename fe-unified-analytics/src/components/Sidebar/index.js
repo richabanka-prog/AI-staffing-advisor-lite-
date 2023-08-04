@@ -33,17 +33,19 @@ const Sidebar = () => {
           img={dashboard}
           activeImg={dashboardActive}
           active={location.pathname !== "/reports"}
+          title="Analytics"
           onClick={() => { }}
         />
       </Link>
-      {/* <Link to={{ pathname: "/reports", search: getQueryParams() }}>
+      <Link to={{ pathname: "/reports", search: getQueryParams() }}>
         <NavButton
           img={report}
           activeImg={reportActive}
+          title="Reports"
           active={location.pathname === "/reports"}
           onClick={() => { }}
         />
-      </Link> */}
+      </Link>
       {/* <NavButton>
           <img src={users} alt="users" />
       </NavButton> */}

@@ -45,12 +45,12 @@ const ReportsTableWidget = ({
         sortingFn: "alphanumeric"
       })),
       ...metrics.map((item, index) => ({
-        header: item.label,
+        header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
         accessorFn: (row) => row[config.metricsDataTargetKey]?.[item.dataTargetKey]?.[item.dataValueKey] || "",
         id: `${JSON.stringify(item)} - ${index}`,
         backgroundColor: "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
         cell: (cell) => {
-          const formatted = `${formatTableData(cell.getValue(), currency, cell.column.columnDef.header)}`
+          const formatted = `${formatTableData(cell.getValue(), currency, metrics[index].label)}`
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>
           }

@@ -87,7 +87,7 @@ const EmbeddedDashboard = ({
     console.log("filter update effect", isFilterUpdated, lookerFilter, dashboard);
     if (isFilterUpdated && lookerFilter?.dashboardId && dashboard) {
       onDbLoad(true)
-      const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item) }), {})
+      const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, HOME_ADVANCED_FILTERS) }), {})
       console.log("Updating dashboard filters", lookerFilter, combined);
       document.getElementById(id).innerHTML = "";
       LookerEmbedSDK.init(lookerUrl);

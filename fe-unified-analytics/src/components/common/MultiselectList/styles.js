@@ -51,8 +51,9 @@ export const Arrow = styled.img`
 `
 export const EmptyContainer = styled.div`
   padding: 0.5rem;
-  background-color: #F6F6F6;
+  background-color: #FAFAFA;
   height: 100%;
+  min-height: 40vh;
   display: flex;
   justify-content: center;
   align-items: center;

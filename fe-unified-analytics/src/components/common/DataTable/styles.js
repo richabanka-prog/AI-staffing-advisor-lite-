@@ -5,19 +5,19 @@ export const TableContainer = styled.div`
   max-height: 80vh;
 
   @media only screen and (max-height: 650px) {
-    max-height: 52vh;
+    max-height: 65vh;
   }
   @media only screen and (min-height: 650px) and (max-height: 700px) {
-    max-height: 58vh;
+    max-height: 70vh;
   }
   @media only screen and (min-height: 700px) and (max-height: 750px) {
-    max-height: 60vh;
+    max-height: 74vh;
   }
   @media only screen and (min-height: 750px) and (max-height: 800px) {
-    max-height: 62vh;
+    max-height: 76vh;
   }
   @media only screen and (min-height: 800px) and (max-height: 840px) {
-    max-height: 65vh;
+    max-height: 79vh;
   }
   
   

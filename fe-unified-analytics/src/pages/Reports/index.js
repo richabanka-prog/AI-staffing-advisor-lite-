@@ -85,6 +85,7 @@ const Reports = ({
   const [lookFilters, setLookFilters] = useState(null)
   const [showIframe, toggleShow] = useState(true)
   const [colSelections, setColSelections] = useState(null)
+  const [isLoading, toggleLoading] = useState(false)
 
   async function getMetrics() {
     const metricsData = await fetchReportsMetrics({
@@ -136,7 +137,7 @@ const Reports = ({
     console.log("filter selection", { filters })
     setFilters(filters)
     if (!!filters?.length) {
-      const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item) }), {})
+      const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, REPORTS_ADVANCED_FILTERS) }), {})
       console.log({ combined })
       setLookFilters(lf => ({
         ...lf,
@@ -163,6 +164,7 @@ const Reports = ({
       console.log("Applying filters", lookFilters)
       console.log("Columns selected", colSelections?.dimensions, colSelections?.metrics)
       console.time("perf::look:init")
+      toggleLoading(true)
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createLookWithId("211")
         .withFilters({
@@ -187,6 +189,7 @@ const Reports = ({
           console.log('look run complete')
           console.timeEnd("perf::look:run")
           toggleLookSetup(true)
+          toggleLoading(false)
         })
         .on("look:edit:start", () => {
           console.log("look edit started")
@@ -270,7 +273,11 @@ const Reports = ({
       <Content>
         <FilterContainer>
           <LeftFilters>
-            <AdvancedFilters onChange={handleFilterSelection} showPublisherFilter={showPublisherFilter} />
+            <AdvancedFilters
+              onChange={handleFilterSelection}
+              showPublisherFilter={showPublisherFilter}
+              disabled={isLoading}
+            />
           </LeftFilters>
           <RightFilters>
             <Datepicker onChange={onDateChange} />
@@ -293,7 +300,7 @@ const Reports = ({
           {
             showIframe && (
               <ReportsTableContainer id="performance-reports-table-look" setupDone={isLookSetupDone}>
-                <HeaderMask setupDone={isLookSetupDone} />
+                {/* <HeaderMask setupDone={isLookSetupDone} /> */}
               </ReportsTableContainer>
             )
           }
