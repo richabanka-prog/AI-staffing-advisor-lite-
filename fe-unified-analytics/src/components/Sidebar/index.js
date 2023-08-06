@@ -7,6 +7,7 @@ import { SidebarContainer } from './styles';
 import NavButton from '../common/NavButton';
 
 import { LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
+import { REPORTS_ROUTE } from '../../constants/AppRoutes';
 
 const Sidebar = () => {
   const location = useLocation()
@@ -32,17 +33,17 @@ const Sidebar = () => {
         <NavButton
           img={dashboard}
           activeImg={dashboardActive}
-          active={location.pathname !== "/reports"}
+          active={!location.pathname.includes(REPORTS_ROUTE)}
           title="Analytics"
           onClick={() => { }}
         />
       </Link>
-      <Link to={{ pathname: "/reports", search: getQueryParams() }}>
+      <Link to={{ pathname: REPORTS_ROUTE, search: getQueryParams() }}>
         <NavButton
           img={report}
           activeImg={reportActive}
           title="Reports"
-          active={location.pathname === "/reports"}
+          active={location.pathname.includes(REPORTS_ROUTE)}
           onClick={() => { }}
         />
       </Link>

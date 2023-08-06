@@ -51,10 +51,7 @@ const ReportsTableWidget = ({
         backgroundColor: "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
         cell: (cell) => {
           const formatted = `${formatTableData(cell.getValue(), currency, metrics[index].label)}`
-          if (typeof cell.getValue() === "number") {
-            return <div style={{ textAlign: "right" }}>{formatted}</div>
-          }
-          return formatted
+          return <div style={{ textAlign: "right" }}>{formatted}</div>
         },
         sortingFn: "alphanumeric"
       }))

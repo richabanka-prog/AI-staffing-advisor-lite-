@@ -7,7 +7,7 @@ const Tab = ({
   options,
   idKey = "id",
   displayKey = "title",
-  linkKey = "route",
+  linkKey = "redirect",
   selected,
   onTabChange
 }) => {
@@ -29,11 +29,11 @@ const Tab = ({
       {
         !!options.length && (
           options.map(item => (
-            // <Link to={item[linkKey]} key={item[idKey]}>
-            <Option key={item[idKey]} onClick={() => onTabClick(item)} active={active === item[displayKey]}>
-              {item[displayKey]}
-            </Option>
-            // </Link>
+            <Link to={item[linkKey]} key={item[idKey]}>
+              <Option key={item[idKey]} onClick={() => onTabClick(item)} active={active === item[displayKey]}>
+                {item[displayKey]}
+              </Option>
+            </Link>
           ))
         )
       }

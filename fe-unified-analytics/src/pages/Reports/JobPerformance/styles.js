@@ -9,7 +9,7 @@ export const ReportsTableContainer = styled.div`
     display: ${props => props.setupDone ? "initial" : "none"};
   }
 
-  .reports-table-iframe {
+  .job-performance-reports-table-iframe {
     height: 100%;
     width: 100%;
   }

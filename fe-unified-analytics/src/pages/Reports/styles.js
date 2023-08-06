@@ -17,6 +17,22 @@ export const LeftFilters = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
+
+  .AdvancedFilters_Reports {
+    padding: 0.2rem 0.3rem;
+  }
+
+  .SearchFilter {
+    top: 4rem !important;
+  }
+
+  .ExtendedFilter {
+    top: 4rem !important;
+  }
+
+  .Multiselect {
+    top: 4rem !important;
+  }
 `
 export const RightFilters = styled.div`
   display: flex;

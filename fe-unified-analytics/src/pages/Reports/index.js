@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { useSearchParams, Route, Routes, Outlet, Navigate } from "react-router-dom";
+import React, { useState, useEffect, useMemo } from 'react';
+import { useSearchParams, Route, Routes, Outlet, Navigate, useLocation } from "react-router-dom";
 import { LookerEmbedSDK } from '@looker/embed-sdk';
 
 import {
@@ -29,19 +29,22 @@ import JobPerformanceReport from './JobPerformance';
 
 import {
   REPORTS_METRIC_GROUPS,
-  REPORTS_DIMENSION_OPTIONS,
+  PERFORMANCE_REPORTS_DIMENSION_OPTIONS,
   REPORTS_ADVANCED_FILTERS,
   REPORTS_FILTERS,
   LOOKER_FILTER_KEYS,
-  REPORTS_LOOKER_FILTER_KEYS
+  REPORTS_LOOKER_FILTER_KEYS,
+  JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS
 } from '../../constants/AppConstants';
 import { fetchReportsMetrics } from '../../helpers/commonHelper';
 import { parseFilterExpressions } from "../../utils/helpers"
+import { JOB_PERFORMANCE_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, PERFORMANCE_REPORT_ROUTE, PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../constants/AppRoutes';
+import e from 'cors';
 
 
 const TABS = [
-  // { id: 1, title: "Job performance analysis", route: "job-performance" },
-  { id: 2, title: "Performance", route: "performance" },
+  { id: 1, title: "Job performance analysis", redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: JOB_PERFORMANCE_REPORT_ROUTE, dimensions: JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS },
+  { id: 2, title: "Performance", redirect: PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: PERFORMANCE_REPORT_ROUTE, dimensions: PERFORMANCE_REPORTS_DIMENSION_OPTIONS },
 ]
 
 const parseMetrics = (metrics) => {
@@ -70,31 +73,36 @@ const parseMetrics = (metrics) => {
 }
 
 const Reports = ({
+  embedUrl,
   currency,
   showPublisherFilter,
 }) => {
-  let [searchParams, setSearchParams] = useSearchParams();
-  const [look, setLook] = useState(null)
+  let [searchParams] = useSearchParams();
+  let location = useLocation()
   const [metricKeys, setMetricKeys] = useState([])
-  const [selectedTab, setSelectedTab] = useState("Performance")
+  const [selectedTab, setSelectedTab] = useState("")
   const [selectedDate, setSelectedDate] = useState(null);
   const [isColumnSelectionOpen, toggleColumnSelection] = useState(false)
   const [columnSelections, setColumnSelections] = useState(null)
   const [filters, setFilters] = useState(null)
-  const [isLookSetupDone, toggleLookSetup] = useState(false)
   const [lookFilters, setLookFilters] = useState(null)
-  const [showIframe, toggleShow] = useState(true)
   const [colSelections, setColSelections] = useState(null)
   const [isLoading, toggleLoading] = useState(false)
 
   async function getMetrics() {
-    const metricsData = await fetchReportsMetrics({
+    if (location.pathname === TABS[0].route) {
+
+    } else {
+
+    }
+    const payload = {
       "model": "ui_client_dashboard_prod",
       "view": "reports_performance",
       "fields": ["reports_performance.attribute"],
       "filters": { "reports_performance.date_filter": selectedDate || "this month" },
       "total": false
-    });
+    }
+    const metricsData = await fetchReportsMetrics(payload);
     console.log("metrics", metricsData)
 
     setMetricKeys(parseMetrics(metricsData))
@@ -124,13 +132,6 @@ const Reports = ({
     }
     console.log({ combined })
     setColSelections(combined)
-
-    setLook(null)
-    toggleShow(false)
-    toggleLookSetup(false)
-    setTimeout(() => {
-      toggleShow(true)
-    }, 100)
   }
 
   const handleFilterSelection = (filters) => {
@@ -156,77 +157,14 @@ const Reports = ({
     }
   }
 
-  useEffect(() => {
-    if (!!currency && !look && showIframe) {
-      console.log("Initialising reports table look")
-      let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
-      lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
-      console.log("Applying filters", lookFilters)
-      console.log("Columns selected", colSelections?.dimensions, colSelections?.metrics)
-      console.time("perf::look:init")
-      toggleLoading(true)
-      LookerEmbedSDK.init(lookerUrl);
-      LookerEmbedSDK.createLookWithId("211")
-        .withFilters({
-          "reports_performance.currency_rate": currency,
-          ...((!!colSelections?.metrics) && { ...colSelections.metrics }),
-          // "reports_performance.attribute": "CPA,CPC,Spend,Applies,CTA",
-          ...lookFilters
-        })
-        .withParams({
-          show_title: false,
-          ...((!!colSelections?.dimensions) && { ...colSelections.dimensions }),
-          // "fields": "reports_performance.attribute_values,reports_performance.attribute,reports_performance.client",
-          "pivots": "reports_performance.attribute"
-        })
-        .appendTo(document.getElementById("performance-reports-table-look"))
-        .withClassName("performance-reports-table-iframe")
-        .on("look:run:start", () => {
-          console.log("look run started")
-          console.time("perf::look:run")
-        })
-        .on("look:run:complete", () => {
-          console.log('look run complete')
-          console.timeEnd("perf::look:run")
-          toggleLookSetup(true)
-          toggleLoading(false)
-        })
-        .on("look:edit:start", () => {
-          console.log("look edit started")
-        })
-        .on("look:edit:cancel", () =>
-          console.log("look edit cancel")
-        )
-        .on("look:filters:changed", () =>
-          console.log("Look filters changed")
-        )
-        .on("look:save:complete", () => {
-          console.log("look save complete")
-        })
-        .on("look:delete:complete", () =>
-          console.log("look delete complete")
-        )
-        .build()
-        .connect()
-        .then((l) => {
-          console.log("init setup", l)
-          setLook(l)
-        })
-        .catch((error) => {
-          console.error("An unexpected error occurred", error);
-        });
+  const dimensions = useMemo(() => {
+    const tab = TABS.find(item => item.route === location.pathname)
+    const dimensions = tab?.dimensions || PERFORMANCE_REPORTS_DIMENSION_OPTIONS
+    if (showPublisherFilter) {
+      return dimensions
     }
-  }, [currency, look, showIframe, colSelections, lookFilters])
-
-  useEffect(() => {
-    console.log("filters change effect", lookFilters)
-    setLook(null)
-    toggleShow(false)
-    toggleLookSetup(false)
-    setTimeout(() => {
-      toggleShow(true)
-    }, 100)
-  }, [lookFilters]);
+    return dimensions.filter(dimensionOption => dimensionOption.title.toLowerCase() !== 'publisher')
+  }, [location, showPublisherFilter])
 
   useEffect(() => {
     const fetchData = async () => {
@@ -260,12 +198,12 @@ const Reports = ({
     }));
   }, [searchParams]);
 
-  const getDimensions = () => {
-    if (showPublisherFilter) {
-      return REPORTS_DIMENSION_OPTIONS
-    }
-    return REPORTS_DIMENSION_OPTIONS.filter(dimensionOption => dimensionOption.title.toLowerCase() !== 'publisher')
-  }
+  useEffect(() => {
+    const tab = TABS.find(item => item.route === location.pathname)
+    setSelectedTab(tab?.title || TABS[1].title)
+  }, [location])
+
+  if (!embedUrl) return null
 
   return (
     <ReportsContainer>
@@ -277,6 +215,7 @@ const Reports = ({
               onChange={handleFilterSelection}
               showPublisherFilter={showPublisherFilter}
               disabled={isLoading}
+              className="AdvancedFilters_Reports"
             />
           </LeftFilters>
           <RightFilters>
@@ -290,34 +229,31 @@ const Reports = ({
           </RightFilters>
         </FilterContainer>
         <WidgetContainer>
-          {
-            (!isLookSetupDone || metricKeys === null) && (
-              <LoaderContainer>
-                <Loader size='medium' />
-              </LoaderContainer>
-            )
-          }
-          {
-            showIframe && (
-              <ReportsTableContainer id="performance-reports-table-look" setupDone={isLookSetupDone}>
-                {/* <HeaderMask setupDone={isLookSetupDone} /> */}
-              </ReportsTableContainer>
-            )
-          }
-          {/* <Routes>
-            <Route path="performance" element={<PerformanceReport setupDone={isLookSetupDone} metricKeys={metricKeys} />} />
-            <Route path="job-performance" element={<JobPerformanceReport />} />
-            <Route path="*" element={<PerformanceReport setupDone={isLookSetupDone} metricKeys={metricKeys} />} />
-          <Route path="*" element={<Navigate replace to="performance" />} />
-        </Routes>
-        <Outlet /> */}
+          <Routes>
+            <Route path="performance" element={
+              <PerformanceReport
+                lookFilters={lookFilters}
+                currency={currency}
+                columnSelections={colSelections}
+              />
+            } />
+            <Route path="job-performance" element={
+              <JobPerformanceReport
+                lookFilters={lookFilters}
+                currency={currency}
+                columnSelections={colSelections}
+              />
+            } />
+            <Route path="*" element={<Navigate replace to="performance" />} />
+          </Routes>
+          <Outlet />
         </WidgetContainer>
       </Content>
       {
         isColumnSelectionOpen && (
           <Modal position="center" className="ColumnSelectionModal">
             <ColumnSelection
-              dimensions={getDimensions()}
+              dimensions={dimensions}
               metrics={metricKeys}
               selections={columnSelections}
               onSubmit={handleColumnSelection}

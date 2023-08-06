@@ -1018,7 +1018,7 @@ export const REPORTS_TABLE_CONFIG = {
   currencyKey: "reports_performance.currency"
 }
 
-export const REPORTS_DIMENSION_OPTIONS = [
+export const PERFORMANCE_REPORTS_DIMENSION_OPTIONS = [
   {
     title: "Agency",
     options: [
@@ -1060,6 +1060,68 @@ export const REPORTS_DIMENSION_OPTIONS = [
       { id: 10, name: "Day wise", key: "reports_performance.date" },
       { id: 11, name: "Week wise", key: "reports_performance.day_of_week" },
       { id: 12, name: "Month wise", key: "reports_performance.month" }
+    ]
+  }
+]
+
+export const JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS = [
+  {
+    title: "Job",
+    options: [
+      { id: 1, name: "Job title", key: "reports_performance.agency" },
+      { id: 2, name: "Req ID", key: "reports_performance.agency_id" }
+    ]
+  },
+  {
+    title: "Job location(Client/Joveo)",
+    options: [
+      { id: 3, name: "Zip", key: "reports_performance.agency" },
+      { id: 4, name: "City", key: "reports_performance.agency_id" },
+      { id: 5, name: "State", key: "reports_performance.agency_id" },
+      { id: 6, name: "Country", key: "reports_performance.agency_id" },
+    ]
+  },
+  {
+    title: "Job category",
+    options: [
+      { id: 7, name: "Category", key: "reports_performance.agency" },
+      { id: 8, name: "Joveo Category", key: "reports_performance.agency_id" },
+    ]
+  },
+  {
+    title: "Client",
+    options: [
+      { id: 9, name: "Client name", key: "reports_performance.client" },
+      { id: 10, name: "Client ID", key: "reports_performance.client_id" }
+    ]
+  },
+  {
+    title: "Campaign",
+    options: [
+      { id: 11, name: "Campaign name", key: "reports_performance.campaign" },
+      { id: 12, name: "Campaign ID", key: "reports_performance.campaign_id" }
+    ]
+  },
+  {
+    title: "Job group",
+    options: [
+      { id: 13, name: "Job group name", key: "reports_performance.jg" },
+      { id: 14, name: "Job group ID", key: "reports_performance.jg_id" }
+    ]
+  },
+  {
+    title: "Publisher",
+    options: [
+      { id: 15, name: "Publisher name", key: "reports_performance.publisher_name" },
+      { id: 16, name: "Publisher ID", key: "reports_performance.publisher_id" }
+    ]
+  },
+  {
+    title: "Date",
+    options: [
+      { id: 17, name: "Day wise", key: "reports_performance.date" },
+      { id: 18, name: "Week wise", key: "reports_performance.day_of_week" },
+      { id: 19, name: "Month wise", key: "reports_performance.month" }
     ]
   }
 ]

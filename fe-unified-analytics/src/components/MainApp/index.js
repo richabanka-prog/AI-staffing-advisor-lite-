@@ -53,7 +53,6 @@ function MainApp() {
   const [lookerFilter, setLookerFilter] = useState(null);
   const [username, setUsername] = useState("");
   const [localWidgetFilters, setLocalWidgetFilters] = useState(null);
-  const [isDialogOpen, toggleDialog] = useState(false);
   const [viewMoreDb, setViewMoreDb] = useState(null);
   const supportedCurrencies = Object.keys(CURRENCY_LIST_OBJ);
   const [primaryCurrency, setPrimaryCurrency] = useState(CURRENCY_KEYS.DOLLAR);
@@ -293,7 +292,11 @@ function MainApp() {
         <Sidebar />
         <ContentContainer>
           <Routes>
-            <Route path="/reports/*" element={<Reports currency={currency} showPublisherFilter={showPublisherFilter} />} />
+            <Route path="/reports/*" element={<Reports
+              currency={currency}
+              showPublisherFilter={showPublisherFilter}
+              embedUrl={embedURL}
+            />} />
             <Route path="/*" element={<MainContent
               embedURL={embedURL}
               lookerFilter={lookerFilter}
