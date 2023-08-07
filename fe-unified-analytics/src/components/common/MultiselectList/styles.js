@@ -18,8 +18,7 @@ export const Header = styled.div`
 `;
 export const SectionContainer = styled.div`
   overflow-y: scroll;
-  /* flex: 1; */
-  max-height: 46vh;
+  max-height: calc(100% - 2.5rem);
   background-color: #FAFAFA;
 `
 export const Section = styled.div`
