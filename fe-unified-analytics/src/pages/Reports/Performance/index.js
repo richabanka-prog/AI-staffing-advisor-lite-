@@ -17,7 +17,6 @@ const PerformanceReport = ({
   pinnedColumns,
   onLookLoad
 }) => {
-  let [searchParams] = useSearchParams()
   const [look, setLook] = useState(null)
   const [isLookSetupDone, toggleLookSetup] = useState(false)
   const [isLookLoading, toggleLoading] = useState(false)
