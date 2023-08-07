@@ -182,6 +182,7 @@ function MainApp() {
 
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
+    console.log("Search params in main app", params)
     if (!params[LOOKER_FILTER_KEYS.DASHBOARD_ID]) {
       params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.client.id;
     }

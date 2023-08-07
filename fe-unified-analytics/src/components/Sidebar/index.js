@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 
 import { dashboard, report, dashboardActive, reportActive, users } from '../../assets/icons';
@@ -13,7 +13,7 @@ const Sidebar = () => {
   const location = useLocation()
   let [searchParams] = useSearchParams()
 
-  const getQueryParams = () => {
+  const queryParams = useMemo(() => {
     const params = Object.fromEntries([...searchParams]);
     const {
       [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
@@ -23,13 +23,15 @@ const Sidebar = () => {
       [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId = "",
       [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currencyRate = "",
     } = params || {};
-    if (!agencyId && !clientId && !campaignId && !jobGroupId && !dashboardId && !currencyRate) return "";
-    return '?' + new URLSearchParams({ agencyId, clientId, campaignId, jobGroupId, dashboardId, currencyRate }).toString();
-  }
+    if (agencyId || clientId || campaignId || jobGroupId || dashboardId || currencyRate) {
+      return '?' + new URLSearchParams({ agencyId, clientId, campaignId, jobGroupId, dashboardId, currencyRate }).toString();
+    }
+    return "";
+  }, [searchParams])
 
   return (
     <SidebarContainer>
-      <Link to={{ pathname: "/", search: getQueryParams() }}>
+      <Link to={{ pathname: "/", search: queryParams }}>
         <NavButton
           img={dashboard}
           activeImg={dashboardActive}
@@ -38,7 +40,7 @@ const Sidebar = () => {
           onClick={() => { }}
         />
       </Link>
-      <Link to={{ pathname: REPORTS_ROUTE, search: getQueryParams() }}>
+      <Link to={{ pathname: REPORTS_ROUTE, search: queryParams }}>
         <NavButton
           img={report}
           activeImg={reportActive}

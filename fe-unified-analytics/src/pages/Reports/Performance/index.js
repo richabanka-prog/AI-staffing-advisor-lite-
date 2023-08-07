@@ -8,21 +8,38 @@ import {
 } from './styles'
 
 import Loader from '../../../components/common/Loader'
+import { useSearchParams } from 'react-router-dom';
+
+const getLookFilters = (filters) => {
+  const finalFilters = {}
+  for (let [key, value] of Object.entries(filters)) {
+    finalFilters[`f[${key}]`] = value
+  }
+  return finalFilters
+}
 
 const PerformanceReport = ({
   currency,
   lookFilters,
   columnSelections
 }) => {
+  let [searchParams] = useSearchParams()
   const [look, setLook] = useState(null)
   const [isLookSetupDone, toggleLookSetup] = useState(false)
 
   useEffect(() => {
+    const params = Object.fromEntries([...searchParams]);
+    console.log("Search params in job peformance", params)
+  }, [searchParams])
+
+  useEffect(() => {
+    console.log("in effect 1", currency, look)
     if (!!currency && !look) {
       console.log("Initialising performance report")
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
-      console.log("Applying filters", lookFilters)
+      const parsedLookFilters = getLookFilters(lookFilters)
+      console.log("Applying filters", parsedLookFilters)
       console.log("Columns selected", columnSelections?.dimensions, columnSelections?.metrics)
       console.time("perf::look:init")
       // toggleLoading(true)
@@ -30,12 +47,15 @@ const PerformanceReport = ({
       LookerEmbedSDK.createLookWithId("211")
         .withFilters({
           "reports_performance.currency_rate": currency,
-          ...((!!columnSelections?.metrics) && { ...columnSelections.metrics }),
+          "reports_performance.campaign_filter": "USA - Tier 1"
+          // ...((!!columnSelections?.metrics) && { ...columnSelections.metrics }),
           // "reports_performance.attribute": "CPA,CPC,Spend,Applies,CTA",
-          ...lookFilters
+          // "reports_performance.campaign_filter": "USA - Tier 1"
         })
         .withParams({
           show_title: false,
+          ...parsedLookFilters,
+          // "f[reports_performance.campaign_filter]": "USA - Tier 1",
           ...((!!columnSelections?.dimensions) && { ...columnSelections.dimensions }),
           // "fields": "reports_performance.attribute_values,reports_performance.attribute,reports_performance.client",
           "pivots": "reports_performance.attribute"
@@ -80,6 +100,7 @@ const PerformanceReport = ({
   }, [currency, look, lookFilters, columnSelections])
 
   useEffect(() => {
+    console.log("in effect 2")
     // console.log("filters change effect", lookFilters)
     setLook(null)
     // toggleShow(false)

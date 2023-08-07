@@ -1005,7 +1005,7 @@ export const CURRENCY_SIGN_TO_KEY_MAP = {
   [CURRENCY_SIGNS.BRAZILLIAN_REAL]: CURRENCY_KEYS.BRAZILLIAN_REAL,
 };
 
-export const REPORTS_TABLE_CONFIG = {
+export const PERFORMANCE_REPORTS_TABLE_CONFIG = {
   search: true,
   pagination: true,
   dimensionTargetKey: ["fields", "dimensions"],
@@ -1016,6 +1016,19 @@ export const REPORTS_TABLE_CONFIG = {
   metricsDataTargetKey: "reports_performance.attribute_values",
   metricsDataValueKey: "value",
   currencyKey: "reports_performance.currency"
+}
+
+export const JOB_PERFORMANCE_REPORTS_TABLE_CONFIG = {
+  search: true,
+  pagination: true,
+  dimensionTargetKey: ["fields", "dimensions"],
+  dimensionValueKey: "label_short",
+  dimensionColumnKey: "name",
+  metricsTargetKey: "pivots",
+  metricsValueKey: "key",
+  metricsDataTargetKey: "job_ip_reports_performance.attribute_values",
+  metricsDataValueKey: "value",
+  currencyKey: "job_ip_reports_performance.currency"
 }
 
 export const PERFORMANCE_REPORTS_DIMENSION_OPTIONS = [
@@ -1186,7 +1199,14 @@ export const PUBLISHER_TYPES = [
   { id: 5, name: "Pay per posting", value: "PPP" },
 ]
 
-export const REPORTS_ADVANCED_FILTERS = [
+export const PERFORMANCE_REPORT_ADVANCED_FILTERS = [
+  { key: "Campaign name", filter: "job_ip_reports_performance.campaign_filter" },
+  { key: "Job group name", filter: "job_ip_reports_performance.jg_filter" },
+  { key: "Publisher name", filter: "job_ip_reports_performance.publisher_name_filter" },
+  { key: "Publisher type", filter: "job_ip_reports_performance.publisher_bid_type_filter" },
+]
+
+export const JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS = [
   { key: "Campaign name", filter: "reports_performance.campaign_filter" },
   { key: "Job group name", filter: "reports_performance.jg_filter" },
   { key: "Publisher name", filter: "reports_performance.publisher_name_filter" },

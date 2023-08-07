@@ -35,3 +35,10 @@ export const onFilterChangeInViewMore = (type, payload) => {
   console.log("Changing filters ", payload);
   window.parent.parent.postMessage(eventData, "*");
 }
+
+export const onReportTableLoad = () => {
+  const eventData = {
+    type: "reportLoaded"
+  }
+  window.parent.parent.postMessage(eventData, "*")
+}

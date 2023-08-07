@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import { EmptyContainer, PaginationContainer, ReportsTableWidgetContainer } from './styles'
 
@@ -13,7 +13,8 @@ const ReportsTableWidget = ({
   data,
   dimensions,
   metrics,
-  config
+  config,
+  onLoad
 }) => {
   const [searchText, setSearchText] = useState("")
   const [page, setPage] = useState(1)
@@ -64,6 +65,12 @@ const ReportsTableWidget = ({
     }
     return 0;
   }, [data]);
+
+  useEffect(() => {
+    if (!!dimensions?.length && !!metrics?.length && !!config) {
+      onLoad()
+    }
+  }, [dimensions, metrics, config])
 
   return (
     <ReportsTableWidgetContainer>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 
 import { TabContainer, Option } from './styles'
 
@@ -11,6 +11,7 @@ const Tab = ({
   selected,
   onTabChange
 }) => {
+  let [searchParams] = useSearchParams();
   const [active, setActive] = useState('')
 
   const onTabClick = (option) => {
@@ -29,7 +30,7 @@ const Tab = ({
       {
         !!options.length && (
           options.map(item => (
-            <Link to={item[linkKey]} key={item[idKey]}>
+            <Link to={{ pathname: item[linkKey], search: new URLSearchParams(Object.fromEntries([...searchParams])).toString() }} key={item[idKey]}>
               <Option key={item[idKey]} onClick={() => onTabClick(item)} active={active === item[displayKey]}>
                 {item[displayKey]}
               </Option>

@@ -3,8 +3,6 @@ import ReactDOM from "react-dom";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
-import { OVERVIEW } from "../../constants/SampleData";
-
 import MainSummaryWidget from ".";
 
 looker.plugins.visualizations.add({
@@ -32,7 +30,7 @@ looker.plugins.visualizations.add({
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <MainSummaryWidget data={OVERVIEW} />,
+      <MainSummaryWidget />,
       this._textElement
     );
   },

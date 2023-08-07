@@ -30,7 +30,7 @@ import JobPerformanceReport from './JobPerformance';
 import {
   REPORTS_METRIC_GROUPS,
   PERFORMANCE_REPORTS_DIMENSION_OPTIONS,
-  REPORTS_ADVANCED_FILTERS,
+  PERFORMANCE_REPORT_ADVANCED_FILTERS,
   REPORTS_FILTERS,
   LOOKER_FILTER_KEYS,
   REPORTS_LOOKER_FILTER_KEYS,
@@ -39,16 +39,14 @@ import {
 import { fetchReportsMetrics } from '../../helpers/commonHelper';
 import { parseFilterExpressions } from "../../utils/helpers"
 import { JOB_PERFORMANCE_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, PERFORMANCE_REPORT_ROUTE, PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../constants/AppRoutes';
-import e from 'cors';
-
 
 const TABS = [
   { id: 1, title: "Job performance analysis", redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: JOB_PERFORMANCE_REPORT_ROUTE, dimensions: JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS },
   { id: 2, title: "Performance", redirect: PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: PERFORMANCE_REPORT_ROUTE, dimensions: PERFORMANCE_REPORTS_DIMENSION_OPTIONS },
 ]
 
-const parseMetrics = (metrics) => {
-  const keys = metrics.map((item, i) => ({ id: `${JSON.stringify(item)}-${i}`, name: item["reports_performance.attribute"] }))
+const parseMetrics = (metrics, key) => {
+  const keys = metrics.map((item, i) => ({ id: `${JSON.stringify(item)}-${i}`, name: item[key] }))
   const finalMetrics = keys.reduce((acc, item) => {
     const group = REPORTS_METRIC_GROUPS.find(mg => mg.options.includes(item.name))
     if (!!group) {
@@ -90,22 +88,31 @@ const Reports = ({
   const [isLoading, toggleLoading] = useState(false)
 
   async function getMetrics() {
+    let payload = null
+    let parseKey = ""
     if (location.pathname === TABS[0].route) {
-
+      payload = {
+        "model": "ui_client_dashboard_prod",
+        "view": "job_ip_performance_report_2",
+        "fields": ["job_ip_performance_report_2.attribute"],
+        "filters": { "job_ip_performance_report_2.date_filter": selectedDate || "this month" },
+        "total": false
+      }
+      parseKey = "job_ip_performance_report_2.attribute"
     } else {
-
-    }
-    const payload = {
-      "model": "ui_client_dashboard_prod",
-      "view": "reports_performance",
-      "fields": ["reports_performance.attribute"],
-      "filters": { "reports_performance.date_filter": selectedDate || "this month" },
-      "total": false
+      payload = {
+        "model": "ui_client_dashboard_prod",
+        "view": "reports_performance_2",
+        "fields": ["reports_performance_2.attribute"],
+        "filters": { "reports_performance_2.date_filter": selectedDate || "this month" },
+        "total": false
+      }
+      parseKey = "reports_performance_2.attribute"
     }
     const metricsData = await fetchReportsMetrics(payload);
     console.log("metrics", metricsData)
 
-    setMetricKeys(parseMetrics(metricsData))
+    setMetricKeys(parseMetrics(metricsData, parseKey))
   }
 
   const onDateChange = (date) => {
@@ -138,7 +145,7 @@ const Reports = ({
     console.log("filter selection", { filters })
     setFilters(filters)
     if (!!filters?.length) {
-      const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, REPORTS_ADVANCED_FILTERS) }), {})
+      const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, PERFORMANCE_REPORT_ADVANCED_FILTERS) }), {})
       console.log({ combined })
       setLookFilters(lf => ({
         ...lf,
@@ -148,7 +155,7 @@ const Reports = ({
       setLookFilters(lf => {
         const final = {}
         for (let key in lf) {
-          if (!REPORTS_ADVANCED_FILTERS.find(i => i.filter === key)) {
+          if (!PERFORMANCE_REPORT_ADVANCED_FILTERS.find(i => i.filter === key)) {
             final[key] = lf[key]
           }
         }
@@ -175,12 +182,13 @@ const Reports = ({
       } finally {
       }
     };
+    setMetricKeys([])
     fetchData();
-  }, [])
+  }, [selectedTab])
 
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
-    console.log("params in url", params)
+    console.log("Search params in reports", params)
     const {
       [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
       [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
@@ -230,21 +238,21 @@ const Reports = ({
         </FilterContainer>
         <WidgetContainer>
           <Routes>
-            <Route path="performance" element={
+            <Route path={PERFORMANCE_REPORT_ROUTE_IDENTIFIER} element={
               <PerformanceReport
                 lookFilters={lookFilters}
                 currency={currency}
                 columnSelections={colSelections}
               />
             } />
-            <Route path="job-performance" element={
+            <Route path={JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER} element={
               <JobPerformanceReport
                 lookFilters={lookFilters}
                 currency={currency}
                 columnSelections={colSelections}
               />
             } />
-            <Route path="*" element={<Navigate replace to="performance" />} />
+            <Route path="*" element={<Navigate to={{ pathname: `${PERFORMANCE_REPORT_ROUTE_IDENTIFIER}`, search: new URLSearchParams(Object.fromEntries([...searchParams])).toString() }} />} />
           </Routes>
           <Outlet />
         </WidgetContainer>

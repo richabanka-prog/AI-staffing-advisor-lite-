@@ -5,7 +5,7 @@ import ReportsTableWidget from ".";
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
 import { REPORTS_TABLE_CONFIG } from "../../constants/AppConstants";
-import { onFilterChangeInViewMore } from "../../Filters";
+import { onFilterChangeInViewMore, onReportTableLoad } from "../../Filters";
 
 looker.plugins.visualizations.add({
   id: "react_test",
@@ -79,7 +79,13 @@ looker.plugins.visualizations.add({
         <div style={{ width: "100%", paddingTop: "1.3rem" }}>
           <FontStyles />
           <GlobalStyle />
-          <ReportsTableWidget data={data} dimensions={dimensions} metrics={metrics} config={configs} />
+          <ReportsTableWidget
+            data={data}
+            dimensions={dimensions}
+            metrics={metrics}
+            config={configs}
+            onLoad={onReportTableLoad}
+          />
         </div>,
         this._textElement
       );

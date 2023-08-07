@@ -8,6 +8,15 @@ import {
 } from './styles'
 
 import Loader from '../../../components/common/Loader'
+import ReportsTableWidget from '../../../widgets/ReportsTableWidget';
+
+const getLookFilters = (filters) => {
+  const finalFilters = {}
+  for (let [key, value] of Object.entries(filters)) {
+    finalFilters[`f[${key}]`] = value
+  }
+  return finalFilters
+}
 
 const JobPerformanceReport = ({
   lookFilters,
@@ -22,23 +31,24 @@ const JobPerformanceReport = ({
       console.log("Initialising job performance report")
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
-      console.log("Applying filters", lookFilters)
+      const parsedLookFilters = getLookFilters(lookFilters)
+      console.log("Applying filters", parsedLookFilters)
       console.log("Columns selected", columnSelections?.dimensions, columnSelections?.metrics)
       console.time("perf::look:init")
       // toggleLoading(true)
       LookerEmbedSDK.init(lookerUrl);
-      LookerEmbedSDK.createLookWithId("211")
+      LookerEmbedSDK.createLookWithId("212")
         .withFilters({
-          "reports_performance.currency_rate": currency,
+          "job_ip_reports_performance.currency_rate": currency,
           ...((!!columnSelections?.metrics) && { ...columnSelections.metrics }),
           // "reports_performance.attribute": "CPA,CPC,Spend,Applies,CTA",
-          ...lookFilters
         })
         .withParams({
           show_title: false,
+          ...parsedLookFilters,
           ...((!!columnSelections?.dimensions) && { ...columnSelections.dimensions }),
           // "fields": "reports_performance.attribute_values,reports_performance.attribute,reports_performance.client",
-          "pivots": "reports_performance.attribute"
+          "pivots": "job_ip_performance_report.attribute"
         })
         .appendTo(document.getElementById("job-performance-reports-table-look"))
         .withClassName("job-performance-reports-table-iframe")
@@ -88,6 +98,20 @@ const JobPerformanceReport = ({
     //   toggleShow(true)
     // }, 100)
   }, [lookFilters, columnSelections]);
+
+  useEffect(() => {
+    function listener(event) {
+      console.log("Job performance table event", event)
+      if (event.data?.type === "reportLoaded") {
+        console.log("Job performance report loaded", event.data)
+        toggleLookSetup(true)
+      }
+    }
+    window.addEventListener("message", listener);
+    return () => {
+      window.removeEventListener("message", listener);
+    }
+  }, []);
 
   return (
     <>
