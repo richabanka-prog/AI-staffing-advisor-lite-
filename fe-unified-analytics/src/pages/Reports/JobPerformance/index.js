@@ -105,6 +105,20 @@ const JobPerformanceReport = ({
     }
   }, [currency, look, lookFilters, columnSelections, isLookLoading, canShowIframe, pinnedColumns])
 
+  useEffect(() => {
+    function listener(event) {
+      console.log("Job performance table event", event)
+      if (event.data?.type === "reportLoaded") {
+        console.log("Job performance report loaded", event.data)
+        toggleLookSetup(true)
+      }
+    }
+    window.addEventListener("message", listener);
+    return () => {
+      window.removeEventListener("message", listener);
+    }
+  }, []);
+
   return (
     <>
       {
