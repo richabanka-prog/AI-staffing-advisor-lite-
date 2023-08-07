@@ -1206,3 +1206,15 @@ export const REPORTS_FILTERS = [
   { key: "dimensions", filter: "fields" },
   { key: "currency", filter: "reports_performance.currency_rate" }
 ]
+
+export const UNIFIED_ANALYTICS_ORIGIN = {
+  STAGING: "https://analytics.joveo.com",
+  PRE_PROD: "https://analytics.prod.joveo.com",
+  PROD: "https://analytics.joveo.com",
+};
+
+export const VIEW_MORE_LOOKML_ID = {
+  [UNIFIED_ANALYTICS_ORIGIN.STAGING]: "208",
+  [UNIFIED_ANALYTICS_ORIGIN.PRE_PROD]: "210",
+  [UNIFIED_ANALYTICS_ORIGIN.PROD]: "209",
+};

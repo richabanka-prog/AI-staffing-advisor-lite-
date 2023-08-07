@@ -5,7 +5,7 @@ import { ViewMoreContainer, FilterContainer, ViewMoreDBContainer, ViewMoreDb, Vi
 
 import { Loader } from '../common';
 
-import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, HOME_ADVANCED_FILTERS } from "../../constants/AppConstants";
+import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, HOME_ADVANCED_FILTERS, VIEW_MORE_LOOKML_ID, UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants";
 import { parseFilterExpressions } from "../../utils/helpers"
 
 
@@ -131,8 +131,9 @@ const ViewMore = ({
       console.log("initialising view more filter dashboard", finalFilters)
       console.time("perf::look:init")
       setTimeout(() => {
+        const lookMlId = VIEW_MORE_LOOKML_ID[window.location.origin] || VIEW_MORE_LOOKML_ID[UNIFIED_ANALYTICS_ORIGIN.STAGING]
         LookerEmbedSDK.init(lookerUrl);
-        LookerEmbedSDK.createLookWithId("210")
+        LookerEmbedSDK.createLookWithId(lookMlId)
           .withFilters(initFilters)
           .withParams({
             show_title: false,
