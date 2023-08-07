@@ -8,54 +8,48 @@ import {
 } from './styles'
 
 import Loader from '../../../components/common/Loader'
-import { useSearchParams } from 'react-router-dom';
-
-const getLookFilters = (filters) => {
-  const finalFilters = {}
-  for (let [key, value] of Object.entries(filters)) {
-    finalFilters[`f[${key}]`] = value
-  }
-  return finalFilters
-}
 
 const PerformanceReport = ({
   currency,
   lookFilters,
-  columnSelections
+  columnSelections,
+  onLookLoad
 }) => {
-  let [searchParams] = useSearchParams()
   const [look, setLook] = useState(null)
   const [isLookSetupDone, toggleLookSetup] = useState(false)
+  const [isLookLoading, toggleLoading] = useState(false)
+  const [canShowIframe, toggleShow] = useState(false)
 
   useEffect(() => {
-    const params = Object.fromEntries([...searchParams]);
-    console.log("Search params in job peformance", params)
-  }, [searchParams])
+    setLook(null)
+    toggleShow(false)
+    toggleLookSetup(false)
+    setTimeout(() => {
+      toggleShow(true)
+    }, 100)
+
+  }, [lookFilters, columnSelections]);
 
   useEffect(() => {
-    console.log("in effect 1", currency, look)
-    if (!!currency && !look) {
+    if (!!currency && !look && !isLookLoading && canShowIframe) {
       console.log("Initialising performance report")
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
-      const parsedLookFilters = getLookFilters(lookFilters)
-      console.log("Applying filters", parsedLookFilters)
+      console.log("Applying filters", lookFilters)
       console.log("Columns selected", columnSelections?.dimensions, columnSelections?.metrics)
       console.time("perf::look:init")
-      // toggleLoading(true)
+      toggleLoading(true)
+      onLookLoad(true)
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createLookWithId("211")
         .withFilters({
           "reports_performance.currency_rate": currency,
-          "reports_performance.campaign_filter": "USA - Tier 1"
-          // ...((!!columnSelections?.metrics) && { ...columnSelections.metrics }),
+          ...lookFilters,
+          ...((!!columnSelections?.metrics) && { ...columnSelections.metrics }),
           // "reports_performance.attribute": "CPA,CPC,Spend,Applies,CTA",
-          // "reports_performance.campaign_filter": "USA - Tier 1"
         })
         .withParams({
           show_title: false,
-          ...parsedLookFilters,
-          // "f[reports_performance.campaign_filter]": "USA - Tier 1",
           ...((!!columnSelections?.dimensions) && { ...columnSelections.dimensions }),
           // "fields": "reports_performance.attribute_values,reports_performance.attribute,reports_performance.client",
           "pivots": "reports_performance.attribute"
@@ -70,7 +64,8 @@ const PerformanceReport = ({
           console.log('look run complete')
           console.timeEnd("perf::look:run")
           toggleLookSetup(true)
-          // toggleLoading(false)
+          toggleLoading(false)
+          onLookLoad(false)
         })
         .on("look:edit:start", () => {
           console.log("look edit started")
@@ -97,18 +92,7 @@ const PerformanceReport = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [currency, look, lookFilters, columnSelections])
-
-  useEffect(() => {
-    console.log("in effect 2")
-    // console.log("filters change effect", lookFilters)
-    setLook(null)
-    // toggleShow(false)
-    toggleLookSetup(false)
-    // setTimeout(() => {
-    //   toggleShow(true)
-    // }, 100)
-  }, [lookFilters, columnSelections]);
+  }, [currency, look, lookFilters, columnSelections, isLookLoading, canShowIframe])
 
   return (
     <>
@@ -119,9 +103,13 @@ const PerformanceReport = ({
           </LoaderContainer>
         )
       }
-      <ReportsTableContainer id="performance-reports-table-look" setupDone={isLookSetupDone}>
-        {/* <HeaderMask setupDone={setupDone} /> */}
-      </ReportsTableContainer>
+      {
+        canShowIframe && (
+          <ReportsTableContainer id="performance-reports-table-look" setupDone={isLookSetupDone}>
+            {/* <HeaderMask setupDone={setupDone} /> */}
+          </ReportsTableContainer>
+        )
+      }
     </>
   );
 }

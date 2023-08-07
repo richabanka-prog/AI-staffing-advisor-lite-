@@ -38,9 +38,13 @@ const ColumnSelection = ({
   useEffect(() => {
     if (!!selections?.dimensions?.length) {
       setSelectedDimensions(selections.dimensions)
+    } else {
+      setSelectedDimensions([])
     }
     if (!!selections?.metrics?.length) {
       setSelectedMetrics(selections.metrics)
+    } else {
+      setSelectedMetrics([])
     }
   }, [selections])
 

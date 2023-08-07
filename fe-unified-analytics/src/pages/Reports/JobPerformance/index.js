@@ -8,46 +8,50 @@ import {
 } from './styles'
 
 import Loader from '../../../components/common/Loader'
-import ReportsTableWidget from '../../../widgets/ReportsTableWidget';
-
-const getLookFilters = (filters) => {
-  const finalFilters = {}
-  for (let [key, value] of Object.entries(filters)) {
-    finalFilters[`f[${key}]`] = value
-  }
-  return finalFilters
-}
 
 const JobPerformanceReport = ({
   lookFilters,
   currency,
-  columnSelections
+  columnSelections,
+  onLookLoad
 }) => {
   const [look, setLook] = useState(null)
   const [isLookSetupDone, toggleLookSetup] = useState(false)
+  const [isLookLoading, toggleLoading] = useState(false)
+  const [canShowIframe, toggleShow] = useState(false)
 
   useEffect(() => {
-    if (!!currency && !look) {
+    setLook(null)
+    toggleShow(false)
+    toggleLookSetup(false)
+    setTimeout(() => {
+      toggleShow(true)
+    }, 100)
+
+  }, [lookFilters, columnSelections]);
+
+  useEffect(() => {
+    if (!!currency && !look && !isLookLoading && canShowIframe) {
       console.log("Initialising job performance report")
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
-      const parsedLookFilters = getLookFilters(lookFilters)
-      console.log("Applying filters", parsedLookFilters)
+      console.log("Applying filters", lookFilters)
       console.log("Columns selected", columnSelections?.dimensions, columnSelections?.metrics)
       console.time("perf::look:init")
-      // toggleLoading(true)
+      toggleLoading(true)
+      onLookLoad(true)
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createLookWithId("212")
         .withFilters({
           "job_ip_reports_performance.currency_rate": currency,
+          ...lookFilters,
           ...((!!columnSelections?.metrics) && { ...columnSelections.metrics }),
-          // "reports_performance.attribute": "CPA,CPC,Spend,Applies,CTA",
+          // "job_ip_performance_report.attribute": "CPA,CPC,CTA",
         })
         .withParams({
           show_title: false,
-          ...parsedLookFilters,
           ...((!!columnSelections?.dimensions) && { ...columnSelections.dimensions }),
-          // "fields": "reports_performance.attribute_values,reports_performance.attribute,reports_performance.client",
+          // "fields": "job_ip_performance_report.attribute_values,job_ip_performance_report.attribute,job_ip_performance_report.joveo_state,job_ip_performance_report.joveo_city",
           "pivots": "job_ip_performance_report.attribute"
         })
         .appendTo(document.getElementById("job-performance-reports-table-look"))
@@ -60,7 +64,8 @@ const JobPerformanceReport = ({
           console.log('look run complete')
           console.timeEnd("perf::look:run")
           toggleLookSetup(true)
-          // toggleLoading(false)
+          toggleLoading(false)
+          onLookLoad(false)
         })
         .on("look:edit:start", () => {
           console.log("look edit started")
@@ -87,24 +92,14 @@ const JobPerformanceReport = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [currency, look, lookFilters, columnSelections])
-
-  useEffect(() => {
-    console.log("filters change effect", lookFilters)
-    setLook(null)
-    // toggleShow(false)
-    toggleLookSetup(false)
-    // setTimeout(() => {
-    //   toggleShow(true)
-    // }, 100)
-  }, [lookFilters, columnSelections]);
+  }, [currency, look, lookFilters, columnSelections, isLookLoading, canShowIframe])
 
   useEffect(() => {
     function listener(event) {
       console.log("Job performance table event", event)
       if (event.data?.type === "reportLoaded") {
         console.log("Job performance report loaded", event.data)
-        toggleLookSetup(true)
+        // toggleLookSetup(true)
       }
     }
     window.addEventListener("message", listener);
@@ -122,9 +117,13 @@ const JobPerformanceReport = ({
           </LoaderContainer>
         )
       }
-      <ReportsTableContainer id="job-performance-reports-table-look" setupDone={isLookSetupDone}>
-        {/* <HeaderMask setupDone={setupDone} /> */}
-      </ReportsTableContainer>
+      {
+        canShowIframe && (
+          <ReportsTableContainer id="job-performance-reports-table-look" setupDone={isLookSetupDone}>
+            {/* <HeaderMask setupDone={setupDone} /> */}
+          </ReportsTableContainer>
+        )
+      }
     </>
   );
 }

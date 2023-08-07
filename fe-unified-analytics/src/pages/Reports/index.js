@@ -31,10 +31,14 @@ import {
   REPORTS_METRIC_GROUPS,
   PERFORMANCE_REPORTS_DIMENSION_OPTIONS,
   PERFORMANCE_REPORT_ADVANCED_FILTERS,
-  REPORTS_FILTERS,
+  PERFORMANCE_REPORT_FILTERS,
+  JOB_PERFORMANCE_REPORT_FILTERS,
   LOOKER_FILTER_KEYS,
   REPORTS_LOOKER_FILTER_KEYS,
-  JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS
+  JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS,
+  JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
+  PERFORMANCE_REPORT_LOOKER_FILTER_KEYS,
+  JOB_PERFORMANCE_REPORT_LOOKER_FILTER_KEYS
 } from '../../constants/AppConstants';
 import { fetchReportsMetrics } from '../../helpers/commonHelper';
 import { parseFilterExpressions } from "../../utils/helpers"
@@ -82,7 +86,7 @@ const Reports = ({
   const [selectedDate, setSelectedDate] = useState(null);
   const [isColumnSelectionOpen, toggleColumnSelection] = useState(false)
   const [columnSelections, setColumnSelections] = useState(null)
-  const [filters, setFilters] = useState(null)
+  const [advancedFilters, setAdvancedFilters] = useState([])
   const [lookFilters, setLookFilters] = useState(null)
   const [colSelections, setColSelections] = useState(null)
   const [isLoading, toggleLoading] = useState(false)
@@ -116,9 +120,14 @@ const Reports = ({
   }
 
   const onDateChange = (date) => {
-    console.log("in date change look", date);
+    console.log("In date change reports", date);
     setSelectedDate(date)
-    const filterKey = REPORTS_FILTERS.find(item => item.key === "date").filter
+    let filterKey = ""
+    if (selectedTab === TABS[0].title) {
+      filterKey = JOB_PERFORMANCE_REPORT_FILTERS.find(item => item.key === "date").filter
+    } else {
+      filterKey = PERFORMANCE_REPORT_FILTERS.find(item => item.key === "date").filter
+    }
     setLookFilters(lf => ({ ...lf, [filterKey]: date }))
   };
 
@@ -129,12 +138,24 @@ const Reports = ({
     const m = columns.metrics.flatMap(item => item.options.map(i => i.name))
     const d = columns.dimensions.flatMap(item => item.options.map(i => i.key))
     console.log({ m, d })
-    const combined = {
-      "metrics": {
-        [REPORTS_FILTERS.find(item => item.key === "metrics").filter]: m.join(",")
-      },
-      "dimensions": {
-        [REPORTS_FILTERS.find(item => item.key === "dimensions").filter]: [...d, "reports_performance.attribute_values", "reports_performance.attribute", "reports_performance.currency"].join(",")
+    let combined = null
+    if (selectedTab === TABS[0].title) {
+      combined = {
+        "metrics": {
+          [JOB_PERFORMANCE_REPORT_FILTERS.find(item => item.key === "metrics").filter]: m.join(",")
+        },
+        "dimensions": {
+          [JOB_PERFORMANCE_REPORT_FILTERS.find(item => item.key === "dimensions").filter]: [...d, "job_ip_performance_report.attribute_values", "job_ip_performance_report.attribute", "job_ip_performance_report.currency"].join(",")
+        }
+      }
+    } else {
+      combined = {
+        "metrics": {
+          [PERFORMANCE_REPORT_FILTERS.find(item => item.key === "metrics").filter]: m.join(",")
+        },
+        "dimensions": {
+          [PERFORMANCE_REPORT_FILTERS.find(item => item.key === "dimensions").filter]: [...d, "reports_performance.attribute_values", "reports_performance.attribute", "reports_performance.currency"].join(",")
+        }
       }
     }
     console.log({ combined })
@@ -143,24 +164,45 @@ const Reports = ({
 
   const handleFilterSelection = (filters) => {
     console.log("filter selection", { filters })
-    setFilters(filters)
-    if (!!filters?.length) {
-      const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, PERFORMANCE_REPORT_ADVANCED_FILTERS) }), {})
-      console.log({ combined })
-      setLookFilters(lf => ({
-        ...lf,
-        ...combined
-      }))
-    } else {
-      setLookFilters(lf => {
-        const final = {}
-        for (let key in lf) {
-          if (!PERFORMANCE_REPORT_ADVANCED_FILTERS.find(i => i.filter === key)) {
-            final[key] = lf[key]
+    setAdvancedFilters(filters)
+    if (selectedTab === TABS[0].title) {
+      if (!!filters?.length) {
+        const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS) }), {})
+        console.log({ combined })
+        setLookFilters(lf => ({
+          ...lf,
+          ...combined
+        }))
+      } else {
+        setLookFilters(lf => {
+          const final = {}
+          for (let key in lf) {
+            if (!JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS.find(i => i.filter === key)) {
+              final[key] = lf[key]
+            }
           }
-        }
-        return final
-      })
+          return final
+        })
+      }
+    } else {
+      if (!!filters?.length) {
+        const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, PERFORMANCE_REPORT_ADVANCED_FILTERS) }), {})
+        console.log({ combined })
+        setLookFilters(lf => ({
+          ...lf,
+          ...combined
+        }))
+      } else {
+        setLookFilters(lf => {
+          const final = {}
+          for (let key in lf) {
+            if (!PERFORMANCE_REPORT_ADVANCED_FILTERS.find(i => i.filter === key)) {
+              final[key] = lf[key]
+            }
+          }
+          return final
+        })
+      }
     }
   }
 
@@ -183,6 +225,9 @@ const Reports = ({
       }
     };
     setMetricKeys([])
+    setColSelections(null)
+    setColumnSelections(null)
+    setSelectedDate(null)
     fetchData();
   }, [selectedTab])
 
@@ -195,16 +240,32 @@ const Reports = ({
       [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
       [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
       [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currency = "",
+      // [LOOKER_FILTER_KEYS.DATE]: date = "",
     } = params || {};
-    setLookFilters(lf => ({
-      ...lf,
-      [REPORTS_LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
-      [REPORTS_LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-      [REPORTS_LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-      [REPORTS_LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
-      [REPORTS_LOOKER_FILTER_KEYS.CURRENCY_RATE]: currency
-    }));
-  }, [searchParams]);
+    if (selectedTab === TABS[0].title) {
+
+      setLookFilters(lf => ({
+        // ...lf,
+        [JOB_PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+        [JOB_PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+        [JOB_PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+        [JOB_PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+        [JOB_PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.CURRENCY_RATE]: currency,
+        // [JOB_PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.DATE]: date || "this month"
+      }));
+    } else {
+      setLookFilters(lf => ({
+        // ...lf,
+        [PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+        [PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+        [PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+        [PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+        [PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.CURRENCY_RATE]: currency,
+        // [PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.DATE]: date || "this month"
+      }));
+    }
+    setAdvancedFilters([])
+  }, [searchParams, selectedTab]);
 
   useEffect(() => {
     const tab = TABS.find(item => item.route === location.pathname)
@@ -222,15 +283,18 @@ const Reports = ({
             <AdvancedFilters
               onChange={handleFilterSelection}
               showPublisherFilter={showPublisherFilter}
+              value={advancedFilters}
               disabled={isLoading}
               className="AdvancedFilters_Reports"
             />
           </LeftFilters>
           <RightFilters>
-            <Datepicker onChange={onDateChange} />
+            <Datepicker onChange={onDateChange} disabled={isLoading} />
             <Button onClick={() => {
               toggleColumnSelection(!isColumnSelectionOpen)
-            }}>
+            }}
+              disabled={isLoading}
+            >
               <img src={column} alt="column" />
               Select columns
             </Button>
@@ -243,6 +307,7 @@ const Reports = ({
                 lookFilters={lookFilters}
                 currency={currency}
                 columnSelections={colSelections}
+                onLookLoad={toggleLoading}
               />
             } />
             <Route path={JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER} element={
@@ -250,9 +315,17 @@ const Reports = ({
                 lookFilters={lookFilters}
                 currency={currency}
                 columnSelections={colSelections}
+                onLookLoad={toggleLoading}
               />
             } />
-            <Route path="*" element={<Navigate to={{ pathname: `${PERFORMANCE_REPORT_ROUTE_IDENTIFIER}`, search: new URLSearchParams(Object.fromEntries([...searchParams])).toString() }} />} />
+            <Route path="*" element={
+              <Navigate
+                to={{
+                  pathname: `${PERFORMANCE_REPORT_ROUTE_IDENTIFIER}`,
+                  search: new URLSearchParams(Object.fromEntries([...searchParams])).toString()
+                }}
+              />}
+            />
           </Routes>
           <Outlet />
         </WidgetContainer>

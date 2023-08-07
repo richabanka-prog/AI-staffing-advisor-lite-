@@ -49,6 +49,7 @@ const usePrevQueryParams = (params) => {
 const AdvancedFilters = ({
   className,
   disabled,
+  value,
   onChange,
   showPublisherFilter
 }) => {
@@ -77,9 +78,12 @@ const AdvancedFilters = ({
     const doesExist = !!selectedFilters.find(item => item.key === payload.key)
     if (doesExist) {
       const index = selectedFilters.findIndex(item => item.key === payload.key)
+      const filterValue = [...selectedFilters.slice(0, index), payload, ...selectedFilters.slice(index + 1)]
       setSelectedFilters(sf => [...sf.slice(0, index), payload, ...sf.slice(index + 1)])
+      onChange(filterValue)
     } else {
       setSelectedFilters(sf => [...sf, payload])
+      onChange([...selectedFilters, payload])
     }
     toggleExtendedFilters(false)
   }
@@ -89,19 +93,24 @@ const AdvancedFilters = ({
     const entry = { key: "Publisher type", matcher: "is", value: selections.map(item => item.value).join(",") }
     if (doesExist) {
       const index = selectedFilters.findIndex(item => item.key === "Publisher type")
+      const filterValue = [...selectedFilters.slice(0, index), entry, ...selectedFilters.slice(index + 1)]
       setSelectedFilters(sf => [...sf.slice(0, index), entry, ...sf.slice(index + 1)])
+      onChange(filterValue)
     } else {
       setSelectedFilters(sf => [...sf, entry])
+      onChange([...selectedFilters, entry])
     }
     toggleExtendedFilters(false)
     setPublisherSelections(selections)
   }
 
   const handleRemoveFilter = (filter) => {
+    const fitlerValue = selectedFilters.filter(item => item.key !== filter.key)
     setSelectedFilters(sf => sf.filter(item => item.key !== filter.key))
     if (filter.key === "Publisher type") {
       setPublisherSelections([])
     }
+    onChange(fitlerValue)
   }
 
   async function getSuggestions(search) {
@@ -139,6 +148,16 @@ const AdvancedFilters = ({
     return `${nodes[clickedLabelIndex + 1].offsetLeft}px`
   }
 
+  useEffect(() => {
+    setSelectedFilters(value)
+    if (!!value?.find(item => item.key === "Publisher type")) {
+      const pub = value?.find(item => item.key === "Publisher type")
+      setPublisherSelections(PUBLISHER_TYPES.filter(item => pub.value.split(",").includes(item.value)))
+    } else {
+      setPublisherSelections([])
+    }
+  }, [value])
+
   const filtersToDisplay = useMemo(() => {
     const others = selectedFilters.filter(item => item.key !== "Publisher type")
     if (!publisherSelections.length) {
@@ -150,12 +169,6 @@ const AdvancedFilters = ({
       entry
     ]
   }, [selectedFilters, publisherSelections])
-
-  useEffect(() => {
-    if (onChange) {
-      onChange(selectedFilters)
-    }
-  }, [selectedFilters])
 
   useEffect(() => {
     const fetchData = async (search) => {
@@ -174,21 +187,6 @@ const AdvancedFilters = ({
       fetchData(searchText);
     }
   }, [searchText])
-
-  useEffect(() => {
-    const params = Object.fromEntries([...searchParams]);
-    console.log({ searchParams, prevQuery })
-    const shouldClear = (
-      (params?.agencyId !== prevQuery?.agencyId) ||
-      (params?.clientId !== prevQuery?.clientId) ||
-      (params?.campaignId !== prevQuery?.campaignId) ||
-      (params?.jobgroupId !== prevQuery?.jobgroupId)
-    )
-    if (shouldClear) {
-      setSelectedFilters([])
-      setPublisherSelections([])
-    }
-  }, [searchParams, prevQuery]);
 
   const filterOptions = getFilterOptions(showPublisherFilter).filter(
     (item) => !!item.enabled

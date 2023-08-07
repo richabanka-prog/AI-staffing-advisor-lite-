@@ -22,9 +22,10 @@ const Sidebar = () => {
       [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
       [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId = "",
       [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currencyRate = "",
+      [LOOKER_FILTER_KEYS.DATE]: date = "",
     } = params || {};
-    if (agencyId || clientId || campaignId || jobGroupId || dashboardId || currencyRate) {
-      return '?' + new URLSearchParams({ agencyId, clientId, campaignId, jobGroupId, dashboardId, currencyRate }).toString();
+    if (agencyId || clientId || campaignId || jobGroupId || dashboardId || currencyRate || date) {
+      return '?' + new URLSearchParams({ agencyId, clientId, campaignId, jobGroupId, dashboardId, currencyRate, date }).toString();
     }
     return "";
   }, [searchParams])

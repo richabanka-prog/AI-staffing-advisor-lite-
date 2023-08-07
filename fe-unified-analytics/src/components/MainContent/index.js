@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   parse,
@@ -20,9 +20,8 @@ import Modal from "../common/Modal";
 import Dialog from "../common/Dialog"
 import ViewMore from "../ViewMore";
 
-import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, formatDate } from "../../constants/AppConstants";
+import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, LOOKER_FILTER_KEYS, formatDate } from "../../constants/AppConstants";
 import { parseFilterExpressions } from "../../utils/helpers"
-
 
 function MainContent({
   id,
@@ -42,6 +41,8 @@ function MainContent({
   const [isDialogOpen, toggleDialog] = useState(false);
   const [advancedFilters, setAdvancedFilters] = useState([])
   const [isDbLoading, toggleDbLoad] = useState(false)
+
+  const prevFilters = useRef(null)
 
   const onDateChange = (date, option) => {
     console.log("in date change", date);
@@ -90,14 +91,33 @@ function MainContent({
   }, [localWidgetFilters, advancedFilters])
 
   useEffect(() => {
-    const date = lookerFilter?.Date;
-    if (date) {
-      const [d1, d2] = date.split(" to ");
-      const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
-      const end = parse(d2?.split(" ")[0], "yyyy-MM-dd", new Date());
-      setSelectedDate([start, end]);
-    } else {
-      setSelectedDate(null);
+    if (!!lookerFilter) {
+      const {
+        [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+        [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+        "Date": date
+      } = lookerFilter
+      if (date) {
+        const [d1, d2] = date.split(" to ");
+        const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
+        const end = parse(d2?.split(" ")[0], "yyyy-MM-dd", new Date());
+        setSelectedDate([start, end]);
+      } else {
+        setSelectedDate(null);
+      }
+      const prev = prevFilters.current
+      const shouldClear = (
+        (agencyId !== prev?.agencyId) ||
+        (clientId !== prev?.clientId) ||
+        (campaignId !== prev?.campaignId) ||
+        (jobGroupId !== prev?.jobgroupId)
+      )
+      if (shouldClear) {
+        setAdvancedFilters([])
+      }
+      prevFilters.current = lookerFilter
     }
   }, [lookerFilter]);
 
@@ -122,6 +142,7 @@ function MainContent({
       />
       <AdvancedFilters
         onChange={handleFilterSelection}
+        value={advancedFilters}
         showPublisherFilter={showPublisherFilter}
         className="AdvancedFilters_Main"
         disabled={isDbLoading}

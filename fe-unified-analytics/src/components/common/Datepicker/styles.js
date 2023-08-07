@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
 export const DatepickerContainer = styled.div`
-    
+
     .Datepicker {
         font-family: 'San Francisco';
         background: #FFFFFF;
@@ -168,7 +168,7 @@ export const Button = styled.button`
     display: flex;
     align-items: center;
     gap: 0.9rem;
-    cursor: pointer;
+    cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
 `;
 
 export const Label = styled.div`

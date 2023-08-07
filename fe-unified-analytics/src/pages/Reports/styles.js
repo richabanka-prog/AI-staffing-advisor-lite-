@@ -63,7 +63,7 @@ export const Button = styled.button`
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  cursor: pointer;
+  cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
 `;
 export const Content = styled.div`
   padding: 1rem;
