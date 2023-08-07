@@ -87,7 +87,7 @@ const JobPerformanceReport = ({
       console.log("Job performance table event", event)
       if (event.data?.type === "reportLoaded") {
         console.log("Job performance report loaded", event.data)
-        toggleLookSetup(true)
+        // toggleLookSetup(true)
       }
     }
     window.addEventListener("message", listener);
