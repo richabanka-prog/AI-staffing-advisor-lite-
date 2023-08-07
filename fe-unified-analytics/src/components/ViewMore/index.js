@@ -132,6 +132,7 @@ const ViewMore = ({
       console.time("perf::look:init")
       setTimeout(() => {
         const lookMlId = VIEW_MORE_LOOKML_ID[window.location.origin] || VIEW_MORE_LOOKML_ID[UNIFIED_ANALYTICS_ORIGIN.STAGING]
+        console.log('lookMlId, window.location.origin',lookMlId, window.location.origin)
         LookerEmbedSDK.init(lookerUrl);
         LookerEmbedSDK.createLookWithId(lookMlId)
           .withFilters(initFilters)
