@@ -224,11 +224,13 @@ const Reports = ({
       } finally {
       }
     };
-    setMetricKeys([])
-    setColSelections(null)
-    setColumnSelections(null)
-    setSelectedDate(null)
-    fetchData();
+    if (!!selectedTab) {
+      setMetricKeys([])
+      setColSelections(null)
+      setColumnSelections(null)
+      setSelectedDate(null)
+      fetchData();
+    }
   }, [selectedTab])
 
   useEffect(() => {

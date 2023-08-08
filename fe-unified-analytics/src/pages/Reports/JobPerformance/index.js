@@ -43,8 +43,9 @@ const JobPerformanceReport = ({
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createLookWithId("212")
         .withFilters({
-          "job_ip_reports_performance.currency_rate": currency,
+          "job_ip_performance_report.currency_rate": currency,
           ...lookFilters,
+          // "job_ip_performance_report.publisher_bid_type": "CPC",
           ...((!!columnSelections?.metrics) && { ...columnSelections.metrics }),
           // "job_ip_performance_report.attribute": "CPA,CPC,CTA",
         })

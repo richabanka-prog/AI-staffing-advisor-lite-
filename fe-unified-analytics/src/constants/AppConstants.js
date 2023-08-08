@@ -373,12 +373,12 @@ export const PERFORMANCE_REPORT_LOOKER_FILTER_KEYS = {
 };
 
 export const JOB_PERFORMANCE_REPORT_LOOKER_FILTER_KEYS = {
-  AGENCY_ID: "job_ip_reports_performance.agency_id_filter",
-  CLIENT_ID: "job_ip_reports_performance.client_filter",
-  CAMPAIGN_ID: "job_ip_reports_performance.campaign_id_filter",
-  JOB_GROUP_ID: "job_ip_reports_performance.jg_filter",
-  CURRENCY_RATE: "job_ip_reports_performance.currency_rate",
-  DATE: "job_ip_reports_performance.date_filter"
+  AGENCY_ID: "job_ip_performance_report.agency_id",
+  CLIENT_ID: "job_ip_performance_report.client_id",
+  CAMPAIGN_ID: "job_ip_performance_report.campaign_id",
+  JOB_GROUP_ID: "job_ip_performance_report.jg_id",
+  CURRENCY_RATE: "job_ip_performance_report.currency_rate",
+  DATE: "job_ip_performance_report.date_filter"
 };
 
 export const UNITS_CONFIG = [
@@ -1037,9 +1037,9 @@ export const JOB_PERFORMANCE_REPORTS_TABLE_CONFIG = {
   dimensionColumnKey: "name",
   metricsTargetKey: "pivots",
   metricsValueKey: "key",
-  metricsDataTargetKey: "job_ip_reports_performance.attribute_values",
+  metricsDataTargetKey: "job_ip_performance_report.attribute_values",
   metricsDataValueKey: "value",
-  currencyKey: "job_ip_reports_performance.currency"
+  currencyKey: "job_ip_performance_report.currency"
 }
 
 export const PERFORMANCE_REPORTS_DIMENSION_OPTIONS = [
@@ -1099,7 +1099,7 @@ export const JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS = [
   {
     title: "Job location(Client/Joveo)",
     options: [
-      { id: 3, name: "Zip", key: "job_ip_performance_report.joveo_zip" },
+      // { id: 3, name: "Zip", key: "job_ip_performance_report.joveo_zip" },
       { id: 4, name: "City", key: "job_ip_performance_report.joveo_city" },
       { id: 5, name: "State", key: "job_ip_performance_report.joveo_state" },
       { id: 6, name: "Country", key: "job_ip_performance_report.joveo_country" },
@@ -1108,8 +1108,8 @@ export const JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS = [
   {
     title: "Job category",
     options: [
-      { id: 7, name: "Category", key: "job_ip_performance_report.agency" },
-      { id: 8, name: "Joveo Category", key: "job_ip_performance_report.agency_id" },
+      { id: 7, name: "Category", key: "job_ip_performance_report.ds_norm_detail_occupation" },
+      { id: 8, name: "Joveo Category", key: "job_ip_performance_report.job_category" },
     ]
   },
   {
@@ -1211,10 +1211,10 @@ export const PUBLISHER_TYPES = [
 ]
 
 export const JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS = [
-  { key: "Campaign name", filter: "job_ip_reports_performance.campaign_filter" },
-  { key: "Job group name", filter: "job_ip_reports_performance.jg_filter" },
-  { key: "Publisher name", filter: "job_ip_reports_performance.publisher_name_filter" },
-  { key: "Publisher type", filter: "job_ip_reports_performance.publisher_bid_type_filter" },
+  { key: "Campaign name", filter: "job_ip_performance_report.campaign" },
+  { key: "Job group name", filter: "job_ip_performance_report.jg" },
+  { key: "Publisher name", filter: "job_ip_performance_report.publisher_name" },
+  { key: "Publisher type", filter: "job_ip_performance_report.publisher_bid_type" },
 ]
 
 export const PERFORMANCE_REPORT_ADVANCED_FILTERS = [
@@ -1239,10 +1239,10 @@ export const PERFORMANCE_REPORT_FILTERS = [
 ]
 
 export const JOB_PERFORMANCE_REPORT_FILTERS = [
-  { key: "date", filter: "job_ip_reports_performance.date_filter" },
+  { key: "date", filter: "job_ip_performance_report.date_filter" },
   { key: "metrics", filter: "job_ip_performance_report.attribute" },
   { key: "dimensions", filter: "fields" },
-  { key: "currency", filter: "job_ip_reports_performance.currency_rate" }
+  { key: "currency", filter: "job_ip_performance_report.currency_rate" }
 ]
 
 export const UNIFIED_ANALYTICS_ORIGIN = {
