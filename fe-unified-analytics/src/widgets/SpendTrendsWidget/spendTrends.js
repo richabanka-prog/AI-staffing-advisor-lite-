@@ -127,6 +127,11 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
         (item) => item.key === "this month"
       ).getDateFilterStringTillEnd() === appliedDateFilter;
 
+    const getCurrencySignForBudgetLine = (currencySign) => {
+      if(currencySign.toLowerCase() === 'chf') return `${currencySign} `;
+      return currencySign;
+    }
+
     return {
       chart: {
         height: 260,
@@ -236,7 +241,7 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
                 zIndex: 4,
                 label: {
                   text: !!budgetCap
-                    ? "Max Budget " + currencySign + formatNumber(budgetCap)
+                    ? "Max Budget " + getCurrencySignForBudgetLine(currencySign)   + formatNumber(budgetCap)
                     : "", // Content of the label.
                   align: "left",
                   style: {

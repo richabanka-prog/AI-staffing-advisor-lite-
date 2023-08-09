@@ -31,8 +31,7 @@ export const formatNumberThousandSeparated = (
     return formattedNumber.replace("CA$", "C$");
   }
   
-  const formattedWithoutSpace = formattedNumber.replace(/\s/g, '');
-  return formattedWithoutSpace;
+  return formattedNumber;
 };
 
 export const formatNumberThousandSeparatedWithoutCurrency = (num) => {

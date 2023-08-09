@@ -15,23 +15,12 @@ export const DropdownMenuItemContainter = styled.div`
   text-decoration: none;
   color: #374151;
   padding: 1rem 0 1rem 1.24rem;
-  display: block;
   font-size: 0.9rem;
   height: 2.5rem;
   display: flex;
   align-items: center;
   letter-spacing: -0.028px;
   line-height: 1.25rem;
-
-  &:first-child {
-    border-top-left-radius: 0.5rem;
-    border-top-right-radius: 0.5rem;
-  }
-
-  &:last-child {
-    border-bottom-left-radius: 0.5rem;
-    border-bottom-right-radius: 0.5rem;
-  }
 
   &:hover {
     background-color: #e3f2fd;
@@ -88,7 +77,7 @@ export const DropdownSubMenuItemListContainer = styled.div`
 export const SubmenuItem = styled.div`
   display: flex;
   align-items: center;
-  padding: 0.7rem 1rem 0.7rem 1.24rem;
+  padding: 0.7rem 2rem 0.7rem 1.24rem;
   cursor: pointer;
   background-color: #fff;
 

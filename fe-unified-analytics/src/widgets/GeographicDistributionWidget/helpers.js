@@ -75,8 +75,14 @@ const parseDataForCountry = (
 const CURRENCY_KEYS = ["Spend"];
 
 const getColorAxisLabelPrefix = (displayKey, currencyKey) => {
-  if (CURRENCY_KEYS.includes(displayKey))
+  if (CURRENCY_KEYS.includes(displayKey)){
+
+    if(currencyKey.toLowerCase() === 'chf'){
+      
+      return `${CURRENCY_KEY_TO_SIGN_MAP[currencyKey]} `;
+    }
     return CURRENCY_KEY_TO_SIGN_MAP[currencyKey];
+  }
 
   return "";
 };

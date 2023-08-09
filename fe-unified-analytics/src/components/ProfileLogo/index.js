@@ -212,12 +212,13 @@ const ProfileLogo = ({
         <Email>{email}</Email>
         <Separator />
         <DropdownMenuItemList>
-          {menuItems.map((menuItem) => (
+          {menuItems.map((menuItem, index) => (
             <span key={menuItem.text}>
               <DropdownMenuItem
                 key={menuItem.text}
                 menuItem={menuItem}
                 onClick={menuItem.onClick}
+                isLastChild={index === menuItem.length - 1}
               />
               {menuItem.isSeparatorRequired ? <Separator /> : null}
             </span>

@@ -93,6 +93,12 @@ export const DropdownMenuItemList = styled.ul`
   list-style: none;
   padding: 0;
   margin: 0;
+
+  &:last-child span>div {
+    border-bottom-left-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+  }
+
 `;
 
 export const DropdownMenuItemListContainer = styled.div`
