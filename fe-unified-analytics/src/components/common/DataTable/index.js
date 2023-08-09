@@ -8,7 +8,7 @@ import {
   getSortedRowModel,
 } from "@tanstack/react-table";
 
-import { EmptyContainer, TableContainer } from './styles'
+import { EmptyContainer, TableContainer, Thead } from './styles'
 
 import Th from "../Th";
 import Td from "../Td";
@@ -123,10 +123,10 @@ const DataTable = ({
           },
         }}
       >
-        <thead>
+        <Thead>
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id}>
-              {headerGroup.headers.map((header, index) => (
+              {headerGroup.headers.map((header, index, headers) => (
                 <th
                   {...{
                     key: header.id,
@@ -140,12 +140,12 @@ const DataTable = ({
                     },
                   }}
                 >
-                  <Th header={header} render={flexRender} onOptionSelect={(opt) => handleOptionSelect(header.id, opt)} isPinned={columns.find(col => col.id === header.id).isPinned} />
+                  <Th header={header} isLastHeaderColumn={index === headers.length} render={flexRender} onOptionSelect={(opt) => handleOptionSelect(header.id, opt)} isPinned={columns.find(col => col.id === header.id).isPinned} />
                 </th>
               ))}
             </tr>
           ))}
-        </thead>
+        </Thead>
         <tbody>
           {
             !table.getRowModel().rows.length && (

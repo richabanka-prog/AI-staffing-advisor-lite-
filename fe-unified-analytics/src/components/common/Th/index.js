@@ -25,6 +25,7 @@ const Th = ({
   isPinned,
   onSort,
   onOptionSelect,
+  isLastHeaderColumn,
   ...props
 }) => {
   const [isOptionsOpen, toggleOptions] = useState(false)
@@ -81,7 +82,7 @@ const Th = ({
         isOptionsOpen && (
           <OptionsList
             ref={optionsRef}
-            className="OptionsPosition"
+            className={`OptionsPosition ${isLastHeaderColumn && 'lastHeaderColumn'}`}
             options={OPTIONS.map(item => (item.title === "Freeze" && isPinned) ? ({ ...item, title: "Unfreeze" }) : item)}
             onSelect={handleOptionSelect}
           />

@@ -1,9 +1,10 @@
 import styled from "styled-components";
 
 export const OptionsContainer = styled.div`
-  display: none;
+  display: flex;
   align-items: center;
   gap: 0.1rem;
+  visibility: hidden;
 `
 
 export const ThContainer = styled.div`
@@ -25,7 +26,7 @@ export const ThContainer = styled.div`
   }
 
   &:hover ${OptionsContainer} {
-    display: flex;
+    visibility: visible;
   }
 
   .OptionsPosition {
@@ -34,6 +35,11 @@ export const ThContainer = styled.div`
     right: -5.5rem;
     z-index: 2;
   }
+
+  .lastHeaderColumn {
+    right: 0.5rem;
+  }
+
 `
 export const ImageContainer = styled.div`
   cursor: pointer;
