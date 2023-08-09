@@ -140,7 +140,7 @@ const DataTable = ({
                     },
                   }}
                 >
-                  <Th header={header} isLastHeaderColumn={index === headers.length} render={flexRender} onOptionSelect={(opt) => handleOptionSelect(header.id, opt)} isPinned={columns.find(col => col.id === header.id).isPinned} />
+                  <Th header={header} isLastHeaderColumn={index === headers.length - 1} render={flexRender} onOptionSelect={(opt) => handleOptionSelect(header.id, opt)} isPinned={columns.find(col => col.id === header.id).isPinned} />
                 </th>
               ))}
             </tr>
@@ -151,7 +151,6 @@ const DataTable = ({
             !table.getRowModel().rows.length && (
               <tr>
                 <td colSpan={columns.length}>
-
                   <EmptyContainer>
                     <EmptyText />
                   </EmptyContainer>
