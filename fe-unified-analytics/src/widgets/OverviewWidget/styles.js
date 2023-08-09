@@ -39,7 +39,7 @@ export const SummaryWidgetHeader = styled.div`
 export const Label = styled.div`
   font-style: normal;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 24px;
   color: #374151;
 `;
@@ -61,7 +61,7 @@ export const ValueH6 = styled.div`
 
 export const ValueH7Med = styled.div`
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 1rem;
   white-space: nowrap;
   color: #252f3f;
 `;
@@ -72,7 +72,7 @@ export const Span = styled.div`
 
 export const EmptyData = styled.p`
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 2rem;
   width: max-content;
   display: flex;
@@ -89,6 +89,7 @@ export const WidgetRight = styled.div`
 export const CalulatedInfo = styled.div`
   display: flex;
   align-items: center;
+  margin-top: 2px;
 `;
 
 export const DescriptionIcon = styled.img`
