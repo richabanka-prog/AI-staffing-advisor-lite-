@@ -9,6 +9,7 @@ import {
   Span,
   ValueH7Med,
   EmptyData,
+  WidgetRight,
   LabelInfo,
   CalulatedInfo,
   DescriptionIcon,
@@ -23,6 +24,7 @@ import { parseOverviewData, getStats } from "./helper";
 
 const MainSummaryWidget = ({ data }) => {
   const overviewData = useMemo(() => {
+    if (!data?.length) return [];
     const stats = getStats(data);
     const parsedData = parseOverviewData(stats);
 
@@ -41,8 +43,18 @@ const MainSummaryWidget = ({ data }) => {
             <Widget key={item.title}>
               <Span>
                 <Icon name={item.title.toLowerCase()} />
-                <LabelInfo>
-                  <Label>{item.title}</Label>
+                <WidgetRight>
+                  <LabelInfo
+                  >
+                    <Label>{item.title}</Label>
+                    <ValueH7Med>
+                      {item.value ? (
+                        `${item?.unit || ""}${item.value}`
+                      ) : (
+                        <EmptyData>No data</EmptyData>
+                      )}
+                    </ValueH7Med>
+                  </LabelInfo>
                   {item.description ? (
                     <CalulatedInfo>
                       {item.descriptionImgSrc ? (
@@ -54,16 +66,9 @@ const MainSummaryWidget = ({ data }) => {
                       <Description>{item.description}</Description>
                     </CalulatedInfo>
                   ) : null}
-                </LabelInfo>
+                </WidgetRight>
                 {/* <ValueH6>{e.stats}</ValueH6> */}
               </Span>
-              <ValueH7Med>
-                {item.value ? (
-                  `${item?.unit || ""}${item.value}`
-                ) : (
-                  <EmptyData>No data</EmptyData>
-                )}
-              </ValueH7Med>
             </Widget>
           ))}
         </OverwidgetDataContainer>

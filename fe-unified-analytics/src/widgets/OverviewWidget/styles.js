@@ -10,7 +10,6 @@ export const SummaryWidgetWrapper = styled.div`
 `;
 // Uncomment for react run
 export const Widget = styled.div`
-  display: flex;
   width: 100%;
   padding: 1rem 1rem;
   background: #ffffff;
@@ -40,7 +39,7 @@ export const SummaryWidgetHeader = styled.div`
 export const Label = styled.div`
   font-style: normal;
   font-weight: 600;
-  font-size: 14px;
+  font-size: 0.9rem;
   line-height: 24px;
   color: #374151;
 `;
@@ -62,7 +61,7 @@ export const ValueH6 = styled.div`
 
 export const ValueH7Med = styled.div`
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.9rem;
   white-space: nowrap;
   color: #252f3f;
 `;
@@ -73,7 +72,7 @@ export const Span = styled.div`
 
 export const EmptyData = styled.p`
   font-weight: 500;
-  font-size: 1rem;
+  font-size: 0.9rem;
   line-height: 2rem;
   width: max-content;
   display: flex;
@@ -82,8 +81,9 @@ export const EmptyData = styled.p`
   color: #9fa6b2;
 `;
 
-export const LabelInfo = styled.div`
+export const WidgetRight = styled.div`
   margin-left: 1.2rem;
+  width: calc(100% - 20px);
 `;
 
 export const CalulatedInfo = styled.div`
@@ -119,4 +119,10 @@ export const EmptyContainer = styled.div`
     color: #9fa6b2;
     font-size: 1rem;
   }
+`;
+
+export const LabelInfo = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 `;
