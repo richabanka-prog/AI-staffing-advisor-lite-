@@ -78,6 +78,6 @@ export const EmptyContainer = styled.div`
 
 export const Thead = styled.thead`
   position: sticky;
-  top: -1px px;
+  top: -1px;
   z-index: 1;
 `;
