@@ -21,10 +21,6 @@ export const ThContainer = styled.div`
   white-space: nowrap;
   min-height: 3rem;
 
-  &:hover {
-    padding-right: 0%;
-  }
-
   &:hover ${OptionsContainer} {
     visibility: visible;
   }
