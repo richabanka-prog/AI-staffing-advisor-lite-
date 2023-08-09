@@ -30,8 +30,9 @@ export const formatNumberThousandSeparated = (
   if (currency === "cad" || currency === "CAD") {
     return formattedNumber.replace("CA$", "C$");
   }
-
-  return formattedNumber;
+  
+  const formattedWithoutSpace = formattedNumber.replace(/\s/g, '');
+  return formattedWithoutSpace;
 };
 
 export const formatNumberThousandSeparatedWithoutCurrency = (num) => {
