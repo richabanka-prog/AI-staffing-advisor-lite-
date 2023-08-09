@@ -15,10 +15,10 @@ fi
 
 if [ "${ENVIRONMENT}" = "production" ]; then
   S3_BUCKET_NAME="fe-ua-assets-prod"
-  CDN_DISTRIBUTION_ID="dc17ar3dqz47b"
+  CDN_DISTRIBUTION_ID="EQJDRAVKKZQ7D"
 elif [ "${ENVIRONMENT}" = "staging" ]; then
   S3_BUCKET_NAME="fe-ua-assets"
-  CDN_DISTRIBUTION_ID="d19vf54y49j2fw"
+  CDN_DISTRIBUTION_ID="E1E2HW6KM1U8YH"
 fi
 
 aws s3 cp \
