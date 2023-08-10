@@ -38,6 +38,7 @@ looker.plugins.visualizations.add({
 
     this.clearErrors();
 
+    console.log("details in reports table config", details)
     console.log("config in reports table widget", config)
 
     console.log("query response reports table widget", queryResponse);
