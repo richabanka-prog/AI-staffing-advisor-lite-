@@ -127,8 +127,8 @@ export const DownloadReport = styled.button`
   justify-content: center;
   align-items: center;
   margin-right: 1.5rem;
-  transition: background-color 0.3s ease, color 0.3s ease;
   cursor: pointer;
+  transition: all 0.3s ease;
 
   .buttonTextContainer {
     display: flex;
