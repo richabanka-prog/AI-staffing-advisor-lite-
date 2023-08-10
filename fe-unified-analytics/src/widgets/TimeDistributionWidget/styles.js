@@ -90,6 +90,7 @@ export const GlobeIconContainer = styled.div`
   position: relative;
   cursor: pointer;
   margin-right: 1.5rem;
+  top: -0.7rem;
 `;
 
 export const GlobeIcon = styled.img`
