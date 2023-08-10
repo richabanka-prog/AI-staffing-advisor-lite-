@@ -88,6 +88,7 @@ export const Arrow = styled.div`
 
 export const GlobeIconContainer = styled.div`
   position: relative;
+  cursor: pointer;
 `;
 
 export const GlobeIcon = styled.img`
