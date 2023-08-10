@@ -34,7 +34,7 @@ const INDEED_CALLOUT_TEXT = ["The results exclude data from", " Indeed", ", as I
 const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
   const [timeFilter, setTimeFilter] = useState(null);
   const [isInfoHovering, toggleHovering] = useState(false)
-  const [isGlobeHovering, toggleGlobeHovering] = useState(true)
+  const [isGlobeHovering, toggleGlobeHovering] = useState(false)
 
   useEffect(() => {
     if (config?.options?.length) {
@@ -113,7 +113,7 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
             src={globe}
             alt="globe"
             onMouseEnter={() => toggleGlobeHovering(true)}
-            onMouseLeave={() => toggleGlobeHovering(true)}
+            onMouseLeave={() => toggleGlobeHovering(false)}
           />
           {isGlobeHovering && (
             <>

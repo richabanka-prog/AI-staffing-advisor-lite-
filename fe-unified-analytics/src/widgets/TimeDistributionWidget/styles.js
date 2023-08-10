@@ -25,7 +25,7 @@ export const HeaderContainer = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.4rem 1.5rem 0.5rem 0.4rem;
+  padding: 0.4rem 0rem 0.5rem 0.4rem;
 `;
 export const Text = styled.span`
   font-size: 0.9rem;
