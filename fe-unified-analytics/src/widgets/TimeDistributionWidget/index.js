@@ -8,19 +8,33 @@ import {
   EmptyContainer,
   Link,
   Filters,
+  InfoContainer,
+  Arrow,
+  TitleContainer,
+  GlobeIconContainer,
+  GlobeIcon,
+  GlobeIconArrow,
+  GlobeIconTextContainer
 } from "./styles";
-import { constructTimeChart } from "./helpers";
+import { info, globe } from "../../assets/icons";
+
 import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
 import EmptyText from "../../components/common/EmptyText";
 import DetailedInsights from "../../components/common/DetailedInsights";
 
+import { constructTimeChart } from "./helpers";
+
 const CUSTOM_OPTION_STYLE = {
   width: "auto",
 };
 
+const INDEED_CALLOUT_TEXT = ["The results exclude data from", " Indeed", ", as Indeed does not provide us with statistics at the required granularity."]
+
 const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
   const [timeFilter, setTimeFilter] = useState(null);
+  const [isInfoHovering, toggleHovering] = useState(false)
+  const [isGlobeHovering, toggleGlobeHovering] = useState(true)
 
   useEffect(() => {
     if (config?.options?.length) {
@@ -62,7 +76,27 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
     <TimeDistributionContainer>
       <HeaderContainer>
         <Filters>
-          {!!config?.showTitle && <Title text={config?.title || ""} />}
+          {!!config?.showTitle && (
+            <TitleContainer>
+              <Title text={config?.title || ""} />
+              <img
+                src={info}
+                alt="info"
+                onMouseEnter={() => toggleHovering(true)}
+                onMouseLeave={() => toggleHovering(false)}
+              />
+              {isInfoHovering && (
+                <>
+                  <InfoContainer>
+                    {INDEED_CALLOUT_TEXT[0]}
+                    <strong>{INDEED_CALLOUT_TEXT[1]}</strong>
+                    {INDEED_CALLOUT_TEXT[2]}
+                  </InfoContainer>
+                  <Arrow />
+                </>
+              )}
+            </TitleContainer>
+          )}
           {!!config?.optionSelection && (
             <Dropdown
               idKey="display"
@@ -74,6 +108,22 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
             />
           )}
         </Filters>
+        <GlobeIconContainer>
+          <GlobeIcon
+            src={globe}
+            alt="globe"
+            onMouseEnter={() => toggleGlobeHovering(true)}
+            onMouseLeave={() => toggleGlobeHovering(true)}
+          />
+          {isGlobeHovering && (
+            <>
+              <GlobeIconTextContainer>
+                Results are in UTC timezone
+              </GlobeIconTextContainer>
+              <GlobeIconArrow />
+            </>
+          )}
+        </GlobeIconContainer>
         {config?.viewMore && (
           <Link onClick={() => onViewMore("timeDistribution")}>
             <DetailedInsights />

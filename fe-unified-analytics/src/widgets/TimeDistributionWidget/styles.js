@@ -47,3 +47,78 @@ export const Filters = styled.div`
   align-items: center;
   gap: 1rem;
 `;
+export const TitleContainer = styled.div`
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  position: relative;
+
+  img {
+    cursor: pointer;
+    width: 1.3rem;
+    margin-top: 0.1rem;
+  }
+`
+export const InfoContainer = styled.div`
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  color: #252f3f;
+  font-weight: 400;
+  font-size: 0.8rem;
+  line-height: 1.5rem;
+  position: absolute;
+  top: 2rem;
+  left: 1rem;
+  width: 20rem;
+  padding: 1rem 1.2rem;
+  z-index: 1;
+  background-color: #ffffff;
+`;
+export const Arrow = styled.div`
+  position: absolute;
+  top: 1.4rem;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #e2e8f0;
+  transform: rotateZ(180deg);
+`;
+
+export const GlobeIconContainer = styled.div`
+  position: relative;
+`;
+
+export const GlobeIcon = styled.img`
+  height: 1rem;
+  width: 1rem;
+`;
+
+export const GlobeIconArrow = styled.div`
+  position: absolute;
+  top: 1rem;
+  left: -2px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #e2e8f0;
+  transform: rotateZ(180deg);
+`;
+
+export const GlobeIconTextContainer = styled.div`
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  color: #252f3f;
+  font-weight: 400;
+  font-size: 0.8rem;
+  line-height: 1.5rem;
+  position: absolute;
+  top: 1.6rem;
+  right: -1rem;
+  width: 12.1rem;
+  padding: 1rem 1.2rem;
+  z-index: 1;
+  background-color: #ffffff;
+`;
