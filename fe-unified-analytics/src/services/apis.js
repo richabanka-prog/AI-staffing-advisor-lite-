@@ -57,6 +57,14 @@ export const getReportsMetrics = (payload) => {
   );
 };
 
+export const getReportsDownload = (lookId) => {
+  return lookerApiClient.get(`looks/${lookId}/run/csv`, {
+    headers: {
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+    },
+  });
+};
+
 export const getSuggestions = (field, params) => {
   return lookerApiClient.get(
     `models/ui_client_dashboard_prod/views/view_combined_event/fields/${field}/suggestions`,

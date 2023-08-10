@@ -105,3 +105,54 @@ export const LoaderContainer = styled.div`
   align-items: center;
   justify-content: center;
 `;
+
+export const TabContainer = styled.div`
+  display: flex;
+  justify-content: space-between;
+  background-color: #ffffff;
+  align-items: center;
+
+  a {
+    text-decoration: none;
+  }
+`;
+
+export const DownloadReport = styled.button`
+  height: 2rem;
+  background-color: #283593;
+  border: none;
+  border-radius: 0.25rem;
+  display: flex;
+  padding: 0rem 1.25rem;
+  justify-content: center;
+  align-items: center;
+  margin-right: 1.5rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  cursor: pointer;
+
+  .buttonTextContainer {
+    display: flex;
+    align-items: center;
+  }
+
+  .buttonText {
+    color: #ffffff;
+    margin-left: 0.5rem;
+    font-size: 0.9rem;
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .loading-svg {
+    animation: rotate 3s linear infinite;
+  }
+`;

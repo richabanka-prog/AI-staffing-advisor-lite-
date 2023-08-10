@@ -12,10 +12,12 @@ import {
   WidgetContainer,
   ReportsTableContainer,
   HeaderMask,
-  LoaderContainer
+  LoaderContainer,
+  TabContainer,
+  DownloadReport
 } from './styles'
 
-import column from '../../assets/icons/column.svg'
+import { column, download, loading } from '../../assets/icons';
 
 import PerformanceReport from './Performance';
 import Tab from '../../components/common/Tab'
@@ -43,10 +45,11 @@ import {
 import { fetchReportsMetrics } from '../../helpers/commonHelper';
 import { parseFilterExpressions } from "../../utils/helpers"
 import { JOB_PERFORMANCE_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, PERFORMANCE_REPORT_ROUTE, PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../constants/AppRoutes';
+import { getReportsDownload } from '../../services/apis';
 
 const TABS = [
-  { id: 1, title: "Job performance analysis", redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: JOB_PERFORMANCE_REPORT_ROUTE, dimensions: JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS },
-  { id: 2, title: "Performance", redirect: PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: PERFORMANCE_REPORT_ROUTE, dimensions: PERFORMANCE_REPORTS_DIMENSION_OPTIONS },
+  { id: 1, title: "Job performance analysis", lookId: "212", redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: JOB_PERFORMANCE_REPORT_ROUTE, dimensions: JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS },
+  { id: 2, title: "Performance", lookId: "211", redirect: PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: PERFORMANCE_REPORT_ROUTE, dimensions: PERFORMANCE_REPORTS_DIMENSION_OPTIONS },
 ]
 
 const parseMetrics = (metrics, key) => {
@@ -89,7 +92,8 @@ const Reports = ({
   const [advancedFilters, setAdvancedFilters] = useState([])
   const [lookFilters, setLookFilters] = useState(null)
   const [colSelections, setColSelections] = useState(null)
-  const [isLoading, toggleLoading] = useState(false)
+  const [isLoading, toggleLoading] = useState(false);
+  const [isDownloadingReport, setIsDownloadingReport] = useState(false)
 
   async function getMetrics() {
     let payload = null
@@ -274,11 +278,90 @@ const Reports = ({
     setSelectedTab(tab?.title || TABS[1].title)
   }, [location])
 
-  if (!embedUrl) return null
+  if (!embedUrl) return null;
+
+  const getLookId = () => {
+    if (selectedTab === TABS[0].title) {
+      return TABS[0].lookId;
+    }
+    if (selectedTab === TABS[1].title) {
+      return TABS[1].lookId;
+    }
+  };
+
+  const getCurrentFormattedDate = () => {
+    const currentDate = new Date();
+    const monthNames = [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+    ];
+
+    const day = String(currentDate.getDate()).padStart(2, "0");
+    const month = monthNames[currentDate.getMonth()];
+    const year = currentDate.getFullYear();
+
+    return `${day}-${month}-${year}`;
+  }
+
+  const downloadCSV = (csvText) => {
+    const blob = new Blob([csvText], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${selectedTab} Report ` + getCurrentFormattedDate() + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
+
+  const handleReportDownload = async () => {
+    try {
+      if (!selectedTab) {
+        return;
+      }
+      setIsDownloadingReport(true);
+      const lookId = getLookId();
+      const response = await getReportsDownload(lookId);
+      downloadCSV(response.data);
+      setIsDownloadingReport(false);
+    } catch (error) {
+      setIsDownloadingReport(false);
+    }
+  };
+
+  const getDownloadButtonText = () => {
+    if (isDownloadingReport) {
+      return (
+        <span className="buttonTextContainer">
+          <img className="loading-svg" src={loading} alt="loading" />
+          <span className="buttonText">Downloading</span>
+        </span>
+      );
+    }
+    return (
+      <span className="buttonTextContainer">
+        <img src={download} alt="download" />{" "}
+        <span className="buttonText">Download</span>
+      </span>
+    );
+  };
 
   return (
     <ReportsContainer>
-      <Tab options={TABS} selected={selectedTab} onTabChange={setSelectedTab} />
+      <TabContainer>
+        <Tab options={TABS} selected={selectedTab} onTabChange={setSelectedTab} />
+        <DownloadReport onClick={handleReportDownload} >{getDownloadButtonText()}</DownloadReport>
+      </TabContainer>
       <Content>
         <FilterContainer>
           <LeftFilters>
