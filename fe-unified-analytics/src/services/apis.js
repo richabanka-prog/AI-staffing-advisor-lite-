@@ -58,7 +58,7 @@ export const getReportsMetrics = (payload) => {
 };
 
 export const getReportsDownload = (lookId) => {
-  return lookerApiClient.get(`looks/${lookId}/run/csv`, {
+  return lookerApiClient.get(`looks/${lookId}/run/csv?limit=-1`, {
     headers: {
       Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
     },
