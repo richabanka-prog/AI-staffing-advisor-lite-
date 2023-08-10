@@ -365,7 +365,7 @@ export const LOOKER_FILTER_KEYS = {
 
 export const PERFORMANCE_REPORT_LOOKER_FILTER_KEYS = {
   AGENCY_ID: "reports_performance.agency_id_filter",
-  CLIENT_ID: "reports_performance.client_filter",
+  CLIENT_ID: "reports_performance.client_id_filter",
   CAMPAIGN_ID: "reports_performance.campaign_id_filter",
   JOB_GROUP_ID: "reports_performance.jg_filter",
   CURRENCY_RATE: "reports_performance.currency_rate",
