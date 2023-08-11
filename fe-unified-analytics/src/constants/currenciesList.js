@@ -19,11 +19,11 @@ const CURRENCY_LIST_OBJ = {
     currencyName: "Canadian Dollar",
     currencySymbol: "C$",
   },
-  // chf: {
-  //   currencyKey: "chf",
-  //   currencyName: "Swiss Franc",
-  //   currencySymbol: "CHF",
-  // },
+  chf: {
+    currencyKey: "chf",
+    currencyName: "Swiss Franc",
+    currencySymbol: "CHF",
+  },
   // aud: {
   //   currencyKey: "aud",
   //   currencyName: "Australian Dollar",

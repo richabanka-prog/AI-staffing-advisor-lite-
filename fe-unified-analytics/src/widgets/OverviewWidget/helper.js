@@ -36,6 +36,11 @@ const getCurrencySign = (data) => {
 const convertNegativePercentageToPositive = (percentage) =>
   percentage.replace("-", "");
 
+const getCurrencySignForBudgetLine = (currencySign) => {
+  if(currencySign.toLowerCase() === 'chf') return `${currencySign} `;
+  return currencySign;
+}
+
 export const parseOverviewData = (data) => {
   const parsedData = [];
   const currencySign = getCurrencySign(data);
@@ -45,7 +50,7 @@ export const parseOverviewData = (data) => {
     const overviewObj = {
       title: displayKey,
       value: formatNumber(value.value),
-      unit: !!value.value ? currencySign : "",
+      unit: !!value.value ? getCurrencySignForBudgetLine(currencySign) : "",
     };
     const diffObjKey = displayKey + "_converted_diff";
     const diffObj = data[diffObjKey];

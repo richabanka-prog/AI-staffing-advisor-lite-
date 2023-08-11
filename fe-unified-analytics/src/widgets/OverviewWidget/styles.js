@@ -10,7 +10,6 @@ export const SummaryWidgetWrapper = styled.div`
 `;
 // Uncomment for react run
 export const Widget = styled.div`
-  display: flex;
   width: 100%;
   padding: 1rem 1rem;
   background: #ffffff;
@@ -40,7 +39,7 @@ export const SummaryWidgetHeader = styled.div`
 export const Label = styled.div`
   font-style: normal;
   font-weight: 600;
-  font-size: 14px;
+  font-size: 1rem;
   line-height: 24px;
   color: #374151;
 `;
@@ -82,13 +81,15 @@ export const EmptyData = styled.p`
   color: #9fa6b2;
 `;
 
-export const LabelInfo = styled.div`
+export const WidgetRight = styled.div`
   margin-left: 1.2rem;
+  width: calc(100% - 20px);
 `;
 
 export const CalulatedInfo = styled.div`
   display: flex;
   align-items: center;
+  margin-top: 2px;
 `;
 
 export const DescriptionIcon = styled.img`
@@ -119,4 +120,10 @@ export const EmptyContainer = styled.div`
     color: #9fa6b2;
     font-size: 1rem;
   }
+`;
+
+export const LabelInfo = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 `;
