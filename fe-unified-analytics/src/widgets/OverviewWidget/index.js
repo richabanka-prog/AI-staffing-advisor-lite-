@@ -27,7 +27,6 @@ const MainSummaryWidget = ({ data }) => {
     if (!data?.length) return [];
     const stats = getStats(data);
     const parsedData = parseOverviewData(stats);
-
     return parsedData;
   }, [data]);
 
@@ -48,9 +47,7 @@ const MainSummaryWidget = ({ data }) => {
                   >
                     <Label>{item.title}</Label>
                     <ValueH7Med>
-                      {item.value ? (
-                        `${item?.unit || ""}${item.value}`
-                      ) : (
+                      {item.value ? item.value : (
                         <EmptyData>No data</EmptyData>
                       )}
                     </ValueH7Med>
