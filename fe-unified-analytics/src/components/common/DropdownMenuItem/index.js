@@ -9,7 +9,7 @@ import {
 
 import { profileOptionSelected } from "../../../assets/icons";
 
-const DropdownMenuItem = ({ menuItem, onClick, isLastChild }) => {
+const DropdownMenuItem = ({ menuItem, onClick }) => {
   const [isSubMenuOpen, setIsSubMenuOpen] = useState(false);
   const [isSubMenuHovered, setIsSubMenuHovered] = useState(false);
 

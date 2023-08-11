@@ -30,7 +30,7 @@ export const formatNumberThousandSeparated = (
   if (currency === "cad" || currency === "CAD") {
     return formattedNumber.replace("CA$", "C$");
   }
-  
+
   return formattedNumber;
 };
 
