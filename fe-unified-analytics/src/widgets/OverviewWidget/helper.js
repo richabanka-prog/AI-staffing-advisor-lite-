@@ -53,7 +53,7 @@ const CURRENCY_FIELDS = ["spend", "cpa", "cpc", "cph"]
 const PERCENTAGE_FIELDS = ["cta"]
 
 const formatValueWithUnits = (key, value, currencyKey) => {
-  if (typeof value !== "number") return value
+  if (typeof value !== "number") return "N/A";
   if (CURRENCY_FIELDS.includes(key.toLowerCase())) {
     const formattedNumber = new Intl.NumberFormat("en", {
       notation: "compact",
