@@ -36,7 +36,7 @@ const MainSummaryWidget = ({ data }) => {
         <Title>Overview</Title>
         {/* <Anchor>View more</Anchor> */}
       </SummaryWidgetHeader>
-      {data.length > 0 ? (
+      {data?.length > 0 ? (
         <OverwidgetDataContainer>
           {overviewData.map((item) => (
             <Widget key={item.title}>
