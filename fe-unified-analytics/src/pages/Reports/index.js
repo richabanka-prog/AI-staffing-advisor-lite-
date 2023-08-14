@@ -40,17 +40,28 @@ import {
   JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS,
   JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
   PERFORMANCE_REPORT_LOOKER_FILTER_KEYS,
-  JOB_PERFORMANCE_REPORT_LOOKER_FILTER_KEYS
+  JOB_PERFORMANCE_REPORT_LOOKER_FILTER_KEYS,
+  UNIFIED_ANALYTICS_REPORT_MODEL,
+  UNIFIED_ANALYTICS_ORIGIN,
 } from '../../constants/AppConstants';
 import { fetchReportsMetrics } from '../../helpers/commonHelper';
 import { parseFilterExpressions } from "../../utils/helpers"
 import { JOB_PERFORMANCE_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, PERFORMANCE_REPORT_ROUTE, PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../constants/AppRoutes';
-import { getReportsDownload } from '../../services/apis';
+import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
 
 const TABS = [
   { id: 1, title: "Job performance analysis", lookId: "212", redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: JOB_PERFORMANCE_REPORT_ROUTE, dimensions: JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS },
   { id: 2, title: "Performance", lookId: "211", redirect: PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: PERFORMANCE_REPORT_ROUTE, dimensions: PERFORMANCE_REPORTS_DIMENSION_OPTIONS },
 ]
+
+const JOB_PERFORMANCE_ANALYSIS_VIEW = 'job_ip_performance_report';
+const PERFORMANCE_VIEW = 'reports_performance';
+
+const JOB_PERFORMANCE_ANALYSIS_PIVOTS = ["job_ip_performance_report.attribute"];
+const PERFORMANCE_PIVOTS = ["reports_performance.attribute"];
+
+const JOB_PERFORMANCE_ANALYSIS_DEFAULT_FIELDS = ["job_ip_performance_report.attribute_values","job_ip_performance_report.attribute","job_ip_performance_report.currency"]
+const PERFORMANCE_DEFAULT_FIELDS = ["reports_performance.attribute_values","reports_performance.attribute","reports_performance.currency"]
 
 const parseMetrics = (metrics, key) => {
   const keys = metrics.map((item, i) => ({ id: `${JSON.stringify(item)}-${i}`, name: item[key] }))
@@ -280,15 +291,6 @@ const Reports = ({
 
   if (!embedUrl) return null;
 
-  const getLookId = () => {
-    if (selectedTab === TABS[0].title) {
-      return TABS[0].lookId;
-    }
-    if (selectedTab === TABS[1].title) {
-      return TABS[1].lookId;
-    }
-  };
-
   const getCurrentFormattedDate = () => {
     const currentDate = new Date();
     const monthNames = [
@@ -318,10 +320,33 @@ const Reports = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${selectedTab} Report ` + getCurrentFormattedDate() + ".csv";
+    a.download = `${selectedTab} report ` + getCurrentFormattedDate() + ".csv";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+  };
+
+  const getModel = () => {
+    const model =
+      UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
+      UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.PRE_PROD];
+    return model;
+  };
+
+  const getView = () => {
+    const view =
+      selectedTab === TABS[0].title
+        ? JOB_PERFORMANCE_ANALYSIS_VIEW
+        : PERFORMANCE_VIEW;
+    return view;
+  };
+
+  const getPivots = () => {
+    const pivots =
+      selectedTab === TABS[0].title
+        ? JOB_PERFORMANCE_ANALYSIS_PIVOTS
+        : PERFORMANCE_PIVOTS;
+    return pivots;
   };
 
   const handleReportDownload = async () => {
@@ -330,8 +355,29 @@ const Reports = ({
         return;
       }
       setIsDownloadingReport(true);
-      const lookId = getLookId();
-      const response = await getReportsDownload(lookId);
+
+      const fields = (() => {
+        if (!!colSelections?.dimensions) {
+          return colSelections.dimensions.fields.split(",");
+        }
+        return selectedTab === TABS[0].title
+          ? JOB_PERFORMANCE_ANALYSIS_DEFAULT_FIELDS
+          : PERFORMANCE_DEFAULT_FIELDS;
+      })();
+
+      const payload = {
+        model: getModel(),
+        view: getView(),
+        pivots: getPivots(),
+        filters: {
+          ...lookFilters,
+          ...(!!colSelections?.metrics && { ...colSelections.metrics }),
+        },
+        total: false,
+        limit: -1,
+        fields,
+      };
+      const response = await getReportsDownloadUsingRunInlineQuery(payload);
       downloadCSV(response.data);
       setIsDownloadingReport(false);
     } catch (error) {

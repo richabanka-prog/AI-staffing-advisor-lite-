@@ -1246,10 +1246,16 @@ export const JOB_PERFORMANCE_REPORT_FILTERS = [
 ]
 
 export const UNIFIED_ANALYTICS_ORIGIN = {
-  STAGING: "https://analytics.joveo.com",
+  STAGING: "https://analytics.staging.joveo.com",
   PRE_PROD: "https://analytics.prod.joveo.com",
   PROD: "https://analytics.joveo.com",
 };
+
+export const UNIFIED_ANALYTICS_REPORT_MODEL = {
+  [UNIFIED_ANALYTICS_ORIGIN.STAGING]: "ui_client_dashboard_stage",
+  [UNIFIED_ANALYTICS_ORIGIN.PRE_PROD]: "ui_client_dashboard_pre_prod",
+  [UNIFIED_ANALYTICS_ORIGIN.PROD]: "ui_client_dashboard_prod",
+}
 
 export const VIEW_MORE_LOOKML_ID = {
   [UNIFIED_ANALYTICS_ORIGIN.STAGING]: "208",

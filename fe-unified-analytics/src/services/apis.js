@@ -46,19 +46,15 @@ export const getEntityCount = (payload, pageType) => {
 };
 
 export const getReportsMetrics = (payload) => {
-  return lookerApiClient.post(
-    "queries/run/json",
-    payload,
-    {
-      headers: {
-        Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN)
-      }
-    }
-  );
+  return lookerApiClient.post("queries/run/json", payload, {
+    headers: {
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+    },
+  });
 };
 
-export const getReportsDownload = (lookId) => {
-  return lookerApiClient.get(`looks/${lookId}/run/csv?limit=-1`, {
+export const getReportsDownloadUsingRunInlineQuery = (payload) => {
+  return lookerApiClient.post("queries/run/csv", payload, {
     headers: {
       Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
     },
@@ -71,8 +67,8 @@ export const getSuggestions = (field, params) => {
     {
       params,
       headers: {
-        Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN)
-      }
+        Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+      },
     }
   );
 };
