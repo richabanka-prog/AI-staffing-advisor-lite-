@@ -48,7 +48,7 @@ const ColumnSelection = ({
     }
   }, [selections])
 
-  const disabled = selectedDimensions.length === 0 || selectedMetrics.length === 0
+  const disabled = selectedDimensions.length === 0 || selectedMetrics.length === 0 || !metrics?.length
 
   return (
     <ColumnSelectionContainer>

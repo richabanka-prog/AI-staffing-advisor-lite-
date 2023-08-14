@@ -24,17 +24,15 @@ import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, LOOKER_FILTER_KEYS, formatDate } f
 import { parseFilterExpressions } from "../../utils/helpers"
 
 function MainContent({
-  id,
   embedURL,
   lookerFilter,
   localWidgetFilters,
   username,
-  isFilterUpdated,
-  setIsFilterUpdated,
   entityCountData,
   showPublisherFilter,
   viewMoreDb,
-  dashboards
+  dashboards,
+  setLookerFilter
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
   const [selectedDate, setSelectedDate] = useState(null);
@@ -64,7 +62,6 @@ function MainContent({
         toEndDate = dateOption.getDateFilterStringTillEnd();
       }
     }
-    setIsFilterUpdated(true);
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
       Date: date,
@@ -148,13 +145,12 @@ function MainContent({
         disabled={isDbLoading}
       />
       <EmbeddedDashboard
-        id={id}
         embedURL={embedURL}
         lookerFilter={lookerFilter}
         localWidgetFilters={localFilters}
-        isFilterUpdated={isFilterUpdated}
         advancedFilters={advancedFilters}
         onDbLoad={toggleDbLoad}
+        setLookerFilter={setLookerFilter}
       />
       {isDialogOpen && (
         <Modal onClose={() => toggleDialog(false)}>

@@ -8,6 +8,7 @@ import {
 } from './styles'
 
 import Loader from '../../../components/common/Loader'
+import { JOB_PERFORMANCE_COLUMN_DEFAULTS } from '../../../constants/AppConstants';
 
 const JobPerformanceReport = ({
   lookFilters,
@@ -46,12 +47,12 @@ const JobPerformanceReport = ({
           "job_ip_performance_report.currency_rate": currency,
           ...lookFilters,
           // "job_ip_performance_report.publisher_bid_type": "CPC",
-          ...((!!columnSelections?.metrics) && { ...columnSelections.metrics }),
+          ...((!!columnSelections?.metrics) ? { ...columnSelections.metrics } : { ...JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics.looker }),
           // "job_ip_performance_report.attribute": "CPA,CPC,CTA",
         })
         .withParams({
           show_title: false,
-          ...((!!columnSelections?.dimensions) && { ...columnSelections.dimensions }),
+          ...((!!columnSelections?.dimensions) ? { ...columnSelections.dimensions } : { ...JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions.looker }),
           // "fields": "job_ip_performance_report.attribute_values,job_ip_performance_report.attribute,job_ip_performance_report.joveo_state,job_ip_performance_report.joveo_city",
           "pivots": "job_ip_performance_report.attribute"
         })

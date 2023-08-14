@@ -19,7 +19,7 @@ const DataTable = ({
   columns: cols,
   searchText,
   page,
-  onPageChange
+  onPageCountChange
 }) => {
   const [columns, setColumns] = useState([])
   const [sorting, setSorting] = useState([])
@@ -113,6 +113,11 @@ const DataTable = ({
   useEffect(() => {
     setColumns(cols)
   }, [cols])
+
+  useEffect(() => {
+    const pageCount = table.getPageCount()
+    onPageCountChange(pageCount)
+  }, [table.getPageCount()])
 
   return (
     <TableContainer>

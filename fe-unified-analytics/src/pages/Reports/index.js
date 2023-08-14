@@ -43,6 +43,8 @@ import {
   JOB_PERFORMANCE_REPORT_LOOKER_FILTER_KEYS,
   UNIFIED_ANALYTICS_REPORT_MODEL,
   UNIFIED_ANALYTICS_ORIGIN,
+  CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS,
+  JOB_PERFORMANCE_COLUMN_DEFAULTS
 } from '../../constants/AppConstants';
 import { fetchReportsMetrics } from '../../helpers/commonHelper';
 import { parseFilterExpressions } from "../../utils/helpers"
@@ -50,8 +52,8 @@ import { JOB_PERFORMANCE_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, 
 import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
 
 const TABS = [
+  { id: 2, title: "Campaign Performance", lookId: "211", redirect: PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: PERFORMANCE_REPORT_ROUTE, dimensions: PERFORMANCE_REPORTS_DIMENSION_OPTIONS },
   { id: 1, title: "Job performance analysis", lookId: "212", redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: JOB_PERFORMANCE_REPORT_ROUTE, dimensions: JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS },
-  { id: 2, title: "Performance", lookId: "211", redirect: PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: PERFORMANCE_REPORT_ROUTE, dimensions: PERFORMANCE_REPORTS_DIMENSION_OPTIONS },
 ]
 
 const JOB_PERFORMANCE_ANALYSIS_VIEW = 'job_ip_performance_report';
@@ -60,8 +62,8 @@ const PERFORMANCE_VIEW = 'reports_performance';
 const JOB_PERFORMANCE_ANALYSIS_PIVOTS = ["job_ip_performance_report.attribute"];
 const PERFORMANCE_PIVOTS = ["reports_performance.attribute"];
 
-const JOB_PERFORMANCE_ANALYSIS_DEFAULT_FIELDS = ["job_ip_performance_report.attribute_values","job_ip_performance_report.attribute","job_ip_performance_report.currency"]
-const PERFORMANCE_DEFAULT_FIELDS = ["reports_performance.attribute_values","reports_performance.attribute","reports_performance.currency"]
+const JOB_PERFORMANCE_ANALYSIS_DEFAULT_FIELDS = ["job_ip_performance_report.attribute_values", "job_ip_performance_report.attribute", "job_ip_performance_report.currency"]
+const PERFORMANCE_DEFAULT_FIELDS = ["reports_performance.attribute_values", "reports_performance.attribute", "reports_performance.currency"]
 
 const parseMetrics = (metrics, key) => {
   const keys = metrics.map((item, i) => ({ id: `${JSON.stringify(item)}-${i}`, name: item[key] }))
@@ -88,6 +90,30 @@ const parseMetrics = (metrics, key) => {
   return finalMetrics
 }
 
+const getCurrentFormattedDate = () => {
+  const currentDate = new Date();
+  const monthNames = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ];
+
+  const day = String(currentDate.getDate()).padStart(2, "0");
+  const month = monthNames[currentDate.getMonth()];
+  const year = currentDate.getFullYear();
+
+  return `${day}-${month}-${year}`;
+}
+
 const Reports = ({
   embedUrl,
   currency,
@@ -109,7 +135,7 @@ const Reports = ({
   async function getMetrics() {
     let payload = null
     let parseKey = ""
-    if (location.pathname === TABS[0].route) {
+    if (location.pathname === TABS[1].route) {
       payload = {
         "model": "ui_client_dashboard_prod",
         "view": "job_ip_performance_report_2",
@@ -138,7 +164,7 @@ const Reports = ({
     console.log("In date change reports", date);
     setSelectedDate(date)
     let filterKey = ""
-    if (selectedTab === TABS[0].title) {
+    if (selectedTab === TABS[1].title) {
       filterKey = JOB_PERFORMANCE_REPORT_FILTERS.find(item => item.key === "date").filter
     } else {
       filterKey = PERFORMANCE_REPORT_FILTERS.find(item => item.key === "date").filter
@@ -154,7 +180,7 @@ const Reports = ({
     const d = columns.dimensions.flatMap(item => item.options.map(i => i.key))
     console.log({ m, d })
     let combined = null
-    if (selectedTab === TABS[0].title) {
+    if (selectedTab === TABS[1].title) {
       combined = {
         "metrics": {
           [JOB_PERFORMANCE_REPORT_FILTERS.find(item => item.key === "metrics").filter]: m.join(",")
@@ -180,7 +206,7 @@ const Reports = ({
   const handleFilterSelection = (filters) => {
     console.log("filter selection", { filters })
     setAdvancedFilters(filters)
-    if (selectedTab === TABS[0].title) {
+    if (selectedTab === TABS[1].title) {
       if (!!filters?.length) {
         const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS) }), {})
         console.log({ combined })
@@ -230,6 +256,14 @@ const Reports = ({
     return dimensions.filter(dimensionOption => dimensionOption.title.toLowerCase() !== 'publisher')
   }, [location, showPublisherFilter])
 
+  const columnsSelected = useMemo(() => {
+    if (!!columnSelections?.dimensions?.length && !!columnSelections?.metrics?.length) return columnSelections
+    return {
+      dimensions: selectedTab === TABS[0].title ? CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions.ui : JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions.ui,
+      metrics: selectedTab === TABS[0].title ? CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics.ui : JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics.ui,
+    }
+  }, [columnSelections, selectedTab])
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -259,8 +293,7 @@ const Reports = ({
       [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currency = "",
       // [LOOKER_FILTER_KEYS.DATE]: date = "",
     } = params || {};
-    if (selectedTab === TABS[0].title) {
-
+    if (selectedTab === TABS[1].title) {
       setLookFilters(lf => ({
         // ...lf,
         [JOB_PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
@@ -286,34 +319,8 @@ const Reports = ({
 
   useEffect(() => {
     const tab = TABS.find(item => item.route === location.pathname)
-    setSelectedTab(tab?.title || TABS[1].title)
+    setSelectedTab(tab?.title || TABS[0].title)
   }, [location])
-
-  if (!embedUrl) return null;
-
-  const getCurrentFormattedDate = () => {
-    const currentDate = new Date();
-    const monthNames = [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec",
-    ];
-
-    const day = String(currentDate.getDate()).padStart(2, "0");
-    const month = monthNames[currentDate.getMonth()];
-    const year = currentDate.getFullYear();
-
-    return `${day}-${month}-${year}`;
-  }
 
   const downloadCSV = (csvText) => {
     const blob = new Blob([csvText], { type: "text/csv" });
@@ -383,7 +390,7 @@ const Reports = ({
         filters: {
           ...lookFilters,
           ...(!!colSelections?.metrics && { ...colSelections.metrics }),
-          
+
           ...getDateFilter()
         },
         total: false,
@@ -415,11 +422,18 @@ const Reports = ({
     );
   };
 
+  if (!embedUrl) return null;
+
   return (
     <ReportsContainer>
       <TabContainer>
         <Tab options={TABS} selected={selectedTab} onTabChange={setSelectedTab} />
-        <DownloadReport onClick={handleReportDownload} >{getDownloadButtonText()}</DownloadReport>
+        <DownloadReport
+          onClick={handleReportDownload}
+          disabled={isLoading}
+        >
+          {getDownloadButtonText()}
+        </DownloadReport>
       </TabContainer>
       <Content>
         <FilterContainer>
@@ -480,7 +494,7 @@ const Reports = ({
             <ColumnSelection
               dimensions={dimensions}
               metrics={metricKeys}
-              selections={columnSelections}
+              selections={columnsSelected}
               onSubmit={handleColumnSelection}
               onClose={() => {
                 toggleColumnSelection(false)

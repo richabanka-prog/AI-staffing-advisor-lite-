@@ -127,7 +127,7 @@ export const DownloadReport = styled.button`
   justify-content: center;
   align-items: center;
   margin-right: 1.5rem;
-  cursor: pointer;
+  cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
   transition: all 0.3s ease;
 
   .buttonTextContainer {

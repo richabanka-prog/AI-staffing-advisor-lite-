@@ -11,8 +11,6 @@ const NavBar = ({
   lookerFilter,
   username,
   dashboards,
-  setIsFilterUpdated,
-  setLookerFilter,
   supportedCurrencies,
   primaryCurrency,
   timezone,
@@ -29,7 +27,6 @@ const NavBar = ({
           hierarchyData={hierarchyData}
           lookerFilter={lookerFilter}
           dashboards={dashboards}
-          setIsFilterUpdated={setIsFilterUpdated}
         />
       ) : null}
       {!!username ? (
@@ -37,7 +34,6 @@ const NavBar = ({
           <ProfileLogo
             username={username}
             lookerFilter={lookerFilter}
-            setLookerFilter={setLookerFilter}
             supportedCurrencies={supportedCurrencies}
             primaryCurrency={primaryCurrency}
             timezone={timezone}

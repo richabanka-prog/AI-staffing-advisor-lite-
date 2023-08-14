@@ -4,7 +4,6 @@ import { useSearchParams, Route, Routes, Outlet, useLocation } from "react-route
 import NavBar from "../NavBar";
 import MainContent from "../MainContent";
 import Loader from "../common/Loader";
-import ViewMore from "../ViewMore";
 import Sidebar from "../Sidebar"
 
 import {
@@ -49,7 +48,6 @@ function MainApp() {
   const [hierarchyData, setHierarchyData] = useState(null);
   const [dashboards, setDashboards] = useState(null);
   const [isDataLoaded, toggleDataLoaded] = useState(false)
-  const [isFilterUpdated, setIsFilterUpdated] = useState(false);
   const [lookerFilter, setLookerFilter] = useState(null);
   const [username, setUsername] = useState("");
   const [localWidgetFilters, setLocalWidgetFilters] = useState(null);
@@ -67,7 +65,6 @@ function MainApp() {
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
   } = lookerFilter || {};
-
 
   async function getEmbeddedURL(params) {
     const paramsToPass = {
@@ -137,11 +134,6 @@ function MainApp() {
         await getEmbeddedURL(params);
         toggleDataLoaded(true);
         await getHierarchyData();
-        if (Object.keys(params).length > 0) {
-          setLookerFilter({
-            ...params,
-          });
-        }
       } catch (error) {
         console.log(error);
       } finally {
@@ -190,7 +182,6 @@ function MainApp() {
     setLookerFilter({
       ...params,
     });
-    setIsFilterUpdated(true);
     setLocalWidgetFilters(null);
   }, [searchParams, dashboards]);
 
@@ -282,8 +273,6 @@ function MainApp() {
         lookerFilter={lookerFilter}
         username={username}
         dashboards={dashboards}
-        setIsFilterUpdated={setIsFilterUpdated}
-        setLookerFilter={setLookerFilter}
         supportedCurrencies={supportedCurrencies}
         primaryCurrency={primaryCurrency}
         timezone={timezone}
@@ -303,12 +292,11 @@ function MainApp() {
               lookerFilter={lookerFilter}
               localWidgetFilters={localWidgetFilters}
               username={username}
-              isFilterUpdated={isFilterUpdated}
-              setIsFilterUpdated={setIsFilterUpdated}
               entityCountData={entityCountData}
               showPublisherFilter={showPublisherFilter}
               viewMoreDb={viewMoreDb}
               dashboards={dashboards}
+              setLookerFilter={setLookerFilter}
             />} />
           </Routes>
           {

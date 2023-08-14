@@ -27,7 +27,6 @@ import { getCurrencySymbolImg } from "./helper";
 const ProfileLogo = ({
   username,
   lookerFilter,
-  setLookerFilter,
   supportedCurrencies,
   primaryCurrency,
   timezone,
@@ -80,10 +79,6 @@ const ProfileLogo = ({
   };
 
   const handleUpdateCurrency = (currencyKey) => {
-    setLookerFilter({
-      ...lookerFilter,
-      [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currencyKey,
-    });
     setIsOpen(!isOpen);
 
     setSearchParams({

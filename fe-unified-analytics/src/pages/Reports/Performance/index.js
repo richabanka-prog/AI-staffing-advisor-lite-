@@ -8,6 +8,7 @@ import {
 } from './styles'
 
 import Loader from '../../../components/common/Loader'
+import { CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS } from '../../../constants/AppConstants';
 
 const PerformanceReport = ({
   currency,
@@ -36,7 +37,7 @@ const PerformanceReport = ({
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
       console.log("Applying filters", lookFilters)
-      console.log("Columns selected", columnSelections?.dimensions, columnSelections?.metrics)
+      console.log("Columns selected", columnSelections, columnSelections)
       console.time("perf::look:init")
       toggleLoading(true)
       onLookLoad(true)
@@ -45,12 +46,12 @@ const PerformanceReport = ({
         .withFilters({
           "reports_performance.currency_rate": currency,
           ...lookFilters,
-          ...((!!columnSelections?.metrics) && { ...columnSelections.metrics }),
+          ...((!!columnSelections?.metrics) ? { ...columnSelections.metrics } : { ...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics.looker }),
           // "reports_performance.attribute": "CPA,CPC,Spend,Applies,CTA",
         })
         .withParams({
           show_title: false,
-          ...((!!columnSelections?.dimensions) && { ...columnSelections.dimensions }),
+          ...((!!columnSelections?.dimensions) ? { ...columnSelections.dimensions } : { ...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions.looker }),
           // "fields": "reports_performance.attribute_values,reports_performance.attribute,reports_performance.client",
           "pivots": "reports_performance.attribute"
         })

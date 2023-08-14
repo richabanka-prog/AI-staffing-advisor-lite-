@@ -18,6 +18,7 @@ const ReportsTableWidget = ({
 }) => {
   const [searchText, setSearchText] = useState("")
   const [page, setPage] = useState(1)
+  const [pageCount, setPageCount] = useState(0)
 
   const columns = useMemo(() => {
     if (!dimensions?.length || !metrics?.length || !config || !data?.length) return []
@@ -59,13 +60,6 @@ const ReportsTableWidget = ({
     ]
   }, [dimensions, metrics, config, data])
 
-  const pageCount = useMemo(() => {
-    if (data?.length) {
-      return Math.ceil(data.length / 10) || 1;
-    }
-    return 0;
-  }, [data]);
-
   useEffect(() => {
     if (!!dimensions?.length && !!metrics?.length && !!config) {
       onLoad()
@@ -89,7 +83,12 @@ const ReportsTableWidget = ({
       {
         !!data?.length && (
           <>
-            <DataTable data={data} columns={columns} searchText={searchText} page={page} onPageChange={(page) => console.log({ page })} />
+            <DataTable
+              data={data}
+              columns={columns}
+              searchText={searchText}
+              page={page}
+              onPageCountChange={setPageCount} />
             {
               (!!config?.pagination && pageCount > 0) && (
                 <PaginationContainer>
