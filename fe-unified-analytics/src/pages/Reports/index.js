@@ -349,6 +349,17 @@ const Reports = ({
     return pivots;
   };
 
+  const getDateFilter = () => {
+    if (selectedTab === TABS[0].title) {
+      return {
+        "job_ip_performance_report.date_filter": selectedDate || "this month",
+      };
+    }
+    return {
+      "reports_performance.date_filter": selectedDate || "this month",
+    };
+  };
+
   const handleReportDownload = async () => {
     try {
       if (!selectedTab) {
@@ -372,6 +383,8 @@ const Reports = ({
         filters: {
           ...lookFilters,
           ...(!!colSelections?.metrics && { ...colSelections.metrics }),
+          
+          ...getDateFilter()
         },
         total: false,
         limit: -1,
