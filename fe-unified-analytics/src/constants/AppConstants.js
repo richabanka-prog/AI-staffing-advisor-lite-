@@ -1309,60 +1309,7 @@ export const CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS = {
     looker: {
       "reports_performance.attribute": "Spend,Clicks,CPC,CTA,Applies,CPA,Hires,CPH"
     },
-    ui: [
-      {
-        "title": "Spend",
-        "options": [
-          {
-            "id": "{\"reports_performance_2.attribute\":\"Spend\"}-30",
-            "name": "Spend"
-          }
-        ]
-      },
-      {
-        "title": "Applies",
-        "options": [
-          {
-            "id": "{\"reports_performance_2.attribute\":\"Applies\"}-1",
-            "name": "Applies"
-          },
-          {
-            "id": "{\"reports_performance_2.attribute\":\"CPA\"}-6",
-            "name": "CPA"
-          }
-        ]
-      },
-      {
-        "title": "Clicks",
-        "options": [
-          {
-            "id": "{\"reports_performance_2.attribute\":\"Clicks\"}-11",
-            "name": "Clicks"
-          },
-          {
-            "id": "{\"reports_performance_2.attribute\":\"CTA\"}-9",
-            "name": "CTA"
-          },
-          {
-            "id": "{\"reports_performance_2.attribute\":\"CPC\"}-7",
-            "name": "CPC"
-          }
-        ]
-      },
-      {
-        "title": "Hires",
-        "options": [
-          {
-            "id": "{\"reports_performance_2.attribute\":\"CPH\"}-8",
-            "name": "CPH"
-          },
-          {
-            "id": "{\"reports_performance_2.attribute\":\"Hires\"}-18",
-            "name": "Hires"
-          }
-        ]
-      }
-    ]
+    ui: ["Spend", "Applies", "CPA", "Clicks", "CTA", "CPC", "Hires", "CPH"]
   }
 }
 
@@ -1393,59 +1340,6 @@ export const JOB_PERFORMANCE_COLUMN_DEFAULTS = {
     looker: {
       "job_ip_performance_report.attribute": "Spend,Clicks,CPC,CTA,CPA,Applies,Hires,CPH"
     },
-    ui: [
-      {
-        "title": "Spend",
-        "options": [
-          {
-            "id": "{\"job_ip_performance_report_2.attribute\":\"Spend\"}-25",
-            "name": "Spend"
-          }
-        ]
-      },
-      {
-        "title": "Applies",
-        "options": [
-          {
-            "id": "{\"job_ip_performance_report_2.attribute\":\"CPA\"}-4",
-            "name": "CPA"
-          },
-          {
-            "id": "{\"job_ip_performance_report_2.attribute\":\"Applies\"}-1",
-            "name": "Applies"
-          }
-        ]
-      },
-      {
-        "title": "Clicks",
-        "options": [
-          {
-            "id": "{\"job_ip_performance_report_2.attribute\":\"CTA\"}-6",
-            "name": "CTA"
-          },
-          {
-            "id": "{\"job_ip_performance_report_2.attribute\":\"CPC\"}-5",
-            "name": "CPC"
-          },
-          {
-            "id": "{\"job_ip_performance_report_2.attribute\":\"Clicks\"}-8",
-            "name": "Clicks"
-          }
-        ]
-      },
-      {
-        "title": "Hires",
-        "options": [
-          {
-            "id": "{\"job_ip_performance_report_2.attribute\":\"Hires\"}-13",
-            "name": "Hires"
-          },
-          {
-            "id": "{\"job_ip_performance_report_2.attribute\":\"CPH\"}-8",
-            "name": "CPH"
-          },
-        ]
-      }
-    ]
+    ui: ["Spend", "Applies", "CPA", "Clicks", "CTA", "CPC", "Hires", "CPH"]
   }
 }

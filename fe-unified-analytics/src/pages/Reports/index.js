@@ -258,11 +258,21 @@ const Reports = ({
 
   const columnsSelected = useMemo(() => {
     if (!!columnSelections?.dimensions?.length && !!columnSelections?.metrics?.length) return columnSelections
+    if (!metricKeys?.length) return columnSelections
+    const metrics = []
+    const type = selectedTab === TABS[0].title ? CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics.ui : JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics.ui
+    metricKeys.forEach(item => {
+      const section = type.some(metric => item.options.some(opt => opt.name === metric))
+      if (section) {
+        const options = item.options.filter(option => type.includes(option.name))
+        metrics.push({ ...item, options })
+      }
+    })
     return {
       dimensions: selectedTab === TABS[0].title ? CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions.ui : JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions.ui,
-      metrics: selectedTab === TABS[0].title ? CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics.ui : JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics.ui,
+      metrics
     }
-  }, [columnSelections, selectedTab])
+  }, [columnSelections, selectedTab, dimensions, metricKeys])
 
   useEffect(() => {
     const fetchData = async () => {
