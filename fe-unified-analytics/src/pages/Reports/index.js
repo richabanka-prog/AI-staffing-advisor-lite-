@@ -372,9 +372,11 @@ const Reports = ({
         "job_ip_performance_report.date_filter": selectedDate || "this month",
       };
     }
-    return {
-      "reports_performance.date_filter": selectedDate || "this month",
-    };
+    if (selectedTab === TABS[1].title) {
+      return {
+        "reports_performance.date_filter": selectedDate || "this month",
+      };
+    }
   };
 
   const handleReportDownload = async () => {
@@ -407,6 +409,7 @@ const Reports = ({
         limit: -1,
         fields,
       };
+      console.log('selectedTab payload', payload);
       const response = await getReportsDownloadUsingRunInlineQuery(payload);
       downloadCSV(response.data);
       setIsDownloadingReport(false);
@@ -433,6 +436,19 @@ const Reports = ({
   };
 
   if (!embedUrl) return null;
+  
+  console.log(
+    "selectedTab",
+    selectedTab,
+    "TABS[0].title",
+    TABS[0].title,
+    "TABS[1].title",
+    TABS[1].title,
+    'TABS[0].title === selectedTab',
+    TABS[0].title === selectedTab,
+    'TABS[1].title === selectedTab',
+    TABS[1].title === selectedTab
+  );
 
   return (
     <ReportsContainer>
