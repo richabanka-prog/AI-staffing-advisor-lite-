@@ -35,6 +35,21 @@ const ColumnSelection = ({
     setSelectedMetrics([])
   }
 
+  const handleDimensionSelection = (dimens) => {
+    const doesDateExist = dimens?.find(item => item.title === "Date")
+    if (!doesDateExist) {
+      setSelectedDimensions(dimens)
+    } else {
+      const prevDate = selectedDimensions.find(item => item.title === "Date")
+      if (!prevDate) {
+        setSelectedDimensions(dimens)
+      } else {
+        const options = doesDateExist.options.filter(item => item.name !== selectedDimensions.find(item => item.title === "Date").options[0].name)
+        setSelectedDimensions([...dimens.filter(item => item.title !== "Date"), { ...doesDateExist, options }])
+      }
+    }
+  }
+
   useEffect(() => {
     if (!!selections?.dimensions?.length) {
       setSelectedDimensions(selections.dimensions)
@@ -63,7 +78,7 @@ const ColumnSelection = ({
           value={selectedDimensions}
           title="Dimensions"
           max={3}
-          onChange={(dimension) => setSelectedDimensions(dimension)}
+          onChange={handleDimensionSelection}
         />
         <MultiselectList
           type="metric"
