@@ -4,11 +4,10 @@ import { LookerEmbedSDK } from '@looker/embed-sdk';
 import {
   LoaderContainer,
   ReportsTableContainer,
-  HeaderMask
 } from './styles'
 
 import Loader from '../../../components/common/Loader'
-import { CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS } from '../../../constants/AppConstants';
+import { CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS, CAMPAIGN_PERFORMANCE_REPORT_LOOKML_ID, UNIFIED_ANALYTICS_ORIGIN } from '../../../constants/AppConstants';
 
 const PerformanceReport = ({
   currency,
@@ -37,22 +36,26 @@ const PerformanceReport = ({
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
       console.log("Applying filters", lookFilters)
-      console.log("Columns selected", columnSelections, columnSelections)
+      const metrics = !!columnSelections?.metrics ? { ...columnSelections.metrics } : { ...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics.looker }
+      const dimensions = !!columnSelections?.dimensions ? { ...columnSelections.dimensions } : { ...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions.looker }
+      console.log("Columns selected", { dimensions, metrics })
       console.time("perf::look:init")
       toggleLoading(true)
       onLookLoad(true)
+      const lookMlId = CAMPAIGN_PERFORMANCE_REPORT_LOOKML_ID[window.location.origin] || CAMPAIGN_PERFORMANCE_REPORT_LOOKML_ID[UNIFIED_ANALYTICS_ORIGIN.STAGING]
+      console.log({ lookMlId })
       LookerEmbedSDK.init(lookerUrl);
-      LookerEmbedSDK.createLookWithId("211")
+      LookerEmbedSDK.createLookWithId(lookMlId)
         .withFilters({
           "reports_performance.currency_rate": currency,
           ...lookFilters,
-          ...((!!columnSelections?.metrics) ? { ...columnSelections.metrics } : { ...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics.looker }),
-          // "reports_performance.attribute": "CPA,CPC,Spend,Applies,CTA",
+          ...metrics,
+          // "reports_performance.attribute": "Spend",
         })
         .withParams({
           show_title: false,
-          ...((!!columnSelections?.dimensions) ? { ...columnSelections.dimensions } : { ...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions.looker }),
-          // "fields": "reports_performance.attribute_values,reports_performance.attribute,reports_performance.client",
+          ...dimensions,
+          // "fields": "reports_performance.campaign,reports_performance.attribute_values,reports_performance.attribute,reports_performance.currency",
           "pivots": "reports_performance.attribute"
         })
         .appendTo(document.getElementById("performance-reports-table-look"))
@@ -106,9 +109,7 @@ const PerformanceReport = ({
       }
       {
         canShowIframe && (
-          <ReportsTableContainer id="performance-reports-table-look" setupDone={isLookSetupDone}>
-            {/* <HeaderMask setupDone={setupDone} /> */}
-          </ReportsTableContainer>
+          <ReportsTableContainer id="performance-reports-table-look" setupDone={isLookSetupDone} />
         )
       }
     </>

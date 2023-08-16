@@ -4,11 +4,10 @@ import { LookerEmbedSDK } from '@looker/embed-sdk';
 import {
   LoaderContainer,
   ReportsTableContainer,
-  HeaderMask
 } from './styles'
 
 import Loader from '../../../components/common/Loader'
-import { JOB_PERFORMANCE_COLUMN_DEFAULTS } from '../../../constants/AppConstants';
+import { JOB_IP_PERFORMANCE_REPORT_LOOKML_ID, JOB_PERFORMANCE_COLUMN_DEFAULTS, UNIFIED_ANALYTICS_ORIGIN } from '../../../constants/AppConstants';
 
 const JobPerformanceReport = ({
   lookFilters,
@@ -37,23 +36,27 @@ const JobPerformanceReport = ({
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
       console.log("Applying filters", lookFilters)
-      console.log("Columns selected", columnSelections?.dimensions, columnSelections?.metrics)
+      const metrics = !!columnSelections?.metrics ? { ...columnSelections.metrics } : { ...JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics.looker }
+      const dimensions = !!columnSelections?.dimensions ? { ...columnSelections.dimensions } : { ...JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions.looker }
+      console.log("Columns selected", { dimensions, metrics })
       console.time("perf::look:init")
       toggleLoading(true)
       onLookLoad(true)
+      const lookMlId = JOB_IP_PERFORMANCE_REPORT_LOOKML_ID[window.location.origin] || JOB_IP_PERFORMANCE_REPORT_LOOKML_ID[UNIFIED_ANALYTICS_ORIGIN.STAGING]
+      console.log({ lookMlId })
       LookerEmbedSDK.init(lookerUrl);
-      LookerEmbedSDK.createLookWithId("212")
+      LookerEmbedSDK.createLookWithId(lookMlId)
         .withFilters({
           "job_ip_performance_report.currency_rate": currency,
           ...lookFilters,
-          // "job_ip_performance_report.publisher_bid_type": "CPC",
-          ...((!!columnSelections?.metrics) ? { ...columnSelections.metrics } : { ...JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics.looker }),
-          // "job_ip_performance_report.attribute": "CPA,CPC,CTA",
+          ...metrics,
+          // "job_ip_performance_report.attribute": "Spend,Clicks",
         })
         .withParams({
           show_title: false,
-          ...((!!columnSelections?.dimensions) ? { ...columnSelections.dimensions } : { ...JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions.looker }),
-          // "fields": "job_ip_performance_report.attribute_values,job_ip_performance_report.attribute,job_ip_performance_report.joveo_state,job_ip_performance_report.joveo_city",
+          ...dimensions,
+          // "fields": "job_ip_performance_report.job_title,job_ip_performance_report.job_ref_number,job_ip_performance_report.device_type,job_ip_performance_report.attribute_values,job_ip_performance_report.attribute,job_ip_performance_report.currency",
+          // "fields": "job_ip_performance_report.attribute_values,job_ip_performance_report.attribute,job_ip_performance_report.currency,job_ip_performance_report.joveo_state,job_ip_performance_report.joveo_city,job_ip_performance_report.client",
           "pivots": "job_ip_performance_report.attribute"
         })
         .appendTo(document.getElementById("job-performance-reports-table-look"))
@@ -121,9 +124,7 @@ const JobPerformanceReport = ({
       }
       {
         canShowIframe && (
-          <ReportsTableContainer id="job-performance-reports-table-look" setupDone={isLookSetupDone}>
-            {/* <HeaderMask setupDone={setupDone} /> */}
-          </ReportsTableContainer>
+          <ReportsTableContainer id="job-performance-reports-table-look" setupDone={isLookSetupDone} />
         )
       }
     </>
