@@ -52,8 +52,8 @@ import { JOB_PERFORMANCE_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, 
 import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
 
 const TABS = [
-  { id: 1, title: "Job performance analysis", lookId: "212", redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: JOB_PERFORMANCE_REPORT_ROUTE, dimensions: JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS },
   { id: 2, title: "Campaign Performance", lookId: "211", redirect: PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: PERFORMANCE_REPORT_ROUTE, dimensions: PERFORMANCE_REPORTS_DIMENSION_OPTIONS },
+  { id: 1, title: "Job performance analysis", lookId: "212", redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: JOB_PERFORMANCE_REPORT_ROUTE, dimensions: JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS },
 ]
 
 const JOB_PERFORMANCE_ANALYSIS_VIEW = 'job_ip_performance_report';
@@ -353,30 +353,28 @@ const Reports = ({
   const getView = () => {
     const view =
       selectedTab === TABS[0].title
-        ? JOB_PERFORMANCE_ANALYSIS_VIEW
-        : PERFORMANCE_VIEW;
+        ? PERFORMANCE_VIEW
+        :  JOB_PERFORMANCE_ANALYSIS_VIEW;
     return view;
   };
 
   const getPivots = () => {
     const pivots =
       selectedTab === TABS[0].title
-        ? JOB_PERFORMANCE_ANALYSIS_PIVOTS
-        : PERFORMANCE_PIVOTS;
+        ? PERFORMANCE_PIVOTS
+        :  JOB_PERFORMANCE_ANALYSIS_PIVOTS;
     return pivots;
   };
 
   const getDateFilter = () => {
     if (selectedTab === TABS[0].title) {
       return {
-        "job_ip_performance_report.date_filter": selectedDate || "this month",
-      };
-    }
-    if (selectedTab === TABS[1].title) {
-      return {
         "reports_performance.date_filter": selectedDate || "this month",
       };
     }
+    return {
+      "job_ip_performance_report.date_filter": selectedDate || "this month",
+    };
   };
 
   const handleReportDownload = async () => {
@@ -391,8 +389,8 @@ const Reports = ({
           return colSelections.dimensions.fields.split(",");
         }
         return selectedTab === TABS[0].title
-          ? JOB_PERFORMANCE_ANALYSIS_DEFAULT_FIELDS
-          : PERFORMANCE_DEFAULT_FIELDS;
+        ? PERFORMANCE_DEFAULT_FIELDS
+        : JOB_PERFORMANCE_ANALYSIS_DEFAULT_FIELDS;
       })();
 
       const payload = {
@@ -402,7 +400,6 @@ const Reports = ({
         filters: {
           ...lookFilters,
           ...(!!colSelections?.metrics && { ...colSelections.metrics }),
-
           ...getDateFilter()
         },
         total: false,
