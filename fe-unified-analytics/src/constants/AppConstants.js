@@ -360,7 +360,7 @@ export const LOOKER_FILTER_KEYS = {
   JOB_GROUP_ID: "jobgroupId",
   DASHBOARD_ID: "dashboardId",
   CURRENCY_RATE: "currencyRate",
-  DATE: "date"
+  DATE: "Date"
 };
 
 export const PERFORMANCE_REPORT_LOOKER_FILTER_KEYS = {

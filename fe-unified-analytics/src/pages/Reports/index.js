@@ -1,6 +1,12 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, Route, Routes, Outlet, Navigate, useLocation } from "react-router-dom";
-import { LookerEmbedSDK } from '@looker/embed-sdk';
+import {
+  parse,
+  startOfWeek,
+  startOfMonth,
+  endOfMonth,
+  endOfWeek,
+} from "date-fns";
 
 import {
   ReportsContainer,
@@ -44,7 +50,9 @@ import {
   UNIFIED_ANALYTICS_REPORT_MODEL,
   UNIFIED_ANALYTICS_ORIGIN,
   CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS,
-  JOB_PERFORMANCE_COLUMN_DEFAULTS
+  JOB_PERFORMANCE_COLUMN_DEFAULTS,
+  DATE_OPTIONS,
+  formatDate
 } from '../../constants/AppConstants';
 import { fetchReportsMetrics } from '../../helpers/commonHelper';
 import { parseFilterExpressions } from "../../utils/helpers"
@@ -119,7 +127,7 @@ const Reports = ({
   currency,
   showPublisherFilter,
 }) => {
-  let [searchParams] = useSearchParams();
+  let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation()
   const [metricKeys, setMetricKeys] = useState([])
   const [selectedTab, setSelectedTab] = useState("")
@@ -144,6 +152,10 @@ const Reports = ({
         "total": false
       }
       parseKey = "job_ip_performance_report_2.attribute"
+      setColSelections({
+        metrics: { ...JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics.looker },
+        dimensions: { ...JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions.looker }
+      })
     } else {
       payload = {
         "model": "ui_client_dashboard_prod",
@@ -153,6 +165,10 @@ const Reports = ({
         "total": false
       }
       parseKey = "reports_performance_2.attribute"
+      setColSelections({
+        metrics: { ...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics.looker },
+        dimensions: { ...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions.looker }
+      })
     }
     const metricsData = await fetchReportsMetrics(payload);
     console.log("metrics", metricsData)
@@ -160,16 +176,31 @@ const Reports = ({
     setMetricKeys(parseMetrics(metricsData, parseKey))
   }
 
-  const onDateChange = (date) => {
+  const onDateChange = (date, option) => {
     console.log("In date change reports", date);
-    setSelectedDate(date)
-    let filterKey = ""
-    if (selectedTab === TABS[1].title) {
-      filterKey = JOB_PERFORMANCE_REPORT_FILTERS.find(item => item.key === "date").filter
-    } else {
-      filterKey = PERFORMANCE_REPORT_FILTERS.find(item => item.key === "date").filter
+    let toEndDate = date;
+    if (option.key === "this week" || option.key === "this month") {
+      const start =
+        option.key === "this week"
+          ? startOfWeek(new Date(), { weekStartsOn: 1 })
+          : startOfMonth(new Date());
+      const end =
+        option.key === "this week"
+          ? endOfWeek(new Date(), { weekStartsOn: 1 })
+          : endOfMonth(new Date());
+      toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
     }
-    setLookFilters(lf => ({ ...lf, [filterKey]: date }))
+    if (option.key === "custom") {
+      const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
+      if (date === dateOption.getDateFilterString()) {
+        toEndDate = dateOption.getDateFilterStringTillEnd();
+      }
+    }
+    setSearchParams({
+      ...Object.fromEntries([...searchParams]),
+      Date: date,
+      dateProjectedSpend: toEndDate,
+    });
   };
 
   const handleColumnSelection = (columns) => {
@@ -178,7 +209,6 @@ const Reports = ({
     toggleColumnSelection(false)
     const m = columns.metrics.flatMap(item => item.options.map(i => i.name))
     const d = columns.dimensions.flatMap(item => item.options.map(i => i.key))
-    console.log({ m, d })
     let combined = null
     if (selectedTab === TABS[1].title) {
       combined = {
@@ -287,7 +317,7 @@ const Reports = ({
       setMetricKeys([])
       setColSelections(null)
       setColumnSelections(null)
-      setSelectedDate(null)
+      // setSelectedDate(null)
       fetchData();
     }
   }, [selectedTab])
@@ -301,7 +331,7 @@ const Reports = ({
       [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
       [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
       [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currency = "",
-      // [LOOKER_FILTER_KEYS.DATE]: date = "",
+      [LOOKER_FILTER_KEYS.DATE]: date = "",
     } = params || {};
     if (selectedTab === TABS[1].title) {
       setLookFilters(lf => ({
@@ -311,7 +341,7 @@ const Reports = ({
         [JOB_PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
         [JOB_PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
         [JOB_PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.CURRENCY_RATE]: currency,
-        // [JOB_PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.DATE]: date || "this month"
+        [JOB_PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.DATE]: date || "this month"
       }));
     } else {
       setLookFilters(lf => ({
@@ -321,10 +351,19 @@ const Reports = ({
         [PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
         [PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
         [PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.CURRENCY_RATE]: currency,
-        // [PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.DATE]: date || "this month"
+        [PERFORMANCE_REPORT_LOOKER_FILTER_KEYS.DATE]: date || "this month"
       }));
     }
     setAdvancedFilters([])
+    if (date) {
+      if (selectedDate) return
+      const [d1, d2] = date.split(" to ");
+      const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
+      const end = parse(d2?.split(" ")[0], "yyyy-MM-dd", new Date());
+      setSelectedDate([start, end]);
+    } else {
+      setSelectedDate(null)
+    }
   }, [searchParams, selectedTab]);
 
   useEffect(() => {
@@ -354,7 +393,7 @@ const Reports = ({
     const view =
       selectedTab === TABS[0].title
         ? PERFORMANCE_VIEW
-        :  JOB_PERFORMANCE_ANALYSIS_VIEW;
+        : JOB_PERFORMANCE_ANALYSIS_VIEW;
     return view;
   };
 
@@ -362,7 +401,7 @@ const Reports = ({
     const pivots =
       selectedTab === TABS[0].title
         ? PERFORMANCE_PIVOTS
-        :  JOB_PERFORMANCE_ANALYSIS_PIVOTS;
+        : JOB_PERFORMANCE_ANALYSIS_PIVOTS;
     return pivots;
   };
 
@@ -389,8 +428,8 @@ const Reports = ({
           return colSelections.dimensions.fields.split(",");
         }
         return selectedTab === TABS[0].title
-        ? PERFORMANCE_DEFAULT_FIELDS
-        : JOB_PERFORMANCE_ANALYSIS_DEFAULT_FIELDS;
+          ? PERFORMANCE_DEFAULT_FIELDS
+          : JOB_PERFORMANCE_ANALYSIS_DEFAULT_FIELDS;
       })();
 
       const payload = {
@@ -406,7 +445,6 @@ const Reports = ({
         limit: -1,
         fields,
       };
-      console.log('selectedTab payload', payload);
       const response = await getReportsDownloadUsingRunInlineQuery(payload);
       downloadCSV(response.data);
       setIsDownloadingReport(false);
@@ -434,19 +472,6 @@ const Reports = ({
 
   if (!embedUrl) return null;
 
-  console.log(
-    "selectedTab",
-    selectedTab,
-    "TABS[0].title",
-    TABS[0].title,
-    "TABS[1].title",
-    TABS[1].title,
-    'TABS[0].title === selectedTab',
-    TABS[0].title === selectedTab,
-    'TABS[1].title === selectedTab',
-    TABS[1].title === selectedTab
-  );
-
   return (
     <ReportsContainer>
       <TabContainer>
@@ -470,7 +495,11 @@ const Reports = ({
             />
           </LeftFilters>
           <RightFilters>
-            <Datepicker onChange={onDateChange} disabled={isLoading} />
+            <Datepicker
+              selected={selectedDate}
+              onChange={onDateChange}
+              disabled={isLoading}
+            />
             <Button onClick={() => {
               toggleColumnSelection(!isColumnSelectionOpen)
             }}
