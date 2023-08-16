@@ -52,8 +52,8 @@ import { JOB_PERFORMANCE_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, 
 import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
 
 const TABS = [
-  { id: 2, title: "Campaign Performance", lookId: "211", redirect: PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: PERFORMANCE_REPORT_ROUTE, dimensions: PERFORMANCE_REPORTS_DIMENSION_OPTIONS },
   { id: 1, title: "Job performance analysis", lookId: "212", redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: JOB_PERFORMANCE_REPORT_ROUTE, dimensions: JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS },
+  { id: 2, title: "Campaign Performance", lookId: "211", redirect: PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: PERFORMANCE_REPORT_ROUTE, dimensions: PERFORMANCE_REPORTS_DIMENSION_OPTIONS },
 ]
 
 const JOB_PERFORMANCE_ANALYSIS_VIEW = 'job_ip_performance_report';
@@ -436,7 +436,7 @@ const Reports = ({
   };
 
   if (!embedUrl) return null;
-  
+
   console.log(
     "selectedTab",
     selectedTab,
