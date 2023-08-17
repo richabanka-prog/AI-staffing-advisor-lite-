@@ -58,7 +58,6 @@ export const getReportsDownloadUsingRunInlineQuery = (payload) => {
     headers: {
       Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
     },
-    responseType: 'stream',
   });
 };
 
