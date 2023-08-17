@@ -149,7 +149,8 @@ const Reports = ({
         "view": "job_ip_performance_report_2",
         "fields": ["job_ip_performance_report_2.attribute"],
         "filters": { "job_ip_performance_report_2.date_filter": selectedDate || "this month" },
-        "total": false
+        "total": false,
+        cache: true
       }
       parseKey = "job_ip_performance_report_2.attribute"
       setColSelections({
@@ -162,7 +163,8 @@ const Reports = ({
         "view": "reports_performance_2",
         "fields": ["reports_performance_2.attribute"],
         "filters": { "reports_performance_2.date_filter": selectedDate || "this month" },
-        "total": false
+        "total": false,
+        cache: true
       }
       parseKey = "reports_performance_2.attribute"
       setColSelections({
