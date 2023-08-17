@@ -43,6 +43,9 @@ const DataTable = ({
   const handleOptionSelect = (id, opt) => {
     switch (opt.title) {
       case "Freeze":
+        console.log("Freezing column", id)
+        console.log("Frozen columns", localStorage.getItem("freeze"))
+        localStorage.setItem("freeze", id)
         onPinColumn(id)
         break
       case "Unfreeze":
