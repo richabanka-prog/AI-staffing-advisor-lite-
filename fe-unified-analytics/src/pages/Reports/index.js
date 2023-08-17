@@ -446,7 +446,14 @@ const Reports = ({
         fields,
       };
       const response = await getReportsDownloadUsingRunInlineQuery(payload);
-      downloadCSV(response.data);
+      // downloadCSV(response.data);
+      const downloadedFileName = `${selectedTab} report ` + getCurrentFormattedDate() + ".csv"
+      const outputStream = response.data.pipe(new File([],downloadedFileName, { type: 'text/csv' }));
+
+      outputStream.on('finish', () => {
+        console.log('Download completed.');
+      });
+
       setIsDownloadingReport(false);
     } catch (error) {
       setIsDownloadingReport(false);
