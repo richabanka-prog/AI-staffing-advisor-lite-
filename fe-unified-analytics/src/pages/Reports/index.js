@@ -444,6 +444,7 @@ const Reports = ({
         total: false,
         limit: -1,
         fields,
+        cache: true
       };
       const response = await getReportsDownloadUsingRunInlineQuery(payload);
       downloadCSV(response.data);
