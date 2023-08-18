@@ -47,10 +47,8 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
             ...filterConfig.filtersToUpdate.reduce((acc, lf, index) => ({ ...acc, [lf.name]: final[index].filterKey }), {})
           }
         }
-        console.log("filter payload", payload);
         onFilterChange("viewMoreFilters", payload);
         setFiltersAfterApply(Object.values(payload));
-        console.log('isInitialAndCurrentFiltersSame, filters, selected, filtersAfterApply', isInitialAndCurrentFiltersSame, filters, selected, filtersAfterApply, Object.values(payload))
       }
     }
   }
@@ -123,8 +121,6 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
     const selectedFiltersString = selected.slice().sort().join(", ");
     return initialFiltersString === selectedFiltersString;
   }, [selected, filtersAfterApply]);
-
-  console.log('isInitialAndCurrentFiltersSame, filters, selected, filtersAfterApply', isInitialAndCurrentFiltersSame, filters, selected, filtersAfterApply)
 
   return (
     <FilterWidgetContainer>
