@@ -47,7 +47,7 @@ looker.plugins.visualizations.add({
 
     let configs = null;
     if (config.filtersConfig) {
-      configs = { ...JSON.parse(config.filtersConfig), currencyKey: "reports_performance.currency" }
+      configs = JSON.parse(config.filtersConfig)
     }
 
     console.log("configs in reports table widget", configs);

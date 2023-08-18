@@ -94,7 +94,7 @@ const ColumnSelection = ({
           text="Reset"
           onClick={handleReset}
         />
-        <Tooltip text={disabled ? "Select ateast 1 column in each type" : ""}>
+        <Tooltip text={disabled ? "Select atleast 1 column in each type" : ""}>
           <Button
             text="Apply changes"
             type="submit"
