@@ -1,6 +1,6 @@
 import { DASHBOARD_MAP } from "./constants/AppConstants"
 
-export const getPinnedColumns = () => !!localStorage.getItem("pinnedColumns") ? JSON.parse(localStorage.getItem("pinnedColumns")) : []
+export const getPinnedColumns = () => []
 
 export const onLocalFilterChange = (payload) => {
   const eventData = {
@@ -40,5 +40,5 @@ export const onFilterChangeInViewMore = (type, payload) => {
 
 export const onPinnedColumnsChangeInReports = (columns) => {
   console.log("Setting pinned columns", columns)
-  localStorage.setItem("pinnedColumns", JSON.stringify(columns))
+  // localStorage.setItem("pinnedColumns", JSON.stringify(columns))
 }
