@@ -5,6 +5,10 @@ export const OptionsContainer = styled.div`
   align-items: center;
   gap: 0.1rem;
   visibility: hidden;
+
+  .lastColumnOption {
+    margin-right: 1rem;
+  }
 `
 
 export const ThContainer = styled.div`

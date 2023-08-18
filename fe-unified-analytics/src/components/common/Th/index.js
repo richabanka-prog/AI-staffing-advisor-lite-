@@ -61,7 +61,7 @@ const Th = ({
             header.getContext()
           )
       }
-      <OptionsContainer>
+      <OptionsContainer className={isLastHeaderColumn && 'lastColumnOption'}>
         <ImageContainer active={isOptionsOpen} onClick={() => {
           toggleOptions(!isOptionsOpen)
         }}>
