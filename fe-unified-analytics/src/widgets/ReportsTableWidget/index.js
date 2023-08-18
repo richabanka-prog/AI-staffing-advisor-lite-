@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 
-import { EmptyContainer, PaginationContainer, ReportsTableWidgetContainer } from './styles'
+import { EmptyContainer, PaginationContainer, ReportsTableWidgetContainer, Text } from './styles'
 
 import DataTable from "../../components/common/DataTable";
 import SearchBox from "../../components/common/SearchBox";
@@ -8,6 +8,8 @@ import Pagination from "../../components/common/Pagination";
 
 import { formatTableData } from '../../utils/helpers'
 import EmptyText from "../../components/common/EmptyText";
+
+const NOTE_TEXT = ["Note :", "The table displays only a portion of the data; kindly download it to view the complete dataset."]
 
 const ReportsTableWidget = ({
   data,
@@ -88,10 +90,12 @@ const ReportsTableWidget = ({
               columns={columns}
               searchText={searchText}
               page={page}
-              onPageCountChange={setPageCount} />
+              onPageCountChange={setPageCount}
+            />
             {
               (!!config?.pagination && pageCount > 0) && (
                 <PaginationContainer>
+                  <Text><strong>{NOTE_TEXT[0]}</strong>{NOTE_TEXT[1]}</Text>
                   <Pagination
                     pageCount={pageCount}
                     currentPage={page}

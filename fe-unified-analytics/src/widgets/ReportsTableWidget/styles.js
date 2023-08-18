@@ -7,7 +7,7 @@ export const ReportsTableWidgetContainer = styled.div`
 export const PaginationContainer = styled.div`
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   padding: 1rem;
   border: 1px solid #EDF2F7;
   background-color: #FFFFFF;
@@ -24,4 +24,9 @@ export const EmptyContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
+`
+export const Text = styled.div`
+  color: #374151;
+  font-size: 0.9rem;
+  font-size: 400;
 `
