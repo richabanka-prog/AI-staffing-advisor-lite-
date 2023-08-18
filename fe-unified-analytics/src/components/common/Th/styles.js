@@ -6,7 +6,7 @@ export const OptionsContainer = styled.div`
   gap: 0.1rem;
   visibility: hidden;
 
-  .lastColumnOption {
+  &.lastColumnOption {
     margin-right: 1rem;
   }
 `
