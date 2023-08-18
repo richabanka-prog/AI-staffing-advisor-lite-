@@ -57,7 +57,13 @@ const DataTable = ({
   }
 
   const onPinColumn = (id, isPinned = true) => {
-    console.log("Owner", document?.ownerDocument?.referrer)
+    console.log("Owner", document.getElementsByTagName("table")[0].ownerDocument.referrer)
+    const referrer = document.getElementsByTagName("table")[0].ownerDocument.referrer
+    if (referrer) {
+      const url = new URL(referrer)
+      const params = Object.fromEntries([...url.searchParams]);
+      console.log("Owner params", params)
+    }
     const newCols = columns.map((col) => ({ ...col, isPinned: col.id === id ? isPinned : !!col.isPinned }))
     newCols.sort((a, b) => Number(b.isPinned) - Number(a.isPinned))
     setColumns(newCols);
