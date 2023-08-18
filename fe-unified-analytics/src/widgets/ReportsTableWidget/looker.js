@@ -5,7 +5,7 @@ import ReportsTableWidget from ".";
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
 import { PERFORMANCE_REPORTS_TABLE_CONFIG } from "../../constants/AppConstants";
-import { onPinnedColumnsChangeInReports, PINNED_COLUMNS } from '../../Filters'
+import { onPinnedColumnsChangeInReports, getPinnedColumns } from '../../Filters'
 
 looker.plugins.visualizations.add({
   id: "react_test",
@@ -76,6 +76,8 @@ looker.plugins.visualizations.add({
       console.log("Dimension config in reports table widget", dimensions)
       console.log("Metrics config in reports table widget", metrics)
 
+      console.log("Pinned columns in reports table widget", getPinnedColumns())
+
       this.chart = ReactDOM.render(
         <div style={{ width: "100%", paddingTop: "1.3rem" }}>
           <FontStyles />
@@ -85,7 +87,7 @@ looker.plugins.visualizations.add({
             dimensions={dimensions}
             metrics={metrics}
             config={configs}
-            pinnedColumns={PINNED_COLUMNS}
+            pinnedColumns={getPinnedColumns()}
             onPinnedColumnsChange={onPinnedColumnsChangeInReports}
           />
         </div>,

@@ -1,6 +1,8 @@
 import { DASHBOARD_MAP } from "./constants/AppConstants"
 
-export let PINNED_COLUMNS = []
+let PINNED_COLUMNS = []
+
+export const getPinnedColumns = () => PINNED_COLUMNS
 
 export const onLocalFilterChange = (payload) => {
   const eventData = {
