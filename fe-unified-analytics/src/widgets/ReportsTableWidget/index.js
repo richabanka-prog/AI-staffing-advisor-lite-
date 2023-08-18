@@ -9,7 +9,7 @@ import Pagination from "../../components/common/Pagination";
 import { formatTableData } from '../../utils/helpers'
 import EmptyText from "../../components/common/EmptyText";
 
-const NOTE_TEXT = ["Note :", "The table displays only a portion of the data; kindly download it to view the complete dataset."]
+const NOTE_TEXT = ["Note :", "Table showcases a subset of the data. To access the entire dataset, please download it."]
 
 const ReportsTableWidget = ({
   data,
