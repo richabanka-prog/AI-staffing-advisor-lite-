@@ -4,8 +4,8 @@ import ReportsTableWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
-import { PERFORMANCE_REPORTS_TABLE_CONFIG, REPORTS_TABLE_CONFIG } from "../../constants/AppConstants";
-import { onFilterChangeInViewMore, onReportTableLoad } from "../../Filters";
+import { PERFORMANCE_REPORTS_TABLE_CONFIG } from "../../constants/AppConstants";
+import { onPinnedColumnsChangeInReports, PINNED_COLUMNS } from '../../Filters'
 
 looker.plugins.visualizations.add({
   id: "react_test",
@@ -85,13 +85,13 @@ looker.plugins.visualizations.add({
             dimensions={dimensions}
             metrics={metrics}
             config={configs}
-            onLoad={onReportTableLoad}
+            pinnedColumns={PINNED_COLUMNS}
+            onPinnedColumnsChange={onPinnedColumnsChangeInReports}
           />
         </div>,
         this._textElement
       );
     }
-
 
     done();
   },

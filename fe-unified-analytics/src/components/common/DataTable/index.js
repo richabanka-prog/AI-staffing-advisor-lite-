@@ -19,7 +19,9 @@ const DataTable = ({
   columns: cols,
   searchText,
   page,
-  onPageCountChange
+  pinnedColumns,
+  onPageCountChange,
+  onPinnedColumnsChange
 }) => {
   const [columns, setColumns] = useState([])
   const [sorting, setSorting] = useState([])
@@ -55,22 +57,12 @@ const DataTable = ({
   }
 
   const onPinColumn = (id, isPinned = true) => {
-    const newCols = columns.map((col) => {
-      if (col.id === id) {
-        return {
-          ...col,
-          isPinned,
-        };
-      }
-      return col;
-    });
-
-    newCols.sort((a, b) => {
-      const aPinned = a.isPinned ? 1 : 0;
-      const bPinned = b.isPinned ? 1 : 0;
-      return bPinned - aPinned;
-    });
-    setColumns([...newCols]);
+    const newCols = columns.map((col) => ({ ...col, isPinned: col.id === id ? isPinned : !!col.isPinned }))
+    newCols.sort((a, b) => Number(b.isPinned) - Number(a.isPinned))
+    setColumns(newCols);
+    if (onPinnedColumnsChange) {
+      onPinnedColumnsChange(newCols.filter(item => item.isPinned).map(item => item.id))
+    }
   };
 
   const getLeftStickyPos = (index, header, type) => {
@@ -111,8 +103,15 @@ const DataTable = ({
   }, [page])
 
   useEffect(() => {
-    setColumns(cols)
-  }, [cols])
+    if (!!pinnedColumns?.length) {
+      console.log("Pinned columns", cols, pinnedColumns)
+      const newCols = cols.map((col) => ({ ...col, isPinned: pinnedColumns.includes(col.id) }))
+      newCols.sort((a, b) => Number(b.isPinned) - Number(a.isPinned))
+      setColumns([...newCols]);
+    } else {
+      setColumns(cols)
+    }
+  }, [cols, pinnedColumns])
 
   useEffect(() => {
     const pageCount = table.getPageCount()

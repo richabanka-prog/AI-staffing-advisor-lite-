@@ -16,7 +16,8 @@ const ReportsTableWidget = ({
   dimensions,
   metrics,
   config,
-  onLoad
+  pinnedColumns,
+  onPinnedColumnsChange,
 }) => {
   const [searchText, setSearchText] = useState("")
   const [page, setPage] = useState(1)
@@ -34,10 +35,10 @@ const ReportsTableWidget = ({
     })()
 
     return [
-      ...dimensions.map((item, index) => ({
+      ...dimensions.map((item) => ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey]?.[item.dataValueKey] || "",
-        id: `${JSON.stringify(item)} - ${index}`,
+        id: `${JSON.stringify(item)}`,
         backgroundColor: "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
         cell: (cell) => {
           const formatted = `${formatTableData(cell.getValue(), currency, cell.column.columnDef.header)}`
@@ -51,7 +52,7 @@ const ReportsTableWidget = ({
       ...metrics.map((item, index) => ({
         header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
         accessorFn: (row) => row[config.metricsDataTargetKey]?.[item.dataTargetKey]?.[item.dataValueKey] || "",
-        id: `${JSON.stringify(item)} - ${index}`,
+        id: `${JSON.stringify(item)}`,
         backgroundColor: "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
         cell: (cell) => {
           const formatted = `${formatTableData(cell.getValue(), currency, metrics[index].label)}`
@@ -61,12 +62,6 @@ const ReportsTableWidget = ({
       }))
     ]
   }, [dimensions, metrics, config, data])
-
-  useEffect(() => {
-    if (!!dimensions?.length && !!metrics?.length && !!config) {
-      onLoad()
-    }
-  }, [dimensions, metrics, config])
 
   return (
     <ReportsTableWidgetContainer>
@@ -90,7 +85,12 @@ const ReportsTableWidget = ({
               columns={columns}
               searchText={searchText}
               page={page}
-              onPageCountChange={setPageCount}
+              pinnedColumns={pinnedColumns}
+              onPinnedColumnsChange={onPinnedColumnsChange}
+              onPageCountChange={(count) => {
+                setPageCount(count)
+                setPage(1)
+              }}
             />
             {
               (!!config?.pagination && pageCount > 0) && (
