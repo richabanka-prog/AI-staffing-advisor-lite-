@@ -143,12 +143,17 @@ const Reports = ({
   async function getMetrics() {
     let payload = null
     let parseKey = ""
+    const params = Object.fromEntries([...searchParams]);
+    const {
+      [LOOKER_FILTER_KEYS.DATE]: date = "this month",
+    } = params || {};
+    console.log("date when getting metrics", date)
     if (location.pathname === TABS[1].route) {
       payload = {
         "model": "ui_client_dashboard_prod",
         "view": "job_ip_performance_report_2",
         "fields": ["job_ip_performance_report_2.attribute"],
-        "filters": { "job_ip_performance_report_2.date_filter": selectedDate || "this month" },
+        "filters": { "job_ip_performance_report_2.date_filter": date },
         "total": false,
         cache: true
       }
@@ -162,7 +167,7 @@ const Reports = ({
         "model": "ui_client_dashboard_prod",
         "view": "reports_performance_2",
         "fields": ["reports_performance_2.attribute"],
-        "filters": { "reports_performance_2.date_filter": selectedDate || "this month" },
+        "filters": { "reports_performance_2.date_filter": date },
         "total": false,
         cache: true
       }
@@ -319,7 +324,6 @@ const Reports = ({
       setMetricKeys([])
       setColSelections(null)
       setColumnSelections(null)
-      // setSelectedDate(null)
       fetchData();
     }
   }, [selectedTab])
@@ -408,13 +412,18 @@ const Reports = ({
   };
 
   const getDateFilter = () => {
+    const params = Object.fromEntries([...searchParams]);
+    const {
+      [LOOKER_FILTER_KEYS.DATE]: date = "this month",
+    } = params || {};
+    console.log("date when getting date filter", date)
     if (selectedTab === TABS[0].title) {
       return {
-        "reports_performance.date_filter": selectedDate || "this month",
+        "reports_performance.date_filter": date,
       };
     }
     return {
-      "job_ip_performance_report.date_filter": selectedDate || "this month",
+      "job_ip_performance_report.date_filter": date,
     };
   };
 
