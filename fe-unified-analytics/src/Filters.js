@@ -40,5 +40,5 @@ export const onFilterChangeInViewMore = (type, payload) => {
 
 export const onPinnedColumnsChangeInReports = (columns) => {
   console.log("Setting pinned columns", columns)
-  // localStorage.setItem("pinnedColumns", JSON.stringify(columns))
+  console.log("window", window.parent, window.parent.location)
 }
