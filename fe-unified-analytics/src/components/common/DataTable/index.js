@@ -57,6 +57,7 @@ const DataTable = ({
   }
 
   const onPinColumn = (id, isPinned = true) => {
+    console.log("Owner", document?.ownerDocument?.referrer)
     const newCols = columns.map((col) => ({ ...col, isPinned: col.id === id ? isPinned : !!col.isPinned }))
     newCols.sort((a, b) => Number(b.isPinned) - Number(a.isPinned))
     setColumns(newCols);
