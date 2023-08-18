@@ -55,6 +55,7 @@ const PerformanceReport = ({
         .withParams({
           show_title: false,
           ...dimensions,
+          "dummy": "value",
           // "fields": "reports_performance.campaign,reports_performance.attribute_values,reports_performance.attribute,reports_performance.currency",
           "pivots": "reports_performance.attribute"
         })
