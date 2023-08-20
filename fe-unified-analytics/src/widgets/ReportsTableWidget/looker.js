@@ -76,8 +76,6 @@ looker.plugins.visualizations.add({
       console.log("Dimension config in reports table widget", dimensions)
       console.log("Metrics config in reports table widget", metrics)
 
-      console.log("Pinned columns in reports table widget", getPinnedColumns())
-
       this.chart = ReactDOM.render(
         <div style={{ width: "100%", paddingTop: "1.3rem" }}>
           <FontStyles />
