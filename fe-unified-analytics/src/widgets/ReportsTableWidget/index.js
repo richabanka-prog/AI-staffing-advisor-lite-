@@ -16,12 +16,12 @@ const ReportsTableWidget = ({
   dimensions,
   metrics,
   config,
-  pinnedColumns,
   onPinnedColumnsChange,
 }) => {
   const [searchText, setSearchText] = useState("")
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
+  const [pinnedColumns, setPinnedColumns] = useState([])
 
   const columns = useMemo(() => {
     if (!dimensions?.length || !metrics?.length || !config || !data?.length) return []
@@ -62,6 +62,21 @@ const ReportsTableWidget = ({
       }))
     ]
   }, [dimensions, metrics, config, data])
+
+  useEffect(() => {
+    if (!!data?.length) {
+      console.log("Owner", document.getElementsByTagName("table")[0].ownerDocument.referrer)
+      const referrer = document.getElementsByTagName("table")[0].ownerDocument.referrer
+      if (referrer) {
+        const url = new URL(referrer)
+        const params = Object.fromEntries([...url.searchParams]);
+        console.log("Owner params", params)
+        if (params.pinnedColumns) {
+          setPinnedColumns(JSON.parse(params.pinnedColumns))
+        }
+      }
+    }
+  }, [data])
 
   return (
     <ReportsTableWidgetContainer>

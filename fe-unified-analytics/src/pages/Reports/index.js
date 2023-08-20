@@ -325,6 +325,7 @@ const Reports = ({
       setMetricKeys([])
       setColSelections(null)
       setColumnSelections(null)
+      setPinnedColumns([])
       fetchData();
     }
   }, [selectedTab])
@@ -376,6 +377,7 @@ const Reports = ({
   useEffect(() => {
     const tab = TABS.find(item => item.route === location.pathname)
     setSelectedTab(tab?.title || TABS[0].title)
+    // onPinnedColumnsChangeInReports([])
   }, [location])
 
   useEffect(() => {
@@ -383,7 +385,7 @@ const Reports = ({
       console.log("window meessage in reports", event.data)
       if (event.data?.type === "pinnedColumnChange") {
         console.log("Parent received successfully in reports", event.data);
-        setPinnedColumns(event.data.payload)
+        setPinnedColumns([...event.data.payload])
       }
     }
     return () => {

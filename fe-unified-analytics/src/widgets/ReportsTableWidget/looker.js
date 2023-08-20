@@ -5,7 +5,7 @@ import ReportsTableWidget from ".";
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
 import { PERFORMANCE_REPORTS_TABLE_CONFIG } from "../../constants/AppConstants";
-import { onPinnedColumnsChangeInReports, getPinnedColumns } from '../../Filters'
+import { onPinnedColumnsChangeInReports } from '../../Filters'
 
 looker.plugins.visualizations.add({
   id: "react_test",
@@ -87,7 +87,6 @@ looker.plugins.visualizations.add({
             dimensions={dimensions}
             metrics={metrics}
             config={configs}
-            pinnedColumns={getPinnedColumns()}
             onPinnedColumnsChange={onPinnedColumnsChangeInReports}
           />
         </div>,

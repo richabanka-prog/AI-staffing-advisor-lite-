@@ -13,6 +13,7 @@ const JobPerformanceReport = ({
   lookFilters,
   currency,
   columnSelections,
+  pinnedColumns,
   onLookLoad
 }) => {
   const [look, setLook] = useState(null)
@@ -55,6 +56,7 @@ const JobPerformanceReport = ({
         .withParams({
           show_title: false,
           ...dimensions,
+          "pinnedColumns": JSON.stringify(pinnedColumns),
           // "fields": "job_ip_performance_report.job_title,job_ip_performance_report.job_ref_number,job_ip_performance_report.device_type,job_ip_performance_report.attribute_values,job_ip_performance_report.attribute,job_ip_performance_report.currency",
           // "fields": "job_ip_performance_report.attribute_values,job_ip_performance_report.attribute,job_ip_performance_report.currency,job_ip_performance_report.joveo_state,job_ip_performance_report.joveo_city,job_ip_performance_report.client",
           "pivots": "job_ip_performance_report.attribute"
