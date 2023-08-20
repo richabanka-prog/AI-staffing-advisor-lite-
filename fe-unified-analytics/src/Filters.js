@@ -40,5 +40,9 @@ export const onFilterChangeInViewMore = (type, payload) => {
 
 export const onPinnedColumnsChangeInReports = (columns) => {
   console.log("Setting pinned columns", columns)
-  console.log("window", window.parent, window.parent.location)
+  const eventData = {
+    type: "pinnedColumnChange",
+    payload: columns
+  }
+  window.parent.parent.postMessage(eventData, "*");
 }

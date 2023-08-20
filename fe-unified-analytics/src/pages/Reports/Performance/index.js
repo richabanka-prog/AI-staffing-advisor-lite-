@@ -13,6 +13,7 @@ const PerformanceReport = ({
   currency,
   lookFilters,
   columnSelections,
+  pinnedColumns,
   onLookLoad
 }) => {
   const [look, setLook] = useState(null)
@@ -55,7 +56,7 @@ const PerformanceReport = ({
         .withParams({
           show_title: false,
           ...dimensions,
-          "dummy": "value",
+          "pinnedColumns": JSON.stringify(pinnedColumns),
           // "fields": "reports_performance.campaign,reports_performance.attribute_values,reports_performance.attribute,reports_performance.currency",
           "pivots": "reports_performance.attribute"
         })

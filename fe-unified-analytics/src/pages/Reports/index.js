@@ -139,6 +139,7 @@ const Reports = ({
   const [colSelections, setColSelections] = useState(null)
   const [isLoading, toggleLoading] = useState(false);
   const [isDownloadingReport, setIsDownloadingReport] = useState(false)
+  const [pinnedColumns, setPinnedColumns] = useState([])
 
   async function getMetrics() {
     let payload = null
@@ -377,6 +378,19 @@ const Reports = ({
     setSelectedTab(tab?.title || TABS[0].title)
   }, [location])
 
+  useEffect(() => {
+    window.onmessage = (event) => {
+      console.log("window meessage in reports", event.data)
+      if (event.data?.type === "pinnedColumnChange") {
+        console.log("Parent received successfully in reports", event.data);
+        setPinnedColumns(event.data.payload)
+      }
+    }
+    return () => {
+      window.onmessage = null;
+    };
+  }, []);
+
   const downloadCSV = (csvText) => {
     const blob = new Blob([csvText], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
@@ -529,6 +543,7 @@ const Reports = ({
                 lookFilters={lookFilters}
                 currency={currency}
                 columnSelections={colSelections}
+                pinnedColumns={pinnedColumns}
                 onLookLoad={toggleLoading}
               />
             } />
@@ -537,6 +552,7 @@ const Reports = ({
                 lookFilters={lookFilters}
                 currency={currency}
                 columnSelections={colSelections}
+                pinnedColumns={pinnedColumns}
                 onLookLoad={toggleLoading}
               />
             } />
