@@ -10,7 +10,8 @@ import {
   handleFetchAndSaveAccessToken,
   fetchHierarchyData,
   fetchEntityCountData,
-  fetchLookerEmbededURL
+  fetchLookerEmbededURL,
+  fetchLookerAccessToken
 } from "../../helpers/commonHelper";
 
 import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
@@ -29,6 +30,7 @@ import {
   LOOKER_FILTER_KEYS,
   CURRENCY_KEYS,
 } from "../../constants/AppConstants";
+import { saveLookerAccessToken } from "../../helpers/authHelper";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -65,6 +67,13 @@ function MainApp() {
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
   } = lookerFilter || {};
+
+  async function getLookerAccessToken() {
+    const lookerAccessToken = await fetchLookerAccessToken()
+    if (!!lookerAccessToken?.authToken) {
+      saveLookerAccessToken(lookerAccessToken.authToken)
+    }
+  }
 
   async function getEmbeddedURL(params) {
     const paramsToPass = {
@@ -128,6 +137,7 @@ function MainApp() {
         const params = Object.fromEntries([...searchParams]);
         await handleFetchAndSaveAccessToken();
         saveUsername();
+        await getLookerAccessToken()
         await getEmbeddedURL(params);
         toggleDataLoaded(true);
         await getHierarchyData();

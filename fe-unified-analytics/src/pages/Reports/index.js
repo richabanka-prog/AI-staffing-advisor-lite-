@@ -142,15 +142,6 @@ const Reports = ({
   const [colSelections, setColSelections] = useState(null)
   const [isLoading, toggleLoading] = useState(false);
   const [isDownloadingReport, setIsDownloadingReport] = useState(false)
-  const [isTokenValid, toggleTokenValid] = useState(false)
-
-  async function getLookerAccessToken() {
-    const lookerAccessToken = await fetchLookerAccessToken()
-    if (!!lookerAccessToken?.authToken) {
-      saveLookerAccessToken(lookerAccessToken.authToken)
-      toggleTokenValid(true)
-    }
-  }
 
   async function getMetrics() {
     let payload = null
@@ -208,12 +199,7 @@ const Reports = ({
     }
     setColSelections(defaultSelections)
     const metricsData = await fetchReportsMetrics(payload);
-    console.log("metrics", metricsData)
-    if (metricsData?.code === 401) {
-      toggleTokenValid(false)
-    } else {
-      setMetricKeys(parseMetrics(metricsData, parseKey))
-    }
+    setMetricKeys(parseMetrics(metricsData, parseKey))
   }
 
   const onDateChange = (date, option) => {
@@ -347,34 +333,20 @@ const Reports = ({
   useEffect(() => {
     const fetchData = async () => {
       try {
-        await getLookerAccessToken()
-      } catch (error) {
-        console.log(error);
-      } finally {
-      }
-    };
-    if (!isTokenValid) {
-      fetchData();
-    }
-  }, [isTokenValid]);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
         await getMetrics();
       } catch (error) {
         console.log(error);
       } finally {
       }
     };
-    if (!!selectedTab && isTokenValid) {
+    if (!!selectedTab) {
       setMetricKeys([])
       setColSelections(null)
       setColumnSelections(null)
       setPinnedColumns([])
       fetchData();
     }
-  }, [selectedTab, isTokenValid])
+  }, [selectedTab])
 
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);

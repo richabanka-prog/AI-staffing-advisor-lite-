@@ -1,6 +1,6 @@
 import axios from "axios";
 
-import { logoutAndInvalidate } from "./authHelper";
+import { logoutAndInvalidate, saveLookerAccessToken } from "./authHelper";
 
 const REFRESH_TOKEN = "refreshToken";
 const ACCESS_TOKEN = "accessToken";
@@ -88,9 +88,18 @@ fnaDashboardClient.interceptors.response.use(
 
 lookerApiClient.interceptors.response.use(
   (response) => response,
-  (error) => {
-    if (error.response && error.response.status === 401) {
-      return Promise.resolve({ data: { code: 401 } })
+  async (error) => {
+    const { response, config } = error
+    if (response.status === 401) {
+      return axios.get(`${BASE_URL}/unified-analytics/v1/token`, { headers: { accessToken: localStorage.getItem("accessToken") } })
+        .then((tokenRes) => {
+          saveLookerAccessToken(tokenRes?.data?.authToken)
+          config.headers['Authorization'] = tokenRes?.data?.authToken
+          return lookerApiClient(config)
+        })
+        .catch(() => {
+          return Promise.reject(error)
+        })
     }
     return Promise.reject(error);
   }

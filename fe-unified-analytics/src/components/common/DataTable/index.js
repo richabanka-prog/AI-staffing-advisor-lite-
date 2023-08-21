@@ -80,7 +80,9 @@ const DataTable = ({
           left += size
         }
       }
-      return left
+      const ths = [...document.querySelectorAll("th")]
+      let left2 = ths.slice(0, index).reduce((acc, item) => (acc += item.clientWidth), 0)
+      return left2
     } else if (type === "header") {
       let left = 0
       const cells = header.headers
@@ -93,7 +95,9 @@ const DataTable = ({
           left += size
         }
       }
-      return left
+      const ths = [...document.querySelectorAll("th")]
+      let left2 = ths.slice(0, index).reduce((acc, item) => (acc += item.clientWidth), 0)
+      return left2
     }
     return 0;
   };
@@ -112,6 +116,7 @@ const DataTable = ({
       setColumns(cols)
     }
   }, [cols, pinnedColumns])
+
 
   useEffect(() => {
     const pageCount = table.getPageCount()
