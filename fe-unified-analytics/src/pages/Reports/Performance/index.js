@@ -25,14 +25,14 @@ const PerformanceReport = ({
     setLook(null)
     toggleShow(false)
     toggleLookSetup(false)
+    toggleLoading(false)
     setTimeout(() => {
       toggleShow(true)
     }, 100)
-
   }, [lookFilters, columnSelections]);
 
   useEffect(() => {
-    if (!!currency && !look && !isLookLoading && canShowIframe) {
+    if (!!currency && !look && !isLookLoading && canShowIframe && !!columnSelections) {
       console.log("Initialising performance report")
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
@@ -46,6 +46,7 @@ const PerformanceReport = ({
       onLookLoad(true)
       const lookMlId = CAMPAIGN_PERFORMANCE_REPORT_LOOKML_ID[window.location.origin] || CAMPAIGN_PERFORMANCE_REPORT_LOOKML_ID[UNIFIED_ANALYTICS_ORIGIN.STAGING]
       console.log({ lookMlId })
+      document.getElementById("performance-reports-table-look").innerHTML = ""
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createLookWithId(lookMlId)
         .withFilters({
@@ -111,9 +112,9 @@ const PerformanceReport = ({
         )
       }
       {
-        canShowIframe && (
-          <ReportsTableContainer id="performance-reports-table-look" setupDone={isLookSetupDone} />
-        )
+        // canShowIframe && (
+        <ReportsTableContainer id="performance-reports-table-look" setupDone={isLookSetupDone} />
+        // )
       }
     </>
   );

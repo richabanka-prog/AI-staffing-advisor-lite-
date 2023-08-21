@@ -25,6 +25,7 @@ const JobPerformanceReport = ({
     setLook(null)
     toggleShow(false)
     toggleLookSetup(false)
+    toggleLoading(false)
     setTimeout(() => {
       toggleShow(true)
     }, 100)
@@ -32,7 +33,7 @@ const JobPerformanceReport = ({
   }, [lookFilters, columnSelections]);
 
   useEffect(() => {
-    if (!!currency && !look && !isLookLoading && canShowIframe) {
+    if (!!currency && !look && !isLookLoading && canShowIframe && !!columnSelections) {
       console.log("Initialising job performance report")
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
@@ -46,6 +47,7 @@ const JobPerformanceReport = ({
       onLookLoad(true)
       const lookMlId = JOB_IP_PERFORMANCE_REPORT_LOOKML_ID[window.location.origin] || JOB_IP_PERFORMANCE_REPORT_LOOKML_ID[UNIFIED_ANALYTICS_ORIGIN.STAGING]
       console.log({ lookMlId })
+      document.getElementById("job-performance-reports-table-look").innerHTML = ""
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createLookWithId(lookMlId)
         .withFilters({
@@ -112,9 +114,9 @@ const JobPerformanceReport = ({
         )
       }
       {
-        canShowIframe && (
-          <ReportsTableContainer id="job-performance-reports-table-look" setupDone={isLookSetupDone} />
-        )
+        // canShowIframe && (
+        <ReportsTableContainer id="job-performance-reports-table-look" setupDone={isLookSetupDone} />
+        // )
       }
     </>
   );

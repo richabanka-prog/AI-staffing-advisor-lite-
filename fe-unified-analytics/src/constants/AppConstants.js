@@ -1108,8 +1108,8 @@ export const JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS = [
   {
     title: "Job category",
     options: [
-      { id: 7, name: "Category", key: "job_ip_performance_report.ds_norm_detail_occupation" },
-      { id: 8, name: "Joveo Category", key: "job_ip_performance_report.job_category" },
+      { id: 7, name: "Category", key: "job_ip_performance_report.job_category" },
+      { id: 8, name: "Detailed Occupation", key: "job_ip_performance_report.ds_norm_detail_occupation" },
     ]
   },
   {

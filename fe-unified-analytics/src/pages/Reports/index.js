@@ -155,40 +155,58 @@ const Reports = ({
   async function getMetrics() {
     let payload = null
     let parseKey = ""
+    let defaultSelections = null
     const params = Object.fromEntries([...searchParams]);
     const {
       [LOOKER_FILTER_KEYS.DATE]: date = "this month",
+      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
+      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
     } = params || {};
-    console.log("date when getting metrics", date)
+    console.log("Params when getting metrics", params)
     if (location.pathname === TABS[1].route) {
       payload = {
-        "model": "ui_client_dashboard_prod",
+        "model": getModel(),
         "view": "job_ip_performance_report_2",
         "fields": ["job_ip_performance_report_2.attribute"],
-        "filters": { "job_ip_performance_report_2.date_filter": date },
+        "filters": {
+          "job_ip_performance_report_2.agency_id": agencyId,
+          "job_ip_performance_report_2.campaign_id": campaignId,
+          "job_ip_performance_report_2.client_id": clientId,
+          "job_ip_performance_report_2.jg_id": jobGroupId,
+          "job_ip_performance_report_2.date_filter": date
+        },
         "total": false,
         cache: true
       }
       parseKey = "job_ip_performance_report_2.attribute"
-      setColSelections({
+      defaultSelections = {
         metrics: { ...JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics.looker },
         dimensions: { ...JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions.looker }
-      })
+      }
     } else {
       payload = {
         "model": "ui_client_dashboard_prod",
         "view": "reports_performance_2",
         "fields": ["reports_performance_2.attribute"],
-        "filters": { "reports_performance_2.date_filter": date },
+        "filters": {
+          "reports_performance_2.agency_id": agencyId,
+          "reports_performance_2.campaign_id": campaignId,
+          "reports_performance_2.client_id": clientId,
+          "reports_performance_2.jg_id": jobGroupId,
+          "reports_performance_2.date_filter": date,
+        },
         "total": false,
         cache: true
       }
       parseKey = "reports_performance_2.attribute"
-      setColSelections({
+      defaultSelections = {
         metrics: { ...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics.looker },
         dimensions: { ...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions.looker }
-      })
+      }
     }
+    setColSelections(defaultSelections)
     const metricsData = await fetchReportsMetrics(payload);
     console.log("metrics", metricsData)
     if (metricsData?.code === 401) {
@@ -586,7 +604,7 @@ const Reports = ({
       </Content>
       {
         isColumnSelectionOpen && (
-          <Modal position="center" className="ColumnSelectionModal">
+          <Modal position="center" className="ColumnSelectionModal" onClose={toggleColumnSelection}>
             <ColumnSelection
               dimensions={dimensions}
               metrics={metricKeys}
