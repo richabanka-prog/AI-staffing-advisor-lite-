@@ -25,6 +25,14 @@ export const getLookerEmbeddedURL = (params) => {
   });
 };
 
+export const getLookerAccessToken = () => {
+  return unifiedAnalyticsClient.get("/token", {
+    headers: {
+      accessToken: localStorage.getItem("accessToken"),
+    },
+  });
+}
+
 export const getHierarchyData = () => {
   return campaignManagementClient.get("/hierarchy", {
     headers: {

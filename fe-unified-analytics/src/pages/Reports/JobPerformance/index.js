@@ -40,6 +40,7 @@ const JobPerformanceReport = ({
       const metrics = !!columnSelections?.metrics ? { ...columnSelections.metrics } : { ...JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics.looker }
       const dimensions = !!columnSelections?.dimensions ? { ...columnSelections.dimensions } : { ...JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions.looker }
       console.log("Columns selected", { dimensions, metrics })
+      console.log("Pinned columns", pinnedColumns)
       console.time("perf::look:init")
       toggleLoading(true)
       onLookLoad(true)
@@ -56,7 +57,7 @@ const JobPerformanceReport = ({
         .withParams({
           show_title: false,
           ...dimensions,
-          "pinnedColumns": JSON.stringify(pinnedColumns),
+          ...(!!pinnedColumns?.length && { "pinnedColumns": JSON.stringify(pinnedColumns) }),
           // "fields": "job_ip_performance_report.job_title,job_ip_performance_report.job_ref_number,job_ip_performance_report.device_type,job_ip_performance_report.attribute_values,job_ip_performance_report.attribute,job_ip_performance_report.currency",
           // "fields": "job_ip_performance_report.attribute_values,job_ip_performance_report.attribute,job_ip_performance_report.currency,job_ip_performance_report.joveo_state,job_ip_performance_report.joveo_city,job_ip_performance_report.client",
           "pivots": "job_ip_performance_report.attribute"
@@ -99,7 +100,7 @@ const JobPerformanceReport = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [currency, look, lookFilters, columnSelections, isLookLoading, canShowIframe])
+  }, [currency, look, lookFilters, columnSelections, isLookLoading, canShowIframe, pinnedColumns])
 
   return (
     <>

@@ -54,7 +54,8 @@ import {
   DATE_OPTIONS,
   formatDate
 } from '../../constants/AppConstants';
-import { fetchReportsMetrics } from '../../helpers/commonHelper';
+import { fetchReportsMetrics, fetchLookerAccessToken } from '../../helpers/commonHelper';
+import { saveLookerAccessToken } from "../../helpers/authHelper";
 import { parseFilterExpressions } from "../../utils/helpers"
 import { JOB_PERFORMANCE_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, PERFORMANCE_REPORT_ROUTE, PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../constants/AppRoutes';
 import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
@@ -126,6 +127,8 @@ const Reports = ({
   embedUrl,
   currency,
   showPublisherFilter,
+  pinnedColumns,
+  setPinnedColumns
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation()
@@ -139,7 +142,15 @@ const Reports = ({
   const [colSelections, setColSelections] = useState(null)
   const [isLoading, toggleLoading] = useState(false);
   const [isDownloadingReport, setIsDownloadingReport] = useState(false)
-  const [pinnedColumns, setPinnedColumns] = useState([])
+  const [isTokenValid, toggleTokenValid] = useState(false)
+
+  async function getLookerAccessToken() {
+    const lookerAccessToken = await fetchLookerAccessToken()
+    if (!!lookerAccessToken?.authToken) {
+      saveLookerAccessToken(lookerAccessToken.authToken)
+      toggleTokenValid(true)
+    }
+  }
 
   async function getMetrics() {
     let payload = null
@@ -180,8 +191,11 @@ const Reports = ({
     }
     const metricsData = await fetchReportsMetrics(payload);
     console.log("metrics", metricsData)
-
-    setMetricKeys(parseMetrics(metricsData, parseKey))
+    if (metricsData?.code === 401) {
+      toggleTokenValid(false)
+    } else {
+      setMetricKeys(parseMetrics(metricsData, parseKey))
+    }
   }
 
   const onDateChange = (date, option) => {
@@ -315,20 +329,34 @@ const Reports = ({
   useEffect(() => {
     const fetchData = async () => {
       try {
+        await getLookerAccessToken()
+      } catch (error) {
+        console.log(error);
+      } finally {
+      }
+    };
+    if (!isTokenValid) {
+      fetchData();
+    }
+  }, [isTokenValid]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
         await getMetrics();
       } catch (error) {
         console.log(error);
       } finally {
       }
     };
-    if (!!selectedTab) {
+    if (!!selectedTab && isTokenValid) {
       setMetricKeys([])
       setColSelections(null)
       setColumnSelections(null)
       setPinnedColumns([])
       fetchData();
     }
-  }, [selectedTab])
+  }, [selectedTab, isTokenValid])
 
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
@@ -377,21 +405,7 @@ const Reports = ({
   useEffect(() => {
     const tab = TABS.find(item => item.route === location.pathname)
     setSelectedTab(tab?.title || TABS[0].title)
-    // onPinnedColumnsChangeInReports([])
   }, [location])
-
-  useEffect(() => {
-    window.onmessage = (event) => {
-      console.log("window meessage in reports", event.data)
-      if (event.data?.type === "pinnedColumnChange") {
-        console.log("Parent received successfully in reports", event.data);
-        setPinnedColumns([...event.data.payload])
-      }
-    }
-    return () => {
-      window.onmessage = null;
-    };
-  }, []);
 
   const downloadCSV = (csvText) => {
     const blob = new Blob([csvText], { type: "text/csv" });

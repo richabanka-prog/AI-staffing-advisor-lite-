@@ -25,7 +25,6 @@ import {
 import Reports from "../../pages/Reports";
 
 import { getEntityCountPayload, getPageType } from "./helpers";
-import { saveLookerAccessToken } from "../../helpers/authHelper";
 import {
   LOOKER_FILTER_KEYS,
   CURRENCY_KEYS,
@@ -58,6 +57,7 @@ function MainApp() {
   const [timezone, setTimezone] = useState(null);
   const [currency, setCurrency] = useState(CURRENCY_KEYS.DOLLAR);
   const [showPublisherFilter, setShowPublisherFilter] = useState(true);
+  const [pinnedColumns, setPinnedColumns] = useState([])
 
   const {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
@@ -85,9 +85,6 @@ function MainApp() {
     setCurrency(lookerEmbedData.primaryCurrency.toLowerCase())
     setTimezone(lookerEmbedData.timezone);
     setShowPublisherFilter(lookerEmbedData.showPublisherFilter);
-    if (!!lookerEmbedData.authToken) {
-      saveLookerAccessToken(lookerEmbedData.authToken)
-    }
   }
 
   async function getHierarchyData() {
@@ -193,6 +190,10 @@ function MainApp() {
         console.log("Updating dashboard local filters", event.data.payload);
         setLocalWidgetFilters({ ...event.data.payload });
       }
+      if (event.data?.type === "pinnedColumnChange") {
+        console.log("Parent received successfully in reports", event.data);
+        setPinnedColumns([...event.data.payload])
+      }
       if (event.data?.type === "viewMore") {
         console.log("View more", event.data);
         setViewMoreDb(event.data?.widget);
@@ -286,6 +287,8 @@ function MainApp() {
               currency={currency}
               showPublisherFilter={showPublisherFilter}
               embedUrl={embedURL}
+              pinnedColumns={pinnedColumns}
+              setPinnedColumns={setPinnedColumns}
             />} />
             <Route path="/*" element={<MainContent
               embedURL={embedURL}

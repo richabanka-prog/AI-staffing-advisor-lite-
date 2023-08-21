@@ -90,7 +90,7 @@ lookerApiClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
-      window.location.href = window.location.origin + "/error";
+      return Promise.resolve({ data: { code: 401 } })
     }
     return Promise.reject(error);
   }

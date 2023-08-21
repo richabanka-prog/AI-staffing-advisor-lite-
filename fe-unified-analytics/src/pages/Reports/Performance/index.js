@@ -40,6 +40,7 @@ const PerformanceReport = ({
       const metrics = !!columnSelections?.metrics ? { ...columnSelections.metrics } : { ...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics.looker }
       const dimensions = !!columnSelections?.dimensions ? { ...columnSelections.dimensions } : { ...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions.looker }
       console.log("Columns selected", { dimensions, metrics })
+      console.log("Pinned columns", pinnedColumns)
       console.time("perf::look:init")
       toggleLoading(true)
       onLookLoad(true)
@@ -56,7 +57,7 @@ const PerformanceReport = ({
         .withParams({
           show_title: false,
           ...dimensions,
-          "pinnedColumns": JSON.stringify(pinnedColumns),
+          ...(!!pinnedColumns?.length && { "pinnedColumns": JSON.stringify(pinnedColumns) }),
           // "fields": "reports_performance.campaign,reports_performance.attribute_values,reports_performance.attribute,reports_performance.currency",
           "pivots": "reports_performance.attribute"
         })
@@ -98,7 +99,7 @@ const PerformanceReport = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [currency, look, lookFilters, columnSelections, isLookLoading, canShowIframe])
+  }, [currency, look, lookFilters, columnSelections, isLookLoading, canShowIframe, pinnedColumns])
 
   return (
     <>
