@@ -68,7 +68,7 @@ function MainApp() {
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
   } = lookerFilter || {};
 
-  async function getLookerAccessToken() {
+  async function fetchAndSaveLookerAccessToken() {
     if (!getLookerAccessToken()) {
       const lookerAccessToken = await fetchLookerAccessToken()
       if (!!lookerAccessToken?.authToken) {
@@ -139,7 +139,7 @@ function MainApp() {
         const params = Object.fromEntries([...searchParams]);
         await handleFetchAndSaveAccessToken();
         saveUsername();
-        await getLookerAccessToken()
+        await fetchAndSaveLookerAccessToken()
         await getEmbeddedURL(params);
         toggleDataLoaded(true);
         await getHierarchyData();
