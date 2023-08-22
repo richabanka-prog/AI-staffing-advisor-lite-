@@ -65,12 +65,10 @@ const ReportsTableWidget = ({
 
   useEffect(() => {
     if (!!data?.length) {
-      console.log("Owner", document.getElementsByTagName("table")[0].ownerDocument.referrer)
       const referrer = document.getElementsByTagName("table")[0].ownerDocument.referrer
       if (referrer) {
         const url = new URL(referrer)
         const params = Object.fromEntries([...url.searchParams]);
-        console.log("Owner params", params)
         if (params.pinnedColumns) {
           setPinnedColumns(JSON.parse(params.pinnedColumns))
         }

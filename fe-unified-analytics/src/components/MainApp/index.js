@@ -30,7 +30,7 @@ import {
   LOOKER_FILTER_KEYS,
   CURRENCY_KEYS,
 } from "../../constants/AppConstants";
-import { saveLookerAccessToken } from "../../helpers/authHelper";
+import { saveLookerAccessToken, getLookerAccessToken } from "../../helpers/authHelper";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -69,9 +69,11 @@ function MainApp() {
   } = lookerFilter || {};
 
   async function getLookerAccessToken() {
-    const lookerAccessToken = await fetchLookerAccessToken()
-    if (!!lookerAccessToken?.authToken) {
-      saveLookerAccessToken(lookerAccessToken.authToken)
+    if (!getLookerAccessToken()) {
+      const lookerAccessToken = await fetchLookerAccessToken()
+      if (!!lookerAccessToken?.authToken) {
+        saveLookerAccessToken(lookerAccessToken.authToken)
+      }
     }
   }
 

@@ -55,7 +55,6 @@ import {
   formatDate
 } from '../../constants/AppConstants';
 import { fetchReportsMetrics, fetchLookerAccessToken } from '../../helpers/commonHelper';
-import { saveLookerAccessToken } from "../../helpers/authHelper";
 import { parseFilterExpressions } from "../../utils/helpers"
 import { JOB_PERFORMANCE_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, PERFORMANCE_REPORT_ROUTE, PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../constants/AppRoutes';
 import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
@@ -178,7 +177,7 @@ const Reports = ({
       }
     } else {
       payload = {
-        "model": "ui_client_dashboard_prod",
+        "model": getModel(),
         "view": "reports_performance_2",
         "fields": ["reports_performance_2.attribute"],
         "filters": {

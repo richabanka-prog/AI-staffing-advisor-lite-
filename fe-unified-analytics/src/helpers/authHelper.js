@@ -63,9 +63,8 @@ export const logoutFromUAApp = () => {
 
 export const logoutAndInvalidate = () => {
   cleanUp();
-  const url = `${getAccountAppUrl()}/validate?redirect=${
-    window.location.origin
-  }&productId=unifiedanalytics&invalidate=true`;
+  const url = `${getAccountAppUrl()}/validate?redirect=${window.location.origin
+    }&productId=unifiedanalytics&invalidate=true`;
   window.location.href = url;
 };
 
@@ -74,6 +73,8 @@ export const logout = () => {
   const url = getAccountAppUrl();
   window.location.href = url;
 };
+
+export const getLookerAccessToken = () => localStorage.getItem(LOOKER_ACCESS_TOKEN);
 
 export const saveLookerAccessToken = (token) => {
   localStorage.setItem(LOOKER_ACCESS_TOKEN, token);
