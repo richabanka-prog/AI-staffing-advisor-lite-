@@ -97,7 +97,10 @@ lookerApiClient.interceptors.response.use(
           config.headers['Authorization'] = tokenRes?.data?.authToken
           return lookerApiClient(config)
         })
-        .catch(() => {
+        .catch((e) => {
+          if (e.response.status === 401) {
+            window.location.href = window.location.origin + "/error";
+          }
           return Promise.reject(error)
         })
     }
