@@ -8,6 +8,7 @@ import {
 
 import Loader from '../../../components/common/Loader'
 import { JOB_IP_PERFORMANCE_REPORT_LOOKML_ID, JOB_PERFORMANCE_COLUMN_DEFAULTS, UNIFIED_ANALYTICS_ORIGIN } from '../../../constants/AppConstants';
+import { JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 
 const JobPerformanceReport = ({
   lookFilters,
@@ -20,6 +21,11 @@ const JobPerformanceReport = ({
   const [isLookSetupDone, toggleLookSetup] = useState(false)
   const [isLookLoading, toggleLoading] = useState(false)
   const [canShowIframe, toggleShow] = useState(false)
+
+  useEffect(() => {
+    // Push a page view event to the data layer
+    window.dataLayer.push({ event: 'pageview', page: `reports/${JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER}` });
+  }, []);
 
   useEffect(() => {
     setLook(null)

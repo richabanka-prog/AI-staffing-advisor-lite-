@@ -8,6 +8,7 @@ import {
 
 import Loader from '../../../components/common/Loader'
 import { CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS, CAMPAIGN_PERFORMANCE_REPORT_LOOKML_ID, UNIFIED_ANALYTICS_ORIGIN } from '../../../constants/AppConstants';
+import { PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 
 const PerformanceReport = ({
   currency,
@@ -20,6 +21,11 @@ const PerformanceReport = ({
   const [isLookSetupDone, toggleLookSetup] = useState(false)
   const [isLookLoading, toggleLoading] = useState(false)
   const [canShowIframe, toggleShow] = useState(false)
+
+  useEffect(() => {
+    // Push a page view event to the data layer
+    window.dataLayer.push({ event: 'pageview', page: `reports/${PERFORMANCE_REPORT_ROUTE_IDENTIFIER}` });
+  }, []);
 
   useEffect(() => {
     setLook(null)
