@@ -88,11 +88,6 @@ function MainContent({
   }, [localWidgetFilters, advancedFilters])
 
   useEffect(() => {
-    // Push a page view event to the data layer
-    window.dataLayer.push({ event: 'pageview', page: 'home' });
-  }, []);
-
-  useEffect(() => {
     if (!!lookerFilter) {
       const {
         [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,

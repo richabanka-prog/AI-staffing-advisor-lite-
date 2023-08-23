@@ -23,11 +23,6 @@ const JobPerformanceReport = ({
   const [canShowIframe, toggleShow] = useState(false)
 
   useEffect(() => {
-    // Push a page view event to the data layer
-    window.dataLayer.push({ event: 'pageview', page: `reports/${JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER}` });
-  }, []);
-
-  useEffect(() => {
     setLook(null)
     toggleShow(false)
     toggleLookSetup(false)
