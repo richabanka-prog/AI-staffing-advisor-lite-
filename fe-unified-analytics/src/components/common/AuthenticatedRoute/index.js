@@ -5,16 +5,16 @@ import { AuthenticatedRouteContainer } from "./styles";
 import { Loader } from "..";
 import {
   logoutFromUAApp,
-  // setLocalStorageFromCookies,
+  setLocalStorageFromCookies,
 } from "../../../helpers/authHelper";
 
 const AuthenticatedRoute = ({ children }) => {
   const [isLoggedIn, toggleLoggedIn] = useState(false);
 
   useEffect(() => {
-    // if (window["safari"] !== undefined) {
-    //   setLocalStorageFromCookies();
-    // }
+    if (window["safari"] !== undefined) {
+      setLocalStorageFromCookies();
+    }
 
     if (
       !localStorage.getItem("refreshToken") &&
