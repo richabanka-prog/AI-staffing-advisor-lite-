@@ -166,7 +166,21 @@ export const getPeriodDateRangeString = (data) => {
   return periodString
 };
 
-export const constructChart = (data, key, displayKeyValue) => {
+const decreaseDate = (originalDate, daysToDecrease) => {
+  // Convert the original date string to a Date object
+  const originalDateTime = new Date(originalDate);
+
+  // Calculate the new date by subtracting the specified number of days
+  const newDateTime = new Date(originalDateTime);
+  newDateTime.setDate(newDateTime.getDate() - daysToDecrease);
+
+  // Format the new date in the "YYYY-MM-DD" format
+  const newDate = newDateTime.toISOString().split('T')[0];
+
+  return newDate;
+}
+
+export const constructChart = (data, key, displayKeyValue, daysDifference) => {
   if (!data?.length || !key) {
     return null;
   }
@@ -220,11 +234,12 @@ export const constructChart = (data, key, displayKeyValue) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const currentDate = this.x;
-        const prevDate = data.find(
+        const prevDateData = data.find(
           (item) =>
             item["trend_comparison.Prev_Current"].value === "Previous" &&
             item["trend_comparison.modified_date"].value === this.x
-        )["trend_comparison.date_output"].value;
+        );
+        const prevDate = prevDateData?.["trend_comparison.date_output"]?.value || decreaseDate(this.x, daysDifference);
         const multiSeriesList = this.points.map((point) => ({
           label: point.series.name.startsWith("Previous")
             ? getFormattedDate(prevDate)
@@ -236,6 +251,12 @@ export const constructChart = (data, key, displayKeyValue) => {
                 ? `${formatNumberThousandSeparatedWithoutCurrency(point.y)}%`
                 : formatNumberThousandSeparatedWithoutCurrency(point.y),
         }));
+        if(multiSeriesList?.length === 1){
+          multiSeriesList.unshift({
+            label : getFormattedDate(prevDate),
+            value: 'N/A'
+          })
+        }
         return renderToStaticMarkup(
           <ChartTooltip
             title={displayKeyValue}
