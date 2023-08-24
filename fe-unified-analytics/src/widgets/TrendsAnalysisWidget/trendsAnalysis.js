@@ -47,6 +47,21 @@ const getDateRangeString = (label, dateFilterString) => {
   return `${label} ${day1} ${month1} ${year1} - ${day2} ${month2} ${year2}`;
 };
 
+const getDayDifference = (dateFilter) => {
+  let dateFilterStr = "";
+  if (dateFilter === "this month to day") {
+    const option = DATE_OPTIONS.find((item) => item.key === "this month");
+    dateFilterStr = option.getDateFilterString();
+  } else {
+    dateFilterStr = dateFilter;
+  }
+  const [d1, d2] = dateFilterStr.split(" to ");
+  const date1 = new Date(d1.split(" ")[0]);
+  const date2 = new Date(d2.split(" ")[0]);
+  const diff = differenceInDays(date2, date1) + 1;
+  return diff;
+}
+
 const getPeriodCompareLegend = (dateFilter) => {
   let periodString = "";
   let dateFilterStr = "";
@@ -95,7 +110,8 @@ const TrendAnalysis = ({
     if (trendAnalysisData?.length && trendAnalysisOption?.key) {
       const key = trendAnalysisOption.key;
       const displayKeyValue = trendAnalysisOption.display;
-      const options = constructChart(trendAnalysisData, key, displayKeyValue);
+      const daysDifference = getDayDifference(filters?.date);
+      const options = constructChart(trendAnalysisData, key, displayKeyValue, daysDifference);
       return options;
     }
 
