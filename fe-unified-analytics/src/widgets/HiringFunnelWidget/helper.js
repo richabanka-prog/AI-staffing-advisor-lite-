@@ -137,7 +137,7 @@ export const constructFunnelChart = (data) => {
     },
     yAxis: {
       visible: false,
-      min: 0 - seriesMaxValue * 0.66,
+      min: 0 - seriesMaxValue*0.66,
       legend: {
         enabled: false,
       },
