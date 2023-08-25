@@ -82,6 +82,8 @@ const getSeriesData = (data) => {
 
   const seriesMaxValue = Math.max(...data.map((dataObj) => dataObj.value));
 
+  console.log('seriesMinValue, seriesMaxValue', seriesMinValue, seriesMaxValue)
+
   if (seriesMinValue <= 0) {
     seriesData.push({
       type: "areaspline",
@@ -112,10 +114,15 @@ const getSeriesData = (data) => {
     });
   }
 
+  console.log('seriesData', seriesData)
+
   return seriesData;
 };
 
 export const constructFunnelChart = (data) => {
+
+  const seriesMaxValue = Math.max(...data.map((dataObj) => dataObj.value));
+
   return {
     chart: {
       height: 310,
@@ -132,7 +139,7 @@ export const constructFunnelChart = (data) => {
     },
     yAxis: {
       visible: false,
-      min: 0 - data[0].value,
+      min: 0 - seriesMaxValue,
       legend: {
         enabled: false,
       },
