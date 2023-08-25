@@ -87,11 +87,11 @@ const getSeriesData = (data) => {
       type: "areaspline",
       data: [
         ...data.map((item) => ({
-          y: -seriesMaxValue / 10,
+          y: -seriesMaxValue / 20,
           name: item.name,
         })),
         {
-          y: -seriesMaxValue / 10,
+          y: -seriesMaxValue / 20,
           name: data[data.length - 1].name,
         },
       ],
@@ -137,7 +137,7 @@ export const constructFunnelChart = (data) => {
     },
     yAxis: {
       visible: false,
-      min: 0 - seriesMaxValue * 0.66,
+      min: 0 - seriesMaxValue*0.66,
       legend: {
         enabled: false,
       },
