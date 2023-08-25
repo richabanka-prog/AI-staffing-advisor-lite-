@@ -38,3 +38,6 @@ export { default as rupee } from "./rupee.svg";
 export { default as blueLeft } from "./blueLeft.svg";
 export { default as globe } from "./globe.svg";
 export { default as info } from "./info.svg";
+export { default as download } from "./download.svg";
+export { default as loading } from "./loading.svg";
+export { default as column } from "./column.svg";

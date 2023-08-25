@@ -4,7 +4,8 @@ import {
   getHierarchyData,
   getEntityCount,
   getReportsMetrics,
-  getSuggestions
+  getSuggestions,
+  getLookerAccessToken
 } from "../services/apis";
 
 export const getFormattedDate = (date) => {
@@ -57,6 +58,15 @@ export const fetchLookerEmbededURL = async (params) => {
     console.log("error", error);
   }
 };
+
+export const fetchLookerAccessToken = async () => {
+  try {
+    const apiResponse = await getLookerAccessToken();
+    return apiResponse?.data;
+  } catch (error) {
+    console.log("error", error);
+  }
+}
 
 export const handleFetchAndSaveAccessToken = async () => {
   if (!localStorage.getItem("accessToken")) {

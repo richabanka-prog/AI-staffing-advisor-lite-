@@ -1,9 +1,14 @@
 import styled from "styled-components";
 
 export const OptionsContainer = styled.div`
-  display: none;
+  display: flex;
   align-items: center;
   gap: 0.1rem;
+  visibility: hidden;
+
+  &.lastColumnOption {
+    margin-right: 1rem;
+  }
 `
 
 export const ThContainer = styled.div`
@@ -15,17 +20,13 @@ export const ThContainer = styled.div`
   font-size: 0.9rem;
   font-weight: 510;
   color: #374151;
-  padding: 0.6rem 1rem 0.6rem 1rem;
+  padding: 0.6rem 0rem 0.6rem 1rem;
   position: ${props => props.isPinned ? "sticky" : "relative"};
   white-space: nowrap;
   min-height: 3rem;
 
-  &:hover {
-    padding-right: 0%;
-  }
-
   &:hover ${OptionsContainer} {
-    display: flex;
+    visibility: visible;
   }
 
   .OptionsPosition {
@@ -34,6 +35,11 @@ export const ThContainer = styled.div`
     right: -5.5rem;
     z-index: 2;
   }
+
+  .lastHeaderColumn {
+    right: 0.5rem;
+  }
+
 `
 export const ImageContainer = styled.div`
   cursor: pointer;

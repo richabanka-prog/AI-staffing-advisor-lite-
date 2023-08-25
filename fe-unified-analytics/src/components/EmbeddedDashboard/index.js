@@ -12,31 +12,36 @@ const updateStatus = (selector, state) => {
   }
 };
 
+const getLookerFilteWithoutDashboardId = (lookerFilter) => {
+  const lookerFilterCopy = { ...lookerFilter };
+  delete lookerFilterCopy[LOOKER_FILTER_KEYS.DASHBOARD_ID];
+  return lookerFilterCopy;
+};
+
 const EmbeddedDashboard = ({
   id = "looker-dashboard",
   embedURL,
   lookerFilter,
   localWidgetFilters,
-  isFilterUpdated,
   advancedFilters,
   onDbLoad,
+  setLookerFilter
 }) => {
   const [dashboard, setDashboard] = useState(null);
-  const [isInitialFiltersSet, toggleInitialFilters] = useState(false);
-  const [isDashboardLoaded, toggleDashboardLoaded] = useState(false);
   const [inInit, toggleInInit] = useState(false)
+  const [isInitialFiltersSet, toggleInitialFilters] = useState(false)
 
-  const getLookerFilteWithoutDashboardId = (lookerFilter) => {
-    const lookerFilterCopy = { ...lookerFilter };
-    delete lookerFilterCopy[LOOKER_FILTER_KEYS.DASHBOARD_ID];
-    return lookerFilterCopy;
+  const setupDashboard = (d) => {
+    console.log("dashboard setup done");
+    setDashboard(d);
+    window.lookerDashboardRef = d;
   };
 
   useEffect(() => {
     let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
     lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
-    console.log("embed url effect", embedURL, inInit);
-    if (!!embedURL && !inInit) {
+    console.log("Setting up dashboard with embed url", embedURL, inInit, dashboard);
+    if (!!embedURL && !inInit && !dashboard) {
       console.log("Initialising dashboard")
       toggleInInit(true)
       LookerEmbedSDK.init(lookerUrl);
@@ -51,7 +56,6 @@ const EmbeddedDashboard = ({
         .on("dashboard:run:complete", () => {
           console.log("Dashboard run complete");
           updateStatus("#dashboard-state", "Done");
-          toggleDashboardLoaded(true);
           onDbLoad(false)
         })
         .on("dashboard:edit:start", () => {
@@ -78,16 +82,16 @@ const EmbeddedDashboard = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [embedURL, id, inInit]);
+  }, [embedURL, inInit, dashboard]);
 
   useEffect(() => {
     let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
     lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
 
-    console.log("filter update effect", isFilterUpdated, lookerFilter, dashboard);
-    if (isFilterUpdated && lookerFilter?.dashboardId && dashboard) {
+    console.log("Dashboard update", lookerFilter, dashboard);
+    if (lookerFilter?.dashboardId && dashboard) {
       onDbLoad(true)
-      const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item) }), {})
+      const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, HOME_ADVANCED_FILTERS) }), {})
       console.log("Updating dashboard filters", lookerFilter, combined);
       document.getElementById(id).innerHTML = "";
       LookerEmbedSDK.init(lookerUrl);
@@ -95,6 +99,7 @@ const EmbeddedDashboard = ({
         .appendTo(document.getElementById(id))
         .withClassName("embeddedDashboard")
         .on("dashboard:run:start", () => {
+          console.log("Dashboard run started during update")
           updateStatus("#dashboard-state", "Running")
           onDbLoad(true)
         }
@@ -102,7 +107,6 @@ const EmbeddedDashboard = ({
         .on("dashboard:run:complete", () => {
           console.log("Dashboard loaded during update");
           updateStatus("#dashboard-state", "Done");
-          updateStatus("#dashboard-state", "Running")
           onDbLoad(false)
         })
         // Listen to messages that change dashboard
@@ -126,50 +130,30 @@ const EmbeddedDashboard = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [lookerFilter, isFilterUpdated, advancedFilters]);
+  }, [lookerFilter, advancedFilters]);
+
+  useEffect(() => {
+    if (!!dashboard && !isInitialFiltersSet) {
+      console.log("Setting initial filters", dashboard)
+      setLookerFilter(lf => ({ ...lf }))
+      toggleInitialFilters(true)
+    }
+  }, [dashboard, isInitialFiltersSet])
 
   useEffect(() => {
     console.log("local widget filters", localWidgetFilters);
     console.log("dashboard", dashboard);
     if (!!dashboard) {
-      console.log("Filters applied", { ...localWidgetFilters, ...lookerFilter, ...advancedFilters })
+      console.log("Filters applied", { ...localWidgetFilters, ...lookerFilter })
       dashboard.updateFilters({
         ...lookerFilter,
         ...localWidgetFilters,
       });
       dashboard.run();
     }
-  }, [localWidgetFilters, dashboard, lookerFilter, advancedFilters]);
+  }, [localWidgetFilters, dashboard, lookerFilter]);
 
-  useEffect(() => {
-    console.log("About to set initial filters");
-    console.log({
-      isDashboardLoaded,
-      isInitialFiltersSet,
-      lookerFilter,
-      dashboard,
-    });
-    if (
-      !isInitialFiltersSet &&
-      !!lookerFilter &&
-      !!dashboard &&
-      isDashboardLoaded
-    ) {
-      console.log("setting initial filters", lookerFilter);
-      dashboard.updateFilters(getLookerFilteWithoutDashboardId(lookerFilter));
-      dashboard.run();
-      toggleInitialFilters(true);
-    }
-  }, [lookerFilter, dashboard, isInitialFiltersSet, isDashboardLoaded]);
-
-  const setupDashboard = (d) => {
-    console.log("dashboard setup done");
-    setDashboard(d);
-    // toggleDashboardLoaded(true)
-    window.lookerDashboardRef = d;
-  };
-
-  return <div id={id}></div>;
+  return <div id={id} />;
 };
 
 export default EmbeddedDashboard;

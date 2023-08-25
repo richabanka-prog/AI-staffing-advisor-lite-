@@ -4,8 +4,8 @@ import ReportsTableWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
-import { REPORTS_TABLE_CONFIG } from "../../constants/AppConstants";
-import { onFilterChangeInViewMore } from "../../Filters";
+import { PERFORMANCE_REPORTS_TABLE_CONFIG } from "../../constants/AppConstants";
+import { onPinnedColumnsChangeInReports } from '../../Filters'
 
 looker.plugins.visualizations.add({
   id: "react_test",
@@ -15,7 +15,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(REPORTS_TABLE_CONFIG)
+      default: JSON.stringify(PERFORMANCE_REPORTS_TABLE_CONFIG)
     }
   },
 
@@ -32,12 +32,13 @@ looker.plugins.visualizations.add({
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
 
-    this.chart = ReactDOM.render(<ReportsTableWidget config={REPORTS_TABLE_CONFIG} />, this._textElement);
+    this.chart = ReactDOM.render(<ReportsTableWidget config={PERFORMANCE_REPORTS_TABLE_CONFIG} />, this._textElement);
   },
   updateAsync: function (data, element, config, queryResponse, details, done) {
 
     this.clearErrors();
 
+    console.log("details in reports table config", details)
     console.log("config in reports table widget", config)
 
     console.log("query response reports table widget", queryResponse);
@@ -46,7 +47,7 @@ looker.plugins.visualizations.add({
 
     let configs = null;
     if (config.filtersConfig) {
-      configs = { ...JSON.parse(config.filtersConfig), currencyKey: "reports_performance.currency" }
+      configs = JSON.parse(config.filtersConfig)
     }
 
     console.log("configs in reports table widget", configs);
@@ -79,12 +80,17 @@ looker.plugins.visualizations.add({
         <div style={{ width: "100%", paddingTop: "1.3rem" }}>
           <FontStyles />
           <GlobalStyle />
-          <ReportsTableWidget data={data} dimensions={dimensions} metrics={metrics} config={configs} />
+          <ReportsTableWidget
+            data={data}
+            dimensions={dimensions}
+            metrics={metrics}
+            config={configs}
+            onPinnedColumnsChange={onPinnedColumnsChangeInReports}
+          />
         </div>,
         this._textElement
       );
     }
-
 
     done();
   },

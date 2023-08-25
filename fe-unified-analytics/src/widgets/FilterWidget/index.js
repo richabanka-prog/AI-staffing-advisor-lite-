@@ -10,6 +10,7 @@ import Title from '../../components/common/Title';
 
 const FilterWidget = ({ data, config, filters, onFilterChange }) => {
   const [selected, setSelected] = useState([]);
+  const [filtersAfterApply, setFiltersAfterApply] = useState(filters);
 
   const handleSelect = (option) => {
     if (!selected.includes(option)) {
@@ -46,8 +47,8 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
             ...filterConfig.filtersToUpdate.reduce((acc, lf, index) => ({ ...acc, [lf.name]: final[index].filterKey }), {})
           }
         }
-        console.log('filter payload', payload)
-        onFilterChange("viewMoreFilters", payload)
+        onFilterChange("viewMoreFilters", payload);
+        setFiltersAfterApply(Object.values(payload));
       }
     }
   }
@@ -110,6 +111,16 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
       console.timeEnd("perf::filter-start")
     }
   }, [filterConfig?.maxSelection, filterConfig?.groups, filterConfig?.getInitFiltersFromData, filterConfig?.options, filters])
+
+  const isInitialAndCurrentFiltersSame = useMemo(() => {
+    if (!filtersAfterApply || !selected) {
+      return false;
+    }
+
+    const initialFiltersString = filtersAfterApply.slice().sort().join(", ");
+    const selectedFiltersString = selected.slice().sort().join(", ");
+    return initialFiltersString === selectedFiltersString;
+  }, [selected, filtersAfterApply]);
 
   return (
     <FilterWidgetContainer>
@@ -201,7 +212,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
               style={{ flex: "1" }}
               text="Apply"
               type="submit"
-              disabled={selected.length === 0 || (filterConfig.selectMax && selected.length !== filterConfig.maxSelection)}
+              disabled={selected.length === 0 || (filterConfig.selectMax && selected.length !== filterConfig.maxSelection) || isInitialAndCurrentFiltersSame}
               onClick={onSubmit}
             />
           </Footer>

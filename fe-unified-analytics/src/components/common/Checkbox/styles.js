@@ -6,7 +6,6 @@ export const CheckboxContainer = styled.label`
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  cursor: pointer;
 
   input[type="checkbox"] {
     display: none;

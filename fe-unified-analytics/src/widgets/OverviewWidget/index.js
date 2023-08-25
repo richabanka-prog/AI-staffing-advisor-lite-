@@ -27,7 +27,6 @@ const MainSummaryWidget = ({ data }) => {
     if (!data?.length) return [];
     const stats = getStats(data);
     const parsedData = parseOverviewData(stats);
-
     return parsedData;
   }, [data]);
 
@@ -37,7 +36,7 @@ const MainSummaryWidget = ({ data }) => {
         <Title>Overview</Title>
         {/* <Anchor>View more</Anchor> */}
       </SummaryWidgetHeader>
-      {data.length > 0 ? (
+      {data?.length > 0 ? (
         <OverwidgetDataContainer>
           {overviewData.map((item) => (
             <Widget key={item.title}>
@@ -48,9 +47,7 @@ const MainSummaryWidget = ({ data }) => {
                   >
                     <Label>{item.title}</Label>
                     <ValueH7Med>
-                      {item.value ? (
-                        `${item?.unit || ""}${item.value}`
-                      ) : (
+                      {item.value ? item.value : (
                         <EmptyData>No data</EmptyData>
                       )}
                     </ValueH7Med>

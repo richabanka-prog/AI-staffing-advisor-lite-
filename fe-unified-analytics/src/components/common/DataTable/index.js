@@ -8,7 +8,7 @@ import {
   getSortedRowModel,
 } from "@tanstack/react-table";
 
-import { EmptyContainer, TableContainer } from './styles'
+import { EmptyContainer, TableContainer, Thead } from './styles'
 
 import Th from "../Th";
 import Td from "../Td";
@@ -19,7 +19,9 @@ const DataTable = ({
   columns: cols,
   searchText,
   page,
-  onPageChange
+  pinnedColumns,
+  onPageCountChange,
+  onPinnedColumnsChange
 }) => {
   const [columns, setColumns] = useState([])
   const [sorting, setSorting] = useState([])
@@ -55,22 +57,12 @@ const DataTable = ({
   }
 
   const onPinColumn = (id, isPinned = true) => {
-    const newCols = columns.map((col) => {
-      if (col.id === id) {
-        return {
-          ...col,
-          isPinned,
-        };
-      }
-      return col;
-    });
-
-    newCols.sort((a, b) => {
-      const aPinned = a.isPinned ? 1 : 0;
-      const bPinned = b.isPinned ? 1 : 0;
-      return bPinned - aPinned;
-    });
-    setColumns([...newCols]);
+    const newCols = columns.map((col) => ({ ...col, isPinned: col.id === id ? isPinned : !!col.isPinned }))
+    newCols.sort((a, b) => Number(b.isPinned) - Number(a.isPinned))
+    setColumns(newCols);
+    if (onPinnedColumnsChange) {
+      onPinnedColumnsChange(newCols.filter(item => item.isPinned).map(item => item.id))
+    }
   };
 
   const getLeftStickyPos = (index, header, type) => {
@@ -88,7 +80,9 @@ const DataTable = ({
           left += size
         }
       }
-      return left
+      const ths = [...document.querySelectorAll("th")]
+      let left2 = ths.slice(0, index).reduce((acc, item) => (acc += item.clientWidth), 0)
+      return left2
     } else if (type === "header") {
       let left = 0
       const cells = header.headers
@@ -101,7 +95,9 @@ const DataTable = ({
           left += size
         }
       }
-      return left
+      const ths = [...document.querySelectorAll("th")]
+      let left2 = ths.slice(0, index).reduce((acc, item) => (acc += item.clientWidth), 0)
+      return left2
     }
     return 0;
   };
@@ -111,8 +107,21 @@ const DataTable = ({
   }, [page])
 
   useEffect(() => {
-    setColumns(cols)
-  }, [cols])
+    if (!!pinnedColumns?.length) {
+      console.log("Pinned columns", cols, pinnedColumns)
+      const newCols = cols.map((col) => ({ ...col, isPinned: pinnedColumns.includes(col.id) }))
+      newCols.sort((a, b) => Number(b.isPinned) - Number(a.isPinned))
+      setColumns([...newCols]);
+    } else {
+      setColumns(cols)
+    }
+  }, [cols, pinnedColumns])
+
+
+  useEffect(() => {
+    const pageCount = table.getPageCount()
+    onPageCountChange(pageCount)
+  }, [table.getPageCount()])
 
   return (
     <TableContainer>
@@ -123,10 +132,10 @@ const DataTable = ({
           },
         }}
       >
-        <thead>
+        <Thead>
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id}>
-              {headerGroup.headers.map((header, index) => (
+              {headerGroup.headers.map((header, index, headers) => (
                 <th
                   {...{
                     key: header.id,
@@ -140,18 +149,17 @@ const DataTable = ({
                     },
                   }}
                 >
-                  <Th header={header} render={flexRender} onOptionSelect={(opt) => handleOptionSelect(header.id, opt)} isPinned={columns.find(col => col.id === header.id).isPinned} />
+                  <Th header={header} isLastHeaderColumn={index === headers.length - 1} render={flexRender} onOptionSelect={(opt) => handleOptionSelect(header.id, opt)} isPinned={columns.find(col => col.id === header.id).isPinned} />
                 </th>
               ))}
             </tr>
           ))}
-        </thead>
+        </Thead>
         <tbody>
           {
             !table.getRowModel().rows.length && (
               <tr>
                 <td colSpan={columns.length}>
-
                   <EmptyContainer>
                     <EmptyText />
                   </EmptyContainer>

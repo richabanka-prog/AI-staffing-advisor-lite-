@@ -23,9 +23,7 @@ const DROPDOWN_ENTITY = {
 const NavBarFilter = ({
   hierarchyData,
   lookerFilter,
-  updateLookerFilter,
   dashboards,
-  setIsFilterUpdated,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   const [lastChangedFilter, setLastChangedFilter] = useState(
@@ -64,6 +62,7 @@ const NavBarFilter = ({
   const isJobGroupDropdownVisible = () => !!campaignFilter;
 
   const handleAgencyFilterChange = (selectedAgencyFilters) => {
+    console.log("handle agency filter change")
     let selectedIds = "";
     const allAgenciesSelected = selectedAgencyFilters
       .split(",")
@@ -73,7 +72,6 @@ const NavBarFilter = ({
       selectedIds = selectedAgencyFilters;
     }
 
-    setIsFilterUpdated(true);
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
       [LOOKER_FILTER_KEYS.AGENCY_ID]: selectedIds,
@@ -102,7 +100,6 @@ const NavBarFilter = ({
       setLastChangedFilter(DROPDOWN_ENTITY.CLIENT);
     }
 
-    setIsFilterUpdated(true);
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
       [LOOKER_FILTER_KEYS.CLIENT_ID]: selectedIds,
@@ -128,7 +125,6 @@ const NavBarFilter = ({
       setLastChangedFilter(DROPDOWN_ENTITY.CAMPAIGN);
     }
 
-    setIsFilterUpdated(true);
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
       [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: selectedIds,
@@ -154,7 +150,6 @@ const NavBarFilter = ({
       setLastChangedFilter(DROPDOWN_ENTITY.JOB_GROUP);
     }
 
-    setIsFilterUpdated(true);
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
       [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: selectedIds,
@@ -235,8 +230,8 @@ const NavBarFilter = ({
     lookerFilter,
     agencyOptions,
     clientOptions,
-    jobGroupOptions,
     campaignOptions,
+    jobGroupOptions,
   ]);
 
   const isInstanceDropdownSubtextVisible = () => agencyFilter !== "";
@@ -246,9 +241,8 @@ const NavBarFilter = ({
   }
 
   const getInstanceDropdownDisplayLabel = (instanceOption) => {
-    return `${instanceOption.value}${
-      !!instanceOption.subAccount ? ` - ${instanceOption.subAccount}` : ""
-    }`;
+    return `${instanceOption.value}${!!instanceOption.subAccount ? ` - ${instanceOption.subAccount}` : ""
+      }`;
   };
 
   return (

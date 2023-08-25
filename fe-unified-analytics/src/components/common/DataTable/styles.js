@@ -2,22 +2,24 @@ import styled from "styled-components";
 
 export const TableContainer = styled.div`
   overflow: auto scroll;
-  max-height: 80vh;
+  height: 80vh;
+  border-collapse: collapse;
+  border: 1px solid #E8E8E8;
 
   @media only screen and (max-height: 650px) {
-    max-height: 52vh;
+    height: 65vh;
   }
   @media only screen and (min-height: 650px) and (max-height: 700px) {
-    max-height: 58vh;
+    height: 70vh;
   }
   @media only screen and (min-height: 700px) and (max-height: 750px) {
-    max-height: 60vh;
+    height: 74vh;
   }
   @media only screen and (min-height: 750px) and (max-height: 800px) {
-    max-height: 62vh;
+    height: 76vh;
   }
   @media only screen and (min-height: 800px) and (max-height: 840px) {
-    max-height: 65vh;
+    height: 79vh;
   }
   
   
@@ -73,3 +75,9 @@ export const EmptyContainer = styled.div`
   position: sticky;
   left: 0;
 `
+
+export const Thead = styled.thead`
+  position: sticky;
+  top: -1px;
+  z-index: 1;
+`;

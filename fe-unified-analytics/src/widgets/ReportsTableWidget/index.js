@@ -1,6 +1,6 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
-import { EmptyContainer, PaginationContainer, ReportsTableWidgetContainer } from './styles'
+import { EmptyContainer, PaginationContainer, ReportsTableWidgetContainer, Text } from './styles'
 
 import DataTable from "../../components/common/DataTable";
 import SearchBox from "../../components/common/SearchBox";
@@ -9,14 +9,19 @@ import Pagination from "../../components/common/Pagination";
 import { formatTableData } from '../../utils/helpers'
 import EmptyText from "../../components/common/EmptyText";
 
+const NOTE_TEXT = ["Note :", "Table showcases a subset of the data. To access the entire dataset, please download it."]
+
 const ReportsTableWidget = ({
   data,
   dimensions,
   metrics,
-  config
+  config,
+  onPinnedColumnsChange,
 }) => {
   const [searchText, setSearchText] = useState("")
   const [page, setPage] = useState(1)
+  const [pageCount, setPageCount] = useState(0)
+  const [pinnedColumns, setPinnedColumns] = useState([])
 
   const columns = useMemo(() => {
     if (!dimensions?.length || !metrics?.length || !config || !data?.length) return []
@@ -30,10 +35,10 @@ const ReportsTableWidget = ({
     })()
 
     return [
-      ...dimensions.map((item, index) => ({
+      ...dimensions.map((item) => ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey]?.[item.dataValueKey] || "",
-        id: `${JSON.stringify(item)} - ${index}`,
+        id: `${JSON.stringify(item)}`,
         backgroundColor: "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
         cell: (cell) => {
           const formatted = `${formatTableData(cell.getValue(), currency, cell.column.columnDef.header)}`
@@ -45,28 +50,31 @@ const ReportsTableWidget = ({
         sortingFn: "alphanumeric"
       })),
       ...metrics.map((item, index) => ({
-        header: item.label,
+        header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
         accessorFn: (row) => row[config.metricsDataTargetKey]?.[item.dataTargetKey]?.[item.dataValueKey] || "",
-        id: `${JSON.stringify(item)} - ${index}`,
+        id: `${JSON.stringify(item)}`,
         backgroundColor: "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
         cell: (cell) => {
-          const formatted = `${formatTableData(cell.getValue(), currency, cell.column.columnDef.header)}`
-          if (typeof cell.getValue() === "number") {
-            return <div style={{ textAlign: "right" }}>{formatted}</div>
-          }
-          return formatted
+          const formatted = `${formatTableData(cell.getValue(), currency, metrics[index].label)}`
+          return <div style={{ textAlign: "right" }}>{formatted}</div>
         },
         sortingFn: "alphanumeric"
       }))
     ]
   }, [dimensions, metrics, config, data])
 
-  const pageCount = useMemo(() => {
-    if (data?.length) {
-      return Math.ceil(data.length / 10) || 1;
+  useEffect(() => {
+    if (!!data?.length) {
+      const referrer = document.getElementsByTagName("table")[0].ownerDocument.referrer
+      if (referrer) {
+        const url = new URL(referrer)
+        const params = Object.fromEntries([...url.searchParams]);
+        if (params.pinnedColumns) {
+          setPinnedColumns(JSON.parse(params.pinnedColumns))
+        }
+      }
     }
-    return 0;
-  }, [data]);
+  }, [data])
 
   return (
     <ReportsTableWidgetContainer>
@@ -85,10 +93,22 @@ const ReportsTableWidget = ({
       {
         !!data?.length && (
           <>
-            <DataTable data={data} columns={columns} searchText={searchText} page={page} onPageChange={(page) => console.log({ page })} />
+            <DataTable
+              data={data}
+              columns={columns}
+              searchText={searchText}
+              page={page}
+              pinnedColumns={pinnedColumns}
+              onPinnedColumnsChange={onPinnedColumnsChange}
+              onPageCountChange={(count) => {
+                setPageCount(count)
+                setPage(1)
+              }}
+            />
             {
               (!!config?.pagination && pageCount > 0) && (
                 <PaginationContainer>
+                  <Text><strong>{NOTE_TEXT[0]}</strong>{NOTE_TEXT[1]}</Text>
                   <Pagination
                     pageCount={pageCount}
                     currentPage={page}

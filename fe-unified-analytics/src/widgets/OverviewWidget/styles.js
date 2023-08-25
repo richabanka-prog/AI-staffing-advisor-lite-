@@ -61,7 +61,7 @@ export const ValueH6 = styled.div`
 
 export const ValueH7Med = styled.div`
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.9rem;
   white-space: nowrap;
   color: #252f3f;
 `;
@@ -72,7 +72,7 @@ export const Span = styled.div`
 
 export const EmptyData = styled.p`
   font-weight: 500;
-  font-size: 1rem;
+  font-size: 0.9rem;
   line-height: 2rem;
   width: max-content;
   display: flex;

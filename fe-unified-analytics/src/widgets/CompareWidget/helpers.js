@@ -7,6 +7,7 @@ import {
   formatNumberThousandSeparated,
   getCurrencyKey,
 } from "../../utils/helpers";
+import { CURRENCY_KEY_TO_SIGN_MAP } from "../../constants/AppConstants"
 
 const COLORS = [
   "#7681E8",
@@ -23,16 +24,8 @@ const COLORS = [
 const COLUMN_COLOR = "#96A0FF";
 const LINE_COLOR = "#525DC2";
 
-export const parseData = (data) => {
-  return data.map((d) => ({
-    date: d["job_count_derived_table.event_publisher_date"].value,
-    spend: d["job_count_derived_table.sponsored_jobs_count"].value || 0,
-    jobs: d["job_count_derived_table.Spend"].value || 0,
-    clicks: d["job_count_derived_table.Clicks"].value || 0,
-    cta: d["job_count_derived_table.CTA"].value || 0,
-    applies: d["job_count_derived_table.Applies"].value || 0,
-  }));
-};
+const CURRENCY_FIELDS = ["spend", "cpa", "cpc", "cph"]
+const PERCENTAGE_FIELDS = ["cta"]
 
 const formatDate = (timestamp) => {
   const date = new Date(timestamp);
@@ -48,16 +41,24 @@ const isDataNull = (data, key) => {
 
 const formatValueWithUnits = (key, value, currencyKey) => {
   if (value.includes?.("%")) return value;
-  const currencyKeys = ["spend", "cpa", "cpc", "cph"];
-  const percentKeys = ["cta"];
-  if (currencyKeys.includes(key.toLowerCase())) {
+  if (CURRENCY_FIELDS.includes(key.toLowerCase())) {
     return formatNumberThousandSeparated(value, currencyKey);
   }
-  if (percentKeys.includes(key.toLowerCase())) {
+  if (PERCENTAGE_FIELDS.includes(key.toLowerCase())) {
     return `${formatNumberThousandSeparatedWithoutCurrency(value)}%`;
   }
   return formatNumberThousandSeparatedWithoutCurrency(value);
 };
+
+const getYAxisLabel = (displayKey, currency) => {
+  if (CURRENCY_FIELDS.includes(displayKey.toLowerCase())) {
+    return `${displayKey} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`
+  }
+  if (PERCENTAGE_FIELDS.includes(displayKey.toLowerCase())) {
+    return `${displayKey} (%)`
+  }
+  return displayKey
+}
 
 export const constructChart = (
   data,
@@ -219,7 +220,7 @@ export const constructChart = (
       {
         min: 0,
         title: {
-          text: displayKey1,
+          text: getYAxisLabel(displayKey1, currencyKey),
           enabled: !isRatio,
         },
         labels: {
@@ -231,7 +232,7 @@ export const constructChart = (
       {
         min: 0,
         title: {
-          text: displayKey2,
+          text: getYAxisLabel(displayKey2, currencyKey),
           enabled: !isRatio,
         },
         labels: {

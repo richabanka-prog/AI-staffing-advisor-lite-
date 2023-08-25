@@ -18,8 +18,7 @@ export const Header = styled.div`
 `;
 export const SectionContainer = styled.div`
   overflow-y: scroll;
-  /* flex: 1; */
-  max-height: 46vh;
+  max-height: calc(100% - 2.5rem);
   background-color: #FAFAFA;
 `
 export const Section = styled.div`
@@ -51,8 +50,9 @@ export const Arrow = styled.img`
 `
 export const EmptyContainer = styled.div`
   padding: 0.5rem;
-  background-color: #F6F6F6;
+  background-color: #FAFAFA;
   height: 100%;
+  min-height: 40vh;
   display: flex;
   justify-content: center;
   align-items: center;

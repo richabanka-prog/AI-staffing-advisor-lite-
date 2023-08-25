@@ -11,7 +11,7 @@ import {
 import Icon from '../common/Icon'
 import Button from '../common/Button'
 import MultiselectList from '../common/MultiselectList';
-import { Tooltip } from '../common';
+import Tooltip from '../common/Tooltip';
 
 const ColumnSelection = ({
   dimensions,
@@ -35,16 +35,35 @@ const ColumnSelection = ({
     setSelectedMetrics([])
   }
 
+  const handleDimensionSelection = (dimens) => {
+    const doesDateExist = dimens?.find(item => item.title === "Date")
+    if (!doesDateExist) {
+      setSelectedDimensions(dimens)
+    } else {
+      const prevDate = selectedDimensions.find(item => item.title === "Date")
+      if (!prevDate) {
+        setSelectedDimensions(dimens)
+      } else {
+        const options = doesDateExist.options.filter(item => item.name !== selectedDimensions.find(item => item.title === "Date").options[0].name)
+        setSelectedDimensions([...dimens.filter(item => item.title !== "Date"), { ...doesDateExist, options }])
+      }
+    }
+  }
+
   useEffect(() => {
     if (!!selections?.dimensions?.length) {
       setSelectedDimensions(selections.dimensions)
+    } else {
+      setSelectedDimensions([])
     }
     if (!!selections?.metrics?.length) {
       setSelectedMetrics(selections.metrics)
+    } else {
+      setSelectedMetrics([])
     }
   }, [selections])
 
-  const disabled = selectedDimensions.length === 0 || selectedMetrics.length === 0
+  const disabled = selectedDimensions.length === 0 || selectedMetrics.length === 0 || !metrics?.length
 
   return (
     <ColumnSelectionContainer>
@@ -59,7 +78,7 @@ const ColumnSelection = ({
           value={selectedDimensions}
           title="Dimensions"
           max={3}
-          onChange={(dimension) => setSelectedDimensions(dimension)}
+          onChange={handleDimensionSelection}
         />
         <MultiselectList
           type="metric"
@@ -75,14 +94,14 @@ const ColumnSelection = ({
           text="Reset"
           onClick={handleReset}
         />
-        {/* <Tooltip text={disabled ? "Select ateast 1 column in each type" : ""}> */}
-        <Button
-          text="Apply changes"
-          type="submit"
-          disabled={disabled}
-          onClick={handleSubmit}
-        />
-        {/* </Tooltip> */}
+        <Tooltip text={disabled ? "Select atleast 1 column in each type" : ""}>
+          <Button
+            text="Apply changes"
+            type="submit"
+            disabled={disabled}
+            onClick={handleSubmit}
+          />
+        </Tooltip>
       </Footer>
     </ColumnSelectionContainer>
   );

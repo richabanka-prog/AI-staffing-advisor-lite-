@@ -25,6 +25,14 @@ export const getLookerEmbeddedURL = (params) => {
   });
 };
 
+export const getLookerAccessToken = () => {
+  return unifiedAnalyticsClient.get("/token", {
+    headers: {
+      accessToken: localStorage.getItem("accessToken"),
+    },
+  });
+}
+
 export const getHierarchyData = () => {
   return campaignManagementClient.get("/hierarchy", {
     headers: {
@@ -46,15 +54,19 @@ export const getEntityCount = (payload, pageType) => {
 };
 
 export const getReportsMetrics = (payload) => {
-  return lookerApiClient.post(
-    "queries/run/json",
-    payload,
-    {
-      headers: {
-        Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN)
-      }
-    }
-  );
+  return lookerApiClient.post("queries/run/json", payload, {
+    headers: {
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+    },
+  });
+};
+
+export const getReportsDownloadUsingRunInlineQuery = (payload) => {
+  return lookerApiClient.post("queries/run/csv", payload, {
+    headers: {
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+    },
+  });
 };
 
 export const getSuggestions = (field, params) => {
@@ -63,8 +75,8 @@ export const getSuggestions = (field, params) => {
     {
       params,
       headers: {
-        Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN)
-      }
+        Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+      },
     }
   );
 };

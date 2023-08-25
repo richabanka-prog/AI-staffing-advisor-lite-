@@ -9,15 +9,15 @@ import { calendar, tick } from '../../../assets/icons';
 
 import { DATE_OPTIONS } from '../../../constants/AppConstants'
 
-const CustomInput = forwardRef(({ value, label, onClick }, ref) => (
-    <Button onClick={onClick} ref={ref}>
+const CustomInput = forwardRef(({ value, label, disabled, onClick }, ref) => (
+    <Button onClick={onClick} ref={ref} disabled={disabled}>
         <img src={calendar} alt="calendar" />
         {label && <Label>{label}</Label>}
         {value || 'Please select a date'}
     </Button>
 ));
 
-const Datepicker = ({ selected, onChange }) => {
+const Datepicker = ({ selected, disabled = false, onChange }) => {
     const [dateRange, setDateRange] = useState(null);
     const [dateOption, setDateOption] = useState(null);
     const [prevState, setPrevState] = useState({
@@ -93,7 +93,6 @@ const Datepicker = ({ selected, onChange }) => {
         }
     }, [selected]);
 
-
     return (
         <DatepickerContainer>
             <DatePicker
@@ -121,9 +120,10 @@ const Datepicker = ({ selected, onChange }) => {
                 monthsShown={2}
                 dateFormat="dd MMM yyyy"
                 formatWeekDay={nameOfDay => nameOfDay.substr(0, 1)}
-                customInput={<CustomInput label={dateOption?.display} />}
+                customInput={<CustomInput label={dateOption?.display} disabled={disabled} />}
                 shouldCloseOnSelect={false}
                 openToDate={dateRange?.[0]}
+                disabled={disabled}
             >
                 <>
                     <OptionsContainer>

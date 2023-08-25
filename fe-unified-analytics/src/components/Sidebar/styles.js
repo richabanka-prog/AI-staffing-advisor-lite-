@@ -8,8 +8,6 @@ export const SidebarContainer = styled.div`
   border-width: 0px, 1px, 0px, 0px;
   border-style: solid;
   border-color: #E2E8F0;
-
-
   padding: 0.8rem;
   display: flex;
   flex-direction: column;
@@ -17,10 +15,4 @@ export const SidebarContainer = styled.div`
   z-index: 2;
   position: absolute;
   height: 100%;
-  ${(props) =>
-    props.closed &&
-    css`
-      display: none;
-      transition: opacity 1s ease-out;
-    `}
 `;

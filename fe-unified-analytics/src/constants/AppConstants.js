@@ -360,14 +360,25 @@ export const LOOKER_FILTER_KEYS = {
   JOB_GROUP_ID: "jobgroupId",
   DASHBOARD_ID: "dashboardId",
   CURRENCY_RATE: "currencyRate",
+  DATE: "Date"
 };
 
-export const REPORTS_LOOKER_FILTER_KEYS = {
+export const PERFORMANCE_REPORT_LOOKER_FILTER_KEYS = {
   AGENCY_ID: "reports_performance.agency_id_filter",
-  CLIENT_ID: "reports_performance.client_filter",
+  CLIENT_ID: "reports_performance.client_id_filter",
   CAMPAIGN_ID: "reports_performance.campaign_id_filter",
-  JOB_GROUP_ID: "reports_performance.jg_filter",
-  CURRENCY_RATE: "reports_performance.currency_rate"
+  JOB_GROUP_ID: "reports_performance.jg_id_filter",
+  CURRENCY_RATE: "reports_performance.currency_rate",
+  DATE: "reports_performance.date_filter"
+};
+
+export const JOB_PERFORMANCE_REPORT_LOOKER_FILTER_KEYS = {
+  AGENCY_ID: "job_ip_performance_report.agency_id",
+  CLIENT_ID: "job_ip_performance_report.client_id",
+  CAMPAIGN_ID: "job_ip_performance_report.campaign_id",
+  JOB_GROUP_ID: "job_ip_performance_report.jg_id",
+  CURRENCY_RATE: "job_ip_performance_report.currency_rate",
+  DATE: "job_ip_performance_report.date_filter"
 };
 
 export const UNITS_CONFIG = [
@@ -1005,7 +1016,7 @@ export const CURRENCY_SIGN_TO_KEY_MAP = {
   [CURRENCY_SIGNS.BRAZILLIAN_REAL]: CURRENCY_KEYS.BRAZILLIAN_REAL,
 };
 
-export const REPORTS_TABLE_CONFIG = {
+export const PERFORMANCE_REPORTS_TABLE_CONFIG = {
   search: true,
   pagination: true,
   dimensionTargetKey: ["fields", "dimensions"],
@@ -1018,7 +1029,20 @@ export const REPORTS_TABLE_CONFIG = {
   currencyKey: "reports_performance.currency"
 }
 
-export const REPORTS_DIMENSION_OPTIONS = [
+export const JOB_PERFORMANCE_REPORTS_TABLE_CONFIG = {
+  search: true,
+  pagination: true,
+  dimensionTargetKey: ["fields", "dimensions"],
+  dimensionValueKey: "label_short",
+  dimensionColumnKey: "name",
+  metricsTargetKey: "pivots",
+  metricsValueKey: "key",
+  metricsDataTargetKey: "job_ip_performance_report.attribute_values",
+  metricsDataValueKey: "value",
+  currencyKey: "job_ip_performance_report.currency"
+}
+
+export const PERFORMANCE_REPORTS_DIMENSION_OPTIONS = [
   {
     title: "Agency",
     options: [
@@ -1064,6 +1088,68 @@ export const REPORTS_DIMENSION_OPTIONS = [
   }
 ]
 
+export const JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS = [
+  {
+    title: "Job",
+    options: [
+      { id: 1, name: "Job title", key: "job_ip_performance_report.job_title" },
+      { id: 2, name: "Req ID", key: "job_ip_performance_report.job_ref_number" }
+    ]
+  },
+  {
+    title: "Job location(Client/Joveo)",
+    options: [
+      // { id: 3, name: "Zip", key: "job_ip_performance_report.joveo_zip" },
+      { id: 4, name: "City", key: "job_ip_performance_report.joveo_city" },
+      { id: 5, name: "State", key: "job_ip_performance_report.joveo_state" },
+      { id: 6, name: "Country", key: "job_ip_performance_report.joveo_country" },
+    ]
+  },
+  {
+    title: "Job category",
+    options: [
+      { id: 7, name: "Category", key: "job_ip_performance_report.job_category" },
+      { id: 8, name: "Detailed Occupation", key: "job_ip_performance_report.ds_norm_detail_occupation" },
+    ]
+  },
+  {
+    title: "Client",
+    options: [
+      { id: 9, name: "Client name", key: "job_ip_performance_report.client" },
+      { id: 10, name: "Client ID", key: "job_ip_performance_report.client_id" }
+    ]
+  },
+  {
+    title: "Campaign",
+    options: [
+      { id: 11, name: "Campaign name", key: "job_ip_performance_report.campaign" },
+      { id: 12, name: "Campaign ID", key: "job_ip_performance_report.campaign_id" }
+    ]
+  },
+  {
+    title: "Job group",
+    options: [
+      { id: 13, name: "Job group name", key: "job_ip_performance_report.jg" },
+      { id: 14, name: "Job group ID", key: "job_ip_performance_report.jg_id" }
+    ]
+  },
+  {
+    title: "Publisher",
+    options: [
+      { id: 15, name: "Publisher name", key: "job_ip_performance_report.publisher_name" },
+      { id: 16, name: "Publisher ID", key: "job_ip_performance_report.publisher_id" }
+    ]
+  },
+  {
+    title: "Date",
+    options: [
+      { id: 17, name: "Day wise", key: "job_ip_performance_report.date" },
+      { id: 18, name: "Week wise", key: "job_ip_performance_report.day_of_week" },
+      { id: 19, name: "Month wise", key: "job_ip_performance_report.month" }
+    ]
+  }
+]
+
 export const REPORTS_METRIC_GROUPS = [
   {
     title: "Clicks",
@@ -1077,6 +1163,10 @@ export const REPORTS_METRIC_GROUPS = [
       "CPC",
       "CTA",
       "Duplicate Clicks",
+      "Joveo Foreign Clicks",
+      "Sponsored Bot Clicks",
+      "Sponsored Duplicate Clicks",
+      "Sponsored Latent Clicks"
     ]
   },
   {
@@ -1124,7 +1214,14 @@ export const PUBLISHER_TYPES = [
   { id: 5, name: "Pay per posting", value: "PPP" },
 ]
 
-export const REPORTS_ADVANCED_FILTERS = [
+export const JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS = [
+  { key: "Campaign name", filter: "job_ip_performance_report.campaign" },
+  { key: "Job group name", filter: "job_ip_performance_report.jg" },
+  { key: "Publisher name", filter: "job_ip_performance_report.publisher_name" },
+  { key: "Publisher type", filter: "job_ip_performance_report.publisher_bid_type" },
+]
+
+export const PERFORMANCE_REPORT_ADVANCED_FILTERS = [
   { key: "Campaign name", filter: "reports_performance.campaign_filter" },
   { key: "Job group name", filter: "reports_performance.jg_filter" },
   { key: "Publisher name", filter: "reports_performance.publisher_name_filter" },
@@ -1138,9 +1235,123 @@ export const HOME_ADVANCED_FILTERS = [
   { key: "Publisher type", filter: "publisherType" },
 ]
 
-export const REPORTS_FILTERS = [
+export const PERFORMANCE_REPORT_FILTERS = [
   { key: "date", filter: "reports_performance.date_filter" },
   { key: "metrics", filter: "reports_performance.attribute" },
   { key: "dimensions", filter: "fields" },
   { key: "currency", filter: "reports_performance.currency_rate" }
 ]
+
+export const JOB_PERFORMANCE_REPORT_FILTERS = [
+  { key: "date", filter: "job_ip_performance_report.date_filter" },
+  { key: "metrics", filter: "job_ip_performance_report.attribute" },
+  { key: "dimensions", filter: "fields" },
+  { key: "currency", filter: "job_ip_performance_report.currency_rate" }
+]
+
+export const UNIFIED_ANALYTICS_ORIGIN = {
+  STAGING: "https://analytics.staging.joveo.com",
+  PRE_PROD: "https://analytics.prod.joveo.com",
+  PROD: "https://analytics.joveo.com",
+};
+
+export const UNIFIED_ANALYTICS_REPORT_MODEL = {
+  [UNIFIED_ANALYTICS_ORIGIN.STAGING]: "ui_client_dashboard_stage",
+  [UNIFIED_ANALYTICS_ORIGIN.PRE_PROD]: "ui_client_dashboard_pre_prod",
+  [UNIFIED_ANALYTICS_ORIGIN.PROD]: "ui_client_dashboard_prod",
+}
+
+export const VIEW_MORE_LOOKML_ID = {
+  [UNIFIED_ANALYTICS_ORIGIN.STAGING]: "208",
+  [UNIFIED_ANALYTICS_ORIGIN.PRE_PROD]: "210",
+  [UNIFIED_ANALYTICS_ORIGIN.PROD]: "209",
+};
+
+export const CAMPAIGN_PERFORMANCE_REPORT_LOOKML_ID = {
+  [UNIFIED_ANALYTICS_ORIGIN.STAGING]: "219",
+  [UNIFIED_ANALYTICS_ORIGIN.PRE_PROD]: "221",
+  [UNIFIED_ANALYTICS_ORIGIN.PROD]: "209",
+}
+
+export const JOB_IP_PERFORMANCE_REPORT_LOOKML_ID = {
+  [UNIFIED_ANALYTICS_ORIGIN.STAGING]: "220",
+  [UNIFIED_ANALYTICS_ORIGIN.PRE_PROD]: "222",
+  [UNIFIED_ANALYTICS_ORIGIN.PROD]: "209",
+}
+
+export const CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS = {
+  dimensions: {
+    looker: {
+      "fields": "reports_performance.client,reports_performance.campaign,reports_performance.jg,reports_performance.attribute_values,reports_performance.attribute,reports_performance.currency"
+    },
+    ui: [
+      {
+        "title": "Client",
+        "options": [
+          {
+            "id": 1,
+            "name": "Client name",
+            "key": "reports_performance.client"
+          }
+        ]
+      },
+      {
+        "title": "Campaign",
+        "options": [
+          {
+            "id": 3,
+            "name": "Campaign name",
+            "key": "reports_performance.campaign"
+          }
+        ]
+      },
+      {
+        "title": "Job group",
+        "options": [
+          {
+            "id": 5,
+            "name": "Job group name",
+            "key": "reports_performance.jg"
+          }
+        ]
+      }
+    ]
+  },
+  metrics: {
+    looker: {
+      "reports_performance.attribute": "Spend,Clicks,CPC,CTA,Applies,CPA,Hires,CPH"
+    },
+    ui: ["Spend", "Applies", "CPA", "Clicks", "CTA", "CPC", "Hires", "CPH"]
+  }
+}
+
+export const JOB_PERFORMANCE_COLUMN_DEFAULTS = {
+  dimensions: {
+    looker: {
+      "fields": "job_ip_performance_report.job_title,job_ip_performance_report.job_ref_number,job_ip_performance_report.attribute_values,job_ip_performance_report.attribute,job_ip_performance_report.currency"
+    },
+    ui: [
+      {
+        "title": "Job",
+        "options": [
+          {
+            "id": 1,
+            "name": "Job title",
+            "key": "job_ip_performance_report.job_title"
+          },
+          {
+            "id": 2,
+            "name": "Req ID",
+            "key": "job_ip_performance_report.job_ref_number"
+          }
+        ]
+      }
+    ]
+  },
+  metrics: {
+    looker: {
+      "job_ip_performance_report.attribute": "Spend,Clicks,CPC,CTA,CPA,Applies,Hires,CPH"
+    },
+    ui: ["Spend", "Applies", "CPA", "Clicks", "CTA", "CPC", "Hires", "CPH"]
+  }
+}

@@ -128,6 +128,7 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
       ).getDateFilterStringTillEnd() === appliedDateFilter;
 
     const getCurrencySignForBudgetLine = (currencySign) => {
+      console.log('currencySign',currencySign)
       if(currencySign.toLowerCase() === 'chf') return `${currencySign} `;
       return currencySign;
     }

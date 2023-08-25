@@ -4,14 +4,16 @@ export const ReportsTableContainer = styled.div`
   height: 100%;
   width: 100%;
   position: relative;
+  overflow-y: hidden;
   
   iframe {
     display: ${props => props.setupDone ? "initial" : "none"};
   }
 
-  .reports-table-iframe {
+  .job-performance-reports-table-iframe {
     height: 100%;
     width: 100%;
+    margin-top: -3rem;
   }
 `;
 export const HeaderMask = styled.div`
