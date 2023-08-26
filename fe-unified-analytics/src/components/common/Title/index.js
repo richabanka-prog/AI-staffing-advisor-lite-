@@ -1,9 +1,7 @@
-import React from 'react';
+import React from "react";
 
-import { Text } from './styles';
+import { Text } from "./styles";
 
-const Title = ({ text }) => (
-    <Text>{text}</Text>
-);
+const Title = ({ text, title = "" }) => <Text title={title}>{text}</Text>;
 
 export default Title;

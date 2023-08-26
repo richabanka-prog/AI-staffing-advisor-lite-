@@ -91,11 +91,11 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
             <EmptyText />
           </EmptyContainer>
         ) : null}
-        <StatsContainer>
+        <StatsContainer isNormalWidget={!!config?.viewMore}>
           {!!chartData?.stats &&
             chartData.stats.map((stat) => (
               <Stats key={stat.title}>
-                <Title text={stat.title} />
+                <Title title={stat.title} text={stat.title} />
                 {stat.value !== 0 ? (
                   <>
                     <Value>{stat.value.toLocaleString("en-US")}</Value>

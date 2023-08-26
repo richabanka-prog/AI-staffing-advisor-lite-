@@ -39,7 +39,7 @@ export const StatsContainer = styled.div`
   width: 100%;
   display: flex;
   justify-content: space-between;
-  margin-bottom: 1rem;
+  margin-bottom: ${props => props.isNormalWidget ? '1rem' : '0'};
   margin-top: 1rem;
 `;
 export const Stats = styled.div`
