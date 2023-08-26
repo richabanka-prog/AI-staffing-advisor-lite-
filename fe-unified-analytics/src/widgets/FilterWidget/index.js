@@ -98,11 +98,28 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
   useEffect(() => {
     if (filterConfig?.maxSelection && selected.length === 0) {
       if (filterConfig?.groups?.[0]?.options && filterConfig?.groups?.[1]?.options) {
-        setSelected([
+        const select = [
           ...filterConfig.groups[0].options.map(item => item.displayValue),
           ...filterConfig.groups[1].options.map(item => item.displayValue)
-        ].filter(Boolean).slice(0, config.maxSelection))
+        ].filter(Boolean).slice(0, config.maxSelection)
+        setSelected(select)
         console.timeEnd("perf::filter-start")
+        const final = []
+        filterConfig.groups.forEach(item => {
+          item.options.forEach(option => {
+            if (select.includes(option.displayValue)) {
+              final.push(option);
+            }
+          })
+        })
+        if (filterConfig.updateFilterOnSubmit) {
+          let payload = null;
+          if (filterConfig.combineFilterValues) {
+            payload = { [filterConfig.filtersToUpdate[0].name]: final.map(item => item.filterKey).join(",") }
+          }
+          onFilterChange("viewMoreFilters", payload);
+          setFiltersAfterApply(Object.values(payload));
+        }
       }
     }
     if (filterConfig.getInitFiltersFromData) {
