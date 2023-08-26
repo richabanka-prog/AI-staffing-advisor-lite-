@@ -27,6 +27,14 @@ import EmptyText from "../../components/common/EmptyText";
 import { DASHBOARD_MAP } from "../../constants/AppConstants";
 import DetailedInsights from "../../components/common/DetailedInsights";
 
+const STATS_TITLE_STYLE = {
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  display: '-webkit-box',
+  WebkitLineClamp: 1,
+  WebkitBoxOrient: 'vertical',
+};
+
 const VIEW_MORE_DISABLED_TEXT =
   "Kindly choose a specific client to access detailed analytics. The Hiring Funnel details cannot be merged across multiple Mojo clients or instances.";
 
@@ -95,7 +103,7 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
           {!!chartData?.stats &&
             chartData.stats.map((stat) => (
               <Stats key={stat.title}>
-                <Title title={stat.title} text={stat.title} />
+                <Title title={stat.title} text={stat.title} styles={STATS_TITLE_STYLE} />
                 {stat.value !== 0 ? (
                   <>
                     <Value>{stat.value.toLocaleString("en-US")}</Value>
