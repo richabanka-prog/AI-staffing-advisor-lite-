@@ -73,11 +73,10 @@ looker.plugins.visualizations.add({
       if (!queryResponse.applied_filters["hiring_funnel.client_id"].value) return true;
       return false
     })()
-
-
+    console.log("View more disabled hiring funnel", viewMoreDisabled)
     let configs = null;
     if (config.filtersConfig) {
-      configs = { ...JSON.parse(config.filtersConfig), viewMoreDisabled }
+      configs = { ...JSON.parse(config.filtersConfig), viewMoreDisabled: false }
     }
     console.log('config in hiring funnel', configs)
 
@@ -87,158 +86,158 @@ looker.plugins.visualizations.add({
       <div style={{ width: '100%' }}>
         <FontStyles />
         <GlobalStyle />
-        <HiringFunnelWidget  data={[
-        {
-          "hiring_funnel.metric": {
-            value: "Clicks",
+        <HiringFunnelWidget data={[
+          {
+            "hiring_funnel.metric": {
+              value: "Clicks",
+            },
+            "hiring_funnel.metric_org": {
+              value: "CLICK",
+            },
+            "hiring_funnel.cdspend": {
+              value: 0.1,
+            },
+            "hiring_funnel.value": {
+              value: 1,
+            },
+            filter_order: {
+              rendered: "1",
+              value: 1,
+            },
+            drop_from_previous: {
+              rendered: "null",
+              value: null,
+            },
+            conversion_from_prev: {
+              rendered: "",
+              value: null,
+            },
+            cost_per_event: {
+              rendered: "10.00%",
+              value: 0.1,
+            },
+            lower_metric: {
+              rendered: "Clicks",
+              value: "Clicks",
+            },
           },
-          "hiring_funnel.metric_org": {
-            value: "CLICK",
+          {
+            "hiring_funnel.metric": {
+              value: "Apply Starts",
+            },
+            "hiring_funnel.metric_org": {
+              value: "APPLY_START",
+              filterable_value: '"APPLY_START"',
+            },
+            "hiring_funnel.cdspend": {
+              value: 0.1,
+            },
+            "hiring_funnel.value": {
+              value: 14,
+            },
+            filter_order: {
+              rendered: "2",
+              value: 2,
+            },
+            drop_from_previous: {
+              rendered: "No",
+              value: "No",
+            },
+            conversion_from_prev: {
+              rendered: "1,400.00%",
+              value: 14,
+            },
+            cost_per_event: {
+              rendered: "0.71%",
+              value: 0.0071428571428571435,
+            },
+            lower_metric: {
+              rendered: "Apply Starts",
+              value: "Apply Starts",
+            },
           },
-          "hiring_funnel.cdspend": {
-            value: 0.1,
+          {
+            "hiring_funnel.metric": {
+              value: "Applies",
+            },
+            "hiring_funnel.metric_org": {
+              value: "APPLY",
+            },
+            "hiring_funnel.cdspend": {
+              value: 0.1,
+            },
+            "hiring_funnel.value": {
+              value: 8,
+            },
+            filter_order: {
+              rendered: "3",
+              value: 3,
+            },
+            drop_from_previous: {
+              rendered: "42.86%",
+              value: "42.86%",
+            },
+            conversion_from_prev: {
+              rendered: "57.14%",
+              value: 0.5714285714285714,
+            },
+            cost_per_event: {
+              rendered: "1.25%",
+              value: 0.0125,
+            },
+            lower_metric: {
+              rendered: "Applies",
+              value: "Applies",
+            },
           },
-          "hiring_funnel.value": {
-            value: 1,
+          {
+            "hiring_funnel.metric": {
+              value: "Hires",
+            },
+            "hiring_funnel.metric_org": {
+              value: "HIRE",
+            },
+            "hiring_funnel.cdspend": {
+              value: 0.1,
+            },
+            "hiring_funnel.value": {
+              value: 2,
+            },
+            filter_order: {
+              rendered: "10",
+              value: 10,
+            },
+            drop_from_previous: {
+              rendered: "75%",
+              value: "75%",
+            },
+            conversion_from_prev: {
+              rendered: "25.00%",
+              value: 0.25,
+            },
+            cost_per_event: {
+              rendered: "5.00%",
+              value: 0.05,
+            },
+            lower_metric: {
+              rendered: "Hires",
+              value: "Hires",
+            },
           },
-          filter_order: {
-            rendered: "1",
-            value: 1,
+        ]} config={{
+          showTitle: true,
+          title: "Hiring funnel",
+          viewMore: true,
+          dataConfig: {
+            titleTargetKey: "lower_metric",
+            titleValueKey: "value",
+            statTargetKey: "hiring_funnel.value",
+            statValueKey: "value",
+            dropTargetKey: "drop_from_previous",
+            dropValueKey: "rendered",
           },
-          drop_from_previous: {
-            rendered: "null",
-            value: null,
-          },
-          conversion_from_prev: {
-            rendered: "",
-            value: null,
-          },
-          cost_per_event: {
-            rendered: "10.00%",
-            value: 0.1,
-          },
-          lower_metric: {
-            rendered: "Clicks",
-            value: "Clicks",
-          },
-        },
-        {
-          "hiring_funnel.metric": {
-            value: "Apply Starts",
-          },
-          "hiring_funnel.metric_org": {
-            value: "APPLY_START",
-            filterable_value: '"APPLY_START"',
-          },
-          "hiring_funnel.cdspend": {
-            value: 0.1,
-          },
-          "hiring_funnel.value": {
-            value: 14,
-          },
-          filter_order: {
-            rendered: "2",
-            value: 2,
-          },
-          drop_from_previous: {
-            rendered: "No",
-            value: "No",
-          },
-          conversion_from_prev: {
-            rendered: "1,400.00%",
-            value: 14,
-          },
-          cost_per_event: {
-            rendered: "0.71%",
-            value: 0.0071428571428571435,
-          },
-          lower_metric: {
-            rendered: "Apply Starts",
-            value: "Apply Starts",
-          },
-        },
-        {
-          "hiring_funnel.metric": {
-            value: "Applies",
-          },
-          "hiring_funnel.metric_org": {
-            value: "APPLY",
-          },
-          "hiring_funnel.cdspend": {
-            value: 0.1,
-          },
-          "hiring_funnel.value": {
-            value: 8,
-          },
-          filter_order: {
-            rendered: "3",
-            value: 3,
-          },
-          drop_from_previous: {
-            rendered: "42.86%",
-            value: "42.86%",
-          },
-          conversion_from_prev: {
-            rendered: "57.14%",
-            value: 0.5714285714285714,
-          },
-          cost_per_event: {
-            rendered: "1.25%",
-            value: 0.0125,
-          },
-          lower_metric: {
-            rendered: "Applies",
-            value: "Applies",
-          },
-        },
-        {
-          "hiring_funnel.metric": {
-            value: "Hires",
-          },
-          "hiring_funnel.metric_org": {
-            value: "HIRE",
-          },
-          "hiring_funnel.cdspend": {
-            value: 0.1,
-          },
-          "hiring_funnel.value": {
-            value: 2,
-          },
-          filter_order: {
-            rendered: "10",
-            value: 10,
-          },
-          drop_from_previous: {
-            rendered: "75%",
-            value: "75%",
-          },
-          conversion_from_prev: {
-            rendered: "25.00%",
-            value: 0.25,
-          },
-          cost_per_event: {
-            rendered: "5.00%",
-            value: 0.05,
-          },
-          lower_metric: {
-            rendered: "Hires",
-            value: "Hires",
-          },
-        },
-      ]} config={{
-        showTitle: true,
-        title: "Hiring funnel",
-        viewMore: true,
-        dataConfig: {
-          titleTargetKey: "lower_metric",
-          titleValueKey: "value",
-          statTargetKey: "hiring_funnel.value",
-          statValueKey: "value",
-          dropTargetKey: "drop_from_previous",
-          dropValueKey: "rendered",
-        },
-        viewMoreDisabled: true,
-      }} onViewMore={onViewMore} />
+          viewMoreDisabled: true,
+        }} onViewMore={onViewMore} />
       </div>,
       this._textElement
     );
