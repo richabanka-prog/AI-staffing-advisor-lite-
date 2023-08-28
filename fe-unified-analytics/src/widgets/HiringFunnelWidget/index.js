@@ -43,6 +43,7 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
 
   const chartData = useMemo(() => {
     if (!!data?.length && !!config) {
+      console.log("hiring funnel config", config)
       const nullData = isNullData(data);
       if (nullData) {
         return null;
@@ -90,7 +91,7 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
                   <Arrow />
                 </>
               )}
-              <DetailedInsights disabled={config?.viewMoreDisabled} />
+              <DetailedInsights disabled={!!config?.viewMoreDisabled} />
             </Link>
           )}
         </HeaderContainer>
