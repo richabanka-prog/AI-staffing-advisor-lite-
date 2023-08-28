@@ -103,6 +103,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
           ...filterConfig.groups[1].options.map(item => item.displayValue)
         ].filter(Boolean).slice(0, config.maxSelection)
         setSelected(select);
+        setFiltersAfterApply(select);
         console.timeEnd("perf::filter-start")
         const final = []
         filterConfig.groups.forEach(item => {
@@ -125,15 +126,10 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
     if (filterConfig.getInitFiltersFromData) {
       const initFilters = filterConfig.options.filter(item => filters.includes(item.filterKey))
       setSelected(initFilters.map(i => i.filterKey))
+      setFiltersAfterApply(initFilters.map(i => i.filterKey));
       console.timeEnd("perf::filter-start")
     }
   }, [filterConfig?.maxSelection, filterConfig.groups, filterConfig.getInitFiltersFromData, filterConfig.options, filters, filterConfig.updateFilterOnSubmit, filterConfig.combineFilterValues, filterConfig.filtersToUpdate, selected.length, config.maxSelection, onFilterChange])
-
-  useEffect(() => {
-    if (filtersAfterApply === null) {
-      setFiltersAfterApply(selected);
-    }
-  }, [filtersAfterApply, selected]);
 
   const isInitialAndCurrentFiltersSame = useMemo(() => {
     if (!filtersAfterApply || !selected) {
