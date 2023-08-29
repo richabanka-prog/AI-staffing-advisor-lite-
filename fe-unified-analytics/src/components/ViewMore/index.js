@@ -70,13 +70,16 @@ const ViewMore = ({
     console.log("view more db", viewMoreDbId, lookerFilter)
     if (!!viewMoreDbId && !!lookerFilter && isLookSetupDone) {
       const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, HOME_ADVANCED_FILTERS) }), {})
+      const isHiringFunnel = viewMoreDbId.includes("hiring_funnel")
       const initFilters = {
         ...getLookerFilteWithoutDashboardId(lookerFilter),
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: viewMoreDbId,
         ...combined,
-        lookerFilters
+        ...(isHiringFunnel && { ...lookerFilters }),
       }
-      // setLookerFilters(initFilters)
+      if (!isHiringFunnel) {
+        // setLookerFilters(initFilters)
+      }
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
       console.log("initialising view more dashboard", lookerUrl, viewMoreDbId, initFilters)
@@ -131,6 +134,7 @@ const ViewMore = ({
       const finalFilters = getLookFilters(initFilters)
       console.log("initialising view more filter dashboard", finalFilters)
       console.time("perf::look:init")
+      const isHiringFunnel = dbDetails?.dashboardKey === "hiringFunnel"
       setTimeout(() => {
         const lookMlId = VIEW_MORE_LOOKML_ID[window.location.origin] || VIEW_MORE_LOOKML_ID[UNIFIED_ANALYTICS_ORIGIN.STAGING]
         LookerEmbedSDK.init(lookerUrl);
@@ -151,7 +155,9 @@ const ViewMore = ({
           .on("look:run:complete", () => {
             console.log('look run complete')
             console.timeEnd("perf::look:run")
-            // toggleLookSetup(true)
+            if (!isHiringFunnel) {
+              toggleLookSetup(true)
+            }
           })
           .on("look:edit:start", () => {
             console.log("look edit started")
