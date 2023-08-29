@@ -121,7 +121,7 @@ const ViewMore = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [viewMoreDbId, lookerFilter, advancedFilters, isLookSetupDone, lookerFilters])
+  }, [viewMoreDbId, lookerFilter, advancedFilters, isLookSetupDone])
 
   useEffect(() => {
     console.log("Initialising filter look", dbDetails, lookerFilter)
