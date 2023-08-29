@@ -68,14 +68,15 @@ const ViewMore = ({
 
   useEffect(() => {
     console.log("view more db", viewMoreDbId, lookerFilter)
-    if (!!viewMoreDbId && !!lookerFilter) {
+    if (!!viewMoreDbId && !!lookerFilter && isLookSetupDone) {
       const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, HOME_ADVANCED_FILTERS) }), {})
       const initFilters = {
         ...getLookerFilteWithoutDashboardId(lookerFilter),
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: viewMoreDbId,
-        ...combined
+        ...combined,
+        lookerFilters
       }
-      setLookerFilters(initFilters)
+      // setLookerFilters(initFilters)
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
       console.log("initialising view more dashboard", lookerUrl, viewMoreDbId, initFilters)
@@ -117,7 +118,7 @@ const ViewMore = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [viewMoreDbId, lookerFilter, advancedFilters])
+  }, [viewMoreDbId, lookerFilter, advancedFilters, isLookSetupDone, lookerFilters])
 
   useEffect(() => {
     console.log("Initialising filter look", dbDetails, lookerFilter)
@@ -150,7 +151,7 @@ const ViewMore = ({
           .on("look:run:complete", () => {
             console.log('look run complete')
             console.timeEnd("perf::look:run")
-            toggleLookSetup(true)
+            // toggleLookSetup(true)
           })
           .on("look:edit:start", () => {
             console.log("look edit started")
@@ -194,6 +195,9 @@ const ViewMore = ({
           ...lf,
           ...event?.data?.payload,
         }))
+        if (!isLookSetupDone) {
+          toggleLookSetup(true)
+        }
       }
     }
     window.addEventListener("message", listener);
