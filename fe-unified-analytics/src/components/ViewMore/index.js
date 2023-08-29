@@ -33,7 +33,7 @@ const getLookFilters = (filters) => {
       finalFilters[`filter_data.${LOOKER_KEYS_CONV[key]}`] = value
     }
   }
-  if(!filters['Date']){
+  if (!filters['Date']) {
     const thisMonth = DATE_OPTIONS.find(item => item.key === 'this month');
     finalFilters[`filter_data.event_publisher_date`] = thisMonth.getDateFilterString();
   }
