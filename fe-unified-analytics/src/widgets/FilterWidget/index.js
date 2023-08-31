@@ -72,7 +72,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
   const filterConfig = useMemo(() => {
     if (data?.length && !!config) {
       if (!!config?.groups) {
-        if(!data[0]?.["filter_data.conversion"]){
+        if (!data[0]?.["filter_data.conversion"]) {
           return {
             ...config,
             groups: [
