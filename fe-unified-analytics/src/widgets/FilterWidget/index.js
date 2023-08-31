@@ -117,7 +117,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
           if (filterConfig?.combineFilterValues) {
             payload = { [filterConfig?.filtersToUpdate[0].name]: final.map(item => item.filterKey).join(",") }
           }
-          onFilterChange(payload);
+          onFilterChange("viewMoreFilters", payload);
           setFiltersAfterApply(Object.values(payload));
         }
       }
