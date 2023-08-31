@@ -1,12 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { LookerEmbedSDK } from '@looker/embed-sdk';
 
 import { ViewMoreContainer, FilterContainer, ViewMoreDBContainer, ViewMoreDb, ViewMoreFilterDb, LoaderContainer, HeaderMask } from './styles'
 
 import { Loader } from '../common';
 
-import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, HOME_ADVANCED_FILTERS, VIEW_MORE_LOOKML_ID, UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants";
+import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, HOME_ADVANCED_FILTERS, VIEW_MORE_LOOKML_ID, UNIFIED_ANALYTICS_ORIGIN, UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/AppConstants";
 import { parseFilterExpressions } from "../../utils/helpers"
+import FilterWidget from '../../widgets/FilterWidget';
+import { fetchReportsMetrics as fetchFilterData } from '../../helpers/commonHelper';
 
 
 const getLookerFilteWithoutDashboardId = (lookerFilter) => {
@@ -23,6 +25,7 @@ const LOOKER_KEYS_CONV = {
   "jobgroupId": "job_group_id",
   "Date": "event_publisher_date"
 }
+
 const getLookFilters = (filters) => {
   const finalFilters = {}
   for (let [key, value] of Object.entries(filters)) {
@@ -40,7 +43,6 @@ const ViewMore = ({
   advancedFilters,
 }) => {
   const [dashboard, setDashboard] = useState(null);
-  const [filterDb, setFilterDb] = useState(null);
   const [lookerFilters, setLookerFilters] = useState(null);
   const [viewMoreDbId, setViewMoreDbId] = useState("")
   const [isDbSetupDone, toggleDbSetup] = useState(false);
@@ -178,64 +180,6 @@ const ViewMore = ({
   }, [viewMoreDbId, lookerFilter, advancedFilters, lookerFilters])
 
   useEffect(() => {
-    console.log("Initialising filter look", dbDetails, lookerFilter)
-    if (!!dbDetails && !!lookerFilter) {
-      let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
-      lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
-      const initFilters = {
-        ...getLookerFilteWithoutDashboardId(lookerFilter),
-      }
-      const finalFilters = getLookFilters(initFilters)
-      console.log("initialising view more filter dashboard", finalFilters)
-      console.time("perf::look:init")
-      const isHiringFunnel = dbDetails?.dashboardKey === "hiringFunnel"
-      setTimeout(() => {
-        const lookMlId = VIEW_MORE_LOOKML_ID[window.location.origin] || VIEW_MORE_LOOKML_ID[UNIFIED_ANALYTICS_ORIGIN.STAGING]
-        LookerEmbedSDK.init(lookerUrl);
-        LookerEmbedSDK.createLookWithId(lookMlId)
-          .withFilters(initFilters)
-          .withParams({
-            show_title: false,
-            "f[filter_data.view_more_filter]": dbDetails.filterConfigKey,
-            // "f[filter_data.agency_id]": "ripple",
-            ...finalFilters
-          })
-          .appendTo(document.getElementById("view-more-filter-db"))
-          .withClassName("view-more-filter-iframe")
-          .on("look:run:start", () => {
-            console.log("look run started")
-            console.time("perf::look:run")
-          })
-          .on("look:run:complete", () => {
-            console.log('look run complete')
-            console.timeEnd("perf::look:run")
-            if (!isHiringFunnel) {
-              toggleLookSetup(true)
-            }
-          })
-          .on("look:edit:start", () => {
-            console.log("look edit started")
-          })
-          .on("look:edit:cancel", () =>
-            console.log("look edit cancel")
-          )
-          .on("look:save:complete", () => {
-            console.log("look save complete")
-          })
-          .on("look:delete:complete", () =>
-            console.log("look delete complete")
-          )
-          .build()
-          .connect()
-          .then(setupFilterDashboard)
-          .catch((error) => {
-            console.error("An unexpected error occurred", error);
-          });
-      }, 100)
-    }
-  }, [dbDetails, lookerFilter])
-
-  useEffect(() => {
     console.log('looker filters', lookerFilters);
     console.log('dashboard', dashboard);
     if (!!lookerFilters && !!dashboard) {
@@ -259,6 +203,16 @@ const ViewMore = ({
       ...lf,
       ...filters
     }))
+  }
+
+  const onFilterChange = (filters) => {
+    setLookerFilters(lf => ({
+      ...lf,
+      ...filters
+    }))
+    if (!isLookSetupDone) {
+      toggleLookSetup(true)
+    }
   }
 
   return (
