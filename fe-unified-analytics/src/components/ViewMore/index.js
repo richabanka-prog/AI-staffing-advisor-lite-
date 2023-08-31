@@ -205,16 +205,6 @@ const ViewMore = ({
     }))
   }
 
-  const onFilterChange = (filters) => {
-    setLookerFilters(lf => ({
-      ...lf,
-      ...filters
-    }))
-    if (!isLookSetupDone) {
-      toggleLookSetup(true)
-    }
-  }
-
   return (
     <ViewMoreContainer>
       <FilterContainer setupDone={isDbSetupDone}>
