@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { LookerEmbedSDK } from '@looker/embed-sdk';
 
 import { ViewMoreContainer, FilterContainer, ViewMoreDBContainer, ViewMoreDb, ViewMoreFilterDb, LoaderContainer, HeaderMask } from './styles'
@@ -8,6 +8,8 @@ import { Loader } from '../common';
 import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, HOME_ADVANCED_FILTERS, VIEW_MORE_LOOKML_ID, UNIFIED_ANALYTICS_ORIGIN, DATE_OPTIONS } from "../../constants/AppConstants";
 import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants"
 import { parseFilterExpressions } from "../../utils/helpers"
+import FilterWidget from '../../widgets/FilterWidget';
+import { fetchReportsMetrics as fetchFilterData } from '../../helpers/commonHelper';
 
 
 const getLookerFilteWithoutDashboardId = (lookerFilter) => {
@@ -24,6 +26,7 @@ const LOOKER_KEYS_CONV = {
   "jobgroupId": "job_group_id",
   "Date": "event_publisher_date"
 }
+
 const getLookFilters = (filters) => {
   const finalFilters = {}
   for (let [key, value] of Object.entries(filters)) {
@@ -45,7 +48,6 @@ const ViewMore = ({
   advancedFilters,
 }) => {
   const [dashboard, setDashboard] = useState(null);
-  const [filterDb, setFilterDb] = useState(null);
   const [lookerFilters, setLookerFilters] = useState(null);
   const [viewMoreDbId, setViewMoreDbId] = useState("")
   const [isDbSetupDone, toggleDbSetup] = useState(false);
