@@ -92,10 +92,9 @@ const ViewMore = ({
         filters: {
           ...getLookFilters(lookerFilter),
           "filter_data.view_more_filter": dbDetails?.filterConfigKey,
-          "filter_data.customConfig": "",
         },
         sorts: ["filter_data.attributes"],
-        limit: "20",
+        limit: "100",
         column_limit: "100",
         total: true,
         row_total: null,
@@ -125,7 +124,7 @@ const ViewMore = ({
 
   useEffect(() => {
     console.log("view more db", viewMoreDbId, lookerFilter)
-    if (!!viewMoreDbId && !!lookerFilter) {
+    if (!!viewMoreDbId && !!lookerFilter && !dashboard) {
       const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, HOME_ADVANCED_FILTERS) }), {})
       const isHiringFunnel = viewMoreDbId.includes("hiring_funnel")
       const initFilters = {
