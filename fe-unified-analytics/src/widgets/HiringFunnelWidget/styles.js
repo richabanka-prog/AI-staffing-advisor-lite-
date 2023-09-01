@@ -51,7 +51,7 @@ export const Stats = styled.div`
   gap: 0.3rem;
   border-right: 1px solid rgb(226, 232, 240);
   text-align: left;
-  &:nth-child(4) {
+  &:last-child {
     border-right: 0px solid rgb(226, 232, 240);
   }
 `;
