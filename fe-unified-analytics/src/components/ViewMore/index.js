@@ -76,7 +76,6 @@ const ViewMore = ({
 
   const getFields = (filterConfigKey) => {
     const fields = [
-      "filter_data.value",
       "filter_data.attributes",
       "filter_data.view_more_filter_json",
       "filter_data.keys"
