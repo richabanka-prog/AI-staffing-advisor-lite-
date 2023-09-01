@@ -172,12 +172,17 @@ export const constructFunnelChart = (data) => {
   };
 };
 
-export const isNullData = (data) => {
-  if (!data || data.length === 0) {
+export const isNullData = (data, config) => {
+  if (!data || data.length === 0 || !config) {
     return true;
   }
-  const event = data[0];
-  const funnelValues = Object.values(event);
+  
+  const funnelValues = data.map(
+    (item) =>
+      item[config?.["dataConfig"]?.statTargetKey][
+        config?.["dataConfig"]?.statValueKey
+      ]
+  );
 
   const allValuesNull = funnelValues.every((funnelValue) => !funnelValue.value);
   return allValuesNull;
