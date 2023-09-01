@@ -47,7 +47,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
             ...filterConfig.filtersToUpdate.reduce((acc, lf, index) => ({ ...acc, [lf.name]: final[index].filterKey }), {})
           }
         }
-        onFilterChange(payload);
+        onFilterChange("viewMoreFilters", payload);
         setFiltersAfterApply(Object.values(payload));
       }
     }
@@ -58,7 +58,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
       [filterConfig.filtersToUpdate[0].name]: option
     }
     setSelected([option])
-    onFilterChange(payload)
+    onFilterChange("viewMoreFilters", payload)
   }
 
   const onReset = () => {
@@ -77,18 +77,18 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
           groups: [
             {
               ...config.groups[0],
-              options: data?.slice(0, config.groups[0].length).map((item) => ({ displayValue: item[config.metricTargetKey], filterKey: item[config.filterTargetKey] }))
+              options: data?.slice(0, config.groups[0].length).map((item) => ({ displayValue: item[config.metricTargetKey][config.metricValueKey], filterKey: item[config.filterTargetKey][config.filterValueKey] }))
             },
             {
               ...config.groups[1],
-              options: data?.slice(config.groups[0].length).map((item) => ({ displayValue: item[config.metricTargetKey], filterKey: item[config.filterTargetKey] }))
+              options: data?.slice(config.groups[0].length).map((item) => ({ displayValue: item[config.metricTargetKey][config.metricValueKey], filterKey: item[config.filterTargetKey][config.filterValueKey] }))
             }
           ]
         }
       } else {
         return {
           ...config,
-          options: data.map(item => ({ displayValue: item[config.metricTargetKey], filterKey: item[config.filterTargetKey] }))
+          options: data.map(item => ({ displayValue: item[config.metricTargetKey][config.metricValueKey], filterKey: item[config.filterTargetKey][config.filterValueKey] }))
         }
       }
     }
@@ -112,12 +112,12 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
             }
           })
         })
-        if (filterConfig?.updateFilterOnSubmit) {
+        if (filterConfig.updateFilterOnSubmit) {
           let payload = null;
-          if (filterConfig?.combineFilterValues) {
-            payload = { [filterConfig?.filtersToUpdate[0].name]: final.map(item => item.filterKey).join(",") }
+          if (filterConfig.combineFilterValues) {
+            payload = { [filterConfig.filtersToUpdate[0].name]: final.map(item => item.filterKey).join(",") }
           }
-          onFilterChange(payload);
+          onFilterChange("viewMoreFilters", payload);
           setFiltersAfterApply(Object.values(payload));
         }
       }
@@ -184,7 +184,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
         }
         {
           !!data?.length && (
-            (!filterConfig?.groups && !!filterConfig?.options) && (
+            (!filterConfig.groups && !!filterConfig?.options) && (
               <Options style={{ padding: !!filterConfig?.inputType === "checkbox" ? "1rem 1.2rem" : "1rem 0.8rem" }}>
                 {
                   filterConfig.options.map((option) => (
@@ -229,7 +229,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
               style={{ flex: "1" }}
               text="Apply"
               type="submit"
-              disabled={selected.length === 0 || (filterConfig?.selectMax && selected.length !== filterConfig?.maxSelection) || isInitialAndCurrentFiltersSame}
+              disabled={selected.length === 0 || (filterConfig.selectMax && selected.length !== filterConfig.maxSelection) || isInitialAndCurrentFiltersSame}
               onClick={onSubmit}
             />
           </Footer>

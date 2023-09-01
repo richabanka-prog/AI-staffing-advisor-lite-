@@ -16,6 +16,40 @@ import {
 
 export const STRING_SEPARATOR = "$$$"
 
+export const DASHBOARD_MAP = {
+  campaign: "campaign",
+  client: "client",
+  jobGroup: "jobGroup",
+  filter: {
+    dashboardKey: "viewMoreHiringFunnel",
+  },
+  hiringFunnel: {
+    title: "Hiring funnel",
+    dashboardKey: "hiringFunnel",
+    filterConfigKey: "hiringfunnel",
+  },
+  publisherAnalysis: {
+    title: "Publisher analysis",
+    dashboardKey: "publisherAnalysis",
+    filterConfigKey: "publisheranalysis",
+  },
+  compareWidget: {
+    title: "Comparison analysis",
+    dashboardKey: "comparisonAnalysis",
+    filterConfigKey: "compare",
+  },
+  timeDistribution: {
+    title: "Time distribution",
+    dashboardKey: "rationalDistributionTime",
+    filterConfigKey: "time",
+  },
+  geographicDistribution: {
+    title: "Geographic distribution",
+    dashboardKey: "rationalDistributionLocation",
+    filterConfigKey: "geographic",
+  },
+};
+
 export const formatDate = (date, type) => {
   const month =
     date.getMonth() + 1 <= 9 ? `0${date.getMonth() + 1}` : date.getMonth() + 1;
@@ -1321,42 +1355,3 @@ export const JOB_PERFORMANCE_COLUMN_DEFAULTS = {
     ui: ["Spend", "Applies", "CPA", "Clicks", "CTA", "CPC", "Hires", "CPH"]
   }
 }
-
-export const DASHBOARD_MAP = {
-  campaign: "campaign",
-  client: "client",
-  jobGroup: "jobGroup",
-  filter: {
-    dashboardKey: "viewMoreHiringFunnel",
-  },
-  hiringFunnel: {
-    title: "Hiring funnel",
-    dashboardKey: "hiringFunnel",
-    filterConfigKey: "hiringfunnel",
-    filtersConfig: HIRING_FUNNEL_FILTER_CONFIG
-  },
-  publisherAnalysis: {
-    title: "Publisher analysis",
-    dashboardKey: "publisherAnalysis",
-    filterConfigKey: "publisheranalysis",
-    filtersConfig: PUBLISHER_ANALYSIS_FILTER_CONFIG
-  },
-  compareWidget: {
-    title: "Comparison analysis",
-    dashboardKey: "comparisonAnalysis",
-    filterConfigKey: "compare",
-    filtersConfig: COMPARE_FILTER_CONFIG
-  },
-  timeDistribution: {
-    title: "Time distribution",
-    dashboardKey: "rationalDistributionTime",
-    filterConfigKey: "time",
-    filtersConfig: TIME_DISTRIBUTION_METRICS_FILTER_CONFIG
-  },
-  geographicDistribution: {
-    title: "Geographic distribution",
-    dashboardKey: "rationalDistributionLocation",
-    filterConfigKey: "geographic",
-    filtersConfig: GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG
-  },
-};
