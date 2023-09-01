@@ -122,7 +122,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
         }
       }
     }
-    if (filterConfig.getInitFiltersFromData) {
+    if (!!filterConfig?.getInitFiltersFromData && !!filterConfig?.options) {
       const initFilters = filterConfig.options.filter(item => filters.includes(item.filterKey))
       setSelected(initFilters.map(i => i.filterKey))
       console.timeEnd("perf::filter-start")
