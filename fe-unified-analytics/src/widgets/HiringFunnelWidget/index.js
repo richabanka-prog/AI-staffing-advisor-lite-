@@ -66,7 +66,7 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
       <TextContainer>
         <HeaderContainer>
           {!!config?.showTitle && <Title text={config.title} />}
-          {!!config?.viewMore && !isNullData(data, config) && (
+          {!!config?.viewMore && !isNullData(data, config) && !!chartData && (
             <Link
               onMouseEnter={() => {
                 if (config?.viewMoreDisabled) {

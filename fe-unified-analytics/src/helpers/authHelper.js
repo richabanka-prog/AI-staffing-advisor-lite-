@@ -54,6 +54,7 @@ export const cleanUp = () => {
   removeItemFromLocalStorage("accessToken");
   removeItemFromLocalStorage("email");
   removeItemFromLocalStorage("refreshToken");
+  removeItemFromLocalStorage(LOOKER_ACCESS_TOKEN);
   removeItemFromLocalStorage("identityProvider");
 };
 

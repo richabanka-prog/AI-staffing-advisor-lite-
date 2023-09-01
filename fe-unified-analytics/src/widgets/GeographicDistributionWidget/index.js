@@ -263,7 +263,7 @@ const GeographicDistributionWidget = ({
                 {selectedCountry.display}
               </span>
             ) : null)}
-          {config?.viewMore && (
+          {config?.viewMore && !!chartOptions && !isLoading && !!data?.length && (
             <Link onClick={() => onViewMore("geographicDistribution")}>
               <DetailedInsights />
             </Link>

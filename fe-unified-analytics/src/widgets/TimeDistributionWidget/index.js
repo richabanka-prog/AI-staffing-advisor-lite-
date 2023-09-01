@@ -124,7 +124,7 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
             </>
           )}
         </GlobeIconContainer>
-        {config?.viewMore && (
+        {config?.viewMore && !!timeChartOptions && (
           <Link onClick={() => onViewMore("timeDistribution")}>
             <DetailedInsights />
           </Link>

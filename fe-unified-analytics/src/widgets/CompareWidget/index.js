@@ -142,7 +142,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
                 )}
               </Filters>
             )}
-            {!!config?.plotRatio && (
+            {!!config?.plotRatio && !!chartOptions && !!data?.length && (
               <Label className={config?.viewMore && "normalWidget"}>
                 <input
                   type="checkbox"
@@ -158,7 +158,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
               </Label>
             )}
           </CompareinnerContainer>
-          {!!config?.viewMore && (
+          {!!config?.viewMore && !!chartOptions && !!data?.length && (
             <Link onClick={() => onViewMore("compareWidget")}>
               <DetailedInsights />
             </Link>
