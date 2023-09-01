@@ -112,13 +112,10 @@ const getSeriesData = (data) => {
     });
   }
 
-  console.log('seriesData', seriesData)
-
   return seriesData;
 };
 
 export const constructFunnelChart = (data) => {
-
   const seriesMaxValue = Math.max(...data.map((dataObj) => dataObj.value));
 
   return {
@@ -176,7 +173,7 @@ export const isNullData = (data, config) => {
   if (!data || data.length === 0 || !config) {
     return true;
   }
-  
+
   const funnelValues = data.map(
     (item) =>
       item[config?.["dataConfig"]?.statTargetKey][
@@ -184,6 +181,6 @@ export const isNullData = (data, config) => {
       ]
   );
 
-  const allValuesNull = funnelValues.every((funnelValue) => !funnelValue.value);
+  const allValuesNull = funnelValues.every((value) => value === 0 || value === null || value === undefined);
   return allValuesNull;
 };
