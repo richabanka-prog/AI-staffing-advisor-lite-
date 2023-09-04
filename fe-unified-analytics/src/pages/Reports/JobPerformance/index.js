@@ -16,6 +16,7 @@ const JobPerformanceReport = ({
   lookFilters,
   advancedFilters,
   columnSelections,
+  metrics,
   pinnedColumns,
   isDownloading,
   onPinnedColumnsChange,
