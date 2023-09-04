@@ -47,8 +47,8 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
             ...filterConfig.filtersToUpdate.reduce((acc, lf, index) => ({ ...acc, [lf.name]: final[index].filterKey }), {})
           }
         }
+        setFiltersAfterApply(final.map(item => item.filterKey));
         onFilterChange(payload);
-        setFiltersAfterApply(Object.values(payload));
       }
     }
   }
@@ -116,9 +116,9 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
           let payload = null;
           if (filterConfig?.combineFilterValues) {
             payload = { [filterConfig?.filtersToUpdate[0].name]: final.map(item => item.filterKey).join(",") }
+            setFiltersAfterApply(final.map(item => item.filterKey));
           }
           onFilterChange(payload);
-          setFiltersAfterApply(Object.values(payload));
         }
       }
     }
