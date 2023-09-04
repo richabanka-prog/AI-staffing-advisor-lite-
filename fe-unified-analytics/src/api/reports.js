@@ -1,35 +1,24 @@
-import { useQuery, useQueryClient } from 'react-query';
+import { useQuery } from 'react-query';
 
-import { getReportsData } from '../services/apis';
+import { getReportsData, getReportsMetrics, getCIFFields } from '../services/apis';
+import { LOOKER_FILTER_KEYS } from "../constants/AppConstants"
 
 export const useFetchCampaignPerformanceData = (payload, filters) => {
-  const queryClient = useQueryClient();
-
   return useQuery(
     ['campaignPerformance', { ...filters }],
     () => (
       getReportsData(payload)
     ),
     {
-      staleTime: 30000,
-      retry: 3
-      // enabled: (name.length > 2),
-      // keepPreviousData: true,
-      // onSuccess: ({ data: { sites } }) => {
-      //   sites.forEach((site) => {
-      //     queryClient.setQueryData(['site', site.uuid], {
-      //       data: {
-      //         site,
-      //       },
-      //     });
-      //   });
-      // },
+      staleTime: Infinity,
+      retry: 3,
+      enabled: !!filters
     },
   );
-};
+}
 
 export const useFetchJobPerformanceData = (payload, filters) => {
-  const queryClient = useQueryClient();
+  const enabled = !!filters && (!!filters[LOOKER_FILTER_KEYS.AGENCY_ID] && !!filters[LOOKER_FILTER_KEYS.CLIENT_ID])
 
   return useQuery(
     ['jobPerformance', { ...filters }],
@@ -37,19 +26,50 @@ export const useFetchJobPerformanceData = (payload, filters) => {
       getReportsData(payload)
     ),
     {
-      staleTime: 30000,
-      retry: 3
-      // enabled: (name.length > 2),
-      // keepPreviousData: true,
-      // onSuccess: ({ data: { sites } }) => {
-      //   sites.forEach((site) => {
-      //     queryClient.setQueryData(['site', site.uuid], {
-      //       data: {
-      //         site,
-      //       },
-      //     });
-      //   });
-      // },
+      staleTime: Infinity,
+      retry: 3,
+      enabled
     },
   );
-};
+}
+
+export const useFetchCampaignPerformanceMetrics = (payload, filters) => {
+  return useQuery(
+    ['campaignMetrics', { ...filters }],
+    () => (
+      getReportsMetrics(payload)
+    ),
+    {
+      staleTime: Infinity,
+      retry: 3,
+      enabled: !!filters
+    },
+  );
+}
+
+export const useFetchJobPerformanceMetrics = (payload, filters) => {
+  const enabled = !!filters && (!!filters[LOOKER_FILTER_KEYS.AGENCY_ID] && !!filters[LOOKER_FILTER_KEYS.CLIENT_ID])
+  return useQuery(
+    ['jobMetrics', { ...filters }],
+    () => (
+      getReportsMetrics(payload)
+    ),
+    {
+      staleTime: Infinity,
+      retry: 3,
+      enabled
+    }
+  );
+}
+
+export const useFetchCIFFields = (clientId) => useQuery(
+  ['cifFields', clientId],
+  () => (
+    getCIFFields(clientId)
+  ),
+  {
+    staleTime: Infinity,
+    retry: 3,
+    enabled: !!clientId
+  },
+);

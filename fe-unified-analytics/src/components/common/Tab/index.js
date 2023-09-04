@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
-import { TabContainer, Option } from './styles'
+import { TabContainer, Option, InfoContainer, Arrow } from './styles'
 
 const Tab = ({
   options,
@@ -13,13 +13,8 @@ const Tab = ({
 }) => {
   let [searchParams] = useSearchParams();
   const [active, setActive] = useState('')
-
-  const onTabClick = (option) => {
-    setActive(option)
-    if (onTabChange) {
-      onTabChange(option[displayKey])
-    }
-  }
+  const [isHovering, toggleHovering] = useState(false)
+  const [hoverId, setHoverId] = useState("")
 
   useEffect(() => {
     setActive(selected)
@@ -30,9 +25,46 @@ const Tab = ({
       {
         !!options.length && (
           options.map(item => (
-            <Link to={{ pathname: item[linkKey], search: new URLSearchParams(Object.fromEntries([...searchParams])).toString() }} key={item[idKey]}>
-              <Option key={item[idKey]} onClick={() => onTabClick(item)} active={active === item[displayKey]}>
+            <Link
+              to={{ pathname: item[linkKey], search: new URLSearchParams(Object.fromEntries([...searchParams])).toString() }}
+              key={item[idKey]}
+              onClick={(e) => {
+                if (item?.disabled) {
+                  e.preventDefault()
+                }
+              }}
+            >
+              <Option
+                key={item[idKey]}
+                active={active === item[displayKey]}
+                disabled={item.disabled}
+                onMouseEnter={() => {
+                  if (item?.disabled) {
+                    toggleHovering(true);
+                    setHoverId(item[idKey])
+                  }
+                }}
+                onMouseLeave={() => {
+                  if (item.disabled) {
+                    toggleHovering(false);
+                    setHoverId("")
+                  }
+                }}
+                onClick={() => {
+                  if (!item?.disabled) {
+                    onTabChange(item[displayKey])
+                  }
+                }}
+              >
                 {item[displayKey]}
+                {
+                  (isHovering && (hoverId === item[idKey])) && (
+                    <>
+                      <InfoContainer>{item?.disabledText}</InfoContainer>
+                      <Arrow />
+                    </>
+                  )
+                }
               </Option>
             </Link>
           ))

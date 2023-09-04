@@ -2,6 +2,10 @@ import styled from 'styled-components';
 
 export const DatepickerContainer = styled.div`
 
+    .react-datepicker-popper {
+        z-index: 2;
+    }
+
     .Datepicker {
         font-family: 'San Francisco';
         background: #FFFFFF;

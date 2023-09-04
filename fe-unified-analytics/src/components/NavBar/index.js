@@ -14,7 +14,6 @@ const NavBar = ({
   supportedCurrencies,
   primaryCurrency,
   timezone,
-  onCurrencyChange
 }) => {
   return (
     <NavBarContainer>
@@ -37,7 +36,6 @@ const NavBar = ({
             supportedCurrencies={supportedCurrencies}
             primaryCurrency={primaryCurrency}
             timezone={timezone}
-            onCurrencyChange={onCurrencyChange}
           />
         </ProfileContainer>
       ) : null}

@@ -227,8 +227,6 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
       { name: "Average apply duration", key: "job_performance.avg_apply_duration" },
       { name: "Total applies", key: "job_performance.total_applies" },
       { name: "Total apply starts", key: "job_performance.total_applies_starts" },
-      // { name: "Custom Conversion 1", key: "job_performance.custom_conversion1" },
-      // { name: "Custom Conversion 2", key: "job_performance.custom_conversion2" }
     ],
     customFields: [
       "Custom Conversion 1",
@@ -513,4 +511,28 @@ export const ALL_JOB_FIELDS = [
   "client_info.client_name",
   "campaign_info.campaign_name",
   "agency_info.agency_name"
+]
+
+export const INIT_JOB_FIELDS = [
+  "job_performance.job_title",
+  "job_performance.job_ref_number",
+  "job_performance.clicks",
+  "job_performance.CPC",
+  "job_performance.latent_clicks",
+  "job_performance.foreign_clicks",
+  "job_performance.bot_clicks",
+  "job_performance.duplicate_clicks",
+  "job_performance.total_clicks",
+  "job_performance.total_bot_clicks",
+  "job_performance.applies",
+  "job_performance.CPA",
+  "job_performance.CTA",
+  "job_performance.apply_starts",
+  "job_performance.avg_apply_duration",
+  "job_performance.total_applies",
+  "job_performance.total_applies_starts",
+  "job_performance.spend_converted",
+  "job_performance.hires",
+  "job_performance.CPH",
+  "job_performance.ATH"
 ]

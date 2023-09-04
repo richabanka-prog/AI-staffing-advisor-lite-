@@ -19,5 +19,5 @@ export const Wrapper = styled.div`
   /* margin-left: 4rem; */
 `;
 export const ContentContainer = styled.div`
-  /* margin-left: 4rem; */
+  margin-left: 4rem;
 `

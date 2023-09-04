@@ -1,109 +1,84 @@
-import React, { useState, useEffect } from 'react';
-import { LookerEmbedSDK } from '@looker/embed-sdk';
+import React, { useEffect, useMemo } from 'react';
 
-import {
-  LoaderContainer,
-  ReportsTableContainer,
-} from './styles'
+import DataTable from '../../../components/common/DataTable';
+import ReportsLoader from '../../../components/common/ReportsLoader';
 
-import Loader from '../../../components/common/Loader'
-import { JOB_IP_PERFORMANCE_REPORT_LOOKML_ID, JOB_PERFORMANCE_COLUMN_DEFAULTS, UNIFIED_ANALYTICS_ORIGIN } from '../../../constants/AppConstants';
 import { JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
+import { useFetchJobPerformanceData } from '../../../api/reports';
+import { formatTableData } from '../../../utils/helpers'
+import { buildPayload, parseLookerFilters } from './helpers';
+
+const CURRENCY_KEY = "job_performance.currency"
 
 const JobPerformanceReport = ({
   lookFilters,
-  currency,
   columnSelections,
+  metrics,
   pinnedColumns,
-  onLookLoad
+  onPinnedColumnsChange,
+  onLoad,
+  onDownload
 }) => {
-  const [look, setLook] = useState(null)
-  const [isLookSetupDone, toggleLookSetup] = useState(false)
-  const [isLookLoading, toggleLoading] = useState(false)
-  const [canShowIframe, toggleShow] = useState(false)
+  const {
+    data: { data = [] } = {},
+    isLoading,
+  } = useFetchJobPerformanceData(
+    buildPayload(lookFilters, columnSelections),
+    parseLookerFilters(lookFilters, columnSelections)
+  );
+
+  const columns = useMemo(() => {
+    if (!columnSelections?.dimensions || !columnSelections?.metrics) return []
+
+    const currency = (() => {
+      for (let i = 0; i < data.length; i++) {
+        if (!!data[i]?.[CURRENCY_KEY]) {
+          return data[i][CURRENCY_KEY]
+        }
+      }
+    })()
+
+    console.log("Columns selected job", columnSelections)
+    const dimensions = columnSelections.dimensions.flatMap(item => item.options.map(opt => ({ label: opt.name, dataTargetKey: opt.key })))
+    const metrics = columnSelections.metrics.map(item => ({ label: item.name, dataTargetKey: item.key }))
+
+    return [
+      ...dimensions.map((item) => ({
+        header: item.label,
+        accessorFn: (row) => row[item.dataTargetKey],
+        id: `${JSON.stringify(item)}`,
+        backgroundColor: "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
+        cell: (cell) => {
+          const formatted = `${formatTableData(cell.getValue(), currency, cell.column.columnDef.header)}`
+          if (typeof cell.getValue() === "number") {
+            return <div style={{ textAlign: "right" }}>{formatted}</div>
+          }
+          return formatted
+        },
+        sortingFn: "alphanumeric"
+      })),
+      ...metrics.map((item, index) => ({
+        header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
+        accessorFn: (row) => row[item.dataTargetKey] || "",
+        id: `${JSON.stringify(item)}`,
+        backgroundColor: "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
+        cell: (cell) => {
+          const formatted = `${formatTableData(cell.getValue(), currency, metrics[index].label)}`
+          return <div style={{ textAlign: "right" }}>{formatted}</div>
+        },
+        sortingFn: "alphanumeric"
+      }))
+    ]
+  }, [data, columnSelections])
 
   useEffect(() => {
-    setLook(null)
-    toggleShow(false)
-    toggleLookSetup(false)
-    toggleLoading(false)
-    setTimeout(() => {
-      toggleShow(true)
-    }, 100)
-
-  }, [lookFilters, columnSelections]);
+    // Push a page view event to the data layer
+    window.dataLayer.push({ event: 'pageview', page: `reports/${JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER}` });
+  }, []);
 
   useEffect(() => {
-    if (!!currency && !look && !isLookLoading && canShowIframe && !!columnSelections) {
-      console.log("Initialising job performance report")
-      let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
-      lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
-      console.log("Applying filters", lookFilters)
-      const metrics = !!columnSelections?.metrics ? { ...columnSelections.metrics } : { ...JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics.looker }
-      const dimensions = !!columnSelections?.dimensions ? { ...columnSelections.dimensions } : { ...JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions.looker }
-      console.log("Columns selected", { dimensions, metrics })
-      console.log("Pinned columns", pinnedColumns)
-      console.time("perf::look:init")
-      toggleLoading(true)
-      onLookLoad(true)
-      const lookMlId = JOB_IP_PERFORMANCE_REPORT_LOOKML_ID[window.location.origin] || JOB_IP_PERFORMANCE_REPORT_LOOKML_ID[UNIFIED_ANALYTICS_ORIGIN.STAGING]
-      console.log({ lookMlId })
-      document.getElementById("job-performance-reports-table-look").innerHTML = ""
-      LookerEmbedSDK.init(lookerUrl);
-      LookerEmbedSDK.createLookWithId(lookMlId)
-        .withFilters({
-          "job_ip_performance_report.currency_rate": currency,
-          ...lookFilters,
-          ...metrics,
-          // "job_ip_performance_report.attribute": "Spend,Clicks",
-        })
-        .withParams({
-          show_title: false,
-          ...dimensions,
-          ...(!!pinnedColumns?.length && { "pinnedColumns": JSON.stringify(pinnedColumns) }),
-          // "fields": "job_ip_performance_report.job_title,job_ip_performance_report.job_ref_number,job_ip_performance_report.device_type,job_ip_performance_report.attribute_values,job_ip_performance_report.attribute,job_ip_performance_report.currency",
-          // "fields": "job_ip_performance_report.attribute_values,job_ip_performance_report.attribute,job_ip_performance_report.currency,job_ip_performance_report.joveo_state,job_ip_performance_report.joveo_city,job_ip_performance_report.client",
-          "pivots": "job_ip_performance_report.attribute"
-        })
-        .appendTo(document.getElementById("job-performance-reports-table-look"))
-        .withClassName("job-performance-reports-table-iframe")
-        .on("look:run:start", () => {
-          console.log("look run started")
-          console.time("perf::look:run")
-        })
-        .on("look:run:complete", () => {
-          console.log('look run complete')
-          console.timeEnd("perf::look:run")
-          toggleLookSetup(true)
-          toggleLoading(false)
-          onLookLoad(false)
-        })
-        .on("look:edit:start", () => {
-          console.log("look edit started")
-        })
-        .on("look:edit:cancel", () =>
-          console.log("look edit cancel")
-        )
-        .on("look:filters:changed", () =>
-          console.log("Look filters changed")
-        )
-        .on("look:save:complete", () => {
-          console.log("look save complete")
-        })
-        .on("look:delete:complete", () =>
-          console.log("look delete complete")
-        )
-        .build()
-        .connect()
-        .then((l) => {
-          console.log("init setup", l)
-          setLook(l)
-        })
-        .catch((error) => {
-          console.error("An unexpected error occurred", error);
-        });
-    }
-  }, [currency, look, lookFilters, columnSelections, isLookLoading, canShowIframe, pinnedColumns])
+    onLoad(isLoading)
+  }, [isLoading])
 
   useEffect(() => {
     function listener(event) {
@@ -122,16 +97,24 @@ const JobPerformanceReport = ({
   return (
     <>
       {
-        (!isLookSetupDone) && (
-          <LoaderContainer>
-            <Loader size='medium' />
-          </LoaderContainer>
+        (isLoading) && (
+          <ReportsLoader
+            isDownloading={false}
+            isLoading={isLoading}
+            onDownload={onDownload}
+          />
         )
       }
       {
-        // canShowIframe && (
-        <ReportsTableContainer id="job-performance-reports-table-look" setupDone={isLookSetupDone} />
-        // )
+        (!isLoading && !!columns?.length) && (
+          <DataTable
+            data={data}
+            columns={columns}
+            pinnedColumns={pinnedColumns}
+            onPinnedColumnsChange={onPinnedColumnsChange}
+            onPageCountChange={() => { }}
+          />
+        )
       }
     </>
   );

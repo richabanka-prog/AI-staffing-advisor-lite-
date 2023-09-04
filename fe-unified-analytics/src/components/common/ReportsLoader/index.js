@@ -41,8 +41,8 @@ const ReportsLoader = ({
       <Title>{TITLE_TEXT}</Title>
       <Text>{DETAILED_TEXT}</Text>
       <DownloadReport
-        onClick={onDownload}
-        disabled={isLoading}
+        onClick={onDownload()}
+      // disabled={isLoading}
       >
         {getDownloadButtonText()}
       </DownloadReport>

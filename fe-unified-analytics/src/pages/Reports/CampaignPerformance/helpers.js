@@ -46,24 +46,28 @@ const parseMetrics = (metrics) => {
 const parseAdvancedFilters = (filters) => {
   const payload = {}
   PERFORMANCE_REPORT_ADVANCED_FILTERS.forEach(item => {
-    if (!!filters[item.filter]) {
+    if (!!filters?.[item.filter]) {
       payload[item.filter] = filters[item.filter]
     }
   })
   return payload
 }
 
-export const parseLookerFilters = (filters, metrics) => ({
-  [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || "",
-  [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || "",
-  [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || "",
-  [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || "",
-  [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || "",
-  [LOOKER_FILTER_KEYS.DATE]: filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month",
-  // advanced filters
-  ...parseAdvancedFilters(filters),
-  ...parseMetrics(metrics)
-})
+export const parseLookerFilters = (filters, metrics) => {
+  if (Object.keys(filters || {})[0]?.startsWith("job_performance")) return null
+  if (!filters) return filters
+  const payload = {
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || "",
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || "",
+    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || "",
+    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || "",
+    [LOOKER_FILTER_KEYS.DATE]: filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month",
+    // advanced filters
+    ...parseAdvancedFilters(filters),
+    ...parseMetrics(metrics)
+  }
+  return payload
+}
 
 export const buildPayload = (filters, metrics) => {
   const customFilters = parseMetrics(metrics)

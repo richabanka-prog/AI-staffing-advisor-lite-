@@ -1,17 +1,46 @@
-import { LOOKER_FILTER_KEYS, REPORTS_METRIC_GROUPS } from "../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants";
+import {
+  CAMPAIGN_PERFORMANCE_METRIC_GROUPS,
+  JOB_PERFORMANCE_METRIC_GROUPS,
+  UNIFIED_ANALYTICS_REPORT_MODEL,
+  CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS,
+  JOB_PERFORMANCE_GLOBAL_FILTERS,
+  CAMPAIGN_PERFORMANCE_VIEW,
+  JOB_PERFORMANCE_VIEW
+} from "../../constants/ReportsConstants"
+import { buildPayload as buildCampaignPayload } from "./CampaignPerformance/helpers";
+import { buildPayload as buildJobPayload } from "./JobPerformance/helpers";
 
-const FIELDS_TO_REMOVE = ["Apply", "Apply Start", "Click", "Hire"]
-const TTH_FIELD_PREFIX = "entity_performance.tth_"
+const FIELDS_TO_REMOVE = ["Apply", "Apply Start", "Click", "Hire", "CUSTOM_CONVERSION_1", "CUSTOM_CONVERSION_2", "APPLY_START", "APPLY"]
+const TTH_FIELD_PREFIX_CAMPAIGN = "entity_performance.tth_"
+const TTH_FIELD_PREFIX_JOB = "job_performance.tth_"
 
-export const parseMetrics = (metrics, key) => {
-  const init = [...REPORTS_METRIC_GROUPS].map(item => ({ ...item, options: item.options.map(opt => ({ ...opt, id: JSON.stringify(opt) })) }))
+const TTH_FILTER_PREFIX_CAMPAIGN = "entity_performance.tth"
+const TTH_FILTER_PREFIX_JOB = "job_performance.tth"
+
+const CUSTON_CONV_FIELD_PREFIX_CAMPAIGN = "entity_performance.custom_conversion"
+const CUSTON_CONV_FIELD_PREFIX_JOB = "job_performance.custom_conversion"
+
+const CUSTON_CONV_FILTER_PREFIX_CAMPAIGN = "entity_performance.custom_conv"
+const CUSTON_CONV_FILTER_PREFIX_JOB = "job_performance.custom_conv"
+
+export const getModel = () => {
+  const model =
+    UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
+    UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
+  return model;
+};
+
+export const parseMetrics = (metrics, key, type = "campaign") => {
+  const METRIC_GROUP = type === "campaign" ? CAMPAIGN_PERFORMANCE_METRIC_GROUPS : JOB_PERFORMANCE_METRIC_GROUPS
+  const init = [...METRIC_GROUP].map(item => ({ ...item, options: item.options.map(opt => ({ ...opt, id: JSON.stringify(opt) })) }))
   const keys = metrics
     .filter(item => Boolean(item[key]))
     .filter(item => !FIELDS_TO_REMOVE.includes(item[key]))
     .map((item, i) => ({ id: `${JSON.stringify(item)}-${i}`, name: item[key] }))
   const finalMetrics = keys.reduce((acc, item) => {
-    const group = REPORTS_METRIC_GROUPS.find(mg => !!mg.options.find(opt => opt.name === item.name))
-    // add custom convesion to applies
+    const group = METRIC_GROUP.find(mg => !!mg.options.find(opt => opt.name === item.name))
+    const isAppliesCustom = METRIC_GROUP.find(item => item.title === "Applies").customFields.includes(item.name)
     if (!!group) {
       const doesExist = acc.find(a => a.title === group.title)
       if (!!doesExist) {
@@ -23,8 +52,16 @@ export const parseMetrics = (metrics, key) => {
         }
       }
       return [...acc, { title: group.title, options: [item] }]
+    } else if (isAppliesCustom) {
+      const applies = METRIC_GROUP.find(mg => mg.title === "Applies")
+      const doesExist = acc.find(a => a.title === applies.title)
+      if (!!doesExist) {
+        doesExist.options.push(item)
+        return [...acc.filter(a => a.title !== applies.title), doesExist]
+      }
+      return [...acc, { title: "Applies", options: [item] }]
     } else {
-      const hires = REPORTS_METRIC_GROUPS.find(mg => mg.title === "Hires")
+      const hires = METRIC_GROUP.find(mg => mg.title === "Hires")
       const doesExist = acc.find(a => a.title === hires.title)
       if (!!doesExist) {
         doesExist.options.push(item)
@@ -36,13 +73,14 @@ export const parseMetrics = (metrics, key) => {
     .map(metric => {
       if (metric.title === "Applies") {
         const options = [...metric.options]
-        const newOpt = options.map(opt => opt?.key)
-        return metric
+        const legitKeys = options.filter(opt => !!opt?.key).length
+        const newOpts = options.slice(0, 5 + legitKeys).map((opt, index) => !!opt?.key ? opt : { ...opt, key: `${type === "campaign" ? CUSTON_CONV_FIELD_PREFIX_CAMPAIGN : CUSTON_CONV_FIELD_PREFIX_JOB}${index - legitKeys + 1}`, filterKey: `${type === "campaign" ? CUSTON_CONV_FILTER_PREFIX_CAMPAIGN : CUSTON_CONV_FILTER_PREFIX_JOB}${index - legitKeys + 1}` })
+        return { ...metric, options: newOpts }
       }
       if (metric.title === "Hires") {
         const options = [...metric.options]
         const legitKeys = options.filter(opt => !!opt?.key).length
-        const newOpts = options.slice(0, 10 + legitKeys).map((opt, index) => !!opt?.key ? opt : { ...opt, key: `${TTH_FIELD_PREFIX}${index - legitKeys + 1}` })
+        const newOpts = options.slice(0, 10 + legitKeys).map((opt, index) => !!opt?.key ? opt : { ...opt, key: `${type === "campaign" ? TTH_FIELD_PREFIX_CAMPAIGN : TTH_FIELD_PREFIX_JOB}${index - legitKeys + 1}`, filterKey: `${type === "campaign" ? TTH_FILTER_PREFIX_CAMPAIGN : TTH_FILTER_PREFIX_JOB}${index - legitKeys + 1}` })
         return { ...metric, options: newOpts }
       }
       return metric
@@ -51,66 +89,124 @@ export const parseMetrics = (metrics, key) => {
   return finalMetrics
 }
 
-export const buildMetricPayload = (filters, type = "campaign") => {
-  const {
-    [LOOKER_FILTER_KEYS.DATE]: date = "this month",
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
-    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
-    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
-  } = filters || {};
+export const buildMetricPayload = (filters, type = "campaign", parseType = "campaign") => {
+  let agencyId, clientId, campaignId, jobGroupId, date
+  if (parseType === "campaign") {
+    agencyId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || ""
+    clientId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || ""
+    campaignId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || ""
+    jobGroupId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || ""
+    date = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month"
+  } else {
+    agencyId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || ""
+    clientId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || ""
+    campaignId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || ""
+    jobGroupId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || ""
+    date = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month"
+  }
   if (type === "campaign") {
     return {
-      "model": "ui_client_dashboard_stage",
-      "view": "entity_performance",
+      "model": getModel(),
+      "view": CAMPAIGN_PERFORMANCE_VIEW,
       "fields": [
-
         "entity_performance.conversion_type"
       ],
       "pivots": null,
       "fill_fields": null,
       "filters": {
-        "entity_performance.agency_id": agencyId,
-        "entity_performance.client_id": clientId,
-        "entity_performance.campaign_id": campaignId,
-        "entity_performance.job_group_id": jobGroupId,
-        "entity_performance.event_published_date": date
-
+        [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID]: agencyId,
+        [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID]: clientId,
+        [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID]: campaignId,
+        [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID]: jobGroupId,
+        [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.DATE]: date,
+        // "entity_performance.conversion_type": "{{ _user_attributes['\''conversion_type_filter'\''] }}"
       },
       "sorts": [],
       "limit": "100",
       "column_limit": "100",
-      "total": true,
+      "total": false,
       "row_total": null,
       "subtotals": null,
       "cache": true
     }
   }
   return {
-    "model": "ui_client_dashboard_stage",
-    "view": "entity_performance",
+    "model": getModel(),
+    "view": JOB_PERFORMANCE_VIEW,
     "fields": [
-
-      "entity_performance.conversion_type"
+      "job_performance.conversion_type"
     ],
     "pivots": null,
     "fill_fields": null,
     "filters": {
-      "entity_performance.agency_id": agencyId,
-      "entity_performance.client_id": clientId,
-      "entity_performance.campaign_id": campaignId,
-      "entity_performance.job_group_id": jobGroupId,
-      "entity_performance.event_published_date": date
-
+      [JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID]: agencyId,
+      [JOB_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID]: clientId,
+      [JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID]: campaignId,
+      [JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID]: jobGroupId,
+      [JOB_PERFORMANCE_GLOBAL_FILTERS.DATE]: date,
+      // "job_performance.conversion_type": "{{ _user_attributes['\''conversion_type_filter'\''] }}"
     },
     "sorts": [],
     "limit": "100",
     "column_limit": "100",
-    "total": true,
+    "total": false,
     "row_total": null,
     "subtotals": null,
     "cache": true
   }
+}
+
+export const parseLookerFilters = (filters, parseType = "campaign") => {
+  if (!filters) return null
+  let agencyId, clientId, campaignId, jobGroupId, date
+  if (parseType === "campaign") {
+    agencyId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || ""
+    clientId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || ""
+    campaignId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || ""
+    jobGroupId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || ""
+    date = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month"
+  } else {
+    agencyId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || ""
+    clientId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || ""
+    campaignId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || ""
+    jobGroupId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || ""
+    date = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month"
+  }
+  if (parseType === "campaign" && Object.keys(filters)[0].startsWith("job_performance")) return null
+  if (parseType === "job" && Object.keys(filters)[0].startsWith("entity_performance")) return null
+
+  console.log("returning looker filter payload", {
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+    [LOOKER_FILTER_KEYS.DATE]: date,
+  })
+  return {
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+    [LOOKER_FILTER_KEYS.DATE]: date,
+  }
+}
+
+export const buildPayloadForDownload = (filters, columns, metrics, type = "campaign") => {
+  const fields = [
+    ...columns.dimensions.flatMap(item => item.options.map(opt => opt.key)),
+    ...columns.metrics.map(item => item.key)
+  ];
+  let payload = null
+  if (type === "campaign") {
+    payload = buildCampaignPayload(filters, metrics)
+    const customFieldFilters = columns.metrics.filter(item => !!item?.filterKey).reduce((acc, item) => ({ ...acc, [item.filterKey]: item.name }), {})
+    payload = { ...payload, filters: { ...payload.filters, ...customFieldFilters } }
+  } else {
+    payload = buildJobPayload(filters, columns)
+  }
+
+  payload = { ...payload, limit: -1, fields }
+  return payload
 }
 
 export const getCurrentFormattedDate = () => {

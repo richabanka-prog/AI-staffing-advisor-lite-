@@ -5,6 +5,7 @@ import NavBar from "../NavBar";
 import MainContent from "../MainContent";
 import Loader from "../common/Loader";
 import Sidebar from "../Sidebar"
+import Reports from "../../pages/Reports";
 
 import {
   handleFetchAndSaveAccessToken,
@@ -23,15 +24,30 @@ import {
   ContentContainer
 } from "./styles";
 
-import Reports from "../../pages/Reports";
 
-import { getEntityCountPayload, getPageType } from "./helpers";
+import {
+  buildCampaignMetricsPayload,
+  buildCampaignPerformancePayload,
+  buildJobMetricsPayload,
+  buildJobPerformancePayload,
+  getEntityCountPayload,
+  getPageType,
+  parseLookerFilters
+} from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
   CURRENCY_KEYS,
   LOOKER_FILTER_INITIAL_VALUES,
 } from "../../constants/AppConstants";
 import { saveLookerAccessToken, getLookerAccessToken } from "../../helpers/authHelper";
+import {
+  useFetchCampaignPerformanceData,
+  useFetchCampaignPerformanceMetrics,
+  useFetchJobPerformanceData,
+  useFetchJobPerformanceMetrics,
+  useFetchCIFFields
+} from "../../api/reports";
+import { buildMetricPayload, buildPayload as buildCampaignPayload } from "../../pages/Reports/helpers";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -60,9 +76,27 @@ function MainApp() {
   const [primaryCurrency, setPrimaryCurrency] = useState(CURRENCY_KEYS.DOLLAR);
   const [entityCountData, setEntityCountData] = useState(null);
   const [timezone, setTimezone] = useState(null);
-  const [currency, setCurrency] = useState(CURRENCY_KEYS.DOLLAR);
   const [showPublisherFilter, setShowPublisherFilter] = useState(true);
-  const [pinnedColumns, setPinnedColumns] = useState([])
+
+  useFetchCampaignPerformanceMetrics(
+    buildCampaignMetricsPayload(lookerFilter),
+    parseLookerFilters(lookerFilter)
+  );
+  useFetchJobPerformanceMetrics(
+    buildJobMetricsPayload(lookerFilter, "job"),
+    parseLookerFilters(lookerFilter)
+  );
+  useFetchCampaignPerformanceData(
+    buildCampaignPerformancePayload(lookerFilter),
+    parseLookerFilters(lookerFilter)
+  );
+
+  useFetchJobPerformanceData(
+    buildJobPerformancePayload(lookerFilter),
+    parseLookerFilters(lookerFilter)
+  );
+
+  useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
   const {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
@@ -96,7 +130,6 @@ function MainApp() {
     setEmbedURL(lookerEmbedData.embedUrl);
     setDashboards(lookerEmbedData.dashboards);
     setPrimaryCurrency(lookerEmbedData.primaryCurrency.toLowerCase());
-    setCurrency(lookerEmbedData.primaryCurrency.toLowerCase())
     setTimezone(lookerEmbedData.timezone);
     setShowPublisherFilter(lookerEmbedData.showPublisherFilter);
   }
@@ -206,10 +239,6 @@ function MainApp() {
         console.log("Updating dashboard local filters", event.data.payload);
         setLocalWidgetFilters({ ...event.data.payload });
       }
-      if (event.data?.type === "pinnedColumnChange") {
-        console.log("Parent received successfully in reports", event.data);
-        setPinnedColumns([...event.data.payload])
-      }
       if (event.data?.type === "viewMore") {
         console.log("View more", event.data);
         setViewMoreDb(event.data?.widget);
@@ -295,18 +324,14 @@ function MainApp() {
         supportedCurrencies={supportedCurrencies}
         primaryCurrency={primaryCurrency}
         timezone={timezone}
-        onCurrencyChange={(cur) => setCurrency(cur)}
       />
       <Wrapper>
-        {/* <Sidebar /> */}
+        <Sidebar />
         <ContentContainer>
           <Routes>
             <Route path="/reports/*" element={<Reports
-              currency={currency}
               showPublisherFilter={showPublisherFilter}
               embedUrl={embedURL}
-              pinnedColumns={pinnedColumns}
-              setPinnedColumns={setPinnedColumns}
             />} />
             <Route path="/*" element={<MainContent
               embedURL={embedURL}
