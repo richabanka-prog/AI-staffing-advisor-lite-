@@ -92,9 +92,14 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
           ...config,
           groups: config.groups.map((group) => ({
             ...group,
-            options: data.filter(
-              (dataObj) => dataObj?.["filter_data.conversion"] === group?.name
-            ),
+            options: data
+              .filter(
+                (dataObj) => dataObj?.["filter_data.conversion"] === group?.name
+              )
+              ?.map((item) => ({
+                displayValue: item[config.metricTargetKey],
+                filterKey: item[config.filterTargetKey],
+              })),
           })),
         };
       } else {
