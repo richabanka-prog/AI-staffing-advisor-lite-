@@ -18,13 +18,13 @@ export const Header = styled.div`
   gap: 0.8rem;
 
   span {
-    padding-left: 1.2rem;
+    padding-left: 2rem;
   }
 `;
 export const Selection = styled.div`
   background-color: #e2e8f0;
   align-items: center;
-  padding: 0.2rem 1.2rem;
+  padding: 0.2rem 1.2rem 0.2rem 2rem;
   color: #718096;
   font-weight: 400;
   font-size: 0.8rem;
@@ -57,7 +57,7 @@ export const Input = styled.input`
   cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
 `;
 export const Footer = styled.div`
-  padding: 0.7rem 0 1.3rem 0;
+  padding: 0.7rem 0.6rem 0.7rem;
   display: flex;
   align-items: center;
   justify-content: center;

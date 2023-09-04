@@ -205,7 +205,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
         {
           !!data?.length && (
             (!filterConfig?.groups && !!filterConfig?.options) && (
-              <Options style={{ padding: !!filterConfig?.inputType === "checkbox" ? "1rem 1.2rem" : "1rem 0.8rem" }}>
+              <Options style={{ padding: "1rem 2rem" }}>
                 {
                   filterConfig.options.map((option) => (
                     <Option key={option.filterKey}>
@@ -243,9 +243,11 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
             <Button
               text="Reset"
               onClick={onReset}
+              style={{flex: '1'}}
             />
             <Button
               text="Apply"
+              style={{flex: '1'}}
               type="submit"
               disabled={selected.length === 0 || (filterConfig?.selectMax && selected.length !== filterConfig?.maxSelection) || isInitialAndCurrentFiltersSame}
               onClick={onSubmit}

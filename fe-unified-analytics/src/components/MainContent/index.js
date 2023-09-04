@@ -124,6 +124,12 @@ function MainContent({
     }
   }, [viewMoreDb]);
 
+  useEffect(() => {
+    return () => {
+      toggleDialog(false);
+    };
+  }, []);
+
   if (!embedURL) return null
 
   return (

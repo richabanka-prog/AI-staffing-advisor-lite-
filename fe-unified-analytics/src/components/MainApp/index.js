@@ -312,8 +312,6 @@ function MainApp() {
     };
   }, [dashboards, hierarchyData, searchParams, setSearchParams]);
 
-  console.log('lookerFilter',lookerFilter)
-
   return (
     <MainAppContainer>
       <NavBar
