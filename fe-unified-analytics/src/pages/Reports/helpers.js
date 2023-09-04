@@ -156,10 +156,12 @@ export const buildMetricPayload = (filters, type = "campaign", parseType = "camp
   }
 }
 
-export const parseLookerFilters = (filters, parseType = "campaign") => {
+export const parseLookerFilters = (filters, type = "campaign") => {
   if (!filters) return null
+  if (type === "campaign" && Object.keys(filters)[0].startsWith("job_performance")) return null
+  if (type === "job" && Object.keys(filters)[0].startsWith("entity_performance")) return null
   let agencyId, clientId, campaignId, jobGroupId, date
-  if (parseType === "campaign") {
+  if (type === "campaign") {
     agencyId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || ""
     clientId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || ""
     campaignId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || ""
@@ -172,8 +174,6 @@ export const parseLookerFilters = (filters, parseType = "campaign") => {
     jobGroupId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || ""
     date = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month"
   }
-  if (parseType === "campaign" && Object.keys(filters)[0].startsWith("job_performance")) return null
-  if (parseType === "job" && Object.keys(filters)[0].startsWith("entity_performance")) return null
 
   console.log("returning looker filter payload", {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,

@@ -59,8 +59,8 @@ export const PERFORMANCE_REPORTS_DIMENSION_OPTIONS = [
   {
     title: "Publisher",
     options: [
-      { id: 7, name: "Publisher name", key: "publisher_name.publisher_id" },
-      { id: 8, name: "Publisher ID", key: "entity_performance.publisher_name" }
+      { id: 8, name: "Publisher name", key: "entity_performance.publisher_name" },
+      { id: 7, name: "Publisher ID", key: "publisher_name.publisher_id" },
     ]
   },
   {

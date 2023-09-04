@@ -83,14 +83,13 @@ function MainApp() {
     parseLookerFilters(lookerFilter)
   );
   useFetchJobPerformanceMetrics(
-    buildJobMetricsPayload(lookerFilter, "job"),
+    buildJobMetricsPayload(lookerFilter),
     parseLookerFilters(lookerFilter)
   );
   useFetchCampaignPerformanceData(
     buildCampaignPerformancePayload(lookerFilter),
     parseLookerFilters(lookerFilter)
   );
-
   useFetchJobPerformanceData(
     buildJobPerformancePayload(lookerFilter),
     parseLookerFilters(lookerFilter)

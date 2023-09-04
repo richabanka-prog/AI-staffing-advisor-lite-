@@ -66,7 +66,6 @@ const Reports = ({
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation()
   const navigate = useNavigate();
-  const [metricKeys, setMetricKeys] = useState([])
   const [selectedTab, setSelectedTab] = useState("")
   const [selectedDate, setSelectedDate] = useState(null);
   const [isColumnSelectionOpen, toggleColumnSelection] = useState(false)
@@ -83,8 +82,8 @@ const Reports = ({
     data: { data: campaignMetrics = [] } = {},
     isLoading: isCampaignMetricsLoading,
   } = useFetchCampaignPerformanceMetrics(
-    buildMetricPayload(lookFilters, "campaign", parseType),
-    parseLookerFilters(lookFilters, parseType)
+    buildMetricPayload(lookFilters, "campaign", selectedTab === TABS[0].title ? "campaign" : "job"),
+    parseLookerFilters(lookFilters, selectedTab === TABS[0].title ? "campaign" : "job")
   );
 
   const {
@@ -92,7 +91,7 @@ const Reports = ({
     isLoading: isJobMetricsLoading,
   } = useFetchJobPerformanceMetrics(
     buildMetricPayload(lookFilters, "job", parseType),
-    parseLookerFilters(lookFilters, parseType)
+    parseLookerFilters(lookFilters, selectedTab === TABS[0].title ? "campaign" : "job")
   );
 
   const {
@@ -182,6 +181,22 @@ const Reports = ({
     }
   }
 
+  const campaignMetricKeys = useMemo(() => {
+    const parseKey = "entity_performance.conversion_type"
+    if (!!campaignMetrics?.length) {
+      return parseMetrics(campaignMetrics, parseKey, "campaign")
+    }
+    return []
+  }, [campaignMetrics])
+
+  const jobMetricKeys = useMemo(() => {
+    const parseKey = "job_performance.conversion_type"
+    if (!!jobMetrics?.length) {
+      return parseMetrics(jobMetrics, parseKey, "job")
+    }
+    return []
+  }, [jobMetrics])
+
   const dimensions = useMemo(() => {
     const tab = TABS.find(item => item.route === location.pathname)
     let dimensions = null
@@ -204,6 +219,7 @@ const Reports = ({
 
   const columnsSelected = useMemo(() => {
     if (!!columnSelections?.dimensions?.length && !!columnSelections?.metrics?.length) return columnSelections
+    const metricKeys = selectedTab === TABS[0].title ? campaignMetricKeys : jobMetricKeys
     if (!metricKeys?.length) return columnSelections
     const metrics = []
     const type = selectedTab === TABS[0].title ? CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics : JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics
@@ -218,37 +234,8 @@ const Reports = ({
       dimensions: selectedTab === TABS[0].title ? CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions : JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions,
       metrics
     }
-  }, [columnSelections, selectedTab, metricKeys])
+  }, [columnSelections, selectedTab, campaignMetricKeys, jobMetricKeys])
 
-  useEffect(() => {
-    if (selectedTab === TABS[0].title) {
-      const defaultSelections = {
-        metrics: [...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics],
-        dimensions: [...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions]
-      }
-      const parseKey = "entity_performance.conversion_type"
-      setColSelections(defaultSelections)
-      setColumnSelections(null)
-      if (!!campaignMetrics?.length) {
-        setMetricKeys(parseMetrics(campaignMetrics, parseKey, "campaign"))
-      }
-    }
-  }, [campaignMetrics, selectedTab])
-
-  useEffect(() => {
-    if (selectedTab === TABS[1].title) {
-      let defaultSelections = {
-        metrics: [...JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics],
-        dimensions: [...JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions]
-      }
-      const parseKey = "job_performance.conversion_type"
-      setColSelections(defaultSelections)
-      setColumnSelections(null)
-      if (!!jobMetrics?.length) {
-        setMetricKeys(parseMetrics(jobMetrics, parseKey, "job"))
-      }
-    }
-  }, [jobMetrics, selectedTab])
 
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
@@ -297,16 +284,32 @@ const Reports = ({
     const toSet = tab?.title || TABS[0].title
     setSelectedTab(toSet)
     setParseType(toSet === TABS[0].title ? "campaign" : "job")
-    const params = Object.fromEntries([...searchParams]);
-    const {
-      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
-      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
-    } = params || {};
-    if (!(agencyId && clientId)) {
-      navigate({
-        pathname: `${PERFORMANCE_REPORT_ROUTE_IDENTIFIER}`,
-        search: new URLSearchParams(Object.fromEntries([...searchParams])).toString()
-      });
+    if (toSet === TABS[0].title) {
+      const defaultSelections = {
+        metrics: [...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics],
+        dimensions: [...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions]
+      }
+      setColSelections(defaultSelections)
+    } else if (toSet === TABS[1].title) {
+      const defaultSelections = {
+        metrics: [...JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics],
+        dimensions: [...JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions]
+      }
+      setColSelections(defaultSelections)
+    }
+    setColumnSelections(null)
+    if (toSet === TABS[1].title) {
+      const params = Object.fromEntries([...searchParams]);
+      const {
+        [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+        [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
+      } = params || {};
+      if (!(agencyId && clientId)) {
+        navigate({
+          pathname: `${PERFORMANCE_REPORT_ROUTE_IDENTIFIER}`,
+          search: new URLSearchParams(Object.fromEntries([...searchParams])).toString()
+        });
+      }
     }
   }, [location.pathname, searchParams])
 
@@ -328,6 +331,7 @@ const Reports = ({
       }
       setIsDownloadingReport(true);
       const type = selectedTab === TABS[0].title ? "campaign" : "job"
+      const metricKeys = selectedTab === TABS[0].title ? campaignMetricKeys : jobMetricKeys
       const payload = buildPayloadForDownload(lookFilters, colSelections, metricKeys, type)
       const response = await getReportsDownloadUsingRunInlineQuery(payload);
       downloadCSV(response.data);
@@ -403,7 +407,7 @@ const Reports = ({
               <CampaignPerformanceReport
                 lookFilters={lookFilters}
                 columnSelections={colSelections}
-                metrics={metricKeys}
+                metrics={selectedTab === TABS[0].title ? campaignMetricKeys : jobMetricKeys}
                 pinnedColumns={pinnedColumns}
                 onPinnedColumnsChange={setPinnedColumns}
                 onLoad={toggleLoading}
@@ -414,7 +418,6 @@ const Reports = ({
               <JobPerformanceReport
                 lookFilters={lookFilters}
                 columnSelections={colSelections}
-                metrics={metricKeys}
                 pinnedColumns={pinnedColumns}
                 onPinnedColumnsChange={setPinnedColumns}
                 onLoad={toggleLoading}
@@ -431,7 +434,10 @@ const Reports = ({
             />
           </Routes>
           {
-            ((selectedTab === TABS[0].title && !isCampaignMetricsLoading) || (selectedTab === TABS[1].title && !isJobMetricsLoading)) && (
+            ((
+              selectedTab === TABS[0].title && !isCampaignMetricsLoading)
+              || (selectedTab === TABS[1].title && !isJobMetricsLoading)
+            ) && (
               <Outlet />
             )
           }
@@ -452,7 +458,7 @@ const Reports = ({
           <Modal position="center" className="ColumnSelectionModal" onClose={toggleColumnSelection}>
             <ColumnSelection
               dimensions={dimensions}
-              metrics={metricKeys}
+              metrics={selectedTab === TABS[0].title ? campaignMetricKeys : jobMetricKeys}
               selections={columnsSelected}
               onSubmit={handleColumnSelection}
               onClose={() => {

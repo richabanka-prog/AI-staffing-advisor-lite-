@@ -62,6 +62,7 @@ export const parseLookerFilters = (filters, metrics) => {
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || "",
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || "",
     [LOOKER_FILTER_KEYS.DATE]: filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month",
+    [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || "",
     // advanced filters
     ...parseAdvancedFilters(filters),
     ...parseMetrics(metrics)

@@ -18,7 +18,7 @@ export const getModel = () => {
 const parseAdvancedFilters = (filters) => {
   const payload = {}
   JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS.forEach(item => {
-    if (!!filters[item.filter]) {
+    if (!!filters?.[item.filter]) {
       payload[item.filter] = filters[item.filter]
     }
   })
@@ -46,20 +46,26 @@ const parseColumnsForFilters = (columns) => {
 export const parseLookerFilters = (filters, columns) => {
   if (!filters) return filters
   if (Object.keys(filters)[0].startsWith("entity_performance")) return null
+  if (!columns?.dimensions?.length || !columns?.metrics?.length) return null
   const payload = {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || "",
     [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || "",
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || "",
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || "",
     [LOOKER_FILTER_KEYS.DATE]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month",
+    [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || "",
     // advanced filters
     ...parseAdvancedFilters(filters),
+    ...parseColumnsForFields(columns),
     ...parseColumnsForFilters(columns)
   }
   return payload
 }
 
 export const buildPayload = (filters, columns) => {
+  if (!filters) return filters
+  if (Object.keys(filters)[0].startsWith("entity_performance")) return null
+  if (!columns?.dimensions?.length || !columns?.metrics?.length) return null
   const advancedFilters = parseAdvancedFilters(filters)
   const fields = parseColumnsForFields(columns)
   const customFilters = parseColumnsForFilters(columns)
