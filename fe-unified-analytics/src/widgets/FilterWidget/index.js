@@ -72,28 +72,43 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
   const filterConfig = useMemo(() => {
     if (data?.length && !!config) {
       if (!!config?.groups) {
+        if(!data[0]?.["filter_data.conversion"]){
+          return {
+            ...config,
+            groups: [
+              {
+                ...config.groups[0],
+                options: data?.slice(0, config.groups[0].length).map((item) => ({ displayValue: item[config.metricTargetKey], filterKey: item[config.filterTargetKey] }))
+              },
+              {
+                ...config.groups[1],
+                options: data?.slice(config.groups[0].length).map((item) => ({ displayValue: item[config.metricTargetKey], filterKey: item[config.filterTargetKey] }))
+              }
+            ]
+          }
+        }
+
         return {
           ...config,
-          groups: [
-            {
-              ...config.groups[0],
-              options: data?.slice(0, config.groups[0].length).map((item) => ({ displayValue: item[config.metricTargetKey], filterKey: item[config.filterTargetKey] }))
-            },
-            {
-              ...config.groups[1],
-              options: data?.slice(config.groups[0].length).map((item) => ({ displayValue: item[config.metricTargetKey], filterKey: item[config.filterTargetKey] }))
-            }
-          ]
-        }
+          groups: config.groups.map((group) => ({
+            ...group,
+            options: data.filter(
+              (dataObj) => dataObj?.["filter_data.conversion"] === group?.name
+            ),
+          })),
+        };
       } else {
         return {
           ...config,
-          options: data.map(item => ({ displayValue: item[config.metricTargetKey], filterKey: item[config.filterTargetKey] }))
-        }
+          options: data.map((item) => ({
+            displayValue: item[config.metricTargetKey],
+            filterKey: item[config.filterTargetKey],
+          })),
+        };
       }
     }
     return config;
-  }, [data, config])
+  }, [data, config]);
 
   useEffect(() => {
     if (filterConfig?.maxSelection && selected.length === 0) {
@@ -138,10 +153,6 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
     const selectedFiltersString = selected.slice().sort().join(", ");
     return initialFiltersString === selectedFiltersString;
   }, [selected, filtersAfterApply]);
-
-  console.log('selected, filtersAfterApply',selected, filtersAfterApply)
-
-  console.log("data?.length", data?.length > 0 && filterConfig?.inputType === "checkbox");
 
   return (
     <FilterWidgetContainer>
