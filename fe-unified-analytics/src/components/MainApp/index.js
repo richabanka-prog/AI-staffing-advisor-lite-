@@ -29,6 +29,7 @@ import { getEntityCountPayload, getPageType } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
   CURRENCY_KEYS,
+  LOOKER_FILTER_INITIAL_VALUES,
 } from "../../constants/AppConstants";
 import { saveLookerAccessToken, getLookerAccessToken } from "../../helpers/authHelper";
 
@@ -40,6 +41,8 @@ const usePrevLocation = (location) => {
 
   return prevLocRef.current
 }
+
+
 
 function MainApp() {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -189,6 +192,7 @@ function MainApp() {
     }
     console.log("search params in url", params);
     setLookerFilter({
+      ...LOOKER_FILTER_INITIAL_VALUES,
       ...params,
     });
     setLocalWidgetFilters(null);
@@ -278,6 +282,8 @@ function MainApp() {
       window.onmessage = null;
     };
   }, [dashboards, hierarchyData, searchParams, setSearchParams]);
+
+  console.log('lookerFilter',lookerFilter)
 
   return (
     <MainAppContainer>

@@ -141,6 +141,8 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
 
   console.log('selected, filtersAfterApply',selected, filtersAfterApply)
 
+  console.log("data?.length", data?.length > 0 && filterConfig?.inputType === "checkbox");
+
   return (
     <FilterWidgetContainer>
       <Header>

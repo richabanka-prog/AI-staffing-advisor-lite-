@@ -5,7 +5,7 @@ import { ViewMoreContainer, FilterContainer, ViewMoreDBContainer, ViewMoreDb, Vi
 
 import { Loader } from '../common';
 
-import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, HOME_ADVANCED_FILTERS, VIEW_MORE_LOOKML_ID, UNIFIED_ANALYTICS_ORIGIN, UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/AppConstants";
+import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, HOME_ADVANCED_FILTERS, VIEW_MORE_LOOKML_ID, UNIFIED_ANALYTICS_ORIGIN, UNIFIED_ANALYTICS_REPORT_MODEL, DATE_OPTIONS } from "../../constants/AppConstants";
 import { parseFilterExpressions } from "../../utils/helpers"
 import FilterWidget from '../../widgets/FilterWidget';
 import { fetchReportsMetrics as fetchFilterData } from '../../helpers/commonHelper';
@@ -27,11 +27,15 @@ const LOOKER_KEYS_CONV = {
 }
 
 const getLookFilters = (filters) => {
-  const finalFilters = {};
+  const finalFilters = {}
   for (let [key, value] of Object.entries(filters)) {
     if (!!LOOKER_KEYS_CONV[key]) {
       finalFilters[`filter_data.${LOOKER_KEYS_CONV[key]}`] = value
     }
+  }
+  if(!filters['Date']){
+    const thisMonth = DATE_OPTIONS.find(item => item.key === 'this month');
+    finalFilters[`filter_data.event_publisher_date`] = thisMonth.getDateFilterString();
   }
   return finalFilters
 }
@@ -179,7 +183,7 @@ const ViewMore = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [viewMoreDbId, lookerFilter, advancedFilters, lookerFilters])
+  }, [viewMoreDbId, lookerFilter, advancedFilters, lookerFilters, dashboard])
 
   useEffect(() => {
     console.log('looker filters', lookerFilters);
