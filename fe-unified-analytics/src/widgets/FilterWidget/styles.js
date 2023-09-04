@@ -34,7 +34,7 @@ export const GroupContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  padding: 0.9rem 1.2rem;
+  padding: 0.9rem 2rem;
 `;
 export const GroupTitle = styled.div`
   color: #9fa6b2;

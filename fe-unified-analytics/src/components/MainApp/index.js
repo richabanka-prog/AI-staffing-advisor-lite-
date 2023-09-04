@@ -339,6 +339,7 @@ function MainApp() {
               entityCountData={entityCountData}
               showPublisherFilter={showPublisherFilter}
               viewMoreDb={viewMoreDb}
+              setViewMoreDb={setViewMoreDb}
               dashboards={dashboards}
               setLookerFilter={setLookerFilter}
             />} />
