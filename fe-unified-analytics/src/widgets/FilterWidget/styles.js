@@ -1,12 +1,12 @@
-import styled from 'styled-components'
+import styled from "styled-components";
 
 export const FilterWidgetContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   position: relative;
-  height: 100vh;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 `;
 export const Header = styled.div`
   display: flex;
@@ -22,13 +22,13 @@ export const Header = styled.div`
   }
 `;
 export const Selection = styled.div`
-  background-color: #E2E8F0;
+  background-color: #e2e8f0;
   align-items: center;
   padding: 0.2rem 1.2rem;
   color: #718096;
   font-weight: 400;
   font-size: 0.8rem;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
 `;
 export const GroupContainer = styled.div`
   display: flex;
@@ -37,7 +37,7 @@ export const GroupContainer = styled.div`
   padding: 0.9rem 1.2rem;
 `;
 export const GroupTitle = styled.div`
-  color: #9FA6B2;
+  color: #9fa6b2;
   font-weight: 400;
   font-size: 0.9rem;
 `;
@@ -54,7 +54,7 @@ export const Option = styled.div`
   font-size: 0.9rem;
 `;
 export const Input = styled.input`
-  cursor: ${props => props.disabled ? 'not-allowed' : 'pointer'};
+  cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
 `;
 export const Footer = styled.div`
   padding: 0.7rem 0 1.3rem 0;
@@ -62,7 +62,7 @@ export const Footer = styled.div`
   align-items: center;
   justify-content: center;
   gap: 0.8rem;
-  border-top: 0.5px solid #E0E0E0;
+  border-top: 0.5px solid #e0e0e0;
 `;
 export const EmptyContainer = styled.div`
   width: 100%;
@@ -72,6 +72,6 @@ export const EmptyContainer = styled.div`
   justify-content: center;
 `;
 export const Body = styled.div`
-  overflow-y: scroll;
-  max-height: 80vh;
+  flex-grow: 1;
+  overflow-y: auto;
 `;
