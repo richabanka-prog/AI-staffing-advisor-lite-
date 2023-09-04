@@ -27,7 +27,7 @@ const LOOKER_KEYS_CONV = {
 }
 
 const getLookFilters = (filters) => {
-  const finalFilters = {}
+  const finalFilters = {};
   for (let [key, value] of Object.entries(filters)) {
     if (!!LOOKER_KEYS_CONV[key]) {
       finalFilters[`filter_data.${LOOKER_KEYS_CONV[key]}`] = value
@@ -71,8 +71,10 @@ const ViewMore = ({
 
   const getFields = (filterConfigKey) => {
     const fields = [
+      "filter_data.value",
       "filter_data.attributes",
       "filter_data.view_more_filter_json",
+      "filter_data.keys"
     ];
 
     if (filterConfigKey === "hiringfunnel") {
