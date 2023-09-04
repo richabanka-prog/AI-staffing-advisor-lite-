@@ -1,4 +1,9 @@
-import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants";
+import {
+  LOOKER_FILTER_KEYS,
+  UNIFIED_ANALYTICS_ORIGIN,
+  JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
+  PERFORMANCE_REPORT_ADVANCED_FILTERS
+} from "../../constants/AppConstants";
 import {
   CAMPAIGN_PERFORMANCE_METRIC_GROUPS,
   JOB_PERFORMANCE_METRIC_GROUPS,
@@ -6,9 +11,7 @@ import {
   CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS,
   JOB_PERFORMANCE_GLOBAL_FILTERS,
   CAMPAIGN_PERFORMANCE_VIEW,
-  JOB_PERFORMANCE_VIEW,
-  JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
-  PERFORMANCE_REPORT_ADVANCED_FILTERS
+  JOB_PERFORMANCE_VIEW
 } from "../../constants/ReportsConstants"
 import { buildPayload as buildCampaignPayload } from "./CampaignPerformance/helpers";
 import { buildPayload as buildJobPayload } from "./JobPerformance/helpers";
