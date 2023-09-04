@@ -5,7 +5,8 @@ import { ViewMoreContainer, FilterContainer, ViewMoreDBContainer, ViewMoreDb, Vi
 
 import { Loader } from '../common';
 
-import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, HOME_ADVANCED_FILTERS, VIEW_MORE_LOOKML_ID, UNIFIED_ANALYTICS_ORIGIN, UNIFIED_ANALYTICS_REPORT_MODEL, DATE_OPTIONS } from "../../constants/AppConstants";
+import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, HOME_ADVANCED_FILTERS, VIEW_MORE_LOOKML_ID, UNIFIED_ANALYTICS_ORIGIN, DATE_OPTIONS } from "../../constants/AppConstants";
+import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants"
 import { parseFilterExpressions } from "../../utils/helpers"
 import FilterWidget from '../../widgets/FilterWidget';
 import { fetchReportsMetrics as fetchFilterData } from '../../helpers/commonHelper';
