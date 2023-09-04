@@ -13,6 +13,7 @@ const CURRENCY_KEY = "entity_performance.currency"
 const CampaignPerformanceReport = ({
   lookFilters,
   columnSelections,
+  metrics,
   pinnedColumns,
   isDownloading,
   onPinnedColumnsChange,
