@@ -6,7 +6,13 @@ import UnauthorizedAccess from "./components/UnauthorizedAccess";
 import MainApp from "./components/MainApp";
 import { AuthenticatedRoute } from './components/common';
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      enabled: !!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken")
+    },
+  },
+});
 
 function App() {
   return (
