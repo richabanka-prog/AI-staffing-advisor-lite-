@@ -24,8 +24,8 @@ const CampaignPerformanceReport = ({
     data: { data = [] } = {},
     isLoading,
   } = useFetchCampaignPerformanceData(
-    buildPayload(lookFilters, metrics),
-    parseLookerFilters(lookFilters, metrics)
+    buildPayload(lookFilters, columnSelections),
+    parseLookerFilters(lookFilters, columnSelections)
   );
 
   const columns = useMemo(() => {

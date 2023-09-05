@@ -37,7 +37,7 @@ export const parseMetrics = (metrics, key, type = "campaign") => {
   const keys = metrics
     .filter(item => Boolean(item[key]))
     .filter(item => !FIELDS_TO_REMOVE.includes(item[key]))
-    .map((item, i) => ({ id: `${JSON.stringify(item)}-${i}`, name: item[key] }))
+    .map((item, i) => ({ id: JSON.stringify(item), name: item[key] }))
   const finalMetrics = keys.reduce((acc, item) => {
     const group = METRIC_GROUP.find(mg => !!mg.options.find(opt => opt.name === item.name))
     const isAppliesCustom = METRIC_GROUP.find(item => item.title === "Applies").customFields.includes(item.name)
@@ -187,23 +187,17 @@ export const parseLookerFilters = (filters, type = "campaign") => {
   }
 }
 
-export const buildPayloadForDownload = (filters, columns, metrics, type = "campaign") => {
+export const buildPayloadForDownload = (filters, columns, type = "campaign") => {
   const fields = [
     ...columns.dimensions.flatMap(item => item.options.map(opt => opt.key)),
     ...columns.metrics.map(item => item.key)
   ];
   let payload = null
   if (type === "campaign") {
-    payload = buildCampaignPayload(filters, metrics)
-    const customFieldFilters = columns.metrics.filter(item => !!item?.filterKey).reduce((acc, item) => ({ ...acc, [item.filterKey]: item.name }), {})
-    payload = { ...payload, filters: { ...payload.filters, ...customFieldFilters } }
+    payload = buildCampaignPayload(filters, columns)
   } else {
     payload = buildJobPayload(filters, columns)
-    if (payload.fields.includes("job_performance.currency")) {
-      payload.fields = payload.fields.filter(item => item != "job_performance.currency")
-    }
   }
-
   payload = { ...payload, limit: -1, fields }
   return payload
 }

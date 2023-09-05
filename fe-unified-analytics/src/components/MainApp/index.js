@@ -33,7 +33,8 @@ import {
   getEntityCountPayload,
   getPageType,
   parseLookerFilters,
-  parseLookerFiltersJob
+  parseLookerFiltersJob,
+  parseLookerFiltersCampaign
 } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
@@ -58,8 +59,6 @@ const usePrevLocation = (location) => {
 
   return prevLocRef.current
 }
-
-
 
 function MainApp() {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -90,7 +89,7 @@ function MainApp() {
   );
   useFetchCampaignPerformanceData(
     buildCampaignPerformancePayload(lookerFilter),
-    parseLookerFilters(lookerFilter)
+    parseLookerFiltersCampaign(lookerFilter)
   );
   useFetchJobPerformanceData(
     buildJobPerformancePayload(lookerFilter),

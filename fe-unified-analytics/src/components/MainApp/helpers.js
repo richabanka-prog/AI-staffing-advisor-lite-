@@ -2,8 +2,10 @@ import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../../constants/Ap
 import {
   ALL_CAMPAIGN_FIELDS,
   ALL_JOB_FIELDS,
+  CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS,
   CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS,
   CAMPAIGN_PERFORMANCE_VIEW,
+  INIT_CAMPAIGN_FIELDS,
   INIT_JOB_FIELDS,
   JOB_PERFORMANCE_COLUMN_DEFAULTS,
   JOB_PERFORMANCE_GLOBAL_FILTERS,
@@ -54,12 +56,17 @@ export const getModel = () => {
   return model;
 };
 
-const parseColumnsForFields = (columns) => {
+const parseColumnsForFields = (columns, type = "campaign") => {
   const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.key))
   const metrics = [...columns.metrics].map(item => item.key)
   const combined = [...dimensions, ...metrics]
-  const newCols = combined.filter(item => !INIT_JOB_FIELDS.includes(item))
-  return [...INIT_JOB_FIELDS, ...newCols]
+  if (type === "campaign") {
+    const newCols = combined.filter(item => !INIT_CAMPAIGN_FIELDS.includes(item))
+    return [...INIT_CAMPAIGN_FIELDS, ...newCols]
+  } else {
+    const newCols = combined.filter(item => !INIT_JOB_FIELDS.includes(item))
+    return [...INIT_JOB_FIELDS, ...newCols]
+  }
 }
 
 const parseColumnsForFilters = (columns) => {
@@ -79,6 +86,27 @@ export const parseLookerFiltersJob = (filters) => {
   }
   if (!filters) return filters
   if (Object.keys(filters)[0].startsWith("entity_performance")) return null
+  if (!columns?.dimensions?.length || !columns?.metrics?.length) return null
+  const payload = {
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
+    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
+    [LOOKER_FILTER_KEYS.DATE]: filters?.[LOOKER_FILTER_KEYS.DATE] || "this month",
+    [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] || "",
+    ...parseColumnsForFields(columns, "job"),
+    ...parseColumnsForFilters(columns)
+  }
+  return payload
+}
+
+export const parseLookerFiltersCampaign = (filters) => {
+  const columns = {
+    metrics: [...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics],
+    dimensions: [...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions]
+  }
+  if (!filters) return filters
+  if (Object.keys(filters)[0].startsWith("job_performance")) return null
   if (!columns?.dimensions?.length || !columns?.metrics?.length) return null
   const payload = {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
@@ -124,7 +152,7 @@ export const buildCampaignPerformancePayload = (filters) => ({
   "total": false,
   "row_total": null,
   "subtotals": null,
-  "fields": [...ALL_CAMPAIGN_FIELDS],
+  "fields": [...INIT_CAMPAIGN_FIELDS],
   "cache": true
 })
 

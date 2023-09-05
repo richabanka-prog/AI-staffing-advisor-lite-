@@ -44,8 +44,10 @@ const ColumnSelection = ({
       if (!prevDate) {
         setSelectedDimensions(dimens)
       } else {
-        const options = doesDateExist.options.filter(item => item.name !== selectedDimensions.find(item => item.title === "Date").options[0].name)
-        setSelectedDimensions([...dimens.filter(item => item.title !== "Date"), { ...doesDateExist, options }])
+        const options = doesDateExist.options.filter(item => item?.name !== selectedDimensions.find(item => item.title === "Date").options[0]?.name)
+        if (!!options) {
+          setSelectedDimensions([...dimens.filter(item => item.title !== "Date"), { ...doesDateExist, options }])
+        }
       }
     }
   }

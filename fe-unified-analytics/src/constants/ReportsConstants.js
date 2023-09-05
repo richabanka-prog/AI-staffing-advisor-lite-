@@ -28,13 +28,13 @@ export const JOB_PERFORMANCE_GLOBAL_FILTERS = {
 }
 
 export const PERFORMANCE_REPORTS_DIMENSION_OPTIONS = [
-  {
-    title: "Agency",
-    options: [
-      { id: 13, name: "Agency name", key: "agency_info.agency_name_display" },
-      { id: 14, name: "Agency ID", key: "entity_performance.agency_id" }
-    ]
-  },
+  // {
+  //   title: "Agency",
+  //   options: [
+  //     { id: 13, name: "Agency name", key: "agency_info.agency_name_display" },
+  //     { id: 14, name: "Agency ID", key: "entity_performance.agency_id" }
+  //   ]
+  // },
   {
     title: "Client",
     options: [
@@ -160,8 +160,8 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
       { name: "Sponsored applies", key: "entity_performance.applies" },
       { name: "CPA", key: "entity_performance.CPA" },
       { name: "CTA", key: "entity_performance.CTA" },
-      { name: "Apply starts", key: "entity_performance.apply_starts" },
-      { name: "Average apply duration", key: "entity_performance.avg_apply_duration" },
+      { name: "Sponsored apply starts", key: "entity_performance.apply_starts" },
+      { name: "Average Apply Time (Minute)", key: "entity_performance.avg_apply_duration" },
       { name: "Total applies", key: "entity_performance.total_applies" },
       { name: "Total apply starts", key: "entity_performance.total_applies_starts" },
       // { name: "Custom Conversion 1", key: "entity_performance.custom_conversion1" },
@@ -223,8 +223,8 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
       { name: "Sponsored applies", key: "job_performance.applies" },
       { name: "CPA", key: "job_performance.CPA" },
       { name: "CTA", key: "job_performance.CTA" },
-      { name: "Apply starts", key: "job_performance.apply_starts" },
-      { name: "Average apply duration", key: "job_performance.avg_apply_duration" },
+      { name: "Sponsored apply starts", key: "job_performance.apply_starts" },
+      { name: "Average Apply Time (Minute)", key: "job_performance.avg_apply_duration" },
       { name: "Total applies", key: "job_performance.total_applies" },
       { name: "Total apply starts", key: "job_performance.total_applies_starts" },
     ],
@@ -511,6 +511,36 @@ export const ALL_JOB_FIELDS = [
   "client_info.client_name",
   "campaign_info.campaign_name",
   "agency_info.agency_name"
+]
+
+export const INIT_CAMPAIGN_FIELDS = [
+  "client_info.client_name",
+  "campaign_info.campaign_name",
+  "jg_info.job_group_name",
+  "entity_performance.applies",
+  "entity_performance.clicks",
+  "entity_performance.hires",
+  "entity_performance.spend_converted",
+  "entity_performance.CPA",
+  "entity_performance.CPC",
+  "entity_performance.total_applies_starts",
+  "entity_performance.apply_duration",
+  "entity_performance.apply_starts",
+  "entity_performance.ATH",
+  "entity_performance.avg_apply_duration",
+  "entity_performance.avg_time_to_hire",
+  "entity_performance.bot_clicks",
+  "entity_performance.CPH",
+  "entity_performance.CTA",
+  "entity_performance.currency",
+  "entity_performance.duplicate_clicks",
+  "entity_performance.foreign_clicks",
+  "entity_performance.latent_clicks",
+  "entity_performance.time_to_hire",
+  "entity_performance.total_applies",
+  "entity_performance.total_bot_clicks",
+  "entity_performance.total_clicks",
+  "entity_performance.total_hires"
 ]
 
 export const INIT_JOB_FIELDS = [

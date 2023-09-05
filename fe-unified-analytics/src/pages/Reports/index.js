@@ -236,7 +236,6 @@ const Reports = ({
     }
   }, [columnSelections, selectedTab, campaignMetricKeys, jobMetricKeys])
 
-
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
     console.log("Search params in reports", params)
@@ -284,20 +283,6 @@ const Reports = ({
     const toSet = tab?.title || TABS[0].title
     setSelectedTab(toSet)
     setParseType(toSet === TABS[0].title ? "campaign" : "job")
-    if (toSet === TABS[0].title) {
-      const defaultSelections = {
-        metrics: [...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics],
-        dimensions: [...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions]
-      }
-      setColSelections(defaultSelections)
-    } else if (toSet === TABS[1].title) {
-      const defaultSelections = {
-        metrics: [...JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics],
-        dimensions: [...JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions]
-      }
-      setColSelections(defaultSelections)
-    }
-    setColumnSelections(null)
     if (toSet === TABS[1].title) {
       const params = Object.fromEntries([...searchParams]);
       const {
@@ -312,6 +297,23 @@ const Reports = ({
       }
     }
   }, [location.pathname, searchParams])
+
+  useEffect(() => {
+    if (selectedTab === TABS[0].title) {
+      const defaultSelections = {
+        metrics: [...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics],
+        dimensions: [...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions]
+      }
+      setColSelections(defaultSelections)
+    } else if (selectedTab === TABS[1].title) {
+      const defaultSelections = {
+        metrics: [...JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics],
+        dimensions: [...JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions]
+      }
+      setColSelections(defaultSelections)
+    }
+    setColumnSelections(null)
+  }, [selectedTab])
 
   const downloadCSV = (csvText) => {
     const blob = new Blob([csvText], { type: "text/csv" });
@@ -331,8 +333,7 @@ const Reports = ({
       }
       setIsDownloadingReport(true);
       const type = selectedTab === TABS[0].title ? "campaign" : "job"
-      const metricKeys = selectedTab === TABS[0].title ? campaignMetricKeys : jobMetricKeys
-      const payload = buildPayloadForDownload(lookFilters, colSelections, metricKeys, type)
+      const payload = buildPayloadForDownload(lookFilters, colSelections, type)
       const response = await getReportsDownloadUsingRunInlineQuery(payload);
       downloadCSV(response.data);
       setIsDownloadingReport(false);
