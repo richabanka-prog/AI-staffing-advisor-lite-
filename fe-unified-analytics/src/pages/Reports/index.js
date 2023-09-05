@@ -409,6 +409,7 @@ const Reports = ({
                 columnSelections={colSelections}
                 metrics={selectedTab === TABS[0].title ? campaignMetricKeys : jobMetricKeys}
                 pinnedColumns={pinnedColumns}
+                isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
                 onLoad={toggleLoading}
                 onDownload={handleReportDownload}
@@ -419,6 +420,7 @@ const Reports = ({
                 lookFilters={lookFilters}
                 columnSelections={colSelections}
                 pinnedColumns={pinnedColumns}
+                isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
                 onLoad={toggleLoading}
                 onDownload={handleReportDownload}

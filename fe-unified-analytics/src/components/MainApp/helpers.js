@@ -5,6 +5,7 @@ import {
   CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS,
   CAMPAIGN_PERFORMANCE_VIEW,
   INIT_JOB_FIELDS,
+  JOB_PERFORMANCE_COLUMN_DEFAULTS,
   JOB_PERFORMANCE_GLOBAL_FILTERS,
   JOB_PERFORMANCE_VIEW,
   UNIFIED_ANALYTICS_REPORT_MODEL
@@ -52,6 +53,45 @@ export const getModel = () => {
     UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
   return model;
 };
+
+const parseColumnsForFields = (columns) => {
+  const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.key))
+  const metrics = [...columns.metrics].map(item => item.key)
+  const combined = [...dimensions, ...metrics]
+  const newCols = combined.filter(item => !INIT_JOB_FIELDS.includes(item))
+  return [...INIT_JOB_FIELDS, ...newCols]
+}
+
+const parseColumnsForFilters = (columns) => {
+  const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => ({ key: opt.name, filterKey: opt.filterKey }))).filter(item => !!item.filterKey)
+  const metrics = [...columns.metrics].filter(item => !!item.filterKey).reduce((acc, item) => ({ ...acc, [item.filterKey]: item.name }), {})
+  const filters = {
+    ...metrics,
+    ...dimensions.reduce((acc, item) => ({ ...acc, [item.filterKey]: item.key }), {})
+  }
+  return filters
+}
+
+export const parseLookerFiltersJob = (filters) => {
+  const columns = {
+    metrics: [...JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics],
+    dimensions: [...JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions]
+  }
+  if (!filters) return filters
+  if (Object.keys(filters)[0].startsWith("entity_performance")) return null
+  if (!columns?.dimensions?.length || !columns?.metrics?.length) return null
+  const payload = {
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
+    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
+    [LOOKER_FILTER_KEYS.DATE]: filters?.[LOOKER_FILTER_KEYS.DATE] || "this month",
+    [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] || "",
+    ...parseColumnsForFields(columns),
+    ...parseColumnsForFilters(columns)
+  }
+  return payload
+}
 
 export const parseLookerFilters = (filters) => {
   if (!filters) return null

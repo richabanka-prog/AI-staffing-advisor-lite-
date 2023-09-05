@@ -15,6 +15,7 @@ const CampaignPerformanceReport = ({
   columnSelections,
   metrics,
   pinnedColumns,
+  isDownloading,
   onPinnedColumnsChange,
   onLoad,
   onDownload
@@ -83,7 +84,7 @@ const CampaignPerformanceReport = ({
       {
         (isLoading) && (
           <ReportsLoader
-            isDownloading={false}
+            isDownloading={isDownloading}
             isLoading={isLoading}
             onDownload={onDownload}
           />

@@ -13,8 +13,8 @@ const CURRENCY_KEY = "job_performance.currency"
 const JobPerformanceReport = ({
   lookFilters,
   columnSelections,
-  metrics,
   pinnedColumns,
+  isDownloading,
   onPinnedColumnsChange,
   onLoad,
   onDownload
@@ -99,7 +99,7 @@ const JobPerformanceReport = ({
       {
         (isLoading) && (
           <ReportsLoader
-            isDownloading={false}
+            isDownloading={isDownloading}
             isLoading={isLoading}
             onDownload={onDownload}
           />

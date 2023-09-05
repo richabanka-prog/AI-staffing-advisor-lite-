@@ -139,8 +139,8 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
   {
     title: "Clicks",
     options: [
-      { name: "Clicks", key: "entity_performance.clicks" },
-      { name: "Sponsored clicks", key: "entity_performance.clicks" }, // tbd
+      // { name: "Clicks", key: "entity_performance.clicks" },
+      { name: "Sponsored clicks", key: "entity_performance.clicks" },
       { name: "CPC", key: "entity_performance.CPC" },
       { name: "Latent clicks", key: "entity_performance.latent_clicks" },
       { name: "Foreign clicks", key: "entity_performance.foreign_clicks" },
@@ -156,8 +156,8 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
   {
     title: "Applies",
     options: [
-      { name: "Applies", key: "entity_performance.applies" },
-      { name: "Sponsored Applies", key: "entity_performance.CPC" }, // tbd
+      // { name: "Applies", key: "entity_performance.applies" },
+      { name: "Sponsored applies", key: "entity_performance.applies" },
       { name: "CPA", key: "entity_performance.CPA" },
       { name: "CTA", key: "entity_performance.CTA" },
       { name: "Apply starts", key: "entity_performance.apply_starts" },
@@ -202,8 +202,8 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
   {
     title: "Clicks",
     options: [
-      { name: "Clicks", key: "job_performance.clicks" },
-      { name: "Sponsored clicks", key: "job_performance.clicks" }, // tbd
+      // { name: "Clicks", key: "job_performance.clicks" },
+      { name: "Sponsored clicks", key: "job_performance.clicks" },
       { name: "CPC", key: "job_performance.CPC" },
       { name: "Latent clicks", key: "job_performance.latent_clicks" },
       { name: "Foreign clicks", key: "job_performance.foreign_clicks" },
@@ -219,8 +219,8 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
   {
     title: "Applies",
     options: [
-      { name: "Applies", key: "job_performance.applies" },
-      { name: "Sponsored Applies", key: "job_performance.CPC" }, // tbd
+      // { name: "Applies", key: "job_performance.applies" },
+      { name: "Sponsored applies", key: "job_performance.applies" },
       { name: "CPA", key: "job_performance.CPA" },
       { name: "CTA", key: "job_performance.CTA" },
       { name: "Apply starts", key: "job_performance.apply_starts" },
@@ -308,9 +308,9 @@ export const CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS = {
   ],
   metrics: [
     { name: "Spend", key: "entity_performance.spend_converted" },
-    { name: "Applies", key: "entity_performance.applies" },
+    { name: "Sponsored applies", key: "entity_performance.applies" },
     { name: "CPA", key: "entity_performance.CPA" },
-    { name: "Clicks", key: "entity_performance.clicks" },
+    { name: "Sponsored clicks", key: "entity_performance.clicks" },
     { name: "CTA", key: "entity_performance.CTA" },
     { name: "CPC", key: "entity_performance.CPC" },
     { name: "Hires", key: "entity_performance.hires" },
@@ -339,9 +339,9 @@ export const JOB_PERFORMANCE_COLUMN_DEFAULTS = {
   ],
   metrics: [
     { name: "Spend", key: "job_performance.spend_converted" },
-    { name: "Applies", key: "job_performance.applies" },
+    { name: "Sponsored applies", key: "job_performance.applies" },
     { name: "CPA", key: "job_performance.CPA" },
-    { name: "Clicks", key: "job_performance.clicks" },
+    { name: "Sponsored clicks", key: "job_performance.clicks" },
     { name: "CTA", key: "job_performance.CTA" },
     { name: "CPC", key: "job_performance.CPC" },
     { name: "Hires", key: "job_performance.hires" },
@@ -534,5 +534,6 @@ export const INIT_JOB_FIELDS = [
   "job_performance.spend_converted",
   "job_performance.hires",
   "job_performance.CPH",
-  "job_performance.ATH"
+  "job_performance.ATH",
+  "job_performance.currency"
 ]

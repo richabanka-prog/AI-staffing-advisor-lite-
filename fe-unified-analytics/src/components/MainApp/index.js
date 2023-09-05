@@ -32,7 +32,8 @@ import {
   buildJobPerformancePayload,
   getEntityCountPayload,
   getPageType,
-  parseLookerFilters
+  parseLookerFilters,
+  parseLookerFiltersJob
 } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
@@ -47,7 +48,6 @@ import {
   useFetchJobPerformanceMetrics,
   useFetchCIFFields
 } from "../../api/reports";
-import { buildMetricPayload, buildPayload as buildCampaignPayload } from "../../pages/Reports/helpers";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -92,7 +92,7 @@ function MainApp() {
   );
   useFetchJobPerformanceData(
     buildJobPerformancePayload(lookerFilter),
-    parseLookerFilters(lookerFilter)
+    parseLookerFiltersJob(lookerFilter)
   );
 
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);

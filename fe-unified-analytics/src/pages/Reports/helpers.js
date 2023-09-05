@@ -160,34 +160,30 @@ export const parseLookerFilters = (filters, type = "campaign") => {
   if (!filters) return null
   if (type === "campaign" && Object.keys(filters)[0].startsWith("job_performance")) return null
   if (type === "job" && Object.keys(filters)[0].startsWith("entity_performance")) return null
-  let agencyId, clientId, campaignId, jobGroupId, date
+  let agencyId, clientId, campaignId, jobGroupId, date, currency
   if (type === "campaign") {
     agencyId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || ""
     clientId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || ""
     campaignId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || ""
     jobGroupId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || ""
     date = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month"
+    currency = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || ""
   } else {
     agencyId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || ""
     clientId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || ""
     campaignId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || ""
     jobGroupId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || ""
     date = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month"
+    currency = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || ""
   }
 
-  console.log("returning looker filter payload", {
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
-    [LOOKER_FILTER_KEYS.DATE]: date,
-  })
   return {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
     [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
     [LOOKER_FILTER_KEYS.DATE]: date,
+    [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currency
   }
 }
 
@@ -203,6 +199,9 @@ export const buildPayloadForDownload = (filters, columns, metrics, type = "campa
     payload = { ...payload, filters: { ...payload.filters, ...customFieldFilters } }
   } else {
     payload = buildJobPayload(filters, columns)
+    if (payload.fields.includes("job_performance.currency")) {
+      payload.fields = payload.fields.filter(item => item != "job_performance.currency")
+    }
   }
 
   payload = { ...payload, limit: -1, fields }
