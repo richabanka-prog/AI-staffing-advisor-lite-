@@ -39,6 +39,7 @@ import {
   LOOKER_FILTER_KEYS,
   CURRENCY_KEYS,
   LOOKER_FILTER_INITIAL_VALUES,
+  EXCHANGE_VISIBILITY,
 } from "../../constants/AppConstants";
 import { saveLookerAccessToken, getLookerAccessToken } from "../../helpers/authHelper";
 import {
@@ -77,6 +78,7 @@ function MainApp() {
   const [entityCountData, setEntityCountData] = useState(null);
   const [timezone, setTimezone] = useState(null);
   const [showPublisherFilter, setShowPublisherFilter] = useState(true);
+  const [exchangeVisibility, setExchangeVisibility] = useState(EXCHANGE_VISIBILITY.NA);
 
   useFetchCampaignPerformanceMetrics(
     buildCampaignMetricsPayload(lookerFilter),
@@ -131,6 +133,7 @@ function MainApp() {
     setPrimaryCurrency(lookerEmbedData.primaryCurrency.toLowerCase());
     setTimezone(lookerEmbedData.timezone);
     setShowPublisherFilter(lookerEmbedData.showPublisherFilter);
+    setExchangeVisibility(lookerEmbedData.exchangeVisibility);
   }
 
   async function getHierarchyData() {
@@ -321,6 +324,7 @@ function MainApp() {
         supportedCurrencies={supportedCurrencies}
         primaryCurrency={primaryCurrency}
         timezone={timezone}
+        exchangeVisibility={exchangeVisibility}
       />
       <Wrapper>
         <Sidebar />

@@ -21,7 +21,8 @@ import {
   DropdownSubText,
   EmptySearchResult,
   OptionText,
-  Footer, Submit
+  Footer,
+  Submit,
 } from "./styles";
 
 const MultiSelectDropdown = ({
@@ -40,6 +41,7 @@ const MultiSelectDropdown = ({
   isMultiple = false,
   submitButton = false,
   displayFormatter = (value) => value[valueKey],
+  isDisabled = false,
 }) => {
   const initialSelectedOptionIdList = selected.split(",");
   const [isDropdownActive, toggleDropdown] = useState(false);
@@ -180,10 +182,18 @@ const MultiSelectDropdown = ({
     );
     return firstSelectedDropdownItem.value.length > 25
       ? `${displayFormatter(firstSelectedDropdownItem).substring(0, 25)}...`
-      : `${displayFormatter(firstSelectedDropdownItem)} ${selectedIdList.length > 1 && isDropdownSubTextVisible()
-        ? `+${selectedIdList.length - 1}`
-        : ""
-      }`;
+      : `${displayFormatter(firstSelectedDropdownItem)} ${
+          selectedIdList.length > 1 && isDropdownSubTextVisible()
+            ? `+${selectedIdList.length - 1}`
+            : ""
+        }`;
+  };
+
+  const handleDropdownControlClick = () => {
+    if (isDisabled) {
+      return;
+    }
+    toggleDropdown(!isDropdownActive);
   };
 
   return (
@@ -192,8 +202,8 @@ const MultiSelectDropdown = ({
         <DropdownSubText>{title}</DropdownSubText>
       ) : null}
       <DropdownControl
-        active={isDropdownActive}
-        onClick={() => toggleDropdown(!isDropdownActive)}
+        active={isDropdownActive && !isDisabled}
+        onClick={() => handleDropdownControlClick()}
       >
         <span className={isLastChangedFilter ? "last-changed-filter" : ""}>
           {getDropdownControlText()}
@@ -264,13 +274,11 @@ const MultiSelectDropdown = ({
           ) : null}
         </DropdownMenu>
       )}
-      {
-        submitButton && (
-          <Footer>
-            <Submit onClick={handleApply}>DONE</Submit>
-          </Footer>
-        )
-      }
+      {submitButton && (
+        <Footer>
+          <Submit onClick={handleApply}>DONE</Submit>
+        </Footer>
+      )}
     </DropdownWrapper>
   );
 };

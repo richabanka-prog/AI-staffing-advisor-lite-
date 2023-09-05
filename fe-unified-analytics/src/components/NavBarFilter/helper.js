@@ -1,4 +1,7 @@
-import { STATUS_OPTIONS } from "../../constants/AppConstants";
+import {
+  EXCHANGE_VISIBILITY,
+  STATUS_OPTIONS,
+} from "../../constants/AppConstants";
 
 const AGENCIES = [{ id: "", value: "All Instances" }];
 
@@ -8,7 +11,7 @@ const CAMPAIGNS = [{ id: "", value: "All Campaigns" }];
 
 const JOB_GROUPS = [{ id: "", value: "All Job Groups" }];
 
-export const getAgencyOptions = (hierarchyData) => {
+export const getAgencyOptions = (hierarchyData, exchangeVisibility) => {
   if (!hierarchyData || hierarchyData.length === 0) {
     return AGENCIES;
   }
@@ -22,6 +25,11 @@ export const getAgencyOptions = (hierarchyData) => {
     ...hierarchyDataObj,
     value: hierarchyDataObj.name,
   }));
+
+  if(exchangeVisibility === EXCHANGE_VISIBILITY.OPEN){
+    return mappedAgencyOptions;
+  }
+
   return AGENCIES.concat(mappedAgencyOptions);
 };
 
