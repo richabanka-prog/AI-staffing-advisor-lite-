@@ -119,7 +119,7 @@ export const buildMetricPayload = (filters, type = "campaign", parseType = "camp
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID]: campaignId,
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID]: jobGroupId,
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.DATE]: date,
-        // "entity_performance.conversion_type": "{{ _user_attributes['\''conversion_type_filter'\''] }}"
+        "entity_performance.conversion_type": "{{ _user_attributes['conversion_type_filter'] }}"
       },
       "sorts": [],
       "limit": "100",
@@ -144,7 +144,7 @@ export const buildMetricPayload = (filters, type = "campaign", parseType = "camp
       [JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID]: campaignId,
       [JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID]: jobGroupId,
       [JOB_PERFORMANCE_GLOBAL_FILTERS.DATE]: date,
-      // "job_performance.conversion_type": "{{ _user_attributes['\''conversion_type_filter'\''] }}"
+      "job_performance.conversion_type": "{{ _user_attributes['conversion_type_filter'] }}"
     },
     "sorts": [],
     "limit": "100",

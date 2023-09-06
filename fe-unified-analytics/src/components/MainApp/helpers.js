@@ -193,7 +193,7 @@ export const buildCampaignMetricsPayload = (filters) => ({
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
     [LOOKER_FILTER_KEYS.DATE]: filters?.[LOOKER_FILTER_KEYS.DATE] || "this month",
     [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] || "",
-    // "entity_performance.conversion_type": "{{ _user_attributes['\''conversion_type_filter'\''] }}"
+    "entity_performance.conversion_type": "{{ _user_attributes['conversion_type_filter'] }}"
   },
   "sorts": [],
   "limit": "100",
@@ -219,7 +219,7 @@ export const buildJobMetricsPayload = (filters) => ({
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
     [LOOKER_FILTER_KEYS.DATE]: filters?.[LOOKER_FILTER_KEYS.DATE] || "this month",
     [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] || "",
-    // "entity_performance.conversion_type": "{{ _user_attributes['\''conversion_type_filter'\''] }}"
+    "job_performance.conversion_type": "{{ _user_attributes['conversion_type_filter'] }}"
   },
   "sorts": [],
   "limit": "100",

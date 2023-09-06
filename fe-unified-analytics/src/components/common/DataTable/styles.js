@@ -4,7 +4,7 @@ export const TableContainer = styled.div`
   /* overflow: auto scroll; */
   min-height: 65vh;
   border-collapse: collapse;
-  border: 1px solid #E8E8E8;
+  /* border: 1px solid #E8E8E8; */
 
   @media only screen and (max-height: 650px) {
     height: 65vh;
