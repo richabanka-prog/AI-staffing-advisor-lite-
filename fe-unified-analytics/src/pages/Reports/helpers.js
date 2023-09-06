@@ -90,19 +90,21 @@ export const parseMetrics = (metrics, key, type = "campaign") => {
 }
 
 export const buildMetricPayload = (filters, type = "campaign", parseType = "campaign") => {
-  let agencyId, clientId, campaignId, jobGroupId, date
+  let agencyId, clientId, campaignId, jobGroupId, date, currency
   if (parseType === "campaign") {
     agencyId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || ""
     clientId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || ""
     campaignId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || ""
     jobGroupId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || ""
     date = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month"
+    currency = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || ""
   } else {
     agencyId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || ""
     clientId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || ""
     campaignId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || ""
     jobGroupId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || ""
     date = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month"
+    currency = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || ""
   }
   if (type === "campaign") {
     return {
@@ -119,6 +121,7 @@ export const buildMetricPayload = (filters, type = "campaign", parseType = "camp
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID]: campaignId,
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID]: jobGroupId,
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.DATE]: date,
+        [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE]: currency,
         "entity_performance.conversion_type": "{{ _user_attributes['conversion_type_filter'] }}"
       },
       "sorts": [],
@@ -144,6 +147,7 @@ export const buildMetricPayload = (filters, type = "campaign", parseType = "camp
       [JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID]: campaignId,
       [JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID]: jobGroupId,
       [JOB_PERFORMANCE_GLOBAL_FILTERS.DATE]: date,
+      [JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE]: currency,
       "job_performance.conversion_type": "{{ _user_attributes['conversion_type_filter'] }}"
     },
     "sorts": [],
