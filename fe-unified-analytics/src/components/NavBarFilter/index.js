@@ -166,7 +166,7 @@ const NavBarFilter = ({
 
   useEffect(() => {
     if (exchangeVisibility === EXCHANGE_VISIBILITY.NA) {
-      if (hierarchyData.length === 1 && hierarchyData[0].clients.length === 1) {
+      if (hierarchyData.length === 1 && hierarchyData?.[0]?.clients?.length === 1) {
         const clientOptions = getClientOptions(
           hierarchyData?.[0]?.id,
           agencyOptions
