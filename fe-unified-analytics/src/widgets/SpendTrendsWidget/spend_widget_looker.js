@@ -45,7 +45,7 @@ looker.plugins.visualizations.add({
     console.log("filters", config);
     console.log("query response spend trends", queryResponse);
     const dateFilter =
-      queryResponse.applied_filters["view_combined_event.date"]?.value;
+      queryResponse.applied_filters["spend_analysis.date_filter"]?.value;
     console.log("date filter spend trends", dateFilter);
 
     // Set the size to the user-selected size
