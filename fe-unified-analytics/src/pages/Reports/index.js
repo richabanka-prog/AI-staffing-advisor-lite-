@@ -183,18 +183,12 @@ const Reports = ({
 
   const campaignMetricKeys = useMemo(() => {
     const parseKey = "entity_performance.conversion_type"
-    if (!!campaignMetrics?.length) {
-      return parseMetrics(campaignMetrics, parseKey, "campaign")
-    }
-    return []
+    return parseMetrics(campaignMetrics, parseKey, "campaign")
   }, [campaignMetrics])
 
   const jobMetricKeys = useMemo(() => {
     const parseKey = "job_performance.conversion_type"
-    if (!!jobMetrics?.length) {
-      return parseMetrics(jobMetrics, parseKey, "job")
-    }
-    return []
+    return parseMetrics(jobMetrics, parseKey, "job")
   }, [jobMetrics])
 
   const dimensions = useMemo(() => {

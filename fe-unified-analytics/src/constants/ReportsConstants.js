@@ -60,7 +60,7 @@ export const PERFORMANCE_REPORTS_DIMENSION_OPTIONS = [
     title: "Publisher",
     options: [
       { id: 8, name: "Publisher name", key: "entity_performance.publisher_name" },
-      { id: 7, name: "Publisher ID", key: "publisher_name.publisher_id" },
+      // { id: 7, name: "Publisher ID", key: "publisher_name.publisher_id" },
     ]
   },
   {
@@ -122,7 +122,7 @@ export const JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS = [
     title: "Publisher",
     options: [
       { id: 15, name: "Publisher name", key: "job_performance.publisher_name" },
-      { id: 16, name: "Publisher ID", key: "job_performance.publisher_id" }
+      // { id: 16, name: "Publisher ID", key: "job_performance.publisher_id" }
     ]
   },
   {

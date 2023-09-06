@@ -34,6 +34,7 @@ export const getModel = () => {
 export const parseMetrics = (metrics, key, type = "campaign") => {
   const METRIC_GROUP = type === "campaign" ? CAMPAIGN_PERFORMANCE_METRIC_GROUPS : JOB_PERFORMANCE_METRIC_GROUPS
   const init = [...METRIC_GROUP].map(item => ({ ...item, options: item.options.map(opt => ({ ...opt, id: JSON.stringify(opt) })) }))
+  if (!metrics?.length) return init
   const keys = metrics
     .filter(item => Boolean(item[key]))
     .filter(item => !FIELDS_TO_REMOVE.includes(item[key]))
