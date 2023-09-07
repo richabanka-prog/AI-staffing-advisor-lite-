@@ -1,10 +1,17 @@
-import React from 'react';
+import React from "react";
 
-import { CheckboxContainer, Label } from './styles'
+import { CheckboxContainer, Label } from "./styles";
 
-const Checkbox = ({ id, label, checked, onChange, disabled }) => {
+const Checkbox = ({
+  id,
+  label,
+  checked,
+  onChange,
+  disabled,
+  isPreSelected = false,
+}) => {
   return (
-    <CheckboxContainer htmlFor={id}>
+    <CheckboxContainer isPreSelected={isPreSelected} htmlFor={id}>
       <input
         type="checkbox"
         checked={checked}
@@ -16,6 +23,6 @@ const Checkbox = ({ id, label, checked, onChange, disabled }) => {
       <span htmlFor={id}>{label}</span>
     </CheckboxContainer>
   );
-}
+};
 
 export default Checkbox;

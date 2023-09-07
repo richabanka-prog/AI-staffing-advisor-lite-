@@ -159,6 +159,10 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
     return initialFiltersString === selectedFiltersString;
   }, [selected, filtersAfterApply]);
 
+  const isPreSelectedItem = (filterKey) => {
+    return filtersAfterApply.includes(filterKey);
+  };
+
   return (
     <FilterWidgetContainer>
       <Header>
@@ -194,6 +198,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
                             name={item.name}
                             disabled={!selected.includes(option.displayValue) && selected.length === filterConfig?.maxSelection}
                             onChange={() => handleSelect(option.displayValue)}
+                            isPreSelected={isPreSelectedItem(option.displayValue)}
                           />
                         </Option>
                       )))
