@@ -160,6 +160,9 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
   }, [selected, filtersAfterApply]);
 
   const isPreSelectedItem = (filterKey) => {
+    if(!filtersAfterApply){
+      return false;
+    }
     return filtersAfterApply.includes(filterKey);
   };
 
