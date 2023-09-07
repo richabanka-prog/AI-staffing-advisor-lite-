@@ -15,11 +15,13 @@ export const Option = styled.div`
   font-size: 1rem;
   font-weight: 500;
   color: ${props => props.active ? "#283593" : "#252F3F"};
-  border-bottom: ${props => props.active ? "2px solid #283593" : "none"};
+  border-bottom: ${props => props.active ? "2px solid #283593" : props.disabled ? "none" : "none"};
   cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
+  background-color: ${props => props.disabled ? "rgba(83, 71, 71, 0.1)" : "inherit"};
 
   &:hover {
-    background-color: #EDF2F7;
+    background-color: ${props => props.disabled ? "rgba(83, 71, 71, 0.1)" : "#EDF2F7"};
+    border-bottom: ${props => props.disabled ? "none" : props.active ? "2px solid #283593" : "2px solid #EDF2F7"};;
   }
 `
 export const InfoContainer = styled.div`

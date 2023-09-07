@@ -172,7 +172,7 @@ const DataTable = ({
             !!table.getRowModel().rows.length && (
               table.getRowModel().rows.map((row) => (
                 <tr key={row.id}>
-                  {row.getVisibleCells().map((cell) => (
+                  {row.getVisibleCells().map((cell, index, self) => (
                     <Td
                       {...{
                         key: cell.id,
@@ -181,7 +181,8 @@ const DataTable = ({
                           left: getLeftStickyPos(columns.findIndex(col => col.id === cell.column.id), row, "cell"),
                           position: columns.find(col => col.id === cell.column.id)?.isPinned ? "sticky" : "static"
                         },
-                        isPinned: columns.find(col => col.id === cell.column.id)?.isPinned
+                        isPinned: columns.find(col => col.id === cell.column.id)?.isPinned,
+                        isLast: index === (self.length - 1)
                       }}
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}

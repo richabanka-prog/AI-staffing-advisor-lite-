@@ -45,11 +45,11 @@ export const parseMetrics = (metrics, key, typeKey, type = "campaign") => {
   const finalMetrics = keys.reduce((acc, item) => {
     const metricType = item.type
     if (metricType === APPLY_CUSTOM_FIELD_LABEL) {
-      const applies = METRIC_GROUP.find(mg => mg.title === "Applies")
+      const applies = acc.find(mg => mg.title === "Applies")
       const options = [...applies.options, item]
       return [...acc.filter(a => a.title !== applies.title), { ...applies, options }]
     } else if (metricType === HIRE_CUSTOM_FIELD_LABEL) {
-      const hires = METRIC_GROUP.find(mg => mg.title === "Hires")
+      const hires = acc.find(mg => mg.title === "Hires")
       const options = [...hires.options, item]
       return [...acc.filter(a => a.title !== hires.title), { ...hires, options }]
     }

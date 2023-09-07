@@ -7,7 +7,7 @@ export const OptionsContainer = styled.div`
   visibility: hidden;
 
   &.lastColumnOption {
-    margin-right: 1rem;
+    margin-right: 0.4rem;
   }
 `
 
@@ -20,7 +20,7 @@ export const ThContainer = styled.div`
   font-size: 0.9rem;
   font-weight: 510;
   color: #374151;
-  padding: 0.6rem 0rem 0.6rem 1rem;
+  padding: 0.6rem 0.4rem 0.6rem 1rem;
   position: ${props => props.isPinned ? "sticky" : "relative"};
   white-space: nowrap;
   min-height: 3rem;

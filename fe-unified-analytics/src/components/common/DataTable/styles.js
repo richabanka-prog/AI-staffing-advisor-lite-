@@ -3,7 +3,8 @@ import styled from "styled-components";
 export const TableContainer = styled.div`
   /* overflow: auto scroll; */
   min-height: 65vh;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   /* border: 1px solid #E8E8E8; */
 
   @media only screen and (max-height: 650px) {
@@ -26,7 +27,8 @@ export const TableContainer = styled.div`
   table,
   .divTable {
     min-width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     background-color: #FFFFFF;
     border: 1px solid #E8E8E8;
   }
@@ -83,12 +85,12 @@ export const Thead = styled.thead`
 
   .tr, tr {
     position: sticky;
-    top: -1px;
+    top: 0;
     z-index: 1;
   }
   .th, th {
     position: sticky;
-    top: -1px;
+    top: 0;
     z-index: 1;
   }
 `;

@@ -7,7 +7,7 @@ export const ReportsLoaderContainer = styled.div`
   gap: 0.8rem;
   align-items: center;
   justify-content: center;
-  padding: 0 30%;
+  padding: 0 35%;
 `
 export const ReportsImage = styled.img`
   height: 10rem;

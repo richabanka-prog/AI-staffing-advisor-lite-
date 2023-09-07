@@ -149,9 +149,6 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
       { name: "Total clicks", key: "entity_performance.total_clicks" },
       { name: "Total bot clicks", key: "entity_performance.total_bot_clicks" },
     ],
-    // customFields: [
-    //   "Click to Email"
-    // ]
   },
   {
     title: "Applies",
@@ -164,8 +161,6 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
       { name: "Average Apply Time (Minute)", key: "entity_performance.avg_apply_duration" },
       { name: "Total applies", key: "entity_performance.total_applies" },
       { name: "Total apply starts", key: "entity_performance.total_applies_starts" },
-      // { name: "Custom Conversion 1", key: "entity_performance.custom_conversion1" },
-      // { name: "Custom Conversion 2", key: "entity_performance.custom_conversion2" }
     ],
     customFields: [
       "Custom Conversion 1",
@@ -211,10 +206,7 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
       { name: "Duplicate clicks", key: "job_performance.duplicate_clicks" },
       { name: "Total clicks", key: "job_performance.total_clicks" },
       { name: "Total bot clicks", key: "job_performance.total_bot_clicks" },
-    ],
-    // customFields: [
-    //   "Click to Email"
-    // ]
+    ]
   },
   {
     title: "Applies",
@@ -227,13 +219,6 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
       { name: "Average Apply Time (Minute)", key: "job_performance.avg_apply_duration" },
       { name: "Total applies", key: "job_performance.total_applies" },
       { name: "Total apply starts", key: "job_performance.total_applies_starts" },
-    ],
-    customFields: [
-      "Custom Conversion 1",
-      "Custom Conversion 2",
-      "Custom Conversion 3",
-      "Custom Conversion 4",
-      "Custom Conversion 5",
     ]
   },
   {
