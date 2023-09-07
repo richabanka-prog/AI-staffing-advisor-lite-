@@ -180,6 +180,9 @@ const MultiSelectDropdown = ({
     const firstSelectedDropdownItem = options.find(
       (option) => option[idKey] === selectedIdList[0]
     );
+    if(!firstSelectedDropdownItem){
+      return '';
+    }
     return firstSelectedDropdownItem.value.length > 25
       ? `${displayFormatter(firstSelectedDropdownItem).substring(0, 25)}...`
       : `${displayFormatter(firstSelectedDropdownItem)} ${
