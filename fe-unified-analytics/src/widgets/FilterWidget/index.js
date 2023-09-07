@@ -223,6 +223,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
                             name={option.filterKey}
                             disabled={!selected.includes(option.filterKey) && selected.length === filterConfig?.maxSelection}
                             onChange={() => handleSelect(option.filterKey)}
+                            isPreSelected={isPreSelectedItem(option.filterKey)}
                           />
                         ) : (
                           <RadioButton
