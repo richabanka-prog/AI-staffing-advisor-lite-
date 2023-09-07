@@ -474,6 +474,7 @@ export const HIRING_FUNNEL_TABLE_CONFIG = {
       title: "Number of events",
       dataTargetKey: "hiring_funnel.value",
       dataValueKey: "value",
+      type: "number"
     },
     {
       title: "Cost per event",
@@ -485,11 +486,13 @@ export const HIRING_FUNNEL_TABLE_CONFIG = {
       title: "Drop from previous stage",
       dataTargetKey: "drop_from_previous",
       dataValueKey: "rendered",
+      type: "percentage"
     },
     {
       title: "Conversion from previous stage",
       dataTargetKey: "conversion_from_prev",
       dataValueKey: "rendered",
+      type: "percentage"
     },
   ],
 };
@@ -627,17 +630,20 @@ export const PUBLISHER_ANALYSIS_TABLE_CONFIG = {
       dataTargetKey:
         "view_combined_event.publisher_analysis_dimension_details_1",
       dataValueKey: "value",
+      type: "number"
     },
     {
       title: "$$2",
       dataTargetKey:
         "view_combined_event.publisher_analysis_dimension_details_2",
       dataValueKey: "value",
+      type: "number"
     },
     {
       title: "$$1 vs $$2 ratio",
       dataTargetKey: "ratio",
       dataValueKey: "value",
+      type: "number"
     },
   ],
   lookerFilters: [
@@ -723,17 +729,20 @@ export const COMPARE_TABLE_CONFIG = {
       dataTargetKey:
         "view_combined_event_view_more.compare_analysis_dimension_1",
       dataValueKey: "value",
+      type: "number"
     },
     {
       title: "$$2",
       dataTargetKey:
         "view_combined_event_view_more.compare_analysis_dimension_2",
       dataValueKey: "value",
+      type: "number"
     },
     {
       title: "$$1 vs $$2 ratio",
       dataTargetKey: "ratio",
       dataValueKey: "value",
+      type: "number"
     },
   ],
   lookerFilters: [
@@ -908,6 +917,7 @@ export const GEOGRAPHIC_DISTRIBUTION_TABLE_CONFIG = {
       title: "$$1",
       dataTargetKey: "normalised_loc_stats.rational_distribution_dimension",
       dataValueKey: "value",
+      type: "number"
     },
   ],
   lookerFilters: [

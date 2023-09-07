@@ -11,6 +11,8 @@ import {
 } from "../../utils/helpers";
 import { CURRENCY_KEYS, CURRENCY_SIGNS } from "../../constants/AppConstants";
 
+const RIGHT_ALIGN_TYPES = ["number", "percentage", "currency"]
+
 const getCurrencyKey = (symbol) => {
   const sign = [...Object.entries(CURRENCY_SIGNS)].find(
     ([key, value]) => value === symbol
@@ -20,12 +22,15 @@ const getCurrencyKey = (symbol) => {
 };
 
 const formatValueWithUnits = (value, currency, column, unitsConfig) => {
-  if (!value && value !== 0) return "-";
+  if (!value && value !== 0) {
+    if (RIGHT_ALIGN_TYPES.includes(column?.type)) return <div className="Table__text right-aligned">-</div>
+    return "-"
+  }
   const title = column.title;
   const titleUnit = unitsConfig?.find(
     (item) => item.name.toLocaleLowerCase() === title.toLocaleLowerCase()
   );
-  const type = column?.type || titleUnit?.type;
+  const type = titleUnit?.type || column?.type;
   if (typeof value === "string" && type == "percentage") return <div className="Table__text right-aligned">{value}</div>;
   if (typeof value === "string") return value
   let formatted
@@ -148,6 +153,13 @@ const TableWidget = ({ data, config, filters, labels }) => {
     return [];
   }, [config, data, labels]);
 
+  const columnHeaders = useMemo(() => {
+    if (!!columns?.length) {
+      return columns.map(col => (RIGHT_ALIGN_TYPES.includes(col?.type) ? <div className="Table__title right-aligned">{col?.title}</div> : col?.title))
+    }
+    return []
+  }, [columns, config])
+
   const tableData = useMemo(() => {
     if (!!filteredData?.length && !!columns?.length) {
       let tData = [];
@@ -175,7 +187,7 @@ const TableWidget = ({ data, config, filters, labels }) => {
   return (
     <TableWidgetContainer>
       <Table
-        columns={columns?.map((col) => col.title) || []}
+        columns={columnHeaders}
         data={tableData}
         fillEmptyRows
         maxRows={config?.maxRows || 10}
