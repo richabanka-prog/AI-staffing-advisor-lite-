@@ -5,7 +5,6 @@ import {
   JOB_PERFORMANCE_GLOBAL_FILTERS,
   UNIFIED_ANALYTICS_REPORT_MODEL,
   JOB_PERFORMANCE_VIEW,
-  INIT_JOB_FIELDS
 } from "../../../constants/ReportsConstants"
 
 export const getModel = () => {
@@ -29,8 +28,7 @@ const parseColumnsForFields = (columns) => {
   const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.key))
   const metrics = [...columns.metrics].map(item => item.key)
   const combined = [...dimensions, ...metrics]
-  const newCols = combined.filter(item => !INIT_JOB_FIELDS.includes(item))
-  return [...INIT_JOB_FIELDS, ...newCols]
+  return combined
 }
 
 const parseColumnsForFilters = (columns) => {
@@ -85,7 +83,8 @@ export const buildPayload = (filters, columns) => {
       ...customFilters,
     },
     "fill_fields": null,
-    "limit": "50",
+    "limit": "100",
+    "sorts": ["job_performance.clicks desc", "job_performance.spend_converted desc"],
     "column_limit": "100",
     "total": false,
     "row_total": null,

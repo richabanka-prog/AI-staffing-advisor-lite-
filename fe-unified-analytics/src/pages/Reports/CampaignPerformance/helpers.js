@@ -2,10 +2,8 @@ import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../../../constants
 import {
   CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS,
   PERFORMANCE_REPORT_ADVANCED_FILTERS,
-  ALL_CAMPAIGN_FIELDS,
   UNIFIED_ANALYTICS_REPORT_MODEL,
   CAMPAIGN_PERFORMANCE_VIEW,
-  INIT_CAMPAIGN_FIELDS
 } from "../../../constants/ReportsConstants"
 
 const CUSTOM_CONV_FILTER_PREFIX = "entity_performance.custom_conv"
@@ -58,8 +56,7 @@ const parseColumnsForFields = (columns) => {
   const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.key))
   const metrics = [...columns.metrics].map(item => item.key)
   const combined = [...dimensions, ...metrics]
-  const newCols = combined.filter(item => !INIT_CAMPAIGN_FIELDS.includes(item))
-  return [...INIT_CAMPAIGN_FIELDS, ...newCols]
+  return combined
 }
 
 const parseColumnsForFilters = (columns) => {
@@ -115,6 +112,7 @@ export const buildPayload = (filters, columns) => {
     },
     "fill_fields": null,
     "limit": "100",
+    "sorts": ["entity_performance.clicks desc", "entity_performance.spend_converted desc"],
     "column_limit": "100",
     "total": false,
     "row_total": null,

@@ -402,7 +402,6 @@ const Reports = ({
               <CampaignPerformanceReport
                 lookFilters={lookFilters}
                 columnSelections={colSelections}
-                metrics={selectedTab === TABS[0].title ? campaignMetricKeys : jobMetricKeys}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
@@ -443,7 +442,7 @@ const Reports = ({
           !isLoading && (
             <DownloadReport
               onClick={handleReportDownload}
-              disabled={isLoading}
+              disabled={isLoading || isDownloadingReport}
             >
               {getDownloadButtonText()}
             </DownloadReport>

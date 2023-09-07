@@ -1,7 +1,5 @@
 import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants"
 import {
-  ALL_CAMPAIGN_FIELDS,
-  ALL_JOB_FIELDS,
   CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS,
   CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS,
   CAMPAIGN_PERFORMANCE_VIEW,
@@ -60,13 +58,7 @@ const parseColumnsForFields = (columns, type = "campaign") => {
   const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.key))
   const metrics = [...columns.metrics].map(item => item.key)
   const combined = [...dimensions, ...metrics]
-  if (type === "campaign") {
-    const newCols = combined.filter(item => !INIT_CAMPAIGN_FIELDS.includes(item))
-    return [...INIT_CAMPAIGN_FIELDS, ...newCols]
-  } else {
-    const newCols = combined.filter(item => !INIT_JOB_FIELDS.includes(item))
-    return [...INIT_JOB_FIELDS, ...newCols]
-  }
+  return combined
 }
 
 const parseColumnsForFilters = (columns) => {
@@ -148,6 +140,7 @@ export const buildCampaignPerformancePayload = (filters) => ({
   },
   "fill_fields": null,
   "limit": "100",
+  "sorts": ["entity_performance.clicks desc", "entity_performance.spend_converted desc"],
   "column_limit": "100",
   "total": false,
   "row_total": null,
@@ -170,6 +163,7 @@ export const buildJobPerformancePayload = (filters) => ({
   },
   "fill_fields": null,
   "limit": "50",
+  "sorts": ["job_performance.clicks desc", "job_performance.spend_converted desc"],
   "column_limit": "100",
   "total": false,
   "row_total": null,
