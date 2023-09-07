@@ -183,12 +183,14 @@ const Reports = ({
 
   const campaignMetricKeys = useMemo(() => {
     const parseKey = "entity_performance.conversion_type"
-    return parseMetrics(campaignMetrics, parseKey, "campaign")
+    const typeKey = "entity_performance.conversion"
+    return parseMetrics(campaignMetrics, parseKey, typeKey, "campaign")
   }, [campaignMetrics])
 
   const jobMetricKeys = useMemo(() => {
     const parseKey = "job_performance.conversion_type"
-    return parseMetrics(jobMetrics, parseKey, "job")
+    const typeKey = "job_performance.conversion"
+    return parseMetrics(jobMetrics, parseKey, typeKey, "job")
   }, [jobMetrics])
 
   const dimensions = useMemo(() => {
@@ -277,6 +279,20 @@ const Reports = ({
     const toSet = tab?.title || TABS[0].title
     setSelectedTab(toSet)
     setParseType(toSet === TABS[0].title ? "campaign" : "job")
+    if (toSet === TABS[0].title) {
+      const defaultSelections = {
+        metrics: [...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics],
+        dimensions: [...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions]
+      }
+      setColSelections(defaultSelections)
+    } else if (toSet === TABS[1].title) {
+      const defaultSelections = {
+        metrics: [...JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics],
+        dimensions: [...JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions]
+      }
+      setColSelections(defaultSelections)
+    }
+    setColumnSelections(null)
     if (toSet === TABS[1].title) {
       const params = Object.fromEntries([...searchParams]);
       const {
@@ -291,23 +307,6 @@ const Reports = ({
       }
     }
   }, [location.pathname, searchParams])
-
-  useEffect(() => {
-    if (selectedTab === TABS[0].title) {
-      const defaultSelections = {
-        metrics: [...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics],
-        dimensions: [...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions]
-      }
-      setColSelections(defaultSelections)
-    } else if (selectedTab === TABS[1].title) {
-      const defaultSelections = {
-        metrics: [...JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics],
-        dimensions: [...JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions]
-      }
-      setColSelections(defaultSelections)
-    }
-    setColumnSelections(null)
-  }, [selectedTab])
 
   const downloadCSV = (csvText) => {
     const blob = new Blob([csvText], { type: "text/csv" });

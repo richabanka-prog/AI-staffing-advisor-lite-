@@ -12,6 +12,9 @@ import { buildPayload as buildCampaignPayload } from "./CampaignPerformance/help
 import { buildPayload as buildJobPayload } from "./JobPerformance/helpers";
 
 const FIELDS_TO_REMOVE = ["Apply", "Apply Start", "Click", "Hire", "CUSTOM_CONVERSION_1", "CUSTOM_CONVERSION_2", "APPLY_START", "APPLY"]
+const APPLY_CUSTOM_FIELD_LABEL = "Click to apply"
+const HIRE_CUSTOM_FIELD_LABEL = "Apply to hire"
+
 const TTH_FIELD_PREFIX_CAMPAIGN = "entity_performance.tth_"
 const TTH_FIELD_PREFIX_JOB = "job_performance.tth_"
 
@@ -31,44 +34,24 @@ export const getModel = () => {
   return model;
 };
 
-export const parseMetrics = (metrics, key, type = "campaign") => {
+export const parseMetrics = (metrics, key, typeKey, type = "campaign") => {
   const METRIC_GROUP = type === "campaign" ? CAMPAIGN_PERFORMANCE_METRIC_GROUPS : JOB_PERFORMANCE_METRIC_GROUPS
   const init = [...METRIC_GROUP].map(item => ({ ...item, options: item.options.map(opt => ({ ...opt, id: JSON.stringify(opt) })) }))
   if (!metrics?.length) return init
   const keys = metrics
     .filter(item => Boolean(item[key]))
     .filter(item => !FIELDS_TO_REMOVE.includes(item[key]))
-    .map((item, i) => ({ id: JSON.stringify(item), name: item[key] }))
+    .map((item, i) => ({ id: JSON.stringify(item), name: item[key], type: item[typeKey] }))
   const finalMetrics = keys.reduce((acc, item) => {
-    const group = METRIC_GROUP.find(mg => !!mg.options.find(opt => opt.name === item.name))
-    const isAppliesCustom = METRIC_GROUP.find(item => item.title === "Applies").customFields.includes(item.name)
-    if (!!group) {
-      const doesExist = acc.find(a => a.title === group.title)
-      if (!!doesExist) {
-        if (!doesExist.options.find(o => o.name === item.name)) {
-          doesExist.options.push(item)
-          return [...acc.filter(a => a.title !== group.title), doesExist]
-        } else {
-          return acc
-        }
-      }
-      return [...acc, { title: group.title, options: [item] }]
-    } else if (isAppliesCustom) {
+    const metricType = item.type
+    if (metricType === APPLY_CUSTOM_FIELD_LABEL) {
       const applies = METRIC_GROUP.find(mg => mg.title === "Applies")
-      const doesExist = acc.find(a => a.title === applies.title)
-      if (!!doesExist) {
-        doesExist.options.push(item)
-        return [...acc.filter(a => a.title !== applies.title), doesExist]
-      }
-      return [...acc, { title: "Applies", options: [item] }]
-    } else {
+      const options = [...applies.options, item]
+      return [...acc.filter(a => a.title !== applies.title), { ...applies, options }]
+    } else if (metricType === HIRE_CUSTOM_FIELD_LABEL) {
       const hires = METRIC_GROUP.find(mg => mg.title === "Hires")
-      const doesExist = acc.find(a => a.title === hires.title)
-      if (!!doesExist) {
-        doesExist.options.push(item)
-        return [...acc.filter(a => a.title !== hires.title), doesExist]
-      }
-      return [...acc, { title: "Hires", options: [item] }]
+      const options = [...hires.options, item]
+      return [...acc.filter(a => a.title !== hires.title), { ...hires, options }]
     }
   }, init)
     .map(metric => {
@@ -112,7 +95,8 @@ export const buildMetricPayload = (filters, type = "campaign", parseType = "camp
       "model": getModel(),
       "view": CAMPAIGN_PERFORMANCE_VIEW,
       "fields": [
-        "entity_performance.conversion_type"
+        "entity_performance.conversion_type",
+        "entity_performance.conversion"
       ],
       "pivots": null,
       "fill_fields": null,
@@ -138,7 +122,8 @@ export const buildMetricPayload = (filters, type = "campaign", parseType = "camp
     "model": getModel(),
     "view": JOB_PERFORMANCE_VIEW,
     "fields": [
-      "job_performance.conversion_type"
+      "job_performance.conversion_type",
+      "job_performance.conversion"
     ],
     "pivots": null,
     "fill_fields": null,
@@ -196,14 +181,14 @@ export const buildPayloadForDownload = (filters, columns, type = "campaign") => 
   const fields = [
     ...columns.dimensions.flatMap(item => item.options.map(opt => opt.key)),
     ...columns.metrics.map(item => item.key),
-    `${type === "campaign" ? "entity" : "job"}_perfomance.currency`
+    `${type === "campaign" ? "entity" : "job"}_performance.currency`
   ];
   let payload = null
   if (type === "campaign") {
     payload = buildCampaignPayload(filters, columns)
   } else {
     payload = buildJobPayload(filters, columns)
-    fields.push("job_perfomance.req_id")
+    fields.push("job_performance.req_id")
   }
   payload = { ...payload, limit: -1, fields }
   return payload

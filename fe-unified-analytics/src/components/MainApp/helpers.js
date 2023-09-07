@@ -176,7 +176,8 @@ export const buildCampaignMetricsPayload = (filters) => ({
   "model": getModel(),
   "view": CAMPAIGN_PERFORMANCE_VIEW,
   "fields": [
-    "entity_performance.conversion_type"
+    "entity_performance.conversion_type",
+    "entity_performance.conversion"
   ],
   "pivots": null,
   "fill_fields": null,
@@ -202,7 +203,8 @@ export const buildJobMetricsPayload = (filters) => ({
   "model": getModel(),
   "view": JOB_PERFORMANCE_VIEW,
   "fields": [
-    "job_performance.conversion_type"
+    "job_performance.conversion_type",
+    "job_performance.conversion"
   ],
   "pivots": null,
   "fill_fields": null,
