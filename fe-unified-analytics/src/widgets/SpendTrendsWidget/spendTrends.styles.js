@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
 export const SpendTrendsWidgetContainer = styled.div`
-  padding: 0rem 2.1rem 0.4rem 0.4rem;
+  padding: 0rem 1.5rem 0.4rem 0.4rem;
   background-color: white;
   /* border: 1px solid rgb(226, 232, 240); */
   border-radius: 0.5rem;
@@ -48,4 +48,9 @@ export const EmptyContainer = styled.div`
     color: #9fa6b2;
     font-size: 1rem;
   }
+`;
+
+export const LegendsContainer = styled.div`
+  display: flex;
+  margin-right: 1.3rem;
 `;

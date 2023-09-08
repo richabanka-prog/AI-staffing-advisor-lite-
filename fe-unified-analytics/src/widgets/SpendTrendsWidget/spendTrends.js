@@ -12,6 +12,7 @@ import {
   Icon,
   SpendTrendsHeaderLegend,
   EmptyContainer,
+  LegendsContainer
 } from "./spendTrends.styles";
 
 import {
@@ -91,7 +92,7 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
         <div>
           <SpendTrendsHeaderTitle>{TITLE}</SpendTrendsHeaderTitle>
         </div>
-        <div style={{ display: "flex" }}>
+        <LegendsContainer>
           {LEGENDS.map((legend) => (
             <div key={legend.title}>
               <SpendTrendsHeaderLegend>
@@ -102,7 +103,7 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
               </SpendTrendsHeaderLegend>
             </div>
           ))}
-        </div>
+        </LegendsContainer>
       </SpendTrendsHeaderContainer>
     );
   };
