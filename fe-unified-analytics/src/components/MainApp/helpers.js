@@ -18,6 +18,9 @@ const PAGE_TYPE = {
   JOB_GROUP_SUMMARY: "JOB_GROUP_SUMMARY",
 };
 
+const CAMPAIGN_ADDITIONAL_FIELDS = ["entity_performance.currency"]
+const JOB_ADDITIONAL_FIELDS = ["job_performance.currency", "job_performance.job_id"]
+
 export const getEntityCountPayload = (entityDataObj) => {
   const nonEmptyEntities = Object.keys(entityDataObj).filter(
     (entityKey) => entityDataObj[entityKey] !== ""
@@ -57,7 +60,11 @@ export const getModel = () => {
 const parseColumnsForFields = (columns, type = "campaign") => {
   const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.key))
   const metrics = [...columns.metrics].map(item => item.key)
-  const combined = [...dimensions, ...metrics]
+  const combined = [
+    ...dimensions,
+    ...metrics,
+    ...((type === "campaign") ? CAMPAIGN_ADDITIONAL_FIELDS : JOB_ADDITIONAL_FIELDS)
+  ]
   return combined
 }
 

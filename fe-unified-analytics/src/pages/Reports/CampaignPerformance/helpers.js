@@ -11,6 +11,8 @@ const CUSTOM_CONV_FIELD_PREFIX = "entity_performance.custom_conversion"
 const TTH_FILTER_PREFIX = "entity_performance.tth"
 const TTH_FIELD_PREFIX = "entity_performance.tth_"
 
+const ADDITIONAL_FIELDS = ["entity_performance.currency"]
+
 export const getModel = () => {
   const model =
     UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
@@ -55,7 +57,7 @@ const parseAdvancedFilters = (filters) => {
 const parseColumnsForFields = (columns) => {
   const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.key))
   const metrics = [...columns.metrics].map(item => item.key)
-  const combined = [...dimensions, ...metrics]
+  const combined = [...dimensions, ...metrics, ...ADDITIONAL_FIELDS]
   return combined
 }
 

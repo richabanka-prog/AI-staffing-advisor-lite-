@@ -173,7 +173,7 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
       { name: "Hires", key: "entity_performance.hires" },
       { name: "CPH", key: "entity_performance.CPH" },
       { name: "ATH", key: "entity_performance.ATH" },
-      { name: "Average time to hire", key: "entity_performance.avg_time_to_hire" }
+      { name: "Avg. Time to Hire (Days)", key: "entity_performance.avg_time_to_hire" }
     ]
   },
   // {
@@ -351,7 +351,6 @@ export const INIT_CAMPAIGN_FIELDS = [
 export const INIT_JOB_FIELDS = [
   "job_performance.job_title",
   "job_performance.job_ref_number",
-  "job_performance.job_id",
   "job_performance.clicks",
   "job_performance.CPC",
   "job_performance.latent_clicks",
@@ -368,5 +367,6 @@ export const INIT_JOB_FIELDS = [
   "job_performance.CPH",
   "job_performance.ATH",
   "job_performance.avg_time_to_hire",
-  "job_performance.currency"
+  "job_performance.currency",
+  "job_performance.job_id"
 ]
