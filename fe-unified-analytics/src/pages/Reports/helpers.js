@@ -11,7 +11,7 @@ import {
 import { buildPayload as buildCampaignPayload } from "./CampaignPerformance/helpers";
 import { buildPayload as buildJobPayload } from "./JobPerformance/helpers";
 
-const FIELDS_TO_REMOVE = ["Apply", "Apply Start", "Click", "Hire", "CUSTOM_CONVERSION_1", "CUSTOM_CONVERSION_2", "APPLY_START", "APPLY"]
+const FIELDS_TO_REMOVE = ["Apply", "Apply Start", "Click", "Hire", "APPLY_START", "APPLY"]
 const APPLY_CUSTOM_FIELD_LABEL = "Click to apply"
 const HIRE_CUSTOM_FIELD_LABEL = "Apply to hire"
 
@@ -40,7 +40,7 @@ export const parseMetrics = (metrics, key, typeKey, type = "campaign") => {
   if (!metrics?.length) return init
   const keys = metrics
     .filter(item => Boolean(item[key]))
-    .filter(item => !FIELDS_TO_REMOVE.includes(item[key]))
+    .filter(item => !FIELDS_TO_REMOVE.some(field => field.toLocaleLowerCase() === item[key].toLocaleLowerCase()))
     .map((item, i) => ({ id: JSON.stringify(item), name: item[key], type: item[typeKey] }))
   const finalMetrics = keys.reduce((acc, item) => {
     const metricType = item.type
