@@ -211,7 +211,7 @@ const MultiSelectDropdown = ({
         <span className={isLastChangedFilter ? "last-changed-filter" : ""}>
           {getDropdownControlText()}
         </span>
-        <img src={arrowDownSolid} alt="down arrow" />
+        {!isDisabled && <img src={arrowDownSolid} alt="down arrow" />}
       </DropdownControl>
       {isDropdownActive && (
         <DropdownMenu
