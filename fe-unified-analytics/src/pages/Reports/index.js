@@ -52,7 +52,7 @@ import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
 import { buildMetricPayload, parseMetrics, getCurrentFormattedDate, getModel, parseLookerFilters, buildPayloadForDownload } from './helpers';
 import { useFetchCampaignPerformanceMetrics, useFetchJobPerformanceMetrics, useFetchCIFFields } from "../../api/reports"
 
-const REPORT_DISABLED_TEXT = "Select an Agency and Client to enable this report"
+const REPORT_DISABLED_TEXT = "Select the instance and client to enable the job performance report"
 
 const TABS = [
   { id: 2, title: "Campaign Performance", lookId: "211", redirect: PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: PERFORMANCE_REPORT_ROUTE, dimensions: PERFORMANCE_REPORTS_DIMENSION_OPTIONS, disabled: false },

@@ -94,7 +94,7 @@ export const JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS = [
     title: "Job category",
     options: [
       { id: 7, name: "Category", key: "job_performance.job_category" },
-      { id: 8, name: "Detailed Occupation", key: "job_performance.ds_norm_detail_occupation" },
+      // { id: 8, name: "Detailed Occupation", key: "job_performance.ds_norm_detail_occupation" },
     ]
   },
   {
@@ -182,6 +182,7 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
       { name: "Hires", key: "entity_performance.hires" },
       { name: "CPH", key: "entity_performance.CPH" },
       { name: "ATH", key: "entity_performance.ATH" },
+      { name: "Average time to hire", key: "entity_performance.avg_time_to_hire" }
     ]
   },
   // {
@@ -233,6 +234,7 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
       { name: "Hires", key: "job_performance.hires" },
       { name: "CPH", key: "job_performance.CPH" },
       { name: "ATH", key: "job_performance.ATH" },
+      { name: "Average time to hire", key: "job_performance.avg_time_to_hire" }
     ]
   },
   // {

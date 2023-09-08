@@ -55,7 +55,6 @@ const ViewMore = ({
 
   const setupDashboard = (d) => {
     console.log('view more dashboard setup done')
-    console.timeEnd("perf::dashboard:init")
     setDashboard(d);
   }
 
@@ -124,7 +123,6 @@ const ViewMore = ({
     console.log('setting id for view more', dashboards?.[dbDetails?.dashboardKey]?.id, dbDetails, dashboards)
     if (!!dashboards && dbDetails) {
       setViewMoreDbId(dashboards?.[dbDetails?.dashboardKey]?.id)
-      console.time("perf::complete-setup")
     }
   }, [dashboards, dbDetails])
 
@@ -145,7 +143,6 @@ const ViewMore = ({
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
       console.log("Initialising view more dashboard", lookerUrl, viewMoreDbId, initFilters)
-      console.time("perf::dashboard:init")
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithId(viewMoreDbId)
         .appendTo(document.getElementById("view-more-db"))
@@ -153,13 +150,11 @@ const ViewMore = ({
         .withFilters(getLookerFilteWithoutDashboardId(initFilters))
         .on("dashboard:run:start", () => {
           console.log("Dashboard run started")
-          console.time("perf::dashboard:run")
         }
         )
         .on("dashboard:run:complete", () => {
           console.log('Dashboard run complete')
           toggleDbSetup(true)
-          console.timeEnd("perf::dashboard:run")
         }
         )
         .on("dashboard:edit:start", () => {
@@ -197,10 +192,21 @@ const ViewMore = ({
   }, [lookerFilters, dashboard])
 
   useEffect(() => {
-    if (isDbSetupDone) {
-      console.timeEnd("perf::complete-setup")
+    function listener(event) {
+      console.log("view more event", event)
+      if (event.data?.type === "viewMoreFilters") {
+        console.log("Filter change", event.data)
+        setLookerFilters(lf => ({
+          ...lf,
+          ...event?.data?.payload,
+        }))
+      }
     }
-  }, [isDbSetupDone])
+    window.addEventListener("message", listener);
+    return () => {
+      window.removeEventListener("message", listener);
+    }
+  }, []);
 
   if (!viewMoreDbId) return null;
 

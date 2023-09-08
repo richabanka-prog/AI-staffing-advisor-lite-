@@ -352,6 +352,10 @@ export const UNITS_CONFIG = [
     name: "cph",
     type: "currency",
   },
+  {
+    name: "ath",
+    type: "percentage"
+  }
 ];
 
 export const HIRING_FUNNEL_CONFIG_HOME = {
