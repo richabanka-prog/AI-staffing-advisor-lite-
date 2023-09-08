@@ -189,7 +189,7 @@ const NavBarFilter = ({
       setClientFilter(clientOptions?.[1]?.id);
       setCampaignFilter("");
       setJobGroupFilter("");
-      setLastChangedFilter(DROPDOWN_ENTITY.CLIENT);
+      setLastChangedFilter(DROPDOWN_ENTITY.CAMPAIGN);
       return;
     }
 
@@ -210,7 +210,7 @@ const NavBarFilter = ({
       setClientFilter("");
       setCampaignFilter("");
       setJobGroupFilter("");
-      setLastChangedFilter(DROPDOWN_ENTITY.AGENCY);
+      setLastChangedFilter(DROPDOWN_ENTITY.CLIENT);
       return;
     }
   }, [
