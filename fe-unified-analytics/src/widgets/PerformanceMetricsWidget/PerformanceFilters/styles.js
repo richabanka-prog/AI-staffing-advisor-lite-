@@ -5,6 +5,7 @@ export const PerformanceFiltersContainer = styled.div`
   border-radius: 0.3rem;
   border: 1px solid #cbd5e0;
   margin-left: 2rem;
+  margin-right: 1rem;
 `;
 export const Filter = styled.div`
   padding: 0.5rem 1rem;
