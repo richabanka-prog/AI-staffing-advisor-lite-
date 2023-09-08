@@ -165,48 +165,37 @@ const NavBarFilter = ({
   };
 
   useEffect(() => {
-    if (exchangeVisibility === EXCHANGE_VISIBILITY.NA) {
-      if (hierarchyData.length === 1 && hierarchyData?.[0]?.clients?.length === 1) {
-        const clientOptions = getClientOptions(
-          hierarchyData?.[0]?.id,
-          agencyOptions
-        );
-        setSearchParams({
-          ...Object.fromEntries([...searchParams]),
-          [LOOKER_FILTER_KEYS.AGENCY_ID]: hierarchyData?.[0]?.id,
-          [LOOKER_FILTER_KEYS.CLIENT_ID]: clientOptions?.[1]?.id,
-          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-          [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-          [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.client?.id,
-        });
-        setAgencyFilter(hierarchyData?.[0]?.id);
-        setClientFilter(clientOptions?.[1]?.id);
-        setCampaignFilter("");
-        setJobGroupFilter("");
-        setLastChangedFilter(DROPDOWN_ENTITY.CLIENT);
-        return;
-      }
+    if (
+      (hierarchyData.length === 1 ||
+        exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
+      hierarchyData?.[0]?.clients?.length === 1 &&
+      lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
+      lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
+    ) {
 
-      if (hierarchyData.length === 1) {
-        setSearchParams({
-          ...Object.fromEntries([...searchParams]),
-          [LOOKER_FILTER_KEYS.AGENCY_ID]: hierarchyData?.[0]?.id,
-          [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-          [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-          [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.client?.id,
-        });
-        setAgencyFilter(hierarchyData?.[0]?.id);
-        setClientFilter("");
-        setCampaignFilter("");
-        setJobGroupFilter("");
-        setLastChangedFilter(DROPDOWN_ENTITY.AGENCY);
-        return;
-      }
+      const clientOptions = getClientOptions(
+        hierarchyData?.[0]?.id,
+        agencyOptions
+      );
+      setSearchParams({
+        ...Object.fromEntries([...searchParams]),
+        [LOOKER_FILTER_KEYS.AGENCY_ID]: hierarchyData?.[0]?.id,
+        [LOOKER_FILTER_KEYS.CLIENT_ID]: clientOptions?.[1]?.id,
+        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
+        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.client?.id,
+      });
+      setAgencyFilter(hierarchyData?.[0]?.id);
+      setClientFilter(clientOptions?.[1]?.id);
+      setCampaignFilter("");
+      setJobGroupFilter("");
+      setLastChangedFilter(DROPDOWN_ENTITY.CLIENT);
+      return;
     }
 
     if (
-      exchangeVisibility === EXCHANGE_VISIBILITY.OPEN &&
+      (hierarchyData.length === 1 ||
+        exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
       lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === ""
     ) {
       setSearchParams({

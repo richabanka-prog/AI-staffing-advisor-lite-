@@ -182,6 +182,11 @@ export const GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME = {
   options: [...RATIONAL_DISTRIBUTION_OPTIONS],
 };
 
+const MONTH_DATE_FILTER_STRING = `${formatDate(
+  startOfMonth(new Date()),
+  "start"
+)} to ${formatDate(new Date(), "end")}`;
+
 export const DATE_OPTIONS = [
   {
     key: "today",
@@ -251,12 +256,7 @@ export const DATE_OPTIONS = [
     getDateRange: () => {
       return [startOfMonth(new Date()), new Date()];
     },
-    getDateFilterString: () => {
-      return `${formatDate(startOfMonth(new Date()), "start")} to ${formatDate(
-        new Date(),
-        "end"
-      )}`;
-    },
+    getDateFilterString: () => MONTH_DATE_FILTER_STRING,
     getDateFilterStringTillEnd: () => {
       return `${formatDate(startOfMonth(new Date()), "start")} to ${formatDate(
         endOfMonth(new Date()),
@@ -1040,6 +1040,7 @@ export const LOOKER_FILTER_INITIAL_VALUES = {
   [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
   [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
   [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
+  [LOOKER_FILTER_KEYS.DATE]: MONTH_DATE_FILTER_STRING
 };
 
 export const EXCHANGE_VISIBILITY = {
