@@ -185,7 +185,7 @@ export const GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME = {
 const MONTH_DATE_FILTER_STRING = `${formatDate(
   startOfMonth(new Date()),
   "start"
-)} to ${formatDate(new Date(), "end")}`;
+)} to ${formatDate(endOfMonth(new Date()), "end")}`;
 
 export const DATE_OPTIONS = [
   {
@@ -256,13 +256,13 @@ export const DATE_OPTIONS = [
     getDateRange: () => {
       return [startOfMonth(new Date()), new Date()];
     },
-    getDateFilterString: () => MONTH_DATE_FILTER_STRING,
-    getDateFilterStringTillEnd: () => {
+    getDateFilterString: () => {
       return `${formatDate(startOfMonth(new Date()), "start")} to ${formatDate(
-        endOfMonth(new Date()),
+        new Date(),
         "end"
       )}`;
     },
+    getDateFilterStringTillEnd: () => MONTH_DATE_FILTER_STRING,
   },
   {
     key: "last month",
