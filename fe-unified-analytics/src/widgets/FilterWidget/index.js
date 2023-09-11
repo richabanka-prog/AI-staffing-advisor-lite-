@@ -62,6 +62,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
   }
 
   const onReset = () => {
+    console.log('filtersAfterApply, selected', filtersAfterApply, selected);
     setSelected(filtersAfterApply)
   }
 
