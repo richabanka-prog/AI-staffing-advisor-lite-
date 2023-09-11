@@ -58,7 +58,7 @@ export const TitleContainer = styled.div`
     width: 1.3rem;
     margin-top: 0.1rem;
   }
-`
+`;
 export const InfoContainer = styled.div`
   border: 1px solid #e2e8f0;
   border-radius: 0.5rem;
@@ -90,7 +90,7 @@ export const GlobeIconContainer = styled.div`
   position: relative;
   cursor: pointer;
   margin-right: 1.5rem;
-  top: -0.7rem;
+  top: ${(props) => (props.inViewMore ? "-0.25rem" : "-0.7rem")};
 `;
 
 export const GlobeIcon = styled.img`

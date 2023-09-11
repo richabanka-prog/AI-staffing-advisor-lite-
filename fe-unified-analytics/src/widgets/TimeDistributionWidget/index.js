@@ -108,7 +108,7 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
             />
           )}
         </Filters>
-        <GlobeIconContainer>
+        <GlobeIconContainer inViewMore={config?.viewMore}>
           <GlobeIcon
             src={globe}
             alt="globe"
@@ -117,7 +117,7 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
           />
           {isGlobeHovering && (
             <>
-              <GlobeIconTextContainer>
+              <GlobeIconTextContainer  >
                 Results are in UTC timezone
               </GlobeIconTextContainer>
               <GlobeIconArrow />

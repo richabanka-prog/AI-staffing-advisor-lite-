@@ -61,5 +61,6 @@ export const HeaderRight = styled.div`
 `;
 export const CountryFilterContainer = styled.div`
   padding: 1rem;
+  margin-right: 1rem;
   border-bottom: 1px solid #e2e8f0;
 `;
