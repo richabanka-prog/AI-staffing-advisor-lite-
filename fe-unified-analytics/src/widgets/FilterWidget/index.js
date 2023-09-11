@@ -62,7 +62,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
   }
 
   const onReset = () => {
-    setSelected([])
+    setSelected(filtersAfterApply)
   }
 
   useEffect(() => {
