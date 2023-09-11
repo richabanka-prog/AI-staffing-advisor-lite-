@@ -223,7 +223,7 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
       { name: "Hires", key: "job_performance.hires" },
       { name: "CPH", key: "job_performance.CPH" },
       { name: "ATH", key: "job_performance.ATH" },
-      { name: "Average time to hire", key: "job_performance.avg_time_to_hire" }
+      { name: "Avg. Time to Hire (Days)", key: "job_performance.avg_time_to_hire" }
     ]
   },
   // {

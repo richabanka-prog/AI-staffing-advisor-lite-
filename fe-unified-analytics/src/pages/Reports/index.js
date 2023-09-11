@@ -49,7 +49,7 @@ import {
 import { parseFilterExpressions } from "../../utils/helpers"
 import { JOB_PERFORMANCE_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, PERFORMANCE_REPORT_ROUTE, PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../constants/AppRoutes';
 import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
-import { buildMetricPayload, parseMetrics, getCurrentFormattedDate, getModel, parseLookerFilters, buildPayloadForDownload } from './helpers';
+import { buildMetricPayload, parseMetrics, getCurrentFormattedDate, getModel, parseLookerFilters, buildPayloadForDownload, parseAdvancedFilters } from './helpers';
 import { useFetchCampaignPerformanceMetrics, useFetchJobPerformanceMetrics, useFetchCIFFields } from "../../api/reports"
 
 const REPORT_DISABLED_TEXT = "Select the instance and client to enable the job performance report"
@@ -250,7 +250,8 @@ const Reports = ({
         [JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID]: campaignId,
         [JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID]: jobGroupId,
         [JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE]: currency,
-        [JOB_PERFORMANCE_GLOBAL_FILTERS.DATE]: date || "this month"
+        [JOB_PERFORMANCE_GLOBAL_FILTERS.DATE]: date || "this month",
+        ...parseAdvancedFilters(lf)
       }));
     } else {
       setLookFilters(lf => ({
@@ -259,10 +260,10 @@ const Reports = ({
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID]: campaignId,
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID]: jobGroupId,
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE]: currency,
-        [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.DATE]: date || "this month"
+        [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.DATE]: date || "this month",
+        ...parseAdvancedFilters(lf)
       }));
     }
-    setAdvancedFilters([])
     if (date) {
       if (selectedDate) return
       const [d1, d2] = date.split(" to ");
@@ -279,20 +280,6 @@ const Reports = ({
     const toSet = tab?.title || TABS[0].title
     setSelectedTab(toSet)
     setParseType(toSet === TABS[0].title ? "campaign" : "job")
-    if (toSet === TABS[0].title) {
-      const defaultSelections = {
-        metrics: [...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics],
-        dimensions: [...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions]
-      }
-      setColSelections(defaultSelections)
-    } else if (toSet === TABS[1].title) {
-      const defaultSelections = {
-        metrics: [...JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics],
-        dimensions: [...JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions]
-      }
-      setColSelections(defaultSelections)
-    }
-    setColumnSelections(null)
     if (toSet === TABS[1].title) {
       const params = Object.fromEntries([...searchParams]);
       const {
@@ -307,6 +294,23 @@ const Reports = ({
       }
     }
   }, [location.pathname, searchParams])
+
+  useEffect(() => {
+    if (selectedTab === TABS[0].title) {
+      const defaultSelections = {
+        metrics: [...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics],
+        dimensions: [...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions]
+      }
+      setColSelections(defaultSelections)
+    } else if (selectedTab === TABS[1].title) {
+      const defaultSelections = {
+        metrics: [...JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics],
+        dimensions: [...JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions]
+      }
+      setColSelections(defaultSelections)
+    }
+    setColumnSelections(null)
+  }, [selectedTab])
 
   const downloadCSV = (csvText) => {
     const blob = new Blob([csvText], { type: "text/csv" });

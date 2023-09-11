@@ -6,7 +6,9 @@ import {
   CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS,
   JOB_PERFORMANCE_GLOBAL_FILTERS,
   CAMPAIGN_PERFORMANCE_VIEW,
-  JOB_PERFORMANCE_VIEW
+  JOB_PERFORMANCE_VIEW,
+  JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
+  PERFORMANCE_REPORT_ADVANCED_FILTERS
 } from "../../constants/ReportsConstants"
 import { buildPayload as buildCampaignPayload } from "./CampaignPerformance/helpers";
 import { buildPayload as buildJobPayload } from "./JobPerformance/helpers";
@@ -144,6 +146,17 @@ export const buildMetricPayload = (filters, type = "campaign", parseType = "camp
     "subtotals": null,
     "cache": true
   }
+}
+
+export const parseAdvancedFilters = (filters, type = "campaign") => {
+  const payload = {}
+  const ADVANCED_FILTERS = type === "campaign" ? PERFORMANCE_REPORT_ADVANCED_FILTERS : JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS
+  ADVANCED_FILTERS.forEach(item => {
+    if (!!filters?.[item.filter]) {
+      payload[item.filter] = filters[item.filter]
+    }
+  })
+  return payload
 }
 
 export const parseLookerFilters = (filters, type = "campaign") => {
