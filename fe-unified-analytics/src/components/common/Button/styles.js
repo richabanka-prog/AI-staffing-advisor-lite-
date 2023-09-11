@@ -12,7 +12,7 @@ export const ButtonContainer = styled.button`
   background-color: ${(props) =>
     props.type === "submit" ? "#283593" : "#FFFFFF"};
   cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
-  opacity: ${(props) => (props.disabled ? "50%" : "100%")};
+  opacity: ${props => props.disabled ? 0.5 : 1};
 
   &:hover {
     box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.26);
