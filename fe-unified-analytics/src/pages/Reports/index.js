@@ -49,7 +49,7 @@ import {
 import { parseFilterExpressions } from "../../utils/helpers"
 import { JOB_PERFORMANCE_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, PERFORMANCE_REPORT_ROUTE, PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../constants/AppRoutes';
 import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
-import { buildMetricPayload, parseMetrics, getCurrentFormattedDate, getModel, parseLookerFilters, buildPayloadForDownload, parseAdvancedFilters } from './helpers';
+import { buildMetricPayload, parseMetrics, getCurrentFormattedDate, parseLookerFilters, buildPayloadForDownload, parseAdvancedFilters, parseColumnSelected } from './helpers';
 import { useFetchCampaignPerformanceMetrics, useFetchJobPerformanceMetrics, useFetchCIFFields } from "../../api/reports"
 
 const REPORT_DISABLED_TEXT = "Select the instance and client to enable the job performance report"
@@ -72,7 +72,6 @@ const Reports = ({
   const [columnSelections, setColumnSelections] = useState(null)
   const [advancedFilters, setAdvancedFilters] = useState([])
   const [lookFilters, setLookFilters] = useState(null)
-  const [colSelections, setColSelections] = useState(null)
   const [isLoading, toggleLoading] = useState(false);
   const [isDownloadingReport, setIsDownloadingReport] = useState(false)
   const [pinnedColumns, setPinnedColumns] = useState([])
@@ -134,7 +133,6 @@ const Reports = ({
       dimensions: columns.dimensions
     }
     console.log({ combined })
-    setColSelections(combined)
   }
 
   const handleFilterSelection = (filters) => {
@@ -214,23 +212,42 @@ const Reports = ({
   }, [location.pathname, showPublisherFilter, cifFields])
 
   const columnsSelected = useMemo(() => {
-    if (!!columnSelections?.dimensions?.length && !!columnSelections?.metrics?.length) return columnSelections
     const metricKeys = selectedTab === TABS[0].title ? campaignMetricKeys : jobMetricKeys
     if (!metricKeys?.length) return columnSelections
+    if (!dimensions?.length) return columnSelections
     const metrics = []
     const type = selectedTab === TABS[0].title ? CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics : JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics
-    metricKeys.forEach(item => {
-      const section = type.some(metric => item.options.some(opt => opt.name === metric.name))
-      if (section) {
-        const options = item.options.filter(option => type.some(t => t.name === option.name))
-        metrics.push({ ...item, options })
+    if (!columnSelections) {
+      metricKeys.forEach(item => {
+        const section = type.some(metric => item.options.some(opt => opt.name === metric.name))
+        if (section) {
+          const options = item.options.filter(option => type.some(t => t.name === option.name))
+          metrics.push({ ...item, options })
+        }
+      })
+      return {
+        dimensions: selectedTab === TABS[0].title ? CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions : JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions,
+        metrics
       }
-    })
-    return {
-      dimensions: selectedTab === TABS[0].title ? CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions : JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions,
-      metrics
     }
-  }, [columnSelections, selectedTab, campaignMetricKeys, jobMetricKeys])
+    const selectedDimensions = parseColumnSelected(dimensions, columnSelections, "dimensions")
+    const selectedMetrics = parseColumnSelected(metricKeys, columnSelections, "metrics")
+    return {
+      dimensions: selectedDimensions,
+      metrics: selectedMetrics
+    }
+  }, [columnSelections, selectedTab, campaignMetricKeys, jobMetricKeys, dimensions])
+
+  const colselections = useMemo(() => {
+    if (!columnsSelected) return null
+    const selectedDimensions = columnsSelected.dimensions
+    const selectedMetrics = columnsSelected.metrics.flatMap(item => item.options.map(i => ({ ...i })))
+    console.log("colselection2", { selectedDimensions, selectedMetrics })
+    return {
+      dimensions: selectedDimensions,
+      metrics: selectedMetrics
+    }
+  }, [columnsSelected])
 
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
@@ -273,7 +290,7 @@ const Reports = ({
     } else {
       setSelectedDate(null)
     }
-  }, [searchParams, selectedTab]);
+  }, [searchParams, selectedTab, selectedDate]);
 
   useEffect(() => {
     const tab = TABS.find(item => item.route === location.pathname)
@@ -293,22 +310,9 @@ const Reports = ({
         });
       }
     }
-  }, [location.pathname, searchParams])
+  }, [location.pathname, searchParams, navigate])
 
   useEffect(() => {
-    if (selectedTab === TABS[0].title) {
-      const defaultSelections = {
-        metrics: [...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics],
-        dimensions: [...CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions]
-      }
-      setColSelections(defaultSelections)
-    } else if (selectedTab === TABS[1].title) {
-      const defaultSelections = {
-        metrics: [...JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics],
-        dimensions: [...JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions]
-      }
-      setColSelections(defaultSelections)
-    }
     setColumnSelections(null)
   }, [selectedTab])
 
@@ -330,7 +334,7 @@ const Reports = ({
       }
       setIsDownloadingReport(true);
       const type = selectedTab === TABS[0].title ? "campaign" : "job"
-      const payload = buildPayloadForDownload(lookFilters, colSelections, type)
+      const payload = buildPayloadForDownload(lookFilters, colselections, type)
       const response = await getReportsDownloadUsingRunInlineQuery(payload);
       downloadCSV(response.data);
       setIsDownloadingReport(false);
@@ -404,7 +408,7 @@ const Reports = ({
             <Route path={PERFORMANCE_REPORT_ROUTE_IDENTIFIER} element={
               <CampaignPerformanceReport
                 lookFilters={lookFilters}
-                columnSelections={colSelections}
+                columnSelections={colselections}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
@@ -415,7 +419,7 @@ const Reports = ({
             <Route path={JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER} element={
               <JobPerformanceReport
                 lookFilters={lookFilters}
-                columnSelections={colSelections}
+                columnSelections={colselections}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}

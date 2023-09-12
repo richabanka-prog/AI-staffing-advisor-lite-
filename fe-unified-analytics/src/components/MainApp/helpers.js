@@ -169,7 +169,7 @@ export const buildJobPerformancePayload = (filters) => ({
     [JOB_PERFORMANCE_GLOBAL_FILTERS.DATE]: filters?.[LOOKER_FILTER_KEYS.DATE] || "this month",
   },
   "fill_fields": null,
-  "limit": "50",
+  "limit": "100",
   "sorts": ["job_performance.clicks desc", "job_performance.spend_converted desc"],
   "column_limit": "100",
   "total": false,

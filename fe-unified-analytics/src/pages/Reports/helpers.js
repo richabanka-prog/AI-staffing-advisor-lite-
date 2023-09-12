@@ -230,3 +230,16 @@ export const getCurrentFormattedDate = () => {
 
   return `${day}-${month}-${year}`;
 }
+
+export const parseColumnSelected = (data, selected, type = "dimensions") => {
+  return data
+    .filter(dim => !!selected?.[type]?.find(col => col.title === dim.title))
+    .map(dim => {
+      const opts = dim.options.filter(opt => {
+        const isOptionSelected = selected?.[type]?.find(col => col.title === dim.title).options.some(o => o.key === opt.key && o.name === opt.name)
+        if (isOptionSelected) return true
+        return false
+      })
+      return { ...dim, options: opts }
+    })
+}
