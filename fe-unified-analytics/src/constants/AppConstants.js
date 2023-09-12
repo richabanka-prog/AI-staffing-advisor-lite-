@@ -517,7 +517,7 @@ export const PUBLISHER_ANALYSIS_CONFIG_HOME = {
       display: ["Applies", "CTA"],
     },
     {
-      keys: ["publisher_analysis.Spend_converted", "publisher_analysis.CPA"],
+      keys: ["publisher_analysis.Spend_converted", "publisher_analysis.CPA_Converted"],
       label: "Spend and CPA",
       display: ["Spend", "CPA"],
     },
