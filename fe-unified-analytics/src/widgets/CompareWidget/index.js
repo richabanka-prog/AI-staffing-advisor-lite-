@@ -120,13 +120,14 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
     return "";
   }, [compareOption, filters]);
 
+  console.log('CompareWidget compareOption',compareOption, config?.options)
+
   useEffect(() => {
+    console.log('CompareWidget config?.options', config?.options)
     if (!!config?.options?.length) {
       setCompareOption(config?.options[0]);
     }
   }, [config?.options]);
-
-  console.log('CompareWidget compareOption',compareOption)
 
   return (
     <CompareContainer>
