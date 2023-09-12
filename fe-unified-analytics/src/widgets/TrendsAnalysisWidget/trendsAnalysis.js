@@ -145,10 +145,10 @@ const TrendAnalysis = ({
   }, [filters?.date]);
 
   useEffect(() => {
-    if (options?.metrics?.length) {
+    if (options?.metrics?.length && !trendAnalysisOption) {
       setTrendAnalysisOption(options.metrics[0]);
     }
-  }, [options?.metrics]);
+  }, [options?.metrics, trendAnalysisOption]);
 
   return (
     <TrendsAnalysisContainer>

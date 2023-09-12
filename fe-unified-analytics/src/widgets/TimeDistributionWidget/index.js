@@ -37,10 +37,10 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
   const [isGlobeHovering, toggleGlobeHovering] = useState(false)
 
   useEffect(() => {
-    if (config?.options?.length) {
+    if (config?.options?.length && !timeFilter) {
       setTimeFilter(config.options[0]);
     }
-  }, [config?.options]);
+  }, [config?.options, timeFilter]);
 
   const timeChartOptions = useMemo(() => {
     if (!!data?.length && !!config) {

@@ -79,10 +79,10 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
   }, []);
 
   useEffect(() => {
-    if (config?.options?.length) {
+    if (config?.options?.length && !compareOption) {
       setCompareOption(config?.options[0]);
     }
-  }, [config?.options]);
+  }, [config?.options, compareOption]);
 
   return (
     <PublisherAnalysisContainer>

@@ -130,10 +130,10 @@ const GeographicDistributionWidget = ({
   }, [countriesList, selectedCountry, !!config?.countryFilter]);
 
   useEffect(() => {
-    if (config?.options?.length) {
+    if (config?.options?.length && !filter) {
       setFilter(config?.options[0]);
     }
-  }, [config?.options]);
+  }, [config?.options, filter]);
 
   useEffect(() => {
     setChartOptions(null);
