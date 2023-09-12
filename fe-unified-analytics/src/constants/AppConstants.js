@@ -1011,6 +1011,12 @@ export const VIEW_MORE_LOOKML_ID = {
   [UNIFIED_ANALYTICS_ORIGIN.PROD]: "209",
 };
 
+export const UNIFIED_ANALYTICS_SUGGESTIONS_MODEL = {
+  [UNIFIED_ANALYTICS_ORIGIN.STAGING]: "ui_client_dashboard_stage",
+  [UNIFIED_ANALYTICS_ORIGIN.PRE_PROD]: "ui_client_dashboard_pre_prod",
+  [UNIFIED_ANALYTICS_ORIGIN.PROD]: "ui_client_dashboard_prod",
+}
+
 export const DASHBOARD_MAP = {
   campaign: "campaign",
   client: "client",

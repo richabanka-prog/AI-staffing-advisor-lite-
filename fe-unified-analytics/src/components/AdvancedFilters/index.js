@@ -11,7 +11,7 @@ import FilterLabel from '../common/FilterLabel';
 import SearchFilter from '../common/SearchFilter';
 import AutocompleteSearch from '../common/AutocompleteSearch';
 import MultiSelect from '../common/Multiselect';
-import { PUBLISHER_TYPES, LOOKER_FILTER_KEYS, STRING_SEPARATOR } from '../../constants/AppConstants';
+import { PUBLISHER_TYPES, LOOKER_FILTER_KEYS, STRING_SEPARATOR, UNIFIED_ANALYTICS_SUGGESTIONS_MODEL, UNIFIED_ANALYTICS_ORIGIN } from '../../constants/AppConstants';
 import { fetchSuggestions } from '../../helpers/commonHelper';
 
 const getFilterOptions = (showPublisherFilter = true) => [
@@ -36,6 +36,13 @@ const EXTENDED_FILTERS = [
   { title: "starts with" },
   { title: "ends with" },
 ]
+
+const getModel = () => {
+  const model =
+    UNIFIED_ANALYTICS_SUGGESTIONS_MODEL[window.location.origin] ||
+    UNIFIED_ANALYTICS_SUGGESTIONS_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
+  return model;
+};
 
 const usePrevQueryParams = (params) => {
   const prevQuerycRef = useRef(params)
@@ -131,8 +138,9 @@ const AdvancedFilters = ({
       term: search,
       ...final
     }
+    const model = getModel()
     const field = getFilterOptions().find(item => item.name === currentFilter).field
-    const apiResponse = await fetchSuggestions(field, queryParams);
+    const apiResponse = await fetchSuggestions(model, field, queryParams);
     setSuggestions(apiResponse.suggestions)
   }
 

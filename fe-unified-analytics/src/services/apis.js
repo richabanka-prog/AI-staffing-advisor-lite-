@@ -69,9 +69,9 @@ export const getReportsDownloadUsingRunInlineQuery = (payload) => {
   });
 };
 
-export const getSuggestions = (field, params) => {
+export const getSuggestions = (model, field, params) => {
   return lookerApiClient.get(
-    `models/ui_client_dashboard_prod/views/view_combined_event/fields/${field}/suggestions`,
+    `models/${model}/views/view_combined_event/fields/${field}/suggestions`,
     {
       params,
       headers: {

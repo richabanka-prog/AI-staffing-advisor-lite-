@@ -245,7 +245,6 @@ const Reports = ({
     if (!columnsSelected) return null
     const selectedDimensions = columnsSelected.dimensions
     const selectedMetrics = columnsSelected.metrics.flatMap(item => item.options.map(i => ({ ...i })))
-    console.log("colselection2", { selectedDimensions, selectedMetrics })
     return {
       dimensions: selectedDimensions,
       metrics: selectedMetrics
@@ -271,7 +270,7 @@ const Reports = ({
         [JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID]: jobGroupId,
         [JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE]: currency,
         [JOB_PERFORMANCE_GLOBAL_FILTERS.DATE]: date || "this month",
-        ...parseAdvancedFilters(lf)
+        // ...parseAdvancedFilters(lf)
       }));
     } else {
       setLookFilters(lf => ({
@@ -281,9 +280,10 @@ const Reports = ({
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID]: jobGroupId,
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE]: currency,
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.DATE]: date || "this month",
-        ...parseAdvancedFilters(lf)
+        // ...parseAdvancedFilters(lf)
       }));
     }
+    setAdvancedFilters([])
     if (date) {
       if (selectedDate) return
       const [d1, d2] = date.split(" to ");
