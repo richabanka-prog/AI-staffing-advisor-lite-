@@ -137,7 +137,8 @@ export const Email = styled.p`
   line-height: 1.25rem;
   letter-spacing: -0.028px;
   color: #374151;
-  padding: 0rem 1rem 0.75rem;
+  word-wrap: break-word;
+  padding: 0rem 0rem 0.75rem 1rem;
 `;
 
 export const Separator = styled.div`
