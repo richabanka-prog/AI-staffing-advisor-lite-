@@ -192,7 +192,7 @@ const Reports = ({
   }, [jobMetrics])
 
   const dimensions = useMemo(() => {
-    const tab = TABS.find(item => item.route === location.pathname)
+    const tab = TABS.find(item => item.route === location.pathname);
     let dimensions = null
     if (!!tab) {
       if (tab?.title === TABS[0].title) {
@@ -207,6 +207,9 @@ const Reports = ({
     }
     if (showPublisherFilter) {
       return dimensions
+    }
+    if(!tab || !dimensions){
+      return null;
     }
     return dimensions.filter(dimensionOption => dimensionOption.title.toLowerCase() !== 'publisher')
   }, [location.pathname, showPublisherFilter, cifFields])
