@@ -109,7 +109,7 @@ export const constructChart = (
           }),
           y:
             (valueKey2.includes("CTA")
-              ? Number(item[valueKey2].rendered.split("%")[0])
+              ? Number(item?.[valueKey2]?.rendered?.split("%")?.[0])
               : item[valueKey2].value) || 0,
           name: item[xAxisKey].value,
         })),
