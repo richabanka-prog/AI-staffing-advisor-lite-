@@ -309,12 +309,9 @@ const NavBarFilter = ({
     }`;
   };
 
-  const isAgencyDropdownDisabled =
-    exchangeVisibility === EXCHANGE_VISIBILITY.NA && hierarchyData.length === 1;
+  const isAgencyDropdownDisabled = hierarchyData.length === 1;
   const isClientDropdownDisabled =
-    exchangeVisibility === EXCHANGE_VISIBILITY.NA &&
-    hierarchyData.length === 1 &&
-    hierarchyData?.[0]?.clients?.length === 1;
+    hierarchyData.length === 1 && hierarchyData?.[0]?.clients?.length === 1;
 
   return (
     <FilterContainer>
