@@ -323,7 +323,7 @@ const NavBarFilter = ({
         dropdownSubtextVisible={isInstanceDropdownSubtextVisible()}
         displayFormatter={getInstanceDropdownDisplayLabel}
         placeholder="Search instances"
-        isLastChangedFilter={lastChangedFilter === DROPDOWN_ENTITY.AGENCY}
+        isLastChangedFilter={lastChangedFilter === DROPDOWN_ENTITY.AGENCY && !isAgencyDropdownDisabled}
         isDisabled={isAgencyDropdownDisabled}
       />
       {isClientDropdownVisible() && (
@@ -336,7 +336,7 @@ const NavBarFilter = ({
             onChange={handleClientFilterChange}
             dropdownSubtextVisible={true}
             placeholder="Search Clients"
-            isLastChangedFilter={lastChangedFilter === DROPDOWN_ENTITY.CLIENT}
+            isLastChangedFilter={lastChangedFilter === DROPDOWN_ENTITY.CLIENT && !isClientDropdownDisabled}
             isDisabled={isClientDropdownDisabled}
           />
           {isCampaignDropdownVisible() && (
