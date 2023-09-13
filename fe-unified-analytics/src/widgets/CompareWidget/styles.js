@@ -97,4 +97,5 @@ export const CompareinnerContainer = styled.div`
 export const LegendContainer = styled.div`
   display: flex;
   justify-content: center;
+  margin-right: 1rem;
 `;

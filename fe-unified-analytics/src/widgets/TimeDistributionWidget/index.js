@@ -37,10 +37,10 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
   const [isGlobeHovering, toggleGlobeHovering] = useState(false)
 
   useEffect(() => {
-    if (config?.options?.length) {
+    if (config?.options?.length && !timeFilter) {
       setTimeFilter(config.options[0]);
     }
-  }, [config?.options]);
+  }, [config?.options, timeFilter]);
 
   const timeChartOptions = useMemo(() => {
     if (!!data?.length && !!config) {
@@ -108,7 +108,7 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
             />
           )}
         </Filters>
-        <GlobeIconContainer>
+        <GlobeIconContainer inViewMore={config?.viewMore}>
           <GlobeIcon
             src={globe}
             alt="globe"
@@ -117,14 +117,14 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
           />
           {isGlobeHovering && (
             <>
-              <GlobeIconTextContainer>
+              <GlobeIconTextContainer  >
                 Results are in UTC timezone
               </GlobeIconTextContainer>
               <GlobeIconArrow />
             </>
           )}
         </GlobeIconContainer>
-        {config?.viewMore && (
+        {config?.viewMore && !!timeChartOptions && (
           <Link onClick={() => onViewMore("timeDistribution")}>
             <DetailedInsights />
           </Link>

@@ -69,9 +69,9 @@ export const getReportsDownloadUsingRunInlineQuery = (payload) => {
   });
 };
 
-export const getSuggestions = (field, params) => {
+export const getSuggestions = (model, field, params) => {
   return lookerApiClient.get(
-    `models/ui_client_dashboard_prod/views/view_combined_event/fields/${field}/suggestions`,
+    `models/${model}/views/view_combined_event/fields/${field}/suggestions`,
     {
       params,
       headers: {
@@ -80,3 +80,19 @@ export const getSuggestions = (field, params) => {
     }
   );
 };
+
+export const getReportsData = (payload) => {
+  return lookerApiClient.post("queries/run/json", payload, {
+    headers: {
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+    },
+  });
+};
+
+export const getCIFFields = (clientId) => {
+  return campaignManagementClient.get(`/clients/${clientId}/cifs`, {
+    headers: {
+      accessToken: localStorage.getItem("accessToken"),
+    },
+  });
+}

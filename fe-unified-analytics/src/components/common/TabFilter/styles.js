@@ -14,6 +14,7 @@ export const Option = styled.div`
   text-align: center;
   white-space: nowrap;
   flex: 1;
+  border-radius: 0.3rem;
 
   &:hover {
     background-color: #EDF2F7;

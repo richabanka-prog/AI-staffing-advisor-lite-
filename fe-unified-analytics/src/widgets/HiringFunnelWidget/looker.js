@@ -73,8 +73,7 @@ looker.plugins.visualizations.add({
       if (!queryResponse.applied_filters["hiring_funnel.client_id"].value) return true;
       return false
     })()
-
-
+    console.log("View more disabled hiring funnel", viewMoreDisabled)
     let configs = null;
     if (config.filtersConfig) {
       configs = { ...JSON.parse(config.filtersConfig), viewMoreDisabled }

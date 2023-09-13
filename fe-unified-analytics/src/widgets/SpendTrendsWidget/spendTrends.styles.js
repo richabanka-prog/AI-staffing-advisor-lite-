@@ -49,3 +49,8 @@ export const EmptyContainer = styled.div`
     font-size: 1rem;
   }
 `;
+
+export const LegendsContainer = styled.div`
+  display: flex;
+  margin-right: 1.3rem;
+`;

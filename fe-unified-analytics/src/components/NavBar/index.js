@@ -14,7 +14,7 @@ const NavBar = ({
   supportedCurrencies,
   primaryCurrency,
   timezone,
-  onCurrencyChange
+  exchangeVisibility,
 }) => {
   return (
     <NavBarContainer>
@@ -27,6 +27,7 @@ const NavBar = ({
           hierarchyData={hierarchyData}
           lookerFilter={lookerFilter}
           dashboards={dashboards}
+          exchangeVisibility={exchangeVisibility}
         />
       ) : null}
       {!!username ? (
@@ -37,7 +38,6 @@ const NavBar = ({
             supportedCurrencies={supportedCurrencies}
             primaryCurrency={primaryCurrency}
             timezone={timezone}
-            onCurrencyChange={onCurrencyChange}
           />
         </ProfileContainer>
       ) : null}

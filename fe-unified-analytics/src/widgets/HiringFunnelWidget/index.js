@@ -27,6 +27,14 @@ import EmptyText from "../../components/common/EmptyText";
 import { DASHBOARD_MAP } from "../../constants/AppConstants";
 import DetailedInsights from "../../components/common/DetailedInsights";
 
+const STATS_TITLE_STYLE = {
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  display: '-webkit-box',
+  WebkitLineClamp: 2,
+  WebkitBoxOrient: 'vertical',
+};
+
 const VIEW_MORE_DISABLED_TEXT =
   "Kindly choose a specific client to access detailed analytics. The Hiring Funnel details cannot be merged across multiple Mojo clients or instances.";
 
@@ -35,7 +43,7 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
 
   const chartData = useMemo(() => {
     if (!!data?.length && !!config) {
-      const nullData = isNullData(data);
+      const nullData = isNullData(data, config);
       if (nullData) {
         return null;
       }
@@ -58,7 +66,7 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
       <TextContainer>
         <HeaderContainer>
           {!!config?.showTitle && <Title text={config.title} />}
-          {!!config?.viewMore && !isNullData(data) && (
+          {!!config?.viewMore && !isNullData(data, config) && !!chartData && (
             <Link
               onMouseEnter={() => {
                 if (config?.viewMoreDisabled) {
@@ -82,7 +90,7 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
                   <Arrow />
                 </>
               )}
-              <DetailedInsights disabled={config?.viewMoreDisabled} />
+              <DetailedInsights disabled={!!config?.viewMoreDisabled} />
             </Link>
           )}
         </HeaderContainer>
@@ -91,11 +99,11 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
             <EmptyText />
           </EmptyContainer>
         ) : null}
-        <StatsContainer>
+        <StatsContainer isNormalWidget={!!config?.viewMore}>
           {!!chartData?.stats &&
             chartData.stats.map((stat) => (
               <Stats key={stat.title}>
-                <Title text={stat.title} />
+                <Title title={stat.title} text={stat.title} styles={STATS_TITLE_STYLE} />
                 {stat.value !== 0 ? (
                   <>
                     <Value>{stat.value.toLocaleString("en-US")}</Value>

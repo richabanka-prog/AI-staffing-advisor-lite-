@@ -17,9 +17,9 @@ import EmptyText from '../EmptyText';
 const DataTable = ({
   data,
   columns: cols,
-  searchText,
+  searchText = "",
   page,
-  pinnedColumns,
+  pinnedColumns = [],
   onPageCountChange,
   onPinnedColumnsChange
 }) => {
@@ -32,10 +32,10 @@ const DataTable = ({
     columnResizeMode: "onChange",
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
+    // getPaginationRowModel: getPaginationRowModel(),
     getSortedRowModel: getSortedRowModel(),
     state: {
-      globalFilter: searchText,
+      // globalFilter: searchText,
       sorting
     },
     onSortingChange: setSorting,
@@ -103,19 +103,20 @@ const DataTable = ({
   };
 
   useEffect(() => {
-    table.setPageIndex(page - 1)
+    if (!!page) {
+      table.setPageIndex(page - 1)
+    }
   }, [page])
 
   useEffect(() => {
     if (!!pinnedColumns?.length) {
-      console.log("Pinned columns", cols, pinnedColumns)
       const newCols = cols.map((col) => ({ ...col, isPinned: pinnedColumns.includes(col.id) }))
       newCols.sort((a, b) => Number(b.isPinned) - Number(a.isPinned))
       setColumns([...newCols]);
     } else {
       setColumns(cols)
     }
-  }, [cols, pinnedColumns])
+  }, [cols])
 
 
   useEffect(() => {
@@ -171,7 +172,7 @@ const DataTable = ({
             !!table.getRowModel().rows.length && (
               table.getRowModel().rows.map((row) => (
                 <tr key={row.id}>
-                  {row.getVisibleCells().map((cell) => (
+                  {row.getVisibleCells().map((cell, index, self) => (
                     <Td
                       {...{
                         key: cell.id,
@@ -180,7 +181,8 @@ const DataTable = ({
                           left: getLeftStickyPos(columns.findIndex(col => col.id === cell.column.id), row, "cell"),
                           position: columns.find(col => col.id === cell.column.id)?.isPinned ? "sticky" : "static"
                         },
-                        isPinned: columns.find(col => col.id === cell.column.id)?.isPinned
+                        isPinned: columns.find(col => col.id === cell.column.id)?.isPinned,
+                        isLast: index === (self.length - 1)
                       }}
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}

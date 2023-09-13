@@ -67,9 +67,9 @@ const Th = ({
         }}>
           <img src={threeDots} alt="options" />
         </ImageContainer>
-        <ImageContainer sort={header.column.getIsSorted()} onClick={header.column.getToggleSortingHandler()}>
+        {/* <ImageContainer sort={header.column.getIsSorted()} onClick={header.column.getToggleSortingHandler()}>
           <img src={getSortSrc(header.column.getIsSorted())} alt="sort" />
-        </ImageContainer>
+        </ImageContainer> */}
       </OptionsContainer>
       <div
         {...{

@@ -47,8 +47,8 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
             ...filterConfig.filtersToUpdate.reduce((acc, lf, index) => ({ ...acc, [lf.name]: final[index].filterKey }), {})
           }
         }
-        onFilterChange("viewMoreFilters", payload);
-        setFiltersAfterApply(Object.values(payload));
+        setFiltersAfterApply(final.map(item => item.filterKey));
+        onFilterChange(payload);
       }
     }
   }
@@ -58,11 +58,12 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
       [filterConfig.filtersToUpdate[0].name]: option
     }
     setSelected([option])
-    onFilterChange("viewMoreFilters", payload)
+    onFilterChange(payload)
   }
 
   const onReset = () => {
-    setSelected([])
+    console.log('filtersAfterApply, selected', filtersAfterApply, selected);
+    setSelected(filtersAfterApply)
   }
 
   useEffect(() => {
@@ -72,40 +73,77 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
   const filterConfig = useMemo(() => {
     if (data?.length && !!config) {
       if (!!config?.groups) {
+        if (!data[0]?.["filter_data.conversion"]) {
+          return {
+            ...config,
+            groups: [
+              {
+                ...config.groups[0],
+                options: data?.slice(0, config.groups[0].length).map((item) => ({ displayValue: item[config.metricTargetKey], filterKey: item[config.filterTargetKey] }))
+              },
+              {
+                ...config.groups[1],
+                options: data?.slice(config.groups[0].length).map((item) => ({ displayValue: item[config.metricTargetKey], filterKey: item[config.filterTargetKey] }))
+              }
+            ]
+          }
+        }
+
         return {
           ...config,
-          groups: [
-            {
-              ...config.groups[0],
-              options: data?.slice(0, config.groups[0].length).map((item) => ({ displayValue: item[config.metricTargetKey][config.metricValueKey], filterKey: item[config.filterTargetKey][config.filterValueKey] }))
-            },
-            {
-              ...config.groups[1],
-              options: data?.slice(config.groups[0].length).map((item) => ({ displayValue: item[config.metricTargetKey][config.metricValueKey], filterKey: item[config.filterTargetKey][config.filterValueKey] }))
-            }
-          ]
-        }
+          groups: config.groups.map((group) => ({
+            ...group,
+            options: data
+              .filter(
+                (dataObj) => dataObj?.["filter_data.conversion"] === group?.name
+              )
+              ?.map((item) => ({
+                displayValue: item[config.metricTargetKey],
+                filterKey: item[config.filterTargetKey],
+              })),
+          })),
+        };
       } else {
         return {
           ...config,
-          options: data.map(item => ({ displayValue: item[config.metricTargetKey][config.metricValueKey], filterKey: item[config.filterTargetKey][config.filterValueKey] }))
-        }
+          options: data.map((item) => ({
+            displayValue: item[config.metricTargetKey],
+            filterKey: item[config.filterTargetKey],
+          })),
+        };
       }
     }
     return config;
-  }, [data, config])
+  }, [data, config]);
 
   useEffect(() => {
     if (filterConfig?.maxSelection && selected.length === 0) {
       if (filterConfig?.groups?.[0]?.options && filterConfig?.groups?.[1]?.options) {
-        setSelected([
+        const select = [
           ...filterConfig.groups[0].options.map(item => item.displayValue),
           ...filterConfig.groups[1].options.map(item => item.displayValue)
-        ].filter(Boolean).slice(0, config.maxSelection))
+        ].filter(Boolean).slice(0, config.maxSelection)
+        setSelected(select);
         console.timeEnd("perf::filter-start")
+        const final = []
+        filterConfig.groups.forEach(item => {
+          item.options.forEach(option => {
+            if (select.includes(option.displayValue)) {
+              final.push(option);
+            }
+          })
+        })
+        if (filterConfig?.updateFilterOnSubmit) {
+          let payload = null;
+          if (filterConfig?.combineFilterValues) {
+            payload = { [filterConfig?.filtersToUpdate[0].name]: final.map(item => item.filterKey).join(",") }
+            setFiltersAfterApply(final.map(item => item.filterKey));
+          }
+          onFilterChange(payload);
+        }
       }
     }
-    if (filterConfig.getInitFiltersFromData) {
+    if (!!filterConfig?.getInitFiltersFromData && !!filterConfig?.options) {
       const initFilters = filterConfig.options.filter(item => filters.includes(item.filterKey))
       setSelected(initFilters.map(i => i.filterKey))
       console.timeEnd("perf::filter-start")
@@ -121,6 +159,13 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
     const selectedFiltersString = selected.slice().sort().join(", ");
     return initialFiltersString === selectedFiltersString;
   }, [selected, filtersAfterApply]);
+
+  const isPreSelectedItem = (filterKey) => {
+    if(!filtersAfterApply){
+      return false;
+    }
+    return filtersAfterApply.includes(filterKey);
+  };
 
   return (
     <FilterWidgetContainer>
@@ -157,6 +202,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
                             name={item.name}
                             disabled={!selected.includes(option.displayValue) && selected.length === filterConfig?.maxSelection}
                             onChange={() => handleSelect(option.displayValue)}
+                            isPreSelected={isPreSelectedItem(option.filterKey)}
                           />
                         </Option>
                       )))
@@ -167,8 +213,8 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
         }
         {
           !!data?.length && (
-            (!filterConfig.groups && !!filterConfig?.options) && (
-              <Options style={{ padding: !!filterConfig?.inputType === "checkbox" ? "1rem 1.2rem" : "1rem 0.8rem" }}>
+            (!filterConfig?.groups && !!filterConfig?.options) && (
+              <Options style={{ padding: "1rem 2rem" }}>
                 {
                   filterConfig.options.map((option) => (
                     <Option key={option.filterKey}>
@@ -181,6 +227,7 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
                             name={option.filterKey}
                             disabled={!selected.includes(option.filterKey) && selected.length === filterConfig?.maxSelection}
                             onChange={() => handleSelect(option.filterKey)}
+                            isPreSelected={isPreSelectedItem(option.filterKey)}
                           />
                         ) : (
                           <RadioButton
@@ -204,15 +251,15 @@ const FilterWidget = ({ data, config, filters, onFilterChange }) => {
         (data?.length > 0 && filterConfig?.inputType === "checkbox") && (
           <Footer>
             <Button
-              style={{ flex: "1" }}
               text="Reset"
               onClick={onReset}
+              style={{flex: '1'}}
             />
             <Button
-              style={{ flex: "1" }}
               text="Apply"
+              style={{flex: '1'}}
               type="submit"
-              disabled={selected.length === 0 || (filterConfig.selectMax && selected.length !== filterConfig.maxSelection) || isInitialAndCurrentFiltersSame}
+              disabled={selected.length === 0 || (filterConfig?.selectMax && selected.length !== filterConfig?.maxSelection) || isInitialAndCurrentFiltersSame}
               onClick={onSubmit}
             />
           </Footer>

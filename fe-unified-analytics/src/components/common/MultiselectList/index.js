@@ -19,7 +19,6 @@ import Loader from '../Loader';
 const MultiselectList = ({
   type = "dimension",
   title,
-  max,
   options,
   value,
   idKey = "id",
@@ -64,7 +63,7 @@ const MultiselectList = ({
       </Header>
       <SectionContainer>
         {
-          !!options.length && options.map(option => (
+          !!options?.length && options.map(option => (
             <Section key={option.title}>
               <SectionTitle onClick={() => {
                 if (!openSections.includes(option.title)) {

@@ -1,0 +1,98 @@
+
+import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from '../../../constants/AppConstants';
+import {
+  JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
+  JOB_PERFORMANCE_GLOBAL_FILTERS,
+  UNIFIED_ANALYTICS_REPORT_MODEL,
+  JOB_PERFORMANCE_VIEW,
+} from "../../../constants/ReportsConstants"
+
+const ADDITIONAL_FIELDS = ["job_performance.currency", "job_performance.job_id"]
+
+export const getModel = () => {
+  const model =
+    UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
+    UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
+  return model;
+};
+
+const parseAdvancedFilters = (filters) => {
+  const payload = {}
+  JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS.forEach(item => {
+    if (!!filters?.[item.filter]) {
+      payload[item.filter] = filters[item.filter]
+    }
+  })
+  return payload
+}
+
+const parseColumnsForFields = (columns) => {
+  const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.key))
+  const metrics = [...columns.metrics].map(item => item.key)
+  const combined = [...dimensions, ...metrics, ...ADDITIONAL_FIELDS]
+  return combined
+}
+
+const parseColumnsForFilters = (columns) => {
+  const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => ({ key: opt.name, filterKey: opt.filterKey }))).filter(item => !!item.filterKey)
+  const metrics = [...columns.metrics].filter(item => !!item.filterKey).reduce((acc, item) => ({ ...acc, [item.filterKey]: item.name }), {})
+  const filters = {
+    ...metrics,
+    ...dimensions.reduce((acc, item) => ({ ...acc, [item.filterKey]: item.key }), {})
+  }
+  return filters
+}
+
+export const parseLookerFilters = (filters, columns) => {
+  if (!filters) return filters
+  if (Object.keys(filters)[0].startsWith("entity_performance")) return null
+  if (!columns?.dimensions?.length || !columns?.metrics?.length) return null
+  const payload = {
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || "",
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || "",
+    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || "",
+    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || "",
+    [LOOKER_FILTER_KEYS.DATE]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month",
+    [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || "",
+    // advanced filters
+    ...parseAdvancedFilters(filters),
+    ...parseColumnsForFields(columns),
+    ...parseColumnsForFilters(columns)
+  }
+  return payload
+}
+
+export const buildPayload = (filters, columns) => {
+  if (!filters) return filters
+  if (Object.keys(filters)[0].startsWith("entity_performance")) return null
+  if (!columns?.dimensions?.length || !columns?.metrics?.length) return null
+  const advancedFilters = parseAdvancedFilters(filters)
+  const fields = parseColumnsForFields(columns)
+  const customFilters = parseColumnsForFilters(columns)
+
+  const payload = {
+    "model": getModel(),
+    "view": JOB_PERFORMANCE_VIEW,
+    "pivots": null,
+    "filters": {
+      [JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || "",
+      [JOB_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || "",
+      [JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || "",
+      [JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || "",
+      [JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || "",
+      [JOB_PERFORMANCE_GLOBAL_FILTERS.DATE]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month",
+      ...advancedFilters,
+      ...customFilters,
+    },
+    "fill_fields": null,
+    "limit": "100",
+    "sorts": ["job_performance.clicks desc", "job_performance.spend_converted desc"],
+    "column_limit": "100",
+    "total": false,
+    "row_total": null,
+    "subtotals": null,
+    "fields": fields,
+    "cache": true
+  }
+  return payload
+}

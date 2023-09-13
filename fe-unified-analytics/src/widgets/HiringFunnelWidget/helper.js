@@ -80,16 +80,18 @@ const getSeriesData = (data) => {
 
   const seriesMinValue = Math.min(...data.map((dataObj) => dataObj.value));
 
+  const seriesMaxValue = Math.max(...data.map((dataObj) => dataObj.value));
+
   if (seriesMinValue <= 0) {
     seriesData.push({
       type: "areaspline",
       data: [
         ...data.map((item) => ({
-          y: -data[0].value / 10,
+          y: -seriesMaxValue / 20,
           name: item.name,
         })),
         {
-          y: -data[0].value / 10,
+          y: -seriesMaxValue / 20,
           name: data[data.length - 1].name,
         },
       ],
@@ -114,6 +116,8 @@ const getSeriesData = (data) => {
 };
 
 export const constructFunnelChart = (data) => {
+  const seriesMaxValue = Math.max(...data.map((dataObj) => dataObj.value));
+
   return {
     chart: {
       height: 310,
@@ -130,7 +134,7 @@ export const constructFunnelChart = (data) => {
     },
     yAxis: {
       visible: false,
-      min: 0 - data[0].value,
+      min: 0 - seriesMaxValue * 0.66,
       legend: {
         enabled: false,
       },
@@ -165,13 +169,18 @@ export const constructFunnelChart = (data) => {
   };
 };
 
-export const isNullData = (data) => {
-  if (!data || data.length === 0) {
+export const isNullData = (data, config) => {
+  if (!data || data.length === 0 || !config) {
     return true;
   }
-  const event = data[0];
-  const funnelValues = Object.values(event);
 
-  const allValuesNull = funnelValues.every((funnelValue) => !funnelValue.value);
+  const funnelValues = data.map(
+    (item) =>
+      item[config?.["dataConfig"]?.statTargetKey][
+        config?.["dataConfig"]?.statValueKey
+      ]
+  );
+
+  const allValuesNull = funnelValues.every((value) => value === 0 || value === null || value === undefined);
   return allValuesNull;
 };

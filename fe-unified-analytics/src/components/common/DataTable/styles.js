@@ -1,10 +1,11 @@
 import styled from "styled-components";
 
 export const TableContainer = styled.div`
-  overflow: auto scroll;
-  height: 80vh;
-  border-collapse: collapse;
-  border: 1px solid #E8E8E8;
+  /* overflow: auto scroll; */
+  min-height: 65vh;
+  border-collapse: separate;
+  border-spacing: 0;
+  /* border: 1px solid #E8E8E8; */
 
   @media only screen and (max-height: 650px) {
     height: 65vh;
@@ -26,7 +27,8 @@ export const TableContainer = styled.div`
   table,
   .divTable {
     min-width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     background-color: #FFFFFF;
     border: 1px solid #E8E8E8;
   }
@@ -67,7 +69,7 @@ export const TableContainer = styled.div`
   }
 `
 export const EmptyContainer = styled.div`
-  height: 50vh;
+  min-height: 65vh;
   width: 90vw;
   display: flex;
   justify-content: center;
@@ -80,4 +82,15 @@ export const Thead = styled.thead`
   position: sticky;
   top: -1px;
   z-index: 1;
+
+  .tr, tr {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .th, th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
 `;

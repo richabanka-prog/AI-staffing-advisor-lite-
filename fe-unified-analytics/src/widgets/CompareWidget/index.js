@@ -64,6 +64,10 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
   const [compareOption, setCompareOption] = useState(null);
   const [isRatioChecked, toggleRatio] = useState(false);
 
+  useEffect(() => {
+   console.log('CompareWidget first time')
+  },[])
+
   const chartOptions = useMemo(() => {
     if (!!data?.length && !!config) {
       let displayKey1, displayKey2, valueKey1, valueKey2;
@@ -101,6 +105,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
   }, [data, compareOption, isRatioChecked, config, filters?.custom]);
 
   const onFilterChange = (option) => {
+    console.log('CompareWidget onFilterChange', option)
     setCompareOption(option);
   };
 
@@ -115,11 +120,14 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
     return "";
   }, [compareOption, filters]);
 
+  console.log('CompareWidget compareOption',compareOption, config?.options)
+
   useEffect(() => {
-    if (!!config?.options?.length) {
+    console.log('CompareWidget config?.options', config?.options)
+    if (!!config?.options?.length && !compareOption) {
       setCompareOption(config?.options[0]);
     }
-  }, [config?.options]);
+  }, [compareOption, config?.options]);
 
   return (
     <CompareContainer>
@@ -142,7 +150,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
                 )}
               </Filters>
             )}
-            {!!config?.plotRatio && (
+            {!!config?.plotRatio && !!chartOptions && !!data?.length && (
               <Label className={config?.viewMore && "normalWidget"}>
                 <input
                   type="checkbox"
@@ -158,7 +166,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
               </Label>
             )}
           </CompareinnerContainer>
-          {!!config?.viewMore && (
+          {!!config?.viewMore && !!chartOptions && !!data?.length && (
             <Link onClick={() => onViewMore("compareWidget")}>
               <DetailedInsights />
             </Link>

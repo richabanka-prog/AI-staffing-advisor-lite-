@@ -41,3 +41,5 @@ export { default as info } from "./info.svg";
 export { default as download } from "./download.svg";
 export { default as loading } from "./loading.svg";
 export { default as column } from "./column.svg";
+export { default as reportsLoad } from "./reports-loader.svg";
+export { default as preSelectedCheckbox } from "./preSelectedCheckbox.svg";

@@ -73,7 +73,8 @@ export const Content = styled.div`
   overflow-y: scroll;
 `
 export const WidgetContainer = styled.div`
-  height: calc(100vh - 12rem);
+  height: calc(100vh - 16rem);
+  overflow-y: scroll;
 `
 export const ReportsTableContainer = styled.div`
   height: 100%;
@@ -118,15 +119,14 @@ export const TabContainer = styled.div`
 `;
 
 export const DownloadReport = styled.button`
-  height: 2rem;
   background-color: #283593;
   border: none;
   border-radius: 0.25rem;
   display: flex;
-  padding: 0rem 1.25rem;
+  padding: 0.6rem 1.25rem;
   justify-content: center;
   align-items: center;
-  margin-right: 1.5rem;
+  align-self: flex-end;
   cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
   transition: all 0.3s ease;
 

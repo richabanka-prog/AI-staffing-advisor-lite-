@@ -101,9 +101,9 @@ export const fetchReportsMetrics = async (payload) => {
   }
 }
 
-export const fetchSuggestions = async (field, params) => {
+export const fetchSuggestions = async (model, field, params) => {
   try {
-    const apiResponse = await getSuggestions(field, params);
+    const apiResponse = await getSuggestions(model, field, params);
     return apiResponse?.data;
   } catch (error) {
     console.log("error", error);

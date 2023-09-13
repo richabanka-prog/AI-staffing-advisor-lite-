@@ -4,7 +4,7 @@ import ReportsTableWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
-import { PERFORMANCE_REPORTS_TABLE_CONFIG } from "../../constants/AppConstants";
+// import { PERFORMANCE_REPORTS_TABLE_CONFIG } from "../../constants/AppConstants";
 import { onPinnedColumnsChangeInReports } from '../../Filters'
 
 looker.plugins.visualizations.add({
@@ -15,7 +15,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(PERFORMANCE_REPORTS_TABLE_CONFIG)
+      default: JSON.stringify({})
     }
   },
 
@@ -32,7 +32,7 @@ looker.plugins.visualizations.add({
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
 
-    this.chart = ReactDOM.render(<ReportsTableWidget config={PERFORMANCE_REPORTS_TABLE_CONFIG} />, this._textElement);
+    this.chart = ReactDOM.render(<ReportsTableWidget config={null} />, this._textElement);
   },
   updateAsync: function (data, element, config, queryResponse, details, done) {
 

@@ -32,7 +32,8 @@ function MainContent({
   showPublisherFilter,
   viewMoreDb,
   dashboards,
-  setLookerFilter
+  setLookerFilter,
+  setViewMoreDb
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
   const [selectedDate, setSelectedDate] = useState(null);
@@ -124,7 +125,14 @@ function MainContent({
     }
   }, [viewMoreDb]);
 
-  if (!embedURL) return null
+  useEffect(() => {
+    return () => {
+      setViewMoreDb(null)
+      toggleDialog(false);
+    };
+  }, []);
+
+  if (!embedURL) return null;
 
   return (
     <MainContentContainer>

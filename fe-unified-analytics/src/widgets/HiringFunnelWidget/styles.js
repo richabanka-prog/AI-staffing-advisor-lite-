@@ -39,8 +39,8 @@ export const StatsContainer = styled.div`
   width: 100%;
   display: flex;
   justify-content: space-between;
-  margin-bottom: 1rem;
-  margin-top: 1rem;
+  margin-bottom: ${props => props.isNormalWidget ? '1rem' : '0'};
+  margin-top: ${props => props.isNormalWidget ? '1rem' : '0'};
 `;
 export const Stats = styled.div`
   display: flex;
@@ -51,7 +51,7 @@ export const Stats = styled.div`
   gap: 0.3rem;
   border-right: 1px solid rgb(226, 232, 240);
   text-align: left;
-  &:nth-child(4) {
+  &:last-child {
     border-right: 0px solid rgb(226, 232, 240);
   }
 `;

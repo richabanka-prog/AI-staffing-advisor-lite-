@@ -11,6 +11,8 @@ import {
 } from "../../utils/helpers";
 import { CURRENCY_KEYS, CURRENCY_SIGNS } from "../../constants/AppConstants";
 
+const RIGHT_ALIGN_TYPES = ["number", "percentage", "currency"]
+
 const getCurrencyKey = (symbol) => {
   const sign = [...Object.entries(CURRENCY_SIGNS)].find(
     ([key, value]) => value === symbol
@@ -20,27 +22,37 @@ const getCurrencyKey = (symbol) => {
 };
 
 const formatValueWithUnits = (value, currency, column, unitsConfig) => {
-  if (!value && value !== 0) return "-";
-  if (typeof value === "string") return value;
+  if (!value && value !== 0) {
+    if (RIGHT_ALIGN_TYPES.includes(column?.type)) return <div className="Table__text right-aligned">-</div>
+    return "-"
+  }
   const title = column.title;
   const titleUnit = unitsConfig?.find(
     (item) => item.name.toLocaleLowerCase() === title.toLocaleLowerCase()
   );
-  const type = column?.type || titleUnit?.type;
+  const type = titleUnit?.type || column?.type;
+  if (typeof value === "string" && type == "percentage") return <div className="Table__text right-aligned">{value}</div>;
+  if (typeof value === "string") return value
+  let formatted
   if (!!type) {
     switch (type) {
       case "currency": {
-        return formatNumberThousandSeparated(value, getCurrencyKey(currency))
+        formatted = formatNumberThousandSeparated(value, getCurrencyKey(currency))
+        break
       }
       case "percentage": {
-        return `${formatNumberThousandSeparatedWithoutCurrency(value)}%`
+        formatted = `${formatNumberThousandSeparatedWithoutCurrency(value)}%`
+        break
       }
       default: {
-        return formatNumberThousandSeparatedWithoutCurrency(value);
+        formatted = formatNumberThousandSeparatedWithoutCurrency(value);
       }
     }
   }
-  return formatNumberThousandSeparatedWithoutCurrency(value)
+  if (!formatted) {
+    formatted = formatNumberThousandSeparatedWithoutCurrency(value);
+  }
+  return <div className="Table__text right-aligned">{formatted}</div>
 }
 
 const getColumnHead = (filters, column) => {
@@ -62,12 +74,21 @@ const getColumnHead = (filters, column) => {
   };
 };
 
+const getCellData = (row, cell, config) => {
+  return formatValueWithUnits(
+    cell.applyPrefix
+      ? row[config?.dataTargetColumn][cell.dataTargetKey]?.[
+      cell.dataValueKey
+      ]
+      : row[cell.dataTargetKey]?.[cell.dataValueKey],
+    row[config?.currencyTargetKey]?.[config?.currencyValueKey],
+    cell,
+    config?.units
+  )
+}
+
 const TableWidget = ({ data, config, filters, labels }) => {
   const [page, setPage] = useState(1);
-
-  useEffect(() => {
-    console.time("perf::table-start");
-  }, []);
 
   const filteredData = useMemo(() => {
     let finalData = [];
@@ -132,6 +153,13 @@ const TableWidget = ({ data, config, filters, labels }) => {
     return [];
   }, [config, data, labels]);
 
+  const columnHeaders = useMemo(() => {
+    if (!!columns?.length) {
+      return columns.map(col => (RIGHT_ALIGN_TYPES.includes(col?.type) ? <div className="Table__title right-aligned">{col?.title}</div> : col?.title))
+    }
+    return []
+  }, [columns, config])
+
   const tableData = useMemo(() => {
     if (!!filteredData?.length && !!columns?.length) {
       let tData = [];
@@ -140,24 +168,14 @@ const TableWidget = ({ data, config, filters, labels }) => {
           id: JSON.stringify(item),
           elements: columns.map((md, mdi) => ({
             id: mdi + filteredData.length,
-            element: formatValueWithUnits(
-              md.applyPrefix
-                ? item[config?.dataTargetColumn][md.dataTargetKey]?.[
-                md.dataValueKey
-                ]
-                : item[md.dataTargetKey]?.[md.dataValueKey],
-              item[config?.currencyTargetKey]?.[config?.currencyValueKey],
-              md,
-              config?.units
-            ),
+            element: getCellData(item, md, config)
           })),
         });
       });
-      console.timeEnd("perf::table-start");
       return tData;
     }
     return null;
-  }, [filteredData, columns]);
+  }, [filteredData, columns, config]);
 
   const pageCount = useMemo(() => {
     if (data?.length) {
@@ -169,7 +187,7 @@ const TableWidget = ({ data, config, filters, labels }) => {
   return (
     <TableWidgetContainer>
       <Table
-        columns={columns?.map((col) => col.title) || []}
+        columns={columnHeaders}
         data={tableData}
         fillEmptyRows
         maxRows={config?.maxRows || 10}
