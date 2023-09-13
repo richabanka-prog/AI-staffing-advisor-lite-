@@ -326,7 +326,7 @@ function MainApp() {
         exchangeVisibility={exchangeVisibility}
       />
       <Wrapper>
-        <Sidebar />
+        {/* <Sidebar /> */}
         <ContentContainer>
           <Routes>
             <Route path="/reports/*" element={<Reports
