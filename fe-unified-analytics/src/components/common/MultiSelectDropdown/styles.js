@@ -13,7 +13,7 @@ export const DropdownControl = styled.button`
   color: #fff;
   background: none;
   border: none;
-  cursor: pointer;
+  cursor: ${(props) => (props.isDisabled ? "initial" : "pointer")};
   font-size: 1rem;
   gap: 1rem;
   padding-top: 0;

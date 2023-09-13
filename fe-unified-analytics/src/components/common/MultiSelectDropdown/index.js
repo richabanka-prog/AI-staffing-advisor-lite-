@@ -206,6 +206,7 @@ const MultiSelectDropdown = ({
       ) : null}
       <DropdownControl
         active={isDropdownActive && !isDisabled}
+        isDisabled={isDisabled}
         onClick={() => handleDropdownControlClick()}
       >
         <span className={isLastChangedFilter ? "last-changed-filter" : ""}>
