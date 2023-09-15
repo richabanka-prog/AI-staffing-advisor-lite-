@@ -26,8 +26,14 @@ var webpackConfig = {
   output: {
     filename: "[name].js",
     path: path.join(__dirname, "dist"),
-    library: "[name]",
-    libraryTarget: "umd"
+    // library: "[name]",
+    // libraryTarget: "umd"
+    library: {
+      // name: 'discover',
+      type: 'commonjs',
+    },
+    // libraryTarget: 'module',
+    // module: true,
   },
   plugins: [
     // new BundleAnalyzerPlugin()
