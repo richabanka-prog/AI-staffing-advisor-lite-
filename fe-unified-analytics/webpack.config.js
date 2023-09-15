@@ -24,9 +24,22 @@ var webpackConfig = {
   output: {
     filename: "[name].js",
     path: path.join(__dirname, "dist"),
-    library: "[name]",
-    libraryTarget: "umd"
+    // library: "[name]",
+    // libraryTarget: "umd"
+    library: {
+      // name: 'discover',
+      type: 'commonjs',
+    },
+    // libraryTarget: 'module',
+    // module: true,
   },
+  experiments: {
+    // asset: true,
+    // outputModule: true,
+  },
+  plugins: [
+    // new BundleAnalyzerPlugin()
+  ],
   resolve: {
     extensions: [".ts", ".js"]
   },
@@ -34,7 +47,8 @@ var webpackConfig = {
     minimize: true,
     minimizer: [
       new TerserPlugin()
-    ]
+    ],
+    // usedExports: true
   },
   module: {
     rules: [
