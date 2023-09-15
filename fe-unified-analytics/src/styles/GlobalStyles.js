@@ -8,19 +8,6 @@ import { createGlobalStyle } from "styled-components";
 // import SFBold from "../assets/fonts/SF_bold.woff";
 
 export const FontStyles = createGlobalStyle`
-  /** Ultra Light */
-  /* @font-face {
-    font-family: 'San Francisco';
-    font-weight: 100;
-    src: url(${SFUltraLight}) format('woff');
-  } */
-
-  /** Thin */
-  /* @font-face {
-    font-family: 'San Francisco';
-    font-weight: 200;
-    src: url(${SFThin}) format('woff');
-  } */
 
   /** Regular */
   @font-face {
@@ -42,13 +29,6 @@ export const FontStyles = createGlobalStyle`
     font-weight: 600;
     src: url("https://dc17ar3dqz47b.cloudfront.net/fonts/SFSemibold.woff") format('woff');
   }
-
-  /** Bold */
-  /* @font-face {
-    font-family: 'San Francisco';
-    font-weight: 700;
-    src: url(${SFBold}) format('woff');
-  } */
 `;
 
 export const GlobalStyle = createGlobalStyle`
