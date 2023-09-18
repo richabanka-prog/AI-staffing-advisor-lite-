@@ -12,7 +12,8 @@ import {
   fetchHierarchyData,
   fetchEntityCountData,
   fetchLookerEmbededURL,
-  fetchLookerAccessToken
+  fetchLookerAccessToken,
+  removeItemFromLocalStorage
 } from "../../helpers/commonHelper";
 
 import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
@@ -24,7 +25,6 @@ import {
   ContentContainer
 } from "./styles";
 
-
 import {
   buildCampaignMetricsPayload,
   buildCampaignPerformancePayload,
@@ -34,7 +34,8 @@ import {
   getPageType,
   parseLookerFilters,
   parseLookerFiltersJob,
-  parseLookerFiltersCampaign
+  parseLookerFiltersCampaign,
+  getTokenExpirationTime
 } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
@@ -169,6 +170,49 @@ function MainApp() {
     const entityCountData = await fetchEntityCountData(payload, pageType);
     setEntityCountData(entityCountData);
   }
+
+  useEffect(() => {
+    const THIRTY_MINUTES = 30 * 60 * 1000;
+
+    // Function to check token validity and refresh if needed
+    const checkTokenValidityAndRefresh = async () => {
+      const accessToken = localStorage.getItem("accessToken");
+
+      // Check if the access token exists
+      if (!accessToken) {
+        // Handle the case where there's no access token (e.g., user needs to log in)
+        await handleFetchAndSaveAccessToken();
+        return;
+      }
+
+      console.log("checking validity 2");
+
+      // Decode the access token to get the expiration time
+      const tokenExpirationTime = getTokenExpirationTime(accessToken);
+
+      const timeDiff = tokenExpirationTime - Date.now();
+
+      // Check if the token is expired or about to expire (within the next 10 minutes)
+      if (timeDiff <= THIRTY_MINUTES && timeDiff > 0) {
+        try {
+          removeItemFromLocalStorage("accessToken");
+          await handleFetchAndSaveAccessToken();
+        } catch (error) {
+          // Handle the error (e.g., user needs to reauthenticate)
+          console.error("Failed to refresh access token:", error);
+        }
+      }
+    };
+
+    // Initialize the timer to check token validity every 10 minutes
+    const tokenRefreshInterval = setInterval(
+      checkTokenValidityAndRefresh,
+      THIRTY_MINUTES
+    );
+
+    // Clear the interval when the component unmounts
+    return () => clearInterval(tokenRefreshInterval);
+  }, []);
 
   useEffect(() => {
     const fetchData = async () => {
