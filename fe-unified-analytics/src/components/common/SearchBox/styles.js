@@ -19,6 +19,11 @@ export const SearchBoxContainer = styled.div`
     color: #9fa6b2;
     font-size: 14px;
   }
+
+  .SearchImg {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
 `
 
 export const SearchInput = styled.input`
@@ -30,6 +35,5 @@ export const SearchInput = styled.input`
 `;
 
 export const SearchImg = styled.img`
-  width: 0.9rem;
-  height: 0.9rem;
+  
 `;

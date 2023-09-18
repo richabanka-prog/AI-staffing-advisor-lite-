@@ -16,12 +16,13 @@ import {
   GlobeIconArrow,
   GlobeIconTextContainer
 } from "./styles";
-import { info, globe } from "../../assets/icons";
+// import { info, globe } from "../../assets/icons";
 
 import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
 import EmptyText from "../../components/common/EmptyText";
 import DetailedInsights from "../../components/common/DetailedInsights";
+import { Icon } from "../../components/common";
 
 import { constructTimeChart } from "./helpers";
 
@@ -79,12 +80,17 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
           {!!config?.showTitle && (
             <TitleContainer>
               <Title text={config?.title || ""} />
-              <img
+              <Icon
+                name="info"
+                onMouseEnter={() => toggleHovering(true)}
+                onMouseLeave={() => toggleHovering(false)}
+              />
+              {/* <img
                 src={info}
                 alt="info"
                 onMouseEnter={() => toggleHovering(true)}
                 onMouseLeave={() => toggleHovering(false)}
-              />
+              /> */}
               {isInfoHovering && (
                 <>
                   <InfoContainer>
@@ -109,9 +115,9 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
           )}
         </Filters>
         <GlobeIconContainer inViewMore={config?.viewMore}>
-          <GlobeIcon
-            src={globe}
-            alt="globe"
+          <Icon
+            className="GlobeIcon"
+            name="globe"
             onMouseEnter={() => toggleGlobeHovering(true)}
             onMouseLeave={() => toggleGlobeHovering(false)}
           />

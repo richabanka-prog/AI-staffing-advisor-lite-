@@ -1,11 +1,12 @@
 import React, { useMemo, useState, useRef, useEffect } from "react";
 
-import { arrowDownSolid } from "../../../assets/icons";
+// import { arrowDownSolid } from "../../../assets/icons";
 
 import { DropdownContainer, Button, OptionsContainer, Option } from "./styles";
 
 import useOnClickOutside from "../../../utils/useOnClickOutside";
 import Tooltip from "../Tooltip";
+import Icon from "../Icon"
 
 const Dropdown = ({
   options,
@@ -17,7 +18,7 @@ const Dropdown = ({
   showSelected = true,
   isOpen = false,
   onChange,
-  onClose = () => {},
+  onClose = () => { },
   displayFormatter = (value) => value,
   customOptionsContainerStyle = {},
   customOptionStyle = {},
@@ -66,7 +67,8 @@ const Dropdown = ({
                 : displayValue
               : displayFormatter(displayValue)}
           </Tooltip>
-          <img src={arrowDownSolid} alt="down arrow" />
+          {/* <img src={arrowDownSolid} alt="down arrow" /> */}
+          <Icon name="arrow-down-solid" />
         </Button>
       )}
       {isDropdownActive && (

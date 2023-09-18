@@ -8,6 +8,11 @@ export const ReportsLoaderContainer = styled.div`
   align-items: center;
   justify-content: center;
   padding: 0 35%;
+
+  .ReportsLoaderImage {
+    height: 10rem;
+    width: 10rem;
+  }
 `
 export const ReportsImage = styled.img`
   height: 10rem;

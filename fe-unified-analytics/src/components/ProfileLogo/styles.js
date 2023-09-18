@@ -9,8 +9,8 @@ export const ProfileLogoContainer = styled.div`
 
 export const ProfileLogoButton = styled.button`
  color: #ffffff;
- background-color: transparent:
- border: none
+ background-color: transparent;
+ border: none;
 `;
 
 export const DropdownButton = styled.button`

@@ -7,7 +7,7 @@ import {
   FilterContainer,
   FilterIcon
 } from './styles'
-import filter from '../../assets/icons/filter.svg'
+// import filter from '../../assets/icons/filter.svg'
 
 import FilterLabel from '../common/FilterLabel';
 import SearchFilter from '../common/SearchFilter';

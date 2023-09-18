@@ -91,6 +91,11 @@ export const GlobeIconContainer = styled.div`
   cursor: pointer;
   margin-right: 1.5rem;
   top: ${(props) => (props.inViewMore ? "-0.7rem" : "-0.25rem")};
+
+  .GlobeIcon {
+    height: 1rem;
+    width: 1rem;
+  }
 `;
 
 export const GlobeIcon = styled.img`

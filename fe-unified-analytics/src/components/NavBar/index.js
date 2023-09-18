@@ -1,10 +1,11 @@
 import React from "react";
 
 import { NavBarContainer, Title, ProfileContainer, LogoContainer } from "./styles";
-import { ua } from "../../assets/logos";
+// import { ua } from "../../assets/logos";
 
 import ProfileLogo from "../ProfileLogo";
 import NavBarFilter from "../NavBarFilter";
+import Logo from "../common/Logo"
 
 const NavBar = ({
   hierarchyData,
@@ -19,7 +20,8 @@ const NavBar = ({
   return (
     <NavBarContainer>
       <LogoContainer>
-        <img src={ua} alt="logo" />
+        {/* <img src={ua} alt="logo" /> */}
+        <Logo name="ua" />
         <Title>Analytics</Title>
       </LogoContainer>
       {!!hierarchyData ? (

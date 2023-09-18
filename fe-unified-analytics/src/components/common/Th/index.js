@@ -6,11 +6,12 @@ import {
   ImageContainer
 } from './styles'
 
-import threeDots from '../../../assets/icons/three-dots.svg'
-import sort from '../../../assets/icons/up-down.svg'
-import sorting from '../../../assets/icons/sorting.svg'
+// import threeDots from '../../../assets/icons/three-dots.svg'
+// import sort from '../../../assets/icons/up-down.svg'
+// import sorting from '../../../assets/icons/sorting.svg'
 
 import OptionsList from '../OptionsList';
+import Icon from "../Icon"
 
 import useOnClickOutside from '../../../utils/useOnClickOutside';
 
@@ -31,16 +32,16 @@ const Th = ({
   const [isOptionsOpen, toggleOptions] = useState(false)
   const optionsRef = useRef(null)
 
-  const getSortSrc = (state) => {
-    switch (state) {
-      case "asc":
-        return sorting
-      case "desc":
-        return sorting
-      default:
-        return sort
-    }
-  }
+  // const getSortSrc = (state) => {
+  //   switch (state) {
+  //     case "asc":
+  //       return sorting
+  //     case "desc":
+  //       return sorting
+  //     default:
+  //       return sort
+  //   }
+  // }
 
   const handleOptionSelect = (opt) => {
     onOptionSelect(opt)
@@ -65,7 +66,8 @@ const Th = ({
         <ImageContainer active={isOptionsOpen} onClick={() => {
           toggleOptions(!isOptionsOpen)
         }}>
-          <img src={threeDots} alt="options" />
+          {/* <img src={threeDots} alt="options" /> */}
+          <Icon name="three-dots" />
         </ImageContainer>
         {/* <ImageContainer sort={header.column.getIsSorted()} onClick={header.column.getToggleSortingHandler()}>
           <img src={getSortSrc(header.column.getIsSorted())} alt="sort" />

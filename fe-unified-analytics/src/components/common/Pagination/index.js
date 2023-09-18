@@ -2,7 +2,8 @@ import React from 'react';
 
 import { PaginationContainer, Text, Button } from './styles';
 
-import { arrowLeft, arrowRight } from '../../../assets/icons';
+// import { arrowLeft, arrowRight } from '../../../assets/icons';
+import Icon from "../Icon"
 
 const Pagination = ({
     currentPage,
@@ -24,13 +25,15 @@ const Pagination = ({
                     disabled={currentPage === 1}
                     onClick={() => changeToPage(currentPage - 1)}
                 >
-                    <img src={arrowLeft} alt="left arrow" />
+                    {/* <img src={arrowLeft} alt="left arrow" /> */}
+                    <Icon name="arrow-left" />
                 </Button>
                 <Button
                     disabled={currentPage === pageCount}
                     onClick={() => changeToPage(currentPage + 1)}
                 >
-                    <img src={arrowRight} alt="right arrow" />
+                    {/* <img src={arrowRight} alt="right arrow" /> */}
+                    <Icon name="arrow-right" />
                 </Button>
             </div>
         </PaginationContainer>

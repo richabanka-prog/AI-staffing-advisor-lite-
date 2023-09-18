@@ -7,7 +7,9 @@ import {
   DropdownSubMenuItemListContainer,
 } from "./styles";
 
-import { profileOptionSelected } from "../../../assets/icons";
+// import { profileOptionSelected } from "../../../assets/icons";
+
+import Icon from "../Icon"
 
 const DropdownMenuItem = ({ menuItem, onClick }) => {
   const [isSubMenuOpen, setIsSubMenuOpen] = useState(false);
@@ -31,10 +33,15 @@ const DropdownMenuItem = ({ menuItem, onClick }) => {
     >
       <DropdownMenuItemElem onClick={onClick}>
         {menuItem.prefixIconRequired ? (
-          <img
+          // <img
+          //   className="dropdown-menu-item-icon"
+          //   src={menuItem.prefixIconSrc}
+          //   alt={menuItem.prefixIconAltText}
+          // />
+          <Icon
             className="dropdown-menu-item-icon"
-            src={menuItem.prefixIconSrc}
-            alt={menuItem.prefixIconAltText}
+            name={menuItem.prefixIconSrc}
+          // alt={menuItem.prefixIconAltText}
           />
         ) : null}
         {menuItem.prefixTextRequired ? (
@@ -42,10 +49,15 @@ const DropdownMenuItem = ({ menuItem, onClick }) => {
         ) : null}
         <span>{menuItem.text}</span>
         {menuItem.submenu && menuItem.submenu.length > 1 ? (
-          <img
+          // <img
+          //   className="dropdown-menu-item-end-icon"
+          //   src={menuItem.endIconSrc}
+          //   alt={"right-icon"}
+          // />
+          <Icon
             className="dropdown-menu-item-end-icon"
-            src={menuItem.endIconSrc}
-            alt={"right-icon"}
+            name={menuItem.endIconSrc}
+          // alt={menuItem.prefixIconAltText}
           />
         ) : null}
         <DropdownSubMenuItemListContainer
@@ -62,7 +74,8 @@ const DropdownMenuItem = ({ menuItem, onClick }) => {
               >
                 <span>{submenuItem.text}</span>
                 {submenuItem.isSelected ? (
-                  <img src={profileOptionSelected} alt={"selectedIconSrc"} />
+                  // <img src={profileOptionSelected} alt={"selectedIconSrc"} />
+                  <Icon name="profile-option-selected" />
                 ) : null}
               </SubmenuItem>
             ))}

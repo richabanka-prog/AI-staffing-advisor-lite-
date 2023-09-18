@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
-import { arrowDownSolid, search, cross } from "../../../assets/icons";
+// import { arrowDownSolid, search, cross } from "../../../assets/icons";
 import useOnClickOutside from "../../../utils/useOnClickOutside";
 import {
   ApplyButton,
@@ -24,6 +24,7 @@ import {
   Footer,
   Submit,
 } from "./styles";
+import Icon from "../Icon";
 
 const MultiSelectDropdown = ({
   options,
@@ -180,16 +181,15 @@ const MultiSelectDropdown = ({
     const firstSelectedDropdownItem = options.find(
       (option) => option[idKey] === selectedIdList[0]
     );
-    if(!firstSelectedDropdownItem){
+    if (!firstSelectedDropdownItem) {
       return '';
     }
     return firstSelectedDropdownItem.value.length > 25
       ? `${displayFormatter(firstSelectedDropdownItem).substring(0, 25)}...`
-      : `${displayFormatter(firstSelectedDropdownItem)} ${
-          selectedIdList.length > 1 && isDropdownSubTextVisible()
-            ? `+${selectedIdList.length - 1}`
-            : ""
-        }`;
+      : `${displayFormatter(firstSelectedDropdownItem)} ${selectedIdList.length > 1 && isDropdownSubTextVisible()
+        ? `+${selectedIdList.length - 1}`
+        : ""
+      }`;
   };
 
   const handleDropdownControlClick = () => {
@@ -212,7 +212,8 @@ const MultiSelectDropdown = ({
         <span className={isLastChangedFilter ? "last-changed-filter" : ""}>
           {getDropdownControlText()}
         </span>
-        {!isDisabled && <img src={arrowDownSolid} alt="down arrow" />}
+        {/* {!isDisabled && <img src={arrowDownSolid} alt="down arrow" />} */}
+        {!isDisabled && <Icon name="arrow-down-solid" />}
       </DropdownControl>
       {isDropdownActive && (
         <DropdownMenu
@@ -220,10 +221,12 @@ const MultiSelectDropdown = ({
         >
           <DropdownTitle>
             <TitleText>{title}</TitleText>
-            <img src={cross} onClick={closeDropdown} alt="cross" />
+            {/* <img src={cross} onClick={closeDropdown} alt="cross" /> */}
+            <Icon onClick={closeDropdown} name="cross" />
           </DropdownTitle>
           <DropdownSearch>
-            <SearchImg src={search} alt="search" />
+            {/* <SearchImg src={search} alt="search" /> */}
+            <Icon name="search" height="14" width="14" />
             <SearchInput
               type="text"
               placeholder={placeholder}

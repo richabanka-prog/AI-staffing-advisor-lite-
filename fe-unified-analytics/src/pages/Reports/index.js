@@ -22,12 +22,13 @@ import {
   DownloadReport
 } from './styles'
 
-import { column, download, loading } from '../../assets/icons';
+// import { column, download, loading } from '../../assets/icons';
 
 import CampaignPerformanceReport from './CampaignPerformance';
 import Tab from '../../components/common/Tab'
 import Datepicker from "../../components/common/Datepicker";
 import Modal from '../../components/common/Modal';
+import Icon from '../../components/common/Icon';
 import ColumnSelection from '../../components/ColumnSelection';
 import AdvancedFilters from '../../components/AdvancedFilters';
 import JobPerformanceReport from './JobPerformance';
@@ -423,14 +424,16 @@ const Reports = ({
     if (isDownloadingReport) {
       return (
         <span className="buttonTextContainer">
-          <img className="loading-svg" src={loading} alt="loading" />
+          {/* <img className="loading-svg" src={loading} alt="loading" /> */}
+          <Icon className="loading-svg" name="loading" />
           <span className="buttonText">Downloading</span>
         </span>
       );
     }
     return (
       <span className="buttonTextContainer">
-        <img src={download} alt="download" />{" "}
+        {/* <img src={download} alt="download" />{" "} */}
+        <Icon name="download" />{" "}
         <span className="buttonText">Download now</span>
       </span>
     );
@@ -477,7 +480,8 @@ const Reports = ({
             }}
               disabled={isLoading}
             >
-              <img src={column} alt="column" />
+              {/* <img src={column} alt="column" /> */}
+              <Icon name="column" />
               Select columns
             </Button>
           </RightFilters>

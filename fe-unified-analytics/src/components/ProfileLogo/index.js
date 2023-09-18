@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 
 import { logoutAndInvalidate } from "../../helpers/authHelper";
 
-import { world, left, logout } from "../../assets/icons";
+// import { world, left, logout } from "../../assets/icons";
 import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
 
 import DropdownMenuItem from "../common/DropdownMenuItem";
@@ -155,9 +155,9 @@ const ProfileLogo = ({
     {
       text: "English",
       prefixIconRequired: true,
-      prefixIconSrc: world,
+      prefixIconSrc: "world",
       prefixIconAltText: "world",
-      endIconSrc: left,
+      endIconSrc: "left",
       isDisabled: true,
       onClick: (event) => {
         event.stopPropagation();
@@ -180,7 +180,7 @@ const ProfileLogo = ({
       }),
       prefixIconAltText: "currencyIcon",
       isSeparatorRequired: true,
-      endIconSrc: left,
+      endIconSrc: "left",
       submenu: getCurrencySubmenuList(),
       onClick: (event) => {
         event.stopPropagation();
@@ -192,7 +192,7 @@ const ProfileLogo = ({
       text: "Logout",
       prefixIconRequired: true,
       onClick: handleLogout,
-      prefixIconSrc: logout,
+      prefixIconSrc: "logout",
       prefixIconAltText: "logout",
     },
   ];

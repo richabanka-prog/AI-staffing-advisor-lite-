@@ -11,10 +11,11 @@ import {
   EmptyContainer
 } from './styles'
 
-import down from "../../../assets/icons/down.svg"
+// import down from "../../../assets/icons/down.svg"
 
 import Checkbox from '../Checkbox';
 import Loader from '../Loader';
+import Icon from '../Icon';
 
 const MultiselectList = ({
   type = "dimension",
@@ -72,7 +73,8 @@ const MultiselectList = ({
                   setOpenSections(os => os.filter(i => i !== option.title))
                 }
               }}>
-                <Arrow src={down} alt="down arrow" rotate={openSections.includes(option.title)} />
+                {/* <Arrow src={down} alt="down arrow" rotate={openSections.includes(option.title)} /> */}
+                <Icon name="down" rotate={openSections.includes(option.title)} />
                 {option.title}
               </SectionTitle>
               {

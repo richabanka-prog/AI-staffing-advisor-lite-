@@ -5,13 +5,15 @@ import 'react-datepicker/dist/react-datepicker.css';
 
 import { DatepickerContainer, Button, Label, OptionsContainer, ButtonsContainer, CalendarButton, Option } from './styles';
 
-import { calendar, tick } from '../../../assets/icons';
+// import { calendar, tick } from '../../../assets/icons';
+import Icon from "../Icon"
 
 import { DATE_OPTIONS } from '../../../constants/AppConstants'
 
 const CustomInput = forwardRef(({ value, label, disabled, onClick }, ref) => (
     <Button onClick={onClick} ref={ref} disabled={disabled}>
-        <img src={calendar} alt="calendar" />
+        {/* <img src={calendar} alt="calendar" /> */}
+        <Icon name="calendar" />
         {label && <Label>{label}</Label>}
         {value || 'Please select a date'}
     </Button>
@@ -135,7 +137,8 @@ const Datepicker = ({ selected, disabled = false, onChange }) => {
                                     onClick={() => onOptionChange(opt)}
                                 >
                                     {opt.display}
-                                    {dateOption?.key === opt.key && <img src={tick} alt="tick" />}
+                                    {/* {dateOption?.key === opt.key && <img src={tick} alt="tick" />} */}
+                                    {dateOption?.key === opt.key && <Icon name="tick" />}
                                 </Option>
                             ))
                         }
