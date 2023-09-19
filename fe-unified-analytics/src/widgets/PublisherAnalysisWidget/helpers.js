@@ -15,7 +15,7 @@ export const getCurrencyKey = (data) => {
     return CURRENCY_KEYS.DOLLAR;
   }
 
-  const firstDataObj = data[data.length-1];
+  const firstDataObj = data[data.length - 1];
 
   for (const key in firstDataObj) {
     if (key.endsWith("currency") && firstDataObj[key].value) {
@@ -218,7 +218,7 @@ export const constructChart = (
           z:
             pub?.[valueKey2]?.value > 0
               ? circles.length -
-                circles.findIndex((item) => pub[valueKey2].value > item)
+              circles.findIndex((item) => pub[valueKey2].value > item)
               : 1,
           color: colorsList[i],
         })),
