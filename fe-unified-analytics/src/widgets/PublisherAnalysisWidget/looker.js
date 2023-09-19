@@ -76,7 +76,7 @@ looker.plugins.visualizations.add({
 
     console.log("queryResponse publisher analysis", queryResponse);
 
-    let filter= null;
+    let filter = null;
     if (queryResponse?.applied_filters) {
       filter = queryResponse.applied_filters?.[filters.filterTargetKey]?.[
         filters.filterValueKey

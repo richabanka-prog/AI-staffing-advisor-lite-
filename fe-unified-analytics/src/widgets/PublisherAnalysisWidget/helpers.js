@@ -3,8 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../components/common/ChartTooltip";
 import {
-  formatNumberThousandSeparated,
-  formatNumberThousandSeparatedWithoutCurrency,
+  formatUAData
 } from "../../utils/helpers";
 import { Circle } from "./styles";
 
@@ -65,15 +64,7 @@ export const getLegends = (data, nameKey, valueKey, valueKey2, config) => {
 };
 
 const getCircleText = (item, key, currencyKey) => {
-  if (key.includes("CPA") || key.includes("CPC")) {
-    return formatNumberThousandSeparated(item, currencyKey);
-  }
-
-  if (key.includes("CTA")) {
-    return `${formatNumberThousandSeparatedWithoutCurrency(item)}%`;
-  }
-
-  return formatNumberThousandSeparatedWithoutCurrency(item);
+  return formatUAData({ column: key, value: item, currency: currencyKey })
 };
 
 export const generateCircles = (data, key, currencyKey) => {
@@ -104,18 +95,6 @@ export const generateCircles = (data, key, currencyKey) => {
       }}
     />
   ));
-};
-
-const formatValueWithUnits = (key, value, currencyKey) => {
-  const currencyKeys = ["spend", "cpa", "cpc"];
-  const percentKeys = ["cta"];
-  if (currencyKeys.includes(key.toLowerCase())) {
-    return formatNumberThousandSeparated(value, currencyKey);
-  }
-  if (percentKeys.includes(key.toLowerCase())) {
-    return `${formatNumberThousandSeparatedWithoutCurrency(value)}%`;
-  }
-  return formatNumberThousandSeparatedWithoutCurrency(value);
 };
 
 export const constructChart = (
@@ -182,11 +161,11 @@ export const constructChart = (
         const series = [
           {
             label: display1,
-            value: formatValueWithUnits(display1, value1, currencyKey),
+            value: formatUAData({ column: display1, value: value1, currency: currencyKey, type: "standard" }),
           },
           {
             label: display2,
-            value: formatValueWithUnits(display2, value2, currencyKey),
+            value: formatUAData({ column: display2, value: value2, currency: currencyKey, type: "standard" }),
           },
         ];
         return renderToStaticMarkup(

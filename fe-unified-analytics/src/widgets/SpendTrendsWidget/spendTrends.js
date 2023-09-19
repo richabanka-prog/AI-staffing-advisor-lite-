@@ -26,7 +26,7 @@ import {
 import SpendIcon from "./assets/spend";
 import BudgetCapIcon from "./assets/budgetCap";
 import ProjectedSpendIcon from "./assets/projectedSpend";
-import { formatNumber, getFormattedAmount, getFormattedDate } from "../../utils/helpers";
+import { getFormattedAmount, getFormattedDate, formatNumberThousandSeparated } from "../../utils/helpers";
 import EmptyText from "../../components/common/EmptyText";
 
 import {
@@ -116,11 +116,6 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
       DATE_OPTIONS.find(
         (item) => item.key === "this month"
       ).getDateFilterStringTillEnd() === appliedDateFilter;
-
-    const getCurrencySignForBudgetLine = (currencySign) => {
-      if (currencySign.toLowerCase() === 'chf') return `${currencySign} `;
-      return currencySign;
-    }
 
     return {
       chart: {
@@ -231,7 +226,7 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
               zIndex: 4,
               label: {
                 text: !!budgetCap
-                  ? "Max Budget " + getCurrencySignForBudgetLine(currencySign) + formatNumber(budgetCap)
+                  ? "Max Budget " + formatNumberThousandSeparated(budgetCap, CURRENCY_SIGN_TO_KEY_MAP[currencySign], "compact")
                   : "", // Content of the label.
                 align: "left",
                 style: {

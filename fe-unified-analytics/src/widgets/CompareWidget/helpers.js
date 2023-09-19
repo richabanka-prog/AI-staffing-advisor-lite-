@@ -3,11 +3,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../components/common/ChartTooltip";
 import {
-  formatNumberThousandSeparatedWithoutCurrency,
-  formatNumberThousandSeparated,
+  formatUAData,
   getCurrencyKey,
 } from "../../utils/helpers";
-import { CURRENCY_KEY_TO_SIGN_MAP } from "../../constants/AppConstants"
+import { CURRENCY_KEY_TO_SIGN_MAP, UNITS_CONFIG } from "../../constants/AppConstants"
 
 const COLORS = [
   "#7681E8",
@@ -24,9 +23,6 @@ const COLORS = [
 const COLUMN_COLOR = "#96A0FF";
 const LINE_COLOR = "#525DC2";
 
-const CURRENCY_FIELDS = ["spend", "cpa", "cpc", "cph"]
-const PERCENTAGE_FIELDS = ["cta"]
-
 const formatDate = (timestamp) => {
   const date = new Date(timestamp);
   const day = date.getUTCDate();
@@ -42,22 +38,12 @@ const isDataNull = (data, key) => {
   return data.every((item) => item[key]?.value === null);
 };
 
-const formatValueWithUnits = (key, value, currencyKey) => {
-  if (value.includes?.("%")) return value;
-  if (CURRENCY_FIELDS.includes(key.toLowerCase())) {
-    return formatNumberThousandSeparated(value, currencyKey);
-  }
-  if (PERCENTAGE_FIELDS.includes(key.toLowerCase())) {
-    return `${formatNumberThousandSeparatedWithoutCurrency(value)}%`;
-  }
-  return formatNumberThousandSeparatedWithoutCurrency(value);
-};
-
 const getYAxisLabel = (displayKey, currency) => {
-  if (CURRENCY_FIELDS.includes(displayKey.toLowerCase())) {
+  const type = UNITS_CONFIG.find(item => item.name === displayKey.toLowerCase())?.type
+  if (type === "currency") {
     return `${displayKey} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`
   }
-  if (PERCENTAGE_FIELDS.includes(displayKey.toLowerCase())) {
+  if (type === "percentage") {
     return `${displayKey} (%)`
   }
   return displayKey
@@ -191,11 +177,11 @@ export const constructChart = ({
         const multiSeriesList = [
           {
             label: displayKey1,
-            value: formatValueWithUnits(displayKey1, seriesValue1, currencyKey),
+            value: formatUAData({ column: displayKey1, value: seriesValue1, currency: currencyKey, type: "standard" }),
           },
           {
             label: displayKey2,
-            value: formatValueWithUnits(displayKey2, seriesValue2, currencyKey),
+            value: formatUAData({ column: displayKey2, value: seriesValue2, currency: currencyKey, type: "standard" }),
           },
         ];
 

@@ -4,13 +4,10 @@ import { format } from "date-fns";
 
 import ChartTooltip from "../../components/common/ChartTooltip";
 import {
-  formatNumberThousandSeparated,
-  formatNumberThousandSeparatedWithoutCurrency,
-  getCurrencyKey,
   getFormattedDate,
+  getCurrencyKey,
+  formatUAData,
 } from "../../utils/helpers";
-
-const CURRENCY_KEYS = ["spend", "cpa", "cpc", "cph"]
 
 const getDateString = (dateObj) => {
   const dateString = dateObj?.["Date"]?.["value"];
@@ -236,16 +233,11 @@ export const constructChart = (data, key, displayKeyValue, daysDifference) => {
           label: point.series.name.startsWith("Previous")
             ? getFormattedDate(prevDate)
             : getFormattedDate(currentDate),
-          value:
-            CURRENCY_KEYS.includes(displayKeyValue.toLowerCase())
-              ? formatNumberThousandSeparated(point.y, currencyKey)
-              : displayKeyValue.toLowerCase() === "cta"
-                ? `${formatNumberThousandSeparatedWithoutCurrency(point.y)}%`
-                : formatNumberThousandSeparatedWithoutCurrency(point.y),
+          value: formatUAData({ column: displayKeyValue, value: point.y, currency: currencyKey, type: "standard" })
         }));
-        if(multiSeriesList?.length === 1){
+        if (multiSeriesList?.length === 1) {
           multiSeriesList.unshift({
-            label : getFormattedDate(prevDate),
+            label: getFormattedDate(prevDate),
             value: 'N/A'
           })
         }

@@ -2,7 +2,6 @@ import {
   CURRENCY_KEYS,
   CURRENCY_SIGN_TO_KEY_MAP,
   CURRENCY_SIGNS,
-  HOME_ADVANCED_FILTERS,
   STRING_SEPARATOR,
   UNITS_CONFIG
 } from "../constants/AppConstants";
@@ -153,6 +152,25 @@ export const formatTableData = (value, currency = "$", column, formatType = "sta
     }
     default: {
       return formatNumberThousandSeparatedWithoutCurrency(value, formatType);
+    }
+  }
+}
+
+export const formatUAData = ({ value, currency = "usd", column, placeholder = "N/A", type = "compact" }) => {
+  if (!value && value !== 0) return placeholder
+  if (typeof value === "string") return value
+  if (!column) return value
+
+  const unit = UNITS_CONFIG.find(item => column.toLocaleLowerCase().includes(item.name))?.type
+  switch (unit) {
+    case "currency": {
+      return formatNumberThousandSeparated(value, currency, type)
+    }
+    case "percentage": {
+      return `${formatNumberThousandSeparatedWithoutCurrency(value)}%`
+    }
+    default: {
+      return formatNumberThousandSeparatedWithoutCurrency(value);
     }
   }
 }
