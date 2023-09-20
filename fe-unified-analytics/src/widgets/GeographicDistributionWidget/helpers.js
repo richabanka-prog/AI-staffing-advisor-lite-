@@ -39,7 +39,9 @@ const parseDataForCountry = (
   targetKey,
   valueKey,
   countryKey,
-  stateKey
+  stateKey,
+  hcTargetKey,
+  hcValueKey
 ) => {
   const geometries = mapData.objects.default.geometries;
   return data
@@ -50,7 +52,7 @@ const parseDataForCountry = (
           i.properties["woe-name"] === item[stateKey].value ||
           i.properties["woe-label"] === item[stateKey].value ||
           i.properties["alt-name"] === item[stateKey].value ||
-          i.properties["hc-key"] === item["normalised_loc_stats.hc_key"].value
+          i.properties["hc-key"] === item[hcTargetKey][hcValueKey]
       );
       if (stateObj) {
         return {
@@ -61,7 +63,7 @@ const parseDataForCountry = (
               i.properties["woe-label"] === item[stateKey].value ||
               i.properties["alt-name"] === item[stateKey].value ||
               i.properties["hc-key"] ===
-              item["normalised_loc_stats.hc_key"].value
+              item[hcTargetKey][hcValueKey]
           ).properties["hc-key"],
           value: item[targetKey][valueKey],
           color: item[targetKey][valueKey] === 0 ? MIN_COLOR : "",
@@ -75,10 +77,10 @@ const parseDataForCountry = (
 const CURRENCY_KEYS = ["Spend"];
 
 const getColorAxisLabelPrefix = (displayKey, currencyKey) => {
-  if (CURRENCY_KEYS.includes(displayKey)){
+  if (CURRENCY_KEYS.includes(displayKey)) {
 
-    if(currencyKey.toLowerCase() === 'chf'){
-      
+    if (currencyKey.toLowerCase() === 'chf') {
+
       return `${CURRENCY_KEY_TO_SIGN_MAP[currencyKey]} `;
     }
     return CURRENCY_KEY_TO_SIGN_MAP[currencyKey];
@@ -95,6 +97,8 @@ export const constructDemographicChart = async (
   displayKey,
   countryKey,
   stateKey,
+  hcTargetKey,
+  hcValueKey,
   isNormalWidget
 ) => {
   const isValid =
@@ -121,7 +125,9 @@ export const constructDemographicChart = async (
     targetKey,
     valueKey,
     countryKey,
-    stateKey
+    stateKey,
+    hcTargetKey,
+    hcValueKey
   );
 
   const colorAxisRequired = isColorAxisRequired(demographicData);

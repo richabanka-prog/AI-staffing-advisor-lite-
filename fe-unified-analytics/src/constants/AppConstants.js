@@ -131,34 +131,34 @@ export const TRENDS_ANALYSIS_OPTIONS = {
   ]
 }
 
-export const RATIONAL_DISTRIBUTION_OPTIONS = [
+export const GEOGRAPHIC_DISTRIBUTION_OPTIONS = [
   {
-    targetKey: "normalised_loc_stats.Spend_converted",
+    targetKey: "view_normalised_tracking_event.spend_converted",
     valueKey: "value",
     display: "Spend",
   },
   {
-    targetKey: "normalised_loc_stats.clicks",
+    targetKey: "view_normalised_tracking_event.clicks",
     valueKey: "value",
     display: "Clicks",
   },
   {
-    targetKey: "normalised_loc_stats.applies",
+    targetKey: "view_normalised_tracking_event.applies",
     valueKey: "value",
     display: "Applies",
   },
   {
-    targetKey: "normalised_loc_stats.hires",
+    targetKey: "view_normalised_tracking_event.hires",
     valueKey: "value",
     display: "Hires",
   },
 ];
 
 export const TIME_DISTRIBUTION_OPTIONS = [
-  { targetKey: "spend_percent", valueKey: "rendered", display: "Spend" },
-  { targetKey: "clicks_percent", valueKey: "rendered", display: "Clicks" },
-  { targetKey: "applies_percent", valueKey: "rendered", display: "Applies" },
-  { targetKey: "hires_percent", valueKey: "rendered", display: "Hires" },
+  { targetKey: "combined_view.spend_converted", valueKey: "value", display: "Spend" },
+  { targetKey: "combined_view.clicks", valueKey: "value", display: "Clicks" },
+  { targetKey: "combined_view.applies", valueKey: "value", display: "Applies" },
+  { targetKey: "combined_view.hires", valueKey: "value", display: "Hires" },
 ];
 
 export const TIME_DISTRIBUTION_CONFIG_HOME = {
@@ -176,10 +176,12 @@ export const GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME = {
   title: "Geographic distribution on",
   optionSelection: true,
   countrySelection: true,
-  countryTargetKey: "normalised_loc_stats.joveo_country",
-  stateTargetKey: "normalised_loc_stats.joveo_state",
+  countryTargetKey: "view_normalised_tracking_event.joveo_country",
+  stateTargetKey: "view_normalised_tracking_event.joveo_state",
+  hcTargetKey: "view_normalised_tracking_event.hc_key",
+  hcValueKey: "value",
   viewMore: true,
-  options: [...RATIONAL_DISTRIBUTION_OPTIONS],
+  options: [...GEOGRAPHIC_DISTRIBUTION_OPTIONS],
 };
 
 const MONTH_DATE_FILTER_STRING = `${formatDate(
@@ -447,9 +449,9 @@ export const HIRING_FUNNEL_CONFIG_VIEW_MORE = {
   title: "Hiring funnel",
   viewMore: false,
   dataConfig: {
-    titleTargetKey: "hiring_funnel.metric",
+    titleTargetKey: "view_more_hiring_funnel.attribute",
     titleValueKey: "value",
-    statTargetKey: "hiring_funnel.value",
+    statTargetKey: "view_more_hiring_funnel.attribute_values",
     statValueKey: "value",
     dropTargetKey: "drop_from_previous",
     dropValueKey: "rendered",
@@ -761,10 +763,11 @@ export const TIME_DISTRIBUTION_CONFIG_VIEW_MORE = {
   title: "Time distribution on",
   optionSelection: false,
   viewMore: false,
-  timeSlotTargetKey: "view_tracking_event_click_meter.time_split",
+  timeSlotTargetKey: "combined_view.time_split",
   timeSlotValueKey: "value",
-  metricTargetKey: "percent",
+  metricTargetKey: "combined_view.dimension_1",
   metricValueKey: "rendered",
+  lookerFilterKey: "popover.parameter_1"
 };
 
 export const TIME_DISTRIBUTION_METRICS_FILTER_CONFIG = {
@@ -793,7 +796,9 @@ export const TIME_DISTRIBUTION_TABLE_CONFIG = {
   fillEmptyRows: true,
   dynamicRows: false,
   dynamicColumns: false,
-  dataTargetColumn: "percent",
+  dataTargetColumn: "combined_view.dimension_1",
+  currencyTargetKey: "combined_view.currency",
+  currencyValueKey: "value",
   columns: [
     {
       title: "Time vs Day",
@@ -805,49 +810,49 @@ export const TIME_DISTRIBUTION_TABLE_CONFIG = {
       dataTargetKey: "Sun",
       dataValueKey: "value",
       applyPrefix: true,
-      type: "percentage"
+      type: "number"
     },
     {
       title: "Monday",
       dataTargetKey: "Mon",
       dataValueKey: "value",
       applyPrefix: true,
-      type: "percentage"
+      type: "number"
     },
     {
       title: "Tuesday",
       dataTargetKey: "Tue",
       dataValueKey: "value",
       applyPrefix: true,
-      type: "percentage"
+      type: "number"
     },
     {
       title: "Wednesday",
       dataTargetKey: "Wed",
       dataValueKey: "value",
       applyPrefix: true,
-      type: "percentage"
+      type: "number"
     },
     {
       title: "Thursday",
       dataTargetKey: "Thu",
       dataValueKey: "value",
       applyPrefix: true,
-      type: "percentage"
+      type: "number"
     },
     {
       title: "Friday",
       dataTargetKey: "Fri",
       dataValueKey: "value",
       applyPrefix: true,
-      type: "percentage"
+      type: "number"
     },
     {
       title: "Saturday",
       dataTargetKey: "Sat",
       dataValueKey: "value",
       applyPrefix: true,
-      type: "percentage"
+      type: "number"
     },
   ],
 };
@@ -878,17 +883,19 @@ export const GEOGRAPHIC_DISTRIBUTION_CONFIG_VIEW_MORE = {
   title: "Geographic distribution on",
   optionSelection: false,
   countrySelection: false,
-  countryTargetKey: "normalised_loc_stats.joveo_country",
+  countryTargetKey: "view_normalised_tracking_event.joveo_country",
   countryValueKey: "value",
-  stateTargetKey: "normalised_loc_stats.joveo_state",
+  stateTargetKey: "view_normalised_tracking_event.joveo_state",
   stateValueKey: "value",
-  metricTargetKey: "normalised_loc_stats.rational_distribution_dimension",
+  hcTargetKey: "view_normalised_tracking_event.hc_key",
+  hcValueKey: "value",
+  metricTargetKey: "view_normalised_tracking_event.dimension_1",
   metricValueKey: "value",
   countryFilter: true,
   lookerFilters: [
     {
       key: "country",
-      filterTargetKey: "normalised_loc_stats.joveo_country",
+      filterTargetKey: "view_normalised_tracking_event.joveo_country",
       filterValueKey: "value",
     },
   ],
