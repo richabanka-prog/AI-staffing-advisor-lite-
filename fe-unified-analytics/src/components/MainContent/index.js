@@ -23,6 +23,13 @@ import ViewMore from "../ViewMore";
 import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, LOOKER_FILTER_KEYS, formatDate } from "../../constants/AppConstants";
 import { parseFilterExpressions } from "../../utils/helpers"
 
+const getAdvancedFilterOptions = (showPublisherFilter) => [
+  { id: 1, name: "Campaign name", enabled: true, field: "campaign_info.campaign_name" },
+  { id: 2, name: "Job group name", enabled: true, field: "jg_info.job_group_name" },
+  { id: 3, name: "Publisher name", enabled: showPublisherFilter, field: "view_combined_event.final_publisher_name" },
+  { id: 4, name: "Publisher type", enabled: showPublisherFilter, field: "view_combined_event.publisher_bid_type" },
+]
+
 function MainContent({
   embedURL,
   lookerFilter,
@@ -146,6 +153,7 @@ function MainContent({
         onDateChange={onDateChange}
       />
       <AdvancedFilters
+        filters={getAdvancedFilterOptions(showPublisherFilter)}
         onChange={handleFilterSelection}
         value={advancedFilters}
         showPublisherFilter={showPublisherFilter}

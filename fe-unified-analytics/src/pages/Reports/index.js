@@ -59,9 +59,23 @@ const TABS = [
   { id: 1, title: "Job performance analysis", lookId: "212", redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: JOB_PERFORMANCE_REPORT_ROUTE, dimensions: JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS, disabledText: REPORT_DISABLED_TEXT },
 ]
 
+const getAdvancedFilterOptions = (showPublisherFilter) => [
+  { id: 1, name: "Campaign name", enabled: true, field: "campaign_info.campaign_name" },
+  { id: 2, name: "Job group name", enabled: true, field: "jg_info.job_group_name" },
+  { id: 3, name: "Publisher name", enabled: showPublisherFilter, field: "view_combined_event.final_publisher_name" },
+  { id: 4, name: "Publisher type", enabled: showPublisherFilter, field: "view_combined_event.publisher_bid_type" },
+]
+
+const getJobFields = () => [
+  ...JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS.
+    filter(item => item.title.toLocaleLowerCase().startsWith("job"))
+    .flatMap(item => item.options)
+    .map(item => ({ id: JSON.stringify(item), name: item.name, enabled: true, field: item.key }))
+]
+
 const Reports = ({
   embedUrl,
-  showPublisherFilter,
+  showPublisherFilter = true,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation()
@@ -139,8 +153,13 @@ const Reports = ({
     console.log("filter selection", { filters })
     setAdvancedFilters(filters)
     if (selectedTab === TABS[1].title) {
+      const filterKeyMap = [
+        ...JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
+        ...Object.entries(cifFields || {}).map(([key, value]) => ({ key, filter: value })),
+        ...getJobFields().map(item => ({ key: item.name, filter: item.field }))
+      ]
       if (!!filters?.length) {
-        const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS) }), {})
+        const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, filterKeyMap) }), {})
         console.log({ combined })
         setLookFilters(lf => ({
           ...lf,
@@ -150,7 +169,7 @@ const Reports = ({
         setLookFilters(lf => {
           const final = {}
           for (let key in lf) {
-            if (!JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS.find(i => i.filter === key)) {
+            if (!filterKeyMap.find(i => i.filter === key)) {
               final[key] = lf[key]
             }
           }
@@ -208,7 +227,7 @@ const Reports = ({
     if (showPublisherFilter) {
       return dimensions
     }
-    if(!tab || !dimensions){
+    if (!tab || !dimensions) {
       return null;
     }
     return dimensions.filter(dimensionOption => dimensionOption.title.toLowerCase() !== 'publisher')
@@ -250,6 +269,18 @@ const Reports = ({
       metrics: selectedMetrics
     }
   }, [columnsSelected])
+
+  const advancedFilterOptions = useMemo(() => {
+    const cifs = Object.entries(cifFields || {})
+    if (!cifs?.length || (selectedTab === TABS[0].title)) {
+      return getAdvancedFilterOptions(showPublisherFilter)
+    }
+    return [
+      ...getAdvancedFilterOptions(showPublisherFilter),
+      ...getJobFields(),
+      ...cifs.map(([key, value]) => ({ id: key, enabled: true, name: key, field: value }))
+    ]
+  }, [showPublisherFilter, cifFields, selectedTab])
 
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
@@ -383,6 +414,7 @@ const Reports = ({
         <FilterContainer>
           <LeftFilters>
             <AdvancedFilters
+              filters={advancedFilterOptions}
               onChange={handleFilterSelection}
               showPublisherFilter={showPublisherFilter}
               value={advancedFilters}
@@ -422,6 +454,7 @@ const Reports = ({
             <Route path={JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER} element={
               <JobPerformanceReport
                 lookFilters={lookFilters}
+                advancedFilters={advancedFilterOptions}
                 columnSelections={colselections}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}

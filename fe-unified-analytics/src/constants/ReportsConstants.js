@@ -283,12 +283,12 @@ export const CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS = {
     }
   ],
   metrics: [
-    { name: "Spend", key: "entity_performance.spend_converted" },
+    { name: "Clicks", key: "entity_performance.clicks" },
+    { name: "CPC", key: "entity_performance.CPC" },
     { name: "Applies", key: "entity_performance.applies" },
     { name: "CPA", key: "entity_performance.CPA" },
-    { name: "Clicks", key: "entity_performance.clicks" },
     { name: "CTA", key: "entity_performance.CTA" },
-    { name: "CPC", key: "entity_performance.CPC" },
+    { name: "Spend", key: "entity_performance.spend_converted" },
     { name: "Hires", key: "entity_performance.hires" },
     { name: "CPH", key: "entity_performance.CPH" }
   ]
@@ -314,12 +314,12 @@ export const JOB_PERFORMANCE_COLUMN_DEFAULTS = {
     }
   ],
   metrics: [
-    { name: "Spend", key: "job_performance.spend_converted" },
+    { name: "Clicks", key: "job_performance.clicks" },
+    { name: "CPC", key: "job_performance.CPC" },
     { name: "Applies", key: "job_performance.applies" },
     { name: "CPA", key: "job_performance.CPA" },
-    { name: "Clicks", key: "job_performance.clicks" },
     { name: "CTA", key: "job_performance.CTA" },
-    { name: "CPC", key: "job_performance.CPC" },
+    { name: "Spend", key: "job_performance.spend_converted" },
     { name: "Hires", key: "job_performance.hires" },
     { name: "CPH", key: "job_performance.CPH" }
   ]
@@ -331,20 +331,12 @@ export const INIT_CAMPAIGN_FIELDS = [
   "jg_info.job_group_name",
   "entity_performance.clicks",
   "entity_performance.CPC",
-  "entity_performance.latent_clicks",
-  "entity_performance.foreign_clicks",
-  "entity_performance.bot_clicks",
-  "entity_performance.duplicate_clicks",
   "entity_performance.applies",
   "entity_performance.CPA",
   "entity_performance.CTA",
-  "entity_performance.apply_starts",
-  "entity_performance.avg_apply_duration",
   "entity_performance.spend_converted",
   "entity_performance.hires",
   "entity_performance.CPH",
-  "entity_performance.ATH",
-  "entity_performance.avg_time_to_hire",
   "entity_performance.currency",
 ]
 
@@ -353,20 +345,12 @@ export const INIT_JOB_FIELDS = [
   "job_performance.job_ref_number",
   "job_performance.clicks",
   "job_performance.CPC",
-  "job_performance.latent_clicks",
-  "job_performance.foreign_clicks",
-  "job_performance.bot_clicks",
-  "job_performance.duplicate_clicks",
   "job_performance.applies",
   "job_performance.CPA",
   "job_performance.CTA",
-  "job_performance.apply_starts",
-  "job_performance.avg_apply_duration",
   "job_performance.spend_converted",
   "job_performance.hires",
   "job_performance.CPH",
-  "job_performance.ATH",
-  "job_performance.avg_time_to_hire",
   "job_performance.currency",
   "job_performance.job_id"
 ]

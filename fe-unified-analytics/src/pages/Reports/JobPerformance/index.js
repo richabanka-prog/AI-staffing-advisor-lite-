@@ -12,6 +12,7 @@ const CURRENCY_KEY = "job_performance.currency"
 
 const JobPerformanceReport = ({
   lookFilters,
+  advancedFilters,
   columnSelections,
   pinnedColumns,
   isDownloading,
@@ -23,8 +24,8 @@ const JobPerformanceReport = ({
     data: { data = [] } = {},
     isLoading,
   } = useFetchJobPerformanceData(
-    buildPayload(lookFilters, columnSelections),
-    parseLookerFilters(lookFilters, columnSelections)
+    buildPayload(lookFilters, columnSelections, advancedFilters),
+    parseLookerFilters(lookFilters, columnSelections, advancedFilters)
   );
 
   const columns = useMemo(() => {

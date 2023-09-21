@@ -14,13 +14,6 @@ import MultiSelect from '../common/Multiselect';
 import { PUBLISHER_TYPES, LOOKER_FILTER_KEYS, STRING_SEPARATOR, UNIFIED_ANALYTICS_SUGGESTIONS_MODEL, UNIFIED_ANALYTICS_ORIGIN } from '../../constants/AppConstants';
 import { fetchSuggestions } from '../../helpers/commonHelper';
 
-const getFilterOptions = (showPublisherFilter = true) => [
-  { id: 1, name: "Campaign name", enabled: true, field: "campaign_info.campaign_name" },
-  { id: 2, name: "Job group name", enabled: true, field: "jg_info.job_group_name" },
-  { id: 3, name: "Publisher name", enabled: showPublisherFilter, field: "view_combined_event.final_publisher_name" },
-  { id: 4, name: "Publisher type", enabled: showPublisherFilter, field: "view_combined_event.publisher_bid_type" },
-];
-
 const GLOBAL_FILTERS_SUGGESTIONS_MAP = {
   [LOOKER_FILTER_KEYS.AGENCY_ID]: "f[view_combined_event.agencyid]",
   [LOOKER_FILTER_KEYS.CLIENT_ID]: "f[view_combined_event.clientid]",
@@ -44,24 +37,14 @@ const getModel = () => {
   return model;
 };
 
-const usePrevQueryParams = (params) => {
-  const prevQuerycRef = useRef(params)
-  useEffect(() => {
-    prevQuerycRef.current = params
-  }, [params])
-
-  return prevQuerycRef.current
-}
-
 const AdvancedFilters = ({
+  filters,
   className,
   disabled,
   value,
   onChange,
-  showPublisherFilter
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
-  let prevQuery = usePrevQueryParams(Object.fromEntries([...searchParams]))
   const [isFilterSelectionOpen, toggleFilterSelection] = useState(false)
   const [isExtendedFiltersOpen, toggleExtendedFilters] = useState(false)
   const [currentFilter, setCurrentFilter] = useState(null)
@@ -139,7 +122,7 @@ const AdvancedFilters = ({
       ...final
     }
     const model = getModel()
-    const field = getFilterOptions().find(item => item.name === currentFilter).field
+    const field = filters.find(item => item.name === currentFilter).field
     const apiResponse = await fetchSuggestions(model, field, queryParams);
     setSuggestions(apiResponse.suggestions)
   }
@@ -196,9 +179,9 @@ const AdvancedFilters = ({
     }
   }, [searchText])
 
-  const filterOptions = getFilterOptions(showPublisherFilter).filter(
+  const filterOptions = filters?.filter(
     (item) => !!item.enabled
-  );
+  ) || [];
 
   return (
     <AdvancedFilterContainer ref={containerRef} className={className}>
