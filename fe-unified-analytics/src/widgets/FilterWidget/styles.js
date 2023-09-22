@@ -48,6 +48,7 @@ export const Options = styled.div`
 `;
 export const Option = styled.div`
   display: flex;
+  justify-content: space-between;
   gap: 0.7rem;
   color: #374151;
   font-weight: 500;
@@ -74,4 +75,10 @@ export const EmptyContainer = styled.div`
 export const Body = styled.div`
   flex-grow: 1;
   overflow-y: auto;
+`;
+
+export const DragAndDropIconContainer = styled.div`
+  cursor: ${(props) => (props.isDragging ? "grabbing" : "grab")};
+  display: ${(props) => (props.shouldShow ? "flex" : "none")};
+  align-items: center;
 `;

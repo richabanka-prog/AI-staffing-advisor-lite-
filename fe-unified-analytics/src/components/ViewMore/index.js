@@ -226,6 +226,7 @@ const ViewMore = ({
             config={dbDetails?.filtersConfig}
             filters={filterWidgetFilters}
             onFilterChange={onFilterChange}
+            dashboardKey={dbDetails?.dashboardKey}
           />
         )}
       </FilterContainer>
