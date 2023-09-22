@@ -20,7 +20,7 @@ import Modal from "../common/Modal";
 import Dialog from "../common/Dialog"
 import ViewMore from "../ViewMore";
 
-import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, LOOKER_FILTER_KEYS, formatDate } from "../../constants/AppConstants";
+import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, HOME_DASHBOARD_VIEW, LOOKER_FILTER_KEYS, formatDate } from "../../constants/AppConstants";
 import { parseFilterExpressions } from "../../utils/helpers"
 
 const getAdvancedFilterOptions = (showPublisherFilter) => [
@@ -154,6 +154,7 @@ function MainContent({
       />
       <AdvancedFilters
         filters={getAdvancedFilterOptions(showPublisherFilter)}
+        view={HOME_DASHBOARD_VIEW}
         onChange={handleFilterSelection}
         value={advancedFilters}
         showPublisherFilter={showPublisherFilter}

@@ -11,7 +11,7 @@ import {
   CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS,
   JOB_PERFORMANCE_GLOBAL_FILTERS,
   CAMPAIGN_PERFORMANCE_VIEW,
-  JOB_PERFORMANCE_VIEW
+  JOB_PERFORMANCE_VIEW,
 } from "../../constants/ReportsConstants"
 import { buildPayload as buildCampaignPayload } from "./CampaignPerformance/helpers";
 import { buildPayload as buildJobPayload } from "./JobPerformance/helpers";

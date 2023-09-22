@@ -235,20 +235,6 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
   // }
 ]
 
-export const JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS = [
-  { key: "Campaign name", filter: "campaign_info.campaign_name" },
-  { key: "Job group name", filter: "jg_info.job_group_name" },
-  { key: "Publisher name", filter: "job_performance_report.publisher_name" },
-  { key: "Publisher type", filter: "job_performance_report.publisher_bid_type" },
-]
-
-export const PERFORMANCE_REPORT_ADVANCED_FILTERS = [
-  { key: "Campaign name", filter: "campaign_info.campaign_name" },
-  { key: "Job group name", filter: "jg_info.job_group_name" },
-  { key: "Publisher name", filter: "entity_performance.publisher_name" },
-  { key: "Publisher type", filter: "entity_performance.publisher_bid_type" },
-]
-
 export const CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS = {
   dimensions: [
     {

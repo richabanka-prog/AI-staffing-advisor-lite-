@@ -1,7 +1,9 @@
 
-import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from '../../../constants/AppConstants';
 import {
-  JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
+  LOOKER_FILTER_KEYS,
+  UNIFIED_ANALYTICS_ORIGIN,
+} from '../../../constants/AppConstants';
+import {
   JOB_PERFORMANCE_GLOBAL_FILTERS,
   UNIFIED_ANALYTICS_REPORT_MODEL,
   JOB_PERFORMANCE_VIEW,
@@ -20,8 +22,12 @@ const parseAdvancedFilters = (filters, advancedFilters) => {
   const payload = {}
   if (!advancedFilters) return payload
   advancedFilters.forEach(item => {
-    if (!!filters?.[item.field]) {
-      payload[item.field] = filters[item.field]
+    if (!!filters?.[item?.filterKey]) {
+      payload[item.filterKey] = filters[item.filterKey]
+    } else {
+      if (!!filters?.[item.field]) {
+        payload[item.field] = filters[item.field]
+      }
     }
   })
   return payload

@@ -96,3 +96,11 @@ export const getCIFFields = (clientId) => {
     },
   });
 }
+
+export const getSuggestionsFromQuery = (payload) => {
+  return lookerApiClient.post("queries/run/json", payload, {
+    headers: {
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+    },
+  });
+};

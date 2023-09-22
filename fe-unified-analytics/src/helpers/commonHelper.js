@@ -5,7 +5,8 @@ import {
   getEntityCount,
   getReportsMetrics,
   getSuggestions,
-  getLookerAccessToken
+  getLookerAccessToken,
+  getSuggestionsFromQuery
 } from "../services/apis";
 
 export const getFormattedDate = (date) => {
@@ -101,9 +102,9 @@ export const fetchReportsMetrics = async (payload) => {
   }
 }
 
-export const fetchSuggestions = async (model, field, params) => {
+export const fetchSuggestions = async (payload) => {
   try {
-    const apiResponse = await getSuggestions(model, field, params);
+    const apiResponse = await getSuggestionsFromQuery(payload);
     return apiResponse?.data;
   } catch (error) {
     console.log("error", error);

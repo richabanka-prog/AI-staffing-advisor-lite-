@@ -32,18 +32,20 @@ import JobPerformanceReport from './JobPerformance';
 
 import {
   PERFORMANCE_REPORTS_DIMENSION_OPTIONS,
-  PERFORMANCE_REPORT_ADVANCED_FILTERS,
   JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS,
-  JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
   CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS,
   JOB_PERFORMANCE_GLOBAL_FILTERS,
   CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS,
   JOB_PERFORMANCE_COLUMN_DEFAULTS,
+  CAMPAIGN_PERFORMANCE_VIEW,
+  JOB_PERFORMANCE_VIEW,
 } from "../../constants/ReportsConstants"
 
 import {
   LOOKER_FILTER_KEYS,
   DATE_OPTIONS,
+  PERFORMANCE_REPORT_ADVANCED_FILTERS,
+  JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
   formatDate
 } from '../../constants/AppConstants';
 import { parseFilterExpressions } from "../../utils/helpers"
@@ -155,8 +157,8 @@ const Reports = ({
     if (selectedTab === TABS[1].title) {
       const filterKeyMap = [
         ...JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
-        ...Object.entries(cifFields || {}).map(([key, value]) => ({ key, filter: value })),
-        ...getJobFields().map(item => ({ key: item.name, filter: item.field }))
+        ...getJobFields().map(item => ({ key: item.name, filter: item.field })),
+        ...dimensions?.[0]?.options.slice(2).map(item => ({ key: item.name, filter: item.key })),
       ]
       if (!!filters?.length) {
         const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, filterKeyMap) }), {})
@@ -272,15 +274,16 @@ const Reports = ({
 
   const advancedFilterOptions = useMemo(() => {
     const cifs = Object.entries(cifFields || {})
-    if (!cifs?.length || (selectedTab === TABS[0].title)) {
+    if (!cifs?.length || (selectedTab === TABS[0].title) || !dimensions?.length || (dimensions[0].options.length <= 2)) {
       return getAdvancedFilterOptions(showPublisherFilter)
     }
+
     return [
       ...getAdvancedFilterOptions(showPublisherFilter),
       ...getJobFields(),
-      ...cifs.map(([key, value]) => ({ id: key, enabled: true, name: key, field: value }))
+      ...dimensions?.[0]?.options?.slice(2).map(item => ({ ...item, enabled: true, field: item.key })),
     ]
-  }, [showPublisherFilter, cifFields, selectedTab])
+  }, [showPublisherFilter, dimensions, cifFields, selectedTab])
 
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
@@ -415,6 +418,8 @@ const Reports = ({
           <LeftFilters>
             <AdvancedFilters
               filters={advancedFilterOptions}
+              view={selectedTab === TABS[0].title ? CAMPAIGN_PERFORMANCE_VIEW : JOB_PERFORMANCE_VIEW}
+              cifDimensions={dimensions?.[0]?.options.slice(2)}
               onChange={handleFilterSelection}
               showPublisherFilter={showPublisherFilter}
               value={advancedFilters}

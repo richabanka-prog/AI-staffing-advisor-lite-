@@ -11,15 +11,13 @@ import FilterLabel from '../common/FilterLabel';
 import SearchFilter from '../common/SearchFilter';
 import AutocompleteSearch from '../common/AutocompleteSearch';
 import MultiSelect from '../common/Multiselect';
-import { PUBLISHER_TYPES, LOOKER_FILTER_KEYS, STRING_SEPARATOR, UNIFIED_ANALYTICS_SUGGESTIONS_MODEL, UNIFIED_ANALYTICS_ORIGIN } from '../../constants/AppConstants';
+import {
+  PUBLISHER_TYPES,
+  STRING_SEPARATOR,
+  VIEW_ADVANCEDFILTERS_MAP
+} from '../../constants/AppConstants';
 import { fetchSuggestions } from '../../helpers/commonHelper';
-
-const GLOBAL_FILTERS_SUGGESTIONS_MAP = {
-  [LOOKER_FILTER_KEYS.AGENCY_ID]: "f[view_combined_event.agencyid]",
-  [LOOKER_FILTER_KEYS.CLIENT_ID]: "f[view_combined_event.clientid]",
-  [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "f[view_combined_event.campaignid]",
-  [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "f[view_combined_event.jobgroupid]",
-}
+import { buildPayload, parseSuggestions } from './helpers';
 
 const EXTENDED_FILTERS = [
   { title: "is" },
@@ -30,21 +28,16 @@ const EXTENDED_FILTERS = [
   { title: "ends with" },
 ]
 
-const getModel = () => {
-  const model =
-    UNIFIED_ANALYTICS_SUGGESTIONS_MODEL[window.location.origin] ||
-    UNIFIED_ANALYTICS_SUGGESTIONS_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
-  return model;
-};
-
 const AdvancedFilters = ({
   filters,
+  view,
+  cifDimensions,
   className,
   disabled,
   value,
   onChange,
 }) => {
-  let [searchParams, setSearchParams] = useSearchParams();
+  let [searchParams] = useSearchParams();
   const [isFilterSelectionOpen, toggleFilterSelection] = useState(false)
   const [isExtendedFiltersOpen, toggleExtendedFilters] = useState(false)
   const [currentFilter, setCurrentFilter] = useState(null)
@@ -105,26 +98,25 @@ const AdvancedFilters = ({
 
   async function getSuggestions(search) {
     const params = Object.fromEntries([...searchParams]);
-    const {
-      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
-      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
-      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
-      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
-    } = params || {};
-    const final = {
-      ...(!!agencyId && { [GLOBAL_FILTERS_SUGGESTIONS_MAP[LOOKER_FILTER_KEYS.AGENCY_ID]]: agencyId }),
-      ...(!!clientId && { [GLOBAL_FILTERS_SUGGESTIONS_MAP[LOOKER_FILTER_KEYS.CLIENT_ID]]: clientId }),
-      ...(!!campaignId && { [GLOBAL_FILTERS_SUGGESTIONS_MAP[LOOKER_FILTER_KEYS.CAMPAIGN_ID]]: campaignId }),
-      ...(!!jobGroupId && { [GLOBAL_FILTERS_SUGGESTIONS_MAP[LOOKER_FILTER_KEYS.JOB_GROUP_ID]]: jobGroupId }),
+    let field = "", filterKey = ""
+    field = filters?.find(item => item.name === currentFilter)?.field
+    if (field.includes("cif")) {
+      const opt = cifDimensions.find(item => item.id === currentFilter)
+      field = opt.key
+      filterKey = opt.filterKey
+    } else {
+      filterKey = field
     }
-    const queryParams = {
-      term: search,
-      ...final
-    }
-    const model = getModel()
-    const field = filters.find(item => item.name === currentFilter).field
-    const apiResponse = await fetchSuggestions(model, field, queryParams);
-    setSuggestions(apiResponse.suggestions)
+    const payload = buildPayload({
+      filters: params,
+      view,
+      parserMap: VIEW_ADVANCEDFILTERS_MAP[view],
+      field,
+      filterKey,
+      term: search
+    })
+    const apiResponse = await fetchSuggestions(payload);
+    setSuggestions(parseSuggestions(apiResponse, field))
   }
 
   const handleLabelClick = (item, index) => {

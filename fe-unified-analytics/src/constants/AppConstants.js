@@ -17,6 +17,10 @@ import {
 export const STRING_SEPARATOR = "$$$"
 export const API_CACHE_STALE_TIME = 30000
 
+export const CAMPAIGN_PERFORMANCE_VIEW = "entity_performance"
+export const JOB_PERFORMANCE_VIEW = "job_performance"
+export const HOME_DASHBOARD_VIEW = "view_combined_event"
+
 export const formatDate = (date, type) => {
   const month =
     date.getMonth() + 1 <= 9 ? `0${date.getMonth() + 1}` : date.getMonth() + 1;
@@ -1075,3 +1079,41 @@ export const EXCHANGE_VISIBILITY = {
   NA: "NA",
   OPEN: "OPEN",
 };
+
+export const JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS = [
+  { key: "Campaign name", filter: "campaign_info.campaign_name" },
+  { key: "Job group name", filter: "jg_info.job_group_name" },
+  { key: "Publisher name", filter: "job_performance_report.publisher_name" },
+  { key: "Publisher type", filter: "job_performance_report.publisher_bid_type" },
+]
+
+export const PERFORMANCE_REPORT_ADVANCED_FILTERS = [
+  { key: "Campaign name", filter: "campaign_info.campaign_name" },
+  { key: "Job group name", filter: "jg_info.job_group_name" },
+  { key: "Publisher name", filter: "entity_performance.publisher_name" },
+  { key: "Publisher type", filter: "entity_performance.publisher_bid_type" },
+]
+
+export const CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS = {
+  AGENCY_ID: "entity_performance.agency_id",
+  CLIENT_ID: "entity_performance.client_id",
+  CAMPAIGN_ID: "entity_performance.campaign_id",
+  JOB_GROUP_ID: "entity_performance.job_group_id",
+  CURRENCY_RATE: "entity_performance.currency_rate",
+  DATE: "entity_performance.event_published_date"
+}
+
+export const JOB_PERFORMANCE_GLOBAL_FILTERS = {
+  AGENCY_ID: "job_performance.agency_id",
+  CLIENT_ID: "job_performance.client_id",
+  CAMPAIGN_ID: "job_performance.campaign_id",
+  JOB_GROUP_ID: "job_performance.job_group_id",
+  CURRENCY_RATE: "job_performance.currency_rate",
+  DATE: "job_performance.event_published_date"
+}
+
+export const VIEW_ADVANCEDFILTERS_MAP = {
+  [CAMPAIGN_PERFORMANCE_VIEW]: CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS,
+  [JOB_PERFORMANCE_VIEW]: JOB_PERFORMANCE_GLOBAL_FILTERS,
+  [HOME_DASHBOARD_VIEW]: LOOKER_FILTER_KEYS
+}
