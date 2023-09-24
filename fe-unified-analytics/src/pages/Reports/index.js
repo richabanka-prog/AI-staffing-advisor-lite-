@@ -158,7 +158,7 @@ const Reports = ({
       const filterKeyMap = [
         ...JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
         ...getJobFields().map(item => ({ key: item.name, filter: item.field })),
-        ...dimensions?.[0]?.options.slice(2).map(item => ({ key: item.name, filter: item.key })),
+        ...dimensions?.[3]?.options?.map(item => ({ key: item.name, filter: item.key })),
       ]
       if (!!filters?.length) {
         const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, filterKeyMap) }), {})
@@ -219,9 +219,12 @@ const Reports = ({
       if (tab?.title === TABS[0].title) {
         dimensions = tab?.dimensions || PERFORMANCE_REPORTS_DIMENSION_OPTIONS
       } else if (!!Object.entries(cifFields || {})?.length) {
-        const job = JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS.find(item => item.title === "Job")
         const cifs = Object.entries(cifFields).map(([key, value]) => ({ id: key, name: key, key: `job_performance.cif_${value.split("cif")[1]}`, filterKey: `job_performance.cif${value.split("cif")[1]}` }))
-        dimensions = [{ ...job, options: [...job.options, ...cifs] }, ...tab.dimensions.filter(item => item.title !== "Job")]
+        const jobAdditonalFields = {
+          title: "Job additional nodes",
+          options: cifs
+        }
+        dimensions = [...tab.dimensions.slice(0, 3), jobAdditonalFields, ...tab.dimensions.slice(3)]
       } else {
         dimensions = JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS
       }
@@ -274,14 +277,14 @@ const Reports = ({
 
   const advancedFilterOptions = useMemo(() => {
     const cifs = Object.entries(cifFields || {})
-    if (!cifs?.length || (selectedTab === TABS[0].title) || !dimensions?.length || (dimensions[0].options.length <= 2)) {
+    if (!cifs?.length || (selectedTab === TABS[0].title) || !dimensions?.length || (dimensions[3].options.length <= 2)) {
       return getAdvancedFilterOptions(showPublisherFilter)
     }
 
     return [
       ...getAdvancedFilterOptions(showPublisherFilter),
       ...getJobFields(),
-      ...dimensions?.[0]?.options?.slice(2).map(item => ({ ...item, enabled: true, field: item.key })),
+      ...dimensions?.[3]?.options?.map(item => ({ ...item, enabled: true, field: item.key })),
     ]
   }, [showPublisherFilter, dimensions, cifFields, selectedTab])
 
@@ -419,7 +422,7 @@ const Reports = ({
             <AdvancedFilters
               filters={advancedFilterOptions}
               view={selectedTab === TABS[0].title ? CAMPAIGN_PERFORMANCE_VIEW : JOB_PERFORMANCE_VIEW}
-              cifDimensions={dimensions?.[0]?.options.slice(2)}
+              cifDimensions={dimensions?.[3]?.options}
               onChange={handleFilterSelection}
               showPublisherFilter={showPublisherFilter}
               value={advancedFilters}
