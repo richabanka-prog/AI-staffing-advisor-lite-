@@ -51,6 +51,7 @@ import {
   useFetchJobPerformanceMetrics,
   useFetchCIFFields
 } from "../../api/reports";
+import PageNotFound from "../PageNotFound";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -377,7 +378,7 @@ function MainApp() {
               showPublisherFilter={showPublisherFilter}
               embedUrl={embedURL}
             />} />
-            <Route path="/*" element={<MainContent
+            <Route path="/" exact element={<MainContent
               embedURL={embedURL}
               lookerFilter={lookerFilter}
               localWidgetFilters={localWidgetFilters}
@@ -389,6 +390,7 @@ function MainApp() {
               dashboards={dashboards}
               setLookerFilter={setLookerFilter}
             />} />
+            <Route path="*" element={<PageNotFound />} />
           </Routes>
           {
             !isDataLoaded && (

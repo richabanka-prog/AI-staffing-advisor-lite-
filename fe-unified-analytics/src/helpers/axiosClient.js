@@ -63,6 +63,8 @@ userClient.interceptors.response.use(
   (error) => {
     if (error.response && error.response.status === 401) {
       logoutAndInvalidate();
+    } else if (error.response && error.response.status) {
+      window.location.href = window.location.origin + "/error";
     }
     return Promise.reject(error);
   }
