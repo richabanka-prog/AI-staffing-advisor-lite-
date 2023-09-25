@@ -20,7 +20,7 @@ import EmptyText from "../../components/common/EmptyText";
 import Button from "../../components/common/Button";
 import RadioButton from "../../components/common/RadioButton";
 import Title from "../../components/common/Title";
-import { dragAndDrop } from "../../assets/icons";
+import { activeDragAndDrop, dragAndDrop } from "../../assets/icons";
 import { HIRING_FUNNEL_CONFIG_HOME } from "../../constants/AppConstants";
 
 const FilterWidget = ({
@@ -313,6 +313,9 @@ const FilterWidget = ({
                               <Option
                                 key={option.displayValue}
                                 ref={provided.innerRef}
+                                className={
+                                  snapshot.isDragging ? "isDraging" : ""
+                                }
                                 {...provided.draggableProps}
                               >
                                 <Checkbox
@@ -341,7 +344,11 @@ const FilterWidget = ({
                                   shouldShow={isDragAndDropEnabled}
                                 >
                                   <img
-                                    src={dragAndDrop}
+                                    src={
+                                      snapshot.isDragging
+                                        ? activeDragAndDrop
+                                        : dragAndDrop
+                                    }
                                     alt="Drag and Drop icon"
                                   />
                                 </DragAndDropIconContainer>

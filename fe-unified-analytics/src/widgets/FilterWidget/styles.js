@@ -34,12 +34,14 @@ export const GroupContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  padding: 0.9rem 2rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
 `;
 export const GroupTitle = styled.div`
   color: #9fa6b2;
   font-weight: 400;
   font-size: 0.9rem;
+  padding: 0rem 2rem;
 `;
 export const Options = styled.div`
   display: flex;
@@ -53,6 +55,13 @@ export const Option = styled.div`
   color: #374151;
   font-weight: 500;
   font-size: 0.9rem;
+  padding: 0rem 2rem;
+
+  &.isDraging {
+    border: 0.5px solid var(--cool-gray-300, #e2e8f0);
+    background: #fff;
+    box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
+  }
 `;
 export const Input = styled.input`
   cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
