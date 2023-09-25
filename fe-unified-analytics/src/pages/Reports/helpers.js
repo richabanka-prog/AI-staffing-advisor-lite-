@@ -193,7 +193,7 @@ export const parseLookerFilters = (filters, type = "campaign") => {
   }
 }
 
-export const buildPayloadForDownload = (filters, columns, type = "campaign") => {
+export const buildPayloadForDownload = (filters, columns, type = "campaign", advancedFilters) => {
   const fields = [
     ...columns.dimensions.flatMap(item => item.options.map(opt => opt.key)),
     ...columns.metrics.map(item => item.key),
@@ -203,7 +203,7 @@ export const buildPayloadForDownload = (filters, columns, type = "campaign") => 
   if (type === "campaign") {
     payload = buildCampaignPayload(filters, columns)
   } else {
-    payload = buildJobPayload(filters, columns)
+    payload = buildJobPayload(filters, columns, advancedFilters)
     fields.push("job_performance.req_id")
   }
   payload = { ...payload, limit: -1, fields }

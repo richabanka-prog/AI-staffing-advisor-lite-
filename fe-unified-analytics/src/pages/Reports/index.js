@@ -160,43 +160,29 @@ const Reports = ({
         ...getJobFields().map(item => ({ key: item.name, filter: item.field })),
         ...dimensions?.[3]?.options?.map(item => ({ key: item.name, filter: item.key })),
       ]
-      if (!!filters?.length) {
-        const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, filterKeyMap) }), {})
-        console.log({ combined })
-        setLookFilters(lf => ({
-          ...lf,
-          ...combined
-        }))
-      } else {
-        setLookFilters(lf => {
-          const final = {}
-          for (let key in lf) {
-            if (!filterKeyMap.find(i => i.filter === key)) {
-              final[key] = lf[key]
-            }
+      const combined = filters?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, filterKeyMap) }), {})
+      setLookFilters(lf => {
+        const final = { ...combined }
+        for (let key in lf) {
+          if (!filterKeyMap.find(i => i.filter === key)) {
+            final[key] = lf[key]
           }
-          return final
-        })
-      }
+        }
+        console.log({ advancedFilters: final })
+        return final
+      })
     } else {
-      if (!!filters?.length) {
-        const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, PERFORMANCE_REPORT_ADVANCED_FILTERS) }), {})
-        console.log({ combined })
-        setLookFilters(lf => ({
-          ...lf,
-          ...combined
-        }))
-      } else {
-        setLookFilters(lf => {
-          const final = {}
-          for (let key in lf) {
-            if (!PERFORMANCE_REPORT_ADVANCED_FILTERS.find(i => i.filter === key)) {
-              final[key] = lf[key]
-            }
+      const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, PERFORMANCE_REPORT_ADVANCED_FILTERS) }), {})
+      setLookFilters(lf => {
+        const final = { ...combined }
+        for (let key in lf) {
+          if (!PERFORMANCE_REPORT_ADVANCED_FILTERS.find(i => i.filter === key)) {
+            final[key] = lf[key]
           }
-          return final
-        })
-      }
+        }
+        console.log({ advancedFilters: final })
+        return final
+      })
     }
   }
 
@@ -277,7 +263,7 @@ const Reports = ({
 
   const advancedFilterOptions = useMemo(() => {
     const cifs = Object.entries(cifFields || {})
-    if (!cifs?.length || (selectedTab === TABS[0].title) || !dimensions?.length || (dimensions[3].options.length <= 2)) {
+    if (!cifs?.length || (selectedTab === TABS[0].title) || !dimensions?.length || (!dimensions[3].options?.length)) {
       return getAdvancedFilterOptions(showPublisherFilter)
     }
 
@@ -374,7 +360,7 @@ const Reports = ({
       }
       setIsDownloadingReport(true);
       const type = selectedTab === TABS[0].title ? "campaign" : "job"
-      const payload = buildPayloadForDownload(lookFilters, colselections, type)
+      const payload = buildPayloadForDownload(lookFilters, colselections, type, advancedFilterOptions)
       const response = await getReportsDownloadUsingRunInlineQuery(payload);
       downloadCSV(response.data);
       setIsDownloadingReport(false);

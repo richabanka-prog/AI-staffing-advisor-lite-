@@ -70,7 +70,8 @@ export const Content = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  overflow-y: scroll;
+  /* overflow-y: scroll; */
+  overflow: visible;
 `
 export const WidgetContainer = styled.div`
   height: calc(100vh - 16rem);

@@ -103,7 +103,7 @@ const AdvancedFilters = ({
     if (field.includes("cif")) {
       const opt = cifDimensions.find(item => item.id === currentFilter)
       field = opt.key
-      filterKey = opt.filterKey
+      filterKey = opt.key
     } else {
       filterKey = field
     }
