@@ -147,7 +147,7 @@ const FilterWidget = ({
           ...config,
           options: data.map((item) => ({
             displayValue: item[config.metricTargetKey],
-            filterKey: item[config.filterTargetKey],
+            filterKey: item[config.metricTargetKey],
           })),
         };
       }
@@ -329,7 +329,7 @@ const FilterWidget = ({
                                   disabled={
                                     !selected.includes(option.displayValue) &&
                                     selected.length ===
-                                      filterConfig?.maxSelection
+                                    filterConfig?.maxSelection
                                   }
                                   onChange={() =>
                                     handleSelect(option.displayValue)
@@ -366,10 +366,10 @@ const FilterWidget = ({
         {!!data?.length && !filterConfig?.groups && !!filterConfig?.options && (
           <Options style={{ padding: "1rem 2rem" }}>
             {filterConfig.options.map((option) => (
-              <Option key={option.filterKey}>
+              <Option key={option.displayValue}>
                 {filterConfig?.inputType === "checkbox" ? (
                   <Checkbox
-                    id={option.filterKey}
+                    id={option.displayValue}
                     label={option.displayValue}
                     checked={selected.includes(option.filterKey)}
                     name={option.filterKey}

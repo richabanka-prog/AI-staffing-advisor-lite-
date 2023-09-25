@@ -184,7 +184,7 @@ export const constructDemographicChart = async (
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const value =
-          displayKey.toLowerCase() === "spend"
+          displayKey.toLowerCase().startsWith("spend")
             ? getFormattedAmount(this.point.value, currencyKey)
             : formatNumberThousandSeparatedWithoutCurrency(this.point.value);
         return renderToStaticMarkup(

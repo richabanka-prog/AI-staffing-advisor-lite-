@@ -28,7 +28,7 @@ const formatValueWithUnits = (value, currency, column, unitsConfig) => {
   }
   const title = column.title;
   const titleUnit = unitsConfig?.find(
-    (item) => item.name.toLocaleLowerCase() === title.toLocaleLowerCase()
+    (item) => title.toLocaleLowerCase().startsWith(item.name.toLocaleLowerCase())
   );
   const type = titleUnit?.type || column?.type;
   if (typeof value === "string" && type == "percentage") return <div className="Table__text right-aligned">{value}</div>;
@@ -126,7 +126,8 @@ const TableWidget = ({ data, config, filters, labels }) => {
         dataTargetKey: item.dataTargetKey,
         dataValueKey: item.dataValueKey,
         applyPrefix: item.applyPrefix,
-        type: item.type,
+        type: (config?.titleKey && item.type === "number") ? config?.units?.find(
+          (unit) => data[0][config.titleKey].value.toLocaleLowerCase().startsWith(unit.name.toLocaleLowerCase())).type : item.type,
       }));
     }
     if (config?.dynamicRows && !config?.columns?.length) {

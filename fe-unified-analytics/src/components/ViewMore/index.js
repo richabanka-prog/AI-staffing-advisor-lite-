@@ -61,7 +61,7 @@ const ViewMore = ({
   const getModel = () => {
     const model =
       UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
-      UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.PRE_PROD];
+      UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
     return model;
   };
 
@@ -73,16 +73,12 @@ const ViewMore = ({
     return filters;
   }, [dbDetails.filtersConfig]);
 
-  const getFields = (filterConfigKey) => {
+  const getFields = () => {
     const fields = [
       "filter_data.attributes",
-      "filter_data.view_more_filter_json",
-      "filter_data.keys"
+      "filter_data.attribute_group",
     ];
 
-    if (filterConfigKey === "hiringfunnel") {
-      fields.push("filter_data.conversion");
-    }
     return fields;
   };
 

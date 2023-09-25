@@ -171,7 +171,7 @@ export const TIME_DISTRIBUTION_CONFIG_HOME = {
   optionSelection: true,
   viewMore: true,
   options: [...TIME_DISTRIBUTION_OPTIONS],
-  timeSlotTargetKey: "view_tracking_event_click_meter.time_split",
+  timeSlotTargetKey: "combined_view.time_split",
   timeSlotValueKey: "value",
 };
 
@@ -697,7 +697,7 @@ export const COMPARE_FILTER_CONFIG = {
   getInitFiltersFromData: true,
   metricTargetKey: "filter_data.attributes",
   metricValueKey: "value",
-  filterTargetKey: "filter_data.keys",
+  filterTargetKey: "filter_data.attributes",
   filterValueKey: "value",
   filtersToUpdate: [
     {
@@ -770,7 +770,7 @@ export const TIME_DISTRIBUTION_CONFIG_VIEW_MORE = {
   timeSlotTargetKey: "combined_view.time_split",
   timeSlotValueKey: "value",
   metricTargetKey: "combined_view.dimension_1",
-  metricValueKey: "rendered",
+  metricValueKey: "value",
   lookerFilterKey: "popover.parameter_1"
 };
 
@@ -801,64 +801,66 @@ export const TIME_DISTRIBUTION_TABLE_CONFIG = {
   dynamicRows: false,
   dynamicColumns: false,
   dataTargetColumn: "combined_view.dimension_1",
+  titleKey: "combined_view.dimension_selected",
   currencyTargetKey: "combined_view.currency",
   currencyValueKey: "value",
   columns: [
     {
       title: "Time vs Day",
-      dataTargetKey: "view_tracking_event_click_meter.time_split",
+      dataTargetKey: "combined_view.time_split",
       dataValueKey: "value",
     },
     {
       title: "Sunday",
-      dataTargetKey: "Sun",
+      dataTargetKey: "Sunday|FIELD|6",
       dataValueKey: "value",
       applyPrefix: true,
       type: "number"
     },
     {
       title: "Monday",
-      dataTargetKey: "Mon",
+      dataTargetKey: "Monday|FIELD|0",
       dataValueKey: "value",
       applyPrefix: true,
       type: "number"
     },
     {
       title: "Tuesday",
-      dataTargetKey: "Tue",
+      dataTargetKey: "Tuesday|FIELD|1",
       dataValueKey: "value",
       applyPrefix: true,
       type: "number"
     },
     {
       title: "Wednesday",
-      dataTargetKey: "Wed",
+      dataTargetKey: "Wednesday|FIELD|2",
       dataValueKey: "value",
       applyPrefix: true,
       type: "number"
     },
     {
       title: "Thursday",
-      dataTargetKey: "Thu",
+      dataTargetKey: "Thursday|FIELD|3",
       dataValueKey: "value",
       applyPrefix: true,
       type: "number"
     },
     {
       title: "Friday",
-      dataTargetKey: "Fri",
+      dataTargetKey: "Friday|FIELD|4",
       dataValueKey: "value",
       applyPrefix: true,
       type: "number"
     },
     {
       title: "Saturday",
-      dataTargetKey: "Sat",
+      dataTargetKey: "Saturday|FIELD|5",
       dataValueKey: "value",
       applyPrefix: true,
       type: "number"
     },
   ],
+  units: [...UNITS_CONFIG],
 };
 
 export const GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG = {
@@ -916,24 +918,24 @@ export const GEOGRAPHIC_DISTRIBUTION_TABLE_CONFIG = {
   fillEmptyRows: true,
   dynamicColumns: true,
   dynamicRows: false,
-  currencyTargetKey: "normalised_loc_stats.currency",
+  currencyTargetKey: "view_normalised_tracking_event.currency",
   currencyValueKey: "value",
   columns: [
     {
       title: "State",
-      dataTargetKey: "normalised_loc_stats.joveo_state",
+      dataTargetKey: "view_normalised_tracking_event.joveo_state",
       dataValueKey: "value",
     },
     {
       title: "$$1",
-      dataTargetKey: "normalised_loc_stats.rational_distribution_dimension",
+      dataTargetKey: "view_normalised_tracking_event.dimension_1",
       dataValueKey: "value",
       type: "number"
     },
   ],
   lookerFilters: [
     {
-      name: "normalised_loc_stats.rational_distribution_parameter",
+      name: "view_normalised_tracking_event.rational_distribution_parameter",
     },
   ],
   units: [...UNITS_CONFIG],
