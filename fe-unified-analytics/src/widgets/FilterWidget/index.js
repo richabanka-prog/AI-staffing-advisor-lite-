@@ -364,7 +364,7 @@ const FilterWidget = ({
             </GroupContainer>
           ))}
         {!!data?.length && !filterConfig?.groups && !!filterConfig?.options && (
-          <Options style={{ padding: "1rem 2rem" }}>
+          <Options>
             {filterConfig.options.map((option) => (
               <Option key={option.displayValue}>
                 {filterConfig?.inputType === "checkbox" ? (
