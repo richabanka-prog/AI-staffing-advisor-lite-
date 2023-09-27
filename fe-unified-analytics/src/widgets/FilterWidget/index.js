@@ -265,7 +265,7 @@ const FilterWidget = ({
           }
         });
       });
-      setSelected(final.map((item) => item.filterKey));
+      setSelected(final);
     }
   };
 
