@@ -3,7 +3,9 @@ import { useSearchParams } from 'react-router-dom';
 
 import {
   AdvancedFilterContainer,
-  MoreFilter
+  MoreFilter,
+  FilterContainer,
+  FilterIcon
 } from './styles'
 import filter from '../../assets/icons/filter.svg'
 
@@ -128,7 +130,7 @@ const AdvancedFilters = ({
 
   const getPosition = () => {
     const nodes = [...containerRef.current?.childNodes]
-    return `${nodes[clickedLabelIndex + 1].offsetLeft}px`
+    return `${nodes[clickedLabelIndex].offsetLeft}px`
   }
 
   useEffect(() => {
@@ -164,7 +166,7 @@ const AdvancedFilters = ({
       } finally {
       }
     };
-    if (searchText.length >= 2) {
+    if (searchText.length >= 1) {
       console.log("getting suggestions for ", searchText)
       toggleLoading(true)
       fetchData(searchText);
@@ -176,83 +178,85 @@ const AdvancedFilters = ({
   ) || [];
 
   return (
-    <AdvancedFilterContainer ref={containerRef} className={className}>
-      <img src={filter} alt="filter" />
-      {
-        filtersToDisplay?.map((item, index) => (
-          <FilterLabel
-            key={item.key}
-            label={`${item.key} ${item.matcher}`}
-            text={item.value}
-            disabled={disabled}
-            onClick={() => handleLabelClick(item, index)}
-            onRemove={() => handleRemoveFilter(item)}
-          />
-        ))
-      }
-      {
-        (selectedFilters.length !== filterOptions.length) && (
-          <MoreFilter
-            active={isFilterSelectionOpen || isExtendedFiltersOpen}
-            disabled={disabled}
-            onClick={() => {
-              if (!disabled) {
-                toggleFilterSelection(true)
-                setClickedLabelIndex(selectedFilters.length)
-                setClickedLabel(null)
-              }
-            }}>
-            + More filters
-          </MoreFilter>
-        )
-      }
-      {
-        isFilterSelectionOpen && (
-          <SearchFilter
-            options={filterOptions.filter(item => !selectedFilters.find(i => i.key === item.name))}
-            style={{ left: getPosition() }}
-            idKey="id"
-            valueKey="name"
-            className="SearchFilter"
-            placeholder="Search filter"
-            onSelect={handleFilterSelection}
-            onClose={() => toggleFilterSelection(false)}
-          />
-        )
-      }
-      {
-        isExtendedFiltersOpen && (
-          currentFilter !== "Publisher type"
-            ?
-            <AutocompleteSearch
-              suggestions={suggestions}
-              title={currentFilter}
-              style={{ left: getPosition() }}
-              filters={EXTENDED_FILTERS}
-              selected={clickedLabel}
-              className="ExtendedFilter"
-              isLoading={isLoading}
-              onClose={() => {
-                toggleExtendedFilters(false)
-              }}
-              onSubmit={handleExtendedFilterSelection}
-              onTextChange={(text) => setSearchText(text)}
+    <AdvancedFilterContainer className={className}>
+      <FilterIcon src={filter} alt="filter" />
+      <FilterContainer ref={containerRef}>
+        {
+          filtersToDisplay?.map((item, index) => (
+            <FilterLabel
+              key={item.key}
+              label={`${item.key} ${item.matcher}`}
+              text={item.value}
+              disabled={disabled}
+              onClick={() => handleLabelClick(item, index)}
+              onRemove={() => handleRemoveFilter(item)}
             />
-            :
-            <MultiSelect
-              title={currentFilter}
-              className="Multiselect"
-              options={PUBLISHER_TYPES}
+          ))
+        }
+        {
+          (selectedFilters.length !== filterOptions.length) && (
+            <MoreFilter
+              active={isFilterSelectionOpen || isExtendedFiltersOpen}
+              disabled={disabled}
+              onClick={() => {
+                if (!disabled) {
+                  toggleFilterSelection(true)
+                  setClickedLabelIndex(selectedFilters.length)
+                  setClickedLabel(null)
+                }
+              }}>
+              + More filters
+            </MoreFilter>
+          )
+        }
+        {
+          isFilterSelectionOpen && (
+            <SearchFilter
+              options={filterOptions.filter(item => !selectedFilters.find(i => i.key === item.name))}
               style={{ left: getPosition() }}
-              selected={publisherSelections}
-              onSubmit={handlePublisherSelection}
-              onClose={() => {
-                toggleExtendedFilters(false)
-              }}
-              placeholder="Search publishers"
+              idKey="id"
+              valueKey="name"
+              className="SearchFilter"
+              placeholder="Search filter"
+              onSelect={handleFilterSelection}
+              onClose={() => toggleFilterSelection(false)}
             />
-        )
-      }
+          )
+        }
+        {
+          isExtendedFiltersOpen && (
+            currentFilter !== "Publisher type"
+              ?
+              <AutocompleteSearch
+                suggestions={suggestions}
+                title={currentFilter}
+                style={{ left: getPosition() }}
+                filters={EXTENDED_FILTERS}
+                selected={clickedLabel}
+                className="ExtendedFilter"
+                isLoading={isLoading}
+                onClose={() => {
+                  toggleExtendedFilters(false)
+                }}
+                onSubmit={handleExtendedFilterSelection}
+                onTextChange={(text) => setSearchText(text)}
+              />
+              :
+              <MultiSelect
+                title={currentFilter}
+                className="Multiselect"
+                options={PUBLISHER_TYPES}
+                style={{ left: getPosition() }}
+                selected={publisherSelections}
+                onSubmit={handlePublisherSelection}
+                onClose={() => {
+                  toggleExtendedFilters(false)
+                }}
+                placeholder="Search publishers"
+              />
+          )
+        }
+      </FilterContainer>
     </AdvancedFilterContainer>
   );
 }
