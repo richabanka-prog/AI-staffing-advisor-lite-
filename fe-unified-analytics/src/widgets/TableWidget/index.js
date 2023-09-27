@@ -87,6 +87,19 @@ const getCellData = (row, cell, config) => {
   )
 }
 
+const getColumnHeadType = (column, config, data) => {
+  if (config?.titleKey) {
+    if (column?.type === "number") {
+      const unit = config?.units?.find(unit => data[0][config.titleKey].value.toLocaleLowerCase().startsWith(unit.name.toLocaleLowerCase()))
+      if (!!unit) {
+        return unit.type
+      }
+      return "number"
+    }
+  }
+  return column?.type
+}
+
 const TableWidget = ({ data, config, filters, labels }) => {
   const [page, setPage] = useState(1);
 
@@ -126,8 +139,7 @@ const TableWidget = ({ data, config, filters, labels }) => {
         dataTargetKey: item.dataTargetKey,
         dataValueKey: item.dataValueKey,
         applyPrefix: item.applyPrefix,
-        type: (config?.titleKey && item.type === "number") ? config?.units?.find(
-          (unit) => data[0][config.titleKey].value.toLocaleLowerCase().startsWith(unit.name.toLocaleLowerCase())).type : item.type,
+        type: getColumnHeadType(item, config, data)
       }));
     }
     if (config?.dynamicRows && !config?.columns?.length) {
