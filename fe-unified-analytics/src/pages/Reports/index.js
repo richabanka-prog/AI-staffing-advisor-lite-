@@ -262,22 +262,22 @@ const Reports = ({
   }, [columnsSelected])
 
   const advancedFilterOptions = useMemo(() => {
-    if (selectedTab === TABS[0].title) {
-      return getAdvancedFilterOptions(showPublisherFilter)
-    }
-    const cifs = Object.entries(cifFields || {})
+    if (selectedTab === TABS[1].title) {
+      const cifs = Object.entries(cifFields || {})
 
-    let jobFilters = [
-      ...getAdvancedFilterOptions(showPublisherFilter),
-      ...getJobFields()
-    ]
-    if (!!cifs?.length) {
-      jobFilters = [
-        ...jobFilters,
-        ...dimensions?.[3]?.options?.map(item => ({ ...item, enabled: true, field: item.key })),
+      let jobFilters = [
+        ...getAdvancedFilterOptions(showPublisherFilter),
+        ...getJobFields()
       ]
+      if (!!cifs?.length) {
+        jobFilters = [
+          ...jobFilters,
+          ...dimensions?.[3]?.options?.map(item => ({ ...item, enabled: true, field: item.key })),
+        ]
+      }
+      return jobFilters
     }
-    return jobFilters
+    return getAdvancedFilterOptions(showPublisherFilter)
   }, [showPublisherFilter, dimensions, cifFields, selectedTab])
 
   useEffect(() => {
