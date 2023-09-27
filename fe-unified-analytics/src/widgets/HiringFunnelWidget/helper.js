@@ -120,7 +120,7 @@ export const constructFunnelChart = (data) => {
 
   return {
     chart: {
-      height: 310,
+      height: 230,
       margin: 0,
     },
     title: {
@@ -134,7 +134,7 @@ export const constructFunnelChart = (data) => {
     },
     yAxis: {
       visible: false,
-      min: 0 - seriesMaxValue * 0.66,
+      min: 0 - seriesMaxValue / 20,
       legend: {
         enabled: false,
       },
@@ -181,6 +181,8 @@ export const isNullData = (data, config) => {
       ]
   );
 
-  const allValuesNull = funnelValues.every((value) => value === 0 || value === null || value === undefined);
+  const allValuesNull = funnelValues.every(
+    (value) => value === 0 || value === null || value === undefined
+  );
   return allValuesNull;
 };
