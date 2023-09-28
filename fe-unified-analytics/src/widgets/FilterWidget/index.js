@@ -48,14 +48,14 @@ const FilterWidget = ({
       filterConfig.groups.forEach((item) => {
         item.options.forEach((option) => {
           if (selected.includes(option.displayValue)) {
-            final.push(option);
+            final.push(option.displayValue);
           }
         });
       });
     } else {
       filterConfig.options.forEach((item) => {
         if (selected.includes(item.displayValue)) {
-          final.push(item);
+          final.push(item.displayValue);
         }
       });
     }
@@ -64,22 +64,23 @@ const FilterWidget = ({
         let payload = null;
         if (filterConfig.combineFilterValues) {
           payload = {
-            [filterConfig.filtersToUpdate[0].name]: final
-              .map((item) => item.displayValue)
-              .join(","),
+            [filterConfig.filtersToUpdate[0].name]: final.join(","),
           };
         } else {
           payload = {
             ...filterConfig.filtersToUpdate.reduce(
               (acc, lf, index) => ({
                 ...acc,
-                [lf.name]: final[index].displayValue,
+                [lf.name]: final[index],
               }),
               {}
             ),
           };
         }
-        setFiltersAfterApply(final.map((item) => item.displayValue));
+        if (dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey) {
+          payload['sort_order'] = final.join(",");
+        }
+        setFiltersAfterApply(final);
         onFilterChange(payload);
       }
     }
@@ -155,10 +156,12 @@ const FilterWidget = ({
           let payload = null;
           if (filterConfig?.combineFilterValues) {
             payload = {
-              [filterConfig?.filtersToUpdate[0].name]: final
-                .join(","),
+              [filterConfig?.filtersToUpdate[0].name]: final.join(","),
             };
             setFiltersAfterApply(final);
+          }
+          if (dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey) {
+            payload['sort_order'] = final.join(",");
           }
           onFilterChange(payload);
         }
@@ -176,7 +179,7 @@ const FilterWidget = ({
         filters.includes(item.toLowerCase())
       );
       setSelected(initFilters);
-      setFiltersAfterApply(initFilters)
+      setFiltersAfterApply(initFilters);
       console.timeEnd("perf::filter-start");
     }
   }, [
@@ -299,6 +302,7 @@ const FilterWidget = ({
                                 <Option
                                   key={option.displayValue}
                                   ref={provided.innerRef}
+                                  isHiringFunnelViewMore={isDragAndDropEnabled}
                                   className={
                                     snapshot.isDragging ? "isDraging" : ""
                                   }
@@ -343,6 +347,7 @@ const FilterWidget = ({
                                 <Option
                                   key={option.displayValue}
                                   ref={provided.innerRef}
+                                  isRadioType={true}
                                 >
                                   <RadioButton
                                     id={option.displayValue}
@@ -357,7 +362,9 @@ const FilterWidget = ({
                                         filterConfig?.maxSelection
                                     }
                                     onChange={() =>
-                                      handleRadioButtonSelect(option.displayValue)
+                                      handleRadioButtonSelect(
+                                        option.displayValue
+                                      )
                                     }
                                   />
                                 </Option>
