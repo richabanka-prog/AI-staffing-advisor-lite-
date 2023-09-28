@@ -790,7 +790,7 @@ export const TIME_DISTRIBUTION_METRICS_FILTER_CONFIG = {
   ],
   defaultFilters: [
     {
-      name: "spend",
+      name: "Spend",
     },
   ],
 };
