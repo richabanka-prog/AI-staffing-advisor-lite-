@@ -13,6 +13,7 @@ import {
   EmptyContainer,
   Body,
   DragAndDropIconContainer,
+  BlankLine,
 } from "./styles";
 
 import Checkbox from "../../components/common/Checkbox";
@@ -53,7 +54,7 @@ const FilterWidget = ({
       });
     } else {
       filterConfig.options.forEach((item) => {
-        if (selected.includes(item.filterKey)) {
+        if (selected.includes(item.displayValue)) {
           final.push(item);
         }
       });
@@ -64,7 +65,7 @@ const FilterWidget = ({
         if (filterConfig.combineFilterValues) {
           payload = {
             [filterConfig.filtersToUpdate[0].name]: final
-              .map((item) => item.filterKey)
+              .map((item) => item.displayValue)
               .join(","),
           };
         } else {
@@ -72,13 +73,13 @@ const FilterWidget = ({
             ...filterConfig.filtersToUpdate.reduce(
               (acc, lf, index) => ({
                 ...acc,
-                [lf.name]: final[index].filterKey,
+                [lf.name]: final[index].displayValue,
               }),
               {}
             ),
           };
         }
-        setFiltersAfterApply(final.map((item) => item.filterKey));
+        setFiltersAfterApply(final.map((item) => item.displayValue));
         onFilterChange(payload);
       }
     }
@@ -93,7 +94,6 @@ const FilterWidget = ({
   };
 
   const onReset = () => {
-    console.log("filtersAfterApply, selected", filtersAfterApply, selected);
     setSelected(filtersAfterApply);
   };
 
@@ -147,7 +147,7 @@ const FilterWidget = ({
           ...config,
           options: data.map((item) => ({
             displayValue: item[config.metricTargetKey],
-            filterKey: item[config.metricTargetKey],
+            filterKey: item[config.filterTargetKey],
           })),
         };
       }
@@ -182,10 +182,10 @@ const FilterWidget = ({
           if (filterConfig?.combineFilterValues) {
             payload = {
               [filterConfig?.filtersToUpdate[0].name]: final
-                .map((item) => item.filterKey)
+                .map((item) => item.displayValue)
                 .join(","),
             };
-            setFiltersAfterApply(final.map((item) => item.filterKey));
+            setFiltersAfterApply(final.map((item) => item.displayValue));
           }
           onFilterChange(payload);
         }
@@ -193,9 +193,9 @@ const FilterWidget = ({
     }
     if (!!filterConfig?.getInitFiltersFromData && !!filterConfig?.options) {
       const initFilters = filterConfig.options.filter((item) =>
-        filters.includes(item.filterKey)
+        filters.includes(item.displayValue.toLowerCase())
       );
-      setSelected(initFilters.map((i) => i.filterKey));
+      setSelected(initFilters.map((i) => i.displayValue));
       console.timeEnd("perf::filter-start");
     }
   }, [
@@ -216,11 +216,11 @@ const FilterWidget = ({
     return initialFiltersString === selectedFiltersString;
   }, [selected, filtersAfterApply]);
 
-  const isPreSelectedItem = (filterKey) => {
+  const isPreSelectedItem = (displayValue) => {
     if (!filtersAfterApply) {
       return false;
     }
-    return filtersAfterApply.includes(filterKey);
+    return filtersAfterApply.includes(displayValue);
   };
 
   const onDragEnd = (result, key) => {
@@ -261,7 +261,7 @@ const FilterWidget = ({
       filterConfig.groups.forEach((item) => {
         item.options.forEach((option) => {
           if (selected.includes(option.displayValue)) {
-            final.push(option);
+            final.push(option.displayValue);
           }
         });
       });
@@ -280,6 +280,7 @@ const FilterWidget = ({
           <Selection>{filterConfig.selectionText}</Selection>
         )}
       </Header>
+      {data?.length && filterConfig.inputType === "checkbox" && <BlankLine />}
       {!data?.length && (
         <EmptyContainer>
           <EmptyText />
@@ -313,6 +314,7 @@ const FilterWidget = ({
                               <Option
                                 key={option.displayValue}
                                 ref={provided.innerRef}
+                                isHiringFunnelViewMore={isDragAndDropEnabled}
                                 className={
                                   snapshot.isDragging ? "isDraging" : ""
                                 }
@@ -329,13 +331,13 @@ const FilterWidget = ({
                                   disabled={
                                     !selected.includes(option.displayValue) &&
                                     selected.length ===
-                                    filterConfig?.maxSelection
+                                      filterConfig?.maxSelection
                                   }
                                   onChange={() =>
                                     handleSelect(option.displayValue)
                                   }
                                   isPreSelected={isPreSelectedItem(
-                                    option.filterKey
+                                    option.displayValue
                                   )}
                                 />
                                 <DragAndDropIconContainer
@@ -371,26 +373,28 @@ const FilterWidget = ({
                   <Checkbox
                     id={option.displayValue}
                     label={option.displayValue}
-                    checked={selected.includes(option.filterKey)}
-                    name={option.filterKey}
+                    checked={selected.includes(option.displayValue)}
+                    name={option.displayValue}
                     disabled={
-                      !selected.includes(option.filterKey) &&
+                      !selected.includes(option.displayValue) &&
                       selected.length === filterConfig?.maxSelection
                     }
-                    onChange={() => handleSelect(option.filterKey)}
-                    isPreSelected={isPreSelectedItem(option.filterKey)}
+                    onChange={() => handleSelect(option.displayValue)}
+                    isPreSelected={isPreSelectedItem(option.displayValue)}
                   />
                 ) : (
                   <RadioButton
-                    id={option.filterKey}
+                    id={option.displayValue}
                     label={option.displayValue}
-                    checked={selected.includes(option.filterKey)}
-                    name={option.filterKey}
+                    checked={selected.includes(option.displayValue)}
+                    name={option.displayValue}
                     disabled={
-                      !selected.includes(option.filterKey) &&
+                      !selected.includes(option.displayValue) &&
                       selected.length === filterConfig?.maxSelection
                     }
-                    onChange={() => handleRadioButtonSelect(option.filterKey)}
+                    onChange={() =>
+                      handleRadioButtonSelect(option.displayValue)
+                    }
                   />
                 )}
               </Option>
