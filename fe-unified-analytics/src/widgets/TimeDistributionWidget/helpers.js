@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../components/common/ChartTooltip";
 
 import { formatNumber, formatTableData, isColorAxisRequired } from "../../utils/helpers";
-import { CURRENCY_KEYS } from "../../constants/AppConstants"
+import { CURRENCY_KEYS, CURRENCY_KEY_TO_SIGN_MAP } from "../../constants/AppConstants"
 
 Heat(Highcharts);
 
@@ -54,6 +54,19 @@ const parseTimeChartData = (data, config, targetKey, valueKey) => {
     }
   });
   return timeSlots;
+};
+
+const getColorAxisLabelPrefix = (displayKey, currencyKey) => {
+  if (CURRENCY_KEYS.includes(displayKey)) {
+
+    if (currencyKey.toLowerCase() === 'chf') {
+
+      return `${CURRENCY_KEY_TO_SIGN_MAP[currencyKey]} `;
+    }
+    return CURRENCY_KEY_TO_SIGN_MAP[currencyKey];
+  }
+
+  return "";
 };
 
 export const constructTimeChart = (
@@ -161,8 +174,12 @@ export const constructTimeChart = (
       tickAmount: 3,
       labels: {
         formatter: function () {
-          return `${formatNumber(this.value)}`;
+          return `${getColorAxisLabelPrefix(
+            displayKey,
+            currencyKey
+          )}${formatNumber(this.value)}`;
         },
+
       },
     },
 
