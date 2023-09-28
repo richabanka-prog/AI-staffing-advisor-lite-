@@ -101,56 +101,27 @@ const FilterWidget = ({
     console.time("perf::filter-start");
   }, []);
 
+  const getGroups = (data, config) => {
+    return Object.values(
+      data.reduce((acc, item) => {
+        const groupName = item["filter_data.attribute_group"];
+        const attributeName = item["filter_data.attributes"];
+
+        acc[groupName] = acc[groupName] || { name: groupName, options: [] };
+        acc[groupName]["inputType"] = config.inputType;
+        acc[groupName].options.push({ displayValue: attributeName });
+
+        return acc;
+      }, {})
+    );
+  };
+
   const filterConfig = useMemo(() => {
     if (data?.length && !!config) {
-      if (!!config?.groups) {
-        if (!data[0]?.["filter_data.conversion"]) {
-          return {
-            ...config,
-            groups: [
-              {
-                ...config.groups[0],
-                options: data
-                  ?.slice(0, config.groups[0].length)
-                  .map((item) => ({
-                    displayValue: item[config.metricTargetKey],
-                    filterKey: item[config.filterTargetKey],
-                  })),
-              },
-              {
-                ...config.groups[1],
-                options: data?.slice(config.groups[0].length).map((item) => ({
-                  displayValue: item[config.metricTargetKey],
-                  filterKey: item[config.filterTargetKey],
-                })),
-              },
-            ],
-          };
-        }
-
-        return {
-          ...config,
-          groups: config.groups.map((group) => ({
-            ...group,
-            options: data
-              .filter(
-                (dataObj) => dataObj?.["filter_data.conversion"] === group?.name
-              )
-              ?.map((item) => ({
-                displayValue: item[config.metricTargetKey],
-                filterKey: item[config.filterTargetKey],
-              })),
-          })),
-        };
-      } else {
-        return {
-          ...config,
-          options: data.map((item) => ({
-            displayValue: item[config.metricTargetKey],
-            filterKey: item[config.filterTargetKey],
-          })),
-        };
-      }
+      return {
+        ...config,
+        groups: getGroups(data, config),
+      };
     }
     return config;
   }, [data, config]);
@@ -158,13 +129,16 @@ const FilterWidget = ({
   useEffect(() => {
     if (filterConfig?.maxSelection && selected.length === 0) {
       if (
-        filterConfig?.groups?.[0]?.options &&
-        filterConfig?.groups?.[1]?.options
+        Array.isArray(filterConfig?.groups) &&
+        filterConfig?.groups.length &&
+        filterConfig.inputType === "checkbox"
       ) {
-        const select = [
-          ...filterConfig.groups[0].options.map((item) => item.displayValue),
-          ...filterConfig.groups[1].options.map((item) => item.displayValue),
-        ]
+        const select = filterConfig.groups
+          .reduce((accumulator, group) => {
+            return accumulator.concat(
+              group.options.map((item) => item.displayValue)
+            );
+          }, [])
           .filter(Boolean)
           .slice(0, config.maxSelection);
         setSelected(select);
@@ -173,7 +147,7 @@ const FilterWidget = ({
         filterConfig.groups.forEach((item) => {
           item.options.forEach((option) => {
             if (select.includes(option.displayValue)) {
-              final.push(option);
+              final.push(option.displayValue);
             }
           });
         });
@@ -182,20 +156,27 @@ const FilterWidget = ({
           if (filterConfig?.combineFilterValues) {
             payload = {
               [filterConfig?.filtersToUpdate[0].name]: final
-                .map((item) => item.displayValue)
                 .join(","),
             };
-            setFiltersAfterApply(final.map((item) => item.displayValue));
+            setFiltersAfterApply(final);
           }
           onFilterChange(payload);
         }
       }
     }
-    if (!!filterConfig?.getInitFiltersFromData && !!filterConfig?.options) {
-      const initFilters = filterConfig.options.filter((item) =>
-        filters.includes(item.displayValue.toLowerCase())
+    if (!!filterConfig?.getInitFiltersFromData && !!filterConfig?.groups) {
+      const allOptions = filterConfig.groups
+        .reduce((accumulator, group) => {
+          return accumulator.concat(
+            group.options.map((item) => item.displayValue)
+          );
+        }, [])
+        .filter(Boolean);
+      const initFilters = allOptions.filter((item) =>
+        filters.includes(item.toLowerCase())
       );
-      setSelected(initFilters.map((i) => i.displayValue));
+      setSelected(initFilters);
+      setFiltersAfterApply(initFilters)
       console.timeEnd("perf::filter-start");
     }
   }, [
@@ -297,7 +278,10 @@ const FilterWidget = ({
               <DragDropContext
                 onDragEnd={(result) => onDragEnd(result, item.name)}
               >
-                <Droppable droppableId={item.name}>
+                <Droppable
+                  droppableId={item.name}
+                  isDropDisabled={!isDragAndDropEnabled}
+                >
                   {(provided) => (
                     <Options
                       ref={provided.innerRef}
@@ -310,52 +294,75 @@ const FilterWidget = ({
                             draggableId={option.displayValue}
                             index={index}
                           >
-                            {(provided, snapshot) => (
-                              <Option
-                                key={option.displayValue}
-                                ref={provided.innerRef}
-                                isHiringFunnelViewMore={isDragAndDropEnabled}
-                                className={
-                                  snapshot.isDragging ? "isDraging" : ""
-                                }
-                                {...provided.draggableProps}
-                              >
-                                <Checkbox
-                                  type={item.inputType}
-                                  id={option.displayValue}
-                                  label={option.displayValue}
-                                  checked={selected.includes(
-                                    option.displayValue
-                                  )}
-                                  name={item.name}
-                                  disabled={
-                                    !selected.includes(option.displayValue) &&
-                                    selected.length ===
-                                      filterConfig?.maxSelection
+                            {(provided, snapshot) =>
+                              filterConfig?.inputType === "checkbox" ? (
+                                <Option
+                                  key={option.displayValue}
+                                  ref={provided.innerRef}
+                                  className={
+                                    snapshot.isDragging ? "isDraging" : ""
                                   }
-                                  onChange={() =>
-                                    handleSelect(option.displayValue)
-                                  }
-                                  isPreSelected={isPreSelectedItem(
-                                    option.displayValue
-                                  )}
-                                />
-                                <DragAndDropIconContainer
-                                  {...provided.dragHandleProps}
-                                  isDragging={snapshot.isDragging}
-                                  shouldShow={isDragAndDropEnabled}
+                                  {...provided.draggableProps}
                                 >
-                                  <img
-                                    src={
-                                      snapshot.isDragging
-                                        ? activeDragAndDrop
-                                        : dragAndDrop
+                                  <Checkbox
+                                    type={item.inputType}
+                                    id={option.displayValue}
+                                    label={option.displayValue}
+                                    checked={selected.includes(
+                                      option.displayValue
+                                    )}
+                                    name={item.name}
+                                    disabled={
+                                      !selected.includes(option.displayValue) &&
+                                      selected.length ===
+                                        filterConfig?.maxSelection
                                     }
-                                    alt="Drag and Drop icon"
+                                    onChange={() =>
+                                      handleSelect(option.displayValue)
+                                    }
+                                    isPreSelected={isPreSelectedItem(
+                                      option.displayValue
+                                    )}
                                   />
-                                </DragAndDropIconContainer>
-                              </Option>
-                            )}
+                                  <DragAndDropIconContainer
+                                    {...provided.dragHandleProps}
+                                    isDragging={snapshot.isDragging}
+                                    shouldShow={isDragAndDropEnabled}
+                                  >
+                                    <img
+                                      src={
+                                        snapshot.isDragging
+                                          ? activeDragAndDrop
+                                          : dragAndDrop
+                                      }
+                                      alt="Drag and Drop icon"
+                                    />
+                                  </DragAndDropIconContainer>
+                                </Option>
+                              ) : (
+                                <Option
+                                  key={option.displayValue}
+                                  ref={provided.innerRef}
+                                >
+                                  <RadioButton
+                                    id={option.displayValue}
+                                    label={option.displayValue}
+                                    checked={selected.includes(
+                                      option.displayValue
+                                    )}
+                                    name={option.displayValue}
+                                    disabled={
+                                      !selected.includes(option.displayValue) &&
+                                      selected.length ===
+                                        filterConfig?.maxSelection
+                                    }
+                                    onChange={() =>
+                                      handleRadioButtonSelect(option.displayValue)
+                                    }
+                                  />
+                                </Option>
+                              )
+                            }
                           </Draggable>
                         ))}
                       {provided.placeholder}
