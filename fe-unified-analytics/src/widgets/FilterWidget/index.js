@@ -78,7 +78,7 @@ const FilterWidget = ({
           };
         }
         if (dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey) {
-          payload['sort_order'] = final.join(",");
+          payload['sortOrder'] = final.join(",");
         }
         setFiltersAfterApply(final);
         onFilterChange(payload);
@@ -161,7 +161,7 @@ const FilterWidget = ({
             setFiltersAfterApply(final);
           }
           if (dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey) {
-            payload['sort_order'] = final.join(",");
+            payload['sortOrder'] = final.join(",");
           }
           onFilterChange(payload);
         }
