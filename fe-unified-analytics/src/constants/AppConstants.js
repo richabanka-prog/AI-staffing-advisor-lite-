@@ -610,10 +610,10 @@ export const PUBLISHER_ANALYSIS_FILTER_CONFIG = {
   ],
   defaultFilters: [
     {
-      name: "Spend",
+      name: "Applies",
     },
     {
-      name: "CPC",
+      name: "Clicks",
     },
   ],
 };
@@ -709,10 +709,10 @@ export const COMPARE_FILTER_CONFIG = {
   ],
   defaultFilters: [
     {
-      name: "Clicks",
+      name: "Applies",
     },
     {
-      name: "CPC",
+      name: "Clicks",
     },
   ],
 };
