@@ -82,6 +82,14 @@ looker.plugins.visualizations.add({
       labels = queryResponse.fields.measures.map((item) => item?.label);
     }
 
+    const sortOrder = queryResponse?.applied_filters?.[
+      "view_more_hiring_funnel.sort_order"
+    ]?.value
+      ? queryResponse?.applied_filters?.["view_more_hiring_funnel.sort_order"]
+          ?.value
+      : null;
+
+
     console.log("labels in table widget", labels);
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
@@ -91,6 +99,7 @@ looker.plugins.visualizations.add({
         <TableWidget
           data={data}
           config={configs}
+          sortOrder={sortOrder}
           filters={filters}
           labels={labels}
         />

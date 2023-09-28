@@ -100,8 +100,33 @@ const getColumnHeadType = (column, config, data) => {
   return column?.type
 }
 
-const TableWidget = ({ data, config, filters, labels }) => {
+const getSortedData = (unsortedData, sortOrder) => {
+  if (!sortOrder) {
+    return unsortedData;
+  }
+
+  // Create a shallow copy of the data array
+  const sortedData = unsortedData.slice();
+
+  const customSortOrder = sortOrder.split(",");
+
+  // Sort the copied array based on the specified order
+  sortedData.sort((a, b) => {
+    const titleA = a?.["view_more_hiring_funnel.attribute"]?.value;
+    const titleB = b?.["view_more_hiring_funnel.attribute"]?.value;
+    const indexA = customSortOrder?.indexOf(titleA);
+    const indexB = customSortOrder?.indexOf(titleB);
+    return indexA - indexB;
+  });
+
+  return sortedData;
+};
+
+const TableWidget = ({ data: unsortedData , config, filters, labels, sortOrder }) => {
+
   const [page, setPage] = useState(1);
+
+  const data = getSortedData(unsortedData, sortOrder);
 
   const filteredData = useMemo(() => {
     let finalData = [];

@@ -36,7 +36,19 @@ export const getDrop = (value) => {
   return `${value} Drop`;
 };
 
-export const parseFunnelData = (data, config) => {
+export const parseFunnelData = (data, config, sortOrder) => {
+  if (sortOrder) {
+    const customSortOrder = sortOrder.split(",");
+
+    data.sort((a, b) => {
+      const titleA = a[config.titleTargetKey][config.titleValueKey];
+      const titleB = b[config.titleTargetKey][config.titleValueKey];
+      const indexA = customSortOrder.indexOf(titleA);
+      const indexB = customSortOrder.indexOf(titleB);
+      return indexA - indexB;
+    });
+  }
+
   return {
     stats: data.map((item) => ({
       title: item[config.titleTargetKey][config.titleValueKey],
