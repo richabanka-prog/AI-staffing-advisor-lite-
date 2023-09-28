@@ -90,6 +90,7 @@ export const EmptyContainer = styled.div`
 export const Body = styled.div`
   flex-grow: 1;
   overflow-y: auto;
+  padding-bottom: 0.5rem;
 `;
 
 export const DragAndDropIconContainer = styled.div`

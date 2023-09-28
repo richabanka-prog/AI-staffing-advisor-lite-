@@ -264,7 +264,7 @@ const FilterWidget = ({
           <Selection>{filterConfig.selectionText}</Selection>
         )}
       </Header>
-      {data?.length && filterConfig.inputType === "checkbox" && <BlankLine />}
+      {data?.length && filterConfig.inputType === "radio" && <BlankLine />}
       {!data?.length && (
         <EmptyContainer>
           <EmptyText />
