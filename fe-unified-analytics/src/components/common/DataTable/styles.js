@@ -22,6 +22,9 @@ export const TableContainer = styled.div`
   @media only screen and (min-height: 800px) and (max-height: 840px) {
     height: 79vh;
   }
+  @media only screen and (min-height: 840px) {
+    height: 80vh;
+  }
   
   
   table,

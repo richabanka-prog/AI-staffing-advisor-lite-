@@ -1,16 +1,23 @@
 import React from 'react';
 
-import { DialogContainer, Header, Title } from './styles'
+import { DialogContainer, Header, Title, Subtitle } from './styles'
 
 import Icon from '../Icon'
 
-const Dialog = ({ title, children, onClose, dialogContainerStyle = {} }) => {
+const Dialog = ({
+  title,
+  subtitle,
+  onClose,
+  children,
+  dialogContainerStyle
+}) => {
   return (
     <DialogContainer style={dialogContainerStyle}>
       <Header>
         <Title>{title}</Title>
         <Icon name="close" width="14" height="14" style={{ cursor: 'pointer' }} onClick={onClose} />
       </Header>
+      <Subtitle>{subtitle}</Subtitle>
       {children}
     </DialogContainer>
   );

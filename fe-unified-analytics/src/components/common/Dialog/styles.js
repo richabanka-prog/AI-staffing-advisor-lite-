@@ -37,9 +37,16 @@ export const Header = styled.div`
   align-items: center;
   justify-content: space-between;
   padding: 1.5rem;
+  padding-bottom: 1rem;
 `
 export const Title = styled.div`
   font-weight: 600;
-  font-size: 20px;
+  font-size: 1.2rem;
   color: #252F3F;
 `;
+export const Subtitle = styled.div`
+  padding: 0 1.5rem;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #4B5563;
+`

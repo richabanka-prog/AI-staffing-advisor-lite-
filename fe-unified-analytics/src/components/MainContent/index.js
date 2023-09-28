@@ -19,6 +19,7 @@ import AdvancedFilters from "../AdvancedFilters";
 import Modal from "../common/Modal";
 import Dialog from "../common/Dialog"
 import ViewMore from "../ViewMore";
+import JobLevelBreakdown from "../JobLevelBreakdown";
 
 import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, HOME_DASHBOARD_VIEW, LOOKER_FILTER_KEYS, formatDate } from "../../constants/AppConstants";
 import { parseFilterExpressions } from "../../utils/helpers"
@@ -50,6 +51,7 @@ function MainContent({
   showPublisherFilter,
   viewMoreDb,
   dashboards,
+  jobGroupDetails,
   setLookerFilter,
   setViewMoreDb
 }) {
@@ -58,6 +60,7 @@ function MainContent({
   const [isDialogOpen, toggleDialog] = useState(false);
   const [advancedFilters, setAdvancedFilters] = useState([])
   const [isDbLoading, toggleDbLoad] = useState(false)
+  const [isJobDialogOpen, toggleJobDialog] = useState(false)
 
   const prevFilters = useRef(null)
 
@@ -178,6 +181,12 @@ function MainContent({
     };
   }, []);
 
+  useEffect(() => {
+    if (!!jobGroupDetails) {
+      toggleJobDialog(true)
+    }
+  }, [jobGroupDetails])
+
   if (!embedURL) return null;
 
   return (
@@ -209,21 +218,39 @@ function MainContent({
         onDbLoad={toggleDbLoad}
         setLookerFilter={setLookerFilter}
       />
-      {isDialogOpen && (
-        <Modal onClose={() => toggleDialog(false)}>
-          <Dialog
-            title={viewMoreDb?.title}
-            onClose={() => toggleDialog(false)}
-          >
-            <ViewMore
-              dbDetails={viewMoreDb}
-              dashboards={dashboards}
-              lookerFilter={lookerFilter}
-              advancedFilters={advancedFilters}
-            />
-          </Dialog>
-        </Modal>
-      )}
+      {
+        isDialogOpen && (
+          <Modal onClose={() => toggleDialog(false)}>
+            <Dialog
+              title={viewMoreDb?.title}
+              onClose={() => toggleDialog(false)}
+            >
+              <ViewMore
+                dbDetails={viewMoreDb}
+                dashboards={dashboards}
+                lookerFilter={lookerFilter}
+                advancedFilters={advancedFilters}
+              />
+            </Dialog>
+          </Modal>
+        )
+      }
+      {
+        isJobDialogOpen && (
+          <Modal onClose={() => toggleJobDialog(false)}>
+            <Dialog
+              subtitle={`Job group : ${jobGroupDetails.jobGroupName}`}
+              title="Job level breakdown"
+              onClose={() => toggleJobDialog(false)}
+            >
+              <JobLevelBreakdown
+                jobGroupDetails={jobGroupDetails}
+                showPublisherFilter={showPublisherFilter}
+              />
+            </Dialog>
+          </Modal>
+        )
+      }
     </MainContentContainer>
   );
 }

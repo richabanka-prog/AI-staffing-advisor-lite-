@@ -156,11 +156,6 @@ const Reports = ({
     console.log({ columns })
     setColumnSelections(columns)
     toggleColumnSelection(false)
-    const combined = {
-      metrics: columns.metrics.flatMap(item => item.options.map(opt => ({ name: opt.name, key: opt.key, filterKey: opt?.filterKey || "" }))),
-      dimensions: columns.dimensions
-    }
-    console.log({ combined })
   }
 
   const handleFilterSelection = (filters) => {

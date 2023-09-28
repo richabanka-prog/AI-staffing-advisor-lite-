@@ -20,6 +20,7 @@ const DataTable = ({
   searchText = "",
   page,
   pinnedColumns = [],
+  className,
   onPageCountChange,
   onPinnedColumnsChange
 }) => {
@@ -32,10 +33,10 @@ const DataTable = ({
     columnResizeMode: "onChange",
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
-    // getPaginationRowModel: getPaginationRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
     getSortedRowModel: getSortedRowModel(),
     state: {
-      // globalFilter: searchText,
+      globalFilter: searchText,
       sorting
     },
     onSortingChange: setSorting,
@@ -125,7 +126,7 @@ const DataTable = ({
   }, [table.getPageCount()])
 
   return (
-    <TableContainer>
+    <TableContainer className={className || ""}>
       <table
         {...{
           style: {

@@ -80,6 +80,7 @@ function MainApp() {
   const [timezone, setTimezone] = useState(null);
   const [showPublisherFilter, setShowPublisherFilter] = useState(true);
   const [exchangeVisibility, setExchangeVisibility] = useState(EXCHANGE_VISIBILITY.NA);
+  const [jobGroupDetails, setJobGroupDetails] = useState(null)
 
   useFetchCampaignPerformanceMetrics(
     buildCampaignMetricsPayload(lookerFilter),
@@ -291,7 +292,7 @@ function MainApp() {
         // toggleDialog(true);
       }
       if (event.data?.type === "filter") {
-        let agencyId, clientId, campaignId, jobGroupId;
+        let agencyId, clientId, campaignId, jobGroupId, jobGroupName;
         if (!!event.data.payload[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) {
           campaignId = event.data.payload[LOOKER_FILTER_KEYS.CAMPAIGN_ID];
           for (let item of hierarchyData) {
@@ -331,24 +332,33 @@ function MainApp() {
                   agencyId = agency.id;
                   clientId = client.id;
                   campaignId = campaign.id;
+                  jobGroupName = jobGroup.name
                   break;
                 }
               }
             }
           }
-          console.log({ clientId, agencyId, campaignId, jobGroupId });
-          console.log("Updating global filters", event.data);
+          console.log({ clientId, agencyId, campaignId, jobGroupId, jobGroupName });
+          // console.log("Updating global filters", event.data);
           const params = Object.fromEntries([...searchParams]);
-          console.log("Existing filter params", params);
+          // console.log("Existing filter params", params);
           if (!!clientId && !!agencyId && !!campaignId && !!jobGroupId) {
-            setSearchParams({
-              ...params,
+            // setSearchParams({
+            //   ...params,
+            //   [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+            //   [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+            //   [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+            //   [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+            //   [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.jobGroup?.id,
+            // });
+            setJobGroupDetails({
               [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
               [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
               [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
               [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
-              [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.jobGroup?.id,
-            });
+              [LOOKER_FILTER_KEYS.DATE]: params[LOOKER_FILTER_KEYS.DATE] || "this month",
+              jobGroupName
+            })
           }
         }
       }
@@ -389,6 +399,7 @@ function MainApp() {
               viewMoreDb={viewMoreDb}
               setViewMoreDb={setViewMoreDb}
               dashboards={dashboards}
+              jobGroupDetails={jobGroupDetails}
               setLookerFilter={setLookerFilter}
             />} />
             <Route path="*" element={<Navigate to="404" />} />
