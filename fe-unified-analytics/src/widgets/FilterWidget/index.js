@@ -251,11 +251,11 @@ const FilterWidget = ({
   };
 
   const isDragAndDropEnabled =
-    dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey;
-
+  dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey;
+  
   return (
     <FilterWidgetContainer>
-      <Header>
+      <Header addBottomPadding={filterConfig.inputType === 'radio'}>
         <Title text={!!filterConfig?.title ? filterConfig.title : ""} />
         {!!filterConfig?.selectionText && (
           <Selection>{filterConfig.selectionText}</Selection>
@@ -375,7 +375,7 @@ const FilterWidget = ({
         {!!data?.length && !filterConfig?.groups && !!filterConfig?.options && (
           <Options>
             {filterConfig.options.map((option) => (
-              <Option key={option.displayValue}>
+              <Option key={option.displayValue} isRadioType={filterConfig.inputType === 'radio'}>
                 {filterConfig?.inputType === "checkbox" ? (
                   <Checkbox
                     id={option.displayValue}

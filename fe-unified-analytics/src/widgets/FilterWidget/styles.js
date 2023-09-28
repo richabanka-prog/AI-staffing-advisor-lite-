@@ -11,11 +11,11 @@ export const FilterWidgetContainer = styled.div`
 export const Header = styled.div`
   display: flex;
   flex-direction: column;
-  padding: 1.2rem 0;
   color: #374151;
   font-weight: 500;
   font-size: 0.9rem;
   gap: 0.8rem;
+  padding: ${(props) => (props.addBottomPadding ? "1.2rem 0" : "1.2rem 0 0")};
 
   span {
     padding-left: 2rem;
@@ -56,7 +56,8 @@ export const Option = styled.div`
   color: #374151;
   font-weight: 500;
   font-size: 0.9rem;
-  padding: 0.25rem 2rem;
+  padding: ${(props) =>
+    props.isRadioType ? "0.25rem 2rem 0.25rem 1.7rem" : "0.25rem 2rem"};
   border: ${(props) =>
     props.isHiringFunnelViewMore
       ? "0.5px solid var(--cool-gray-300, #E2E8F0)"
