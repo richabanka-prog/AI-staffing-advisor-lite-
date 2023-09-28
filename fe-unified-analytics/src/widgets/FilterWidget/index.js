@@ -176,7 +176,7 @@ const FilterWidget = ({
         }, [])
         .filter(Boolean);
       const initFilters = allOptions.filter((item) =>
-        filters.includes(item.toLowerCase())
+        filters.includes(item)
       );
       setSelected(initFilters);
       setFiltersAfterApply(initFilters);

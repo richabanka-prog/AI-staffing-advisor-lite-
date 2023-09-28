@@ -610,10 +610,10 @@ export const PUBLISHER_ANALYSIS_FILTER_CONFIG = {
   ],
   defaultFilters: [
     {
-      name: "spend",
+      name: "Spend",
     },
     {
-      name: "cpc",
+      name: "CPC",
     },
   ],
 };
@@ -709,10 +709,10 @@ export const COMPARE_FILTER_CONFIG = {
   ],
   defaultFilters: [
     {
-      name: "sponsoredClicks",
+      name: "Clicks",
     },
     {
-      name: "cpc",
+      name: "CPC",
     },
   ],
 };
@@ -879,7 +879,7 @@ export const GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG = {
   ],
   defaultFilters: [
     {
-      name: "spend",
+      name: "Spend",
     },
   ],
 };

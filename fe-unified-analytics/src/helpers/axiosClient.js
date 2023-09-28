@@ -20,8 +20,6 @@ LOOKER_URL = LOOKER_URL.startsWith("https")
 // const BASE_URL = window.location.host.includes(".prod") ? "http://fna-heimdall-pre-prod.prod.joveo.com:8080" : ""
 const BASE_URL = "";
 
-console.log("host", window.location.host, BASE_URL);
-
 export const userClient = axios.create({
   baseURL: BASE_URL ? `${BASE_URL}/user/v1` : "/user/v1",
   headers: {
