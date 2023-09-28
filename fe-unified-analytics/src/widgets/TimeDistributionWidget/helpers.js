@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../components/common/ChartTooltip";
 
-import { formatNumber, formatTableData, isColorAxisRequired } from "../../utils/helpers";
+import { formatTableData, isColorAxisRequired } from "../../utils/helpers";
 import { CURRENCY_KEYS } from "../../constants/AppConstants"
 
 Heat(Highcharts);
@@ -161,7 +161,7 @@ export const constructTimeChart = (
       tickAmount: 3,
       labels: {
         formatter: function () {
-          return `${formatNumber(this.value)}`;
+          return formatTableData(this.value, currencyKey, displayKey, "compact");
         },
       },
     },
