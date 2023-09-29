@@ -427,7 +427,12 @@ const FilterWidget = ({
         <Footer>
           <Button
             text="Reset"
-            disabled={isInitialAndCurrentFiltersSame}
+            disabled={
+              selected.length === 0 ||
+              (filterConfig?.selectMax &&
+                selected.length !== filterConfig?.maxSelection) ||
+              isInitialAndCurrentFiltersSame
+            }
             onClick={onReset}
             style={{ flex: "1" }}
           />
