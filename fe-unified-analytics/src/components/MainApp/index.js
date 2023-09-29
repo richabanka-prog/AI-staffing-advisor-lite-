@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
-import { useSearchParams, Route, Routes, Outlet, useLocation } from "react-router-dom";
+import { useSearchParams, Route, Routes, Outlet, useLocation, Navigate } from "react-router-dom";
 
 import NavBar from "../NavBar";
 import MainContent from "../MainContent";
@@ -390,7 +390,7 @@ function MainApp() {
               dashboards={dashboards}
               setLookerFilter={setLookerFilter}
             />} />
-            <Route path="*" element={<PageNotFound />} />
+            <Route path="*" element={<Navigate to="404" />} />
           </Routes>
           {
             !isDataLoaded && (
