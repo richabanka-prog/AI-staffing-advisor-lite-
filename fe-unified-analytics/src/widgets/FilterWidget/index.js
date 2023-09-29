@@ -78,7 +78,10 @@ const FilterWidget = ({
           };
         }
         if (dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey) {
-          payload['sortOrder'] = final.join(",");
+          payload["sortOrder"] = final.join(",");
+          for (let index = 0; index < final.length; index++) {
+            payload[`row${index + 1}`] = final[index];
+          }
         }
         setFiltersAfterApply(final);
         onFilterChange(payload);
@@ -161,7 +164,10 @@ const FilterWidget = ({
             setFiltersAfterApply(final);
           }
           if (dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey) {
-            payload['sortOrder'] = final.join(",");
+            payload["sortOrder"] = final.join(",");
+            for (let index = 0; index < final.length; index++) {
+              payload[`row${index + 1}`] = final[index];
+            }  
           }
           onFilterChange(payload);
         }
@@ -175,9 +181,7 @@ const FilterWidget = ({
           );
         }, [])
         .filter(Boolean);
-      const initFilters = allOptions.filter((item) =>
-        filters.includes(item)
-      );
+      const initFilters = allOptions.filter((item) => filters.includes(item));
       setSelected(initFilters);
       setFiltersAfterApply(initFilters);
       console.timeEnd("perf::filter-start");
@@ -254,11 +258,11 @@ const FilterWidget = ({
   };
 
   const isDragAndDropEnabled =
-  dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey;
-  
+    dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey;
+
   return (
     <FilterWidgetContainer>
-      <Header addBottomPadding={filterConfig.inputType === 'radio'}>
+      <Header addBottomPadding={filterConfig.inputType === "radio"}>
         <Title text={!!filterConfig?.title ? filterConfig.title : ""} />
         {!!filterConfig?.selectionText && (
           <Selection>{filterConfig.selectionText}</Selection>
@@ -382,7 +386,10 @@ const FilterWidget = ({
         {!!data?.length && !filterConfig?.groups && !!filterConfig?.options && (
           <Options>
             {filterConfig.options.map((option) => (
-              <Option key={option.displayValue} isRadioType={filterConfig.inputType === 'radio'}>
+              <Option
+                key={option.displayValue}
+                isRadioType={filterConfig.inputType === "radio"}
+              >
                 {filterConfig?.inputType === "checkbox" ? (
                   <Checkbox
                     id={option.displayValue}
