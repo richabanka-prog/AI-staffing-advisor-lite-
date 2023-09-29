@@ -425,7 +425,12 @@ const FilterWidget = ({
       </Body>
       {data?.length > 0 && filterConfig?.inputType === "checkbox" && (
         <Footer>
-          <Button text="Reset" onClick={onReset} style={{ flex: "1" }} />
+          <Button
+            text="Reset"
+            disabled={isInitialAndCurrentFiltersSame}
+            onClick={onReset}
+            style={{ flex: "1" }}
+          />
           <Button
             text="Apply"
             style={{ flex: "1" }}
