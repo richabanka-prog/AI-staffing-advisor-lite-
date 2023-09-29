@@ -77,6 +77,7 @@ const ViewMore = ({
     const fields = [
       "filter_data.attributes",
       "filter_data.attribute_group",
+      "filter_data.sortBy"
     ];
 
     return fields;
@@ -94,7 +95,7 @@ const ViewMore = ({
           ...getLookFilters(lookerFilter),
           "filter_data.view_more_filter": dbDetails?.filterConfigKey,
         },
-        sorts: ["filter_data.attributes"],
+        sorts: ["filter_data.sortBy", "filter_data.attributes"],
         limit: "100",
         column_limit: "100",
         total: true,
