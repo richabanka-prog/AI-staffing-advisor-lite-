@@ -13,7 +13,7 @@ const Dialog = ({
 }) => {
   return (
     <DialogContainer style={dialogContainerStyle}>
-      <Header>
+      <Header subtitle={!!subtitle}>
         <Title>{title}</Title>
         <Icon name="close" width="14" height="14" style={{ cursor: 'pointer' }} onClick={onClose} />
       </Header>

@@ -52,6 +52,7 @@ const JobLevelBreakdown = ({
   const [searchText, setSearchText] = useState("")
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
+  const [pinnedColumns, setPinnedColumns] = useState([])
 
   const filters = {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.AGENCY_ID],
@@ -263,8 +264,8 @@ const JobLevelBreakdown = ({
                 searchText={searchText}
                 page={page}
                 className="JobBreakdownTable"
-                // pinnedColumns={pinnedColumns}
-                // onPinnedColumnsChange={onPinnedColumnsChange}
+                pinnedColumns={pinnedColumns}
+                onPinnedColumnsChange={setPinnedColumns}
                 onPageCountChange={(count) => {
                   setPageCount(count)
                   setPage(1)
@@ -274,7 +275,7 @@ const JobLevelBreakdown = ({
           )
         }
         {
-          (pageCount > 0) && (
+          (pageCount > 0 && !isDataLoading) && (
             <PaginationContainer>
               <Pagination
                 pageCount={pageCount}
@@ -282,6 +283,13 @@ const JobLevelBreakdown = ({
                 onPageChange={setPage}
               />
             </PaginationContainer>
+          )
+        }
+        {
+          (isDataLoading || isJobMetricsLoading) && (
+            <LoaderContainer>
+              <Loader size="medium" />
+            </LoaderContainer>
           )
         }
       </ReportContainer>
@@ -297,13 +305,6 @@ const JobLevelBreakdown = ({
                 toggleColumnSelection(false)
               }} />
           </Modal>
-        )
-      }
-      {
-        (isDataLoading || isJobMetricsLoading) && (
-          <LoaderContainer>
-            <Loader size="medium" />
-          </LoaderContainer>
         )
       }
     </JgBreakdownContainer>

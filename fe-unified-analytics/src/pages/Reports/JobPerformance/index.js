@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo } from 'react';
 
+import { JobPerformanceContainer } from './styles';
+
 import DataTable from '../../../components/common/DataTable';
 import ReportsLoader from '../../../components/common/ReportsLoader';
 
@@ -96,7 +98,7 @@ const JobPerformanceReport = ({
   }, []);
 
   return (
-    <>
+    <JobPerformanceContainer>
       {
         (isLoading) && (
           <ReportsLoader
@@ -112,12 +114,12 @@ const JobPerformanceReport = ({
             data={data}
             columns={columns}
             pinnedColumns={pinnedColumns}
+            className="JobPerformanceTable"
             onPinnedColumnsChange={onPinnedColumnsChange}
-            onPageCountChange={() => { }}
           />
         )
       }
-    </>
+    </JobPerformanceContainer>
   );
 }
 

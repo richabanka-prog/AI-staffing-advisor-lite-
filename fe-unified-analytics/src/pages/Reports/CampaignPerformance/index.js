@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo } from 'react';
 
+import { CampaignPerformanceContainer } from "./styles"
+
 import DataTable from '../../../components/common/DataTable';
 import ReportsLoader from '../../../components/common/ReportsLoader';
 
@@ -79,7 +81,7 @@ const CampaignPerformanceReport = ({
   }, [isLoading])
 
   return (
-    <>
+    <CampaignPerformanceContainer>
       {
         (isLoading) && (
           <ReportsLoader
@@ -95,12 +97,12 @@ const CampaignPerformanceReport = ({
             data={data}
             columns={columns}
             pinnedColumns={pinnedColumns}
+            className="CampaignPerformanceTable"
             onPinnedColumnsChange={onPinnedColumnsChange}
-            onPageCountChange={() => { }}
           />
         )
       }
-    </>
+    </CampaignPerformanceContainer>
   );
 }
 

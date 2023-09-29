@@ -27,13 +27,14 @@ const DataTable = ({
   const [columns, setColumns] = useState([])
   const [sorting, setSorting] = useState([])
 
+
   const table = useReactTable({
     data,
     columns,
     columnResizeMode: "onChange",
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
+    ...(!!onPageCountChange && { getPaginationRowModel: getPaginationRowModel() }),
     getSortedRowModel: getSortedRowModel(),
     state: {
       globalFilter: searchText,
@@ -122,7 +123,9 @@ const DataTable = ({
 
   useEffect(() => {
     const pageCount = table.getPageCount()
-    onPageCountChange(pageCount)
+    if (onPageCountChange) {
+      onPageCountChange(pageCount)
+    }
   }, [table.getPageCount()])
 
   return (

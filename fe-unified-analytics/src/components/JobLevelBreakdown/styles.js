@@ -1,13 +1,27 @@
 import styled from 'styled-components'
 
 export const JgBreakdownContainer = styled.div`
-  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   background: #f5f5f5;
-  height: calc(100vh - 6rem);
+  height: 100%;
   padding: 1.5rem;
+
+
+  @media only screen and (max-width: 960px) {
+    width: 95vw;
+  }
+
+  @media only screen and (min-width: 960px) and (max-width: 1080px) {
+    width: 90vw;
+  }
+  @media only screen and (min-width: 1080px) and (max-width: 1440px) {
+    width: 90vw;
+  }
+  @media only screen and (min-width: 1440px) {
+    width: 80vw;
+  }
 
   .ColumnSelectionModal {
     display: flex;
@@ -16,36 +30,34 @@ export const JgBreakdownContainer = styled.div`
   }
   .JobBreakdownTable {
     overflow: auto scroll;
-    height: 70vh;
-    min-height: 70vh;
+
+    @media only screen and (max-height: 650px) {
+      height: 55vh;
+    }
+    @media only screen and (min-height: 650px) and (max-height: 700px) {
+      height: 58vh;
+    }
+    @media only screen and (min-height: 700px) and (max-height: 750px) {
+      height: 61vh;
+    }
+    @media only screen and (min-height: 750px) and (max-height: 800px) {
+      height: 63vh;
+    }
+    @media only screen and (min-height: 800px) and (max-height: 850px) {
+      height: 66vh;
+    }
+    @media only screen and (min-height: 850px) and (max-height: 900px) {
+      height: 68vh;
+    }
+    @media only screen and (min-height: 900px) and (max-height: 1000px) {
+      height: 69vh;
+    }
+    @media only screen and (min-height: 1000px) {
+      height: 72vh;
+    }
+
     table {
       border: none;
-    }
-  }
-
-  @media only screen and (max-width: 960px) {
-    .view-more-db-iframe {
-      width: calc(100% - 1rem);
-      /* margin: 0 0 0 0.5rem; */
-    }
-  }
-
-  @media only screen and (min-width: 960px) and (max-width: 1080px) {
-    .view-more-db-iframe {
-      width: calc(100% - 1rem);
-      /* margin: 0 0 0 0.5rem; */
-    }
-  }
-  @media only screen and (min-width: 1080px) and (max-width: 1360px) {
-    .view-more-db-iframe {
-      width: calc(100% - 1rem);
-      /* margin: 0 0 0 0.5rem; */
-    }
-  }
-  @media only screen and (min-width: 1360px) and (max-width: 1770px) {
-    .view-more-db-iframe {
-      width: calc(100% - 0.5rem);
-      /* margin: 0 0 0 0.5rem; */
     }
   }
 `;
@@ -55,7 +67,7 @@ export const LoaderContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f5f5f5;
+  background: #FFFFFF;
 `;
 export const ReportContainer = styled.div`
   background: #FFFFFF;
@@ -66,6 +78,7 @@ export const ReportContainer = styled.div`
   gap: 0.6rem;
   flex: 1;
   padding: 0.6rem 0;
+  overflow: scroll;
 `
 export const ReportHeader = styled.div`
   padding: 0 0.6rem;
@@ -88,6 +101,7 @@ export const Button = styled.button`
 `;
 export const TableContainer = styled.div`
   border-bottom: 1px solid #E5E7EB;
+  flex: 1;
 `
 export const PaginationContainer = styled.div`
   display: flex;
