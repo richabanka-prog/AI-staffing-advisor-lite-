@@ -1096,6 +1096,14 @@ export const PERFORMANCE_REPORT_ADVANCED_FILTERS = [
   { key: "Publisher type", filter: "entity_performance.publisher_bid_type" },
 ]
 
+export const GLOBAL_FILTERS_SUGGESTIONS_MAP = {
+  AGENCY_ID: "view_combined_event.agencyid",
+  CLIENT_ID: "view_combined_event.clientid",
+  CAMPAIGN_ID: "view_combined_event.campaignid",
+  JOB_GROUP_ID: "view_combined_event.jobgroupid",
+  DATE: "view_combined_event.date",
+}
+
 export const CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS = {
   AGENCY_ID: "entity_performance.agency_id",
   CLIENT_ID: "entity_performance.client_id",
@@ -1117,5 +1125,5 @@ export const JOB_PERFORMANCE_GLOBAL_FILTERS = {
 export const VIEW_ADVANCEDFILTERS_MAP = {
   [CAMPAIGN_PERFORMANCE_VIEW]: CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS,
   [JOB_PERFORMANCE_VIEW]: JOB_PERFORMANCE_GLOBAL_FILTERS,
-  [HOME_DASHBOARD_VIEW]: LOOKER_FILTER_KEYS
+  [HOME_DASHBOARD_VIEW]: GLOBAL_FILTERS_SUGGESTIONS_MAP
 }
