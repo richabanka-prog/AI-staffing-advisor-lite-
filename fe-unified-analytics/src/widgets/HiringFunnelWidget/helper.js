@@ -33,6 +33,10 @@ export const getDrop = (value) => {
     return "";
   }
 
+  if (value === "NA") {
+    return value;
+  }
+
   return `${value} Drop`;
 };
 

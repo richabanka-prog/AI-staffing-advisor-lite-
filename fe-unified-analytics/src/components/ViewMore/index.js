@@ -5,7 +5,7 @@ import { ViewMoreContainer, FilterContainer, ViewMoreDBContainer, ViewMoreDb, Vi
 
 import { Loader } from '../common';
 
-import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, HOME_ADVANCED_FILTERS, VIEW_MORE_LOOKML_ID, UNIFIED_ANALYTICS_ORIGIN, DATE_OPTIONS } from "../../constants/AppConstants";
+import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, HOME_ADVANCED_FILTERS, VIEW_MORE_LOOKML_ID, UNIFIED_ANALYTICS_ORIGIN, DATE_OPTIONS, HIRING_FUNNEL_CONFIG_HOME } from "../../constants/AppConstants";
 import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants"
 import { parseFilterExpressions } from "../../utils/helpers"
 import FilterWidget from '../../widgets/FilterWidget';
@@ -74,17 +74,20 @@ const ViewMore = ({
   }, [dbDetails.filtersConfig]);
 
   const getFields = () => {
-    const fields = [
-      "filter_data.attributes",
-      "filter_data.attribute_group",
-      "filter_data.sortBy"
-    ];
+    const fields = ["filter_data.attributes", "filter_data.attribute_group"];
+
+    if (dbDetails?.dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey) {
+      fields.push("filter_data.value");
+    } else {
+      fields.push("filter_data.sortBy");
+    }
 
     return fields;
   };
 
   useEffect(() => {
     const fetchAndSaveFilterData = async () => {
+      const sorts = dbDetails?.dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey ? ["filter_data.value desc"] : ["filter_data.sortBy", "filter_data.attributes"]
       const payload = {
         model: getModel(),
         view: "filter_data",
@@ -95,7 +98,7 @@ const ViewMore = ({
           ...getLookFilters(lookerFilter),
           "filter_data.view_more_filter": dbDetails?.filterConfigKey,
         },
-        sorts: ["filter_data.sortBy", "filter_data.attributes"],
+        sorts,
         limit: "100",
         column_limit: "100",
         total: true,
