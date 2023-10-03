@@ -348,12 +348,12 @@ const Reports = ({
     setColumnSelections(null)
   }, [selectedTab])
 
-  const downloadCSV = (csvText) => {
-    const blob = new Blob([csvText], { type: "text/csv" });
+  const downloadXLSX = (xlsxText) => {
+    const blob = new Blob([xlsxText], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${selectedTab} report ` + getCurrentFormattedDate() + ".csv";
+    a.download = `${selectedTab} report ` + getCurrentFormattedDate() + ".xlsx";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -365,10 +365,10 @@ const Reports = ({
         return;
       }
       setIsDownloadingReport(true);
-      const type = selectedTab === TABS[0].title ? "campaign" : "job"
+      const type = selectedTab === TABS[0].title ? "campaign" : "job";
       const payload = buildPayloadForDownload(lookFilters, colselections, type, advancedFilterOptions)
       const response = await getReportsDownloadUsingRunInlineQuery(payload);
-      downloadCSV(response.data);
+      downloadXLSX(response.data);
       setIsDownloadingReport(false);
     } catch (error) {
       setIsDownloadingReport(false);
