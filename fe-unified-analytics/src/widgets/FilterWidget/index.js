@@ -230,11 +230,13 @@ const FilterWidget = ({
       // for grouped checkboxes
       const { source, destination } = result;
 
+      const filterGroupsCopy = JSON.parse(JSON.stringify(filterGroups))
+
       // Find the source and destination groups
-      const sourceGroup = filterGroups.find(
+      const sourceGroup = filterGroupsCopy.find(
         (group) => group.name === source.droppableId
       );
-      const destinationGroup = filterGroups.find(
+      const destinationGroup = filterGroupsCopy.find(
         (group) => group.name === destination.droppableId
       );
 
@@ -253,7 +255,7 @@ const FilterWidget = ({
 
       const final = [];
 
-      filterGroups.forEach((item) => {
+      filterGroupsCopy.forEach((item) => {
         item.options.forEach((option) => {
           if (selected.includes(option.displayValue)) {
             final.push(option.displayValue);
@@ -261,7 +263,6 @@ const FilterWidget = ({
         });
       });
       setSelected(final);
-      const filterGroupsCopy = JSON.parse(JSON.stringify(filterGroups))
       setFilterGroups(filterGroupsCopy);
     }
   };
