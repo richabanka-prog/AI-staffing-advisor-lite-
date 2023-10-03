@@ -24,6 +24,28 @@ import Title from "../../components/common/Title";
 import { activeDragAndDrop, dragAndDrop } from "../../assets/icons";
 import { HIRING_FUNNEL_CONFIG_HOME } from "../../constants/AppConstants";
 
+const getGroups = (data, config) => {
+  return Object.values(
+    data.reduce((acc, item) => {
+      const groupName = item["filter_data.attribute_group"];
+      const attributeName = item["filter_data.attributes"];
+
+      acc[groupName] = acc[groupName] || { name: groupName, options: [] };
+      acc[groupName]["inputType"] = config.inputType;
+      acc[groupName].options.push({ displayValue: attributeName });
+
+      return acc;
+    }, {})
+  );
+};
+
+const getInitialFilterGroups = (data, config) => {
+  if (data?.length && !!config) {
+    return  getGroups(data, config)
+  }
+  return [];
+};
+
 const FilterWidget = ({
   data,
   config,
@@ -33,6 +55,12 @@ const FilterWidget = ({
 }) => {
   const [selected, setSelected] = useState([]);
   const [filtersAfterApply, setFiltersAfterApply] = useState(filters);
+
+  const initialFilterGroups = getInitialFilterGroups(data, config)
+
+  const [filterGroups, setFilterGroups] = useState(initialFilterGroups);
+  const [filterGroupsAfterApply, setFilterGroupsAfterApply] =
+    useState(initialFilterGroups);
 
   const handleSelect = (option) => {
     if (!selected.includes(option)) {
@@ -44,8 +72,8 @@ const FilterWidget = ({
 
   const onSubmit = () => {
     const final = [];
-    if (!!filterConfig?.groups) {
-      filterConfig.groups.forEach((item) => {
+    if (!!filterGroups.length) {
+      filterGroups.forEach((item) => {
         item.options.forEach((option) => {
           if (selected.includes(option.displayValue)) {
             final.push(option.displayValue);
@@ -53,22 +81,22 @@ const FilterWidget = ({
         });
       });
     } else {
-      filterConfig.options.forEach((item) => {
+      config.options.forEach((item) => {
         if (selected.includes(item.displayValue)) {
           final.push(item.displayValue);
         }
       });
     }
     if (onFilterChange) {
-      if (filterConfig.updateFilterOnSubmit) {
+      if (config.updateFilterOnSubmit) {
         let payload = null;
-        if (filterConfig.combineFilterValues) {
+        if (config.combineFilterValues) {
           payload = {
-            [filterConfig.filtersToUpdate[0].name]: final.join(","),
+            [config.filtersToUpdate[0].name]: final.join(","),
           };
         } else {
           payload = {
-            ...filterConfig.filtersToUpdate.reduce(
+            ...config.filtersToUpdate.reduce(
               (acc, lf, index) => ({
                 ...acc,
                 [lf.name]: final[index],
@@ -84,6 +112,9 @@ const FilterWidget = ({
           }
         }
         setFiltersAfterApply(final);
+        const filterGroupsCopy = JSON.parse(JSON.stringify(filterGroups));
+        setFilterGroups(filterGroupsCopy);
+        setFilterGroupsAfterApply(filterGroupsCopy);
         onFilterChange(payload);
       }
     }
@@ -91,7 +122,7 @@ const FilterWidget = ({
 
   const handleRadioButtonSelect = (option) => {
     const payload = {
-      [filterConfig.filtersToUpdate[0].name]: option,
+      [config.filtersToUpdate[0].name]: option,
     };
     setSelected([option]);
     onFilterChange(payload);
@@ -99,45 +130,21 @@ const FilterWidget = ({
 
   const onReset = () => {
     setSelected(filtersAfterApply);
+    setFilterGroups(filterGroupsAfterApply);
   };
 
   useEffect(() => {
     console.time("perf::filter-start");
   }, []);
 
-  const getGroups = (data, config) => {
-    return Object.values(
-      data.reduce((acc, item) => {
-        const groupName = item["filter_data.attribute_group"];
-        const attributeName = item["filter_data.attributes"];
-
-        acc[groupName] = acc[groupName] || { name: groupName, options: [] };
-        acc[groupName]["inputType"] = config.inputType;
-        acc[groupName].options.push({ displayValue: attributeName });
-
-        return acc;
-      }, {})
-    );
-  };
-
-  const filterConfig = useMemo(() => {
-    if (data?.length && !!config) {
-      return {
-        ...config,
-        groups: getGroups(data, config),
-      };
-    }
-    return config;
-  }, [data, config]);
-
   useEffect(() => {
-    if (filterConfig?.maxSelection && selected.length === 0) {
+    if (config?.maxSelection && selected.length === 0) {
       if (
-        Array.isArray(filterConfig?.groups) &&
-        filterConfig?.groups.length &&
-        filterConfig.inputType === "checkbox"
+        Array.isArray(filterGroups) &&
+        filterGroups.length &&
+        config.inputType === "checkbox"
       ) {
-        const select = filterConfig.groups
+        const select = filterGroups
           .reduce((accumulator, group) => {
             return accumulator.concat(
               group.options.map((item) => item.displayValue)
@@ -148,18 +155,18 @@ const FilterWidget = ({
         setSelected(select);
         console.timeEnd("perf::filter-start");
         const final = [];
-        filterConfig.groups.forEach((item) => {
+        filterGroups.forEach((item) => {
           item.options.forEach((option) => {
             if (select.includes(option.displayValue)) {
               final.push(option.displayValue);
             }
           });
         });
-        if (filterConfig?.updateFilterOnSubmit) {
+        if (config?.updateFilterOnSubmit) {
           let payload = null;
-          if (filterConfig?.combineFilterValues) {
+          if (config?.combineFilterValues) {
             payload = {
-              [filterConfig?.filtersToUpdate[0].name]: final.join(","),
+              [config?.filtersToUpdate[0].name]: final.join(","),
             };
             setFiltersAfterApply(final);
           }
@@ -173,8 +180,8 @@ const FilterWidget = ({
         }
       }
     }
-    if (!!filterConfig?.getInitFiltersFromData && !!filterConfig?.groups) {
-      const allOptions = filterConfig.groups
+    if (!!config?.getInitFiltersFromData && !!filterGroups) {
+      const allOptions = filterGroups
         .reduce((accumulator, group) => {
           return accumulator.concat(
             group.options.map((item) => item.displayValue)
@@ -187,10 +194,10 @@ const FilterWidget = ({
       console.timeEnd("perf::filter-start");
     }
   }, [
-    filterConfig?.maxSelection,
-    filterConfig?.groups,
-    filterConfig?.getInitFiltersFromData,
-    filterConfig?.options,
+    config?.maxSelection,
+    filterGroups,
+    config?.getInitFiltersFromData,
+    config?.options,
     filters,
   ]);
 
@@ -224,10 +231,10 @@ const FilterWidget = ({
       const { source, destination } = result;
 
       // Find the source and destination groups
-      const sourceGroup = filterConfig.groups.find(
+      const sourceGroup = filterGroups.find(
         (group) => group.name === source.droppableId
       );
-      const destinationGroup = filterConfig.groups.find(
+      const destinationGroup = filterGroups.find(
         (group) => group.name === destination.droppableId
       );
 
@@ -246,7 +253,7 @@ const FilterWidget = ({
 
       const final = [];
 
-      filterConfig.groups.forEach((item) => {
+      filterGroups.forEach((item) => {
         item.options.forEach((option) => {
           if (selected.includes(option.displayValue)) {
             final.push(option.displayValue);
@@ -254,6 +261,8 @@ const FilterWidget = ({
         });
       });
       setSelected(final);
+      const filterGroupsCopy = JSON.parse(JSON.stringify(filterGroups))
+      setFilterGroups(filterGroupsCopy);
     }
   };
 
@@ -262,13 +271,13 @@ const FilterWidget = ({
 
   return (
     <FilterWidgetContainer>
-      <Header addBottomPadding={filterConfig.inputType === "radio"}>
-        <Title text={!!filterConfig?.title ? filterConfig.title : ""} />
-        {!!filterConfig?.selectionText && (
-          <Selection>{filterConfig.selectionText}</Selection>
+      <Header addBottomPadding={config.inputType === "radio"}>
+        <Title text={!!config?.title ? config.title : ""} />
+        {!!config?.selectionText && (
+          <Selection>{config.selectionText}</Selection>
         )}
       </Header>
-      {data?.length && filterConfig.inputType === "radio" && <BlankLine />}
+      {data?.length && config.inputType === "radio" && <BlankLine />}
       {!data?.length && (
         <EmptyContainer>
           <EmptyText />
@@ -276,8 +285,8 @@ const FilterWidget = ({
       )}
       <Body>
         {!!data?.length &&
-          filterConfig?.groups &&
-          filterConfig.groups.map((item) => (
+          filterGroups &&
+          filterGroups.map((item) => (
             <GroupContainer key={item.name}>
               {item.name && item?.options?.length ? (
                 <GroupTitle>{item.name}</GroupTitle>
@@ -302,7 +311,7 @@ const FilterWidget = ({
                             index={index}
                           >
                             {(provided, snapshot) =>
-                              filterConfig?.inputType === "checkbox" ? (
+                              config?.inputType === "checkbox" ? (
                                 <Option
                                   key={option.displayValue}
                                   ref={provided.innerRef}
@@ -323,7 +332,7 @@ const FilterWidget = ({
                                     disabled={
                                       !selected.includes(option.displayValue) &&
                                       selected.length ===
-                                        filterConfig?.maxSelection
+                                        config?.maxSelection
                                     }
                                     onChange={() =>
                                       handleSelect(option.displayValue)
@@ -363,7 +372,7 @@ const FilterWidget = ({
                                     disabled={
                                       !selected.includes(option.displayValue) &&
                                       selected.length ===
-                                        filterConfig?.maxSelection
+                                        config?.maxSelection
                                     }
                                     onChange={() =>
                                       handleRadioButtonSelect(
@@ -383,14 +392,14 @@ const FilterWidget = ({
               </DragDropContext>
             </GroupContainer>
           ))}
-        {!!data?.length && !filterConfig?.groups && !!filterConfig?.options && (
+        {!!data?.length && !filterGroups && !!config?.options && (
           <Options>
-            {filterConfig.options.map((option) => (
+            {config.options.map((option) => (
               <Option
                 key={option.displayValue}
-                isRadioType={filterConfig.inputType === "radio"}
+                isRadioType={config.inputType === "radio"}
               >
-                {filterConfig?.inputType === "checkbox" ? (
+                {config?.inputType === "checkbox" ? (
                   <Checkbox
                     id={option.displayValue}
                     label={option.displayValue}
@@ -398,7 +407,7 @@ const FilterWidget = ({
                     name={option.displayValue}
                     disabled={
                       !selected.includes(option.displayValue) &&
-                      selected.length === filterConfig?.maxSelection
+                      selected.length === config?.maxSelection
                     }
                     onChange={() => handleSelect(option.displayValue)}
                     isPreSelected={isPreSelectedItem(option.displayValue)}
@@ -411,7 +420,7 @@ const FilterWidget = ({
                     name={option.displayValue}
                     disabled={
                       !selected.includes(option.displayValue) &&
-                      selected.length === filterConfig?.maxSelection
+                      selected.length === config?.maxSelection
                     }
                     onChange={() =>
                       handleRadioButtonSelect(option.displayValue)
@@ -423,14 +432,14 @@ const FilterWidget = ({
           </Options>
         )}
       </Body>
-      {data?.length > 0 && filterConfig?.inputType === "checkbox" && (
+      {data?.length > 0 && config?.inputType === "checkbox" && (
         <Footer>
           <Button
             text="Reset"
             disabled={
               selected.length === 0 ||
-              (filterConfig?.selectMax &&
-                selected.length !== filterConfig?.maxSelection) ||
+              (config?.selectMax &&
+                selected.length !== config?.maxSelection) ||
               isInitialAndCurrentFiltersSame
             }
             onClick={onReset}
@@ -442,8 +451,8 @@ const FilterWidget = ({
             type="submit"
             disabled={
               selected.length === 0 ||
-              (filterConfig?.selectMax &&
-                selected.length !== filterConfig?.maxSelection) ||
+              (config?.selectMax &&
+                selected.length !== config?.maxSelection) ||
               isInitialAndCurrentFiltersSame
             }
             onClick={onSubmit}
