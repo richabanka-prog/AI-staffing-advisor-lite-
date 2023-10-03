@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import * as XLSX from 'xlsx';
+
 import { useSearchParams, Route, Routes, Outlet, Navigate, useLocation, useNavigate } from "react-router-dom";
 import {
   parse,
@@ -348,18 +350,46 @@ const Reports = ({
     setColumnSelections(null)
   }, [selectedTab])
 
-  const downloadCSV = (csvData) => {
-    const bom = "\uFEFF";
-    const csvDataWithBOM = bom + csvData;
+  const parseCSVData = (data) => {
+    let insideQuotes = false;
+    let row = [];
+    let cell = '';
 
-    const blob = new Blob([csvDataWithBOM], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${selectedTab} report ` + getCurrentFormattedDate() + ".csv";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    const rows = data.split('\n').map((line) => {
+      row = [];
+      cell = '';
+      insideQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        if (line[i] === '"') {
+          insideQuotes = !insideQuotes;
+        } else if (line[i] === ',' && !insideQuotes) {
+          row.push(cell.replace(/"/g, '')); // Remove double quotes
+          cell = '';
+        } else {
+          cell += line[i];
+        }
+      }
+      row.push(cell.replace(/"/g, '')); // Remove double quotes
+      return row;
+    });
+
+    return rows;
+  };
+
+  const downloadCSV = (csvData) => {
+    const rows = parseCSVData(csvData);
+
+    // Create a new Excel workbook
+    const workbook = XLSX.utils.book_new();
+    const worksheet = XLSX.utils.aoa_to_sheet(rows);
+
+    // Add the worksheet to the workbook
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet1");
+
+    // Generate an XLSX file
+    const excelFileName =
+      `${selectedTab} report ` + getCurrentFormattedDate() + ".xlsx";
+    XLSX.writeFile(workbook, excelFileName);
   };
 
   const handleReportDownload = async () => {
