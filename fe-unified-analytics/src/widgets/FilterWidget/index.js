@@ -180,7 +180,7 @@ const FilterWidget = ({
         }
       }
     }
-    if (!!config?.getInitFiltersFromData && !!filterGroups) {
+    if (!!config?.getInitFiltersFromData && !!filterGroups.length) {
       const allOptions = filterGroups
         .reduce((accumulator, group) => {
           return accumulator.concat(
@@ -285,7 +285,7 @@ const FilterWidget = ({
       )}
       <Body>
         {!!data?.length &&
-          filterGroups &&
+          filterGroups.length &&
           filterGroups.map((item) => (
             <GroupContainer key={item.name}>
               {item.name && item?.options?.length ? (
