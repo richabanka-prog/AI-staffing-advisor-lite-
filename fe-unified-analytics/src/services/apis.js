@@ -62,7 +62,7 @@ export const getReportsMetrics = (payload) => {
 };
 
 export const getReportsDownloadUsingRunInlineQuery = (payload) => {
-  return lookerApiClient.post("queries/run/xlsx", payload, {
+  return lookerApiClient.post("queries/run/csv", payload, {
     headers: {
       Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
     },
