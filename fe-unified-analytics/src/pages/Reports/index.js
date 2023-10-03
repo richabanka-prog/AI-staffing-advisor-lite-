@@ -356,6 +356,8 @@ const Reports = ({
     a.download = `${selectedTab} report ` + getCurrentFormattedDate() + ".xlsx";
     document.body.appendChild(a);
     a.click();
+
+    URL.revokeObjectURL(url);
     document.body.removeChild(a);
   };
 
