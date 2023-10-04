@@ -101,7 +101,7 @@ const ViewMore = ({
         sorts,
         limit: "100",
         column_limit: "100",
-        total: true,
+        total: false,
         row_total: null,
         subtotals: null,
       };
