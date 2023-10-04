@@ -23,6 +23,7 @@
     "lint-staged": "^10.5.4",
     "prettier": "^2.2.1",
     "react": "^18.2.0",
+    "react-beautiful-dnd": "^13.1.1",
     "react-datepicker": "^4.11.0",
     "react-dom": "^18.0.2",
     "react-google-charts": "^4.0.0",
@@ -31,13 +32,15 @@
     "react-router-dom": "^6.10.0",
     "react-scripts": "^5.0.1",
     "styled-components": "^5.3.6",
-    "web-vitals": "^1.0.1"
+    "web-vitals": "^1.0.1",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "file-loader": "^6.2.0",
     "html-webpack-plugin": "^5.5.1",
     "url-loader": "^4.1.1",
     "webpack": "^5.75.0",
+    "webpack-bundle-analyzer": "^4.9.1",
     "webpack-cli": "^5.0.1"
   },
   "lint-staged": {

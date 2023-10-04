@@ -16,10 +16,12 @@ export const formatNumber = (num) => {
 
 export const formatNumberThousandSeparated = (
   num,
-  currency = CURRENCY_KEYS.DOLLAR
+  currency = CURRENCY_KEYS.DOLLAR,
+  type = "standard"
 ) => {
   if (typeof num !== "number") return "N/A";
   const formattedNumber = new Intl.NumberFormat("en", {
+    notation: type,
     style: "currency",
     currency,
     useGrouping: true,
@@ -34,9 +36,10 @@ export const formatNumberThousandSeparated = (
   return formattedNumber;
 };
 
-export const formatNumberThousandSeparatedWithoutCurrency = (num) => {
+export const formatNumberThousandSeparatedWithoutCurrency = (num, type = "standard") => {
   if (typeof num !== "number") return "N/A";
   const options = {
+    notation: type,
     maximumFractionDigits: 2,
     useGrouping: true,
   };
@@ -124,7 +127,7 @@ const parseCurrency = (symbol) => {
   return key
 }
 
-export const formatTableData = (value, currency = "$", column) => {
+export const formatTableData = (value, currency = "$", column, formatType = "standard") => {
   if (!value && value !== 0) return "-"
   if (typeof value === "string") return value
   if (!column) return value
@@ -132,13 +135,13 @@ export const formatTableData = (value, currency = "$", column) => {
   const type = UNITS_CONFIG.find(item => column.toLocaleLowerCase().includes(item.name))?.type
   switch (type) {
     case "currency": {
-      return formatNumberThousandSeparated(value, parseCurrency(currency))
+      return formatNumberThousandSeparated(value, parseCurrency(currency), formatType)
     }
     case "percentage": {
-      return `${formatNumberThousandSeparatedWithoutCurrency(value)}%`
+      return `${formatNumberThousandSeparatedWithoutCurrency(value, formatType)}%`
     }
     default: {
-      return formatNumberThousandSeparatedWithoutCurrency(value);
+      return formatNumberThousandSeparatedWithoutCurrency(value, formatType);
     }
   }
 }

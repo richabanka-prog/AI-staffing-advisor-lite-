@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import * as XLSX from 'xlsx';
+
 import { useSearchParams, Route, Routes, Outlet, Navigate, useLocation, useNavigate } from "react-router-dom";
 import {
   parse,
@@ -32,18 +34,20 @@ import JobPerformanceReport from './JobPerformance';
 
 import {
   PERFORMANCE_REPORTS_DIMENSION_OPTIONS,
-  PERFORMANCE_REPORT_ADVANCED_FILTERS,
   JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS,
-  JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
   CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS,
   JOB_PERFORMANCE_GLOBAL_FILTERS,
   CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS,
   JOB_PERFORMANCE_COLUMN_DEFAULTS,
+  CAMPAIGN_PERFORMANCE_VIEW,
+  JOB_PERFORMANCE_VIEW,
 } from "../../constants/ReportsConstants"
 
 import {
   LOOKER_FILTER_KEYS,
   DATE_OPTIONS,
+  PERFORMANCE_REPORT_ADVANCED_FILTERS,
+  JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
   formatDate
 } from '../../constants/AppConstants';
 import { parseFilterExpressions } from "../../utils/helpers"
@@ -59,9 +63,23 @@ const TABS = [
   { id: 1, title: "Job performance analysis", lookId: "212", redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: JOB_PERFORMANCE_REPORT_ROUTE, dimensions: JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS, disabledText: REPORT_DISABLED_TEXT },
 ]
 
+const getAdvancedFilterOptions = (showPublisherFilter) => [
+  { id: 1, name: "Campaign name", enabled: true, field: "campaign_info.campaign_name" },
+  { id: 2, name: "Job group name", enabled: true, field: "jg_info.job_group_name" },
+  { id: 3, name: "Publisher name", enabled: showPublisherFilter, field: "view_combined_event.final_publisher_name" },
+  { id: 4, name: "Publisher type", enabled: showPublisherFilter, field: "view_combined_event.publisher_bid_type" },
+]
+
+const getJobFields = () => [
+  ...JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS.
+    filter(item => item.title.toLocaleLowerCase().startsWith("job"))
+    .flatMap(item => item.options)
+    .map(item => ({ id: JSON.stringify(item), name: item.name, enabled: true, field: item.key }))
+]
+
 const Reports = ({
   embedUrl,
-  showPublisherFilter,
+  showPublisherFilter = true,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation()
@@ -139,43 +157,34 @@ const Reports = ({
     console.log("filter selection", { filters })
     setAdvancedFilters(filters)
     if (selectedTab === TABS[1].title) {
-      if (!!filters?.length) {
-        const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS) }), {})
-        console.log({ combined })
-        setLookFilters(lf => ({
-          ...lf,
-          ...combined
-        }))
-      } else {
-        setLookFilters(lf => {
-          const final = {}
-          for (let key in lf) {
-            if (!JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS.find(i => i.filter === key)) {
-              final[key] = lf[key]
-            }
+      const filterKeyMap = [
+        ...JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
+        ...getJobFields().map(item => ({ key: item.name, filter: item.field })),
+        ...dimensions?.[3]?.options?.map(item => ({ key: item.name, filter: item.key })),
+      ]
+      const combined = filters?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, filterKeyMap) }), {})
+      setLookFilters(lf => {
+        const final = { ...combined }
+        for (let key in lf) {
+          if (!filterKeyMap.find(i => i.filter === key)) {
+            final[key] = lf[key]
           }
-          return final
-        })
-      }
+        }
+        console.log({ advancedFilters: final })
+        return final
+      })
     } else {
-      if (!!filters?.length) {
-        const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, PERFORMANCE_REPORT_ADVANCED_FILTERS) }), {})
-        console.log({ combined })
-        setLookFilters(lf => ({
-          ...lf,
-          ...combined
-        }))
-      } else {
-        setLookFilters(lf => {
-          const final = {}
-          for (let key in lf) {
-            if (!PERFORMANCE_REPORT_ADVANCED_FILTERS.find(i => i.filter === key)) {
-              final[key] = lf[key]
-            }
+      const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, PERFORMANCE_REPORT_ADVANCED_FILTERS) }), {})
+      setLookFilters(lf => {
+        const final = { ...combined }
+        for (let key in lf) {
+          if (!PERFORMANCE_REPORT_ADVANCED_FILTERS.find(i => i.filter === key)) {
+            final[key] = lf[key]
           }
-          return final
-        })
-      }
+        }
+        console.log({ advancedFilters: final })
+        return final
+      })
     }
   }
 
@@ -198,9 +207,12 @@ const Reports = ({
       if (tab?.title === TABS[0].title) {
         dimensions = tab?.dimensions || PERFORMANCE_REPORTS_DIMENSION_OPTIONS
       } else if (!!Object.entries(cifFields || {})?.length) {
-        const job = JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS.find(item => item.title === "Job")
         const cifs = Object.entries(cifFields).map(([key, value]) => ({ id: key, name: key, key: `job_performance.cif_${value.split("cif")[1]}`, filterKey: `job_performance.cif${value.split("cif")[1]}` }))
-        dimensions = [{ ...job, options: [...job.options, ...cifs] }, ...tab.dimensions.filter(item => item.title !== "Job")]
+        const jobAdditonalFields = {
+          title: "Job additional nodes",
+          options: cifs
+        }
+        dimensions = [...tab.dimensions.slice(0, 3), jobAdditonalFields, ...tab.dimensions.slice(3)]
       } else {
         dimensions = JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS
       }
@@ -208,7 +220,7 @@ const Reports = ({
     if (showPublisherFilter) {
       return dimensions
     }
-    if(!tab || !dimensions){
+    if (!tab || !dimensions) {
       return null;
     }
     return dimensions.filter(dimensionOption => dimensionOption.title.toLowerCase() !== 'publisher')
@@ -250,6 +262,25 @@ const Reports = ({
       metrics: selectedMetrics
     }
   }, [columnsSelected])
+
+  const advancedFilterOptions = useMemo(() => {
+    if (selectedTab === TABS[1].title) {
+      const cifs = Object.entries(cifFields || {})
+
+      let jobFilters = [
+        ...getAdvancedFilterOptions(showPublisherFilter),
+        ...getJobFields()
+      ]
+      if (!!cifs?.length) {
+        jobFilters = [
+          ...jobFilters,
+          ...dimensions?.[3]?.options?.map(item => ({ ...item, enabled: true, field: item.key })),
+        ]
+      }
+      return jobFilters
+    }
+    return getAdvancedFilterOptions(showPublisherFilter)
+  }, [showPublisherFilter, dimensions, cifFields, selectedTab])
 
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
@@ -319,15 +350,46 @@ const Reports = ({
     setColumnSelections(null)
   }, [selectedTab])
 
-  const downloadCSV = (csvText) => {
-    const blob = new Blob([csvText], { type: "text/csv" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${selectedTab} report ` + getCurrentFormattedDate() + ".csv";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+  const parseCSVData = (data) => {
+    let insideQuotes = false;
+    let row = [];
+    let cell = '';
+
+    const rows = data.split('\n').map((line) => {
+      row = [];
+      cell = '';
+      insideQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        if (line[i] === '"') {
+          insideQuotes = !insideQuotes;
+        } else if (line[i] === ',' && !insideQuotes) {
+          row.push(cell.replace(/"/g, '')); // Remove double quotes
+          cell = '';
+        } else {
+          cell += line[i];
+        }
+      }
+      row.push(cell.replace(/"/g, '')); // Remove double quotes
+      return row;
+    });
+
+    return rows;
+  };
+
+  const downloadCSV = (csvData) => {
+    const rows = parseCSVData(csvData);
+
+    // Create a new Excel workbook
+    const workbook = XLSX.utils.book_new();
+    const worksheet = XLSX.utils.aoa_to_sheet(rows);
+
+    // Add the worksheet to the workbook
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet1");
+
+    // Generate an XLSX file
+    const excelFileName =
+      `${selectedTab} report ` + getCurrentFormattedDate() + ".xlsx";
+    XLSX.writeFile(workbook, excelFileName);
   };
 
   const handleReportDownload = async () => {
@@ -337,7 +399,7 @@ const Reports = ({
       }
       setIsDownloadingReport(true);
       const type = selectedTab === TABS[0].title ? "campaign" : "job"
-      const payload = buildPayloadForDownload(lookFilters, colselections, type)
+      const payload = buildPayloadForDownload(lookFilters, colselections, type, advancedFilterOptions)
       const response = await getReportsDownloadUsingRunInlineQuery(payload);
       downloadCSV(response.data);
       setIsDownloadingReport(false);
@@ -383,6 +445,9 @@ const Reports = ({
         <FilterContainer>
           <LeftFilters>
             <AdvancedFilters
+              filters={advancedFilterOptions}
+              view={selectedTab === TABS[0].title ? CAMPAIGN_PERFORMANCE_VIEW : JOB_PERFORMANCE_VIEW}
+              cifDimensions={dimensions?.[3]?.options}
               onChange={handleFilterSelection}
               showPublisherFilter={showPublisherFilter}
               value={advancedFilters}
@@ -422,6 +487,7 @@ const Reports = ({
             <Route path={JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER} element={
               <JobPerformanceReport
                 lookFilters={lookFilters}
+                advancedFilters={advancedFilterOptions}
                 columnSelections={colselections}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}

@@ -38,7 +38,7 @@ const STATS_TITLE_STYLE = {
 const VIEW_MORE_DISABLED_TEXT =
   "Kindly choose a specific client to access detailed analytics. The Hiring Funnel details cannot be merged across multiple Mojo clients or instances.";
 
-const HiringFunnelWidget = ({ data, config, onViewMore }) => {
+const HiringFunnelWidget = ({ data, config, onViewMore, sortOrder }) => {
   const [isInfoOpen, toggleInfo] = useState(false);
 
   const chartData = useMemo(() => {
@@ -48,7 +48,7 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
         return null;
       }
 
-      const parsed = parseFunnelData(data, config?.dataConfig);
+      const parsed = parseFunnelData(data, config?.dataConfig, sortOrder);
       const stats = parsed.stats;
       const options = constructFunnelChart(parsed.parsedData);
 
@@ -101,13 +101,17 @@ const HiringFunnelWidget = ({ data, config, onViewMore }) => {
         ) : null}
         <StatsContainer isNormalWidget={!!config?.viewMore}>
           {!!chartData?.stats &&
-            chartData.stats.map((stat) => (
+            chartData.stats.map((stat, index) => (
               <Stats key={stat.title}>
-                <Title title={stat.title} text={stat.title} styles={STATS_TITLE_STYLE} />
+                <Title
+                  title={stat.title}
+                  text={stat.title}
+                  styles={STATS_TITLE_STYLE}
+                />
                 {stat.value !== 0 ? (
                   <>
                     <Value>{stat.value.toLocaleString("en-US")}</Value>
-                    <Stat>{getDrop(stat.drop)}</Stat>
+                    {index !== 0 ? <Stat>{getDrop(stat.drop)}</Stat> : null}
                   </>
                 ) : (
                   <EmptyText text="No data" />

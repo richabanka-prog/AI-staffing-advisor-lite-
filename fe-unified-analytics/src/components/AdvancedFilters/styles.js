@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const AdvancedFilterContainer = styled.div`
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.5rem;
   position: relative;
 
@@ -30,6 +30,16 @@ export const AdvancedFilterContainer = styled.div`
     z-index: 2;
     background-color: #FFFFFF;
   }
+`
+export const FilterContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  flex-wrap: wrap;
+`
+export const FilterIcon = styled.img`
+  padding-top: 0.5rem;
 `
 export const MoreFilter = styled.span`
   font-size: 1rem;

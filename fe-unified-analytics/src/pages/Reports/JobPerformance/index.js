@@ -12,6 +12,7 @@ const CURRENCY_KEY = "job_performance.currency"
 
 const JobPerformanceReport = ({
   lookFilters,
+  advancedFilters,
   columnSelections,
   pinnedColumns,
   isDownloading,
@@ -23,8 +24,8 @@ const JobPerformanceReport = ({
     data: { data = [] } = {},
     isLoading,
   } = useFetchJobPerformanceData(
-    buildPayload(lookFilters, columnSelections),
-    parseLookerFilters(lookFilters, columnSelections)
+    buildPayload(lookFilters, columnSelections, advancedFilters),
+    parseLookerFilters(lookFilters, columnSelections, advancedFilters)
   );
 
   const columns = useMemo(() => {
@@ -79,20 +80,6 @@ const JobPerformanceReport = ({
   useEffect(() => {
     onLoad(isLoading)
   }, [isLoading])
-
-  useEffect(() => {
-    function listener(event) {
-      console.log("Job performance table event", event)
-      if (event.data?.type === "reportLoaded") {
-        console.log("Job performance report loaded", event.data)
-        // toggleLookSetup(true)
-      }
-    }
-    window.addEventListener("message", listener);
-    return () => {
-      window.removeEventListener("message", listener);
-    }
-  }, []);
 
   return (
     <>

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 
 import { TableWidgetContainer, PaginationContainer } from "./styles";
 
@@ -28,7 +28,7 @@ const formatValueWithUnits = (value, currency, column, unitsConfig) => {
   }
   const title = column.title;
   const titleUnit = unitsConfig?.find(
-    (item) => item.name.toLocaleLowerCase() === title.toLocaleLowerCase()
+    (item) => title.toLocaleLowerCase().startsWith(item.name.toLocaleLowerCase())
   );
   const type = titleUnit?.type || column?.type;
   if (typeof value === "string" && type == "percentage") return <div className="Table__text right-aligned">{value}</div>;
@@ -87,8 +87,46 @@ const getCellData = (row, cell, config) => {
   )
 }
 
-const TableWidget = ({ data, config, filters, labels }) => {
+const getColumnHeadType = (column, config, data) => {
+  if (config?.titleKey) {
+    if (column?.type === "number") {
+      const unit = config?.units?.find(unit => data[0][config.titleKey].value.toLocaleLowerCase().startsWith(unit.name.toLocaleLowerCase()))
+      if (!!unit) {
+        return unit.type
+      }
+      return "number"
+    }
+  }
+  return column?.type
+}
+
+const getSortedData = (unsortedData, sortOrder) => {
+  if (!sortOrder) {
+    return unsortedData;
+  }
+
+  // Create a shallow copy of the data array
+  const sortedData = unsortedData.slice();
+
+  const customSortOrder = sortOrder.split(",");
+
+  // Sort the copied array based on the specified order
+  sortedData.sort((a, b) => {
+    const titleA = a?.["view_more_hiring_funnel.attribute"]?.value;
+    const titleB = b?.["view_more_hiring_funnel.attribute"]?.value;
+    const indexA = customSortOrder?.indexOf(titleA);
+    const indexB = customSortOrder?.indexOf(titleB);
+    return indexA - indexB;
+  });
+
+  return sortedData;
+};
+
+const TableWidget = ({ data: unsortedData , config, filters, labels, sortOrder }) => {
+
   const [page, setPage] = useState(1);
+
+  const data = getSortedData(unsortedData, sortOrder);
 
   const filteredData = useMemo(() => {
     let finalData = [];
@@ -126,7 +164,7 @@ const TableWidget = ({ data, config, filters, labels }) => {
         dataTargetKey: item.dataTargetKey,
         dataValueKey: item.dataValueKey,
         applyPrefix: item.applyPrefix,
-        type: item.type,
+        type: getColumnHeadType(item, config, data)
       }));
     }
     if (config?.dynamicRows && !config?.columns?.length) {

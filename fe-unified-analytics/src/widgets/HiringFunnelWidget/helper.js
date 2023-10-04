@@ -33,10 +33,26 @@ export const getDrop = (value) => {
     return "";
   }
 
+  if (value === "NA") {
+    return value;
+  }
+
   return `${value} Drop`;
 };
 
-export const parseFunnelData = (data, config) => {
+export const parseFunnelData = (data, config, sortOrder) => {
+  if (sortOrder) {
+    const customSortOrder = sortOrder.split(",");
+
+    data.sort((a, b) => {
+      const titleA = a[config.titleTargetKey][config.titleValueKey];
+      const titleB = b[config.titleTargetKey][config.titleValueKey];
+      const indexA = customSortOrder.indexOf(titleA);
+      const indexB = customSortOrder.indexOf(titleB);
+      return indexA - indexB;
+    });
+  }
+
   return {
     stats: data.map((item) => ({
       title: item[config.titleTargetKey][config.titleValueKey],
@@ -120,7 +136,7 @@ export const constructFunnelChart = (data) => {
 
   return {
     chart: {
-      height: 310,
+      height: 230,
       margin: 0,
     },
     title: {
@@ -134,7 +150,7 @@ export const constructFunnelChart = (data) => {
     },
     yAxis: {
       visible: false,
-      min: 0 - seriesMaxValue * 0.66,
+      min: 0 - seriesMaxValue / 20,
       legend: {
         enabled: false,
       },
@@ -181,6 +197,8 @@ export const isNullData = (data, config) => {
       ]
   );
 
-  const allValuesNull = funnelValues.every((value) => value === 0 || value === null || value === undefined);
+  const allValuesNull = funnelValues.every(
+    (value) => value === 0 || value === null || value === undefined
+  );
   return allValuesNull;
 };

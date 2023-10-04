@@ -1,4 +1,9 @@
-import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants";
+import {
+  LOOKER_FILTER_KEYS,
+  UNIFIED_ANALYTICS_ORIGIN,
+  JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
+  PERFORMANCE_REPORT_ADVANCED_FILTERS
+} from "../../constants/AppConstants";
 import {
   CAMPAIGN_PERFORMANCE_METRIC_GROUPS,
   JOB_PERFORMANCE_METRIC_GROUPS,
@@ -7,8 +12,6 @@ import {
   JOB_PERFORMANCE_GLOBAL_FILTERS,
   CAMPAIGN_PERFORMANCE_VIEW,
   JOB_PERFORMANCE_VIEW,
-  JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
-  PERFORMANCE_REPORT_ADVANCED_FILTERS
 } from "../../constants/ReportsConstants"
 import { buildPayload as buildCampaignPayload } from "./CampaignPerformance/helpers";
 import { buildPayload as buildJobPayload } from "./JobPerformance/helpers";
@@ -190,7 +193,7 @@ export const parseLookerFilters = (filters, type = "campaign") => {
   }
 }
 
-export const buildPayloadForDownload = (filters, columns, type = "campaign") => {
+export const buildPayloadForDownload = (filters, columns, type = "campaign", advancedFilters) => {
   const fields = [
     ...columns.dimensions.flatMap(item => item.options.map(opt => opt.key)),
     ...columns.metrics.map(item => item.key),
@@ -200,7 +203,7 @@ export const buildPayloadForDownload = (filters, columns, type = "campaign") => 
   if (type === "campaign") {
     payload = buildCampaignPayload(filters, columns)
   } else {
-    payload = buildJobPayload(filters, columns)
+    payload = buildJobPayload(filters, columns, advancedFilters)
     fields.push("job_performance.req_id")
   }
   payload = { ...payload, limit: -1, fields }

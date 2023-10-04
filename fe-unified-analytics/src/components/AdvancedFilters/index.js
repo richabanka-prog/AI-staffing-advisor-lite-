@@ -3,7 +3,9 @@ import { useSearchParams } from 'react-router-dom';
 
 import {
   AdvancedFilterContainer,
-  MoreFilter
+  MoreFilter,
+  FilterContainer,
+  FilterIcon
 } from './styles'
 import filter from '../../assets/icons/filter.svg'
 
@@ -11,22 +13,13 @@ import FilterLabel from '../common/FilterLabel';
 import SearchFilter from '../common/SearchFilter';
 import AutocompleteSearch from '../common/AutocompleteSearch';
 import MultiSelect from '../common/Multiselect';
-import { PUBLISHER_TYPES, LOOKER_FILTER_KEYS, STRING_SEPARATOR, UNIFIED_ANALYTICS_SUGGESTIONS_MODEL, UNIFIED_ANALYTICS_ORIGIN } from '../../constants/AppConstants';
+import {
+  PUBLISHER_TYPES,
+  STRING_SEPARATOR,
+  VIEW_ADVANCEDFILTERS_MAP
+} from '../../constants/AppConstants';
 import { fetchSuggestions } from '../../helpers/commonHelper';
-
-const getFilterOptions = (showPublisherFilter = true) => [
-  { id: 1, name: "Campaign name", enabled: true, field: "campaign_info.campaign_name" },
-  { id: 2, name: "Job group name", enabled: true, field: "jg_info.job_group_name" },
-  { id: 3, name: "Publisher name", enabled: showPublisherFilter, field: "view_combined_event.final_publisher_name" },
-  { id: 4, name: "Publisher type", enabled: showPublisherFilter, field: "view_combined_event.publisher_bid_type" },
-];
-
-const GLOBAL_FILTERS_SUGGESTIONS_MAP = {
-  [LOOKER_FILTER_KEYS.AGENCY_ID]: "f[view_combined_event.agencyid]",
-  [LOOKER_FILTER_KEYS.CLIENT_ID]: "f[view_combined_event.clientid]",
-  [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "f[view_combined_event.campaignid]",
-  [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "f[view_combined_event.jobgroupid]",
-}
+import { buildPayload, parseSuggestions } from './helpers';
 
 const EXTENDED_FILTERS = [
   { title: "is" },
@@ -37,31 +30,16 @@ const EXTENDED_FILTERS = [
   { title: "ends with" },
 ]
 
-const getModel = () => {
-  const model =
-    UNIFIED_ANALYTICS_SUGGESTIONS_MODEL[window.location.origin] ||
-    UNIFIED_ANALYTICS_SUGGESTIONS_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
-  return model;
-};
-
-const usePrevQueryParams = (params) => {
-  const prevQuerycRef = useRef(params)
-  useEffect(() => {
-    prevQuerycRef.current = params
-  }, [params])
-
-  return prevQuerycRef.current
-}
-
 const AdvancedFilters = ({
+  filters,
+  view,
+  cifDimensions,
   className,
   disabled,
   value,
   onChange,
-  showPublisherFilter
 }) => {
-  let [searchParams, setSearchParams] = useSearchParams();
-  let prevQuery = usePrevQueryParams(Object.fromEntries([...searchParams]))
+  let [searchParams] = useSearchParams();
   const [isFilterSelectionOpen, toggleFilterSelection] = useState(false)
   const [isExtendedFiltersOpen, toggleExtendedFilters] = useState(false)
   const [currentFilter, setCurrentFilter] = useState(null)
@@ -122,26 +100,25 @@ const AdvancedFilters = ({
 
   async function getSuggestions(search) {
     const params = Object.fromEntries([...searchParams]);
-    const {
-      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
-      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
-      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
-      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
-    } = params || {};
-    const final = {
-      ...(!!agencyId && { [GLOBAL_FILTERS_SUGGESTIONS_MAP[LOOKER_FILTER_KEYS.AGENCY_ID]]: agencyId }),
-      ...(!!clientId && { [GLOBAL_FILTERS_SUGGESTIONS_MAP[LOOKER_FILTER_KEYS.CLIENT_ID]]: clientId }),
-      ...(!!campaignId && { [GLOBAL_FILTERS_SUGGESTIONS_MAP[LOOKER_FILTER_KEYS.CAMPAIGN_ID]]: campaignId }),
-      ...(!!jobGroupId && { [GLOBAL_FILTERS_SUGGESTIONS_MAP[LOOKER_FILTER_KEYS.JOB_GROUP_ID]]: jobGroupId }),
+    let field = "", filterKey = ""
+    field = filters?.find(item => item.name === currentFilter)?.field
+    if (field.includes("cif")) {
+      const opt = cifDimensions.find(item => item.id === currentFilter)
+      field = opt.key
+      filterKey = opt.key
+    } else {
+      filterKey = field
     }
-    const queryParams = {
-      term: search,
-      ...final
-    }
-    const model = getModel()
-    const field = getFilterOptions().find(item => item.name === currentFilter).field
-    const apiResponse = await fetchSuggestions(model, field, queryParams);
-    setSuggestions(apiResponse.suggestions)
+    const payload = buildPayload({
+      filters: params,
+      view,
+      parserMap: VIEW_ADVANCEDFILTERS_MAP[view],
+      field,
+      filterKey,
+      term: search
+    })
+    const apiResponse = await fetchSuggestions(payload);
+    setSuggestions(parseSuggestions(apiResponse, field))
   }
 
   const handleLabelClick = (item, index) => {
@@ -153,7 +130,7 @@ const AdvancedFilters = ({
 
   const getPosition = () => {
     const nodes = [...containerRef.current?.childNodes]
-    return `${nodes[clickedLabelIndex + 1].offsetLeft}px`
+    return `${nodes[clickedLabelIndex].offsetLeft}px`
   }
 
   useEffect(() => {
@@ -189,95 +166,97 @@ const AdvancedFilters = ({
       } finally {
       }
     };
-    if (searchText.length >= 2) {
+    if (searchText.length >= 1) {
       console.log("getting suggestions for ", searchText)
       toggleLoading(true)
       fetchData(searchText);
     }
   }, [searchText])
 
-  const filterOptions = getFilterOptions(showPublisherFilter).filter(
+  const filterOptions = filters?.filter(
     (item) => !!item.enabled
-  );
+  ) || [];
 
   return (
-    <AdvancedFilterContainer ref={containerRef} className={className}>
-      <img src={filter} alt="filter" />
-      {
-        filtersToDisplay?.map((item, index) => (
-          <FilterLabel
-            key={item.key}
-            label={`${item.key} ${item.matcher}`}
-            text={item.value}
-            disabled={disabled}
-            onClick={() => handleLabelClick(item, index)}
-            onRemove={() => handleRemoveFilter(item)}
-          />
-        ))
-      }
-      {
-        (selectedFilters.length !== filterOptions.length) && (
-          <MoreFilter
-            active={isFilterSelectionOpen || isExtendedFiltersOpen}
-            disabled={disabled}
-            onClick={() => {
-              if (!disabled) {
-                toggleFilterSelection(true)
-                setClickedLabelIndex(selectedFilters.length)
-                setClickedLabel(null)
-              }
-            }}>
-            + More filters
-          </MoreFilter>
-        )
-      }
-      {
-        isFilterSelectionOpen && (
-          <SearchFilter
-            options={filterOptions.filter(item => !selectedFilters.find(i => i.key === item.name))}
-            style={{ left: getPosition() }}
-            idKey="id"
-            valueKey="name"
-            className="SearchFilter"
-            placeholder="Search filter"
-            onSelect={handleFilterSelection}
-            onClose={() => toggleFilterSelection(false)}
-          />
-        )
-      }
-      {
-        isExtendedFiltersOpen && (
-          currentFilter !== "Publisher type"
-            ?
-            <AutocompleteSearch
-              suggestions={suggestions}
-              title={currentFilter}
-              style={{ left: getPosition() }}
-              filters={EXTENDED_FILTERS}
-              selected={clickedLabel}
-              className="ExtendedFilter"
-              isLoading={isLoading}
-              onClose={() => {
-                toggleExtendedFilters(false)
-              }}
-              onSubmit={handleExtendedFilterSelection}
-              onTextChange={(text) => setSearchText(text)}
+    <AdvancedFilterContainer className={className}>
+      <FilterIcon src={filter} alt="filter" />
+      <FilterContainer ref={containerRef}>
+        {
+          filtersToDisplay?.map((item, index) => (
+            <FilterLabel
+              key={item.key}
+              label={`${item.key} ${item.matcher}`}
+              text={item.value}
+              disabled={disabled}
+              onClick={() => handleLabelClick(item, index)}
+              onRemove={() => handleRemoveFilter(item)}
             />
-            :
-            <MultiSelect
-              title={currentFilter}
-              className="Multiselect"
-              options={PUBLISHER_TYPES}
+          ))
+        }
+        {
+          (selectedFilters.length !== filterOptions.length) && (
+            <MoreFilter
+              active={isFilterSelectionOpen || isExtendedFiltersOpen}
+              disabled={disabled}
+              onClick={() => {
+                if (!disabled) {
+                  toggleFilterSelection(true)
+                  setClickedLabelIndex(selectedFilters.length)
+                  setClickedLabel(null)
+                }
+              }}>
+              + More filters
+            </MoreFilter>
+          )
+        }
+        {
+          isFilterSelectionOpen && (
+            <SearchFilter
+              options={filterOptions.filter(item => !selectedFilters.find(i => i.key === item.name))}
               style={{ left: getPosition() }}
-              selected={publisherSelections}
-              onSubmit={handlePublisherSelection}
-              onClose={() => {
-                toggleExtendedFilters(false)
-              }}
-              placeholder="Search publishers"
+              idKey="id"
+              valueKey="name"
+              className="SearchFilter"
+              placeholder="Search filter"
+              onSelect={handleFilterSelection}
+              onClose={() => toggleFilterSelection(false)}
             />
-        )
-      }
+          )
+        }
+        {
+          isExtendedFiltersOpen && (
+            currentFilter !== "Publisher type"
+              ?
+              <AutocompleteSearch
+                suggestions={suggestions}
+                title={currentFilter}
+                style={{ left: getPosition() }}
+                filters={EXTENDED_FILTERS}
+                selected={clickedLabel}
+                className="ExtendedFilter"
+                isLoading={isLoading}
+                onClose={() => {
+                  toggleExtendedFilters(false)
+                }}
+                onSubmit={handleExtendedFilterSelection}
+                onTextChange={(text) => setSearchText(text)}
+              />
+              :
+              <MultiSelect
+                title={currentFilter}
+                className="Multiselect"
+                options={PUBLISHER_TYPES}
+                style={{ left: getPosition() }}
+                selected={publisherSelections}
+                onSubmit={handlePublisherSelection}
+                onClose={() => {
+                  toggleExtendedFilters(false)
+                }}
+                placeholder="Search publishers"
+              />
+          )
+        }
+      </FilterContainer>
     </AdvancedFilterContainer>
   );
 }

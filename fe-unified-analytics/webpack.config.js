@@ -1,6 +1,7 @@
 var path = require('path')
 
 const TerserPlugin = require('terser-webpack-plugin')
+const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
 
 var webpackConfig = {
   mode: 'production',
@@ -11,7 +12,6 @@ var webpackConfig = {
     hiring_funnel_widget: './src/widgets/HiringFunnelWidget/looker.js',
     performance_metrics_widget: './src/widgets/PerformanceMetricsWidget/looker.js',
     publisher_analysis_widget: './src/widgets/PublisherAnalysisWidget/looker.js',
-    rational_distribution_widget: './src/widgets/RationalDistributionWidget/looker.js',
     source_wise_spend_widget: './src/widgets/SourceWiseSpendWidget/looker.js',
     trend_analysis_widget: './src/widgets/TrendsAnalysisWidget/looker.js',
     time_distribution_widget: './src/widgets/TimeDistributionWidget/looker.js',

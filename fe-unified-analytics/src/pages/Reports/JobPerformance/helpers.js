@@ -1,7 +1,9 @@
 
-import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from '../../../constants/AppConstants';
 import {
-  JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
+  LOOKER_FILTER_KEYS,
+  UNIFIED_ANALYTICS_ORIGIN,
+} from '../../../constants/AppConstants';
+import {
   JOB_PERFORMANCE_GLOBAL_FILTERS,
   UNIFIED_ANALYTICS_REPORT_MODEL,
   JOB_PERFORMANCE_VIEW,
@@ -16,11 +18,16 @@ export const getModel = () => {
   return model;
 };
 
-const parseAdvancedFilters = (filters) => {
+const parseAdvancedFilters = (filters, advancedFilters) => {
   const payload = {}
-  JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS.forEach(item => {
-    if (!!filters?.[item.filter]) {
-      payload[item.filter] = filters[item.filter]
+  if (!advancedFilters) return payload
+  advancedFilters.forEach(item => {
+    if (!!filters?.[item?.filterKey]) {
+      payload[item.filterKey] = filters[item.filterKey]
+    } else {
+      if (!!filters?.[item.field]) {
+        payload[item.field] = filters[item.field]
+      }
     }
   })
   return payload
@@ -43,7 +50,7 @@ const parseColumnsForFilters = (columns) => {
   return filters
 }
 
-export const parseLookerFilters = (filters, columns) => {
+export const parseLookerFilters = (filters, columns, advancedFilters) => {
   if (!filters) return filters
   if (Object.keys(filters)[0].startsWith("entity_performance")) return null
   if (!columns?.dimensions?.length || !columns?.metrics?.length) return null
@@ -55,18 +62,18 @@ export const parseLookerFilters = (filters, columns) => {
     [LOOKER_FILTER_KEYS.DATE]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month",
     [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || "",
     // advanced filters
-    ...parseAdvancedFilters(filters),
+    ...parseAdvancedFilters(filters, advancedFilters),
     ...parseColumnsForFields(columns),
     ...parseColumnsForFilters(columns)
   }
   return payload
 }
 
-export const buildPayload = (filters, columns) => {
+export const buildPayload = (filters, columns, advancedFilters) => {
   if (!filters) return filters
   if (Object.keys(filters)[0].startsWith("entity_performance")) return null
   if (!columns?.dimensions?.length || !columns?.metrics?.length) return null
-  const advancedFilters = parseAdvancedFilters(filters)
+  const advancedFiltersSelected = parseAdvancedFilters(filters, advancedFilters)
   const fields = parseColumnsForFields(columns)
   const customFilters = parseColumnsForFilters(columns)
 
@@ -81,7 +88,7 @@ export const buildPayload = (filters, columns) => {
       [JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || "",
       [JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || "",
       [JOB_PERFORMANCE_GLOBAL_FILTERS.DATE]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month",
-      ...advancedFilters,
+      ...advancedFiltersSelected,
       ...customFilters,
     },
     "fill_fields": null,

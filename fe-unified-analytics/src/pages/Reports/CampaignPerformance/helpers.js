@@ -1,15 +1,13 @@
-import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../../../constants/AppConstants"
+import {
+  LOOKER_FILTER_KEYS,
+  UNIFIED_ANALYTICS_ORIGIN,
+  PERFORMANCE_REPORT_ADVANCED_FILTERS,
+} from "../../../constants/AppConstants"
 import {
   CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS,
-  PERFORMANCE_REPORT_ADVANCED_FILTERS,
   UNIFIED_ANALYTICS_REPORT_MODEL,
   CAMPAIGN_PERFORMANCE_VIEW,
 } from "../../../constants/ReportsConstants"
-
-const CUSTOM_CONV_FILTER_PREFIX = "entity_performance.custom_conv"
-const CUSTOM_CONV_FIELD_PREFIX = "entity_performance.custom_conversion"
-const TTH_FILTER_PREFIX = "entity_performance.tth"
-const TTH_FIELD_PREFIX = "entity_performance.tth_"
 
 const ADDITIONAL_FIELDS = ["entity_performance.currency"]
 
@@ -19,30 +17,6 @@ export const getModel = () => {
     UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
   return model;
 };
-
-const parseMetrics = (metrics) => {
-  const customFilters = {}
-  metrics.forEach(metric => {
-    if (metric.title === "Applies" || metric.title === "Hires") {
-      const options = [...metric.options]
-      if (metric.title === "Applies") {
-        const customKeys = options.filter(opt => opt.key.startsWith(CUSTOM_CONV_FIELD_PREFIX))
-        customKeys.forEach(key => {
-          const count = key.key.split(CUSTOM_CONV_FIELD_PREFIX)[1]
-          customFilters[`${CUSTOM_CONV_FILTER_PREFIX}${count}`] = key.name
-        })
-      }
-      if (metric.title === "Hires") {
-        const customKeys = options.filter(opt => opt.key.startsWith(TTH_FIELD_PREFIX))
-        customKeys.forEach(key => {
-          const count = key.key.split(TTH_FIELD_PREFIX)[1]
-          customFilters[`${TTH_FILTER_PREFIX}${count}`] = key.name
-        })
-      }
-    }
-  })
-  return customFilters
-}
 
 const parseAdvancedFilters = (filters) => {
   const payload = {}

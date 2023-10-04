@@ -4,15 +4,12 @@ import HSMap from "highcharts/modules/map";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import {
-  getFormattedAmount,
-  formatNumberThousandSeparatedWithoutCurrency,
-  formatNumber,
   isColorAxisRequired,
-  getCurrencyKey,
+  formatTableData,
 } from "../../utils/helpers";
 import ChartTooltip from "../../components/common/ChartTooltip";
 import JOVEO_COUNTRIES_LIST from "../../constants/countriesList";
-import { CURRENCY_KEY_TO_SIGN_MAP } from "../../constants/AppConstants";
+import { CURRENCY_KEYS } from "../../constants/AppConstants";
 
 HSMap(Highcharts);
 
@@ -39,7 +36,9 @@ const parseDataForCountry = (
   targetKey,
   valueKey,
   countryKey,
-  stateKey
+  stateKey,
+  hcTargetKey,
+  hcValueKey
 ) => {
   const geometries = mapData.objects.default.geometries;
   return data
@@ -50,7 +49,7 @@ const parseDataForCountry = (
           i.properties["woe-name"] === item[stateKey].value ||
           i.properties["woe-label"] === item[stateKey].value ||
           i.properties["alt-name"] === item[stateKey].value ||
-          i.properties["hc-key"] === item["normalised_loc_stats.hc_key"].value
+          i.properties["hc-key"] === item[hcTargetKey][hcValueKey]
       );
       if (stateObj) {
         return {
@@ -61,7 +60,7 @@ const parseDataForCountry = (
               i.properties["woe-label"] === item[stateKey].value ||
               i.properties["alt-name"] === item[stateKey].value ||
               i.properties["hc-key"] ===
-              item["normalised_loc_stats.hc_key"].value
+              item[hcTargetKey][hcValueKey]
           ).properties["hc-key"],
           value: item[targetKey][valueKey],
           color: item[targetKey][valueKey] === 0 ? MIN_COLOR : "",
@@ -72,21 +71,6 @@ const parseDataForCountry = (
     });
 };
 
-const CURRENCY_KEYS = ["Spend"];
-
-const getColorAxisLabelPrefix = (displayKey, currencyKey) => {
-  if (CURRENCY_KEYS.includes(displayKey)){
-
-    if(currencyKey.toLowerCase() === 'chf'){
-      
-      return `${CURRENCY_KEY_TO_SIGN_MAP[currencyKey]} `;
-    }
-    return CURRENCY_KEY_TO_SIGN_MAP[currencyKey];
-  }
-
-  return "";
-};
-
 export const constructDemographicChart = async (
   data,
   country,
@@ -95,6 +79,8 @@ export const constructDemographicChart = async (
   displayKey,
   countryKey,
   stateKey,
+  hcTargetKey,
+  hcValueKey,
   isNormalWidget
 ) => {
   const isValid =
@@ -121,12 +107,27 @@ export const constructDemographicChart = async (
     targetKey,
     valueKey,
     countryKey,
-    stateKey
+    stateKey,
+    hcTargetKey,
+    hcValueKey
   );
 
   const colorAxisRequired = isColorAxisRequired(demographicData);
 
-  const currencyKey = getCurrencyKey(data);
+  const currencyKey = (() => {
+    if (!data || data.length === 0) {
+      return CURRENCY_KEYS.DOLLAR;
+    }
+
+    const firstDataObj = data[0];
+
+    for (const key in firstDataObj) {
+      if (key.endsWith("currency") && firstDataObj[key].value) {
+        return firstDataObj[key].value;
+      }
+    }
+    return CURRENCY_KEYS.DOLLAR;
+  })()
 
   const getColorAxisConfig = () => {
     if (isNormalWidget) {
@@ -177,10 +178,7 @@ export const constructDemographicChart = async (
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const value =
-          displayKey.toLowerCase() === "spend"
-            ? getFormattedAmount(this.point.value, currencyKey)
-            : formatNumberThousandSeparatedWithoutCurrency(this.point.value);
+        const value = formatTableData(this.point.value, currencyKey, displayKey)
         return renderToStaticMarkup(
           <ChartTooltip title={this.key} label={displayKey} value={value} />
         );
@@ -199,10 +197,7 @@ export const constructDemographicChart = async (
       visible: colorAxisRequired,
       labels: {
         formatter: function () {
-          return `${getColorAxisLabelPrefix(
-            displayKey,
-            currencyKey
-          )}${formatNumber(this.value)}`;
+          return formatTableData(this.value, currencyKey, displayKey, "compact");
         },
       },
     },

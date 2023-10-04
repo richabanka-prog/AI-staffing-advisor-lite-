@@ -10,7 +10,7 @@ export const ReportsContainer = styled.div`
 `
 export const FilterContainer = styled.div`
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
 `
 export const LeftFilters = styled.div`
@@ -37,6 +37,7 @@ export const LeftFilters = styled.div`
 export const RightFilters = styled.div`
   display: flex;
   gap: 0.5rem;
+  flex-shrink: 0;
 `
 export const MoreFilter = styled.span`
   font-size: 1rem;
@@ -70,7 +71,8 @@ export const Content = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  overflow-y: scroll;
+  /* overflow-y: scroll; */
+  overflow: visible;
 `
 export const WidgetContainer = styled.div`
   height: calc(100vh - 16rem);

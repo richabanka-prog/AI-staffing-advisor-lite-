@@ -48,20 +48,23 @@ const MultiselectArea = ({
     }
   }
 
-  useEffect(() => {
-    if (type === "autocomplete") {
-      onTextChange(debouncedInputValue)
-      if (debouncedInputValue.length >= 2) {
-        toggleSuggestion(true)
-      }
-    }
-  }, [debouncedInputValue])
-
   const handleOptionSelect = (option) => {
     onSelect(option)
     toggleSuggestion(false)
     setTextInput("")
   }
+
+  useEffect(() => {
+    if (type === "autocomplete") {
+      onTextChange(debouncedInputValue)
+    }
+  }, [debouncedInputValue])
+
+  useEffect(() => {
+    if (isLoading) {
+      toggleSuggestion(true)
+    }
+  }, [isLoading])
 
   useOnClickOutside(suggestionsRef, () => {
     toggleSuggestion(false)

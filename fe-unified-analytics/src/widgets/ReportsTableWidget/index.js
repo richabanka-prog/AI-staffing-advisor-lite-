@@ -76,12 +76,6 @@ const ReportsTableWidget = ({
     }
   }, [data])
 
-  useEffect(() => {
-    if (!!dimensions?.length && !!metrics?.length && !!config) {
-      onLoad()
-    }
-  }, [dimensions, metrics, config])
-
   return (
     <ReportsTableWidgetContainer>
       {

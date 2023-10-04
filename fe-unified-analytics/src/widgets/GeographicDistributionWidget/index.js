@@ -166,6 +166,8 @@ const GeographicDistributionWidget = ({
               filter.display,
               config.countryTargetKey,
               config.stateTargetKey,
+              config.hcTargetKey,
+              config.hcValueKey,
               config?.viewMore
             );
           }
@@ -178,6 +180,8 @@ const GeographicDistributionWidget = ({
             filters?.metric,
             config.countryTargetKey,
             config.stateTargetKey,
+            config.hcTargetKey,
+            config.hcValueKey,
             config?.viewMore
           );
         }

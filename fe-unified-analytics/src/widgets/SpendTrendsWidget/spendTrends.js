@@ -59,16 +59,7 @@ const isDataNull = (data, key) => {
 const getYaxisMaxValue = (extremeValues, budgetCap) =>
   !!extremeValues?.max ? extremeValues?.max * 1.2 : budgetCap * 1.2;
 
-const getCurrentDateFormattedInMs = () => {
-  const currentDate = new Date();
-  const year = currentDate.getFullYear();
-  const month = String(currentDate.getMonth() + 1).padStart(2, "0");
-  const day = String(currentDate.getDate()).padStart(2, "0");
-
-  return Date.parse(`${year}-${month}-${day}`);
-};
-
-const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
+  const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
   const currencySign = useMemo(
     () => getCurrencySign(spendTrendData),
     [spendTrendData]
@@ -165,16 +156,12 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
         formatter: function () {
           const currencyKey = CURRENCY_SIGN_TO_KEY_MAP[currencySign];
           const formattedDate = getFormattedDate(this.x);
-          const currentDateInMs = getCurrentDateFormattedInMs();
           const formattedSpend = getFormattedAmount(this.y, currencyKey);
-
-          const dateLabel =
-            currentDateInMs === this.x ? "Spend" : this.series.name;
 
           return renderToStaticMarkup(
             <ChartTooltip
               title={formattedDate}
-              label={dateLabel}
+              label={this.series.name}
               value={formattedSpend}
             />
           );

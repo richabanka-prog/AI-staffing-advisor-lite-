@@ -36,6 +36,7 @@ export const MultiselectItem = styled.div`
   font-weight: 400;
   font-size: 0.8rem;
   cursor: default;
+  word-break: break-word;
 
   img {
     cursor: pointer;

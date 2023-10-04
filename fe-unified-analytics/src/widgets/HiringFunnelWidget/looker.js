@@ -69,8 +69,8 @@ looker.plugins.visualizations.add({
 
     console.log("query response hiring funnel", queryResponse);
     const viewMoreDisabled = (() => {
-      if (!queryResponse.applied_filters["hiring_funnel.agency_id"].value) return true
-      if (!queryResponse.applied_filters["hiring_funnel.client_id"].value) return true;
+      if (!queryResponse.applied_filters["hiring_funnel.agency_id"]?.value) return true
+      if (!queryResponse.applied_filters["hiring_funnel.client_id"]?.value) return true;
       return false
     })()
     console.log("View more disabled hiring funnel", viewMoreDisabled)
@@ -80,13 +80,19 @@ looker.plugins.visualizations.add({
     }
     console.log('config in hiring funnel', configs)
 
+    const sortOrder = queryResponse?.applied_filters?.[
+      "view_more_hiring_funnel.sort_order"
+    ]?.value
+      ? queryResponse?.applied_filters?.["view_more_hiring_funnel.sort_order"]
+          ?.value
+      : null;
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: '100%' }}>
         <FontStyles />
         <GlobalStyle />
-        <HiringFunnelWidget data={data} config={configs} onViewMore={onViewMore} />
+        <HiringFunnelWidget data={data} config={configs} sortOrder={sortOrder} onViewMore={onViewMore} />
       </div>,
       this._textElement
     );

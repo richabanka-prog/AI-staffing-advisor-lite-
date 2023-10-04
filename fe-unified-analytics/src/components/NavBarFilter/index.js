@@ -66,7 +66,6 @@ const NavBarFilter = ({
   const isJobGroupDropdownVisible = () => !!campaignFilter;
 
   const handleAgencyFilterChange = (selectedAgencyFilters) => {
-    console.log("handle agency filter change");
     let selectedIds = "";
     const allAgenciesSelected = selectedAgencyFilters
       .split(",")

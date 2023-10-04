@@ -3,8 +3,10 @@ import Highcharts from "highcharts";
 import Heat from "highcharts/modules/heatmap";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { formatNumber, isColorAxisRequired } from "../../utils/helpers";
 import ChartTooltip from "../../components/common/ChartTooltip";
+
+import { formatTableData, isColorAxisRequired } from "../../utils/helpers";
+import { CURRENCY_KEYS } from "../../constants/AppConstants"
 
 Heat(Highcharts);
 
@@ -43,10 +45,8 @@ const parseTimeChartData = (data, config, targetKey, valueKey) => {
     const timeIndex = TIME_SLOTS.findIndex((slot) => slot === timeStart);
     const target = item[targetKey];
     for (let [day, value] of Object.entries(target)) {
-      const dayIndex = DAY_SLOTS.findIndex((slot) => slot === day);
-      const targetValue = !isNaN(value[valueKey].split("%")[0])
-        ? Number(value[valueKey].split("%")[0])
-        : 0;
+      const dayIndex = DAY_SLOTS.findIndex((slot) => day.toLocaleLowerCase().startsWith(slot.toLocaleLowerCase()));
+      const targetValue = value[valueKey] || 0
       const slotIndex = dayIndex * TIME_SLOTS.length + timeIndex;
       timeSlots[slotIndex].value += targetValue;
       timeSlots[slotIndex].color =
@@ -67,6 +67,21 @@ export const constructTimeChart = (
   const timeSlots = parseTimeChartData(data, config, targetKey, valueKey);
   const colorAxisRequired = isColorAxisRequired(timeSlots);
   const displayKey = display;
+
+  const currencyKey = (() => {
+    if (!data || data.length === 0) {
+      return CURRENCY_KEYS.DOLLAR;
+    }
+
+    const firstDataObj = data[0];
+
+    for (const key in firstDataObj) {
+      if (key.endsWith("currency") && firstDataObj[key].value) {
+        return firstDataObj[key].value;
+      }
+    }
+    return CURRENCY_KEYS.DOLLAR;
+  })()
 
   const getColorAxisConfig = () => {
     if (isNormalWidget) {
@@ -123,7 +138,7 @@ export const constructTimeChart = (
       formatter: function () {
         const day = getPointCategoryName(this.point, "x");
         const time = getPointCategoryName(this.point, "y");
-        const value = `${this.point.value}%`;
+        const value = formatTableData(this.point.value, currencyKey, displayKey);
         return renderToStaticMarkup(
           <ChartTooltip
             title={`${day} at ${time}`}
@@ -146,7 +161,7 @@ export const constructTimeChart = (
       tickAmount: 3,
       labels: {
         formatter: function () {
-          return `${formatNumber(this.value)}%`;
+          return formatTableData(this.value, currencyKey, displayKey, "compact");
         },
       },
     },

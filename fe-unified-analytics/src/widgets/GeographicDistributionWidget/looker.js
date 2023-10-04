@@ -3,7 +3,7 @@ import ReactDOM from "react-dom";
 import GeographicDistributionWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME, GEOGRAPHIC_DISTRIBUTION_CONFIG_VIEW_MORE, RATIONAL_DISTRIBUTION_OPTIONS } from "../../constants/AppConstants";
+import { GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME, GEOGRAPHIC_DISTRIBUTION_OPTIONS } from "../../constants/AppConstants";
 import { onFilterChangeInViewMore, onViewMore } from '../../Filters';
 
 looker.plugins.visualizations.add({
@@ -17,7 +17,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(RATIONAL_DISTRIBUTION_OPTIONS),
+      default: JSON.stringify(GEOGRAPHIC_DISTRIBUTION_OPTIONS),
     },
   },
   // Set up the initial state of the visualization
