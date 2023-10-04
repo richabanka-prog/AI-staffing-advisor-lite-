@@ -101,13 +101,17 @@ const HiringFunnelWidget = ({ data, config, onViewMore, sortOrder }) => {
         ) : null}
         <StatsContainer isNormalWidget={!!config?.viewMore}>
           {!!chartData?.stats &&
-            chartData.stats.map((stat) => (
+            chartData.stats.map((stat, index) => (
               <Stats key={stat.title}>
-                <Title title={stat.title} text={stat.title} styles={STATS_TITLE_STYLE} />
+                <Title
+                  title={stat.title}
+                  text={stat.title}
+                  styles={STATS_TITLE_STYLE}
+                />
                 {stat.value !== 0 ? (
                   <>
                     <Value>{stat.value.toLocaleString("en-US")}</Value>
-                    <Stat>{getDrop(stat.drop)}</Stat>
+                    {index !== 0 ? <Stat>{getDrop(stat.drop)}</Stat> : null}
                   </>
                 ) : (
                   <EmptyText text="No data" />
