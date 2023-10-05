@@ -371,13 +371,13 @@ function MainApp() {
         exchangeVisibility={exchangeVisibility}
       />
       <Wrapper>
-        {/* <Sidebar /> */}
+        <Sidebar />
         <ContentContainer>
           <Routes>
-            {/* <Route path="/reports/*" element={<Reports
+            <Route path="/reports/*" element={<Reports
               showPublisherFilter={showPublisherFilter}
               embedUrl={embedURL}
-            />} /> */}
+            />} />
             <Route path="/*" exact element={<MainContent
               embedURL={embedURL}
               lookerFilter={lookerFilter}
