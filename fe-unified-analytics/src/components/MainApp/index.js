@@ -390,7 +390,7 @@ function MainApp() {
               dashboards={dashboards}
               setLookerFilter={setLookerFilter}
             />} />
-            {/* <Route path="*" element={<Navigate to="404" />} /> */}
+            <Route path="*" element={<Navigate to="404" />} />
           </Routes>
           {
             !isDataLoaded && (

@@ -25,7 +25,7 @@ function App() {
           <Routes>
             <Route path="error" element={<UnauthorizedAccess />} />
             <Route path="/*" element={<MainApp />} />
-            {/* <Route path="404" exact element={<PageNotFound />} /> */}
+            <Route path="404" exact element={<PageNotFound />} />
           </Routes>
         </Router>
       </AuthenticatedRoute>
