@@ -8,7 +8,6 @@ const SemiBold = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_semibold.woff`;
 const Bold = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_bold.woff`;
 
 export const FontStyles = createGlobalStyle`
-
   /** Regular */
   @font-face {
     font-family: 'San Francisco';
