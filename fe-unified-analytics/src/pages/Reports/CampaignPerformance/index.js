@@ -37,7 +37,6 @@ const CampaignPerformanceReport = ({
         }
       }
     })()
-    console.log("Columns selected campaign", columnSelections)
     const dimensions = columnSelections.dimensions.flatMap(item => item.options.map(opt => ({ label: opt.name, dataTargetKey: opt.key })))
     const metrics = columnSelections.metrics.map(item => ({ label: item.name, dataTargetKey: item.key }))
 
