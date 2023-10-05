@@ -142,7 +142,6 @@ const parseDataForCountry = (data, mapData, country, key) => {
           value: item[key].value,
         };
       }
-      console.log("state error", item["loc_normalisation.joveo_state"].value);
       return {};
     });
 };

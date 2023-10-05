@@ -13,7 +13,6 @@ const TabFilterWidget = ({ data, config, onFilterChange }) => {
       const payload = {
         ...config.filtersToUpdate.reduce((acc, lf, index) => ({ ...acc, [lf.name]: option }), {})
       }
-      console.log({ payload })
       onFilterChange("viewMoreFilters", payload)
     }
   }
