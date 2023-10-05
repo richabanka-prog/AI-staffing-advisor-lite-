@@ -21,8 +21,4 @@ export const Wrapper = styled.div`
 
 export const ContentContainer = styled.div`
   margin-left: 4rem;
-<<<<<<< HEAD
 `;
-=======
-`
->>>>>>> a129a4d (Icon and font imports)

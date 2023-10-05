@@ -1,8 +1,8 @@
 import React from "react";
 
-import { logout } from "../../helpers/authHelper";
+import Logo from "../common/Logo";
 
-// import { uaLogo } from "../../assets/icons";
+import { logout } from "../../helpers/authHelper";
 import { UnauthorizedAccessContainer, ContentContainer } from "./styles";
 
 const UnauthorizedAccess = () => {

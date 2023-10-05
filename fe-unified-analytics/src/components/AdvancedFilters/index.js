@@ -13,6 +13,7 @@ import FilterLabel from '../common/FilterLabel';
 import SearchFilter from '../common/SearchFilter';
 import AutocompleteSearch from '../common/AutocompleteSearch';
 import MultiSelect from '../common/Multiselect';
+import Icon from '../common/Icon';
 import {
   PUBLISHER_TYPES,
   STRING_SEPARATOR,
@@ -179,7 +180,7 @@ const AdvancedFilters = ({
 
   return (
     <AdvancedFilterContainer className={className}>
-      <FilterIcon src={filter} alt="filter" />
+      <Icon name="filter" alt="filter" />
       <FilterContainer ref={containerRef}>
         {
           filtersToDisplay?.map((item, index) => (
