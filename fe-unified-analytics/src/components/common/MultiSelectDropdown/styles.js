@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-import { checked, indeterminate, uncheck } from "../../../assets/icons";
+import { getIconUrl } from "../../../constants/ApiRoutes";
 
 export const DropdownWrapper = styled.div`
   position: relative;
@@ -99,7 +99,7 @@ export const Option = styled.li`
   }
 
   input[type="checkbox"] + label {
-    background-image: url(${uncheck});
+    background-image: url(${getIconUrl("uncheck")});
     height: 2.5rem;
     width: 2.5rem;
     display: inline-block;
@@ -107,7 +107,7 @@ export const Option = styled.li`
   }
 
   input[type="checkbox"]:checked + label {
-    background-image: url(${checked});
+    background-image: url(${getIconUrl("checked")});
     height: 2.5rem;
     width: 2.5rem;
     display: inline-block;
@@ -115,7 +115,7 @@ export const Option = styled.li`
   }
 
   input[type="checkbox"]:indeterminate + label {
-    background-image: url(${indeterminate});
+    background-image: url(${getIconUrl("indeterminate")});
     height: 2.5rem;
     width: 2.5rem;
     display: inline-block;

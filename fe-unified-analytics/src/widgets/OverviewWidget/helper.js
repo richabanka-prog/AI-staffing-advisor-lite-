@@ -3,7 +3,7 @@ import {
   CURRENCY_KEY_TO_SIGN_MAP,
   CURRENCY_SIGN_TO_KEY_MAP,
 } from "../../constants/AppConstants";
-import { UNIFIED_ANALYTICS_CLOUDFRONT_URL } from "../../constants/ApiRoutes"
+import { getIconUrl } from "../../constants/ApiRoutes"
 
 const getConvertedObject = (obj) => {
   const convertedObject = {};
@@ -86,7 +86,6 @@ const formatValueWithUnits = (key, value, currencyKey) => {
   const formattedNumber = value.toLocaleString(undefined, options);
   return formattedNumber;
 };
-const getAssetUrl = (name) => `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/icons/${name}.svg`
 
 export const parseOverviewData = (data) => {
   const parsedData = [];
@@ -108,13 +107,13 @@ export const parseOverviewData = (data) => {
     } else if (!!diffObj.value) {
       if (displayKey.includes("Spend")) {
         overviewObj["descriptionImgSrc"] =
-          diffObj.value >= 0 ? getAssetUrl("greenUp") : getAssetUrl("redDown");
+          diffObj.value >= 0 ? getIconUrl("greenUp") : getIconUrl("redDown");
         overviewObj["description"] = `${convertNegativePercentageToPositive(
           diffObj.rendered
         )} from previous period `;
       } else {
         overviewObj["descriptionImgSrc"] =
-          diffObj.value >= 0 ? getAssetUrl("redUp") : getAssetUrl("greenDown");
+          diffObj.value >= 0 ? getIconUrl("redUp") : getIconUrl("greenDown");
         overviewObj["description"] = `${convertNegativePercentageToPositive(
           diffObj.rendered
         )} from previous period `;

@@ -55,10 +55,7 @@ var webpackConfig = {
       { test: /\.js$/, loader: "babel-loader" },
       { test: /\.ts$/, loader: "ts-loader" },
       { test: /\.css$/, use: ['css-loader'] },
-      // { test: /\.svg(\?v=\d+\.\d+\.\d+)?$/, use: ['svg-inline-loader'] },
-      // { test: /\.(woff(2)?|ttf|eot)(\?v=\d+\.\d+\.\d+)?$/, use: ['file-loader'] }
-      // { test: /\.(woff|woff2|eot|ttf|otf)$/i, type: 'asset/resource' }
-      { test: /\.(png|woff|woff2|eot|ttf|svg)$/, use: ['url-loader?limit=100000'] }
+      // { test: /\.(png|svg)$/, use: ['url-loader?limit=100000'] }
     ]
   },
   stats: {

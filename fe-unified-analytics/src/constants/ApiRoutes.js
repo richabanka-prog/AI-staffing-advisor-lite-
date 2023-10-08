@@ -16,3 +16,5 @@ export const UNIFIED_ANALYTICS_CLOUDFRONT_URL = (() => {
     UNIFIED_ANALYTICS_CLOUDFRONT_MAP[UNIFIED_ANALYTICS_ORIGIN.STAGING];
   return url;
 })()
+
+export const getIconUrl = (name) => `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/icons/${name}.svg`
