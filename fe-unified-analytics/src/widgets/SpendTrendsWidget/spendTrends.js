@@ -58,7 +58,7 @@ const isDataNull = (data, key) => {
 const getYaxisMaxValue = (extremeValues, budgetCap) =>
   !!extremeValues?.max ? extremeValues?.max * 1.2 : budgetCap * 1.2;
 
-  const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
+const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
   const currencySign = useMemo(
     () => getCurrencySign(spendTrendData),
     [spendTrendData]
@@ -88,7 +88,6 @@ const getYaxisMaxValue = (extremeValues, budgetCap) =>
               <SpendTrendsHeaderLegend>
                 &nbsp;&nbsp;&nbsp;&nbsp;
                 <Icon>{legendIcon(legend.imageSrc)}</Icon>
-                {/* <img src={legend.imageSrc} alt={legend.title} /> */}
                 &nbsp;&nbsp; {legend.title}
               </SpendTrendsHeaderLegend>
             </div>
@@ -119,7 +118,7 @@ const getYaxisMaxValue = (extremeValues, budgetCap) =>
       ).getDateFilterStringTillEnd() === appliedDateFilter;
 
     const getCurrencySignForBudgetLine = (currencySign) => {
-      if(currencySign.toLowerCase() === 'chf') return `${currencySign} `;
+      if (currencySign.toLowerCase() === 'chf') return `${currencySign} `;
       return currencySign;
     }
 
@@ -216,35 +215,35 @@ const getYaxisMaxValue = (extremeValues, budgetCap) =>
         },
         plotLines: shouldPlotBudget
           ? [
-              {
-                color: "#656565",
-                value: Number(budgetCap),
-                width: 2,
-              },
-            ]
+            {
+              color: "#656565",
+              value: Number(budgetCap),
+              width: 2,
+            },
+          ]
           : null,
         plotBands: shouldPlotBudget
           ? [
-              {
-                color: "rgba(210, 214, 220, 0.3)",
-                from: !!budgetCap ? budgetCap : Number.MAX_SAFE_INTEGER,
-                to: Number.MAX_SAFE_INTEGER,
-                zIndex: 4,
-                label: {
-                  text: !!budgetCap
-                    ? "Max Budget " + getCurrencySignForBudgetLine(currencySign)   + formatNumber(budgetCap)
-                    : "", // Content of the label.
-                  align: "left",
-                  style: {
-                    color: "#252F3F",
-                    fontWeight: "500",
-                    fontSize: "0.8rem",
-                    lineHeight: "1rem",
-                    marginLeft: "0.5rem",
-                  },
+            {
+              color: "rgba(210, 214, 220, 0.3)",
+              from: !!budgetCap ? budgetCap : Number.MAX_SAFE_INTEGER,
+              to: Number.MAX_SAFE_INTEGER,
+              zIndex: 4,
+              label: {
+                text: !!budgetCap
+                  ? "Max Budget " + getCurrencySignForBudgetLine(currencySign) + formatNumber(budgetCap)
+                  : "", // Content of the label.
+                align: "left",
+                style: {
+                  color: "#252F3F",
+                  fontWeight: "500",
+                  fontSize: "0.8rem",
+                  lineHeight: "1rem",
+                  marginLeft: "0.5rem",
                 },
               },
-            ]
+            },
+          ]
           : null,
         minPadding: 0,
         maxPadding: 0,

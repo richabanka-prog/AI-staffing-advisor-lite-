@@ -2,12 +2,10 @@ import React from 'react';
 
 import {
   ReportsLoaderContainer,
-  ReportsImage,
   Title,
   Text,
   DownloadReport
 } from "./styles";
-// import { download, loading, reportsLoad } from '../../../assets/icons';
 import Icon from "../Icon"
 
 const TITLE_TEXT = "Preparing your report preview..."
@@ -23,7 +21,6 @@ const ReportsLoader = ({
     if (isDownloading) {
       return (
         <span className="buttonTextContainer">
-          {/* <img className="loading-svg" src={loading} alt="loading" /> */}
           <Icon className="loading-svg" name="loading" />
           <span className="buttonText">Downloading</span>
         </span>
@@ -31,7 +28,6 @@ const ReportsLoader = ({
     }
     return (
       <span className="buttonTextContainer">
-        {/* <img src={download} alt="download" />{" "} */}
         <Icon name="download" />
         <span className="buttonText">Download now</span>
       </span>
@@ -40,7 +36,6 @@ const ReportsLoader = ({
 
   return (
     <ReportsLoaderContainer>
-      {/* <ReportsImage src={reportsLoad} alt="reports" /> */}
       <Icon name="reports-loader" className="ReportsLoaderImage" />
       <Title>{TITLE_TEXT}</Title>
       <Text>{DETAILED_TEXT}</Text>

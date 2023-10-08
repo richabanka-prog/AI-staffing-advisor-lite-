@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
-// import { arrowDownSolid, search, cross } from "../../../assets/icons";
 import useOnClickOutside from "../../../utils/useOnClickOutside";
 import {
   ApplyButton,
@@ -212,7 +211,6 @@ const MultiSelectDropdown = ({
         <span className={isLastChangedFilter ? "last-changed-filter" : ""}>
           {getDropdownControlText()}
         </span>
-        {/* {!isDisabled && <img src={arrowDownSolid} alt="down arrow" />} */}
         {!isDisabled && <Icon name="arrow-down-solid" />}
       </DropdownControl>
       {isDropdownActive && (
@@ -221,11 +219,9 @@ const MultiSelectDropdown = ({
         >
           <DropdownTitle>
             <TitleText>{title}</TitleText>
-            {/* <img src={cross} onClick={closeDropdown} alt="cross" /> */}
             <Icon onClick={closeDropdown} name="cross" />
           </DropdownTitle>
           <DropdownSearch>
-            {/* <SearchImg src={search} alt="search" /> */}
             <Icon name="search" height="14" width="14" />
             <SearchInput
               type="text"

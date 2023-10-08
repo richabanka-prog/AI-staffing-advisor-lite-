@@ -1,11 +1,10 @@
 import { createGlobalStyle } from "styled-components";
 
-// import SFUltraLight from "../assets/fonts/SF_ultralight.woff";
-// import SFThin from "../assets/fonts/SF_thin.woff";
-// import SFRegular from "../assets/fonts/SF_regular.woff";
-// import SFMedium from "../assets/fonts/SF_medium.woff";
-// import SFSemibold from "../assets/fonts/SF_semibold.woff";
-// import SFBold from "../assets/fonts/SF_bold.woff";
+import { UNIFIED_ANALYTICS_CLOUDFRONT_URL } from "../constants/ApiRoutes"
+
+const Regular = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_regular.woff`
+const Medium = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_medium.woff`
+const SemiBold = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SFSemibold.woff`
 
 export const FontStyles = createGlobalStyle`
 
@@ -13,21 +12,21 @@ export const FontStyles = createGlobalStyle`
   @font-face {
     font-family: 'San Francisco';
     font-weight: 400;
-    src: url("https://dc17ar3dqz47b.cloudfront.net/fonts/SF_regular.woff") format('woff');
+    src: url(${Regular}) format('woff');
   }
 
   /** Medium */
   @font-face {
     font-family: 'San Francisco';
     font-weight: 500;
-    src: url("https://dc17ar3dqz47b.cloudfront.net/fonts/SF_medium.woff") format('woff');
+    src: url(${Medium}) format('woff');
   }
 
   /** Semi Bold */
   @font-face {
     font-family: 'San Francisco';
     font-weight: 600;
-    src: url("https://dc17ar3dqz47b.cloudfront.net/fonts/SFSemibold.woff") format('woff');
+    src: url(${SemiBold}) format('woff');
   }
 `;
 

@@ -69,9 +69,6 @@ export const EmptySearchResult = styled.p`
   align-items: center;
   color: #9fa6b2;
 `;
-export const SearchImg = styled.img`
-  
-`;
 export const OptionText = styled.div`
   display: flex;
   align-items: center;

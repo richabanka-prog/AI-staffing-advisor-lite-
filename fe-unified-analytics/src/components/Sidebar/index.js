@@ -1,7 +1,6 @@
 import React, { useMemo } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 
-// import { dashboard, report, dashboardActive, reportActive, users } from '../../assets/icons';
 import { SidebarContainer } from './styles';
 
 import NavButton from '../common/NavButton';
@@ -38,7 +37,7 @@ const Sidebar = () => {
         />
       </Link>
       {/* <NavButton>
-          <img src={users} alt="users" />
+          <Icon name="users" alt="users" />
       </NavButton> */}
     </SidebarContainer>
   );

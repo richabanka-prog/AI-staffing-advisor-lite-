@@ -6,10 +6,6 @@ import {
   ImageContainer
 } from './styles'
 
-// import threeDots from '../../../assets/icons/three-dots.svg'
-// import sort from '../../../assets/icons/up-down.svg'
-// import sorting from '../../../assets/icons/sorting.svg'
-
 import OptionsList from '../OptionsList';
 import Icon from "../Icon"
 
@@ -66,11 +62,10 @@ const Th = ({
         <ImageContainer active={isOptionsOpen} onClick={() => {
           toggleOptions(!isOptionsOpen)
         }}>
-          {/* <img src={threeDots} alt="options" /> */}
           <Icon name="three-dots" />
         </ImageContainer>
         {/* <ImageContainer sort={header.column.getIsSorted()} onClick={header.column.getToggleSortingHandler()}>
-          <img src={getSortSrc(header.column.getIsSorted())} alt="sort" />
+          <Icon name={getSortSrc(header.column.getIsSorted())} alt="sort" />
         </ImageContainer> */}
       </OptionsContainer>
       <div

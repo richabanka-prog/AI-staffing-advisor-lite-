@@ -2,7 +2,6 @@ import {
   CURRENCY_KEYS,
   LOOKER_FILTER_KEYS,
 } from "../../constants/AppConstants";
-// import { dollar, chf, euro, gbp, rupee } from "../../assets/icons";
 
 const CURRENCY_ICON_MAP = {
   [CURRENCY_KEYS.DOLLAR]: "dollar",

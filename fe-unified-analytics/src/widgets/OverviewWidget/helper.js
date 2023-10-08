@@ -3,8 +3,7 @@ import {
   CURRENCY_KEY_TO_SIGN_MAP,
   CURRENCY_SIGN_TO_KEY_MAP,
 } from "../../constants/AppConstants";
-
-// import { greenUp, greenDown, redUp, redDown } from "../../assets/icons";
+import { UNIFIED_ANALYTICS_CLOUDFRONT_URL } from "../../constants/ApiRoutes"
 
 const getConvertedObject = (obj) => {
   const convertedObject = {};
@@ -87,7 +86,7 @@ const formatValueWithUnits = (key, value, currencyKey) => {
   const formattedNumber = value.toLocaleString(undefined, options);
   return formattedNumber;
 };
-const getAssetUrl = (name) => `https://dc17ar3dqz47b.cloudfront.net/icons/${name}.svg`
+const getAssetUrl = (name) => `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/icons/${name}.svg`
 
 export const parseOverviewData = (data) => {
   const parsedData = [];

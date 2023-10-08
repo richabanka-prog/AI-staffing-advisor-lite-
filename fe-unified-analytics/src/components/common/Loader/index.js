@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react';
-// import { loader } from '../../../assets/icons';
 import Icon from "../Icon"
 
 const Loader = ({ size = 'small' }) => {
@@ -17,7 +16,6 @@ const Loader = ({ size = 'small' }) => {
     }, [size]);
 
     return (
-        // <img src={loader} height={pixelCount} width={pixelCount} alt="loader" />
         <Icon name="loader" height={pixelCount} width={pixelCount} alt="loader" />
     );
 }

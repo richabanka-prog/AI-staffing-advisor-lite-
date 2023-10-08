@@ -4,14 +4,12 @@ import {
   SearchFilterContainer,
   DropdownSearch,
   SearchInput,
-  SearchImg,
   DropdownOptions,
   Option,
   OptionText,
   EmptySearchResult
 } from './styles'
 
-// import { search } from "../../../assets/icons";
 import Icon from "../Icon"
 import useOnClickOutside from '../../../utils/useOnClickOutside';
 
@@ -49,7 +47,6 @@ const SearchFilter = ({
   return (
     <SearchFilterContainer className={className} ref={wrapperRef} {...props}>
       <DropdownSearch>
-        {/* <SearchImg src={search} alt="search" /> */}
         <Icon name="search" className="SearchImg" />
         <SearchInput
           type="text"

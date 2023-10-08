@@ -30,6 +30,10 @@ export const AdvancedFilterContainer = styled.div`
     z-index: 2;
     background-color: #FFFFFF;
   }
+
+  .FilterIcon {
+    padding-top: 0.6rem;
+  }
 `
 export const FilterContainer = styled.div`
   display: flex;
@@ -37,9 +41,6 @@ export const FilterContainer = styled.div`
   gap: 0.5rem;
   position: relative;
   flex-wrap: wrap;
-`
-export const FilterIcon = styled.img`
-  padding-top: 0.5rem;
 `
 export const MoreFilter = styled.span`
   font-size: 1rem;

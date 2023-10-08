@@ -21,7 +21,8 @@ import EmptyText from "../../components/common/EmptyText";
 import Button from "../../components/common/Button";
 import RadioButton from "../../components/common/RadioButton";
 import Title from "../../components/common/Title";
-import { activeDragAndDrop, dragAndDrop } from "../../assets/icons";
+import { Icon } from "../../components/common";
+
 import { HIRING_FUNNEL_CONFIG_HOME } from "../../constants/AppConstants";
 
 const getGroups = (data, config) => {
@@ -41,7 +42,7 @@ const getGroups = (data, config) => {
 
 const getInitialFilterGroups = (data, config) => {
   if (data?.length && !!config) {
-    return  getGroups(data, config)
+    return getGroups(data, config)
   }
   return [];
 };
@@ -174,7 +175,7 @@ const FilterWidget = ({
             payload["sortOrder"] = final.join(",");
             for (let index = 0; index < final.length; index++) {
               payload[`row${index + 1}`] = final[index];
-            }  
+            }
           }
           onFilterChange(payload);
         }
@@ -332,7 +333,7 @@ const FilterWidget = ({
                                     disabled={
                                       !selected.includes(option.displayValue) &&
                                       selected.length ===
-                                        config?.maxSelection
+                                      config?.maxSelection
                                     }
                                     onChange={() =>
                                       handleSelect(option.displayValue)
@@ -346,12 +347,10 @@ const FilterWidget = ({
                                     isDragging={snapshot.isDragging}
                                     shouldShow={isDragAndDropEnabled}
                                   >
-                                    <img
-                                      src={
-                                        snapshot.isDragging
-                                          ? activeDragAndDrop
-                                          : dragAndDrop
-                                      }
+                                    <Icon
+                                      name={snapshot.isDragging
+                                        ? "activeDragAndDrop"
+                                        : "dragAndDrop"}
                                       alt="Drag and Drop icon"
                                     />
                                   </DragAndDropIconContainer>
@@ -372,7 +371,7 @@ const FilterWidget = ({
                                     disabled={
                                       !selected.includes(option.displayValue) &&
                                       selected.length ===
-                                        config?.maxSelection
+                                      config?.maxSelection
                                     }
                                     onChange={() =>
                                       handleRadioButtonSelect(

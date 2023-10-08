@@ -1,7 +1,5 @@
 import React, { useMemo, useState, useRef, useEffect } from "react";
 
-// import { arrowDownSolid } from "../../../assets/icons";
-
 import { DropdownContainer, Button, OptionsContainer, Option } from "./styles";
 
 import useOnClickOutside from "../../../utils/useOnClickOutside";
@@ -67,7 +65,6 @@ const Dropdown = ({
                 : displayValue
               : displayFormatter(displayValue)}
           </Tooltip>
-          {/* <img src={arrowDownSolid} alt="down arrow" /> */}
           <Icon name="arrow-down-solid" />
         </Button>
       )}

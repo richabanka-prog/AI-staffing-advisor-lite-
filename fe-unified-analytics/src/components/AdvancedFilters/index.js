@@ -7,7 +7,6 @@ import {
   FilterContainer,
   FilterIcon
 } from './styles'
-// import filter from '../../assets/icons/filter.svg'
 
 import FilterLabel from '../common/FilterLabel';
 import SearchFilter from '../common/SearchFilter';
@@ -180,7 +179,7 @@ const AdvancedFilters = ({
 
   return (
     <AdvancedFilterContainer className={className}>
-      <Icon name="filter" alt="filter" />
+      <Icon name="filter" alt="filter" className="FilterIcon" />
       <FilterContainer ref={containerRef}>
         {
           filtersToDisplay?.map((item, index) => (

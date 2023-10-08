@@ -33,7 +33,3 @@ export const SearchInput = styled.input`
   border-radius: 0.25rem;
   font-size: 0.9rem;
 `;
-
-export const SearchImg = styled.img`
-  
-`;

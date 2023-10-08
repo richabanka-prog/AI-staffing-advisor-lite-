@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
-import { arrowDownSolid, search, cross } from "../../../assets/icons";
 import useOnClickOutside from "../../../utils/useOnClickOutside";
 import {
   CheckboxContainer,

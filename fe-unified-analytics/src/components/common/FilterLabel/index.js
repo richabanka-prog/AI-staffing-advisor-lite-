@@ -5,7 +5,6 @@ import {
   Text,
   RemoveContainer
 } from './styles'
-import down from '../../../assets/icons/down.svg'
 
 import Tooltip from '../Tooltip';
 import Icon from '../Icon';

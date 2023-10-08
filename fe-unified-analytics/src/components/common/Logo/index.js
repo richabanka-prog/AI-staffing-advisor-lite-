@@ -1,8 +1,10 @@
 import React from 'react';
 
+import { UNIFIED_ANALYTICS_CLOUDFRONT_URL } from "../../../constants/ApiRoutes"
+
 const Logo = ({ name, ...props }) => {
   return (
-    <img src={`https://dc17ar3dqz47b.cloudfront.net/logos/${name}.svg`} {...props} alt={name} />
+    <img src={`${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/logos/${name}.svg`} {...props} alt={name} />
   );
 }
 

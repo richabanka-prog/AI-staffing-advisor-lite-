@@ -16,7 +16,6 @@ import {
   GlobeIconArrow,
   GlobeIconTextContainer
 } from "./styles";
-// import { info, globe } from "../../assets/icons";
 
 import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
@@ -85,12 +84,6 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
                 onMouseEnter={() => toggleHovering(true)}
                 onMouseLeave={() => toggleHovering(false)}
               />
-              {/* <img
-                src={info}
-                alt="info"
-                onMouseEnter={() => toggleHovering(true)}
-                onMouseLeave={() => toggleHovering(false)}
-              /> */}
               {isInfoHovering && (
                 <>
                   <InfoContainer>

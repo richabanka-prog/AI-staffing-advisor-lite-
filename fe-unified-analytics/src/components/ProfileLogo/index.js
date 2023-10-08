@@ -1,12 +1,10 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
 
-import { logoutAndInvalidate } from "../../helpers/authHelper";
-
-// import { world, left, logout } from "../../assets/icons";
-import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
-
 import DropdownMenuItem from "../common/DropdownMenuItem";
+
+import { logoutAndInvalidate } from "../../helpers/authHelper";
+import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
 
 import {
   CURRENCY_KEYS,
