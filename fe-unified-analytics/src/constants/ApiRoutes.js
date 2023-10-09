@@ -1,8 +1,8 @@
 import { UNIFIED_ANALYTICS_ORIGIN } from "./AppConstants";
 
-const UA_CLOUNDFRONT_STAGING = "https://dc17ar3dqz47b.cloudfront.net"
-const UA_CLOUNDFRONT_PRE_PROD = "https://d19vf54y49j2fw.cloudfront.net"
-const UA_CLOUNDFRONT_PROD = "https://d19vf54y49j2fw.cloudfront.net"
+const UA_CLOUNDFRONT_STAGING = "https://doltff1luzi93.cloudfront.net"
+const UA_CLOUNDFRONT_PRE_PROD = "https://doltff1luzi93.cloudfront.net"
+const UA_CLOUNDFRONT_PROD = "https://doltff1luzi93.cloudfront.net"
 
 export const UNIFIED_ANALYTICS_CLOUDFRONT_MAP = {
   [UNIFIED_ANALYTICS_ORIGIN.STAGING]: UA_CLOUNDFRONT_STAGING,

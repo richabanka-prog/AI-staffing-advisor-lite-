@@ -2,9 +2,10 @@ import { createGlobalStyle } from "styled-components";
 
 import { UNIFIED_ANALYTICS_CLOUDFRONT_URL } from "../constants/ApiRoutes"
 
-const Regular = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_regular.woff`
-const Medium = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_medium.woff`
-const SemiBold = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SFSemibold.woff`
+const Regular = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_regular.woff`;
+const Medium = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_medium.woff`;
+const SemiBold = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SFSemibold.woff`;
+const Bold = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_bold.woff`;
 
 export const FontStyles = createGlobalStyle`
 
@@ -27,6 +28,13 @@ export const FontStyles = createGlobalStyle`
     font-family: 'San Francisco';
     font-weight: 600;
     src: url(${SemiBold}) format('woff');
+  }
+
+  /** Bold */
+  @font-face {
+    font-family: 'San Francisco';
+    font-weight: 700;
+    src: url(${Bold}) format('woff');
   }
 `;
 
