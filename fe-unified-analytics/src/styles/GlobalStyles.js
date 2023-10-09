@@ -4,7 +4,7 @@ import { UNIFIED_ANALYTICS_CLOUDFRONT_URL } from "../constants/ApiRoutes"
 
 const Regular = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_regular.woff`;
 const Medium = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_medium.woff`;
-const SemiBold = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SFSemibold.woff`;
+const SemiBold = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_semibold.woff`;
 const Bold = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_bold.woff`;
 
 export const FontStyles = createGlobalStyle`
