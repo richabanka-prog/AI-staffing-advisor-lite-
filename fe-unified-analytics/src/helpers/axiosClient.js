@@ -58,7 +58,7 @@ export const lookerApiClient = axios.create({
 });
 
 export const mojoApiClient = axios.create({
-  baseURL: `${MOJO_API_URL}/jobs-api/api/v1`,
+  baseURL: `/jobs-api/api/v1`,
   headers: {
     AccessToken: localStorage.getItem(ACCESS_TOKEN),
   },
