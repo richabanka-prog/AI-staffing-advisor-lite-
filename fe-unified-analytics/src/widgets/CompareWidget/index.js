@@ -66,6 +66,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
 
   const chartOptions = useMemo(() => {
     if (!!data?.length && !!config) {
+      console.timeEnd("Compare widget update run")
       let displayKey1, displayKey2, valueKey1, valueKey2;
       if (config.optionSelection) {
         if (!!compareOption) {

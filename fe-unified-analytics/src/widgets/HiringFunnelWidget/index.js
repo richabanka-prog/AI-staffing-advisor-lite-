@@ -43,6 +43,7 @@ const HiringFunnelWidget = ({ data, config, onViewMore, sortOrder }) => {
 
   const chartData = useMemo(() => {
     if (!!data?.length && !!config) {
+      console.timeEnd("Hiring funnel update run")
       const nullData = isNullData(data, config);
       if (nullData) {
         return null;

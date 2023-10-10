@@ -29,6 +29,8 @@ looker.plugins.visualizations.add({
       </style>
     `;
 
+    console.log("Compare widget initial run")
+
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";
@@ -48,6 +50,8 @@ looker.plugins.visualizations.add({
   updateAsync: function (data, element, config, queryResponse, details, done) {
     // Clear any errors from previous updates
     this.clearErrors();
+
+    console.time("Compare widget update run")
 
     console.log('filters', config)
     // Throw some errors and exit if the shape of the data isn't what this chart needs

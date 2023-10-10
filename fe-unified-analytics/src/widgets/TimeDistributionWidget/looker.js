@@ -28,6 +28,8 @@ looker.plugins.visualizations.add({
       </style>
     `;
 
+    console.log("Time Distribution initial run")
+
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";
@@ -59,9 +61,8 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    // Grab the first cell of the data
-    // let firstRow = data[0];
-    // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
+    console.time("Time Distribution update run")
+
     console.log("data time distribution >>>>>>", data);
     let configs = null;
     if (config.filtersConfig) {

@@ -36,7 +36,7 @@ const ReportsLoader = ({
 
   return (
     <ReportsLoaderContainer>
-      <Icon name="reports-loader" className="ReportsLoaderImage" />
+      <Icon name="reports-loader-animated" type="gif" className="ReportsLoaderImage" />
       <Title>{TITLE_TEXT}</Title>
       <Text>{DETAILED_TEXT}</Text>
       <DownloadReport

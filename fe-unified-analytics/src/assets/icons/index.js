@@ -44,3 +44,4 @@ export { default as reportsLoad } from "./reports-loader.svg";
 export { default as preSelectedCheckbox } from "./preSelectedCheckbox.svg";
 export { default as dragAndDrop } from "./dragAndDrop.svg";
 export { default as activeDragAndDrop } from "./activeDragAndDrop.svg";
+export { default as reportsLoaderAnimated } from "./reports-loader-animated.gif";
