@@ -3,7 +3,7 @@ import ReactDOM from "react-dom";
 import TimeDistributionWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { TIME_DISTRIBUTION_CONFIG_HOME, TIME_DISTRIBUTION_CONFIG_VIEW_MORE } from "../../constants/AppConstants";
+import { TIME_DISTRIBUTION_CONFIG_HOME } from "../../constants/AppConstants";
 import { onViewMore } from '../../Filters';
 
 looker.plugins.visualizations.add({

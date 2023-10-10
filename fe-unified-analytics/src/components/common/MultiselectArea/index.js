@@ -102,7 +102,7 @@ const MultiselectArea = ({
                 )
               }
               {
-                (suggestions.length > 0 && !isLoading) && (
+                (suggestions?.length > 0 && !isLoading) && (
                   suggestions.map((option) => (
                     <Option
                       key={option}
@@ -114,7 +114,7 @@ const MultiselectArea = ({
                 )
               }
               {
-                (!isLoading && suggestions.length === 0) && (
+                (!isLoading && suggestions?.length === 0) && (
                   <EmptySearchResult className='Empty'>No results found</EmptySearchResult>
                 )
               }

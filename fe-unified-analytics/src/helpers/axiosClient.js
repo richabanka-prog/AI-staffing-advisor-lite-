@@ -5,6 +5,7 @@ import {
   refreshAndRefetchAccessToken,
   saveLookerAccessToken,
 } from "./authHelper";
+import { MOJO_API_URL } from "../constants/ApiRoutes";
 
 const REFRESH_TOKEN = "refreshToken";
 const ACCESS_TOKEN = "accessToken";
@@ -56,6 +57,13 @@ export const lookerApiClient = axios.create({
   baseURL: `${LOOKER_URL}/api/4.0`,
 });
 
+export const mojoApiClient = axios.create({
+  baseURL: `${MOJO_API_URL}/jobs-api/api/v1`,
+  headers: {
+    AccessToken: localStorage.getItem(ACCESS_TOKEN),
+  },
+});
+
 userClient.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -89,6 +97,16 @@ campaignManagementClient.interceptors.response.use(
 );
 
 fnaDashboardClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response && error.response.status === 401) {
+      refreshAndRefetchAccessToken();
+    }
+    return Promise.reject(error);
+  }
+);
+
+mojoApiClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {

@@ -22,13 +22,23 @@ import ViewMore from "../ViewMore";
 
 import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, HOME_DASHBOARD_VIEW, LOOKER_FILTER_KEYS, formatDate } from "../../constants/AppConstants";
 import { parseFilterExpressions } from "../../utils/helpers"
+import { useFetchCIFFields } from "../../api/reports";
+import { JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS } from "../../constants/ReportsConstants";
 
-const getAdvancedFilterOptions = (showPublisherFilter) => [
+const getAdvancedFilterOptions = (showPublisherFilter, filters) => [
   { id: 1, name: "Campaign name", enabled: true, field: "campaign_info.campaign_name" },
   { id: 2, name: "Job group name", enabled: true, field: "jg_info.job_group_name" },
   { id: 3, name: "Publisher name", enabled: showPublisherFilter, field: "view_combined_event.final_publisher_name" },
   { id: 4, name: "Publisher type", enabled: showPublisherFilter, field: "view_combined_event.publisher_bid_type" },
 ]
+
+const getJobFields = () => [
+  ...JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS.
+    slice(0, 3)
+    .flatMap(item => item.options)
+    .map(item => ({ ...item, id: JSON.stringify(item), name: item.name, enabled: true, field: item.key }))
+]
+
 
 function MainContent({
   embedURL,
@@ -36,6 +46,7 @@ function MainContent({
   localWidgetFilters,
   username,
   entityCountData,
+  hierarchyData,
   showPublisherFilter,
   viewMoreDb,
   dashboards,
@@ -49,6 +60,10 @@ function MainContent({
   const [isDbLoading, toggleDbLoad] = useState(false)
 
   const prevFilters = useRef(null)
+
+  const {
+    data: { data: { fields: cifFields } = {} } = {},
+  } = useFetchCIFFields(Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
   const onDateChange = (date, option) => {
     console.log("in date change", date);
@@ -94,6 +109,30 @@ function MainContent({
       ...combined
     }
   }, [localWidgetFilters, advancedFilters])
+
+  const advancedFilterOptions = useMemo(() => {
+    const params = Object.fromEntries([...searchParams]);
+    const {
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: campaignId = "",
+    } = params || {}
+    if (!campaignId) {
+      return getAdvancedFilterOptions(showPublisherFilter)
+    }
+    const cifs = Object.entries(cifFields || {})
+
+    let jobFilters = [
+      ...getAdvancedFilterOptions(showPublisherFilter),
+      ...getJobFields()
+    ]
+    if (!!cifs?.length) {
+      const cif = cifs.map(([key, value]) => ({ id: key, name: key, enabled: true, key: `job_performance.cif_${value.split("cif")[1]}`, filterKey: `job_performance.cif${value.split("cif")[1]}` }))
+      jobFilters = [
+        ...jobFilters,
+        ...cif,
+      ]
+    }
+    return jobFilters
+  }, [showPublisherFilter, cifFields, searchParams])
 
   useEffect(() => {
     if (!!lookerFilter) {
@@ -153,10 +192,11 @@ function MainContent({
         onDateChange={onDateChange}
       />
       <AdvancedFilters
-        filters={getAdvancedFilterOptions(showPublisherFilter)}
+        filters={advancedFilterOptions}
         view={HOME_DASHBOARD_VIEW}
         onChange={handleFilterSelection}
         value={advancedFilters}
+        hierarchyData={hierarchyData}
         showPublisherFilter={showPublisherFilter}
         className="AdvancedFilters_Main"
         disabled={isDbLoading}

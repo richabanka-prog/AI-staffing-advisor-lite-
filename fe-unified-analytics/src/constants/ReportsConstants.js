@@ -77,23 +77,23 @@ export const JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS = [
   {
     title: "Job",
     options: [
-      { id: 1, name: "Job title", key: "job_performance.job_title" },
-      { id: 2, name: "Req ID", key: "job_performance.job_ref_number" }
+      { id: 1, name: "Job title", key: "job_performance.job_title", mojoKey: "title" },
+      { id: 2, name: "Req ID", key: "job_performance.job_ref_number", mojoKey: "refNumber" }
     ]
   },
   {
     title: "Job location(Client/Joveo)",
     options: [
-      { id: 3, name: "Zip", key: "job_performance.job_zip" },
-      { id: 4, name: "City", key: "job_performance.job_city" },
-      { id: 5, name: "State", key: "job_performance.job_state" },
-      { id: 6, name: "Country", key: "job_performance.job_country" },
+      { id: 3, name: "Zip", key: "job_performance.job_zip", mojoKey: "zip" },
+      { id: 4, name: "City", key: "job_performance.job_city", mojoKey: "city" },
+      { id: 5, name: "State", key: "job_performance.job_state", mojoKey: "state" },
+      { id: 6, name: "Country", key: "job_performance.job_country", mojoKey: "country" },
     ]
   },
   {
     title: "Job category",
     options: [
-      { id: 7, name: "Category", key: "job_performance.job_category" },
+      { id: 7, name: "Category", key: "job_performance.job_category", mojoKey: "category" },
       // { id: 8, name: "Detailed Occupation", key: "job_performance.ds_norm_detail_occupation" },
     ]
   },

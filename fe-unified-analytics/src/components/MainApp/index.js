@@ -384,6 +384,7 @@ function MainApp() {
               localWidgetFilters={localWidgetFilters}
               username={username}
               entityCountData={entityCountData}
+              hierarchyData={hierarchyData}
               showPublisherFilter={showPublisherFilter}
               viewMoreDb={viewMoreDb}
               setViewMoreDb={setViewMoreDb}

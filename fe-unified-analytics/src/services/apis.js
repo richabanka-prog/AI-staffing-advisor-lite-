@@ -5,6 +5,7 @@ import {
   fnaDashboardClient,
   lookerApiClient,
   LOOKER_ACCESS_TOKEN,
+  mojoApiClient,
 } from "../helpers/axiosClient";
 
 export const getAccessToken = (payload) => {
@@ -102,5 +103,14 @@ export const getSuggestionsFromQuery = (payload) => {
     headers: {
       Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
     },
+  });
+};
+
+export const getSuggestionsFromMojo = (params) => {
+  return mojoApiClient.get("jobs/job-type-ahead", {
+    headers: {
+      AccessToken: localStorage.getItem("accessToken"),
+    },
+    params
   });
 };

@@ -43,3 +43,26 @@ export const buildPayload = ({
 export const parseSuggestions = (suggestions, field) => {
   return suggestions?.map(item => item[field])
 }
+
+export const getSuggestionsFromHierarchy = (hierarchy, search, type = "campaign") => {
+  const results = []
+  for (const agency of hierarchy) {
+    for (const client of agency.clients) {
+      for (const campaign of client.campaigns) {
+        if (type.startsWith("campaign")) {
+          if (campaign.name.toLocaleLowerCase().includes(search)) {
+            results.push(campaign)
+          }
+        }
+        if (type.startsWith("job")) {
+          for (const jobGroup of campaign.jobGroups) {
+            if (jobGroup.name.toLocaleLowerCase().includes(search)) {
+              results.push(jobGroup)
+            }
+          }
+        }
+      }
+    }
+  }
+  return results
+}

@@ -5,7 +5,6 @@ import {
   AdvancedFilterContainer,
   MoreFilter,
   FilterContainer,
-  FilterIcon
 } from './styles'
 
 import FilterLabel from '../common/FilterLabel';
@@ -14,12 +13,12 @@ import AutocompleteSearch from '../common/AutocompleteSearch';
 import MultiSelect from '../common/Multiselect';
 import Icon from '../common/Icon';
 import {
+  LOOKER_FILTER_KEYS,
   PUBLISHER_TYPES,
   STRING_SEPARATOR,
-  VIEW_ADVANCEDFILTERS_MAP
 } from '../../constants/AppConstants';
 import { fetchSuggestions } from '../../helpers/commonHelper';
-import { buildPayload, parseSuggestions } from './helpers';
+import { getSuggestionsFromHierarchy } from './helpers';
 
 const EXTENDED_FILTERS = [
   { title: "is" },
@@ -30,10 +29,14 @@ const EXTENDED_FILTERS = [
   { title: "ends with" },
 ]
 
+const HIERARCHY_FIELDS = [
+  "Campaign name",
+  "Job group name"
+]
+
 const AdvancedFilters = ({
   filters,
-  view,
-  cifDimensions,
+  hierarchyData,
   className,
   disabled,
   value,
@@ -54,7 +57,7 @@ const AdvancedFilters = ({
   const containerRef = useRef(null)
 
   const handleFilterSelection = (option) => {
-    setCurrentFilter(option.name)
+    setCurrentFilter(option)
     toggleFilterSelection(false)
     toggleExtendedFilters(true)
   }
@@ -101,31 +104,32 @@ const AdvancedFilters = ({
   async function getSuggestions(search) {
     const params = Object.fromEntries([...searchParams]);
     let field = "", filterKey = ""
-    field = filters?.find(item => item.name === currentFilter)?.field
-    if (field.includes("cif")) {
-      const opt = cifDimensions.find(item => item.id === currentFilter)
-      field = opt.key
-      filterKey = opt.key
+    field = filters?.find(item => item.name === currentFilter.name)?.field
+    if (HIERARCHY_FIELDS.includes(currentFilter.name)) {
+      const sugs = getSuggestionsFromHierarchy(hierarchyData, search, currentFilter.name.toLocaleLowerCase())
+      setSuggestions(sugs.map(item => item.name))
     } else {
-      filterKey = field
+      if (!!currentFilter?.mojoKey) {
+        // job fields
+        filterKey = currentFilter.mojoKey
+      } else {
+        // cif fields
+        filterKey = currentFilter.name
+      }
+      const payload = {
+        clientId: params[LOOKER_FILTER_KEYS.CLIENT_ID],
+        query: `${filterKey}:${search}`
+      }
+      const apiResponse = await fetchSuggestions(payload);
+      setSuggestions(apiResponse)
     }
-    const payload = buildPayload({
-      filters: params,
-      view,
-      parserMap: VIEW_ADVANCEDFILTERS_MAP[view],
-      field,
-      filterKey,
-      term: search
-    })
-    const apiResponse = await fetchSuggestions(payload);
-    setSuggestions(parseSuggestions(apiResponse, field))
   }
 
   const handleLabelClick = (item, index) => {
     toggleExtendedFilters(!isExtendedFiltersOpen)
     setClickedLabelIndex(index)
     setClickedLabel(item)
-    setCurrentFilter(item.key)
+    setCurrentFilter(item)
   }
 
   const getPosition = () => {
@@ -225,13 +229,13 @@ const AdvancedFilters = ({
         }
         {
           isExtendedFiltersOpen && (
-            currentFilter !== "Publisher type"
+            currentFilter?.name !== "Publisher type"
               ?
               <AutocompleteSearch
                 suggestions={suggestions}
-                title={currentFilter}
+                title={currentFilter?.name}
                 style={{ left: getPosition() }}
-                filters={EXTENDED_FILTERS}
+                filters={currentFilter?.name === "Publisher name" ? EXTENDED_FILTERS.slice(1) : EXTENDED_FILTERS}
                 selected={clickedLabel}
                 className="ExtendedFilter"
                 isLoading={isLoading}
@@ -243,7 +247,7 @@ const AdvancedFilters = ({
               />
               :
               <MultiSelect
-                title={currentFilter}
+                title={currentFilter?.name}
                 className="Multiselect"
                 options={PUBLISHER_TYPES}
                 style={{ left: getPosition() }}
