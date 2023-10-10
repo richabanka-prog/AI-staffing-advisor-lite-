@@ -21,7 +21,7 @@ import EmptyText from "../../components/common/EmptyText";
 import Button from "../../components/common/Button";
 import RadioButton from "../../components/common/RadioButton";
 import Title from "../../components/common/Title";
-import { Icon } from "../../components/common";
+import Icon from "../../components/common/Icon";
 
 import { HIRING_FUNNEL_CONFIG_HOME } from "../../constants/AppConstants";
 

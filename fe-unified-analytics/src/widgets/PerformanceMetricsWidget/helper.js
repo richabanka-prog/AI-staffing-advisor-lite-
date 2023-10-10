@@ -39,7 +39,7 @@ export const parseMetricsData = (data, currencyKey) => {
   return data
     .filter(
       (item) =>
-        (item["status"].value === "A" || item["status"].value === "P") &&
+        (item["status"]?.value === "A" || item["status"]?.value === "P") &&
         !!item["name"].value
     )
     .map((d) => ({

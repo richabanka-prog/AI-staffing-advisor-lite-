@@ -21,7 +21,7 @@ import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
 import EmptyText from "../../components/common/EmptyText";
 import DetailedInsights from "../../components/common/DetailedInsights";
-import { Icon } from "../../components/common";
+import Icon from "../../components/common/Icon";
 
 import { constructTimeChart } from "./helpers";
 
