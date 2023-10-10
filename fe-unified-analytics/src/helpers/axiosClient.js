@@ -5,6 +5,7 @@ import {
   refreshAndRefetchAccessToken,
   saveLookerAccessToken,
 } from "./authHelper";
+import { MOJO_API_URL } from "../constants/ApiRoutes";
 
 const REFRESH_TOKEN = "refreshToken";
 const ACCESS_TOKEN = "accessToken";

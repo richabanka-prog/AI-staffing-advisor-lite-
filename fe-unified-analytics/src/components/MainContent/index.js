@@ -42,6 +42,7 @@ const getJobFields = () => [
   })),
 ];
 
+
 function MainContent({
   embedURL,
   lookerFilter,
@@ -60,11 +61,9 @@ function MainContent({
   let [searchParams] = useSearchParams();
   const [advancedFilters, setAdvancedFilters] = useState([]);
 
-
   const { data: { data: { fields: cifFields } = {} } = {} } = useFetchCIFFields(
     Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.CLIENT_ID]
   );
-
 
   const advancedFilterOptions = useMemo(() => {
     const params = Object.fromEntries([...searchParams]);
