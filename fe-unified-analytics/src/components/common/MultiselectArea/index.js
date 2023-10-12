@@ -114,7 +114,7 @@ const MultiselectArea = ({
                 )
               }
               {
-                (!isLoading && suggestions?.length === 0) && (
+                (!isLoading && !suggestions?.length) && (
                   <EmptySearchResult className='Empty'>No results found</EmptySearchResult>
                 )
               }
