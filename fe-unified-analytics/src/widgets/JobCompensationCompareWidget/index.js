@@ -56,7 +56,7 @@ const JobCompensationWidget = ({
         <HighchartsReact highcharts={Highcharts} options={chartOptions} />
       )}
       <LegendsContainer>
-        {config.dataColumns.map(({ name, color }) => (
+        {config?.dataColumns.map(({ name, color }) => (
           <span class="legend-div">
             <span
               style={{ backgroundColor: color }}

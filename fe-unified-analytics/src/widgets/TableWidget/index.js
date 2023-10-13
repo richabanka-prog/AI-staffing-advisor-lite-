@@ -41,16 +41,30 @@ const getCurrencyKey = (symbol) => {
 };
 
 const DifferenceFromMedian = ({ value }) => {
-  const numericValue = parseFloat(value);
-  const isPositive = numericValue > 0;
-  const width = Math.abs(numericValue) / 3 + "%";
-
   const containerStyle = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
     width: "100%",
   };
+
+  const valueStyle = {
+    fontSize: "1rem",
+    display: "inline-block",
+    marginRight: "0.5rem",
+  };
+
+  if (!value || value === "null") {
+    return (
+      <div style={containerStyle}>
+        <span style={valueStyle}>-</span>
+      </div>
+    );
+  }
+
+  const numericValue = parseFloat(value);
+  const isPositive = numericValue > 0;
+  const width = Math.abs(numericValue) / 3 + "%";
 
   const coloredDivStyle = {
     height: "0.5rem",
@@ -63,16 +77,10 @@ const DifferenceFromMedian = ({ value }) => {
     width,
   };
 
-  const valueStyle = {
-    fontSize: "1rem",
-    display: "inline-block",
-    marginRight: "0.5rem",
-  };
-
   return (
     <div style={containerStyle}>
       <span style={!isPositive ? coloredDivStyle : emptyDivStyle}></span>
-      <span style={valueStyle}>{value}</span>
+      <span style={valueStyle}>{value || "-"}</span>
       <span style={isPositive ? coloredDivStyle : emptyDivStyle}></span>
     </div>
   );
@@ -325,8 +333,12 @@ const TableWidget = ({
     if (type === "link")
       return (
         <div className="Table__text">
-           <Icon name="link" alt="link"  style={{ cursor: "pointer" }}
-            onClick={() => handleLinkClick({ row, value, currency })} />
+          <Icon
+            name="link"
+            alt="link"
+            style={{ cursor: "pointer" }}
+            onClick={() => handleLinkClick({ row, value, currency })}
+          />
         </div>
       );
 

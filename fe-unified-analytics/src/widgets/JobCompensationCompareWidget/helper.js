@@ -2,7 +2,7 @@ const getRangeData = (key, jobCompensationCompareData) =>
   key ? jobCompensationCompareData.map((obj) => obj[key]?.value) : [];
 
 const getSeries = (config, jobCompensationCompareData) => {
-  const series = config.dataColumns.map(({ name, key, color }) => ({
+  const series = config?.dataColumns.map(({ name, key, color }) => ({
     name,
     color,
     data: getRangeData(key, jobCompensationCompareData),

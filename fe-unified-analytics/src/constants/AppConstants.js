@@ -997,7 +997,7 @@ export const JOB_COMPENSATION_TABLE_CONFIG = {
     {
       title: "Median Market rate",
       dataTargetKey: "inbound_norm_jobs.avg_median_market_rate",
-      dataValueKey: "rendered",
+      dataValueKey: "value",
       type: "annualCompensation"
     },
     {
