@@ -1,0 +1,84 @@
+import React, { useMemo } from "react";
+import Highcharts from "highcharts";
+import HighchartsReact from "highcharts-react-official";
+
+import {
+  JobCompensationCompareContainer,
+  HeaderContainer,
+  EmptyContainer,
+  LegendsContainer,
+  SubText,
+} from "./styles";
+import { constructChartOptions } from "./helper";
+
+import Title from "../../components/common/Title";
+import EmptyText from "../../components/common/EmptyText";
+
+const getTitle = (config, filters) => {
+  let title = config.title;
+  if (title.includes("$$")) {
+    const count = title.charAt(title.indexOf("$$") + 2);
+    title = title.replace(`$$${count}`, filters?.entity);
+  }
+  return title;
+};
+
+const JobCompensationWidget = ({
+  data: jobCompensationCompareData,
+  config,
+  filters,
+}) => {
+  const chartOptions = useMemo(() => {
+    if (!!jobCompensationCompareData?.length) {
+      const options = constructChartOptions(
+        jobCompensationCompareData, config
+      );
+      return options;
+    }
+    return null;
+  }, [config, jobCompensationCompareData]);
+
+  return (
+    <JobCompensationCompareContainer>
+      <HeaderContainer>
+        {config?.showTitle && <Title text={getTitle(config, filters)} />}
+        <SubText>
+          Job compensation variations across categories, revealing salary trends
+          and potential inequalities.
+        </SubText>
+      </HeaderContainer>
+      {!chartOptions && (
+        <EmptyContainer>
+          <EmptyText />
+        </EmptyContainer>
+      )}
+      {!!chartOptions && (
+        <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+      )}
+      <LegendsContainer>
+        {config.dataColumns.map(({ name, color }) => (
+          <span class="legend-div">
+            <span
+              style={{ backgroundColor: color }}
+              className="legend-color-span"
+            ></span>
+            <span
+              className="legend-text"
+              style={{
+                marginLeft: "0.5rem",
+                color: "var(--gray-600, #475467)",
+                fontSize: "1rem",
+                fontStyle: "normal",
+                fontWeight: "400",
+              }}
+            >
+              {name}
+            </span>
+          </span>
+        ))}
+      </LegendsContainer>
+    </JobCompensationCompareContainer>
+  );
+};
+
+export default JobCompensationWidget;

@@ -19,7 +19,9 @@ var webpackConfig = {
     table_widget: './src/widgets/TableWidget/looker.js',
     filter_widget: './src/widgets/FilterWidget/looker.js',
     tab_filter_widget: './src/widgets/TabFilterWidget/looker.js',
-    reports_table_widget: './src/widgets/ReportsTableWidget/looker.js'
+    reports_table_widget: './src/widgets/ReportsTableWidget/looker.js',
+    job_compensation_widget: './src/widgets/JobCompensationWidget/looker.js',
+    job_compensation_compare_widget: './src/widgets/JobCompensationCompareWidget/looker.js',
   },
   output: {
     filename: "[name].js",

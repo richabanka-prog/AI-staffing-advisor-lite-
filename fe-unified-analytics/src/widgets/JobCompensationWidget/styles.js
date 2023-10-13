@@ -1,0 +1,40 @@
+import styled from "styled-components";
+
+export const JobCompensationContainer = styled.div`
+  background: #ffffff;
+  border-radius: 0.5rem;
+  grid-area: five;
+  position: relative;
+`;
+
+export const EmptyContainer = styled.div`
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    color: #9fa6b2;
+  }
+`;
+
+export const HeaderContainer = styled.div`
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.9rem 1rem 1rem;
+  height: 75px;
+  box-sizing: border-box;
+`;
+
+export const Link = styled.a`
+  color: #283593;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  line-height: 28px;
+  bottom: 0.5rem;
+  position: fixed;
+  right: 1rem;
+  z-index: 2;
+`;

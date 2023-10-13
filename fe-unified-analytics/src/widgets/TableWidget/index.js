@@ -1,17 +1,36 @@
 import React, { useMemo, useState } from "react";
+import Highcharts from "highcharts";
+import HighchartsReact from "highcharts-react-official";
+import HCBellcurve from "highcharts/modules/histogram-bellcurve";
 
-import { TableWidgetContainer, PaginationContainer } from "./styles";
+import {
+  TableWidgetContainer,
+  PaginationContainer,
+  ModalSubText,
+} from "./styles";
 
 import Table from "../../components/common/Table";
 import Pagination from "../../components/common/Pagination";
 
 import {
+  formatNumber,
   formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
 } from "../../utils/helpers";
-import { CURRENCY_KEYS, CURRENCY_SIGNS } from "../../constants/AppConstants";
+import {
+  CURRENCY_KEYS,
+  CURRENCY_SIGNS,
+  CURRENCY_SIGN_TO_KEY_MAP,
+} from "../../constants/AppConstants";
+import Modal from "../../components/common/Modal";
+import { getChartDataOptions } from "./helpers";
+import Dialog from "../../components/common/Dialog";
+import { Icon } from "../../components/common";
 
-const RIGHT_ALIGN_TYPES = ["number", "percentage", "currency"]
+// Initialize the module
+HCBellcurve(Highcharts);
+
+const RIGHT_ALIGN_TYPES = ["number", "percentage", "currency"];
 
 const getCurrencyKey = (symbol) => {
   const sign = [...Object.entries(CURRENCY_SIGNS)].find(
@@ -21,39 +40,43 @@ const getCurrencyKey = (symbol) => {
   return key;
 };
 
-const formatValueWithUnits = (value, currency, column, unitsConfig) => {
-  if (!value && value !== 0) {
-    if (RIGHT_ALIGN_TYPES.includes(column?.type)) return <div className="Table__text right-aligned">-</div>
-    return "-"
-  }
-  const title = column.title;
-  const titleUnit = unitsConfig?.find(
-    (item) => title.toLocaleLowerCase().startsWith(item.name.toLocaleLowerCase())
+const DifferenceFromMedian = ({ value }) => {
+  const numericValue = parseFloat(value);
+  const isPositive = numericValue > 0;
+  const width = Math.abs(numericValue) / 3 + "%";
+
+  const containerStyle = {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    width: "100%",
+  };
+
+  const coloredDivStyle = {
+    height: "0.5rem",
+    width,
+    backgroundColor: isPositive ? "green" : "red",
+  };
+
+  const emptyDivStyle = {
+    height: "0.5rem",
+    width,
+  };
+
+  const valueStyle = {
+    fontSize: "1rem",
+    display: "inline-block",
+    marginRight: "0.5rem",
+  };
+
+  return (
+    <div style={containerStyle}>
+      <span style={!isPositive ? coloredDivStyle : emptyDivStyle}></span>
+      <span style={valueStyle}>{value}</span>
+      <span style={isPositive ? coloredDivStyle : emptyDivStyle}></span>
+    </div>
   );
-  const type = titleUnit?.type || column?.type;
-  if (typeof value === "string" && type == "percentage") return <div className="Table__text right-aligned">{value}</div>;
-  if (typeof value === "string") return value
-  let formatted
-  if (!!type) {
-    switch (type) {
-      case "currency": {
-        formatted = formatNumberThousandSeparated(value, getCurrencyKey(currency))
-        break
-      }
-      case "percentage": {
-        formatted = `${formatNumberThousandSeparatedWithoutCurrency(value)}%`
-        break
-      }
-      default: {
-        formatted = formatNumberThousandSeparatedWithoutCurrency(value);
-      }
-    }
-  }
-  if (!formatted) {
-    formatted = formatNumberThousandSeparatedWithoutCurrency(value);
-  }
-  return <div className="Table__text right-aligned">{formatted}</div>
-}
+};
 
 const getColumnHead = (filters, column) => {
   let title = column.title;
@@ -74,31 +97,22 @@ const getColumnHead = (filters, column) => {
   };
 };
 
-const getCellData = (row, cell, config) => {
-  return formatValueWithUnits(
-    cell.applyPrefix
-      ? row[config?.dataTargetColumn][cell.dataTargetKey]?.[
-      cell.dataValueKey
-      ]
-      : row[cell.dataTargetKey]?.[cell.dataValueKey],
-    row[config?.currencyTargetKey]?.[config?.currencyValueKey],
-    cell,
-    config?.units
-  )
-}
-
 const getColumnHeadType = (column, config, data) => {
   if (config?.titleKey) {
     if (column?.type === "number") {
-      const unit = config?.units?.find(unit => data[0][config.titleKey].value.toLocaleLowerCase().startsWith(unit.name.toLocaleLowerCase()))
+      const unit = config?.units?.find((unit) =>
+        data[0][config.titleKey].value
+          .toLocaleLowerCase()
+          .startsWith(unit.name.toLocaleLowerCase())
+      );
       if (!!unit) {
-        return unit.type
+        return unit.type;
       }
-      return "number"
+      return "number";
     }
   }
-  return column?.type
-}
+  return column?.type;
+};
 
 const getSortedData = (unsortedData, sortOrder) => {
   if (!sortOrder) {
@@ -122,7 +136,17 @@ const getSortedData = (unsortedData, sortOrder) => {
   return sortedData;
 };
 
-const TableWidget = ({ data: unsortedData , config, filters, labels, sortOrder }) => {
+const TableWidget = ({
+  data: unsortedData,
+  config,
+  filters,
+  labels,
+  sortOrder,
+}) => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalTitle, setModalTitle] = useState(null);
+  const [modalSubText, setModalSubText] = useState(null);
+  const [modalHighChartOptions, setModalHighChartOptions] = useState(null);
 
   const [page, setPage] = useState(1);
 
@@ -135,11 +159,11 @@ const TableWidget = ({ data: unsortedData , config, filters, labels, sortOrder }
         finalData = data.filter((item) =>
           !!filters
             ? filters.find(
-              (i) =>
-                item[config.columns[0].dataTargetKey][
-                  config.columns[0].dataValueKey
-                ].toLocaleLowerCase() === i.displayValue.toLocaleLowerCase()
-            )
+                (i) =>
+                  item[config.columns[0].dataTargetKey][
+                    config.columns[0].dataValueKey
+                  ].toLocaleLowerCase() === i.displayValue.toLocaleLowerCase()
+              )
             : true
         );
       }
@@ -164,7 +188,7 @@ const TableWidget = ({ data: unsortedData , config, filters, labels, sortOrder }
         dataTargetKey: item.dataTargetKey,
         dataValueKey: item.dataValueKey,
         applyPrefix: item.applyPrefix,
-        type: getColumnHeadType(item, config, data)
+        type: getColumnHeadType(item, config, data),
       }));
     }
     if (config?.dynamicRows && !config?.columns?.length) {
@@ -193,10 +217,182 @@ const TableWidget = ({ data: unsortedData , config, filters, labels, sortOrder }
 
   const columnHeaders = useMemo(() => {
     if (!!columns?.length) {
-      return columns.map(col => (RIGHT_ALIGN_TYPES.includes(col?.type) ? <div className="Table__title right-aligned">{col?.title}</div> : col?.title))
+      return columns.map((col) =>
+        RIGHT_ALIGN_TYPES.includes(col?.type) ? (
+          <div className="Table__title right-aligned">{col?.title}</div>
+        ) : (
+          col?.title
+        )
+      );
     }
-    return []
-  }, [columns, config])
+    return [];
+  }, [columns, config]);
+
+  const handleLinkClick = ({ row, value, currency }) => {
+    const title = "Compensation positioning";
+    const medianCompensation =
+      row["inbound_norm_jobs.avg_median_market_rate"]["value"];
+    const job = row["inbound_norm_jobs.job_title"]["value"];
+    const twentyFivePercentLessThanMedian = formatNumberThousandSeparated(
+      medianCompensation * (3 / 4),
+      CURRENCY_SIGN_TO_KEY_MAP[currency]
+    );
+    const twentyFivePercentMoreThanMedian = formatNumberThousandSeparated(
+      medianCompensation * (5 / 4),
+      CURRENCY_SIGN_TO_KEY_MAP[currency]
+    );
+    const subText = (
+      <div
+        style={{
+          color: "#6B7280",
+          fontSize: "0.9rem",
+          fontStyle: "normal",
+          fontWeight: 400,
+          paddingLeft: "1.5rem",
+        }}
+      >
+        Typical compensation ranges from {twentyFivePercentLessThanMedian} to{" "}
+        {twentyFivePercentMoreThanMedian} for{" "}
+        <span style={{ fontWeight: 600 }}> {job} </span> job
+      </div>
+    );
+
+    const chartDataOptions = getChartDataOptions({
+      row,
+      value,
+      currency,
+      job,
+      twentyFivePercentLessThanMedian,
+      twentyFivePercentMoreThanMedian,
+    });
+
+    console.log("chartDataOptions", chartDataOptions);
+    setModalTitle(title);
+    setModalSubText(subText);
+    setModalHighChartOptions(chartDataOptions);
+    setIsModalOpen(true);
+  };
+
+  const renderModal = ({ modalTitle, modalSubText, modalHighChartOptions }) => {
+    const handleModalClose = () => {
+      setModalTitle(null);
+      setModalSubText(null);
+      setModalHighChartOptions(null);
+      setIsModalOpen(false);
+    };
+
+    return (
+      <Modal
+        position="center"
+        onClose={handleModalClose}
+        modalDialogStyle={{ width: "1000px", height: "450px" }}
+        modalContentStyle={{
+          position: "fixed",
+          top: "50%",
+          left: "50%",
+          transform: "translate(-50%, -50%)",
+        }}
+      >
+        <Dialog
+          title={modalTitle}
+          onClose={handleModalClose}
+          dialogContainerStyle={{
+            backgroundColor: "white",
+            width: "1000px",
+            height: "450px",
+            minWidth: "1000px",
+          }}
+        >
+          <ModalSubText>{modalSubText} </ModalSubText>
+          <div style={{ margin: "1.5rem 1.5rem 0rem" }}>
+            <HighchartsReact
+              highcharts={Highcharts}
+              options={modalHighChartOptions}
+            />
+          </div>
+        </Dialog>
+      </Modal>
+    );
+  };
+
+  const formatValueWithUnits = (value, currency, column, unitsConfig, row) => {
+    const title = column.title;
+    const titleUnit = unitsConfig?.find((item) =>
+      title.toLocaleLowerCase().startsWith(item.name.toLocaleLowerCase())
+    );
+    const type = titleUnit?.type || column?.type;
+
+    if (type === "link")
+      return (
+        <div className="Table__text">
+           <Icon name="link" alt="link"  style={{ cursor: "pointer" }}
+            onClick={() => handleLinkClick({ row, value, currency })} />
+        </div>
+      );
+
+    if (!value && value !== 0) {
+      if (RIGHT_ALIGN_TYPES.includes(column?.type))
+        return <div className="Table__text right-aligned">-</div>;
+      return "-";
+    }
+
+    if (type === "compensationDifference")
+      return (
+        <div className="Table__text">
+          <DifferenceFromMedian value={value} />
+        </div>
+      );
+    if (typeof value === "number" && type === "annualCompensation")
+      return (
+        <div className="Table__text">
+          <>
+            <span style={{ textTransform: "lowercase", fontSize: "1rem" }}>
+              {currency}
+              {formatNumber(value)}
+            </span>
+            &nbsp;<span style={{ fontSize: "0.9rem" }}>/year</span>
+          </>
+        </div>
+      );
+    if (typeof value === "string" && type === "percentage")
+      return <div className="Table__text right-aligned">{value}</div>;
+    if (typeof value === "string") return value;
+    let formatted;
+    if (!!type) {
+      switch (type) {
+        case "currency": {
+          formatted = formatNumberThousandSeparated(
+            value,
+            getCurrencyKey(currency)
+          );
+          break;
+        }
+        case "percentage": {
+          formatted = `${formatNumberThousandSeparatedWithoutCurrency(value)}%`;
+          break;
+        }
+        default: {
+          formatted = formatNumberThousandSeparatedWithoutCurrency(value);
+        }
+      }
+    }
+    if (!formatted) {
+      formatted = formatNumberThousandSeparatedWithoutCurrency(value);
+    }
+    return <div className="Table__text right-aligned">{formatted}</div>;
+  };
+
+  const getCellData = (row, cell, config) => {
+    return formatValueWithUnits(
+      cell.applyPrefix
+        ? row[config?.dataTargetColumn][cell.dataTargetKey]?.[cell.dataValueKey]
+        : row[cell.dataTargetKey]?.[cell.dataValueKey],
+      row[config?.currencyTargetKey]?.[config?.currencyValueKey],
+      cell,
+      config?.units,
+      row
+    );
+  };
 
   const tableData = useMemo(() => {
     if (!!filteredData?.length && !!columns?.length) {
@@ -206,7 +402,7 @@ const TableWidget = ({ data: unsortedData , config, filters, labels, sortOrder }
           id: JSON.stringify(item),
           elements: columns.map((md, mdi) => ({
             id: mdi + filteredData.length,
-            element: getCellData(item, md, config)
+            element: getCellData(item, md, config),
           })),
         });
       });
@@ -239,6 +435,8 @@ const TableWidget = ({ data: unsortedData , config, filters, labels, sortOrder }
           />
         </PaginationContainer>
       )}
+      {isModalOpen &&
+        renderModal({ modalTitle, modalSubText, modalHighChartOptions })}
     </TableWidgetContainer>
   );
 };

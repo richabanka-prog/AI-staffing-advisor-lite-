@@ -4,9 +4,9 @@ import { DialogContainer, Header, Title } from './styles'
 
 import Icon from '../Icon'
 
-const Dialog = ({ title, children, onClose }) => {
+const Dialog = ({ title, children, onClose, dialogContainerStyle = {} }) => {
   return (
-    <DialogContainer>
+    <DialogContainer style={dialogContainerStyle}>
       <Header>
         <Title>{title}</Title>
         <Icon name="close" width="14" height="14" style={{ cursor: 'pointer' }} onClick={onClose} />

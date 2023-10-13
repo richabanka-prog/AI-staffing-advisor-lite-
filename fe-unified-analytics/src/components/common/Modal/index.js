@@ -1,12 +1,17 @@
-import React, { useRef } from 'react';
+import React, { useRef } from "react";
 
-import { ModalContainer, ModalDialog, ModalContent } from './styles';
+import { ModalContainer, ModalDialog, ModalContent } from "./styles";
 
-import useOnClickOutside from '../../../utils/useOnClickOutside';
-import useLockScroll from '../../../utils/useLockScroll';
+import useOnClickOutside from "../../../utils/useOnClickOutside";
+import useLockScroll from "../../../utils/useLockScroll";
 
 const Modal = ({
-  className, position = "right", children, onClose,
+  className,
+  position = "right",
+  children,
+  onClose,
+  modalDialogStyle = {},
+  modalContentStyle = {}
 }) => {
   const modalRef = useRef(null);
   useLockScroll();
@@ -14,8 +19,8 @@ const Modal = ({
 
   return (
     <ModalContainer className={className}>
-      <ModalDialog position={position}>
-        <ModalContent ref={modalRef} position={position}>
+      <ModalDialog position={position} style={modalDialogStyle}>
+        <ModalContent ref={modalRef} position={position} style={modalContentStyle}>
           {children}
         </ModalContent>
       </ModalDialog>

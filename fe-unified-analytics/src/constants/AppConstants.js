@@ -941,6 +941,197 @@ export const GEOGRAPHIC_DISTRIBUTION_TABLE_CONFIG = {
   units: [...UNITS_CONFIG],
 };
 
+export const JOB_COMPENSATION_CONFIG_HOME = {
+  showTitle: true,
+  title: "Compensations",
+  viewMore: true,
+  viewMoreDbKey: "jobCompensation",
+};
+
+export const JOB_COMPENSATION_FILTER_CONFIG = {
+  title: "Compensation by",
+  inputType: "radio",
+  getInitFiltersFromData: true,
+  updateFilterOnSubmit: true,
+  metricTargetKey: "filter_data.attributes",
+  metricValueKey: "value",
+  filterTargetKey: "filter_data.keys",
+  filterValueKey: "value",
+  filtersToUpdate: [
+    {
+      name: "selectedDimension",
+    },
+  ],
+  defaultFilters: [
+    {
+      name: "Category",
+    },
+  ],
+};
+
+export const JOB_COMPENSATION_TABLE_CONFIG = {
+  pagination: false,
+  fillEmptyRows: true,
+  maxRows: 8,
+  dynamicRows: true,
+  dynamicColumns: true,
+  currencyTargetKey: "inbound_norm_jobs.currency",
+  currencyValueKey: "value",
+  columns: [
+    {
+      title: "Job title",
+      dataTargetKey: "inbound_norm_jobs.job_title",
+      dataValueKey: "value",
+    },
+    {
+      title: "$$1",
+      dataTargetKey: "inbound_norm_jobs.select_dimension",
+      dataValueKey: "value",
+    },
+    {
+      title: "Compensation",
+      dataTargetKey: "inbound_norm_jobs.avg_compensation",
+      dataValueKey: "value",
+      type: "annualCompensation",
+    },
+    {
+      title: "Median Market rate",
+      dataTargetKey: "inbound_norm_jobs.avg_median_market_rate",
+      dataValueKey: "rendered",
+      type: "annualCompensation"
+    },
+    {
+      title: "Difference from median",
+      dataTargetKey: "difference_from_median",
+      dataValueKey: "rendered",
+      type: "compensationDifference"
+    },
+    // {
+    //   title: "",
+    //   type: "link",
+    //   dataTargetKey: "inbound_norm_jobs.avg_compensation",
+    //   dataValueKey: "value",
+    // },
+  ],
+  lookerFilters: [
+    {
+      name: "inbound_norm_jobs.select_dimension",
+    },
+  ],
+};
+
+export const JOB_COMPENSATION_COMPARE_VIEW_MORE_CONFIG = {
+  showTitle: true,
+  title: "Compensation by $$1",
+  optionSelection: false,
+  legends: true,
+  dimensionKey: 'inbound_norm_jobs.selected_dimension',
+  dataColumns : [
+    {
+      name: "Normal range",
+      color: "#87C88C",
+      key: "inbound_norm_jobs.paying_in_range_of_market",
+    },
+    {
+      name: "Paying less than market",
+      color: "#4DCFE1",
+      key: "inbound_norm_jobs.paying_less_than_market",
+    },
+    {
+      name: "Paying more than market",
+      color: "#525DC2",
+      key: "inbound_norm_jobs.paying_more_than_market",
+    },
+    {
+      name: "No salary data",
+      color: "#DBDBDB",
+      key: "inbound_norm_jobs.jobs_without_salary_data",
+    },
+  ],
+  viewMore: false,
+  xAxisKey: "inbound_norm_jobs.selected_dimension",
+  xAxisKeyType: "string",
+  yAxisTitle: '% of jobs',
+  lookerFilters: [
+    {
+      key: "entity",
+      filterTargetKey: "inbound_norm_jobs.select_dimension",
+      filterValueKey: "value",
+    },
+  ],
+};
+
+export const JOB_COMPENSATION_COMPENSATION_VS_PERFORMANCE_VIEW_MORE_CONFIG = {
+  showTitle: true,
+  title: "Compensation vs Performance",
+  viewMore: false,
+  multipleDropdowns: true,
+  publisherTargetKey: "publisher_analysis.publisher",
+  publisherValueKey: "value",
+  legends : [
+      {
+        name: "Normal range",
+        color: "#87C88C",
+        key: "inbound_norm_jobs.paying_in_range_of_market",
+      },
+      {
+        name: "Paying less than market",
+        color: "#4DCFE1",
+        key: "inbound_norm_jobs.paying_less_than_market",
+      },
+      {
+        name: "Paying more than market",
+        color: "#525DC2",
+        key: "inbound_norm_jobs.paying_more_than_market",
+      },
+      {
+        name: "No salary data",
+        color: "#DBDBDB",
+        key: "inbound_norm_jobs.jobs_without_salary_data",
+      },
+  ],
+  options: [
+    {
+      keys: ["publisher_analysis.Spend_converted", "publisher_analysis.CTA"],
+      label: "Spend and CTA",
+      display: ["Spend", "CTA"],
+    },
+    {
+      keys: ["publisher_analysis.Applies", "publisher_analysis.CTA"],
+      label: "Applies and CTA",
+      display: ["Applies", "CTA"],
+    },
+    {
+      keys: ["publisher_analysis.Spend_converted", "publisher_analysis.CPA_Converted"],
+      label: "Spend and CPA",
+      display: ["Spend", "CPA"],
+    },
+    {
+      keys: ["publisher_analysis.Applies", "publisher_analysis.CPA_Converted"],
+      label: "Applies and CPA",
+      display: ["Applies", "CPA"],
+    },
+    {
+      keys: ["publisher_analysis.Clicks", "publisher_analysis.CPA_Converted"],
+      label: "Clicks and CPA",
+      display: ["Clicks", "CPA"],
+    },
+    {
+      keys: [
+        "publisher_analysis.Spend_converted",
+        "publisher_analysis.CPC_Converted",
+      ],
+      label: "Spend and CPC",
+      display: ["Spend", "CPC"],
+    },
+    {
+      keys: ["publisher_analysis.Clicks", "publisher_analysis.CPC_Converted"],
+      label: "Clicks and CPC",
+      display: ["Clicks", "CPC"],
+    },
+  ],
+};
+
 export const CURRENCY_KEYS = {
   DOLLAR: "usd",
   EURO: "eur",
@@ -1067,6 +1258,12 @@ export const DASHBOARD_MAP = {
     filterConfigKey: "geographic",
     filtersConfig: GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG
   },
+  jobCompensation: {
+    title: "Job Compensation",
+    dashboardKey: "jobCompensation",
+    filterConfigKey: "jobCompensation",
+    filtersConfig: JOB_COMPENSATION_FILTER_CONFIG
+  }
 };
 
 export const LOOKER_FILTER_INITIAL_VALUES = {
