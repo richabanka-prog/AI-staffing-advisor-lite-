@@ -67,7 +67,9 @@ looker.plugins.visualizations.add({
       configs = JSON.parse(config.filtersConfig);
       // configs = COMPARE_CONFIG
     }
-    console.log("configs", configs);
+    console.log("configs job compensation", configs);
+
+    console.log('queryResponse job compensation', queryResponse);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

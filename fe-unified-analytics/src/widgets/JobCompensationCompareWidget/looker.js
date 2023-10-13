@@ -88,6 +88,8 @@ looker.plugins.visualizations.add({
 
     console.log("filters in job compensation compare", filters);
 
+    console.log('queryResponse job compensation compare', queryResponse);
+
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>

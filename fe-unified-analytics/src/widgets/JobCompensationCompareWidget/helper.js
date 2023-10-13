@@ -1,5 +1,5 @@
 const getRangeData = (key, jobCompensationCompareData) =>
-  jobCompensationCompareData.map((obj) => obj[key]?.value);
+  key ? jobCompensationCompareData.map((obj) => obj[key]?.value) : [];
 
 const getSeries = (config, jobCompensationCompareData) => {
   const series = config.dataColumns.map(({ name, key, color }) => ({
@@ -24,7 +24,10 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
     },
     subtitle: false,
     xAxis: {
-      categories: getRangeData(config.dimensionKey, jobCompensationCompareData),
+      categories: getRangeData(
+        config?.dimensionKey,
+        jobCompensationCompareData
+      ),
       offset: 10,
     },
     yAxis: {
