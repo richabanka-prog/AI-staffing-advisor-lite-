@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import JobCompensationCompareWidget from ".";
+import { JOB_COMPENSATION_COMPARE_VIEW_MORE_CONFIG } from "../../constants/AppConstants";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
@@ -10,7 +11,14 @@ looker.plugins.visualizations.add({
   // form within the admin/visualizations page of Looker
   id: "react_test",
   label: "React Test",
-  options: {},
+  options: {
+    filtersConfig: {
+      type: "string",
+      label: "Filters",
+      display: "text",
+      default: JSON.stringify(JOB_COMPENSATION_COMPARE_VIEW_MORE_CONFIG),
+    },
+  },
   // Set up the initial state of the visualization
   create: function (element, config) {
     // Insert a <style> tag with some styles we'll use later.
@@ -28,7 +36,10 @@ looker.plugins.visualizations.add({
     this._textElement.setAttribute("id", "chart");
 
     // Render to the target element
-    this.chart = ReactDOM.render(<JobCompensationCompareWidget />, this._textElement);
+    this.chart = ReactDOM.render(
+      <JobCompensationCompareWidget />,
+      this._textElement
+    );
   },
   // Render in response to the data or settings changing
   updateAsync: function (data, element, config, queryResponse, details, done) {
@@ -61,19 +72,32 @@ looker.plugins.visualizations.add({
     }
     console.log("configs job compensation compare", configs);
 
-    let filters = null
+    let filters = null;
     if (queryResponse?.applied_filters) {
-      filters = configs?.lookerFilters?.reduce((acc, item) => ({ ...acc, [item.key]: queryResponse.applied_filters?.[item.filterTargetKey]?.[item.filterValueKey] }), {})
+      filters = configs?.lookerFilters?.reduce(
+        (acc, item) => ({
+          ...acc,
+          [item.key]:
+            queryResponse.applied_filters?.[item.filterTargetKey]?.[
+              item.filterValueKey
+            ],
+        }),
+        {}
+      );
     }
 
-    console.log("filters in job compensation compare", filters)
+    console.log("filters in job compensation compare", filters);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <JobCompensationCompareWidget data={data} config={configs} filters={filters} />
+        <JobCompensationCompareWidget
+          data={data}
+          config={configs}
+          filters={filters}
+        />
       </div>,
       this._textElement
     );
