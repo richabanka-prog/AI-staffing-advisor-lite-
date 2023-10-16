@@ -123,7 +123,7 @@ const EmbeddedDashboard = ({
         .on("dashboard:delete:complete", () =>
           updateStatus("#dashboard-state", "Deleted")
         )
-        .withFilters(getLookerFilteWithoutDashboardId({ ...lookerFilter, ...combined }))
+        .withFilters(getLookerFilteWithoutDashboardId({ ...lookerFilter }))
         .build()
         .connect()
         .then(setupDashboard)
