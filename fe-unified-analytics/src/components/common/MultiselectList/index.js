@@ -7,7 +7,6 @@ import {
   SectionTitle,
   SectionBody,
   SectionContainer,
-  Arrow,
   EmptyContainer
 } from './styles'
 
@@ -71,7 +70,7 @@ const MultiselectList = ({
                   setOpenSections(os => os.filter(i => i !== option.title))
                 }
               }}>
-                <Icon name="down" rotate={openSections.includes(option.title)} />
+                <Icon name="down" className={`Arrow ${!openSections.includes(option.title) ? " Arrow__rotate" : ""}`} />
                 {option.title}
               </SectionTitle>
               {

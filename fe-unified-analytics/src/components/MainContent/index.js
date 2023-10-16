@@ -24,9 +24,9 @@ import JobLevelBreakdown from "../JobLevelBreakdown";
 import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, HOME_DASHBOARD_VIEW, LOOKER_FILTER_KEYS, formatDate } from "../../constants/AppConstants";
 import { parseFilterExpressions } from "../../utils/helpers"
 import { useFetchCIFFields } from "../../api/reports";
-import { JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS } from "../../constants/ReportsConstants";
+import { JOB_DIMENSION_OPTIONS_HOME } from "../../constants/ReportsConstants";
 
-const getAdvancedFilterOptions = (showPublisherFilter, filters) => [
+const getAdvancedFilterOptions = (showPublisherFilter) => [
   { id: 1, name: "Campaign name", enabled: true, field: "campaign_info.campaign_name" },
   { id: 2, name: "Job group name", enabled: true, field: "jg_info.job_group_name" },
   { id: 3, name: "Publisher name", enabled: showPublisherFilter, field: "view_combined_event.final_publisher_name" },
@@ -34,12 +34,10 @@ const getAdvancedFilterOptions = (showPublisherFilter, filters) => [
 ]
 
 const getJobFields = () => [
-  ...JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS.
-    slice(0, 3)
+  ...JOB_DIMENSION_OPTIONS_HOME
     .flatMap(item => item.options)
     .map(item => ({ ...item, id: JSON.stringify(item), name: item.name, enabled: true, field: item.key }))
 ]
-
 
 function MainContent({
   embedURL,
@@ -53,7 +51,8 @@ function MainContent({
   dashboards,
   jobGroupDetails,
   setLookerFilter,
-  setViewMoreDb
+  setViewMoreDb,
+  setJobGroupDetails
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
   const [selectedDate, setSelectedDate] = useState(null);
@@ -100,9 +99,36 @@ function MainContent({
     setAdvancedFilters(filters)
   }
 
+  const advancedFilterOptions = useMemo(() => {
+    const params = Object.fromEntries([...searchParams]);
+    const {
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: campaignId = "",
+    } = params || {}
+    if (!campaignId) {
+      return getAdvancedFilterOptions(showPublisherFilter).map(item => ({ ...item, key: item.name, filter: item.field }))
+    }
+    const cifs = Object.entries(cifFields || {})
+
+    let jobFilters = [
+      ...getAdvancedFilterOptions(showPublisherFilter).map(item => ({ ...item, key: item.name, filter: item.field })),
+      ...getJobFields().map(item => ({ ...item, key: item.name, filter: item.field }))
+    ]
+    if (!!cifs?.length) {
+      const cif = cifs.map(([key, value]) => ({ id: key, name: key, enabled: true, filter: value, key: key }))
+      jobFilters = [
+        ...jobFilters,
+        ...cif,
+      ]
+    }
+
+    return jobFilters
+  }, [showPublisherFilter, cifFields, searchParams])
+
   const localFilters = useMemo(() => {
     if (!advancedFilters.length) return localWidgetFilters
-    const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, HOME_ADVANCED_FILTERS) }), {})
+    const combined = advancedFilters
+      .map(item => ({ ...item, ...advancedFilterOptions.find(i => i.name === item.key) }))
+      .reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, advancedFilterOptions) }), {})
     console.log("localfilters", {
       ...localWidgetFilters,
       ...combined
@@ -111,31 +137,7 @@ function MainContent({
       ...localWidgetFilters,
       ...combined
     }
-  }, [localWidgetFilters, advancedFilters])
-
-  const advancedFilterOptions = useMemo(() => {
-    const params = Object.fromEntries([...searchParams]);
-    const {
-      [LOOKER_FILTER_KEYS.CLIENT_ID]: campaignId = "",
-    } = params || {}
-    if (!campaignId) {
-      return getAdvancedFilterOptions(showPublisherFilter)
-    }
-    const cifs = Object.entries(cifFields || {})
-
-    let jobFilters = [
-      ...getAdvancedFilterOptions(showPublisherFilter),
-      ...getJobFields()
-    ]
-    if (!!cifs?.length) {
-      const cif = cifs.map(([key, value]) => ({ id: key, name: key, enabled: true, key: `job_performance.cif_${value.split("cif")[1]}`, filterKey: `job_performance.cif${value.split("cif")[1]}` }))
-      jobFilters = [
-        ...jobFilters,
-        ...cif,
-      ]
-    }
-    return jobFilters
-  }, [showPublisherFilter, cifFields, searchParams])
+  }, [localWidgetFilters, advancedFilters, advancedFilterOptions])
 
   useEffect(() => {
     if (!!lookerFilter) {
@@ -178,6 +180,8 @@ function MainContent({
     return () => {
       setViewMoreDb(null)
       toggleDialog(false);
+      toggleJobDialog(false)
+      setJobGroupDetails(null)
     };
   }, []);
 
@@ -239,12 +243,13 @@ function MainContent({
         isJobDialogOpen && (
           <Modal onClose={() => toggleJobDialog(false)}>
             <Dialog
-              subtitle={`Job group : ${jobGroupDetails.jobGroupName}`}
+              subtitle={`Job group : ${jobGroupDetails?.jobGroupName}`}
               title="Job level breakdown"
               onClose={() => toggleJobDialog(false)}
             >
               <JobLevelBreakdown
                 jobGroupDetails={jobGroupDetails}
+                advancedFiltersFromParent={advancedFilters}
                 showPublisherFilter={showPublisherFilter}
               />
             </Dialog>

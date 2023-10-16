@@ -10,12 +10,11 @@ import {
   TableContainer
 } from './styles'
 
-import { column } from '../../assets/icons';
-
 import Loader from '../common/Loader';
 import AdvancedFilters from '../AdvancedFilters';
 import SearchBox from '../common/SearchBox';
 import DataTable from '../common/DataTable';
+import Icon from '../common/Icon';
 
 import {
   LOOKER_FILTER_KEYS
@@ -27,7 +26,7 @@ import {
 } from "../../constants/ReportsConstants"
 import { useFetchCIFFields, useFetchJobPerformanceData, useFetchJobPerformanceMetrics } from '../../api/reports';
 import { formatTableData, parseFilterExpressions } from "../../utils/helpers"
-import { getJobFields, parseLookerFilters as parseJobLookerFilters, buildJobPayload } from './helpers';
+import { getJobFields, parseLookerFilters as parseJobLookerFilters, buildJobPayload, withAdvancedFilters } from './helpers';
 import { parseColumnSelected, parseMetrics } from '../../pages/Reports/helpers';
 import {
   buildJobMetricsPayload as buildMetricPayload,
@@ -43,10 +42,11 @@ const CURRENCY_KEY = "job_performance.currency"
 
 const JobLevelBreakdown = ({
   jobGroupDetails,
+  advancedFiltersFromParent,
   showPublisherFilter
 }) => {
   const [advancedFilters, setAdvancedFilters] = useState([])
-  const [advancedFiltersForApi, setAdvancedFiltersForApi] = useState({})
+  const [advancedFiltersForApi, setAdvancedFiltersForApi] = useState(null)
   const [columnSelections, setColumnSelections] = useState(null)
   const [isColumnSelectionOpen, toggleColumnSelection] = useState(false)
   const [searchText, setSearchText] = useState("")
@@ -60,8 +60,8 @@ const JobLevelBreakdown = ({
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CAMPAIGN_ID],
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.JOB_GROUP_ID],
     [LOOKER_FILTER_KEYS.DATE]: jobGroupDetails[LOOKER_FILTER_KEYS.DATE],
-    // ...advancedFiltersForApi
-  } = { ...jobGroupDetails, ...advancedFiltersForApi } || {};
+    [LOOKER_FILTER_KEYS.CURRENCY_RATE]: jobGroupDetails[LOOKER_FILTER_KEYS.CURRENCY_RATE],
+  } = jobGroupDetails || {};
 
   const {
     data: { data: { fields: cifFields } = {} } = {},
@@ -82,10 +82,10 @@ const JobLevelBreakdown = ({
   const advancedFilterOptions = useMemo(() => {
     const cifs = Object.entries(cifFields || {})
     let jobFilters = [
-      ...getJobFields()
+      ...getJobFields().map(item => ({ ...item, key: item.name, filter: item.field }))
     ]
     if (!!cifs?.length) {
-      const cifs = Object.entries(cifFields).map(([key, value]) => ({ id: key, name: key, key: `job_performance.cif_${value.split("cif")[1]}`, filterKey: `job_performance.cif${value.split("cif")[1]}` }))
+      const cifs = Object.entries(cifFields).map(([key, value]) => ({ id: key, name: key, key, filter: `job_performance.cif_${value.split("cif")[1]}`, filterKey: `job_performance.cif_${value.split("cif")[1]}` }))
       jobFilters = [
         ...jobFilters,
         ...cifs?.map(item => ({ ...item, enabled: true, field: item.key })),
@@ -155,13 +155,14 @@ const JobLevelBreakdown = ({
     data: { data = [] } = {},
     isLoading: isDataLoading,
   } = useFetchJobPerformanceData(
-    buildJobPayload(filters, colselections, advancedFilterOptions),
-    parseJobLookerFilters(filters, colselections, advancedFilterOptions)
+    buildJobPayload(withAdvancedFilters(filters, advancedFiltersForApi), colselections, advancedFilterOptions),
+    parseJobLookerFilters(withAdvancedFilters(filters, advancedFiltersForApi), colselections, advancedFilterOptions)
   );
 
   const cifDimensions = useMemo(() => {
-    if (!!cifFields?.length) {
-      const cifs = Object.entries(cifFields).map(([key, value]) => ({ id: key, name: key, key: `job_performance.cif_${value.split("cif")[1]}`, filterKey: `job_performance.cif${value.split("cif")[1]}` }))
+    const fields = Object.entries(cifFields || {})
+    if (!!fields?.length) {
+      const cifs = fields.map(([key, value]) => ({ id: key, name: key, key: `job_performance.cif_${value.split("cif")[1]}`, filterKey: `job_performance.cif${value.split("cif")[1]}` }))
       return cifs
     }
     return []
@@ -215,12 +216,7 @@ const JobLevelBreakdown = ({
   const handleFilterSelection = (filters) => {
     console.log("filter selection in job level breakdown", { filters })
     setAdvancedFilters(filters)
-
-    const filterKeyMap = [
-      ...getJobFields().map(item => ({ key: item.name, filter: item.field })),
-      ...cifDimensions?.map(item => ({ key: item.name, filter: item.key })),
-    ]
-    const combined = filters?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, filterKeyMap) }), {})
+    const combined = filters?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, advancedFilterOptions) }), {})
     setAdvancedFiltersForApi(combined)
   }
 
@@ -229,6 +225,15 @@ const JobLevelBreakdown = ({
     setColumnSelections(columns)
     toggleColumnSelection(false)
   }
+
+  useEffect(() => {
+    if (!!advancedFiltersFromParent) {
+      console.log({ advancedFiltersFromParent })
+      setAdvancedFilters(af => [...af, ...advancedFiltersFromParent.filter(item => !!advancedFilterOptions.find(i => i.name === item.key))])
+      const combined = advancedFiltersFromParent?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, advancedFilterOptions) }), {})
+      setAdvancedFiltersForApi(combined)
+    }
+  }, [advancedFiltersFromParent, advancedFilterOptions, cifDimensions])
 
   if (!jobGroupDetails) return null;
 
@@ -251,7 +256,7 @@ const JobLevelBreakdown = ({
           }}
             disabled={isDataLoading}
           >
-            <img src={column} alt="column" />
+            <Icon name="column" />
             Manage columns
           </Button>
         </ReportHeader>

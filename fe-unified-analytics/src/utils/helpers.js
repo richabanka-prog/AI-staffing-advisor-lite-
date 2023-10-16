@@ -158,7 +158,8 @@ export const formatTableData = (value, currency = "$", column, formatType = "sta
 }
 
 export const parseFilterExpressions = ({ key, matcher, value }, filterKeyMap) => {
-  const filterKey = filterKeyMap.find(item => item.key === key).filter
+  const filterKey = filterKeyMap.find(item => item.key === key)?.filter
+  if (!filterKey) return {}
   const split = value.split(STRING_SEPARATOR)
   switch (matcher) {
     case "is":

@@ -341,23 +341,15 @@ function MainApp() {
           console.log({ clientId, agencyId, campaignId, jobGroupId, jobGroupName });
           // console.log("Updating global filters", event.data);
           const params = Object.fromEntries([...searchParams]);
-          // console.log("Existing filter params", params);
+          console.log("Existing filter params", params);
           if (!!clientId && !!agencyId && !!campaignId && !!jobGroupId) {
-            // setSearchParams({
-            //   ...params,
-            //   [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
-            //   [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-            //   [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-            //   [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
-            //   [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.jobGroup?.id,
-            // });
             setJobGroupDetails({
               [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
               [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
               [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
               [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
               [LOOKER_FILTER_KEYS.DATE]: params[LOOKER_FILTER_KEYS.DATE] || "this month",
-              jobGroupName
+              [LOOKER_FILTER_KEYS.CURRENCY_RATE]: params[LOOKER_FILTER_KEYS.CURRENCY_RATE] || ""
             })
           }
         }
@@ -386,6 +378,7 @@ function MainApp() {
           <Routes>
             <Route path="/reports/*" element={<Reports
               showPublisherFilter={showPublisherFilter}
+              hierarchyData={hierarchyData}
               embedUrl={embedURL}
             />} />
             <Route path="/*" exact element={<MainContent
@@ -400,6 +393,7 @@ function MainApp() {
               setViewMoreDb={setViewMoreDb}
               dashboards={dashboards}
               jobGroupDetails={jobGroupDetails}
+              setJobGroupDetails={setJobGroupDetails}
               setLookerFilter={setLookerFilter}
             />} />
             <Route path="*" element={<Navigate to="404" />} />

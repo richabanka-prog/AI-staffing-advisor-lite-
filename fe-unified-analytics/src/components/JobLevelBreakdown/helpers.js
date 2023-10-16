@@ -12,11 +12,18 @@ export const getAdvancedFilterOptions = (showPublisherFilter) => [
 ]
 
 export const getJobFields = () => [
-  ...JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS.
-    filter(item => item.title.toLocaleLowerCase().startsWith("job"))
+  ...JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS
+    .slice(0, 3)
     .flatMap(item => item.options)
     .map(item => ({ id: JSON.stringify(item), name: item.name, enabled: true, field: item.key }))
 ]
+
+export const withAdvancedFilters = (filters, advancedFilters) => {
+  return {
+    ...filters,
+    ...advancedFilters
+  }
+}
 
 const parseAdvancedFilters = (filters, advancedFilters) => {
   const payload = {}

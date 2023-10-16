@@ -52,7 +52,7 @@ import {
 import { parseFilterExpressions } from "../../utils/helpers"
 import { JOB_PERFORMANCE_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, PERFORMANCE_REPORT_ROUTE, PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../constants/AppRoutes';
 import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
-import { buildMetricPayload, parseMetrics, getCurrentFormattedDate, parseLookerFilters, buildPayloadForDownload, parseAdvancedFilters, parseColumnSelected } from './helpers';
+import { buildMetricPayload, parseMetrics, getCurrentFormattedDate, parseLookerFilters, buildPayloadForDownload, parseColumnSelected } from './helpers';
 import { useFetchCampaignPerformanceMetrics, useFetchJobPerformanceMetrics, useFetchCIFFields } from "../../api/reports"
 
 const REPORT_DISABLED_TEXT = "Select the instance and client to enable the job performance report"
@@ -89,6 +89,7 @@ const getJobFields = () => [
 
 const Reports = ({
   embedUrl,
+  hierarchyData,
   showPublisherFilter = true,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -451,8 +452,7 @@ const Reports = ({
           <LeftFilters>
             <AdvancedFilters
               filters={advancedFilterOptions}
-              view={selectedTab === TABS[0].title ? CAMPAIGN_PERFORMANCE_VIEW : JOB_PERFORMANCE_VIEW}
-              cifDimensions={dimensions?.[3]?.options}
+              hierarchyData={hierarchyData}
               onChange={handleFilterSelection}
               showPublisherFilter={showPublisherFilter}
               value={advancedFilters}

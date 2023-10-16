@@ -121,7 +121,7 @@ const AdvancedFilters = ({
         query: `${filterKey}:${search}`
       }
       const apiResponse = await fetchSuggestions(payload);
-      setSuggestions(apiResponse)
+      setSuggestions(apiResponse?.data || [])
     }
   }
 
@@ -129,7 +129,7 @@ const AdvancedFilters = ({
     toggleExtendedFilters(!isExtendedFiltersOpen)
     setClickedLabelIndex(index)
     setClickedLabel(item)
-    setCurrentFilter(item)
+    setCurrentFilter(filterOptions.find(i => i.name === item.key))
   }
 
   const getPosition = () => {
@@ -235,7 +235,7 @@ const AdvancedFilters = ({
                 suggestions={suggestions}
                 title={currentFilter?.name}
                 style={{ left: getPosition() }}
-                filters={currentFilter?.name === "Publisher name" ? EXTENDED_FILTERS.slice(1) : EXTENDED_FILTERS}
+                filters={EXTENDED_FILTERS}
                 selected={clickedLabel}
                 className="ExtendedFilter"
                 isLoading={isLoading}

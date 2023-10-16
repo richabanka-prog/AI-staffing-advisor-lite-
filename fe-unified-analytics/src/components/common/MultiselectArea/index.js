@@ -14,6 +14,7 @@ import {
 
 import Icon from '../Icon'
 import Loader from '../Loader';
+
 import useOnClickOutside from '../../../utils/useOnClickOutside';
 import useDebounce from '../../../utils/useDebounce';
 
@@ -34,16 +35,12 @@ const MultiselectArea = ({
   const contentRef = useRef(null)
 
   const handleTextChange = (e) => {
-    if (type === "input") {
-      if (e.keyCode === 13) {
-        onSelect(textInput)
-        setTextInput("")
-        const textarea = contentRef.current;
-        textarea.scrollTop = textarea.scrollHeight;
-      } else {
-        setTextInput(e.target.value)
-      }
-    } else if (type === "autocomplete") {
+    if (e.keyCode === 13) {
+      onSelect(textInput)
+      setTextInput("")
+      const textarea = contentRef.current;
+      textarea.scrollTop = textarea.scrollHeight;
+    } else {
       setTextInput(e.target.value)
     }
   }
@@ -114,7 +111,7 @@ const MultiselectArea = ({
                 )
               }
               {
-                (!isLoading && !suggestions?.length) && (
+                (!isLoading && !suggestions?.length && debouncedInputValue?.length > 0) && (
                   <EmptySearchResult className='Empty'>No results found</EmptySearchResult>
                 )
               }
