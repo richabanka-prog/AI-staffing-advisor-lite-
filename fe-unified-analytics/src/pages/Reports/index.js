@@ -38,8 +38,6 @@ import {
   JOB_PERFORMANCE_GLOBAL_FILTERS,
   CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS,
   JOB_PERFORMANCE_COLUMN_DEFAULTS,
-  CAMPAIGN_PERFORMANCE_VIEW,
-  JOB_PERFORMANCE_VIEW,
 } from "../../constants/ReportsConstants"
 
 import {
@@ -62,7 +60,7 @@ const TABS = [
   { id: 1, title: "Job performance analysis", lookId: "212", redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: JOB_PERFORMANCE_REPORT_ROUTE, dimensions: JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS, disabledText: REPORT_DISABLED_TEXT },
 ]
 
-const getAdvancedFilterOptions = (showPublisherFilter, type = 'campaign') => {
+const getAdvancedFilterOptions = (showPublisherFilter, type = "campaign") => {
   if (type === "campaign") {
     return [
       { id: 1, name: "Campaign name", enabled: true, field: "campaign_info.campaign_name" },

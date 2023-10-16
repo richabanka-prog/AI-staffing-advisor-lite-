@@ -91,8 +91,7 @@ const EmbeddedDashboard = ({
     console.log("Dashboard update", lookerFilter, dashboard);
     if (lookerFilter?.dashboardId && dashboard) {
       onDbLoad(true)
-      const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, HOME_ADVANCED_FILTERS) }), {})
-      console.log("Updating dashboard filters", lookerFilter, combined);
+      console.log("Updating dashboard filters", lookerFilter);
       document.getElementById(id).innerHTML = "";
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithId(lookerFilter.dashboardId)
@@ -122,7 +121,7 @@ const EmbeddedDashboard = ({
         .on("dashboard:delete:complete", () =>
           updateStatus("#dashboard-state", "Deleted")
         )
-        .withFilters(getLookerFilteWithoutDashboardId({ ...lookerFilter, ...combined }))
+        .withFilters(getLookerFilteWithoutDashboardId({ ...lookerFilter }))
         .build()
         .connect()
         .then(setupDashboard)
@@ -130,7 +129,7 @@ const EmbeddedDashboard = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [lookerFilter, advancedFilters]);
+  }, [lookerFilter]);
 
   useEffect(() => {
     if (!!dashboard && !isInitialFiltersSet) {

@@ -21,16 +21,16 @@ import Dialog from "../common/Dialog"
 import ViewMore from "../ViewMore";
 import JobLevelBreakdown from "../JobLevelBreakdown";
 
-import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, HOME_DASHBOARD_VIEW, LOOKER_FILTER_KEYS, formatDate } from "../../constants/AppConstants";
+import { DATE_OPTIONS, HOME_DASHBOARD_VIEW, LOOKER_FILTER_KEYS, formatDate } from "../../constants/AppConstants";
 import { parseFilterExpressions } from "../../utils/helpers"
 import { useFetchCIFFields } from "../../api/reports";
 import { JOB_DIMENSION_OPTIONS_HOME } from "../../constants/ReportsConstants";
 
 const getAdvancedFilterOptions = (showPublisherFilter) => [
-  { id: 1, name: "Campaign name", enabled: true, field: "campaign_info.campaign_name" },
-  { id: 2, name: "Job group name", enabled: true, field: "jg_info.job_group_name" },
-  { id: 3, name: "Publisher name", enabled: showPublisherFilter, field: "view_combined_event.final_publisher_name" },
-  { id: 4, name: "Publisher type", enabled: showPublisherFilter, field: "view_combined_event.publisher_bid_type" },
+  { id: 1, name: "Campaign name", enabled: true, field: "campaignName" },
+  { id: 2, name: "Job group name", enabled: true, field: "jobgroupName" },
+  { id: 3, name: "Publisher name", enabled: showPublisherFilter, field: "publisherName" },
+  { id: 4, name: "Publisher type", enabled: showPublisherFilter, field: "publisherType" },
 ]
 
 const getJobFields = () => [

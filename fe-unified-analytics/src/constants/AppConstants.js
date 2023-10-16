@@ -1026,7 +1026,7 @@ export const JOB_COMPENSATION_COMPARE_VIEW_MORE_CONFIG = {
   optionSelection: false,
   legends: true,
   dimensionKey: 'inbound_norm_jobs.selected_dimension',
-  dataColumns : [
+  dataColumns: [
     {
       name: "Normal range",
       color: "#87C88C",
@@ -1068,27 +1068,27 @@ export const JOB_COMPENSATION_COMPENSATION_VS_PERFORMANCE_VIEW_MORE_CONFIG = {
   multipleDropdowns: true,
   publisherTargetKey: "publisher_analysis.publisher",
   publisherValueKey: "value",
-  legends : [
-      {
-        name: "Normal range",
-        color: "#87C88C",
-        key: "inbound_norm_jobs.paying_in_range_of_market",
-      },
-      {
-        name: "Paying less than market",
-        color: "#4DCFE1",
-        key: "inbound_norm_jobs.paying_less_than_market",
-      },
-      {
-        name: "Paying more than market",
-        color: "#525DC2",
-        key: "inbound_norm_jobs.paying_more_than_market",
-      },
-      {
-        name: "No salary data",
-        color: "#DBDBDB",
-        key: "inbound_norm_jobs.jobs_without_salary_data",
-      },
+  legends: [
+    {
+      name: "Normal range",
+      color: "#87C88C",
+      key: "inbound_norm_jobs.paying_in_range_of_market",
+    },
+    {
+      name: "Paying less than market",
+      color: "#4DCFE1",
+      key: "inbound_norm_jobs.paying_less_than_market",
+    },
+    {
+      name: "Paying more than market",
+      color: "#525DC2",
+      key: "inbound_norm_jobs.paying_more_than_market",
+    },
+    {
+      name: "No salary data",
+      color: "#DBDBDB",
+      key: "inbound_norm_jobs.jobs_without_salary_data",
+    },
   ],
   options: [
     {

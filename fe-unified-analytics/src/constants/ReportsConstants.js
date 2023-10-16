@@ -139,23 +139,23 @@ export const JOB_DIMENSION_OPTIONS_HOME = [
   {
     title: "Job",
     options: [
-      { id: 1, name: "Job title", key: "job_title" },
-      { id: 2, name: "Req ID", key: "job_ref_number" }
+      { id: 1, name: "Job title", key: "jobTitle" },
+      { id: 2, name: "Req ID", key: "jobRefNumber" }
     ]
   },
   {
     title: "Job location(Client/Joveo)",
     options: [
-      { id: 3, name: "Zip", key: "job_zip" },
-      { id: 4, name: "City", key: "job_city" },
-      { id: 5, name: "State", key: "job_state" },
-      { id: 6, name: "Country", key: "job_country" },
+      { id: 3, name: "Zip", key: "jobZip" },
+      { id: 4, name: "City", key: "jobCity" },
+      { id: 5, name: "State", key: "jobState" },
+      { id: 6, name: "Country", key: "jobCountry" },
     ]
   },
   {
     title: "Job category",
     options: [
-      { id: 7, name: "Category", key: "job_category" },
+      { id: 7, name: "Category", key: "jobCategory" },
       // { id: 8, name: "Detailed Occupation", key: "job_performance.ds_norm_detail_occupation" },
     ]
   }
