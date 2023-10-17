@@ -29,8 +29,12 @@ export const formatNumberThousandSeparated = (
     maximumFractionDigits: 2,
   }).format(num);
 
-  if (currency === "cad" || currency === "CAD") {
+  if (currency.toLowerCase() === "cad") {
     return formattedNumber.replace("CA$", "C$");
+  }
+
+  if (currency.toLowerCase() === "mxn") {
+    return formattedNumber.replace("MX$", "MXN$");
   }
 
   return formattedNumber;

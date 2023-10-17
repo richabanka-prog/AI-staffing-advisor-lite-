@@ -63,8 +63,12 @@ const formatValueWithUnits = (key, value, currencyKey) => {
       maximumFractionDigits: 2,
     }).format(value);
 
-    if (currencyKey === "cad" || currencyKey === "CAD") {
+    if (currencyKey.toLowerCase() === "cad") {
       return formattedNumber.replace("CA$", "C$");
+    }
+
+    if (currencyKey.toLowerCase() === "mxn") {
+      return formattedNumber.replace("MX$", "MXN$");
     }
 
     return formattedNumber;
