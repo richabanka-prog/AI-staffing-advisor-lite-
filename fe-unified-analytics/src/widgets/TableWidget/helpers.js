@@ -38,8 +38,7 @@ const getPlotLines = ({
         dashStyle: "solid",
         label: {
           formatter: function () {
-            return `<div style="z-index: 200;color: var(--plain-gray-500, #6B7280);font-size: 1rem;font-style: normal;font-weight: 400;max-width: 250px;">Your 
-            <span style="color: #2D39A0;font-size: 1rem;font-style: normal;font-weight: 600;">${job}</span><br>job lies here</div>`;
+            return `<div style="z-index: 200;color: var(--plain-gray-500, #6B7280);font-size: 1rem;font-style: normal;font-weight: 400;max-width: 250px">Your job lies here</div>`;
           },
           useHTML: false,
           x: 20,
@@ -118,8 +117,7 @@ const getPlotLines = ({
         dashStyle: "solid",
         label: {
           formatter: function () {
-            return `<div style="z-index: 200;color: var(--plain-gray-500, #6B7280);font-size: 1rem;font-style: normal;font-weight: 400;max-width: 250px">Your 
-            <span style="color: #2D39A0;font-size: 1rem;font-style: normal;font-weight: 600;">${job}</span> <br>job lies here</div>`;
+            return `<div style="z-index: 200;color: var(--plain-gray-500, #6B7280);font-size: 1rem;font-style: normal;font-weight: 400;max-width: 250px">Your job lies here</div>`;
           },
           useHTML: false,
           x: 20,
@@ -234,8 +232,7 @@ const getPlotLines = ({
       dashStyle: "solid",
       label: {
         formatter: function () {
-          return `<div style="z-index: 200;color: var(--plain-gray-500, #6B7280);font-size: 1rem;font-style: normal;font-weight: 400;max-width: 250px">Your 
-            <span style="color: #2D39A0;font-size: 1rem;font-style: normal;font-weight: 600;">${job}</span> <br>job lies here</div>`;
+          return `<div style="z-index: 200;color: var(--plain-gray-500, #6B7280);font-size: 1rem;font-style: normal;font-weight: 400;max-width: 250px">Your job lies here</div>`;
         },
         useHTML: false,
         x: 20,
