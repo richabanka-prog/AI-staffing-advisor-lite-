@@ -32,7 +32,6 @@ export const constructChartOptions = (data) => {
   return {
     chart: {
       type: "sankey",
-      width: 800,
       height: 300,
     },
     credits: {
