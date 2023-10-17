@@ -219,6 +219,7 @@ function MainContent({
         lookerFilter={lookerFilter}
         localWidgetFilters={localFilters}
         advancedFilters={advancedFilters}
+        advancedFilterOptions={advancedFilterOptions}
         onDbLoad={toggleDbLoad}
         setLookerFilter={setLookerFilter}
       />

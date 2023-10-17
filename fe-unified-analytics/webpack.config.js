@@ -28,13 +28,6 @@ var webpackConfig = {
     path: path.join(__dirname, "dist"),
     library: "[name]",
     libraryTarget: "umd"
-    // library: {
-    // type: 'commonjs',
-    // },
-  },
-  experiments: {
-    // asset: true,
-    // outputModule: true,
   },
   plugins: [
     // new BundleAnalyzerPlugin()

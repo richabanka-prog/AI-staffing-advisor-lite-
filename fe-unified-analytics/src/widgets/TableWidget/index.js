@@ -25,7 +25,7 @@ import {
 import Modal from "../../components/common/Modal";
 import { getChartDataOptions } from "./helpers";
 import Dialog from "../../components/common/Dialog";
-import { Icon } from "../../components/common";
+import Icon from "../../components/common/Icon";
 
 // Initialize the module
 HCBellcurve(Highcharts);
@@ -167,11 +167,11 @@ const TableWidget = ({
         finalData = data.filter((item) =>
           !!filters
             ? filters.find(
-                (i) =>
-                  item[config.columns[0].dataTargetKey][
-                    config.columns[0].dataValueKey
-                  ].toLocaleLowerCase() === i.displayValue.toLocaleLowerCase()
-              )
+              (i) =>
+                item[config.columns[0].dataTargetKey][
+                  config.columns[0].dataValueKey
+                ].toLocaleLowerCase() === i.displayValue.toLocaleLowerCase()
+            )
             : true
         );
       }
