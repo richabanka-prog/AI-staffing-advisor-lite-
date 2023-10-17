@@ -37,12 +37,12 @@ const CURRENCY_LIST_OBJ = {
   mxn: {
     currencyKey: "mxn",
     currencyName: "Mexican Peso",
-    currencySymbol: "MXN$",
+    currencySymbol: "Mex$",
   },
   sgd: {
     currencyKey: "sgd",
     currencyName: "Singapore Dollar",
-    currencySymbol: "SGD",
+    currencySymbol: "S$",
   },
   // brl: {
   //   currencyKey: "brl",
