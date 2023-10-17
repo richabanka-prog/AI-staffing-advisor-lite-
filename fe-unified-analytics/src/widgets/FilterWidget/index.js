@@ -195,7 +195,6 @@ const FilterWidget = ({
     }
   }, [
     config?.maxSelection,
-    filterGroups,
     config?.getInitFiltersFromData,
     config?.options,
     filters,
