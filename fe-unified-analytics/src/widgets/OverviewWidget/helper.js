@@ -68,7 +68,7 @@ const formatValueWithUnits = (key, value, currencyKey) => {
     }
 
     if (currencyKey.toLowerCase() === "mxn") {
-      return formattedNumber.replace("MX$", "MXN$");
+      return formattedNumber.replace("MX$", "Mex$");
     }
 
     return formattedNumber;

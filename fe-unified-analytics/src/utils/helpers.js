@@ -34,7 +34,7 @@ export const formatNumberThousandSeparated = (
   }
 
   if (currency.toLowerCase() === "mxn") {
-    return formattedNumber.replace("MX$", "MXN$");
+    return formattedNumber.replace("MX$", "Mex$");
   }
 
   return formattedNumber;
