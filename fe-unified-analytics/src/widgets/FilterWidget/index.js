@@ -270,6 +270,8 @@ const FilterWidget = ({
   const isDragAndDropEnabled =
     dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey;
 
+    console.log('selected, filtersAfterApply, filterGroupsAfterApply', selected, filtersAfterApply, filterGroupsAfterApply)
+
   return (
     <FilterWidgetContainer>
       <Header addBottomPadding={config.inputType === "radio"}>
