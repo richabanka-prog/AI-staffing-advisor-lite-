@@ -37,6 +37,10 @@ export const formatNumberThousandSeparated = (
     return formattedNumber.replace("MX$", "Mex$");
   }
 
+  if (currency.toLowerCase() === "sgd") {
+    return formattedNumber.replace("SGD", "S$");
+  }
+
   return formattedNumber;
 };
 

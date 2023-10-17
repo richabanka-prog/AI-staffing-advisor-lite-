@@ -71,6 +71,10 @@ const formatValueWithUnits = (key, value, currencyKey) => {
       return formattedNumber.replace("MX$", "Mex$");
     }
 
+    if (currencyKey.toLowerCase() === "sgd") {
+      return formattedNumber.replace("SGD", "S$");
+    }
+
     return formattedNumber;
   }
   if (PERCENTAGE_FIELDS.includes(key.toLowerCase())) {
