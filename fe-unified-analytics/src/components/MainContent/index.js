@@ -244,7 +244,7 @@ function MainContent({
         isJobDialogOpen && (
           <Modal onClose={() => toggleJobDialog(false)}>
             <Dialog
-              subtitle={`Job group : ${jobGroupDetails?.jobGroupName}`}
+              subtitle={`Job group : ${jobGroupDetails?.jobGroupName || ""}`}
               title="Job level breakdown"
               onClose={() => toggleJobDialog(false)}
             >

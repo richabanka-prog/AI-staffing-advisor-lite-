@@ -349,7 +349,8 @@ function MainApp() {
               [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
               [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
               [LOOKER_FILTER_KEYS.DATE]: params[LOOKER_FILTER_KEYS.DATE] || "this month",
-              [LOOKER_FILTER_KEYS.CURRENCY_RATE]: params[LOOKER_FILTER_KEYS.CURRENCY_RATE] || ""
+              [LOOKER_FILTER_KEYS.CURRENCY_RATE]: params[LOOKER_FILTER_KEYS.CURRENCY_RATE] || "",
+              jobGroupName
             })
           }
         }

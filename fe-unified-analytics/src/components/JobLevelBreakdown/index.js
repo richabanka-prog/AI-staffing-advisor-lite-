@@ -184,7 +184,7 @@ const JobLevelBreakdown = ({
     const metrics = colselections.metrics.map(item => ({ label: item.name, dataTargetKey: item.key }))
 
     return [
-      ...dimensions.map((item) => ({
+      ...dimensions.map((item, index) => ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
 
@@ -195,7 +195,7 @@ const JobLevelBreakdown = ({
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>
           }
-          return formatted
+          return index === 0 ? <div style={{ minWidth: "20rem" }}>{formatted}</div> : formatted
         },
         sortingFn: "alphanumeric"
       })),
