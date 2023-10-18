@@ -12,7 +12,7 @@ var webpackConfig = {
     hiring_funnel_widget: './src/widgets/HiringFunnelWidget/looker.js',
     performance_metrics_widget: './src/widgets/PerformanceMetricsWidget/looker.js',
     publisher_analysis_widget: './src/widgets/PublisherAnalysisWidget/looker.js',
-    source_wise_spend_widget: './src/widgets/SourceWiseSpendWidget/looker.js',
+    source_wise_spend_widget: './src/widgets/SourceWiseWidget/looker.js',
     trend_analysis_widget: './src/widgets/TrendsAnalysisWidget/looker.js',
     time_distribution_widget: './src/widgets/TimeDistributionWidget/looker.js',
     geographic_distribution_widget: './src/widgets/GeographicDistributionWidget/looker.js',

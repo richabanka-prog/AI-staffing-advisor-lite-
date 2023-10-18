@@ -158,6 +158,24 @@ export const GEOGRAPHIC_DISTRIBUTION_OPTIONS = [
   },
 ];
 
+export const SOURCE_WISE_OPTIONS = [
+  {
+    targetKey: "entity_performance.clicks",
+    valueKey: "value",
+    display: "Clicks",
+  },
+  {
+    targetKey: "entity_performance.applies",
+    valueKey: "value",
+    display: "Applies",
+  },
+  {
+    targetKey: "entity_performance.hires",
+    valueKey: "value",
+    display: "Hires",
+  },
+]
+
 export const TIME_DISTRIBUTION_OPTIONS = [
   { targetKey: "combined_view.spend_converted", valueKey: "value", display: "Spend" },
   { targetKey: "combined_view.clicks", valueKey: "value", display: "Clicks" },
@@ -1132,6 +1150,15 @@ export const JOB_COMPENSATION_COMPENSATION_VS_PERFORMANCE_VIEW_MORE_CONFIG = {
   ],
 };
 
+export const SOURCE_WISE_CONFIG_HOME = {
+  showTitle: true,
+  title: "Source wise",
+  optionSelection: true,
+  viewMore: true,
+  dateKey: "entity_performance.event_published_date",
+  options: [...SOURCE_WISE_OPTIONS],
+}
+
 export const CURRENCY_KEYS = {
   DOLLAR: "usd",
   EURO: "eur",
@@ -1263,6 +1290,8 @@ export const DASHBOARD_MAP = {
     dashboardKey: "jobCompensation",
     filterConfigKey: "jobCompensation",
     filtersConfig: JOB_COMPENSATION_FILTER_CONFIG
+  },
+  sourceWise: {
   }
 };
 

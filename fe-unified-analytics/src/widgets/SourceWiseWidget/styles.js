@@ -1,25 +1,9 @@
 import styled from "styled-components";
 
-export const SourceWiseSpendContainer = styled.div`
+export const SourceWiseContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
-  grid-area: five;
   position: relative;
-
-  .highcharts-area.zone-1 {
-    fill: #5c6bc0;
-    opacity: 0.4;
-  }
-
-  .highcharts-area.zone-2 {
-    fill: #4dcfe1;
-    opacity: 0.4;
-  }
-
-  .highcharts-area.zone-3 {
-    fill: #7fc485;
-    opacity: 0.4;
-  }
 `;
 export const EmptyContainer = styled.div`
   min-height: 50vh;
@@ -34,9 +18,10 @@ export const EmptyContainer = styled.div`
 export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
   padding: 0.9rem 1rem 1rem;
-  height: 75px;
   box-sizing: border-box;
 `;
 
@@ -68,4 +53,16 @@ export const Text = styled.span`
   font-size: 0.9rem;
   font-weight: 400;
   color: #475467;
+`;
+
+
+export const Link = styled.a`
+  color: #283593;
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 2;
 `;
