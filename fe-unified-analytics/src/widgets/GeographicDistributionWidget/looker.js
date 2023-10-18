@@ -70,7 +70,6 @@ looker.plugins.visualizations.add({
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
-      // configs = GEOGRAPHIC_DISTRIBUTION_CONFIG_VIEW_MORE
     }
     console.log("config in geographic distribution", configs);
 

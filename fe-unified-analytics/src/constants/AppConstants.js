@@ -1159,6 +1159,70 @@ export const SOURCE_WISE_CONFIG_HOME = {
   options: [...SOURCE_WISE_OPTIONS],
 }
 
+export const SOURCE_WISE_TABLE_CONFIG = {
+  pagination: false,
+  fillEmptyRows: true,
+  dynamicColumns: true,
+  dynamicRows: false,
+  // currencyTargetKey: "view_normalised_tracking_event.currency",
+  // currencyValueKey: "value",
+  columns: [
+    {
+      title: "$$1",
+      dataTargetKey: "combined_view.dynamic_dimension",
+      dataValueKey: "value",
+    },
+    {
+      title: "$$2",
+      dataTargetKey: "combined_view.dimension_1",
+      dataValueKey: "value",
+      type: "number"
+    },
+  ],
+  lookerFilters: [
+    {
+      name: "combined_view.compare_by",
+    },
+    {
+      name: "combined_view.parameter_1",
+    }
+  ],
+  units: [...UNITS_CONFIG],
+}
+
+export const SOURCE_WISE_FILTER_CONFIG = {
+  title: "",
+  inputType: "radio",
+  getInitFiltersFromData: false,
+  updateFilterOnSubmit: true,
+  metricTargetKey: "filter_data.attributes",
+  metricValueKey: "value",
+  filterTargetKey: "filter_data.keys",
+  filterValueKey: "value",
+  filtersToUpdate: [
+    {
+      name: "combined_view.stats_source",
+    },
+    {
+      name: "combined_view.compare_by",
+    },
+    {
+      name: "combined_view.parameter_1",
+    },
+  ],
+  defaultFilters: [
+    {
+      name: "Joveo",
+    },
+    {
+      name: "Campaign",
+    },
+    {
+      name: "Clicks",
+    }
+  ],
+};
+
 export const CURRENCY_KEYS = {
   DOLLAR: "usd",
   EURO: "eur",
@@ -1292,6 +1356,10 @@ export const DASHBOARD_MAP = {
     filtersConfig: JOB_COMPENSATION_FILTER_CONFIG
   },
   sourceWise: {
+    title: "Source wise",
+    dashboardKey: "sourceWise",
+    filterConfigKey: "source_wise",
+    filtersConfig: SOURCE_WISE_FILTER_CONFIG
   }
 };
 
