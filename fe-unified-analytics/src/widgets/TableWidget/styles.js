@@ -14,4 +14,3 @@ export const PaginationContainer = styled.div`
   border-top: none;
 `;
 
-export const ModalSubText = styled.div``;

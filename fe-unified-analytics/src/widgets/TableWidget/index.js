@@ -1,12 +1,10 @@
 import React, { useMemo, useState } from "react";
 import Highcharts from "highcharts";
-import HighchartsReact from "highcharts-react-official";
 import HCBellcurve from "highcharts/modules/histogram-bellcurve";
 
 import {
   TableWidgetContainer,
   PaginationContainer,
-  ModalSubText,
 } from "./styles";
 
 import Table from "../../components/common/Table";
@@ -20,14 +18,9 @@ import {
 import {
   CURRENCY_KEYS,
   CURRENCY_SIGNS,
-  CURRENCY_SIGN_TO_KEY_MAP,
 } from "../../constants/AppConstants";
-import Modal from "../../components/common/Modal";
-import { getChartDataOptions } from "./helpers";
-import Dialog from "../../components/common/Dialog";
 import Icon from "../../components/common/Icon";
 
-// Initialize the module
 HCBellcurve(Highcharts);
 
 const RIGHT_ALIGN_TYPES = ["number", "percentage", "currency"];
@@ -127,12 +120,10 @@ const getSortedData = (unsortedData, sortOrder) => {
     return unsortedData;
   }
 
-  // Create a shallow copy of the data array
   const sortedData = unsortedData.slice();
 
   const customSortOrder = sortOrder.split(",");
 
-  // Sort the copied array based on the specified order
   sortedData.sort((a, b) => {
     const titleA = a?.["view_more_hiring_funnel.attribute"]?.value;
     const titleB = b?.["view_more_hiring_funnel.attribute"]?.value;
@@ -150,6 +141,7 @@ const TableWidget = ({
   filters,
   labels,
   sortOrder,
+  onClickJobCompareLink
 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState(null);
@@ -237,90 +229,7 @@ const TableWidget = ({
   }, [columns, config]);
 
   const handleLinkClick = ({ row, value, currency }) => {
-    const title = "Compensation positioning";
-    const medianCompensation =
-      row["inbound_norm_jobs.avg_median_market_rate"]["value"];
-    const job = row["inbound_norm_jobs.job_title"]["value"];
-    const twentyFivePercentLessThanMedian = formatNumberThousandSeparated(
-      medianCompensation * (3 / 4),
-      CURRENCY_SIGN_TO_KEY_MAP[currency]
-    );
-    const twentyFivePercentMoreThanMedian = formatNumberThousandSeparated(
-      medianCompensation * (5 / 4),
-      CURRENCY_SIGN_TO_KEY_MAP[currency]
-    );
-    const subText = (
-      <div
-        style={{
-          color: "#6B7280",
-          fontSize: "0.9rem",
-          fontStyle: "normal",
-          fontWeight: 400,
-          paddingLeft: "1.5rem",
-        }}
-      >
-        Typical compensation ranges from {twentyFivePercentLessThanMedian} to{" "}
-        {twentyFivePercentMoreThanMedian} for{" "}
-        <span style={{ fontWeight: 600 }}> {job} </span> job
-      </div>
-    );
-
-    const chartDataOptions = getChartDataOptions({
-      row,
-      value,
-      currency,
-      job,
-      twentyFivePercentLessThanMedian,
-      twentyFivePercentMoreThanMedian,
-    });
-
-    console.log("chartDataOptions", chartDataOptions);
-    setModalTitle(title);
-    setModalSubText(subText);
-    setModalHighChartOptions(chartDataOptions);
-    setIsModalOpen(true);
-  };
-
-  const renderModal = ({ modalTitle, modalSubText, modalHighChartOptions }) => {
-    const handleModalClose = () => {
-      setModalTitle(null);
-      setModalSubText(null);
-      setModalHighChartOptions(null);
-      setIsModalOpen(false);
-    };
-
-    return (
-      <Modal
-        position="center"
-        onClose={handleModalClose}
-        modalDialogStyle={{ width: "1000px", height: "450px" }}
-        modalContentStyle={{
-          position: "fixed",
-          top: "50%",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-        }}
-      >
-        <Dialog
-          title={modalTitle}
-          onClose={handleModalClose}
-          dialogContainerStyle={{
-            backgroundColor: "white",
-            width: "1000px",
-            height: "450px",
-            minWidth: "1000px",
-          }}
-        >
-          <ModalSubText>{modalSubText} </ModalSubText>
-          <div style={{ margin: "1.5rem 1.5rem 0rem" }}>
-            <HighchartsReact
-              highcharts={Highcharts}
-              options={modalHighChartOptions}
-            />
-          </div>
-        </Dialog>
-      </Modal>
-    );
+    onClickJobCompareLink({ row, value, currency })
   };
 
   const formatValueWithUnits = (value, currency, column, unitsConfig, row) => {
@@ -330,7 +239,10 @@ const TableWidget = ({
     );
     const type = titleUnit?.type || column?.type;
 
-    if (type === "link")
+    if (type === "link") {
+      const medianCompensation =
+        row["inbound_norm_jobs.avg_median_market_rate"]["value"];
+      if (!medianCompensation) return null;
       return (
         <div className="Table__text">
           <Icon
@@ -341,6 +253,7 @@ const TableWidget = ({
           />
         </div>
       );
+    }
 
     if (!value && value !== 0) {
       if (RIGHT_ALIGN_TYPES.includes(column?.type))
@@ -447,8 +360,7 @@ const TableWidget = ({
           />
         </PaginationContainer>
       )}
-      {isModalOpen &&
-        renderModal({ modalTitle, modalSubText, modalHighChartOptions })}
+      
     </TableWidgetContainer>
   );
 };

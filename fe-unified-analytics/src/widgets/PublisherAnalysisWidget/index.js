@@ -38,38 +38,86 @@ const CUSTOM_OPTION_STYLE = {
   width: "auto",
 };
 
+const getInitialDropdownOptions = (data, config) => {
+  const dimensionOptions = data.map((dataObj) => ({
+    label: dataObj[config?.dimensionKey]?.value,
+    display: dataObj[config?.dimensionKey]?.value,
+  }));
+
+  return dimensionOptions;
+};
+
 const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
   const [compareOption, setCompareOption] = useState(null);
 
+  const [initialDropdownSelectedOption, setInitialDropdownSelectedOption] =
+    useState(null);
+
   const currencyKey = getCurrencyKey(data);
 
-  const chartOptions = useMemo(() => {
-    if (!!data?.length && compareOption && !!config) {
-      const [valueKey1, valueKey2] = compareOption.keys;
-      const [display1, display2] = compareOption.display;
-      const parsedData = parseData(data, valueKey1);
+  const initialDropdownOptions = getInitialDropdownOptions(data, config);
 
-      const options = constructChart(
-        parsedData,
-        display1,
-        display2,
-        valueKey1,
-        valueKey2,
-        config.publisherTargetKey,
-        currencyKey
-      );
-      const circles = generateCircles(parsedData, valueKey2, currencyKey);
-      const legends = getLegends(
-        data,
-        config.publisherTargetKey,
-        "value",
-        valueKey1
-      );
-      return { options, circles, legends };
+  const chartOptions = useMemo(() => {
+    if (config?.isJobPerformancePieChart) {
+      if (!!data?.length && compareOption && !!config) {
+        const valueKey1 = compareOption.key;
+        const valueKey2 = "dimensionValue";
+        const display1 = compareOption.display;
+        const display2 = initialDropdownSelectedOption?.label;
+        const parsedData = parseData(
+          data,
+          valueKey2,
+          config,
+          initialDropdownSelectedOption
+        );
+
+        const options = constructChart(
+          parsedData,
+          display1,
+          display2,
+          valueKey1,
+          valueKey2,
+          config.publisherTargetKey,
+          currencyKey
+        );
+        const circles = generateCircles(parsedData, valueKey1, currencyKey);
+        const legends = getLegends(
+          data,
+          config.publisherTargetKey,
+          "value",
+          valueKey1,
+          config
+        );
+        return { options, circles, legends };
+      }
+    } else {
+      if (!!data?.length && compareOption && !!config) {
+        const [valueKey1, valueKey2] = compareOption.keys;
+        const [display1, display2] = compareOption.display;
+        const parsedData = parseData(data, valueKey1);
+
+        const options = constructChart(
+          parsedData,
+          display1,
+          display2,
+          valueKey1,
+          valueKey2,
+          config.publisherTargetKey,
+          currencyKey
+        );
+        const circles = generateCircles(parsedData, valueKey2, currencyKey);
+        const legends = getLegends(
+          data,
+          config.publisherTargetKey,
+          "value",
+          valueKey1
+        );
+        return { options, circles, legends };
+      }
     }
 
     return null;
-  }, [data, compareOption]);
+  }, [config, data, compareOption, initialDropdownSelectedOption, currencyKey]);
 
   const getTrimmedText = useCallback((text) => {
     if (text) {
@@ -82,26 +130,67 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
     if (config?.options?.length && !compareOption) {
       setCompareOption(config?.options[0]);
     }
-  }, [config?.options, compareOption]);
+    if (initialDropdownOptions?.length && !initialDropdownSelectedOption) {
+      setInitialDropdownSelectedOption(initialDropdownOptions?.[0]);
+    }
+  }, [
+    config?.options,
+    compareOption,
+    initialDropdownOptions,
+    initialDropdownSelectedOption,
+  ]);
 
   return (
     <PublisherAnalysisContainer>
       <TextContainer>
         <HeaderContainer>
-          <Filters>
-            {!!config?.showTitle && <Title text={config?.title} />}
-            {!!config?.optionSelection && (
-              <Dropdown
-                options={config?.options}
-                idKey="label"
-                valueKey="label"
-                selected={compareOption}
-                onChange={(option) => setCompareOption(option)}
-                customOptionStyle={CUSTOM_OPTION_STYLE}
-                className="Publisher__dropdown"
-              />
-            )}
-          </Filters>
+          {!config.isInitialDropdown && (
+            <Filters>
+              {!!config?.showTitle && <Title text={config?.title} />}
+              {!!config?.optionSelection && (
+                <Dropdown
+                  options={config?.options}
+                  idKey="label"
+                  valueKey="label"
+                  selected={compareOption}
+                  onChange={(option) => setCompareOption(option)}
+                  customOptionStyle={CUSTOM_OPTION_STYLE}
+                  className="Publisher__dropdown"
+                />
+              )}
+            </Filters>
+          )}
+          {
+            <div>
+              {!!config?.showTitle && <Title text={config?.title} />}
+              <Filters style={{ marginTop: "1rem" }}>
+                {!!config.isInitialDropdown && (
+                  <Dropdown
+                    options={initialDropdownOptions}
+                    idKey="label"
+                    valueKey="label"
+                    selected={initialDropdownSelectedOption}
+                    onChange={(option) =>
+                      setInitialDropdownSelectedOption(option)
+                    }
+                    customOptionStyle={CUSTOM_OPTION_STYLE}
+                    className="Initial__dropdown"
+                  />
+                )}
+                {!!config?.optionSelection && (
+                  <Dropdown
+                    options={config?.options}
+                    idKey="label"
+                    valueKey="label"
+                    selected={compareOption}
+                    onChange={(option) => setCompareOption(option)}
+                    customOptionStyle={CUSTOM_OPTION_STYLE}
+                    className="Publisher__dropdown"
+                  />
+                )}
+              </Filters>
+            </div>
+          }
           {!!config?.viewMore && !!chartOptions?.options && (
             <Link
               onClick={() =>

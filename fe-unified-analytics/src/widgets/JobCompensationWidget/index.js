@@ -9,8 +9,14 @@ import {
   HeaderContainer,
   EmptyContainer,
   Link,
+  Text,
 } from "./styles";
-import { constructChartOptions } from "./helpers";
+import {
+  constructChartOptions,
+  getCompensationData,
+  JOBS,
+  NO_SALARY_DATA,
+} from "./helpers";
 
 import Title from "../../components/common/Title";
 import EmptyText from "../../components/common/EmptyText";
@@ -21,19 +27,33 @@ HighchartsAccessibility(Highcharts);
 HighchartsSankey(Highcharts);
 
 const JobCompensation = ({ data, config }) => {
+  const isSalaryDataAvailable = useMemo(() => {
+    const jobCompensationData = data[0];
+    const totalJobsData = getCompensationData(jobCompensationData, JOBS);
+    const jobsWithNoSalaryData = getCompensationData(
+      jobCompensationData,
+      NO_SALARY_DATA
+    );
+    return totalJobsData !== jobsWithNoSalaryData;
+  }, [data]);
+
   const chartOptions = useMemo(() => {
     if (!!data?.length) {
+      if (!isSalaryDataAvailable) {
+        return null;
+      }
+
       const jobCompensationData = data[0];
       const options = constructChartOptions(jobCompensationData);
       return options;
     }
     return null;
-  }, [data]);
+  }, [data, isSalaryDataAvailable]);
 
   return (
     <JobCompensationContainer>
       <HeaderContainer>
-        {!!config?.showTitle && <Title text={config.title} />}{" "}
+        {!!config?.showTitle && <Title text={config.title} />}
         {!!config?.viewMore && !!chartOptions && !!data?.length && (
           <Link onClick={() => onViewMore("jobCompensation")}>
             <DetailedInsights />
@@ -45,7 +65,17 @@ const JobCompensation = ({ data, config }) => {
           <EmptyText />
         </EmptyContainer>
       )}
-      {!!chartOptions && (
+      {!isSalaryDataAvailable && (
+        <EmptyContainer>
+          <Text>
+            Salary details are unavailable for all{" "}
+            <span className="span">
+              {getCompensationData(data[0], JOBS, "rendered")} jobs
+            </span>
+          </Text>
+        </EmptyContainer>
+      )}
+      {!!chartOptions && isSalaryDataAvailable && (
         <HighchartsReact highcharts={Highcharts} options={chartOptions} />
       )}
     </JobCompensationContainer>

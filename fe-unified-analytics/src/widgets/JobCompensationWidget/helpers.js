@@ -1,3 +1,6 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../utils/helpers";
+
 const COLORS = [
   "#525DC2",
   "#747474",
@@ -7,9 +10,9 @@ const COLORS = [
   "#F8B788",
 ];
 
-const JOBS = "Jobs";
-const SALARY = "Salary";
-const NO_SALARY_DATA = "No salary data";
+export const JOBS = "Jobs";
+export const SALARY = "Salary";
+export const NO_SALARY_DATA = "No salary data";
 const PAYING_MORE_THAN_MARKET = "Paying more than market";
 const NORMAL_RANGE = "Normal range";
 const PAYING_LESS_THAN_MARKET = "Paying less than market";
@@ -23,12 +26,12 @@ const COMPENSATION_DATA_KEYS = {
   [PAYING_LESS_THAN_MARKET]: "inbound_norm_jobs.paying_less_than_market",
 };
 
-export const constructChartOptions = (data) => {
-  const getCompensationData = (key) => {
-    const compensationData = data[COMPENSATION_DATA_KEYS[key]].value;
-    return compensationData;
-  };
+export const getCompensationData = (data, key, property = "value") => {
+  const compensationData = data[COMPENSATION_DATA_KEYS[key]]?.[property];
+  return compensationData;
+};
 
+export const constructChartOptions = (data) => {
   return {
     chart: {
       type: "sankey",
@@ -48,34 +51,46 @@ export const constructChartOptions = (data) => {
     },
     tooltip: {
       headerFormat: null,
-      pointFormat:
-        "{point.fromNode.name} \u2192 {point.toNode.name}: {point.weight}",
-      nodeFormat: "{point.name}: {point.sum}",
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      nodeFormatter: function () {
+        return renderToStaticMarkup(
+          <div style={{ color: "white" }}>
+            {this.name}:{" "}
+            {formatNumberThousandSeparatedWithoutCurrency(this.sum)}
+          </div>
+        );
+      },
+      pointFormatter: function () {
+        return renderToStaticMarkup(
+          <div style={{ color: "white" }}>
+            {this.fromNode.name} &#8594; {this.toNode.name}:
+            {formatNumberThousandSeparatedWithoutCurrency(this.weight)}
+          </div>
+        );
+      },
     },
     xAxis: {
       labels: {
-        enabled: false, // Hide x-axis labels
+        enabled: false,
       },
     },
     yAxis: {
       labels: {
-        enabled: false, // Hide y-axis labels
+        enabled: false,
       },
     },
     plotOptions: {
       series: {
-        nodePadding: 10, // Adjust the node padding as needed
+        nodePadding: 10,
         nodeHeight: 50,
         dataLabels: {
           style: {
-            fontWeight: "bold", // Change the font weight
-            color: "black", // Change the font color
+            fontWeight: "bold",
+            color: "black",
           },
         },
       },
-      sankey: {
-        curveFactor: 0,
-      }
     },
     series: [
       {
@@ -143,77 +158,63 @@ export const constructChartOptions = (data) => {
           {
             from: JOBS,
             to: SALARY,
-            weight: getCompensationData(SALARY),
+            weight: getCompensationData(data, SALARY),
             color: {
               linearGradient: { x1: 0, x2: 1, y1: 0, y2: 0 },
               stops: [
-                [0, "rgba(95, 111, 255, 0.15)"], // Starting color
-                [1, "rgba(95, 182, 255, 0.15)"], // Ending color
+                [0, "rgba(95, 111, 255, 0.15)"],
+                [1, "rgba(95, 182, 255, 0.15)"],
               ],
             },
           },
           {
             from: JOBS,
             to: NO_SALARY_DATA,
-            weight: getCompensationData(NO_SALARY_DATA),
+            weight: getCompensationData(data, NO_SALARY_DATA),
             color: {
               linearGradient: { x1: 0, x2: 1, y1: 0, y2: 0 },
               stops: [
-                [0, "rgba(95, 111, 255, 0.15)"], // Starting color
-                [1, "rgba(232, 232, 232, 0.15)"], // Ending color
+                [0, "rgba(95, 111, 255, 0.15)"],
+                [1, "rgba(232, 232, 232, 0.15)"],
               ],
             },
           },
           {
             from: SALARY,
             to: PAYING_MORE_THAN_MARKET,
-            weight: getCompensationData(PAYING_MORE_THAN_MARKET),
+            weight: getCompensationData(data, PAYING_MORE_THAN_MARKET),
             color: {
               linearGradient: { x1: 0, x2: 1, y1: 0, y2: 0 },
               stops: [
-                [0, "rgba(116, 116, 116, 0.15)"], // Starting color
-                [1, "rgba(248, 183, 136, 0.15)"], // Ending color
+                [0, "rgba(116, 116, 116, 0.15)"],
+                [1, "rgba(248, 183, 136, 0.15)"],
               ],
             },
           },
           {
             from: SALARY,
             to: NORMAL_RANGE,
-            weight: getCompensationData(NORMAL_RANGE),
+            weight: getCompensationData(data, NORMAL_RANGE),
             color: {
               linearGradient: { x1: 0, x2: 1, y1: 0, y2: 0 },
               stops: [
-                [0, "rgba(116, 116, 116, 0.15)"], // Starting color
-                [1, "rgba(127, 196, 133, 0.15)"], // Ending color
+                [0, "rgba(116, 116, 116, 0.15)"],
+                [1, "rgba(127, 196, 133, 0.15)"],
               ],
             },
           },
           {
             from: SALARY,
             to: PAYING_LESS_THAN_MARKET,
-            weight: getCompensationData(PAYING_LESS_THAN_MARKET),
+            weight: getCompensationData(data, PAYING_LESS_THAN_MARKET),
             color: {
               linearGradient: { x1: 0, x2: 1, y1: 0, y2: 0 },
               stops: [
-                [0, "rgba(116, 116, 116, 0.15)"], // Starting color
-                [1, "rgba(248, 183, 136, 0.15)"], // Ending color
+                [0, "rgba(116, 116, 116, 0.15)"],
+                [1, "rgba(248, 183, 136, 0.15)"],
               ],
             },
           },
-
-          // [JOBS, SALARY, getCompensationData(SALARY)],
-          // [JOBS, NO_SALARY_DATA, getCompensationData(NO_SALARY_DATA)],
-          // [
-          //   SALARY,
-          //   PAYING_MORE_THAN_MARKET,
-          //   getCompensationData(PAYING_MORE_THAN_MARKET),
-          // ],
-          // [SALARY, NORMAL_RANGE, getCompensationData(NORMAL_RANGE)],
-          // [
-          //   SALARY,
-          //   PAYING_LESS_THAN_MARKET,
-          //   getCompensationData(PAYING_LESS_THAN_MARKET),
-          // ],
         ],
       },
     ],

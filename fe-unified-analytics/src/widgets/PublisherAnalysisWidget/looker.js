@@ -1,11 +1,11 @@
-import React from 'react'
-import ReactDOM from 'react-dom'
-import PublisherAnalysisWidget from '.';
+import React from "react";
+import ReactDOM from "react-dom";
+import PublisherAnalysisWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
-import { PUBLISHER_ANALYSIS_CONFIG_HOME } from '../../constants/AppConstants';
-import { onViewMore } from '../../Filters';
+import { PUBLISHER_ANALYSIS_CONFIG_HOME } from "../../constants/AppConstants";
+import { onViewMore } from "../../Filters";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -18,12 +18,11 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(PUBLISHER_ANALYSIS_CONFIG_HOME)
-    }
+      default: JSON.stringify(PUBLISHER_ANALYSIS_CONFIG_HOME),
+    },
   },
   // Set up the initial state of the visualization
   create: function (element, config) {
-
     // Insert a <style> tag with some styles we'll use later.
     element.innerHTML = `
       <style>
@@ -43,20 +42,18 @@ looker.plugins.visualizations.add({
       <PublisherAnalysisWidget config={PUBLISHER_ANALYSIS_CONFIG_HOME} />,
       this._textElement
     );
-
   },
   // Render in response to the data or settings changing
   updateAsync: function (data, element, config, queryResponse, details, done) {
-
     // Clear any errors from previous updates
     this.clearErrors();
 
-    console.log('filters', config)
+    console.log("filters", config);
     // Throw some errors and exit if the shape of the data isn't what this chart needs
     if (queryResponse.fields.dimensions.length == 0) {
       // this.addError({ title: "No Dimensions", message: "This chart requires dimensions." });
       // return;
-      console.log('dimension error')
+      console.log("dimension error");
     }
 
     // Set the size to the user-selected size
@@ -72,21 +69,36 @@ looker.plugins.visualizations.add({
     console.log("data publisher analysis >>>>>>", data);
     let filters = null;
     if (config.filtersConfig) {
-      filters = JSON.parse(config.filtersConfig)
+      filters = JSON.parse(config.filtersConfig);
     }
-    console.log('filter', filters)
+    console.log("filter", filters);
+
+    console.log("queryResponse", queryResponse);
+
+    let newData = data;
+
+    // if (config.isInitialDropdown) {
+    //   newData.push({
+    //     ...queryResponse.totals_data,
+    //     [config.dimensionKey]: "",
+    //   });
+    // }
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: '100%' }}>
+      <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <PublisherAnalysisWidget data={data} config={filters} onViewMore={onViewMore} />
+        <PublisherAnalysisWidget
+          data={data}
+          config={filters}
+          onViewMore={onViewMore}
+        />
       </div>,
       this._textElement
     );
 
     // We are done rendering! Let Looker know.
-    done()
-  }
+    done();
+  },
 });

@@ -10,6 +10,7 @@ import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants
 import { parseFilterExpressions } from "../../utils/helpers"
 import FilterWidget from '../../widgets/FilterWidget';
 import { fetchReportsMetrics as fetchFilterData } from '../../helpers/commonHelper';
+import JobCompare from '../JobCompare';
 
 
 const getLookerFilteWithoutDashboardId = (lookerFilter) => {
@@ -52,6 +53,8 @@ const ViewMore = ({
   const [viewMoreDbId, setViewMoreDbId] = useState("")
   const [isDbSetupDone, toggleDbSetup] = useState(false);
   const [filterData, setFilterData] = useState(null);
+  const [jobCompareLinkModalOpen, setJobCompareLinkModalOpen] = useState(false);
+  const [modalData, setModalData] = useState(null)
 
   const setupDashboard = (d) => {
     console.log('view more dashboard setup done')
@@ -201,6 +204,11 @@ const ViewMore = ({
           ...event?.data?.payload,
         }))
       }
+      if (event.data?.type === "jobCompareLink") {
+        console.log("Filter change", event.data)
+        setJobCompareLinkModalOpen(true);
+        setModalData(event.data.payload)
+      }
     }
     window.addEventListener("message", listener);
     return () => {
@@ -215,6 +223,11 @@ const ViewMore = ({
       ...lf,
       ...filters
     }))
+  }
+
+  const handleModalClose = () => {
+    setModalData(null);
+    setJobCompareLinkModalOpen(false);
   }
 
   return (
@@ -238,6 +251,8 @@ const ViewMore = ({
         )}
         <ViewMoreDb id="view-more-db" setupDone={isDbSetupDone} />
       </ViewMoreDBContainer>
+      {jobCompareLinkModalOpen &&
+        <JobCompare modalData={modalData} onClose={handleModalClose} /> }
     </ViewMoreContainer>
   );
 }

@@ -1024,12 +1024,12 @@ export const JOB_COMPENSATION_TABLE_CONFIG = {
       dataValueKey: "rendered",
       type: "compensationDifference"
     },
-    // {
-    //   title: "",
-    //   type: "link",
-    //   dataTargetKey: "inbound_norm_jobs.avg_compensation",
-    //   dataValueKey: "value",
-    // },
+    {
+      title: "",
+      type: "link",
+      dataTargetKey: "inbound_norm_jobs.avg_compensation",
+      dataValueKey: "value",
+    },
   ],
   lookerFilters: [
     {
@@ -1086,66 +1086,48 @@ export const JOB_COMPENSATION_COMPENSATION_VS_PERFORMANCE_VIEW_MORE_CONFIG = {
   multipleDropdowns: true,
   publisherTargetKey: "publisher_analysis.publisher",
   publisherValueKey: "value",
-  legends: [
-    {
-      name: "Normal range",
-      color: "#87C88C",
-      key: "inbound_norm_jobs.paying_in_range_of_market",
-    },
-    {
-      name: "Paying less than market",
-      color: "#4DCFE1",
-      key: "inbound_norm_jobs.paying_less_than_market",
-    },
-    {
-      name: "Paying more than market",
-      color: "#525DC2",
-      key: "inbound_norm_jobs.paying_more_than_market",
-    },
-    {
-      name: "No salary data",
-      color: "#DBDBDB",
-      key: "inbound_norm_jobs.jobs_without_salary_data",
-    },
+  optionSelection: true,
+  isJobPerformancePieChart: true,
+  valueKey2: 'value2',
+  dimensionKey: 'inbound_norm_jobs_and_stats.selected_dimension',
+  legends : [
+      {
+        name: "Normal range",
+        color: "#87C88C",
+        key: "inbound_norm_jobs_and_stats.paying_in_range_of_market",
+      },
+      {
+        name: "Paying less than market",
+        color: "#4DCFE1",
+        key: "inbound_norm_jobs_and_stats.paying_less_than_market",
+      },
+      {
+        name: "Paying more than market",
+        color: "#525DC2",
+        key: "inbound_norm_jobs_and_stats.paying_more_than_market",
+      },
+      {
+        name: "No salary data",
+        color: "#DBDBDB",
+        key: "inbound_norm_jobs_and_stats.jobs_without_salary_data",
+      },
   ],
+  isInitialDropdown: true,
   options: [
     {
-      keys: ["publisher_analysis.Spend_converted", "publisher_analysis.CTA"],
-      label: "Spend and CTA",
-      display: ["Spend", "CTA"],
+      key: "inbound_norm_jobs_and_stats.CPA",
+      label: "CPA",
+      display: "CPA",
     },
     {
-      keys: ["publisher_analysis.Applies", "publisher_analysis.CTA"],
-      label: "Applies and CTA",
-      display: ["Applies", "CTA"],
+      key: "inbound_norm_jobs_and_stats.CPC",
+      label: "CPC",
+      display: "CPC",
     },
     {
-      keys: ["publisher_analysis.Spend_converted", "publisher_analysis.CPA_Converted"],
-      label: "Spend and CPA",
-      display: ["Spend", "CPA"],
-    },
-    {
-      keys: ["publisher_analysis.Applies", "publisher_analysis.CPA_Converted"],
-      label: "Applies and CPA",
-      display: ["Applies", "CPA"],
-    },
-    {
-      keys: ["publisher_analysis.Clicks", "publisher_analysis.CPA_Converted"],
-      label: "Clicks and CPA",
-      display: ["Clicks", "CPA"],
-    },
-    {
-      keys: [
-        "publisher_analysis.Spend_converted",
-        "publisher_analysis.CPC_Converted",
-      ],
-      label: "Spend and CPC",
-      display: ["Spend", "CPC"],
-    },
-    {
-      keys: ["publisher_analysis.Clicks", "publisher_analysis.CPC_Converted"],
-      label: "Clicks and CPC",
-      display: ["Clicks", "CPC"],
+      key: "inbound_norm_jobs_and_stats.CTA",
+      label: "CTA%",
+      display: "CTA%",
     },
   ],
 };

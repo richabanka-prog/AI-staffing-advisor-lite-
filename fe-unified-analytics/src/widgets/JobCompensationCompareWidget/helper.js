@@ -1,3 +1,5 @@
+import { renderToStaticMarkup } from "react-dom/server";
+
 const getRangeData = (key, jobCompensationCompareData) =>
   key ? jobCompensationCompareData.map((obj) => obj[key]?.value) : [];
 
@@ -37,8 +39,38 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
       },
     },
     tooltip: {
-      pointFormat:
-        '<span style="color:{series.color}">{series.name}</span>: <b>{point.y}</b> ({point.percentage:.0f}%)<br/>',
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      formatter: function () {
+        return renderToStaticMarkup(
+          <div style={{ color: "white" }}>
+            <span
+              style={{
+                color: "rgba(255, 255, 255, 0.70)",
+                fontSize: "0.75rem",
+                fontStyle: "normal",
+                fontWeight: "400",
+                lineHeight: "normal",
+              }}
+            >
+              {this.key}
+            </span>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: "space-around",
+                color: "#FFF",
+                fontSize: "0.75rem",
+                fontStyle: "normal",
+                fontWeight: "500",
+                lineHeight: "normal",
+              }}
+            >
+              <span> {this.series.name}</span> <span style={{marginLeft: '0.7rem'}}>{Math.trunc(this.percentage)}%</span>{" "}
+            </div>
+          </div>
+        );
+      },
     },
     plotOptions: {
       column: {

@@ -20,11 +20,37 @@ export const isNullData = (data, key) => {
   );
 };
 
-export const parseData = (data, sortKey) => {
+export const parseData = (
+  data,
+  sortKey,
+  config,
+  initialDropdownSelectedOption
+) => {
+  if (config.isInitialDropdown) {
+    const initialDropdownSelectedData = data.find(
+      (dataObj) =>
+        dataObj[config.dimensionKey]?.value ===
+        initialDropdownSelectedOption.display
+    );
+
+    return config.legends.map((dataObj) => ({
+      key: dataObj.key,
+      [config.publisherTargetKey]: {
+        value: dataObj.name,
+      },
+      dimensionValue: initialDropdownSelectedData[dataObj.key],
+      ...initialDropdownSelectedData,
+    }));
+  }
+
   return data.sort((a, b) => b[sortKey].value - a[sortKey].value);
 };
 
-export const getLegends = (data, nameKey, valueKey, valueKey2) => {
+export const getLegends = (data, nameKey, valueKey, valueKey2, config) => {
+  if (!!config?.isInitialDropdown) {
+    return config.legends;
+  }
+
   const sortedByKey2 = [...data].sort(
     (a, b) => b[valueKey2].value - a[valueKey2].value
   );
@@ -65,11 +91,11 @@ export const generateCircles = (data, key, currencyKey) => {
   }
   const sorted = data.sort((a, b) => a[key].value - b[key].value);
   const max = sorted[sorted.length - 1][key].value || 0;
-  const chunk = (max) / 5;
+  const chunk = max / 5;
   return Array.from({ length: 5 }).map((_, index) => (
     <Circle
       key={index}
-      text={getCircleText((index) * chunk, key, currencyKey)}
+      text={getCircleText(index * chunk, key, currencyKey)}
       style={{
         height: `${(index + 1) * 50}px`,
         width: `${(index + 1) * 50}px`,
@@ -106,9 +132,9 @@ export const constructChart = (
     (a, b) => a[valueKey2].value - b[valueKey2].value
   );
   const max = sortedByKey2[sortedByKey2.length - 1][valueKey2].value || 0;
-  const chunk = (max) / 5;
+  const chunk = max / 5;
   const circles = Array.from({ length: 5 })
-    .map((_, index) => (index) * chunk)
+    .map((_, index) => index * chunk)
     .sort((a, b) => b - a);
 
   return {
@@ -178,7 +204,7 @@ export const constructChart = (
           z:
             pub[valueKey2].value > 0
               ? circles.length -
-              circles.findIndex((item) => pub[valueKey2].value > item)
+                circles.findIndex((item) => pub[valueKey2].value > item)
               : 1,
           color: COLORS[i],
         })),

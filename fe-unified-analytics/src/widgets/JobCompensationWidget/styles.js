@@ -38,3 +38,17 @@ export const Link = styled.a`
   right: 1rem;
   z-index: 2;
 `;
+
+export const Text = styled.div`
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--plain-gray-400, #9fa6b2);
+  text-align: right;
+  font-style: normal;
+  line-height: normal;
+
+  .span {
+    color: var(--plain-gray-500, #6b7280);
+    font-weight: 600;
+  }
+`;
