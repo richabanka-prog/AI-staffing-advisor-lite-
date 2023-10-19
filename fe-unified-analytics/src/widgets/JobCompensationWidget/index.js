@@ -60,7 +60,7 @@ const JobCompensation = ({ data, config }) => {
           </Link>
         )}
       </HeaderContainer>
-      {!chartOptions && (
+      {!data?.length && (
         <EmptyContainer>
           <EmptyText />
         </EmptyContainer>

@@ -160,23 +160,21 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
               )}
             </Filters>
           )}
-          {
+          {!!config.isInitialDropdown && (
             <div>
               {!!config?.showTitle && <Title text={config?.title} />}
               <Filters style={{ marginTop: "1rem" }}>
-                {!!config.isInitialDropdown && (
-                  <Dropdown
-                    options={initialDropdownOptions}
-                    idKey="label"
-                    valueKey="label"
-                    selected={initialDropdownSelectedOption}
-                    onChange={(option) =>
-                      setInitialDropdownSelectedOption(option)
-                    }
-                    customOptionStyle={CUSTOM_OPTION_STYLE}
-                    className="Initial__dropdown"
-                  />
-                )}
+                <Dropdown
+                  options={initialDropdownOptions}
+                  idKey="label"
+                  valueKey="label"
+                  selected={initialDropdownSelectedOption}
+                  onChange={(option) =>
+                    setInitialDropdownSelectedOption(option)
+                  }
+                  customOptionStyle={CUSTOM_OPTION_STYLE}
+                  className="Initial__dropdown"
+                />
                 {!!config?.optionSelection && (
                   <Dropdown
                     options={config?.options}
@@ -190,7 +188,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
                 )}
               </Filters>
             </div>
-          }
+          )}
           {!!config?.viewMore && !!chartOptions?.options && (
             <Link
               onClick={() =>

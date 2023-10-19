@@ -23,7 +23,7 @@ export const isNullData = (data, key) => {
 export const parseData = (
   data,
   sortKey,
-  config,
+  config = {},
   initialDropdownSelectedOption
 ) => {
   if (config.isInitialDropdown) {
