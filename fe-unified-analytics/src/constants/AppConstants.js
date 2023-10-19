@@ -1334,7 +1334,7 @@ export const DASHBOARD_MAP = {
   jobCompensation: {
     title: "Job Compensation",
     dashboardKey: "jobCompensation",
-    filterConfigKey: "jobCompensation",
+    filterConfigKey: "job^_compensation",
     filtersConfig: JOB_COMPENSATION_FILTER_CONFIG
   },
   sourceWise: {

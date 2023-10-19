@@ -9,7 +9,7 @@ import {
   LegendsContainer,
   SubText,
 } from "./styles";
-import { constructChartOptions } from "./helper";
+import { constructChartOptions } from "./helpers";
 
 import Title from "../../components/common/Title";
 import EmptyText from "../../components/common/EmptyText";

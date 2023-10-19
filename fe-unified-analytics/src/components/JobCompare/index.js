@@ -4,10 +4,10 @@ import HighchartsReact from "highcharts-react-official";
 
 import { formatNumberThousandSeparated } from "../../utils/helpers";
 import { CURRENCY_SIGN_TO_KEY_MAP } from "../../constants/AppConstants";
-import { getChartDataOptions } from "./helpers";
 
 import Modal from "../common/Modal";
 import Dialog from "../common/Dialog";
+import { getChartDataOptions } from "./helpers";
 
 const JobCompare = ({ modalData, onClose }) => {
   const { row, value, currency } = modalData;

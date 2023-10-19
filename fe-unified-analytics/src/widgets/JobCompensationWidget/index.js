@@ -39,11 +39,11 @@ const JobCompensation = ({ data, config }) => {
 
   const chartOptions = useMemo(() => {
     if (!!data?.length) {
-      if (!isSalaryDataAvailable) {
+      const jobCompensationData = data?.[0];
+
+      if (!isSalaryDataAvailable || jobCompensationData) {
         return null;
       }
-
-      const jobCompensationData = data[0];
       const options = constructChartOptions(jobCompensationData);
       return options;
     }
