@@ -440,8 +440,11 @@ export const TABLE_WIDGET_CONFIG = {
 export const HIRING_FUNNEL_FILTER_CONFIG = {
   title: "Funnel metrics",
   inputType: "checkbox",
+  maxSelection: 8,
+  selectionText: "Maximum selection : 8",
   combineFilterValues: true,
-  updateFilterOnSubmit: true,
+  getInitFiltersFromData: true,
+  updateFilterOnLoad: true,
   metricTargetKey: "filter_data.attributes",
   metricValueKey: "value",
   filterTargetKey: "filter_data.keys",
@@ -449,19 +452,6 @@ export const HIRING_FUNNEL_FILTER_CONFIG = {
   filtersToUpdate: [
     {
       name: "statSelection",
-    },
-  ],
-  maxSelection: 8,
-  selectionText: "Maximum selection : 8",
-  groups: [
-    {
-      name: "Click to apply",
-      inputType: "checkbox",
-      length: 3,
-    },
-    {
-      name: "Apply to hire",
-      inputType: "checkbox",
     },
   ],
 };
@@ -612,8 +602,6 @@ export const PUBLISHER_ANALYSIS_FILTER_CONFIG = {
   selectionText: "Select any 2 metrics",
   selectMax: true,
   inputType: "checkbox",
-  updateFilterOnSubmit: true,
-  getInitFiltersFromData: true,
   metricTargetKey: "filter_data.attributes",
   metricValueKey: "value",
   filterTargetKey: "filter_data.keys",
@@ -711,8 +699,6 @@ export const COMPARE_FILTER_CONFIG = {
   selectionText: "Select any 2 metrics",
   selectMax: true,
   inputType: "checkbox",
-  updateFilterOnSubmit: true,
-  getInitFiltersFromData: true,
   metricTargetKey: "filter_data.attributes",
   metricValueKey: "value",
   filterTargetKey: "filter_data.attributes",
@@ -795,8 +781,6 @@ export const TIME_DISTRIBUTION_CONFIG_VIEW_MORE = {
 export const TIME_DISTRIBUTION_METRICS_FILTER_CONFIG = {
   title: "Performance metrics",
   inputType: "radio",
-  updateFilterOnSubmit: true,
-  getInitFiltersFromData: true,
   metricTargetKey: "filter_data.attributes",
   metricValueKey: "value",
   filterTargetKey: "filter_data.keys",
@@ -884,8 +868,6 @@ export const TIME_DISTRIBUTION_TABLE_CONFIG = {
 export const GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG = {
   title: "Performance metrics",
   inputType: "radio",
-  getInitFiltersFromData: true,
-  updateFilterOnSubmit: true,
   metricTargetKey: "filter_data.attributes",
   metricValueKey: "value",
   filterTargetKey: "filter_data.keys",
@@ -969,8 +951,6 @@ export const JOB_COMPENSATION_CONFIG_HOME = {
 export const JOB_COMPENSATION_FILTER_CONFIG = {
   title: "Compensation by",
   inputType: "radio",
-  getInitFiltersFromData: true,
-  updateFilterOnSubmit: true,
   metricTargetKey: "filter_data.attributes",
   metricValueKey: "value",
   filterTargetKey: "filter_data.keys",
@@ -1139,6 +1119,7 @@ export const SOURCE_WISE_CONFIG_HOME = {
   optionSelection: true,
   viewMore: true,
   dateKey: "entity_performance.event_published_date",
+  viewMoreDbKey: "sourceWise",
   options: [...SOURCE_WISE_OPTIONS],
 }
 
@@ -1176,12 +1157,12 @@ export const SOURCE_WISE_TABLE_CONFIG = {
 export const SOURCE_WISE_FILTER_CONFIG = {
   title: "",
   inputType: "radio",
-  getInitFiltersFromData: false,
-  updateFilterOnSubmit: true,
   metricTargetKey: "filter_data.attributes",
   metricValueKey: "value",
   filterTargetKey: "filter_data.keys",
   filterValueKey: "value",
+  groupSeparator: true,
+  groupedFilters: true,
   filtersToUpdate: [
     {
       name: "combined_view.stats_source",

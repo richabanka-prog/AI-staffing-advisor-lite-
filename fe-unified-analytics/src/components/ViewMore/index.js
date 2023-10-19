@@ -1,46 +1,23 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { LookerEmbedSDK } from '@looker/embed-sdk';
 
-import { ViewMoreContainer, FilterContainer, ViewMoreDBContainer, ViewMoreDb, ViewMoreFilterDb, LoaderContainer, HeaderMask } from './styles'
+import { ViewMoreContainer, FilterContainer, ViewMoreDBContainer, ViewMoreDb, LoaderContainer } from './styles'
 
 import { Loader } from '../common';
-
-import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, HOME_ADVANCED_FILTERS, VIEW_MORE_LOOKML_ID, UNIFIED_ANALYTICS_ORIGIN, DATE_OPTIONS, HIRING_FUNNEL_CONFIG_HOME } from "../../constants/AppConstants";
-import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants"
-import { parseFilterExpressions } from "../../utils/helpers"
 import FilterWidget from '../../widgets/FilterWidget';
-import { fetchReportsMetrics as fetchFilterData } from '../../helpers/commonHelper';
 import JobCompare from '../JobCompare';
 
+import {
+  LOOKER_FILTER_KEYS,
+  HOME_ADVANCED_FILTERS,
+  UNIFIED_ANALYTICS_ORIGIN,
+  HIRING_FUNNEL_CONFIG_HOME,
+} from "../../constants/AppConstants";
 
-const getLookerFilteWithoutDashboardId = (lookerFilter) => {
-  if (!lookerFilter) return {};
-  const lookerFilterCopy = { ...lookerFilter };
-  delete lookerFilterCopy[LOOKER_FILTER_KEYS.DASHBOARD_ID];
-  return lookerFilterCopy;
-};
-
-const LOOKER_KEYS_CONV = {
-  "agencyId": "agency_id",
-  "clientId": "client_id",
-  "campaignId": "campaign_id",
-  "jobgroupId": "job_group_id",
-  "Date": "event_publisher_date"
-}
-
-const getLookFilters = (filters) => {
-  const finalFilters = {}
-  for (let [key, value] of Object.entries(filters)) {
-    if (!!LOOKER_KEYS_CONV[key]) {
-      finalFilters[`filter_data.${LOOKER_KEYS_CONV[key]}`] = value
-    }
-  }
-  if (!filters['Date']) {
-    const thisMonth = DATE_OPTIONS.find(item => item.key === 'this month');
-    finalFilters[`filter_data.event_publisher_date`] = thisMonth.getDateFilterString();
-  }
-  return finalFilters
-}
+import { parseFilterExpressions } from "../../utils/helpers"
+import { fetchReportsMetrics as fetchFilterData } from '../../helpers/commonHelper';
+import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants"
+import { getLookFilters, getLookerFilteWithoutDashboardId } from './helpers';
 
 const ViewMore = ({
   dashboards,
@@ -252,7 +229,7 @@ const ViewMore = ({
         <ViewMoreDb id="view-more-db" setupDone={isDbSetupDone} />
       </ViewMoreDBContainer>
       {jobCompareLinkModalOpen &&
-        <JobCompare modalData={modalData} onClose={handleModalClose} /> }
+        <JobCompare modalData={modalData} onClose={handleModalClose} />}
     </ViewMoreContainer>
   );
 }

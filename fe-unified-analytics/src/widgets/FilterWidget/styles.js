@@ -104,5 +104,5 @@ export const BlankLine = styled.div`
   border-top: 1px solid var(--cool-gray-300, #e2e8f0);
   border-bottom: 1px solid var(--cool-gray-300, #e2e8f0);
   background: var(--cool-gray-200, #edf2f7);
-  margin-bottom: 0.75rem;
+  /* margin-bottom: 0.75rem; */
 `;
