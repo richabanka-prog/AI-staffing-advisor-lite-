@@ -1,9 +1,9 @@
 export const getChartDataOptions = ({
   value,
   currency,
-  medianCompensation,
-  twentyFivePercentLessThanMedian,
-  twentyFivePercentMoreThanMedian,
+  avgMedianCompensation,
+  avgMinMarketCompensation,
+  avgMaxMarketCompensation,
 }) => {
   const POINTS_IN_INTERVAL = 5;
 
@@ -65,8 +65,8 @@ export const getChartDataOptions = ({
               return `<div style="z-index: 200;color: var(--plain-gray-500, #6B7280);font-size: 1rem;font-style: normal;font-weight: 400;max-width: 250px">Your job lies here</div>`;
             },
             useHTML: false,
-            x: value < medianCompensation ? 20 : -20,
-            align: value < medianCompensation ? "left" : "right",
+            x: value < avgMedianCompensation ? 20 : -20,
+            align: value < avgMedianCompensation ? "left" : "right",
             rotation: 0,
             y: 10,
             verticalAlign: "top",
@@ -120,9 +120,9 @@ export const getChartDataOptions = ({
       },
       {
         data: [
-          medianCompensation,
-          twentyFivePercentLessThanMedian,
-          twentyFivePercentMoreThanMedian,
+          avgMinMarketCompensation,
+          avgMedianCompensation,
+          avgMaxMarketCompensation,
         ],
         visible: false,
       },
