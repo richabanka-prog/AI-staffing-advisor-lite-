@@ -49,4 +49,5 @@ export const SubText = styled.p`
   font-style: normal;
   font-weight: 400;
   line-height: 20px; 
+  margin-top: 0.6rem
 `;

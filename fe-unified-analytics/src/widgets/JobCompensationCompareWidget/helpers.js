@@ -20,6 +20,7 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
       panning: true,
       panKey: "shift",
       zoomType: "x",
+      height: 300
     },
     title: null,
     credits: {

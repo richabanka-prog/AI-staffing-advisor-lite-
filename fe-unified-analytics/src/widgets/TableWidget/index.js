@@ -143,11 +143,6 @@ const TableWidget = ({
   sortOrder,
   onClickJobCompareLink
 }) => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [modalTitle, setModalTitle] = useState(null);
-  const [modalSubText, setModalSubText] = useState(null);
-  const [modalHighChartOptions, setModalHighChartOptions] = useState(null);
-
   const [page, setPage] = useState(1);
 
   const data = getSortedData(unsortedData, sortOrder);
@@ -202,18 +197,18 @@ const TableWidget = ({
         type: item.type,
       }));
     }
-    if (config?.dynamicColumns && !!labels) {
+    if (config?.dynamicColumns && !!filters) {
       if (!data.length) return [];
       const cols = [
         ...(config?.columns
-          ? config.columns.map((col) => getColumnHead(labels, col))
+          ? config.columns.map((col) => getColumnHead(filters, col))
           : []),
       ];
 
       return cols;
     }
     return [];
-  }, [config, data, labels]);
+  }, [config, data, filters]);
 
   const columnHeaders = useMemo(() => {
     if (!!columns?.length) {

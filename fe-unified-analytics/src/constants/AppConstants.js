@@ -991,8 +991,8 @@ export const JOB_COMPENSATION_TABLE_CONFIG = {
   pagination: false,
   fillEmptyRows: true,
   maxRows: 8,
-  dynamicRows: true,
   dynamicColumns: true,
+  dynamicRows: false,
   currencyTargetKey: "inbound_norm_jobs.currency",
   currencyValueKey: "value",
   columns: [
@@ -1003,7 +1003,7 @@ export const JOB_COMPENSATION_TABLE_CONFIG = {
     },
     {
       title: "$$1",
-      dataTargetKey: "inbound_norm_jobs.select_dimension",
+      dataTargetKey: "inbound_norm_jobs.selected_dimension",
       dataValueKey: "value",
     },
     {
@@ -1087,6 +1087,7 @@ export const JOB_COMPENSATION_COMPENSATION_VS_PERFORMANCE_VIEW_MORE_CONFIG = {
   publisherTargetKey: "publisher_analysis.publisher",
   publisherValueKey: "value",
   optionSelection: true,
+  addTotalRowInData: true,
   isJobPerformancePieChart: true,
   valueKey2: 'value2',
   dimensionKey: 'inbound_norm_jobs_and_stats.selected_dimension',

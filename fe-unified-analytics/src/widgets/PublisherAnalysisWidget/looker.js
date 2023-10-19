@@ -75,14 +75,14 @@ looker.plugins.visualizations.add({
 
     console.log("queryResponse", queryResponse);
 
-    let newData = data;
+    let updatedData = data;
 
-    // if (config.isInitialDropdown) {
-    //   newData.push({
-    //     ...queryResponse.totals_data,
-    //     [config.dimensionKey]: "",
-    //   });
-    // }
+    if (config.addTotalRowInData) {
+      updatedData.push({
+        ...queryResponse.totals_data,
+        [config.dimensionKey]: "All Options",
+      });
+    }
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
@@ -90,7 +90,7 @@ looker.plugins.visualizations.add({
         <FontStyles />
         <GlobalStyle />
         <PublisherAnalysisWidget
-          data={data}
+          data={updatedData}
           config={filters}
           onViewMore={onViewMore}
         />

@@ -1,3 +1,4 @@
+import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../utils/helpers";
 
