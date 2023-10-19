@@ -1071,27 +1071,27 @@ export const JOB_COMPENSATION_COMPENSATION_VS_PERFORMANCE_VIEW_MORE_CONFIG = {
   isJobPerformancePieChart: true,
   valueKey2: 'value2',
   dimensionKey: 'inbound_norm_jobs_and_stats.selected_dimension',
-  legends : [
-      {
-        name: "Normal range",
-        color: "#87C88C",
-        key: "inbound_norm_jobs_and_stats.paying_in_range_of_market",
-      },
-      {
-        name: "Paying less than market",
-        color: "#4DCFE1",
-        key: "inbound_norm_jobs_and_stats.paying_less_than_market",
-      },
-      {
-        name: "Paying more than market",
-        color: "#525DC2",
-        key: "inbound_norm_jobs_and_stats.paying_more_than_market",
-      },
-      {
-        name: "No salary data",
-        color: "#DBDBDB",
-        key: "inbound_norm_jobs_and_stats.jobs_without_salary_data",
-      },
+  legends: [
+    {
+      name: "Normal range",
+      color: "#87C88C",
+      key: "inbound_norm_jobs_and_stats.paying_in_range_of_market",
+    },
+    {
+      name: "Paying less than market",
+      color: "#4DCFE1",
+      key: "inbound_norm_jobs_and_stats.paying_less_than_market",
+    },
+    {
+      name: "Paying more than market",
+      color: "#525DC2",
+      key: "inbound_norm_jobs_and_stats.paying_more_than_market",
+    },
+    {
+      name: "No salary data",
+      color: "#DBDBDB",
+      key: "inbound_norm_jobs_and_stats.jobs_without_salary_data",
+    },
   ],
   isInitialDropdown: true,
   options: [
@@ -1122,6 +1122,23 @@ export const SOURCE_WISE_CONFIG_HOME = {
   viewMoreDbKey: "sourceWise",
   options: [...SOURCE_WISE_OPTIONS],
 }
+
+export const SOURCE_WISE_VIEW_MORE_COMPARE_CONFIG = {
+  showTitle: false,
+  optionSelection: false,
+  plotRatio: false,
+  legends: false,
+  viewMore: false,
+  xAxisKey: "combined_view.dynamic_dimension",
+  xAxisKeyType: "string",
+  multiColor: false,
+  dataColumns: [
+    {
+      dataTargetKey: "combined_view.dimension_1",
+      dataValueKey: "value",
+    }
+  ],
+};
 
 export const SOURCE_WISE_TABLE_CONFIG = {
   pagination: false,

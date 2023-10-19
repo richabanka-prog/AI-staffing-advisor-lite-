@@ -71,13 +71,12 @@ looker.plugins.visualizations.add({
     // Grab the first cell of the data
     // let firstRow = data[0];
     // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
-    console.log("data compare >>>>>>", data);
+    console.log("data in compare widget >>>>>>", data);
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig)
-      // configs = COMPARE_CONFIG
     }
-    console.log('configs', configs)
+    console.log('configs in compare widget', configs)
 
     console.log("query response in compare widget", queryResponse);
     let filters = null

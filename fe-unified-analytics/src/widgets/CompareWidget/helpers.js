@@ -63,7 +63,7 @@ const getYAxisLabel = (displayKey, currency) => {
   return displayKey
 }
 
-export const constructChart = (
+export const constructChart = ({
   data,
   displayKey1,
   displayKey2,
@@ -73,8 +73,8 @@ export const constructChart = (
   xAxisKey,
   xAxisKeyType,
   multiColor
-) => {
-  if (isDataNull(data, valueKey1) && isDataNull(data, valueKey2)) {
+}) => {
+  if ((!!valueKey1 && isDataNull(data, valueKey1)) || (!!valueKey2 && isDataNull(data, valueKey2))) {
     return null;
   }
   const sortedData = data.sort((a, b) =>
@@ -82,10 +82,10 @@ export const constructChart = (
       ? new Date(a[xAxisKey].value) - new Date(b[xAxisKey].value)
       : a[xAxisKey].value - b[xAxisKey].value
   );
-  let series = null;
+  let series = [];
   if (!isRatio) {
-    series = [
-      {
+    if (!!displayKey1 && !!valueKey1) {
+      series.push({
         name: displayKey1,
         type: "column",
         yAxis: 0,
@@ -97,8 +97,10 @@ export const constructChart = (
           color: multiColor ? COLORS[index % COLORS.length] : COLUMN_COLOR,
           name: item[xAxisKey].value,
         })),
-      },
-      {
+      },)
+    }
+    if (!!displayKey2 && !!valueKey2) {
+      series.push({
         name: displayKey2,
         type: "spline",
         color: LINE_COLOR,
@@ -116,8 +118,8 @@ export const constructChart = (
               : item[valueKey2].value) || 0,
           name: item[xAxisKey].value,
         })),
-      },
-    ];
+      },)
+    }
   } else {
     series = [
       {
@@ -167,7 +169,7 @@ export const constructChart = (
         const formattedDate =
           xAxisKeyType === "date" ? formatDate(this.x) : this.key;
         const value1 = Number(this.y.toFixed(2));
-        if (this.series.name.includes("ratio")) {
+        if (this.series.name.includes("ratio") || !(displayKey2 && valueKey2)) {
           return renderToStaticMarkup(
             <ChartTooltip
               title={formattedDate}
@@ -235,7 +237,7 @@ export const constructChart = (
           },
         },
       },
-      {
+      ...(!!displayKey2 ? [{
         min: 0,
         title: {
           text: getYAxisLabel(displayKey2, currencyKey),
@@ -247,7 +249,7 @@ export const constructChart = (
           },
         },
         opposite: true,
-      },
+      }] : []),
     ],
     legend: {
       enabled: false,
