@@ -1,6 +1,7 @@
 import React from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
+import HCBellcurve from "highcharts/modules/histogram-bellcurve";
 
 import { formatNumberThousandSeparated } from "../../utils/helpers";
 import { CURRENCY_SIGN_TO_KEY_MAP } from "../../constants/AppConstants";
@@ -8,6 +9,8 @@ import { CURRENCY_SIGN_TO_KEY_MAP } from "../../constants/AppConstants";
 import Modal from "../common/Modal";
 import Dialog from "../common/Dialog";
 import { getChartDataOptions } from "./helpers";
+
+HCBellcurve(Highcharts);
 
 const JobCompare = ({ modalData, onClose }) => {
   const { row, value, currency } = modalData;

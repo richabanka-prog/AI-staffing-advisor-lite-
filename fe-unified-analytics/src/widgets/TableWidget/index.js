@@ -1,6 +1,4 @@
 import React, { useMemo, useState } from "react";
-import Highcharts from "highcharts";
-import HCBellcurve from "highcharts/modules/histogram-bellcurve";
 
 import {
   TableWidgetContainer,
@@ -20,8 +18,6 @@ import {
   CURRENCY_SIGNS,
 } from "../../constants/AppConstants";
 import Icon from "../../components/common/Icon";
-
-HCBellcurve(Highcharts);
 
 const RIGHT_ALIGN_TYPES = ["number", "percentage", "currency"];
 
