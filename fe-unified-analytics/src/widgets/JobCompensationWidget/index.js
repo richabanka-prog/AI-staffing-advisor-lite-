@@ -26,7 +26,7 @@ import DetailedInsights from "../../components/common/DetailedInsights";
 HighchartsAccessibility(Highcharts);
 HighchartsSankey(Highcharts);
 
-const JobCompensation = ({ data, config }) => {
+const JobCompensation = ({ data, config, onViewMore }) => {
   const isSalaryDataAvailable = useMemo(() => {
     if (!data || data.length === 0) {
       return false;
@@ -58,7 +58,7 @@ const JobCompensation = ({ data, config }) => {
       <HeaderContainer>
         {!!config?.showTitle && <Title text={config.title} />}
         {!!config?.viewMore && !!chartOptions && !!data?.length && (
-          <Link onClick={() => onViewMore("jobCompensation")}>
+          <Link onClick={() => onViewMore(config?.viewMoreLink)}>
             <DetailedInsights />
           </Link>
         )}

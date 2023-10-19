@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
-import { useSearchParams, Route, Routes, Outlet, useLocation, Navigate } from "react-router-dom";
+import { useSearchParams, Route, Routes, Outlet, useLocation, Navigate, useNavigate } from "react-router-dom";
 
 import NavBar from "../NavBar";
 import MainContent from "../MainContent";
@@ -42,6 +42,8 @@ import {
   CURRENCY_KEYS,
   LOOKER_FILTER_INITIAL_VALUES,
   EXCHANGE_VISIBILITY,
+  JOB_COMPENSATION_CONFIG_HOME,
+  DASHBOARD_MAP,
 } from "../../constants/AppConstants";
 import { saveLookerAccessToken, getLookerAccessToken } from "../../helpers/authHelper";
 import {
@@ -51,7 +53,7 @@ import {
   useFetchJobPerformanceMetrics,
   useFetchCIFFields
 } from "../../api/reports";
-import PageNotFound from "../PageNotFound";
+import ViewMore from "../ViewMore";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -65,6 +67,9 @@ const usePrevLocation = (location) => {
 function MainApp() {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation()
+
+  let navigate = useNavigate();
+
   const prevLocation = usePrevLocation(location)
   const [embedURL, setEmbedURL] = useState("");
   const [hierarchyData, setHierarchyData] = useState(null);
@@ -186,8 +191,6 @@ function MainApp() {
         await handleFetchAndSaveAccessToken();
         return;
       }
-
-      console.log("checking validity 2");
 
       // Decode the access token to get the expiration time
       const tokenExpirationTime = getTokenExpirationTime(accessToken);
@@ -355,6 +358,15 @@ function MainApp() {
           }
         }
       }
+      if (event.data?.type === "viewMoreLink") {
+        console.log("View more link", event.data);
+        const params = Object.fromEntries([...searchParams]);
+        const urlSearchParams = "?" + new URLSearchParams(params).toString();
+        navigate({
+          pathname: event.data?.route,
+          search: urlSearchParams,
+        });
+      }
     };
     return () => {
       window.onmessage = null;
@@ -381,6 +393,11 @@ function MainApp() {
               showPublisherFilter={showPublisherFilter}
               hierarchyData={hierarchyData}
               embedUrl={embedURL}
+            />} />
+            <Route path="/job-compensation" element={<ViewMore
+              lookerFilter={lookerFilter}
+              dashboards={dashboards}
+              dbDetails={DASHBOARD_MAP[JOB_COMPENSATION_CONFIG_HOME.viewMoreDbKey]}
             />} />
             <Route path="/*" exact element={<MainContent
               embedURL={embedURL}

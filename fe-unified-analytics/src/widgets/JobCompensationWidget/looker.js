@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom";
 import JobCompensationWidget from ".";
 import { JOB_COMPENSATION_CONFIG_HOME } from "../../constants/AppConstants";
+import { onViewMoreLink } from "../../Filters";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
@@ -36,7 +37,7 @@ looker.plugins.visualizations.add({
     this._textElement.setAttribute("id", "chart");
 
     // Render to the target element
-    this.chart = ReactDOM.render(<JobCompensationWidget />, this._textElement);
+    this.chart = ReactDOM.render(<JobCompensationWidget config={JOB_COMPENSATION_CONFIG_HOME} />, this._textElement);
   },
   // Render in response to the data or settings changing
   updateAsync: function (data, element, config, queryResponse, details, done) {
@@ -76,7 +77,7 @@ looker.plugins.visualizations.add({
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <JobCompensationWidget data={data} config={configs} />
+        <JobCompensationWidget data={data} config={configs} onViewMore={onViewMoreLink} />
       </div>,
       this._textElement
     );

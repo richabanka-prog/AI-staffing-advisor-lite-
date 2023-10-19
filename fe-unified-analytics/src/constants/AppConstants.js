@@ -946,6 +946,7 @@ export const JOB_COMPENSATION_CONFIG_HOME = {
   title: "Compensations",
   viewMore: true,
   viewMoreDbKey: "jobCompensation",
+  viewMoreLink : '/job-compensation'
 };
 
 export const JOB_COMPENSATION_FILTER_CONFIG = {
