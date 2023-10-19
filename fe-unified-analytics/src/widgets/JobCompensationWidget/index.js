@@ -28,6 +28,10 @@ HighchartsSankey(Highcharts);
 
 const JobCompensation = ({ data, config }) => {
   const isSalaryDataAvailable = useMemo(() => {
+    if (!data || data.length === 0) {
+      return false;
+    }
+
     const jobCompensationData = data[0];
     const totalJobsData = getCompensationData(jobCompensationData, JOBS);
     const jobsWithNoSalaryData = getCompensationData(
@@ -39,11 +43,10 @@ const JobCompensation = ({ data, config }) => {
 
   const chartOptions = useMemo(() => {
     if (!!data?.length) {
-      const jobCompensationData = data?.[0];
-
-      if (!isSalaryDataAvailable || jobCompensationData) {
+      if (!isSalaryDataAvailable || !data || data.length === 0) {
         return null;
       }
+      const jobCompensationData = data?.[0];
       const options = constructChartOptions(jobCompensationData);
       return options;
     }
