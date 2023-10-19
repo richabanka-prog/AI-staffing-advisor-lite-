@@ -16,11 +16,11 @@ const JobCompare = ({ modalData, onClose }) => {
   const { row, value, currency } = modalData;
 
   const title = "Compensation positioning";
-  const medianCompensation =
+  const avgMedianCompensation =
     row["inbound_norm_jobs.avg_median_market_rate"]["value"];
   const job = row["inbound_norm_jobs.job_title"]["value"];
-  const twentyFivePercentLessThanMedian = medianCompensation * (3 / 4);
-  const twentyFivePercentMoreThanMedian = medianCompensation * (5 / 4);
+  const avgMinMarketCompensation = row["inbound_norm_jobs.avg_min_market_rate"]["value"];;
+  const avgMaxMarketCompensation = row["inbound_norm_jobs.avg_max_market_rate"]["value"];;
   const subText = (
     <div
       style={{
@@ -34,12 +34,12 @@ const JobCompare = ({ modalData, onClose }) => {
     >
       Typical compensation ranges from{" "}
       {formatNumberThousandSeparated(
-        twentyFivePercentLessThanMedian,
+        avgMinMarketCompensation,
         CURRENCY_SIGN_TO_KEY_MAP[currency]
       )}{" "}
       to{" "}
       {formatNumberThousandSeparated(
-        twentyFivePercentMoreThanMedian,
+        avgMaxMarketCompensation,
         CURRENCY_SIGN_TO_KEY_MAP[currency]
       )}{" "}
       for <span style={{ fontWeight: 600 }}>{job}</span> job
@@ -49,9 +49,9 @@ const JobCompare = ({ modalData, onClose }) => {
   const chartDataOptions = getChartDataOptions({
     value,
     currency,
-    medianCompensation,
-    twentyFivePercentLessThanMedian,
-    twentyFivePercentMoreThanMedian,
+    avgMedianCompensation,
+    avgMinMarketCompensation,
+    avgMaxMarketCompensation,
   });
 
   return (

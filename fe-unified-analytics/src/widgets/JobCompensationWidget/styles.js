@@ -22,8 +22,7 @@ export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
   justify-content: space-between;
-  padding: 0.9rem 1rem 1rem;
-  height: 75px;
+  padding: 0.9rem 1rem 0rem;
   box-sizing: border-box;
 `;
 

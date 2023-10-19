@@ -39,6 +39,10 @@ const CUSTOM_OPTION_STYLE = {
 };
 
 const getInitialDropdownOptions = (data, config) => {
+  if (!data) {
+    return [];
+  }
+
   const dimensionOptions = data.map((dataObj) => ({
     label: dataObj[config?.dimensionKey]?.value,
     display: dataObj[config?.dimensionKey]?.value,
@@ -144,7 +148,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
     <PublisherAnalysisContainer>
       <TextContainer>
         <HeaderContainer>
-          {!config.isInitialDropdown && (
+          {!config?.isInitialDropdown && (
             <Filters>
               {!!config?.showTitle && <Title text={config?.title} />}
               {!!config?.optionSelection && (
@@ -160,7 +164,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
               )}
             </Filters>
           )}
-          {!!config.isInitialDropdown && (
+          {!!config?.isInitialDropdown && (
             <div>
               {!!config?.showTitle && <Title text={config?.title} />}
               <Filters style={{ marginTop: "1rem" }}>

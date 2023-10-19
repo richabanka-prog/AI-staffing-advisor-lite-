@@ -47,7 +47,7 @@ export const ChartContainer = styled.div`
 
   .chart-container {
     position: relative;
-    z-index: 1;
+    z-index: 0;
   }
 `;
 export const Circle = styled.div`

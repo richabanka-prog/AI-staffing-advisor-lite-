@@ -68,7 +68,7 @@ const JobCompensation = ({ data, config }) => {
           <EmptyText />
         </EmptyContainer>
       )}
-      {!isSalaryDataAvailable && (
+      {!isSalaryDataAvailable && !!data?.length && (
         <EmptyContainer>
           <Text>
             Salary details are unavailable for all{" "}
@@ -78,7 +78,7 @@ const JobCompensation = ({ data, config }) => {
           </Text>
         </EmptyContainer>
       )}
-      {!!chartOptions && isSalaryDataAvailable && (
+      {!!chartOptions && isSalaryDataAvailable && !!data?.length && (
         <HighchartsReact highcharts={Highcharts} options={chartOptions} />
       )}
     </JobCompensationContainer>

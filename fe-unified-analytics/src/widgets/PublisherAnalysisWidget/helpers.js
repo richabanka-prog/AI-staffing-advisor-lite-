@@ -26,7 +26,7 @@ export const parseData = (
   config = {},
   initialDropdownSelectedOption
 ) => {
-  if (config.isInitialDropdown) {
+  if (config?.isInitialDropdown) {
     const initialDropdownSelectedData = data.find(
       (dataObj) =>
         dataObj[config.dimensionKey]?.value ===
