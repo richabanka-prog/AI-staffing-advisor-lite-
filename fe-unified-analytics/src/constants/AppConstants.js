@@ -946,7 +946,7 @@ export const JOB_COMPENSATION_CONFIG_HOME = {
   title: "Compensations",
   viewMore: true,
   viewMoreDbKey: "jobCompensation",
-  viewMoreLink : '/job-compensation',
+  viewMoreLink: '/job-compensation',
   viewMorePageTitle: 'Job compensation'
 };
 
@@ -1182,13 +1182,13 @@ export const SOURCE_WISE_FILTER_CONFIG = {
   groupedFilters: true,
   filtersToUpdate: [
     {
-      name: "combined_view.stats_source",
+      name: "source",
     },
     {
-      name: "combined_view.compare_by",
+      name: "compareBy",
     },
     {
-      name: "combined_view.parameter_1",
+      name: "metric",
     },
   ],
   defaultFilters: [
