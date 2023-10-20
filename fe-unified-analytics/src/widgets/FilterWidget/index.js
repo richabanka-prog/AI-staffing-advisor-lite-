@@ -344,9 +344,6 @@ const FilterWidget = ({
                   )}
                 </Droppable>
               </DragDropContext>
-              {
-                config?.groupSeparator && <BlankLine />
-              }
             </GroupContainer>
           ))}
         {!!filteredData?.length && !filterGroups && !!config?.options && (

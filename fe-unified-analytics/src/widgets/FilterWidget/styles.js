@@ -34,8 +34,12 @@ export const GroupContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--cool-gray-300, #e2e8f0);
+  
+  &:last-child {
+    border-bottom: none;
+  }
 `;
 export const GroupTitle = styled.div`
   font-size: 1rem;
@@ -43,7 +47,6 @@ export const GroupTitle = styled.div`
   color: var(--plain-gray-800, #252f3f);
   font-style: normal;
   font-weight: 500;
-  line-height: 1.8rem;
 `;
 export const Options = styled.div`
   display: flex;

@@ -30,10 +30,13 @@ export const Table = styled.div`
     word-break: break-all;
   }
 
+  td:last-child {
+    padding-right: 1.3rem;
+  }
+
   thead tr > :first-child {
     background: #f9fafb;
     position: sticky;
-    // z-index: 3;
     left: 0;
     top: 0;
   }
@@ -41,7 +44,6 @@ export const Table = styled.div`
   tbody tr > :first-child {
     background: #fff;
     position: sticky;
-    // z-index: 1;
     left: 0;
   }
 
