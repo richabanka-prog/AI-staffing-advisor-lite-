@@ -24,6 +24,7 @@ const ViewMore = ({
   dbDetails,
   lookerFilter,
   advancedFilters,
+  isFullPage = false,
 }) => {
   const [dashboard, setDashboard] = useState(null);
   const [lookerFilters, setLookerFilters] = useState(null);
@@ -209,7 +210,7 @@ const ViewMore = ({
 
   return (
     <ViewMoreContainer>
-      <FilterContainer setupDone={isDbSetupDone}>
+      <FilterContainer isFullPage={isFullPage} setupDone={isDbSetupDone}>
         {!!filterData && (
           <FilterWidget
             data={filterData}
@@ -220,7 +221,7 @@ const ViewMore = ({
           />
         )}
       </FilterContainer>
-      <ViewMoreDBContainer>
+      <ViewMoreDBContainer isFullPage={isFullPage} >
         {!isDbSetupDone && (
           <LoaderContainer>
             <Loader size="medium" />

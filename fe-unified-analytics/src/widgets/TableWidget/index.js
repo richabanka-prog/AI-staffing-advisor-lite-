@@ -235,11 +235,10 @@ const TableWidget = ({
         row["inbound_norm_jobs.avg_median_market_rate"]["value"];
       if (!medianCompensation) return null;
       return (
-        <div className="Table__text">
+        <div className="Table__text link" >
           <Icon
             name="link"
             alt="link"
-            style={{ cursor: "pointer" }}
             onClick={() => handleLinkClick({ row, value, currency })}
           />
         </div>
@@ -254,7 +253,7 @@ const TableWidget = ({
 
     if (type === "compensationDifference")
       return (
-        <div className="Table__text">
+        <div className="Table__text" style={{textAlign: 'center',display: 'block', width: '100%'}}>
           <DifferenceFromMedian value={value} />
         </div>
       );

@@ -24,11 +24,10 @@ export const Table = styled.div`
   td {
     border: 1px solid #edf2f7;
     text-align: left;
-    padding: 0.7rem 0.5rem;
+    padding: 0.7rem 0.5rem 0.7rem 1.4rem;
     min-width: 8rem;
-    height: 3rem;
-    text-indent: 12px;
-    white-space: nowrap;
+    max-width: 20rem;
+    word-break: break-all;
   }
 
   thead tr > :first-child {
@@ -61,6 +60,16 @@ export const Table = styled.div`
     color: #374151;
     font-size: 0.9rem;
     font-weight: 400;
+  }
+
+  .link {
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+
+    &:hover, &:active {
+      opacity: 1; 
+    }
   }
 
   .right-aligned {

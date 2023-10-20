@@ -8,7 +8,7 @@ import {
 } from "./styles";
 
 import ViewMore from "../ViewMore";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Icon, Title } from "../common";
 
 const ViewMoreFullPage = ({
@@ -17,12 +17,8 @@ const ViewMoreFullPage = ({
   lookerFilter,
   advancedFilters,
 }) => {
-  const location = useLocation();
   let navigate = useNavigate();
   let [searchParams, setSearchParams] = useSearchParams();
-
-  const title = location.state?.title;
-
   const handleNavigateToHome = () => {
     const params = Object.fromEntries([...searchParams]);
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
@@ -39,7 +35,7 @@ const ViewMoreFullPage = ({
           <Icon name="arrowCircleLeft" /> <HomeButtomText>Home</HomeButtomText>
         </HomeButtonLink>
         <Title
-          text={title}
+          text={"Job Compensation"}
           styles={{
             color: "var(--gray-900, #101828)",
             fontSize: "1.25rem",
@@ -54,6 +50,7 @@ const ViewMoreFullPage = ({
         dbDetails={dbDetails}
         lookerFilter={lookerFilter}
         advancedFilters={advancedFilters}
+        isFullPage={true}
       />
     </ViewMoreFullPageContainer>
   );

@@ -20,7 +20,6 @@ import {
 
 import Title from "../../components/common/Title";
 import EmptyText from "../../components/common/EmptyText";
-import { onViewMore } from "../../Filters";
 import DetailedInsights from "../../components/common/DetailedInsights";
 
 HighchartsAccessibility(Highcharts);

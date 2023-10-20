@@ -104,8 +104,9 @@ export const constructChartOptions = (data) => {
             color: COLORS[0],
             dataLabels: {
               enabled: true,
-              format: "{point.name}<br>{point.sum}",
-              x: 50,
+              format:
+                "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>{point.name}</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>{point.sum}</div>",
+              x: 60,
             },
           },
           {
@@ -113,7 +114,8 @@ export const constructChartOptions = (data) => {
             color: COLORS[1],
             dataLabels: {
               enabled: true,
-              format: "{point.name}<br>{point.sum}",
+              format:
+                "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>{point.name}</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>{point.sum}</div>",
               x: 50,
             },
           },
@@ -122,8 +124,9 @@ export const constructChartOptions = (data) => {
             color: COLORS[2],
             dataLabels: {
               enabled: true,
-              format: "{point.name}<br>{point.sum}",
-              x: 70,
+              format:
+                "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>{point.name}</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>{point.sum}</div>",
+              x: 60,
             },
           },
           {
@@ -131,7 +134,8 @@ export const constructChartOptions = (data) => {
             color: COLORS[3],
             dataLabels: {
               enabled: true,
-              format: "{point.name}<br>{point.sum}",
+              format:
+                "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>{point.name}</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>{point.sum}</div>",
               x: 50,
             },
           },
@@ -140,7 +144,8 @@ export const constructChartOptions = (data) => {
             color: COLORS[4],
             dataLabels: {
               enabled: true,
-              format: "{point.name}<br>{point.sum}",
+              format:
+                "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>{point.name}</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>{point.sum}</div>",
               x: 50,
             },
           },
@@ -149,7 +154,8 @@ export const constructChartOptions = (data) => {
             color: COLORS[5],
             dataLabels: {
               enabled: true,
-              format: "{point.name}<br>{point.sum}",
+              format:
+                "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>{point.name}</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>{point.sum}</div>",
               x: 50,
             },
           },
@@ -187,7 +193,7 @@ export const constructChartOptions = (data) => {
             color: {
               linearGradient: { x1: 0, x2: 1, y1: 0, y2: 0 },
               stops: [
-                [0, "rgba(116, 116, 116, 0.15)"],
+                [0, "rgba(191, 191, 191, 0.15)"],
                 [1, "rgba(248, 183, 136, 0.15)"],
               ],
             },
@@ -199,7 +205,7 @@ export const constructChartOptions = (data) => {
             color: {
               linearGradient: { x1: 0, x2: 1, y1: 0, y2: 0 },
               stops: [
-                [0, "rgba(116, 116, 116, 0.15)"],
+                [0, "rgba(191, 191, 191, 0.15)"],
                 [1, "rgba(127, 196, 133, 0.15)"],
               ],
             },
@@ -211,7 +217,7 @@ export const constructChartOptions = (data) => {
             color: {
               linearGradient: { x1: 0, x2: 1, y1: 0, y2: 0 },
               stops: [
-                [0, "rgba(116, 116, 116, 0.15)"],
+                [0, "rgba(191, 191, 191, 0.15)"],
                 [1, "rgba(248, 183, 136, 0.15)"],
               ],
             },

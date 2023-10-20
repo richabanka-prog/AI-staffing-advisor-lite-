@@ -300,9 +300,6 @@ function MainApp() {
         navigate({
           pathname: event.data?.payload?.route,
           search: urlSearchParams,
-          state: {
-            title : event.data?.payload?.title
-          }
         });
       }
       if (event.data?.type === "filter") {
