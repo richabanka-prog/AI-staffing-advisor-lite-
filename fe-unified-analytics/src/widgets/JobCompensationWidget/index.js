@@ -31,7 +31,7 @@ const JobCompensation = ({ data, config, onViewMore }) => {
       return false;
     }
 
-    const jobCompensationData = data[0];
+    const jobCompensationData = data?.[0];
     const totalJobsData = getCompensationData(jobCompensationData, JOBS);
     const jobsWithNoSalaryData = getCompensationData(
       jobCompensationData,

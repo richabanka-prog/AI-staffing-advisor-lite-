@@ -67,21 +67,30 @@ looker.plugins.visualizations.add({
     // let firstRow = data[0];
     // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
     console.log("data publisher analysis >>>>>>", data);
-    let filters = null;
+    let config = null;
     if (config.filtersConfig) {
-      filters = JSON.parse(config.filtersConfig);
+      config = JSON.parse(config.filtersConfig);
     }
-    console.log("filter", filters);
+    console.log("config publisher analysis", config);
 
-    console.log("queryResponse", queryResponse);
+    console.log("queryResponse publisher analysis", queryResponse);
+
+    let filter= null;
+    if (queryResponse?.applied_filters) {
+      filter = queryResponse.applied_filters?.[config.filterTargetKey]?.[
+        config.filterValueKey
+      ]
+    }
 
     let updatedData = data;
 
     if (config.addTotalRowInData) {
-      updatedData.push({
+      updatedData.unshift({
         ...queryResponse.totals_data,
-        [config.dimensionKey]: "All Options",
+        [config.dimensionKey]: config?.selectAllOptionNames?.[filter],
       });
+
+      console.log('updatedData', updatedData);
     }
 
     // Finally update the state with our new data
@@ -91,7 +100,7 @@ looker.plugins.visualizations.add({
         <GlobalStyle />
         <PublisherAnalysisWidget
           data={updatedData}
-          config={filters}
+          config={config}
           onViewMore={onViewMore}
         />
       </div>,

@@ -1073,6 +1073,8 @@ export const JOB_COMPENSATION_COMPENSATION_VS_PERFORMANCE_VIEW_MORE_CONFIG = {
   isJobPerformancePieChart: true,
   valueKey2: 'value2',
   dimensionKey: 'inbound_norm_jobs_and_stats.selected_dimension',
+  filterTargetKey: 'inbound_norm_jobs_and_stats.select_dimension',
+  filterValueKey: 'value',
   legends: [
     {
       name: "Normal range",
@@ -1096,6 +1098,14 @@ export const JOB_COMPENSATION_COMPENSATION_VS_PERFORMANCE_VIEW_MORE_CONFIG = {
     },
   ],
   isInitialDropdown: true,
+  selectAllOptionNames : {
+    'Category': 'All Categories',
+    'City': 'All Cities',
+    'Country': 'All Countries',
+    'State': 'All States',
+    'Campaign': 'All Campaigns',
+    'Job group': 'All Job Groups'
+  },
   options: [
     {
       key: "inbound_norm_jobs_and_stats.CPA",

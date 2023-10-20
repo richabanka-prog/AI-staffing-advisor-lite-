@@ -78,8 +78,7 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
       column: {
         stacking: "percent",
         dataLabels: {
-          enabled: true,
-          format: "{point.percentage:.0f}%",
+          enabled: false,
         },
         pointWidth: 20,
         pointPadding: 100,

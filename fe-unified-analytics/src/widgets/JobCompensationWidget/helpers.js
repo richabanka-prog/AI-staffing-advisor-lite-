@@ -28,7 +28,7 @@ const COMPENSATION_DATA_KEYS = {
 };
 
 export const getCompensationData = (data, key, property = "value") => {
-  const compensationData = data[COMPENSATION_DATA_KEYS[key]]?.[property];
+  const compensationData = data?.[COMPENSATION_DATA_KEYS[key]]?.[property];
   return compensationData;
 };
 
