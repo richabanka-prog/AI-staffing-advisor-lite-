@@ -1,9 +1,5 @@
 import React, { useEffect, useMemo, useState, useRef } from "react";
 import {
-  Navigate,
-  Route,
-  Routes,
-  useNavigate,
   useSearchParams,
 } from "react-router-dom";
 import {
@@ -80,8 +76,6 @@ function Analytics({
   setAdvancedFilters
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
-
-  let navigate = useNavigate();
 
   const [selectedDate, setSelectedDate] = useState(null);
   const [isDialogOpen, toggleDialog] = useState(false);
@@ -238,23 +232,6 @@ function Analytics({
       toggleJobDialog(true);
     }
   }, [jobGroupDetails]);
-
-  useEffect(() => {
-    window.onmessage = (event) => {
-      if (event.data?.type === "viewMoreLink") {
-        console.log("View more link", event.data);
-        const params = Object.fromEntries([...searchParams]);
-        const urlSearchParams = "?" + new URLSearchParams(params).toString();
-        navigate({
-          pathname: event.data?.route,
-          search: urlSearchParams,
-        });
-      }
-    };
-    return () => {
-      window.onmessage = null;
-    };
-  }, [navigate, searchParams]);
 
   if (!embedURL) return null;
 
