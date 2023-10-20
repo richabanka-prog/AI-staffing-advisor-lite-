@@ -122,7 +122,7 @@ export const getChartDataOptions = ({
         data: [
           avgMinMarketCompensation,
           avgMedianCompensation,
-          avgMaxMarketCompensation,
+          value > avgMaxMarketCompensation ? value : avgMaxMarketCompensation,
         ],
         visible: false,
       },
