@@ -3,13 +3,12 @@ import { Navigate, Route, Routes } from "react-router-dom";
 
 import { MainContentContainer } from "./styles";
 
-import ViewMore from "../ViewMore";
-
 import {
   DASHBOARD_MAP,
   JOB_COMPENSATION_CONFIG_HOME,
 } from "../../constants/AppConstants";
 import Analytics from "../../pages/Analytics";
+import ViewMoreFullPage from "../ViewMoreFullPage";
 
 function MainContent({
   embedURL,
@@ -34,7 +33,7 @@ function MainContent({
         <Route
           path="/job-compensation"
           element={
-            <ViewMore
+            <ViewMoreFullPage
               lookerFilter={lookerFilter}
               dashboards={dashboards}
               dbDetails={
