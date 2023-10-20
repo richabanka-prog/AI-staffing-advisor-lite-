@@ -85,7 +85,7 @@ looker.plugins.visualizations.add({
 
     let updatedData = data;
 
-    if (config.addTotalRowInData) {
+    if (filters.addTotalRowInData) {
       updatedData.unshift({
         ...queryResponse.totals_data,
         [config.dimensionKey]: config?.selectAllOptionNames?.[filter],
