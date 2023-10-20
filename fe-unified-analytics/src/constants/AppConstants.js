@@ -1146,8 +1146,6 @@ export const SOURCE_WISE_TABLE_CONFIG = {
   fillEmptyRows: true,
   dynamicColumns: true,
   dynamicRows: false,
-  // currencyTargetKey: "view_normalised_tracking_event.currency",
-  // currencyValueKey: "value",
   columns: [
     {
       title: "$$1",
@@ -1340,7 +1338,7 @@ export const DASHBOARD_MAP = {
   sourceWise: {
     title: "Source wise",
     dashboardKey: "sourceWise",
-    filterConfigKey: "source_wise",
+    filterConfigKey: "source^_wise",
     filtersConfig: SOURCE_WISE_FILTER_CONFIG
   }
 };
