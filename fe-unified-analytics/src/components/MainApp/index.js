@@ -68,8 +68,6 @@ function MainApp() {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation()
 
-  let navigate = useNavigate();
-
   const prevLocation = usePrevLocation(location)
   const [embedURL, setEmbedURL] = useState("");
   const [hierarchyData, setHierarchyData] = useState(null);
@@ -358,15 +356,6 @@ function MainApp() {
           }
         }
       }
-      if (event.data?.type === "viewMoreLink") {
-        console.log("View more link", event.data);
-        const params = Object.fromEntries([...searchParams]);
-        const urlSearchParams = "?" + new URLSearchParams(params).toString();
-        navigate({
-          pathname: event.data?.route,
-          search: urlSearchParams,
-        });
-      }
     };
     return () => {
       window.onmessage = null;
@@ -393,11 +382,6 @@ function MainApp() {
               showPublisherFilter={showPublisherFilter}
               hierarchyData={hierarchyData}
               embedUrl={embedURL}
-            />} />
-            <Route path="/job-compensation" element={<ViewMore
-              lookerFilter={lookerFilter}
-              dashboards={dashboards}
-              dbDetails={DASHBOARD_MAP[JOB_COMPENSATION_CONFIG_HOME.viewMoreDbKey]}
             />} />
             <Route path="/*" exact element={<MainContent
               embedURL={embedURL}
