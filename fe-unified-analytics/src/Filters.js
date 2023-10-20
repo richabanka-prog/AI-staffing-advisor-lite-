@@ -54,11 +54,11 @@ export const onClickJobCompareLink = (payload) => {
   window.parent.parent.postMessage(eventData, "*");
 }
 
-export const onViewMoreLink = (route) => {
+export const onViewMoreLink = (payload) => {
   const eventData = {
     type: "viewMoreLink",
-    route,
+    payload,
   };
-  console.log("Opening view more link for ", route);
+  console.log("Opening view more link for ", payload);
   window.parent.parent.postMessage(eventData, "*");
 };

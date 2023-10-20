@@ -58,7 +58,14 @@ const JobCompensation = ({ data, config, onViewMore }) => {
       <HeaderContainer>
         {!!config?.showTitle && <Title text={config.title} />}
         {!!config?.viewMore && !!chartOptions && !!data?.length && (
-          <Link onClick={() => onViewMore(config?.viewMoreLink)}>
+          <Link
+            onClick={() =>
+              onViewMore({
+                route: config?.viewMoreLink,
+                title: config?.viewMoreTitle,
+              })
+            }
+          >
             <DetailedInsights />
           </Link>
         )}

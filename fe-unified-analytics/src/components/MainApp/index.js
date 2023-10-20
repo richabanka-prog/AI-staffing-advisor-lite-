@@ -67,6 +67,7 @@ const usePrevLocation = (location) => {
 function MainApp() {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation()
+  let navigate = useNavigate();
 
   const prevLocation = usePrevLocation(location)
   const [embedURL, setEmbedURL] = useState("");
@@ -291,6 +292,18 @@ function MainApp() {
         console.log("View more", event.data);
         setViewMoreDb(event.data?.widget);
         // toggleDialog(true);
+      }
+      if (event.data?.type === "viewMoreLink") {
+        console.log("View more link", event.data);
+        const params = Object.fromEntries([...searchParams]);
+        const urlSearchParams = "?" + new URLSearchParams(params).toString();
+        navigate({
+          pathname: event.data?.payload?.route,
+          search: urlSearchParams,
+          state: {
+            title : event.data?.payload?.title
+          }
+        });
       }
       if (event.data?.type === "filter") {
         let agencyId, clientId, campaignId, jobGroupId, jobGroupName;
