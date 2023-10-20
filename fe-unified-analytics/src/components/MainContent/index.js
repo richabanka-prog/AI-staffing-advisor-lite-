@@ -48,7 +48,7 @@ function MainContent({
     return () => {
       window.onmessage = null;
     };
-  }, [navigate, searchParams]);
+  });
 
   return (
     <MainContentContainer>
