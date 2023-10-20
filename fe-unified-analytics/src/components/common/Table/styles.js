@@ -68,6 +68,7 @@ export const Table = styled.div`
     cursor: pointer;
     opacity: 0.5;
     transition: opacity 0.3s;
+    text-align: center;
 
     &:hover, &:active {
       opacity: 1; 

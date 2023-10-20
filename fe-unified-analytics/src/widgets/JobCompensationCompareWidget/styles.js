@@ -21,6 +21,7 @@ export const HeaderContainer = styled.div`
 export const LegendsContainer = styled.div`
   display: flex;
   justify-content: center;
+  margin-bottom: 0.75rem;
 
   .legend-div {
     display: flex;

@@ -959,7 +959,7 @@ export const JOB_COMPENSATION_FILTER_CONFIG = {
   filterValueKey: "value",
   filtersToUpdate: [
     {
-      name: "selectedDimension",
+      name: "selectDimension",
     },
   ],
   defaultFilters: [

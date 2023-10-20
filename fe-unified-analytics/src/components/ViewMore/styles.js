@@ -66,7 +66,8 @@ export const FilterContainer = styled.div`
 export const ViewMoreDBContainer = styled.div`
   width: ${(props) => (props.isFullPage ? "85%" : "80%")};
   flex: 1;
-  margin-left: calc(20% + 0.6rem);
+  margin-left: ${(props) =>
+    props.isFullPage ? "calc(15% + 0.6rem)" : "calc(20% + 0.6rem)"};
   overflow-y: scroll;
 `;
 export const ViewMoreDb = styled.div`
