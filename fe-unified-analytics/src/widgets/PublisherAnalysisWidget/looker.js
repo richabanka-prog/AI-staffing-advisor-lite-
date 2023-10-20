@@ -78,8 +78,8 @@ looker.plugins.visualizations.add({
 
     let filter= null;
     if (queryResponse?.applied_filters) {
-      filter = queryResponse.applied_filters?.[config.filterTargetKey]?.[
-        config.filterValueKey
+      filter = queryResponse.applied_filters?.[filters.filterTargetKey]?.[
+        filters.filterValueKey
       ]
     }
 
