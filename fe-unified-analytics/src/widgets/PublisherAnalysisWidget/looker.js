@@ -48,7 +48,6 @@ looker.plugins.visualizations.add({
     // Clear any errors from previous updates
     this.clearErrors();
 
-    console.log("filters", config);
     // Throw some errors and exit if the shape of the data isn't what this chart needs
     if (queryResponse.fields.dimensions.length == 0) {
       // this.addError({ title: "No Dimensions", message: "This chart requires dimensions." });
@@ -67,10 +66,12 @@ looker.plugins.visualizations.add({
     // let firstRow = data[0];
     // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
     console.log("data publisher analysis >>>>>>", data);
-    let config = null;
+    let filters = null;
     if (config.filtersConfig) {
-      config = JSON.parse(config.filtersConfig);
+      filters = JSON.parse(config.filtersConfig);
     }
+    console.log("filter publisher analysis", filters);
+
     console.log("config publisher analysis", config);
 
     console.log("queryResponse publisher analysis", queryResponse);
@@ -100,7 +101,7 @@ looker.plugins.visualizations.add({
         <GlobalStyle />
         <PublisherAnalysisWidget
           data={updatedData}
-          config={config}
+          config={filters}
           onViewMore={onViewMore}
         />
       </div>,
