@@ -155,7 +155,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
                 {!!config?.optionSelection ? "Plot ratio" : ratioText}
               </Label>
             )}
-            {!config?.viewMore && !!config?.legends && (
+            {!config?.viewMore && (
               <Label>
                 Zoom in the chart by dragging in the plot area. Hold down shift
                 key to pan

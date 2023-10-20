@@ -80,7 +80,6 @@ export const constructChartOptions = (data, currencyKey, metric) => {
     },
     tooltip: {
       shared: true,
-      // crosshairs: true,
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
@@ -113,6 +112,9 @@ export const constructChartOptions = (data, currencyKey, metric) => {
       name: d.source,
       fillColor: d.color,
       color: d.color,
+      marker: {
+        enabled: false
+      },
       data: d.metrics.map((metric) => ({
         y: metric.value,
         x: Date.parse(metric.date.value),
