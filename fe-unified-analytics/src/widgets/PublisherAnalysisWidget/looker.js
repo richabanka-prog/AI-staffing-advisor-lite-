@@ -70,7 +70,7 @@ looker.plugins.visualizations.add({
     if (config.filtersConfig) {
       filters = JSON.parse(config.filtersConfig);
     }
-    console.log("filter publisher analysis", filters);
+    console.log("filters publisher analysis", filters);
 
     console.log("config publisher analysis", config);
 
@@ -83,12 +83,16 @@ looker.plugins.visualizations.add({
       ]
     }
 
+    console.log("filter publisher analysis", filter);
+
     let updatedData = data;
 
     if (filters.addTotalRowInData) {
       updatedData.unshift({
         ...queryResponse.totals_data,
-        [config.dimensionKey]: config?.selectAllOptionNames?.[filter],
+        [filters.dimensionKey]: {
+          value: filters?.selectAllOptionNames?.[filter],
+        },
       });
 
       console.log('updatedData', updatedData);
