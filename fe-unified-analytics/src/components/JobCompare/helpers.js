@@ -7,43 +7,64 @@ export const getChartDataOptions = ({
 }) => {
   const POINTS_IN_INTERVAL = 5;
 
+  const LABELS = [
+    "Low <br/>(25% below median)",
+    "Median",
+    "High <br/>(25% above median)",
+  ];
+
+  const data = [
+    avgMedianCompensation,
+    avgMinMarketCompensation,
+    avgMaxMarketCompensation,
+  ];
+
   return {
     chart: {
       margin: [50, 0, 50, 50],
       events: {
         load: function () {
-          this.series[0].data.forEach(function (point, i) {
-            const labels = [
-              "",
-              "",
-              "Low <br/>(25% below median)",
-              "",
-              "Median",
-              "",
-              "High <br/>(25% above median)",
-              "",
-              "",
-            ];
+          const seriesData = this.series[0].data;
+          let currentLabelIndex = 0; // Start with the first label
+          let labelAssigned = false;
+
+          for (let i = 0; i < seriesData.length; i++) {
+            const point = seriesData[i];
             if (i % POINTS_IN_INTERVAL === 0) {
-              point.update({
-                color: "black",
-                dataLabels: {
-                  enabled: true,
-                  format: labels[Math.floor(i / POINTS_IN_INTERVAL)],
-                  overflow: "justify", // Prevent label overflow
-                  crop: true, // Crop labels within the chart area
-                  style: {
-                    fontSize: "13px",
-                    color: "#000", // Set label text color
+              const xValue = point.x;
+
+              if (!labelAssigned && xValue >= data[currentLabelIndex]) {
+                point.update({
+                  color: "black",
+                  dataLabels: {
+                    enabled: true,
+                    format: LABELS[currentLabelIndex],
+                    overflow: "none",
+                    crop: false,
+                    y: -2,
+                    style: {
+                      fontSize: "13px",
+                    },
                   },
-                  align: "center", // Adjust alignment as needed
-                  verticalAlign: "top", // Adjust vertical alignment as needed
-                  x: 0, // Adjust horizontal positioning
-                  y: 0, // Adjust vertical positioning
-                },
-              });
+                });
+                labelAssigned = true;
+              } else {
+                point.update({
+                  dataLabels: {
+                    enabled: false,
+                  },
+                });
+              }
+
+              if (
+                xValue >= data[currentLabelIndex] &&
+                currentLabelIndex < data.length - 1
+              ) {
+                currentLabelIndex++;
+                labelAssigned = false; // Reset the labelAssigned flag
+              }
             }
-          });
+          }
         },
       },
     },
@@ -53,7 +74,10 @@ export const getChartDataOptions = ({
     },
     xAxis: {
       alignTicks: false,
-      max: value > avgMaxMarketCompensation ? value * 1.25 : avgMaxMarketCompensation * 1.25,
+      max:
+        value > avgMaxMarketCompensation
+          ? value * 1.25
+          : avgMaxMarketCompensation * 1.25,
       startOnTick: true, // Start the axis on a tick
       plotLines: [
         {
@@ -79,8 +103,8 @@ export const getChartDataOptions = ({
       ],
       labels: {
         formatter: function () {
-          if(this.value < 0) {
-            return ''
+          if (this.value < 0) {
+            return "";
           }
 
           let value = this.value;
@@ -123,11 +147,7 @@ export const getChartDataOptions = ({
         },
       },
       {
-        data: [
-          avgMinMarketCompensation,
-          avgMedianCompensation,
-          avgMaxMarketCompensation,
-        ],
+        data,
         visible: false,
       },
     ],
