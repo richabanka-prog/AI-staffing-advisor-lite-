@@ -43,7 +43,7 @@ export const parseData = (
     }));
   }
 
-  return data.sort((a, b) => b[sortKey].value - a[sortKey].value);
+  return data.sort((a, b) => b?.[sortKey]?.value - a?.[sortKey]?.value);
 };
 
 export const getLegends = (data, nameKey, valueKey, valueKey2, config) => {
