@@ -136,7 +136,7 @@ export const constructChartOptions = (data) => {
               enabled: true,
               format:
                 "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>{point.name}</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>{point.sum}</div>",
-              x: 50,
+              x: -70,
             },
           },
           {
@@ -146,7 +146,7 @@ export const constructChartOptions = (data) => {
               enabled: true,
               format:
                 "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>{point.name}</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>{point.sum}</div>",
-              x: 50,
+              x: -96,
             },
           },
           {
@@ -156,8 +156,8 @@ export const constructChartOptions = (data) => {
               enabled: true,
               format:
                 "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>{point.name}</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>{point.sum}</div>",
-              x: 50,
-            },
+                x: -70,
+              },
           },
         ],
 

@@ -27,6 +27,9 @@ export const parseData = (
   initialDropdownSelectedOption
 ) => {
   if (config?.isInitialDropdown) {
+
+    console.log('initialDropdownSelectedOption.display',initialDropdownSelectedOption);
+
     const initialDropdownSelectedData = data.find(
       (dataObj) =>
         dataObj[config.dimensionKey]?.value ===
@@ -89,7 +92,7 @@ export const generateCircles = (data, key, currencyKey) => {
       )),
     ];
   }
-  const sorted = data.sort((a, b) => a[key].value - b[key].value);
+  const sorted = data.sort((a, b) => a?.[key]?.value - b?.[key]?.value);
   const max = sorted[sorted.length - 1][key].value || 0;
   const chunk = max / 5;
   return Array.from({ length: 5 }).map((_, index) => (
@@ -129,7 +132,7 @@ export const constructChart = (
     return null;
   }
   const sortedByKey2 = [...data].sort(
-    (a, b) => a[valueKey2].value - b[valueKey2].value
+    (a, b) => a?.[valueKey2]?.value - b?.[valueKey2]?.value
   );
   const max = sortedByKey2[sortedByKey2.length - 1][valueKey2].value || 0;
   const chunk = max / 5;

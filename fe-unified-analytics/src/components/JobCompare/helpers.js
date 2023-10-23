@@ -63,6 +63,14 @@ export const getChartDataOptions = ({
               }
             }
           }
+
+          const extremeValuesObj = this.xAxis[0].getExtremes();
+          const maxValue = value > data[2] ? value : data[2];
+          if (extremeValuesObj.dataMax < maxValue) {
+            extremeValuesObj.max = maxValue * 1.1;
+          }
+
+          this.xAxis[0].setExtremes(extremeValuesObj.min, extremeValuesObj.max);
         },
       },
     },
@@ -71,11 +79,8 @@ export const getChartDataOptions = ({
       enabled: false,
     },
     xAxis: {
+      min: 0,
       alignTicks: false,
-      max:
-        value > data[2]
-          ? value * 1.25
-          : data[2] * 1.25,
       startOnTick: true, // Start the axis on a tick
       plotLines: [
         {
@@ -87,10 +92,10 @@ export const getChartDataOptions = ({
               return `<div style="z-index: 200;color: var(--plain-gray-500, #6B7280);font-size: 1rem;font-style: normal;font-weight: 400;max-width: 250px">Your job lies here</div>`;
             },
             useHTML: false,
-            x: value < avgMedianCompensation ? 20 : -20,
+            x: value < avgMedianCompensation ? 20 : -10,
             align: value < avgMedianCompensation ? "left" : "right",
             rotation: 0,
-            y: 10,
+            y: 0,
             verticalAlign: "top",
             style: {
               color: "white",
