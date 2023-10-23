@@ -168,7 +168,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
             <div>
               {!!config?.showTitle && <Title text={config?.title} />}
               <Filters style={{ marginTop: "1rem" }}>
-                <Dropdown
+                {!!data && !!data?.length && <Dropdown
                   options={initialDropdownOptions}
                   idKey="label"
                   valueKey="label"
@@ -178,7 +178,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
                   }
                   customOptionStyle={CUSTOM_OPTION_STYLE}
                   className="Initial__dropdown"
-                />
+                /> }
                 {!!config?.optionSelection && (
                   <Dropdown
                     options={config?.options}

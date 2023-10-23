@@ -53,7 +53,7 @@ export const getChartDataOptions = ({
     },
     xAxis: {
       alignTicks: false,
-      min: 0, // Set the minimum value to zero
+      max: value > avgMaxMarketCompensation ? value * 1.1 : avgMaxMarketCompensation * 1.1,
       startOnTick: true, // Start the axis on a tick
       plotLines: [
         {
@@ -79,6 +79,10 @@ export const getChartDataOptions = ({
       ],
       labels: {
         formatter: function () {
+          if(this.value < 0) {
+            return ''
+          }
+
           let value = this.value;
           let suffix = "";
 
@@ -122,7 +126,7 @@ export const getChartDataOptions = ({
         data: [
           avgMinMarketCompensation,
           avgMedianCompensation,
-          value > avgMaxMarketCompensation ? value : avgMaxMarketCompensation,
+          avgMaxMarketCompensation,
         ],
         visible: false,
       },
