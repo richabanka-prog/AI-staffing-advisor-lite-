@@ -14,9 +14,9 @@ export const getChartDataOptions = ({
   ];
 
   const data = [
+    avgMedianCompensation * 0.75,
     avgMedianCompensation,
-    avgMinMarketCompensation,
-    avgMaxMarketCompensation,
+    avgMedianCompensation * 1.25,
   ];
 
   return {
