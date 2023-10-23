@@ -75,9 +75,9 @@ export const getChartDataOptions = ({
     xAxis: {
       alignTicks: false,
       max:
-        value > avgMaxMarketCompensation
+        value > data[2]
           ? value * 1.25
-          : avgMaxMarketCompensation * 1.25,
+          : data[2] * 1.25,
       startOnTick: true, // Start the axis on a tick
       plotLines: [
         {
