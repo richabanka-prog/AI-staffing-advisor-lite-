@@ -71,10 +71,10 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
           return null;
         }
 
-        const valueKey1 = compareOption.key;
-        const valueKey2 = "dimensionValue";
-        const display1 = compareOption.display;
-        const display2 = initialDropdownSelectedOption?.label;
+        const valueKey1 = "dimensionValue";
+        const valueKey2 = compareOption.key;
+        const display1 = initialDropdownSelectedOption?.label;
+        const display2 = compareOption.display;
         const parsedData = parseData(
           data,
           valueKey2,
@@ -91,7 +91,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
           config.publisherTargetKey,
           currencyKey
         );
-        const circles = generateCircles(parsedData, valueKey1, currencyKey);
+        const circles = generateCircles(parsedData, valueKey2, currencyKey);
         const legends = getLegends(
           data,
           config.publisherTargetKey,

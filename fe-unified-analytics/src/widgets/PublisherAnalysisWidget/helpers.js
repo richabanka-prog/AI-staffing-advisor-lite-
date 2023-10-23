@@ -134,7 +134,7 @@ export const constructChart = (
   const sortedByKey2 = [...data].sort(
     (a, b) => a?.[valueKey2]?.value - b?.[valueKey2]?.value
   );
-  const max = sortedByKey2[sortedByKey2.length - 1][valueKey2].value || 0;
+  const max = sortedByKey2?.[sortedByKey2.length - 1]?.[valueKey2]?.value || 0;
   const chunk = max / 5;
   const circles = Array.from({ length: 5 })
     .map((_, index) => index * chunk)
