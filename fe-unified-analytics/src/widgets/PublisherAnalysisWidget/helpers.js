@@ -27,8 +27,10 @@ export const parseData = (
   initialDropdownSelectedOption
 ) => {
   if (config?.isInitialDropdown) {
-
-    console.log('initialDropdownSelectedOption.display',initialDropdownSelectedOption);
+    console.log(
+      "initialDropdownSelectedOption.display",
+      initialDropdownSelectedOption
+    );
 
     const initialDropdownSelectedData = data.find(
       (dataObj) =>
@@ -36,7 +38,7 @@ export const parseData = (
         initialDropdownSelectedOption.display
     );
 
-    return config.legends.map((dataObj) => ({
+    const parsedData = config.legends.map((dataObj) => ({
       key: dataObj.key,
       [config.publisherTargetKey]: {
         value: dataObj.name,
@@ -44,7 +46,13 @@ export const parseData = (
       dimensionValue: initialDropdownSelectedData?.[dataObj.key],
       ...initialDropdownSelectedData,
     }));
+
+    console.log("parsedData", parsedData);
+
+    return parsedData;
   }
+
+  console.log("data sortKey", data, sortKey);
 
   return data.sort((a, b) => b?.[sortKey]?.value - a?.[sortKey]?.value);
 };
@@ -78,6 +86,8 @@ const getCircleText = (item, key, currencyKey) => {
 };
 
 export const generateCircles = (data, key, currencyKey) => {
+  console.log("data, key, currencyKey", data, key, currencyKey);
+
   if (isNullData(data, key)) {
     return [
       ...Array.from({ length: 5 }).map((_, index) => (
@@ -131,6 +141,24 @@ export const constructChart = (
   if (data.every((item) => item[valueKey1] === null)) {
     return null;
   }
+
+  console.log(
+    `data,
+  display1,
+  display2,
+  valueKey1,
+  valueKey2,
+  publisherKey,
+  currencyKey`,
+    data,
+    display1,
+    display2,
+    valueKey1,
+    valueKey2,
+    publisherKey,
+    currencyKey
+  );
+
   const sortedByKey2 = [...data].sort(
     (a, b) => a?.[valueKey2]?.value - b?.[valueKey2]?.value
   );
