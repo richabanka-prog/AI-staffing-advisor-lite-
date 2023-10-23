@@ -107,6 +107,7 @@ looker.plugins.visualizations.add({
           data={updatedData}
           config={filters}
           onViewMore={onViewMore}
+          filter={filter}
         />
       </div>,
       this._textElement

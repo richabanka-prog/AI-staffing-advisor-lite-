@@ -51,7 +51,7 @@ const getInitialDropdownOptions = (data, config) => {
   return dimensionOptions;
 };
 
-const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
+const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
   const [compareOption, setCompareOption] = useState(null);
 
   const initialDropdownOptions = getInitialDropdownOptions(data, config);
@@ -138,14 +138,19 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
     if (config?.options?.length && !compareOption) {
       setCompareOption(config?.options[0]);
     }
-    if (initialDropdownOptions?.length && !initialDropdownSelectedOption) {
-      setInitialDropdownSelectedOption(initialDropdownOptions?.[0]);
-    }
   }, [
     config?.options,
     compareOption,
     initialDropdownOptions,
-    initialDropdownSelectedOption,
+  ]);
+
+  useEffect(() => {
+    if (initialDropdownOptions?.length) {
+      setInitialDropdownSelectedOption(initialDropdownOptions?.[0]);
+    }
+  }, [
+    initialDropdownOptions,
+    filter
   ]);
 
   return (
