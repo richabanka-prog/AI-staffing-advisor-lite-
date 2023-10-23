@@ -54,13 +54,13 @@ const getInitialDropdownOptions = (data, config) => {
 const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
   const [compareOption, setCompareOption] = useState(null);
 
-  const initialDropdownOptions = useMemo(
-    () => getInitialDropdownOptions(data, config),
-    [filter, data, config]
-  );
+  const initialDropdownOption = {
+    value: data?.[0]?.[config?.dimensionKey]?.value,
+    label: data?.[0]?.[config?.dimensionKey]?.value,
+  };
 
   const [initialDropdownSelectedOption, setInitialDropdownSelectedOption] =
-    useState(initialDropdownOptions?.[0]);
+    useState(initialDropdownOption);
 
   const currencyKey = getCurrencyKey(data);
 
@@ -141,24 +141,17 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
     if (config?.options?.length && !compareOption) {
       setCompareOption(config?.options[0]);
     }
-  }, [config?.options, compareOption, initialDropdownOptions]);
+  }, [config?.options, compareOption]);
 
   useEffect(() => {
-    console.log(
-      "initialDropdownOptions",
-      initialDropdownOptions,
-      "initialDropdownSelectedOption",
-      initialDropdownSelectedOption,
-      "filter",
-      filter,
-      "data",
-      data
-    );
-
-    if (!!initialDropdownOptions?.length) {
-      setInitialDropdownSelectedOption(initialDropdownOptions?.[0]);
+    if (!!data?.length && !!filter) {
+      const initialDropdownOption = {
+        value: data?.[0]?.[config?.dimensionKey]?.value,
+        label: data?.[0]?.[config?.dimensionKey]?.value,
+      };
+      setInitialDropdownSelectedOption(initialDropdownOption);
     }
-  }, [initialDropdownOptions, filter]);
+  }, [config?.dimensionKey, data, filter]);
 
   return (
     <PublisherAnalysisContainer>
@@ -186,7 +179,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
               <Filters style={{ marginTop: "1rem" }}>
                 {!!data && !!data?.length && (
                   <Dropdown
-                    options={initialDropdownOptions}
+                    options={getInitialDropdownOptions(data, config)}
                     idKey="label"
                     valueKey="label"
                     selected={initialDropdownSelectedOption}
