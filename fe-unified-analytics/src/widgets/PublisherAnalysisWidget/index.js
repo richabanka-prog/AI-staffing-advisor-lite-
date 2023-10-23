@@ -54,12 +54,12 @@ const getInitialDropdownOptions = (data, config) => {
 const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
   const [compareOption, setCompareOption] = useState(null);
 
+  const initialDropdownOptions = getInitialDropdownOptions(data, config);
+
   const [initialDropdownSelectedOption, setInitialDropdownSelectedOption] =
-    useState(null);
+    useState(initialDropdownOptions?.[0]);
 
   const currencyKey = getCurrencyKey(data);
-
-  const initialDropdownOptions = getInitialDropdownOptions(data, config);
 
   const chartOptions = useMemo(() => {
     if (config?.isJobPerformancePieChart) {

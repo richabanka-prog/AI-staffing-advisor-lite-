@@ -38,7 +38,7 @@ export const parseData = (
       [config.publisherTargetKey]: {
         value: dataObj.name,
       },
-      dimensionValue: initialDropdownSelectedData[dataObj.key],
+      dimensionValue: initialDropdownSelectedData?.[dataObj.key],
       ...initialDropdownSelectedData,
     }));
   }
