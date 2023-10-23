@@ -54,7 +54,10 @@ const getInitialDropdownOptions = (data, config) => {
 const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
   const [compareOption, setCompareOption] = useState(null);
 
-  const initialDropdownOptions = getInitialDropdownOptions(data, config);
+  const initialDropdownOptions = useMemo(
+    () => getInitialDropdownOptions(data, config),
+    [filter, data, config]
+  );
 
   const [initialDropdownSelectedOption, setInitialDropdownSelectedOption] =
     useState(initialDropdownOptions?.[0]);
