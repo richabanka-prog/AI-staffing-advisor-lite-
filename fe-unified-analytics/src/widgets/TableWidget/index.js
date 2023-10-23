@@ -7,27 +7,16 @@ import {
 
 import Table from "../../components/common/Table";
 import Pagination from "../../components/common/Pagination";
-
-import {
-  formatNumber,
-  formatNumberThousandSeparated,
-  formatNumberThousandSeparatedWithoutCurrency,
-} from "../../utils/helpers";
-import {
-  CURRENCY_KEYS,
-  CURRENCY_SIGNS,
-} from "../../constants/AppConstants";
 import Icon from "../../components/common/Icon";
 
-const RIGHT_ALIGN_TYPES = ["number", "percentage", "currency"];
+import {
+  formatUAData,
+  formatNumberThousandSeparated,
+  formatNumberThousandSeparatedWithoutCurrency,
+  getCurrencyKey
+} from "../../utils/helpers";
 
-const getCurrencyKey = (symbol) => {
-  const sign = [...Object.entries(CURRENCY_SIGNS)].find(
-    ([key, value]) => value === symbol
-  );
-  const key = CURRENCY_KEYS[sign[0]];
-  return key;
-};
+const RIGHT_ALIGN_TYPES = ["number", "percentage", "currency"];
 
 const DifferenceFromMedian = ({ value }) => {
   const containerStyle = {
@@ -253,7 +242,7 @@ const TableWidget = ({
 
     if (type === "compensationDifference")
       return (
-        <div className="Table__text" style={{textAlign: 'center',display: 'block', width: '100%'}}>
+        <div className="Table__text" style={{ textAlign: 'center', display: 'block', width: '100%' }}>
           <DifferenceFromMedian value={value} />
         </div>
       );
@@ -262,8 +251,7 @@ const TableWidget = ({
         <div className="Table__text">
           <>
             <span style={{ textTransform: "lowercase", fontSize: "1rem" }}>
-              {currency}
-              {formatNumber(value)}
+              {formatUAData({ value, currency, placeholder: "-", column: title, type: "standard" })}
             </span>
             &nbsp;<span style={{ fontSize: "0.9rem" }}>/year</span>
           </>
@@ -350,7 +338,7 @@ const TableWidget = ({
           />
         </PaginationContainer>
       )}
-      
+
     </TableWidgetContainer>
   );
 };

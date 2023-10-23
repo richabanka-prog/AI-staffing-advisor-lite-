@@ -25,7 +25,7 @@ import {
   JOB_PERFORMANCE_VIEW,
 } from "../../constants/ReportsConstants"
 import { useFetchCIFFields, useFetchJobPerformanceData, useFetchJobPerformanceMetrics } from '../../api/reports';
-import { formatTableData, parseFilterExpressions } from "../../utils/helpers"
+import { formatUAData, parseFilterExpressions } from "../../utils/helpers"
 import { getJobFields, parseLookerFilters as parseJobLookerFilters, buildJobPayload, withAdvancedFilters } from './helpers';
 import { parseColumnSelected, parseMetrics } from '../../pages/Reports/helpers';
 import {
@@ -191,7 +191,7 @@ const JobLevelBreakdown = ({
         id: `${JSON.stringify(item)}`,
         backgroundColor: "linear-gradient(0deg, #F9FAFB, #F9FAFB),linear-gradient(0deg, #E8E8E8, #E8E8E8)",
         cell: (cell) => {
-          const formatted = `${formatTableData(cell.getValue(), currency, cell.column.columnDef.header)}`
+          const formatted = `${formatUAData({ value: cell.getValue(), currency, column: cell.column.columnDef.header, placeholder: "-", type: "standard" })}`
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>
           }
@@ -205,7 +205,7 @@ const JobLevelBreakdown = ({
         id: `${JSON.stringify(item)}`,
         backgroundColor: "linear-gradient(0deg, #F9FAFB, #F9FAFB),linear-gradient(0deg, #E8E8E8, #E8E8E8)",
         cell: (cell) => {
-          const formatted = `${formatTableData(cell.getValue(), currency, metrics[index].label)}`
+          const formatted = `${formatUAData({ value: cell.getValue(), currency, column: metrics[index].label, placeholder: "-", type: "standard" })}`
           return <div style={{ textAlign: "right" }}>{formatted}</div>
         },
         sortingFn: "alphanumeric"

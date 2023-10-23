@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import {
   isColorAxisRequired,
-  formatTableData,
+  formatUAData,
 } from "../../utils/helpers";
 import ChartTooltip from "../../components/common/ChartTooltip";
 import JOVEO_COUNTRIES_LIST from "../../constants/countriesList";
@@ -178,7 +178,7 @@ export const constructDemographicChart = async (
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const value = formatTableData(this.point.value, currencyKey, displayKey)
+        const value = formatUAData({ value: this.point.value, currency: currencyKey, column: displayKey, type: "standard" })
         return renderToStaticMarkup(
           <ChartTooltip title={this.key} label={displayKey} value={value} />
         );
@@ -197,7 +197,7 @@ export const constructDemographicChart = async (
       visible: colorAxisRequired,
       labels: {
         formatter: function () {
-          return formatTableData(this.value, currencyKey, displayKey, "compact");
+          return formatUAData({ value: this.value, currency: currencyKey, column: displayKey, type: "compact" });
         },
       },
     },

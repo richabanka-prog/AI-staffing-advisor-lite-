@@ -2,14 +2,10 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import {
-  formatTableData,
-  getFormattedDate,
+  formatUAData,
+  getFormattedDate
 } from "../../utils/helpers";
 import ChartTooltip from "../../components/common/ChartTooltip";
-import {
-  CURRENCY_KEYS,
-  CURRENCY_SIGN_TO_KEY_MAP,
-} from "../../constants/AppConstants";
 
 const colors = ["#5C6BC080", "#7FC48580", "#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
 
@@ -31,16 +27,6 @@ export const parseMetrics = (data, metricTargetKey, metricValueKey, dateKey) => 
     return bMaxValue - aMaxValue;
   });
   return sortedData.map((d, i) => ({ ...d, color: colors[i] }));
-};
-
-export const getCurrencyKey = (data) => {
-  if (!data || data.length === 0) {
-    return CURRENCY_KEYS.DOLLAR;
-  }
-  const currency = data.find((item) => !!item.currency?.value);
-  return !!currency
-    ? CURRENCY_SIGN_TO_KEY_MAP[currency.currency.value]
-    : CURRENCY_KEYS.DOLLAR;
 };
 
 export const constructChartOptions = (data, currencyKey, metric) => {
@@ -86,11 +72,11 @@ export const constructChartOptions = (data, currencyKey, metric) => {
         const totalSpend = this.points[0].total;
         const multiSeriesList = this.points.map((point) => ({
           label: point.series.name,
-          value: formatTableData(point.y, currencyKey, metric),
+          value: formatUAData({ value: point.y, currency: currencyKey, column: metric, type: "standard" })
         }));
         multiSeriesList.unshift({
           label: "Total",
-          value: formatTableData(totalSpend, currencyKey), metric,
+          value: formatUAData({ value: totalSpend, currency: currencyKey, column: metric, type: "standard" })
         });
         return renderToStaticMarkup(
           <ChartTooltip

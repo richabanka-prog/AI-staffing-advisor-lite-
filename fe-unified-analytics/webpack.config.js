@@ -18,7 +18,6 @@ var webpackConfig = {
     geographic_distribution_widget: './src/widgets/GeographicDistributionWidget/looker.js',
     table_widget: './src/widgets/TableWidget/looker.js',
     filter_widget: './src/widgets/FilterWidget/looker.js',
-    tab_filter_widget: './src/widgets/TabFilterWidget/looker.js',
     reports_table_widget: './src/widgets/ReportsTableWidget/looker.js',
     job_compensation_widget: './src/widgets/JobCompensationWidget/looker.js',
     job_compensation_compare_widget: './src/widgets/JobCompensationCompareWidget/looker.js',
@@ -26,14 +25,8 @@ var webpackConfig = {
   output: {
     filename: "[name].js",
     path: path.join(__dirname, "dist"),
-    // library: "[name]",
-    // libraryTarget: "umd"
-    library: {
-      // name: 'discover',
-      type: 'commonjs',
-    },
-    // libraryTarget: 'module',
-    // module: true,
+    library: "[name]",
+    libraryTarget: "umd"
   },
   plugins: [
     // new BundleAnalyzerPlugin()

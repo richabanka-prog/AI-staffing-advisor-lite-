@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../components/common/ChartTooltip";
 
-import { formatTableData, isColorAxisRequired } from "../../utils/helpers";
+import { formatUAData, isColorAxisRequired } from "../../utils/helpers";
 import { CURRENCY_KEYS } from "../../constants/AppConstants"
 
 Heat(Highcharts);
@@ -138,7 +138,7 @@ export const constructTimeChart = (
       formatter: function () {
         const day = getPointCategoryName(this.point, "x");
         const time = getPointCategoryName(this.point, "y");
-        const value = formatTableData(this.point.value, currencyKey, displayKey);
+        const value = formatUAData({ value: this.point.value, currency: currencyKey, column: displayKey, type: "standard" });
         return renderToStaticMarkup(
           <ChartTooltip
             title={`${day} at ${time}`}
@@ -161,7 +161,7 @@ export const constructTimeChart = (
       tickAmount: 3,
       labels: {
         formatter: function () {
-          return formatTableData(this.value, currencyKey, displayKey, "compact");
+          return formatUAData({ value: this.value, currency: currencyKey, column: displayKey, type: "compact" });
         },
       },
     },

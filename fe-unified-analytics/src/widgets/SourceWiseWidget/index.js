@@ -19,7 +19,8 @@ import EmptyText from "../../components/common/EmptyText";
 import Dropdown from "../../components/common/Dropdown";
 import DetailedInsights from "../../components/common/DetailedInsights";
 
-import { parseMetrics, constructChartOptions, getCurrencyKey } from "./helpers";
+import { parseMetrics, constructChartOptions } from "./helpers";
+import { getCurrencyKey } from "../../utils/helpers"
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: "0",

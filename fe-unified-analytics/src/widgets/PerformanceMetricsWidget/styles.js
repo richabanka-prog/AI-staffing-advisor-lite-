@@ -39,7 +39,7 @@ export const Campaign = styled.div`
   color: #303f9f;
   font-size: 0.9rem;
   font-weight: 500;
-  padding-left: 1rem;
+  min-width: 10rem;
   cursor: ${props => props.active ? "pointer" : "default"};
 `;
 export const PaginationContainer = styled.div`
@@ -50,7 +50,12 @@ export const PaginationContainer = styled.div`
   border: 1px solid #EDF2F7;
 `;
 export const Body = styled.div`
-  border: 1px solid #EDF2F7
+  border: 1px solid #EDF2F7;
+
+  .Table__right-align {
+    text-align: right;
+    padding-right: 1rem;
+  }
 `;
 export const ProjectedSpend = styled.div`
   color: #374151;

@@ -149,7 +149,7 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
         formatter: function () {
           const currencyKey = CURRENCY_SIGN_TO_KEY_MAP[currencySign];
           const formattedDate = getFormattedDate(this.x);
-          const formattedSpend = getFormattedAmount(this.y, currencyKey);
+          const formattedSpend = formatNumberThousandSeparated(this.y, currencyKey);
 
           return renderToStaticMarkup(
             <ChartTooltip
