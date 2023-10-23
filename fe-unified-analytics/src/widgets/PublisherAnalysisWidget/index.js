@@ -45,7 +45,7 @@ const getInitialDropdownOptions = (data, config) => {
 
   const dimensionOptions = data.map((dataObj) => ({
     label: dataObj[config?.dimensionKey]?.value,
-    display: dataObj[config?.dimensionKey]?.value,
+    value: dataObj[config?.dimensionKey]?.value,
   }));
 
   return dimensionOptions;
