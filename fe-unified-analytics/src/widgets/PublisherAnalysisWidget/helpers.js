@@ -93,7 +93,7 @@ export const generateCircles = (data, key, currencyKey) => {
     ];
   }
   const sorted = data.sort((a, b) => a?.[key]?.value - b?.[key]?.value);
-  const max = sorted[sorted.length - 1][key].value || 0;
+  const max = sorted?.[sorted.length - 1]?.[key]?.value || 0;
   const chunk = max / 5;
   return Array.from({ length: 5 }).map((_, index) => (
     <Circle
