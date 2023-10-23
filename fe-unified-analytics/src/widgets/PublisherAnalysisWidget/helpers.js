@@ -140,6 +140,23 @@ export const constructChart = (
     .map((_, index) => index * chunk)
     .sort((a, b) => b - a);
 
+  console.log(
+    ` data,
+    display1,
+    display2,
+    valueKey1,
+    valueKey2,
+    publisherKey,
+    currencyKey`,
+    data,
+    display1,
+    display2,
+    valueKey1,
+    valueKey2,
+    publisherKey,
+    currencyKey
+  );
+
   return {
     chart: {
       type: "variablepie",
@@ -202,10 +219,10 @@ export const constructChart = (
         minPointSize: 30,
         innerSize: "1%",
         data: data.map((pub, i) => ({
-          name: pub[publisherKey].value,
-          y: pub[valueKey1].value,
+          name: pub?.[publisherKey]?.value,
+          y: pub?.[valueKey1]?.value,
           z:
-            pub[valueKey2].value > 0
+            pub?.[valueKey2]?.value > 0
               ? circles.length -
                 circles.findIndex((item) => pub[valueKey2].value > item)
               : 1,
