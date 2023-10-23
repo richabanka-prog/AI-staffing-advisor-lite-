@@ -64,8 +64,8 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
   const chartOptions = useMemo(() => {
     if (config?.isJobPerformancePieChart) {
       if (!!data?.length && compareOption && !!config) {
-        if(!initialDropdownSelectedOption) {
-          return null
+        if (!initialDropdownSelectedOption) {
+          return null;
         }
 
         const valueKey1 = compareOption.key;
@@ -138,20 +138,24 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
     if (config?.options?.length && !compareOption) {
       setCompareOption(config?.options[0]);
     }
-  }, [
-    config?.options,
-    compareOption,
-    initialDropdownOptions,
-  ]);
+  }, [config?.options, compareOption, initialDropdownOptions]);
 
   useEffect(() => {
-    if (initialDropdownOptions?.length) {
+    console.log(
+      "initialDropdownOptions",
+      initialDropdownOptions,
+      "initialDropdownSelectedOption",
+      initialDropdownSelectedOption,
+      "filter",
+      filter,
+      "data",
+      data
+    );
+
+    if (!!initialDropdownOptions?.length) {
       setInitialDropdownSelectedOption(initialDropdownOptions?.[0]);
     }
-  }, [
-    initialDropdownOptions,
-    filter
-  ]);
+  }, [initialDropdownOptions, filter]);
 
   return (
     <PublisherAnalysisContainer>
@@ -177,17 +181,19 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
             <div>
               {!!config?.showTitle && <Title text={config?.title} />}
               <Filters style={{ marginTop: "1rem" }}>
-                {!!data && !!data?.length && <Dropdown
-                  options={initialDropdownOptions}
-                  idKey="label"
-                  valueKey="label"
-                  selected={initialDropdownSelectedOption}
-                  onChange={(option) =>
-                    setInitialDropdownSelectedOption(option)
-                  }
-                  customOptionStyle={CUSTOM_OPTION_STYLE}
-                  className="Initial__dropdown"
-                /> }
+                {!!data && !!data?.length && (
+                  <Dropdown
+                    options={initialDropdownOptions}
+                    idKey="label"
+                    valueKey="label"
+                    selected={initialDropdownSelectedOption}
+                    onChange={(option) =>
+                      setInitialDropdownSelectedOption(option)
+                    }
+                    customOptionStyle={CUSTOM_OPTION_STYLE}
+                    className="Initial__dropdown"
+                  />
+                )}
                 {!!config?.optionSelection && (
                   <Dropdown
                     options={config?.options}
