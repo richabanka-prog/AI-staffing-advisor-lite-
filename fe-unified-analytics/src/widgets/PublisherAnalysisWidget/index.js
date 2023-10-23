@@ -54,13 +54,8 @@ const getInitialDropdownOptions = (data, config) => {
 const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
   const [compareOption, setCompareOption] = useState(null);
 
-  const initialDropdownOption = {
-    value: data?.[0]?.[config?.dimensionKey]?.value,
-    label: data?.[0]?.[config?.dimensionKey]?.value,
-  };
-
   const [initialDropdownSelectedOption, setInitialDropdownSelectedOption] =
-    useState(initialDropdownOption);
+    useState(null);
 
   const currencyKey = getCurrencyKey(data);
 
@@ -152,6 +147,8 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
       setInitialDropdownSelectedOption(initialDropdownOption);
     }
   }, [config?.dimensionKey, data, filter]);
+
+  console.log('initialDropdownSelectedOption',initialDropdownSelectedOption)
 
   return (
     <PublisherAnalysisContainer>
