@@ -2,8 +2,6 @@ export const getChartDataOptions = ({
   value,
   currency,
   avgMedianCompensation,
-  avgMinMarketCompensation,
-  avgMaxMarketCompensation,
 }) => {
   const POINTS_IN_INTERVAL = 5;
 

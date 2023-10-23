@@ -50,8 +50,6 @@ const JobCompare = ({ modalData, onClose }) => {
     value,
     currency,
     avgMedianCompensation,
-    avgMinMarketCompensation,
-    avgMaxMarketCompensation,
   });
 
   return (

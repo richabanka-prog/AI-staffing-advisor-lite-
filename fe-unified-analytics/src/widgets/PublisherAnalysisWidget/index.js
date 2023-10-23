@@ -64,6 +64,10 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
   const chartOptions = useMemo(() => {
     if (config?.isJobPerformancePieChart) {
       if (!!data?.length && compareOption && !!config) {
+        if(!initialDropdownSelectedOption) {
+          return null
+        }
+
         const valueKey1 = compareOption.key;
         const valueKey2 = "dimensionValue";
         const display1 = compareOption.display;
