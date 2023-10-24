@@ -170,7 +170,7 @@ export const constructChart = ({
             xAxisKeyType === "date"
               ? Date.parse(item[xAxisKey].value) === this.x
               : item[xAxisKey].value === this.key
-          )[key][key.includes("CTA") ? "rendered" : "value"] || 0;
+          )[key][(key.includes("CTA") || key.includes("ATH")) ? "rendered" : "value"] || 0;
         const seriesValue1 = key === valueKey2 ? value1 : value2;
         const seriesValue2 = key === valueKey1 ? value1 : value2;
 

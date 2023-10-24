@@ -137,7 +137,7 @@ export const formatUAData = ({ value, currency = "usd", column, placeholder = "N
       return formatNumberThousandSeparated(value, parseCurrency(currency), type, minDecimalNo)
     }
     case "percentage": {
-      return `${formatNumberThousandSeparatedWithoutCurrency(value), minDecimalNo}%`
+      return `${formatNumberThousandSeparatedWithoutCurrency(value, type, minDecimalNo)}%`
     }
     default: {
       return formatNumberThousandSeparatedWithoutCurrency(value, type, minDecimalNo);

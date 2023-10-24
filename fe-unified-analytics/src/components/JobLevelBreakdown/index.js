@@ -195,7 +195,7 @@ const JobLevelBreakdown = ({
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>
           }
-          return index === 0 ? <div style={{ minWidth: "20rem" }}>{formatted}</div> : formatted
+          return (index === 0 || index === 1) ? <div style={{ minWidth: "16rem", wordBreak: "break-word" }}>{formatted}</div> : formatted
         },
         sortingFn: "alphanumeric"
       })),

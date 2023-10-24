@@ -46,7 +46,7 @@ const JobPerformanceReport = ({
     const metrics = columnSelections.metrics.map(item => ({ label: item.name, dataTargetKey: item.key }))
 
     return [
-      ...dimensions.map((item) => ({
+      ...dimensions.map((item, index) => ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
         id: `${JSON.stringify(item)}`,
@@ -56,7 +56,7 @@ const JobPerformanceReport = ({
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>
           }
-          return formatted
+          return (index === 0 || index === 1) ? <div style={{ minWidth: "16rem", wordBreak: "break-word" }}>{formatted}</div> : formatted
         },
         sortingFn: "alphanumeric"
       })),

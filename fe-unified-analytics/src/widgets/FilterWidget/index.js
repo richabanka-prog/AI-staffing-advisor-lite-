@@ -242,7 +242,7 @@ const FilterWidget = ({
         {!!filteredData?.length &&
           filterGroups.length &&
           filterGroups.map((item, groupIndex) => (
-            <GroupContainer key={item.name}>
+            <GroupContainer key={item.name} border={config?.groupSeparator}>
               {item.name && item?.options?.length ? (
                 <GroupTitle>{item.name}</GroupTitle>
               ) : null}

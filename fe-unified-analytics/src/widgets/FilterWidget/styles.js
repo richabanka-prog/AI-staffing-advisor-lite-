@@ -35,7 +35,7 @@ export const GroupContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   padding: 1.2rem 0;
-  border-bottom: 1px solid var(--cool-gray-300, #e2e8f0);
+  border-bottom: ${props => props.border ? "1px solid var(--cool-gray-300, #e2e8f0)" : "none"};
   
   &:last-child {
     border-bottom: none;
