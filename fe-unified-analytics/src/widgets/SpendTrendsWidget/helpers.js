@@ -229,7 +229,7 @@ export const constructChart = (data, config, extremes) => {
                 marginLeft: "0.5rem",
               },
             },
-          ]
+          }]
         : null,
       minPadding: 0,
       maxPadding: 0,

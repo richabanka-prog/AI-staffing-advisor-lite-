@@ -76,9 +76,9 @@ looker.plugins.visualizations.add({
     console.log("config in trend analysis widget", configs);
 
     const uiConfig =
-    queryResponse.applied_filters?.["trend_comparison.pixel_config"]?.value;
+      queryResponse.applied_filters?.["trend_comparison.pixel_config"]?.value;
 
-    console.log("uiConfig in trend analysis widget", uiConfig);    
+    console.log("uiConfig in trend analysis widget", uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
