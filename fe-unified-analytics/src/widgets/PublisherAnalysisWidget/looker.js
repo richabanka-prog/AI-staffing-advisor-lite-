@@ -100,7 +100,7 @@ looker.plugins.visualizations.add({
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: "100%" }}>
+      <div style={{ width: "100%" }} key={filter} >
         <FontStyles />
         <GlobalStyle />
         <PublisherAnalysisWidget

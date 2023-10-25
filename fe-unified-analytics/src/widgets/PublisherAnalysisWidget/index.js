@@ -53,7 +53,7 @@ const getInitialDropdownOptions = (data, config) => {
 
 const getInitialDropdownSelectedOption = (data, config) => {
   if (!data) {
-    return [];
+    return null;
   }
 
   const initialDropdownOption = {
