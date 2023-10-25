@@ -66,6 +66,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
   }, [config?.options, compareOption]);
 
   useEffect(() => {
+    console.log('useEffect',data,'filter',filter)
     if (!!data?.length && !!filter) {
       const initialDropdownOption = {
         value: data?.[0]?.[config?.dimensionKey]?.value,
