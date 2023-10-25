@@ -65,6 +65,8 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
     }
   }, [config?.options, compareOption]);
 
+  console.log('useEffect outside',data,'filter',filter)
+
   useEffect(() => {
     console.log('useEffect',data,'filter',filter)
     if (!!data?.length && !!filter) {
