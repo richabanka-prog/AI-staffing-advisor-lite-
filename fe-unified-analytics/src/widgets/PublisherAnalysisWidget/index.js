@@ -51,11 +51,28 @@ const getInitialDropdownOptions = (data, config) => {
   return dimensionOptions;
 };
 
+const getInitialDropdownSelectedOption = (data, config, value) => {
+  console.log("value", value);
+
+  if (!data) {
+    return [];
+  }
+
+  const initialDropdownOption = {
+    value: data?.[0]?.[config?.dimensionKey]?.value,
+    label: data?.[0]?.[config?.dimensionKey]?.value,
+  };
+
+  return initialDropdownOption;
+};
+
 const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
   const [compareOption, setCompareOption] = useState(null);
 
+  console.log("useEffect outside", data, "filter", filter);
+
   const [initialDropdownSelectedOption, setInitialDropdownSelectedOption] =
-    useState(null);
+    useState(getInitialDropdownSelectedOption(data, config, "usestate"));
 
   const currencyKey = getCurrencyKey(data);
 
@@ -65,18 +82,13 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
     }
   }, [config?.options, compareOption]);
 
-  console.log('useEffect outside',data,'filter',filter)
-
   useEffect(() => {
-    console.log('useEffect',data,'filter',filter)
     if (!!data?.length && !!filter) {
-      const initialDropdownOption = {
-        value: data?.[0]?.[config?.dimensionKey]?.value,
-        label: data?.[0]?.[config?.dimensionKey]?.value,
-      };
-      setInitialDropdownSelectedOption(initialDropdownOption);
+      setInitialDropdownSelectedOption(
+        getInitialDropdownSelectedOption(data, config)
+      );
     }
-  }, [config?.dimensionKey, data, filter]);
+  }, [config, data, filter]);
 
   console.log("initialDropdownSelectedOption", initialDropdownSelectedOption);
 
