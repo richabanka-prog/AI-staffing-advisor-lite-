@@ -51,9 +51,7 @@ const getInitialDropdownOptions = (data, config) => {
   return dimensionOptions;
 };
 
-const getInitialDropdownSelectedOption = (data, config, value) => {
-  console.log("value", value);
-
+const getInitialDropdownSelectedOption = (data, config) => {
   if (!data) {
     return [];
   }
@@ -69,10 +67,17 @@ const getInitialDropdownSelectedOption = (data, config, value) => {
 const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
   const [compareOption, setCompareOption] = useState(null);
 
-  console.log("useEffect outside", data, "filter", filter);
-
   const [initialDropdownSelectedOption, setInitialDropdownSelectedOption] =
-    useState(getInitialDropdownSelectedOption(data, config, "usestate"));
+    useState(getInitialDropdownSelectedOption(data, config));
+
+  console.log(
+    "data",
+    data,
+    "filter",
+    filter,
+    "initialDropdownSelectedOption",
+    initialDropdownSelectedOption
+  );
 
   const currencyKey = getCurrencyKey(data);
 
@@ -89,8 +94,6 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
       );
     }
   }, [config, data, filter]);
-
-  console.log("initialDropdownSelectedOption", initialDropdownSelectedOption);
 
   const chartOptions = useMemo(() => {
     if (config?.isJobPerformancePieChart) {
