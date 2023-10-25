@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import Highcharts from "highcharts";
+import Highcharts from "highcharts/highstock";
 import HighchartsReact from "highcharts-react-official";
 
 import {
@@ -30,9 +30,7 @@ const JobCompensationWidget = ({
 }) => {
   const chartOptions = useMemo(() => {
     if (!!jobCompensationCompareData?.length) {
-      const options = constructChartOptions(
-        jobCompensationCompareData, config
-      );
+      const options = constructChartOptions(jobCompensationCompareData, config);
       return options;
     }
     return null;

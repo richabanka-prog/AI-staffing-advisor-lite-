@@ -17,10 +17,13 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
   return {
     chart: {
       type: "column",
-      panning: true,
+      panning: {
+        enabled: true,
+        type: "x",
+      },
       panKey: "shift",
       zoomType: "x",
-      height: 280
+      height: 280,
     },
     title: null,
     credits: {
@@ -33,6 +36,8 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
         jobCompensationCompareData
       ),
       offset: 10,
+      min: 0, // Initial minimum value
+      max: 8,
     },
     yAxis: {
       min: 0,
@@ -59,7 +64,7 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
             </span>
             <div
               style={{
-                display: 'flex',
+                display: "flex",
                 justifyContent: "space-around",
                 color: "#FFF",
                 fontSize: "0.75rem",
@@ -68,7 +73,10 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
                 lineHeight: "normal",
               }}
             >
-              <span> {this.series.name}</span> <span style={{marginLeft: '0.7rem'}}>{Math.trunc(this.percentage)}%</span>{" "}
+              <span> {this.series.name}</span>{" "}
+              <span style={{ marginLeft: "0.7rem" }}>
+                {Math.trunc(this.percentage)}%
+              </span>{" "}
             </div>
           </div>
         );
@@ -86,6 +94,9 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
     },
     legend: {
       enabled: false,
+    },
+    scrollbar: {
+      enabled: true,
     },
     series: getSeries(config, jobCompensationCompareData),
   };
