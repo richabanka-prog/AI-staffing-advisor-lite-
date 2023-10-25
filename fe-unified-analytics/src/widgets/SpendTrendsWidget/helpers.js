@@ -1,0 +1,255 @@
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+
+import { ChartTooltip } from "../../components/common";
+
+import { DATE_OPTIONS } from "../../constants/AppConstants";
+import { getFormattedDate, formatNumberThousandSeparated, getCurrencyKey } from "../../utils/helpers";
+
+import SpendIcon from "./assets/spend";
+import BudgetCapIcon from "./assets/budgetCap";
+import ProjectedSpendIcon from "./assets/projectedSpend";
+
+export const LEGENDS = [
+  {
+    title: "Spend",
+    imageSrc: <SpendIcon />,
+  },
+  {
+    title: "Predicted spend",
+    imageSrc: <ProjectedSpendIcon />,
+  },
+  {
+    title: "Budget cap",
+    imageSrc: <BudgetCapIcon />,
+  },
+];
+
+const isDataNull = (data, key) => {
+  return data.every((item) => item[key] === null || item[key] === 0);
+};
+
+const getYaxisMaxValue = (extremeValues, budgetCap) =>
+  !!extremeValues?.max ? extremeValues?.max * 1.2 : budgetCap * 1.2;
+
+const getCurrentSpendData = (spendTrendData, config) => {
+  if (!spendTrendData?.length) return [];
+  const currentData = [];
+
+  for (let i = 0; i < spendTrendData.length; i++) {
+    if (spendTrendData[i][config.identifierTargetKey]?.[config.identifierValueKey] !== 0) {
+      currentData.push({
+        x: Date.parse(spendTrendData[i]?.[config.dateTargetKey]?.[config.dateValueKey]),
+        y: spendTrendData[i]?.[config.metricTargetKey]?.[config.metricValueKey],
+      });
+      break;
+    }
+    currentData.push({
+      x: Date.parse(spendTrendData[i]?.[config.dateTargetKey]?.[config.dateValueKey]),
+      y: spendTrendData[i]?.[config.metricTargetKey]?.[config.metricValueKey],
+    });
+  }
+  return currentData;
+};
+
+const getProjectedSpendData = (spendTrendData, config) => {
+  if (!spendTrendData?.length) return [];
+
+  const projectedData = [];
+  const lastIndex = spendTrendData.findIndex(
+    (item) => item[config.identifierTargetKey]?.[config.identifierValueKey] !== 0
+  );
+
+  if (lastIndex === -1) {
+    return projectedData;
+  }
+  for (let i = lastIndex; i < spendTrendData.length; i++) {
+    projectedData.push({
+      x: Date.parse(spendTrendData[i]?.[config.dateTargetKey]?.[config.dateValueKey]),
+      y: spendTrendData[i]?.[config.metricTargetKey]?.[config.metricValueKey],
+    });
+  }
+  return projectedData;
+};
+
+export const getBudgetCap = (spendTrendData, config) => {
+  if (!spendTrendData?.length) return 0;
+  const budgetCap = spendTrendData[0]?.[config.budgetTargetKey]?.[config.budgetValueKey];
+  return budgetCap;
+};
+
+export const getMaxValue = (spendTrendData, config) => {
+  if (!spendTrendData || spendTrendData.length === 0) {
+    return 0;
+  }
+
+  const valuesList = spendTrendData.map(
+    (spendTrendDataObj) => spendTrendDataObj[config.metricTargetKey][config.metricValueKey]
+  );
+  const maxValue = Math.max(...valuesList);
+  return maxValue;
+};
+
+export const constructChart = (data, config, appliedDateFilter, extremes) => {
+  const currSpend = getCurrentSpendData(data, config);
+  const projSpend = getProjectedSpendData(data, config);
+
+  if (isDataNull(currSpend, "y") && isDataNull(projSpend, "y")) {
+    return null;
+  }
+
+  const currencyKey = getCurrencyKey(data)
+  const budgetCap = getBudgetCap(data, config)
+
+  const shouldPlotBudget =
+    appliedDateFilter.startsWith("this month") ||
+    DATE_OPTIONS.find(
+      (item) => item.key === "this month"
+    ).getDateFilterStringTillEnd() === appliedDateFilter;
+
+  return {
+    chart: {
+      height: 260,
+      type: "area",
+      events: {
+        load: function () {
+          this.yAxis[0].setExtremes(
+            extremes.min,
+            extremes.max
+          );
+        },
+      },
+    },
+    title: {
+      text: null,
+    },
+    tooltip: {
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      formatter: function () {
+        const formattedDate = getFormattedDate(this.x);
+        const formattedSpend = formatNumberThousandSeparated(this.y, currencyKey);
+
+        return renderToStaticMarkup(
+          <ChartTooltip
+            title={formattedDate}
+            label={this.series.name}
+            value={formattedSpend}
+          />
+        );
+      },
+    },
+    legend: {
+      enabled: true,
+      align: "right",
+      verticalAlign: "top",
+    },
+    xAxis: {
+      lineWidth: 1,
+      lineColor: "#8D8D8D",
+      gridLineWidth: 1,
+      gridLineColor: "#E0E0E0",
+      type: "datetime",
+      labels: {
+        style: {
+          color: "#777777",
+          fontStyle: "normal",
+          fontWeight: "400",
+          fontSize: "0.8rem",
+        },
+        formatter: function () {
+          const d = new Date(this.value);
+          const month = d.toLocaleDateString("en-US", { month: "short" });
+          return `${d.getDate()} ${month}`;
+        },
+      },
+      minPadding: 0,
+      maxPadding: 0,
+      tickLength: 0,
+    },
+    yAxis: {
+      title: false,
+      min: 0,
+      lineWidth: 1,
+      lineColor: "#8D8D8D",
+      gridLineWidth: 1,
+      gridLineColor: "#E0E0E0",
+      max: getYaxisMaxValue(extremes, budgetCap),
+      labels: {
+        style: {
+          color: "#777777",
+          fontStyle: "normal",
+          fontWeight: "400",
+          fontSize: "0.8rem",
+        },
+      },
+      plotLines: shouldPlotBudget
+        ? [
+          {
+            color: "#656565",
+            value: Number(budgetCap),
+            width: 2,
+          },
+        ]
+        : null,
+      plotBands: shouldPlotBudget
+        ? [
+          {
+            color: "rgba(210, 214, 220, 0.3)",
+            from: !!budgetCap ? budgetCap : Number.MAX_SAFE_INTEGER,
+            to: Number.MAX_SAFE_INTEGER,
+            zIndex: 4,
+            label: {
+              text: !!budgetCap
+                ? "Max Budget " + formatNumberThousandSeparated(budgetCap, currencyKey, "compact")
+                : "",
+              align: "left",
+              style: {
+                color: "#252F3F",
+                fontWeight: "500",
+                fontSize: "0.8rem",
+                lineHeight: "1rem",
+                marginLeft: "0.5rem",
+              },
+            },
+          },
+        ]
+        : null,
+      minPadding: 0,
+      maxPadding: 0,
+      startOnTick: true,
+      endOnTick: true,
+    },
+    series: [
+      {
+        name: "Spend",
+        type: "areaspline",
+        color: "#6D78D8",
+        marker: {
+          enabled: !!data && data.length === 1,
+        },
+        showInLegend: false,
+        data: currSpend,
+      },
+      {
+        name: "Predicted Spend",
+        type: "areaspline",
+        dashStyle: "Dash",
+        color: "#78C4D8",
+        marker: {
+          enabled: !!data && data.length === 1,
+        },
+        showInLegend: false,
+        data: projSpend,
+      },
+    ],
+    credits: {
+      enabled: false,
+    },
+    plotOptions: {
+      series: {
+        lineWidth: 4,
+      },
+    },
+  }
+}

@@ -20,63 +20,72 @@ import {
 import Icon from "../../components/common/Icon";
 import EmptyText from "../../components/common/EmptyText";
 
-import { parseOverviewData, getStats } from "./helper";
+import { parseOverviewData, getStats } from "./helpers";
 
-const MainSummaryWidget = ({ data }) => {
+const OverviewWidget = ({ data, config }) => {
   const overviewData = useMemo(() => {
     if (!data?.length) return [];
     const stats = getStats(data);
-    const parsedData = parseOverviewData(stats);
+    const parsedData = parseOverviewData(stats, config);
     return parsedData;
-  }, [data]);
+  }, [data, config]);
 
 
   return (
     <SummaryWidgetWrapper>
       <SummaryWidgetHeader>
-        <Title>Overview</Title>
-        {/* <Anchor>View more</Anchor> */}
+        {
+          config?.showTitle && <Title>{config?.title}</Title>
+        }
       </SummaryWidgetHeader>
-      {data?.length > 0 ? (
-        <OverwidgetDataContainer>
-          {overviewData.map((item) => (
-            <Widget key={item.title}>
-              <Span>
-                <Icon name={item.title.toLowerCase()} />
-                <WidgetRight>
-                  <LabelInfo
-                  >
-                    <Label>{item.title}</Label>
-                    <ValueH7Med>
-                      {item.value ? item.value : (
-                        <EmptyData>No data</EmptyData>
-                      )}
-                    </ValueH7Med>
-                  </LabelInfo>
-                  {item.description ? (
-                    <CalulatedInfo>
-                      {item.descriptionImgSrc ? (
-                        <DescriptionIcon
-                          src={item.descriptionImgSrc}
-                          alt={item.title}
-                        />
-                      ) : null}
-                      <Description>{item.description}</Description>
-                    </CalulatedInfo>
-                  ) : null}
-                </WidgetRight>
-                {/* <ValueH6>{e.stats}</ValueH6> */}
-              </Span>
-            </Widget>
-          ))}
-        </OverwidgetDataContainer>
-      ) : (
-        <EmptyContainer>
-          <EmptyText />
-        </EmptyContainer>
-      )}
+      {
+        !overviewData?.length && (
+          <EmptyContainer>
+            <EmptyText />
+          </EmptyContainer>
+        )
+      }
+      {
+        overviewData?.length > 0 && (
+          <OverwidgetDataContainer>
+            {
+              overviewData.map((item) => (
+                <Widget key={item.title}>
+                  <Span>
+                    <Icon name={item.title.toLowerCase()} />
+                    <WidgetRight>
+                      <LabelInfo>
+                        <Label>{item.title}</Label>
+                        <ValueH7Med>
+                          {
+                            item?.value || <EmptyData>No data</EmptyData>
+                          }
+                        </ValueH7Med>
+                      </LabelInfo>
+                      {
+                        item?.description && (
+                          <CalulatedInfo>
+                            {
+                              item?.descriptionImgSrc && (
+                                <DescriptionIcon
+                                  src={item.descriptionImgSrc}
+                                  alt={item.title}
+                                />
+                              )
+                            }
+                            <Description>{item.description}</Description>
+                          </CalulatedInfo>
+                        )
+                      }
+                    </WidgetRight>
+                  </Span>
+                </Widget>
+              ))}
+          </OverwidgetDataContainer>
+        )
+      }
     </SummaryWidgetWrapper>
   );
 };
 
-export default MainSummaryWidget;
+export default OverviewWidget;

@@ -103,7 +103,7 @@ export const PUBLISHER_ANALYSIS_OPTIONS = [
   },
 ];
 
-export const TRENDS_ANALYSIS_OPTIONS = {
+export const TREND_ANALYSIS_OPTIONS = {
   metrics: [
     { key: "trend_comparison.Spend_converted", display: "Spend" },
     { key: "trend_comparison.Clicks", display: "Clicks" },
@@ -1211,6 +1211,39 @@ export const SOURCE_WISE_FILTER_CONFIG = {
     }
   ],
 };
+
+export const OVERVIEW_CONFIG = {
+  showTitle: true,
+  title: "Overview",
+  valueSuffix: "_converted",
+  diffSuffix: "_converted_diff"
+}
+
+export const TREND_ANALYSIS_CONFIG = {
+  showTitle: true,
+  title: "Period over period comparison on",
+  optionSelection: true,
+  dateTargetKey: "trend_comparison.modified_date",
+  dateValueKey: "value",
+  periodTargetKey: "trend_comparison.Prev_Current",
+  periodValueKey: "value",
+  modifiedDateTargetKey: "trend_comparison.date_output",
+  modifiedDateValueKey: "value",
+  options: TREND_ANALYSIS_OPTIONS
+}
+
+export const SPEND_PREDICTION_CONFIG = {
+  showTitle: true,
+  title: "Spend analysis",
+  dateTargetKey: "view_combined_event.date",
+  dateValueKey: "value",
+  budgetTargetKey: "budget",
+  budgetValueKey: "value",
+  identifierTargetKey: "date_difference",
+  identifierValueKey: "value",
+  metricTargetKey: "final_spend_calc",
+  metricValueKey: "value"
+}
 
 export const CURRENCY_KEYS = {
   DOLLAR: "usd",

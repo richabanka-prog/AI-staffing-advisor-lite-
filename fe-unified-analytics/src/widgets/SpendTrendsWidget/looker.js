@@ -1,10 +1,9 @@
 import React from "react";
 import ReactDOM from "react-dom";
-import TrendAnalysisWidget from ".";
+import SpendTrendsWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { TRENDS_ANALYSIS_OPTIONS } from "../../constants/AppConstants";
-import { onLocalFilterChange } from "../../Filters";
+import { SPEND_PREDICTION_CONFIG } from "../../constants/AppConstants";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -17,8 +16,8 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(TRENDS_ANALYSIS_OPTIONS),
-    },
+      default: JSON.stringify(SPEND_PREDICTION_CONFIG),
+    }
   },
   // Set up the initial state of the visualization
   create: function (element, config) {
@@ -37,25 +36,12 @@ looker.plugins.visualizations.add({
     this._textElement.setAttribute("id", "chart");
 
     // Render to the target element
-    this.chart = ReactDOM.render(<TrendAnalysisWidget />, this._textElement);
+    this.chart = ReactDOM.render(<SpendTrendsWidget config={SPEND_PREDICTION_CONFIG} />, this._textElement);
   },
   // Render in response to the data or settings changing
   updateAsync: function (data, element, config, queryResponse, details, done) {
-    console.log("this ......", this);
-
     // Clear any errors from previous updates
     this.clearErrors();
-    console.log("filters", config);
-    console.log("query response trend analysis", queryResponse);
-    const dateFilter =
-      queryResponse.applied_filters["trend_comparison.event_publisher_date"]
-        ?.value;
-    const periodFilter = queryResponse.applied_filters["trend_comparison.period_selection"]?.value
-    const trendAnalysisFilters = {
-      date: dateFilter,
-      period: periodFilter
-    }
-    console.log("filters in trend analysis widget", trendAnalysisFilters);
 
     // Throw some errors and exit if the shape of the data isn't what this chart needs
     if (queryResponse.fields.dimensions.length == 0) {
@@ -64,6 +50,12 @@ looker.plugins.visualizations.add({
       console.log("dimensions error");
     }
 
+    console.log("filters", config);
+    console.log("query response spend trends", queryResponse);
+    const dateFilter =
+      queryResponse.applied_filters["view_combined_event.date"]?.value;
+    console.log("date filter spend trends", dateFilter);
+
     // Set the size to the user-selected size
     if (config.font_size == "small") {
       this._textElement.className = "hello-world-text-small";
@@ -71,23 +63,23 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.log("data trend analysis widget >>>>>>", data);
+    console.log("data spend prediction >>>>>>", data);
+
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log("config in trend analysis widget", configs);
+    console.log("config in spend trends widget", configs);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <TrendAnalysisWidget
+        <SpendTrendsWidget
           data={data}
-          options={configs}
-          filters={trendAnalysisFilters}
-          onFilterChange={onLocalFilterChange}
+          config={configs}
+          appliedDateFilter={dateFilter}
         />
       </div>,
       this._textElement

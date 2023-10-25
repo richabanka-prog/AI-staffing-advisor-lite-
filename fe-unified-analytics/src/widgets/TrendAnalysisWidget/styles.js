@@ -59,14 +59,13 @@ export const Label = styled.label`
 export const Legend = styled.span`
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 1.2rem;
 
   .l1 {
     width: 0.8rem;
     height: 0.8rem;
     border-radius: 50%;
     background-color: #249e97;
-    margin-left: 1rem;
   }
 
   .l2 {
@@ -80,7 +79,7 @@ export const Legend = styled.span`
 export const LegendContainer = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.8rem;
 `;
 
 export const Link = styled.a`

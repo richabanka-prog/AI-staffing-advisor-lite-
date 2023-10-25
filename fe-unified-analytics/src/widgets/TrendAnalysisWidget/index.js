@@ -1,0 +1,107 @@
+import React, { useEffect, useMemo, useState } from "react";
+import Highcharts from "highcharts";
+import HighchartsReact from "highcharts-react-official";
+
+import Title from "../../components/common/Title";
+import Dropdown from "../../components/common/Dropdown";
+import EmptyText from "../../components/common/EmptyText";
+import { Text } from "../../components/common/Title/styles";
+
+import {
+  constructChart,
+  getDayDifference,
+  getCurrentDateLegend,
+  getCompareDateLegend
+} from "./helper";
+import {
+  TrendsAnalysisContainer,
+  EmptyContainer,
+  HeaderLeft,
+  HeaderRight,
+  HeaderContainer,
+  Legend,
+  TextContainer
+} from "./styles";
+
+const TrendAnalysis = ({
+  data,
+  config,
+  filters
+}) => {
+  const [trendAnalysisOption, setTrendAnalysisOption] = useState(null);
+
+  const onMetricChange = (option) => {
+    setTrendAnalysisOption(option);
+  };
+
+  const chartOptions = useMemo(() => {
+    if (data?.length && trendAnalysisOption?.key && !!config) {
+      const key = trendAnalysisOption.key;
+      const displayKey = trendAnalysisOption.display;
+      const daysDifference = getDayDifference(filters?.date);
+      const options = constructChart({
+        data,
+        key,
+        displayKey: displayKey,
+        daysDifference,
+        config
+      });
+      return options;
+    }
+
+    return null;
+  }, [data, trendAnalysisOption, config]);
+
+  useEffect(() => {
+    if (config?.options?.metrics?.length && !trendAnalysisOption) {
+      setTrendAnalysisOption(config?.options.metrics[0]);
+    }
+  }, [config?.options?.metrics, trendAnalysisOption]);
+
+  return (
+    <TrendsAnalysisContainer>
+      <TextContainer>
+        <HeaderContainer>
+          <HeaderLeft>
+            {
+              config?.showTitle && <Title text={config?.title} />
+            }
+            {
+              config?.optionSelection && (
+                <Dropdown
+                  options={config?.options?.metrics}
+                  idKey="key"
+                  valueKey="display"
+                  selected={trendAnalysisOption}
+                  onChange={onMetricChange}
+                />
+              )
+            }
+          </HeaderLeft>
+          <HeaderRight>
+            <Text>
+              <Legend>
+                {getCurrentDateLegend(filters)}
+                {getCompareDateLegend(filters)}
+              </Legend>
+            </Text>
+          </HeaderRight>
+        </HeaderContainer>
+        {
+          !chartOptions && (
+            <EmptyContainer>
+              <EmptyText />
+            </EmptyContainer>
+          )
+        }
+      </TextContainer>
+      {
+        !!chartOptions && (
+          <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+        )
+      }
+    </TrendsAnalysisContainer>
+  );
+};
+
+export default TrendAnalysis;
