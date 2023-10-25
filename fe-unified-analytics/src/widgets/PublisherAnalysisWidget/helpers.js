@@ -119,24 +119,7 @@ export const constructChart = (
     .map((_, index) => index * chunk)
     .sort((a, b) => b - a);
 
-  console.log(
-    ` data,
-    display1,
-    display2,
-    valueKey1,
-    valueKey2,
-    publisherKey,
-    currencyKey`,
-    data,
-    display1,
-    display2,
-    valueKey1,
-    valueKey2,
-    publisherKey,
-    currencyKey
-  );
-
-  return {
+    return {
     chart: {
       type: "variablepie",
       height: 300,
