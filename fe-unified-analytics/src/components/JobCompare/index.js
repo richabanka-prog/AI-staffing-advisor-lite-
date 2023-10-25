@@ -72,6 +72,7 @@ const JobCompare = ({ modalData, onClose }) => {
           width: "1000px",
           height: "550px",
           minWidth: "1000px",
+          borderRadius: "0.4rem"
         }}
       >
         <div>{subText}</div>

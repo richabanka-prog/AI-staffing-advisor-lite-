@@ -17,7 +17,7 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
   return {
     chart: {
       type: "column",
-      panning:  true,
+      panning: true,
       zoomType: "x",
       height: 280,
     },
@@ -32,8 +32,26 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
         jobCompensationCompareData
       ),
       offset: 10,
-      min: 0, // Initial minimum value
+      min: 0,
       max: 8,
+      labels: {
+        formatter: function () {
+          const maxLabelWidth = 50;
+          let truncatedText = this.value;
+
+          if (this.value.length > maxLabelWidth) {
+            truncatedText = this.value.substring(0, maxLabelWidth - 3) + "...";
+          }
+
+          return (
+            '<span style="display: inline-block; width: ' +
+            maxLabelWidth +
+            'px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">' +
+            truncatedText +
+            "</span>"
+          );
+        },
+      },
     },
     yAxis: {
       min: 0,
