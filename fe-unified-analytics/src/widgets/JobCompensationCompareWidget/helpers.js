@@ -17,11 +17,7 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
   return {
     chart: {
       type: "column",
-      panning: {
-        enabled: true,
-        type: "x",
-      },
-      panKey: "shift",
+      panning:  true,
       zoomType: "x",
       height: 280,
     },

@@ -55,7 +55,7 @@ const JobCompensationWidget = ({
       )}
       <LegendsContainer>
         {config?.dataColumns.map(({ name, color }) => (
-          <span class="legend-div">
+          <span className="legend-div">
             <span
               style={{ backgroundColor: color }}
               className="legend-color-span"
