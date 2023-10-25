@@ -10,7 +10,8 @@ export const formatNumberThousandSeparated = (
   num,
   currency = CURRENCY_KEYS.DOLLAR,
   type = "standard",
-  minDecimal = 0
+  minDecimal = 0,
+  maxDecimal = 2
 ) => {
   if (typeof num !== "number") return "N/A";
   const formattedNumber = new Intl.NumberFormat("en", {
@@ -19,7 +20,7 @@ export const formatNumberThousandSeparated = (
     currency,
     useGrouping: true,
     minimumFractionDigits: minDecimal,
-    maximumFractionDigits: 2,
+    maximumFractionDigits: maxDecimal,
   }).format(num);
 
   if (currency.toLowerCase() === "cad") {
@@ -126,10 +127,14 @@ const parseCurrency = (symbol) => {
   return key
 }
 
-export const formatUAData = ({ value, currency = "usd", column, placeholder = "N/A", type = "compact", minDecimalNo = 0 }) => {
+export const formatUAData = ({ value, currency = "usd", column, placeholder = "N/A", type = "compact", minDecimalNo = 0, maxDecimal = 2 }) => {
   if (!value && value !== 0) return placeholder
   if (typeof value === "string") return value
-  if (!column) return value
+  if (!column) return value;
+
+  if(column === 'annualCompensation'){
+    return formatNumberThousandSeparated(value, parseCurrency(currency), type, minDecimalNo, maxDecimal)
+  }
 
   const unit = UNITS_CONFIG.find(item => column.toLocaleLowerCase().includes(item.name))?.type
   switch (unit) {

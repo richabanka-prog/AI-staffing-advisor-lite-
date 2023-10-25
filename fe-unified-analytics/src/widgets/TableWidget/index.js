@@ -124,7 +124,6 @@ const TableWidget = ({
   data: unsortedData,
   config,
   filters,
-  labels,
   sortOrder,
   onClickJobCompareLink
 }) => {
@@ -251,7 +250,7 @@ const TableWidget = ({
         <div className="Table__text">
           <>
             <span style={{ textTransform: "lowercase", fontSize: "1rem" }}>
-              {formatUAData({ value, currency, placeholder: "-", column: title })}
+              {formatUAData({ value, currency, placeholder: "-", column: type, maxDecimal : 0 })}
             </span>
             &nbsp;<span style={{ fontSize: "0.9rem" }}>/year</span>
           </>

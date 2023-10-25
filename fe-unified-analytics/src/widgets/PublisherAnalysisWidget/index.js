@@ -70,15 +70,6 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
   const [initialDropdownSelectedOption, setInitialDropdownSelectedOption] =
     useState(getInitialDropdownSelectedOption(data, config));
 
-  console.log(
-    "data",
-    data,
-    "filter",
-    filter,
-    "initialDropdownSelectedOption",
-    initialDropdownSelectedOption
-  );
-
   const currencyKey = getCurrencyKey(data);
 
   useEffect(() => {

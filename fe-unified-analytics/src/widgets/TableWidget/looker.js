@@ -102,7 +102,6 @@ looker.plugins.visualizations.add({
           config={configs}
           sortOrder={sortOrder}
           filters={filters}
-          labels={labels}
           onClickJobCompareLink={onClickJobCompareLink}
         />
       </div>,
