@@ -33,10 +33,10 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
       ),
       offset: 10,
       min: 0,
-      max: 8,
+      max: 7,
       labels: {
         formatter: function () {
-          const maxLabelWidth = 50;
+          const maxLabelWidth = 30;
           let truncatedText = this.value;
 
           if (this.value.length > maxLabelWidth) {
