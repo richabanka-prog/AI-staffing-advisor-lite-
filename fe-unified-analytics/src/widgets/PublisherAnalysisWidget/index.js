@@ -59,6 +59,24 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
 
   const currencyKey = getCurrencyKey(data);
 
+  useEffect(() => {
+    if (config?.options?.length && !compareOption) {
+      setCompareOption(config?.options[0]);
+    }
+  }, [config?.options, compareOption]);
+
+  useEffect(() => {
+    if (!!data?.length && !!filter) {
+      const initialDropdownOption = {
+        value: data?.[0]?.[config?.dimensionKey]?.value,
+        label: data?.[0]?.[config?.dimensionKey]?.value,
+      };
+      setInitialDropdownSelectedOption(initialDropdownOption);
+    }
+  }, [config?.dimensionKey, data, filter]);
+
+  console.log("initialDropdownSelectedOption", initialDropdownSelectedOption);
+
   const chartOptions = useMemo(() => {
     if (config?.isJobPerformancePieChart) {
       if (!!data?.length && compareOption && !!config) {
@@ -131,24 +149,6 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
     }
     return "";
   }, []);
-
-  useEffect(() => {
-    if (config?.options?.length && !compareOption) {
-      setCompareOption(config?.options[0]);
-    }
-  }, [config?.options, compareOption]);
-
-  useEffect(() => {
-    if (!!data?.length && !!filter) {
-      const initialDropdownOption = {
-        value: data?.[0]?.[config?.dimensionKey]?.value,
-        label: data?.[0]?.[config?.dimensionKey]?.value,
-      };
-      setInitialDropdownSelectedOption(initialDropdownOption);
-    }
-  }, [config?.dimensionKey, data, filter]);
-
-  console.log('initialDropdownSelectedOption',initialDropdownSelectedOption)
 
   return (
     <PublisherAnalysisContainer>
