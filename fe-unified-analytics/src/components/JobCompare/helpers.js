@@ -95,7 +95,7 @@ export const getChartDataOptions = ({
             x: value < avgMedianCompensation ? 20 : -10,
             align: value < avgMedianCompensation ? "left" : "right",
             rotation: 0,
-            y: 0,
+            y: -12,
             verticalAlign: "top",
             style: {
               color: "white",
