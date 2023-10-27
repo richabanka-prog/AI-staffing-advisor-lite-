@@ -140,7 +140,8 @@ export const formatUAData = ({ value, currency = "usd", column, placeholder = "N
   switch (unit) {
     case "currency": {
       const maxDec = column.toLocaleLowerCase().includes("spend") ? 0 : maxDecimal
-      return formatNumberThousandSeparated(value, parseCurrency(currency), type, minDecimalNo, maxDec)
+      const minDec = column.toLocaleLowerCase().includes("spend") ? 0 : minDecimalNo
+      return formatNumberThousandSeparated(value, parseCurrency(currency), type, minDec, maxDec)
     }
     case "percentage": {
       return `${formatNumberThousandSeparatedWithoutCurrency(value, type, minDecimalNo)}%`
