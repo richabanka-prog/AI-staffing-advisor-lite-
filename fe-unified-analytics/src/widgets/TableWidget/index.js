@@ -12,6 +12,7 @@ import Icon from "../../components/common/Icon";
 import {
   formatUAData,
   formatNumberThousandSeparatedWithoutCurrency,
+  formatNumberThousandSeparated,
   getCurrencyKey
 } from "../../utils/helpers";
 
@@ -123,6 +124,7 @@ const TableWidget = ({
   data: unsortedData,
   config,
   filters,
+  labels,
   sortOrder,
   onClickJobCompareLink
 }) => {
@@ -210,12 +212,13 @@ const TableWidget = ({
     onClickJobCompareLink({ row, value, currency })
   };
 
-  const formatValueWithUnits = (value, currency, column, unitsConfig, row) => {
+  const formatValueWithUnits = (value, currency, column, unitsConfig, row, labels) => {
     const title = column.title;
     const titleUnit = unitsConfig?.find((item) =>
       title.toLocaleLowerCase().startsWith(item.name.toLocaleLowerCase())
     );
     const type = titleUnit?.type || column?.type;
+    console.log({ value, currency, title, type, unitsConfig })
 
     if (type === "link") {
       const medianCompensation =
@@ -262,12 +265,13 @@ const TableWidget = ({
     if (!!type) {
       switch (type) {
         case "currency": {
-          formatted = formatUAData({
+          formatted = formatNumberThousandSeparated(
             value,
-            currency: getCurrencyKey(currency),
-            column: title,
-            type: "standard"
-          });
+            getCurrencyKey(currency),
+            "standard",
+            !titleUnit ? 0 : null,
+            !titleUnit ? 0 : null
+          )
           break;
         }
         case "percentage": {
@@ -293,7 +297,8 @@ const TableWidget = ({
       row[config?.currencyTargetKey]?.[config?.currencyValueKey],
       cell,
       config?.units,
-      row
+      row,
+      labels
     );
   };
 

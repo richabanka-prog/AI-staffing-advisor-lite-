@@ -87,7 +87,7 @@ looker.plugins.visualizations.add({
       "view_more_hiring_funnel.sort_order"
     ]?.value
       ? queryResponse?.applied_filters?.["view_more_hiring_funnel.sort_order"]
-          ?.value
+        ?.value
       : null;
 
 
@@ -102,6 +102,7 @@ looker.plugins.visualizations.add({
           config={configs}
           sortOrder={sortOrder}
           filters={filters}
+          labels={labels}
           onClickJobCompareLink={onClickJobCompareLink}
         />
       </div>,
