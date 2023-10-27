@@ -54,7 +54,6 @@ function MainContent({
   viewMoreDb,
   dashboards,
   jobGroupDetails,
-  setLookerFilter,
   setViewMoreDb,
   setJobGroupDetails,
 }) {
@@ -138,7 +137,6 @@ function MainContent({
               dashboards={dashboards}
               jobGroupDetails={jobGroupDetails}
               setJobGroupDetails={setJobGroupDetails}
-              setLookerFilter={setLookerFilter}
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
               setAdvancedFilters={setAdvancedFilters}

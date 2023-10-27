@@ -245,9 +245,12 @@ function MainApp() {
     console.log("search params in url", params);
     setLookerFilter({
       ...LOOKER_FILTER_INITIAL_VALUES,
-      ...params,
+      ...params
     });
-    setLocalWidgetFilters(null);
+    setLocalWidgetFilters({
+      ...LOOKER_FILTER_INITIAL_VALUES,
+      ...params
+    });
   }, [searchParams, dashboards]);
 
   useEffect(() => {
@@ -256,7 +259,7 @@ function MainApp() {
       if (event.data?.type === "localFilter") {
         console.log("Parent received successfully in main content.", event);
         console.log("Updating dashboard local filters", event.data.payload);
-        setLocalWidgetFilters({ ...event.data.payload });
+        setLocalWidgetFilters(lwf => ({ ...lwf, ...event.data.payload }));
       }
       if (event.data?.type === "viewMore") {
         console.log("View more", event.data);
@@ -388,7 +391,6 @@ function MainApp() {
               dashboards={dashboards}
               jobGroupDetails={jobGroupDetails}
               setJobGroupDetails={setJobGroupDetails}
-              setLookerFilter={setLookerFilter}
             />} />
             <Route path="*" element={<Navigate to="404" />} />
           </Routes>

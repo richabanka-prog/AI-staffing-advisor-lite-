@@ -104,9 +104,10 @@ const ViewMore = ({
   }, [dashboards, dbDetails])
 
   useEffect(() => {
-    console.log("view more db", viewMoreDbId, lookerFilter)
+    console.log("view more db", viewMoreDbId, lookerFilter, advancedFilters)
     if (!!viewMoreDbId && !!lookerFilter && !dashboard) {
       const combined = advancedFilters?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, advancedFilterOptions) }), {})
+      const isHiringFunnel = viewMoreDbId.includes("hiring_funnel")
       const initFilters = {
         ...getLookerFilteWithoutDashboardId(lookerFilter),
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: viewMoreDbId,
@@ -150,7 +151,7 @@ const ViewMore = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [viewMoreDbId, lookerFilter, advancedFilters, dashboard, advancedFilterOptions])
+  }, [viewMoreDbId, lookerFilter, advancedFilters, lookerFilters, dashboard, advancedFilterOptions])
 
   useEffect(() => {
     if (isDbSetupDone) {
