@@ -26,7 +26,7 @@ import {
 import SpendIcon from "./assets/spend";
 import BudgetCapIcon from "./assets/budgetCap";
 import ProjectedSpendIcon from "./assets/projectedSpend";
-import { getFormattedAmount, getFormattedDate, formatNumberThousandSeparated } from "../../utils/helpers";
+import { getFormattedDate, formatNumberThousandSeparated, formatUAData } from "../../utils/helpers";
 import EmptyText from "../../components/common/EmptyText";
 
 import {
@@ -149,7 +149,12 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
         formatter: function () {
           const currencyKey = CURRENCY_SIGN_TO_KEY_MAP[currencySign];
           const formattedDate = getFormattedDate(this.x);
-          const formattedSpend = formatNumberThousandSeparated(this.y, currencyKey);
+          const formattedSpend = formatUAData({
+            value: this.y,
+            currency: currencyKey,
+            column: this.series.name,
+            type: "standard"
+          });
 
           return renderToStaticMarkup(
             <ChartTooltip

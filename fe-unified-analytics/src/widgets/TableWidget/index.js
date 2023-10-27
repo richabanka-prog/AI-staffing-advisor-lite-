@@ -11,7 +11,6 @@ import Icon from "../../components/common/Icon";
 
 import {
   formatUAData,
-  formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
   getCurrencyKey
 } from "../../utils/helpers";
@@ -250,7 +249,7 @@ const TableWidget = ({
         <div className="Table__text">
           <>
             <span style={{ textTransform: "capitalize", fontSize: "1rem" }}>
-              {formatUAData({ value, currency, placeholder: "-", column: type, maxDecimal : 0 })}
+              {formatUAData({ value, currency, placeholder: "-", column: type, maxDecimal: 0 })}
             </span>
             &nbsp;<span style={{ fontSize: "0.9rem" }}>/year</span>
           </>
@@ -263,10 +262,12 @@ const TableWidget = ({
     if (!!type) {
       switch (type) {
         case "currency": {
-          formatted = formatNumberThousandSeparated(
+          formatted = formatUAData({
             value,
-            getCurrencyKey(currency)
-          );
+            currency: getCurrencyKey(currency),
+            column: title,
+            type: "standard"
+          });
           break;
         }
         case "percentage": {
