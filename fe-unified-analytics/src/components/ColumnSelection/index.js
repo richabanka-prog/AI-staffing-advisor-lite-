@@ -36,18 +36,16 @@ const ColumnSelection = ({
   }
 
   const handleDimensionSelection = (dimens) => {
-    const doesDateExist = dimens?.find(item => item.title === "Date")
-    if (!doesDateExist) {
+    const currentDate = dimens?.find(item => item.title === "Date")
+    if (!currentDate) {
+      setSelectedDimensions(dimens)
+    } else if (currentDate.options.length === 1) {
       setSelectedDimensions(dimens)
     } else {
       const prevDate = selectedDimensions.find(item => item.title === "Date")
-      if (!prevDate) {
-        setSelectedDimensions(dimens)
-      } else {
-        const options = doesDateExist.options.filter(item => item?.name !== selectedDimensions.find(item => item.title === "Date").options[0]?.name)
-        if (!!options) {
-          setSelectedDimensions([...dimens.filter(item => item.title !== "Date"), { ...doesDateExist, options }])
-        }
+      const options = currentDate.options.filter(item => item?.name !== prevDate.options[0]?.name)
+      if (!!options) {
+        setSelectedDimensions([...dimens.filter(item => item.title !== "Date"), { ...prevDate, options }])
       }
     }
   }
