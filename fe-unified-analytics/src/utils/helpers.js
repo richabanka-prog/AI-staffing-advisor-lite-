@@ -132,14 +132,15 @@ export const formatUAData = ({ value, currency = "usd", column, placeholder = "N
   if (typeof value === "string") return value
   if (!column) return value;
 
-  if(column === 'annualCompensation'){
+  if (column === 'annualCompensation') {
     return formatNumberThousandSeparated(value, parseCurrency(currency), type, minDecimalNo, maxDecimal)
   }
 
   const unit = UNITS_CONFIG.find(item => column.toLocaleLowerCase().includes(item.name))?.type
   switch (unit) {
     case "currency": {
-      return formatNumberThousandSeparated(value, parseCurrency(currency), type, minDecimalNo)
+      const maxDec = column.toLocaleLowerCase().includes("spend") ? 0 : maxDecimal
+      return formatNumberThousandSeparated(value, parseCurrency(currency), type, minDecimalNo, maxDec)
     }
     case "percentage": {
       return `${formatNumberThousandSeparatedWithoutCurrency(value, type, minDecimalNo)}%`
