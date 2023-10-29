@@ -15,14 +15,19 @@ HSMap(Highcharts);
 
 const MIN_COLOR = "#E8E8E8";
 
+const CUSTOM_MAPS = {
+  "in": "https://code.highcharts.com/mapdata/countries/in/custom/in-all-disputed.topo.json",
+  "United Kingdom": "https://code.highcharts.com/mapdata/countries/gb/custom/gb-countries.topo.json"
+}
+
 const getCountryTopoJsonLink = (country) => {
+  console.log({ country })
   const countryData = JOVEO_COUNTRIES_LIST.find(
     (countryData) => countryData.name === country
   );
 
-  // for country India
-  if (country === "in") {
-    return "https://code.highcharts.com/mapdata/countries/in/custom/in-all-disputed.topo.json";
+  if (!!CUSTOM_MAPS[country]) {
+    return CUSTOM_MAPS[country]
   }
 
   const countryTopoJsonLink = `https://code.highcharts.com/mapdata/countries/${countryData.code.toLowerCase()}/${countryData.code.toLowerCase()}-all.topo.json`;

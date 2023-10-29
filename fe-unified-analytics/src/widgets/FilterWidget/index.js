@@ -37,6 +37,7 @@ const FilterWidget = ({
   const [previousSelected, setPreviousSelected] = useState([])
   const [filterGroups, setFilterGroups] = useState([]);
   const [previousGroups, setPreviousGroups] = useState([]);
+  const [isInitFiltersSet, toggleInitFiltersSet] = useState(false)
 
   const handleSelect = (option) => {
     if (!selected.includes(option)) {
@@ -124,7 +125,7 @@ const FilterWidget = ({
 
   useEffect(() => {
     let toSet = null
-    if (!selected?.length) {
+    if (!selected?.length && (isInitFiltersSet === false) && !!config && !!filterGroups?.length) {
       const allOptions = filterGroups.flatMap(group => group.options.map(opt => opt.displayValue)).filter(Boolean)
       if (config?.getInitFiltersFromData) {
         toSet = allOptions.slice(0, config?.maxSelection)
@@ -135,6 +136,7 @@ const FilterWidget = ({
         setSelected(toSet)
         setPreviousSelected(toSet)
       }
+      toggleInitFiltersSet(true)
       if (config?.updateFilterOnLoad) {
         let payload = null;
         if (config?.combineFilterValues) {

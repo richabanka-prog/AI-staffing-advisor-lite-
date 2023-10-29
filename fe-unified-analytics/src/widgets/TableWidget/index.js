@@ -124,7 +124,6 @@ const TableWidget = ({
   data: unsortedData,
   config,
   filters,
-  labels,
   sortOrder,
   onClickJobCompareLink
 }) => {
@@ -212,13 +211,12 @@ const TableWidget = ({
     onClickJobCompareLink({ row, value, currency })
   };
 
-  const formatValueWithUnits = (value, currency, column, unitsConfig, row, labels) => {
+  const formatValueWithUnits = (value, currency, column, unitsConfig, row) => {
     const title = column.title;
     const titleUnit = unitsConfig?.find((item) =>
       title.toLocaleLowerCase().startsWith(item.name.toLocaleLowerCase())
     );
     const type = titleUnit?.type || column?.type;
-    console.log({ value, currency, title, type, unitsConfig })
 
     if (type === "link") {
       const medianCompensation =
@@ -298,7 +296,6 @@ const TableWidget = ({
       cell,
       config?.units,
       row,
-      labels
     );
   };
 
