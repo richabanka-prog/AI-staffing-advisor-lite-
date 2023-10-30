@@ -26,7 +26,11 @@ import {
 import SpendIcon from "./assets/spend";
 import BudgetCapIcon from "./assets/budgetCap";
 import ProjectedSpendIcon from "./assets/projectedSpend";
-import { getFormattedDate, formatNumberThousandSeparated, formatUAData } from "../../utils/helpers";
+import {
+  getFormattedDate,
+  formatNumberThousandSeparated,
+  formatUAData,
+} from "../../utils/helpers";
 import EmptyText from "../../components/common/EmptyText";
 
 import {
@@ -155,7 +159,7 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
             value: this.y,
             currency: currencyKey,
             column: this.series.name,
-            type: "standard"
+            type: "standard",
           });
 
           const label =
@@ -318,9 +322,11 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
         symbol: "circle",
       };
 
-      spendSeries.data[pointIndexToChange].update({
-        marker: newMarkerOptions,
-      });
+      if (spendSeries?.data?.length) {
+        spendSeries.data[pointIndexToChange].update({
+          marker: newMarkerOptions,
+        });
+      }
     }
   }, [chartOptions]);
 
