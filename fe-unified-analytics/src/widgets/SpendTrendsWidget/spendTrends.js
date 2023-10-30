@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
@@ -12,7 +12,7 @@ import {
   Icon,
   SpendTrendsHeaderLegend,
   EmptyContainer,
-  LegendsContainer
+  LegendsContainer,
 } from "./spendTrends.styles";
 
 import {
@@ -111,6 +111,8 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
       return null;
     }
 
+    console.log("currSpend", currSpend, "projSpend", projSpend);
+
     const shouldPlotBudget =
       appliedDateFilter.startsWith("this month") ||
       DATE_OPTIONS.find(
@@ -120,7 +122,7 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
     return {
       chart: {
         height: 260,
-        type: "area",
+        type: "areaspline",
         events: {
           load: function () {
             const maxValue = getMaxValue(spendTrendData);
@@ -156,10 +158,13 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
             type: "standard"
           });
 
+          const label =
+            projSpend?.[0]?.x === this.x ? "Spend" : this.series.name;
+
           return renderToStaticMarkup(
             <ChartTooltip
               title={formattedDate}
-              label={this.series.name}
+              label={label}
               value={formattedSpend}
             />
           );
@@ -215,35 +220,40 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
         },
         plotLines: shouldPlotBudget
           ? [
-            {
-              color: "#656565",
-              value: Number(budgetCap),
-              width: 2,
-            },
-          ]
+              {
+                color: "#656565",
+                value: Number(budgetCap),
+                width: 2,
+              },
+            ]
           : null,
         plotBands: shouldPlotBudget
           ? [
-            {
-              color: "rgba(210, 214, 220, 0.3)",
-              from: !!budgetCap ? budgetCap : Number.MAX_SAFE_INTEGER,
-              to: Number.MAX_SAFE_INTEGER,
-              zIndex: 4,
-              label: {
-                text: !!budgetCap
-                  ? "Max Budget " + formatNumberThousandSeparated(budgetCap, CURRENCY_SIGN_TO_KEY_MAP[currencySign], "compact")
-                  : "", // Content of the label.
-                align: "left",
-                style: {
-                  color: "#252F3F",
-                  fontWeight: "500",
-                  fontSize: "0.8rem",
-                  lineHeight: "1rem",
-                  marginLeft: "0.5rem",
+              {
+                color: "rgba(210, 214, 220, 0.3)",
+                from: !!budgetCap ? budgetCap : Number.MAX_SAFE_INTEGER,
+                to: Number.MAX_SAFE_INTEGER,
+                zIndex: 4,
+                label: {
+                  text: !!budgetCap
+                    ? "Max Budget " +
+                      formatNumberThousandSeparated(
+                        budgetCap,
+                        CURRENCY_SIGN_TO_KEY_MAP[currencySign],
+                        "compact"
+                      )
+                    : "", // Content of the label.
+                  align: "left",
+                  style: {
+                    color: "#252F3F",
+                    fontWeight: "500",
+                    fontSize: "0.8rem",
+                    lineHeight: "1rem",
+                    marginLeft: "0.5rem",
+                  },
                 },
               },
-            },
-          ]
+            ]
           : null,
         minPadding: 0,
         maxPadding: 0,
@@ -279,10 +289,40 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
       plotOptions: {
         series: {
           lineWidth: 4,
+          states: {
+            inactive: {
+              opacity: 1,
+            },
+            hover: {
+              enabled: true,
+              halo: {
+                size: 0,
+              },
+            },
+          },
         },
       },
     };
   })();
+
+  useEffect(() => {
+    if (chartOptions) {
+      const chart = Highcharts.charts[0];
+
+      const spendSeries = chart.series.find(
+        (series) => series.name === "Predicted Spend"
+      );
+      const pointIndexToChange = 0;
+      const newMarkerOptions = {
+        fillColor: "#6D78D8",
+        symbol: "circle",
+      };
+
+      spendSeries.data[pointIndexToChange].update({
+        marker: newMarkerOptions,
+      });
+    }
+  }, [chartOptions]);
 
   return (
     <SpendTrendsWidgetContainer>
