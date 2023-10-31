@@ -4,6 +4,10 @@ export const TableWidgetContainer = styled.div`
   background: #ffffff;
   border-radius: 12px;
   border: 1px solid #e8eaee;
+
+  tbody > tr:last-child {
+    height: ${props => props.empty ? "70vh" : "initial"};
+  }
 `;
 export const PaginationContainer = styled.div`
   display: flex;

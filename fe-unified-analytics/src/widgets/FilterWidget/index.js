@@ -82,14 +82,30 @@ const FilterWidget = ({
     let payload = {
       [config.filtersToUpdate[!!config?.groupedFilters ? groupIndex : 0].name]: option,
     }
-    if (!!config?.groupedFilters) {
-      setSelected(sel => [
+    if (!config?.groupedFilters) {
+      setSelected([option]);
+    } else if (groupIndex === 0) {
+      const sourceWise = filterSourceWiseData(data, option, config, "Compare by")
+      const grouped = parseGroupData(sourceWise, config)
+      const toSet = [
+        ...selected.slice(0, groupIndex),
+        option,
+        ...selected.slice(groupIndex + 1)
+      ]
+      toSet.forEach((item, index) => {
+        const isSelected = grouped[index].options.find(opt => opt.displayValue === item)
+        if (!isSelected) {
+          payload[config.filtersToUpdate[index].name] = grouped[index].options[0].displayValue
+          toSet[index] = grouped[index].options[0].displayValue
+        }
+      })
+      setSelected(toSet)
+    } else {
+      setSelected(sel => ([
         ...sel.slice(0, groupIndex),
         option,
         ...sel.slice(groupIndex + 1)
-      ])
-    } else {
-      setSelected([option]);
+      ]))
     }
     onFilterChange(payload);
   };

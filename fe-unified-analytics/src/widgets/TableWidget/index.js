@@ -324,7 +324,7 @@ const TableWidget = ({
   }, [data]);
 
   return (
-    <TableWidgetContainer>
+    <TableWidgetContainer empty={!tableData?.length}>
       <Table
         columns={columnHeaders}
         data={tableData}

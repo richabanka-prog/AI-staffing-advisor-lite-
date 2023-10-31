@@ -68,8 +68,9 @@ export const constructChart = ({
       ? new Date(a[xAxisKey].value) - new Date(b[xAxisKey].value)
       : a[xAxisKey].value - b[xAxisKey].value
   );
-  console.log({ sortedData, xAxisKey, xAxisKeyType })
-  let series = [];
+
+  let series = []
+
   if (!isRatio) {
     if (!!displayKey1 && !!valueKey1) {
       series.push({
@@ -80,7 +81,6 @@ export const constructChart = ({
           ...(xAxisKeyType === "date" && {
             x: Date.parse(item[xAxisKey].value),
           }),
-          // x: xAxisKeyType === "date" ? Date.parse(item[xAxisKey].value) : item[xAxisKey].value,
           y: item[valueKey1].value || 0,
           color: multiColor ? COLORS[index % COLORS.length] : COLUMN_COLOR,
           name: item[xAxisKey].value,
@@ -134,7 +134,7 @@ export const constructChart = ({
       },
     ];
   }
-  console.log({ series })
+
   const currencyKey = getCurrencyKey(data);
 
   return {
@@ -198,11 +198,10 @@ export const constructChart = ({
     xAxis: [
       {
         type: xAxisKeyType === "date" ? "datetime" : "category",
-        categories: sortedData.map(item => item[xAxisKey].value),
+        ...(xAxisKeyType !== "date" && { categories: sortedData.map(item => item[xAxisKey].value) }),
         tickLength: 0.8,
         labels: {
           formatter: function () {
-            console.log("value", this.value, xAxisKeyType, this)
             if (xAxisKeyType !== "date") return this.value;
             const d = new Date(this.value);
             const month = d.toLocaleDateString("en-US", {
