@@ -1,0 +1,274 @@
+import React, { useEffect, useMemo, useState } from "react";
+import Highcharts from "highcharts";
+import HighchartsReact from "highcharts-react-official";
+
+import {
+  GeographicDistributionContainer,
+  HeaderContainer,
+  TitleContainer,
+  EmptyContainer,
+  Link,
+  HeaderRight,
+  CountryFilterContainer,
+} from "./styles";
+import {
+  constructDemographicChart,
+  getCountriesList,
+  getDefaultCountry,
+} from "./helpers";
+
+import Title from "../../components/common/Title";
+import Dropdown from "../../components/common/Dropdown";
+import Loader from "../../components/common/Loader";
+import EmptyText from "../../components/common/EmptyText";
+import TabFilter from "../../components/common/TabFilter";
+import DetailedInsights from "../../components/common/DetailedInsights";
+
+const CUSTOM_OPTIONS_CONTAINER_STYLE = {
+  left: "auto",
+  right: 0,
+  maxHeight: "50vh",
+};
+
+const CUSTOM_OPTION_STYLE = {
+  minWidth: "10rem",
+  maxWidth: "14rem",
+  width: "100%",
+};
+
+const MAX_COUNTRIES = 7;
+
+const MORE_OPTION = {
+  key: "more",
+  display: "+More",
+};
+
+const GeographicMarketingWidget = ({
+  data,
+  config,
+  filters,
+  onViewMore,
+  onCountryChange,
+}) => {
+  const [filter, setFilter] = useState(null);
+  const [chartOptions, setChartOptions] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const countriesList = useMemo(
+    () => ["United States"],
+    [data, config?.countryTargetKey]
+  );
+  const [selectedCountry, setSelectedCountry] = useState(null);
+  const [isCountryDropdownOpen, toggleCountryDropdown] = useState(false);
+
+  const onFilterChange = (option) => {
+    setFilter(option);
+    setChartOptions(null);
+  };
+
+  const onCountryChangeLocal = (option) => {
+    setSelectedCountry(option);
+    setChartOptions(null);
+  };
+
+  const onCountryFilterChange = (option) => {
+    if (option.key === MORE_OPTION.key) {
+      toggleCountryDropdown(!isCountryDropdownOpen);
+    } else {
+      if (onCountryChange) {
+        const payload = {
+          ...config.filtersToUpdate.reduce(
+            (acc, lf) => ({ ...acc, [lf.name]: option.display }),
+            {}
+          ),
+        };
+        setSelectedCountry(option);
+        toggleCountryDropdown(false);
+        setChartOptions(null);
+        onCountryChange("viewMoreFilters", payload);
+      }
+    }
+  };
+
+  const countryOptions = useMemo(() => {
+    if (!!config?.countryFilter && !!countriesList?.length) {
+      if (countriesList.length > MAX_COUNTRIES) {
+        if (
+          !!countriesList
+            .slice(MAX_COUNTRIES)
+            .find((item) => item.key === selectedCountry?.key)
+        ) {
+          const slice = countriesList.slice(0, MAX_COUNTRIES - 1);
+          const option = countriesList
+            .slice(MAX_COUNTRIES)
+            .find((item) => item.key === selectedCountry.key);
+          return [...slice, option, MORE_OPTION];
+        }
+        const slice = countriesList.slice(0, MAX_COUNTRIES);
+        return [...slice, MORE_OPTION];
+      }
+      return countriesList;
+    }
+    return [];
+  }, [countriesList, !!config?.countryFilter, selectedCountry]);
+
+  const dropdownOptions = useMemo(() => {
+    if (
+      !!config?.countryFilter &&
+      !!countriesList?.length &&
+      !!selectedCountry
+    ) {
+      const slice = countriesList.slice(0, MAX_COUNTRIES - 1);
+      if (!!slice.find((item) => item.key === selectedCountry.key)) {
+        return countriesList.slice(MAX_COUNTRIES);
+      } else {
+        return countriesList
+          .slice(MAX_COUNTRIES - 1)
+          .filter((item) => item.key !== selectedCountry.key);
+      }
+    }
+    return [];
+  }, [countriesList, selectedCountry, !!config?.countryFilter]);
+
+  useEffect(() => {
+    if (config?.options?.length && !filter) {
+      setFilter(config?.options[0]);
+    }
+  }, [config?.options, filter]);
+
+  useEffect(() => {
+    setChartOptions(null);
+  }, [filters?.metric]);
+
+  useEffect(() => {
+    if (!selectedCountry) {
+      if (!!countriesList?.length && !!config) {
+        const defaultCountry = getDefaultCountry(countriesList);
+        setSelectedCountry(defaultCountry);
+        if (config.countryFilter) {
+          onCountryFilterChange(defaultCountry);
+        }
+      }
+    }
+  }, [countriesList, selectedCountry, config]);
+
+  useEffect(() => {
+    let res = null;
+    const get = async () => {
+      console.timeEnd("Geographic Distribution update run")
+      try {
+        setIsLoading(true);
+        res = await constructDemographicChart(
+          data,
+          config
+        );
+        setIsLoading(false);
+        setChartOptions(res);
+      } catch (e) {
+        console.error("Error when constructing geographic chart", e);
+        setIsLoading(false);
+        setChartOptions(null);
+      }
+    };
+    if (
+      data?.length &&
+      !!config &&
+      !chartOptions
+    ) {
+      get();
+    }
+  }, [data, filter, config, selectedCountry, filters, chartOptions]);
+
+  return (
+    <GeographicDistributionContainer>
+      {/* {!!config?.countryFilter &&
+        !!countryOptions.length &&
+        !!selectedCountry && (
+          <CountryFilterContainer>
+            <TabFilter
+              options={countryOptions}
+              selected={isCountryDropdownOpen ? MORE_OPTION : selectedCountry}
+              onChange={onCountryFilterChange}
+            />
+            {isCountryDropdownOpen && (
+              <Dropdown
+                idKey="key"
+                valueKey="display"
+                showSelected={false}
+                isOpen
+                options={dropdownOptions}
+                onChange={onCountryFilterChange}
+                onClose={() => toggleCountryDropdown(false)}
+                customOptionsContainerStyle={{
+                  ...CUSTOM_OPTIONS_CONTAINER_STYLE,
+                  minWidth: "14rem",
+                }}
+                customOptionStyle={{
+                  ...CUSTOM_OPTION_STYLE,
+                  padding: "1rem 0.8rem",
+                }}
+              />
+            )}
+          </CountryFilterContainer>
+        )} */}
+      <HeaderContainer>
+        <TitleContainer>
+          {!!config?.showTitle && <Title text={config?.title || ""} />}
+          {!!config?.optionSelection && (
+            <Dropdown
+              idKey="display"
+              valueKey="display"
+              options={config?.options}
+              selected={filter}
+              onChange={onFilterChange}
+              customOptionStyle={CUSTOM_OPTION_STYLE}
+              customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+            />
+          )}
+        </TitleContainer>
+        <HeaderRight>
+          {!!config?.countrySelection &&
+            (countriesList && countriesList.length > 1 ? (
+              <Dropdown
+                idKey="display"
+                valueKey="display"
+                options={countriesList}
+                selected={selectedCountry}
+                onChange={onCountryChangeLocal}
+                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                customOptionStyle={CUSTOM_OPTION_STYLE}
+              />
+            ) : selectedCountry && !!selectedCountry.display ? (
+              <span className="Demographic__label">
+                {selectedCountry.display}
+              </span>
+            ) : null)}
+          {config?.viewMore && !!chartOptions && !isLoading && !!data?.length && (
+            <Link onClick={() => onViewMore("geographicDistribution")}>
+              <DetailedInsights />
+            </Link>
+          )}
+        </HeaderRight>
+      </HeaderContainer>
+      {isLoading && (
+        <EmptyContainer>
+          <Loader />
+        </EmptyContainer>
+      )}
+      {!data?.length || (!isLoading && !chartOptions) ? (
+        <EmptyContainer>
+          <EmptyText />
+        </EmptyContainer>
+      ) : null}
+      {!!chartOptions && !isLoading && !!data?.length && (
+        <HighchartsReact
+          highcharts={Highcharts}
+          options={chartOptions}
+          constructorType={"mapChart"}
+          key="mapChart"
+        />
+      )}
+    </GeographicDistributionContainer>
+  );
+};
+
+export default GeographicMarketingWidget;

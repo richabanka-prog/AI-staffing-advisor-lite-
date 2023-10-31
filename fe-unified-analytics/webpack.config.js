@@ -21,6 +21,7 @@ var webpackConfig = {
     reports_table_widget: './src/widgets/ReportsTableWidget/looker.js',
     job_compensation_widget: './src/widgets/JobCompensationWidget/looker.js',
     job_compensation_compare_widget: './src/widgets/JobCompensationCompareWidget/looker.js',
+    geographic_distribution_marketing_widget: './src/widgets/GeographicMarketing/looker.js'
   },
   output: {
     filename: "[name].js",
