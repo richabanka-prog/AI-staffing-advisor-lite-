@@ -96,6 +96,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
           xAxisKeyType: config.xAxisKeyType,
           multiColor: config.multiColor
         });
+        console.log({ options })
         return options;
       }
       return null;
