@@ -83,6 +83,7 @@ export const constructChart = ({
           ...(xAxisKeyType === "date" && {
             x: Date.parse(item[xAxisKey].value),
           }),
+          // x: xAxisKeyType === "date" ? Date.parse(item[xAxisKey].value) : item[xAxisKey].value,
           y: item[valueKey1].value || 0,
           color: multiColor ? COLORS[index % COLORS.length] : COLUMN_COLOR,
           name: item[xAxisKey].value,
@@ -136,7 +137,7 @@ export const constructChart = ({
       },
     ];
   }
-
+  console.log({ series })
   const currencyKey = getCurrencyKey(data);
 
   return {
@@ -206,6 +207,7 @@ export const constructChart = ({
         tickLength: 0.8,
         labels: {
           formatter: function () {
+            console.log("value", this.value)
             if (xAxisKeyType !== "date") return this.value;
             const d = new Date(this.value);
             const month = d.toLocaleDateString("en-US", {
