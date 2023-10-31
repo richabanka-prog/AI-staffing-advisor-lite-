@@ -6,7 +6,7 @@ export const TableWidgetContainer = styled.div`
   border: 1px solid #e8eaee;
 
   tbody > tr:last-child {
-    height: ${props => props.empty ? "70vh" : "initial"};
+    height: ${props => props.empty ? "70vh !important" : "initial"};
   }
 `;
 export const PaginationContainer = styled.div`
