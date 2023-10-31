@@ -97,7 +97,6 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
           multiColor: config.multiColor,
           config
         });
-
         return options;
       }
       return null;
