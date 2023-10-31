@@ -207,7 +207,7 @@ export const constructChart = ({
         tickLength: 0.8,
         labels: {
           formatter: function () {
-            console.log("value", this.value)
+            console.log("value", this.value, xAxisKeyType, this)
             if (xAxisKeyType !== "date") return this.value;
             const d = new Date(this.value);
             const month = d.toLocaleDateString("en-US", {
