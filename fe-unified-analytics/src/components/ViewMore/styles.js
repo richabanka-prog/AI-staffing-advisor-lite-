@@ -48,6 +48,18 @@ export const ViewMoreContainer = styled.div`
       margin: 0 0 0 0.5rem;
     }
   }
+  @media only screen and (min-width: 1770px) and (max-width: 1990px) {
+    .view-more-db-iframe {
+      width: calc(100% - 0.5rem);
+      margin: 0 0 0 0.5rem;
+    }
+  }
+  @media only screen and (min-width: 1900px) {
+    .view-more-db-iframe {
+      width: calc(100% + 3.4rem);
+      margin: 0 0 0 -1.5rem;
+    }
+  }
 `;
 export const FilterContainer = styled.div`
   position: absolute;
@@ -107,5 +119,5 @@ export const LoaderContainer = styled.div`
   width: 100%;
   display: flex;
   align-items: center;
-  padding-left: 30%;
+  padding-left: ${props => props.align === "left" ? "0" : (props.align === "right" ? "42%" : "30%")};
 `;

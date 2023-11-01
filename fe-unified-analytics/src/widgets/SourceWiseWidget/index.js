@@ -26,6 +26,13 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: "0",
   right: 0,
   maxHeight: "50vh",
+  minWidth: "10rem",
+};
+
+const CUSTOM_OPTION_STYLE = {
+  minWidth: "10rem",
+  maxWidth: "14rem",
+  width: "100%",
 };
 
 const SourceWiseWidget = ({ data, config, onViewMore }) => {
@@ -78,6 +85,7 @@ const SourceWiseWidget = ({ data, config, onViewMore }) => {
               selected={filter}
               onChange={onFilterChange}
               customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+              customOptionStyle={CUSTOM_OPTION_STYLE}
             />
           )
         }

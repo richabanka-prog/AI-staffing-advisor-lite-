@@ -33,6 +33,7 @@ const ViewMore = ({
   const [filterData, setFilterData] = useState(null);
   const [jobCompareLinkModalOpen, setJobCompareLinkModalOpen] = useState(false);
   const [modalData, setModalData] = useState(null)
+  const [isFilterDataLoading, toggleFilterDataLoading] = useState(false)
 
   const setupDashboard = (d) => {
     console.log('view more dashboard setup done')
@@ -86,7 +87,9 @@ const ViewMore = ({
         row_total: null,
         subtotals: null,
       };
+      toggleFilterDataLoading(true)
       const response = await fetchFilterData(payload);
+      toggleFilterDataLoading(false)
       if (!!response && Array.isArray(response)) {
         const filterData = response.filter(
           (filterDataValue) => !!filterDataValue?.["filter_data.attributes"]
@@ -208,6 +211,12 @@ const ViewMore = ({
     setJobCompareLinkModalOpen(false);
   }
 
+  const loaderPosition = (() => {
+    if (!isDbSetupDone && isFilterDataLoading) return "centre"
+    if (!isFilterDataLoading && !isDbSetupDone) return "right"
+    return "left"
+  })()
+
   return (
     <ViewMoreContainer>
       <FilterContainer isFullPage={isFullPage} setupDone={isDbSetupDone}>
@@ -221,12 +230,14 @@ const ViewMore = ({
           />
         )}
       </FilterContainer>
-      <ViewMoreDBContainer isFullPage={isFullPage} >
-        {!isDbSetupDone && (
-          <LoaderContainer>
-            <Loader size="medium" />
-          </LoaderContainer>
-        )}
+      <ViewMoreDBContainer isFullPage={isFullPage}>
+        {
+          (!isDbSetupDone || isFilterDataLoading) && (
+            <LoaderContainer align={loaderPosition}>
+              <Loader size="medium" />
+            </LoaderContainer>
+          )
+        }
         <ViewMoreDb id="view-more-db" setupDone={isDbSetupDone} />
       </ViewMoreDBContainer>
       {jobCompareLinkModalOpen &&
