@@ -73,3 +73,19 @@ export const useFetchCIFFields = (clientId) => useQuery(
     enabled: !!clientId && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
   },
 );
+
+export const useFetchJobSponsorshipData = (payload, filters) => {
+  const enabled = !!filters && (!!filters[LOOKER_FILTER_KEYS.AGENCY_ID] && !!filters[LOOKER_FILTER_KEYS.CLIENT_ID])
+
+  return useQuery(
+    ['jobSponsorship', { ...filters }],
+    () => (
+      getReportsData(payload)
+    ),
+    {
+      staleTime: Infinity,
+      retry: 3,
+      enabled: enabled && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+    },
+  );
+}

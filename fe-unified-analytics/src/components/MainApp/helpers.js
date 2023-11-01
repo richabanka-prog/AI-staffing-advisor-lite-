@@ -3,8 +3,9 @@ import {
   CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS,
   CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS,
   CAMPAIGN_PERFORMANCE_VIEW,
+  CAMPAIGN_REPORT_TYPE,
   INIT_CAMPAIGN_FIELDS,
-  INIT_JOB_FIELDS,
+  INIT_JOB_PERFORMANCE_FIELDS,
   JOB_PERFORMANCE_COLUMN_DEFAULTS,
   JOB_PERFORMANCE_GLOBAL_FILTERS,
   JOB_PERFORMANCE_VIEW,
@@ -53,17 +54,17 @@ export const getPageType = ({ clientId, campaignId, jobGroupId }) => {
 export const getModel = () => {
   const model =
     UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
-    UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
+    UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.PRE_PROD];
   return model;
 };
 
-const parseColumnsForFields = (columns, type = "campaign") => {
+const parseColumnsForFields = (columns, type = CAMPAIGN_REPORT_TYPE) => {
   const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.key))
   const metrics = [...columns.metrics].map(item => item.key)
   const combined = [
     ...dimensions,
     ...metrics,
-    ...((type === "campaign") ? CAMPAIGN_ADDITIONAL_FIELDS : JOB_ADDITIONAL_FIELDS)
+    ...((type === CAMPAIGN_REPORT_TYPE) ? CAMPAIGN_ADDITIONAL_FIELDS : JOB_ADDITIONAL_FIELDS)
   ]
   return combined
 }
@@ -175,7 +176,7 @@ export const buildJobPerformancePayload = (filters) => ({
   "total": false,
   "row_total": null,
   "subtotals": null,
-  "fields": [...INIT_JOB_FIELDS],
+  "fields": [...INIT_JOB_PERFORMANCE_FIELDS],
   "cache": true
 })
 

@@ -1381,6 +1381,11 @@ export const PERFORMANCE_REPORT_ADVANCED_FILTERS = [
   { key: "Publisher type", filter: "entity_performance.publisher_bid_type" },
 ]
 
+export const JOB_SPONSORSHIP_REPORT_ADVANCED_FILTERS = [
+  { key: "Campaign name", filter: "campaign_info.campaign_name" },
+  { key: "Job group name", filter: "jg_info.job_group_name" },
+]
+
 export const GLOBAL_FILTERS_SUGGESTIONS_MAP = {
   AGENCY_ID: "view_combined_event.agencyid",
   CLIENT_ID: "view_combined_event.clientid",
@@ -1405,6 +1410,15 @@ export const JOB_PERFORMANCE_GLOBAL_FILTERS = {
   JOB_GROUP_ID: "job_performance.job_group_id",
   CURRENCY_RATE: "job_performance.currency_rate",
   DATE: "job_performance.event_published_date"
+}
+
+export const JOB_SPONSORSHIP_GLOBAL_FILTERS = {
+  AGENCY_ID: "job_count_at_entity_level.agency_id",
+  CLIENT_ID: "job_count_at_entity_level.client_id",
+  CAMPAIGN_ID: "job_count_at_entity_level.campaign_id",
+  JOB_GROUP_ID: "job_count_at_entity_level.job_group_id",
+  CURRENCY_RATE: "job_count_at_entity_level.currency_rate",
+  DATE: "job_count_at_entity_level.event_date"
 }
 
 export const VIEW_ADVANCEDFILTERS_MAP = {

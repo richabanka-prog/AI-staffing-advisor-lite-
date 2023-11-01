@@ -2,6 +2,7 @@ import { UNIFIED_ANALYTICS_ORIGIN } from "./AppConstants"
 
 export const CAMPAIGN_PERFORMANCE_VIEW = "entity_performance"
 export const JOB_PERFORMANCE_VIEW = "job_performance"
+export const JOB_SPONSORSHIP_VIEW = "job_count_at_entity_level"
 
 export const UNIFIED_ANALYTICS_REPORT_MODEL = {
   [UNIFIED_ANALYTICS_ORIGIN.STAGING]: "ui_client_dashboard_stage",
@@ -25,6 +26,15 @@ export const JOB_PERFORMANCE_GLOBAL_FILTERS = {
   JOB_GROUP_ID: "job_performance.job_group_id",
   CURRENCY_RATE: "job_performance.currency_rate",
   DATE: "job_performance.event_published_date"
+}
+
+export const JOB_SPONSORSHIP_GLOBAL_FILTERS = {
+  AGENCY_ID: "job_count_at_entity_level.agency_id",
+  CLIENT_ID: "job_count_at_entity_level.client_id",
+  CAMPAIGN_ID: "job_count_at_entity_level.campaign_id",
+  JOB_GROUP_ID: "job_count_at_entity_level.job_group_id",
+  CURRENCY_RATE: "job_count_at_entity_level.currency_rate",
+  DATE: "job_count_at_entity_level.event_date"
 }
 
 export const PERFORMANCE_REPORTS_DIMENSION_OPTIONS = [
@@ -352,7 +362,7 @@ export const INIT_CAMPAIGN_FIELDS = [
   "entity_performance.currency",
 ]
 
-export const INIT_JOB_FIELDS = [
+export const INIT_JOB_PERFORMANCE_FIELDS = [
   "job_performance.job_title",
   "job_performance.job_ref_number",
   "job_performance.clicks",
@@ -366,3 +376,29 @@ export const INIT_JOB_FIELDS = [
   "job_performance.currency",
   "job_performance.job_id"
 ]
+
+export const INIT_JOB_SPONSORSHIP_FIELDS = [
+  "job_count_at_entity_level.sponsored_jobs_count",
+  "job_count_at_entity_level.total_jobs_count",
+  "job_count_at_entity_level.event_date",
+]
+
+export const CAMPAIGN_REPORT_TITLE = 'Campaign Performance'
+export const JOB_PERFORMANCE_REPORT_TITLE = 'Job Performance'
+export const JOB_SPONSORSHIP_REPORT_TITLE = 'Job Sponsorship'
+
+export const REPORT_TITLE = {
+  CAMPAIGN : CAMPAIGN_REPORT_TITLE,
+  JOB_PERFORMANCE: JOB_PERFORMANCE_REPORT_TITLE,
+  JOB_SPONSORSHIP: JOB_SPONSORSHIP_REPORT_TITLE
+}
+
+export const CAMPAIGN_REPORT_TYPE = 'campaign'
+export const JOB_PERFORMANCE_REPORT_TYPE = 'jobPerformance'
+export const JOB_SPONSORSHIP_REPORT_TYPE = 'jobSponsorship'
+
+export const REPORT_TYPE = {
+  [CAMPAIGN_REPORT_TITLE] : CAMPAIGN_REPORT_TYPE,
+  [JOB_PERFORMANCE_REPORT_TITLE]: JOB_PERFORMANCE_REPORT_TYPE,
+  [JOB_SPONSORSHIP_REPORT_TITLE]: JOB_SPONSORSHIP_REPORT_TYPE
+}
