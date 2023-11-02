@@ -30,18 +30,6 @@ export const Title = styled.span`
   font-weight: 500;
   color: #252f3f;
 `;
-export const Campaign = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.6rem;
-  text-transform: uppercase;
-  color: #303f9f;
-  font-size: 0.9rem;
-  font-weight: 500;
-  min-width: 10rem;
-  cursor: ${props => props.active ? "pointer" : "default"};
-`;
 export const PaginationContainer = styled.div`
   display: flex;
   align-items: center;

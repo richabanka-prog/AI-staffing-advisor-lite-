@@ -14,12 +14,12 @@ import {
 import Title from "../../components/common/Title";
 import Table from "../../components/common/Table";
 import Pagination from "../../components/common/Pagination";
-import Bullet from "../../components/common/Bullet";
 
 import PerformanceFilters from "./PerformanceFilters";
 import { parseMetricsData } from "./helper";
-import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { DATE_OPTIONS } from "../../constants/AppConstants";
 import { getCurrencyKey } from "../../utils/helpers";
+import Dimension from "./Dimension";
 
 const COMMON_COLUMNS = [
   "spend",
@@ -60,42 +60,11 @@ const PerformanceMetrics = ({
   const getCampaignElement = useCallback(
     (data) => {
       return (
-        <Campaign
-          active={
-            !!options?.mainDashboardFilter
-              .toLocaleLowerCase()
-              .includes("campaign") ||
-            !!options?.mainDashboardFilter
-              .toLocaleLowerCase()
-              .includes("job group")
-          }
-          onClick={() => {
-            if (
-              onGlobalFilterChange &&
-              !!options?.mainDashboardFilter
-                .toLocaleLowerCase()
-                .includes("campaign")
-            ) {
-              onGlobalFilterChange({
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.campaignId,
-              });
-              return;
-            }
-            if (
-              onGlobalFilterChange &&
-              !!options?.mainDashboardFilter
-                .toLocaleLowerCase()
-                .includes("job group")
-            ) {
-              onGlobalFilterChange({
-                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: data.jobGroupId,
-              });
-            }
-          }}
-        >
-          <Bullet type={data.status === "A" ? "success" : "info"} />
-          {data.name}
-        </Campaign>
+        <Dimension
+          data={data}
+          filter={options?.mainDashboardFilter}
+          onFilterChange={onGlobalFilterChange}
+        />
       );
     }, [onGlobalFilterChange, options?.mainDashboardFilter])
 

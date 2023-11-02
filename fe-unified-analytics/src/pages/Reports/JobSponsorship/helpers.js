@@ -36,6 +36,8 @@ const parseColumnsForFields = () => ADDITIONAL_FIELDS;
 
 export const parseLookerFilters = (filters, advancedFilters) => {
   if (!filters) return filters;
+  if (Object.keys(filters)[0].startsWith("entity_performance")) return null
+  if (Object.keys(filters)[0].startsWith("job_performance")) return null
   const payload = {
     [LOOKER_FILTER_KEYS.AGENCY_ID]:
       filters?.[JOB_SPONSORSHIP_GLOBAL_FILTERS.AGENCY_ID] || "",

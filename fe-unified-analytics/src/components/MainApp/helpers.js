@@ -19,6 +19,11 @@ const PAGE_TYPE = {
   JOB_GROUP_SUMMARY: "JOB_GROUP_SUMMARY",
 };
 
+export const JOB_OPTIONS = [
+  { id: 1, title: "View jobs", icon: "link" },
+  { id: 2, title: "View job group insights", icon: "link" }
+]
+
 const CAMPAIGN_ADDITIONAL_FIELDS = ["entity_performance.currency"]
 const JOB_ADDITIONAL_FIELDS = ["job_performance.currency", "job_performance.job_id"]
 

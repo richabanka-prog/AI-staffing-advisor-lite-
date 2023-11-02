@@ -221,7 +221,7 @@ const ViewMore = ({
 
   return (
     <ViewMoreContainer>
-      <FilterContainer isFullPage={isFullPage} setupDone={isDbSetupDone}>
+      <FilterContainer isFullPage={isFullPage} setupDone={!isFilterDataLoading}>
         {!!filterData && !isFilterDataLoading && (
           <FilterWidget
             data={filterData}
@@ -231,10 +231,17 @@ const ViewMore = ({
             dashboardKey={dbDetails?.dashboardKey}
           />
         )}
+        {
+          (isFilterDataLoading && isDbSetupDone) && (
+            <LoaderContainer align="left" style={loaderContainerStyle} >
+              <Loader size="medium" />
+            </LoaderContainer>
+          )
+        }
       </FilterContainer>
       <ViewMoreDBContainer isFullPage={isFullPage}>
         {
-          (!isDbSetupDone || isFilterDataLoading) && (
+          (!isDbSetupDone || (!isDbSetupDone && isFilterDataLoading)) && (
             <LoaderContainer align={loaderPosition} style={loaderContainerStyle} >
               <Loader size="medium" />
             </LoaderContainer>

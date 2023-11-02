@@ -53,6 +53,7 @@ const parseColumnsForFilters = (columns) => {
 export const parseLookerFilters = (filters, columns, advancedFilters) => {
   if (!filters) return filters
   if (Object.keys(filters)[0].startsWith("entity_performance")) return null
+  if (Object.keys(filters)[0].startsWith("job_count_at_entity_level")) return null
   if (!columns?.dimensions?.length || !columns?.metrics?.length) return null
   const payload = {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || "",

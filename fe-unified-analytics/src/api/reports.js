@@ -11,7 +11,7 @@ export const useFetchCampaignPerformanceData = (payload, filters) => {
     ),
     {
       staleTime: Infinity,
-      retry: 3,
+      retry: 1,
       enabled: !!filters && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
     },
   );
@@ -27,7 +27,7 @@ export const useFetchJobPerformanceData = (payload, filters) => {
     ),
     {
       staleTime: Infinity,
-      retry: 3,
+      retry: 1,
       enabled: enabled && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
     },
   );
@@ -41,7 +41,7 @@ export const useFetchCampaignPerformanceMetrics = (payload, filters) => {
     ),
     {
       staleTime: Infinity,
-      retry: 3,
+      retry: 1,
       enabled: !!filters && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
     },
   );
@@ -56,7 +56,7 @@ export const useFetchJobPerformanceMetrics = (payload, filters) => {
     ),
     {
       staleTime: Infinity,
-      retry: 3,
+      retry: 1,
       enabled: enabled && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
     }
   );
@@ -69,7 +69,7 @@ export const useFetchCIFFields = (clientId) => useQuery(
   ),
   {
     staleTime: Infinity,
-    retry: 3,
+    retry: 1,
     enabled: !!clientId && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
   },
 );
@@ -84,7 +84,7 @@ export const useFetchJobSponsorshipData = (payload, filters) => {
     ),
     {
       staleTime: Infinity,
-      retry: 3,
+      retry: 1,
       enabled: enabled && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
     },
   );
