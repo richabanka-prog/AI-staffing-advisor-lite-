@@ -13,7 +13,7 @@ import { CURRENCY_KEYS } from "../../constants/AppConstants";
 
 HSMap(Highcharts);
 
-const MIN_COLOR = "#E8E8E8";
+const MIN_COLOR = "#D09247";
 
 const CUSTOM_MAPS = {
   "in": "https://code.highcharts.com/mapdata/countries/in/custom/in-all-disputed.topo.json",
@@ -174,41 +174,21 @@ export const constructDemographicChart = async (
           value: formatUAData({ column: item.display, value: dataEntry[item.key].value, type: "standard" })
         }) : null).filter(Boolean)
         console.log({ metrics })
-        const value = formatUAData({ value: this.point.value, currency: currencyKey, column: "Easy apply", type: "standard" })
-        console.log({ key: this })
         return renderToStaticMarkup(
           <ChartTooltip
             title={title}
             multiSeriesList={metrics}
           />
         );
-
-        // const multiSeriesList = [
-        //   {
-        //     label: displayKey1,
-        //     value: formatUAData({ column: displayKey1, value: seriesValue1, currency: currencyKey, type: "standard" }),
-        //   },
-        //   {
-        //     label: displayKey2,
-        //     value: formatUAData({ column: displayKey2, value: seriesValue2, currency: currencyKey, type: "standard" }),
-        //   },
-        // ];
-
-        // return renderToStaticMarkup(
-        //   <ChartTooltip
-        //     title={formattedDate}
-        //     multiSeriesList={multiSeriesList}
-        //   />
-        // );
       },
     },
     colorAxis: {
       stops: [
         [0, "#E8E8E8"],
-        [0.25, "#CED5FF"],
-        [0.5, "#9FAEFF"],
-        [0.75, "#6C7FEE"],
-        [1, "#485ABB"],
+        // [0.25, "#CED5FF"],
+        // [0.5, "#9FAEFF"],
+        // [0.75, "#6C7FEE"],
+        [1, "#D09247"],
       ],
       tickAmount: 3,
       min: 0,

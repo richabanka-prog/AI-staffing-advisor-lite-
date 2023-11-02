@@ -23,33 +23,37 @@ looker.plugins.visualizations.add({
         "countrySelection": false,
         "countryTargetKey": "view_normalised_tracking_event.joveo_country",
         "countryValueKey": "value",
-        "stateTargetKey": "bk_sheet6.msa_name",
+        "stateTargetKey": "csr_sheet6.msa_name",
         "stateValueKey": "value",
         "hcTargetKey": "view_normalised_tracking_event.hc_key",
         "hcValueKey": "value",
-        "metricTargetKey": "bk_sheet6.easy_apply",
+        "metricTargetKey": "csr_sheet6.easy_apply",
         "metricValueKey": "value",
         "countryFilter": false,
         "metrics": [
           {
             "display": "Easy apply",
-            "key": "bk_sheet6.easy_apply"
+            "key": "csr_sheet6.easy_apply"
           },
           {
             "display": "1-page apply",
-            "key": "bk_sheet6.1page_apply"
+            "key": "csr_sheet6.1page_apply"
           },
           {
             "display": "2-page apply",
-            "key": "bk_sheet6.2page_apply"
+            "key": "csr_sheet6.2page_apply"
           },
           {
             "display": "3-page apply",
-            "key": "bk_sheet6.3page_apply"
+            "key": "csr_sheet6.3page_apply"
           },
           {
             "display": "4-page apply",
-            "key": "bk_sheet6.4page_apply"
+            "key": "csr_sheet6.4page_apply"
+          },
+          {
+            "display": "5 or more",
+            "key": "csr_sheet6.5_or_more"
           }
         ],
         "viewMore": false
@@ -83,33 +87,37 @@ looker.plugins.visualizations.add({
         "countrySelection": false,
         "countryTargetKey": "view_normalised_tracking_event.joveo_country",
         "countryValueKey": "value",
-        "stateTargetKey": "bk_sheet6.msa_name",
+        "stateTargetKey": "csr_sheet6.msa_name",
         "stateValueKey": "value",
         "hcTargetKey": "view_normalised_tracking_event.hc_key",
         "hcValueKey": "value",
-        "metricTargetKey": "bk_sheet6.easy_apply",
+        "metricTargetKey": "csr_sheet6.easy_apply",
         "metricValueKey": "value",
         "countryFilter": false,
         "metrics": [
           {
             "display": "Easy apply",
-            "key": "bk_sheet6.easy_apply"
+            "key": "csr_sheet6.easy_apply"
           },
           {
             "display": "1-page apply",
-            "key": "bk_sheet6.1page_apply"
+            "key": "csr_sheet6.1page_apply"
           },
           {
             "display": "2-page apply",
-            "key": "bk_sheet6.2page_apply"
+            "key": "csr_sheet6.2page_apply"
           },
           {
             "display": "3-page apply",
-            "key": "bk_sheet6.3page_apply"
+            "key": "csr_sheet6.3page_apply"
           },
           {
             "display": "4-page apply",
-            "key": "bk_sheet6.4page_apply"
+            "key": "csr_sheet6.4page_apply"
+          },
+          {
+            "display": "5 or more",
+            "key": "csr_sheet6.5_or_more"
           }
         ],
         "viewMore": false
