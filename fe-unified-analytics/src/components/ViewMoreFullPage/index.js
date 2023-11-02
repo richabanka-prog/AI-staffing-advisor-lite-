@@ -52,7 +52,7 @@ const ViewMoreFullPage = ({
         lookerFilter={lookerFilter}
         advancedFilters={advancedFilters}
         isFullPage={true}
-        loaderStyle={{ position: "absolute", top: "-10%" }}
+        loaderContainerStyle={{ position: "absolute", top: "-10%" }}
       />
     </ViewMoreFullPageContainer>
   );
