@@ -75,7 +75,7 @@ export const useFetchCIFFields = (clientId) => useQuery(
 );
 
 export const useFetchJobSponsorshipData = (payload, filters) => {
-  const enabled = !!filters && (!!filters[LOOKER_FILTER_KEYS.AGENCY_ID] && !!filters[LOOKER_FILTER_KEYS.CLIENT_ID])
+  const enabled = !!filters;
 
   return useQuery(
     ['jobSponsorship', { ...filters }],
