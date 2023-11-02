@@ -222,7 +222,7 @@ const ViewMore = ({
   return (
     <ViewMoreContainer>
       <FilterContainer isFullPage={isFullPage} setupDone={isDbSetupDone}>
-        {!!filterData && (
+        {!!filterData && !isFilterDataLoading && (
           <FilterWidget
             data={filterData}
             config={dbDetails?.filtersConfig}
