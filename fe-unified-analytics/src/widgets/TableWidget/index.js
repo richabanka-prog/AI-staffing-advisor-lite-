@@ -30,6 +30,7 @@ const DifferenceFromMedian = ({ value }) => {
     fontSize: "1rem",
     display: "inline-block",
     marginRight: "0.5rem",
+    marginLeft: "0.5rem",
   };
 
   if (!value || value === "null") {
