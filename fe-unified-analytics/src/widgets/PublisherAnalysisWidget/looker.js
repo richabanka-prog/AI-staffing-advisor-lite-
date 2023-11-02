@@ -85,9 +85,9 @@ looker.plugins.visualizations.add({
 
     console.log("filter publisher analysis", filter);
 
-    let updatedData = data;
+    let updatedData = [...data];
 
-    if (filters.addTotalRowInData) {
+    if (updatedData?.length > 0 && filters.addTotalRowInData) {
       updatedData.unshift({
         ...queryResponse.totals_data,
         [filters.dimensionKey]: {
