@@ -27,7 +27,7 @@ looker.plugins.visualizations.add({
         "stateValueKey": "value",
         "hcTargetKey": "view_normalised_tracking_event.hc_key",
         "hcValueKey": "value",
-        "metricTargetKey": "view_normalised_tracking_event.dimension_1",
+        "metricTargetKey": "bk_sheet6.easy_apply",
         "metricValueKey": "value",
         "countryFilter": false,
         "metrics": [
@@ -87,7 +87,7 @@ looker.plugins.visualizations.add({
         "stateValueKey": "value",
         "hcTargetKey": "view_normalised_tracking_event.hc_key",
         "hcValueKey": "value",
-        "metricTargetKey": "view_normalised_tracking_event.dimension_1",
+        "metricTargetKey": "bk_sheet6.easy_apply",
         "metricValueKey": "value",
         "countryFilter": false,
         "metrics": [

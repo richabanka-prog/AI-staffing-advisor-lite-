@@ -66,8 +66,8 @@ const parseDataForCountry = (
               // item[hcTargetKey][hcValueKey]
               i.properties["postal-code"] === item.state
           ).properties["hc-key"],
-          value: item["bk_sheet6.easy_apply"].value,
-          color: item["bk_sheet6.easy_apply"].value === 0 ? MIN_COLOR : "",
+          value: item[config.metricTargetKey][config.metricValueKey],
+          color: item[config.metricTargetKey][config.metricValueKey] === 0 ? MIN_COLOR : "",
         };
       }
       console.log("state error", item[config.stateTargetKey].value);
@@ -164,10 +164,42 @@ export const constructDemographicChart = async (
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
+        const entry = demographicData.find(item => item.code === this.point["hc-key"])
+        const dataEntry = data.find(item => item[config.stateTargetKey][config.stateValueKey] === entry.name)
+        console.log({ entry, dataEntry })
+        const title = entry.name
+
+        const metrics = config.metrics.map(item => !!dataEntry[item.key] ? ({
+          label: item.display,
+          value: formatUAData({ column: item.display, value: dataEntry[item.key].value, type: "standard" })
+        }) : null).filter(Boolean)
+        console.log({ metrics })
         const value = formatUAData({ value: this.point.value, currency: currencyKey, column: "Easy apply", type: "standard" })
+        console.log({ key: this })
         return renderToStaticMarkup(
-          <ChartTooltip title={this.key} label={"Easy apply"} value={value} />
+          <ChartTooltip
+            title={title}
+            multiSeriesList={metrics}
+          />
         );
+
+        // const multiSeriesList = [
+        //   {
+        //     label: displayKey1,
+        //     value: formatUAData({ column: displayKey1, value: seriesValue1, currency: currencyKey, type: "standard" }),
+        //   },
+        //   {
+        //     label: displayKey2,
+        //     value: formatUAData({ column: displayKey2, value: seriesValue2, currency: currencyKey, type: "standard" }),
+        //   },
+        // ];
+
+        // return renderToStaticMarkup(
+        //   <ChartTooltip
+        //     title={formattedDate}
+        //     multiSeriesList={multiSeriesList}
+        //   />
+        // );
       },
     },
     colorAxis: {

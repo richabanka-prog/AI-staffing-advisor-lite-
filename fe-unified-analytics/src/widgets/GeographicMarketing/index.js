@@ -89,46 +89,6 @@ const GeographicMarketingWidget = ({
     }
   };
 
-  const countryOptions = useMemo(() => {
-    if (!!config?.countryFilter && !!countriesList?.length) {
-      if (countriesList.length > MAX_COUNTRIES) {
-        if (
-          !!countriesList
-            .slice(MAX_COUNTRIES)
-            .find((item) => item.key === selectedCountry?.key)
-        ) {
-          const slice = countriesList.slice(0, MAX_COUNTRIES - 1);
-          const option = countriesList
-            .slice(MAX_COUNTRIES)
-            .find((item) => item.key === selectedCountry.key);
-          return [...slice, option, MORE_OPTION];
-        }
-        const slice = countriesList.slice(0, MAX_COUNTRIES);
-        return [...slice, MORE_OPTION];
-      }
-      return countriesList;
-    }
-    return [];
-  }, [countriesList, !!config?.countryFilter, selectedCountry]);
-
-  const dropdownOptions = useMemo(() => {
-    if (
-      !!config?.countryFilter &&
-      !!countriesList?.length &&
-      !!selectedCountry
-    ) {
-      const slice = countriesList.slice(0, MAX_COUNTRIES - 1);
-      if (!!slice.find((item) => item.key === selectedCountry.key)) {
-        return countriesList.slice(MAX_COUNTRIES);
-      } else {
-        return countriesList
-          .slice(MAX_COUNTRIES - 1)
-          .filter((item) => item.key !== selectedCountry.key);
-      }
-    }
-    return [];
-  }, [countriesList, selectedCountry, !!config?.countryFilter]);
-
   useEffect(() => {
     if (config?.options?.length && !filter) {
       setFilter(config?.options[0]);
