@@ -45,7 +45,7 @@ const JobSponsorshipReport = ({
         },
         sortingFn: "alphanumeric",
       })),
-      ...columns.metrics.map((item, index) => ({
+      ...JOB_SPONSORSHIP_TABLE_COLUMNS.metrics.map((item, index) => ({
         header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
         accessorFn: (row) => row[item.dataTargetKey] || "",
         id: `${JSON.stringify(item)}`,
@@ -54,7 +54,7 @@ const JobSponsorshipReport = ({
         cell: (cell) => {
           const formatted = `${formatUAData({
             value: cell.getValue(),
-            column: columns.metrics[index].label,
+            column: JOB_SPONSORSHIP_TABLE_COLUMNS.metrics[index].label,
             placeholder: "-",
             type: "standard",
           })}`;

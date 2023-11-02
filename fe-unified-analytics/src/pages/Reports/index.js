@@ -382,7 +382,7 @@ const Reports = ({
     const toSet = tab?.title || CAMPAIGN_REPORT_TITLE
     setSelectedTab(toSet)
     setParseType(REPORT_TYPE[toSet]);
-    if (toSet === JOB_PERFORMANCE_REPORT_TITLE || toSet === JOB_SPONSORSHIP_REPORT_TITLE) {
+    if (toSet === JOB_PERFORMANCE_REPORT_TITLE) {
       const params = Object.fromEntries([...searchParams]);
       const {
         [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
