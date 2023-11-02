@@ -25,6 +25,7 @@ const ViewMore = ({
   lookerFilter,
   advancedFilters,
   isFullPage = false,
+  loaderContainerStyle = {}
 }) => {
   const [dashboard, setDashboard] = useState(null);
   const [lookerFilters, setLookerFilters] = useState(null);
@@ -234,7 +235,7 @@ const ViewMore = ({
       <ViewMoreDBContainer isFullPage={isFullPage}>
         {
           (!isDbSetupDone || isFilterDataLoading) && (
-            <LoaderContainer align={loaderPosition}>
+            <LoaderContainer align={loaderPosition} style={loaderContainerStyle} >
               <Loader size="medium" />
             </LoaderContainer>
           )

@@ -119,5 +119,7 @@ export const LoaderContainer = styled.div`
   width: 100%;
   display: flex;
   align-items: center;
-  padding-left: ${props => props.align === "left" ? "0" : (props.align === "right" ? "42%" : "30%")};
+  padding-left: ${(props) =>
+    props.align === "left" ? "0" : props.align === "right" ? "42%" : "30%"};
+  ${(props) => props.style};
 `;

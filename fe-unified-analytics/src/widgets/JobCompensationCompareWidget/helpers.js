@@ -33,7 +33,7 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
       ),
       offset: 10,
       min: 0,
-      max: 7,
+      max: Math.min(jobCompensationCompareData.length - 1, 7),
       labels: {
         formatter: function () {
           const maxLabelWidth = 30;
@@ -79,7 +79,7 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
             <div
               style={{
                 display: "flex",
-                justifyContent: "space-around",
+                justifyContent: "space-between",
                 color: "#FFF",
                 fontSize: "0.75rem",
                 fontStyle: "normal",

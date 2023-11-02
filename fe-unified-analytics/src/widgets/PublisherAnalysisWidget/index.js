@@ -87,6 +87,11 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
   }, [config, data, filter]);
 
   const chartOptions = useMemo(() => {
+
+    if(!data || data?.length === 0){
+      return null
+    }
+
     if (config?.isJobPerformancePieChart) {
       if (!!data?.length && compareOption && !!config) {
         if (!initialDropdownSelectedOption) {

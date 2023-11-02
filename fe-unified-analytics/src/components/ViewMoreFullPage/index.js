@@ -32,7 +32,8 @@ const ViewMoreFullPage = ({
     <ViewMoreFullPageContainer>
       <HeaderContainer>
         <HomeButtonLink onClick={handleNavigateToHome}>
-          <Icon name="arrow-circle-left" /> <HomeButtomText>Home</HomeButtomText>
+          <Icon name="arrow-circle-left" />{" "}
+          <HomeButtomText>Home</HomeButtomText>
         </HomeButtonLink>
         <Title
           text={"Job Compensation"}
@@ -51,6 +52,7 @@ const ViewMoreFullPage = ({
         lookerFilter={lookerFilter}
         advancedFilters={advancedFilters}
         isFullPage={true}
+        loaderStyle={{ position: "absolute", top: "-10%" }}
       />
     </ViewMoreFullPageContainer>
   );
