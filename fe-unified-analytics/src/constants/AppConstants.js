@@ -1412,15 +1412,6 @@ export const JOB_PERFORMANCE_GLOBAL_FILTERS = {
   DATE: "job_performance.event_published_date"
 }
 
-export const JOB_SPONSORSHIP_GLOBAL_FILTERS = {
-  AGENCY_ID: "job_count_at_entity_level.agency_id",
-  CLIENT_ID: "job_count_at_entity_level.client_id",
-  CAMPAIGN_ID: "job_count_at_entity_level.campaign_id",
-  JOB_GROUP_ID: "job_count_at_entity_level.job_group_id",
-  CURRENCY_RATE: "job_count_at_entity_level.currency_rate",
-  DATE: "job_count_at_entity_level.event_date"
-}
-
 export const VIEW_ADVANCEDFILTERS_MAP = {
   [CAMPAIGN_PERFORMANCE_VIEW]: CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS,
   [JOB_PERFORMANCE_VIEW]: JOB_PERFORMANCE_GLOBAL_FILTERS,

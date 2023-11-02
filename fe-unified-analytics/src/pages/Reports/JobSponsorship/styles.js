@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const JobSponsorshipContainer = styled.div`
-  .CampaignPerformanceTable {
+  .JobSponsorshipTable {
     @media only screen and (max-height: 650px) {
       height: 59vh;
     }

@@ -57,7 +57,10 @@ export const parseLookerFilters = (filters, advancedFilters) => {
 
 export const buildPayload = (filters, advancedFilters) => {
   if (!filters) return filters;
-  const advancedFiltersSelected = parseAdvancedFilters(filters, advancedFilters);
+  const advancedFiltersSelected = parseAdvancedFilters(
+    filters,
+    advancedFilters
+  );
   const fields = parseColumnsForFields();
 
   const payload = {
@@ -80,6 +83,7 @@ export const buildPayload = (filters, advancedFilters) => {
       ...advancedFiltersSelected,
     },
     fill_fields: null,
+    sorts: ["job_count_at_entity_level.event_date asc"],
     limit: "100",
     column_limit: "100",
     total: false,

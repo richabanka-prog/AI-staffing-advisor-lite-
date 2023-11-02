@@ -180,21 +180,13 @@ export const parseLookerFilters = (filters, type = CAMPAIGN_REPORT_TYPE) => {
     jobGroupId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || ""
     date = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month"
     currency = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || ""
-  } else if (type === JOB_PERFORMANCE_REPORT_TYPE) {
+  } else  {
     agencyId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || ""
     clientId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || ""
     campaignId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || ""
     jobGroupId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || ""
     date = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month"
     currency = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || ""
-  }
-  else  {
-    agencyId = filters?.[JOB_SPONSORSHIP_GLOBAL_FILTERS.AGENCY_ID] || ""
-    clientId = filters?.[JOB_SPONSORSHIP_GLOBAL_FILTERS.CLIENT_ID] || ""
-    campaignId = filters?.[JOB_SPONSORSHIP_GLOBAL_FILTERS.CAMPAIGN_ID] || ""
-    jobGroupId = filters?.[JOB_SPONSORSHIP_GLOBAL_FILTERS.JOB_GROUP_ID] || ""
-    date = filters?.[JOB_SPONSORSHIP_GLOBAL_FILTERS.DATE] || "this month"
-    currency = filters?.[JOB_SPONSORSHIP_GLOBAL_FILTERS.CURRENCY_RATE] || ""
   }
 
   return {

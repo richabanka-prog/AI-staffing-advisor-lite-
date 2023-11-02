@@ -9,6 +9,7 @@ import { JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppR
 import { useFetchJobSponsorshipData } from "../../../api/reports";
 import { formatUAData } from "../../../utils/helpers";
 import { buildPayload, parseLookerFilters } from "./helpers";
+import { JOB_SPONSORSHIP_TABLE_COLUMNS } from "../../../constants/ReportsConstants";
 
 const JobSponsorshipReport = ({
   lookFilters,
@@ -23,27 +24,8 @@ const JobSponsorshipReport = ({
   );
 
   const columns = useMemo(() => {
-    const columns = {
-      dimensions: [
-        {
-          label: "Event Date",
-          dataTargetKey: "job_count_at_entity_level.event_date",
-        },
-      ],
-      metrics: [
-        {
-          label: "Sponsored Jobs Count",
-          dataTargetKey: "job_count_at_entity_level.sponsored_jobs_count",
-        },
-        {
-          label: "Total Jobs Count",
-          dataTargetKey: "job_count_at_entity_level.total_jobs_count",
-        },
-      ],
-    };
-
     return [
-      ...columns.dimensions.map((item) => ({
+      ...JOB_SPONSORSHIP_TABLE_COLUMNS.dimensions.map((item) => ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
         id: `${JSON.stringify(item)}`,
@@ -107,7 +89,7 @@ const JobSponsorshipReport = ({
         <DataTable
           data={data}
           columns={columns}
-          className="CampaignPerformanceTable"
+          className="JobSponsorshipTable"
         />
       )}
     </JobSponsorshipContainer>

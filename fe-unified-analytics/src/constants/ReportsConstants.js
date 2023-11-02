@@ -34,7 +34,7 @@ export const JOB_SPONSORSHIP_GLOBAL_FILTERS = {
   CAMPAIGN_ID: "job_count_at_entity_level.campaign_id",
   JOB_GROUP_ID: "job_count_at_entity_level.job_group_id",
   CURRENCY_RATE: "job_count_at_entity_level.currency_rate",
-  DATE: "job_count_at_entity_level.event_date"
+  DATE: "job_count_at_entity_level.date_filter"
 }
 
 export const PERFORMANCE_REPORTS_DIMENSION_OPTIONS = [
@@ -377,12 +377,6 @@ export const INIT_JOB_PERFORMANCE_FIELDS = [
   "job_performance.job_id"
 ]
 
-export const INIT_JOB_SPONSORSHIP_FIELDS = [
-  "job_count_at_entity_level.sponsored_jobs_count",
-  "job_count_at_entity_level.total_jobs_count",
-  "job_count_at_entity_level.event_date",
-]
-
 export const CAMPAIGN_REPORT_TITLE = 'Campaign Performance'
 export const JOB_PERFORMANCE_REPORT_TITLE = 'Job Performance'
 export const JOB_SPONSORSHIP_REPORT_TITLE = 'Job Sponsorship'
@@ -402,3 +396,22 @@ export const REPORT_TYPE = {
   [JOB_PERFORMANCE_REPORT_TITLE]: JOB_PERFORMANCE_REPORT_TYPE,
   [JOB_SPONSORSHIP_REPORT_TITLE]: JOB_SPONSORSHIP_REPORT_TYPE
 }
+
+export const JOB_SPONSORSHIP_TABLE_COLUMNS = {
+  dimensions: [
+    {
+      label: "Event Date",
+      dataTargetKey: "job_count_at_entity_level.event_date",
+    },
+  ],
+  metrics: [
+    {
+      label: "Sponsored Jobs Count",
+      dataTargetKey: "job_count_at_entity_level.sponsored_jobs_count",
+    },
+    {
+      label: "Total Jobs Count",
+      dataTargetKey: "job_count_at_entity_level.total_jobs_count",
+    },
+  ],
+};
