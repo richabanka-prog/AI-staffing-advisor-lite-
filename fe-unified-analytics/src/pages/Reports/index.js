@@ -236,7 +236,13 @@ const Reports = ({
 
   const dimensions = useMemo(() => {
     const tab = TABS.find(item => item.route === location.pathname);
+
+    if(tab?.title === JOB_SPONSORSHIP_REPORT_TITLE ){
+      return null
+    }
+
     let dimensions = null
+
     if (!!tab) {
       if (tab?.title === CAMPAIGN_REPORT_TITLE) {
         dimensions = tab?.dimensions || PERFORMANCE_REPORTS_DIMENSION_OPTIONS
