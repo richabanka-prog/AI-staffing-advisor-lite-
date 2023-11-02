@@ -165,15 +165,16 @@ const ViewMore = ({
   }, [viewMoreDbId, lookerFilter, advancedFilters, lookerFilters, dashboard])
 
   useEffect(() => {
-    console.log('looker filters', lookerFilters);
+    console.log('looker filters', lookerFilters, lookerFilter);
     console.log('dashboard', dashboard);
     if (!!lookerFilters && !!dashboard) {
       dashboard.updateFilters({
-        ...lookerFilters
+        ...lookerFilters,
+        ...lookerFilter
       })
       dashboard.run()
     }
-  }, [lookerFilters, dashboard])
+  }, [lookerFilters, dashboard, lookerFilter])
 
   useEffect(() => {
     function listener(event) {

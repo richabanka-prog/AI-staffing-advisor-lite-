@@ -53,28 +53,30 @@ const JobCompensationWidget = ({
       {!!chartOptions && (
         <HighchartsReact highcharts={Highcharts} options={chartOptions} />
       )}
-      <LegendsContainer>
-        {config?.dataColumns.map(({ name, color }) => (
-          <span className="legend-div">
-            <span
-              style={{ backgroundColor: color }}
-              className="legend-color-span"
-            ></span>
-            <span
-              className="legend-text"
-              style={{
-                marginLeft: "0.5rem",
-                color: "var(--gray-600, #475467)",
-                fontSize: "1rem",
-                fontStyle: "normal",
-                fontWeight: "400",
-              }}
-            >
-              {name}
+      {!!chartOptions && (
+        <LegendsContainer>
+          {config?.dataColumns.map(({ name, color }) => (
+            <span className="legend-div">
+              <span
+                style={{ backgroundColor: color }}
+                className="legend-color-span"
+              ></span>
+              <span
+                className="legend-text"
+                style={{
+                  marginLeft: "0.5rem",
+                  color: "var(--gray-600, #475467)",
+                  fontSize: "1rem",
+                  fontStyle: "normal",
+                  fontWeight: "400",
+                }}
+              >
+                {name}
+              </span>
             </span>
-          </span>
-        ))}
-      </LegendsContainer>
+          ))}
+        </LegendsContainer>
+      )}
     </JobCompensationCompareContainer>
   );
 };
