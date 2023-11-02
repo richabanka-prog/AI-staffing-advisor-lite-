@@ -31,6 +31,7 @@ import ColumnSelection from '../../components/ColumnSelection';
 import AdvancedFilters from '../../components/AdvancedFilters';
 import JobPerformanceReport from './JobPerformance';
 import JobSponsorshipReport from './JobSponsorship';
+import Expansions from './Expansions';
 
 import {
   PERFORMANCE_REPORTS_DIMENSION_OPTIONS,
@@ -48,6 +49,9 @@ import {
   JOB_PERFORMANCE_REPORT_TITLE,
   CAMPAIGN_REPORT_TITLE,
   JOB_SPONSORSHIP_REPORT_TITLE,
+  EXPANSIONS_REPORT_TYPE,
+  EXPANSIONS_REPORT_TITLE,
+  EXPANSIONS_GLOBAL_FILTERS,
 } from "../../constants/ReportsConstants"
 
 import {
@@ -59,7 +63,7 @@ import {
   JOB_SPONSORSHIP_REPORT_ADVANCED_FILTERS
 } from '../../constants/AppConstants';
 import { parseFilterExpressions } from "../../utils/helpers"
-import { JOB_PERFORMANCE_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, PERFORMANCE_REPORT_ROUTE, PERFORMANCE_REPORT_ROUTE_IDENTIFIER, JOB_SPONSORSHIP_REPORT_ROUTE, JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER } from '../../constants/AppRoutes';
+import { JOB_PERFORMANCE_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, PERFORMANCE_REPORT_ROUTE, PERFORMANCE_REPORT_ROUTE_IDENTIFIER, JOB_SPONSORSHIP_REPORT_ROUTE, JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER, EXPANSIONS_REPORT_ROUTE_IDENTIFIER, EXPANSIONS_REPORT_ROUTE } from '../../constants/AppRoutes';
 import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
 import { buildMetricPayload, parseMetrics, getCurrentFormattedDate, parseLookerFilters, buildPayloadForDownload, parseColumnSelected } from './helpers';
 import { useFetchCampaignPerformanceMetrics, useFetchJobPerformanceMetrics, useFetchCIFFields } from "../../api/reports"
@@ -67,9 +71,10 @@ import { useFetchCampaignPerformanceMetrics, useFetchJobPerformanceMetrics, useF
 const JOB_PERFORMANCE_REPORT_DISABLED_TEXT = "Select the instance and client to enable the job performance report"
 
 const TABS = [
-  { id: 2, title: REPORT_TITLE.CAMPAIGN, reportType: CAMPAIGN_REPORT_TYPE, redirect: PERFORMANCE_REPORT_ROUTE_IDENTIFIER,route: PERFORMANCE_REPORT_ROUTE, dimensions: PERFORMANCE_REPORTS_DIMENSION_OPTIONS, disabled: false },
+  { id: 2, title: REPORT_TITLE.CAMPAIGN, reportType: CAMPAIGN_REPORT_TYPE, redirect: PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: PERFORMANCE_REPORT_ROUTE, dimensions: PERFORMANCE_REPORTS_DIMENSION_OPTIONS, disabled: false },
   { id: 1, title: REPORT_TITLE.JOB_PERFORMANCE, reportType: JOB_PERFORMANCE_REPORT_TYPE, redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: JOB_PERFORMANCE_REPORT_ROUTE, dimensions: JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS, disabledText: JOB_PERFORMANCE_REPORT_DISABLED_TEXT },
-  { id: 3, title: REPORT_TITLE.JOB_SPONSORSHIP, reportType: JOB_SPONSORSHIP_REPORT_TYPE, redirect: JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER, route: JOB_SPONSORSHIP_REPORT_ROUTE},
+  { id: 3, title: REPORT_TITLE.JOB_SPONSORSHIP, reportType: JOB_SPONSORSHIP_REPORT_TYPE, redirect: JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER, route: JOB_SPONSORSHIP_REPORT_ROUTE },
+  { id: 4, title: REPORT_TITLE.EXPANSIONS, reportType: EXPANSIONS_REPORT_TYPE, redirect: EXPANSIONS_REPORT_ROUTE_IDENTIFIER, route: EXPANSIONS_REPORT_ROUTE },
 ]
 
 const getAdvancedFilterOptions = (showPublisherFilter, type = CAMPAIGN_REPORT_TYPE) => {
@@ -194,6 +199,23 @@ const Reports = ({
         console.log({ advancedFilters: final })
         return final
       })
+    } else if (selectedTab === EXPANSIONS_REPORT_TITLE) {
+      const filterKeyMap = [
+        ...JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
+        ...getJobFields().map(item => ({ key: item.name, filter: item.field })),
+        ...dimensions?.[3]?.options?.map(item => ({ key: item.name, filter: item.key })),
+      ]
+      const combined = filters?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, filterKeyMap) }), {})
+      setLookFilters(lf => {
+        const final = { ...combined }
+        for (let key in lf) {
+          if (!filterKeyMap.find(i => i.filter === key)) {
+            final[key] = lf[key]
+          }
+        }
+        console.log({ advancedFilters: final })
+        return final
+      })
     } else if (selectedTab === CAMPAIGN_REPORT_TITLE) {
       const combined = filters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, PERFORMANCE_REPORT_ADVANCED_FILTERS) }), {})
       setLookFilters(lf => {
@@ -237,7 +259,7 @@ const Reports = ({
   const dimensions = useMemo(() => {
     const tab = TABS.find(item => item.route === location.pathname);
 
-    if(tab?.title === JOB_SPONSORSHIP_REPORT_TITLE ){
+    if (tab?.title === JOB_SPONSORSHIP_REPORT_TITLE) {
       return null
     }
 
@@ -246,11 +268,28 @@ const Reports = ({
     if (!!tab) {
       if (tab?.title === CAMPAIGN_REPORT_TITLE) {
         dimensions = tab?.dimensions || PERFORMANCE_REPORTS_DIMENSION_OPTIONS
-      } else if (!!Object.entries(cifFields || {})?.length) {
-        const cifs = Object.entries(cifFields).map(([key, value]) => ({ id: key, name: key, key: `job_performance.cif_${value.split("cif")[1]}`, filterKey: `job_performance.cif${value.split("cif")[1]}` }))
-        const jobAdditonalFields = {
-          title: "Job additional nodes",
-          options: cifs
+      } else if (tab?.title === JOB_PERFORMANCE_REPORT_TITLE) {
+        if (!!Object.entries(cifFields || {})?.length) {
+          const cifs = Object.entries(cifFields).map(([key, value]) => ({ id: key, name: key, key: `job_performance.cif_${value.split("cif")[1]}`, filterKey: `job_performance.cif${value.split("cif")[1]}` }))
+          const jobAdditonalFields = {
+            title: "Job additional nodes",
+            options: cifs
+          }
+          dimensions = [...tab.dimensions.slice(0, 3), jobAdditonalFields, ...tab.dimensions.slice(3)]
+        } else {
+          dimensions = JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS
+        }
+      }
+      else if (tab?.title === EXPANSIONS_REPORT_TITLE) {
+        if (!!Object.entries(cifFields || {})?.length) {
+          const cifs = Object.entries(cifFields).map(([key, value]) => ({ id: key, name: key, key: `job_performance.cif_${value.split("cif")[1]}`, filterKey: `job_performance.cif${value.split("cif")[1]}` }))
+          const jobAdditonalFields = {
+            title: "Job additional nodes",
+            options: cifs
+          }
+          dimensions = [...tab.dimensions.slice(0, 3), jobAdditonalFields, ...tab.dimensions.slice(3)]
+        } else {
+          dimensions = JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS
         }
         dimensions = [...tab?.dimensions?.slice(0, 3), jobAdditonalFields, ...tab?.dimensions?.slice(3)]
       } else {
@@ -325,6 +364,12 @@ const Reports = ({
       ]
       return jobFilters
     }
+    if (selectedTab === EXPANSIONS_REPORT_TITLE) {
+      const jobFilters = [
+        ...getAdvancedFilterOptions(showPublisherFilter, JOB_SPONSORSHIP_REPORT_TYPE),
+      ]
+      return jobFilters
+    }
     return getAdvancedFilterOptions(showPublisherFilter)
   }, [showPublisherFilter, dimensions, cifFields, selectedTab])
 
@@ -360,6 +405,15 @@ const Reports = ({
         [JOB_PERFORMANCE_GLOBAL_FILTERS.DATE]: date || "this month",
         // ...parseAdvancedFilters(lf)
       }));
+    } else if (selectedTab === EXPANSIONS_REPORT_TITLE) {
+      setLookFilters(lf => ({
+        [EXPANSIONS_GLOBAL_FILTERS.AGENCY_ID]: agencyId,
+        [EXPANSIONS_GLOBAL_FILTERS.CLIENT_ID]: clientId,
+        [EXPANSIONS_GLOBAL_FILTERS.CAMPAIGN_ID]: campaignId,
+        [EXPANSIONS_GLOBAL_FILTERS.JOB_GROUP_ID]: jobGroupId,
+        [EXPANSIONS_GLOBAL_FILTERS.CURRENCY_RATE]: currency,
+        [EXPANSIONS_GLOBAL_FILTERS.DATE]: date || "this month",
+      }));
     } else {
       setLookFilters(lf => ({
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID]: agencyId,
@@ -388,7 +442,7 @@ const Reports = ({
     const toSet = tab?.title || CAMPAIGN_REPORT_TITLE
     setSelectedTab(toSet)
     setParseType(REPORT_TYPE[toSet]);
-    if (toSet === JOB_PERFORMANCE_REPORT_TITLE) {
+    if (toSet === JOB_PERFORMANCE_REPORT_TITLE || toSet === EXPANSIONS_REPORT_TITLE) {
       const params = Object.fromEntries([...searchParams]);
       const {
         [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
@@ -498,7 +552,7 @@ const Reports = ({
   return (
     <ReportsContainer>
       <TabContainer>
-        <Tab options={[TABS[0], { ...TABS[1], disabled: isJobPerformanceDisabled }, { ...TABS[2] }]} selected={selectedTab} onTabChange={setSelectedTab} />
+        <Tab options={[TABS[0], { ...TABS[1], disabled: isJobPerformanceDisabled }, ...TABS.slice(2)]} selected={selectedTab} onTabChange={setSelectedTab} />
       </TabContainer>
       <Content>
         <FilterContainer>
@@ -519,16 +573,16 @@ const Reports = ({
               onChange={onDateChange}
               disabled={isLoading}
             />
-           {
-             columnSelectionEnabled &&
-             <Button onClick={() => {
-               toggleColumnSelection(!isColumnSelectionOpen)
+            {
+              columnSelectionEnabled &&
+              <Button onClick={() => {
+                toggleColumnSelection(!isColumnSelectionOpen)
               }}
-              disabled={isLoading}
+                disabled={isLoading}
               >
-              <Icon name="column" />
-              Select columns
-            </Button>
+                <Icon name="column" />
+                Select columns
+              </Button>
             }
           </RightFilters>
         </FilterContainer>
@@ -557,8 +611,17 @@ const Reports = ({
                 onDownload={handleReportDownload}
               />
             } />
-             <Route path={JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER} element={
+            <Route path={JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER} element={
               <JobSponsorshipReport
+                lookFilters={lookFilters}
+                advancedFilters={advancedFilterOptions}
+                isDownloading={isDownloadingReport}
+                onLoad={toggleLoading}
+                onDownload={handleReportDownload}
+              />
+            } />
+            <Route path={EXPANSIONS_REPORT_ROUTE_IDENTIFIER} element={
+              <Expansions
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
                 isDownloading={isDownloadingReport}

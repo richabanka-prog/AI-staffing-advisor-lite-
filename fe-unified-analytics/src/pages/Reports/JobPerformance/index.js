@@ -11,6 +11,7 @@ import { formatUAData } from '../../../utils/helpers'
 import { buildPayload, parseLookerFilters } from './helpers';
 
 const CURRENCY_KEY = "job_performance.currency"
+const EXPANSIONS_COLUMN = "No of expansions"
 
 const JobPerformanceReport = ({
   lookFilters,
@@ -60,13 +61,16 @@ const JobPerformanceReport = ({
         },
         sortingFn: "alphanumeric"
       })),
-      ...metrics.map((item, index) => ({
+      ...metrics.map(item => ({
         header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
         accessorFn: (row) => row[item.dataTargetKey] || "",
         id: `${JSON.stringify(item)}`,
         backgroundColor: "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
         cell: (cell) => {
-          const formatted = `${formatUAData({ value: cell.getValue(), currency, column: metrics[index].label, placeholder: "-", type: "standard" })}`
+          if (item.label === EXPANSIONS_COLUMN) {
+            return <a style={{ textAlign: "right" }} href="/reports/expansionsapi">252</a>
+          }
+          const formatted = `${formatUAData({ value: cell.getValue(), currency, column: item.label, placeholder: "-", type: "standard" })}`
           return <div style={{ textAlign: "right" }}>{formatted}</div>
         },
         sortingFn: "alphanumeric"

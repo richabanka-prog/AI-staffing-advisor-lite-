@@ -1098,7 +1098,7 @@ export const JOB_COMPENSATION_COMPENSATION_VS_PERFORMANCE_VIEW_MORE_CONFIG = {
     },
   ],
   isInitialDropdown: true,
-  selectAllOptionNames : {
+  selectAllOptionNames: {
     'Category': 'All Categories',
     'City': 'All Cities',
     'Country': 'All Countries',
@@ -1384,6 +1384,13 @@ export const PERFORMANCE_REPORT_ADVANCED_FILTERS = [
 export const JOB_SPONSORSHIP_REPORT_ADVANCED_FILTERS = [
   { key: "Campaign name", filter: "campaign_info.campaign_name" },
   { key: "Job group name", filter: "jg_info.job_group_name" },
+]
+
+export const EXPANSIONS_REPORT_ADVANCED_FILTERS = [
+  { key: "Campaign name", filter: "campaign_info.campaign_name" },
+  { key: "Job group name", filter: "jg_info.job_group_name" },
+  { key: "Publisher name", filter: "job_performance.publisher_name" },
+  { key: "Publisher type", filter: "job_performance.publisher_bid_type" },
 ]
 
 export const GLOBAL_FILTERS_SUGGESTIONS_MAP = {
