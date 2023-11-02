@@ -246,7 +246,7 @@ const Reports = ({
           title: "Job additional nodes",
           options: cifs
         }
-        dimensions = [...tab.dimensions.slice(0, 3), jobAdditonalFields, ...tab.dimensions.slice(3)]
+        dimensions = [...tab?.dimensions?.slice(0, 3), jobAdditonalFields, ...tab?.dimensions?.slice(3)]
       } else {
         dimensions = JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS
       }
@@ -289,7 +289,7 @@ const Reports = ({
 
   const colselections = useMemo(() => {
     if (!columnsSelected) return null
-    const selectedDimensions = columnsSelected.dimensions
+    const selectedDimensions = columnsSelected?.dimensions
     const selectedMetrics = columnsSelected.metrics.flatMap(item => item.options.map(i => ({ ...i })))
     return {
       dimensions: selectedDimensions,
