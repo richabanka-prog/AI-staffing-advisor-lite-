@@ -300,6 +300,7 @@ const Reports = ({
             title: "Job additional nodes",
             options: cifs
           }
+          dimensions = [...tab.dimensions.slice(0, 3), jobAdditonalFields, ...tab.dimensions.slice(3)]
         }
         else if (tab?.title === EXPANSIONS_REPORT_TITLE) {
         } else {
@@ -392,7 +393,6 @@ const Reports = ({
         ...getJobFields(JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS)
       ]
       if (!!cifs?.length) {
-        console.log({ jobFilters })
         jobFilters = [
           ...jobFilters,
           ...dimensions?.[3]?.options?.map(item => ({ ...item, enabled: true, field: item.key })),
