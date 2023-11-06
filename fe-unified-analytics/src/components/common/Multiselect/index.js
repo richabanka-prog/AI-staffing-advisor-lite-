@@ -44,7 +44,7 @@ const MultiSelect = ({
   }
 
   useEffect(() => {
-    setSelectedOptions(selected)
+    setSelectedOptions(selected || [])
   }, [selected]);
 
   const handleSubmit = () => {
@@ -70,7 +70,7 @@ const MultiSelect = ({
                   key={option[idKey]}
                   id={option[idKey]}
                   label={option[displayKey]}
-                  checked={!!selectedOptions.find(s => s[idKey] === option[idKey])}
+                  checked={!!selectedOptions?.find(s => s[idKey] === option[idKey])}
                   onChange={() => handleOnChange(option)}
                 />
               </CheckboxContainer>

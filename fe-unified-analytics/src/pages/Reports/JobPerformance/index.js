@@ -1,17 +1,21 @@
 import React, { useEffect, useMemo } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 
 import { JobPerformanceContainer } from './styles';
 
 import DataTable from '../../../components/common/DataTable';
 import ReportsLoader from '../../../components/common/ReportsLoader';
 
-import { JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
+import { EXPANSIONS_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 import { useFetchJobPerformanceData } from '../../../api/reports';
 import { formatUAData } from '../../../utils/helpers'
 import { buildPayload, parseLookerFilters } from './helpers';
 
 const CURRENCY_KEY = "job_performance.currency"
+const JOB_TITLE_KEY = "job_performance.job_title"
 const EXPANSIONS_COLUMN = "No of expansions"
+const EXPANSIONS_JOB_TITLE_FILTER_KEY = "inbound_jobs.job_title"
+const EXPANSIONS_JOB_TITLE_FILTER_TITLE = "Original job title"
 
 const JobPerformanceReport = ({
   lookFilters,
@@ -24,6 +28,8 @@ const JobPerformanceReport = ({
   onLoad,
   onDownload
 }) => {
+  let [searchParams] = useSearchParams();
+
   const {
     data: { data = [] } = {},
     isLoading,
@@ -68,7 +74,15 @@ const JobPerformanceReport = ({
         backgroundColor: "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
         cell: (cell) => {
           if (item.label === EXPANSIONS_COLUMN) {
-            return <a style={{ textAlign: "right" }} href="/reports/expansionsapi">252</a>
+            let link = null
+            const value = cell.getValue()
+            if (!!value) {
+              link = <Link
+                to={{ pathname: EXPANSIONS_REPORT_ROUTE, search: new URLSearchParams(Object.fromEntries([...searchParams])).toString() }}
+                state={{ key: EXPANSIONS_JOB_TITLE_FILTER_TITLE, matcher: "is", value: cell.row.original[JOB_TITLE_KEY] }}
+              >{value}</Link>
+            }
+            return <div style={{ textAlign: "right" }}>{link || "N/A"}</div>
           }
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: item.label, placeholder: "-", type: "standard" })}`
           return <div style={{ textAlign: "right" }}>{formatted}</div>
@@ -76,30 +90,15 @@ const JobPerformanceReport = ({
         sortingFn: "alphanumeric"
       }))
     ]
-  }, [data, columnSelections])
+  }, [data, columnSelections, advancedFilters])
 
   useEffect(() => {
-    // Push a page view event to the data layer
     window.dataLayer.push({ event: 'pageview', page: `reports/${JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER}` });
   }, []);
 
   useEffect(() => {
     onLoad(isLoading)
   }, [isLoading])
-
-  useEffect(() => {
-    function listener(event) {
-      console.log("Job performance table event", event)
-      if (event.data?.type === "reportLoaded") {
-        console.log("Job performance report loaded", event.data)
-        // toggleLookSetup(true)
-      }
-    }
-    window.addEventListener("message", listener);
-    return () => {
-      window.removeEventListener("message", listener);
-    }
-  }, []);
 
   return (
     <JobPerformanceContainer>

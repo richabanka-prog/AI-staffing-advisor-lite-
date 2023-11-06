@@ -1278,6 +1278,12 @@ export const PUBLISHER_TYPES = [
   { id: 5, name: "Pay per posting", value: "PPP" },
 ]
 
+export const EXPANSIONS_TYPES = [
+  { id: 6, name: "All", value: "" },
+  { id: 2, name: "Expanded", value: "Expanded" },
+  { id: 7, name: "Not expanded", value: "Not expanded" },
+]
+
 export const HOME_ADVANCED_FILTERS = [
   { key: "Campaign name", filter: "campaignName" },
   { key: "Job group name", filter: "jobgroupName" },
@@ -1389,8 +1395,8 @@ export const JOB_SPONSORSHIP_REPORT_ADVANCED_FILTERS = [
 export const EXPANSIONS_REPORT_ADVANCED_FILTERS = [
   { key: "Campaign name", filter: "campaign_info.campaign_name" },
   { key: "Job group name", filter: "jg_info.job_group_name" },
-  { key: "Publisher name", filter: "job_performance.publisher_name" },
-  { key: "Publisher type", filter: "job_performance.publisher_bid_type" },
+  { key: "Publisher name", filter: "expansion_report.publisher_name" },
+  { key: "Publisher type", filter: "expansion_report.publisher_bid_type" },
 ]
 
 export const GLOBAL_FILTERS_SUGGESTIONS_MAP = {

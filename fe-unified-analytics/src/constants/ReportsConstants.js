@@ -3,6 +3,7 @@ import { UNIFIED_ANALYTICS_ORIGIN } from "./AppConstants"
 export const CAMPAIGN_PERFORMANCE_VIEW = "entity_performance"
 export const JOB_PERFORMANCE_VIEW = "job_performance"
 export const JOB_SPONSORSHIP_VIEW = "job_count_at_entity_level"
+export const EXPANSIONS_VIEW = "expansion_report"
 
 export const UNIFIED_ANALYTICS_REPORT_MODEL = {
   [UNIFIED_ANALYTICS_ORIGIN.STAGING]: "ui_client_dashboard_stage",
@@ -38,12 +39,12 @@ export const JOB_SPONSORSHIP_GLOBAL_FILTERS = {
 }
 
 export const EXPANSIONS_GLOBAL_FILTERS = {
-  AGENCY_ID: "job_count_at_entity_level.agency_id",
-  CLIENT_ID: "job_count_at_entity_level.client_id",
-  CAMPAIGN_ID: "job_count_at_entity_level.campaign_id",
-  JOB_GROUP_ID: "job_count_at_entity_level.job_group_id",
-  CURRENCY_RATE: "job_count_at_entity_level.currency_rate",
-  DATE: "job_count_at_entity_level.event_date"
+  AGENCY_ID: "expansion_report.agency_id",
+  CLIENT_ID: "expansion_report.client_id",
+  CAMPAIGN_ID: "expansion_report.campaign_id",
+  JOB_GROUP_ID: "expansion_report.job_group_id",
+  CURRENCY_RATE: "expansion_report.currency_rate",
+  DATE: "expansion_report.event_publisher_date"
 }
 
 export const PERFORMANCE_REPORTS_DIMENSION_OPTIONS = [
@@ -146,35 +147,39 @@ export const JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS = [
 
 export const EXPANSIONS_REPORTS_DIMENSION_OPTIONS = [
   {
-    title: "Expansion",
+    title: "Job",
     options: [
-      { id: 1, name: "Expanded job", key: "client_info.client_name" },
-      { id: 1, name: "Expanded Req ID", key: "client_info.client_name" },
-      { id: 1, name: "Expansion type", key: "client_info.client_name" },
-      { id: 1, name: "Original job", key: "client_info.client_name" },
+      { id: 1, name: "Original Req ID", key: "inbound_jobs.job_ref_number" },
+      { id: 2, name: "Expanded Req ID", key: "expansion_report.job_ref_number" },
+      { id: 3, name: "Original job title", key: "inbound_jobs.job_title" },
+      { id: 4, name: "Expanded job title", key: "expansion_report.job_title" },
     ]
   },
   {
     title: "Job location",
     options: [
-      { id: 3, name: "Zip", key: "job_performance.job_zip", mojoKey: "zip" },
-      { id: 4, name: "City", key: "job_performance.job_city", mojoKey: "city" },
-      { id: 5, name: "State", key: "job_performance.job_state", mojoKey: "state" },
-      { id: 6, name: "Country", key: "job_performance.job_country", mojoKey: "country" },
+      { id: 5, name: "Original Zip", key: "inbound_jobs.job_zip" },
+      { id: 6, name: "Expanded Zip", key: "expansion_report.job_zip" },
+      { id: 7, name: "Original City", key: "inbound_jobs.job_city" },
+      { id: 8, name: "Expanded City", key: "expansion_report.job_city" },
+      { id: 9, name: "Original State", key: "inbound_jobs.job_state" },
+      { id: 10, name: "Expanded State", key: "expansion_report.job_state" },
+      { id: 11, name: "Original Country", key: "inbound_jobs.job_country" },
+      { id: 12, name: "Expanded Country", key: "expansion_report.job_country" },
     ]
   },
   {
     title: "Job category",
     options: [
-      { id: 7, name: "Category", key: "job_performance.job_category", mojoKey: "category" },
+      { id: 7, name: "Category", key: "inbound_jobs.job_category" },
     ]
   },
   {
     title: "Date",
     options: [
-      { id: 10, name: "Day wise", key: "entity_performance.formated_date" },
-      { id: 11, name: "Week wise", key: "entity_performance.week" },
-      { id: 12, name: "Month wise", key: "entity_performance.month" }
+      { id: 10, name: "Day wise", key: "expansion_report.formated_date" },
+      { id: 11, name: "Week wise", key: "expansion_report.week" },
+      { id: 12, name: "Month wise", key: "expansion_report.month" }
     ]
   }
 ]
@@ -301,12 +306,12 @@ export const EXPANSIONS_METRIC_GROUPS = [
   {
     title: "Clicks",
     options: [
-      { name: "Clicks", key: "job_performance.clicks" },
-      { name: "CPC", key: "job_performance.CPC" },
-      { name: "Latent clicks", key: "job_performance.latent_clicks" },
-      { name: "Foreign clicks", key: "job_performance.foreign_clicks" },
-      { name: "Bot clicks", key: "job_performance.bot_clicks" },
-      { name: "Duplicate clicks", key: "job_performance.duplicate_clicks" },
+      { name: "Clicks", key: "expansion_report.clicks" },
+      { name: "CPC", key: "expansion_report.CPC" },
+      { name: "Latent clicks", key: "expansion_report.latent_clicks" },
+      { name: "Foreign clicks", key: "expansion_report.foreign_clicks" },
+      { name: "Bot clicks", key: "expansion_report.bot_clicks" },
+      { name: "Duplicate clicks", key: "expansion_report.duplicate_clicks" },
       // { name: "Total clicks", key: "job_performance.total_clicks" },
       // { name: "Total bot clicks", key: "job_performance.total_bot_clicks" },
     ]
@@ -314,11 +319,11 @@ export const EXPANSIONS_METRIC_GROUPS = [
   {
     title: "Applies",
     options: [
-      { name: "Applies", key: "job_performance.applies" },
-      { name: "CPA", key: "job_performance.CPA" },
-      { name: "CTA", key: "job_performance.CTA" },
-      { name: "Apply starts", key: "job_performance.apply_starts" },
-      { name: "Average Apply Time (Minute)", key: "job_performance.avg_apply_duration" },
+      { name: "Applies", key: "expansion_report.applies" },
+      { name: "CPA", key: "expansion_report.CPA" },
+      { name: "CTA", key: "expansion_report.CTA" },
+      { name: "Apply starts", key: "expansion_report.apply_starts" },
+      { name: "Average Apply Time (Minute)", key: "expansion_report.avg_apply_duration" },
       // { name: "Total applies", key: "job_performance.total_applies" },
       // { name: "Total apply starts", key: "job_performance.total_applies_starts" },
     ]
@@ -326,16 +331,16 @@ export const EXPANSIONS_METRIC_GROUPS = [
   {
     title: "Spend",
     options: [
-      { name: "Spend", key: "job_performance.spend_converted" },
+      { name: "Spend", key: "expansion_report.spend_converted" },
     ]
   },
   {
     title: "Hires",
     options: [
-      { name: "Hires", key: "job_performance.hires" },
-      { name: "CPH", key: "job_performance.CPH" },
-      { name: "ATH", key: "job_performance.ATH" },
-      { name: "Avg. Time to Hire (Days)", key: "job_performance.avg_time_to_hire" }
+      { name: "Hires", key: "expansion_report.hires" },
+      { name: "CPH", key: "expansion_report.CPH" },
+      { name: "ATH", key: "expansion_report.ATH" },
+      { name: "Avg. Time to Hire (Days)", key: "expansion_report.avg_time_to_hire" }
     ]
   }
 ]
@@ -420,50 +425,31 @@ export const JOB_PERFORMANCE_COLUMN_DEFAULTS = {
 export const EXPANSIONS_COLUMN_DEFAULTS = {
   dimensions: [
     {
-      "title": "Expansion",
-      "options": [
-        {
-          "id": 1,
-          "name": "Expanded job",
-          "key": "job_performance.job_title"
-        },
-        {
-          "id": 2,
-          "name": "Expanded Req ID",
-          "key": "job_performance.job_ref_number"
-        },
-        {
-          "id": 3,
-          "name": "Expansion type",
-          "key": "job_performance.job_ref_number"
-        },
-        {
-          "id": 4,
-          "name": "Original job",
-          "key": "job_performance.job_ref_number"
-        },
+      title: "Job",
+      options: [
+        { id: 1, name: "Original Req ID", key: "inbound_jobs.job_ref_number" },
+        { id: 2, name: "Expanded Req ID", key: "expansion_report.job_ref_number" },
+        { id: 3, name: "Original job title", key: "inbound_jobs.job_title" },
+        { id: 4, name: "Expanded job title", key: "expansion_report.job_title" },
       ]
     },
     {
-      "title": "Job location",
-      "options": [
-        {
-          "id": 6,
-          "name": "City",
-          "key": "job_performance.job_title"
-        },
+      title: "Job location",
+      options: [
+        { id: 7, name: "Original City", key: "inbound_jobs.job_city" },
+        { id: 8, name: "Expanded City", key: "expansion_report.job_city" },
       ]
     }
   ],
   metrics: [
-    { name: "Clicks", key: "job_performance.clicks" },
-    { name: "CPC", key: "job_performance.CPC" },
-    { name: "Applies", key: "job_performance.applies" },
-    { name: "CPA", key: "job_performance.CPA" },
-    { name: "CTA", key: "job_performance.CTA" },
-    { name: "Spend", key: "job_performance.spend_converted" },
-    { name: "Hires", key: "job_performance.hires" },
-    { name: "CPH", key: "job_performance.CPH" }
+    { name: "Clicks", key: "expansion_report.clicks" },
+    { name: "CPC", key: "expansion_report.CPC" },
+    { name: "Applies", key: "expansion_report.applies" },
+    { name: "CPA", key: "expansion_report.CPA" },
+    { name: "CTA", key: "expansion_report.CTA" },
+    { name: "Spend", key: "expansion_report.spend_converted" },
+    { name: "Hires", key: "expansion_report.hires" },
+    { name: "CPH", key: "expansion_report.CPH" }
   ]
 }
 
@@ -499,18 +485,21 @@ export const INIT_JOB_PERFORMANCE_FIELDS = [
 ]
 
 export const INIT_EXPANSIONS_FIELDS = [
-  "job_performance.job_title",
-  "job_performance.job_ref_number",
-  "job_performance.clicks",
-  "job_performance.CPC",
-  "job_performance.applies",
-  "job_performance.CPA",
-  "job_performance.CTA",
-  "job_performance.spend_converted",
-  "job_performance.hires",
-  "job_performance.CPH",
-  "job_performance.currency",
-  "job_performance.job_id"
+  "inbound_jobs.job_ref_number",
+  "expansion_report.job_ref_number",
+  "inbound_jobs.job_title",
+  "expansion_report.job_title",
+  "inbound_jobs.job_city",
+  "expansion_report.job_city",
+  "expansion_report.clicks",
+  "expansion_report.CPC",
+  "expansion_report.applies",
+  "expansion_report.CPA",
+  "expansion_report.CTA",
+  "expansion_report.spend_converted",
+  "expansion_report.hires",
+  "expansion_report.CPH",
+  "expansion_report.currency"
 ]
 
 export const CAMPAIGN_REPORT_TITLE = 'Campaign Performance'

@@ -387,8 +387,6 @@ const Reports = ({
     const cifs = Object.entries(cifFields || {})
 
     if (selectedTab === JOB_PERFORMANCE_REPORT_TITLE) {
-      const cifs = Object.entries(cifFields || {})
-
       let jobFilters = [
         ...getAdvancedFilterOptions(showPublisherFilter, JOB_PERFORMANCE_REPORT_TYPE),
         ...getJobFields(JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS)
@@ -401,14 +399,12 @@ const Reports = ({
         ]
       }
       return jobFilters
-    }
-    if (selectedTab === JOB_SPONSORSHIP_REPORT_TITLE) {
+    } else if (selectedTab === JOB_SPONSORSHIP_REPORT_TITLE) {
       const jobFilters = [
         ...getAdvancedFilterOptions(showPublisherFilter, JOB_SPONSORSHIP_REPORT_TYPE),
       ]
       return jobFilters
-    }
-    if (selectedTab === EXPANSIONS_REPORT_TITLE) {
+    } else if (selectedTab === EXPANSIONS_REPORT_TITLE) {
       let jobFilters = [
         ...getAdvancedFilterOptions(showPublisherFilter, EXPANSIONS_REPORT_TYPE),
         ...getJobFields(EXPANSIONS_REPORTS_DIMENSION_OPTIONS)
@@ -421,8 +417,9 @@ const Reports = ({
       }
       console.log({ jobFilters })
       return jobFilters
+    } else {
+      return getAdvancedFilterOptions(showPublisherFilter)
     }
-    return getAdvancedFilterOptions(showPublisherFilter)
   }, [showPublisherFilter, dimensions, cifFields, selectedTab])
 
   useEffect(() => {
