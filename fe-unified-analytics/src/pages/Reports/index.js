@@ -445,7 +445,7 @@ const Reports = ({
     } else {
       setSelectedDate(null)
     }
-  }, [searchParams, selectedTab, selectedDate]);
+  }, [searchParams, selectedTab, selectedDate, location.state]);
 
   useEffect(() => {
     const tab = REPORTS_TABS.find(item => item.route === location.pathname)
@@ -518,6 +518,8 @@ const Reports = ({
   })();
 
   const columnSelectionEnabled = selectedTab !== JOB_SPONSORSHIP_REPORT_TITLE
+
+  console.log({ advancedFilterOptions })
 
   return (
     <ReportsContainer>
