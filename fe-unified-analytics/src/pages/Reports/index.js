@@ -598,8 +598,6 @@ const Reports = ({
     );
   };
 
-  console.log("location in reports", location)
-
   if (!embedUrl) return null;
 
   const isJobPerformanceDisabled = (() => {
@@ -612,8 +610,6 @@ const Reports = ({
   })();
 
   const columnSelectionEnabled = selectedTab !== JOB_SPONSORSHIP_REPORT_TITLE
-
-  console.log({ advancedFilterOptions })
 
   return (
     <ReportsContainer>

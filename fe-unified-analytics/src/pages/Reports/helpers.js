@@ -23,6 +23,7 @@ import {
 import { buildPayload as buildCampaignPayload } from "./CampaignPerformance/helpers";
 import { buildPayload as buildJobPayload } from "./JobPerformance/helpers";
 import { buildPayload as buildJobSponsorshipPayload } from "./JobSponsorship/helpers";
+import { buildPayload as buildExpansionsPayload } from "./Expansions/helpers";
 
 const FIELDS_TO_REMOVE = ["Apply", "Apply Start", "Click", "Hire", "APPLY_START", "APPLY"]
 const APPLY_CUSTOM_FIELD_LABEL = "Click to apply"
@@ -277,8 +278,10 @@ export const buildPayloadForDownload = (
 
     payload = buildJobPayload(filters, columns, advancedFilters);
     payload = { ...payload, limit: -1, fields };
-  } else {
+  } else if (type === JOB_SPONSORSHIP_REPORT_TYPE) {
     payload = buildJobSponsorshipPayload(filters, columns, advancedFilters);
+  } else if (type === EXPANSIONS_REPORT_TYPE) {
+    payload = buildExpansionsPayload(filters, columns, advancedFilters)
   }
   payload = { ...payload, limit: -1 };
   return payload;

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import useOnClickOutside from "../../../utils/useOnClickOutside";
 import {
@@ -26,7 +26,6 @@ const MultiSelect = ({
   valueKey = "value",
   className = "",
   onSubmit,
-  isMultiple = false,
   onClose,
   ...props
 }) => {
@@ -35,21 +34,51 @@ const MultiSelect = ({
   const wrapperRef = useRef(null);
 
   const handleOnChange = (option) => {
-    const doesExist = selectedOptions.find(item => item[idKey] === option[idKey])
-    if (!!doesExist) {
-      setSelectedOptions(so => so.filter(item => item[idKey] !== option[idKey]))
+    if (option[displayKey] === "All") {
+      const doesExist = selectedOptions.find(item => item[displayKey] === option[displayKey])
+      if (!!doesExist) {
+        setSelectedOptions([])
+      } else {
+        setSelectedOptions(options)
+      }
     } else {
-      setSelectedOptions(so => [...so, option])
+      const doesExist = selectedOptions.find(item => item[idKey] === option[idKey])
+      if (!!doesExist) {
+        setSelectedOptions(so => so.filter(item => item[idKey] !== option[idKey]))
+      } else {
+        setSelectedOptions(so => [...so, option])
+      }
+    }
+  }
+
+  const handleSubmit = () => {
+    const all = selected.find(item => item.name === "All")
+    if (!!all) {
+      onSubmit(all)
+    } else {
+      onSubmit(selectedOptions);
     }
   }
 
   useEffect(() => {
-    setSelectedOptions(selected || [])
-  }, [selected]);
+    if (!!options?.length) {
+      if (selected?.find(item => item.name === "All")) {
+        setSelectedOptions(options)
+      } else {
+        setSelectedOptions(selected || [])
+      }
+    }
+  }, [selected, options]);
 
-  const handleSubmit = () => {
-    onSubmit(selectedOptions);
-  };
+  useEffect(() => {
+    if (options?.find(item => item.name === "All")) {
+      if (!selectedOptions?.find(item => item.name === "All") && selectedOptions.length === options.length - 1) {
+        setSelectedOptions(options)
+      } else if (selectedOptions?.find(item => item.name === "All") && selectedOptions.length === options.length - 1) {
+        setSelectedOptions(so => so.filter(item => item[displayKey] !== "All"))
+      }
+    }
+  }, [selectedOptions, options])
 
   useOnClickOutside(wrapperRef, () => {
     onClose()

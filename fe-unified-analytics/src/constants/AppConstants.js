@@ -1279,7 +1279,7 @@ export const PUBLISHER_TYPES = [
 ]
 
 export const EXPANSIONS_TYPES = [
-  { id: 6, name: "All", value: "" },
+  { id: 6, name: "All", value: "Expanded,Not expanded" },
   { id: 2, name: "Expanded", value: "Expanded" },
   { id: 7, name: "Not expanded", value: "Not expanded" },
 ]
@@ -1378,6 +1378,7 @@ export const JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS = [
   { key: "Job group name", filter: "jg_info.job_group_name" },
   { key: "Publisher name", filter: "job_performance.publisher_name" },
   { key: "Publisher type", filter: "job_performance.publisher_bid_type" },
+  { key: "Expansions", filter: "job_performance.is_job_expanded" },
 ]
 
 export const PERFORMANCE_REPORT_ADVANCED_FILTERS = [
