@@ -2,9 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../components/common/ChartTooltip";
-import {
-  formatUAData
-} from "../../utils/helpers";
+import { formatUAData } from "../../utils/helpers";
 import { Circle } from "./styles";
 
 const COLORS = ["#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
@@ -64,7 +62,7 @@ export const getLegends = (data, nameKey, valueKey, valueKey2, config) => {
 };
 
 const getCircleText = (item, key, currencyKey) => {
-  return formatUAData({ column: key, value: item, currency: currencyKey })
+  return formatUAData({ column: key, value: item, currency: currencyKey });
 };
 
 export const generateCircles = (data, key, currencyKey) => {
@@ -104,7 +102,8 @@ export const constructChart = (
   valueKey1,
   valueKey2,
   publisherKey,
-  currencyKey
+  currencyKey,
+  legends
 ) => {
   if (data.every((item) => item[valueKey1] === null)) {
     return null;
@@ -119,7 +118,11 @@ export const constructChart = (
     .map((_, index) => index * chunk)
     .sort((a, b) => b - a);
 
-    return {
+  const colorsList = !!legends?.length
+    ? legends.map((legend) => legend.color)
+    : COLORS;
+
+  return {
     chart: {
       type: "variablepie",
       height: 300,
@@ -144,11 +147,21 @@ export const constructChart = (
         const series = [
           {
             label: display1,
-            value: formatUAData({ column: display1, value: value1, currency: currencyKey, type: "standard" }),
+            value: formatUAData({
+              column: display1,
+              value: value1,
+              currency: currencyKey,
+              type: "standard",
+            }),
           },
           {
             label: display2,
-            value: formatUAData({ column: display2, value: value2, currency: currencyKey, type: "standard" }),
+            value: formatUAData({
+              column: display2,
+              value: value2,
+              currency: currencyKey,
+              type: "standard",
+            }),
           },
         ];
         return renderToStaticMarkup(
@@ -188,7 +201,7 @@ export const constructChart = (
               ? circles.length -
                 circles.findIndex((item) => pub[valueKey2].value > item)
               : 1,
-          color: COLORS[i],
+          color: colorsList[i],
         })),
       },
     ],

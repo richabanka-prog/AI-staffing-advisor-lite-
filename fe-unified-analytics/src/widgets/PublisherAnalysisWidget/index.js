@@ -109,15 +109,6 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
           initialDropdownSelectedOption
         );
 
-        const options = constructChart(
-          parsedData,
-          display1,
-          display2,
-          valueKey1,
-          valueKey2,
-          config.publisherTargetKey,
-          currencyKey
-        );
         const circles = generateCircles(parsedData, valueKey2, currencyKey);
         const legends = getLegends(
           data,
@@ -126,6 +117,17 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
           valueKey1,
           config
         );
+        const options = constructChart(
+          parsedData,
+          display1,
+          display2,
+          valueKey1,
+          valueKey2,
+          config.publisherTargetKey,
+          currencyKey,
+          legends
+        );
+
         return { options, circles, legends };
       }
     } else {

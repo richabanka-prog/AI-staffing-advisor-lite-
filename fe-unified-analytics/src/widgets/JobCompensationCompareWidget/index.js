@@ -38,15 +38,15 @@ const JobCompensationWidget = ({
 
   return (
     <JobCompensationCompareContainer>
-      {!!chartOptions && (
-        <HeaderContainer>
-          {config?.showTitle && <Title text={getTitle(config, filters)} />}
+      <HeaderContainer>
+        {config?.showTitle && <Title text={getTitle(config, filters)} />}
+        {!!chartOptions && (
           <SubText>
             Job compensation variations across categories, revealing salary
             trends and potential inequalities.
           </SubText>
-        </HeaderContainer>
-      )}
+        )}
+      </HeaderContainer>
       {!chartOptions && (
         <EmptyContainer>
           <EmptyText />

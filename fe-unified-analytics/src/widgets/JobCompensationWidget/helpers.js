@@ -95,6 +95,7 @@ export const constructChartOptions = (data) => {
     },
     series: [
       {
+        type: "sankey",
         keys: ["from", "to", "weight"],
         minLinkWidth: 80,
         nodeWidth: 10,
@@ -104,8 +105,15 @@ export const constructChartOptions = (data) => {
             color: COLORS[0],
             dataLabels: {
               enabled: true,
-              format:
-                "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>{point.name}</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>{point.sum}</div>",
+              nodeFormatter: function () {
+                return (
+                  "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>" +
+                  this.point.name +
+                  "</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>" +
+                  formatNumberThousandSeparatedWithoutCurrency(this.point.sum) +
+                  "</div>"
+                );
+              },
               x: 60,
             },
           },
@@ -114,8 +122,15 @@ export const constructChartOptions = (data) => {
             color: COLORS[1],
             dataLabels: {
               enabled: true,
-              format:
-                "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>{point.name}</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>{point.sum}</div>",
+              nodeFormatter: function () {
+                return (
+                  "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>" +
+                  this.point.name +
+                  "</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>" +
+                  formatNumberThousandSeparatedWithoutCurrency(this.point.sum) +
+                  "</div>"
+                );
+              },
               x: 50,
             },
           },
@@ -124,8 +139,15 @@ export const constructChartOptions = (data) => {
             color: COLORS[2],
             dataLabels: {
               enabled: true,
-              format:
-                "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>{point.name}</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>{point.sum}</div>",
+              nodeFormatter: function () {
+                return (
+                  "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>" +
+                  this.point.name +
+                  "</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>" +
+                  formatNumberThousandSeparatedWithoutCurrency(this.point.sum) +
+                  "</div>"
+                );
+              },
               x: 60,
             },
           },
@@ -134,8 +156,15 @@ export const constructChartOptions = (data) => {
             color: COLORS[3],
             dataLabels: {
               enabled: true,
-              format:
-                "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>{point.name}</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>{point.sum}</div>",
+              nodeFormatter: function () {
+                return (
+                  "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>" +
+                  this.point.name +
+                  "</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>" +
+                  formatNumberThousandSeparatedWithoutCurrency(this.point.sum) +
+                  "</div>"
+                );
+              },
               x: -70,
             },
           },
@@ -144,8 +173,15 @@ export const constructChartOptions = (data) => {
             color: COLORS[4],
             dataLabels: {
               enabled: true,
-              format:
-                "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>{point.name}</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>{point.sum}</div>",
+              nodeFormatter: function () {
+                return (
+                  "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>" +
+                  this.point.name +
+                  "</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>" +
+                  formatNumberThousandSeparatedWithoutCurrency(this.point.sum) +
+                  "</div>"
+                );
+              },
               x: -96,
             },
           },
@@ -154,10 +190,17 @@ export const constructChartOptions = (data) => {
             color: COLORS[5],
             dataLabels: {
               enabled: true,
-              format:
-                "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>{point.name}</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>{point.sum}</div>",
-                x: -70,
+              nodeFormatter: function () {
+                return (
+                  "<div style='color: #4B5563;font-size: 10px;font-style: normal;font-weight: 400;line-height: normal'>" +
+                  this.point.name +
+                  "</div> <br> <div style='color: #374151;font-size: 14px;font-style: normal;font-weight: 600;line-height: normal'>" +
+                  formatNumberThousandSeparatedWithoutCurrency(this.point.sum) +
+                  "</div>"
+                );
               },
+              x: -70,
+            },
           },
         ],
 
@@ -223,6 +266,11 @@ export const constructChartOptions = (data) => {
             },
           },
         ],
+        states: {
+          inactive: {
+            enabled: false, // Disable fade-out for inactive nodes
+          }
+        }
       },
     ],
   };
