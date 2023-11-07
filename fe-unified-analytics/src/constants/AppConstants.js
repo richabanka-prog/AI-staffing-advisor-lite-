@@ -1400,6 +1400,13 @@ export const EXPANSIONS_REPORT_ADVANCED_FILTERS = [
   { key: "Publisher type", filter: "expansion_report.publisher_bid_type" },
 ]
 
+export const EVENT_REPORT_ADVANCED_FILTERS = [
+  { key: "Campaign name", filter: "campaign_info.campaign_name" },
+  { key: "Job group name", filter: "jg_info.job_group_name" },
+  { key: "Publisher name", filter: `ip_report.publisher_name` },
+  { key: "Publisher type", filter: `ip_report.publisher_bid_type` },
+];
+
 export const GLOBAL_FILTERS_SUGGESTIONS_MAP = {
   AGENCY_ID: "view_combined_event.agencyid",
   CLIENT_ID: "view_combined_event.clientid",

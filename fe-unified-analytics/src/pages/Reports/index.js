@@ -32,6 +32,7 @@ import AdvancedFilters from '../../components/AdvancedFilters';
 import JobPerformanceReport from './JobPerformance';
 import JobSponsorshipReport from './JobSponsorship';
 import Expansions from './Expansions';
+import EventReport from './Event';
 
 import {
   PERFORMANCE_REPORTS_DIMENSION_OPTIONS,
@@ -54,6 +55,12 @@ import {
   EXPANSIONS_GLOBAL_FILTERS,
   EXPANSIONS_REPORTS_DIMENSION_OPTIONS,
   EXPANSIONS_COLUMN_DEFAULTS,
+  EVENT_REPORT_TYPE,
+  EVENT_REPORT_TITLE,
+  EVENT_REPORTS_DIMENSION_OPTIONS,
+  EVENT_VIEW,
+  EVENT_GLOBAL_FILTERS,
+  EVENT_COLUMN_DEFAULTS,
 } from "../../constants/ReportsConstants"
 
 import {
@@ -63,7 +70,8 @@ import {
   JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
   formatDate,
   JOB_SPONSORSHIP_REPORT_ADVANCED_FILTERS,
-  EXPANSIONS_REPORT_ADVANCED_FILTERS
+  EXPANSIONS_REPORT_ADVANCED_FILTERS,
+  EVENT_REPORT_ADVANCED_FILTERS
 } from '../../constants/AppConstants';
 import { parseFilterExpressions } from "../../utils/helpers"
 import {
@@ -74,7 +82,9 @@ import {
   JOB_SPONSORSHIP_REPORT_ROUTE,
   JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER,
   EXPANSIONS_REPORT_ROUTE_IDENTIFIER,
-  EXPANSIONS_REPORT_ROUTE
+  EXPANSIONS_REPORT_ROUTE,
+  EVENT_REPORT_ROUTE,
+  EVENT_REPORT_ROUTE_IDENTIFIER
 } from '../../constants/AppRoutes';
 import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
 import {
@@ -93,12 +103,14 @@ import {
 } from "../../api/reports"
 
 const JOB_PERFORMANCE_REPORT_DISABLED_TEXT = "Select the instance and client to enable the job performance report"
+const EVENT_REPORT_DISABLED_TEXT = "Select the instance and client to enable the event report"
 
 const TABS = [
   { id: 2, title: REPORT_TITLE.CAMPAIGN, reportType: CAMPAIGN_REPORT_TYPE, redirect: PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: PERFORMANCE_REPORT_ROUTE, dimensions: PERFORMANCE_REPORTS_DIMENSION_OPTIONS, disabled: false },
   { id: 1, title: REPORT_TITLE.JOB_PERFORMANCE, reportType: JOB_PERFORMANCE_REPORT_TYPE, redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: JOB_PERFORMANCE_REPORT_ROUTE, dimensions: JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS, disabledText: JOB_PERFORMANCE_REPORT_DISABLED_TEXT },
-  { id: 3, title: REPORT_TITLE.JOB_SPONSORSHIP, reportType: JOB_SPONSORSHIP_REPORT_TYPE, redirect: JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER, route: JOB_SPONSORSHIP_REPORT_ROUTE },
+  { id: 3, title: REPORT_TITLE.JOB_SPONSORSHIP, reportType: JOB_SPONSORSHIP_REPORT_TYPE, redirect: JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER, route: JOB_SPONSORSHIP_REPORT_ROUTE},
   { id: 4, title: REPORT_TITLE.EXPANSIONS, reportType: EXPANSIONS_REPORT_TYPE, redirect: EXPANSIONS_REPORT_ROUTE_IDENTIFIER, route: EXPANSIONS_REPORT_ROUTE, dimensions: EXPANSIONS_REPORTS_DIMENSION_OPTIONS },
+  { id: 5, title: REPORT_TITLE.EVENT, reportType: EVENT_REPORT_TYPE, redirect: EVENT_REPORT_ROUTE_IDENTIFIER, route: EVENT_REPORT_ROUTE,  dimensions: EVENT_REPORTS_DIMENSION_OPTIONS, disabledText: EVENT_REPORT_DISABLED_TEXT},
 ]
 
 const getAdvancedFilterOptions = (showPublisherFilter, type = CAMPAIGN_REPORT_TYPE) => {
@@ -129,12 +141,25 @@ const getAdvancedFilterOptions = (showPublisherFilter, type = CAMPAIGN_REPORT_TY
       { id: 3, name: "Publisher name", enabled: showPublisherFilter, field: "expansion_report.publisher_name" },
       { id: 4, name: "Publisher type", enabled: showPublisherFilter, field: "expansion_report.publisher_bid_type" },
     ]
+  } else if (type === EVENT_REPORT_TYPE) {
+    return [
+      { id: 1, name: "Campaign name", enabled: true, field: "campaign_info.campaign_name" },
+      { id: 2, name: "Job group name", enabled: true, field: "jg_info.job_group_name" },
+      { id: 3, name: "Publisher name", enabled: showPublisherFilter, field: `${EVENT_VIEW}.publisher_name` },
+      { id: 4, name: "Publisher type", enabled: showPublisherFilter, field: `${EVENT_VIEW}.publisher_bid_type` },
+    ]
   }
 }
 
 const getJobFields = (options) => [
   ...options
     .slice(0, 3)
+    .flatMap(item => item.options)
+    .map(item => ({ id: JSON.stringify(item), name: item.name, enabled: true, field: item.key }))
+]
+
+const getEventFields = (options) => [
+  ...options
     .flatMap(item => item.options)
     .map(item => ({ id: JSON.stringify(item), name: item.name, enabled: true, field: item.key }))
 ]
@@ -247,6 +272,13 @@ const Reports = ({
           ...dimensions?.[3]?.options?.map(item => ({ key: item.name, filter: item.key })),
         ]
         break
+      case EVENT_REPORT_TITLE:
+        filterKeyMap = [
+          ...EVENT_REPORT_ADVANCED_FILTERS,
+          ...getEventFields(EVENT_REPORTS_DIMENSION_OPTIONS).map(item => ({ key: item.name, filter: item.field })),
+          ...dimensions?.[3]?.options?.map(item => ({ key: item.name, filter: item.key })),
+        ]
+        break
       default:
         filterKeyMap = PERFORMANCE_REPORT_ADVANCED_FILTERS
     }
@@ -280,6 +312,10 @@ const Reports = ({
     const typeKey = "expansion_report.conversion"
     return parseMetrics(expansionMetrics, parseKey, typeKey, EXPANSIONS_REPORT_TYPE)
   }, [expansionMetrics])
+
+  const eventMetricKeys = useMemo(() => {
+    return parseMetrics([], '', '', EVENT_REPORT_TYPE)
+  }, [])
 
   const dimensions = useMemo(() => {
     const tab = TABS.find(item => item.route === location.pathname);
@@ -315,7 +351,17 @@ const Reports = ({
             title: "Job additional nodes",
             options: cifs
           }
-          dimensions = [...tab.dimensions.slice(0, 3), jobAdditonalFields, ...tab.dimensions.slice(3)]
+          dimensions = [...tab?.dimensions?.slice(0, 3), jobAdditonalFields, ...tab?.dimensions?.slice(3)]
+        }
+      }
+      else if (tab?.title === EVENT_REPORT_TITLE) {
+        if (!!Object.entries(cifFields || {})?.length) {
+          const cifs = Object.entries(cifFields).map(([key, value]) => ({ id: key, name: key, key: `ip_report.cif_${value.split("cif")[1]}`, filterKey: `ip_report.cif${value.split("cif")[1]}` }))
+          const jobAdditonalFields = {
+            title: "Job additional nodes",
+            options: cifs
+          }
+          dimensions = [...tab.dimensions.slice(0, 2), jobAdditonalFields, ...tab.dimensions.slice(2)]
         } else {
           dimensions = tab.dimensions
         }
@@ -335,6 +381,7 @@ const Reports = ({
       if (selectedTab === CAMPAIGN_REPORT_TITLE) return campaignMetricKeys
       if (selectedTab === JOB_PERFORMANCE_REPORT_TITLE) return jobPerformanceMetricKeys
       if (selectedTab === EXPANSIONS_REPORT_TITLE) return expansionsMetricKeys
+      if (selectedTab === EVENT_REPORT_TITLE ) return eventMetricKeys
       return null
     })()
 
@@ -345,6 +392,7 @@ const Reports = ({
       if (selectedTab === CAMPAIGN_REPORT_TITLE) return CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.metrics
       if (selectedTab === JOB_PERFORMANCE_REPORT_TITLE) return JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics
       if (selectedTab === EXPANSIONS_REPORT_TITLE) return EXPANSIONS_COLUMN_DEFAULTS.metrics
+      if (selectedTab === EVENT_REPORT_TITLE) return EVENT_COLUMN_DEFAULTS.metrics
     })()
 
     if (!columnSelections) {
@@ -359,6 +407,7 @@ const Reports = ({
         if (selectedTab === CAMPAIGN_REPORT_TITLE) return CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS.dimensions
         if (selectedTab === JOB_PERFORMANCE_REPORT_TITLE) return JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions
         if (selectedTab === EXPANSIONS_REPORT_TITLE) return EXPANSIONS_COLUMN_DEFAULTS.dimensions
+        if (selectedTab === EVENT_REPORT_TITLE) return EVENT_COLUMN_DEFAULTS.dimensions
       })()
 
       return {
@@ -417,9 +466,22 @@ const Reports = ({
       }
       console.log({ jobFilters })
       return jobFilters
-    } else {
-      return getAdvancedFilterOptions(showPublisherFilter)
+    } else if (selectedTab === EVENT_REPORT_TITLE) {
+      const cifs = Object.entries(cifFields || {})
+
+      let jobFilters = [
+        ...getAdvancedFilterOptions(showPublisherFilter, EVENT_REPORT_TYPE),
+        ...getEventFields(EVENT_REPORTS_DIMENSION_OPTIONS)
+      ]
+      if (!!cifs?.length) {
+        jobFilters = [
+          ...jobFilters,
+          ...dimensions?.[3]?.options?.map(item => ({ ...item, enabled: true, field: item.key })),
+        ]
+      }
+      return jobFilters
     }
+    return getAdvancedFilterOptions(showPublisherFilter)
   }, [showPublisherFilter, dimensions, cifFields, selectedTab])
 
   useEffect(() => {
@@ -461,8 +523,18 @@ const Reports = ({
         [EXPANSIONS_GLOBAL_FILTERS.CURRENCY_RATE]: currency,
         [EXPANSIONS_GLOBAL_FILTERS.DATE]: date || "this month",
       }));
-    } else {
-      setLookFilters(lf => ({
+    } else if (selectedTab === EVENT_REPORT_TITLE) {
+        setLookFilters(lf => ({
+          [EVENT_GLOBAL_FILTERS.AGENCY_ID]: agencyId,
+          [EVENT_GLOBAL_FILTERS.CLIENT_ID]: clientId,
+          [EVENT_GLOBAL_FILTERS.CAMPAIGN_ID]: campaignId,
+          [EVENT_GLOBAL_FILTERS.JOB_GROUP_ID]: jobGroupId,
+          [EVENT_GLOBAL_FILTERS.CURRENCY_RATE]: currency,
+          [EVENT_GLOBAL_FILTERS.DATE]: date || "this month",
+          // ...parseAdvancedFilters(lf)
+        }));
+      } else {
+        setLookFilters(lf => ({
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID]: agencyId,
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID]: clientId,
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID]: campaignId,
@@ -611,10 +683,19 @@ const Reports = ({
 
   const columnSelectionEnabled = selectedTab !== JOB_SPONSORSHIP_REPORT_TITLE
 
+  const getColumnMetrics = () => {
+    if (selectedTab === CAMPAIGN_REPORT_TITLE) return campaignMetricKeys;
+    if (selectedTab === JOB_PERFORMANCE_REPORT_TITLE)
+      return jobPerformanceMetricKeys;
+    if (selectedTab === EXPANSIONS_REPORT_TITLE) return expansionsMetricKeys;
+    if (selectedTab === EVENT_REPORT_TITLE) return eventMetricKeys;
+    return campaignMetricKeys;
+  };
+
   return (
     <ReportsContainer>
       <TabContainer>
-        <Tab options={[TABS[0], { ...TABS[1], disabled: isJobPerformanceDisabled }, ...TABS.slice(2)]} selected={selectedTab} onTabChange={setSelectedTab} />
+        <Tab options={[TABS[0], { ...TABS[1], disabled: isJobPerformanceDisabled }, { ...TABS[2] },  { ...TABS[3]}, { ...TABS[4], disabled: isJobPerformanceDisabled }]} selected={selectedTab} onTabChange={setSelectedTab} />
       </TabContainer>
       <Content>
         <FilterContainer>
@@ -694,6 +775,18 @@ const Reports = ({
                 onDownload={handleReportDownload}
               />
             } />
+            <Route path={EVENT_REPORT_ROUTE_IDENTIFIER} element={
+              <EventReport
+                lookFilters={lookFilters}
+                advancedFilters={advancedFilterOptions}
+                columnSelections={colselections}
+                pinnedColumns={pinnedColumns}
+                isDownloading={isDownloadingReport}
+                onPinnedColumnsChange={setPinnedColumns}
+                onLoad={toggleLoading}
+                onDownload={handleReportDownload}
+              />
+            } />
             <Route path="*" element={
               <Navigate
                 to={{
@@ -729,7 +822,7 @@ const Reports = ({
           <Modal position="center" className="ColumnSelectionModal" onClose={toggleColumnSelection}>
             <ColumnSelection
               dimensions={dimensions}
-              metrics={selectedTab === CAMPAIGN_REPORT_TITLE ? campaignMetricKeys : selectedTab === JOB_PERFORMANCE_REPORT_TITLE ? jobPerformanceMetricKeys : expansionsMetricKeys}
+              metrics={getColumnMetrics()}
               selections={columnsSelected}
               onSubmit={handleColumnSelection}
               onClose={() => {

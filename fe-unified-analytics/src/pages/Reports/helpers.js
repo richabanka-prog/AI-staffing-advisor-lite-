@@ -19,11 +19,16 @@ import {
   EXPANSIONS_METRIC_GROUPS,
   EXPANSIONS_GLOBAL_FILTERS,
   EXPANSIONS_VIEW,
+  EVENT_REPORT_TYPE,
+  EVENT_VIEW,
+  EVENT_GLOBAL_FILTERS,
+  EVENT_METRIC_GROUPS,
 } from "../../constants/ReportsConstants"
 import { buildPayload as buildCampaignPayload } from "./CampaignPerformance/helpers";
 import { buildPayload as buildJobPayload } from "./JobPerformance/helpers";
 import { buildPayload as buildJobSponsorshipPayload } from "./JobSponsorship/helpers";
 import { buildPayload as buildExpansionsPayload } from "./Expansions/helpers";
+import { buildPayload as buildEventReportPayload } from "./Event/helpers";
 
 const FIELDS_TO_REMOVE = ["Apply", "Apply Start", "Click", "Hire", "APPLY_START", "APPLY"]
 const APPLY_CUSTOM_FIELD_LABEL = "Click to apply"
@@ -53,6 +58,7 @@ export const parseMetrics = (metrics, key, typeKey, type = CAMPAIGN_REPORT_TYPE)
     if (type === CAMPAIGN_REPORT_TYPE) return CAMPAIGN_PERFORMANCE_METRIC_GROUPS
     if (type === JOB_PERFORMANCE_REPORT_TYPE) return JOB_PERFORMANCE_METRIC_GROUPS
     if (type === EXPANSIONS_REPORT_TYPE) return EXPANSIONS_METRIC_GROUPS
+    if (type === EVENT_REPORT_TYPE) return EVENT_METRIC_GROUPS
   })()
   const init = [...METRIC_GROUP].map(item => ({ ...item, options: item.options.map(opt => ({ ...opt, id: JSON.stringify(opt) })) }))
   if (!metrics?.length) return init
@@ -91,113 +97,152 @@ export const parseMetrics = (metrics, key, typeKey, type = CAMPAIGN_REPORT_TYPE)
   return finalMetrics
 }
 
-export const buildMetricPayload = (filters, type = CAMPAIGN_REPORT_TYPE, parseType = CAMPAIGN_REPORT_TYPE) => {
-  let agencyId, clientId, campaignId, jobGroupId, date, currency
+export const buildMetricPayload = (
+  filters,
+  type = CAMPAIGN_REPORT_TYPE,
+  parseType = CAMPAIGN_REPORT_TYPE
+) => {
+  let agencyId, clientId, campaignId, jobGroupId, date, currency;
   if (parseType === CAMPAIGN_REPORT_TYPE) {
-    agencyId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || ""
-    clientId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || ""
-    campaignId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || ""
-    jobGroupId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || ""
-    date = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month"
-    currency = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || ""
+    agencyId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || "";
+    clientId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || "";
+    campaignId =
+      filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || "";
+    jobGroupId =
+      filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || "";
+    date = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month";
+    currency =
+      filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || "";
   } else if (parseType === JOB_PERFORMANCE_REPORT_TYPE) {
-    agencyId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || ""
-    clientId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || ""
-    campaignId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || ""
-    jobGroupId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || ""
-    date = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month"
-    currency = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || ""
+    agencyId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || "";
+    clientId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || "";
+    campaignId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || "";
+    jobGroupId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || "";
+    date = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month";
+    currency = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || "";
+  } else if (parseType === EVENT_REPORT_TYPE) {
+    agencyId = filters?.[EVENT_GLOBAL_FILTERS.AGENCY_ID] || "";
+    clientId = filters?.[EVENT_GLOBAL_FILTERS.CLIENT_ID] || "";
+    campaignId = filters?.[EVENT_GLOBAL_FILTERS.CAMPAIGN_ID] || "";
+    jobGroupId = filters?.[EVENT_GLOBAL_FILTERS.JOB_GROUP_ID] || "";
+    date = filters?.[EVENT_GLOBAL_FILTERS.DATE] || "this month";
+    currency = filters?.[EVENT_GLOBAL_FILTERS.CURRENCY_RATE] || "";
   } else if (parseType === EXPANSIONS_REPORT_TYPE) {
-    agencyId = filters?.[EXPANSIONS_GLOBAL_FILTERS.AGENCY_ID] || ""
-    clientId = filters?.[EXPANSIONS_GLOBAL_FILTERS.CLIENT_ID] || ""
-    campaignId = filters?.[EXPANSIONS_GLOBAL_FILTERS.CAMPAIGN_ID] || ""
-    jobGroupId = filters?.[EXPANSIONS_GLOBAL_FILTERS.JOB_GROUP_ID] || ""
-    date = filters?.[EXPANSIONS_GLOBAL_FILTERS.DATE] || "this month"
-    currency = filters?.[EXPANSIONS_GLOBAL_FILTERS.CURRENCY_RATE] || ""
+    agencyId = filters?.[EXPANSIONS_GLOBAL_FILTERS.AGENCY_ID] || "";
+    clientId = filters?.[EXPANSIONS_GLOBAL_FILTERS.CLIENT_ID] || "";
+    campaignId = filters?.[EXPANSIONS_GLOBAL_FILTERS.CAMPAIGN_ID] || "";
+    jobGroupId = filters?.[EXPANSIONS_GLOBAL_FILTERS.JOB_GROUP_ID] || "";
+    date = filters?.[EXPANSIONS_GLOBAL_FILTERS.DATE] || "this month";
+    currency = filters?.[EXPANSIONS_GLOBAL_FILTERS.CURRENCY_RATE] || "";
   }
   if (type === CAMPAIGN_REPORT_TYPE) {
     return {
-      "model": getModel(),
-      "view": CAMPAIGN_PERFORMANCE_VIEW,
-      "fields": [
+      model: getModel(),
+      view: CAMPAIGN_PERFORMANCE_VIEW,
+      fields: [
         "entity_performance.conversion_type",
-        "entity_performance.conversion"
+        "entity_performance.conversion",
       ],
-      "pivots": null,
-      "fill_fields": null,
-      "filters": {
+      pivots: null,
+      fill_fields: null,
+      filters: {
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID]: agencyId,
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID]: clientId,
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID]: campaignId,
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID]: jobGroupId,
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.DATE]: date,
         [CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE]: currency,
-        "entity_performance.conversion_type": "{{ _user_attributes['conversion_type_filter'] }}"
+        "entity_performance.conversion_type":
+          "{{ _user_attributes['conversion_type_filter'] }}",
       },
-      "sorts": [],
-      "limit": "100",
-      "column_limit": "100",
-      "total": false,
-      "row_total": null,
-      "subtotals": null,
-      "cache": true
-    }
+      sorts: [],
+      limit: "100",
+      column_limit: "100",
+      total: false,
+      row_total: null,
+      subtotals: null,
+      cache: true,
+    };
   } else if (type === JOB_PERFORMANCE_REPORT_TYPE) {
     return {
-      "model": getModel(),
-      "view": JOB_PERFORMANCE_VIEW,
-      "fields": [
-        "job_performance.conversion_type",
-        "job_performance.conversion"
-      ],
-      "pivots": null,
-      "fill_fields": null,
-      "filters": {
+      model: getModel(),
+      view: JOB_PERFORMANCE_VIEW,
+      fields: ["job_performance.conversion_type", "job_performance.conversion"],
+      pivots: null,
+      fill_fields: null,
+      filters: {
         [JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID]: agencyId,
         [JOB_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID]: clientId,
         [JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID]: campaignId,
         [JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID]: jobGroupId,
         [JOB_PERFORMANCE_GLOBAL_FILTERS.DATE]: date,
         [JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE]: currency,
-        "job_performance.conversion_type": "{{ _user_attributes['conversion_type_filter'] }}"
+        "job_performance.conversion_type":
+          "{{ _user_attributes['conversion_type_filter'] }}",
       },
-      "sorts": [],
-      "limit": "100",
-      "column_limit": "100",
-      "total": false,
-      "row_total": null,
-      "subtotals": null,
-      "cache": true
-    }
+      sorts: [],
+      limit: "100",
+      column_limit: "100",
+      total: false,
+      row_total: null,
+      subtotals: null,
+      cache: true,
+    };
   } else if (type === EXPANSIONS_REPORT_TYPE) {
     return {
-      "model": getModel(),
-      "view": EXPANSIONS_VIEW,
-      "fields": [
+      model: getModel(),
+      view: EXPANSIONS_VIEW,
+      fields: [
         "expansion_report.conversion_type",
-        "expansion_report.conversion"
+        "expansion_report.conversion",
       ],
-      "pivots": null,
-      "fill_fields": null,
-      "filters": {
+      pivots: null,
+      fill_fields: null,
+      filters: {
         [EXPANSIONS_GLOBAL_FILTERS.AGENCY_ID]: agencyId,
         [EXPANSIONS_GLOBAL_FILTERS.CLIENT_ID]: clientId,
         [EXPANSIONS_GLOBAL_FILTERS.CAMPAIGN_ID]: campaignId,
         [EXPANSIONS_GLOBAL_FILTERS.JOB_GROUP_ID]: jobGroupId,
         [EXPANSIONS_GLOBAL_FILTERS.DATE]: date,
         [EXPANSIONS_GLOBAL_FILTERS.CURRENCY_RATE]: currency,
-        "expansion_report.conversion_type": "{{ _user_attributes['conversion_type_filter'] }}"
+        "expansion_report.conversion_type":
+          "{{ _user_attributes['conversion_type_filter'] }}",
       },
-      "sorts": [],
-      "limit": "100",
-      "column_limit": "100",
-      "total": false,
-      "row_total": null,
-      "subtotals": null,
-      "cache": true
-    }
+      sorts: [],
+      limit: "100",
+      column_limit: "100",
+      total: false,
+      row_total: null,
+      subtotals: null,
+      cache: true,
+    };
+  } else if (type === EVENT_REPORT_TYPE) {
+    return {
+      model: getModel(),
+      view: EVENT_VIEW,
+      fields: [`${EVENT_VIEW}.conversion_type`, `${EVENT_VIEW}.conversion`],
+      pivots: null,
+      fill_fields: null,
+      filters: {
+        [EVENT_GLOBAL_FILTERS.AGENCY_ID]: agencyId,
+        [EVENT_GLOBAL_FILTERS.CLIENT_ID]: clientId,
+        [EVENT_GLOBAL_FILTERS.CAMPAIGN_ID]: campaignId,
+        [EVENT_GLOBAL_FILTERS.JOB_GROUP_ID]: jobGroupId,
+        [EVENT_GLOBAL_FILTERS.DATE]: date,
+        [EVENT_GLOBAL_FILTERS.CURRENCY_RATE]: currency,
+        [`${EVENT_VIEW}.conversion_type`]:
+          "{{ _user_attributes['conversion_type_filter'] }}",
+      },
+      sorts: [],
+      limit: "100",
+      column_limit: "100",
+      total: false,
+      row_total: null,
+      subtotals: null,
+      cache: true,
+    };
   }
-}
+};
 
 export const parseAdvancedFilters = (filters, type = CAMPAIGN_REPORT_TYPE) => {
   const payload = {}
@@ -211,32 +256,54 @@ export const parseAdvancedFilters = (filters, type = CAMPAIGN_REPORT_TYPE) => {
 }
 
 export const parseLookerFilters = (filters, type = CAMPAIGN_REPORT_TYPE) => {
-  if (!filters) return null
-  if (type === CAMPAIGN_REPORT_TYPE && Object.keys(filters)[0].startsWith("job_performance")) return null
-  if (type === JOB_PERFORMANCE_REPORT_TYPE && Object.keys(filters)[0].startsWith("entity_performance")) return null
-  if (type === JOB_SPONSORSHIP_REPORT_TYPE && Object.keys(filters)[0].startsWith("job_count_at_entity_level")) return null
-  let agencyId, clientId, campaignId, jobGroupId, date, currency
+  if (!filters) return null;
+  if (
+    type === CAMPAIGN_REPORT_TYPE &&
+    Object.keys(filters)[0].startsWith("job_performance")
+  )
+    return null;
+  if (
+    type === JOB_PERFORMANCE_REPORT_TYPE &&
+    Object.keys(filters)[0].startsWith("entity_performance")
+  )
+    return null;
+  if (
+    type === JOB_SPONSORSHIP_REPORT_TYPE &&
+    Object.keys(filters)[0].startsWith("job_count_at_entity_level")
+  )
+    return null;
+  let agencyId, clientId, campaignId, jobGroupId, date, currency;
   if (type === CAMPAIGN_REPORT_TYPE) {
-    agencyId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || ""
-    clientId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || ""
-    campaignId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || ""
-    jobGroupId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || ""
-    date = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month"
-    currency = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || ""
+    agencyId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || "";
+    clientId = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || "";
+    campaignId =
+      filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || "";
+    jobGroupId =
+      filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || "";
+    date = filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month";
+    currency =
+      filters?.[CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || "";
   } else if (type === JOB_PERFORMANCE_REPORT_TYPE) {
-    agencyId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || ""
-    clientId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || ""
-    campaignId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || ""
-    jobGroupId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || ""
-    date = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month"
-    currency = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || ""
+    agencyId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID] || "";
+    clientId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID] || "";
+    campaignId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID] || "";
+    jobGroupId = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID] || "";
+    date = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.DATE] || "this month";
+    currency = filters?.[JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE] || "";
+  } else if (type === EVENT_REPORT_TYPE) {
+    agencyId = filters?.[EVENT_GLOBAL_FILTERS.AGENCY_ID] || "";
+    clientId = filters?.[EVENT_GLOBAL_FILTERS.CLIENT_ID] || "";
+    campaignId = filters?.[EVENT_GLOBAL_FILTERS.CAMPAIGN_ID] || "";
+    jobGroupId = filters?.[EVENT_GLOBAL_FILTERS.JOB_GROUP_ID] || "";
+    date = filters?.[EVENT_GLOBAL_FILTERS.DATE] || "this month";
+    currency = filters?.[EVENT_GLOBAL_FILTERS.CURRENCY_RATE] || "";
   } else if (type === EXPANSIONS_REPORT_TYPE) {
-    agencyId = filters?.[EXPANSIONS_GLOBAL_FILTERS.AGENCY_ID] || ""
-    clientId = filters?.[EXPANSIONS_GLOBAL_FILTERS.CLIENT_ID] || ""
-    campaignId = filters?.[EXPANSIONS_GLOBAL_FILTERS.CAMPAIGN_ID] || ""
-    jobGroupId = filters?.[EXPANSIONS_GLOBAL_FILTERS.JOB_GROUP_ID] || ""
-    date = filters?.[EXPANSIONS_GLOBAL_FILTERS.DATE] || "this month"
-    currency = filters?.[EXPANSIONS_GLOBAL_FILTERS.CURRENCY_RATE] || ""
+    agencyId = filters?.[EXPANSIONS_GLOBAL_FILTERS.AGENCY_ID] || "";
+    clientId = filters?.[EXPANSIONS_GLOBAL_FILTERS.CLIENT_ID] || "";
+    campaignId = filters?.[EXPANSIONS_GLOBAL_FILTERS.CAMPAIGN_ID] || "";
+    jobGroupId = filters?.[EXPANSIONS_GLOBAL_FILTERS.JOB_GROUP_ID] || "";
+    date = filters?.[EXPANSIONS_GLOBAL_FILTERS.DATE] || "this month";
+    currency = filters?.[EXPANSIONS_GLOBAL_FILTERS.CURRENCY_RATE] || "";
   }
 
   return {
@@ -245,9 +312,9 @@ export const parseLookerFilters = (filters, type = CAMPAIGN_REPORT_TYPE) => {
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
     [LOOKER_FILTER_KEYS.DATE]: date,
-    [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currency
-  }
-}
+    [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currency,
+  };
+};
 
 export const buildPayloadForDownload = (
   filters,
@@ -282,6 +349,18 @@ export const buildPayloadForDownload = (
     payload = buildJobSponsorshipPayload(filters, columns, advancedFilters);
   } else if (type === EXPANSIONS_REPORT_TYPE) {
     payload = buildExpansionsPayload(filters, columns, advancedFilters)
+  } else if (type === EVENT_REPORT_TYPE) {
+    const fields = [
+      ...columns.dimensions.flatMap((item) =>
+        item.options.map((opt) => opt.key)
+      ),
+      ...columns.metrics.map((item) => item.key),
+      `${EVENT_VIEW}.currency`,
+    ];
+    fields.push(`${EVENT_VIEW}.req_id`);
+
+    payload = buildEventReportPayload(filters, columns, advancedFilters);
+    payload = { ...payload, limit: -1, fields };
   }
   payload = { ...payload, limit: -1 };
   return payload;

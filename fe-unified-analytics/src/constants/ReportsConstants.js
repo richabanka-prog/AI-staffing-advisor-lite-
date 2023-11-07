@@ -4,6 +4,7 @@ export const CAMPAIGN_PERFORMANCE_VIEW = "entity_performance"
 export const JOB_PERFORMANCE_VIEW = "job_performance"
 export const JOB_SPONSORSHIP_VIEW = "job_count_at_entity_level"
 export const EXPANSIONS_VIEW = "expansion_report"
+export const EVENT_VIEW = "ip_report"
 
 export const UNIFIED_ANALYTICS_REPORT_MODEL = {
   [UNIFIED_ANALYTICS_ORIGIN.STAGING]: "ui_client_dashboard_stage",
@@ -30,12 +31,21 @@ export const JOB_PERFORMANCE_GLOBAL_FILTERS = {
 }
 
 export const JOB_SPONSORSHIP_GLOBAL_FILTERS = {
-  AGENCY_ID: "job_count_at_entity_level.agency_id",
-  CLIENT_ID: "job_count_at_entity_level.client_id",
-  CAMPAIGN_ID: "job_count_at_entity_level.campaign_id",
-  JOB_GROUP_ID: "job_count_at_entity_level.job_group_id",
-  CURRENCY_RATE: "job_count_at_entity_level.currency_rate",
-  DATE: "job_count_at_entity_level.date_filter"
+  AGENCY_ID: `${JOB_SPONSORSHIP_VIEW}.agency_id`,
+  CLIENT_ID: `${JOB_SPONSORSHIP_VIEW}.client_id`,
+  CAMPAIGN_ID: `${JOB_SPONSORSHIP_VIEW}.campaign_id`,
+  JOB_GROUP_ID: `${JOB_SPONSORSHIP_VIEW}.job_group_id`,
+  CURRENCY_RATE: `${JOB_SPONSORSHIP_VIEW}.currency_rate`,
+  DATE: `${JOB_SPONSORSHIP_VIEW}.date_filter`
+}
+
+export const EVENT_GLOBAL_FILTERS = {
+  AGENCY_ID: `${EVENT_VIEW}.agency_id`,
+  CLIENT_ID: `${EVENT_VIEW}.client_id`,
+  CAMPAIGN_ID: `${EVENT_VIEW}.campaign_id`,
+  JOB_GROUP_ID: `${EVENT_VIEW}.job_group_id`,
+  CURRENCY_RATE: `${EVENT_VIEW}.currency_rate`,
+  DATE: `${EVENT_VIEW}.event_publisher_date`
 }
 
 export const EXPANSIONS_GLOBAL_FILTERS = {
@@ -183,6 +193,101 @@ export const EXPANSIONS_REPORTS_DIMENSION_OPTIONS = [
     ]
   }
 ]
+
+export const EVENT_REPORTS_DIMENSION_OPTIONS = [
+  {
+    title: "Job",
+    options: [
+      {
+        id: 4,
+        name: "Job Req No",
+        key: "ip_report.job_ref_number",
+        mojoKey: "refNumber",
+      },
+      {
+        id: 5,
+        name: "Job Title",
+        key: "ip_report.job_title",
+        mojoKey: "refNumber",
+      },
+      {
+        id: 6,
+        name: "Job City",
+        key: "ip_report.job_city",
+        mojoKey: "refNumber",
+      },
+    ],
+  },
+  {
+    title: "Publisher",
+    options: [
+      {
+        id: 7,
+        name: "Publisher Name",
+        key: "ip_report.publisher_name",
+        mojoKey: "title",
+      },
+    ],
+  },
+  {
+    title: "Click",
+    options: [
+      {
+        id: 2,
+        name: "Conversion Click ID",
+        key: "ip_report.conversion_click_id",
+        mojoKey: "refNumber",
+      },
+    ],
+  },
+  {
+    title: "Event",
+    options: [
+      {
+        id: 10,
+        name: "Event Timestamp Time",
+        key: "ip_report.event_timestamp_time",
+        mojoKey: "title",
+      },
+      {
+        id: 8,
+        name: "Event IP",
+        key: "ip_report.event_ip",
+        mojoKey: "title",
+      },
+      {
+        id: 1,
+        name: "Click ID",
+        key: "ip_report.click_id",
+        mojoKey: "title",
+      },
+      {
+        id: 3,
+        name: "Device Type",
+        key: "ip_report.device_type",
+        mojoKey: "title",
+      },
+      {
+        id: 9,
+        name: "Event Operating System",
+        key: "ip_report.event_operating_system",
+        mojoKey: "refNumber",
+      },
+      {
+        id: 11,
+        name: "Event Type",
+        key: "ip_report.event_type",
+        mojoKey: "refNumber",
+      },
+      {
+        id: 12,
+        name: "Event Count",
+        key: "ip_report.event_count",
+        mojoKey: "title",
+      },
+    ],
+  },
+];
 
 export const JOB_DIMENSION_OPTIONS_HOME = [
   {
@@ -345,6 +450,15 @@ export const EXPANSIONS_METRIC_GROUPS = [
   }
 ]
 
+export const EVENT_METRIC_GROUPS = [
+  {
+    title: "Spend",
+    options: [
+      { name: "Spend", key: "ip_report.spend_converted" },
+    ]
+  },
+]
+
 export const CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS = {
   dimensions: [
     {
@@ -453,6 +567,93 @@ export const EXPANSIONS_COLUMN_DEFAULTS = {
   ]
 }
 
+export const EVENT_COLUMN_DEFAULTS = {
+  dimensions: [
+    {
+      title: "Job",
+      options: [
+        {
+          id: 4,
+          name: "Job Req No",
+          key: "ip_report.job_ref_number",
+          mojoKey: "refNumber",
+        },
+        {
+          id: 5,
+          name: "Job Title",
+          key: "ip_report.job_title",
+          mojoKey: "refNumber",
+        },
+        {
+          id: 6,
+          name: "Job City",
+          key: "ip_report.job_city",
+          mojoKey: "refNumber",
+        },
+      ],
+    },
+    {
+      title: "Publisher",
+      options: [
+        {
+          id: 7,
+          name: "Publisher Name",
+          key: "ip_report.publisher_name",
+          mojoKey: "title",
+        },
+      ],
+    },
+    {
+      title: "Event",
+      options: [
+        {
+          id: 10,
+          name: "Event Timestamp Time",
+          key: "ip_report.event_timestamp_time",
+          mojoKey: "title",
+        },
+        {
+          id: 8,
+          name: "Event IP",
+          key: "ip_report.event_ip",
+          mojoKey: "title",
+        },
+        {
+          id: 1,
+          name: "Click ID",
+          key: "ip_report.click_id",
+          mojoKey: "title",
+        },
+        {
+          id: 3,
+          name: "Device Type",
+          key: "ip_report.device_type",
+          mojoKey: "title",
+        },
+        {
+          id: 9,
+          name: "Event Operating System",
+          key: "ip_report.event_operating_system",
+          mojoKey: "refNumber",
+        },
+        {
+          id: 11,
+          name: "Event Type",
+          key: "ip_report.event_type",
+          mojoKey: "refNumber",
+        },
+        {
+          id: 12,
+          name: "Event Count",
+          key: "ip_report.event_count",
+          mojoKey: "title",
+        },
+      ],
+    },
+  ],
+  metrics: [{ name: "Spend", key: "ip_report.spend_converted" }],
+};
+
 export const INIT_CAMPAIGN_FIELDS = [
   "client_info.client_name",
   "campaign_info.campaign_name",
@@ -502,28 +703,47 @@ export const INIT_EXPANSIONS_FIELDS = [
   "expansion_report.currency"
 ]
 
+export const INIT_EVENT_FIELDS = [
+  "ip_report.job_ref_number",
+  "ip_report.job_title",
+  "ip_report.job_city",
+  "ip_report.publisher_name",
+  "ip_report.event_timestamp_time",
+  "ip_report.event_ip",
+  "ip_report.click_id",
+  "ip_report.device_type",
+  "ip_report.event_operating_system",
+  "ip_report.event_type",
+  "ip_report.event_count",
+  "ip_report.spend_converted",
+]
+
 export const CAMPAIGN_REPORT_TITLE = 'Campaign Performance'
 export const JOB_PERFORMANCE_REPORT_TITLE = 'Job Performance'
 export const JOB_SPONSORSHIP_REPORT_TITLE = 'Job Sponsorship'
 export const EXPANSIONS_REPORT_TITLE = 'Expansions'
+export const EVENT_REPORT_TITLE = 'Event'
 
 export const REPORT_TITLE = {
   CAMPAIGN: CAMPAIGN_REPORT_TITLE,
   JOB_PERFORMANCE: JOB_PERFORMANCE_REPORT_TITLE,
   JOB_SPONSORSHIP: JOB_SPONSORSHIP_REPORT_TITLE,
-  EXPANSIONS: EXPANSIONS_REPORT_TITLE
+  EXPANSIONS: EXPANSIONS_REPORT_TITLE,
+  EVENT: EVENT_REPORT_TITLE
 }
 
 export const CAMPAIGN_REPORT_TYPE = 'campaign'
 export const JOB_PERFORMANCE_REPORT_TYPE = 'jobPerformance'
 export const JOB_SPONSORSHIP_REPORT_TYPE = 'jobSponsorship'
 export const EXPANSIONS_REPORT_TYPE = 'expansions'
+export const EVENT_REPORT_TYPE = 'event'
 
 export const REPORT_TYPE = {
   [CAMPAIGN_REPORT_TITLE]: CAMPAIGN_REPORT_TYPE,
   [JOB_PERFORMANCE_REPORT_TITLE]: JOB_PERFORMANCE_REPORT_TYPE,
   [JOB_SPONSORSHIP_REPORT_TITLE]: JOB_SPONSORSHIP_REPORT_TYPE,
-  [EXPANSIONS_REPORT_TITLE]: EXPANSIONS_REPORT_TYPE
+  [EXPANSIONS_REPORT_TITLE]: EXPANSIONS_REPORT_TYPE,
+  [EVENT_REPORT_TITLE]: EVENT_REPORT_TYPE
 }
 
 export const JOB_SPONSORSHIP_TABLE_COLUMNS = {
