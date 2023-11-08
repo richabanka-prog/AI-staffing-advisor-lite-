@@ -9,12 +9,12 @@ import ReportsLoader from '../../../components/common/ReportsLoader';
 import { EXPANSIONS_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 import { useFetchJobPerformanceData } from '../../../api/reports';
 import { formatUAData } from '../../../utils/helpers'
-import { buildPayload, parseLookerFilters } from './helpers';
+import { buildPayload, parseLookerFilters } from '../apiHelpers';
+import { JOB_PERFORMANCE_REPORT_TITLE } from '../../../constants/ReportsConstants';
 
 const CURRENCY_KEY = "job_performance.currency"
 const JOB_TITLE_KEY = "job_performance.job_title"
 const EXPANSIONS_COLUMN = "No of expansions"
-const EXPANSIONS_JOB_TITLE_FILTER_KEY = "inbound_jobs.job_title"
 const EXPANSIONS_JOB_TITLE_FILTER_TITLE = "Original job title"
 
 const JobPerformanceReport = ({
@@ -33,8 +33,8 @@ const JobPerformanceReport = ({
     data: { data = [] } = {},
     isLoading,
   } = useFetchJobPerformanceData(
-    buildPayload(lookFilters, columnSelections, advancedFilters),
-    parseLookerFilters(lookFilters, columnSelections, advancedFilters)
+    buildPayload(lookFilters, columnSelections, advancedFilters, JOB_PERFORMANCE_REPORT_TITLE),
+    parseLookerFilters(lookFilters, columnSelections, advancedFilters, JOB_PERFORMANCE_REPORT_TITLE)
   );
 
   const columns = useMemo(() => {
@@ -89,7 +89,7 @@ const JobPerformanceReport = ({
         sortingFn: "alphanumeric"
       }))
     ]
-  }, [data, columnSelections, advancedFilters])
+  }, [data, columnSelections, searchParams])
 
   useEffect(() => {
     window.dataLayer.push({ event: 'pageview', page: `reports/${JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER}` });
@@ -97,7 +97,7 @@ const JobPerformanceReport = ({
 
   useEffect(() => {
     onLoad(isLoading)
-  }, [isLoading])
+  }, [isLoading, onLoad])
 
   return (
     <JobPerformanceContainer>

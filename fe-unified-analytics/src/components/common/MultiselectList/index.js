@@ -79,10 +79,10 @@ const MultiselectList = ({
                     {
                       !!option.options.length && option.options.map(item => (
                         <Checkbox
-                          key={item[idKey]}
-                          id={item[idKey]}
+                          key={JSON.stringify(item)}
+                          id={JSON.stringify(item)}
                           label={item[valueKey]}
-                          checked={!!value.find(s => s.title === option.title)?.options.some(o => o[idKey] === item[idKey] && o[valueKey] === item[valueKey])}
+                          checked={!!value.find(s => s.title === option.title)?.options.some(o => JSON.stringify(o) === JSON.stringify(item) && o[valueKey] === item[valueKey])}
                           onChange={() => handleSelect(item, option.title)}
                         />
                       ))

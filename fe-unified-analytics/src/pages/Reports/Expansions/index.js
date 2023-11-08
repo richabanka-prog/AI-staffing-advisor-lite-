@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo } from 'react';
-import { useLocation } from 'react-router-dom';
 
 import { ExpansionsReportContainer } from './styles';
 
@@ -9,7 +8,8 @@ import ReportsLoader from '../../../components/common/ReportsLoader';
 import { EXPANSIONS_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 import { useFetchExpansionsData } from '../../../api/reports';
 import { formatUAData } from '../../../utils/helpers'
-import { buildPayload, parseLookerFilters } from './helpers';
+import { buildPayload, parseLookerFilters } from '../apiHelpers';
+import { EXPANSIONS_REPORT_TITLE } from '../../../constants/ReportsConstants';
 
 const CURRENCY_KEY = "expansion_report.currency"
 
@@ -27,8 +27,8 @@ const ExpansionsReport = ({
     data: { data = [] } = {},
     isLoading,
   } = useFetchExpansionsData(
-    buildPayload(lookFilters, columnSelections, advancedFilters),
-    parseLookerFilters(lookFilters, columnSelections, advancedFilters)
+    buildPayload(lookFilters, columnSelections, advancedFilters, EXPANSIONS_REPORT_TITLE),
+    parseLookerFilters(lookFilters, columnSelections, advancedFilters, EXPANSIONS_REPORT_TITLE)
   );
 
   const columns = useMemo(() => {
@@ -83,7 +83,7 @@ const ExpansionsReport = ({
 
   useEffect(() => {
     onLoad(isLoading)
-  }, [isLoading])
+  }, [isLoading, onLoad])
 
   return (
     <ExpansionsReportContainer>

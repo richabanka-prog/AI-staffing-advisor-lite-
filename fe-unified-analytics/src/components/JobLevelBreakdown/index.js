@@ -21,7 +21,7 @@ import {
 } from "../../constants/AppConstants";
 import {
   JOB_PERFORMANCE_COLUMN_DEFAULTS,
-  JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS,
+  JOB_PERFORMANCE_DIMENSION_GROUPS,
   JOB_PERFORMANCE_VIEW,
 } from "../../constants/ReportsConstants"
 import { useFetchCIFFields, useFetchJobPerformanceData, useFetchJobPerformanceMetrics } from '../../api/reports';
@@ -95,7 +95,7 @@ const JobLevelBreakdown = ({
   }, [showPublisherFilter, cifFields])
 
   const dimensions = useMemo(() => {
-    let dimensions = JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS.slice(0, 3)
+    let dimensions = JOB_PERFORMANCE_DIMENSION_GROUPS.slice(0, 3)
     if (!!Object.entries(cifFields || {})?.length) {
       const cifs = Object.entries(cifFields).map(([key, value]) => ({ id: key, name: key, key: `job_performance.cif_${value.split("cif")[1]}`, filterKey: `job_performance.cif${value.split("cif")[1]}` }))
       const jobAdditonalFields = {

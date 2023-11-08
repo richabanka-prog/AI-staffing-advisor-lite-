@@ -8,7 +8,8 @@ import ReportsLoader from "../../../components/common/ReportsLoader";
 import { EVENT_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppRoutes";
 import { useFetchEventReportData } from "../../../api/reports";
 import { formatUAData } from "../../../utils/helpers";
-import { buildPayload, parseLookerFilters } from "./helpers";
+import { buildPayload, parseLookerFilters } from "../apiHelpers";
+import { EVENT_REPORT_TITLE } from "../../../constants/ReportsConstants";
 
 const EventReport = ({
   lookFilters,
@@ -21,8 +22,8 @@ const EventReport = ({
   onDownload,
 }) => {
   const { data: { data = [] } = {}, isLoading } = useFetchEventReportData(
-    buildPayload(lookFilters, columnSelections, advancedFilters),
-    parseLookerFilters(lookFilters, columnSelections, advancedFilters)
+    buildPayload(lookFilters, columnSelections, advancedFilters, EVENT_REPORT_TITLE),
+    parseLookerFilters(lookFilters, columnSelections, advancedFilters, EVENT_REPORT_TITLE)
   );
 
   const columns = useMemo(() => {
@@ -93,21 +94,7 @@ const EventReport = ({
 
   useEffect(() => {
     onLoad(isLoading);
-  }, [isLoading]);
-
-  useEffect(() => {
-    function listener(event) {
-      console.log("Event table event", event);
-      if (event.data?.type === "reportLoaded") {
-        console.log("Event report loaded", event.data);
-        // toggleLookSetup(true)
-      }
-    }
-    window.addEventListener("message", listener);
-    return () => {
-      window.removeEventListener("message", listener);
-    };
-  }, []);
+  }, [isLoading, onLoad]);
 
   return (
     <EventReportContainer>

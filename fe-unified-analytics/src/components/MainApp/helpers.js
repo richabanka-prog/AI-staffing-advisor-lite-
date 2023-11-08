@@ -3,12 +3,14 @@ import {
   CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS,
   CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS,
   CAMPAIGN_PERFORMANCE_VIEW,
+  CAMPAIGN_REPORT_TITLE,
   CAMPAIGN_REPORT_TYPE,
   INIT_CAMPAIGN_FIELDS,
   INIT_JOB_PERFORMANCE_FIELDS,
   JOB_PERFORMANCE_COLUMN_DEFAULTS,
   JOB_PERFORMANCE_GLOBAL_FILTERS,
   JOB_PERFORMANCE_VIEW,
+  JOB_SPONSORSHIP_REPORT_TITLE,
   UNIFIED_ANALYTICS_REPORT_MODEL
 } from "../../constants/ReportsConstants";
 
@@ -63,13 +65,13 @@ export const getModel = () => {
   return model;
 };
 
-const parseColumnsForFields = (columns, type = CAMPAIGN_REPORT_TYPE) => {
+const parseColumnsForFields = (columns, type = CAMPAIGN_REPORT_TITLE) => {
   const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.key))
   const metrics = [...columns.metrics].map(item => item.key)
   const combined = [
     ...dimensions,
     ...metrics,
-    ...((type === CAMPAIGN_REPORT_TYPE) ? CAMPAIGN_ADDITIONAL_FIELDS : JOB_ADDITIONAL_FIELDS)
+    ...((type === CAMPAIGN_REPORT_TITLE) ? CAMPAIGN_ADDITIONAL_FIELDS : JOB_ADDITIONAL_FIELDS)
   ]
   return combined
 }
@@ -99,7 +101,7 @@ export const parseLookerFiltersJob = (filters) => {
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
     [LOOKER_FILTER_KEYS.DATE]: filters?.[LOOKER_FILTER_KEYS.DATE] || "this month",
     [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] || "",
-    ...parseColumnsForFields(columns, "job"),
+    ...parseColumnsForFields(columns, JOB_SPONSORSHIP_REPORT_TITLE),
     ...parseColumnsForFilters(columns)
   }
   return payload

@@ -59,7 +59,7 @@ const SearchFilter = ({
         {filteredOptions.length > 0 ? (
           filteredOptions.map((option) => (
             <Option
-              key={option[idKey]}
+              key={JSON.stringify(option)}
               onClick={() => handleOptionClick(option)}
             >
               <OptionText>{option[valueKey]}</OptionText>

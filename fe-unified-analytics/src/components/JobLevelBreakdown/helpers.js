@@ -1,5 +1,5 @@
 import { JOB_PERFORMANCE_GLOBAL_FILTERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
-import { JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS, JOB_PERFORMANCE_VIEW } from "../../constants/ReportsConstants"
+import { JOB_PERFORMANCE_DIMENSION_GROUPS, JOB_PERFORMANCE_VIEW } from "../../constants/ReportsConstants"
 import { getModel } from "../MainApp/helpers"
 
 const ADDITIONAL_FIELDS = ["job_performance.currency", "job_performance.job_id"]
@@ -12,7 +12,7 @@ export const getAdvancedFilterOptions = (showPublisherFilter) => [
 ]
 
 export const getJobFields = () => [
-  ...JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS
+  ...JOB_PERFORMANCE_DIMENSION_GROUPS
     .slice(0, 3)
     .flatMap(item => item.options)
     .map(item => ({ id: JSON.stringify(item), name: item.name, enabled: true, field: item.key }))

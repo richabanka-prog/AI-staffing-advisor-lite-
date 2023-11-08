@@ -152,31 +152,24 @@ export const formatUAData = ({ value, currency = "usd", column, placeholder = "N
   }
 }
 
-export const parseFilterExpressions = ({ key, matcher, value }, filterKeyMap) => {
-  const filterKey = filterKeyMap.find(item => item.key === key)?.filter
+export const parseFilterExpressions = ({ key, matcher, value }, filterKeyMap, parseKey = "key") => {
+  const filterKey = filterKeyMap.find(item => item[parseKey] === key)?.filter
   if (!filterKey) return {}
   const split = value.split(STRING_SEPARATOR)
   switch (matcher) {
     case "is":
       return { [filterKey]: value.replaceAll(STRING_SEPARATOR, ",") }
-      break
     case "is not":
       return { [filterKey]: `-${value.replaceAll(STRING_SEPARATOR, ",")}` }
-      break
     case "contains":
       return { [filterKey]: split.map(item => `%${item}%`).join(",") }
-      break
     case `doesn't contain`:
       return { [filterKey]: split.map(item => `-%${item}%`).join(",") }
-      break
     case "starts with":
       return { [filterKey]: split.map(item => `${item}%`).join(",") }
-      break
     case "ends with":
       return { [filterKey]: split.map(item => `%${item}`).join(",") }
-      break
     default:
       return value
-
   }
 }

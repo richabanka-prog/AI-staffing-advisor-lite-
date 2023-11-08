@@ -8,14 +8,14 @@ import ReportsLoader from '../../../components/common/ReportsLoader';
 import { PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 import { useFetchCampaignPerformanceData } from '../../../api/reports';
 import { formatUAData } from '../../../utils/helpers'
-import { buildPayload, parseLookerFilters } from './helpers';
+import { buildPayload, parseLookerFilters } from "../apiHelpers"
 
 const CURRENCY_KEY = "entity_performance.currency"
 
 const CampaignPerformanceReport = ({
   lookFilters,
+  advancedFilters,
   columnSelections,
-  metrics,
   pinnedColumns,
   isDownloading,
   onPinnedColumnsChange,
@@ -26,8 +26,8 @@ const CampaignPerformanceReport = ({
     data: { data = [] } = {},
     isLoading,
   } = useFetchCampaignPerformanceData(
-    buildPayload(lookFilters, columnSelections),
-    parseLookerFilters(lookFilters, columnSelections)
+    buildPayload(lookFilters, columnSelections, advancedFilters),
+    parseLookerFilters(lookFilters, columnSelections, advancedFilters)
   );
 
   const columns = useMemo(() => {
@@ -78,7 +78,7 @@ const CampaignPerformanceReport = ({
 
   useEffect(() => {
     onLoad(isLoading)
-  }, [isLoading])
+  }, [isLoading, onLoad])
 
   return (
     <CampaignPerformanceContainer>

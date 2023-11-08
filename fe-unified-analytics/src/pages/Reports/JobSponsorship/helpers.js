@@ -1,7 +1,6 @@
 import {
   LOOKER_FILTER_KEYS,
   UNIFIED_ANALYTICS_ORIGIN,
-  JOB_SPONSORSHIP_REPORT_ADVANCED_FILTERS,
 } from "../../../constants/AppConstants";
 import {
   JOB_SPONSORSHIP_GLOBAL_FILTERS,
@@ -18,13 +17,13 @@ const ADDITIONAL_FIELDS = [
 export const getModel = () => {
   const model =
     UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
-    UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.PRE_PROD];
+    UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
   return model;
 };
 
 const parseAdvancedFilters = (filters, advancedFilters) => {
   const payload = {};
-  JOB_SPONSORSHIP_REPORT_ADVANCED_FILTERS.forEach((item) => {
+  advancedFilters.forEach((item) => {
     if (!!filters?.[item.filter]) {
       payload[item.filter] = filters[item.filter];
     }
@@ -52,7 +51,7 @@ export const parseLookerFilters = (filters, advancedFilters) => {
     [LOOKER_FILTER_KEYS.CURRENCY_RATE]:
       filters?.[JOB_SPONSORSHIP_GLOBAL_FILTERS.CURRENCY_RATE] || "",
     // advanced filters
-    ...parseAdvancedFilters(filters),
+    ...parseAdvancedFilters(filters, advancedFilters),
   };
   return payload;
 };

@@ -1,5 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import * as XLSX from 'xlsx';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import {
   useSearchParams,
   Route,
@@ -42,72 +41,39 @@ import Expansions from './Expansions';
 import EventReport from './Event';
 
 import {
-  PERFORMANCE_REPORTS_DIMENSION_OPTIONS,
-  JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS,
-  CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS,
-  JOB_PERFORMANCE_GLOBAL_FILTERS,
-  CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS,
-  JOB_PERFORMANCE_COLUMN_DEFAULTS,
-  JOB_SPONSORSHIP_GLOBAL_FILTERS,
-  REPORT_TITLE,
-  REPORT_TYPE,
-  CAMPAIGN_REPORT_TYPE,
-  JOB_PERFORMANCE_REPORT_TYPE,
-  JOB_SPONSORSHIP_REPORT_TYPE,
   JOB_PERFORMANCE_REPORT_TITLE,
   CAMPAIGN_REPORT_TITLE,
   JOB_SPONSORSHIP_REPORT_TITLE,
-  EXPANSIONS_REPORT_TYPE,
   EXPANSIONS_REPORT_TITLE,
-  EXPANSIONS_GLOBAL_FILTERS,
-  EXPANSIONS_REPORTS_DIMENSION_OPTIONS,
-  EXPANSIONS_COLUMN_DEFAULTS,
-  EVENT_REPORT_TYPE,
   EVENT_REPORT_TITLE,
-  EVENT_REPORTS_DIMENSION_OPTIONS,
-  EVENT_VIEW,
-  EVENT_GLOBAL_FILTERS,
-  EVENT_COLUMN_DEFAULTS,
   EXPANSIONS_VIEW,
   REPORTS_TABS,
   REPORTS_CONFIG_MAP,
+  CAMPAIGN_PERFORMANCE_VIEW,
+  JOB_PERFORMANCE_VIEW
 } from "../../constants/ReportsConstants"
 
 import {
   LOOKER_FILTER_KEYS,
   DATE_OPTIONS,
-  PERFORMANCE_REPORT_ADVANCED_FILTERS,
-  JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
   formatDate,
-  JOB_SPONSORSHIP_REPORT_ADVANCED_FILTERS,
-  EXPANSIONS_REPORT_ADVANCED_FILTERS,
-  EVENT_REPORT_ADVANCED_FILTERS
 } from '../../constants/AppConstants';
 import { parseFilterExpressions } from "../../utils/helpers"
 import {
-  JOB_PERFORMANCE_REPORT_ROUTE,
   JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
-  PERFORMANCE_REPORT_ROUTE,
   PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
-  JOB_SPONSORSHIP_REPORT_ROUTE,
   JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER,
   EXPANSIONS_REPORT_ROUTE_IDENTIFIER,
-  EXPANSIONS_REPORT_ROUTE,
-  EVENT_REPORT_ROUTE,
   EVENT_REPORT_ROUTE_IDENTIFIER
 } from '../../constants/AppRoutes';
 import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
 import {
-  buildMetricPayload,
   parseMetrics,
-  getCurrentFormattedDate,
-  parseLookerFilters,
-  buildPayloadForDownload,
   parseColumnSelected,
   getBaseAdvancedFilterOptions,
   getLookerFiltersFromParams,
-  parseCSVData,
-  downloadCSV
+  downloadCSV,
+  getDimensionFilters
 } from './helpers';
 import {
   useFetchCampaignPerformanceMetrics,
@@ -115,26 +81,11 @@ import {
   useFetchExpansionsMetrics,
   useFetchCIFFields
 } from "../../api/reports"
-
-// const getJobFields = (options) => [
-//   ...options
-//     .slice(0, 3)
-//     .flatMap(item => item.options)
-//     .map(item => ({ id: JSON.stringify(item), name: item.name, enabled: true, field: item.key }))
-// ]
-
-// const getEventFields = (options) => [
-//   ...options
-//     .flatMap(item => item.options)
-//     .map(item => ({ id: JSON.stringify(item), name: item.name, enabled: true, field: item.key }))
-// ]
-
-const getDimensionFilters = (options, slice = 0) => {
-  const filters = slice ? options.slice(0, slice) : options
-  return filters
-    .flatMap(item => item.options)
-    .map(item => ({ id: JSON.stringify(item), name: item.name, enabled: true, field: item.key }))
-}
+import {
+  buildMetricPayload,
+  parseLookerFiltersForMetrics,
+  buildPayloadForDownload
+} from "./apiHelpers"
 
 const getDownloadButtonText = (isDownloadingReport) => {
   if (isDownloadingReport) {
@@ -170,30 +121,29 @@ const Reports = ({
   const [isLoading, toggleLoading] = useState(false);
   const [isDownloadingReport, setIsDownloadingReport] = useState(false)
   const [pinnedColumns, setPinnedColumns] = useState([])
-  // const [parseType, setParseType] = useState(CAMPAIGN_REPORT_TYPE);
 
   const {
     data: { data: campaignMetrics = [] } = {},
     isLoading: isCampaignMetricsLoading,
   } = useFetchCampaignPerformanceMetrics(
-    buildMetricPayload(lookFilters, CAMPAIGN_REPORT_TYPE, REPORT_TYPE[selectedTab]),
-    parseLookerFilters(lookFilters, REPORT_TYPE[selectedTab])
+    buildMetricPayload(lookFilters, CAMPAIGN_REPORT_TITLE),
+    parseLookerFiltersForMetrics(lookFilters, CAMPAIGN_REPORT_TITLE)
   );
 
   const {
     data: { data: jobPerformanceMetrics = [] } = {},
     isLoading: isJobPerformanceMetricsLoading,
   } = useFetchJobPerformanceMetrics(
-    buildMetricPayload(lookFilters, JOB_PERFORMANCE_REPORT_TYPE, parseType),
-    parseLookerFilters(lookFilters, REPORT_TYPE[selectedTab])
+    buildMetricPayload(lookFilters, JOB_PERFORMANCE_REPORT_TITLE),
+    parseLookerFiltersForMetrics(lookFilters, JOB_PERFORMANCE_REPORT_TITLE)
   );
 
   const {
     data: { data: expansionMetrics = [] } = {},
     isLoading: isexpansionMetricsLoading,
   } = useFetchExpansionsMetrics(
-    buildMetricPayload(lookFilters, EXPANSIONS_REPORT_TYPE, parseType),
-    parseLookerFilters(lookFilters, REPORT_TYPE[selectedTab])
+    buildMetricPayload(lookFilters, EXPANSIONS_REPORT_TITLE),
+    parseLookerFiltersForMetrics(lookFilters, EXPANSIONS_REPORT_TITLE)
   );
 
   const {
@@ -234,10 +184,10 @@ const Reports = ({
   }
 
   const handleFilterSelection = (filters) => {
-    console.log("filter selection", { filters })
+    console.log("filter selection", { filters, advancedFilterOptions })
     setAdvancedFilters(filters)
     let filterKeyMap = advancedFilterOptions
-    const combined = filters?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, filterKeyMap) }), {})
+    const combined = filters?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, filterKeyMap, "parseKey") }), {})
     setLookFilters(lf => {
       const final = { ...combined }
       for (let key in lf) {
@@ -250,35 +200,35 @@ const Reports = ({
     })
   }
 
-  const getColumnMetrics = () => {
-    if (selectedTab === CAMPAIGN_REPORT_TITLE) return campaignMetricKeys;
-    if (selectedTab === JOB_PERFORMANCE_REPORT_TITLE) return jobPerformanceMetricKeys;
-    if (selectedTab === EXPANSIONS_REPORT_TITLE) return expansionsMetricKeys;
-    if (selectedTab === EVENT_REPORT_TITLE) return eventMetricKeys;
-    return campaignMetricKeys;
-  };
-
   const campaignMetricKeys = useMemo(() => {
     const parseKey = `${CAMPAIGN_PERFORMANCE_VIEW}.conversion_type`
     const typeKey = `${CAMPAIGN_PERFORMANCE_VIEW}.conversion`
-    return parseMetrics(campaignMetrics, parseKey, typeKey, CAMPAIGN_REPORT_TYPE)
+    return parseMetrics(campaignMetrics, parseKey, typeKey, CAMPAIGN_REPORT_TITLE)
   }, [campaignMetrics])
 
   const jobPerformanceMetricKeys = useMemo(() => {
     const parseKey = `${JOB_PERFORMANCE_VIEW}.conversion_type`
     const typeKey = `${JOB_PERFORMANCE_VIEW}.conversion`
-    return parseMetrics(jobPerformanceMetrics, parseKey, typeKey, JOB_PERFORMANCE_REPORT_TYPE)
+    return parseMetrics(jobPerformanceMetrics, parseKey, typeKey, JOB_PERFORMANCE_REPORT_TITLE)
   }, [jobPerformanceMetrics])
 
   const expansionsMetricKeys = useMemo(() => {
     const parseKey = `${EXPANSIONS_VIEW}.conversion_type`
     const typeKey = `${EXPANSIONS_VIEW}.conversion`
-    return parseMetrics(expansionMetrics, parseKey, typeKey, EXPANSIONS_REPORT_TYPE)
+    return parseMetrics(expansionMetrics, parseKey, typeKey, EXPANSIONS_REPORT_TITLE)
   }, [expansionMetrics])
 
   const eventMetricKeys = useMemo(() => {
-    return parseMetrics([], '', '', EVENT_REPORT_TYPE)
+    return parseMetrics([], '', '', EVENT_REPORT_TITLE)
   }, [])
+
+  const getColumnMetrics = useCallback(() => {
+    if (selectedTab === CAMPAIGN_REPORT_TITLE) return campaignMetricKeys;
+    if (selectedTab === JOB_PERFORMANCE_REPORT_TITLE) return jobPerformanceMetricKeys;
+    if (selectedTab === EXPANSIONS_REPORT_TITLE) return expansionsMetricKeys;
+    if (selectedTab === EVENT_REPORT_TITLE) return eventMetricKeys;
+    return campaignMetricKeys;
+  }, [selectedTab, campaignMetricKeys, jobPerformanceMetricKeys, expansionsMetricKeys, eventMetricKeys])
 
   const dimensions = useMemo(() => {
     if (!selectedTab) return null
@@ -296,7 +246,7 @@ const Reports = ({
           title: "Job additional nodes",
           options: cifs
         }
-        dimensions = [dimensions.slice(0, config.SLICE_COUNT), jobAdditonalFields, ...dimensions.slice(config.SLICE_COUNT)]
+        dimensions = [...dimensions.slice(0, config.SLICE_COUNT), jobAdditonalFields, ...dimensions.slice(config.SLICE_COUNT)]
       }
     }
     if (showPublisherFilter) {
@@ -334,7 +284,7 @@ const Reports = ({
       dimensions: selectedDimensions,
       metrics: selectedMetrics
     }
-  }, [columnSelections, selectedTab, campaignMetricKeys, jobPerformanceMetricKeys, expansionsMetricKeys, dimensions])
+  }, [columnSelections, selectedTab, dimensions, getColumnMetrics])
 
   const colselections = useMemo(() => {
     if (!columnsSelected) return null
@@ -347,23 +297,26 @@ const Reports = ({
   }, [columnsSelected])
 
   const advancedFilterOptions = useMemo(() => {
-    const cifs = Object.entries(cifFields || {})
+    if (!selectedTab) return []
 
+    const cifs = Object.entries(cifFields || {})
     let jobFilters = [
-      ...getBaseAdvancedFilterOptions(showPublisherFilter, selectedTab).map(item => ({ ...item, key: item.name, filter: item.field }))
+      ...getBaseAdvancedFilterOptions(showPublisherFilter, selectedTab).map(item => ({ ...item, key: item.name, filter: item.field, parseKey: item.name }))
     ]
     const config = REPORTS_CONFIG_MAP[selectedTab]
+    if (!config.ADDITIONAL_ADVANCED_FILTERS || !dimensions?.length) {
+      return jobFilters
+    }
     if (config.DIMENSIONS) {
       jobFilters = [
         ...jobFilters,
-        ...getDimensionFilters(config.DIMENSIONS, selectedTab === EVENT_REPORT_TITLE ? 0 : 3).map(item => ({ ...item, key: item.name, filter: item.field }))
+        ...getDimensionFilters(config.DIMENSIONS, selectedTab === EVENT_REPORT_TITLE ? 0 : 3).map(item => ({ ...item, key: item.name, filter: item.field, parseKey: item.name }))
       ]
     }
-
     if (!!cifs?.length) {
       jobFilters = [
         ...jobFilters,
-        ...dimensions?.[3]?.options?.map(item => ({ ...item, enabled: true, field: item.key })),
+        ...dimensions[config.JOB_ADDITIONAL_NODE_INDEX]?.options?.map(item => ({ ...item, enabled: true, field: item.key, filter: item.key, parseKey: item.name })) || [],
       ]
     }
 
@@ -373,9 +326,12 @@ const Reports = ({
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
     console.log("Search params in reports", params)
-    const filters = getLookerFiltersFromParams({ filters: params, selectedTab })
+    const filters = getLookerFiltersFromParams({ filters: params, type: selectedTab })
     setLookFilters(filters)
     setAdvancedFilters([])
+    const {
+      [LOOKER_FILTER_KEYS.DATE]: date = "",
+    } = params || {};
     if (date) {
       if (selectedDate) return
       const [d1, d2] = date.split(" to ");
@@ -388,10 +344,9 @@ const Reports = ({
   }, [searchParams, selectedTab, selectedDate, location.state]);
 
   useEffect(() => {
-    const tab = TABS.find(item => item.route === location.pathname)
+    const tab = REPORTS_TABS.find(item => item.route === location.pathname)
     const toSet = tab?.title || CAMPAIGN_REPORT_TITLE
     setSelectedTab(toSet)
-    setParseType(REPORT_TYPE[toSet]);
     if (toSet === JOB_PERFORMANCE_REPORT_TITLE) {
       const params = Object.fromEntries([...searchParams]);
       const {
@@ -433,10 +388,9 @@ const Reports = ({
         return;
       }
       setIsDownloadingReport(true);
-      const type = REPORT_TYPE[selectedTab]
-      const payload = buildPayloadForDownload(lookFilters, colselections, type, advancedFilterOptions)
+      const payload = buildPayloadForDownload(lookFilters, colselections, selectedTab, advancedFilterOptions)
       const response = await getReportsDownloadUsingRunInlineQuery(payload);
-      downloadCSV(response.data);
+      downloadCSV(response.data, selectedTab);
       setIsDownloadingReport(false);
     } catch (error) {
       setIsDownloadingReport(false);
@@ -508,6 +462,7 @@ const Reports = ({
             <Route path={PERFORMANCE_REPORT_ROUTE_IDENTIFIER} element={
               <CampaignPerformanceReport
                 lookFilters={lookFilters}
+                advancedFilters={advancedFilterOptions}
                 columnSelections={colselections}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}

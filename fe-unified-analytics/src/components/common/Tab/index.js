@@ -27,7 +27,7 @@ const Tab = ({
           options.map(item => (
             <Link
               to={{ pathname: item[linkKey], search: new URLSearchParams(Object.fromEntries([...searchParams])).toString() }}
-              key={item[idKey]}
+              key={JSON.stringify(item)}
               onClick={(e) => {
                 if (item?.disabled) {
                   e.preventDefault()

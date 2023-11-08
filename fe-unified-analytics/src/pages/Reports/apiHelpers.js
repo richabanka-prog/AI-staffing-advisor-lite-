@@ -1,0 +1,205 @@
+import {
+  LOOKER_FILTER_KEYS,
+  UNIFIED_ANALYTICS_ORIGIN
+} from "../../constants/AppConstants";
+import {
+  CAMPAIGN_REPORT_TITLE,
+  REPORTS_CONFIG_MAP,
+  UNIFIED_ANALYTICS_REPORT_MODEL
+} from "../../constants/ReportsConstants"
+
+const getModel = () => {
+  const model =
+    UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
+    UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
+  return model;
+};
+
+const parseAdvancedFilters = (filters, advancedFilters) => {
+  const payload = {}
+  if (!advancedFilters) return payload
+  advancedFilters.forEach(item => {
+    if (!!filters?.[item?.filterKey]) {
+      payload[item.filterKey] = filters[item.filterKey]
+    } else {
+      if (!!filters?.[item.field]) {
+        payload[item.field] = filters[item.field]
+      }
+    }
+  })
+  return payload
+}
+
+const parseColumnsForFields = (columns, additionalFields) => {
+  const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.key))
+  const metrics = [...columns.metrics].map(item => item.key)
+  const combined = [...dimensions, ...metrics, ...additionalFields]
+  return combined
+}
+
+const parseColumnsForFilters = (columns) => {
+  const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => ({ key: opt.name, filterKey: opt.filterKey }))).filter(item => !!item.filterKey)
+  const metrics = [...columns.metrics].filter(item => !!item.filterKey).reduce((acc, item) => ({ ...acc, [item.filterKey]: item.name }), {})
+  const filters = {
+    ...metrics,
+    ...dimensions.reduce((acc, item) => ({ ...acc, [item.filterKey]: item.key }), {})
+  }
+  return filters
+}
+
+export const buildPayload = (filters, columns, advancedFilters, type = CAMPAIGN_REPORT_TITLE) => {
+  if (!Object.entries(filters || {})?.length) return null
+  const config = REPORTS_CONFIG_MAP[type]
+  const isRightView = Object.keys(filters).some(item => item.split(".")[0].startsWith(config.VIEW))
+  if (!isRightView) return null
+  if (!columns?.dimensions?.length || !columns?.metrics?.length) return null
+
+  const advancedFiltersSelected = parseAdvancedFilters(filters, advancedFilters)
+  const fields = parseColumnsForFields(columns, config.ADDITIONAL_FIELDS_IN_API)
+  const customFilters = parseColumnsForFilters(columns)
+
+  const filterMap = config.GLOBAL_FILTERS
+
+  const payload = {
+    "model": getModel(),
+    "view": config.VIEW,
+    "pivots": null,
+    "filters": {
+      [filterMap.AGENCY_ID]: filters?.[filterMap.AGENCY_ID] || "",
+      [filterMap.CLIENT_ID]: filters?.[filterMap.CLIENT_ID] || "",
+      [filterMap.CAMPAIGN_ID]: filters?.[filterMap.CAMPAIGN_ID] || "",
+      [filterMap.JOB_GROUP_ID]: filters?.[filterMap.JOB_GROUP_ID] || "",
+      [filterMap.CURRENCY_RATE]: filters?.[filterMap.CURRENCY_RATE] || "",
+      [filterMap.DATE]: filters?.[filterMap.DATE] || "this month",
+      ...advancedFiltersSelected,
+      ...customFilters,
+    },
+    "fill_fields": null,
+    "limit": "100",
+    "sorts": config.SORTS,
+    "column_limit": "100",
+    "total": false,
+    "row_total": null,
+    "subtotals": null,
+    "fields": fields,
+    "cache": true
+  }
+  return payload
+}
+
+export const buildMetricPayload = (
+  filters,
+  type = CAMPAIGN_REPORT_TITLE,
+) => {
+  if (!Object.entries(filters || {})?.length) return null
+  let agencyId, clientId, campaignId, jobGroupId, date, currency;
+  const view = Object.keys(filters)[0].split(".")[0]
+  const config = REPORTS_CONFIG_MAP[type]
+  if (view !== config.VIEW) return null
+
+  const filterMap = config.GLOBAL_FILTERS
+  agencyId = filters?.[filterMap.AGENCY_ID] || "";
+  clientId = filters?.[filterMap.CLIENT_ID] || "";
+  campaignId = filters?.[filterMap.CAMPAIGN_ID] || "";
+  jobGroupId = filters?.[filterMap.JOB_GROUP_ID] || "";
+  date = filters?.[filterMap.DATE] || "this month";
+  currency = filters?.[filterMap.CURRENCY_RATE] || "";
+
+  return {
+    model: getModel(),
+    view: view,
+    fields: [
+      `${view}.conversion_type`,
+      `${view}.conversion`,
+    ],
+    pivots: null,
+    fill_fields: null,
+    filters: {
+      [filterMap.AGENCY_ID]: agencyId,
+      [filterMap.CLIENT_ID]: clientId,
+      [filterMap.CAMPAIGN_ID]: campaignId,
+      [filterMap.JOB_GROUP_ID]: jobGroupId,
+      [filterMap.DATE]: date,
+      [filterMap.CURRENCY_RATE]: currency,
+      [`${view}.conversion_type`]: "{{ _user_attributes['conversion_type_filter'] }}",
+    },
+    sorts: [],
+    limit: "100",
+    column_limit: "100",
+    total: false,
+    row_total: null,
+    subtotals: null,
+    cache: true,
+  }
+};
+
+export const buildPayloadForDownload = (
+  filters,
+  columns,
+  type = CAMPAIGN_REPORT_TITLE,
+  advancedFilters
+) => {
+  const config = REPORTS_CONFIG_MAP[type]
+
+  let payload = buildPayload(filters, columns, advancedFilters, type)
+  const fields = [
+    ...payload.fields,
+    ...config.ADDITIONAL_FIELDS_IN_DOWNLOAD,
+  ];
+  payload = { ...payload, limit: -1, fields };
+  return payload;
+};
+
+export const parseLookerFilters = (filters, columns, advancedFilters, type = CAMPAIGN_REPORT_TITLE) => {
+  if (!Object.keys(filters || {})?.length) return null
+  const config = REPORTS_CONFIG_MAP[type]
+
+  const isCorrectView = Object.keys(filters).some(item => item.split(".")[0].startsWith(config.VIEW))
+  if (!isCorrectView) return null
+  if (!columns?.dimensions?.length || !columns?.metrics?.length) return null
+
+  const filterMap = config.GLOBAL_FILTERS
+  const payload = {
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[filterMap.AGENCY_ID] || "",
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[filterMap.CLIENT_ID] || "",
+    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[filterMap.CAMPAIGN_ID] || "",
+    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[filterMap.JOB_GROUP_ID] || "",
+    [LOOKER_FILTER_KEYS.DATE]: filters?.[filterMap.DATE] || "this month",
+    [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters?.[filterMap.CURRENCY_RATE] || "",
+    // advanced filters
+    ...parseAdvancedFilters(filters, advancedFilters),
+    ...parseColumnsForFields(columns, config.ADDITIONAL_FIELDS_IN_API),
+    ...parseColumnsForFilters(columns)
+  }
+  return payload
+}
+
+export const parseLookerFiltersForMetrics = (filters, type = CAMPAIGN_REPORT_TITLE) => {
+  if (!Object.keys(filters || {})?.length) return null
+  const config = REPORTS_CONFIG_MAP[type]
+
+  const isCorrectView = Object.keys(filters).some(item => item.split(".")[0].startsWith(config.VIEW))
+  if (!isCorrectView) return null
+
+  let agencyId, clientId, campaignId, jobGroupId, date, currency;
+  const filterMap = config.GLOBAL_FILTERS
+
+  agencyId = filters?.[filterMap.AGENCY_ID] || "";
+  clientId = filters?.[filterMap.CLIENT_ID] || "";
+  campaignId = filters?.[filterMap.CAMPAIGN_ID] || "";
+  jobGroupId = filters?.[filterMap.JOB_GROUP_ID] || "";
+  date = filters?.[filterMap.DATE] || "this month";
+  currency = filters?.[filterMap.CURRENCY_RATE] || "";
+
+  const payload = {
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+    [LOOKER_FILTER_KEYS.DATE]: date,
+    [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currency,
+    type
+  }
+
+  return payload
+};
