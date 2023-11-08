@@ -1,7 +1,6 @@
 import {
   LOOKER_FILTER_KEYS,
   UNIFIED_ANALYTICS_ORIGIN,
-  JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS,
   PERFORMANCE_REPORT_ADVANCED_FILTERS
 } from "../../constants/AppConstants";
 import {
@@ -23,6 +22,8 @@ import {
   EVENT_VIEW,
   EVENT_GLOBAL_FILTERS,
   EVENT_METRIC_GROUPS,
+  REPORTS_CONFIG_MAP,
+  CAMPAIGN_REPORT_TITLE,
 } from "../../constants/ReportsConstants"
 import { buildPayload as buildCampaignPayload } from "./CampaignPerformance/helpers";
 import { buildPayload as buildJobPayload } from "./JobPerformance/helpers";
@@ -45,6 +46,8 @@ const CUSTON_CONV_FIELD_PREFIX_JOB = "job_performance.custom_conversion"
 
 const CUSTON_CONV_FILTER_PREFIX_CAMPAIGN = "entity_performance.custom_conv"
 const CUSTON_CONV_FILTER_PREFIX_JOB = "job_performance.custom_conv"
+
+const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
 
 export const getModel = () => {
   const model =
@@ -244,17 +247,6 @@ export const buildMetricPayload = (
   }
 };
 
-export const parseAdvancedFilters = (filters, type = CAMPAIGN_REPORT_TYPE) => {
-  const payload = {}
-  const ADVANCED_FILTERS = type === CAMPAIGN_REPORT_TYPE ? PERFORMANCE_REPORT_ADVANCED_FILTERS : JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS
-  ADVANCED_FILTERS.forEach(item => {
-    if (!!filters?.[item.filter]) {
-      payload[item.filter] = filters[item.filter]
-    }
-  })
-  return payload
-}
-
 export const parseLookerFilters = (filters, type = CAMPAIGN_REPORT_TYPE) => {
   if (!filters) return null;
   if (
@@ -366,6 +358,11 @@ export const buildPayloadForDownload = (
   return payload;
 };
 
+export const getBaseAdvancedFilterOptions = (showPublisherFilter, type = CAMPAIGN_REPORT_TITLE) => {
+  const baseAdvancedFilters = REPORTS_CONFIG_MAP[type].BASE_ADVANCED_FILTERS
+  return baseAdvancedFilters.map(item => ({ ...item, enabled: PUBLISHER_FILTERS.includes(item.name) ? showPublisherFilter : true }))
+}
+
 export const getCurrentFormattedDate = () => {
   const currentDate = new Date();
   const monthNames = [
@@ -402,3 +399,68 @@ export const parseColumnSelected = (data, selected, type = "dimensions") => {
       return { ...dim, options: opts }
     })
 }
+
+export const getLookerFiltersFromParams = ({
+  filters,
+  selectedTab
+}) => {
+  const {
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
+    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
+    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
+    [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currency = "",
+    [LOOKER_FILTER_KEYS.DATE]: date = "",
+  } = filters || {};
+  const globalFiltersMap = REPORTS_CONFIG_MAP[selectedTab].GLOBAL_FILTERS
+  return {
+    [globalFiltersMap.AGENCY_ID]: agencyId,
+    [globalFiltersMap.CLIENT_ID]: clientId,
+    [globalFiltersMap.CAMPAIGN_ID]: campaignId,
+    [globalFiltersMap.JOB_GROUP_ID]: jobGroupId,
+    [globalFiltersMap.CURRENCY_RATE]: currency,
+    [globalFiltersMap.DATE]: date || "this month",
+  }
+}
+
+export const parseCSVData = (data) => {
+  let insideQuotes = false;
+  let row = [];
+  let cell = '';
+
+  const rows = data.split('\n').map((line) => {
+    row = [];
+    cell = '';
+    insideQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      if (line[i] === '"') {
+        insideQuotes = !insideQuotes;
+      } else if (line[i] === ',' && !insideQuotes) {
+        row.push(cell.replace(/"/g, '')); // Remove double quotes
+        cell = '';
+      } else {
+        cell += line[i];
+      }
+    }
+    row.push(cell.replace(/"/g, '')); // Remove double quotes
+    return row;
+  });
+
+  return rows;
+};
+
+export const downloadCSV = (csvData) => {
+  const rows = parseCSVData(csvData);
+
+  // Create a new Excel workbook
+  const workbook = XLSX.utils.book_new();
+  const worksheet = XLSX.utils.aoa_to_sheet(rows);
+
+  // Add the worksheet to the workbook
+  XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet1");
+
+  // Generate an XLSX file
+  const excelFileName =
+    `${selectedTab} report ` + getCurrentFormattedDate() + ".xlsx";
+  XLSX.writeFile(workbook, excelFileName);
+};

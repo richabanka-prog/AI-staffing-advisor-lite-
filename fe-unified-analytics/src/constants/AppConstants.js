@@ -1373,40 +1373,6 @@ export const EXCHANGE_VISIBILITY = {
   OPEN: "OPEN",
 };
 
-export const JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS = [
-  { key: "Campaign name", filter: "campaign_info.campaign_name" },
-  { key: "Job group name", filter: "jg_info.job_group_name" },
-  { key: "Publisher name", filter: "job_performance.publisher_name" },
-  { key: "Publisher type", filter: "job_performance.publisher_bid_type" },
-  { key: "Expansions", filter: "job_performance.is_job_expanded" },
-]
-
-export const PERFORMANCE_REPORT_ADVANCED_FILTERS = [
-  { key: "Campaign name", filter: "campaign_info.campaign_name" },
-  { key: "Job group name", filter: "jg_info.job_group_name" },
-  { key: "Publisher name", filter: "entity_performance.publisher_name" },
-  { key: "Publisher type", filter: "entity_performance.publisher_bid_type" },
-]
-
-export const JOB_SPONSORSHIP_REPORT_ADVANCED_FILTERS = [
-  { key: "Campaign name", filter: "campaign_info.campaign_name" },
-  { key: "Job group name", filter: "jg_info.job_group_name" },
-]
-
-export const EXPANSIONS_REPORT_ADVANCED_FILTERS = [
-  { key: "Campaign name", filter: "campaign_info.campaign_name" },
-  { key: "Job group name", filter: "jg_info.job_group_name" },
-  { key: "Publisher name", filter: "expansion_report.publisher_name" },
-  { key: "Publisher type", filter: "expansion_report.publisher_bid_type" },
-]
-
-export const EVENT_REPORT_ADVANCED_FILTERS = [
-  { key: "Campaign name", filter: "campaign_info.campaign_name" },
-  { key: "Job group name", filter: "jg_info.job_group_name" },
-  { key: "Publisher name", filter: `ip_report.publisher_name` },
-  { key: "Publisher type", filter: `ip_report.publisher_bid_type` },
-];
-
 export const GLOBAL_FILTERS_SUGGESTIONS_MAP = {
   AGENCY_ID: "view_combined_event.agencyid",
   CLIENT_ID: "view_combined_event.clientid",
