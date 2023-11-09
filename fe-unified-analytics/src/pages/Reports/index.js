@@ -61,7 +61,7 @@ import {
 import { parseFilterExpressions } from "../../utils/helpers"
 import {
   JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
-  PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
+  CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
   JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER,
   EXPANSIONS_REPORT_ROUTE_IDENTIFIER,
   EVENT_REPORT_ROUTE_IDENTIFIER
@@ -347,7 +347,11 @@ const Reports = ({
     const tab = REPORTS_TABS.find(item => item.route === location.pathname)
     const toSet = tab?.title || CAMPAIGN_REPORT_TITLE
     setSelectedTab(toSet)
-    if (toSet === JOB_PERFORMANCE_REPORT_TITLE) {
+    if (
+      toSet === JOB_PERFORMANCE_REPORT_TITLE
+      || toSet === EXPANSIONS_REPORT_TITLE
+      || toSet === EVENT_REPORT_TITLE
+    ) {
       const params = Object.fromEntries([...searchParams]);
       const {
         [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
@@ -355,7 +359,7 @@ const Reports = ({
       } = params || {};
       if (!(agencyId && clientId)) {
         navigate({
-          pathname: `${PERFORMANCE_REPORT_ROUTE_IDENTIFIER}`,
+          pathname: `${CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER}`,
           search: new URLSearchParams(Object.fromEntries([...searchParams])).toString()
         });
       }
@@ -399,7 +403,7 @@ const Reports = ({
 
   if (!embedUrl) return null;
 
-  const isJobPerformanceDisabled = (() => {
+  const isClientReportsDisabled = (() => {
     const params = Object.fromEntries([...searchParams]);
     const {
       [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
@@ -416,10 +420,10 @@ const Reports = ({
         <Tab
           options={[
             REPORTS_TABS[0],
-            { ...REPORTS_TABS[1], disabled: isJobPerformanceDisabled },
+            { ...REPORTS_TABS[1], disabled: isClientReportsDisabled },
             { ...REPORTS_TABS[2] },
-            { ...REPORTS_TABS[3] },
-            { ...REPORTS_TABS[4], disabled: isJobPerformanceDisabled }
+            { ...REPORTS_TABS[3], disabled: isClientReportsDisabled },
+            { ...REPORTS_TABS[4], disabled: isClientReportsDisabled }
           ]}
           selected={selectedTab}
           onTabChange={setSelectedTab}
@@ -459,7 +463,7 @@ const Reports = ({
         </FilterContainer>
         <WidgetContainer>
           <Routes>
-            <Route path={PERFORMANCE_REPORT_ROUTE_IDENTIFIER} element={
+            <Route path={CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER} element={
               <CampaignPerformanceReport
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
@@ -519,7 +523,7 @@ const Reports = ({
             <Route path="*" element={
               <Navigate
                 to={{
-                  pathname: `${PERFORMANCE_REPORT_ROUTE_IDENTIFIER}`,
+                  pathname: `${CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER}`,
                   search: new URLSearchParams(Object.fromEntries([...searchParams])).toString()
                 }}
               />}

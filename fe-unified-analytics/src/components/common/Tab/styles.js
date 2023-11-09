@@ -34,6 +34,7 @@ export const InfoContainer = styled.div`
   top: calc(100% + 0.8rem);
   left: 0;
   width: 100%;
+  min-width: 10rem;
   padding: 1rem 1.2rem;
   z-index: 3;
   background-color: #ffffff;
@@ -41,7 +42,7 @@ export const InfoContainer = styled.div`
 export const Arrow = styled.div`
   position: absolute;
   bottom: calc(-1rem + 3px);
-  left: 6rem;
+  left: 45%;
   width: 0;
   height: 0;
   border-left: 10px solid transparent;

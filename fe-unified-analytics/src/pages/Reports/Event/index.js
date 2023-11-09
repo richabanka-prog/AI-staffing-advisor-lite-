@@ -11,6 +11,8 @@ import { formatUAData } from "../../../utils/helpers";
 import { buildPayload, parseLookerFilters } from "../apiHelpers";
 import { EVENT_REPORT_TITLE } from "../../../constants/ReportsConstants";
 
+const CURRENCY_KEY = "ip_report.currency"
+
 const EventReport = ({
   lookFilters,
   advancedFilters,
@@ -28,6 +30,14 @@ const EventReport = ({
 
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return [];
+
+    const currency = (() => {
+      for (let i = 0; i < data.length; i++) {
+        if (!!data[i]?.[CURRENCY_KEY]) {
+          return data[i][CURRENCY_KEY]
+        }
+      }
+    })()
 
     const dimensions = columnSelections.dimensions.flatMap((item) =>
       item.options.map((opt) => ({ label: opt.name, dataTargetKey: opt.key }))
@@ -75,6 +85,7 @@ const EventReport = ({
             value: cell.getValue(),
             column: metrics[index].label,
             placeholder: "-",
+            currency,
             type: "standard",
           })}`;
           return <div style={{ textAlign: "right" }}>{formatted}</div>;

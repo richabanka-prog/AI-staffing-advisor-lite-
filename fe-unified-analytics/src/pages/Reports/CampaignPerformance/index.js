@@ -5,7 +5,7 @@ import { CampaignPerformanceContainer } from "./styles"
 import DataTable from '../../../components/common/DataTable';
 import ReportsLoader from '../../../components/common/ReportsLoader';
 
-import { PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
+import { CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 import { useFetchCampaignPerformanceData } from '../../../api/reports';
 import { formatUAData } from '../../../utils/helpers'
 import { buildPayload, parseLookerFilters } from "../apiHelpers"
@@ -73,7 +73,7 @@ const CampaignPerformanceReport = ({
   }, [data, columnSelections])
 
   useEffect(() => {
-    window.dataLayer.push({ event: 'pageview', page: `reports/${PERFORMANCE_REPORT_ROUTE_IDENTIFIER}` });
+    window.dataLayer.push({ event: 'pageview', page: `reports/${CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER}` });
   }, []);
 
   useEffect(() => {
