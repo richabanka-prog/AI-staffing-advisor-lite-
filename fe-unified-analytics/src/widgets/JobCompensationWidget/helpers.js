@@ -236,8 +236,8 @@ export const constructChartOptions = (data) => {
             color: {
               linearGradient: { x1: 0, x2: 1, y1: 0, y2: 0 },
               stops: [
-                [0, "rgba(191, 191, 191, 0.15)"],
-                [1, "rgba(248, 183, 136, 0.15)"],
+                [0, "rgba(116, 116, 116, 0.15)"],
+                [1, "rgba(100, 180, 246, 0.15)"],
               ],
             },
           },
@@ -248,7 +248,7 @@ export const constructChartOptions = (data) => {
             color: {
               linearGradient: { x1: 0, x2: 1, y1: 0, y2: 0 },
               stops: [
-                [0, "rgba(191, 191, 191, 0.15)"],
+                [0, "rgba(116, 116, 116, 0.15)"],
                 [1, "rgba(127, 196, 133, 0.15)"],
               ],
             },
@@ -260,7 +260,7 @@ export const constructChartOptions = (data) => {
             color: {
               linearGradient: { x1: 0, x2: 1, y1: 0, y2: 0 },
               stops: [
-                [0, "rgba(191, 191, 191, 0.15)"],
+                [0, "rgba(116, 116, 116, 0.15)"],
                 [1, "rgba(248, 183, 136, 0.15)"],
               ],
             },
