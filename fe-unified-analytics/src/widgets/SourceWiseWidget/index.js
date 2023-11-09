@@ -27,6 +27,7 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   right: 0,
   maxHeight: "50vh",
   minWidth: "10rem",
+  overflow: "hidden scroll"
 };
 
 const CUSTOM_OPTION_STYLE = {
