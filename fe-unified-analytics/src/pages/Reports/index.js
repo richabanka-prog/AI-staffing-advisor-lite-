@@ -63,12 +63,23 @@ const TABS = [
   { id: 1, title: "Job performance analysis", lookId: "212", redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: JOB_PERFORMANCE_REPORT_ROUTE, dimensions: JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS, disabledText: REPORT_DISABLED_TEXT },
 ]
 
-const getAdvancedFilterOptions = (showPublisherFilter) => [
-  { id: 1, name: "Campaign name", enabled: true, field: "campaign_info.campaign_name" },
-  { id: 2, name: "Job group name", enabled: true, field: "jg_info.job_group_name" },
-  { id: 3, name: "Publisher name", enabled: showPublisherFilter, field: "view_combined_event.final_publisher_name" },
-  { id: 4, name: "Publisher type", enabled: showPublisherFilter, field: "view_combined_event.publisher_bid_type" },
-]
+const getAdvancedFilterOptions = (showPublisherFilter, type = 'campaign') => {
+  if (type === "campaign") {
+    return [
+      { id: 1, name: "Campaign name", enabled: true, field: "campaign_info.campaign_name" },
+      { id: 2, name: "Job group name", enabled: true, field: "jg_info.job_group_name" },
+      { id: 3, name: "Publisher name", enabled: showPublisherFilter, field: "entity_performance.publisher_name" },
+      { id: 4, name: "Publisher type", enabled: showPublisherFilter, field: "entity_performance.publisher_bid_type" },
+    ]
+  } else if (type === "job") {
+    return [
+      { id: 1, name: "Campaign name", enabled: true, field: "campaign_info.campaign_name" },
+      { id: 2, name: "Job group name", enabled: true, field: "jg_info.job_group_name" },
+      { id: 3, name: "Publisher name", enabled: showPublisherFilter, field: "job_performance.publisher_name" },
+      { id: 4, name: "Publisher type", enabled: showPublisherFilter, field: "job_performance.publisher_bid_type" },
+    ]
+  }
+}
 
 const getJobFields = () => [
   ...JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS.
@@ -268,7 +279,7 @@ const Reports = ({
       const cifs = Object.entries(cifFields || {})
 
       let jobFilters = [
-        ...getAdvancedFilterOptions(showPublisherFilter),
+        ...getAdvancedFilterOptions(showPublisherFilter, "job"),
         ...getJobFields()
       ]
       if (!!cifs?.length) {
