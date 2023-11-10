@@ -63,6 +63,7 @@ export const constructChart = ({
   if ((!!valueKey1 && isDataNull(data, valueKey1)) || (!!valueKey2 && isDataNull(data, valueKey2))) {
     return null;
   }
+
   const sortedData = data.sort((a, b) =>
     xAxisKeyType === "date"
       ? new Date(a[xAxisKey].value) - new Date(b[xAxisKey].value)
