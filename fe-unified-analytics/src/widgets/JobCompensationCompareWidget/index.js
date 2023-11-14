@@ -23,14 +23,16 @@ const getTitle = (config, filters) => {
   return title;
 };
 
-const JobCompensationWidget = ({
+const JobCompensationCompareWidget = ({
   data: jobCompensationCompareData,
   config,
   filters,
 }) => {
   const chartOptions = useMemo(() => {
+    console.log('jobCompensationCompareData',jobCompensationCompareData)
     const filteredJobCompensationCompareData =
-      jobCompensationCompareData &&
+      !!jobCompensationCompareData &&
+      !!jobCompensationCompareData.length &&
       jobCompensationCompareData.filter(
         (dataObj) => !!dataObj?.[config?.dimensionKey]?.[config?.dimensionValue]
       );
@@ -95,4 +97,4 @@ const JobCompensationWidget = ({
   );
 };
 
-export default JobCompensationWidget;
+export default JobCompensationCompareWidget;
