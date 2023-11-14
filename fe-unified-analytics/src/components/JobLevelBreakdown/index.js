@@ -22,6 +22,7 @@ import {
 import {
   JOB_PERFORMANCE_COLUMN_DEFAULTS,
   JOB_PERFORMANCE_DIMENSION_GROUPS,
+  JOB_PERFORMANCE_REPORT_TITLE,
   JOB_PERFORMANCE_VIEW,
 } from "../../constants/ReportsConstants"
 import { useFetchCIFFields, useFetchJobPerformanceData, useFetchJobPerformanceMetrics } from '../../api/reports';
@@ -76,7 +77,7 @@ const JobLevelBreakdown = ({
   );
 
   const jobMetricKeys = useMemo(() => {
-    return parseMetrics(jobMetrics, JOB_PERFORMANCE_PARSE_KEY, JOB_PERFORMANCE_TYPE_KEY, "job")
+    return parseMetrics(jobMetrics, JOB_PERFORMANCE_PARSE_KEY, JOB_PERFORMANCE_TYPE_KEY, JOB_PERFORMANCE_REPORT_TITLE)
   }, [jobMetrics])
 
   const advancedFilterOptions = useMemo(() => {
