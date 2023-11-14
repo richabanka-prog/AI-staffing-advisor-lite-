@@ -1293,7 +1293,7 @@ export const HOME_ADVANCED_FILTERS = [
 
 export const UNIFIED_ANALYTICS_ORIGIN = {
   STAGING: "https://analytics.staging.joveo.com",
-  PRE_PROD: "https://analytics.prod.joveo.com",
+  PRE_PROD: "https://fe-unified-analytics-v1.prod.joveo.com",
   PROD: "https://analytics.joveo.com",
 };
 
