@@ -16,6 +16,8 @@ const getBulletColor = (type) => {
 export const BulletContainer = styled.span`
     height: 0.5rem;
     width: 0.5rem;
+    min-width: 0.5rem;
+    max-width: 0.5rem;
     border-radius: 50%;
     background-color: ${({ type }) => getBulletColor(type)};
 `;
