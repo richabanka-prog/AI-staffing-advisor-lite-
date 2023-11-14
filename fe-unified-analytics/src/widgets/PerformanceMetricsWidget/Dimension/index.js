@@ -33,6 +33,8 @@ const Dimension = ({
     toggleDropdown(false)
   });
 
+  if (!filter || !data) return null
+
   return (
     <DimensionContainer>
       <Campaign
@@ -45,7 +47,6 @@ const Dimension = ({
             .includes("job group")
         }
         onClick={() => {
-          console.log("on click")
           if (
             onFilterChange &&
             !!filter

@@ -222,7 +222,10 @@ const PerformanceMetrics = ({
         />
       </HeaderContainer>
       <Body>
-        <Table columns={columns} data={tableData} />
+        <Table
+          columns={columns}
+          data={tableData}
+        />
         {pageCount > 0 && (
           <PaginationContainer>
             <Pagination

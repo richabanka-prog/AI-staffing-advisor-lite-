@@ -36,15 +36,15 @@ export const Table = styled.div`
 
   thead tr > :first-child {
     background: #f9fafb;
-    position: sticky;
+    /* position: sticky;
     left: 0;
-    top: 0;
+    top: 0; */
   }
 
   tbody tr > :first-child {
     background: #fff;
-    position: sticky;
-    left: 0;
+    /* position: sticky;
+    left: 0; */
   }
 
   .Table__title {
