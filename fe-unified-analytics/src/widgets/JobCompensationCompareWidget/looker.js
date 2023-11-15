@@ -94,7 +94,7 @@ looker.plugins.visualizations.add({
       !!data &&
       !!data.length ?
       data.filter(
-        (dataObj) => !!dataObj?.[config?.dimensionKey]?.[config?.dimensionValue]
+        (dataObj) => !!dataObj?.[configs?.dimensionKey]?.value
       ) : data;
 
     console.log("filtered data job compensation compare >>>>>>", filteredData);
