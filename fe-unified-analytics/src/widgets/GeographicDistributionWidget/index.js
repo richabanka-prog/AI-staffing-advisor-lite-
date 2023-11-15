@@ -141,6 +141,7 @@ const GeographicDistributionWidget = ({
 
   useEffect(() => {
     setChartOptions(null)
+    setSelectedCountry(null)
   }, [data])
 
   useEffect(() => {
