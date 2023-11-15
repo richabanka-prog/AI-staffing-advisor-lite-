@@ -29,22 +29,8 @@ const JobCompensationCompareWidget = ({
   filters,
 }) => {
   const chartOptions = useMemo(() => {
-    console.log('jobCompensationCompareData',jobCompensationCompareData)
-    const filteredJobCompensationCompareData =
-      !!jobCompensationCompareData &&
-      !!jobCompensationCompareData.length &&
-      jobCompensationCompareData.filter(
-        (dataObj) => !!dataObj?.[config?.dimensionKey]?.[config?.dimensionValue]
-      );
-
-    if (
-      !!filteredJobCompensationCompareData &&
-      !!filteredJobCompensationCompareData?.length
-    ) {
-      const options = constructChartOptions(
-        filteredJobCompensationCompareData,
-        config
-      );
+    if (!!jobCompensationCompareData?.length) {
+      const options = constructChartOptions(jobCompensationCompareData, config);
       return options;
     }
     return null;

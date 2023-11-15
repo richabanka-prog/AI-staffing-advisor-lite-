@@ -90,13 +90,22 @@ looker.plugins.visualizations.add({
 
     console.log('queryResponse job compensation compare', queryResponse);
 
+    const filteredData =
+      !!data &&
+      !!data.length ?
+      data.filter(
+        (dataObj) => !!dataObj?.[config?.dimensionKey]?.[config?.dimensionValue]
+      ) : data;
+
+    console.log("filtered data job compensation compare >>>>>>", filteredData);
+
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
         <JobCompensationCompareWidget
-          data={data}
+          data={filteredData}
           config={configs}
           filters={filters}
         />
