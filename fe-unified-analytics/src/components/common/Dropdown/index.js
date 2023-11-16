@@ -25,7 +25,8 @@ const Dropdown = ({
   const wrapperRef = useRef(null);
 
   const displayValue = useMemo(() => {
-    if (!!selected) {
+    console.log({ selected, options })
+    if (!!selected && !!options?.length) {
       return options.find((option) => option[valueKey] === selected[valueKey])[
         valueKey
       ];
