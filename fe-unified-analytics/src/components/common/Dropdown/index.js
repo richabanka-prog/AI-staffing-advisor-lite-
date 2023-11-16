@@ -27,9 +27,9 @@ const Dropdown = ({
   const displayValue = useMemo(() => {
     console.log({ selected, options })
     if (!!selected && !!options?.length) {
-      return options.find((option) => option[valueKey] === selected[valueKey])[
+      return options.find((option) => option[valueKey] === selected[valueKey])?.[
         valueKey
-      ];
+      ] || placeholder;
     }
     return placeholder;
   }, [selected, options, placeholder, valueKey]);
