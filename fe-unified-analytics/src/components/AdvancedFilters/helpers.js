@@ -50,13 +50,13 @@ export const getSuggestionsFromHierarchy = (hierarchy, search, type = "campaign"
     for (const client of agency.clients) {
       for (const campaign of client.campaigns) {
         if (type.startsWith("campaign")) {
-          if (campaign.name.toLocaleLowerCase().includes(search)) {
+          if (campaign.name.toLocaleLowerCase().includes(search.toLocaleLowerCase())) {
             results.push(campaign)
           }
         }
         if (type.startsWith("job")) {
           for (const jobGroup of campaign.jobGroups) {
-            if (jobGroup.name.toLocaleLowerCase().includes(search)) {
+            if (jobGroup.name.toLocaleLowerCase().includes(search.toLocaleLowerCase())) {
               results.push(jobGroup)
             }
           }

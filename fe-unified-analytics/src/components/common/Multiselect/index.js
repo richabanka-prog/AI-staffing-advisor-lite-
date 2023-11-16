@@ -52,7 +52,7 @@ const MultiSelect = ({
   }
 
   const handleSubmit = () => {
-    const all = selected.find(item => item.name === "All")
+    const all = selectedOptions.find(item => item.name === "All")
     if (!!all) {
       onSubmit(all)
     } else {
