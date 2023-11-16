@@ -49,6 +49,7 @@ export const ProjectedSpend = styled.div`
   color: #374151;
   font-weight: 400;
   font-size: 0.9rem;
+  word-break: keep-all;
 `;
 export const Pacing = styled.span`
   color: ${props => props.color};
