@@ -18,7 +18,8 @@ const ViewMoreFullPage = ({
   advancedFilters,
 }) => {
   let navigate = useNavigate();
-  let [searchParams, setSearchParams] = useSearchParams();
+  let [searchParams] = useSearchParams();
+
   const handleNavigateToHome = () => {
     const params = Object.fromEntries([...searchParams]);
     const urlSearchParams = "?" + new URLSearchParams(params).toString();

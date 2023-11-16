@@ -122,9 +122,6 @@ const ViewMore = ({
         ...combined,
         ...(isHiringFunnel && { ...lookerFilters }),
       }
-      if (!isHiringFunnel) {
-        // setLookerFilters(initFilters)
-      }
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
       console.log("Initialising view more dashboard", lookerUrl, viewMoreDbId, initFilters)
@@ -166,7 +163,7 @@ const ViewMore = ({
   }, [viewMoreDbId, lookerFilter, advancedFilters, lookerFilters, dashboard])
 
   useEffect(() => {
-    if (!!lookerFilters && !!dashboard) {
+    if (!!dashboard && (!!lookerFilters || !!lookerFilter)) {
       console.log("Updating filters", { ...lookerFilters, ...lookerFilter })
       dashboard.updateFilters({
         ...lookerFilters,
