@@ -51,25 +51,7 @@ export const constructChartOptions = (data) => {
       },
     },
     tooltip: {
-      headerFormat: null,
-      useHTML: true,
-      backgroundColor: "rgba(31, 31, 31, 0.9)",
-      nodeFormatter: function () {
-        return renderToStaticMarkup(
-          <div style={{ color: "white" }}>
-            {this.name}:{" "}
-            {formatNumberThousandSeparatedWithoutCurrency(this.sum)}
-          </div>
-        );
-      },
-      pointFormatter: function () {
-        return renderToStaticMarkup(
-          <div style={{ color: "white" }}>
-            {this.fromNode.name} &#8594; {this.toNode.name}:
-            {formatNumberThousandSeparatedWithoutCurrency(this.weight)}
-          </div>
-        );
-      },
+      enabled: false
     },
     xAxis: {
       labels: {
