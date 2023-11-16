@@ -29,9 +29,12 @@ const PERCENTAGE_FIELDS = ["cta"]
 
 const formatDate = (timestamp) => {
   const date = new Date(timestamp);
-  const day = date.getDate();
-  const month = date.toLocaleString("default", { month: "short" });
-  const year = date.getFullYear();
+  const day = date.getUTCDate();
+  const month = date.toLocaleString("default", {
+    month: "short",
+    timeZone: "UTC",
+  });
+  const year = date.getUTCFullYear();
   return `${day} ${month}, ${year}`;
 };
 
@@ -210,8 +213,11 @@ export const constructChart = (
           formatter: function () {
             if (xAxisKeyType !== "date") return this.value;
             const d = new Date(this.value);
-            const month = d.toLocaleDateString("en-US", { month: "short" });
-            return `${d.getDate()} ${month}`;
+            const month = d.toLocaleDateString("en-US", {
+              month: "short",
+              timeZone: "UTC",
+            });
+            return `${d.getUTCDate()} ${month}`;
           },
         },
       },
