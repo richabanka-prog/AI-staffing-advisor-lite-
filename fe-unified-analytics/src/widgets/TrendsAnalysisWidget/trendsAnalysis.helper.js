@@ -216,8 +216,12 @@ export const constructChart = (data, key, displayKeyValue, daysDifference) => {
         },
         formatter: function () {
           const d = new Date(this.value);
-          const month = d.toLocaleDateString("en-US", { month: "short" });
-          return `${d.getDate()} ${month}`;
+          const day = d.getUTCDate();
+          const month = d.toLocaleDateString("en-US", {
+            month: "short",
+            timeZone: "UTC",
+          });
+          return `${day} ${month}`;
         },
       },
     },

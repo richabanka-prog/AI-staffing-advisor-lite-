@@ -38,11 +38,17 @@ const getDateRangeString = (label, dateFilterString) => {
 
   const date1 = new Date(d1);
   const date2 = new Date(d2);
-  const year1 = date1.getFullYear(); // 2023
-  const month1 = date1.toLocaleString("default", { month: "short" }); // "Apr"
+  const year1 = date1.getUTCFullYear(); // 2023
+  const month1 = date1.toLocaleString("default", {
+    month: "short",
+    timeZone: "UTC",
+  }); // "Apr"
   const day1 = date1.getDate().toString().padStart(2, "0");
-  const year2 = date2.getFullYear(); // 2023
-  const month2 = date2.toLocaleString("default", { month: "short" }); // "Apr"
+  const year2 = date2.getUTCFullYear(); // 2023
+  const month2 = date2.toLocaleString("default", {
+    month: "short",
+    timeZone: "UTC",
+  }); // "Apr"
   const day2 = date2.getDate().toString().padStart(2, "0");
   return `${label} ${day1} ${month1} ${year1} - ${day2} ${month2} ${year2}`;
 };

@@ -50,12 +50,15 @@ export const formatNumberThousandSeparatedWithoutCurrency = (num, type = "standa
 export const getFormattedDate = (date) => {
   const formattedDay = new Date(date).toLocaleDateString(undefined, {
     day: "numeric",
+    timeZone: "UTC",
   });
   const formattedMonth = new Date(date).toLocaleDateString(undefined, {
     month: "short",
+    timeZone: "UTC",
   });
   const formattedYear = new Date(date).toLocaleDateString(undefined, {
     year: "numeric",
+    timeZone: "UTC",
   });
   return formattedDay + " " + formattedMonth + ", " + formattedYear;
 };
