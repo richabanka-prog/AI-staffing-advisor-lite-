@@ -215,7 +215,7 @@ const TableWidget = ({
   const formatValueWithUnits = (value, currency, column, unitsConfig, row) => {
     const title = column.title;
     const titleUnit = unitsConfig?.find((item) =>
-      title.toLocaleLowerCase().startsWith(item.name.toLocaleLowerCase())
+      title.toLocaleLowerCase().startsWith(item.name.toLocaleLowerCase() && !title.toLocaleLowerCase().includes("ratio"))
     );
     const type = titleUnit?.type || column?.type;
 
@@ -266,7 +266,7 @@ const TableWidget = ({
         case "currency": {
           formatted = formatNumberThousandSeparated(
             value,
-            getCurrencyKey(currency),
+            currency,
             "standard",
             !titleUnit ? 0 : null,
             !titleUnit ? 0 : null
@@ -288,12 +288,12 @@ const TableWidget = ({
     return <div className="Table__text right-aligned">{formatted}</div>;
   };
 
-  const getCellData = (row, cell, config) => {
+  const getCellData = (row, cell, config, currency) => {
     return formatValueWithUnits(
       cell.applyPrefix
         ? row[config?.dataTargetColumn][cell.dataTargetKey]?.[cell.dataValueKey]
         : row[cell.dataTargetKey]?.[cell.dataValueKey],
-      row[config?.currencyTargetKey]?.[config?.currencyValueKey],
+      currency,
       cell,
       config?.units,
       row,
@@ -303,12 +303,13 @@ const TableWidget = ({
   const tableData = useMemo(() => {
     if (!!filteredData?.length && !!columns?.length) {
       let tData = [];
+      const currency = getCurrencyKey(filteredData)
       filteredData.forEach((item) => {
         tData.push({
           id: JSON.stringify(item),
           elements: columns.map((md, mdi) => ({
             id: mdi + filteredData.length,
-            element: getCellData(item, md, config),
+            element: getCellData(item, md, config, currency),
           })),
         });
       });

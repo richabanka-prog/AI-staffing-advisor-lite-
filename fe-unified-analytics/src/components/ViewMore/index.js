@@ -99,7 +99,7 @@ const ViewMore = ({
       }
     };
 
-    if (!!lookerFilter) {
+    if (!!lookerFilter && !filterData) {
       fetchAndSaveFilterData();
     }
   }, [dbDetails?.filterConfigKey, lookerFilter]);
