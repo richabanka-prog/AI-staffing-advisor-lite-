@@ -18,7 +18,7 @@ import useOnClickOutside from '../../../utils/useOnClickOutside';
 
 import { STRING_SEPARATOR } from '../../../constants/AppConstants';
 
-const AUTOCOMPLETE_FILTERS = ["is"]
+const AUTOCOMPLETE_FILTERS = ["is", "is not"]
 
 const AutocompleteSearch = ({
   title,
