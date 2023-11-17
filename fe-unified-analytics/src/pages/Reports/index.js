@@ -318,6 +318,9 @@ const Reports = ({
         ...jobFilters,
         ...dimensions[config.JOB_ADDITIONAL_NODE_INDEX]?.options?.map(item => ({ ...item, enabled: true, field: item.key, filter: item.key, parseKey: item.name })) || [],
       ]
+      jobFilters = jobFilters.filter(
+        (jobFilter) => jobFilter.field !== "ip_report.event_timestamp_time"
+      );
     }
 
     return jobFilters
