@@ -19,7 +19,6 @@ import {
   getCurrentSpendData,
   getProjectedSpendData,
   getBudgetCap,
-  getFormattedDate,
   getMaxValue,
   getCurrencySign,
 } from "./spendTrends.helper";
@@ -27,7 +26,7 @@ import {
 import SpendIcon from "./assets/spend";
 import BudgetCapIcon from "./assets/budgetCap";
 import ProjectedSpendIcon from "./assets/projectedSpend";
-import { formatNumber, getFormattedAmount } from "../../utils/helpers";
+import { formatNumber, getFormattedAmount, getFormattedDate } from "../../utils/helpers";
 import EmptyText from "../../components/common/EmptyText";
 
 import {

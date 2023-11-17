@@ -9,19 +9,6 @@ import {
   getSuggestionsFromQuery
 } from "../services/apis";
 
-export const getFormattedDate = (date) => {
-  const formattedDay = new Date(date).toLocaleDateString(undefined, {
-    day: "numeric",
-  });
-  const formattedMonth = new Date(date).toLocaleDateString(undefined, {
-    month: "short",
-  });
-  const formattedYear = new Date(date).toLocaleDateString(undefined, {
-    year: "numeric",
-  });
-  return formattedDay + " " + formattedMonth + ", " + formattedYear;
-};
-
 export const removeItemFromLocalStorage = (key) => localStorage.removeItem(key);
 
 export const setKeyValueLocalStorage = (key, value) =>
