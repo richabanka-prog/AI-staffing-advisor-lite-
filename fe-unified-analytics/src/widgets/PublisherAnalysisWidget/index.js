@@ -203,7 +203,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
                     className="Initial__dropdown"
                   />
                 )}
-                {!!config?.optionSelection && (
+                {!!config?.optionSelection && !!chartOptions?.options && (
                   <Dropdown
                     options={config?.options}
                     idKey="label"

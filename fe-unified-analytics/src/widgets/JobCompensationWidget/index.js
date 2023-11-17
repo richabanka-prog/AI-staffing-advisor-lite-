@@ -26,19 +26,20 @@ HighchartsAccessibility(Highcharts);
 HighchartsSankey(Highcharts);
 
 const JobCompensation = ({ data, config, onViewMore }) => {
+  const totalJobsData = getCompensationData(data?.[0], JOBS);
+
   const isSalaryDataAvailable = useMemo(() => {
     if (!data || data.length === 0) {
       return false;
     }
 
     const jobCompensationData = data?.[0];
-    const totalJobsData = getCompensationData(jobCompensationData, JOBS);
     const jobsWithNoSalaryData = getCompensationData(
       jobCompensationData,
       NO_SALARY_DATA
     );
     return totalJobsData !== jobsWithNoSalaryData;
-  }, [data]);
+  }, [data, totalJobsData]);
 
   const chartOptions = useMemo(() => {
     if (!!data?.length) {
@@ -69,12 +70,12 @@ const JobCompensation = ({ data, config, onViewMore }) => {
           </Link>
         )}
       </HeaderContainer>
-      {!data?.length && (
+      {totalJobsData === 0 && (
         <EmptyContainer>
           <EmptyText />
         </EmptyContainer>
       )}
-      {!isSalaryDataAvailable && !!data?.length && (
+      {!isSalaryDataAvailable && totalJobsData > 0 && (
         <EmptyContainer>
           <Text>
             Salary details are unavailable for all{" "}
