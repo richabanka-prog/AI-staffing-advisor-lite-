@@ -82,8 +82,8 @@ const getAdvancedFilterOptions = (showPublisherFilter, type = 'campaign') => {
 }
 
 const getJobFields = () => [
-  ...JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS.
-    filter(item => item.title.toLocaleLowerCase().startsWith("job"))
+  ...JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS
+    .slice(0, 3)
     .flatMap(item => item.options)
     .map(item => ({ id: JSON.stringify(item), name: item.name, enabled: true, field: item.key }))
 ]
@@ -181,7 +181,7 @@ const Reports = ({
             final[key] = lf[key]
           }
         }
-        console.log({ advancedFilters: final })
+        console.log({ advancedFilters: final, lf, filterKeyMap })
         return final
       })
     } else {
@@ -305,6 +305,7 @@ const Reports = ({
       [LOOKER_FILTER_KEYS.DATE]: date = "",
     } = params || {};
     if (selectedTab === TABS[1].title) {
+      console.log({ agencyId, clientId, campaignId, jobGroupId })
       setLookFilters(lf => ({
         [JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID]: agencyId,
         [JOB_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID]: clientId,
