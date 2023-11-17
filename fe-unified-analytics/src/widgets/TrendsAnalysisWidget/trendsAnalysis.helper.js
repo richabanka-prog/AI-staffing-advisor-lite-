@@ -77,6 +77,7 @@ export const getProjectedSpendData = (spendTrendData) => {
 export const getDay = (value) => {
   const formattedDay = new Date(value).toLocaleDateString(undefined, {
     day: "numeric",
+    timeZone: "UTC",
   });
 
   return formattedDay;
