@@ -2,6 +2,12 @@ import { UNIFIED_ANALYTICS_ORIGIN, LOOKER_FILTER_KEYS } from "../../constants/Ap
 import {
   UNIFIED_ANALYTICS_REPORT_MODEL,
 } from "../../constants/ReportsConstants"
+import { fetchPublisherSuggestions, fetchSuggestions } from '../../helpers/commonHelper';
+
+const HIERARCHY_FIELDS = [
+  "Campaign name",
+  "Job group name"
+]
 
 const getModel = () => {
   const model =
@@ -44,10 +50,16 @@ export const parseSuggestions = (suggestions, field) => {
   return suggestions?.map(item => item[field])
 }
 
-export const getSuggestionsFromHierarchy = (hierarchy, search, type = "campaign") => {
+export const getSuggestionsFromHierarchy = (hierarchy, filters, search, type = "campaign") => {
   const results = []
+  const {
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
+  } = filters || {};
   for (const agency of hierarchy) {
+    if (!!agencyId && agency.id !== agencyId) continue
     for (const client of agency.clients) {
+      if (!!clientId && client.id !== clientId) continue
       for (const campaign of client.campaigns) {
         if (type.startsWith("campaign")) {
           if (campaign.name.toLocaleLowerCase().includes(search.toLocaleLowerCase())) {
@@ -65,4 +77,36 @@ export const getSuggestionsFromHierarchy = (hierarchy, search, type = "campaign"
     }
   }
   return results
+}
+
+export async function getSuggestions({
+  searchParams,
+  filters,
+  currentFilter,
+  search,
+  hierarchyData
+}) {
+  const params = Object.fromEntries([...searchParams]);
+  let filterKey = "", field = ""
+  field = filters?.find(item => item.name === currentFilter.name)?.field
+  if (HIERARCHY_FIELDS.includes(currentFilter.name)) {
+    const sugs = getSuggestionsFromHierarchy(hierarchyData, params, search, currentFilter.name.toLocaleLowerCase())
+    return sugs.map(item => item.name)
+  } else if (currentFilter.name === "Publisher name") {
+    const payload = {
+      clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
+      agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
+      query: search
+    }
+    const apiResponse = await fetchPublisherSuggestions(payload);
+    return apiResponse?.data || []
+  } else {
+    filterKey = currentFilter?.mojoKey || currentFilter.name
+    const payload = {
+      clientId: params[LOOKER_FILTER_KEYS.CLIENT_ID],
+      query: `${filterKey}:${search}`
+    }
+    const apiResponse = await fetchSuggestions(payload);
+    return apiResponse?.data || []
+  }
 }

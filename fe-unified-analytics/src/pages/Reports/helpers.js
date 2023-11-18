@@ -108,7 +108,7 @@ export const getDimensionFilters = (options, slice = 0) => {
   const filters = slice ? options.slice(0, slice) : options
   return filters
     .flatMap(item => item.options)
-    .map(item => ({ id: JSON.stringify(item), name: item.name, enabled: true, field: item.key }))
+    .map(item => ({ ...item, id: JSON.stringify(item), name: item.name, enabled: true, field: item.key }))
 }
 
 export const parseColumnSelected = (data, selected, type = "dimensions") => {

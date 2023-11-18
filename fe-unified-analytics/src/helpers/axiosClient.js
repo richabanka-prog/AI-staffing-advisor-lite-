@@ -64,6 +64,13 @@ export const mojoApiClient = axios.create({
   },
 });
 
+export const mojoPublisherApiClient = axios.create({
+  baseURL: `/publisher-management/v1`,
+  headers: {
+    AccessToken: localStorage.getItem(ACCESS_TOKEN),
+  },
+});
+
 userClient.interceptors.response.use(
   (response) => response,
   (error) => {

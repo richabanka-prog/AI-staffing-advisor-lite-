@@ -15,12 +15,10 @@ import Icon from '../common/Icon';
 
 import {
   EXPANSIONS_TYPES,
-  LOOKER_FILTER_KEYS,
   PUBLISHER_TYPES,
   STRING_SEPARATOR,
 } from '../../constants/AppConstants';
-import { fetchSuggestions } from '../../helpers/commonHelper';
-import { getSuggestionsFromHierarchy } from './helpers';
+import { getSuggestions } from './helpers';
 
 const EXTENDED_FILTERS = [
   { title: "is" },
@@ -29,11 +27,6 @@ const EXTENDED_FILTERS = [
   { title: "doesn't contain" },
   { title: "starts with" },
   { title: "ends with" },
-]
-
-const HIERARCHY_FIELDS = [
-  "Campaign name",
-  "Job group name"
 ]
 
 const MULTISELECT_FILTERS = [
@@ -108,30 +101,6 @@ const AdvancedFilters = ({
     onChange(fitlerValue)
   }
 
-  async function getSuggestions(search) {
-    const params = Object.fromEntries([...searchParams]);
-    let field = "", filterKey = ""
-    field = filters?.find(item => item.name === currentFilter.name)?.field
-    if (HIERARCHY_FIELDS.includes(currentFilter.name)) {
-      const sugs = getSuggestionsFromHierarchy(hierarchyData, search, currentFilter.name.toLocaleLowerCase())
-      setSuggestions(sugs.map(item => item.name))
-    } else {
-      if (!!currentFilter?.mojoKey) {
-        // job fields
-        filterKey = currentFilter.mojoKey
-      } else {
-        // cif fields
-        filterKey = currentFilter.name
-      }
-      const payload = {
-        clientId: params[LOOKER_FILTER_KEYS.CLIENT_ID],
-        query: `${filterKey}:${search}`
-      }
-      const apiResponse = await fetchSuggestions(payload);
-      setSuggestions(apiResponse?.data || [])
-    }
-  }
-
   const handleLabelClick = (item, index) => {
     toggleExtendedFilters(!isExtendedFiltersOpen)
     setClickedLabelIndex(index)
@@ -182,7 +151,14 @@ const AdvancedFilters = ({
   useEffect(() => {
     const fetchData = async (search) => {
       try {
-        await getSuggestions(search);
+        const suggestionsFromApi = await getSuggestions({
+          searchParams,
+          filters,
+          currentFilter,
+          search,
+          hierarchyData
+        });
+        setSuggestions(suggestionsFromApi)
         toggleLoading(false)
       } catch (error) {
         console.log(error);
@@ -191,9 +167,12 @@ const AdvancedFilters = ({
       }
     };
     if (searchText.length >= 1) {
-      console.log("getting suggestions for ", searchText)
+      console.log("Getting suggestions for ", searchText)
       toggleLoading(true)
       fetchData(searchText);
+    } else {
+      setSuggestions([])
+      toggleLoading(false)
     }
   }, [searchText])
 

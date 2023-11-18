@@ -235,29 +235,29 @@ export const EXPANSIONS_DIMENSION_GROUPS = [
   {
     title: "Job",
     options: [
-      { name: "Original Req ID", key: "inbound_jobs.job_ref_number" },
+      { name: "Original Req ID", key: "inbound_jobs.job_ref_number", mojoKey: "refNumber" },
       { name: "Expanded Req ID", key: "expansion_report.job_ref_number" },
-      { name: "Original job title", key: "inbound_jobs.job_title" },
+      { name: "Original job title", key: "inbound_jobs.job_title", mojoKey: "title" },
       { name: "Expanded job title", key: "expansion_report.job_title" },
     ]
   },
   {
     title: "Job location",
     options: [
-      { name: "Original Zip", key: "inbound_jobs.job_zip" },
+      { name: "Original Zip", key: "inbound_jobs.job_zip", mojoKey: "zip" },
       { name: "Expanded Zip", key: "expansion_report.job_zip" },
-      { name: "Original City", key: "inbound_jobs.job_city" },
+      { name: "Original City", key: "inbound_jobs.job_city", mojoKey: "city" },
       { name: "Expanded City", key: "expansion_report.job_city" },
-      { name: "Original State", key: "inbound_jobs.job_state" },
+      { name: "Original State", key: "inbound_jobs.job_state", mojoKey: "state" },
       { name: "Expanded State", key: "expansion_report.job_state" },
-      { name: "Original Country", key: "inbound_jobs.job_country" },
+      { name: "Original Country", key: "inbound_jobs.job_country", mojoKey: "country" },
       { name: "Expanded Country", key: "expansion_report.job_country" },
     ]
   },
   {
     title: "Job category",
     options: [
-      { name: "Category", key: "inbound_jobs.job_category" },
+      { name: "Category", key: "inbound_jobs.job_category", mojoKey: "category" },
     ]
   },
   {
@@ -282,12 +282,12 @@ export const EVENT_DIMENSION_GROUPS = [
       {
         name: "Job Title",
         key: "ip_report.job_title",
-        mojoKey: "refNumber",
+        mojoKey: "title",
       },
       {
         name: "Job City",
         key: "ip_report.job_city",
-        mojoKey: "refNumber",
+        mojoKey: "city",
       },
     ],
   },
@@ -357,23 +357,23 @@ export const JOB_DIMENSION_OPTIONS_HOME = [
   {
     title: "Job",
     options: [
-      { name: "Job title", key: "jobTitle" },
-      { name: "Req ID", key: "jobRefNumber" }
+      { name: "Job title", key: "jobTitle", mojoKey: "title" },
+      { name: "Req ID", key: "jobRefNumber", mojoKey: "refNumber" }
     ]
   },
   {
     title: "Job location(Client/Joveo)",
     options: [
-      { name: "Zip", key: "jobZip" },
-      { name: "City", key: "jobCity" },
-      { name: "State", key: "jobState" },
-      { name: "Country", key: "jobCountry" },
+      { name: "Zip", key: "jobZip", mojoKey: "zip" },
+      { name: "City", key: "jobCity", mojoKey: "city" },
+      { name: "State", key: "jobState", mojoKey: "state" },
+      { name: "Country", key: "jobCountry", mojoKey: "country" },
     ]
   },
   {
     title: "Job category",
     options: [
-      { name: "Category", key: "jobCategory" },
+      { name: "Category", key: "jobCategory", mojoKey: "category" },
     ]
   }
 ]
