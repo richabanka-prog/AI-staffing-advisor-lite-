@@ -66,7 +66,7 @@ const AdvancedFilters = ({
   const containerRef = useRef(null)
 
   const {
-    data: { data: publishers = [] } = {},
+    data: { data: { data: publishers = [] } = {} } = {},
   } = useFetchPublishers(
     buildParams(searchParams),
     buildParams(searchParams)
