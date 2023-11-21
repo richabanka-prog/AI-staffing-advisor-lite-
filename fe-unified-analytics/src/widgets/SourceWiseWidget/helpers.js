@@ -108,3 +108,9 @@ export const constructChartOptions = (data, currencyKey, metric) => {
     })),
   };
 };
+
+export const isNonJoveoNull = (metrics) => {
+  const nonJoveo = metrics?.find(item => item.source === "Non joveo")
+  if (!nonJoveo?.metrics) return true
+  return nonJoveo.metrics.every(item => !item.value)
+}

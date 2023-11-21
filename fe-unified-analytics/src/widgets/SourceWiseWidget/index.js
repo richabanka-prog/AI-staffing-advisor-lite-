@@ -11,6 +11,8 @@ import {
   Legend,
   Text,
   Link,
+  InfoContainer,
+  Arrow
 } from "./styles";
 
 import Title from "../../components/common/Title";
@@ -19,8 +21,9 @@ import EmptyText from "../../components/common/EmptyText";
 import Dropdown from "../../components/common/Dropdown";
 import DetailedInsights from "../../components/common/DetailedInsights";
 
-import { parseMetrics, constructChartOptions } from "./helpers";
+import { parseMetrics, constructChartOptions, isNonJoveoNull } from "./helpers";
 import { getCurrencyKey } from "../../utils/helpers"
+import { DASHBOARD_MAP } from "../../constants/AppConstants";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: "0",
@@ -36,8 +39,12 @@ const CUSTOM_OPTION_STYLE = {
   width: "100%",
 };
 
+const VIEW_MORE_DISABLED_TEXT = ["Non-Joveo stats are currently not configured. Kindly reach out to your CSM to enable them. ", "Detailed Insights", " will remain disabled until this is completed"]
+
 const SourceWiseWidget = ({ data, config, onViewMore }) => {
   const [filter, setFilter] = useState(null);
+  const [isViewMoreDisabled, toggleViewMoreDisabled] = useState(false)
+  const [isInfoOpen, toggleInfo] = useState(false);
 
   const chartData = useMemo(() => {
     if (!!data?.length && !!filter) {
@@ -48,7 +55,7 @@ const SourceWiseWidget = ({ data, config, onViewMore }) => {
         name: metric.source,
         color: metric.color,
       }));
-      return { options, legends };
+      return { options, legends, metrics };
     }
 
     return null;
@@ -70,6 +77,12 @@ const SourceWiseWidget = ({ data, config, onViewMore }) => {
       setFilter(config?.options[0]);
     }
   }, [config?.options, filter]);
+
+  useEffect(() => {
+    if (chartData?.metrics && isNonJoveoNull(chartData.metrics)) {
+      toggleViewMoreDisabled(true)
+    }
+  }, [chartData?.metrics])
 
   return (
     <SourceWiseContainer>
@@ -103,8 +116,36 @@ const SourceWiseWidget = ({ data, config, onViewMore }) => {
           }
           {
             config?.viewMore && !!chartData && !!data?.length && (
-              <Link onClick={() => onViewMore("sourceWise")}>
-                <DetailedInsights />
+              <Link
+                onMouseEnter={() => {
+                  if (isViewMoreDisabled) {
+                    toggleInfo(true);
+                  }
+                }}
+                onMouseLeave={() => {
+                  if (isViewMoreDisabled) {
+                    toggleInfo(false);
+                  }
+                }}
+                onClick={() => {
+                  if (!isViewMoreDisabled) {
+                    onViewMore(DASHBOARD_MAP.sourceWise.dashboardKey);
+                  }
+                }}
+              >
+                {
+                  isInfoOpen && (
+                    <>
+                      <InfoContainer>
+                        {VIEW_MORE_DISABLED_TEXT[0]}
+                        <strong>{VIEW_MORE_DISABLED_TEXT[1]}</strong>
+                        {VIEW_MORE_DISABLED_TEXT[2]}
+                      </InfoContainer>
+                      <Arrow />
+                    </>
+                  )
+                }
+                <DetailedInsights disabled={isViewMoreDisabled} />
               </Link>
             )
           }

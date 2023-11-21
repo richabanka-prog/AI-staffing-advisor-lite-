@@ -25,7 +25,14 @@ module.exports = function (app) {
   app.use(
     "/campaign-management/v1",
     createProxyMiddleware({
-      target: "http://campaign-management.prod.joveo.com:8069", // the target server
+      target: "http://fna-campaign-management-api.prod.joveo.com:8069", // the target server
+      changeOrigin: true, // enable/disable the host header
+    })
+  );
+  app.use(
+    "/publisher-management/v1",
+    createProxyMiddleware({
+      target: "http://fna-publisher-management.prod.joveo.com:80", // the target server
       changeOrigin: true, // enable/disable the host header
     })
   );

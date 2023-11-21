@@ -18,7 +18,8 @@ import {
   PUBLISHER_TYPES,
   STRING_SEPARATOR,
 } from '../../constants/AppConstants';
-import { getSuggestions } from './helpers';
+import { getSuggestions, buildParams } from './helpers';
+import { useFetchPublishers } from '../../api/publishers';
 
 const EXTENDED_FILTERS = [
   { title: "is" },
@@ -63,6 +64,13 @@ const AdvancedFilters = ({
   const [clickedLabel, setClickedLabel] = useState(null)
 
   const containerRef = useRef(null)
+
+  const {
+    data: { data: publishers = [] } = {},
+  } = useFetchPublishers(
+    buildParams(searchParams),
+    buildParams(searchParams)
+  );
 
   const handleFilterSelection = (option) => {
     setCurrentFilter(option)
@@ -156,7 +164,8 @@ const AdvancedFilters = ({
           filters,
           currentFilter,
           search,
-          hierarchyData
+          hierarchyData,
+          publishers
         });
         setSuggestions(suggestionsFromApi)
         toggleLoading(false)
