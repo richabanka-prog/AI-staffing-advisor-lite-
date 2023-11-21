@@ -129,11 +129,12 @@ export const constructChart = (data, config, appliedDateFilter, extremes) => {
       formatter: function () {
         const formattedDate = getFormattedDate(this.x);
         const formattedSpend = formatNumberThousandSeparated(this.y, currencyKey);
+        const label = projSpend?.[0]?.x === this.x ? "Spend" : this.series.name;
 
         return renderToStaticMarkup(
           <ChartTooltip
             title={formattedDate}
-            label={this.series.name}
+            label={label}
             value={formattedSpend}
           />
         );
@@ -159,8 +160,12 @@ export const constructChart = (data, config, appliedDateFilter, extremes) => {
         },
         formatter: function () {
           const d = new Date(this.value);
-          const month = d.toLocaleDateString("en-US", { month: "short" });
-          return `${d.getDate()} ${month}`;
+          const day = d.getUTCDate();
+          const month = d.toLocaleDateString("en-US", {
+            month: "short",
+            timeZone: "UTC",
+          });
+          return `${day} ${month}`;
         },
       },
       minPadding: 0,
