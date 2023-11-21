@@ -1127,7 +1127,7 @@ export const JOB_COMPENSATION_COMPENSATION_VS_PERFORMANCE_VIEW_MORE_CONFIG = {
 
 export const SOURCE_WISE_CONFIG_HOME = {
   showTitle: true,
-  title: "Source wise",
+  title: "Source-wise distribution on cumulative",
   optionSelection: true,
   viewMore: true,
   dateKey: "entity_performance.event_published_date",
