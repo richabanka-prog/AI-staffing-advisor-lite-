@@ -215,7 +215,7 @@ const TableWidget = ({
   const formatValueWithUnits = (value, currency, column, unitsConfig, row) => {
     const title = column.title;
     const titleUnit = unitsConfig?.find((item) =>
-      title.toLocaleLowerCase().startsWith(item.name.toLocaleLowerCase() && !title.toLocaleLowerCase().includes("ratio"))
+      title.toLocaleLowerCase().startsWith(item.name.toLocaleLowerCase()) && !title.toLocaleLowerCase().includes("ratio")
     );
     const type = titleUnit?.type || column?.type;
 
