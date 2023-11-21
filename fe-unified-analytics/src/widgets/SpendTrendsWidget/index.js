@@ -64,6 +64,27 @@ const SpendTrends = ({ data, config, uiConfig }) => {
     }
   }, [chartOptions]);
 
+  useEffect(() => {
+    if (chartOptions) {
+      const chart = Highcharts.charts[0];
+
+      const spendSeries = chart.series.find(
+        (series) => series.name === "Predicted Spend"
+      );
+      const pointIndexToChange = 0;
+      const newMarkerOptions = {
+        fillColor: "#6D78D8",
+        symbol: "circle",
+      };
+
+      if (spendSeries?.data?.length) {
+        spendSeries.data[pointIndexToChange].update({
+          marker: newMarkerOptions,
+        });
+      }
+    }
+  }, [chartOptions]);
+
   return (
     <SpendTrendsWidgetContainer>
       <SpendTrendsHeaderContainer screenWidth={uiConfig?.width}>
