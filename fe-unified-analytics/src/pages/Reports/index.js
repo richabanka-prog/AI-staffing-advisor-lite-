@@ -82,8 +82,8 @@ const getAdvancedFilterOptions = (showPublisherFilter, type = 'campaign') => {
 }
 
 const getJobFields = () => [
-  ...JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS.
-    filter(item => item.title.toLocaleLowerCase().startsWith("job"))
+  ...JOB_PERFORMANCE_REPORTS_DIMENSION_OPTIONS
+    .slice(0, 3)
     .flatMap(item => item.options)
     .map(item => ({ id: JSON.stringify(item), name: item.name, enabled: true, field: item.key }))
 ]
