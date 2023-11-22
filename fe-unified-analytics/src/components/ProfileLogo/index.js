@@ -197,6 +197,7 @@ const ProfileLogo = ({
   useEffect(() => {
     const params = Object.fromEntries([...searchParams])
     if (!isInitCurrencySet && primaryCurrency !== CURRENCY_KEYS.DOLLAR && !params[LOOKER_FILTER_KEYS.CURRENCY_RATE]) {
+      console.log("Setting primary currency", primaryCurrency)
       setSearchParams({
         ...params,
         [LOOKER_FILTER_KEYS.CURRENCY_RATE]: primaryCurrency,
