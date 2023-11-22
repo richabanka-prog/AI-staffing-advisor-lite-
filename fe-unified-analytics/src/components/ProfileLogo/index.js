@@ -9,6 +9,7 @@ import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
 import DropdownMenuItem from "../common/DropdownMenuItem";
 
 import {
+  CURRENCY_KEYS,
   CURRENCY_KEY_TO_SIGN_MAP,
   LOOKER_FILTER_KEYS,
 } from "../../constants/AppConstants";
@@ -34,6 +35,7 @@ const ProfileLogo = ({
   let [searchParams, setSearchParams] = useSearchParams();
 
   const [isOpen, setIsOpen] = useState(false);
+  const [isInitCurrencySet, toggleInitCurrencySet] = useState(false)
   const dropdownRef = useRef(null);
 
   const email = localStorage.getItem("email");
@@ -194,6 +196,17 @@ const ProfileLogo = ({
       prefixIconAltText: "logout",
     },
   ];
+
+  useEffect(() => {
+    const params = Object.fromEntries([...searchParams])
+    if (!isInitCurrencySet && primaryCurrency !== CURRENCY_KEYS.DOLLAR && !params[LOOKER_FILTER_KEYS.CURRENCY_RATE]) {
+      setSearchParams({
+        ...params,
+        [LOOKER_FILTER_KEYS.CURRENCY_RATE]: primaryCurrency,
+      });
+      toggleInitCurrencySet(true)
+    }
+  }, [primaryCurrency, isInitCurrencySet, searchParams, setSearchParams])
 
   return (
     <ProfileLogoContainer ref={dropdownRef}>
