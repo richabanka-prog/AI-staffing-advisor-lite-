@@ -79,10 +79,14 @@ const SourceWiseWidget = ({ data, config, onViewMore }) => {
   }, [config?.options, filter]);
 
   useEffect(() => {
-    if (chartData?.metrics && isNonJoveoNull(chartData.metrics)) {
-      toggleViewMoreDisabled(true)
+    if (!!data?.length && !!config?.options) {
+      if (isNonJoveoNull(data, config.options)) {
+        toggleViewMoreDisabled(true)
+      } else {
+        toggleViewMoreDisabled(false)
+      }
     }
-  }, [chartData?.metrics])
+  }, [data, config?.options])
 
   return (
     <SourceWiseContainer>

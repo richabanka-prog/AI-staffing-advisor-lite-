@@ -5,8 +5,7 @@ import {
   getEntityCount,
   getReportsMetrics,
   getLookerAccessToken,
-  getSuggestionsFromMojo,
-  getPublisherSuggestionsFromMojo
+  getSuggestionsFromMojo
 } from "../services/apis";
 
 export const removeItemFromLocalStorage = (key) => localStorage.removeItem(key);
@@ -92,15 +91,6 @@ export const fetchReportsMetrics = async (payload) => {
 export const fetchSuggestions = async (payload) => {
   try {
     const apiResponse = await getSuggestionsFromMojo(payload);
-    return apiResponse?.data;
-  } catch (error) {
-    console.log("error", error);
-  }
-}
-
-export const fetchPublisherSuggestions = async (params) => {
-  try {
-    const apiResponse = await getPublisherSuggestionsFromMojo(params);
     return apiResponse?.data;
   } catch (error) {
     console.log("error", error);

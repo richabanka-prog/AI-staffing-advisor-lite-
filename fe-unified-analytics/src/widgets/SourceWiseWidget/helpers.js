@@ -109,8 +109,12 @@ export const constructChartOptions = (data, currencyKey, metric) => {
   };
 };
 
-export const isNonJoveoNull = (metrics) => {
-  const nonJoveo = metrics?.find(item => item.source === "Non joveo")
-  if (!nonJoveo?.metrics) return true
-  return nonJoveo.metrics.every(item => !item.value)
+export const isNonJoveoNull = (data, options) => {
+  return options.every(option => {
+    const { targetKey } = option
+    return data.every(item => {
+      const nonJoveo = Object.keys(item[targetKey]).find(key => key === "Non joveo")
+      return !(!!nonJoveo)
+    })
+  })
 }
