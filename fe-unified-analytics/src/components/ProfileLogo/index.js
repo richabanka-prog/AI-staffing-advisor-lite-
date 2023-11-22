@@ -28,7 +28,6 @@ const ProfileLogo = ({
   lookerFilter,
   supportedCurrencies,
   primaryCurrency,
-  timezone,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
