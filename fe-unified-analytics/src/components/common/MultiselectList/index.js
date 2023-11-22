@@ -28,13 +28,14 @@ const MultiselectList = ({
   const handleSelect = (option, title) => {
     const isSelected = value.find(item => item.title === title)
     if (!!isSelected) {
-      const isOptSelected = isSelected.options.find(item => item[idKey] === option[idKey] && item[valueKey] === option[valueKey])
+      const isOptSelected = isSelected.options.find(item => JSON.stringify(item) === JSON.stringify(option))
       if (!!isOptSelected) {
         const toUpdate = (() => {
           if (isSelected.options.length === 1) {
             return value.filter(item => item.title !== title)
           }
-          return [...value.filter(item => item.title !== title), { title, options: [...isSelected.options.filter(item => item[idKey] !== option[idKey] && item[valueKey] !== option[valueKey])] }]
+          return [...value.filter(item => item.title !== title), { title, options: [...isSelected.options.filter(item => JSON.stringify(item) !== JSON.stringify(option))] }]
+
         })()
         onChange(toUpdate)
       } else {

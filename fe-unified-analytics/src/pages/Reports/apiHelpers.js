@@ -16,11 +16,14 @@ const getModel = () => {
 };
 
 const parseAdvancedFilters = (filters, advancedFilters) => {
+
   const payload = {}
   if (!advancedFilters) return payload
   advancedFilters.forEach(item => {
-    if (!!filters?.[item?.filterKey]) {
-      payload[item.filterKey] = filters[item.filterKey]
+    if (item?.filterKey) {
+      if (!!filters?.[item.filterKey]) {
+        payload[item.filterKey] = filters[item.filterKey]
+      }
     } else {
       if (!!filters?.[item.field]) {
         payload[item.field] = filters[item.field]

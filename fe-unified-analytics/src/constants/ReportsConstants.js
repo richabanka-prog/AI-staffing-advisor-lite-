@@ -275,7 +275,7 @@ export const EVENT_DIMENSION_GROUPS = [
     title: "Job",
     options: [
       {
-        name: "Job Req No",
+        name: "Job Req ID",
         key: "ip_report.job_ref_number",
         mojoKey: "refNumber",
       },
@@ -575,16 +575,16 @@ export const EXPANSIONS_COLUMN_DEFAULTS = {
     {
       title: "Job",
       options: [
-        { name: "Original Req ID", key: "inbound_jobs.job_ref_number" },
+        { name: "Original Req ID", key: "inbound_jobs.job_ref_number", mojoKey: "refNumber" },
         { name: "Expanded Req ID", key: "expansion_report.job_ref_number" },
-        { name: "Original job title", key: "inbound_jobs.job_title" },
+        { name: "Original job title", key: "inbound_jobs.job_title", mojoKey: "title" },
         { name: "Expanded job title", key: "expansion_report.job_title" },
       ]
     },
     {
       title: "Job location",
       options: [
-        { name: "Original City", key: "inbound_jobs.job_city" },
+        { name: "Original City", key: "inbound_jobs.job_city", mojoKey: "city" },
         { name: "Expanded City", key: "expansion_report.job_city" },
       ]
     }
@@ -607,19 +607,19 @@ export const EVENT_COLUMN_DEFAULTS = {
       title: "Job",
       options: [
         {
-          name: "Job Req No",
+          name: "Job Req ID",
           key: "ip_report.job_ref_number",
           mojoKey: "refNumber",
         },
         {
           name: "Job Title",
           key: "ip_report.job_title",
-          mojoKey: "refNumber",
+          mojoKey: "title",
         },
         {
           name: "Job City",
           key: "ip_report.job_city",
-          mojoKey: "refNumber",
+          mojoKey: "city",
         },
       ],
     },
