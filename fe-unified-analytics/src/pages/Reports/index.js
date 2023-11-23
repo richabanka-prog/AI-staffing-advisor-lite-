@@ -344,7 +344,7 @@ const Reports = ({
     } else {
       setSelectedDate(null)
     }
-  }, [searchParams, selectedTab, selectedDate, location.state]);
+  }, [searchParams, selectedTab, selectedDate]);
 
   useEffect(() => {
     const tab = REPORTS_TABS.find(item => item.route === location.pathname)

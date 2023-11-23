@@ -704,8 +704,7 @@ export const INIT_JOB_PERFORMANCE_FIELDS = [
   "job_performance.spend_converted",
   "job_performance.hires",
   "job_performance.CPH",
-  "job_performance.currency",
-  "job_performance.job_id"
+  "job_performance.currency"
 ]
 
 export const INIT_EXPANSIONS_FIELDS = [
@@ -783,7 +782,7 @@ export const REPORTS_CONFIG_MAP = {
     PREFIX: "job_performance.cif",
     SLICE_COUNT: 3,
     ADDITIONAL_FIELDS_IN_DOWNLOAD: [`${JOB_PERFORMANCE_VIEW}.currency`, `${JOB_PERFORMANCE_VIEW}.req_id`],
-    ADDITIONAL_FIELDS_IN_API: [`${JOB_PERFORMANCE_VIEW}.currency`, `${JOB_PERFORMANCE_VIEW}.job_id`],
+    ADDITIONAL_FIELDS_IN_API: [`${JOB_PERFORMANCE_VIEW}.currency`],
     ADDITIONAL_ADVANCED_FILTERS: true,
     SORTS: [`${JOB_PERFORMANCE_VIEW}.clicks desc`, `${JOB_PERFORMANCE_VIEW}.spend_converted desc`],
     JOB_ADDITIONAL_NODE_INDEX: 3

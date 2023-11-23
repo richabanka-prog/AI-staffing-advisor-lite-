@@ -13,9 +13,9 @@ import { buildPayload, parseLookerFilters } from '../apiHelpers';
 import { JOB_PERFORMANCE_REPORT_TITLE } from '../../../constants/ReportsConstants';
 
 const CURRENCY_KEY = "job_performance.currency"
-const JOB_TITLE_KEY = "job_performance.job_title"
+const JOB_REQ_ID_KEY = "job_performance.job_ref_number"
 const EXPANSIONS_COLUMN = "No of expansions"
-const EXPANSIONS_JOB_TITLE_FILTER_TITLE = "Original job title"
+const EXPANSIONS_JOB_REQ_ID_FILTER_TITLE = "Original Req ID"
 
 const JobPerformanceReport = ({
   lookFilters,
@@ -78,7 +78,7 @@ const JobPerformanceReport = ({
             if (!!value) {
               link = <Link
                 to={{ pathname: EXPANSIONS_REPORT_ROUTE, search: new URLSearchParams(Object.fromEntries([...searchParams])).toString() }}
-                state={{ key: EXPANSIONS_JOB_TITLE_FILTER_TITLE, matcher: "is", value: cell.row.original[JOB_TITLE_KEY] }}
+                state={{ key: EXPANSIONS_JOB_REQ_ID_FILTER_TITLE, matcher: "is", value: cell.row.original[JOB_REQ_ID_KEY] }}
               >{value}</Link>
             }
             return <div style={{ textAlign: "right" }}>{link || "N/A"}</div>
