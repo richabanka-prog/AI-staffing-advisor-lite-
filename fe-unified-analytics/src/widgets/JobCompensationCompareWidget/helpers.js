@@ -27,6 +27,7 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
     },
     subtitle: false,
     xAxis: {
+      type: "category",
       categories: getRangeData(
         config?.dimensionKey,
         jobCompensationCompareData

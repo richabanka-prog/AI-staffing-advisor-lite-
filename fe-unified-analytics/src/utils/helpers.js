@@ -6,6 +6,9 @@ import {
   UNITS_CONFIG
 } from "../constants/AppConstants";
 
+const COMMA_ESCAPE = "^,"
+const SPACE_ESCAPE = "^ ^ "
+
 export const formatNumberThousandSeparated = (
   num,
   currency = CURRENCY_KEYS.DOLLAR,
@@ -154,15 +157,39 @@ export const formatUAData = ({ value, currency = "usd", column, placeholder = "N
   }
 }
 
+const escapeSpecialChars = (value) => {
+  let escaped = value
+  if (escaped.includes(",")) {
+    escaped = value.replaceAll(",", COMMA_ESCAPE)
+  }
+  const spaceAtEnd = (() => {
+    let count = 0
+    for (let i = escaped.length - 1; i >= 0; i--) {
+      if (escaped[i] === " ") {
+        count++
+      } else {
+        break
+      }
+    }
+    return count
+  })()
+  if (spaceAtEnd > 0) {
+    const trimmed = escaped.trimEnd()
+    escaped = `${trimmed.padEnd(trimmed.length + (4 * spaceAtEnd), SPACE_ESCAPE)}`
+  }
+  return escaped
+}
+
 export const parseFilterExpressions = ({ key, matcher, value }, filterKeyMap, parseKey = "key") => {
   const filterKey = filterKeyMap.find(item => item[parseKey] === key)?.filter
   if (!filterKey) return {}
-  const split = value.split(STRING_SEPARATOR)
+  const split = value.split(STRING_SEPARATOR).map(item => escapeSpecialChars(item))
+  const escapedValue = escapeSpecialChars(value)
   switch (matcher) {
     case "is":
-      return { [filterKey]: value.replaceAll(STRING_SEPARATOR, ",") }
+      return { [filterKey]: escapedValue.replaceAll(STRING_SEPARATOR, ",") }
     case "is not":
-      return { [filterKey]: `-${value.replaceAll(STRING_SEPARATOR, ",")}` }
+      return { [filterKey]: `-${escapedValue.replaceAll(STRING_SEPARATOR, ",")}` }
     case "contains":
       return { [filterKey]: split.map(item => `%${item}%`).join(",") }
     case `doesn't contain`:
@@ -172,6 +199,6 @@ export const parseFilterExpressions = ({ key, matcher, value }, filterKeyMap, pa
     case "ends with":
       return { [filterKey]: split.map(item => `%${item}`).join(",") }
     default:
-      return value
+      return escapedValue
   }
 }

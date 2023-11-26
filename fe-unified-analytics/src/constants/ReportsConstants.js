@@ -231,7 +231,7 @@ export const JOB_SPONSORSHIP_DIMENSIONS_GROUPS = [
   {
     title: "Event",
     options: [
-      { name: "Event date", key: "job_count_at_entity_level.sponsored_jobs_count" }
+      { name: "Event date", key: "job_count_at_entity_level.event_date" }
     ]
   },
 ]
@@ -475,7 +475,7 @@ export const JOB_SPONSORSHIP_METRIC_GROUPS = [
   {
     title: "Jobs",
     options: [
-      { name: "Sponsored Jobs Count", key: "job_count_at_entity_level.total_jobs_count" },
+      { name: "Sponsored Jobs Count", key: "job_count_at_entity_level.sponsored_jobs_count" },
       { name: "Total Jobs Count", key: "job_count_at_entity_level.total_jobs_count" },
     ]
   },
@@ -590,12 +590,12 @@ export const JOB_SPONSORSHIP_COLUMN_DEFAULTS = {
     {
       title: "Event",
       options: [
-        { name: "Event date", key: "job_count_at_entity_level.sponsored_jobs_count" }
+        { name: "Event date", key: "job_count_at_entity_level.event_date" }
       ]
     },
   ],
   metrics: [
-    { name: "Sponsored Jobs Count", key: "job_count_at_entity_level.total_jobs_count" },
+    { name: "Sponsored Jobs Count", key: "job_count_at_entity_level.sponsored_jobs_count" },
     { name: "Total Jobs Count", key: "job_count_at_entity_level.total_jobs_count" },
   ]
 }
