@@ -16,6 +16,7 @@ const OPTIONS = [
 const Dimension = ({
   data,
   filter,
+  index,
   onFilterChange
 }) => {
   const [isDropdownOpen, toggleDropdown] = useState(false)
@@ -76,8 +77,9 @@ const Dimension = ({
           <OptionsList
             options={OPTIONS}
             ref={optionsRef}
-            className="Options__position"
+            className={`Options__position ${index >= 7 ? " Options__position_end" : ""}`}
             onSelect={handleSelect}
+            red
           />
         )
       }

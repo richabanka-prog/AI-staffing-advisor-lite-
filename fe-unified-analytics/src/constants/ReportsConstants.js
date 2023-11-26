@@ -228,7 +228,12 @@ export const JOB_PERFORMANCE_DIMENSION_GROUPS = [
 ]
 
 export const JOB_SPONSORSHIP_DIMENSIONS_GROUPS = [
-
+  {
+    title: "Event",
+    options: [
+      { name: "Event date", key: "job_count_at_entity_level.sponsored_jobs_count" }
+    ]
+  },
 ]
 
 export const EXPANSIONS_DIMENSION_GROUPS = [
@@ -466,6 +471,16 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
   }
 ]
 
+export const JOB_SPONSORSHIP_METRIC_GROUPS = [
+  {
+    title: "Jobs",
+    options: [
+      { name: "Sponsored Jobs Count", key: "job_count_at_entity_level.total_jobs_count" },
+      { name: "Total Jobs Count", key: "job_count_at_entity_level.total_jobs_count" },
+    ]
+  },
+]
+
 export const EXPANSIONS_METRIC_GROUPS = [
   {
     title: "Clicks",
@@ -567,6 +582,21 @@ export const JOB_PERFORMANCE_COLUMN_DEFAULTS = {
     { name: "Spend", key: "job_performance.spend_converted" },
     { name: "Hires", key: "job_performance.hires" },
     { name: "CPH", key: "job_performance.CPH" }
+  ]
+}
+
+export const JOB_SPONSORSHIP_COLUMN_DEFAULTS = {
+  dimensions: [
+    {
+      title: "Event",
+      options: [
+        { name: "Event date", key: "job_count_at_entity_level.sponsored_jobs_count" }
+      ]
+    },
+  ],
+  metrics: [
+    { name: "Sponsored Jobs Count", key: "job_count_at_entity_level.total_jobs_count" },
+    { name: "Total Jobs Count", key: "job_count_at_entity_level.total_jobs_count" },
   ]
 }
 
@@ -740,25 +770,6 @@ export const INIT_EVENT_FIELDS = [
   "ip_report.spend_converted",
 ]
 
-export const JOB_SPONSORSHIP_TABLE_COLUMNS = {
-  dimensions: [
-    {
-      label: "Event Date",
-      dataTargetKey: "job_count_at_entity_level.event_date",
-    },
-  ],
-  metrics: [
-    {
-      label: "Sponsored Jobs Count",
-      dataTargetKey: "job_count_at_entity_level.sponsored_jobs_count",
-    },
-    {
-      label: "Total Jobs Count",
-      dataTargetKey: "job_count_at_entity_level.total_jobs_count",
-    },
-  ],
-}
-
 export const REPORTS_CONFIG_MAP = {
   [CAMPAIGN_REPORT_TITLE]: {
     VIEW: CAMPAIGN_PERFORMANCE_VIEW,
@@ -781,7 +792,7 @@ export const REPORTS_CONFIG_MAP = {
     METRICS: JOB_PERFORMANCE_METRIC_GROUPS,
     PREFIX: "job_performance.cif",
     SLICE_COUNT: 3,
-    ADDITIONAL_FIELDS_IN_DOWNLOAD: [`${JOB_PERFORMANCE_VIEW}.currency`, `${JOB_PERFORMANCE_VIEW}.req_id`],
+    ADDITIONAL_FIELDS_IN_DOWNLOAD: [`${JOB_PERFORMANCE_VIEW}.currency`],
     ADDITIONAL_FIELDS_IN_API: [`${JOB_PERFORMANCE_VIEW}.currency`],
     ADDITIONAL_ADVANCED_FILTERS: true,
     SORTS: [`${JOB_PERFORMANCE_VIEW}.clicks desc`, `${JOB_PERFORMANCE_VIEW}.spend_converted desc`],
@@ -790,8 +801,10 @@ export const REPORTS_CONFIG_MAP = {
   [JOB_SPONSORSHIP_REPORT_TITLE]: {
     VIEW: JOB_SPONSORSHIP_VIEW,
     GLOBAL_FILTERS: JOB_SPONSORSHIP_GLOBAL_FILTERS,
-    // DEFAULT_COLUMNS: JOB_SPONSORSHIP_COLUMN_DEFAULTS,
+    DEFAULT_COLUMNS: JOB_SPONSORSHIP_COLUMN_DEFAULTS,
     BASE_ADVANCED_FILTERS: JOB_SPONSORSHIP_ADVANCED_FILTERS,
+    DIMENSIONS: JOB_SPONSORSHIP_DIMENSIONS_GROUPS,
+    METRICS: JOB_SPONSORSHIP_METRIC_GROUPS,
     ADDITIONAL_FIELDS_IN_DOWNLOAD: [],
     ADDITIONAL_FIELDS_IN_API: [],
     ADDITIONAL_ADVANCED_FILTERS: false,

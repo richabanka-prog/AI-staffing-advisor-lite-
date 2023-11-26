@@ -8,7 +8,7 @@ import ReportsLoader from '../../../components/common/ReportsLoader';
 
 import { EXPANSIONS_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 import { useFetchJobPerformanceData } from '../../../api/reports';
-import { formatUAData } from '../../../utils/helpers'
+import { formatNumberThousandSeparated, formatUAData, parseCurrency } from '../../../utils/helpers'
 import { buildPayload, parseLookerFilters } from '../apiHelpers';
 import { JOB_PERFORMANCE_REPORT_TITLE } from '../../../constants/ReportsConstants';
 
@@ -83,7 +83,12 @@ const JobPerformanceReport = ({
             }
             return <div style={{ textAlign: "right" }}>{link || "N/A"}</div>
           }
-          const formatted = `${formatUAData({ value: cell.getValue(), currency, column: item.label, placeholder: "-", type: "standard" })}`
+          let formatted = ""
+          if (item.label.toLocaleLowerCase() === "spend") {
+            formatted = formatNumberThousandSeparated(cell.getValue() ? cell.getValue() : 0, parseCurrency(currency), "standard")
+          } else {
+            formatted = `${formatUAData({ value: cell.getValue(), currency, column: item.label, placeholder: "-", type: "standard" })}`
+          }
           return <div style={{ textAlign: "right" }}>{formatted}</div>
         },
         sortingFn: "alphanumeric"

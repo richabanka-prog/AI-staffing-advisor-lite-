@@ -58,12 +58,13 @@ const PerformanceMetrics = ({
   };
 
   const getCampaignElement = useCallback(
-    (data) => {
+    (data, index) => {
       return (
         <Dimension
           data={data}
           filter={options?.mainDashboardFilter}
           onFilterChange={onGlobalFilterChange}
+          index={index}
         />
       );
     }, [onGlobalFilterChange, options?.mainDashboardFilter])
@@ -113,7 +114,7 @@ const PerformanceMetrics = ({
           elements: [
             {
               id: 1,
-              element: getCampaignElement(campaign),
+              element: getCampaignElement(campaign, index),
             },
             {
               id: 2,

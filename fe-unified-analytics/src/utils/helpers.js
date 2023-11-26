@@ -11,9 +11,10 @@ export const formatNumberThousandSeparated = (
   currency = CURRENCY_KEYS.DOLLAR,
   type = "standard",
   minDecimal = 0,
-  maxDecimal = 2
+  maxDecimal = 2,
+  placeholder = "N/A"
 ) => {
-  if (typeof num !== "number") return "N/A";
+  if (typeof num !== "number") return placeholder;
   const formattedNumber = new Intl.NumberFormat("en", {
     notation: type,
     style: "currency",
@@ -117,7 +118,8 @@ export const getCurrencyKey = (data) => {
   return CURRENCY_KEYS.DOLLAR;
 };
 
-const parseCurrency = (symbol) => {
+export const parseCurrency = (symbol) => {
+  if (!symbol) return CURRENCY_KEYS.DOLLAR
   const sign = [...Object.entries(CURRENCY_SIGNS)].find(([key, value]) => value === symbol)
   if (!sign) {
     const currKey = [...Object.entries(CURRENCY_KEYS)].find(([key, value]) => value === symbol)

@@ -7,7 +7,7 @@ import ReportsLoader from "../../../components/common/ReportsLoader";
 
 import { EVENT_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppRoutes";
 import { useFetchEventReportData } from "../../../api/reports";
-import { formatUAData } from "../../../utils/helpers";
+import { formatNumberThousandSeparated, formatUAData, parseCurrency } from "../../../utils/helpers";
 import { buildPayload, parseLookerFilters } from "../apiHelpers";
 import { EVENT_REPORT_TITLE } from "../../../constants/ReportsConstants";
 
@@ -81,13 +81,12 @@ const EventReport = ({
         backgroundColor:
           "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
         cell: (cell) => {
-          const formatted = `${formatUAData({
-            value: cell.getValue(),
-            column: metrics[index].label,
-            placeholder: "-",
-            currency,
-            type: "standard",
-          })}`;
+          let formatted = ""
+          if (item.label.toLocaleLowerCase() === "spend") {
+            formatted = formatNumberThousandSeparated(cell.getValue() ? cell.getValue() : 0, parseCurrency(currency), "standard")
+          } else {
+            formatted = `${formatUAData({ value: cell.getValue(), currency, column: item.label, placeholder: "-", type: "standard" })}`
+          }
           return <div style={{ textAlign: "right" }}>{formatted}</div>;
         },
         sortingFn: "alphanumeric",

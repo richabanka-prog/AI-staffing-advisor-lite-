@@ -212,6 +212,10 @@ const Reports = ({
     return parseMetrics(jobPerformanceMetrics, parseKey, typeKey, JOB_PERFORMANCE_REPORT_TITLE)
   }, [jobPerformanceMetrics])
 
+  const jobSponsorshipMetricKeys = useMemo(() => {
+    return parseMetrics([], '', '', JOB_SPONSORSHIP_REPORT_TITLE)
+  }, [])
+
   const expansionsMetricKeys = useMemo(() => {
     const parseKey = `${EXPANSIONS_VIEW}.conversion_type`
     const typeKey = `${EXPANSIONS_VIEW}.conversion`
@@ -225,6 +229,7 @@ const Reports = ({
   const getColumnMetrics = useCallback(() => {
     if (selectedTab === CAMPAIGN_REPORT_TITLE) return campaignMetricKeys;
     if (selectedTab === JOB_PERFORMANCE_REPORT_TITLE) return jobPerformanceMetricKeys;
+    if (selectedTab === JOB_SPONSORSHIP_REPORT_TITLE) return jobSponsorshipMetricKeys;
     if (selectedTab === EXPANSIONS_REPORT_TITLE) return expansionsMetricKeys;
     if (selectedTab === EVENT_REPORT_TITLE) return eventMetricKeys;
     return campaignMetricKeys;
@@ -232,10 +237,6 @@ const Reports = ({
 
   const dimensions = useMemo(() => {
     if (!selectedTab) return null
-
-    if (selectedTab === JOB_SPONSORSHIP_REPORT_TITLE) {
-      return null
-    }
 
     const config = REPORTS_CONFIG_MAP[selectedTab]
     let dimensions = config.DIMENSIONS
@@ -494,7 +495,10 @@ const Reports = ({
               <JobSponsorshipReport
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
+                columnSelections={colselections}
+                pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
+                onPinnedColumnsChange={setPinnedColumns}
                 onLoad={toggleLoading}
                 onDownload={handleReportDownload}
               />

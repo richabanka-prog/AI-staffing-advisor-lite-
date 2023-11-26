@@ -8,24 +8,30 @@ import ReportsLoader from "../../../components/common/ReportsLoader";
 import { JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppRoutes";
 import { useFetchJobSponsorshipData } from "../../../api/reports";
 import { formatUAData } from "../../../utils/helpers";
-import { buildPayload, parseLookerFilters } from "./helpers";
-import { JOB_SPONSORSHIP_TABLE_COLUMNS } from "../../../constants/ReportsConstants";
+import { buildPayload, parseLookerFilters } from '../apiHelpers';
+import { JOB_SPONSORSHIP_REPORT_TITLE } from "../../../constants/ReportsConstants";
 
 const JobSponsorshipReport = ({
   lookFilters,
   advancedFilters,
+  columnSelections,
   isDownloading,
   onLoad,
   onDownload,
 }) => {
   const { data: { data = [] } = {}, isLoading } = useFetchJobSponsorshipData(
-    buildPayload(lookFilters, advancedFilters),
-    parseLookerFilters(lookFilters, advancedFilters)
+    buildPayload(lookFilters, columnSelections, advancedFilters, JOB_SPONSORSHIP_REPORT_TITLE),
+    parseLookerFilters(lookFilters, columnSelections, advancedFilters, JOB_SPONSORSHIP_REPORT_TITLE)
   );
 
   const columns = useMemo(() => {
+    if (!columnSelections?.dimensions || !columnSelections?.metrics) return []
+
+    const dimensions = columnSelections.dimensions.flatMap(item => item.options.map(opt => ({ label: opt.name, dataTargetKey: opt.key })))
+    const metrics = columnSelections.metrics.map(item => ({ label: item.name, dataTargetKey: item.key }))
+
     return [
-      ...JOB_SPONSORSHIP_TABLE_COLUMNS.dimensions.map((item) => ({
+      ...dimensions.map((item) => ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
         id: `${JSON.stringify(item)}`,
@@ -45,7 +51,7 @@ const JobSponsorshipReport = ({
         },
         sortingFn: "alphanumeric",
       })),
-      ...JOB_SPONSORSHIP_TABLE_COLUMNS.metrics.map((item, index) => ({
+      ...metrics.map((item, index) => ({
         header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
         accessorFn: (row) => row[item.dataTargetKey] || "",
         id: `${JSON.stringify(item)}`,
@@ -54,7 +60,7 @@ const JobSponsorshipReport = ({
         cell: (cell) => {
           const formatted = `${formatUAData({
             value: cell.getValue(),
-            column: JOB_SPONSORSHIP_TABLE_COLUMNS.metrics[index].label,
+            column: item.label,
             placeholder: "-",
             type: "standard",
           })}`;
