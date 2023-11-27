@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-export const MaintananceContainer = styled.div`
+export const MaintenanceContainer = styled.div`
   height: 100vh;
   width: 100vw;
   background: #FFFFFF;

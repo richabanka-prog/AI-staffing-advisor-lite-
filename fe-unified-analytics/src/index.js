@@ -5,7 +5,7 @@ import { BrowserTracing } from "@sentry/tracing";
 import { Replay } from "@sentry/browser"
 
 import App from "./App";
-import Maintanance from "./pages/Maintanance"
+import Maintenance from "./pages/Maintenance"
 import reportWebVitals from "./reportWebVitals";
 
 import { FontStyles, GlobalStyle } from "./styles/GlobalStyles";
@@ -38,7 +38,7 @@ root.render(
     <FontStyles />
     <GlobalStyle />
     {/* <App /> */}
-    <Maintanance />
+    <Maintenance />
   </>
 );
 
