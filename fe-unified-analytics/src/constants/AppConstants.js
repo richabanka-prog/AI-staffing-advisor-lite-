@@ -1353,7 +1353,7 @@ export const DASHBOARD_MAP = {
     filtersConfig: JOB_COMPENSATION_FILTER_CONFIG
   },
   sourceWise: {
-    title: "Source wise",
+    title: "Source wise distribution",
     dashboardKey: "sourceWise",
     filterConfigKey: "source^_wise",
     filtersConfig: SOURCE_WISE_FILTER_CONFIG
