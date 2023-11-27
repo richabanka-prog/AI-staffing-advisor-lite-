@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
+import Smartlook from 'smartlook-client'
 
 import ChartTooltip from "../../components/common/ChartTooltip";
 
@@ -37,6 +38,8 @@ import {
   CURRENCY_SIGN_TO_KEY_MAP,
   DATE_OPTIONS,
 } from "../../constants/AppConstants";
+
+Smartlook.init('325d1b57ffc83b274b1cba339d4060d2190b41a2')
 
 const TITLE = "Spend analysis";
 
@@ -224,40 +227,40 @@ const SpendTrends = ({ data: spendTrendData, appliedDateFilter }) => {
         },
         plotLines: shouldPlotBudget
           ? [
-              {
-                color: "#656565",
-                value: Number(budgetCap),
-                width: 2,
-              },
-            ]
+            {
+              color: "#656565",
+              value: Number(budgetCap),
+              width: 2,
+            },
+          ]
           : null,
         plotBands: shouldPlotBudget
           ? [
-              {
-                color: "rgba(210, 214, 220, 0.3)",
-                from: !!budgetCap ? budgetCap : Number.MAX_SAFE_INTEGER,
-                to: Number.MAX_SAFE_INTEGER,
-                zIndex: 4,
-                label: {
-                  text: !!budgetCap
-                    ? "Max Budget " +
-                      formatNumberThousandSeparated(
-                        budgetCap,
-                        CURRENCY_SIGN_TO_KEY_MAP[currencySign],
-                        "compact"
-                      )
-                    : "", // Content of the label.
-                  align: "left",
-                  style: {
-                    color: "#252F3F",
-                    fontWeight: "500",
-                    fontSize: "0.8rem",
-                    lineHeight: "1rem",
-                    marginLeft: "0.5rem",
-                  },
+            {
+              color: "rgba(210, 214, 220, 0.3)",
+              from: !!budgetCap ? budgetCap : Number.MAX_SAFE_INTEGER,
+              to: Number.MAX_SAFE_INTEGER,
+              zIndex: 4,
+              label: {
+                text: !!budgetCap
+                  ? "Max Budget " +
+                  formatNumberThousandSeparated(
+                    budgetCap,
+                    CURRENCY_SIGN_TO_KEY_MAP[currencySign],
+                    "compact"
+                  )
+                  : "", // Content of the label.
+                align: "left",
+                style: {
+                  color: "#252F3F",
+                  fontWeight: "500",
+                  fontSize: "0.8rem",
+                  lineHeight: "1rem",
+                  marginLeft: "0.5rem",
                 },
               },
-            ]
+            },
+          ]
           : null,
         minPadding: 0,
         maxPadding: 0,

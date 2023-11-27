@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
+import Smartlook from 'smartlook-client'
 
 import {
   GeographicDistributionContainer,
@@ -23,6 +24,8 @@ import Loader from "../../components/common/Loader";
 import EmptyText from "../../components/common/EmptyText";
 import TabFilter from "../../components/common/TabFilter";
 import DetailedInsights from "../../components/common/DetailedInsights";
+
+Smartlook.init('325d1b57ffc83b274b1cba339d4060d2190b41a2')
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: "auto",

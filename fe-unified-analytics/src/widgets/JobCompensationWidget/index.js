@@ -3,6 +3,7 @@ import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import HighchartsAccessibility from "highcharts/modules/accessibility";
 import HighchartsSankey from "highcharts/modules/sankey";
+import Smartlook from 'smartlook-client'
 
 import {
   JobCompensationContainer,
@@ -24,6 +25,8 @@ import DetailedInsights from "../../components/common/DetailedInsights";
 
 HighchartsAccessibility(Highcharts);
 HighchartsSankey(Highcharts);
+
+Smartlook.init('325d1b57ffc83b274b1cba339d4060d2190b41a2')
 
 const JobCompensation = ({ data, config, onViewMore }) => {
   const totalJobsData = getCompensationData(data?.[0], JOBS);

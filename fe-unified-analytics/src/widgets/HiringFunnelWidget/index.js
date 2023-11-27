@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
+import Smartlook from 'smartlook-client'
 
 import {
   HiringFunnelContainer,
@@ -26,6 +27,8 @@ import Title from "../../components/common/Title";
 import EmptyText from "../../components/common/EmptyText";
 import { DASHBOARD_MAP } from "../../constants/AppConstants";
 import DetailedInsights from "../../components/common/DetailedInsights";
+
+Smartlook.init('325d1b57ffc83b274b1cba339d4060d2190b41a2')
 
 const STATS_TITLE_STYLE = {
   overflow: 'hidden',

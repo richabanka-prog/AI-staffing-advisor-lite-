@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Highcharts from "highcharts";
 import variablePie from "highcharts/modules/variable-pie";
 import HighchartsReact from "highcharts-react-official";
+import Smartlook from 'smartlook-client'
 
 import {
   PublisherAnalysisContainer,
@@ -31,6 +32,8 @@ import EmptyText from "../../components/common/EmptyText";
 import { DASHBOARD_MAP } from "../../constants/AppConstants";
 import { getCurrencyKey } from "../../utils/helpers";
 import DetailedInsights from "../../components/common/DetailedInsights";
+
+Smartlook.init('325d1b57ffc83b274b1cba339d4060d2190b41a2')
 
 variablePie(Highcharts);
 
@@ -88,7 +91,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
 
   const chartOptions = useMemo(() => {
 
-    if(!data || data?.length === 0){
+    if (!data || data?.length === 0) {
       return null
     }
 
