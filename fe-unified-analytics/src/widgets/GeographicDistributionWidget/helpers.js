@@ -16,7 +16,7 @@ HSMap(Highcharts);
 const MIN_COLOR = "#E8E8E8";
 
 const CUSTOM_MAPS = {
-  "in": "https://code.highcharts.com/mapdata/countries/in/custom/in-all-disputed.topo.json",
+  "India": "https://code.highcharts.com/mapdata/countries/in/custom/in-all-disputed.topo.json",
   "United Kingdom": "https://code.highcharts.com/mapdata/countries/gb/custom/gb-countries.topo.json"
 }
 
@@ -54,6 +54,7 @@ const parseDataForCountry = (
           i.properties["woe-name"] === item[stateKey].value ||
           i.properties["woe-label"] === item[stateKey].value ||
           i.properties["alt-name"] === item[stateKey].value ||
+          i.properties["name"] === item[stateKey].value ||
           i.properties["hc-key"] === item[hcTargetKey][hcValueKey]
       );
       if (stateObj) {
@@ -64,6 +65,7 @@ const parseDataForCountry = (
               i.properties["woe-name"] === item[stateKey].value ||
               i.properties["woe-label"] === item[stateKey].value ||
               i.properties["alt-name"] === item[stateKey].value ||
+              i.properties["name"] === item[stateKey].value ||
               i.properties["hc-key"] ===
               item[hcTargetKey][hcValueKey]
           ).properties["hc-key"],
@@ -71,7 +73,7 @@ const parseDataForCountry = (
           color: item[targetKey][valueKey] === 0 ? MIN_COLOR : "",
         };
       }
-      console.log("state error", item[stateKey].value);
+      console.log("state error", item, stateObj);
       return {};
     });
 };

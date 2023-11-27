@@ -34,6 +34,7 @@ const MultiSelect = ({
   const wrapperRef = useRef(null);
 
   const handleOnChange = (option) => {
+    console.log("filter", option)
     if (option[displayKey] === "All") {
       const doesExist = selectedOptions.find(item => item[displayKey] === option[displayKey])
       if (!!doesExist) {
@@ -54,7 +55,7 @@ const MultiSelect = ({
   const handleSubmit = () => {
     const all = selectedOptions.find(item => item.name === "All")
     if (!!all) {
-      onSubmit([all])
+      onSubmit(options.filter(item => item.name !== "All"))
     } else {
       onSubmit(selectedOptions);
     }

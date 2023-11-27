@@ -1,4 +1,12 @@
-import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { DATE_OPTIONS, LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants";
+import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants";
+
+export const getModel = () => {
+  const model =
+    UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
+    UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.PRE_PROD];
+  return model;
+};
 
 export const getLookerFilteWithoutDashboardId = (lookerFilter) => {
   if (!lookerFilter) return {};

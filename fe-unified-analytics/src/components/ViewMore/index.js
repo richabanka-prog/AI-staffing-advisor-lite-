@@ -10,14 +10,12 @@ import JobCompare from '../JobCompare';
 import {
   LOOKER_FILTER_KEYS,
   HOME_ADVANCED_FILTERS,
-  UNIFIED_ANALYTICS_ORIGIN,
   HIRING_FUNNEL_CONFIG_HOME,
 } from "../../constants/AppConstants";
 
 import { parseFilterExpressions } from "../../utils/helpers"
 import { fetchReportsMetrics as fetchFilterData } from '../../helpers/commonHelper';
-import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants"
-import { getLookFilters, getLookerFilteWithoutDashboardId } from './helpers';
+import { getLookFilters, getLookerFilteWithoutDashboardId, getModel } from './helpers';
 
 const ViewMore = ({
   dashboards,
@@ -40,13 +38,6 @@ const ViewMore = ({
     console.log('view more dashboard setup done')
     setDashboard(d);
   }
-
-  const getModel = () => {
-    const model =
-      UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
-      UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
-    return model;
-  };
 
   const filterWidgetFilters = useMemo(() => {
     let filters = null;
@@ -115,12 +106,10 @@ const ViewMore = ({
     console.log("view more db", viewMoreDbId, lookerFilter)
     if (!!viewMoreDbId && !!lookerFilter && !dashboard) {
       const combined = advancedFilters?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, HOME_ADVANCED_FILTERS) }), {})
-      const isHiringFunnel = viewMoreDbId.includes("hiring_funnel")
       const initFilters = {
         ...getLookerFilteWithoutDashboardId(lookerFilter),
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: viewMoreDbId,
         ...combined,
-        ...(isHiringFunnel && { ...lookerFilters }),
       }
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
@@ -160,18 +149,20 @@ const ViewMore = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [viewMoreDbId, lookerFilter, advancedFilters, lookerFilters, dashboard])
+  }, [viewMoreDbId, lookerFilter, advancedFilters, dashboard])
 
   useEffect(() => {
-    if (!!dashboard && (!!lookerFilters || !!lookerFilter)) {
-      console.log("Updating filters", { ...lookerFilters, ...lookerFilter })
-      dashboard.updateFilters({
-        ...lookerFilters,
-        ...lookerFilter
-      })
-      dashboard.run()
+    if (isDbSetupDone) {
+      if (!!dashboard && (!!lookerFilters || !!lookerFilter)) {
+        console.log("Updating filters", { ...lookerFilters, ...lookerFilter })
+        dashboard.updateFilters({
+          ...lookerFilters,
+          ...lookerFilter
+        })
+        dashboard.run()
+      }
     }
-  }, [lookerFilters, dashboard, lookerFilter])
+  }, [lookerFilters, dashboard, lookerFilter, isDbSetupDone])
 
   useEffect(() => {
     function listener(event) {

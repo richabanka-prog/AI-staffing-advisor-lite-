@@ -92,7 +92,7 @@ const AdvancedFilters = ({
 
   const handleMultiselectSelection = (selections) => {
     const filterName = currentFilter.name
-    const entry = { key: filterName, matcher: "is", value: selections.map(item => item.value).join(",") }
+    const entry = { key: filterName, matcher: "is", value: selections.map(item => item.value).join(STRING_SEPARATOR) }
     const existing = selectedFilters.find(item => item.key === filterName)
     if (!!existing) {
       const index = selectedFilters.findIndex(item => item.key === filterName)
@@ -127,7 +127,7 @@ const AdvancedFilters = ({
     if (multiSelects?.length) {
       const multiSelectValue = multiSelects.reduce((acc, item) => {
         const entry = MULTISELECT_FILTERS.find(i => i.name === item.key)
-        const options = entry.options.filter(i => item.value.split(",").includes(i.value))
+        const options = entry.options.filter(i => item.value.split(STRING_SEPARATOR).includes(i.value))
         return {
           ...acc,
           ...{ [item.key]: options }
@@ -138,23 +138,6 @@ const AdvancedFilters = ({
       setMultiselectSelections([])
     }
   }, [value])
-
-  const filtersToDisplay = useMemo(() => {
-    const others = selectedFilters.filter(item => !MULTISELECT_FILTERS.find(i => i.name === item.key))
-    if (!Object.entries(multiselectSelections)?.length) {
-      return others
-    }
-
-    const entries = Object.entries(multiselectSelections).map(([key, value]) => ({
-      key,
-      matcher: "is",
-      value: value.map(item => item.name).join(STRING_SEPARATOR)
-    }))
-    return [
-      ...others,
-      ...entries
-    ]
-  }, [selectedFilters, multiselectSelections])
 
   useEffect(() => {
     const fetchData = async (search) => {
@@ -194,7 +177,7 @@ const AdvancedFilters = ({
       <Icon name="filter" alt="filter" className="FilterIcon" />
       <FilterContainer ref={containerRef}>
         {
-          filtersToDisplay?.map((item, index) => (
+          selectedFilters?.map((item, index) => (
             <FilterLabel
               key={item.key}
               label={`${item.key} ${item.matcher}`}
