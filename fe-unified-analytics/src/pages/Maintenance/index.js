@@ -11,8 +11,8 @@ import {
 import maintenance from "../../assets/icons/maintenance.svg"
 
 const ALERT_MESSSAGE = "woof!"
-const TITLE = "We're undergoing a bit of scheduled maintenance"
-const SUBTITLE = "Sorry for the inconvenience but we’re performing some maintenance at the moment."
+const TITLE = "Scheduled Maintenance in Progress"
+const SUBTITLE = "We're busy sprucing things up to bring you an even better experience. Thank you for your patience! We'll be back shortly."
 
 const Maintenance = () => {
   return (
