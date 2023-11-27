@@ -34,7 +34,6 @@ const MultiSelect = ({
   const wrapperRef = useRef(null);
 
   const handleOnChange = (option) => {
-    console.log("filter", option)
     if (option[displayKey] === "All") {
       const doesExist = selectedOptions.find(item => item[displayKey] === option[displayKey])
       if (!!doesExist) {
