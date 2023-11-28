@@ -1,6 +1,15 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
+export const ENTITY_PLURAL = {
+  'Category': 'categories',
+  'City': 'cities',
+  'Country': 'countries',
+  'State': 'states',
+  'Campaign': 'campaigns',
+  'Job group': 'job groups'
+}
+
 const getRangeData = (key, jobCompensationCompareData) =>
   key ? jobCompensationCompareData.map((obj) => obj[key]?.value) : [];
 

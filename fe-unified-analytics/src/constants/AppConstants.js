@@ -1026,6 +1026,11 @@ export const JOB_COMPENSATION_COMPARE_VIEW_MORE_CONFIG = {
   dimensionKey: 'inbound_norm_jobs.selected_dimension',
   dataColumns: [
     {
+      name: "Paying more than market",
+      color: "#64B4F6",
+      key: "inbound_norm_jobs.paying_more_than_market",
+    },
+    {
       name: "Normal range",
       color: "#87C88C",
       key: "inbound_norm_jobs.paying_in_range_of_market",
@@ -1034,11 +1039,6 @@ export const JOB_COMPENSATION_COMPARE_VIEW_MORE_CONFIG = {
       name: "Paying less than market",
       color: "#F8B788",
       key: "inbound_norm_jobs.paying_less_than_market",
-    },
-    {
-      name: "Paying more than market",
-      color: "#64B4F6",
-      key: "inbound_norm_jobs.paying_more_than_market",
     },
     {
       name: "No salary data",
@@ -1075,6 +1075,11 @@ export const JOB_COMPENSATION_COMPENSATION_VS_PERFORMANCE_VIEW_MORE_CONFIG = {
   filterValueKey: 'value',
   legends: [
     {
+      name: "Paying more than market",
+      color: "#64B4F6",
+      key: "inbound_norm_jobs_and_stats.paying_more_than_market",
+    },
+    {
       name: "Normal range",
       color: "#87C88C",
       key: "inbound_norm_jobs_and_stats.paying_in_range_of_market",
@@ -1083,11 +1088,6 @@ export const JOB_COMPENSATION_COMPENSATION_VS_PERFORMANCE_VIEW_MORE_CONFIG = {
       name: "Paying less than market",
       color: "#F8B788",
       key: "inbound_norm_jobs_and_stats.paying_less_than_market",
-    },
-    {
-      name: "Paying more than market",
-      color: "#64B4F6",
-      key: "inbound_norm_jobs_and_stats.paying_more_than_market",
     },
     {
       name: "No salary data",
