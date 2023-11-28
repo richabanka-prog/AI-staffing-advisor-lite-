@@ -82,12 +82,12 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
   }, [config?.options, compareOption]);
 
   useEffect(() => {
-    if (!!data?.length && !!filter) {
+    if (!!data?.length && !!filter && !initialDropdownSelectedOption) {
       setInitialDropdownSelectedOption(
         getInitialDropdownSelectedOption(data, config)
       );
     }
-  }, [config, data, filter]);
+  }, [config, data, filter, initialDropdownSelectedOption]);
 
   const chartOptions = useMemo(() => {
 

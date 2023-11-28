@@ -36,6 +36,8 @@ const JobCompensationCompareWidget = ({
     return null;
   }, [config, jobCompensationCompareData]);
 
+  console.log('chartOptions', chartOptions)
+
   return (
     <JobCompensationCompareContainer>
       <HeaderContainer>
