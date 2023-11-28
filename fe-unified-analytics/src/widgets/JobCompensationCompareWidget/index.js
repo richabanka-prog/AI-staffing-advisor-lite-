@@ -43,7 +43,7 @@ const JobCompensationCompareWidget = ({
         {!!chartOptions && (
           <SubText>
             Job compensation variations across{" "}
-            {filters && filters[0] && filters[0].toLowerCase()}, revealing
+            {filters.entity.toLowerCase()}, revealing
             salary trends and potential inequalities.
           </SubText>
         )}
