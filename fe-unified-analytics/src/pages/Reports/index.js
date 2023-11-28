@@ -242,12 +242,16 @@ const Reports = ({
     let dimensions = config.DIMENSIONS
     if (!!config.PREFIX) {
       if (!!Object.entries(cifFields || {})?.length) {
-        const cifs = Object.entries(cifFields).map(([key, value]) => ({ id: key, name: key, key: `${config.PREFIX}_${value.split("cif")[1]}`, filterKey: `${config.PREFIX}${value.split("cif")[1]}` }))
+        const cifs = Object.entries(cifFields).map(([key, value]) => ({
+          name: key,
+          key: `${config.PREFIX}_${value.split("cif")[1]}`,
+          columnFilterKey: `${config.PREFIX}${value.split("cif")[1]}`
+        }))
         const jobAdditonalFields = {
           title: "Job additional nodes",
           options: cifs
         }
-        dimensions = [...dimensions.slice(0, config.SLICE_COUNT), jobAdditonalFields, ...dimensions.slice(config.SLICE_COUNT)]
+        dimensions = [...dimensions.slice(0, config.JOB_NODES_LOCATION), jobAdditonalFields, ...dimensions.slice(config.JOB_NODES_LOCATION)]
       }
     }
     if (showPublisherFilter) {
@@ -311,7 +315,7 @@ const Reports = ({
     if (config.DIMENSIONS) {
       jobFilters = [
         ...jobFilters,
-        ...getDimensionFilters(config.DIMENSIONS, selectedTab === EVENT_REPORT_TITLE ? 0 : 3).map(item => ({ ...item, key: item.name, filter: item.field, parseKey: item.name }))
+        ...getDimensionFilters(config.DIMENSIONS, selectedTab === EVENT_REPORT_TITLE ? 0 : 3, showPublisherFilter).map(item => ({ ...item, key: item.name, filter: item.field, parseKey: item.name }))
       ]
     }
     if (!!cifs?.length) {

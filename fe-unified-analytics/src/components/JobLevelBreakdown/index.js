@@ -27,12 +27,15 @@ import {
 } from "../../constants/ReportsConstants"
 import { useFetchCIFFields, useFetchJobPerformanceData, useFetchJobPerformanceMetrics } from '../../api/reports';
 import { formatNumberThousandSeparated, formatUAData, parseCurrency, parseFilterExpressions } from "../../utils/helpers"
-import { getJobFields, parseLookerFilters as parseJobLookerFilters, buildJobPayload, withAdvancedFilters } from './helpers';
-import { parseColumnSelected, parseMetrics } from '../../pages/Reports/helpers';
 import {
+  getJobFields,
+  parseLookerFilters as parseJobLookerFilters,
+  buildJobPayload,
+  withAdvancedFilters,
   buildJobMetricsPayload as buildMetricPayload,
-  parseLookerFilters as parseLookerFiltersForMetric,
-} from "../MainApp/helpers"
+  parseJobLookerFilters as parseLookerFiltersForMetric,
+} from './helpers';
+import { parseColumnSelected, parseMetrics } from '../../pages/Reports/helpers';
 import Modal from '../common/Modal';
 import ColumnSelection from '../ColumnSelection';
 import { Pagination } from '../common';

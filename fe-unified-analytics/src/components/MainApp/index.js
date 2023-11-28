@@ -73,23 +73,6 @@ function MainApp() {
   const [exchangeVisibility, setExchangeVisibility] = useState(EXCHANGE_VISIBILITY.NA);
   const [jobGroupDetails, setJobGroupDetails] = useState(null)
 
-  // useFetchCampaignPerformanceMetrics(
-  //   buildCampaignMetricsPayload(lookerFilter),
-  //   parseLookerFilters(lookerFilter)
-  // );
-  // useFetchJobPerformanceMetrics(
-  //   buildJobMetricsPayload(lookerFilter),
-  //   parseLookerFilters(lookerFilter)
-  // );
-  // useFetchCampaignPerformanceData(
-  //   buildCampaignPerformancePayload(lookerFilter),
-  //   parseLookerFiltersCampaign(lookerFilter)
-  // );
-  // useFetchJobPerformanceData(
-  //   buildJobPerformancePayload(lookerFilter),
-  //   parseLookerFiltersJob(lookerFilter)
-  // );
-
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
   const {

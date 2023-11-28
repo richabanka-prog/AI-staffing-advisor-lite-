@@ -125,7 +125,7 @@ export const EXPANSIONS_ADVANCED_FILTERS = [
 export const EVENT_ADVANCED_FILTERS = [
   { name: "Campaign name", field: "campaign_info.campaign_name" },
   { name: "Job group name", field: "jg_info.job_group_name" },
-  { name: "Publisher name", field: `${EVENT_VIEW}.publisher_name` },
+  // { name: "Publisher name", field: `${EVENT_VIEW}.publisher_name` },
   { name: "Publisher type", field: `${EVENT_VIEW}.publisher_bid_type` },
 ];
 
@@ -787,7 +787,7 @@ export const REPORTS_CONFIG_MAP = {
     DIMENSIONS: JOB_PERFORMANCE_DIMENSION_GROUPS,
     METRICS: JOB_PERFORMANCE_METRIC_GROUPS,
     PREFIX: "job_performance.cif",
-    SLICE_COUNT: 3,
+    JOB_NODES_LOCATION: 3,
     ADDITIONAL_FIELDS_IN_DOWNLOAD: [`${JOB_PERFORMANCE_VIEW}.currency`],
     ADDITIONAL_FIELDS_IN_API: [`${JOB_PERFORMANCE_VIEW}.currency`],
     ADDITIONAL_ADVANCED_FILTERS: true,
@@ -814,7 +814,7 @@ export const REPORTS_CONFIG_MAP = {
     DIMENSIONS: EXPANSIONS_DIMENSION_GROUPS,
     METRICS: EXPANSIONS_METRIC_GROUPS,
     PREFIX: "expansion_report.cif",
-    SLICE_COUNT: 3,
+    JOB_NODES_LOCATION: 3,
     ADDITIONAL_FIELDS_IN_DOWNLOAD: [`${EXPANSIONS_VIEW}.currency`],
     ADDITIONAL_FIELDS_IN_API: [`${EXPANSIONS_VIEW}.currency`],
     ADDITIONAL_ADVANCED_FILTERS: true,
@@ -829,11 +829,11 @@ export const REPORTS_CONFIG_MAP = {
     DIMENSIONS: EVENT_DIMENSION_GROUPS,
     METRICS: EVENT_METRIC_GROUPS,
     PREFIX: "ip_report.cif",
-    SLICE_COUNT: 2,
+    JOB_NODES_LOCATION: 1,
     ADDITIONAL_FIELDS_IN_DOWNLOAD: [`${EVENT_VIEW}.currency`],
     ADDITIONAL_FIELDS_IN_API: [`${EVENT_VIEW}.currency`],
     ADDITIONAL_ADVANCED_FILTERS: true,
     SORTS: [`${EVENT_VIEW}.event_timestamp_time desc`],
-    JOB_ADDITIONAL_NODE_INDEX: 2
+    JOB_ADDITIONAL_NODE_INDEX: 1
   }
 }

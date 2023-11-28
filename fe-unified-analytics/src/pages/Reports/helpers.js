@@ -104,11 +104,17 @@ export const getCurrentFormattedDate = () => {
   return `${day}-${month}-${year}`;
 }
 
-export const getDimensionFilters = (options, slice = 0) => {
+export const getDimensionFilters = (options, slice = 0, showPublisherFilter) => {
   const filters = slice ? options.slice(0, slice) : options
   return filters
     .flatMap(item => item.options)
-    .map(item => ({ ...item, id: JSON.stringify(item), name: item.name, enabled: true, field: item.key }))
+    .map(item => ({
+      ...item,
+      id: JSON.stringify(item),
+      name: item.name,
+      enabled: item.name.toLocaleLowerCase().startsWith("publisher") ? showPublisherFilter : true,
+      field: item.key
+    }))
 }
 
 export const parseColumnSelected = (data, selected, type = "dimensions") => {

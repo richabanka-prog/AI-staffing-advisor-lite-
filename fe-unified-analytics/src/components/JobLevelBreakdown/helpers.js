@@ -111,5 +111,44 @@ export const buildJobPayload = (filters, columns, advancedFilters) => {
     "cache": true
   }
   return payload
-
 }
+
+export const parseJobLookerFilters = (filters) => {
+  if (!filters) return null
+  const payload = {
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
+    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
+    [LOOKER_FILTER_KEYS.DATE]: filters?.[LOOKER_FILTER_KEYS.DATE] || "this month",
+    [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] || "",
+  }
+  return payload
+}
+
+export const buildJobMetricsPayload = (filters) => ({
+  "model": getModel(),
+  "view": JOB_PERFORMANCE_VIEW,
+  "fields": [
+    "job_performance.conversion_type",
+    "job_performance.conversion"
+  ],
+  "pivots": null,
+  "fill_fields": null,
+  "filters": {
+    [JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+    [JOB_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+    [JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID]: filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
+    [JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID]: filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
+    [JOB_PERFORMANCE_GLOBAL_FILTERS.DATE]: filters?.[LOOKER_FILTER_KEYS.DATE] || "this month",
+    [JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE]: filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] || "",
+    "job_performance.conversion_type": "{{ _user_attributes['conversion_type_filter'] }}"
+  },
+  "sorts": [],
+  "limit": "100",
+  "column_limit": "100",
+  "total": false,
+  "row_total": null,
+  "subtotals": null,
+  "cache": true
+})

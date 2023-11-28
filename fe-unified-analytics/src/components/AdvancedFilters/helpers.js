@@ -16,36 +16,6 @@ const getModel = () => {
   return model;
 }
 
-export const buildPayload = ({
-  filters, view, parserMap, field, filterKey, term
-}) => {
-  if (!filters) return filters
-
-  const payload = {
-    "model": getModel(),
-    "view": view,
-    "pivots": null,
-    "filters": {
-      [parserMap.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
-      [parserMap.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
-      [parserMap.CAMPAIGN_ID]: filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
-      [parserMap.JOB_GROUP_ID]: filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
-      [parserMap.DATE]: filters?.[LOOKER_FILTER_KEYS.DATE] || "this month",
-      [filterKey]: `%${term}%`
-    },
-    "fill_fields": null,
-    "limit": "25",
-    "sorts": null,
-    "column_limit": "100",
-    "total": false,
-    "row_total": null,
-    "subtotals": null,
-    "fields": [field],
-    "cache": true
-  }
-  return payload
-}
-
 export const parseSuggestions = (suggestions, field) => {
   return suggestions?.map(item => item[field])
 }
