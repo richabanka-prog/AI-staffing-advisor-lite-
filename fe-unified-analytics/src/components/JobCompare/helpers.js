@@ -1,3 +1,5 @@
+import { CURRENCY_KEY_TO_SIGN_MAP } from "../../constants/AppConstants";
+
 export const getChartDataOptions = ({
   value,
   currency,
@@ -121,7 +123,7 @@ export const getChartDataOptions = ({
             suffix = "K";
           }
 
-          return currency + Math.trunc(value) + suffix;
+          return CURRENCY_KEY_TO_SIGN_MAP[currency] + Math.trunc(value) + suffix;
         },
       },
     },

@@ -1,4 +1,4 @@
-import styled, { css } from "styled-components";
+import styled from "styled-components";
 
 export const NavButtonContainer = styled.div`
   font-size: 0.9rem;

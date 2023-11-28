@@ -42,8 +42,9 @@ const JobCompensationCompareWidget = ({
         {config?.showTitle && <Title text={getTitle(config, filters)} />}
         {!!chartOptions && (
           <SubText>
-            Job compensation variations across categories, revealing salary
-            trends and potential inequalities.
+            Job compensation variations across{" "}
+            {filters && filters[0] && filters[0].toLowerCase()}, revealing
+            salary trends and potential inequalities.
           </SubText>
         )}
       </HeaderContainer>

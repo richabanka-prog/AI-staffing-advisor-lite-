@@ -22,6 +22,7 @@ import {
   getLegends,
   parseData,
   generateCircles,
+  getCurrencyKey,
 } from "./helpers";
 
 import Title from "../../components/common/Title";
@@ -30,7 +31,6 @@ import Tooltip from "../../components/common/Tooltip";
 import EmptyText from "../../components/common/EmptyText";
 
 import { DASHBOARD_MAP } from "../../constants/AppConstants";
-import { getCurrencyKey } from "../../utils/helpers";
 import DetailedInsights from "../../components/common/DetailedInsights";
 
 Smartlook.init('325d1b57ffc83b274b1cba339d4060d2190b41a2')

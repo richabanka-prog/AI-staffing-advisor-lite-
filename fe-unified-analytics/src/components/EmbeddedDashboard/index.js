@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { LookerEmbedSDK } from "@looker/embed-sdk";
 
-import { LOOKER_FILTER_KEYS, HOME_ADVANCED_FILTERS, LOOKER_FILTER_INITIAL_VALUES } from "../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS, LOOKER_FILTER_INITIAL_VALUES } from "../../constants/AppConstants";
 import { parseFilterExpressions } from "../../utils/helpers"
 
 const updateStatus = (selector, state) => {

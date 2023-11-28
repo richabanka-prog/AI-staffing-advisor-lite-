@@ -1,11 +1,30 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-
 import ChartTooltip from "../../components/common/ChartTooltip";
+
 import { formatUAData } from "../../utils/helpers";
+
+import { CURRENCY_KEYS, CURRENCY_SIGN_TO_KEY_MAP } from "../../constants/AppConstants";
+
 import { Circle } from "./styles";
 
 const COLORS = ["#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
+
+export const getCurrencyKey = (data) => {
+  if (!data || data.length === 0) {
+    return CURRENCY_KEYS.DOLLAR;
+  }
+
+  const firstDataObj = data[data.length-1];
+
+  for (const key in firstDataObj) {
+    if (key.endsWith("currency") && firstDataObj[key].value) {
+      return CURRENCY_SIGN_TO_KEY_MAP[firstDataObj[key].value];
+    }
+  }
+  return CURRENCY_KEYS.DOLLAR;
+};
+
 
 export const isNullData = (data, key) => {
   if (!data || data.length === 0) {

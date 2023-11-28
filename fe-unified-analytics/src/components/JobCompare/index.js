@@ -4,7 +4,6 @@ import HighchartsReact from "highcharts-react-official";
 import HCBellcurve from "highcharts/modules/histogram-bellcurve";
 
 import { formatNumberThousandSeparated } from "../../utils/helpers";
-import { CURRENCY_SIGN_TO_KEY_MAP } from "../../constants/AppConstants";
 
 import Modal from "../common/Modal";
 import Dialog from "../common/Dialog";
@@ -19,8 +18,10 @@ const JobCompare = ({ modalData, onClose }) => {
   const avgMedianCompensation =
     row["inbound_norm_jobs.avg_median_market_rate"]["value"];
   const job = row["inbound_norm_jobs.job_title"]["value"];
-  const avgMinMarketCompensation = row["inbound_norm_jobs.avg_min_market_rate"]["value"];;
-  const avgMaxMarketCompensation = row["inbound_norm_jobs.avg_max_market_rate"]["value"];;
+  const avgMinMarketCompensation =
+    row["inbound_norm_jobs.avg_min_market_rate"]["value"];
+  const avgMaxMarketCompensation =
+    row["inbound_norm_jobs.avg_max_market_rate"]["value"];
   const subText = (
     <div
       style={{
@@ -33,16 +34,9 @@ const JobCompare = ({ modalData, onClose }) => {
       }}
     >
       Typical compensation ranges from{" "}
-      {formatNumberThousandSeparated(
-        avgMinMarketCompensation,
-        CURRENCY_SIGN_TO_KEY_MAP[currency]
-      )}{" "}
-      to{" "}
-      {formatNumberThousandSeparated(
-        avgMaxMarketCompensation,
-        CURRENCY_SIGN_TO_KEY_MAP[currency]
-      )}{" "}
-      for <span style={{ fontWeight: 600 }}>{job}</span> job
+      {formatNumberThousandSeparated(avgMinMarketCompensation, currency)} to{" "}
+      {formatNumberThousandSeparated(avgMaxMarketCompensation, currency)} for{" "}
+      <span style={{ fontWeight: 600 }}>{job}</span> job
     </div>
   );
 
@@ -72,7 +66,7 @@ const JobCompare = ({ modalData, onClose }) => {
           width: "1000px",
           height: "550px",
           minWidth: "1000px",
-          borderRadius: "0.4rem"
+          borderRadius: "0.4rem",
         }}
       >
         <div>{subText}</div>

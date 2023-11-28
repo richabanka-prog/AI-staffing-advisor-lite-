@@ -16,7 +16,6 @@ import {
   Option,
   SearchInput,
   TitleText,
-  SearchImg,
   DropdownSubText,
   EmptySearchResult,
   OptionText,

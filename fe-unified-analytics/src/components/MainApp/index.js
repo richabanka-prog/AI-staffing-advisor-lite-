@@ -26,15 +26,8 @@ import {
 } from "./styles";
 
 import {
-  buildCampaignMetricsPayload,
-  buildCampaignPerformancePayload,
-  buildJobMetricsPayload,
-  buildJobPerformancePayload,
   getEntityCountPayload,
   getPageType,
-  parseLookerFilters,
-  parseLookerFiltersJob,
-  parseLookerFiltersCampaign,
   getTokenExpirationTime,
   JOB_OPTIONS
 } from "./helpers";
@@ -43,18 +36,11 @@ import {
   CURRENCY_KEYS,
   LOOKER_FILTER_INITIAL_VALUES,
   EXCHANGE_VISIBILITY,
-  JOB_COMPENSATION_CONFIG_HOME,
-  DASHBOARD_MAP,
 } from "../../constants/AppConstants";
 import { saveLookerAccessToken, getLookerAccessToken } from "../../helpers/authHelper";
 import {
-  useFetchCampaignPerformanceData,
-  useFetchCampaignPerformanceMetrics,
-  useFetchJobPerformanceData,
-  useFetchJobPerformanceMetrics,
   useFetchCIFFields
 } from "../../api/reports";
-import ViewMore from "../ViewMore";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)

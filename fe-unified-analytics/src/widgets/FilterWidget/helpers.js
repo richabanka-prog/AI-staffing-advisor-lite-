@@ -30,7 +30,7 @@ export const filterSourceWiseData = (data, filter, config, groupName) => {
     options = group.options.filter(item => !JOVEO_FILTERS.includes(item.displayValue))
   }
   const grouped = data.filter(item => {
-    if (item["filter_data.attribute_group"] != groupName) return true
+    if (item["filter_data.attribute_group"] !== groupName) return true
     return !!options.find(opt => opt.displayValue === item["filter_data.attributes"])
   })
   return grouped
