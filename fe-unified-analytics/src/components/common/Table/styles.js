@@ -51,8 +51,9 @@ export const Table = styled.div`
     color: #6b7280;
     font-size: 0.9rem;
     font-weight: 500;
-    white-space: nowrap;
+    /* white-space: nowrap; */
     text-transform: capitalize;
+    word-break: auto-phrase;
 
     &::first-letter {
       text-transform: uppercase;

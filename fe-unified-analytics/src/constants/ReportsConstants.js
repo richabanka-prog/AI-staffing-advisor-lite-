@@ -107,7 +107,7 @@ export const JOB_PERFORMANCE_ADVANCED_FILTERS = [
   { name: "Job group name", field: "jg_info.job_group_name" },
   { name: "Publisher name", field: `${JOB_PERFORMANCE_VIEW}.publisher_name` },
   { name: "Publisher type", field: `${JOB_PERFORMANCE_VIEW}.publisher_bid_type` },
-  { name: "Expansions", field: `${JOB_PERFORMANCE_VIEW}.is_job_expanded` },
+  { name: "Expansion status", field: `${JOB_PERFORMANCE_VIEW}.is_job_expanded` },
 ]
 
 export const JOB_SPONSORSHIP_ADVANCED_FILTERS = [
@@ -438,8 +438,6 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
       { name: "Foreign clicks", key: "job_performance.foreign_clicks" },
       { name: "Bot clicks", key: "job_performance.bot_clicks" },
       { name: "Duplicate clicks", key: "job_performance.duplicate_clicks" },
-      // { name: "Total clicks", key: "job_performance.total_clicks" },
-      // { name: "Total bot clicks", key: "job_performance.total_bot_clicks" },
     ]
   },
   {
@@ -450,8 +448,6 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
       { name: "CTA", key: "job_performance.CTA" },
       { name: "Apply starts", key: "job_performance.apply_starts" },
       { name: "Average Apply Time (Minute)", key: "job_performance.avg_apply_duration" },
-      // { name: "Total applies", key: "job_performance.total_applies" },
-      // { name: "Total apply starts", key: "job_performance.total_applies_starts" },
     ]
   },
   {

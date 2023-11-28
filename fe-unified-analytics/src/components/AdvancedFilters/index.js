@@ -37,7 +37,7 @@ const MULTISELECT_FILTERS = [
     options: PUBLISHER_TYPES
   },
   {
-    name: "Expansions",
+    name: "Expansion status",
     placeholder: "Search expansions",
     options: EXPANSIONS_TYPES
   }
