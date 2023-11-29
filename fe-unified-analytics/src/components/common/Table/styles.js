@@ -43,7 +43,7 @@ export const Table = styled.div`
     padding: 0.7rem 0.5rem 0.7rem 1.4rem;
     min-width: 8rem;
     max-width: 20rem;
-    word-break: break-all;
+    word-break: break-word;
   }
 
   td:last-child {

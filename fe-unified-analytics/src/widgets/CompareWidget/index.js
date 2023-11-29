@@ -184,7 +184,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
         ) : null}
       </TextContainer>
       {!!chartOptions && (
-        <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+        <HighchartsReact highcharts={Highcharts} options={chartOptions} immutable />
       )}
     </CompareContainer>
   );
