@@ -22,6 +22,7 @@ const ViewMore = ({
   dbDetails,
   lookerFilter,
   advancedFilters,
+  advancedFilterOptions,
   isFullPage = false,
   loaderContainerStyle = {}
 }) => {
@@ -105,7 +106,7 @@ const ViewMore = ({
   useEffect(() => {
     console.log("view more db", viewMoreDbId, lookerFilter)
     if (!!viewMoreDbId && !!lookerFilter && !dashboard) {
-      const combined = advancedFilters?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, HOME_ADVANCED_FILTERS) }), {})
+      const combined = advancedFilters?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, advancedFilterOptions) }), {})
       const initFilters = {
         ...getLookerFilteWithoutDashboardId(lookerFilter),
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: viewMoreDbId,
@@ -149,7 +150,7 @@ const ViewMore = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [viewMoreDbId, lookerFilter, advancedFilters, dashboard])
+  }, [viewMoreDbId, lookerFilter, advancedFilters, dashboard, advancedFilterOptions])
 
   useEffect(() => {
     if (isDbSetupDone) {
@@ -207,7 +208,7 @@ const ViewMore = ({
   })()
 
   return (
-    <ViewMoreContainer>
+    <ViewMoreContainer isFullPage={isFullPage}>
       <FilterContainer isFullPage={isFullPage} setupDone={!isFilterDataLoading}>
         {!!filterData && !isFilterDataLoading && (
           <FilterWidget

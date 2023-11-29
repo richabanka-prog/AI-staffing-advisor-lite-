@@ -4,23 +4,13 @@ export const ViewMoreContainer = styled.div`
   position: relative;
   display: flex;
   background: #f5f5f5;
-  height: calc(100vh - 6rem);
+  height: ${props => props.isFullPage ? "calc(100vh - 12rem)" : "calc(100vh - 6rem)"};
 
   .view-more-db-iframe {
     height: calc(100vh - 4rem);
     width: calc(100% + 4rem);
     margin: 0 0 0 -2rem;
     background: #f5f5f5;
-  }
-
-  .view-more-filter-db {
-    height: 100%;
-    width: 100%;
-  }
-
-  .view-more-filter-iframe {
-    height: 100%;
-    width: 100%;
   }
 
   @media only screen and (max-width: 960px) {
@@ -66,7 +56,7 @@ export const FilterContainer = styled.div`
   top: 0.5rem;
   left: 1.2rem;
   width: ${(props) => (props.isFullPage ? "15%" : "20%")};
-  height: 100%;
+  height: ${props => props.isFullPage ? "calc(100% - 0.5rem)" : "100%"};
   border: ${(props) => (props.setupDone ? "1px solid #E2E8F0" : "none")};
   border-radius: 6px;
   overflow: hidden;

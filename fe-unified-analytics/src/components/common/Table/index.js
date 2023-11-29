@@ -12,11 +12,11 @@ const Table = ({ data, columns, fillEmptyRows = false, maxRows = 10 }) => (
           {columns.map((column, i) => {
             const key = !!column ? i : column;
             return typeof column === "string" && !!column ? (
-              <td className="col-head" key={key}>
+              <th key={key}>
                 <span className="Table__title">{column}</span>
-              </td>
+              </th>
             ) : (
-              <td key={key}>{column}</td>
+              <th key={key}>{column}</th>
             );
           })}
         </tr>
@@ -28,7 +28,7 @@ const Table = ({ data, columns, fillEmptyRows = false, maxRows = 10 }) => (
               {elements.map(({ id: uuid, element }) => (
                 <td key={uuid}>
                   {typeof element === "string" ||
-                  typeof element === "number" ? (
+                    typeof element === "number" ? (
                     <span className="Table__text">{element}</span>
                   ) : (
                     element

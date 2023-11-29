@@ -1,6 +1,7 @@
 import styled from 'styled-components'
 
 export const ReportsContainer = styled.div`
+  height: calc(100vh - 4rem);
 
   .ColumnSelectionModal {
     display: flex;
@@ -71,12 +72,12 @@ export const Content = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  /* overflow-y: scroll; */
-  overflow: visible;
+  height: calc(100vh - 6rem);
+  overflow: auto;
 `
 export const WidgetContainer = styled.div`
-  height: calc(100vh - 16rem);
   overflow-y: scroll;
+  flex: 1 1 auto;
 `
 export const ReportsTableContainer = styled.div`
   height: 100%;
@@ -119,7 +120,12 @@ export const TabContainer = styled.div`
     text-decoration: none;
   }
 `;
-
+export const DownloadContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 3rem;
+`
 export const DownloadReport = styled.button`
   background-color: #283593;
   border: none;
@@ -128,7 +134,6 @@ export const DownloadReport = styled.button`
   padding: 0.6rem 1.25rem;
   justify-content: center;
   align-items: center;
-  align-self: flex-end;
   cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
   transition: all 0.3s ease;
 

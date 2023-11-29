@@ -25,7 +25,8 @@ import {
   Content,
   WidgetContainer,
   TabContainer,
-  DownloadReport
+  DownloadReport,
+  DownloadContainer
 } from './styles'
 
 import CampaignPerformanceReport from './CampaignPerformance';
@@ -277,6 +278,7 @@ const Reports = ({
         }
       })
       const defaultDimensions = REPORTS_CONFIG_MAP[selectedTab].DEFAULT_COLUMNS.dimensions
+        .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? showPublisherFilter : true)
 
       return {
         dimensions: defaultDimensions,
@@ -289,7 +291,7 @@ const Reports = ({
       dimensions: selectedDimensions,
       metrics: selectedMetrics
     }
-  }, [columnSelections, selectedTab, dimensions, getColumnMetrics])
+  }, [columnSelections, selectedTab, dimensions, getColumnMetrics, showPublisherFilter])
 
   const colselections = useMemo(() => {
     if (!columnsSelected) return null
@@ -552,12 +554,14 @@ const Reports = ({
         </WidgetContainer>
         {
           !isLoading && (
-            <DownloadReport
-              onClick={handleReportDownload}
-              disabled={isLoading || isDownloadingReport}
-            >
-              {getDownloadButtonText(isDownloadingReport)}
-            </DownloadReport>
+            <DownloadContainer>
+              <DownloadReport
+                onClick={handleReportDownload}
+                disabled={isLoading || isDownloadingReport}
+              >
+                {getDownloadButtonText(isDownloadingReport)}
+              </DownloadReport>
+            </DownloadContainer>
           )
         }
       </Content>

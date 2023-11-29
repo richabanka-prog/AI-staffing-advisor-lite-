@@ -21,6 +21,22 @@ export const Table = styled.div`
     }
   }
 
+  th {
+    border: 1px solid #edf2f7;
+    text-align: left;
+    padding: 0.7rem 0.5rem 0.7rem 1.4rem;
+    min-width: 8rem;
+    max-width: 20rem;
+    word-break: break-word;
+    /* white-space: nowrap; */
+    /* text-overflow: clip; */
+    overflow-wrap: break-word;
+  }
+
+  th:last-child {
+    padding-right: 1.3rem;
+  }
+
   td {
     border: 1px solid #edf2f7;
     text-align: left;
@@ -53,7 +69,7 @@ export const Table = styled.div`
     font-weight: 500;
     /* white-space: nowrap; */
     text-transform: capitalize;
-    word-break: auto-phrase;
+    /* word-break: auto-phrase; */
 
     &::first-letter {
       text-transform: uppercase;

@@ -273,6 +273,7 @@ function Analytics({
               dashboards={dashboards}
               lookerFilter={lookerFilter}
               advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
             />
           </Dialog>
         </Modal>
