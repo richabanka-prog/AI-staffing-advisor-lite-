@@ -85,7 +85,7 @@ const getColumnHead = (filters, column) => {
   };
 };
 
-const getColumnHeadType = (column, config, data) => {
+const getColumnDetails = (column, config, data) => {
   if (config?.titleKey) {
     if (column?.type === "number") {
       const unit = config?.units?.find((unit) =>
@@ -94,12 +94,12 @@ const getColumnHeadType = (column, config, data) => {
           .startsWith(unit.name.toLocaleLowerCase())
       );
       if (!!unit) {
-        return unit.type;
+        return { type: unit.type, label: unit.name };
       }
-      return "number";
+      return { type: "number" };
     }
   }
-  return column?.type;
+  return { type: column?.type };
 };
 
 const getSortedData = (unsortedData, sortOrder) => {
@@ -169,7 +169,7 @@ const TableWidget = ({
         dataTargetKey: item.dataTargetKey,
         dataValueKey: item.dataValueKey,
         applyPrefix: item.applyPrefix,
-        type: getColumnHeadType(item, config, data),
+        ...getColumnDetails(item, config, data),
       }));
     }
     if (config?.dynamicRows && !config?.columns?.length) {
@@ -265,13 +265,11 @@ const TableWidget = ({
     if (!!type) {
       switch (type) {
         case "currency": {
-          formatted = formatNumberThousandSeparated(
-            value,
-            currency,
-            "standard",
-            !titleUnit ? 0 : null,
-            !titleUnit ? 0 : null
-          )
+          if (title.toLocaleLowerCase() === "spend" || column?.label?.toLocaleLowerCase() === "spend") {
+            formatted = formatNumberThousandSeparated(value, currency, "standard", 0, 0)
+          } else {
+            formatted = formatNumberThousandSeparated(value, currency, "standard")
+          }
           break;
         }
         case "percentage": {

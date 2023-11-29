@@ -78,11 +78,6 @@ looker.plugins.visualizations.add({
 
     console.log("filters in table widget", filters);
 
-    let labels = null;
-    if (!!queryResponse?.fields?.measures) {
-      labels = queryResponse.fields.measures.map((item) => item?.label);
-    }
-
     const sortOrder = queryResponse?.applied_filters?.[
       "view_more_hiring_funnel.sort_order"
     ]?.value
@@ -90,9 +85,6 @@ looker.plugins.visualizations.add({
         ?.value
       : null;
 
-
-    console.log("labels in table widget", labels);
-    // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "calc(100% + 1.3rem)", margin: "-0.65rem" }}>
         <FontStyles />
@@ -102,7 +94,6 @@ looker.plugins.visualizations.add({
           config={configs}
           sortOrder={sortOrder}
           filters={filters}
-          labels={labels}
           onClickJobCompareLink={onClickJobCompareLink}
         />
       </div>,
