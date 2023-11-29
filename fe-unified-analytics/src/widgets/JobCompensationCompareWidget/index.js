@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Highcharts from "highcharts/highstock";
 import HighchartsReact from "highcharts-react-official";
 
@@ -28,15 +28,16 @@ const JobCompensationCompareWidget = ({
   config,
   filters,
 }) => {
-  const chartOptions = useMemo(() => {
+  const [chartOptions, setChartOptions] = useState(null);
+
+  useEffect(() => {
+    setChartOptions(null);
     if (!!jobCompensationCompareData?.length) {
       const options = constructChartOptions(jobCompensationCompareData, config);
-      return options;
+      console.log('options',options)
+      setChartOptions(options);
     }
-    return null;
-  }, [config, jobCompensationCompareData]);
-
-  console.log('chartOptions', chartOptions)
+  }, [config, filters, jobCompensationCompareData]);
 
   return (
     <JobCompensationCompareContainer>
@@ -44,9 +45,8 @@ const JobCompensationCompareWidget = ({
         {config?.showTitle && <Title text={getTitle(config, filters)} />}
         {!!chartOptions && (
           <SubText>
-            Job compensation variations across{" "}
-            {ENTITY_PLURAL[filters.entity]}, revealing
-            salary trends and potential inequalities.
+            Job compensation variations across {ENTITY_PLURAL[filters.entity]},
+            revealing salary trends and potential inequalities.
           </SubText>
         )}
       </HeaderContainer>
