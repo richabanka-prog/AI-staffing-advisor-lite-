@@ -56,10 +56,10 @@ export const mojoApiClient = axios.create({
   },
 });
 
-export const mojoPublisherApiClient = axios.create({
+export const publisherManagementClient = axios.create({
   baseURL: "/publisher-management/v1",
   headers: {
-    AccessToken: localStorage.getItem(ACCESS_TOKEN),
+    accessToken: localStorage.getItem(ACCESS_TOKEN),
   },
 });
 
@@ -86,6 +86,16 @@ unifiedAnalyticsClient.interceptors.response.use(
 );
 
 campaignManagementClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response && error.response.status === 401) {
+      refreshAndRefetchAccessToken();
+    }
+    return Promise.reject(error);
+  }
+);
+
+publisherManagementClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {

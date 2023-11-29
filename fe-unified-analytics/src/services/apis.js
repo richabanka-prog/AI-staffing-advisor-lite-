@@ -6,7 +6,7 @@ import {
   lookerApiClient,
   LOOKER_ACCESS_TOKEN,
   mojoApiClient,
-  mojoPublisherApiClient
+  publisherManagementClient
 } from "../helpers/axiosClient";
 
 export const getAccessToken = (payload) => {
@@ -117,9 +117,9 @@ export const getSuggestionsFromMojo = (params) => {
 };
 
 export const getPublisherSuggestionsFromMojo = (params) => {
-  return mojoPublisherApiClient.get("publishers/typeahead", {
+  return publisherManagementClient.get("/publishers/typeahead", {
     headers: {
-      AccessToken: localStorage.getItem("accessToken"),
+      accessToken: localStorage.getItem("accessToken"),
     },
     params
   });
