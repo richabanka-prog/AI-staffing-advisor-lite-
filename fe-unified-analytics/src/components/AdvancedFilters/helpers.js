@@ -1,20 +1,11 @@
-import { UNIFIED_ANALYTICS_ORIGIN, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
-import {
-  UNIFIED_ANALYTICS_REPORT_MODEL,
-} from "../../constants/ReportsConstants"
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { DEVICE_TYPES } from "../../constants/ReportsConstants";
 import { fetchSuggestions } from '../../helpers/commonHelper';
 
 const HIERARCHY_FIELDS = [
   "Campaign name",
   "Job group name"
 ]
-
-const getModel = () => {
-  const model =
-    UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
-    UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
-  return model;
-}
 
 export const parseSuggestions = (suggestions, field) => {
   return suggestions?.map(item => item[field])
@@ -62,8 +53,10 @@ export async function getSuggestions({
   if (HIERARCHY_FIELDS.includes(currentFilter.name)) {
     const sugs = getSuggestionsFromHierarchy(hierarchyData, params, search, currentFilter.name.toLocaleLowerCase())
     return sugs.map(item => item.name)
-  } else if (currentFilter.name === "Publisher name") {
+  } else if (currentFilter.name.toLocaleLowerCase() === "publisher name") {
     return publishers.filter(item => item.toLocaleLowerCase().includes(search.toLocaleLowerCase()))
+  } else if (currentFilter.name === "Device Type") {
+    return DEVICE_TYPES.filter(item => item.toLocaleLowerCase().includes(search.toLocaleLowerCase()))
   } else {
     filterKey = currentFilter?.mojoKey || currentFilter.name
     const payload = {

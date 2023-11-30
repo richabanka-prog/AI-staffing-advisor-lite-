@@ -28,6 +28,8 @@ const JOB_PERFORMANCE_REPORT_DISABLED_TEXT = "Select the instance and client to 
 const EVENT_REPORT_DISABLED_TEXT = "Select the instance and client to enable the event report"
 const EXPANSIONS_REPORT_DISABLED_TEXT = "Select the instance and client to enable the expansions report"
 
+export const DEVICE_TYPES = ["Mobile", "Desktop", "Unknown"]
+
 export const UNIFIED_ANALYTICS_REPORT_MODEL = {
   [UNIFIED_ANALYTICS_ORIGIN.STAGING]: "ui_client_dashboard_stage",
   [UNIFIED_ANALYTICS_ORIGIN.PRE_PROD]: "ui_client_dashboard_pre_prod",

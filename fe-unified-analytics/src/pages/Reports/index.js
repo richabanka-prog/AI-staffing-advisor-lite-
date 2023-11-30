@@ -105,6 +105,8 @@ const getDownloadButtonText = (isDownloadingReport) => {
   );
 };
 
+const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"]
+
 const Reports = ({
   embedUrl,
   hierarchyData,
@@ -317,13 +319,26 @@ const Reports = ({
     if (config.DIMENSIONS) {
       jobFilters = [
         ...jobFilters,
-        ...getDimensionFilters(config.DIMENSIONS, selectedTab === EVENT_REPORT_TITLE ? 0 : 3, showPublisherFilter).map(item => ({ ...item, key: item.name, filter: item.field, parseKey: item.name }))
+        ...getDimensionFilters(config.DIMENSIONS, selectedTab === EVENT_REPORT_TITLE ? 0 : 3, showPublisherFilter).map(item => ({
+          ...item,
+          key: item.name,
+          filter: item.field,
+          parseKey: item.name,
+          suggestionsEnabled: selectedTab === EVENT_REPORT_TITLE ? EVENT_SUGGESTION_TYPES.includes(item.name) : false
+        }))
       ]
     }
     if (!!cifs?.length) {
       jobFilters = [
         ...jobFilters,
-        ...dimensions[config.JOB_ADDITIONAL_NODE_INDEX]?.options?.map(item => ({ ...item, enabled: true, field: item.key, filter: item.key, parseKey: item.name })) || [],
+        ...dimensions[config.JOB_ADDITIONAL_NODE_INDEX]?.options?.map(item => ({
+          ...item,
+          enabled: true,
+          field: item.key,
+          filter: item.key,
+          parseKey: item.name,
+          suggestionsEnabled: false
+        })) || [],
       ]
       jobFilters = jobFilters.filter(
         (jobFilter) => jobFilter.field !== "ip_report.event_timestamp_time"

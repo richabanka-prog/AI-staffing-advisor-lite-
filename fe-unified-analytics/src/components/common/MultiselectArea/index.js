@@ -22,6 +22,7 @@ const MultiselectArea = ({
   selections,
   suggestions,
   type = "input",
+  suggestionsEnabled,
   isLoading,
   onSelect,
   onRemove,
@@ -58,7 +59,7 @@ const MultiselectArea = ({
   }, [debouncedInputValue])
 
   useEffect(() => {
-    if (isLoading || !!suggestions?.length) {
+    if ((isLoading || !!suggestions?.length) && suggestionsEnabled) {
       toggleSuggestion(true)
     }
   }, [isLoading, suggestions])

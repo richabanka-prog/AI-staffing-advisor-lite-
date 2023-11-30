@@ -26,6 +26,7 @@ const AutocompleteSearch = ({
   filters,
   selected,
   className,
+  suggestionsEnabled = true,
   isLoading,
   onClose,
   onSubmit,
@@ -92,6 +93,7 @@ const AutocompleteSearch = ({
                     suggestions={suggestions}
                     type={AUTOCOMPLETE_FILTERS.includes(item.title) ? "autocomplete" : "input"}
                     selections={selections}
+                    suggestionsEnabled={suggestionsEnabled}
                     isLoading={isLoading}
                     onSelect={handleSelect}
                     onRemove={(opt) => setSelections(s => s.filter(item => item !== opt))}

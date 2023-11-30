@@ -228,6 +228,7 @@ const AdvancedFilters = ({
                 style={{ left: getPosition() }}
                 filters={EXTENDED_FILTERS}
                 selected={clickedLabel}
+                suggestionsEnabled={currentFilter?.suggestionsEnabled}
                 className="ExtendedFilter"
                 isLoading={isLoading}
                 onClose={() => {
