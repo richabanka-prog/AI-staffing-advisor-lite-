@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import Smartlook from 'smartlook-client'
 
 import {
   Campaign,
@@ -21,8 +20,6 @@ import { parseMetricsData } from "./helper";
 import { DATE_OPTIONS } from "../../constants/AppConstants";
 import { getCurrencyKey } from "../../utils/helpers";
 import Dimension from "./Dimension";
-
-Smartlook.init('325d1b57ffc83b274b1cba339d4060d2190b41a2')
 
 const COMMON_COLUMNS = [
   "spend",

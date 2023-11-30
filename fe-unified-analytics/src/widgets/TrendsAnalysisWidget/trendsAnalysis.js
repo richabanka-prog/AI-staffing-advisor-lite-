@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import { differenceInDays, sub, format } from "date-fns";
-import Smartlook from 'smartlook-client'
 
 import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
@@ -21,8 +20,6 @@ import {
 import { Text } from "../../components/common/Title/styles";
 import { DATE_OPTIONS } from "../../constants/AppConstants";
 import EmptyText from "../../components/common/EmptyText";
-
-Smartlook.init('325d1b57ffc83b274b1cba339d4060d2190b41a2')
 
 const getTrendsAnalysisLegend = (option) => {
   return (

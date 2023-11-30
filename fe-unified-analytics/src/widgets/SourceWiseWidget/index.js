@@ -1,7 +1,6 @@
 import React, { useMemo, useCallback, useState, useEffect } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
-import Smartlook from 'smartlook-client'
 
 import {
   SourceWiseContainer,
@@ -25,8 +24,6 @@ import DetailedInsights from "../../components/common/DetailedInsights";
 import { parseMetrics, constructChartOptions, isNonJoveoNull } from "./helpers";
 import { getCurrencyKey } from "../../utils/helpers"
 import { DASHBOARD_MAP } from "../../constants/AppConstants";
-
-Smartlook.init('325d1b57ffc83b274b1cba339d4060d2190b41a2')
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: "0",

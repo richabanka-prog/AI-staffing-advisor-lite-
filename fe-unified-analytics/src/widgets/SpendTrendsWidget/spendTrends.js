@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
-import Smartlook from 'smartlook-client'
 
 import ChartTooltip from "../../components/common/ChartTooltip";
 
@@ -38,8 +37,6 @@ import {
   CURRENCY_SIGN_TO_KEY_MAP,
   DATE_OPTIONS,
 } from "../../constants/AppConstants";
-
-Smartlook.init('325d1b57ffc83b274b1cba339d4060d2190b41a2')
 
 const TITLE = "Spend analysis";
 

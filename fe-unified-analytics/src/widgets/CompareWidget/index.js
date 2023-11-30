@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import HC_rounded from "highcharts-rounded-corners";
-import Smartlook from 'smartlook-client'
 
 import {
   CompareContainer,
@@ -22,8 +21,6 @@ import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
 import EmptyText from "../../components/common/EmptyText";
 import DetailedInsights from "../../components/common/DetailedInsights";
-
-Smartlook.init('325d1b57ffc83b274b1cba339d4060d2190b41a2')
 
 HC_rounded(Highcharts);
 

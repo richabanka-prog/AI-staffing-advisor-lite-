@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
-import Smartlook from 'smartlook-client'
 
 import {
   TimeDistributionContainer,
@@ -25,8 +24,6 @@ import DetailedInsights from "../../components/common/DetailedInsights";
 import Icon from "../../components/common/Icon";
 
 import { constructTimeChart } from "./helpers";
-
-Smartlook.init('325d1b57ffc83b274b1cba339d4060d2190b41a2')
 
 const CUSTOM_OPTION_STYLE = {
   width: "auto",

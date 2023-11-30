@@ -1,5 +1,4 @@
 import React, { useMemo } from "react";
-import Smartlook from 'smartlook-client'
 
 import {
   SummaryWidgetWrapper,
@@ -22,8 +21,6 @@ import Icon from "../../components/common/Icon";
 import EmptyText from "../../components/common/EmptyText";
 
 import { parseOverviewData, getStats } from "./helper";
-
-Smartlook.init('325d1b57ffc83b274b1cba339d4060d2190b41a2')
 
 const MainSummaryWidget = ({ data }) => {
   const overviewData = useMemo(() => {
