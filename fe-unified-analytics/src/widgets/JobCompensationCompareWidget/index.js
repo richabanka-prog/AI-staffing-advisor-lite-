@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import Highcharts from "highcharts/highstock";
 import HighchartsReact from "highcharts-react-official";
 
@@ -28,16 +28,14 @@ const JobCompensationCompareWidget = ({
   config,
   filters,
 }) => {
-  const [chartOptions, setChartOptions] = useState(null);
-
-  useEffect(() => {
-    setChartOptions(null);
+  
+  const chartOptions = useMemo(() => {
     if (!!jobCompensationCompareData?.length) {
       const options = constructChartOptions(jobCompensationCompareData, config);
-      console.log('options',options)
-      setChartOptions(options);
+      return options;
     }
-  }, [config, filters, jobCompensationCompareData]);
+    return null;
+  }, [config, jobCompensationCompareData]);
 
   return (
     <JobCompensationCompareContainer>
@@ -56,7 +54,7 @@ const JobCompensationCompareWidget = ({
         </EmptyContainer>
       )}
       {!!chartOptions && (
-        <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+        <HighchartsReact highcharts={Highcharts} options={chartOptions} immutable />
       )}
       {!!chartOptions && (
         <LegendsContainer>
