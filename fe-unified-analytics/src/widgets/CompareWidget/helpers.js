@@ -144,6 +144,7 @@ export const constructChart = ({
       panning: true,
       panKey: "shift",
       zoomType: "x",
+      marginBottom: 80,
     },
     credits: {
       enabled: false,
