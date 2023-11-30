@@ -34,9 +34,9 @@ server {
         image/svg+xml;
 
     # comment this block if your application doesn't need HTTPS
-    # if (${DOLLAR}http_x_forwarded_proto = 'http') {
-    #    return 301 https://${DOLLAR}host${DOLLAR}request_uri;
-    # }
+    if (${DOLLAR}http_x_forwarded_proto = 'http') {
+        return 301 https://${DOLLAR}host${DOLLAR}request_uri;
+    }
     
     set ${DOLLAR}fna_heimdall_endpoint http://${FNA_HEIMDALL_API_SERVICE_URL}:${FNA_HEIMDALL_API_SERVICE_PORT};
     set ${DOLLAR}fna_heimdall_endpoint_host ${FNA_HEIMDALL_API_SERVICE_URL};
@@ -117,6 +117,7 @@ server {
     }
 
     location /publisher-management/v1 {
+        add_header "Access-Control-Allow-Origin" ${DOLLAR}http_origin;
         add_header "Access-Control-Allow-Credentials" "true";
 
         resolver ${RESOLVER};
