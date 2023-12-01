@@ -111,7 +111,7 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
             >
               <span> {this.series.name}</span>{" "}
               <span style={{ marginLeft: "0.7rem" }}>
-                {truncateDecimals(this.percentage, 2)}%
+                {Math.trunc(this.percentage)}%
               </span>{" "}
             </div>
           </div>
