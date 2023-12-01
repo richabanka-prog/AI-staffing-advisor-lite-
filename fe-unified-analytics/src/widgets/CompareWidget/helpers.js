@@ -58,7 +58,8 @@ export const constructChart = ({
   isRatio,
   xAxisKey,
   xAxisKeyType,
-  multiColor
+  multiColor,
+  config
 }) => {
   if ((!!valueKey1 && isDataNull(data, valueKey1)) || (!!valueKey2 && isDataNull(data, valueKey2))) {
     return null;
@@ -144,7 +145,7 @@ export const constructChart = ({
       panning: true,
       panKey: "shift",
       zoomType: "x",
-      marginBottom: 80,
+      marginBottom: !!config?.["xAxisKey"]?.startsWith("source_wise") ? 70 : undefined
     },
     credits: {
       enabled: false,

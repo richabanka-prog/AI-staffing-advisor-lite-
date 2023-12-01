@@ -94,7 +94,8 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
           isRatio: isRatioChecked,
           xAxisKey: config.xAxisKey,
           xAxisKeyType: config.xAxisKeyType,
-          multiColor: config.multiColor
+          multiColor: config.multiColor,
+          config
         });
 
         return options;

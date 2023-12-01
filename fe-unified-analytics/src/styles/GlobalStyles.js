@@ -2,10 +2,16 @@ import { createGlobalStyle } from "styled-components";
 
 import { UNIFIED_ANALYTICS_CLOUDFRONT_URL } from "../constants/ApiRoutes"
 
-const Regular = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_regular.woff`;
-const Medium = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_medium.woff`;
-const SemiBold = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_semibold.woff`;
-const Bold = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_bold.woff`;
+// const Regular = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_regular.woff`;
+// const Medium = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_medium.woff`;
+// const SemiBold = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_semibold.woff`;
+// const Bold = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_bold.woff`;
+// import SFUltraLight from "../assets/fonts/SF_ultralight.woff";
+// import SFThin from "../assets/fonts/SF_thin.woff";
+import Regular from "../assets/fonts/SF_regular.woff";
+import Medium from "../assets/fonts/SF_medium.woff";
+import SemiBold from "../assets/fonts/SF_semibold.woff";
+import Bold from "../assets/fonts/SF_bold.woff";
 
 export const FontStyles = createGlobalStyle`
   /** Regular */
