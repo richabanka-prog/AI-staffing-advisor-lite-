@@ -45,7 +45,7 @@ var webpackConfig = {
       { test: /\.js$/, loader: "babel-loader" },
       { test: /\.ts$/, loader: "ts-loader" },
       { test: /\.css$/, use: ['css-loader'] },
-      // { test: /\.(png|svg)$/, use: ['url-loader?limit=100000'] }
+      { test: /\.(woff)$/, use: ['url-loader?limit=100000'] }
     ]
   },
   stats: {
