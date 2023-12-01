@@ -32,9 +32,9 @@ const ViewMoreFullPage = ({
   return (
     <ViewMoreFullPageContainer>
       <HeaderContainer>
-        <HomeButtonLink onClick={handleNavigateToHome}>
-          <Icon name="arrow-circle-left" />{" "}
-          <HomeButtomText>Home</HomeButtomText>
+        <HomeButtonLink>
+          <Icon name="arrow-circle-left" onClick={handleNavigateToHome} />{" "}
+          <HomeButtomText onClick={handleNavigateToHome}>Home</HomeButtomText>
         </HomeButtonLink>
         <Title
           text={"Job Compensation"}

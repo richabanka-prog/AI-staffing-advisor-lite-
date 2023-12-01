@@ -2,13 +2,24 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 export const ENTITY_PLURAL = {
-  'Category': 'categories',
-  'City': 'cities',
-  'Country': 'countries',
-  'State': 'states',
-  'Campaign': 'campaigns',
-  'Job group': 'job groups'
-}
+  Category: "categories",
+  City: "cities",
+  Country: "countries",
+  State: "states",
+  Campaign: "campaigns",
+  "Job group": "job groups",
+};
+
+const truncateDecimals = (number, maxDecimalPlaces) =>
+  parseFloat(
+    number
+      .toString()
+      .split(".")
+      .map((part, index) =>
+        index === 1 ? part.substring(0, maxDecimalPlaces) : part
+      )
+      .join(".")
+  );
 
 const getRangeData = (key, jobCompensationCompareData) =>
   key ? jobCompensationCompareData.map((obj) => obj[key]?.value) : [];
@@ -65,6 +76,7 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
     },
     yAxis: {
       min: 0,
+      max: 100,
       title: {
         text: "% of Jobs",
       },
@@ -99,7 +111,7 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
             >
               <span> {this.series.name}</span>{" "}
               <span style={{ marginLeft: "0.7rem" }}>
-                {Math.trunc(this.percentage)}%
+                {truncateDecimals(this.percentage, 2)}%
               </span>{" "}
             </div>
           </div>
@@ -114,6 +126,7 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
         },
         pointWidth: 20,
         pointPadding: 100,
+        minPointLength: 5,
       },
     },
     legend: {
