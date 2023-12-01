@@ -126,7 +126,6 @@ export const constructChartOptions = (jobCompensationCompareData, config) => {
         },
         pointWidth: 20,
         pointPadding: 100,
-        minPointLength: 5,
       },
     },
     legend: {

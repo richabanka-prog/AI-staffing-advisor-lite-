@@ -33,7 +33,11 @@ const ViewMoreFullPage = ({
     <ViewMoreFullPageContainer>
       <HeaderContainer>
         <HomeButtonLink>
-          <Icon name="arrow-circle-left" onClick={handleNavigateToHome} />{" "}
+          <Icon
+            name="arrow-circle-left"
+            onClick={handleNavigateToHome}
+            style={{ cursor: "pointer" }}
+          />{" "}
           <HomeButtomText onClick={handleNavigateToHome}>Home</HomeButtomText>
         </HomeButtonLink>
         <Title

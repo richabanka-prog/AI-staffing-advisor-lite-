@@ -10,7 +10,6 @@ export const HeaderContainer = styled.div`
 
 export const HomeButtonLink = styled.div`
   display: flex;
-  cursor: pointer;
   margin-bottom: 1rem;
   margin-left: -0.3rem;
 `;
@@ -22,4 +21,5 @@ export const HomeButtomText = styled.div`
   font-weight: 600;
   line-height: 1.25rem;
   margin-left: 0.25rem;
+  cursor: pointer;
 `;
