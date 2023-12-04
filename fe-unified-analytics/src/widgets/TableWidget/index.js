@@ -36,8 +36,13 @@ const DifferenceFromMedian = ({ value }) => {
 
   if (!value || value === "null") {
     return (
-      <div style={containerStyle}>
-        <span style={valueStyle}>-</span>
+      <div
+        className="Table__text"
+        style={{ textAlign: "center", display: "block", width: "100%" }}
+      >
+        <div style={containerStyle}>
+          <span style={valueStyle}>-</span>
+        </div>
       </div>
     );
   }
@@ -58,10 +63,15 @@ const DifferenceFromMedian = ({ value }) => {
   };
 
   return (
-    <div style={containerStyle}>
-      <span style={!isPositive ? coloredDivStyle : emptyDivStyle}></span>
-      <span style={valueStyle}>{value || "-"}</span>
-      <span style={isPositive ? coloredDivStyle : emptyDivStyle}></span>
+    <div
+      className="Table__text"
+      style={{ textAlign: "center", display: "block", width: "100%" }}
+    >
+      <div style={containerStyle}>
+        <span style={!isPositive ? coloredDivStyle : emptyDivStyle}></span>
+        <span style={valueStyle}>{value || "-"}</span>
+        <span style={isPositive ? coloredDivStyle : emptyDivStyle}></span>
+      </div>
     </div>
   );
 };
@@ -235,18 +245,15 @@ const TableWidget = ({
       );
     }
 
+    if (type === "compensationDifference")
+      return <DifferenceFromMedian value={value} />;
+
     if (!value && value !== 0) {
       if (RIGHT_ALIGN_TYPES.includes(column?.type))
         return <div className="Table__text right-aligned">-</div>;
       return "-";
     }
 
-    if (type === "compensationDifference")
-      return (
-        <div className="Table__text" style={{ textAlign: 'center', display: 'block', width: '100%' }}>
-          <DifferenceFromMedian value={value} />
-        </div>
-      );
     if (typeof value === "number" && type === "annualCompensation")
       return (
         <div className="Table__text">
