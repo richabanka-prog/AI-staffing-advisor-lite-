@@ -21,6 +21,7 @@ import {
 import Title from "../../components/common/Title";
 import EmptyText from "../../components/common/EmptyText";
 import DetailedInsights from "../../components/common/DetailedInsights";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../utils/helpers";
 
 HighchartsAccessibility(Highcharts);
 HighchartsSankey(Highcharts);
@@ -62,7 +63,7 @@ const JobCompensation = ({ data, config, onViewMore }) => {
             onClick={() =>
               onViewMore({
                 route: config?.viewMoreLink,
-                title: 'Job Compensation',
+                title: "Job Compensation",
               })
             }
           >
@@ -80,7 +81,10 @@ const JobCompensation = ({ data, config, onViewMore }) => {
           <Text>
             Salary details are unavailable for all{" "}
             <span className="span">
-              {getCompensationData(data[0], JOBS, "rendered")} jobs
+              {formatNumberThousandSeparatedWithoutCurrency(
+                getCompensationData(data[0], JOBS, "value")
+              )}{" "}
+              jobs
             </span>
           </Text>
         </EmptyContainer>

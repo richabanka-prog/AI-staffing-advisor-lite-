@@ -1005,7 +1005,7 @@ export const JOB_COMPENSATION_TABLE_CONFIG = {
       type: "compensationDifference"
     },
     {
-      title: "",
+      title: "Distribution",
       type: "link",
       dataTargetKey: "inbound_norm_jobs.avg_compensation",
       dataValueKey: "value",
