@@ -28,35 +28,6 @@ import {
   formatDate,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions } from "../../utils/helpers";
-import { useFetchCIFFields } from "../../api/reports";
-import { JOB_DIMENSION_OPTIONS_HOME } from "../../constants/ReportsConstants";
-
-const getAdvancedFilterOptions = (showPublisherFilter) => [
-  { id: 1, name: "Campaign name", enabled: true, field: "campaignName" },
-  { id: 2, name: "Job group name", enabled: true, field: "jobgroupName" },
-  {
-    id: 3,
-    name: "Publisher name",
-    enabled: showPublisherFilter,
-    field: "publisherName",
-  },
-  {
-    id: 4,
-    name: "Publisher type",
-    enabled: showPublisherFilter,
-    field: "publisherType",
-  },
-];
-
-const getJobFields = () => [
-  ...JOB_DIMENSION_OPTIONS_HOME.flatMap((item) => item.options).map((item) => ({
-    ...item,
-    id: JSON.stringify(item),
-    name: item.name,
-    enabled: true,
-    field: item.key,
-  })),
-];
 
 function Analytics({
   embedURL,
@@ -73,6 +44,7 @@ function Analytics({
   setViewMoreDb,
   setJobGroupDetails,
   advancedFilters,
+  advancedFilterOptions,
   setAdvancedFilters
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -83,10 +55,6 @@ function Analytics({
   const [isJobDialogOpen, toggleJobDialog] = useState(false);
 
   const prevFilters = useRef(null);
-
-  const { data: { data: { fields: cifFields } = {} } = {} } = useFetchCIFFields(
-    Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.CLIENT_ID]
-  );
 
   const onDateChange = (date, option) => {
     console.log("in date change", date);
@@ -119,44 +87,6 @@ function Analytics({
     console.log("filter selection", { filters });
     setAdvancedFilters(filters);
   };
-
-  const advancedFilterOptions = useMemo(() => {
-    const params = Object.fromEntries([...searchParams]);
-    const { [LOOKER_FILTER_KEYS.CLIENT_ID]: campaignId = "" } = params || {};
-    if (!campaignId) {
-      return getAdvancedFilterOptions(showPublisherFilter).map((item) => ({
-        ...item,
-        key: item.name,
-        filter: item.field,
-      }));
-    }
-    const cifs = Object.entries(cifFields || {});
-
-    let jobFilters = [
-      ...getAdvancedFilterOptions(showPublisherFilter).map((item) => ({
-        ...item,
-        key: item.name,
-        filter: item.field,
-      })),
-      ...getJobFields().map((item) => ({
-        ...item,
-        key: item.name,
-        filter: item.field,
-      })),
-    ];
-    if (!!cifs?.length) {
-      const cif = cifs.map(([key, value]) => ({
-        id: key,
-        name: key,
-        enabled: true,
-        filter: value,
-        key: key,
-      }));
-      jobFilters = [...jobFilters, ...cif];
-    }
-
-    return jobFilters;
-  }, [showPublisherFilter, cifFields, searchParams]);
 
   const localFilters = useMemo(() => {
     if (!advancedFilters.length) return localWidgetFilters;

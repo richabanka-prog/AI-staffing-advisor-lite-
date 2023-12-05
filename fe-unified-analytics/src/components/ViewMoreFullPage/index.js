@@ -16,6 +16,7 @@ const ViewMoreFullPage = ({
   dbDetails,
   lookerFilter,
   advancedFilters,
+  advancedFilterOptions
 }) => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
@@ -56,6 +57,7 @@ const ViewMoreFullPage = ({
         dbDetails={dbDetails}
         lookerFilter={lookerFilter}
         advancedFilters={advancedFilters}
+        advancedFilterOptions={advancedFilterOptions}
         isFullPage={true}
         loaderContainerStyle={{ position: "absolute", top: "-10%" }}
       />

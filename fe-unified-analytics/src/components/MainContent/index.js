@@ -1,14 +1,46 @@
-import React, { useState } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import React, { useState, useMemo } from "react";
+import { Navigate, Route, Routes, useSearchParams } from "react-router-dom";
 
 import { MainContentContainer } from "./styles";
+
+import Analytics from "../../pages/Analytics";
+import ViewMoreFullPage from "../ViewMoreFullPage";
 
 import {
   DASHBOARD_MAP,
   JOB_COMPENSATION_CONFIG_HOME,
+  LOOKER_FILTER_KEYS,
 } from "../../constants/AppConstants";
-import Analytics from "../../pages/Analytics";
-import ViewMoreFullPage from "../ViewMoreFullPage";
+import { JOB_DIMENSION_OPTIONS_HOME } from "../../constants/ReportsConstants";
+import { useFetchCIFFields } from "../../api/reports";
+
+
+const getAdvancedFilterOptions = (showPublisherFilter) => [
+  { id: 1, name: "Campaign name", enabled: true, field: "campaignName" },
+  { id: 2, name: "Job group name", enabled: true, field: "jobgroupName" },
+  {
+    id: 3,
+    name: "Publisher name",
+    enabled: showPublisherFilter,
+    field: "publisherName",
+  },
+  {
+    id: 4,
+    name: "Publisher type",
+    enabled: showPublisherFilter,
+    field: "publisherType",
+  },
+];
+
+const getJobFields = () => [
+  ...JOB_DIMENSION_OPTIONS_HOME.flatMap((item) => item.options).map((item) => ({
+    ...item,
+    id: JSON.stringify(item),
+    name: item.name,
+    enabled: true,
+    field: item.key,
+  })),
+];
 
 function MainContent({
   embedURL,
@@ -25,7 +57,53 @@ function MainContent({
   setViewMoreDb,
   setJobGroupDetails,
 }) {
+  let [searchParams] = useSearchParams();
   const [advancedFilters, setAdvancedFilters] = useState([]);
+
+
+  const { data: { data: { fields: cifFields } = {} } = {} } = useFetchCIFFields(
+    Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.CLIENT_ID]
+  );
+
+
+  const advancedFilterOptions = useMemo(() => {
+    const params = Object.fromEntries([...searchParams]);
+    const { [LOOKER_FILTER_KEYS.CLIENT_ID]: campaignId = "" } = params || {};
+    if (!campaignId) {
+      return getAdvancedFilterOptions(showPublisherFilter).map((item) => ({
+        ...item,
+        key: item.name,
+        filter: item.field,
+      }));
+    }
+    const cifs = Object.entries(cifFields || {});
+
+    let jobFilters = [
+      ...getAdvancedFilterOptions(showPublisherFilter).map((item) => ({
+        ...item,
+        key: item.name,
+        filter: item.field,
+      })),
+      ...getJobFields().map((item) => ({
+        ...item,
+        key: item.name,
+        filter: item.field,
+        suggestionsEnabled: false
+      })),
+    ];
+    if (!!cifs?.length) {
+      const cif = cifs.map(([key, value]) => ({
+        id: key,
+        name: key,
+        enabled: true,
+        filter: value,
+        key: key,
+        suggestionsEnabled: false
+      }));
+      jobFilters = [...jobFilters, ...cif];
+    }
+    return jobFilters;
+  }, [showPublisherFilter, cifFields, searchParams]);
 
   return (
     <MainContentContainer>
@@ -40,6 +118,7 @@ function MainContent({
                 DASHBOARD_MAP[JOB_COMPENSATION_CONFIG_HOME.viewMoreDbKey]
               }
               advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
             />
           }
         />
@@ -62,6 +141,7 @@ function MainContent({
               setJobGroupDetails={setJobGroupDetails}
               setLookerFilter={setLookerFilter}
               advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
               setAdvancedFilters={setAdvancedFilters}
             />
           }
