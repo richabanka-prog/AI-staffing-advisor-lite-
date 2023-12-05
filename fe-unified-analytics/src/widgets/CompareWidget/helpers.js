@@ -145,7 +145,7 @@ export const constructChart = ({
       panning: true,
       panKey: "shift",
       zoomType: "x",
-      marginBottom: !!config?.["xAxisKey"]?.startsWith("source_wise") ? 70 : undefined
+      marginBottom: !!config?.["xAxisKey"]?.startsWith("source_wise") ? 80 : undefined,
     },
     credits: {
       enabled: false,
