@@ -319,7 +319,7 @@ const Reports = ({
     if (config.DIMENSIONS) {
       jobFilters = [
         ...jobFilters,
-        ...getDimensionFilters(config.DIMENSIONS, selectedTab === EVENT_REPORT_TITLE ? 0 : 3, showPublisherFilter).map(item => ({
+        ...getDimensionFilters(config.DIMENSIONS, selectedTab === EVENT_REPORT_TITLE ? 0 : 3, showPublisherFilter).filter(item => item.field !== 'ip_report.expanded_job_ref_number').map(item => ({
           ...item,
           key: item.name,
           filter: item.field,

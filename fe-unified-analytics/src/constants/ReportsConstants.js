@@ -283,7 +283,12 @@ export const EVENT_DIMENSION_GROUPS = [
     options: [
       {
         name: "Job Req ID",
-        key: "ip_report.job_ref_number",
+        key: "ip_report.original_job_ref_number",
+        mojoKey: "refNumber",
+      },
+      {
+        name: "Expanded Req ID",
+        key: "ip_report.expanded_job_ref_number",
         mojoKey: "refNumber",
       },
       {
@@ -636,7 +641,12 @@ export const EVENT_COLUMN_DEFAULTS = {
       options: [
         {
           name: "Job Req ID",
-          key: "ip_report.job_ref_number",
+          key: "ip_report.original_job_ref_number",
+          mojoKey: "refNumber",
+        },
+        {
+          name: "Expanded Req ID",
+          key: "ip_report.expanded_job_ref_number",
           mojoKey: "refNumber",
         },
         {
@@ -704,69 +714,6 @@ export const EVENT_COLUMN_DEFAULTS = {
   ],
   metrics: [{ name: "Spend", key: "ip_report.spend_converted" }],
 };
-
-export const INIT_CAMPAIGN_FIELDS = [
-  "client_info.client_name",
-  "campaign_info.campaign_name",
-  "jg_info.job_group_name",
-  "entity_performance.clicks",
-  "entity_performance.CPC",
-  "entity_performance.applies",
-  "entity_performance.CPA",
-  "entity_performance.CTA",
-  "entity_performance.spend_converted",
-  "entity_performance.hires",
-  "entity_performance.CPH",
-  "entity_performance.currency",
-]
-
-export const INIT_JOB_PERFORMANCE_FIELDS = [
-  "job_performance.job_title",
-  "job_performance.job_ref_number",
-  "job_performance.no_of_expansions",
-  "job_performance.clicks",
-  "job_performance.CPC",
-  "job_performance.applies",
-  "job_performance.CPA",
-  "job_performance.CTA",
-  "job_performance.spend_converted",
-  "job_performance.hires",
-  "job_performance.CPH",
-  "job_performance.currency"
-]
-
-export const INIT_EXPANSIONS_FIELDS = [
-  "inbound_jobs.job_ref_number",
-  "expansion_report.job_ref_number",
-  "inbound_jobs.job_title",
-  "expansion_report.job_title",
-  "inbound_jobs.job_city",
-  "expansion_report.job_city",
-  "expansion_report.clicks",
-  "expansion_report.CPC",
-  "expansion_report.applies",
-  "expansion_report.CPA",
-  "expansion_report.CTA",
-  "expansion_report.spend_converted",
-  "expansion_report.hires",
-  "expansion_report.CPH",
-  "expansion_report.currency"
-]
-
-export const INIT_EVENT_FIELDS = [
-  "ip_report.job_ref_number",
-  "ip_report.job_title",
-  "ip_report.job_city",
-  "ip_report.publisher_name",
-  "ip_report.event_timestamp_time",
-  "ip_report.event_ip",
-  "ip_report.click_id",
-  "ip_report.device_type",
-  "ip_report.event_operating_system",
-  "ip_report.event_type",
-  "ip_report.event_count",
-  "ip_report.spend_converted",
-]
 
 export const REPORTS_CONFIG_MAP = {
   [CAMPAIGN_REPORT_TITLE]: {
