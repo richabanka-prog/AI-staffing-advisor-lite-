@@ -121,6 +121,23 @@ const AdvancedFilters = ({
     return `${nodes[clickedLabelIndex].offsetLeft}px`
   }
 
+  const filtersToDisplay = useMemo(() => {
+    const others = selectedFilters.filter(item => !MULTISELECT_FILTERS.find(i => i.name === item.key))
+    if (!Object.entries(multiselectSelections)?.length) {
+      return others
+    }
+
+    const entries = Object.entries(multiselectSelections).map(([key, value]) => ({
+      key,
+      matcher: "is",
+      value: value.map(item => item.name).join(STRING_SEPARATOR)
+    }))
+    return [
+      ...others,
+      ...entries
+    ]
+  }, [selectedFilters, multiselectSelections])
+
   useEffect(() => {
     setSelectedFilters(value)
     const multiSelects = value.filter(item => !!MULTISELECT_FILTERS.find(i => i.name === item.key))
@@ -177,7 +194,7 @@ const AdvancedFilters = ({
       <Icon name="filter" alt="filter" className="FilterIcon" />
       <FilterContainer ref={containerRef}>
         {
-          selectedFilters?.map((item, index) => (
+          filtersToDisplay?.map((item, index) => (
             <FilterLabel
               key={item.key}
               label={`${item.key} ${item.matcher}`}
