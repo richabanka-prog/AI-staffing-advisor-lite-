@@ -86,13 +86,23 @@ const JobLevelBreakdown = ({
   const advancedFilterOptions = useMemo(() => {
     const cifs = Object.entries(cifFields || {})
     let jobFilters = [
-      ...getJobFields().map(item => ({ ...item, key: item.name, filter: item.field }))
+      ...getJobFields().map(item => ({
+        ...item,
+        key: item.name,
+        filter: item.field,
+        suggestionsEnabled: false
+      }))
     ]
     if (!!cifs?.length) {
       const cifs = Object.entries(cifFields).map(([key, value]) => ({ id: key, name: key, key, filter: `job_performance.cif_${value.split("cif")[1]}`, filterKey: `job_performance.cif_${value.split("cif")[1]}` }))
       jobFilters = [
         ...jobFilters,
-        ...cifs?.map(item => ({ ...item, enabled: true, field: item.key })),
+        ...cifs?.map(item => ({
+          ...item,
+          enabled: true,
+          field: item.key,
+          suggestionsEnabled: false
+        })),
       ]
     }
     return jobFilters
