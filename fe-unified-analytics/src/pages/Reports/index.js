@@ -324,7 +324,7 @@ const Reports = ({
           key: item.name,
           filter: item.field,
           parseKey: item.name,
-          suggestionsEnabled: selectedTab === EVENT_REPORT_TITLE ? EVENT_SUGGESTION_TYPES.includes(item.name) : false
+          suggestionsEnabled: selectedTab === EVENT_REPORT_TITLE ? EVENT_SUGGESTION_TYPES.includes(item.name) : true
         }))
       ]
     }
@@ -337,7 +337,7 @@ const Reports = ({
           field: item.key,
           filter: item.key,
           parseKey: item.name,
-          suggestionsEnabled: false
+          suggestionsEnabled: true
         })) || [],
       ]
       jobFilters = jobFilters.filter(

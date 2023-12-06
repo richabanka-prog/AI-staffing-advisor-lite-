@@ -43,4 +43,12 @@ module.exports = function (app) {
       changeOrigin: true, // enable/disable the host header
     })
   );
+  app.use(
+    "/jobs-api",
+    createProxyMiddleware({
+      target: "http://services-jobs-api.prod.joveo.com:80", // the target server
+      changeOrigin: true, // enable/disable the host header
+      pathRewrite: { "^/jobs-api/": "" },
+    })
+  );
 };
