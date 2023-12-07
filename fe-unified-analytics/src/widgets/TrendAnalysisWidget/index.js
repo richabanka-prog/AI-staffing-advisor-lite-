@@ -12,7 +12,7 @@ import {
   getDayDifference,
   getCurrentDateLegend,
   getCompareDateLegend
-} from "./helper";
+} from "./helpers";
 import {
   TrendsAnalysisContainer,
   EmptyContainer,

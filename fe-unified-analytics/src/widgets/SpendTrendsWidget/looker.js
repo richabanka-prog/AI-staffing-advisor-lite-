@@ -50,11 +50,10 @@ looker.plugins.visualizations.add({
       console.log("dimensions error");
     }
 
-    console.log("filters", config);
-    console.log("query response spend trends", queryResponse);
+    console.log("query response spend prediction", queryResponse);
     const dateFilter =
       queryResponse.applied_filters["view_combined_event.date"]?.value;
-    console.log("date filter spend trends", dateFilter);
+    console.log("date filter spend prediction", dateFilter);
 
     // Set the size to the user-selected size
     if (config.font_size == "small") {
@@ -69,7 +68,7 @@ looker.plugins.visualizations.add({
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log("config in spend trends widget", configs);
+    console.log("config in spend prediction widget", configs);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
