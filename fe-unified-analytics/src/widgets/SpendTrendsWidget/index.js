@@ -130,19 +130,23 @@ const SpendTrends = ({ data, config, uiConfig }) => {
           ))}
         </LegendsContainer>
       </SpendTrendsHeaderContainer>
-      {!!chartOptions && (
-        <HighchartsReact
-          highcharts={Highcharts}
-          options={chartOptions}
-          immutable
-        />
-      )}
-      {!chartOptions && (
-        <EmptyContainer>
-          <EmptyText />
-        </EmptyContainer>
-      )}
-    </SpendTrendsWidgetContainer>
+      {
+        !!chartOptions && (
+          <HighchartsReact
+            highcharts={Highcharts}
+            options={chartOptions}
+            immutable
+          />
+        )
+      }
+      {
+        !chartOptions && (
+          <EmptyContainer>
+            <EmptyText />
+          </EmptyContainer>
+        )
+      }
+    </SpendTrendsWidgetContainer >
   );
 };
 
