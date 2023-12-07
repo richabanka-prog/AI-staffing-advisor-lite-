@@ -95,11 +95,12 @@ export const buildMetricPayload = (
   type = CAMPAIGN_REPORT_TITLE,
 ) => {
   if (!Object.entries(filters || {})?.length) return null
-  let agencyId, clientId, campaignId, jobGroupId, date, currency;
-  const view = Object.keys(filters)[0].split(".")[0]
   const config = REPORTS_CONFIG_MAP[type]
-  if (view !== config.VIEW) return null
+  let agencyId, clientId, campaignId, jobGroupId, date, currency;
+  const isCorrectView = Object.keys(filters).some(item => item.split(".")[0].startsWith(config.VIEW))
+  if (!isCorrectView) return null
 
+  const view = config.VIEW
   const filterMap = config.GLOBAL_FILTERS
   agencyId = filters?.[filterMap.AGENCY_ID] || "";
   clientId = filters?.[filterMap.CLIENT_ID] || "";
@@ -108,7 +109,7 @@ export const buildMetricPayload = (
   date = filters?.[filterMap.DATE] || "this month";
   currency = filters?.[filterMap.CURRENCY_RATE] || "";
 
-  return {
+  const payload = {
     model: getModel(),
     view: view,
     fields: [
@@ -134,6 +135,8 @@ export const buildMetricPayload = (
     subtotals: null,
     cache: true,
   }
+  console.log({ payload })
+  return payload
 };
 
 export const buildPayloadForDownload = (

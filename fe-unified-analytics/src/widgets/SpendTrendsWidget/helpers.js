@@ -1,7 +1,7 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { ChartTooltip } from "../../components/common";
+import ChartTooltip from "../../components/common/ChartTooltip";
 
 import { DATE_OPTIONS } from "../../constants/AppConstants";
 import { getFormattedDate, formatNumberThousandSeparated, getCurrencyKey } from "../../utils/helpers";
@@ -90,7 +90,7 @@ export const getMaxValue = (spendTrendData, config) => {
   return maxValue;
 };
 
-export const constructChart = (data, config, appliedDateFilter, extremes) => {
+export const constructChart = (data, config, extremes) => {
   const currSpend = getCurrentSpendData(data, config);
   const projSpend = getProjectedSpendData(data, config);
 
@@ -100,12 +100,6 @@ export const constructChart = (data, config, appliedDateFilter, extremes) => {
 
   const currencyKey = getCurrencyKey(data)
   const budgetCap = getBudgetCap(data, config)
-
-  const shouldPlotBudget =
-    appliedDateFilter.startsWith("this month") ||
-    DATE_OPTIONS.find(
-      (item) => item.key === "this month"
-    ).getDateFilterStringTillEnd() === appliedDateFilter;
 
   return {
     chart: {
@@ -188,7 +182,7 @@ export const constructChart = (data, config, appliedDateFilter, extremes) => {
           fontSize: "0.8rem",
         },
       },
-      plotLines: shouldPlotBudget
+      plotLines: !!config?.shouldDisplayBudget
         ? [
           {
             color: "#656565",
@@ -197,7 +191,7 @@ export const constructChart = (data, config, appliedDateFilter, extremes) => {
           },
         ]
         : null,
-      plotBands: shouldPlotBudget
+      plotBands: !!config?.shouldDisplayBudget
         ? [
           {
             color: "rgba(210, 214, 220, 0.3)",

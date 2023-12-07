@@ -1242,7 +1242,8 @@ export const SPEND_PREDICTION_CONFIG = {
   identifierTargetKey: "date_difference",
   identifierValueKey: "value",
   metricTargetKey: "final_spend_calc",
-  metricValueKey: "value"
+  metricValueKey: "value",
+  shouldDisplayBudget: true
 }
 
 export const CURRENCY_KEYS = {

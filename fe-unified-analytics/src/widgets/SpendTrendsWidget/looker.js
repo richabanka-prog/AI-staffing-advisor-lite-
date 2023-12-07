@@ -3,7 +3,7 @@ import ReactDOM from "react-dom";
 import SpendTrendsWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { SPEND_PREDICTION_CONFIG } from "../../constants/AppConstants";
+import { DATE_OPTIONS, SPEND_PREDICTION_CONFIG } from "../../constants/AppConstants";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -55,6 +55,15 @@ looker.plugins.visualizations.add({
       queryResponse.applied_filters["view_combined_event.date"]?.value;
     console.log("date filter spend prediction", dateFilter);
 
+    const shouldDisplayBudget = (() => {
+      const isDateValid = dateFilter.startsWith("this month") ||
+        DATE_OPTIONS.find(
+          (item) => item.key === "this month"
+        ).getDateFilterStringTillEnd() === dateFilter;
+      return isDateValid
+    })()
+
+
     // Set the size to the user-selected size
     if (config.font_size == "small") {
       this._textElement.className = "hello-world-text-small";
@@ -66,7 +75,7 @@ looker.plugins.visualizations.add({
 
     let configs = null;
     if (config.filtersConfig) {
-      configs = JSON.parse(config.filtersConfig);
+      configs = { ...JSON.parse(config.filtersConfig), shouldDisplayBudget };
     }
     console.log("config in spend prediction widget", configs);
 
@@ -78,7 +87,6 @@ looker.plugins.visualizations.add({
         <SpendTrendsWidget
           data={data}
           config={configs}
-          appliedDateFilter={dateFilter}
         />
       </div>,
       this._textElement

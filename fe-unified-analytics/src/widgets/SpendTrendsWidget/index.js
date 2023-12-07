@@ -19,17 +19,16 @@ import { constructChart, getMaxValue, getBudgetCap, LEGENDS } from "./helpers";
 const SpendTrends = ({
   data,
   config,
-  appliedDateFilter
 }) => {
   const [extremeValues, setExtremeValues] = useState(null);
 
   const chartOptions = useMemo(() => {
-    if (!!data?.length && !!config && !!appliedDateFilter && !!extremeValues) {
-      const options = constructChart(data, config, appliedDateFilter, extremeValues)
+    if (!!data?.length && !!config && !!extremeValues) {
+      const options = constructChart(data, config, extremeValues)
       return options
     }
     return null
-  }, [data, config, appliedDateFilter, extremeValues])
+  }, [data, config, extremeValues])
 
   useEffect(() => {
     if (!!data?.length && !!config) {
@@ -90,7 +89,7 @@ const SpendTrends = ({
       </SpendTrendsHeaderContainer>
       {
         !!chartOptions && (
-          <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+          <HighchartsReact highcharts={Highcharts} options={chartOptions} immutable />
         )
       }
       {
