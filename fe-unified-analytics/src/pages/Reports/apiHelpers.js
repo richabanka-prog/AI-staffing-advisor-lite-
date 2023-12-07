@@ -139,7 +139,6 @@ export const buildMetricPayload = (
     subtotals: null,
     cache: true,
   }
-
   return payload
 };
 
