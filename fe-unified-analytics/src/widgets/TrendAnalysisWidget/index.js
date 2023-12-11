@@ -30,6 +30,8 @@ const TrendAnalysis = ({
 }) => {
   const [trendAnalysisOption, setTrendAnalysisOption] = useState(null);
 
+  console.log('navigator', navigator.userAgent)
+
   const onMetricChange = (option) => {
     setTrendAnalysisOption(option);
   };
