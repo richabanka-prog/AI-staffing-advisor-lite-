@@ -91,7 +91,6 @@ const SpendTrends = ({ data, config, uiConfig }) => {
   useEffect(() => {
     if (chartOptions) {
       const chart = Highcharts.charts[0];
-      console.log({ chart })
       if (!!chart) {
         const spendSeries = chart.series.find(
           (series) => series.name === "Predicted Spend"
