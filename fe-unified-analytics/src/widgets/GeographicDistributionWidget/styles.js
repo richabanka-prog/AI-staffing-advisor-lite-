@@ -31,7 +31,7 @@ export const HeaderContainer = styled.div`
       display: block;
     `}
 
-  @media ${devices.tablet} {
+  @media screen and ${devices.tablet} {
     display: block;
   }
 
