@@ -31,7 +31,12 @@ looker.plugins.visualizations.add({
     }
   },
   // Set up the initial state of the visualization
-  create: function () {
+  create: function (element) {
+    let container = element.appendChild(document.createElement("div"));
+
+    // Create an element to contain the text.
+    this._textElement = container.appendChild(document.createElement("div"));
+    this._textElement.setAttribute("id", "chart");
     // Render to the target element
     this.chart = ReactDOM.render(<SpendTrendsWidget config={SPEND_PREDICTION_CONFIG} />, this._textElement);
   },
