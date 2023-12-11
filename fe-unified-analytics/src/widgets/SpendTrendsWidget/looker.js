@@ -57,8 +57,7 @@ looker.plugins.visualizations.add({
 
       const filters = Object.entries(queryResponse.applied_filters)
       const isJobFiltersApplied = filters.filter(([key]) => !NOT_JOB_FIELDS.includes(key)).some(([key, value]) => !!value?.value)
-      console.log({ filters, isJobFiltersApplied })
-      return isDateValid || (!isJobFiltersApplied)
+      return isDateValid && (!isJobFiltersApplied)
     })()
 
     console.log("Budget displayed", shouldDisplayBudget)

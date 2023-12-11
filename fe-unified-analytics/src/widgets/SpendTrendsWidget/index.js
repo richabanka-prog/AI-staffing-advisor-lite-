@@ -34,7 +34,6 @@ const SpendTrends = ({
     if (!!data?.length && !!config) {
       const budgetCap = getBudgetCap(data, config)
       const maxValue = getMaxValue(data, config);
-      console.log({ maxValue })
       const extremeValuesObj = {
         max: maxValue * 1.2,
         min: 0
@@ -49,7 +48,6 @@ const SpendTrends = ({
   useEffect(() => {
     if (chartOptions) {
       const chart = Highcharts.charts[0];
-      console.log({ chart })
       if (!!chart) {
         const spendSeries = chart.series.find(
           (series) => series.name === "Predicted Spend"
