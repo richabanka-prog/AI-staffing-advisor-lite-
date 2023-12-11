@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
 
 export const TimeDistributionContainer = styled.div`
   background: #ffffff;
@@ -41,11 +42,20 @@ export const Link = styled.a`
   bottom: 1rem;
   right: 1rem;
   z-index: 2;
+
+  @media ${devices.tablet} {
+    right: 0;
+    left: 36%;
+  }
 `;
 export const Filters = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
+
+  @media ${devices.tablet} {
+    display: block;
+  }
 `;
 export const TitleContainer = styled.div`
   display: flex;

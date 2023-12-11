@@ -12,9 +12,8 @@ import {
   Arrow,
   TitleContainer,
   GlobeIconContainer,
-  GlobeIcon,
   GlobeIconArrow,
-  GlobeIconTextContainer
+  GlobeIconTextContainer,
 } from "./styles";
 
 import Title from "../../components/common/Title";
@@ -28,13 +27,16 @@ import { constructTimeChart } from "./helpers";
 const CUSTOM_OPTION_STYLE = {
   width: "auto",
 };
-
-const INDEED_CALLOUT_TEXT = ["The results exclude data from", " Indeed", ", as Indeed does not provide us with statistics at the required granularity."]
+const INDEED_CALLOUT_TEXT = [
+  "The results exclude data from",
+  " Indeed",
+  ", as Indeed does not provide us with statistics at the required granularity.",
+];
 
 const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
   const [timeFilter, setTimeFilter] = useState(null);
-  const [isInfoHovering, toggleHovering] = useState(false)
-  const [isGlobeHovering, toggleGlobeHovering] = useState(false)
+  const [isInfoHovering, toggleHovering] = useState(false);
+  const [isGlobeHovering, toggleGlobeHovering] = useState(false);
 
   useEffect(() => {
     if (config?.options?.length && !timeFilter) {
@@ -44,7 +46,7 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
 
   const timeChartOptions = useMemo(() => {
     if (!!data?.length && !!config) {
-      console.timeEnd("Time Distribution update run")
+      console.timeEnd("Time Distribution update run");
       if (config.optionSelection && !!timeFilter) {
         return constructTimeChart(
           data,
@@ -117,7 +119,7 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
           />
           {isGlobeHovering && (
             <>
-              <GlobeIconTextContainer  >
+              <GlobeIconTextContainer>
                 Results are in UTC timezone
               </GlobeIconTextContainer>
               <GlobeIconArrow />

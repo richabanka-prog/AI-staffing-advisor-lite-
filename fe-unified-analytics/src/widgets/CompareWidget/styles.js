@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
 
 export const CompareContainer = styled.div`
   background: #ffffff;
@@ -30,11 +31,19 @@ export const HeaderContainer = styled.div`
   justify-content: space-between;
   padding: 0.4rem 0.4rem 3rem;
   padding-top: ${(props) => (props.inViewMore ? "1rem" : "0.4rem")};
+
+  @media ${devices.tablet} {
+    display: block;
+  }
 `;
 export const Filters = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
+
+  @media ${devices.tablet} {
+    display: block;
+  }
 `;
 export const Label = styled.label`
   display: flex;
@@ -49,6 +58,11 @@ export const Label = styled.label`
     bottom: 1rem;
     left: 1rem;
     z-index: 2;
+
+    @media ${devices.tablet} {
+      position: static;
+      margin-top: 1rem;
+    }
   }
 `;
 export const Legend = styled.span`
@@ -82,6 +96,11 @@ export const Link = styled.a`
   position: fixed;
   right: 1rem;
   z-index: 2;
+
+  @media ${devices.tablet} {
+    right: 0;
+    left: 36%;
+  }
 `;
 export const Text = styled.span`
   font-size: 0.9rem;
@@ -89,9 +108,13 @@ export const Text = styled.span`
   color: #7f7f7f;
 `;
 
-export const CompareinnerContainer = styled.div`
+export const CompareInnerContainer = styled.div`
   display: flex;
   gap: 16px;
+
+  @media ${devices.tablet} {
+    display: block;
+  }
 `;
 
 export const LegendContainer = styled.div`

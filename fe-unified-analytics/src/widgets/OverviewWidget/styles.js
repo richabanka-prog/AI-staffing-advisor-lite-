@@ -11,7 +11,7 @@ export const SummaryWidgetWrapper = styled.div`
 // Uncomment for react run
 export const Widget = styled.div`
   width: 100%;
-  padding: 1rem 1rem;
+  padding: 0.9rem 1rem;
   background: #ffffff;
   border-bottom: 1px solid #e2e8f0;
   align-items: center;

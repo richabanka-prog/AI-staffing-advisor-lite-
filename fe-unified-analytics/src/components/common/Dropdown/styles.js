@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../../constants/AppConstants";
 
 export const DropdownContainer = styled.div`
   position: relative;
@@ -20,6 +21,11 @@ export const Button = styled.button`
 
   img {
     transform: ${(props) => (props.active ? "rotateX(180deg)" : "initial")};
+  }
+
+  @media ${devices.tablet} {
+    width: 100%;
+    margin-top: 1rem;
   }
 `;
 export const OptionsContainer = styled.div`

@@ -1436,3 +1436,15 @@ export const VIEW_ADVANCEDFILTERS_MAP = {
   [JOB_PERFORMANCE_VIEW]: JOB_PERFORMANCE_GLOBAL_FILTERS,
   [HOME_DASHBOARD_VIEW]: GLOBAL_FILTERS_SUGGESTIONS_MAP
 }
+
+const sizes = {
+  mobile: '480px',
+  tablet: '1024px',
+  desktop: '2560px',
+};
+
+export const devices = {
+  mobile: `(max-width: ${sizes.mobile})`,
+  tablet: `(max-width: ${sizes.tablet})`,
+  desktop: `(max-width: ${sizes.desktop})`,
+};

@@ -19,8 +19,8 @@ import {
   HeaderLeft,
   HeaderRight,
   HeaderContainer,
-  Legend,
-  TextContainer
+  TextContainer,
+  LegendParentContainer
 } from "./styles";
 
 const TrendAnalysis = ({
@@ -80,10 +80,10 @@ const TrendAnalysis = ({
           </HeaderLeft>
           <HeaderRight>
             <Text>
-              <Legend>
+              <LegendParentContainer>
                 {getCurrentDateLegend(filters)}
                 {getCompareDateLegend(filters)}
-              </Legend>
+              </LegendParentContainer>
             </Text>
           </HeaderRight>
         </HeaderContainer>

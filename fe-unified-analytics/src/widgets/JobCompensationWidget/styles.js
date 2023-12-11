@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
 
 export const JobCompensationContainer = styled.div`
   background: #ffffff;
@@ -36,6 +37,11 @@ export const Link = styled.a`
   position: fixed;
   right: 1rem;
   z-index: 2;
+
+  @media ${devices.tablet} {
+    right: 0;
+    left: 36%;
+  }
 `;
 
 export const Text = styled.div`

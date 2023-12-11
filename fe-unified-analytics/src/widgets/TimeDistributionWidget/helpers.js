@@ -107,21 +107,17 @@ export const constructTimeChart = (
     title: {
       text: "",
     },
-
     xAxis: {
       categories: DAY_SLOTS,
     },
-
     yAxis: {
       title: null,
       categories: TIME_SLOTS,
       reversed: true,
     },
-
     accessibility: {
       enabled: false,
     },
-
     legend: {
       layout: "horizontal",
       borderWidth: 0,
@@ -131,7 +127,6 @@ export const constructTimeChart = (
       y: 0,
       ...getColorAxisConfig(),
     },
-
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
@@ -165,7 +160,6 @@ export const constructTimeChart = (
         },
       },
     },
-
     series: [
       {
         name: `${displayKey} during days`,

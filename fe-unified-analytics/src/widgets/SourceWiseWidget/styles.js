@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
 
 export const SourceWiseContainer = styled.div`
   background: #ffffff;
@@ -23,6 +24,10 @@ export const HeaderContainer = styled.div`
   gap: 1rem;
   padding: 0.9rem 1rem 1rem;
   box-sizing: border-box;
+
+  @media ${devices.tablet} {
+    display: block;
+  }
 `;
 
 export const LegendsContainer = styled.div`
@@ -33,6 +38,11 @@ export const LegendsContainer = styled.div`
   z-index: 2;
   left: 1rem;
   bottom: 1rem;
+
+  @media ${devices.tablet} {
+    left: 36%;
+    bottom: 3rem;
+  }
 `;
 
 export const LegendContainer = styled.div`
@@ -63,6 +73,10 @@ export const Link = styled.a`
   bottom: 1rem;
   right: 1rem;
   z-index: 2;
+
+  @media ${devices.tablet} {
+    left: 36%;
+  }
 `;
 export const InfoContainer = styled.div`
   border: 1px solid #e2e8f0;

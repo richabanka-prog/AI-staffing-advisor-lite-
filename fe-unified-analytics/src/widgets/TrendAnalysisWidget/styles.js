@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
 
 export const TrendsAnalysisContainer = styled.div`
   padding: 0 1rem;
@@ -32,12 +33,20 @@ export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
   padding: 0.4rem 0rem 1rem;
+
+  @media ${devices.tablet} {
+    display: block;
+  }
 `;
 
 export const HeaderLeft = styled.div`
   display: flex;
   align-items: center;
   gap: 1.2rem;
+
+  @media ${devices.tablet} {
+    display: block;
+  }
 `;
 
 export const HeaderRight = styled.div`
@@ -45,6 +54,11 @@ export const HeaderRight = styled.div`
   align-items: center;
   gap: 1.2rem;
   margin-left: 1.25rem;
+
+  @media ${devices.tablet} {
+    margin-left: 0;
+    margin-top: 1rem;
+  }
 `;
 
 export const Label = styled.label`
@@ -61,11 +75,21 @@ export const Legend = styled.span`
   align-items: center;
   gap: 1.2rem;
 
+  @media ${devices.tablet} {
+    display: block;
+  }
+
   .l1 {
     width: 0.8rem;
     height: 0.8rem;
     border-radius: 50%;
     background-color: #249e97;
+    margin-left: 1rem;
+
+    @media ${devices.tablet} {
+      margin-left: 0;
+      width: 0.9rem;
+    }
   }
 
   .l2 {
@@ -73,6 +97,20 @@ export const Legend = styled.span`
     height: 0.8rem;
     border-radius: 50%;
     background-color: #3e5193;
+  }
+`;
+
+export const LegendParentContainer = styled.span`
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+
+  @media ${devices.tablet} {
+    display: block;
+
+    & > *:nth-child(2) {
+      margin-top: 1rem;
+    }
   }
 `;
 

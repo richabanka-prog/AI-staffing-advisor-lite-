@@ -12,7 +12,7 @@ import {
   Label,
   Filters,
   Legend,
-  CompareinnerContainer,
+  CompareInnerContainer,
   LegendContainer,
 } from "./styles";
 import { constructChart } from "./helpers";
@@ -130,7 +130,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
     <CompareContainer>
       <TextContainer>
         <HeaderContainer inViewMore={!!!config?.optionSelection}>
-          <CompareinnerContainer>
+          <CompareInnerContainer>
             {(!!config?.showTitle || !!config?.optionSelection) && (
               <Filters>
                 {!!config?.showTitle && <Title text={config.title} />}
@@ -162,7 +162,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
                 key to pan
               </Label>
             )}
-          </CompareinnerContainer>
+          </CompareInnerContainer>
           {!!config?.viewMore && !!chartOptions && !!data?.length && (
             <Link onClick={() => onViewMore("compareWidget")}>
               <DetailedInsights />
