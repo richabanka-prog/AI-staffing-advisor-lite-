@@ -34,7 +34,7 @@ export const HeaderContainer = styled.div`
   display: flex;
   padding: 0.4rem 0rem 1rem;
 
-  @media ${devices.tablet} {
+  @media screen and ${devices.tablet} {
     display: block;
   }
 `;
@@ -44,7 +44,7 @@ export const HeaderLeft = styled.div`
   align-items: center;
   gap: 1.2rem;
 
-  @media ${devices.tablet} {
+  @media screen and ${devices.tablet} {
     display: block;
   }
 `;
@@ -55,7 +55,7 @@ export const HeaderRight = styled.div`
   gap: 1.2rem;
   margin-left: 1.25rem;
 
-  @media ${devices.tablet} {
+  @media screen and ${devices.tablet} {
     margin-left: 0;
     margin-top: 1rem;
   }
@@ -75,7 +75,7 @@ export const Legend = styled.span`
   align-items: center;
   gap: 1.2rem;
 
-  @media ${devices.tablet} {
+  @media screen and ${devices.tablet} {
     display: block;
   }
 
@@ -86,7 +86,7 @@ export const Legend = styled.span`
     background-color: #249e97;
     margin-left: 1rem;
 
-    @media ${devices.tablet} {
+    @media screen and ${devices.tablet} {
       margin-left: 0;
       width: 0.9rem;
     }
@@ -105,7 +105,7 @@ export const LegendParentContainer = styled.span`
   align-items: center;
   gap: 1.2rem;
 
-  @media ${devices.tablet} {
+  @media screen and ${devices.tablet} {
     display: block;
 
     & > *:nth-child(2) {

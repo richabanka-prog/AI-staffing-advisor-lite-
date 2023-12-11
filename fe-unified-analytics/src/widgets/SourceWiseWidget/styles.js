@@ -25,7 +25,7 @@ export const HeaderContainer = styled.div`
   padding: 0.9rem 1rem 1rem;
   box-sizing: border-box;
 
-  @media ${devices.tablet} {
+  @media screen and ${devices.tablet} {
     display: block;
   }
 `;
@@ -39,7 +39,7 @@ export const LegendsContainer = styled.div`
   left: 1rem;
   bottom: 1rem;
 
-  @media ${devices.tablet} {
+  @media screen and ${devices.tablet} {
     left: 36%;
     bottom: 3rem;
   }
@@ -74,7 +74,7 @@ export const Link = styled.a`
   right: 1rem;
   z-index: 2;
 
-  @media ${devices.tablet} {
+  @media screen and ${devices.tablet} {
     left: 36%;
   }
 `;

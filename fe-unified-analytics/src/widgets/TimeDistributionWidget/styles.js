@@ -43,7 +43,7 @@ export const Link = styled.a`
   right: 1rem;
   z-index: 2;
 
-  @media ${devices.tablet} {
+  @media screen and ${devices.tablet} {
     right: 0;
     left: 36%;
   }
@@ -53,7 +53,7 @@ export const Filters = styled.div`
   align-items: center;
   gap: 1rem;
 
-  @media ${devices.tablet} {
+  @media screen and ${devices.tablet} {
     display: block;
   }
 `;

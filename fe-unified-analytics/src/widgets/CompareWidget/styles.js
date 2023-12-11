@@ -32,7 +32,7 @@ export const HeaderContainer = styled.div`
   padding: 0.4rem 0.4rem 3rem;
   padding-top: ${(props) => (props.inViewMore ? "1rem" : "0.4rem")};
 
-  @media ${devices.tablet} {
+  @media screen and ${devices.tablet} {
     display: block;
   }
 `;
@@ -41,7 +41,7 @@ export const Filters = styled.div`
   align-items: center;
   gap: 1rem;
 
-  @media ${devices.tablet} {
+  @media screen and ${devices.tablet} {
     display: block;
   }
 `;
@@ -59,7 +59,7 @@ export const Label = styled.label`
     left: 1rem;
     z-index: 2;
 
-    @media ${devices.tablet} {
+    @media screen and ${devices.tablet} {
       position: static;
       margin-top: 1rem;
     }
@@ -97,7 +97,7 @@ export const Link = styled.a`
   right: 1rem;
   z-index: 2;
 
-  @media ${devices.tablet} {
+  @media screen and ${devices.tablet} {
     right: 0;
     left: 36%;
   }
@@ -112,7 +112,7 @@ export const CompareInnerContainer = styled.div`
   display: flex;
   gap: 16px;
 
-  @media ${devices.tablet} {
+  @media screen and ${devices.tablet} {
     display: block;
   }
 `;
