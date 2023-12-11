@@ -31,6 +31,10 @@ export const HeaderContainer = styled.div`
       display: block;
     `}
 
+  @media ${devices.tablet} {
+    display: block;
+  }
+
   .Demographic__label {
     color: #374151;
     font-size: 0.9rem;
