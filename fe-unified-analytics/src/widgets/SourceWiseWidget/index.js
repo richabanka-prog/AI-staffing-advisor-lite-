@@ -88,6 +88,15 @@ const SourceWiseWidget = ({ data, config, onViewMore }) => {
     }
   }, [data, config?.options])
 
+  useEffect(() => {
+    window.onmessage = (event) => {
+      console.log("window message in source wise widget", event.data)
+    };
+    return () => {
+      window.onmessage = null;
+    };
+  }, [])
+
   return (
     <SourceWiseContainer>
       <HeaderContainer>

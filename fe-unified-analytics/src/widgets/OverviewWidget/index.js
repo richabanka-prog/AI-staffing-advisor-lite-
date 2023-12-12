@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 
 import {
   SummaryWidgetWrapper,
@@ -30,6 +30,14 @@ const OverviewWidget = ({ data, config }) => {
     return parsedData;
   }, [data, config]);
 
+  useEffect(() => {
+    window.onmessage = (event) => {
+      console.log("window message in overview widget", event.data)
+    };
+    return () => {
+      window.onmessage = null;
+    };
+  }, [])
 
   return (
     <SummaryWidgetWrapper>

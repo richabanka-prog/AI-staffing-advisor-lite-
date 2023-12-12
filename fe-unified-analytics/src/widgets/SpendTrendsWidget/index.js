@@ -67,6 +67,15 @@ const SpendTrends = ({
     }
   }, [chartOptions, Highcharts.charts]);
 
+  useEffect(() => {
+    window.onmessage = (event) => {
+      console.log("window message in spend prediction widget", event.data)
+    };
+    return () => {
+      window.onmessage = null;
+    };
+  }, [])
+
   return (
     <SpendTrendsWidgetContainer>
       <SpendTrendsHeaderContainer>

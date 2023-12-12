@@ -204,6 +204,15 @@ const PerformanceMetrics = ({
     }
   }, [options]);
 
+  useEffect(() => {
+    window.onmessage = (event) => {
+      console.log("window message in performance widget", event.data)
+    };
+    return () => {
+      window.onmessage = null;
+    };
+  }, [])
+
   return (
     <PerformanceMetricsContainer>
       <HeaderContainer>

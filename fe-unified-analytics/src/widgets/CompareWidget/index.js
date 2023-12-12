@@ -126,6 +126,15 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
     }
   }, [compareOption, config?.options]);
 
+  useEffect(() => {
+    window.onmessage = (event) => {
+      console.log("window message in compare widget", event.data)
+    };
+    return () => {
+      window.onmessage = null;
+    };
+  }, [])
+
   return (
     <CompareContainer>
       <TextContainer>

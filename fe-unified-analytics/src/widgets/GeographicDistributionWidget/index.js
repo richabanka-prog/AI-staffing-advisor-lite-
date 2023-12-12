@@ -209,6 +209,15 @@ const GeographicDistributionWidget = ({
     }
   }, [data, filter, config, selectedCountry, filters, chartOptions]);
 
+  useEffect(() => {
+    window.onmessage = (event) => {
+      console.log("window message in geo widget", event.data)
+    };
+    return () => {
+      window.onmessage = null;
+    };
+  }, [])
+
   return (
     <GeographicDistributionContainer>
       {!!config?.countryFilter &&
