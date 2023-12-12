@@ -89,6 +89,15 @@ const TimeDistributionWidget = ({
     setTimeFilter(option);
   };
 
+  useEffect(() => {
+    window.onmessage = (event) => {
+      console.log("window message in time widget", event.data)
+    };
+    return () => {
+      window.onmessage = null;
+    };
+  }, [])
+
   return (
     <TimeDistributionContainer>
       <HeaderContainer>
