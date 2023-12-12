@@ -68,6 +68,15 @@ const HiringFunnelWidget = ({
     return null;
   }, [data, config, sortOrder]);
 
+  useEffect(() => {
+    window.onmessage = (event) => {
+      console.log("window message in hiring funnel widget", event.data)
+    };
+    return () => {
+      window.onmessage = null;
+    };
+  }, [])
+
   return (
     <HiringFunnelContainer>
       <TextContainer>
