@@ -5,7 +5,6 @@ import {
   getEntityCount,
   getReportsMetrics,
   getLookerAccessToken,
-  getJobSuggestions
 } from "../services/apis";
 
 export const removeItemFromLocalStorage = (key) => localStorage.removeItem(key);
@@ -82,15 +81,6 @@ export const fetchEntityCountData = async (payload, pageType) => {
 export const fetchReportsMetrics = async (payload) => {
   try {
     const apiResponse = await getReportsMetrics(payload);
-    return apiResponse?.data;
-  } catch (error) {
-    console.log("error", error);
-  }
-}
-
-export const fetchSuggestions = async (payload) => {
-  try {
-    const apiResponse = await getJobSuggestions(payload);
     return apiResponse?.data;
   } catch (error) {
     console.log("error", error);

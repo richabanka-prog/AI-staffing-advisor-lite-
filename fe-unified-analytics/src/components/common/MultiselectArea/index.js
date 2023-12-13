@@ -59,10 +59,10 @@ const MultiselectArea = ({
   }, [debouncedInputValue])
 
   useEffect(() => {
-    if ((isLoading || !!suggestions?.length) && suggestionsEnabled) {
+    if ((isLoading || !!suggestions?.length) && suggestionsEnabled && !!debouncedInputValue) {
       toggleSuggestion(true)
     }
-  }, [isLoading, suggestions])
+  }, [isLoading, suggestions, suggestionsEnabled, debouncedInputValue])
 
   useOnClickOutside(suggestionsRef, () => {
     toggleSuggestion(false)

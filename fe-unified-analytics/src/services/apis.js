@@ -107,8 +107,17 @@ export const getSuggestionsFromQuery = (payload) => {
   });
 };
 
-export const getJobSuggestions = (params) => {
+export const getActiveJobsSuggestions = (params) => {
   return jobsClient.get("jobs/job-type-ahead", {
+    headers: {
+      AccessToken: localStorage.getItem("accessToken"),
+    },
+    params
+  });
+};
+
+export const getInactiveJobsSuggestions = (params) => {
+  return jobsClient.get("inactive/jobs/job-type-ahead", {
     headers: {
       AccessToken: localStorage.getItem("accessToken"),
     },
