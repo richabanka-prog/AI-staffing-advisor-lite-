@@ -66,6 +66,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
 
   const chartOptions = useMemo(() => {
     if (!!data?.length && !!config) {
+      console.timeEnd("Compare widget update run")
       let displayKey1, displayKey2, valueKey1, valueKey2;
       if (config.optionSelection) {
         if (!!compareOption) {
@@ -73,39 +74,44 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
           [valueKey1, valueKey2] = compareOption.keys;
         }
       } else {
-        displayKey1 = filters[0];
-        displayKey2 = filters[1];
-        valueKey1 = config.dataColumns[0].dataTargetKey;
-        valueKey2 = config.dataColumns[1].dataTargetKey;
+        displayKey1 = filters?.[0];
+        displayKey2 = filters?.[1];
+        valueKey1 = config.dataColumns?.[0]?.dataTargetKey;
+        valueKey2 = config.dataColumns?.[1]?.dataTargetKey;
       }
-      const isValid =
-        !!displayKey1 && !!displayKey2 && !!valueKey1 && !!valueKey2;
+      const isValid = (() => {
+        const length = config.dataColumns?.length
+        if (length === 1) return !!displayKey1 && !!valueKey1
+        return !!displayKey1 && !!displayKey2 && !!valueKey1 && !!valueKey2;
+      })()
       if (isValid) {
-        const options = constructChart(
+        const options = constructChart({
           data,
           displayKey1,
           displayKey2,
           valueKey1,
           valueKey2,
-          isRatioChecked,
-          config.xAxisKey,
-          config.xAxisKeyType,
-          config.multiColor
-        );
+          isRatio: isRatioChecked,
+          xAxisKey: config.xAxisKey,
+          xAxisKeyType: config.xAxisKeyType,
+          multiColor: config.multiColor,
+          config
+        });
+
         return options;
       }
       return null;
     }
 
     return null;
-  }, [data, compareOption, isRatioChecked, config, filters?.custom]);
+  }, [data, compareOption, isRatioChecked, config, filters]);
 
   const onFilterChange = (option) => {
     setCompareOption(option);
   };
 
   const ratioText = useMemo(() => {
-    if (!!config?.optionSelection && !!compareOption) {
+    if (!!config?.optionSelection && !!compareOption && !!config?.plotRatio) {
       const [displayKey1, displayKey2] = compareOption.display.split(" vs ");
       return `Plot ${displayKey1}/${displayKey2} ratio`;
     } else if (!!filters) {
@@ -151,7 +157,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
                 {!!config?.optionSelection ? "Plot ratio" : ratioText}
               </Label>
             )}
-            {!config?.viewMore && !!config?.legends && (
+            {(!config?.viewMore && !!data?.length) && (
               <Label>
                 Zoom in the chart by dragging in the plot area. Hold down shift
                 key to pan
@@ -176,7 +182,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
         ) : null}
       </TextContainer>
       {!!chartOptions && (
-        <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+        <HighchartsReact highcharts={Highcharts} options={chartOptions} immutable />
       )}
     </CompareContainer>
   );

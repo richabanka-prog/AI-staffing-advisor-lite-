@@ -20,11 +20,13 @@ const DataTable = ({
   searchText = "",
   page,
   pinnedColumns = [],
+  className,
   onPageCountChange,
   onPinnedColumnsChange
 }) => {
   const [columns, setColumns] = useState([])
   const [sorting, setSorting] = useState([])
+
 
   const table = useReactTable({
     data,
@@ -32,10 +34,10 @@ const DataTable = ({
     columnResizeMode: "onChange",
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
-    // getPaginationRowModel: getPaginationRowModel(),
+    ...(!!onPageCountChange && { getPaginationRowModel: getPaginationRowModel() }),
     getSortedRowModel: getSortedRowModel(),
     state: {
-      // globalFilter: searchText,
+      globalFilter: searchText,
       sorting
     },
     onSortingChange: setSorting,
@@ -121,11 +123,13 @@ const DataTable = ({
 
   useEffect(() => {
     const pageCount = table.getPageCount()
-    onPageCountChange(pageCount)
+    if (onPageCountChange) {
+      onPageCountChange(pageCount)
+    }
   }, [table.getPageCount()])
 
   return (
-    <TableContainer>
+    <TableContainer className={className || ""}>
       <table
         {...{
           style: {

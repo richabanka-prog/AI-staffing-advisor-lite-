@@ -24,30 +24,30 @@ const CURRENCY_LIST_OBJ = {
     currencyName: "Swiss Franc",
     currencySymbol: "CHF",
   },
-  // aud: {
-  //   currencyKey: "aud",
-  //   currencyName: "Australian Dollar",
-  //   currencySymbol: "A$",
-  // },
+  aud: {
+    currencyKey: "aud",
+    currencyName: "Australian Dollar",
+    currencySymbol: "A$",
+  },
+  inr: {
+    currencyKey: "inr",
+    currencyName: "Indian Rupee",
+    currencySymbol: "₹",
+  },
+  mxn: {
+    currencyKey: "mxn",
+    currencyName: "Mexican Peso",
+    currencySymbol: "Mex$",
+  },
+  sgd: {
+    currencyKey: "sgd",
+    currencyName: "Singapore Dollar",
+    currencySymbol: "S$",
+  },
   // brl: {
   //   currencyKey: "brl",
   //   currencyName: "Brazilian Real",
   //   currencySymbol: "R$",
-  // },
-  // inr: {
-  //   currencyKey: "inr",
-  //   currencyName: "Indian Rupee",
-  //   currencySymbol: "₹",
-  // },
-  // mxn: {
-  //   currencyKey: "mxn",
-  //   currencyName: "Mexican Peso",
-  //   currencySymbol: "MXN$",
-  // },
-  // sgd: {
-  //   currencyKey: "sgd",
-  //   currencyName: "Singapore Dollar",
-  //   currencySymbol: "S$",
   // },
 };
 

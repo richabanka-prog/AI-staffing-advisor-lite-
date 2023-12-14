@@ -1,10 +1,10 @@
 import React from "react";
 import ReactDOM from "react-dom";
-import TabFilterWidget from ".";
+import JobCompensationWidget from ".";
+import { JOB_COMPENSATION_CONFIG_HOME } from "../../constants/AppConstants";
+import { onViewMoreLink } from "../../Filters";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-
-import { onFilterChangeInViewMore } from "../../Filters";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -12,7 +12,14 @@ looker.plugins.visualizations.add({
   // form within the admin/visualizations page of Looker
   id: "react_test",
   label: "React Test",
-  options: {},
+  options: {
+    filtersConfig: {
+      type: "string",
+      label: "Filters",
+      display: "text",
+      default: JSON.stringify(JOB_COMPENSATION_CONFIG_HOME)
+    }
+  },
   // Set up the initial state of the visualization
   create: function (element, config) {
     // Insert a <style> tag with some styles we'll use later.
@@ -30,7 +37,7 @@ looker.plugins.visualizations.add({
     this._textElement.setAttribute("id", "chart");
 
     // Render to the target element
-    this.chart = ReactDOM.render(<TabFilterWidget config={COUNTRY_FILTER_CONFIG} />, this._textElement);
+    this.chart = ReactDOM.render(<JobCompensationWidget config={JOB_COMPENSATION_CONFIG_HOME} />, this._textElement);
   },
   // Render in response to the data or settings changing
   updateAsync: function (data, element, config, queryResponse, details, done) {
@@ -41,11 +48,8 @@ looker.plugins.visualizations.add({
     if (queryResponse.fields.dimensions.length == 0) {
       // this.addError({ title: "No Dimensions", message: "This chart requires dimensions." });
       // return;
-      console.log("dimensions error");
+      console.log("dimension error");
     }
-
-    console.log("filters", config);
-    console.log("query response tabfilter widget", queryResponse);
 
     // Set the size to the user-selected size
     if (config.font_size == "small") {
@@ -54,22 +58,26 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.log("data tabfilter widget >>>>>>", data);
+    // Grab the first cell of the data
+    // let firstRow = data[0];
+    // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
+    console.log("data job compensation >>>>>>", data);
 
     let configs = null;
     if (config.filtersConfig) {
-      configs = JSON.parse(config.filtersConfig)
+      configs = JSON.parse(config.filtersConfig);
+      // configs = COMPARE_CONFIG
     }
-    console.log('configs in tab filter widget', configs)
+    console.log("configs job compensation", configs);
 
-    console.log("query response tabfilter widget", queryResponse)
+    console.log('queryResponse job compensation', queryResponse);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <TabFilterWidget data={data} config={configs} onFilterChange={onFilterChangeInViewMore} />
+        <JobCompensationWidget data={data} config={configs} onViewMore={onViewMoreLink} />
       </div>,
       this._textElement
     );

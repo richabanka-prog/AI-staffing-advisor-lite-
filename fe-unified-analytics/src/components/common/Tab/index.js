@@ -27,7 +27,7 @@ const Tab = ({
           options.map(item => (
             <Link
               to={{ pathname: item[linkKey], search: new URLSearchParams(Object.fromEntries([...searchParams])).toString() }}
-              key={item[idKey]}
+              key={JSON.stringify(item)}
               onClick={(e) => {
                 if (item?.disabled) {
                   e.preventDefault()
@@ -35,13 +35,13 @@ const Tab = ({
               }}
             >
               <Option
-                key={item[idKey]}
+                key={JSON.stringify(item)}
                 active={active === item[displayKey]}
                 disabled={item.disabled}
                 onMouseEnter={() => {
                   if (item?.disabled) {
                     toggleHovering(true);
-                    setHoverId(item[idKey])
+                    setHoverId(JSON.stringify(item))
                   }
                 }}
                 onMouseLeave={() => {
@@ -58,7 +58,7 @@ const Tab = ({
               >
                 {item[displayKey]}
                 {
-                  (isHovering && (hoverId === item[idKey])) && (
+                  (isHovering && (hoverId === JSON.stringify(item))) && (
                     <>
                       <InfoContainer>{item?.disabledText}</InfoContainer>
                       <Arrow />

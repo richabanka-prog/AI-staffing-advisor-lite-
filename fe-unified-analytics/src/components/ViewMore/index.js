@@ -1,69 +1,44 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { LookerEmbedSDK } from '@looker/embed-sdk';
 
-import { ViewMoreContainer, FilterContainer, ViewMoreDBContainer, ViewMoreDb, ViewMoreFilterDb, LoaderContainer, HeaderMask } from './styles'
+import { ViewMoreContainer, FilterContainer, ViewMoreDBContainer, ViewMoreDb, LoaderContainer } from './styles'
 
 import { Loader } from '../common';
-
-import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, HOME_ADVANCED_FILTERS, VIEW_MORE_LOOKML_ID, UNIFIED_ANALYTICS_ORIGIN, DATE_OPTIONS, HIRING_FUNNEL_CONFIG_HOME } from "../../constants/AppConstants";
-import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants"
-import { parseFilterExpressions } from "../../utils/helpers"
 import FilterWidget from '../../widgets/FilterWidget';
+import JobCompare from '../JobCompare';
+
+import {
+  LOOKER_FILTER_KEYS,
+  HOME_ADVANCED_FILTERS,
+  HIRING_FUNNEL_CONFIG_HOME,
+} from "../../constants/AppConstants";
+
+import { parseFilterExpressions } from "../../utils/helpers"
 import { fetchReportsMetrics as fetchFilterData } from '../../helpers/commonHelper';
-
-
-const getLookerFilteWithoutDashboardId = (lookerFilter) => {
-  if (!lookerFilter) return {};
-  const lookerFilterCopy = { ...lookerFilter };
-  delete lookerFilterCopy[LOOKER_FILTER_KEYS.DASHBOARD_ID];
-  return lookerFilterCopy;
-};
-
-const LOOKER_KEYS_CONV = {
-  "agencyId": "agency_id",
-  "clientId": "client_id",
-  "campaignId": "campaign_id",
-  "jobgroupId": "job_group_id",
-  "Date": "event_publisher_date"
-}
-
-const getLookFilters = (filters) => {
-  const finalFilters = {}
-  for (let [key, value] of Object.entries(filters)) {
-    if (!!LOOKER_KEYS_CONV[key]) {
-      finalFilters[`filter_data.${LOOKER_KEYS_CONV[key]}`] = value
-    }
-  }
-  if (!filters['Date']) {
-    const thisMonth = DATE_OPTIONS.find(item => item.key === 'this month');
-    finalFilters[`filter_data.event_publisher_date`] = thisMonth.getDateFilterString();
-  }
-  return finalFilters
-}
+import { getLookFilters, getLookerFilteWithoutDashboardId, getModel } from './helpers';
 
 const ViewMore = ({
   dashboards,
   dbDetails,
   lookerFilter,
   advancedFilters,
+  advancedFilterOptions,
+  isFullPage = false,
+  loaderContainerStyle = {}
 }) => {
   const [dashboard, setDashboard] = useState(null);
   const [lookerFilters, setLookerFilters] = useState(null);
   const [viewMoreDbId, setViewMoreDbId] = useState("")
   const [isDbSetupDone, toggleDbSetup] = useState(false);
   const [filterData, setFilterData] = useState(null);
+  const [jobCompareLinkModalOpen, setJobCompareLinkModalOpen] = useState(false);
+  const [modalData, setModalData] = useState(null)
+  const [isFilterDataLoading, toggleFilterDataLoading] = useState(false)
 
   const setupDashboard = (d) => {
     console.log('view more dashboard setup done')
     setDashboard(d);
   }
-
-  const getModel = () => {
-    const model =
-      UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
-      UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
-    return model;
-  };
 
   const filterWidgetFilters = useMemo(() => {
     let filters = null;
@@ -105,7 +80,9 @@ const ViewMore = ({
         row_total: null,
         subtotals: null,
       };
+      toggleFilterDataLoading(true)
       const response = await fetchFilterData(payload);
+      toggleFilterDataLoading(false)
       if (!!response && Array.isArray(response)) {
         const filterData = response.filter(
           (filterDataValue) => !!filterDataValue?.["filter_data.attributes"]
@@ -114,7 +91,7 @@ const ViewMore = ({
       }
     };
 
-    if (!!lookerFilter) {
+    if (!!lookerFilter && !filterData) {
       fetchAndSaveFilterData();
     }
   }, [dbDetails?.filterConfigKey, lookerFilter]);
@@ -129,16 +106,11 @@ const ViewMore = ({
   useEffect(() => {
     console.log("view more db", viewMoreDbId, lookerFilter)
     if (!!viewMoreDbId && !!lookerFilter && !dashboard) {
-      const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, HOME_ADVANCED_FILTERS) }), {})
-      const isHiringFunnel = viewMoreDbId.includes("hiring_funnel")
+      const combined = advancedFilters?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, advancedFilterOptions) }), {})
       const initFilters = {
         ...getLookerFilteWithoutDashboardId(lookerFilter),
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: viewMoreDbId,
         ...combined,
-        ...(isHiringFunnel && { ...lookerFilters }),
-      }
-      if (!isHiringFunnel) {
-        // setLookerFilters(initFilters)
       }
       let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
       lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
@@ -178,18 +150,20 @@ const ViewMore = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [viewMoreDbId, lookerFilter, advancedFilters, lookerFilters, dashboard])
+  }, [viewMoreDbId, lookerFilter, advancedFilters, dashboard, advancedFilterOptions])
 
   useEffect(() => {
-    console.log('looker filters', lookerFilters);
-    console.log('dashboard', dashboard);
-    if (!!lookerFilters && !!dashboard) {
-      dashboard.updateFilters({
-        ...lookerFilters
-      })
-      dashboard.run()
+    if (isDbSetupDone) {
+      if (!!dashboard && (!!lookerFilters || !!lookerFilter)) {
+        console.log("Updating filters", { ...lookerFilters, ...lookerFilter })
+        dashboard.updateFilters({
+          ...lookerFilters,
+          ...lookerFilter
+        })
+        dashboard.run()
+      }
     }
-  }, [lookerFilters, dashboard])
+  }, [lookerFilters, dashboard, lookerFilter, isDbSetupDone])
 
   useEffect(() => {
     function listener(event) {
@@ -200,6 +174,11 @@ const ViewMore = ({
           ...lf,
           ...event?.data?.payload,
         }))
+      }
+      if (event.data?.type === "jobCompareLink") {
+        console.log("Filter change", event.data)
+        setJobCompareLinkModalOpen(true);
+        setModalData(event.data.payload)
       }
     }
     window.addEventListener("message", listener);
@@ -217,10 +196,21 @@ const ViewMore = ({
     }))
   }
 
+  const handleModalClose = () => {
+    setModalData(null);
+    setJobCompareLinkModalOpen(false);
+  }
+
+  const loaderPosition = (() => {
+    if (!isDbSetupDone && isFilterDataLoading) return "centre"
+    if (!isFilterDataLoading && !isDbSetupDone) return "right"
+    return "left"
+  })()
+
   return (
-    <ViewMoreContainer>
-      <FilterContainer setupDone={isDbSetupDone}>
-        {!!filterData && (
+    <ViewMoreContainer isFullPage={isFullPage}>
+      <FilterContainer isFullPage={isFullPage} setupDone={!isFilterDataLoading}>
+        {!!filterData && !isFilterDataLoading && (
           <FilterWidget
             data={filterData}
             config={dbDetails?.filtersConfig}
@@ -229,15 +219,26 @@ const ViewMore = ({
             dashboardKey={dbDetails?.dashboardKey}
           />
         )}
+        {
+          (isFilterDataLoading && isDbSetupDone) && (
+            <LoaderContainer align="left" style={loaderContainerStyle} >
+              <Loader size="medium" />
+            </LoaderContainer>
+          )
+        }
       </FilterContainer>
-      <ViewMoreDBContainer>
-        {!isDbSetupDone && (
-          <LoaderContainer>
-            <Loader size="medium" />
-          </LoaderContainer>
-        )}
+      <ViewMoreDBContainer isFullPage={isFullPage}>
+        {
+          (!isDbSetupDone || (!isDbSetupDone && isFilterDataLoading)) && (
+            <LoaderContainer align={loaderPosition} style={loaderContainerStyle} >
+              <Loader size="medium" />
+            </LoaderContainer>
+          )
+        }
         <ViewMoreDb id="view-more-db" setupDone={isDbSetupDone} />
       </ViewMoreDBContainer>
+      {jobCompareLinkModalOpen &&
+        <JobCompare modalData={modalData} onClose={handleModalClose} />}
     </ViewMoreContainer>
   );
 }

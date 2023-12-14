@@ -1,34 +1,31 @@
 import styled from "styled-components";
 
-export const ReportsTableContainer = styled.div`
-  height: 100%;
-  width: 100%;
-  position: relative;
-  overflow-y: hidden;
-  
-  iframe {
-    display: ${props => props.setupDone ? "initial" : "none"};
-  }
+export const JobPerformanceContainer = styled.div`
 
-  .job-performance-reports-table-iframe {
-    height: 100%;
-    width: 100%;
-    margin-top: -3rem;
+  .JobPerformanceTable {
+    @media only screen and (max-height: 650px) {
+      height: 59vh;
+    }
+    @media only screen and (min-height: 650px) and (max-height: 700px) {
+      height: 61vh;
+    }
+    @media only screen and (min-height: 700px) and (max-height: 750px) {
+      height: 63vh;
+    }
+    @media only screen and (min-height: 750px) and (max-height: 800px) {
+      height: 66vh;
+    }
+    @media only screen and (min-height: 800px) and (max-height: 850px) {
+      height: 68vh;
+    }
+    @media only screen and (min-height: 850px) and (max-height: 950px) {
+      height: 70vh;
+    }
+    @media only screen and (min-height: 950px) and (max-height: 1000px) {
+      height: 73vh;
+    }
+    @media only screen and (min-height: 1000px) {
+      height: 74vh;
+    }
   }
-`;
-export const HeaderMask = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 2.5rem;
-  width: 100%;
-  background-color: #FFFFFF;
-  display: ${props => props.setupDone ? "initial" : "none"};
-`;
-export const LoaderContainer = styled.div`
-  height: 100%;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 `;

@@ -12,14 +12,15 @@ var webpackConfig = {
     hiring_funnel_widget: './src/widgets/HiringFunnelWidget/looker.js',
     performance_metrics_widget: './src/widgets/PerformanceMetricsWidget/looker.js',
     publisher_analysis_widget: './src/widgets/PublisherAnalysisWidget/looker.js',
-    source_wise_spend_widget: './src/widgets/SourceWiseSpendWidget/looker.js',
+    source_wise_spend_widget: './src/widgets/SourceWiseWidget/looker.js',
     trend_analysis_widget: './src/widgets/TrendsAnalysisWidget/looker.js',
     time_distribution_widget: './src/widgets/TimeDistributionWidget/looker.js',
     geographic_distribution_widget: './src/widgets/GeographicDistributionWidget/looker.js',
     table_widget: './src/widgets/TableWidget/looker.js',
     filter_widget: './src/widgets/FilterWidget/looker.js',
-    tab_filter_widget: './src/widgets/TabFilterWidget/looker.js',
-    reports_table_widget: './src/widgets/ReportsTableWidget/looker.js'
+    reports_table_widget: './src/widgets/ReportsTableWidget/looker.js',
+    job_compensation_widget: './src/widgets/JobCompensationWidget/looker.js',
+    job_compensation_compare_widget: './src/widgets/JobCompensationCompareWidget/looker.js',
   },
   output: {
     filename: "[name].js",
@@ -27,6 +28,9 @@ var webpackConfig = {
     library: "[name]",
     libraryTarget: "umd"
   },
+  plugins: [
+    // new BundleAnalyzerPlugin()
+  ],
   resolve: {
     extensions: [".ts", ".js"]
   },
@@ -34,17 +38,14 @@ var webpackConfig = {
     minimize: true,
     minimizer: [
       new TerserPlugin()
-    ]
+    ],
   },
   module: {
     rules: [
       { test: /\.js$/, loader: "babel-loader" },
       { test: /\.ts$/, loader: "ts-loader" },
       { test: /\.css$/, use: ['css-loader'] },
-      // { test: /\.svg(\?v=\d+\.\d+\.\d+)?$/, use: ['svg-inline-loader'] },
-      // { test: /\.(woff(2)?|ttf|eot)(\?v=\d+\.\d+\.\d+)?$/, use: ['file-loader'] }
-      // { test: /\.(woff|woff2|eot|ttf|otf)$/i, type: 'asset/resource' }
-      { test: /\.(png|woff|woff2|eot|ttf|svg)$/, use: ['url-loader?limit=100000'] }
+      { test: /\.(woff)$/, use: ['url-loader?limit=100000'] }
     ]
   },
   stats: {

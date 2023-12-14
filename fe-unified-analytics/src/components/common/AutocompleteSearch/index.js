@@ -18,7 +18,7 @@ import useOnClickOutside from '../../../utils/useOnClickOutside';
 
 import { STRING_SEPARATOR } from '../../../constants/AppConstants';
 
-const AUTOMCOMPLETE_FILTERS = ["is"]
+const AUTOCOMPLETE_FILTERS = ["is", "is not"]
 
 const AutocompleteSearch = ({
   title,
@@ -26,6 +26,7 @@ const AutocompleteSearch = ({
   filters,
   selected,
   className,
+  suggestionsEnabled = true,
   isLoading,
   onClose,
   onSubmit,
@@ -90,8 +91,9 @@ const AutocompleteSearch = ({
                 expandedFilter === item.title && (
                   <MultiselectArea
                     suggestions={suggestions}
-                    type={AUTOMCOMPLETE_FILTERS.includes(item.title) ? "autocomplete" : "input"}
+                    type={AUTOCOMPLETE_FILTERS.includes(item.title) ? "autocomplete" : "input"}
                     selections={selections}
+                    suggestionsEnabled={suggestionsEnabled}
                     isLoading={isLoading}
                     onSelect={handleSelect}
                     onRemove={(opt) => setSelections(s => s.filter(item => item !== opt))}

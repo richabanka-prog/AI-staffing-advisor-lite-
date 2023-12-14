@@ -48,9 +48,6 @@ const getTotalJobs = (entityCountData) =>
 const getSponsoredJobs = (entityCountData) =>
   entityCountData?.[ENTITY_KEYS.JOB_STATS]?.[ENTITY_KEYS.SPONSORED_JOBS] ?? 0;
 
-const getTotalPublishers = (entityCountData) =>
-  entityCountData[ENTITY_KEYS.TOTAL_PUBLISHERS] ?? 0;
-
 const getInstanceStats = (entityCountData) => [
   {
     list: [

@@ -2,11 +2,10 @@ import React from 'react';
 
 import {
   SearchBoxContainer,
-  SearchImg,
   SearchInput
 } from './styles'
 
-import { search } from "../../../assets/icons";
+import Icon from "../Icon"
 
 const SearchBox = ({
   placeholder,
@@ -15,7 +14,7 @@ const SearchBox = ({
 }) => {
   return (
     <SearchBoxContainer>
-      <SearchImg src={search} alt="search" />
+      <Icon name="search" className="SearchImg" />
       <SearchInput
         type="text"
         placeholder={placeholder}

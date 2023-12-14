@@ -1,7 +1,6 @@
 import {
   startOfToday,
   startOfYesterday,
-  startOfTomorrow,
   startOfWeek,
   endOfWeek,
   endOfToday,
@@ -11,7 +10,6 @@ import {
   endOfMonth,
   subMonths,
   sub,
-  add,
 } from "date-fns";
 
 export const STRING_SEPARATOR = "$$$"
@@ -157,6 +155,24 @@ export const GEOGRAPHIC_DISTRIBUTION_OPTIONS = [
     display: "Hires",
   },
 ];
+
+export const SOURCE_WISE_OPTIONS = [
+  {
+    targetKey: "entity_performance.clicks",
+    valueKey: "value",
+    display: "Clicks",
+  },
+  {
+    targetKey: "entity_performance.applies",
+    valueKey: "value",
+    display: "Applies",
+  },
+  {
+    targetKey: "entity_performance.hires",
+    valueKey: "value",
+    display: "Hires",
+  },
+]
 
 export const TIME_DISTRIBUTION_OPTIONS = [
   { targetKey: "combined_view.spend_converted", valueKey: "value", display: "Spend" },
@@ -422,8 +438,11 @@ export const TABLE_WIDGET_CONFIG = {
 export const HIRING_FUNNEL_FILTER_CONFIG = {
   title: "Funnel metrics",
   inputType: "checkbox",
+  maxSelection: 8,
+  selectionText: "Maximum selection : 8",
   combineFilterValues: true,
-  updateFilterOnSubmit: true,
+  getInitFiltersFromData: true,
+  updateFilterOnLoad: true,
   metricTargetKey: "filter_data.attributes",
   metricValueKey: "value",
   filterTargetKey: "filter_data.keys",
@@ -431,19 +450,6 @@ export const HIRING_FUNNEL_FILTER_CONFIG = {
   filtersToUpdate: [
     {
       name: "statSelection",
-    },
-  ],
-  maxSelection: 8,
-  selectionText: "Maximum selection : 8",
-  groups: [
-    {
-      name: "Click to apply",
-      inputType: "checkbox",
-      length: 3,
-    },
-    {
-      name: "Apply to hire",
-      inputType: "checkbox",
     },
   ],
 };
@@ -594,8 +600,6 @@ export const PUBLISHER_ANALYSIS_FILTER_CONFIG = {
   selectionText: "Select any 2 metrics",
   selectMax: true,
   inputType: "checkbox",
-  updateFilterOnSubmit: true,
-  getInitFiltersFromData: true,
   metricTargetKey: "filter_data.attributes",
   metricValueKey: "value",
   filterTargetKey: "filter_data.keys",
@@ -693,8 +697,6 @@ export const COMPARE_FILTER_CONFIG = {
   selectionText: "Select any 2 metrics",
   selectMax: true,
   inputType: "checkbox",
-  updateFilterOnSubmit: true,
-  getInitFiltersFromData: true,
   metricTargetKey: "filter_data.attributes",
   metricValueKey: "value",
   filterTargetKey: "filter_data.attributes",
@@ -777,8 +779,6 @@ export const TIME_DISTRIBUTION_CONFIG_VIEW_MORE = {
 export const TIME_DISTRIBUTION_METRICS_FILTER_CONFIG = {
   title: "Performance metrics",
   inputType: "radio",
-  updateFilterOnSubmit: true,
-  getInitFiltersFromData: true,
   metricTargetKey: "filter_data.attributes",
   metricValueKey: "value",
   filterTargetKey: "filter_data.keys",
@@ -866,8 +866,6 @@ export const TIME_DISTRIBUTION_TABLE_CONFIG = {
 export const GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG = {
   title: "Performance metrics",
   inputType: "radio",
-  getInitFiltersFromData: true,
-  updateFilterOnSubmit: true,
   metricTargetKey: "filter_data.attributes",
   metricValueKey: "value",
   filterTargetKey: "filter_data.keys",
@@ -941,6 +939,279 @@ export const GEOGRAPHIC_DISTRIBUTION_TABLE_CONFIG = {
   units: [...UNITS_CONFIG],
 };
 
+export const JOB_COMPENSATION_CONFIG_HOME = {
+  showTitle: true,
+  title: "Compensations",
+  viewMore: true,
+  viewMoreDbKey: "jobCompensation",
+  viewMoreLink: '/job-compensation',
+  viewMorePageTitle: 'Job compensation'
+};
+
+export const JOB_COMPENSATION_FILTER_CONFIG = {
+  title: "Compensation by",
+  inputType: "radio",
+  metricTargetKey: "filter_data.attributes",
+  metricValueKey: "value",
+  filterTargetKey: "filter_data.keys",
+  filterValueKey: "value",
+  filtersToUpdate: [
+    {
+      name: "selectDimension",
+    },
+  ],
+  defaultFilters: [
+    {
+      name: "Category",
+    },
+  ],
+};
+
+export const JOB_COMPENSATION_TABLE_CONFIG = {
+  pagination: false,
+  fillEmptyRows: true,
+  maxRows: 8,
+  dynamicColumns: true,
+  dynamicRows: false,
+  currencyTargetKey: "inbound_norm_jobs.currency",
+  currencyValueKey: "value",
+  columns: [
+    {
+      title: "Job title",
+      dataTargetKey: "inbound_norm_jobs.job_title",
+      dataValueKey: "value",
+    },
+    {
+      title: "$$1",
+      dataTargetKey: "inbound_norm_jobs.selected_dimension",
+      dataValueKey: "value",
+    },
+    {
+      title: "Compensation",
+      dataTargetKey: "inbound_norm_jobs.avg_compensation",
+      dataValueKey: "value",
+      type: "annualCompensation",
+    },
+    {
+      title: "Median Market rate",
+      dataTargetKey: "inbound_norm_jobs.avg_median_market_rate",
+      dataValueKey: "value",
+      type: "annualCompensation"
+    },
+    {
+      title: "Difference from median",
+      dataTargetKey: "difference_from_median",
+      dataValueKey: "rendered",
+      type: "compensationDifference"
+    },
+    {
+      title: "Distribution",
+      type: "link",
+      dataTargetKey: "inbound_norm_jobs.avg_compensation",
+      dataValueKey: "value",
+    },
+  ],
+  lookerFilters: [
+    {
+      name: "inbound_norm_jobs.select_dimension",
+    },
+  ],
+};
+
+export const JOB_COMPENSATION_COMPARE_VIEW_MORE_CONFIG = {
+  showTitle: true,
+  title: "Compensation by $$1",
+  optionSelection: false,
+  legends: true,
+  dimensionKey: 'inbound_norm_jobs.selected_dimension',
+  dataColumns: [
+    {
+      name: "Paying more than market",
+      color: "#64B4F6",
+      key: "inbound_norm_jobs.paying_more_than_market",
+    },
+    {
+      name: "Normal range",
+      color: "#87C88C",
+      key: "inbound_norm_jobs.paying_in_range_of_market",
+    },
+    {
+      name: "Paying less than market",
+      color: "#F8B788",
+      key: "inbound_norm_jobs.paying_less_than_market",
+    },
+    {
+      name: "No salary data",
+      color: "#DBDBDB",
+      key: "inbound_norm_jobs.jobs_without_salary_data",
+    },
+  ],
+  viewMore: false,
+  xAxisKey: "inbound_norm_jobs.selected_dimension",
+  xAxisKeyType: "string",
+  yAxisTitle: '% of jobs',
+  lookerFilters: [
+    {
+      key: "entity",
+      filterTargetKey: "inbound_norm_jobs.select_dimension",
+      filterValueKey: "value",
+    },
+  ],
+};
+
+export const JOB_COMPENSATION_COMPENSATION_VS_PERFORMANCE_VIEW_MORE_CONFIG = {
+  showTitle: true,
+  title: "Compensation vs Performance",
+  viewMore: false,
+  multipleDropdowns: true,
+  publisherTargetKey: "publisher_analysis.publisher",
+  publisherValueKey: "value",
+  optionSelection: true,
+  addTotalRowInData: true,
+  isJobPerformancePieChart: true,
+  valueKey2: 'value2',
+  dimensionKey: 'inbound_norm_jobs_and_stats.selected_dimension',
+  filterTargetKey: 'inbound_norm_jobs_and_stats.select_dimension',
+  filterValueKey: 'value',
+  legends: [
+    {
+      name: "Paying more than market",
+      color: "#64B4F6",
+      key: "inbound_norm_jobs_and_stats.paying_more_than_market",
+    },
+    {
+      name: "Normal range",
+      color: "#87C88C",
+      key: "inbound_norm_jobs_and_stats.paying_in_range_of_market",
+    },
+    {
+      name: "Paying less than market",
+      color: "#F8B788",
+      key: "inbound_norm_jobs_and_stats.paying_less_than_market",
+    },
+    {
+      name: "No salary data",
+      color: "#DBDBDB",
+      key: "inbound_norm_jobs_and_stats.jobs_without_salary_data",
+    },
+  ],
+  isInitialDropdown: true,
+  selectAllOptionNames: {
+    'Category': 'All Categories',
+    'City': 'All Cities',
+    'Country': 'All Countries',
+    'State': 'All States',
+    'Campaign': 'All Campaigns',
+    'Job group': 'All Job Groups'
+  },
+  options: [
+    {
+      key: "inbound_norm_jobs_and_stats.CPA",
+      label: "CPA",
+      display: "CPA",
+    },
+    {
+      key: "inbound_norm_jobs_and_stats.CPC",
+      label: "CPC",
+      display: "CPC",
+    },
+    {
+      key: "inbound_norm_jobs_and_stats.CTA",
+      label: "CTA%",
+      display: "CTA%",
+    },
+  ],
+};
+
+export const SOURCE_WISE_CONFIG_HOME = {
+  showTitle: true,
+  title: "Source-wise distribution on cumulative",
+  optionSelection: true,
+  viewMore: true,
+  dateKey: "entity_performance.event_published_date",
+  viewMoreDbKey: "sourceWise",
+  options: [...SOURCE_WISE_OPTIONS],
+}
+
+export const SOURCE_WISE_VIEW_MORE_COMPARE_CONFIG = {
+  showTitle: false,
+  optionSelection: false,
+  plotRatio: false,
+  legends: false,
+  viewMore: false,
+  xAxisKey: "combined_view.dynamic_dimension",
+  xAxisKeyType: "string",
+  multiColor: false,
+  dataColumns: [
+    {
+      dataTargetKey: "combined_view.dimension_1",
+      dataValueKey: "value",
+    }
+  ],
+};
+
+export const SOURCE_WISE_TABLE_CONFIG = {
+  pagination: false,
+  fillEmptyRows: true,
+  dynamicColumns: true,
+  dynamicRows: false,
+  columns: [
+    {
+      title: "$$1",
+      dataTargetKey: "combined_view.dynamic_dimension",
+      dataValueKey: "value",
+    },
+    {
+      title: "$$2",
+      dataTargetKey: "combined_view.dimension_1",
+      dataValueKey: "value",
+      type: "number"
+    },
+  ],
+  lookerFilters: [
+    {
+      name: "combined_view.compare_by",
+    },
+    {
+      name: "combined_view.parameter_1",
+    }
+  ],
+  units: [...UNITS_CONFIG],
+}
+
+export const SOURCE_WISE_FILTER_CONFIG = {
+  title: "",
+  inputType: "radio",
+  metricTargetKey: "filter_data.attributes",
+  metricValueKey: "value",
+  filterTargetKey: "filter_data.keys",
+  filterValueKey: "value",
+  groupSeparator: true,
+  groupedFilters: true,
+  filtersToUpdate: [
+    {
+      name: "source",
+    },
+    {
+      name: "compareBy",
+    },
+    {
+      name: "metric",
+    },
+  ],
+  defaultFilters: [
+    {
+      name: "Joveo",
+    },
+    {
+      name: "Campaign",
+    },
+    {
+      name: "Clicks",
+    }
+  ],
+};
+
 export const CURRENCY_KEYS = {
   DOLLAR: "usd",
   EURO: "eur",
@@ -963,7 +1234,7 @@ export const CURRENCY_SIGNS = {
   AUSTRALIAN_DOLLAR: "A$",
   INDIAN_RUPEE: "₹",
   SINGAPORE_DOLLAR: "S$",
-  MEXICAN_PESO: "MXN$",
+  MEXICAN_PESO: "Mex$",
   BRAZILLIAN_REAL: "R$",
 };
 
@@ -1005,6 +1276,12 @@ export const PUBLISHER_TYPES = [
   { id: 5, name: "Pay per posting", value: "PPP" },
 ]
 
+export const EXPANSIONS_TYPES = [
+  { id: 6, name: "All", value: "" },
+  { id: 2, name: "Expanded", value: "Expanded" },
+  { id: 7, name: "Not expanded", value: "Not expanded" },
+]
+
 export const HOME_ADVANCED_FILTERS = [
   { key: "Campaign name", filter: "campaignName" },
   { key: "Job group name", filter: "jobgroupName" },
@@ -1014,7 +1291,7 @@ export const HOME_ADVANCED_FILTERS = [
 
 export const UNIFIED_ANALYTICS_ORIGIN = {
   STAGING: "https://analytics.staging.joveo.com",
-  PRE_PROD: "https://analytics.prod.joveo.com",
+  PRE_PROD: "https://fe-unified-analytics-v1.prod.joveo.com",
   PROD: "https://analytics.joveo.com",
 };
 
@@ -1067,6 +1344,18 @@ export const DASHBOARD_MAP = {
     filterConfigKey: "geographic",
     filtersConfig: GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG
   },
+  jobCompensation: {
+    title: "Job Compensation",
+    dashboardKey: "jobCompensation",
+    filterConfigKey: "job^_compensation",
+    filtersConfig: JOB_COMPENSATION_FILTER_CONFIG
+  },
+  sourceWise: {
+    title: "Source wise distribution",
+    dashboardKey: "sourceWise",
+    filterConfigKey: "source^_wise",
+    filtersConfig: SOURCE_WISE_FILTER_CONFIG
+  }
 };
 
 export const LOOKER_FILTER_INITIAL_VALUES = {
@@ -1081,20 +1370,6 @@ export const EXCHANGE_VISIBILITY = {
   NA: "NA",
   OPEN: "OPEN",
 };
-
-export const JOB_PERFORMANCE_REPORT_ADVANCED_FILTERS = [
-  { key: "Campaign name", filter: "campaign_info.campaign_name" },
-  { key: "Job group name", filter: "jg_info.job_group_name" },
-  { key: "Publisher name", filter: "job_performance.publisher_name" },
-  { key: "Publisher type", filter: "job_performance.publisher_bid_type" },
-]
-
-export const PERFORMANCE_REPORT_ADVANCED_FILTERS = [
-  { key: "Campaign name", filter: "campaign_info.campaign_name" },
-  { key: "Job group name", filter: "jg_info.job_group_name" },
-  { key: "Publisher name", filter: "entity_performance.publisher_name" },
-  { key: "Publisher type", filter: "entity_performance.publisher_bid_type" },
-]
 
 export const GLOBAL_FILTERS_SUGGESTIONS_MAP = {
   AGENCY_ID: "view_combined_event.agencyid",

@@ -28,6 +28,8 @@ looker.plugins.visualizations.add({
       </style>
     `;
 
+    console.log("Geographic Distribution initial run")
+
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";
@@ -62,11 +64,12 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
+    console.time("Geographic Distribution update run")
+
     console.log("data geographic distribution >>>>>>", data);
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
-      // configs = GEOGRAPHIC_DISTRIBUTION_CONFIG_VIEW_MORE
     }
     console.log("config in geographic distribution", configs);
 

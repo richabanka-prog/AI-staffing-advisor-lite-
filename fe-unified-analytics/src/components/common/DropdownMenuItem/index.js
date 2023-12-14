@@ -7,7 +7,7 @@ import {
   DropdownSubMenuItemListContainer,
 } from "./styles";
 
-import { profileOptionSelected } from "../../../assets/icons";
+import Icon from "../Icon"
 
 const DropdownMenuItem = ({ menuItem, onClick }) => {
   const [isSubMenuOpen, setIsSubMenuOpen] = useState(false);
@@ -31,9 +31,9 @@ const DropdownMenuItem = ({ menuItem, onClick }) => {
     >
       <DropdownMenuItemElem onClick={onClick}>
         {menuItem.prefixIconRequired ? (
-          <img
+          <Icon
             className="dropdown-menu-item-icon"
-            src={menuItem.prefixIconSrc}
+            name={menuItem.prefixIconSrc}
             alt={menuItem.prefixIconAltText}
           />
         ) : null}
@@ -42,10 +42,10 @@ const DropdownMenuItem = ({ menuItem, onClick }) => {
         ) : null}
         <span>{menuItem.text}</span>
         {menuItem.submenu && menuItem.submenu.length > 1 ? (
-          <img
+          <Icon
             className="dropdown-menu-item-end-icon"
-            src={menuItem.endIconSrc}
-            alt={"right-icon"}
+            name={menuItem.endIconSrc}
+            alt={menuItem.prefixIconAltText}
           />
         ) : null}
         <DropdownSubMenuItemListContainer
@@ -62,7 +62,7 @@ const DropdownMenuItem = ({ menuItem, onClick }) => {
               >
                 <span>{submenuItem.text}</span>
                 {submenuItem.isSelected ? (
-                  <img src={profileOptionSelected} alt={"selectedIconSrc"} />
+                  <Icon name="profile-option-selected" />
                 ) : null}
               </SubmenuItem>
             ))}

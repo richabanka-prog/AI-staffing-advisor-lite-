@@ -10,12 +10,17 @@ export const OptionsListContainer = styled.div`
   border: 1px solid #E8E8E8;
 `
 export const Option = styled.div`
+  background-color: #FFFFFF;
   font-size: 0.8rem;
   font-weight: 400;
   color: #252F3F;
-  padding: 0.5rem 1rem;
+  padding: ${props => props.icon ? "0.8rem 1rem" : "0.5rem 1rem"};
   cursor: pointer;
-  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.7rem;
+  white-space: nowrap;
 
   &:hover {
     background-color: rgb(237, 242, 247);

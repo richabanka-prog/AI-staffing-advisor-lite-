@@ -44,3 +44,21 @@ export const onPinnedColumnsChangeInReports = (columns) => {
   }
   window.parent.parent.postMessage(eventData, "*");
 }
+
+export const onClickJobCompareLink = (payload) => {
+  const eventData = {
+    type: "jobCompareLink",
+    payload
+  }
+  console.log("Payload for job compare ", payload);
+  window.parent.parent.postMessage(eventData, "*");
+}
+
+export const onViewMoreLink = (payload) => {
+  const eventData = {
+    type: "viewMoreLink",
+    payload,
+  };
+  console.log("Opening view more link for ", payload);
+  window.parent.parent.postMessage(eventData, "*");
+};

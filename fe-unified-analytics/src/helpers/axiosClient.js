@@ -17,36 +17,29 @@ LOOKER_URL = LOOKER_URL.startsWith("https")
   ? LOOKER_URL
   : `https://${LOOKER_URL}`;
 
-// const BASE_URL = window.location.host.includes(".prod") ? "http://fna-heimdall-pre-prod.prod.joveo.com:8080" : ""
-const BASE_URL = "";
-
 export const userClient = axios.create({
-  baseURL: BASE_URL ? `${BASE_URL}/user/v1` : "/user/v1",
+  baseURL: "/user/v1",
   headers: {
     refreshToken: localStorage.getItem(REFRESH_TOKEN),
   },
 });
 
 export const unifiedAnalyticsClient = axios.create({
-  baseURL: BASE_URL
-    ? `${BASE_URL}/unified-analytics/v1`
-    : "/unified-analytics/v1",
+  baseURL: "/unified-analytics/v1",
   headers: {
     accessToken: localStorage.getItem(ACCESS_TOKEN),
   },
 });
 
 export const campaignManagementClient = axios.create({
-  baseURL: BASE_URL
-    ? `${BASE_URL}/campaign-management/v1`
-    : "/campaign-management/v1",
+  baseURL: "/campaign-management/v1",
   headers: {
     accessToken: localStorage.getItem(ACCESS_TOKEN),
   },
 });
 
 export const fnaDashboardClient = axios.create({
-  baseURL: BASE_URL ? `${BASE_URL}/fna-dashboard/v1` : "/fna-dashboard/v1",
+  baseURL: "/fna-dashboard/v1",
   headers: {
     accessToken: localStorage.getItem(ACCESS_TOKEN),
   },
@@ -54,6 +47,20 @@ export const fnaDashboardClient = axios.create({
 
 export const lookerApiClient = axios.create({
   baseURL: `${LOOKER_URL}/api/4.0`,
+});
+
+export const mojoApiClient = axios.create({
+  baseURL: `/jobs-api/api/v1`,
+  headers: {
+    AccessToken: localStorage.getItem(ACCESS_TOKEN),
+  },
+});
+
+export const publisherManagementClient = axios.create({
+  baseURL: "/publisher-management/v1",
+  headers: {
+    accessToken: localStorage.getItem(ACCESS_TOKEN),
+  },
 });
 
 userClient.interceptors.response.use(
@@ -88,7 +95,27 @@ campaignManagementClient.interceptors.response.use(
   }
 );
 
+publisherManagementClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response && error.response.status === 401) {
+      refreshAndRefetchAccessToken();
+    }
+    return Promise.reject(error);
+  }
+);
+
 fnaDashboardClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response && error.response.status === 401) {
+      refreshAndRefetchAccessToken();
+    }
+    return Promise.reject(error);
+  }
+);
+
+mojoApiClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
@@ -104,7 +131,7 @@ lookerApiClient.interceptors.response.use(
     const { response, config } = error;
     if (response.status === 401) {
       return axios
-        .get(`${BASE_URL}/unified-analytics/v1/token`, {
+        .get("/unified-analytics/v1/token", {
           headers: { accessToken: localStorage.getItem("accessToken") },
         })
         .then((tokenRes) => {

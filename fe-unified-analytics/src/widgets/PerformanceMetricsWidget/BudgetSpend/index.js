@@ -7,7 +7,7 @@ import {
   ProgressBarContainer,
 } from "./styles";
 
-import { formatNumber } from "../../../utils/helpers";
+import { formatUAData } from "../../../utils/helpers";
 
 const BudgetSpend = ({ budget, spend }) => {
   const progressBar = useMemo(() => {
@@ -33,19 +33,11 @@ const BudgetSpend = ({ budget, spend }) => {
     );
   }, [budget, spend]);
 
-  const getBudgetToDisplay = (budget) => {
-    if (budget === null || budget === undefined || budget === 0) {
-      return "N/A";
-    }
-
-    return `$${formatNumber(budget)}`;
-  };
-
   return (
     <BudgetSpendContainer>
       <TextContainer>
-        <Text>{`$${formatNumber(spend)}`}</Text>
-        <Text>{getBudgetToDisplay(budget)}</Text>
+        <Text>{formatUAData({ value: budget, spend: "spend" })}</Text>
+        <Text>{formatUAData({ value: budget, spend: "spend" })}</Text>
       </TextContainer>
       {progressBar}
     </BudgetSpendContainer>

@@ -1,240 +1,337 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { LookerEmbedSDK } from '@looker/embed-sdk';
 
-import { ViewMoreContainer, FilterContainer, ViewMoreDBContainer, ViewMoreDb, ViewMoreFilterDb, LoaderContainer, HeaderMask } from './styles'
+import {
+  JgBreakdownContainer,
+  LoaderContainer,
+  ReportContainer,
+  ReportHeader,
+  Button,
+  PaginationContainer,
+  TableContainer
+} from './styles'
 
-import { Loader } from '../common';
+import Loader from '../common/Loader';
+import AdvancedFilters from '../AdvancedFilters';
+import SearchBox from '../common/SearchBox';
+import DataTable from '../common/DataTable';
+import Icon from '../common/Icon';
 
-import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, HOME_ADVANCED_FILTERS, VIEW_MORE_LOOKML_ID, UNIFIED_ANALYTICS_ORIGIN, DATE_OPTIONS } from "../../constants/AppConstants";
-import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants"
-import { parseFilterExpressions } from "../../utils/helpers"
-import FilterWidget from '../../widgets/FilterWidget';
-import { fetchReportsMetrics as fetchFilterData } from '../../helpers/commonHelper';
+import {
+  LOOKER_FILTER_KEYS
+} from "../../constants/AppConstants";
+import {
+  JOB_PERFORMANCE_COLUMN_DEFAULTS,
+  JOB_PERFORMANCE_DIMENSION_GROUPS,
+  JOB_PERFORMANCE_REPORT_TITLE,
+  JOB_PERFORMANCE_VIEW,
+} from "../../constants/ReportsConstants"
+import { useFetchCIFFields, useFetchJobPerformanceData, useFetchJobPerformanceMetrics } from '../../api/reports';
+import { formatNumberThousandSeparated, formatUAData, parseCurrency, parseFilterExpressions } from "../../utils/helpers"
+import {
+  getJobFields,
+  parseLookerFilters as parseJobLookerFilters,
+  buildJobPayload,
+  withAdvancedFilters,
+  buildJobMetricsPayload as buildMetricPayload,
+  parseJobLookerFilters as parseLookerFiltersForMetric,
+} from './helpers';
+import { parseColumnSelected, parseMetrics } from '../../pages/Reports/helpers';
+import Modal from '../common/Modal';
+import ColumnSelection from '../ColumnSelection';
+import { Pagination } from '../common';
 
-
-const getLookerFilteWithoutDashboardId = (lookerFilter) => {
-  if (!lookerFilter) return {};
-  const lookerFilterCopy = { ...lookerFilter };
-  delete lookerFilterCopy[LOOKER_FILTER_KEYS.DASHBOARD_ID];
-  return lookerFilterCopy;
-};
-
-const LOOKER_KEYS_CONV = {
-  "agencyId": "agency_id",
-  "clientId": "client_id",
-  "campaignId": "campaign_id",
-  "jobgroupId": "job_group_id",
-  "Date": "event_publisher_date"
-}
-
-const getLookFilters = (filters) => {
-  const finalFilters = {}
-  for (let [key, value] of Object.entries(filters)) {
-    if (!!LOOKER_KEYS_CONV[key]) {
-      finalFilters[`filter_data.${LOOKER_KEYS_CONV[key]}`] = value
-    }
-  }
-  if (!filters['Date']) {
-    const thisMonth = DATE_OPTIONS.find(item => item.key === 'this month');
-    finalFilters[`filter_data.event_publisher_date`] = thisMonth.getDateFilterString();
-  }
-  return finalFilters
-}
+const JOB_PERFORMANCE_PARSE_KEY = "job_performance.conversion_type"
+const JOB_PERFORMANCE_TYPE_KEY = "job_performance.conversion"
+const CURRENCY_KEY = "job_performance.currency"
 
 const JobLevelBreakdown = ({
-  dashboards,
-  dbDetails,
-  lookerFilter,
-  advancedFilters,
+  jobGroupDetails,
+  advancedFiltersFromParent,
+  showPublisherFilter
 }) => {
-  const [dashboard, setDashboard] = useState(null);
-  const [lookerFilters, setLookerFilters] = useState(null);
-  const [viewMoreDbId, setViewMoreDbId] = useState("")
-  const [isDbSetupDone, toggleDbSetup] = useState(false);
-  const [filterData, setFilterData] = useState(null);
+  const [advancedFilters, setAdvancedFilters] = useState([])
+  const [advancedFiltersForApi, setAdvancedFiltersForApi] = useState(null)
+  const [columnSelections, setColumnSelections] = useState(null)
+  const [isColumnSelectionOpen, toggleColumnSelection] = useState(false)
+  const [searchText, setSearchText] = useState("")
+  const [page, setPage] = useState(1)
+  const [pageCount, setPageCount] = useState(0)
+  const [pinnedColumns, setPinnedColumns] = useState([])
 
-  const setupDashboard = (d) => {
-    console.log('view more dashboard setup done')
-    setDashboard(d);
-  }
+  const filters = {
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.AGENCY_ID],
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CLIENT_ID],
+    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CAMPAIGN_ID],
+    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.JOB_GROUP_ID],
+    [LOOKER_FILTER_KEYS.DATE]: jobGroupDetails[LOOKER_FILTER_KEYS.DATE],
+    [LOOKER_FILTER_KEYS.CURRENCY_RATE]: jobGroupDetails[LOOKER_FILTER_KEYS.CURRENCY_RATE],
+  } = jobGroupDetails || {};
 
-  const getModel = () => {
-    const model =
-      UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
-      UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
-    return model;
-  };
+  const {
+    data: { data: { fields: cifFields } = {} } = {},
+  } = useFetchCIFFields(jobGroupDetails?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
-  const filterWidgetFilters = useMemo(() => {
-    let filters = null;
-    if (!!dbDetails?.filtersConfig?.defaultFilters) {
-      filters = dbDetails.filtersConfig.defaultFilters.map(item => item.name)
+  const {
+    data: { data: jobMetrics = [] } = {},
+    isLoading: isJobMetricsLoading,
+  } = useFetchJobPerformanceMetrics(
+    buildMetricPayload(filters, "job", "job"),
+    parseLookerFiltersForMetric(filters, "job")
+  );
+
+  const jobMetricKeys = useMemo(() => {
+    return parseMetrics(jobMetrics, JOB_PERFORMANCE_PARSE_KEY, JOB_PERFORMANCE_TYPE_KEY, JOB_PERFORMANCE_REPORT_TITLE)
+  }, [jobMetrics])
+
+  const advancedFilterOptions = useMemo(() => {
+    const cifs = Object.entries(cifFields || {})
+    let jobFilters = [
+      ...getJobFields().map(item => ({
+        ...item,
+        key: item.name,
+        filter: item.field,
+        suggestionsEnabled: false
+      }))
+    ]
+    if (!!cifs?.length) {
+      const cifs = Object.entries(cifFields).map(([key, value]) => ({ id: key, name: key, key, filter: `job_performance.cif_${value.split("cif")[1]}`, filterKey: `job_performance.cif_${value.split("cif")[1]}` }))
+      jobFilters = [
+        ...jobFilters,
+        ...cifs?.map(item => ({
+          ...item,
+          enabled: true,
+          field: item.key,
+          suggestionsEnabled: false
+        })),
+      ]
     }
-    return filters;
-  }, [dbDetails.filtersConfig]);
+    return jobFilters
+  }, [showPublisherFilter, cifFields])
 
-  const getFields = () => {
-    const fields = [
-      "filter_data.attributes",
-      "filter_data.attribute_group",
-    ];
-
-    return fields;
-  };
-
-  useEffect(() => {
-    const fetchAndSaveFilterData = async () => {
-      const payload = {
-        model: getModel(),
-        view: "filter_data",
-        fields: getFields(dbDetails?.filterConfigKey),
-        pivots: null,
-        fill_fields: null,
-        filters: {
-          ...getLookFilters(lookerFilter),
-          "filter_data.view_more_filter": dbDetails?.filterConfigKey,
-        },
-        sorts: ["filter_data.attributes"],
-        limit: "100",
-        column_limit: "100",
-        total: true,
-        row_total: null,
-        subtotals: null,
-      };
-      const response = await fetchFilterData(payload);
-      if (!!response && Array.isArray(response)) {
-        const filterData = response.filter(
-          (filterDataValue) => !!filterDataValue?.["filter_data.attributes"]
-        );
-        setFilterData(filterData);
+  const dimensions = useMemo(() => {
+    let dimensions = JOB_PERFORMANCE_DIMENSION_GROUPS.slice(0, 3)
+    if (!!Object.entries(cifFields || {})?.length) {
+      const cifs = Object.entries(cifFields).map(([key, value]) => ({ id: key, name: key, key: `job_performance.cif_${value.split("cif")[1]}`, filterKey: `job_performance.cif${value.split("cif")[1]}` }))
+      const jobAdditonalFields = {
+        title: "Job additional nodes",
+        options: cifs
       }
-    };
-
-    if (!!lookerFilter) {
-      fetchAndSaveFilterData();
+      dimensions.push(jobAdditonalFields)
     }
-  }, [dbDetails?.filterConfigKey, lookerFilter]);
-
-  useEffect(() => {
-    console.log('setting id for view more', dashboards?.[dbDetails?.dashboardKey]?.id, dbDetails, dashboards)
-    if (!!dashboards && dbDetails) {
-      setViewMoreDbId(dashboards?.[dbDetails?.dashboardKey]?.id)
+    if (showPublisherFilter) {
+      return dimensions
     }
-  }, [dashboards, dbDetails])
-
-  useEffect(() => {
-    console.log("view more db", viewMoreDbId, lookerFilter)
-    if (!!viewMoreDbId && !!lookerFilter && !dashboard) {
-      const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, HOME_ADVANCED_FILTERS) }), {})
-      const isHiringFunnel = viewMoreDbId.includes("hiring_funnel")
-      const initFilters = {
-        ...getLookerFilteWithoutDashboardId(lookerFilter),
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: viewMoreDbId,
-        ...combined,
-        ...(isHiringFunnel && { ...lookerFilters }),
-      }
-      if (!isHiringFunnel) {
-        // setLookerFilters(initFilters)
-      }
-      let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
-      lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
-      console.log("Initialising view more dashboard", lookerUrl, viewMoreDbId, initFilters)
-      LookerEmbedSDK.init(lookerUrl);
-      LookerEmbedSDK.createDashboardWithId(viewMoreDbId)
-        .appendTo(document.getElementById("view-more-db"))
-        .withClassName("view-more-db-iframe")
-        .withFilters(getLookerFilteWithoutDashboardId(initFilters))
-        .on("dashboard:run:start", () => {
-          console.log("Dashboard run started")
-        }
-        )
-        .on("dashboard:run:complete", () => {
-          console.log('Dashboard run complete')
-          toggleDbSetup(true)
-        }
-        )
-        .on("dashboard:edit:start", () => {
-          console.log("Dashboard edit started")
-        }
-        )
-        .on("dashboard:edit:cancel", () =>
-          console.log("Dashboard edit cancel")
-        )
-        .on("dashboard:save:complete", () => {
-          console.log("Dashboard save complete")
-        }
-        )
-        .on("dashboard:delete:complete", () =>
-          console.log("Dashboard delete complete")
-        )
-        .build()
-        .connect()
-        .then(setupDashboard)
-        .catch((error) => {
-          console.error("An unexpected error occurred", error);
-        });
+    if (!dimensions) {
+      return null;
     }
-  }, [viewMoreDbId, lookerFilter, advancedFilters, lookerFilters, dashboard])
+    return dimensions.filter(dimensionOption => dimensionOption.title.toLowerCase() !== 'publisher')
+  }, [showPublisherFilter, cifFields])
 
-  useEffect(() => {
-    console.log('looker filters', lookerFilters);
-    console.log('dashboard', dashboard);
-    if (!!lookerFilters && !!dashboard) {
-      dashboard.updateFilters({
-        ...lookerFilters
+
+  const columnsSelected = useMemo(() => {
+    const metricKeys = jobMetricKeys
+    if (!metricKeys?.length) return columnSelections
+    if (!dimensions?.length) return columnSelections
+    const metrics = []
+    const type = JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics
+    if (!columnSelections) {
+      metricKeys.forEach(item => {
+        const section = type.some(metric => item.options.some(opt => opt.name === metric.name))
+        if (section) {
+          const options = item.options.filter(option => type.some(t => t.name === option.name))
+          metrics.push({ ...item, options })
+        }
       })
-      dashboard.run()
-    }
-  }, [lookerFilters, dashboard])
-
-  useEffect(() => {
-    function listener(event) {
-      console.log("view more event", event)
-      if (event.data?.type === "viewMoreFilters") {
-        console.log("Filter change", event.data)
-        setLookerFilters(lf => ({
-          ...lf,
-          ...event?.data?.payload,
-        }))
+      return {
+        dimensions: JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions,
+        metrics
       }
     }
-    window.addEventListener("message", listener);
-    return () => {
-      window.removeEventListener("message", listener);
+    const selectedDimensions = parseColumnSelected(dimensions, columnSelections, "dimensions")
+    const selectedMetrics = parseColumnSelected(metricKeys, columnSelections, "metrics")
+    return {
+      dimensions: selectedDimensions,
+      metrics: selectedMetrics
     }
-  }, []);
+  }, [columnSelections, jobMetrics])
 
-  if (!viewMoreDbId) return null;
+  const colselections = useMemo(() => {
+    if (!columnsSelected) return null
+    const selectedDimensions = columnsSelected.dimensions
+    const selectedMetrics = columnsSelected.metrics.flatMap(item => item.options.map(i => ({ ...i })))
+    return {
+      dimensions: selectedDimensions,
+      metrics: selectedMetrics
+    }
+  }, [columnsSelected])
 
-  const onFilterChange = (filters) => {
-    setLookerFilters(lf => ({
-      ...lf,
-      ...filters
-    }))
+  const {
+    data: { data = [] } = {},
+    isLoading: isDataLoading,
+  } = useFetchJobPerformanceData(
+    buildJobPayload(withAdvancedFilters(filters, advancedFiltersForApi), colselections, advancedFilterOptions),
+    parseJobLookerFilters(withAdvancedFilters(filters, advancedFiltersForApi), colselections, advancedFilterOptions)
+  );
+
+  const cifDimensions = useMemo(() => {
+    const fields = Object.entries(cifFields || {})
+    if (!!fields?.length) {
+      const cifs = fields.map(([key, value]) => ({ id: key, name: key, key: `job_performance.cif_${value.split("cif")[1]}`, filterKey: `job_performance.cif${value.split("cif")[1]}` }))
+      return cifs
+    }
+    return []
+  }, [cifFields])
+
+  const columns = useMemo(() => {
+    if (!colselections?.dimensions || !colselections?.metrics) return []
+
+    const currency = (() => {
+      for (let i = 0; i < data.length; i++) {
+        if (!!data[i]?.[CURRENCY_KEY]) {
+          return data[i][CURRENCY_KEY]
+        }
+      }
+    })()
+
+    console.log("Columns selected job", colselections)
+    const dimensions = colselections.dimensions.flatMap(item => item.options.map(opt => ({ label: opt.name, dataTargetKey: opt.key })))
+    const metrics = colselections.metrics.map(item => ({ label: item.name, dataTargetKey: item.key }))
+
+    return [
+      ...dimensions.map((item, index) => ({
+        header: item.label,
+        accessorFn: (row) => row[item.dataTargetKey],
+
+        id: `${JSON.stringify(item)}`,
+        backgroundColor: "linear-gradient(0deg, #F9FAFB, #F9FAFB),linear-gradient(0deg, #E8E8E8, #E8E8E8)",
+        cell: (cell) => {
+          const formatted = `${formatUAData({ value: cell.getValue(), currency, column: cell.column.columnDef.header, placeholder: "-", type: "standard" })}`
+          if (typeof cell.getValue() === "number") {
+            return <div style={{ textAlign: "right" }}>{formatted}</div>
+          }
+          return (index === 0 || index === 1) ? <div style={{ minWidth: "16rem", wordBreak: "break-word" }}>{formatted}</div> : formatted
+        },
+        sortingFn: "alphanumeric"
+      })),
+      ...metrics.map((item, index) => ({
+        header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
+        accessorFn: (row) => row[item.dataTargetKey] || "",
+        id: `${JSON.stringify(item)}`,
+        backgroundColor: "linear-gradient(0deg, #F9FAFB, #F9FAFB),linear-gradient(0deg, #E8E8E8, #E8E8E8)",
+        cell: (cell) => {
+          let formatted = ""
+          if (item.label.toLocaleLowerCase() === "spend") {
+            formatted = formatNumberThousandSeparated(cell.getValue() ? cell.getValue() : 0, parseCurrency(currency), "standard")
+          } else {
+            formatted = `${formatUAData({ value: cell.getValue(), currency, column: item.label, placeholder: "-", type: "standard" })}`
+          }
+          return <div style={{ textAlign: "right" }}>{formatted}</div>
+        },
+        sortingFn: "alphanumeric"
+      }))
+    ]
+  }, [data, colselections])
+
+  const handleFilterSelection = (filters) => {
+    console.log("filter selection in job level breakdown", { filters })
+    setAdvancedFilters(filters)
+    const combined = filters?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, advancedFilterOptions) }), {})
+    setAdvancedFiltersForApi(combined)
   }
+
+  const handleColumnSelection = (columns) => {
+    console.log({ columns })
+    setColumnSelections(columns)
+    toggleColumnSelection(false)
+  }
+
+  useEffect(() => {
+    if (!!advancedFiltersFromParent) {
+      console.log({ advancedFiltersFromParent })
+      setAdvancedFilters(af => [...af, ...advancedFiltersFromParent.filter(item => !!advancedFilterOptions.find(i => i.name === item.key))])
+      const combined = advancedFiltersFromParent?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, advancedFilterOptions) }), {})
+      setAdvancedFiltersForApi(combined)
+    }
+  }, [advancedFiltersFromParent, advancedFilterOptions, cifDimensions])
+
+  if (!jobGroupDetails) return null;
 
   return (
-    <ViewMoreContainer>
-      <FilterContainer setupDone={isDbSetupDone}>
-        {!!filterData && (
-          <FilterWidget
-            data={filterData}
-            config={dbDetails?.filtersConfig}
-            filters={filterWidgetFilters}
-            onFilterChange={onFilterChange}
-            dashboardKey={dbDetails?.dashboardKey}
-          />
-        )}
-      </FilterContainer>
-      <ViewMoreDBContainer>
-        {!isDbSetupDone && (
-          <LoaderContainer>
-            <Loader size="medium" />
-          </LoaderContainer>
-        )}
-        <ViewMoreDb id="view-more-db" setupDone={isDbSetupDone} />
-      </ViewMoreDBContainer>
-    </ViewMoreContainer>
+    <JgBreakdownContainer>
+      <AdvancedFilters
+        filters={advancedFilterOptions}
+        view={JOB_PERFORMANCE_VIEW}
+        cifDimensions={cifDimensions}
+        onChange={handleFilterSelection}
+        showPublisherFilter={showPublisherFilter}
+        value={advancedFilters}
+        disabled={isDataLoading}
+      />
+      <ReportContainer>
+        <ReportHeader>
+          <SearchBox placeholder="Search jobs with title/req id" value={searchText} onChange={setSearchText} />
+          <Button onClick={() => {
+            toggleColumnSelection(!isColumnSelectionOpen)
+          }}
+            disabled={isDataLoading}
+          >
+            <Icon name="column" />
+            Manage columns
+          </Button>
+        </ReportHeader>
+        {
+          (!isDataLoading && !!columns?.length) && (
+            <TableContainer>
+              <DataTable
+                data={data}
+                columns={columns}
+                searchText={searchText}
+                page={page}
+                className="JobBreakdownTable"
+                pinnedColumns={pinnedColumns}
+                onPinnedColumnsChange={setPinnedColumns}
+                onPageCountChange={(count) => {
+                  setPageCount(count)
+                  setPage(1)
+                }}
+              />
+            </TableContainer>
+          )
+        }
+        {
+          (pageCount > 0 && !isDataLoading) && (
+            <PaginationContainer>
+              <Pagination
+                pageCount={pageCount}
+                currentPage={page}
+                onPageChange={setPage}
+              />
+            </PaginationContainer>
+          )
+        }
+        {
+          (isDataLoading || isJobMetricsLoading) && (
+            <LoaderContainer>
+              <Loader size="medium" />
+            </LoaderContainer>
+          )
+        }
+      </ReportContainer>
+      {
+        isColumnSelectionOpen && (
+          <Modal position="center" className="ColumnSelectionModal" onClose={toggleColumnSelection}>
+            <ColumnSelection
+              dimensions={dimensions}
+              metrics={jobMetricKeys}
+              selections={columnsSelected}
+              onSubmit={handleColumnSelection}
+              onClose={() => {
+                toggleColumnSelection(false)
+              }} />
+          </Modal>
+        )
+      }
+    </JgBreakdownContainer>
   );
 }
 

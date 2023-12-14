@@ -21,6 +21,7 @@ import {
   getLegends,
   parseData,
   generateCircles,
+  getCurrencyKey,
 } from "./helpers";
 
 import Title from "../../components/common/Title";
@@ -29,7 +30,6 @@ import Tooltip from "../../components/common/Tooltip";
 import EmptyText from "../../components/common/EmptyText";
 
 import { DASHBOARD_MAP } from "../../constants/AppConstants";
-import { getCurrencyKey } from "../../utils/helpers";
 import DetailedInsights from "../../components/common/DetailedInsights";
 
 variablePie(Highcharts);
@@ -38,38 +38,126 @@ const CUSTOM_OPTION_STYLE = {
   width: "auto",
 };
 
-const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
+const getInitialDropdownOptions = (data, config) => {
+  if (!data) {
+    return [];
+  }
+
+  const dimensionOptions = data.map((dataObj) => ({
+    label: dataObj[config?.dimensionKey]?.value,
+    value: dataObj[config?.dimensionKey]?.value,
+  }));
+
+  return dimensionOptions;
+};
+
+const getInitialDropdownSelectedOption = (data, config) => {
+  if (!data) {
+    return null;
+  }
+
+  const initialDropdownOption = {
+    value: data?.[0]?.[config?.dimensionKey]?.value,
+    label: data?.[0]?.[config?.dimensionKey]?.value,
+  };
+
+  return initialDropdownOption;
+};
+
+const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
   const [compareOption, setCompareOption] = useState(null);
+
+  const [initialDropdownSelectedOption, setInitialDropdownSelectedOption] =
+    useState(getInitialDropdownSelectedOption(data, config));
 
   const currencyKey = getCurrencyKey(data);
 
-  const chartOptions = useMemo(() => {
-    if (!!data?.length && compareOption && !!config) {
-      const [valueKey1, valueKey2] = compareOption.keys;
-      const [display1, display2] = compareOption.display;
-      const parsedData = parseData(data, valueKey1);
+  useEffect(() => {
+    if (config?.options?.length && !compareOption) {
+      setCompareOption(config?.options[0]);
+    }
+  }, [config?.options, compareOption]);
 
-      const options = constructChart(
-        parsedData,
-        display1,
-        display2,
-        valueKey1,
-        valueKey2,
-        config.publisherTargetKey,
-        currencyKey
+  useEffect(() => {
+    if (!!data?.length && !!filter && !initialDropdownSelectedOption) {
+      setInitialDropdownSelectedOption(
+        getInitialDropdownSelectedOption(data, config)
       );
-      const circles = generateCircles(parsedData, valueKey2, currencyKey);
-      const legends = getLegends(
-        data,
-        config.publisherTargetKey,
-        "value",
-        valueKey1
-      );
-      return { options, circles, legends };
+    }
+  }, [config, data, filter, initialDropdownSelectedOption]);
+
+  const chartOptions = useMemo(() => {
+
+    if (!data || data?.length === 0) {
+      return null
+    }
+
+    if (config?.isJobPerformancePieChart) {
+      if (!!data?.length && compareOption && !!config) {
+        if (!initialDropdownSelectedOption) {
+          return null;
+        }
+
+        const valueKey1 = "dimensionValue";
+        const valueKey2 = compareOption.key;
+        const display1 = initialDropdownSelectedOption?.label;
+        const display2 = compareOption.display;
+        const parsedData = parseData(
+          data,
+          valueKey2,
+          config,
+          initialDropdownSelectedOption
+        );
+
+        const circles = generateCircles(parsedData, valueKey2, currencyKey);
+        const legends = getLegends(
+          data,
+          config.publisherTargetKey,
+          "value",
+          valueKey1,
+          config
+        );
+        const options = constructChart(
+          parsedData,
+          display1,
+          display2,
+          valueKey1,
+          valueKey2,
+          config.publisherTargetKey,
+          currencyKey,
+          legends
+        );
+
+        return { options, circles, legends };
+      }
+    } else {
+      if (!!data?.length && compareOption && !!config) {
+        const [valueKey1, valueKey2] = compareOption.keys;
+        const [display1, display2] = compareOption.display;
+        const parsedData = parseData(data, valueKey1);
+
+        const options = constructChart(
+          parsedData,
+          display1,
+          display2,
+          valueKey1,
+          valueKey2,
+          config.publisherTargetKey,
+          currencyKey
+        );
+        const circles = generateCircles(parsedData, valueKey2, currencyKey);
+        const legends = getLegends(
+          data,
+          config.publisherTargetKey,
+          "value",
+          valueKey1
+        );
+        return { options, circles, legends };
+      }
     }
 
     return null;
-  }, [data, compareOption]);
+  }, [config, data, compareOption, initialDropdownSelectedOption, currencyKey]);
 
   const getTrimmedText = useCallback((text) => {
     if (text) {
@@ -78,30 +166,57 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore }) => {
     return "";
   }, []);
 
-  useEffect(() => {
-    if (config?.options?.length && !compareOption) {
-      setCompareOption(config?.options[0]);
-    }
-  }, [config?.options, compareOption]);
-
   return (
     <PublisherAnalysisContainer>
       <TextContainer>
         <HeaderContainer>
-          <Filters>
-            {!!config?.showTitle && <Title text={config?.title} />}
-            {!!config?.optionSelection && (
-              <Dropdown
-                options={config?.options}
-                idKey="label"
-                valueKey="label"
-                selected={compareOption}
-                onChange={(option) => setCompareOption(option)}
-                customOptionStyle={CUSTOM_OPTION_STYLE}
-                className="Publisher__dropdown"
-              />
-            )}
-          </Filters>
+          {!config?.isInitialDropdown && (
+            <Filters>
+              {!!config?.showTitle && <Title text={config?.title} />}
+              {!!config?.optionSelection && (
+                <Dropdown
+                  options={config?.options}
+                  idKey="label"
+                  valueKey="label"
+                  selected={compareOption}
+                  onChange={(option) => setCompareOption(option)}
+                  customOptionStyle={CUSTOM_OPTION_STYLE}
+                  className="Publisher__dropdown"
+                />
+              )}
+            </Filters>
+          )}
+          {!!config?.isInitialDropdown && (
+            <div>
+              {!!config?.showTitle && <Title text={config?.title} />}
+              <Filters style={{ marginTop: "1rem" }}>
+                {!!data && !!data?.length && (
+                  <Dropdown
+                    options={getInitialDropdownOptions(data, config)}
+                    idKey="label"
+                    valueKey="label"
+                    selected={initialDropdownSelectedOption}
+                    onChange={(option) =>
+                      setInitialDropdownSelectedOption(option)
+                    }
+                    customOptionStyle={CUSTOM_OPTION_STYLE}
+                    className="Initial__dropdown"
+                  />
+                )}
+                {!!config?.optionSelection && !!chartOptions?.options && (
+                  <Dropdown
+                    options={config?.options}
+                    idKey="label"
+                    valueKey="label"
+                    selected={compareOption}
+                    onChange={(option) => setCompareOption(option)}
+                    customOptionStyle={CUSTOM_OPTION_STYLE}
+                    className="Publisher__dropdown"
+                  />
+                )}
+              </Filters>
+            </div>
+          )}
           {!!config?.viewMore && !!chartOptions?.options && (
             <Link
               onClick={() =>

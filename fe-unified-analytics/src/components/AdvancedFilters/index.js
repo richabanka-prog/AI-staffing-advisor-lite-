@@ -5,21 +5,21 @@ import {
   AdvancedFilterContainer,
   MoreFilter,
   FilterContainer,
-  FilterIcon
 } from './styles'
-import filter from '../../assets/icons/filter.svg'
 
 import FilterLabel from '../common/FilterLabel';
 import SearchFilter from '../common/SearchFilter';
 import AutocompleteSearch from '../common/AutocompleteSearch';
 import MultiSelect from '../common/Multiselect';
+import Icon from '../common/Icon';
+
 import {
+  EXPANSIONS_TYPES,
   PUBLISHER_TYPES,
   STRING_SEPARATOR,
-  VIEW_ADVANCEDFILTERS_MAP
 } from '../../constants/AppConstants';
-import { fetchSuggestions } from '../../helpers/commonHelper';
-import { buildPayload, parseSuggestions } from './helpers';
+import { getSuggestions, buildParams } from './helpers';
+import { useFetchPublishers } from '../../api/publishers';
 
 const EXTENDED_FILTERS = [
   { title: "is" },
@@ -30,10 +30,22 @@ const EXTENDED_FILTERS = [
   { title: "ends with" },
 ]
 
+const MULTISELECT_FILTERS = [
+  {
+    name: "Publisher type",
+    placeholder: "Search publishers",
+    options: PUBLISHER_TYPES
+  },
+  {
+    name: "Expansion status",
+    placeholder: "Search expansions",
+    options: EXPANSIONS_TYPES
+  }
+]
+
 const AdvancedFilters = ({
   filters,
-  view,
-  cifDimensions,
+  hierarchyData,
   className,
   disabled,
   value,
@@ -44,7 +56,7 @@ const AdvancedFilters = ({
   const [isExtendedFiltersOpen, toggleExtendedFilters] = useState(false)
   const [currentFilter, setCurrentFilter] = useState(null)
   const [selectedFilters, setSelectedFilters] = useState([])
-  const [publisherSelections, setPublisherSelections] = useState([])
+  const [multiselectSelections, setMultiselectSelections] = useState({})
   const [isLoading, toggleLoading] = useState(false)
   const [suggestions, setSuggestions] = useState([])
   const [searchText, setSearchText] = useState("")
@@ -53,8 +65,15 @@ const AdvancedFilters = ({
 
   const containerRef = useRef(null)
 
+  const {
+    data: { data: { data: publishers = [] } = {} } = {},
+  } = useFetchPublishers(
+    buildParams(searchParams),
+    buildParams(searchParams)
+  );
+
   const handleFilterSelection = (option) => {
-    setCurrentFilter(option.name)
+    setCurrentFilter(option)
     toggleFilterSelection(false)
     toggleExtendedFilters(true)
   }
@@ -64,68 +83,37 @@ const AdvancedFilters = ({
     if (doesExist) {
       const index = selectedFilters.findIndex(item => item.key === payload.key)
       const filterValue = [...selectedFilters.slice(0, index), payload, ...selectedFilters.slice(index + 1)]
-      setSelectedFilters(sf => [...sf.slice(0, index), payload, ...sf.slice(index + 1)])
       onChange(filterValue)
     } else {
-      setSelectedFilters(sf => [...sf, payload])
       onChange([...selectedFilters, payload])
     }
     toggleExtendedFilters(false)
   }
 
-  const handlePublisherSelection = (selections) => {
-    const doesExist = !!selectedFilters.find(item => item.key === "Publisher type")
-    const entry = { key: "Publisher type", matcher: "is", value: selections.map(item => item.value).join(",") }
-    if (doesExist) {
-      const index = selectedFilters.findIndex(item => item.key === "Publisher type")
+  const handleMultiselectSelection = (selections) => {
+    const filterName = currentFilter.name
+    const entry = { key: filterName, matcher: "is", value: selections.map(item => item.value).join(STRING_SEPARATOR) }
+    const existing = selectedFilters.find(item => item.key === filterName)
+    if (!!existing) {
+      const index = selectedFilters.findIndex(item => item.key === filterName)
       const filterValue = [...selectedFilters.slice(0, index), entry, ...selectedFilters.slice(index + 1)]
-      setSelectedFilters(sf => [...sf.slice(0, index), entry, ...sf.slice(index + 1)])
       onChange(filterValue)
     } else {
-      setSelectedFilters(sf => [...sf, entry])
       onChange([...selectedFilters, entry])
     }
     toggleExtendedFilters(false)
-    setPublisherSelections(selections)
   }
 
   const handleRemoveFilter = (filter) => {
     const fitlerValue = selectedFilters.filter(item => item.key !== filter.key)
-    setSelectedFilters(sf => sf.filter(item => item.key !== filter.key))
-    if (filter.key === "Publisher type") {
-      setPublisherSelections([])
-    }
     onChange(fitlerValue)
-  }
-
-  async function getSuggestions(search) {
-    const params = Object.fromEntries([...searchParams]);
-    let field = "", filterKey = ""
-    field = filters?.find(item => item.name === currentFilter)?.field
-    if (field.includes("cif")) {
-      const opt = cifDimensions.find(item => item.id === currentFilter)
-      field = opt.key
-      filterKey = opt.key
-    } else {
-      filterKey = field
-    }
-    const payload = buildPayload({
-      filters: params,
-      view,
-      parserMap: VIEW_ADVANCEDFILTERS_MAP[view],
-      field,
-      filterKey,
-      term: search
-    })
-    const apiResponse = await fetchSuggestions(payload);
-    setSuggestions(parseSuggestions(apiResponse, field))
   }
 
   const handleLabelClick = (item, index) => {
     toggleExtendedFilters(!isExtendedFiltersOpen)
     setClickedLabelIndex(index)
     setClickedLabel(item)
-    setCurrentFilter(item.key)
+    setCurrentFilter(filterOptions.find(i => i.name === item.key))
   }
 
   const getPosition = () => {
@@ -133,32 +121,53 @@ const AdvancedFilters = ({
     return `${nodes[clickedLabelIndex].offsetLeft}px`
   }
 
-  useEffect(() => {
-    setSelectedFilters(value)
-    if (!!value?.find(item => item.key === "Publisher type")) {
-      const pub = value?.find(item => item.key === "Publisher type")
-      setPublisherSelections(PUBLISHER_TYPES.filter(item => pub.value.split(",").includes(item.value)))
-    } else {
-      setPublisherSelections([])
-    }
-  }, [value])
-
   const filtersToDisplay = useMemo(() => {
-    const others = selectedFilters.filter(item => item.key !== "Publisher type")
-    if (!publisherSelections.length) {
+    const others = selectedFilters.filter(item => !MULTISELECT_FILTERS.find(i => i.name === item.key))
+    if (!Object.entries(multiselectSelections)?.length) {
       return others
     }
-    const entry = { key: "Publisher type", matcher: "is", value: publisherSelections.map(item => item.name).join(STRING_SEPARATOR) }
+
+    const entries = Object.entries(multiselectSelections).map(([key, value]) => ({
+      key,
+      matcher: "is",
+      value: value.map(item => item.name).join(STRING_SEPARATOR)
+    }))
     return [
       ...others,
-      entry
+      ...entries
     ]
-  }, [selectedFilters, publisherSelections])
+  }, [selectedFilters, multiselectSelections])
+
+  useEffect(() => {
+    setSelectedFilters(value)
+    const multiSelects = value.filter(item => !!MULTISELECT_FILTERS.find(i => i.name === item.key))
+    if (multiSelects?.length) {
+      const multiSelectValue = multiSelects.reduce((acc, item) => {
+        const entry = MULTISELECT_FILTERS.find(i => i.name === item.key)
+        const options = entry.options.filter(i => item.value.split(STRING_SEPARATOR).includes(i.value))
+        return {
+          ...acc,
+          ...{ [item.key]: options }
+        }
+      }, {})
+      setMultiselectSelections(multiSelectValue)
+    } else {
+      setMultiselectSelections([])
+    }
+  }, [value])
 
   useEffect(() => {
     const fetchData = async (search) => {
       try {
-        await getSuggestions(search);
+        const suggestionsFromApi = await getSuggestions({
+          searchParams,
+          filters,
+          currentFilter,
+          search,
+          hierarchyData,
+          publishers
+        });
+        setSuggestions(suggestionsFromApi)
         toggleLoading(false)
       } catch (error) {
         console.log(error);
@@ -167,9 +176,12 @@ const AdvancedFilters = ({
       }
     };
     if (searchText.length >= 1) {
-      console.log("getting suggestions for ", searchText)
+      console.log("Getting suggestions for ", searchText)
       toggleLoading(true)
       fetchData(searchText);
+    } else {
+      setSuggestions([])
+      toggleLoading(false)
     }
   }, [searchText])
 
@@ -179,7 +191,7 @@ const AdvancedFilters = ({
 
   return (
     <AdvancedFilterContainer className={className}>
-      <FilterIcon src={filter} alt="filter" />
+      <Icon name="filter" alt="filter" className="FilterIcon" />
       <FilterContainer ref={containerRef}>
         {
           filtersToDisplay?.map((item, index) => (
@@ -225,14 +237,15 @@ const AdvancedFilters = ({
         }
         {
           isExtendedFiltersOpen && (
-            currentFilter !== "Publisher type"
+            !MULTISELECT_FILTERS.find(item => item.name === currentFilter?.name)
               ?
               <AutocompleteSearch
                 suggestions={suggestions}
-                title={currentFilter}
+                title={currentFilter?.name}
                 style={{ left: getPosition() }}
                 filters={EXTENDED_FILTERS}
                 selected={clickedLabel}
+                suggestionsEnabled={currentFilter?.suggestionsEnabled}
                 className="ExtendedFilter"
                 isLoading={isLoading}
                 onClose={() => {
@@ -243,16 +256,16 @@ const AdvancedFilters = ({
               />
               :
               <MultiSelect
-                title={currentFilter}
+                title={currentFilter?.name}
                 className="Multiselect"
-                options={PUBLISHER_TYPES}
+                options={MULTISELECT_FILTERS.find(item => item.name === currentFilter?.name).options}
                 style={{ left: getPosition() }}
-                selected={publisherSelections}
-                onSubmit={handlePublisherSelection}
+                selected={multiselectSelections[currentFilter?.name]}
+                onSubmit={handleMultiselectSelection}
                 onClose={() => {
                   toggleExtendedFilters(false)
                 }}
-                placeholder="Search publishers"
+                placeholder={MULTISELECT_FILTERS.find(item => item.name === currentFilter?.name).placeholder}
               />
           )
         }

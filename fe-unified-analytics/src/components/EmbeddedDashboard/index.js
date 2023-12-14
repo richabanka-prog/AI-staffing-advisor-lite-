@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { LookerEmbedSDK } from "@looker/embed-sdk";
 
-import { LOOKER_FILTER_KEYS, HOME_ADVANCED_FILTERS, LOOKER_FILTER_INITIAL_VALUES } from "../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS, LOOKER_FILTER_INITIAL_VALUES } from "../../constants/AppConstants";
 import { parseFilterExpressions } from "../../utils/helpers"
 
 const updateStatus = (selector, state) => {
@@ -24,6 +24,7 @@ const EmbeddedDashboard = ({
   lookerFilter,
   localWidgetFilters,
   advancedFilters,
+  advancedFilterOptions,
   onDbLoad,
   setLookerFilter
 }) => {
@@ -91,8 +92,8 @@ const EmbeddedDashboard = ({
     console.log("Dashboard update", lookerFilter, dashboard);
     if (lookerFilter?.dashboardId && dashboard) {
       onDbLoad(true)
-      const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, HOME_ADVANCED_FILTERS) }), {})
-      console.log("Updating dashboard filters", lookerFilter, combined);
+      const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, advancedFilterOptions) }), {})
+      console.log("Updating dashboard filters", { ...lookerFilter, ...combined });
       document.getElementById(id).innerHTML = "";
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithId(lookerFilter.dashboardId)
@@ -130,7 +131,7 @@ const EmbeddedDashboard = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [lookerFilter, advancedFilters]);
+  }, [lookerFilter, advancedFilters, advancedFilterOptions]);
 
   useEffect(() => {
     if (!!dashboard && !isInitialFiltersSet) {

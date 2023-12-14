@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
-import { useSearchParams, Route, Routes, Outlet, useLocation, Navigate } from "react-router-dom";
+import { useSearchParams, Route, Routes, Outlet, useLocation, Navigate, useNavigate } from "react-router-dom";
 
 import NavBar from "../NavBar";
 import MainContent from "../MainContent";
@@ -26,16 +26,10 @@ import {
 } from "./styles";
 
 import {
-  buildCampaignMetricsPayload,
-  buildCampaignPerformancePayload,
-  buildJobMetricsPayload,
-  buildJobPerformancePayload,
   getEntityCountPayload,
   getPageType,
-  parseLookerFilters,
-  parseLookerFiltersJob,
-  parseLookerFiltersCampaign,
-  getTokenExpirationTime
+  getTokenExpirationTime,
+  JOB_OPTIONS
 } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
@@ -45,13 +39,8 @@ import {
 } from "../../constants/AppConstants";
 import { saveLookerAccessToken, getLookerAccessToken } from "../../helpers/authHelper";
 import {
-  useFetchCampaignPerformanceData,
-  useFetchCampaignPerformanceMetrics,
-  useFetchJobPerformanceData,
-  useFetchJobPerformanceMetrics,
   useFetchCIFFields
 } from "../../api/reports";
-import PageNotFound from "../PageNotFound";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -65,6 +54,8 @@ const usePrevLocation = (location) => {
 function MainApp() {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation()
+  let navigate = useNavigate();
+
   const prevLocation = usePrevLocation(location)
   const [embedURL, setEmbedURL] = useState("");
   const [hierarchyData, setHierarchyData] = useState(null);
@@ -80,23 +71,7 @@ function MainApp() {
   const [timezone, setTimezone] = useState(null);
   const [showPublisherFilter, setShowPublisherFilter] = useState(true);
   const [exchangeVisibility, setExchangeVisibility] = useState(EXCHANGE_VISIBILITY.NA);
-
-  useFetchCampaignPerformanceMetrics(
-    buildCampaignMetricsPayload(lookerFilter),
-    parseLookerFilters(lookerFilter)
-  );
-  useFetchJobPerformanceMetrics(
-    buildJobMetricsPayload(lookerFilter),
-    parseLookerFilters(lookerFilter)
-  );
-  useFetchCampaignPerformanceData(
-    buildCampaignPerformancePayload(lookerFilter),
-    parseLookerFiltersCampaign(lookerFilter)
-  );
-  useFetchJobPerformanceData(
-    buildJobPerformancePayload(lookerFilter),
-    parseLookerFiltersJob(lookerFilter)
-  );
+  const [jobGroupDetails, setJobGroupDetails] = useState(null)
 
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
@@ -185,8 +160,6 @@ function MainApp() {
         await handleFetchAndSaveAccessToken();
         return;
       }
-
-      console.log("checking validity 2");
 
       // Decode the access token to get the expiration time
       const tokenExpirationTime = getTokenExpirationTime(accessToken);
@@ -279,7 +252,7 @@ function MainApp() {
 
   useEffect(() => {
     window.onmessage = (event) => {
-      console.log("window meessage", event.data)
+      console.log("window message", event.data)
       if (event.data?.type === "localFilter") {
         console.log("Parent received successfully in main content.", event);
         console.log("Updating dashboard local filters", event.data.payload);
@@ -290,8 +263,17 @@ function MainApp() {
         setViewMoreDb(event.data?.widget);
         // toggleDialog(true);
       }
+      if (event.data?.type === "viewMoreLink") {
+        console.log("View more link", event.data);
+        const params = Object.fromEntries([...searchParams]);
+        const urlSearchParams = "?" + new URLSearchParams(params).toString();
+        navigate({
+          pathname: event.data?.payload?.route,
+          search: urlSearchParams,
+        });
+      }
       if (event.data?.type === "filter") {
-        let agencyId, clientId, campaignId, jobGroupId;
+        let agencyId, clientId, campaignId, jobGroupId, jobGroupName;
         if (!!event.data.payload[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) {
           campaignId = event.data.payload[LOOKER_FILTER_KEYS.CAMPAIGN_ID];
           for (let item of hierarchyData) {
@@ -320,6 +302,7 @@ function MainApp() {
             });
           }
         } else if (!!event.data.payload[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
+          console.log("event data", event.data)
           jobGroupId = event.data.payload[LOOKER_FILTER_KEYS.JOB_GROUP_ID];
           for (const agency of hierarchyData) {
             for (const client of agency.clients) {
@@ -331,24 +314,37 @@ function MainApp() {
                   agencyId = agency.id;
                   clientId = client.id;
                   campaignId = campaign.id;
+                  jobGroupName = jobGroup.name
                   break;
                 }
               }
             }
           }
-          console.log({ clientId, agencyId, campaignId, jobGroupId });
-          console.log("Updating global filters", event.data);
+          console.log({ clientId, agencyId, campaignId, jobGroupId, jobGroupName });
           const params = Object.fromEntries([...searchParams]);
           console.log("Existing filter params", params);
           if (!!clientId && !!agencyId && !!campaignId && !!jobGroupId) {
-            setSearchParams({
-              ...params,
-              [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
-              [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-              [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-              [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
-              [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.jobGroup?.id,
-            });
+            if (event.data.payload?.type === JOB_OPTIONS[0].title) {
+              setJobGroupDetails({
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+                [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+                [LOOKER_FILTER_KEYS.DATE]: params[LOOKER_FILTER_KEYS.DATE] || "this month",
+                [LOOKER_FILTER_KEYS.CURRENCY_RATE]: params[LOOKER_FILTER_KEYS.CURRENCY_RATE] || "",
+                jobGroupName
+              })
+            } else if (event.data.payload?.type === JOB_OPTIONS[1].title) {
+              setSearchParams({
+                ...params,
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+                [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+                [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.jobGroup?.id,
+              });
+            }
+
           }
         }
       }
@@ -376,6 +372,7 @@ function MainApp() {
           <Routes>
             <Route path="/reports/*" element={<Reports
               showPublisherFilter={showPublisherFilter}
+              hierarchyData={hierarchyData}
               embedUrl={embedURL}
             />} />
             <Route path="/*" exact element={<MainContent
@@ -384,13 +381,16 @@ function MainApp() {
               localWidgetFilters={localWidgetFilters}
               username={username}
               entityCountData={entityCountData}
+              hierarchyData={hierarchyData}
               showPublisherFilter={showPublisherFilter}
               viewMoreDb={viewMoreDb}
               setViewMoreDb={setViewMoreDb}
               dashboards={dashboards}
+              jobGroupDetails={jobGroupDetails}
+              setJobGroupDetails={setJobGroupDetails}
               setLookerFilter={setLookerFilter}
             />} />
-            {/* <Route path="*" element={<Navigate to="404" />} /> */}
+            <Route path="*" element={<Navigate to="404" />} />
           </Routes>
           {
             !isDataLoaded && (

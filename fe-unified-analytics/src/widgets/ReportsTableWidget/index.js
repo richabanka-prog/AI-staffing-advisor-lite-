@@ -6,7 +6,7 @@ import DataTable from "../../components/common/DataTable";
 import SearchBox from "../../components/common/SearchBox";
 import Pagination from "../../components/common/Pagination";
 
-import { formatTableData } from '../../utils/helpers'
+import { formatUAData } from '../../utils/helpers'
 import EmptyText from "../../components/common/EmptyText";
 
 const NOTE_TEXT = ["Note :", "Table showcases a subset of the data. To access the entire dataset, please download it."]
@@ -41,7 +41,7 @@ const ReportsTableWidget = ({
         id: `${JSON.stringify(item)}`,
         backgroundColor: "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
         cell: (cell) => {
-          const formatted = `${formatTableData(cell.getValue(), currency, cell.column.columnDef.header)}`
+          const formatted = `${formatUAData({ value: cell.getValue(), currency, column: cell.column.columnDef.header, placeholder: "-", type: "standard" })}`
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>
           }
@@ -55,7 +55,7 @@ const ReportsTableWidget = ({
         id: `${JSON.stringify(item)}`,
         backgroundColor: "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
         cell: (cell) => {
-          const formatted = `${formatTableData(cell.getValue(), currency, metrics[index].label)}`
+          const formatted = `${formatUAData({ value: cell.getValue(), currency, column: metrics[index].label, placeholder: "-", type: "standard" })}`
           return <div style={{ textAlign: "right" }}>{formatted}</div>
         },
         sortingFn: "alphanumeric"
@@ -75,6 +75,12 @@ const ReportsTableWidget = ({
       }
     }
   }, [data])
+
+  useEffect(() => {
+    if (!!dimensions?.length && !!metrics?.length && !!config) {
+      onLoad()
+    }
+  }, [dimensions, metrics, config])
 
   return (
     <ReportsTableWidgetContainer>

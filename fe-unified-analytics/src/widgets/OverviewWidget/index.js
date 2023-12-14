@@ -30,6 +30,7 @@ const MainSummaryWidget = ({ data }) => {
     return parsedData;
   }, [data]);
 
+
   return (
     <SummaryWidgetWrapper>
       <SummaryWidgetHeader>

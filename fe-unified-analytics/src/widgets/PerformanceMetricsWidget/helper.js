@@ -1,7 +1,4 @@
-import {
-  formatNumberThousandSeparated,
-  formatNumberThousandSeparatedWithoutCurrency,
-} from "../../utils/helpers";
+import { formatUAData } from "../../utils/helpers";
 
 export const parseColumns = (data) => {
   const columns = [];
@@ -16,6 +13,10 @@ export const parseColumns = (data) => {
   }
   return columns;
 };
+
+const parseColumnData = (value, currency, column) => {
+  return formatUAData({ value, currency, column, placeholder: "-", type: "standard" })
+}
 
 const METRICS_KEYS = {
   NAME: "name",
@@ -39,46 +40,22 @@ export const parseMetricsData = (data, currencyKey) => {
   return data
     .filter(
       (item) =>
-        (item["status"].value === "A" || item["status"].value === "P") &&
+        (item["status"]?.value === "A" || item["status"]?.value === "P") &&
         !!item["name"].value
     )
     .map((d) => ({
       name: d[METRICS_KEYS.NAME]?.value || "N/A",
-      budget: formatNumberThousandSeparated(
-        d[METRICS_KEYS.BUDGET]?.value,
-        currencyKey
-      ),
-      spend: formatNumberThousandSeparated(
-        d[METRICS_KEYS.SPEND]?.value,
-        currencyKey
-      ),
-      clicks: formatNumberThousandSeparatedWithoutCurrency(
-        d[METRICS_KEYS.CLICKS]?.value
-      ),
-      cpc: formatNumberThousandSeparated(
-        d[METRICS_KEYS.CPC]?.value,
-        currencyKey
-      ),
-      applies: formatNumberThousandSeparatedWithoutCurrency(
-        d[METRICS_KEYS.APPLIES]?.value
-      ),
-      cpa: formatNumberThousandSeparated(
-        d[METRICS_KEYS.CPA]?.value,
-        currencyKey
-      ),
+      budget: parseColumnData(d[METRICS_KEYS.BUDGET]?.value, currencyKey, "spend"),
+      spend: parseColumnData(d[METRICS_KEYS.SPEND]?.value, currencyKey, "spend"),
+      clicks: parseColumnData(d[METRICS_KEYS.CLICKS]?.value, currencyKey, "clicks"),
+      cpc: parseColumnData(d[METRICS_KEYS.CPC]?.value, currencyKey, "cpc"),
+      applies: parseColumnData(d[METRICS_KEYS.APPLIES]?.value, currencyKey, "applies"),
+      cpa: parseColumnData(d[METRICS_KEYS.CPA]?.value, currencyKey, "cpa"),
       cta: d[METRICS_KEYS.CTA]?.rendered,
-      cph: formatNumberThousandSeparated(
-        d[METRICS_KEYS.CPH]?.value,
-        currencyKey
-      ),
-      hires: formatNumberThousandSeparatedWithoutCurrency(
-        d[METRICS_KEYS.HIRES]?.value
-      ),
+      cph: parseColumnData(d[METRICS_KEYS.CPH]?.value, currencyKey, "cph"),
+      hires: parseColumnData(d[METRICS_KEYS.HIRES]?.value, currencyKey, "hires"),
       status: d[METRICS_KEYS.STATUS]?.value,
-      projectedSpend: formatNumberThousandSeparated(
-        d[METRICS_KEYS.PROJECTED_SPEND]?.value,
-        currencyKey
-      ),
+      projectedSpend: parseColumnData(d[METRICS_KEYS.PROJECTED_SPEND]?.value, currencyKey, "spend"),
       pacing: d[METRICS_KEYS.PACING].rendered,
       campaignId: d[METRICS_KEYS.CAMPAIGN_ID]?.value,
       jobGroupId: d[METRICS_KEYS.JOB_GROUP_ID]?.value,

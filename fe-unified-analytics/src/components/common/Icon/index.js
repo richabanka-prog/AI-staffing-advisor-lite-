@@ -1,10 +1,10 @@
 import React from 'react';
 
-// import * as icons from '../../../assets/icons';
+import { UNIFIED_ANALYTICS_CLOUDFRONT_URL } from "../../../constants/ApiRoutes"
 
-const Icon = ({ name, ...props }) => {
+const Icon = ({ name, type = "svg", ...props }) => {
     return (
-        <img src={`https://dc17ar3dqz47b.cloudfront.net/icons/${name}.svg`} {...props} alt={name} />
+        <img src={`${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/icons/${name}.${type}`} {...props} alt={name} />
     );
 }
 

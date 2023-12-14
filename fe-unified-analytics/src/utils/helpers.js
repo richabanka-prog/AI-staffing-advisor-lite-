@@ -2,44 +2,51 @@ import {
   CURRENCY_KEYS,
   CURRENCY_SIGN_TO_KEY_MAP,
   CURRENCY_SIGNS,
-  HOME_ADVANCED_FILTERS,
   STRING_SEPARATOR,
   UNITS_CONFIG
 } from "../constants/AppConstants";
 
-export const formatNumber = (num) => {
-  if (typeof num !== "number") return "N/A";
-  return Intl.NumberFormat("en", { notation: "compact" }).format(
-    num.toFixed(2)
-  );
-};
+const COMMA_ESCAPE = "^,"
+const SPACE_ESCAPE = "^ ^ "
 
 export const formatNumberThousandSeparated = (
   num,
   currency = CURRENCY_KEYS.DOLLAR,
-  type = "standard"
+  type = "standard",
+  minDecimal = 0,
+  maxDecimal = 2,
+  placeholder = "N/A"
 ) => {
-  if (typeof num !== "number") return "N/A";
+  if (typeof num !== "number") return placeholder;
   const formattedNumber = new Intl.NumberFormat("en", {
     notation: type,
     style: "currency",
     currency,
     useGrouping: true,
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2,
+    minimumFractionDigits: minDecimal,
+    maximumFractionDigits: maxDecimal,
   }).format(num);
 
-  if (currency === "cad" || currency === "CAD") {
+  if (currency.toLowerCase() === "cad") {
     return formattedNumber.replace("CA$", "C$");
+  }
+
+  if (currency.toLowerCase() === "mxn") {
+    return formattedNumber.replace("MX$", "Mex$");
+  }
+
+  if (currency.toLowerCase() === "sgd") {
+    return formattedNumber.replace("SGD", "S$");
   }
 
   return formattedNumber;
 };
 
-export const formatNumberThousandSeparatedWithoutCurrency = (num, type = "standard") => {
+export const formatNumberThousandSeparatedWithoutCurrency = (num, type = "standard", minDecimal = 0) => {
   if (typeof num !== "number") return "N/A";
   const options = {
     notation: type,
+    minimumFractionDigits: minDecimal,
     maximumFractionDigits: 2,
     useGrouping: true,
   };
@@ -61,16 +68,6 @@ export const getFormattedDate = (date) => {
     timeZone: "UTC",
   });
   return formattedDay + " " + formattedMonth + ", " + formattedYear;
-};
-
-export const getFormattedAmount = (
-  amount,
-  currencyKey = CURRENCY_KEYS.DOLLAR
-) => {
-  if (amount === null || amount === undefined || amount === "") return "N/A";
-
-  const formattedAmount = formatNumberThousandSeparated(amount, currencyKey);
-  return formattedAmount;
 };
 
 const notNil = (i) => !(typeof i === "undefined" || i === null);
@@ -124,55 +121,84 @@ export const getCurrencyKey = (data) => {
   return CURRENCY_KEYS.DOLLAR;
 };
 
-const parseCurrency = (symbol) => {
+export const parseCurrency = (symbol) => {
+  if (!symbol) return CURRENCY_KEYS.DOLLAR
   const sign = [...Object.entries(CURRENCY_SIGNS)].find(([key, value]) => value === symbol)
+  if (!sign) {
+    const currKey = [...Object.entries(CURRENCY_KEYS)].find(([key, value]) => value === symbol)
+    if (currKey) return symbol
+  }
   const key = CURRENCY_KEYS[sign[0]]
   return key
 }
 
-export const formatTableData = (value, currency = "$", column, formatType = "standard") => {
-  if (!value && value !== 0) return "-"
+export const formatUAData = ({ value, currency = "usd", column, placeholder = "N/A", type = "compact", minDecimalNo = 0, maxDecimal = 2 }) => {
+  if (!value && value !== 0) return placeholder
   if (typeof value === "string") return value
-  if (!column) return value
+  if (!column) return value;
 
-  const type = UNITS_CONFIG.find(item => column.toLocaleLowerCase().includes(item.name))?.type
-  switch (type) {
+  if (column === 'annualCompensation') {
+    return formatNumberThousandSeparated(value, parseCurrency(currency), type, minDecimalNo, maxDecimal)
+  }
+
+  const unit = UNITS_CONFIG.find(item => column.toLocaleLowerCase().includes(item.name))?.type
+  switch (unit) {
     case "currency": {
-      return formatNumberThousandSeparated(value, parseCurrency(currency), formatType)
+      const maxDec = column.toLocaleLowerCase().includes("spend") ? 0 : maxDecimal
+      const minDec = column.toLocaleLowerCase().includes("spend") ? 0 : minDecimalNo
+      return formatNumberThousandSeparated(value, parseCurrency(currency), type, minDec, maxDec)
     }
     case "percentage": {
-      return `${formatNumberThousandSeparatedWithoutCurrency(value, formatType)}%`
+      return `${formatNumberThousandSeparatedWithoutCurrency(value, type, minDecimalNo)}%`
     }
     default: {
-      return formatNumberThousandSeparatedWithoutCurrency(value, formatType);
+      return formatNumberThousandSeparatedWithoutCurrency(value, type, minDecimalNo);
     }
   }
 }
 
-export const parseFilterExpressions = ({ key, matcher, value }, filterKeyMap) => {
-  const filterKey = filterKeyMap.find(item => item.key === key).filter
-  const split = value.split(STRING_SEPARATOR)
+const escapeSpecialChars = (value) => {
+  let escaped = value
+  if (escaped.includes(",")) {
+    escaped = value.replaceAll(",", COMMA_ESCAPE)
+  }
+  const spaceAtEnd = (() => {
+    let count = 0
+    for (let i = escaped.length - 1; i >= 0; i--) {
+      if (escaped[i] === " ") {
+        count++
+      } else {
+        break
+      }
+    }
+    return count
+  })()
+  if (spaceAtEnd > 0) {
+    const trimmed = escaped.trimEnd()
+    escaped = `${trimmed.padEnd(trimmed.length + (4 * spaceAtEnd), SPACE_ESCAPE)}`
+  }
+  return escaped
+}
+
+export const parseFilterExpressions = ({ key, matcher, value }, filterKeyMap, parseKey = "key") => {
+  const filterKey = filterKeyMap.find(item => item[parseKey] === key)?.filter
+  if (!filterKey) return {}
+  const split = value.split(STRING_SEPARATOR).map(item => escapeSpecialChars(item))
+  const escapedValue = escapeSpecialChars(value)
   switch (matcher) {
     case "is":
-      return { [filterKey]: value.replaceAll(STRING_SEPARATOR, ",") }
-      break
+      return { [filterKey]: escapedValue.replaceAll(STRING_SEPARATOR, ",") }
     case "is not":
-      return { [filterKey]: `-${value.replaceAll(STRING_SEPARATOR, ",")}` }
-      break
+      return { [filterKey]: `-${escapedValue.replaceAll(STRING_SEPARATOR, ",")}` }
     case "contains":
       return { [filterKey]: split.map(item => `%${item}%`).join(",") }
-      break
     case `doesn't contain`:
       return { [filterKey]: split.map(item => `-%${item}%`).join(",") }
-      break
     case "starts with":
       return { [filterKey]: split.map(item => `${item}%`).join(",") }
-      break
     case "ends with":
       return { [filterKey]: split.map(item => `%${item}`).join(",") }
-      break
     default:
-      return value
-
+      return escapedValue
   }
 }

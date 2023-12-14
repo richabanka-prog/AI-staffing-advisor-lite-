@@ -1,34 +1,46 @@
-import React, { useEffect, useMemo, useState, useRef } from "react";
-import { useSearchParams } from "react-router-dom";
-import {
-  parse,
-  startOfWeek,
-  startOfMonth,
-  endOfMonth,
-  endOfWeek,
-} from "date-fns";
+import React, { useState, useMemo } from "react";
+import { Navigate, Route, Routes, useSearchParams } from "react-router-dom";
+
+import { MainContentContainer } from "./styles";
+
+import Analytics from "../../pages/Analytics";
+import ViewMoreFullPage from "../ViewMoreFullPage";
 
 import {
-  MainContentContainer
-} from './styles'
+  DASHBOARD_MAP,
+  JOB_COMPENSATION_CONFIG_HOME,
+  LOOKER_FILTER_KEYS,
+} from "../../constants/AppConstants";
+import { JOB_DIMENSION_OPTIONS_HOME } from "../../constants/ReportsConstants";
+import { useFetchCIFFields } from "../../api/reports";
 
-import Subheader from "../Subheader";
-import SubheaderData from "../SubheaderData";
-import EmbeddedDashboard from "../EmbeddedDashboard";
-import AdvancedFilters from "../AdvancedFilters";
-import Modal from "../common/Modal";
-import Dialog from "../common/Dialog"
-import ViewMore from "../ViewMore";
-
-import { DATE_OPTIONS, HOME_ADVANCED_FILTERS, HOME_DASHBOARD_VIEW, LOOKER_FILTER_KEYS, formatDate } from "../../constants/AppConstants";
-import { parseFilterExpressions } from "../../utils/helpers"
 
 const getAdvancedFilterOptions = (showPublisherFilter) => [
-  { id: 1, name: "Campaign name", enabled: true, field: "campaign_info.campaign_name" },
-  { id: 2, name: "Job group name", enabled: true, field: "jg_info.job_group_name" },
-  { id: 3, name: "Publisher name", enabled: showPublisherFilter, field: "view_combined_event.final_publisher_name" },
-  { id: 4, name: "Publisher type", enabled: showPublisherFilter, field: "view_combined_event.publisher_bid_type" },
-]
+  { id: 1, name: "Campaign name", enabled: true, field: "campaignName" },
+  { id: 2, name: "Job group name", enabled: true, field: "jobgroupName" },
+  {
+    id: 3,
+    name: "Publisher name",
+    enabled: showPublisherFilter,
+    field: "publisherName",
+  },
+  {
+    id: 4,
+    name: "Publisher type",
+    enabled: showPublisherFilter,
+    field: "publisherType",
+  },
+];
+
+const getJobFields = () => [
+  ...JOB_DIMENSION_OPTIONS_HOME.flatMap((item) => item.options).map((item) => ({
+    ...item,
+    id: JSON.stringify(item),
+    name: item.name,
+    enabled: true,
+    field: item.key,
+  })),
+];
 
 function MainContent({
   embedURL,
@@ -36,154 +48,106 @@ function MainContent({
   localWidgetFilters,
   username,
   entityCountData,
+  hierarchyData,
   showPublisherFilter,
   viewMoreDb,
   dashboards,
+  jobGroupDetails,
   setLookerFilter,
-  setViewMoreDb
+  setViewMoreDb,
+  setJobGroupDetails,
 }) {
-  let [searchParams, setSearchParams] = useSearchParams();
-  const [selectedDate, setSelectedDate] = useState(null);
-  const [isDialogOpen, toggleDialog] = useState(false);
-  const [advancedFilters, setAdvancedFilters] = useState([])
-  const [isDbLoading, toggleDbLoad] = useState(false)
+  let [searchParams] = useSearchParams();
+  const [advancedFilters, setAdvancedFilters] = useState([]);
 
-  const prevFilters = useRef(null)
 
-  const onDateChange = (date, option) => {
-    console.log("in date change", date);
-    let toEndDate = date;
-    if (option.key === "this week" || option.key === "this month") {
-      const start =
-        option.key === "this week"
-          ? startOfWeek(new Date(), { weekStartsOn: 1 })
-          : startOfMonth(new Date());
-      const end =
-        option.key === "this week"
-          ? endOfWeek(new Date(), { weekStartsOn: 1 })
-          : endOfMonth(new Date());
-      toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
+  const { data: { data: { fields: cifFields } = {} } = {} } = useFetchCIFFields(
+    Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.CLIENT_ID]
+  );
+
+
+  const advancedFilterOptions = useMemo(() => {
+    const params = Object.fromEntries([...searchParams]);
+    const { [LOOKER_FILTER_KEYS.CLIENT_ID]: campaignId = "" } = params || {};
+    if (!campaignId) {
+      return getAdvancedFilterOptions(showPublisherFilter).map((item) => ({
+        ...item,
+        key: item.name,
+        filter: item.field,
+      }));
     }
-    if (option.key === "custom") {
-      const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
-      if (date === dateOption.getDateFilterString()) {
-        toEndDate = dateOption.getDateFilterStringTillEnd();
-      }
+    const cifs = Object.entries(cifFields || {});
+
+    let jobFilters = [
+      ...getAdvancedFilterOptions(showPublisherFilter).map((item) => ({
+        ...item,
+        key: item.name,
+        filter: item.field,
+      })),
+      ...getJobFields().map((item) => ({
+        ...item,
+        key: item.name,
+        filter: item.field,
+        suggestionsEnabled: false
+      })),
+    ];
+    if (!!cifs?.length) {
+      const cif = cifs.map(([key, value]) => ({
+        id: key,
+        name: key,
+        enabled: true,
+        filter: value,
+        key: key,
+        suggestionsEnabled: false
+      }));
+      jobFilters = [...jobFilters, ...cif];
     }
-    setSearchParams({
-      ...Object.fromEntries([...searchParams]),
-      Date: date,
-      dateProjectedSpend: toEndDate,
-    });
-  };
-
-  const handleFilterSelection = (filters) => {
-    console.log("filter selection", { filters })
-    setAdvancedFilters(filters)
-  }
-
-  const localFilters = useMemo(() => {
-    if (!advancedFilters.length) return localWidgetFilters
-    const combined = advancedFilters.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, HOME_ADVANCED_FILTERS) }), {})
-    console.log("localfilters", {
-      ...localWidgetFilters,
-      ...combined
-    })
-    return {
-      ...localWidgetFilters,
-      ...combined
-    }
-  }, [localWidgetFilters, advancedFilters])
-
-  useEffect(() => {
-    if (!!lookerFilter) {
-      const {
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
-        "Date": date
-      } = lookerFilter
-      if (date) {
-        const [d1, d2] = date.split(" to ");
-        const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
-        const end = parse(d2?.split(" ")[0], "yyyy-MM-dd", new Date());
-        setSelectedDate([start, end]);
-      } else {
-        setSelectedDate(null);
-      }
-      const prev = prevFilters.current
-      const shouldClear = (
-        (agencyId !== prev?.agencyId) ||
-        (clientId !== prev?.clientId) ||
-        (campaignId !== prev?.campaignId) ||
-        (jobGroupId !== prev?.jobgroupId)
-      )
-      if (shouldClear) {
-        setAdvancedFilters([])
-      }
-      prevFilters.current = lookerFilter
-    }
-  }, [lookerFilter]);
-
-  useEffect(() => {
-    if (viewMoreDb) {
-      toggleDialog(true)
-    }
-  }, [viewMoreDb]);
-
-  useEffect(() => {
-    return () => {
-      setViewMoreDb(null)
-      toggleDialog(false);
-    };
-  }, []);
-
-  if (!embedURL) return null;
+    return jobFilters;
+  }, [showPublisherFilter, cifFields, searchParams]);
 
   return (
     <MainContentContainer>
-      <SubheaderData
-        lookerFilter={lookerFilter}
-        entityCountData={entityCountData}
-      />
-      <Subheader
-        name={username}
-        selectedDate={selectedDate}
-        onDateChange={onDateChange}
-      />
-      <AdvancedFilters
-        filters={getAdvancedFilterOptions(showPublisherFilter)}
-        view={HOME_DASHBOARD_VIEW}
-        onChange={handleFilterSelection}
-        value={advancedFilters}
-        showPublisherFilter={showPublisherFilter}
-        className="AdvancedFilters_Main"
-        disabled={isDbLoading}
-      />
-      <EmbeddedDashboard
-        embedURL={embedURL}
-        lookerFilter={lookerFilter}
-        localWidgetFilters={localFilters}
-        advancedFilters={advancedFilters}
-        onDbLoad={toggleDbLoad}
-        setLookerFilter={setLookerFilter}
-      />
-      {isDialogOpen && (
-        <Modal onClose={() => toggleDialog(false)}>
-          <Dialog
-            title={viewMoreDb?.title}
-            onClose={() => toggleDialog(false)}
-          >
-            <ViewMore
-              dbDetails={viewMoreDb}
-              dashboards={dashboards}
+      <Routes>
+        <Route
+          path="/job-compensation"
+          element={
+            <ViewMoreFullPage
               lookerFilter={lookerFilter}
+              dashboards={dashboards}
+              dbDetails={
+                DASHBOARD_MAP[JOB_COMPENSATION_CONFIG_HOME.viewMoreDbKey]
+              }
               advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
             />
-          </Dialog>
-        </Modal>
-      )}
+          }
+        />
+        <Route
+          path="/*"
+          exact
+          element={
+            <Analytics
+              embedURL={embedURL}
+              lookerFilter={lookerFilter}
+              localWidgetFilters={localWidgetFilters}
+              username={username}
+              entityCountData={entityCountData}
+              hierarchyData={hierarchyData}
+              showPublisherFilter={showPublisherFilter}
+              viewMoreDb={viewMoreDb}
+              setViewMoreDb={setViewMoreDb}
+              dashboards={dashboards}
+              jobGroupDetails={jobGroupDetails}
+              setJobGroupDetails={setJobGroupDetails}
+              setLookerFilter={setLookerFilter}
+              advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
+              setAdvancedFilters={setAdvancedFilters}
+            />
+          }
+        />
+        <Route path="*" element={<Navigate to="404" />} />
+      </Routes>
     </MainContentContainer>
   );
 }

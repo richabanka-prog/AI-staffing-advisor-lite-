@@ -3,7 +3,7 @@ import ReactDOM from "react-dom";
 import TimeDistributionWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { TIME_DISTRIBUTION_CONFIG_HOME, TIME_DISTRIBUTION_CONFIG_VIEW_MORE } from "../../constants/AppConstants";
+import { TIME_DISTRIBUTION_CONFIG_HOME } from "../../constants/AppConstants";
 import { onViewMore } from '../../Filters';
 
 looker.plugins.visualizations.add({
@@ -27,6 +27,8 @@ looker.plugins.visualizations.add({
       <style>
       </style>
     `;
+
+    console.log("Time Distribution initial run")
 
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
@@ -59,9 +61,8 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    // Grab the first cell of the data
-    // let firstRow = data[0];
-    // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
+    console.time("Time Distribution update run")
+
     console.log("data time distribution >>>>>>", data);
     let configs = null;
     if (config.filtersConfig) {

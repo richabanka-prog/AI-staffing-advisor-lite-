@@ -1,12 +1,10 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
 
-import { logoutAndInvalidate } from "../../helpers/authHelper";
-
-import { world, left, logout } from "../../assets/icons";
-import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
-
 import DropdownMenuItem from "../common/DropdownMenuItem";
+
+import { logoutAndInvalidate } from "../../helpers/authHelper";
+import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
 
 import {
   CURRENCY_KEYS,
@@ -30,7 +28,6 @@ const ProfileLogo = ({
   lookerFilter,
   supportedCurrencies,
   primaryCurrency,
-  timezone,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
@@ -155,9 +152,9 @@ const ProfileLogo = ({
     {
       text: "English",
       prefixIconRequired: true,
-      prefixIconSrc: world,
+      prefixIconSrc: "world",
       prefixIconAltText: "world",
-      endIconSrc: left,
+      endIconSrc: "left",
       isDisabled: true,
       onClick: (event) => {
         event.stopPropagation();
@@ -180,7 +177,7 @@ const ProfileLogo = ({
       }),
       prefixIconAltText: "currencyIcon",
       isSeparatorRequired: true,
-      endIconSrc: left,
+      endIconSrc: "left",
       submenu: getCurrencySubmenuList(),
       onClick: (event) => {
         event.stopPropagation();
@@ -192,7 +189,7 @@ const ProfileLogo = ({
       text: "Logout",
       prefixIconRequired: true,
       onClick: handleLogout,
-      prefixIconSrc: logout,
+      prefixIconSrc: "logout",
       prefixIconAltText: "logout",
     },
   ];
@@ -200,6 +197,7 @@ const ProfileLogo = ({
   useEffect(() => {
     const params = Object.fromEntries([...searchParams])
     if (!isInitCurrencySet && primaryCurrency !== CURRENCY_KEYS.DOLLAR && !params[LOOKER_FILTER_KEYS.CURRENCY_RATE]) {
+      console.log("Setting primary currency", primaryCurrency)
       setSearchParams({
         ...params,
         [LOOKER_FILTER_KEYS.CURRENCY_RATE]: primaryCurrency,

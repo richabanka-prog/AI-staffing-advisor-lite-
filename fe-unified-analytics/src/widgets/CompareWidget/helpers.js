@@ -3,11 +3,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../components/common/ChartTooltip";
 import {
-  formatNumberThousandSeparatedWithoutCurrency,
-  formatNumberThousandSeparated,
+  formatUAData,
   getCurrencyKey,
 } from "../../utils/helpers";
-import { CURRENCY_KEY_TO_SIGN_MAP } from "../../constants/AppConstants"
+import { CURRENCY_KEY_TO_SIGN_MAP, UNITS_CONFIG } from "../../constants/AppConstants"
 
 const COLORS = [
   "#7681E8",
@@ -24,9 +23,6 @@ const COLORS = [
 const COLUMN_COLOR = "#96A0FF";
 const LINE_COLOR = "#525DC2";
 
-const CURRENCY_FIELDS = ["spend", "cpa", "cpc", "cph"]
-const PERCENTAGE_FIELDS = ["cta"]
-
 const formatDate = (timestamp) => {
   const date = new Date(timestamp);
   const day = date.getUTCDate();
@@ -42,28 +38,18 @@ const isDataNull = (data, key) => {
   return data.every((item) => item[key]?.value === null);
 };
 
-const formatValueWithUnits = (key, value, currencyKey) => {
-  if (value.includes?.("%")) return value;
-  if (CURRENCY_FIELDS.includes(key.toLowerCase())) {
-    return formatNumberThousandSeparated(value, currencyKey);
-  }
-  if (PERCENTAGE_FIELDS.includes(key.toLowerCase())) {
-    return `${formatNumberThousandSeparatedWithoutCurrency(value)}%`;
-  }
-  return formatNumberThousandSeparatedWithoutCurrency(value);
-};
-
 const getYAxisLabel = (displayKey, currency) => {
-  if (CURRENCY_FIELDS.includes(displayKey.toLowerCase())) {
+  const type = UNITS_CONFIG.find(item => item.name === displayKey.toLowerCase())?.type
+  if (type === "currency") {
     return `${displayKey} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`
   }
-  if (PERCENTAGE_FIELDS.includes(displayKey.toLowerCase())) {
+  if (type === "percentage") {
     return `${displayKey} (%)`
   }
   return displayKey
 }
 
-export const constructChart = (
+export const constructChart = ({
   data,
   displayKey1,
   displayKey2,
@@ -72,20 +58,24 @@ export const constructChart = (
   isRatio,
   xAxisKey,
   xAxisKeyType,
-  multiColor
-) => {
-  if (isDataNull(data, valueKey1) && isDataNull(data, valueKey2)) {
+  multiColor,
+  config
+}) => {
+  if ((!!valueKey1 && isDataNull(data, valueKey1)) || (!!valueKey2 && isDataNull(data, valueKey2))) {
     return null;
   }
+
   const sortedData = data.sort((a, b) =>
     xAxisKeyType === "date"
       ? new Date(a[xAxisKey].value) - new Date(b[xAxisKey].value)
       : a[xAxisKey].value - b[xAxisKey].value
   );
-  let series = null;
+
+  let series = []
+
   if (!isRatio) {
-    series = [
-      {
+    if (!!displayKey1 && !!valueKey1) {
+      series.push({
         name: displayKey1,
         type: "column",
         yAxis: 0,
@@ -97,8 +87,10 @@ export const constructChart = (
           color: multiColor ? COLORS[index % COLORS.length] : COLUMN_COLOR,
           name: item[xAxisKey].value,
         })),
-      },
-      {
+      },)
+    }
+    if (!!displayKey2 && !!valueKey2) {
+      series.push({
         name: displayKey2,
         type: "spline",
         color: LINE_COLOR,
@@ -116,8 +108,8 @@ export const constructChart = (
               : item[valueKey2].value) || 0,
           name: item[xAxisKey].value,
         })),
-      },
-    ];
+      },)
+    }
   } else {
     series = [
       {
@@ -153,6 +145,8 @@ export const constructChart = (
       panning: true,
       panKey: "shift",
       zoomType: "x",
+      // marginBottom: !!config?.["xAxisKey"]?.startsWith("source_wise") ? 50 : undefined,
+      spacingBottom: !!config?.["xAxisKey"]?.startsWith("source_wise") ? 10 : 15,
     },
     credits: {
       enabled: false,
@@ -167,7 +161,7 @@ export const constructChart = (
         const formattedDate =
           xAxisKeyType === "date" ? formatDate(this.x) : this.key;
         const value1 = Number(this.y.toFixed(2));
-        if (this.series.name.includes("ratio")) {
+        if (this.series.name.includes("ratio") || !(displayKey2 && valueKey2)) {
           return renderToStaticMarkup(
             <ChartTooltip
               title={formattedDate}
@@ -182,18 +176,18 @@ export const constructChart = (
             xAxisKeyType === "date"
               ? Date.parse(item[xAxisKey].value) === this.x
               : item[xAxisKey].value === this.key
-          )[key][key.includes("CTA") ? "rendered" : "value"] || 0;
+          )[key][(key.includes("CTA") || key.includes("ATH")) ? "rendered" : "value"] || 0;
         const seriesValue1 = key === valueKey2 ? value1 : value2;
         const seriesValue2 = key === valueKey1 ? value1 : value2;
 
         const multiSeriesList = [
           {
             label: displayKey1,
-            value: formatValueWithUnits(displayKey1, seriesValue1, currencyKey),
+            value: formatUAData({ column: displayKey1, value: seriesValue1, currency: currencyKey, type: "standard" }),
           },
           {
             label: displayKey2,
-            value: formatValueWithUnits(displayKey2, seriesValue2, currencyKey),
+            value: formatUAData({ column: displayKey2, value: seriesValue2, currency: currencyKey, type: "standard" }),
           },
         ];
 
@@ -208,6 +202,7 @@ export const constructChart = (
     xAxis: [
       {
         type: xAxisKeyType === "date" ? "datetime" : "category",
+        ...(xAxisKeyType !== "date" && { categories: sortedData.map(item => item[xAxisKey].value) }),
         tickLength: 0.8,
         labels: {
           formatter: function () {
@@ -235,7 +230,7 @@ export const constructChart = (
           },
         },
       },
-      {
+      ...(!!displayKey2 ? [{
         min: 0,
         title: {
           text: getYAxisLabel(displayKey2, currencyKey),
@@ -247,7 +242,7 @@ export const constructChart = (
           },
         },
         opposite: true,
-      },
+      }] : []),
     ],
     legend: {
       enabled: false,

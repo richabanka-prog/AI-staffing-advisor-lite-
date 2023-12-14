@@ -1,7 +1,6 @@
 import React, { useMemo } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 
-import { dashboard, report, dashboardActive, reportActive, users } from '../../assets/icons';
 import { SidebarContainer } from './styles';
 
 import NavButton from '../common/NavButton';
@@ -21,8 +20,8 @@ const Sidebar = () => {
     <SidebarContainer>
       <Link to={{ pathname: "/", search: queryParams }}>
         <NavButton
-          img={dashboard}
-          activeImg={dashboardActive}
+          img="dashboard"
+          activeImg="dashboard-active"
           active={!location.pathname.includes(REPORTS_ROUTE)}
           title="Analytics"
           onClick={() => { }}
@@ -30,15 +29,15 @@ const Sidebar = () => {
       </Link>
       <Link to={{ pathname: REPORTS_ROUTE, search: queryParams }}>
         <NavButton
-          img={report}
-          activeImg={reportActive}
+          img="report"
+          activeImg="report-active"
           title="Reports"
           active={location.pathname.includes(REPORTS_ROUTE)}
           onClick={() => { }}
         />
       </Link>
       {/* <NavButton>
-          <img src={users} alt="users" />
+          <Icon name="users" alt="users" />
       </NavButton> */}
     </SidebarContainer>
   );

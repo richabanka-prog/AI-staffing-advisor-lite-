@@ -36,17 +36,20 @@ export const SectionTitle = styled.span`
   align-items: center;
   gap: 0.4rem;
   cursor: pointer;
+
+  .Arrow {
+    cursor: pointer;
+    height: 0.7rem;
+    width: 0.7rem;
+  }
+  .Arrow__rotate {
+    transform: rotateZ(270deg);
+  }
 `
 export const SectionBody = styled.div`
   padding-left: 1rem;
   display: flex;
   flex-direction: column;
-`
-export const Arrow = styled.img`
-  cursor: pointer;
-  transform: ${props => props.rotate ? "none" : "rotateZ(270deg)"};
-  height: 0.7rem;
-  width: 0.7rem;
 `
 export const EmptyContainer = styled.div`
   padding: 0.5rem;

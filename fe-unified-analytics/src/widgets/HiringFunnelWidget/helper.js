@@ -16,18 +16,6 @@ const COMPLETE_DATA_COLORS = [
   "#C5E08C",
 ];
 
-export const parseFunneData = (data) => {
-  const parsedData = [];
-  for (const [key, value] of Object.entries(data)) {
-    const displayKey = key.split(".")[1];
-    parsedData.push({
-      title: displayKey,
-      value: value.value,
-    });
-  }
-  return parsedData;
-};
-
 export const getDrop = (value) => {
   if (!value || value === "null") {
     return "";
@@ -193,7 +181,7 @@ export const isNullData = (data, config) => {
   const funnelValues = data.map(
     (item) =>
       item[config?.["dataConfig"]?.statTargetKey][
-        config?.["dataConfig"]?.statValueKey
+      config?.["dataConfig"]?.statValueKey
       ]
   );
 

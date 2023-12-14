@@ -23,6 +23,11 @@ export const DropdownSearch = styled.div`
     color: #9fa6b2;
     font-size: 0.9rem;
   }
+
+  .SearchImg {
+    width: 14px;
+    height: 14px;
+  }
 `;
 
 export const SearchInput = styled.input`
@@ -63,10 +68,6 @@ export const EmptySearchResult = styled.p`
   justify-content: center;
   align-items: center;
   color: #9fa6b2;
-`;
-export const SearchImg = styled.img`
-  width: 14px;
-  height: 14px;
 `;
 export const OptionText = styled.div`
   display: flex;

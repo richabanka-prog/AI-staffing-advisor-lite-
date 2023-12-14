@@ -1,4 +1,4 @@
-import styled, { css } from "styled-components";
+import styled from "styled-components";
 
 export const SidebarContainer = styled.div`
   width: 4rem;

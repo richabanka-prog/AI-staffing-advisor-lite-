@@ -52,7 +52,7 @@ looker.plugins.visualizations.add({
     console.log("query response performance metrics", queryResponse);
     const sortyBy =
       queryResponse.applied_filters["view_combined_event.sort_by"]?.value;
-    console.log("sort By", sortyBy);
+    console.log("sort by in performance metrics", sortyBy);
     const dateFilter =
       queryResponse.applied_filters["view_combined_event.date"]?.value;
     console.log("date filter performance metrics", dateFilter);
@@ -79,7 +79,7 @@ looker.plugins.visualizations.add({
     if (config.filtersConfig) {
       filters = JSON.parse(config.filtersConfig);
     }
-    console.log("filter", filters);
+    console.log("filters in performance widget", filters);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

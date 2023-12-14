@@ -1,5 +1,7 @@
-import React, { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import React, { useEffect, useMemo, useState, useRef } from "react";
+import {
+  useSearchParams,
+} from "react-router-dom";
 import {
   parse,
   startOfWeek,
@@ -10,24 +12,49 @@ import {
 
 import { AnalyticsContainer } from "./styles";
 
-import Subheader from "../Subheader";
-import SubheaderData from "../SubheaderData";
-import EmbeddedDashboard from "../EmbeddedDashboard";
+import Subheader from "../../components/Subheader";
+import SubheaderData from "../../components/SubheaderData";
+import EmbeddedDashboard from "../../components/EmbeddedDashboard";
+import AdvancedFilters from "../../components/AdvancedFilters";
+import Modal from "../../components/common/Modal";
+import Dialog from "../../components/common/Dialog";
+import ViewMore from "../../components/ViewMore";
+import JobLevelBreakdown from "../../components/JobLevelBreakdown";
 
-import { DATE_OPTIONS, formatDate } from "../../constants/AppConstants";
+import {
+  DATE_OPTIONS,
+  HOME_DASHBOARD_VIEW,
+  LOOKER_FILTER_KEYS,
+  formatDate,
+} from "../../constants/AppConstants";
+import { parseFilterExpressions } from "../../utils/helpers";
 
 function Analytics({
-  id,
   embedURL,
   lookerFilter,
   localWidgetFilters,
   username,
-  isFilterUpdated,
-  setIsFilterUpdated,
   entityCountData,
+  hierarchyData,
+  showPublisherFilter,
+  viewMoreDb,
+  dashboards,
+  jobGroupDetails,
+  setLookerFilter,
+  setViewMoreDb,
+  setJobGroupDetails,
+  advancedFilters,
+  advancedFilterOptions,
+  setAdvancedFilters
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
+
   const [selectedDate, setSelectedDate] = useState(null);
+  const [isDialogOpen, toggleDialog] = useState(false);
+  const [isDbLoading, toggleDbLoad] = useState(false);
+  const [isJobDialogOpen, toggleJobDialog] = useState(false);
+
+  const prevFilters = useRef(null);
 
   const onDateChange = (date, option) => {
     console.log("in date change", date);
@@ -49,7 +76,6 @@ function Analytics({
         toEndDate = dateOption.getDateFilterStringTillEnd();
       }
     }
-    setIsFilterUpdated(true);
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
       Date: date,
@@ -57,17 +83,87 @@ function Analytics({
     });
   };
 
+  const handleFilterSelection = (filters) => {
+    console.log("filter selection", { filters });
+    setAdvancedFilters(filters);
+  };
+
+  const localFilters = useMemo(() => {
+    if (!advancedFilters.length) return localWidgetFilters;
+    const combined = advancedFilters
+      .map((item) => ({
+        ...item,
+        ...advancedFilterOptions.find((i) => i.name === item.key),
+      }))
+      .reduce(
+        (acc, item) => ({
+          ...acc,
+          ...parseFilterExpressions(item, advancedFilterOptions),
+        }),
+        {}
+      );
+    console.log("localfilters", {
+      ...localWidgetFilters,
+      ...combined,
+    });
+    return {
+      ...localWidgetFilters,
+      ...combined,
+    };
+  }, [localWidgetFilters, advancedFilters, advancedFilterOptions]);
+
   useEffect(() => {
-    const date = lookerFilter?.Date;
-    if (date) {
-      const [d1, d2] = date.split(" to ");
-      const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
-      const end = parse(d2?.split(" ")[0], "yyyy-MM-dd", new Date());
-      setSelectedDate([start, end]);
-    } else {
-      setSelectedDate(null);
+    if (!!lookerFilter) {
+      const {
+        [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+        [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+        Date: date,
+      } = lookerFilter;
+      if (date) {
+        const [d1, d2] = date.split(" to ");
+        const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
+        const end = parse(d2?.split(" ")[0], "yyyy-MM-dd", new Date());
+        setSelectedDate([start, end]);
+      } else {
+        setSelectedDate(null);
+      }
+      const prev = prevFilters.current;
+      const shouldClear =
+        agencyId !== prev?.agencyId ||
+        clientId !== prev?.clientId ||
+        campaignId !== prev?.campaignId ||
+        jobGroupId !== prev?.jobgroupId;
+      if (shouldClear) {
+        setAdvancedFilters([]);
+      }
+      prevFilters.current = lookerFilter;
     }
   }, [lookerFilter]);
+
+  useEffect(() => {
+    if (viewMoreDb) {
+      toggleDialog(true);
+    }
+  }, [viewMoreDb]);
+
+  useEffect(() => {
+    return () => {
+      setViewMoreDb(null);
+      toggleDialog(false);
+      toggleJobDialog(false);
+      setJobGroupDetails(null);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!!jobGroupDetails) {
+      toggleJobDialog(true);
+    }
+  }, [jobGroupDetails]);
+
+  if (!embedURL) return null;
 
   return (
     <AnalyticsContainer>
@@ -80,15 +176,53 @@ function Analytics({
         selectedDate={selectedDate}
         onDateChange={onDateChange}
       />
+      <AdvancedFilters
+        filters={advancedFilterOptions}
+        view={HOME_DASHBOARD_VIEW}
+        onChange={handleFilterSelection}
+        value={advancedFilters}
+        hierarchyData={hierarchyData}
+        showPublisherFilter={showPublisherFilter}
+        className="AdvancedFilters_Main"
+        disabled={isDbLoading}
+      />
       <EmbeddedDashboard
-        id={id}
         embedURL={embedURL}
         lookerFilter={lookerFilter}
-        localWidgetFilters={localWidgetFilters}
-        // updateFilter={updateFilter}
-        isFilterUpdated={isFilterUpdated}
-        setIsFilterUpdated={setIsFilterUpdated}
+        localWidgetFilters={localFilters}
+        advancedFilters={advancedFilters}
+        advancedFilterOptions={advancedFilterOptions}
+        onDbLoad={toggleDbLoad}
+        setLookerFilter={setLookerFilter}
       />
+      {isDialogOpen && (
+        <Modal onClose={() => toggleDialog(false)}>
+          <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
+            <ViewMore
+              dbDetails={viewMoreDb}
+              dashboards={dashboards}
+              lookerFilter={lookerFilter}
+              advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
+            />
+          </Dialog>
+        </Modal>
+      )}
+      {isJobDialogOpen && (
+        <Modal onClose={() => toggleJobDialog(false)}>
+          <Dialog
+            subtitle={`Job group : ${jobGroupDetails?.jobGroupName || ""}`}
+            title="Job level breakdown"
+            onClose={() => toggleJobDialog(false)}
+          >
+            <JobLevelBreakdown
+              jobGroupDetails={jobGroupDetails}
+              advancedFiltersFromParent={advancedFilters}
+              showPublisherFilter={showPublisherFilter}
+            />
+          </Dialog>
+        </Modal>
+      )}
     </AnalyticsContainer>
   );
 }

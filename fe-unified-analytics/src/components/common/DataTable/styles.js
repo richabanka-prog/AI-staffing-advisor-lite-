@@ -1,28 +1,9 @@
 import styled from "styled-components";
 
 export const TableContainer = styled.div`
-  /* overflow: auto scroll; */
-  min-height: 65vh;
+  min-height: 50vh;
   border-collapse: separate;
   border-spacing: 0;
-  /* border: 1px solid #E8E8E8; */
-
-  @media only screen and (max-height: 650px) {
-    height: 65vh;
-  }
-  @media only screen and (min-height: 650px) and (max-height: 700px) {
-    height: 70vh;
-  }
-  @media only screen and (min-height: 700px) and (max-height: 750px) {
-    height: 74vh;
-  }
-  @media only screen and (min-height: 750px) and (max-height: 800px) {
-    height: 76vh;
-  }
-  @media only screen and (min-height: 800px) and (max-height: 840px) {
-    height: 79vh;
-  }
-  
   
   table,
   .divTable {

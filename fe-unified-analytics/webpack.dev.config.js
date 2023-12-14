@@ -1,7 +1,6 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
-
 var webpackDevConfig = {
   entry: {
     overview_widget: './src/widgets/OverviewWidget/looker.js',
@@ -19,7 +18,8 @@ var webpackDevConfig = {
     filter_widget: './src/widgets/FilterWidget/looker.js',
     sample_google_chart_widget: './src/components/SampleGoogleChart/looker.js',
     tab_filter_widget: './src/widgets/TabFilterWidget/looker.js',
-    reports_table_widget: './src/widgets/ReportsTableWidget/looker.js'
+    reports_table_widget: './src/widgets/ReportsTableWidget/looker.js',
+    job_compensation_widget: './src/widgets/JobCompensationWidget/looker.js'
   },
   output: {
     filename: "[name].js",

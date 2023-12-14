@@ -46,9 +46,15 @@ server {
 
     set ${DOLLAR}campaign_management_endpoint http://${FNA_CAMPAIGN_MANAGEMENT_API_SERVICE_URL}:${FNA_CAMPAIGN_MANAGEMENT_API_SERVICE_PORT};
     set ${DOLLAR}campaign_management_endpoint_host ${FNA_CAMPAIGN_MANAGEMENT_API_SERVICE_URL};
+
+    set ${DOLLAR}publisher_management_endpoint http://${FNA_PUBLISHER_MANAGEMENT_SERVICE_URL}:${FNA_PUBLISHER_MANAGEMENT_SERVICE_PORT};
+    set ${DOLLAR}publisher_management_endpoint_host ${FNA_PUBLISHER_MANAGEMENT_SERVICE_URL};
     
     set ${DOLLAR}fna_dashboard_endpoint http://${FNA_DASHBOARD_SERVICE_URL}:${FNA_DASHBOARD_SERVICE_PORT};
     set ${DOLLAR}fna_dashboard_endpoint_host ${FNA_DASHBOARD_SERVICE_URL};
+
+    set ${DOLLAR}jobs_api_endpoint http://${SERVICES_API_SERVICE_URL};
+    set ${DOLLAR}jobs_api_endpoint_host ${SERVICES_API_SERVICE_URL};
 
     location ~* \.(?:ico|css|js|gif|jpe?g|png|svg|mp4|woff2|woff|eot|ttf)${DOLLAR} {
         root /usr/share/nginx/html;
@@ -95,7 +101,6 @@ server {
         add_header Pragma "no-cache";
     } 
 
-
     location /campaign-management/v1 {
         add_header "Access-Control-Allow-Credentials" "true";
 
@@ -103,6 +108,22 @@ server {
         proxy_pass        ${DOLLAR}campaign_management_endpoint;
 
         proxy_set_header   Host             ${DOLLAR}campaign_management_endpoint_host;
+        proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
+        proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
+        add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
+        add_header X-Content-Type-Options "nosniff";
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        add_header Pragma "no-cache";
+    }
+
+    location /publisher-management/v1 {
+        add_header "Access-Control-Allow-Origin" ${DOLLAR}http_origin;
+        add_header "Access-Control-Allow-Credentials" "true";
+
+        resolver ${RESOLVER};
+        proxy_pass        ${DOLLAR}publisher_management_endpoint;
+
+        proxy_set_header   Host             ${DOLLAR}publisher_management_endpoint_host;
         proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
         proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
         add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
@@ -124,4 +145,16 @@ server {
         add_header X-Content-Type-Options "nosniff";
     }
    
+   location /jobs-api {
+        add_header "Access-Control-Allow-Origin" ${DOLLAR}http_origin;
+        add_header "Access-Control-Allow-Credentials" "true";
+        resolver ${RESOLVER};
+        rewrite ^/jobs-api(.*) ${DOLLAR}1 break;
+        proxy_pass        ${DOLLAR}jobs_api_endpoint;
+        proxy_set_header   Host             ${DOLLAR}jobs_api_endpoint_host;
+        proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
+        proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
+        add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
+        add_header X-Content-Type-Options "nosniff";
+    }
 }

@@ -1,8 +1,9 @@
 import React from "react";
-
-import { uaLogo } from "../../assets/icons";
-import { PageNotFoundContainer, ContentContainer } from "./styles";
 import { useNavigate } from "react-router-dom";
+
+import Logo from "../common/Logo"
+
+import { PageNotFoundContainer, ContentContainer } from "./styles";
 
 const PageNotFound = () => {
   const navigate = useNavigate();
@@ -14,7 +15,7 @@ const PageNotFound = () => {
   return (
     <PageNotFoundContainer>
       <ContentContainer>
-        <img className="ua-logo" src={uaLogo} alt="ua-logo" />
+        <Logo className="ua-logo" name="uaLogo" alt="ua-logo" />
         <p className="error-text">404 error</p>
         <h1 className="page-not-found">Page not found</h1>
         <p className="error-description">

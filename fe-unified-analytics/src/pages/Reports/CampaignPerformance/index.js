@@ -1,17 +1,20 @@
 import React, { useEffect, useMemo } from 'react';
 
+import { CampaignPerformanceContainer } from "./styles"
+
 import DataTable from '../../../components/common/DataTable';
 import ReportsLoader from '../../../components/common/ReportsLoader';
 
-import { PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
+import { CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 import { useFetchCampaignPerformanceData } from '../../../api/reports';
-import { formatTableData } from '../../../utils/helpers'
-import { buildPayload, parseLookerFilters } from './helpers';
+import { formatUAData } from '../../../utils/helpers'
+import { buildPayload, parseLookerFilters } from "../apiHelpers"
 
 const CURRENCY_KEY = "entity_performance.currency"
 
 const CampaignPerformanceReport = ({
   lookFilters,
+  advancedFilters,
   columnSelections,
   pinnedColumns,
   isDownloading,
@@ -23,8 +26,8 @@ const CampaignPerformanceReport = ({
     data: { data = [] } = {},
     isLoading,
   } = useFetchCampaignPerformanceData(
-    buildPayload(lookFilters, columnSelections),
-    parseLookerFilters(lookFilters, columnSelections)
+    buildPayload(lookFilters, columnSelections, advancedFilters),
+    parseLookerFilters(lookFilters, columnSelections, advancedFilters)
   );
 
   const columns = useMemo(() => {
@@ -37,7 +40,6 @@ const CampaignPerformanceReport = ({
         }
       }
     })()
-    console.log("Columns selected campaign", columnSelections)
     const dimensions = columnSelections.dimensions.flatMap(item => item.options.map(opt => ({ label: opt.name, dataTargetKey: opt.key })))
     const metrics = columnSelections.metrics.map(item => ({ label: item.name, dataTargetKey: item.key }))
 
@@ -48,7 +50,7 @@ const CampaignPerformanceReport = ({
         id: `${JSON.stringify(item)}`,
         backgroundColor: "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
         cell: (cell) => {
-          const formatted = `${formatTableData(cell.getValue(), currency, cell.column.columnDef.header)}`
+          const formatted = `${formatUAData({ value: cell.getValue(), currency, column: cell.column.columnDef.header, placeholder: "-", type: "standard" })}`
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>
           }
@@ -62,7 +64,7 @@ const CampaignPerformanceReport = ({
         id: `${JSON.stringify(item)}`,
         backgroundColor: "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
         cell: (cell) => {
-          const formatted = `${formatTableData(cell.getValue(), currency, metrics[index].label)}`
+          const formatted = `${formatUAData({ value: cell.getValue(), currency, column: metrics[index].label, placeholder: "-", type: "standard" })}`
           return <div style={{ textAlign: "right" }}>{formatted}</div>
         },
         sortingFn: "alphanumeric"
@@ -71,15 +73,15 @@ const CampaignPerformanceReport = ({
   }, [data, columnSelections])
 
   useEffect(() => {
-    window.dataLayer.push({ event: 'pageview', page: `reports/${PERFORMANCE_REPORT_ROUTE_IDENTIFIER}` });
+    window.dataLayer.push({ event: 'pageview', page: `reports/${CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER}` });
   }, []);
 
   useEffect(() => {
     onLoad(isLoading)
-  }, [isLoading])
+  }, [isLoading, onLoad])
 
   return (
-    <>
+    <CampaignPerformanceContainer>
       {
         (isLoading) && (
           <ReportsLoader
@@ -95,12 +97,12 @@ const CampaignPerformanceReport = ({
             data={data}
             columns={columns}
             pinnedColumns={pinnedColumns}
+            className="CampaignPerformanceTable"
             onPinnedColumnsChange={onPinnedColumnsChange}
-            onPageCountChange={() => { }}
           />
         )
       }
-    </>
+    </CampaignPerformanceContainer>
   );
 }
 

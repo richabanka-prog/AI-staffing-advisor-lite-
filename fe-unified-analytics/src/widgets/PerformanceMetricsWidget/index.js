@@ -14,12 +14,12 @@ import {
 import Title from "../../components/common/Title";
 import Table from "../../components/common/Table";
 import Pagination from "../../components/common/Pagination";
-import Bullet from "../../components/common/Bullet";
 
 import PerformanceFilters from "./PerformanceFilters";
 import { parseMetricsData } from "./helper";
-import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { DATE_OPTIONS } from "../../constants/AppConstants";
 import { getCurrencyKey } from "../../utils/helpers";
+import Dimension from "./Dimension";
 
 const COMMON_COLUMNS = [
   "spend",
@@ -44,7 +44,6 @@ const PerformanceMetrics = ({
 }) => {
   const [metricOption, setMetricOption] = useState("");
   const [page, setPage] = useState(1);
-  // const [filter, setFilter] = useState('');
 
   const currencyKey = getCurrencyKey(data);
 
@@ -59,44 +58,14 @@ const PerformanceMetrics = ({
   };
 
   const getCampaignElement = useCallback(
-    (data) => {
+    (data, index) => {
       return (
-        <Campaign
-          active={
-            !!options?.mainDashboardFilter
-              .toLocaleLowerCase()
-              .includes("campaign") ||
-            !!options?.mainDashboardFilter
-              .toLocaleLowerCase()
-              .includes("job group")
-          }
-          onClick={() => {
-            if (
-              onGlobalFilterChange &&
-              !!options?.mainDashboardFilter
-                .toLocaleLowerCase()
-                .includes("campaign")
-            ) {
-              onGlobalFilterChange({
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.campaignId,
-              });
-              return;
-            }
-            if (
-              onGlobalFilterChange &&
-              !!options?.mainDashboardFilter
-                .toLocaleLowerCase()
-                .includes("job group")
-            ) {
-              onGlobalFilterChange({
-                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: data.jobGroupId,
-              });
-            }
-          }}
-        >
-          <Bullet type={data.status === "A" ? "success" : "info"} />
-          {data.name}
-        </Campaign>
+        <Dimension
+          data={data}
+          filter={options?.mainDashboardFilter}
+          onFilterChange={onGlobalFilterChange}
+          index={index}
+        />
       );
     }, [onGlobalFilterChange, options?.mainDashboardFilter])
 
@@ -145,51 +114,47 @@ const PerformanceMetrics = ({
           elements: [
             {
               id: 1,
-              element: getCampaignElement(campaign),
+              element: getCampaignElement(campaign, index),
             },
             {
               id: 2,
-              element: campaign.spend === "N/A" ? "-" : campaign.spend,
+              element: <div className="Table__right-align Table__text">{campaign.spend}</div>,
             },
             {
               id: 3,
-              element:
-                campaign.budget === "N/A" || campaign.budget === 0
-                  ? "-"
-                  : campaign.budget,
+              element: <div className="Table__right-align Table__text">{campaign.budget}</div>,
             },
             {
               id: 4,
-              element: getProjectedSpend(campaign)
+              element: <div className="Table__right-align Table__text">{getProjectedSpend(campaign)}</div>
             },
             {
               id: 5,
-              element: campaign.clicks === "N/A" ? "-" : campaign.clicks,
+              element: <div className="Table__right-align Table__text">{campaign.clicks}</div>
             },
             {
               id: 6,
-              element: campaign.cpc !== "N/A" ? campaign.cpc : "-",
+              element: <div className="Table__right-align Table__text">{campaign.cpc}</div>
             },
             {
               id: 7,
-              element: campaign.applies === "N/A" ? "-" : campaign.applies,
+              element: <div className="Table__right-align Table__text">{campaign.applies}</div>
             },
             {
               id: 8,
-              element: campaign.cpa !== "N/A" ? campaign.cpa : "-",
+              element: <div className="Table__right-align Table__text">{campaign.cpa}</div>
             },
             {
               id: 9,
-              // element: campaign.cta !== "N/A" ? campaign.cta : "-",
-              element: campaign.cta || "-",
+              element: <div className="Table__right-align Table__text">{campaign.cta || "-"}</div>
             },
             {
               id: 10,
-              element: campaign.hires === "N/A" ? "-" : campaign.hires,
+              element: <div className="Table__right-align Table__text">{campaign.hires}</div>
             },
             {
               id: 11,
-              element: campaign.cph === "N/A" ? "-" : campaign.cph,
+              element: <div className="Table__right-align Table__text">{campaign.cph}</div>
             },
           ],
         });
@@ -228,9 +193,9 @@ const PerformanceMetrics = ({
         (item) => item.key === "this month"
       ).getDateFilterStringTillEnd() === appliedDateFilter
     ) {
-      return cols;
+      return cols.map((item, index) => index !== 0 ? <div className="Table__right-align Table__title">{item}</div> : item);
     }
-    return cols.filter((_, index) => index !== 2 && index !== 3);
+    return cols.filter((_, index) => index !== 2 && index !== 3).map((item, index) => index !== 0 ? <div className="Table__right-align Table__title">{item}</div> : item);
   }, [metricOption, appliedDateFilter]);
 
   useEffect(() => {
@@ -258,7 +223,10 @@ const PerformanceMetrics = ({
         />
       </HeaderContainer>
       <Body>
-        <Table columns={columns} data={tableData} />
+        <Table
+          columns={columns}
+          data={tableData}
+        />
         {pageCount > 0 && (
           <PaginationContainer>
             <Pagination

@@ -38,6 +38,8 @@ looker.plugins.visualizations.add({
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
 
+    console.log("Hiring funnel first load")
+
     // Render to the target element
     this.chart = ReactDOM.render(
       <HiringFunnelWidget config={HIRING_FUNNEL_CONFIG_HOME} />,
@@ -65,6 +67,8 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
+    console.time("Hiring funnel update run")
+
     console.log("data hiring funnel >>>>>>", data);
 
     console.log("query response hiring funnel", queryResponse);
@@ -84,7 +88,7 @@ looker.plugins.visualizations.add({
       "view_more_hiring_funnel.sort_order"
     ]?.value
       ? queryResponse?.applied_filters?.["view_more_hiring_funnel.sort_order"]
-          ?.value
+        ?.value
       : null;
 
     // Finally update the state with our new data

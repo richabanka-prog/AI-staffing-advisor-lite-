@@ -7,7 +7,7 @@ export const MainContentContainer = styled.div`
   overflow-x: hidden;
 
   .embeddedDashboard {
-    height: calc(100vh - 10rem);
+    height: calc(100vh - 15rem);
     width: calc(100% + 3rem);
     margin: 0 1.5rem 0 -1.5rem;
   }

@@ -14,6 +14,7 @@ import {
 
 import Icon from '../Icon'
 import Loader from '../Loader';
+
 import useOnClickOutside from '../../../utils/useOnClickOutside';
 import useDebounce from '../../../utils/useDebounce';
 
@@ -21,6 +22,7 @@ const MultiselectArea = ({
   selections,
   suggestions,
   type = "input",
+  suggestionsEnabled,
   isLoading,
   onSelect,
   onRemove,
@@ -34,16 +36,12 @@ const MultiselectArea = ({
   const contentRef = useRef(null)
 
   const handleTextChange = (e) => {
-    if (type === "input") {
-      if (e.keyCode === 13) {
-        onSelect(textInput)
-        setTextInput("")
-        const textarea = contentRef.current;
-        textarea.scrollTop = textarea.scrollHeight;
-      } else {
-        setTextInput(e.target.value)
-      }
-    } else if (type === "autocomplete") {
+    if (e.keyCode === 13) {
+      onSelect(textInput)
+      setTextInput("")
+      const textarea = contentRef.current;
+      textarea.scrollTop = textarea.scrollHeight;
+    } else {
       setTextInput(e.target.value)
     }
   }
@@ -61,10 +59,10 @@ const MultiselectArea = ({
   }, [debouncedInputValue])
 
   useEffect(() => {
-    if (isLoading) {
+    if ((isLoading || !!suggestions?.length) && suggestionsEnabled) {
       toggleSuggestion(true)
     }
-  }, [isLoading])
+  }, [isLoading, suggestions])
 
   useOnClickOutside(suggestionsRef, () => {
     toggleSuggestion(false)
@@ -102,7 +100,7 @@ const MultiselectArea = ({
                 )
               }
               {
-                (suggestions.length > 0 && !isLoading) && (
+                (suggestions?.length > 0 && !isLoading) && (
                   suggestions.map((option) => (
                     <Option
                       key={option}
@@ -114,7 +112,7 @@ const MultiselectArea = ({
                 )
               }
               {
-                (!isLoading && suggestions.length === 0) && (
+                (!isLoading && !suggestions?.length && debouncedInputValue?.length > 0) && (
                   <EmptySearchResult className='Empty'>No results found</EmptySearchResult>
                 )
               }
