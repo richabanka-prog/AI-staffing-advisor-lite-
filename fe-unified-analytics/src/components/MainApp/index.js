@@ -242,7 +242,6 @@ function MainApp() {
     if (!params[LOOKER_FILTER_KEYS.DASHBOARD_ID]) {
       params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.client.id;
     }
-    console.log("search params in url", params);
     setLookerFilter({
       ...LOOKER_FILTER_INITIAL_VALUES,
       ...params

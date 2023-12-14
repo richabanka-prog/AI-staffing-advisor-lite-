@@ -42,9 +42,8 @@ const EmbeddedDashboard = ({
   useEffect(() => {
     let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
     lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
-    console.log("Setting up dashboard with embed url", embedURL, inInit, dashboard);
     if (!!embedURL && !inInit && !dashboard) {
-      console.log("Initialising dashboard")
+      console.log("Initialising dashboard with embed url", embedURL, inInit, dashboard);
       toggleInInit(true)
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithUrl(embedURL)
@@ -59,6 +58,7 @@ const EmbeddedDashboard = ({
           console.log("Dashboard run complete");
           updateStatus("#dashboard-state", "Done");
           onDbLoad(false)
+          toggleInInit(false)
         })
         .on("dashboard:edit:start", () => {
           console.log("Dashboard edit started");
@@ -78,7 +78,6 @@ const EmbeddedDashboard = ({
         .connect()
         .then((d) => {
           setupDashboard(d)
-          toggleInInit(false)
         })
         .catch((error) => {
           console.error("An unexpected error occurred", error);
@@ -93,8 +92,8 @@ const EmbeddedDashboard = ({
     if (!previousDashboard.current) {
       previousDashboard.current = lookerFilter?.dashboardId
     }
-    console.log("Dashboard update", lookerFilter, previousDashboard.current);
     if (lookerFilter?.dashboardId && dashboard && shouldDashboardChange(lookerFilter.dashboardId, previousDashboard.current)) {
+      console.log("Dashboard update", lookerFilter, previousDashboard.current);
       onDbLoad(true)
       console.log("Updating dashboard filters", { ...lookerFilter });
       previousDashboard.current = lookerFilter.dashboardId
@@ -137,22 +136,21 @@ const EmbeddedDashboard = ({
   }, [lookerFilter]);
 
   useEffect(() => {
-    console.log("local widget filters", localWidgetFilters);
-    if (!!dashboard && !shouldDashboardChange(localWidgetFilters?.dashboardId, previousDashboard.current)) {
+    if (!!dashboard && !shouldDashboardChange(localWidgetFilters?.dashboardId, previousDashboard.current) && !inInit) {
       let combined = getLookerFilteWithoutDashboardId(localWidgetFilters)
       Object.keys(previousLocalFilters?.current || {})?.forEach(item => {
         if (!combined[item]) {
           combined[item] = ""
         }
       })
-      console.log("Filters applied", combined)
+      console.log("Updating filters", combined)
       dashboard.updateFilters({
         ...combined,
       });
       dashboard.run();
       previousLocalFilters.current = { ...combined }
     }
-  }, [localWidgetFilters, dashboard]);
+  }, [localWidgetFilters, dashboard, inInit]);
 
   return <div id={id} />;
 };
