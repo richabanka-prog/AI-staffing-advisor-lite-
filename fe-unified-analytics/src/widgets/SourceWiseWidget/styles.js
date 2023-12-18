@@ -25,9 +25,9 @@ export const HeaderContainer = styled.div`
   padding: 0.9rem 1rem 1rem;
   box-sizing: border-box;
 
-  @media screen and ${devices.tablet} {
-    display: block;
-  }
+  // @media screen and ${devices.tablet} {
+  //   display: block;
+  // }
 `;
 
 export const LegendsContainer = styled.div`
@@ -39,10 +39,10 @@ export const LegendsContainer = styled.div`
   left: 1rem;
   bottom: 1rem;
 
-  @media screen and ${devices.tablet} {
-    left: 36%;
-    bottom: 3rem;
-  }
+  // @media screen and ${devices.tablet} {
+  //   left: 36%;
+  //   bottom: 3rem;
+  // }
 `;
 
 export const LegendContainer = styled.div`
@@ -74,9 +74,9 @@ export const Link = styled.a`
   right: 1rem;
   z-index: 2;
 
-  @media screen and ${devices.tablet} {
-    left: 36%;
-  }
+  // @media screen and ${devices.tablet} {
+  //   left: 36%;
+  // }
 `;
 export const InfoContainer = styled.div`
   border: 1px solid #e2e8f0;

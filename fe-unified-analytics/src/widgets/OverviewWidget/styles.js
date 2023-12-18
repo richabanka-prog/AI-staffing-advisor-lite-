@@ -27,9 +27,9 @@ export const Widget = styled.div`
     border-bottom: none;
   }
 
-  @media screen and ${devices.tablet} {
-    padding: 0.9rem 1rem;
-  }
+  // @media screen and ${devices.tablet} {
+  //   padding: 0.9rem 1rem;
+  // }
 `;
 
 export const SummaryWidgetHeader = styled.div`

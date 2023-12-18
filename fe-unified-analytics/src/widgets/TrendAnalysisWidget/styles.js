@@ -34,9 +34,9 @@ export const HeaderContainer = styled.div`
   display: flex;
   padding: 0.4rem 0rem 1rem;
 
-  @media screen and ${devices.tablet} {
-    display: block;
-  }
+  // @media screen and ${devices.tablet} {
+  //   display: block;
+  // }
 `;
 
 export const HeaderLeft = styled.div`
@@ -44,9 +44,9 @@ export const HeaderLeft = styled.div`
   align-items: center;
   gap: 1.2rem;
 
-  @media screen and ${devices.tablet} {
-    display: block;
-  }
+  // @media screen and ${devices.tablet} {
+  //   display: block;
+  // }
 `;
 
 export const HeaderRight = styled.div`
@@ -55,10 +55,10 @@ export const HeaderRight = styled.div`
   gap: 1.2rem;
   margin-left: 1.25rem;
 
-  @media screen and ${devices.tablet} {
-    margin-left: 0;
-    margin-top: 1rem;
-  }
+  // @media screen and ${devices.tablet} {
+  //   margin-left: 0;
+  //   margin-top: 1rem;
+  // }
 `;
 
 export const Label = styled.label`
@@ -75,9 +75,9 @@ export const Legend = styled.span`
   align-items: center;
   gap: 1.2rem;
 
-  @media screen and ${devices.tablet} {
-    display: block;
-  }
+  // @media screen and ${devices.tablet} {
+  //   display: block;
+  // }
 
   .l1 {
     width: 0.8rem;
@@ -86,10 +86,10 @@ export const Legend = styled.span`
     background-color: #249e97;
     margin-left: 1rem;
 
-    @media screen and ${devices.tablet} {
-      margin-left: 0;
-      width: 0.9rem;
-    }
+    // @media screen and ${devices.tablet} {
+    //   margin-left: 0;
+    //   width: 0.9rem;
+    // }
   }
 
   .l2 {
@@ -105,13 +105,13 @@ export const LegendParentContainer = styled.span`
   align-items: center;
   gap: 1.2rem;
 
-  @media screen and ${devices.tablet} {
-    display: block;
+  // @media screen and ${devices.tablet} {
+  //   display: block;
 
-    & > *:nth-child(2) {
-      margin-top: 1rem;
-    }
-  }
+  //   & > *:nth-child(2) {
+  //     margin-top: 1rem;
+  //   }
+  // }
 `;
 
 export const LegendContainer = styled.div`

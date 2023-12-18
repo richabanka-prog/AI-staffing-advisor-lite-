@@ -24,9 +24,9 @@ export const HeaderContainer = styled.div`
   align-items: center;
   padding: 0.4rem 1rem 0.5rem;
 
-  @media screen and ${devices.tablet} {
-    display: block;
-  }
+  // @media screen and ${devices.tablet} {
+  //   display: block;
+  // }
 
   .Demographic__label {
     color: #374151;
@@ -43,9 +43,9 @@ export const TitleContainer = styled.div`
   align-items: center;
   gap: 1rem;
 
-  @media screen and ${devices.tablet} {
-    display: block;
-  }
+  // @media screen and ${devices.tablet} {
+  //   display: block;
+  // }
 `;
 export const Text = styled.span`
   font-size: 0.9rem;
@@ -62,10 +62,10 @@ export const Link = styled.a`
   right: 1rem;
   z-index: 2;
 
-  @media screen and ${devices.tablet} {
-    right: 0;
-    left: 36%;
-  }
+  // @media screen and ${devices.tablet} {
+  //   right: 0;
+  //   left: 36%;
+  // }
 `;
 export const HeaderRight = styled.div`
   display: flex;
@@ -73,11 +73,11 @@ export const HeaderRight = styled.div`
   gap: 2rem;
   margin-left: 0.5rem;
 
-  @media screen and ${devices.tablet} {
-    margin-top: 1rem;
-    display: block;
-    margin-left: 0;
-  }
+  // @media screen and ${devices.tablet} {
+  //   margin-top: 1rem;
+  //   display: block;
+  //   margin-left: 0;
+  // }
 `;
 export const CountryFilterContainer = styled.div`
   padding: 1rem;

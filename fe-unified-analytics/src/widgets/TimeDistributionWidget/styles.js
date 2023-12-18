@@ -43,19 +43,19 @@ export const Link = styled.a`
   right: 1rem;
   z-index: 2;
 
-  @media screen and ${devices.tablet} {
-    right: 0;
-    left: 36%;
-  }
+  // @media screen and ${devices.tablet} {
+  //   right: 0;
+  //   left: 36%;
+  // }
 `;
 export const Filters = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
 
-  @media screen and ${devices.tablet} {
-    display: block;
-  }
+  // @media screen and ${devices.tablet} {
+  //   display: block;
+  // }
 `;
 export const TitleContainer = styled.div`
   display: flex;

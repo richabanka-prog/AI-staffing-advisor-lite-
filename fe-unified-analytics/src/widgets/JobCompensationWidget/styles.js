@@ -38,10 +38,10 @@ export const Link = styled.a`
   right: 1rem;
   z-index: 2;
 
-  @media screen and ${devices.tablet} {
-    right: 0;
-    left: 36%;
-  }
+  // @media screen and ${devices.tablet} {
+  //   right: 0;
+  //   left: 36%;
+  // }
 `;
 
 export const Text = styled.div`

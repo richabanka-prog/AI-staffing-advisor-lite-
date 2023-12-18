@@ -24,9 +24,9 @@ export const SpendTrendsHeaderContainer = styled.div`
   align-items: center;
   margin-bottom: 1rem;
 
-  @media screen and ${devices.tablet} {
-    display: block;
-  }
+  // @media screen and ${devices.tablet} {
+  //   display: block;
+  // }
 `;
 
 export const Icon = styled.div`
@@ -59,7 +59,7 @@ export const LegendsContainer = styled.div`
   display: flex;
   margin-right: 1.3rem;
 
-  @media screen and ${devices.tablet} {
-    margin-right: 0;
-  }
+  // @media screen and ${devices.tablet} {
+  //   margin-right: 0;
+  // }
 `;
