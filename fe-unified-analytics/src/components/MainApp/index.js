@@ -41,6 +41,7 @@ import { saveLookerAccessToken, getLookerAccessToken } from "../../helpers/authH
 import {
   useFetchCIFFields
 } from "../../api/reports";
+import HamburgerMenu from "../common/HamburgerMenu";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -71,7 +72,8 @@ function MainApp() {
   const [timezone, setTimezone] = useState(null);
   const [showPublisherFilter, setShowPublisherFilter] = useState(true);
   const [exchangeVisibility, setExchangeVisibility] = useState(EXCHANGE_VISIBILITY.NA);
-  const [jobGroupDetails, setJobGroupDetails] = useState(null)
+  const [jobGroupDetails, setJobGroupDetails] = useState(null);
+  const [isHamburgerMenuOpen, setIsHamburgerMenuOpen] = useState(false);
 
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
@@ -356,6 +358,8 @@ function MainApp() {
     };
   }, [dashboards, hierarchyData, searchParams, setSearchParams]);
 
+  console.log('isHamburgerMenuOpen',isHamburgerMenuOpen)
+
   return (
     <MainAppContainer>
       <NavBar
@@ -367,6 +371,8 @@ function MainApp() {
         primaryCurrency={primaryCurrency}
         timezone={timezone}
         exchangeVisibility={exchangeVisibility}
+        setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
+        isHamburgerMenuOpen={isHamburgerMenuOpen}
       />
       <Wrapper>
         <Sidebar />
@@ -406,6 +412,7 @@ function MainApp() {
             )
           }
         </ContentContainer>
+        {isHamburgerMenuOpen && <HamburgerMenu setIsHamburgerMenuOpen={setIsHamburgerMenuOpen} />}
       </Wrapper>
     </MainAppContainer>
   );

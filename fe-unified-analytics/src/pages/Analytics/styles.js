@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
 
 export const AnalyticsContainer = styled.div`
   display: flex;
@@ -10,6 +11,11 @@ export const AnalyticsContainer = styled.div`
     height: calc(100vh - 15rem);
     width: calc(100% + 3rem);
     margin: 0 1.5rem 0 -1.5rem;
+
+    @media screen and ${devices.tablet} {
+      width: 100%;
+      margin: 0 0.75rem 0 0;
+    }
   }
 
   #looker-dashboard {
@@ -35,7 +41,7 @@ export const AnalyticsContainer = styled.div`
   .Multiselect {
     top: 4rem !important;
   }
-`
+`;
 export const EmptyContainer = styled.div`
   height: 90vh;
   width: 100%;
