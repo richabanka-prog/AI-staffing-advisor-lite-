@@ -112,15 +112,6 @@ const SpendTrends = ({ data, config, uiConfig }) => {
     }
   }, [chartOptions]);
 
-  useEffect(() => {
-    window.onmessage = (event) => {
-      console.log("window message in spend prediction widget", event.data)
-    };
-    return () => {
-      window.onmessage = null;
-    };
-  }, [])
-
   return (
     <SpendTrendsWidgetContainer>
       <SpendTrendsHeaderContainer screenWidth={uiConfig?.width}>
