@@ -23,7 +23,7 @@ export const Wrapper = styled.div`
 export const ContentContainer = styled.div`
   margin-left: 4rem;
 
-  @media screen and ${devices.tablet} {
-    margin-left: 0;
-  }
+  // @media screen and ${devices.tablet} {
+  //   margin-left: 0;
+  // }
 `;
