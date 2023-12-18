@@ -166,15 +166,6 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
     return "";
   }, []);
 
-  useEffect(() => {
-    window.onmessage = (event) => {
-      console.log("window message in publisher widget", event.data)
-    };
-    return () => {
-      window.onmessage = null;
-    };
-  }, [])
-
   return (
     <PublisherAnalysisContainer>
       <TextContainer>

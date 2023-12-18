@@ -3,8 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../components/common/ChartTooltip";
 
-import { DATE_OPTIONS } from "../../constants/AppConstants";
-import { getFormattedDate, formatNumberThousandSeparated, getCurrencyKey } from "../../utils/helpers";
+import { getFormattedDate, formatNumberThousandSeparated, getCurrencyKey, getCurrencySign } from "../../utils/helpers";
 
 import SpendIcon from "./assets/spend";
 import BudgetCapIcon from "./assets/budgetCap";
@@ -99,6 +98,7 @@ export const constructChart = (data, config, extremes) => {
   }
 
   const currencyKey = getCurrencyKey(data)
+  const currencySign = getCurrencySign(data)
   const budgetCap = getBudgetCap(data, config)
 
   return {
@@ -167,7 +167,9 @@ export const constructChart = (data, config, extremes) => {
       tickLength: 0,
     },
     yAxis: {
-      title: false,
+      title: {
+        text: `Spend (${currencySign})`,
+      },
       min: 0,
       lineWidth: 1,
       lineColor: "#8D8D8D",
