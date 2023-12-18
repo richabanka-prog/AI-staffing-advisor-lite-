@@ -31,9 +31,9 @@ export const HeaderContainer = styled.div`
       display: block;
     `}
 
-  @media screen and ${devices.tablet} {
-    display: block;
-  }
+  // @media screen and ${devices.tablet} {
+  //   display: block;
+  // }
 
   .Demographic__label {
     color: #374151;
