@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useMemo, useState } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 
@@ -61,15 +61,6 @@ const HiringFunnelWidget = ({ data, config, onViewMore, sortOrder, uiConfig }) =
 
     return null;
   }, [data, config]);
-
-  useEffect(() => {
-    window.onmessage = (event) => {
-      console.log("window message in hiring funnel widget", event.data)
-    };
-    return () => {
-      window.onmessage = null;
-    };
-  }, [])
 
   return (
     <HiringFunnelContainer>
