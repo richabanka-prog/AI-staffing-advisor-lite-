@@ -101,15 +101,6 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
     }
   }, [data, config?.options]);
 
-  useEffect(() => {
-    window.onmessage = (event) => {
-      console.log("window message in source wise widget", event.data)
-    };
-    return () => {
-      window.onmessage = null;
-    };
-  }, [])
-
   return (
     <SourceWiseContainer>
       <HeaderContainer screenWidth={uiConfig?.width}>

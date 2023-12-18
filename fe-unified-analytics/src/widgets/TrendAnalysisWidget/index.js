@@ -59,15 +59,6 @@ const TrendAnalysis = ({
     }
   }, [config?.options?.metrics, trendAnalysisOption]);
 
-  useEffect(() => {
-    window.onmessage = (event) => {
-      console.log("window message in trend analysis widget", event.data)
-    };
-    return () => {
-      window.onmessage = null;
-    };
-  }, [])
-
   return (
     <TrendsAnalysisContainer>
       <TextContainer>
