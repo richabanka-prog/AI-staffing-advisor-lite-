@@ -23,7 +23,7 @@ const convertNegativePercentageToPositive = (percentage) =>
 
 export const parseOverviewData = (data, config) => {
   const parsedData = [];
-  const currencyKey = getCurrencyKey(data);
+  const currencyKey = getCurrencyKey([data]);
   const convertedObj = getConvertedObject(data, config.valueSuffix);
   for (const [key, value] of Object.entries(convertedObj)) {
     const displayKey = key;

@@ -9,7 +9,12 @@ import {
 import { Datepicker } from "../common";
 import Icon from "../common/Icon"
 
-const Subheader = ({ name, selectedDate, onDateChange }) => {
+const Subheader = ({
+  name,
+  selectedDate,
+  datePickerDisabled = false,
+  onDateChange
+}) => {
   if (!name) {
     return null;
   }
@@ -24,7 +29,7 @@ const Subheader = ({ name, selectedDate, onDateChange }) => {
         <p>Track, manage and forecast your campaign performance</p>
       </TextContainer>
       <DatepickerContainer>
-        <Datepicker selected={selectedDate} onChange={onDateChange} />
+        <Datepicker selected={selectedDate} onChange={onDateChange} disabled={datePickerDisabled} />
       </DatepickerContainer>
     </SubheaderContainer>
   );

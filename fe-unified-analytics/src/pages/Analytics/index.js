@@ -174,6 +174,7 @@ function Analytics({
         name={username}
         selectedDate={selectedDate}
         onDateChange={onDateChange}
+        datePickerDisabled={isDbLoading}
       />
       <AdvancedFilters
         filters={advancedFilterOptions}
