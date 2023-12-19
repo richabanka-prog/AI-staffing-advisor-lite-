@@ -123,8 +123,7 @@ export const constructChart = (data, config, extremes) => {
       formatter: function () {
         const formattedDate = getFormattedDate(this.x);
         const formattedSpend = formatNumberThousandSeparated(this.y, currencyKey);
-        const label = projSpend?.[0]?.x === this.x ? "Spend" : this.series.name;
-
+        const label = projSpend?.[0]?.x === this.x ? "Predicted Spend" : this.series.name;
         return renderToStaticMarkup(
           <ChartTooltip
             title={formattedDate}

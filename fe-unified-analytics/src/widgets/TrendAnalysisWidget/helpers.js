@@ -11,7 +11,7 @@ import {
   getCurrencyKey,
   formatUAData,
 } from "../../utils/helpers";
-import { DATE_OPTIONS } from "../../constants/AppConstants";
+import { CURRENCY_KEY_TO_SIGN_MAP, DATE_OPTIONS, UNITS_CONFIG } from "../../constants/AppConstants";
 
 const getDateRangeString = (label, dateFilterString) => {
   const [d1, d2] = dateFilterString.split(" to ");
@@ -164,6 +164,17 @@ const decreaseDate = (originalDate, daysToDecrease) => {
   return format(subDays(date, daysToDecrease), "yyyy-MM-dd")
 }
 
+const getYAxisLabel = (displayKey, currency) => {
+  const type = UNITS_CONFIG.find(item => item.name === displayKey.toLowerCase())?.type
+  if (type === "currency") {
+    return `${displayKey} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`
+  }
+  if (type === "percentage") {
+    return `${displayKey} (%)`
+  }
+  return displayKey
+}
+
 export const constructChart = ({ data, key, displayKey, daysDifference, config }) => {
   if (!data?.length || !key) {
     return null;
@@ -209,7 +220,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config }
     yAxis: {
       gridLineDashStyle: "longdash",
       title: {
-        text: null,
+        text: getYAxisLabel(displayKey, currencyKey),
       },
     },
     tooltip: {
