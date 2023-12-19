@@ -121,7 +121,7 @@ function MainContent({
           }
         />
         <Route
-          path="/*"
+          path="/"
           exact
           element={
             <Analytics
