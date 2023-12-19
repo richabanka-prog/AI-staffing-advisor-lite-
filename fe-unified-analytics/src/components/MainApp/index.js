@@ -383,7 +383,7 @@ function MainApp() {
               hierarchyData={hierarchyData}
               embedUrl={embedURL}
             />} />
-            <Route path="/*" exact element={<MainContent
+            <Route path="/" exact element={<MainContent
               embedURL={embedURL}
               lookerFilter={lookerFilter}
               localWidgetFilters={localWidgetFilters}
