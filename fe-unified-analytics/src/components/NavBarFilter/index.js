@@ -171,6 +171,7 @@ const NavBarFilter = ({
       lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
       lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
     ) {
+
       const clientOptions = getClientOptions(
         hierarchyData?.[0]?.id,
         agencyOptions
@@ -234,9 +235,6 @@ const NavBarFilter = ({
         const selectedAgencyIdList = agencyId
           .split(",")
           .filter((id) => id !== "");
-        const selectedAgenciesList = agencyOptions
-          .filter((item) => selectedAgencyIdList.includes(item.id) && !!item.id)
-          .map((agency) => agency.id);
         if (!selectedAgenciesList || selectedAgenciesList.length === 0) {
           window.location.href = window.location.origin + "/404";
         }
@@ -250,9 +248,6 @@ const NavBarFilter = ({
         const selectedClientIdList = clientId
           .split(",")
           .filter((id) => id !== "");
-        const selectedClientsList = clientOptions
-          .filter((item) => selectedClientIdList.includes(item.id) && !!item.id)
-          .map((client) => client.id);
         if (!selectedClientsList || selectedClientsList.length === 0) {
           window.location.href = window.location.origin + "/404";
         }
@@ -266,11 +261,6 @@ const NavBarFilter = ({
         const selectedCampaignIdList = campaignId
           .split(",")
           .filter((id) => id !== "");
-        const selectedCampaignsList = campaignOptions
-          .filter(
-            (item) => selectedCampaignIdList.includes(item.id) && !!item.id
-          )
-          .map((campaign) => campaign.id);
         if (!selectedCampaignsList || selectedCampaignsList.length === 0) {
           window.location.href = window.location.origin + "/404";
         }
@@ -284,11 +274,6 @@ const NavBarFilter = ({
         const selectedJobGroupIdList = jobGroupId
           .split(",")
           .filter((id) => id !== "");
-        const selectedJobGroupsList = jobGroupOptions
-          .filter(
-            (item) => selectedJobGroupIdList.includes(item.id) && !!item.id
-          )
-          .map((jobGroup) => jobGroup.id);
         if (!selectedJobGroupsList || selectedJobGroupsList.length === 0) {
           window.location.href = window.location.origin + "/404";
         }
@@ -314,9 +299,8 @@ const NavBarFilter = ({
   }
 
   const getInstanceDropdownDisplayLabel = (instanceOption) => {
-    return `${instanceOption.value}${
-      !!instanceOption.subAccount ? ` - ${instanceOption.subAccount}` : ""
-    }`;
+    return `${instanceOption.value}${!!instanceOption.subAccount ? ` - ${instanceOption.subAccount}` : ""
+      }`;
   };
 
   const isAgencyDropdownDisabled = hierarchyData.length === 1;
@@ -333,10 +317,7 @@ const NavBarFilter = ({
         dropdownSubtextVisible={isInstanceDropdownSubtextVisible()}
         displayFormatter={getInstanceDropdownDisplayLabel}
         placeholder="Search instances"
-        isLastChangedFilter={
-          lastChangedFilter === DROPDOWN_ENTITY.AGENCY &&
-          !isAgencyDropdownDisabled
-        }
+        isLastChangedFilter={lastChangedFilter === DROPDOWN_ENTITY.AGENCY && !isAgencyDropdownDisabled}
         isDisabled={isAgencyDropdownDisabled}
       />
       {isClientDropdownVisible() && (
@@ -349,10 +330,7 @@ const NavBarFilter = ({
             onChange={handleClientFilterChange}
             dropdownSubtextVisible={true}
             placeholder="Search Clients"
-            isLastChangedFilter={
-              lastChangedFilter === DROPDOWN_ENTITY.CLIENT &&
-              !isClientDropdownDisabled
-            }
+            isLastChangedFilter={lastChangedFilter === DROPDOWN_ENTITY.CLIENT && !isClientDropdownDisabled}
             isDisabled={isClientDropdownDisabled}
           />
           {isCampaignDropdownVisible() && (

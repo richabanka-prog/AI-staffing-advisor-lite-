@@ -61,15 +61,8 @@ export const constructChartOptions = (data, currencyKey, metric) => {
       },
     },
     yAxis: {
-      min: 0,
-      title: {
-        text: metric
-      },
-      labels: {
-        style: {
-          color: "#777777",
-        },
-      },
+      title: "",
+      opposite: true,
     },
     tooltip: {
       shared: true,
