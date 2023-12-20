@@ -208,7 +208,6 @@ const NavBarFilter = ({
       lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
       lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
     ) {
-
       const clientOptions = getClientOptions(
         hierarchyData?.[0]?.id,
         agencyOptions
