@@ -358,8 +358,6 @@ function MainApp() {
     };
   }, [dashboards, hierarchyData, searchParams, setSearchParams]);
 
-  console.log('isHamburgerMenuOpen',isHamburgerMenuOpen)
-
   return (
     <MainAppContainer>
       <NavBar
