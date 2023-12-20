@@ -289,7 +289,7 @@ const NavBarFilter = ({
         const selectedClientIdList = clientId
           .split(",")
           .filter((id) => id !== "");
-        const selectedClients = clientOptions
+        const selectedClientsList = clientOptions
           .filter((item) => selectedClientIdList.includes(item.id) && !!item.id)
           .map((client) => client.id);
         if (
@@ -307,7 +307,7 @@ const NavBarFilter = ({
         const selectedCampaignIdList = campaignId
           .split(",")
           .filter((id) => id !== "");
-        const selectedCampaigns = campaignOptions
+        const selectedCampaignsList = campaignOptions
           .filter(
             (item) => selectedCampaignIdList.includes(item.id) && !!item.id
           )
@@ -324,7 +324,7 @@ const NavBarFilter = ({
         const selectedJobGroupIdList = jobGroupId
           .split(",")
           .filter((id) => id !== "");
-        const selectedJobGroups = jobGroupOptions
+        const selectedJobGroupsList = jobGroupOptions
           .filter(
             (item) => selectedJobGroupIdList.includes(item.id) && !!item.id
           )
