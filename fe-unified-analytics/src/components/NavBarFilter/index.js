@@ -214,6 +214,9 @@ const NavBarFilter = ({
       } = lookerFilter;
 
       if (agencyId) {
+        const isAgencyOptionsValid =
+          agencyOptions.length > 1 ||
+          (agencyOptions.length === 1 && agencyOptions?.[0]?.id !== "");
         const selectedAgencyIdList = agencyId
           .split(",")
           .filter((id) => id !== "");
@@ -227,6 +230,10 @@ const NavBarFilter = ({
         setAgencyFilter("");
       }
       if (clientId) {
+        const isClientOptionsValid =
+          clientOptions.length > 1 ||
+          (clientOptions.length === 1 && clientOptions?.[0]?.id !== "");
+
         const selectedClientIdList = clientId
           .split(",")
           .filter((id) => id !== "");
@@ -239,7 +246,7 @@ const NavBarFilter = ({
       } else {
         setClientFilter("");
       }
-      if (campaignId) {
+      if (campaignId && campaignOptions.length > 1) {
         const selectedCampaignIdList = campaignId
           .split(",")
           .filter((id) => id !== "");
@@ -252,7 +259,7 @@ const NavBarFilter = ({
       } else {
         setCampaignFilter("");
       }
-      if (jobGroupId) {
+      if (jobGroupId && jobGroupOptions.length > 1) {
         const selectedJobGroupIdList = jobGroupId
           .split(",")
           .filter((id) => id !== "");
