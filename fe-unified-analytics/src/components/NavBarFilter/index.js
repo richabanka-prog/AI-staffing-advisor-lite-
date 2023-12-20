@@ -208,7 +208,6 @@ const NavBarFilter = ({
       lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
       lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
     ) {
-
       const clientOptions = getClientOptions(
         hierarchyData?.[0]?.id,
         agencyOptions
@@ -314,11 +313,8 @@ const NavBarFilter = ({
           .filter(
             (item) => selectedCampaignIdList.includes(item.id) && !!item.id
           )
-          .map((campaign) => campaign.id);
-        if (!selectedCampaignsList || selectedCampaignsList.length === 0) {
-          window.location.href = window.location.origin + "/404";
-        }
-        const selectedCampaigns = selectedCampaignsList.join(",");
+          .map((campaign) => campaign.id)
+          .join(",");
         setCampaignFilter(selectedCampaigns);
         setLastChangedFilter(DROPDOWN_ENTITY.CAMPAIGN);
       } else {
@@ -332,11 +328,8 @@ const NavBarFilter = ({
           .filter(
             (item) => selectedJobGroupIdList.includes(item.id) && !!item.id
           )
-          .map((jobGroup) => jobGroup.id);
-        if (!selectedJobGroupsList || selectedJobGroupsList.length === 0) {
-          window.location.href = window.location.origin + "/404";
-        }
-        const selectedJobGroups = selectedJobGroupsList.join(",");
+          .map((jobGroup) => jobGroup.id)
+          .join(",");
         setJobGroupFilter(selectedJobGroups);
         setLastChangedFilter(DROPDOWN_ENTITY.JOB_GROUP);
       } else {
