@@ -59,7 +59,6 @@ const EmbeddedDashboard = ({
           console.log("Dashboard run complete");
           updateStatus("#dashboard-state", "Done");
           onDbLoad(false)
-          toggleInInit(false)
         })
         .on("dashboard:edit:start", () => {
           console.log("Dashboard edit started");
