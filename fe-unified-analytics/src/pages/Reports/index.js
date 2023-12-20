@@ -567,7 +567,7 @@ const Reports = ({
                 onDownload={handleReportDownload}
               />
             } />
-             <Route
+            <Route
               path="/"
               exact
               element={
