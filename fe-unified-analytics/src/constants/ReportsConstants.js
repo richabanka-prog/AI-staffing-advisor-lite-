@@ -388,9 +388,12 @@ export const JOB_DIMENSION_OPTIONS_HOME = [
     title: "Job location(Client/Joveo)",
     options: [
       { name: "Zip", key: "jobZip", mojoKey: "zip" },
-      { name: "City", key: "jobCity", mojoKey: "city" },
-      { name: "State", key: "jobState", mojoKey: "state" },
-      { name: "Country", key: "jobCountry", mojoKey: "country" },
+      { name: "Job City", key: "jobCity", mojoKey: "city" },
+      { name: "Joveo City", key: "joveoCity", mojoKey: "city" },
+      { name: "Job State", key: "jobState", mojoKey: "state" },
+      { name: "Joveo State", key: "joveoState", mojoKey: "state" },
+      { name: "Job Country", key: "jobCountry", mojoKey: "country" },
+      { name: "Joveo Country", key: "joveoCountry", mojoKey: "country" },
     ]
   },
   {
