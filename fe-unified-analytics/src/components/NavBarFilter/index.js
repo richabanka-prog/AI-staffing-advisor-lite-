@@ -237,7 +237,7 @@ const NavBarFilter = ({
         const selectedAgenciesList = agencyOptions
           .filter((item) => selectedAgencyIdList.includes(item.id) && !!item.id)
           .map((agency) => agency.id);
-        if (selectedAgenciesList) {
+        if (!selectedAgenciesList || selectedAgenciesList.length === 0) {
           window.location.href = window.location.origin + "/404";
         }
         const selectedAgencies = selectedAgenciesList.join(",");
@@ -253,7 +253,7 @@ const NavBarFilter = ({
         const selectedClientsList = clientOptions
           .filter((item) => selectedClientIdList.includes(item.id) && !!item.id)
           .map((client) => client.id);
-        if (selectedClientsList) {
+        if (!selectedClientsList || selectedClientsList.length === 0) {
           window.location.href = window.location.origin + "/404";
         }
         const selectedClients = selectedClientsList.join(",");
@@ -271,7 +271,7 @@ const NavBarFilter = ({
             (item) => selectedCampaignIdList.includes(item.id) && !!item.id
           )
           .map((campaign) => campaign.id);
-        if (selectedCampaignsList) {
+        if (!selectedCampaignsList || selectedCampaignsList.length === 0) {
           window.location.href = window.location.origin + "/404";
         }
         const selectedCampaigns = selectedCampaignsList.join(",");
@@ -289,7 +289,7 @@ const NavBarFilter = ({
             (item) => selectedJobGroupIdList.includes(item.id) && !!item.id
           )
           .map((jobGroup) => jobGroup.id);
-        if (selectedJobGroupsList) {
+        if (!selectedJobGroupsList || selectedJobGroupsList.length === 0) {
           window.location.href = window.location.origin + "/404";
         }
         const selectedJobGroups = selectedJobGroupsList.join(",");

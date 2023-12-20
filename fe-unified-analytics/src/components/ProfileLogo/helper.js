@@ -21,7 +21,7 @@ export const getCurrencySymbolImg = ({
   supportedCurrencies,
 }) => {
   const { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: lookerCurrencyKey } =
-    lookerFilter;
+    lookerFilter || {};
 
   if (!!lookerCurrencyKey && supportedCurrencies.includes(lookerCurrencyKey)) {
     return CURRENCY_ICON_MAP[lookerCurrencyKey];
