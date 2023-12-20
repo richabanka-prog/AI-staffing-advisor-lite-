@@ -171,11 +171,11 @@ const NavBarFilter = ({
       lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
       lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
     ) {
-
       const clientOptions = getClientOptions(
         hierarchyData?.[0]?.id,
         agencyOptions
       );
+
       setSearchParams({
         ...Object.fromEntries([...searchParams]),
         [LOOKER_FILTER_KEYS.AGENCY_ID]: hierarchyData?.[0]?.id,
@@ -317,7 +317,10 @@ const NavBarFilter = ({
         dropdownSubtextVisible={isInstanceDropdownSubtextVisible()}
         displayFormatter={getInstanceDropdownDisplayLabel}
         placeholder="Search instances"
-        isLastChangedFilter={lastChangedFilter === DROPDOWN_ENTITY.AGENCY && !isAgencyDropdownDisabled}
+        isLastChangedFilter={
+          lastChangedFilter === DROPDOWN_ENTITY.AGENCY &&
+          !isAgencyDropdownDisabled
+        }
         isDisabled={isAgencyDropdownDisabled}
       />
       {isClientDropdownVisible() && (
@@ -330,7 +333,10 @@ const NavBarFilter = ({
             onChange={handleClientFilterChange}
             dropdownSubtextVisible={true}
             placeholder="Search Clients"
-            isLastChangedFilter={lastChangedFilter === DROPDOWN_ENTITY.CLIENT && !isClientDropdownDisabled}
+            isLastChangedFilter={
+              lastChangedFilter === DROPDOWN_ENTITY.CLIENT &&
+              !isClientDropdownDisabled
+            }
             isDisabled={isClientDropdownDisabled}
           />
           {isCampaignDropdownVisible() && (
