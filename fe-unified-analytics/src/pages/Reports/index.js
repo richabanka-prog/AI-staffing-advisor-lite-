@@ -548,13 +548,21 @@ const Reports = ({
                 onDownload={handleReportDownload}
               />
             } />
-            <Route path="*" element={
-              <Navigate
-                to={{
-                  pathname: `${CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER}`,
-                  search: new URLSearchParams(Object.fromEntries([...searchParams])).toString()
-                }}
-              />}
+             <Route
+              path="/"
+              exact
+              element={
+                <Navigate
+                  to={{
+                    pathname: `${CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER}`,
+                    search: new URLSearchParams(
+                      Object.fromEntries([...searchParams])
+                    ).toString(),
+                  }}
+                />
+              }
+            />
+            <Route path="*" element={<Navigate to="/404" />}
             />
           </Routes>
           {
