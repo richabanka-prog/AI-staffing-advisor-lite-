@@ -38,7 +38,7 @@ import {
   DATE_OPTIONS,
 } from "../../constants/AppConstants";
 
-const TITLE = "Spend analysiss";
+const TITLE = "Spend analysis";
 
 const LEGENDS = [
   {
