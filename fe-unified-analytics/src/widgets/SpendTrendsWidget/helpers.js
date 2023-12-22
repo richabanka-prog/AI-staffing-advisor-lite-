@@ -3,7 +3,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../components/common/ChartTooltip";
 
-import { getFormattedDate, formatNumberThousandSeparated, getCurrencyKey, getCurrencySign } from "../../utils/helpers";
+import {
+  getFormattedDate,
+  formatNumberThousandSeparated,
+  getCurrencyKey,
+  getCurrencySign,
+} from "../../utils/helpers";
 
 import SpendIcon from "./assets/spend";
 import BudgetCapIcon from "./assets/budgetCap";
@@ -36,15 +41,17 @@ const getCurrentSpendData = (spendTrendData, config) => {
   const currentData = [];
 
   for (let i = 0; i < spendTrendData.length; i++) {
-    if (spendTrendData[i][config.identifierTargetKey]?.[config.identifierValueKey] !== 0) {
-      currentData.push({
-        x: Date.parse(spendTrendData[i]?.[config.dateTargetKey]?.[config.dateValueKey]),
-        y: spendTrendData[i]?.[config.metricTargetKey]?.[config.metricValueKey],
-      });
+    if (
+      spendTrendData[i][config.identifierTargetKey]?.[
+        config.identifierValueKey
+      ] !== 0
+    ) {
       break;
     }
     currentData.push({
-      x: Date.parse(spendTrendData[i]?.[config.dateTargetKey]?.[config.dateValueKey]),
+      x: Date.parse(
+        spendTrendData[i]?.[config.dateTargetKey]?.[config.dateValueKey]
+      ),
       y: spendTrendData[i]?.[config.metricTargetKey]?.[config.metricValueKey],
     });
   }
@@ -56,15 +63,18 @@ const getProjectedSpendData = (spendTrendData, config) => {
 
   const projectedData = [];
   const lastIndex = spendTrendData.findIndex(
-    (item) => item[config.identifierTargetKey]?.[config.identifierValueKey] !== 0
+    (item) =>
+      item[config.identifierTargetKey]?.[config.identifierValueKey] !== 0
   );
 
   if (lastIndex === -1) {
     return projectedData;
   }
-  for (let i = lastIndex; i < spendTrendData.length; i++) {
+  for (let i = lastIndex - 1; i < spendTrendData.length; i++) {
     projectedData.push({
-      x: Date.parse(spendTrendData[i]?.[config.dateTargetKey]?.[config.dateValueKey]),
+      x: Date.parse(
+        spendTrendData[i]?.[config.dateTargetKey]?.[config.dateValueKey]
+      ),
       y: spendTrendData[i]?.[config.metricTargetKey]?.[config.metricValueKey],
     });
   }
@@ -73,7 +83,8 @@ const getProjectedSpendData = (spendTrendData, config) => {
 
 export const getBudgetCap = (spendTrendData, config) => {
   if (!spendTrendData?.length) return 0;
-  const budgetCap = spendTrendData[0]?.[config.budgetTargetKey]?.[config.budgetValueKey];
+  const budgetCap =
+    spendTrendData[0]?.[config.budgetTargetKey]?.[config.budgetValueKey];
   return budgetCap;
 };
 
@@ -83,7 +94,8 @@ export const getMaxValue = (spendTrendData, config) => {
   }
 
   const valuesList = spendTrendData.map(
-    (spendTrendDataObj) => spendTrendDataObj[config.metricTargetKey][config.metricValueKey]
+    (spendTrendDataObj) =>
+      spendTrendDataObj[config.metricTargetKey][config.metricValueKey]
   );
   const maxValue = Math.max(...valuesList);
   return maxValue;
@@ -97,9 +109,9 @@ export const constructChart = (data, config, extremes) => {
     return null;
   }
 
-  const currencyKey = getCurrencyKey(data)
-  const currencySign = getCurrencySign(data)
-  const budgetCap = getBudgetCap(data, config)
+  const currencyKey = getCurrencyKey(data);
+  const currencySign = getCurrencySign(data);
+  const budgetCap = getBudgetCap(data, config);
 
   return {
     chart: {
@@ -107,10 +119,7 @@ export const constructChart = (data, config, extremes) => {
       type: "area",
       events: {
         load: function () {
-          this.yAxis[0].setExtremes(
-            extremes.min,
-            extremes.max
-          );
+          this.yAxis[0].setExtremes(extremes.min, extremes.max);
         },
       },
     },
@@ -122,8 +131,11 @@ export const constructChart = (data, config, extremes) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const formattedDate = getFormattedDate(this.x);
-        const formattedSpend = formatNumberThousandSeparated(this.y, currencyKey);
-        const label = projSpend?.[0]?.x === this.x ? "Predicted Spend" : this.series.name;
+        const formattedSpend = formatNumberThousandSeparated(
+          this.y,
+          currencyKey
+        );
+        const label = projSpend?.[0]?.x === this.x ? "Spend" : this.series.name;
         return renderToStaticMarkup(
           <ChartTooltip
             title={formattedDate}
@@ -185,35 +197,40 @@ export const constructChart = (data, config, extremes) => {
       },
       plotLines: !!config?.shouldDisplayBudget
         ? [
-          {
-            color: "#656565",
-            value: Number(budgetCap),
-            width: 2,
-          },
-        ]
+            {
+              color: "#656565",
+              value: Number(budgetCap),
+              width: 2,
+            },
+          ]
         : null,
       plotBands: !!config?.shouldDisplayBudget
         ? [
-          {
-            color: "rgba(210, 214, 220, 0.3)",
-            from: !!budgetCap ? budgetCap : Number.MAX_SAFE_INTEGER,
-            to: Number.MAX_SAFE_INTEGER,
-            zIndex: 4,
-            label: {
-              text: !!budgetCap
-                ? "Max Budget " + formatNumberThousandSeparated(budgetCap, currencyKey, "compact")
-                : "",
-              align: "left",
-              style: {
-                color: "#252F3F",
-                fontWeight: "500",
-                fontSize: "0.8rem",
-                lineHeight: "1rem",
-                marginLeft: "0.5rem",
+            {
+              color: "rgba(210, 214, 220, 0.3)",
+              from: !!budgetCap ? budgetCap : Number.MAX_SAFE_INTEGER,
+              to: Number.MAX_SAFE_INTEGER,
+              zIndex: 4,
+              label: {
+                text: !!budgetCap
+                  ? "Max Budget " +
+                    formatNumberThousandSeparated(
+                      budgetCap,
+                      currencyKey,
+                      "compact"
+                    )
+                  : "",
+                align: "left",
+                style: {
+                  color: "#252F3F",
+                  fontWeight: "500",
+                  fontSize: "0.8rem",
+                  lineHeight: "1rem",
+                  marginLeft: "0.5rem",
+                },
               },
             },
-          },
-        ]
+          ]
         : null,
       minPadding: 0,
       maxPadding: 0,
@@ -249,7 +266,18 @@ export const constructChart = (data, config, extremes) => {
     plotOptions: {
       series: {
         lineWidth: 4,
+        states: {
+          inactive: {
+            opacity: 1,
+          },
+          hover: {
+            enabled: true,
+            halo: {
+              size: 0,
+            },
+          },
+        },
       },
     },
-  }
-}
+  };
+};

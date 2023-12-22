@@ -9,43 +9,38 @@ import {
   Icon,
   SpendTrendsHeaderLegend,
   EmptyContainer,
-  LegendsContainer
+  LegendsContainer,
 } from "./styles";
 
 import EmptyText from "../../components/common/EmptyText";
 
 import { constructChart, getMaxValue, getBudgetCap, LEGENDS } from "./helpers";
 
-const SpendTrends = ({
-  data,
-  config,
-}) => {
+const SpendTrends = ({ data, config }) => {
   const [extremeValues, setExtremeValues] = useState(null);
 
   const chartOptions = useMemo(() => {
     if (!!data?.length && !!config && !!extremeValues) {
-      const options = constructChart(data, config, extremeValues)
-      return options
+      const options = constructChart(data, config, extremeValues);
+      return options;
     }
-    return null
-  }, [data, config, extremeValues])
-
-  console.log('screen', window.screen)
+    return null;
+  }, [data, config, extremeValues]);
 
   useEffect(() => {
     if (!!data?.length && !!config) {
-      const budgetCap = getBudgetCap(data, config)
+      const budgetCap = getBudgetCap(data, config);
       const maxValue = getMaxValue(data, config);
       const extremeValuesObj = {
         max: maxValue * 1.2,
-        min: 0
-      }
+        min: 0,
+      };
       if (maxValue < Number(budgetCap)) {
         extremeValuesObj.max = budgetCap * 1.2;
       }
       setExtremeValues(extremeValuesObj);
     }
-  }, [data, config])
+  }, [data, config]);
 
   useEffect(() => {
     if (chartOptions) {
@@ -67,40 +62,38 @@ const SpendTrends = ({
         }
       }
     }
-  }, [chartOptions, Highcharts.charts]);
+  }, [chartOptions]);
 
   return (
     <SpendTrendsWidgetContainer>
       <SpendTrendsHeaderContainer>
-        {
-          config?.showTitle && <SpendTrendsHeaderTitle>{config?.title}</SpendTrendsHeaderTitle>
-        }
+        {config?.showTitle && (
+          <SpendTrendsHeaderTitle>{config?.title}</SpendTrendsHeaderTitle>
+        )}
         <LegendsContainer>
-          {
-            LEGENDS.map((legend) => (
-              <div key={legend.title}>
-                <SpendTrendsHeaderLegend>
-                  &nbsp;&nbsp;&nbsp;&nbsp;
-                  <Icon>{legend.imageSrc}</Icon>
-                  &nbsp;&nbsp; {legend.title}
-                </SpendTrendsHeaderLegend>
-              </div>
-            ))
-          }
+          {LEGENDS.map((legend) => (
+            <div key={legend.title}>
+              <SpendTrendsHeaderLegend>
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                <Icon>{legend.imageSrc}</Icon>
+                &nbsp;&nbsp; {legend.title}
+              </SpendTrendsHeaderLegend>
+            </div>
+          ))}
         </LegendsContainer>
       </SpendTrendsHeaderContainer>
-      {
-        !!chartOptions && (
-          <HighchartsReact highcharts={Highcharts} options={chartOptions} immutable />
-        )
-      }
-      {
-        !chartOptions && (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
-        )
-      }
+      {!!chartOptions && (
+        <HighchartsReact
+          highcharts={Highcharts}
+          options={chartOptions}
+          immutable
+        />
+      )}
+      {!chartOptions && (
+        <EmptyContainer>
+          <EmptyText />
+        </EmptyContainer>
+      )}
     </SpendTrendsWidgetContainer>
   );
 };
