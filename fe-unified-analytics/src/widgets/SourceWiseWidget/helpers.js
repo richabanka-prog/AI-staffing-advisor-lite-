@@ -6,6 +6,7 @@ import {
   getFormattedDate
 } from "../../utils/helpers";
 import ChartTooltip from "../../components/common/ChartTooltip";
+import { CURRENCY_KEY_TO_SIGN_MAP, UNITS_CONFIG } from "../../constants/AppConstants";
 
 const colors = ["#5C6BC080", "#7FC48580", "#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
 
@@ -28,6 +29,17 @@ export const parseMetrics = (data, metricTargetKey, metricValueKey, dateKey) => 
   });
   return sortedData.map((d, i) => ({ ...d, color: colors[i] }));
 };
+
+const getYAxisLabel = (displayKey, currency) => {
+  const type = UNITS_CONFIG.find(item => item.name === displayKey.toLowerCase())?.type
+  if (type === "currency") {
+    return `${displayKey} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`
+  }
+  if (type === "percentage") {
+    return `${displayKey} (%)`
+  }
+  return displayKey
+}
 
 export const constructChartOptions = (data, currencyKey, metric) => {
   return {
@@ -61,7 +73,9 @@ export const constructChartOptions = (data, currencyKey, metric) => {
       },
     },
     yAxis: {
-      title: "",
+      title: {
+        text: getYAxisLabel(metric, currencyKey),
+      },
       opposite: true,
     },
     tooltip: {

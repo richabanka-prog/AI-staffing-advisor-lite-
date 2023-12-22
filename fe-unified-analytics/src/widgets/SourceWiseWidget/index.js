@@ -122,17 +122,17 @@ const SourceWiseWidget = ({ data, config, onViewMore }) => {
             config?.viewMore && !!chartData && !!data?.length && (
               <Link
                 onMouseEnter={() => {
-                  if (isViewMoreDisabled) {
+                  if (config?.viewMoreDisabled || isViewMoreDisabled) {
                     toggleInfo(true);
                   }
                 }}
                 onMouseLeave={() => {
-                  if (isViewMoreDisabled) {
+                  if (config?.viewMoreDisabled || isViewMoreDisabled) {
                     toggleInfo(false);
                   }
                 }}
                 onClick={() => {
-                  if (!isViewMoreDisabled) {
+                  if (!config?.viewMoreDisabled && !isViewMoreDisabled) {
                     onViewMore(DASHBOARD_MAP.sourceWise.dashboardKey);
                   }
                 }}
@@ -149,7 +149,7 @@ const SourceWiseWidget = ({ data, config, onViewMore }) => {
                     </>
                   )
                 }
-                <DetailedInsights disabled={isViewMoreDisabled} />
+                <DetailedInsights disabled={config?.viewMoreDisabled || isViewMoreDisabled} />
               </Link>
             )
           }

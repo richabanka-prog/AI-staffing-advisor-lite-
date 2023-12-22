@@ -62,10 +62,20 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
+    console.log("query response source wise", queryResponse);
+
     console.log("data source wise >>>>>>", data);
+
+    // const viewMoreDisabled = (() => {
+    //   if (!queryResponse.applied_filters["hiring_funnel.agency_id"]?.value) return true
+    //   if (!queryResponse.applied_filters["hiring_funnel.client_id"]?.value) return true;
+    //   return false
+    // })()
+    // console.log("View more disabled source wise", viewMoreDisabled)
 
     let configs = null;
     if (config.filtersConfig) {
+      // configs = { ...JSON.parse(config.filtersConfig), viewMoreDisabled };
       configs = JSON.parse(config.filtersConfig);
     }
     console.log("config in source wise", configs);
