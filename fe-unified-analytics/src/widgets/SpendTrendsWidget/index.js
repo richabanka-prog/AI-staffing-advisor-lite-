@@ -86,7 +86,7 @@ const SpendTrends = ({ data, config, uiConfig }) => {
         }
       }
     }
-  }, [chartOptions, Highcharts.charts]);
+  }, [chartOptions]);
 
   return (
     <SpendTrendsWidgetContainer>
