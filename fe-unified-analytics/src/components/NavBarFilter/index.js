@@ -220,7 +220,13 @@ const NavBarFilter = ({
         const selectedAgencyIdList = agencyId
           .split(",")
           .filter((id) => id !== "");
-        if (!selectedAgenciesList || selectedAgenciesList.length === 0) {
+        const selectedAgenciesList = agencyOptions
+          .filter((item) => selectedAgencyIdList.includes(item.id) && !!item.id)
+          .map((agency) => agency.id);
+        if (
+          isAgencyOptionsValid &&
+          (!selectedAgenciesList || selectedAgenciesList.length === 0)
+        ) {
           window.location.href = window.location.origin + "/404";
         }
         const selectedAgencies = selectedAgenciesList.join(",");
@@ -237,7 +243,13 @@ const NavBarFilter = ({
         const selectedClientIdList = clientId
           .split(",")
           .filter((id) => id !== "");
-        if (!selectedClientsList || selectedClientsList.length === 0) {
+        const selectedClientsList = clientOptions
+          .filter((item) => selectedClientIdList.includes(item.id) && !!item.id)
+          .map((client) => client.id);
+        if (
+          isClientOptionsValid &&
+          (!selectedClientsList || selectedClientsList.length === 0)
+        ) {
           window.location.href = window.location.origin + "/404";
         }
         const selectedClients = selectedClientsList.join(",");
@@ -250,6 +262,11 @@ const NavBarFilter = ({
         const selectedCampaignIdList = campaignId
           .split(",")
           .filter((id) => id !== "");
+        const selectedCampaignsList = campaignOptions
+          .filter(
+            (item) => selectedCampaignIdList.includes(item.id) && !!item.id
+          )
+          .map((campaign) => campaign.id);
         if (!selectedCampaignsList || selectedCampaignsList.length === 0) {
           window.location.href = window.location.origin + "/404";
         }
@@ -263,6 +280,11 @@ const NavBarFilter = ({
         const selectedJobGroupIdList = jobGroupId
           .split(",")
           .filter((id) => id !== "");
+        const selectedJobGroupsList = jobGroupOptions
+          .filter(
+            (item) => selectedJobGroupIdList.includes(item.id) && !!item.id
+          )
+          .map((jobGroup) => jobGroup.id);
         if (!selectedJobGroupsList || selectedJobGroupsList.length === 0) {
           window.location.href = window.location.origin + "/404";
         }
