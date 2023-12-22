@@ -106,6 +106,21 @@ export const isColorAxisRequired = (data) => {
   return true;
 };
 
+export const getCurrencySign = (data) => {
+  if (!data || data.length === 0) {
+    return CURRENCY_SIGNS.DOLLAR;
+  }
+
+  const firstDataObj = data[0];
+
+  for (const key in firstDataObj) {
+    if (key.endsWith("currency") && firstDataObj[key].value) {
+      return firstDataObj[key].value;
+    }
+  }
+  return CURRENCY_SIGNS.DOLLAR;
+};
+
 export const getCurrencyKey = (data) => {
   if (!data || data.length === 0) {
     return CURRENCY_KEYS.DOLLAR;

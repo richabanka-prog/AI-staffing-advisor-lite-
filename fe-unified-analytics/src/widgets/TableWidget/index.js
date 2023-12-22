@@ -259,7 +259,7 @@ const TableWidget = ({
         <div className="Table__text">
           <>
             <span style={{ textTransform: "capitalize", fontSize: "1rem" }}>
-              {formatUAData({ value, currency, placeholder: "-", column: type, maxDecimal: 0 })}
+              {formatUAData({ value, currency, placeholder: "-", column: type, maxDecimal: 1 })}
             </span>
             &nbsp;<span style={{ fontSize: "0.9rem" }}>/year</span>
           </>

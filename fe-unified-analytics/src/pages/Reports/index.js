@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import {
   useSearchParams,
   Route,
@@ -124,6 +124,8 @@ const Reports = ({
   const [isLoading, toggleLoading] = useState(false);
   const [isDownloadingReport, setIsDownloadingReport] = useState(false)
   const [pinnedColumns, setPinnedColumns] = useState([])
+
+  const prevFilters = useRef(null);
 
   const {
     data: { data: campaignMetrics = [] } = {},
@@ -352,11 +354,26 @@ const Reports = ({
     const params = Object.fromEntries([...searchParams]);
     console.log("Search params in reports", params)
     const filters = getLookerFiltersFromParams({ filters: params, type: selectedTab })
-    setLookFilters(filters)
-    setAdvancedFilters([])
     const {
-      [LOOKER_FILTER_KEYS.DATE]: date = "",
+      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+      [LOOKER_FILTER_KEYS.DATE]: date,
     } = params || {};
+    const prev = prevFilters.current;
+    const shouldClear =
+      agencyId !== prev?.[LOOKER_FILTER_KEYS.AGENCY_ID] ||
+      clientId !== prev?.[LOOKER_FILTER_KEYS.CLIENT_ID] ||
+      campaignId !== prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
+      jobGroupId !== prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID];
+    if (shouldClear) {
+      setAdvancedFilters([]);
+      setLookFilters(filters)
+    } else {
+      setLookFilters(lf => ({ ...lf, ...filters }))
+    }
+    prevFilters.current = params;
     if (date) {
       if (selectedDate) return
       const [d1, d2] = date.split(" to ");
@@ -366,7 +383,7 @@ const Reports = ({
     } else {
       setSelectedDate(null)
     }
-  }, [searchParams, selectedTab, selectedDate]);
+  }, [searchParams, selectedTab, selectedDate, location.state]);
 
   useEffect(() => {
     const tab = REPORTS_TABS.find(item => item.route === location.pathname)
@@ -438,6 +455,8 @@ const Reports = ({
   })();
 
   const columnSelectionEnabled = selectedTab !== JOB_SPONSORSHIP_REPORT_TITLE
+
+  console.log({ advancedFilterOptions })
 
   return (
     <ReportsContainer>
@@ -548,13 +567,21 @@ const Reports = ({
                 onDownload={handleReportDownload}
               />
             } />
-            <Route path="*" element={
-              <Navigate
-                to={{
-                  pathname: `${CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER}`,
-                  search: new URLSearchParams(Object.fromEntries([...searchParams])).toString()
-                }}
-              />}
+            <Route
+              path="/"
+              exact
+              element={
+                <Navigate
+                  to={{
+                    pathname: `${CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER}`,
+                    search: new URLSearchParams(
+                      Object.fromEntries([...searchParams])
+                    ).toString(),
+                  }}
+                />
+              }
+            />
+            <Route path="*" element={<Navigate to="/404" />}
             />
           </Routes>
           {

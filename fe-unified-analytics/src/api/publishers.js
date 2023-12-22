@@ -1,12 +1,12 @@
 import { useQuery } from 'react-query';
 
-import { getPublisherSuggestionsFromMojo } from '../services/apis';
+import { getPublisherSuggestions } from '../services/apis';
 
 export const useFetchPublishers = (payload, filters) => {
   return useQuery(
     ['publishers', { ...filters }],
     () => (
-      getPublisherSuggestionsFromMojo(payload)
+      getPublisherSuggestions(payload)
     ),
     {
       staleTime: Infinity,

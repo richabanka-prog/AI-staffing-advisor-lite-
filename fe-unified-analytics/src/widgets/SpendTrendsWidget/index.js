@@ -1,3 +1,101 @@
-import SpendTrends from "./spendTrends";
+import React, { useEffect, useMemo, useState } from "react";
+import Highcharts from "highcharts";
+import HighchartsReact from "highcharts-react-official";
 
-export default SpendTrends
+import {
+  SpendTrendsWidgetContainer,
+  SpendTrendsHeaderTitle,
+  SpendTrendsHeaderContainer,
+  Icon,
+  SpendTrendsHeaderLegend,
+  EmptyContainer,
+  LegendsContainer,
+} from "./styles";
+
+import EmptyText from "../../components/common/EmptyText";
+
+import { constructChart, getMaxValue, getBudgetCap, LEGENDS } from "./helpers";
+
+const SpendTrends = ({ data, config }) => {
+  const [extremeValues, setExtremeValues] = useState(null);
+
+  const chartOptions = useMemo(() => {
+    if (!!data?.length && !!config && !!extremeValues) {
+      const options = constructChart(data, config, extremeValues);
+      return options;
+    }
+    return null;
+  }, [data, config, extremeValues]);
+
+  useEffect(() => {
+    if (!!data?.length && !!config) {
+      const budgetCap = getBudgetCap(data, config);
+      const maxValue = getMaxValue(data, config);
+      const extremeValuesObj = {
+        max: maxValue * 1.2,
+        min: 0,
+      };
+      if (maxValue < Number(budgetCap)) {
+        extremeValuesObj.max = budgetCap * 1.2;
+      }
+      setExtremeValues(extremeValuesObj);
+    }
+  }, [data, config]);
+
+  useEffect(() => {
+    if (chartOptions) {
+      const chart = Highcharts.charts[0];
+      if (!!chart) {
+        const spendSeries = chart.series.find(
+          (series) => series.name === "Predicted Spend"
+        );
+        const pointIndexToChange = 0;
+        const newMarkerOptions = {
+          fillColor: "#6D78D8",
+          symbol: "circle",
+        };
+
+        if (spendSeries?.data?.length) {
+          spendSeries.data[pointIndexToChange].update({
+            marker: newMarkerOptions,
+          });
+        }
+      }
+    }
+  }, [chartOptions]);
+
+  return (
+    <SpendTrendsWidgetContainer>
+      <SpendTrendsHeaderContainer>
+        {config?.showTitle && (
+          <SpendTrendsHeaderTitle>{config?.title}</SpendTrendsHeaderTitle>
+        )}
+        <LegendsContainer>
+          {LEGENDS.map((legend) => (
+            <div key={legend.title}>
+              <SpendTrendsHeaderLegend>
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                <Icon>{legend.imageSrc}</Icon>
+                &nbsp;&nbsp; {legend.title}
+              </SpendTrendsHeaderLegend>
+            </div>
+          ))}
+        </LegendsContainer>
+      </SpendTrendsHeaderContainer>
+      {!!chartOptions && (
+        <HighchartsReact
+          highcharts={Highcharts}
+          options={chartOptions}
+          immutable
+        />
+      )}
+      {!chartOptions && (
+        <EmptyContainer>
+          <EmptyText />
+        </EmptyContainer>
+      )}
+    </SpendTrendsWidgetContainer>
+  );
+};
+
+export default SpendTrends;

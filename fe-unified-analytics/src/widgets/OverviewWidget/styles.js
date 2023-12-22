@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
 
 export const SummaryWidgetWrapper = styled.div`
   display: flex;
@@ -11,12 +12,12 @@ export const SummaryWidgetWrapper = styled.div`
 // Uncomment for react run
 export const Widget = styled.div`
   width: 100%;
-  padding: 1rem 1rem;
   background: #ffffff;
   border-bottom: 1px solid #e2e8f0;
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
+  padding: 1rem;
 
   &:nth-child(odd) {
     background-color: #f7fafc;
@@ -25,6 +26,10 @@ export const Widget = styled.div`
   &:last-child {
     border-bottom: none;
   }
+
+  // @media screen and ${devices.tablet} {
+  //   padding: 0.9rem 1rem;
+  // }
 `;
 
 export const SummaryWidgetHeader = styled.div`

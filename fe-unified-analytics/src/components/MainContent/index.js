@@ -42,6 +42,7 @@ const getJobFields = () => [
   })),
 ];
 
+
 function MainContent({
   embedURL,
   lookerFilter,
@@ -53,18 +54,15 @@ function MainContent({
   viewMoreDb,
   dashboards,
   jobGroupDetails,
-  setLookerFilter,
   setViewMoreDb,
   setJobGroupDetails,
 }) {
   let [searchParams] = useSearchParams();
   const [advancedFilters, setAdvancedFilters] = useState([]);
 
-
   const { data: { data: { fields: cifFields } = {} } = {} } = useFetchCIFFields(
     Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.CLIENT_ID]
   );
-
 
   const advancedFilterOptions = useMemo(() => {
     const params = Object.fromEntries([...searchParams]);
@@ -123,7 +121,7 @@ function MainContent({
           }
         />
         <Route
-          path="/*"
+          path="/"
           exact
           element={
             <Analytics
@@ -139,7 +137,6 @@ function MainContent({
               dashboards={dashboards}
               jobGroupDetails={jobGroupDetails}
               setJobGroupDetails={setJobGroupDetails}
-              setLookerFilter={setLookerFilter}
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
               setAdvancedFilters={setAdvancedFilters}

@@ -18,8 +18,9 @@ import {
   PUBLISHER_TYPES,
   STRING_SEPARATOR,
 } from '../../constants/AppConstants';
-import { getSuggestions, buildParams } from './helpers';
+import { getSuggestions, buildParams, isJobFilter, buildJobFilterPayload } from './helpers';
 import { useFetchPublishers } from '../../api/publishers';
+import { useFetchJobsSuggestions } from '../../api/jobs';
 
 const EXTENDED_FILTERS = [
   { title: "is" },
@@ -57,11 +58,11 @@ const AdvancedFilters = ({
   const [currentFilter, setCurrentFilter] = useState(null)
   const [selectedFilters, setSelectedFilters] = useState([])
   const [multiselectSelections, setMultiselectSelections] = useState({})
-  const [isLoading, toggleLoading] = useState(false)
   const [suggestions, setSuggestions] = useState([])
   const [searchText, setSearchText] = useState("")
   const [clickedLabelIndex, setClickedLabelIndex] = useState(0)
   const [clickedLabel, setClickedLabel] = useState(null)
+  const [jobSearchText, setJobSearchText] = useState("")
 
   const containerRef = useRef(null)
 
@@ -70,6 +71,13 @@ const AdvancedFilters = ({
   } = useFetchPublishers(
     buildParams(searchParams),
     buildParams(searchParams)
+  );
+
+  const [
+    { data: { data: { data: activeSuggestions = [] } = {} } = {}, isLoading: activeSuggestionsLoading },
+    { data: { data: { data: inactiveSuggestions = [] } = {} } = {}, isLoading: inactiveSuggestionsLoading },
+  ] = useFetchJobsSuggestions(
+    buildJobFilterPayload(searchParams, currentFilter, jobSearchText)
   );
 
   const handleFilterSelection = (option) => {
@@ -157,7 +165,12 @@ const AdvancedFilters = ({
   }, [value])
 
   useEffect(() => {
-    const fetchData = async (search) => {
+    const fetchSuggestions = async (search) => {
+      if (isJobFilter(currentFilter)) {
+        setJobSearchText(search)
+        return
+      }
+      setJobSearchText("")
       try {
         const suggestionsFromApi = await getSuggestions({
           searchParams,
@@ -168,20 +181,16 @@ const AdvancedFilters = ({
           publishers
         });
         setSuggestions(suggestionsFromApi)
-        toggleLoading(false)
       } catch (error) {
         console.log(error);
-        toggleLoading(false)
       } finally {
       }
     };
     if (searchText.length >= 1) {
       console.log("Getting suggestions for ", searchText)
-      toggleLoading(true)
-      fetchData(searchText);
+      fetchSuggestions(searchText);
     } else {
       setSuggestions([])
-      toggleLoading(false)
     }
   }, [searchText])
 
@@ -240,14 +249,14 @@ const AdvancedFilters = ({
             !MULTISELECT_FILTERS.find(item => item.name === currentFilter?.name)
               ?
               <AutocompleteSearch
-                suggestions={suggestions}
+                suggestions={isJobFilter(currentFilter) ? [...activeSuggestions, ...inactiveSuggestions] : suggestions}
                 title={currentFilter?.name}
                 style={{ left: getPosition() }}
-                filters={EXTENDED_FILTERS}
+                filters={currentFilter?.name === "Publisher name" ? EXTENDED_FILTERS.slice(1) : EXTENDED_FILTERS}
                 selected={clickedLabel}
                 suggestionsEnabled={currentFilter?.suggestionsEnabled}
                 className="ExtendedFilter"
-                isLoading={isLoading}
+                isLoading={activeSuggestionsLoading || inactiveSuggestionsLoading}
                 onClose={() => {
                   toggleExtendedFilters(false)
                 }}

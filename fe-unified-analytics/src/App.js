@@ -26,10 +26,10 @@ function App() {
             <Route path="error" element={<UnauthorizedAccess />} />
             <Route path="/*" element={<MainApp />} />
             <Route path="404" exact element={<PageNotFound />} />
-          </Routes >
-        </Router >
-      </AuthenticatedRoute >
-    </QueryClientProvider >
+          </Routes>
+        </Router>
+      </AuthenticatedRoute>
+    </QueryClientProvider>
   );
 }
 export default App;

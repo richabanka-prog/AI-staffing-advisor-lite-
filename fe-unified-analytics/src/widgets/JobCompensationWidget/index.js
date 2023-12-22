@@ -16,6 +16,7 @@ import {
   getCompensationData,
   JOBS,
   NO_SALARY_DATA,
+  SALARY,
 } from "./helpers";
 
 import Title from "../../components/common/Title";
@@ -35,6 +36,12 @@ const JobCompensation = ({ data, config, onViewMore }) => {
     }
 
     const jobCompensationData = data?.[0];
+    const jobsWithSalaryData = getCompensationData(jobCompensationData, SALARY);
+
+    if (jobsWithSalaryData === 0) {
+      return false;
+    }
+
     const jobsWithNoSalaryData = getCompensationData(
       jobCompensationData,
       NO_SALARY_DATA

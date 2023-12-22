@@ -40,7 +40,6 @@ function Analytics({
   viewMoreDb,
   dashboards,
   jobGroupDetails,
-  setLookerFilter,
   setViewMoreDb,
   setJobGroupDetails,
   advancedFilters,
@@ -175,6 +174,7 @@ function Analytics({
         name={username}
         selectedDate={selectedDate}
         onDateChange={onDateChange}
+        datePickerDisabled={isDbLoading}
       />
       <AdvancedFilters
         filters={advancedFilterOptions}
@@ -190,10 +190,7 @@ function Analytics({
         embedURL={embedURL}
         lookerFilter={lookerFilter}
         localWidgetFilters={localFilters}
-        advancedFilters={advancedFilters}
-        advancedFilterOptions={advancedFilterOptions}
         onDbLoad={toggleDbLoad}
-        setLookerFilter={setLookerFilter}
       />
       {isDialogOpen && (
         <Modal onClose={() => toggleDialog(false)}>

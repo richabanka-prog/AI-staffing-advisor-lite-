@@ -1,20 +1,15 @@
-import {
-  CURRENCY_KEYS,
-  CURRENCY_KEY_TO_SIGN_MAP,
-  CURRENCY_SIGN_TO_KEY_MAP,
-} from "../../constants/AppConstants";
 import { getIconUrl } from "../../constants/ApiRoutes";
-import { formatUAData } from "../../utils/helpers";
+import { formatUAData, getCurrencyKey } from "../../utils/helpers";
 
-const getConvertedObject = (obj) => {
+const getConvertedObject = (obj, suffix) => {
   const convertedObject = {};
 
   for (const key in obj) {
-    if (key.endsWith("_converted")) {
-      const originalKey = key.replace("_converted", "");
+    if (key.endsWith(suffix)) {
+      const originalKey = key.replace(suffix, "");
       const originalValue = obj[key];
 
-      convertedObject[originalKey] = {
+      convertedObject[originalKey.split(".")[1]] = {
         value: originalValue.value,
         rendered: originalValue.rendered,
       };
@@ -23,43 +18,15 @@ const getConvertedObject = (obj) => {
   return convertedObject;
 };
 
-const getCurrencySign = (data) => {
-  for (const key in data) {
-    if (key.includes("currency")) {
-      return data[key].value;
-    }
-  }
-  return CURRENCY_KEY_TO_SIGN_MAP[CURRENCY_KEYS.DOLLAR];
-};
-
-const getCurrencyKey = (data) => {
-  if (!data) {
-    return CURRENCY_KEYS.DOLLAR;
-  }
-
-  for (const key in data) {
-    if (key.endsWith("currency") && data[key].value) {
-      return CURRENCY_SIGN_TO_KEY_MAP[data[key].value];
-    }
-  }
-  return CURRENCY_KEYS.DOLLAR;
-};
-
 const convertNegativePercentageToPositive = (percentage) =>
   percentage.replace("-", "");
 
-const getCurrencySignForBudgetLine = (currencySign) => {
-  if (currencySign.toLowerCase() === "chf") return `${currencySign} `;
-  return currencySign;
-};
-
-export const parseOverviewData = (data) => {
+export const parseOverviewData = (data, config) => {
   const parsedData = [];
-  const currencySign = getCurrencySign(data);
-  const currencyKey = getCurrencyKey(data);
-  const convertedObj = getConvertedObject(data);
+  const currencyKey = getCurrencyKey([data]);
+  const convertedObj = getConvertedObject(data, config.valueSuffix);
   for (const [key, value] of Object.entries(convertedObj)) {
-    const displayKey = key.split(".")[1];
+    const displayKey = key;
     const overviewObj = {
       title: displayKey,
       value: formatUAData({
@@ -67,10 +34,9 @@ export const parseOverviewData = (data) => {
         value: value.value,
         currency: currencyKey,
         minDecimalNo: 2,
-      }),
-      unit: !!value.value ? getCurrencySignForBudgetLine(currencySign) : "",
+      })
     };
-    const diffObjKey = displayKey + "_converted_diff";
+    const diffObjKey = displayKey + config.diffSuffix;
     const diffObj = data[diffObjKey];
 
     if (diffObj.value === 0) {

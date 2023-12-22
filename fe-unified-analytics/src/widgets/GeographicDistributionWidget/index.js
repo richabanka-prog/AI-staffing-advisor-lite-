@@ -143,8 +143,6 @@ const GeographicDistributionWidget = ({
   }, [filters?.metric, data]);
 
   useEffect(() => {
-    console.log({ countriesList, selectedCountry })
-    console.log("setting selected country", selectedCountry)
     if (!selectedCountry) {
       if (!!countriesList?.length && !!config) {
         const defaultCountry = getDefaultCountry(countriesList);

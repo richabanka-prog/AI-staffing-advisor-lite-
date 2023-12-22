@@ -41,6 +41,7 @@ import { saveLookerAccessToken, getLookerAccessToken } from "../../helpers/authH
 import {
   useFetchCIFFields
 } from "../../api/reports";
+import HamburgerMenu from "../common/HamburgerMenu";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -71,7 +72,8 @@ function MainApp() {
   const [timezone, setTimezone] = useState(null);
   const [showPublisherFilter, setShowPublisherFilter] = useState(true);
   const [exchangeVisibility, setExchangeVisibility] = useState(EXCHANGE_VISIBILITY.NA);
-  const [jobGroupDetails, setJobGroupDetails] = useState(null)
+  const [jobGroupDetails, setJobGroupDetails] = useState(null);
+  const [isHamburgerMenuOpen, setIsHamburgerMenuOpen] = useState(false);
 
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
@@ -242,12 +244,14 @@ function MainApp() {
     if (!params[LOOKER_FILTER_KEYS.DASHBOARD_ID]) {
       params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.client.id;
     }
-    console.log("search params in url", params);
     setLookerFilter({
       ...LOOKER_FILTER_INITIAL_VALUES,
-      ...params,
+      ...params
     });
-    setLocalWidgetFilters(null);
+    setLocalWidgetFilters({
+      ...LOOKER_FILTER_INITIAL_VALUES,
+      ...params
+    });
   }, [searchParams, dashboards]);
 
   useEffect(() => {
@@ -256,7 +260,7 @@ function MainApp() {
       if (event.data?.type === "localFilter") {
         console.log("Parent received successfully in main content.", event);
         console.log("Updating dashboard local filters", event.data.payload);
-        setLocalWidgetFilters({ ...event.data.payload });
+        setLocalWidgetFilters(lwf => ({ ...lwf, ...event.data.payload }));
       }
       if (event.data?.type === "viewMore") {
         console.log("View more", event.data);
@@ -365,6 +369,8 @@ function MainApp() {
         primaryCurrency={primaryCurrency}
         timezone={timezone}
         exchangeVisibility={exchangeVisibility}
+        setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
+        isHamburgerMenuOpen={isHamburgerMenuOpen}
       />
       <Wrapper>
         <Sidebar />
@@ -388,7 +394,6 @@ function MainApp() {
               dashboards={dashboards}
               jobGroupDetails={jobGroupDetails}
               setJobGroupDetails={setJobGroupDetails}
-              setLookerFilter={setLookerFilter}
             />} />
             <Route path="*" element={<Navigate to="404" />} />
           </Routes>
@@ -405,6 +410,7 @@ function MainApp() {
             )
           }
         </ContentContainer>
+        {isHamburgerMenuOpen && <HamburgerMenu setIsHamburgerMenuOpen={setIsHamburgerMenuOpen} />}
       </Wrapper>
     </MainAppContainer>
   );

@@ -1,0 +1,89 @@
+import React from "react";
+import ReactDOM from "react-dom";
+import SpendTrendsWidget from ".";
+
+import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
+import { DATE_OPTIONS, SPEND_PREDICTION_CONFIG } from "../../constants/AppConstants";
+
+const NOT_JOB_FIELDS = [
+  "campaign_info.campaign_name",
+  "client_info.client_name",
+  "jg_info.job_group_name",
+  "view_combined_event.agencyid",
+  "view_combined_event.campaignid",
+  "view_combined_event.clientid",
+  "view_combined_event.curreny_rate",
+  "view_combined_event.date",
+  "view_combined_event.final_publisher_name",
+  "view_combined_event.jobgroupid",
+  "view_combined_event.sort_by"
+]
+
+looker.plugins.visualizations.add({
+  id: "react_test",
+  label: "React Test",
+  options: {
+    filtersConfig: {
+      type: "string",
+      label: "Filters",
+      display: "text",
+      default: JSON.stringify(SPEND_PREDICTION_CONFIG),
+    }
+  },
+  // Set up the initial state of the visualization
+  create: function (element) {
+    let container = element.appendChild(document.createElement("div"));
+
+    // Create an element to contain the text.
+    this._textElement = container.appendChild(document.createElement("div"));
+    this._textElement.setAttribute("id", "chart");
+    // Render to the target element
+    this.chart = ReactDOM.render(<SpendTrendsWidget config={SPEND_PREDICTION_CONFIG} />, this._textElement);
+  },
+  // Render in response to the data or settings changing
+  updateAsync: function (data, element, config, queryResponse, details, done) {
+    this.clearErrors();
+
+    console.log("query response spend prediction", queryResponse);
+    const dateFilter =
+      queryResponse.applied_filters["view_combined_event.date"]?.value;
+    console.log("date filter spend prediction", dateFilter);
+
+    const shouldDisplayBudget = (() => {
+      const isDateValid = dateFilter.startsWith("this month") ||
+        DATE_OPTIONS.find(
+          (item) => item.key === "this month"
+        ).getDateFilterStringTillEnd() === dateFilter;
+
+      const filters = Object.entries(queryResponse.applied_filters)
+      const isJobFiltersApplied = filters.filter(([key]) => !NOT_JOB_FIELDS.includes(key)).some(([key, value]) => !!value?.value)
+      return isDateValid && (!isJobFiltersApplied)
+    })()
+
+    console.log("Budget displayed", shouldDisplayBudget)
+
+    console.log("data spend prediction >>>>>>", data);
+
+    let configs = null;
+    if (config.filtersConfig) {
+      configs = { ...JSON.parse(config.filtersConfig), shouldDisplayBudget };
+    }
+    console.log("config in spend prediction widget", configs);
+
+    // Finally update the state with our new data
+    this.chart = ReactDOM.render(
+      <div style={{ width: "100%" }}>
+        <FontStyles />
+        <GlobalStyle />
+        <SpendTrendsWidget
+          data={data}
+          config={configs}
+        />
+      </div>,
+      this._textElement
+    );
+
+    // We are done rendering! Let Looker know.
+    done();
+  },
+});

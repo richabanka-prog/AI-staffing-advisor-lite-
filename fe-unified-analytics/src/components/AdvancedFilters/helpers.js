@@ -40,16 +40,21 @@ export const getSuggestionsFromHierarchy = (hierarchy, filters, search, type = "
   return results
 }
 
+export const isJobFilter = (currentFilter) => {
+  if (HIERARCHY_FIELDS.includes(currentFilter.name)) return false
+  if (currentFilter.name.toLocaleLowerCase() === "publisher name") return false
+  if (currentFilter.name === "Device Type") return false
+  return true
+}
+
 export async function getSuggestions({
   searchParams,
-  filters,
   currentFilter,
   search,
   hierarchyData,
   publishers
 }) {
   const params = Object.fromEntries([...searchParams]);
-  let filterKey = ""
   if (HIERARCHY_FIELDS.includes(currentFilter.name)) {
     const sugs = getSuggestionsFromHierarchy(hierarchyData, params, search, currentFilter.name.toLocaleLowerCase())
     return sugs.map(item => item.name)
@@ -57,14 +62,6 @@ export async function getSuggestions({
     return publishers.filter(item => item.toLocaleLowerCase().includes(search.toLocaleLowerCase()))
   } else if (currentFilter.name === "Device Type") {
     return DEVICE_TYPES.filter(item => item.toLocaleLowerCase().includes(search.toLocaleLowerCase()))
-  } else {
-    filterKey = currentFilter?.mojoKey || currentFilter.name
-    const payload = {
-      clientId: params[LOOKER_FILTER_KEYS.CLIENT_ID],
-      query: `${filterKey}:${search}`
-    }
-    const apiResponse = await fetchSuggestions(payload);
-    return apiResponse?.data || []
   }
 }
 
@@ -77,6 +74,18 @@ export const buildParams = (searchParams) => {
     ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
       clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
     }),
+  }
+  return payload
+}
+
+export const buildJobFilterPayload = (searchParams, currentFilter, search) => {
+  if (!search) return null
+  const params = Object.fromEntries([...searchParams]);
+  if (!params[LOOKER_FILTER_KEYS.CLIENT_ID]) return null
+  const filterKey = currentFilter?.mojoKey || currentFilter.name
+  const payload = {
+    clientId: params[LOOKER_FILTER_KEYS.CLIENT_ID],
+    query: `${filterKey}:${search}`
   }
   return payload
 }

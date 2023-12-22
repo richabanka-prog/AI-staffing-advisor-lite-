@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
 
 export const MainAppContainer = styled.div`
   display: flex;
@@ -21,4 +22,8 @@ export const Wrapper = styled.div`
 
 export const ContentContainer = styled.div`
   margin-left: 4rem;
+
+  // @media screen and ${devices.tablet} {
+  //   margin-left: 0;
+  // }
 `;

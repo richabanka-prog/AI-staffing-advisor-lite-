@@ -181,9 +181,12 @@ export const JOB_PERFORMANCE_DIMENSION_GROUPS = [
     title: "Job location(Client/Joveo)",
     options: [
       { name: "Zip", key: "job_performance.job_zip", mojoKey: "zip" },
-      { name: "City", key: "job_performance.job_city", mojoKey: "city" },
-      { name: "State", key: "job_performance.job_state", mojoKey: "state" },
-      { name: "Country", key: "job_performance.job_country", mojoKey: "country" },
+      { name: "Job City", key: "job_performance.job_city", mojoKey: "city" },
+      { name: "Joveo City", key: "job_performance.joveo_city", mojoKey: "city" },
+      { name: "Job State", key: "job_performance.job_state", mojoKey: "state" },
+      { name: "Joveo State", key: "job_performance.joveo_state", mojoKey: "state" },
+      { name: "Job Country", key: "job_performance.job_country", mojoKey: "country" },
+      { name: "Joveo Country", key: "job_performance.joveo_country", mojoKey: "country" },
     ]
   },
   {
@@ -254,11 +257,14 @@ export const EXPANSIONS_DIMENSION_GROUPS = [
       { name: "Original Zip", key: "inbound_jobs.job_zip", mojoKey: "zip" },
       { name: "Expanded Zip", key: "expansion_report.job_zip" },
       { name: "Original City", key: "inbound_jobs.job_city", mojoKey: "city" },
-      { name: "Expanded City", key: "expansion_report.job_city" },
+      { name: "Expanded Job City", key: "expansion_report.job_city" },
+      { name: "Expanded Joveo City", key: "expansion_report.joveo_city" },
       { name: "Original State", key: "inbound_jobs.job_state", mojoKey: "state" },
-      { name: "Expanded State", key: "expansion_report.job_state" },
+      { name: "Expanded Job State", key: "expansion_report.job_state" },
+      { name: "Expanded Joveo State", key: "expansion_report.joveo_state" },
       { name: "Original Country", key: "inbound_jobs.job_country", mojoKey: "country" },
-      { name: "Expanded Country", key: "expansion_report.job_country" },
+      { name: "Expanded Job Country", key: "expansion_report.job_country" },
+      { name: "Expanded Joveo Country", key: "expansion_report.joveo_country" },
     ]
   },
   {
@@ -301,6 +307,31 @@ export const EVENT_DIMENSION_GROUPS = [
         key: "ip_report.job_city",
         mojoKey: "city",
       },
+      {
+        name: "Joveo City",
+        key: "ip_report.joveo_city",
+        mojoKey: "city",
+      },
+      {
+        name: "Job Country",
+        key: "ip_report.job_country",
+        mojoKey: "country",
+      },
+      {
+        name: "Joveo Country",
+        key: "ip_report.joveo_country",
+        mojoKey: "country",
+      },
+      {
+        name: "Job State",
+        key: "ip_report.job_state",
+        mojoKey: "state",
+      },
+      {
+        name: "Joveo State",
+        key: "ip_report.joveo_state",
+        mojoKey: "state",
+      },
     ],
   },
   {
@@ -326,6 +357,11 @@ export const EVENT_DIMENSION_GROUPS = [
   {
     title: "Event",
     options: [
+      {
+        name: "Event City",
+        key: "ip_report.event_city",
+        mojoKey: "city",
+      },
       {
         name: "Event Timestamp Time",
         key: "ip_report.event_timestamp_time",
@@ -377,9 +413,12 @@ export const JOB_DIMENSION_OPTIONS_HOME = [
     title: "Job location(Client/Joveo)",
     options: [
       { name: "Zip", key: "jobZip", mojoKey: "zip" },
-      { name: "City", key: "jobCity", mojoKey: "city" },
-      { name: "State", key: "jobState", mojoKey: "state" },
-      { name: "Country", key: "jobCountry", mojoKey: "country" },
+      { name: "Job City", key: "jobCity", mojoKey: "city" },
+      { name: "Joveo City", key: "joveoCity", mojoKey: "city" },
+      { name: "Job State", key: "jobState", mojoKey: "state" },
+      { name: "Joveo State", key: "joveoState", mojoKey: "state" },
+      { name: "Job Country", key: "jobCountry", mojoKey: "country" },
+      { name: "Joveo Country", key: "joveoCountry", mojoKey: "country" },
     ]
   },
   {

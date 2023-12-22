@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
 
 export const GeographicDistributionContainer = styled.div`
   background: #ffffff;
@@ -23,6 +24,10 @@ export const HeaderContainer = styled.div`
   align-items: center;
   padding: 0.4rem 1rem 0.5rem;
 
+  // @media screen and ${devices.tablet} {
+  //   display: block;
+  // }
+
   .Demographic__label {
     color: #374151;
     font-size: 0.9rem;
@@ -37,6 +42,10 @@ export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
+
+  // @media screen and ${devices.tablet} {
+  //   display: block;
+  // }
 `;
 export const Text = styled.span`
   font-size: 0.9rem;
@@ -52,12 +61,23 @@ export const Link = styled.a`
   bottom: 1rem;
   right: 1rem;
   z-index: 2;
+
+  // @media screen and ${devices.tablet} {
+  //   right: 0;
+  //   left: 36%;
+  // }
 `;
 export const HeaderRight = styled.div`
   display: flex;
   align-items: center;
   gap: 2rem;
   margin-left: 0.5rem;
+
+  // @media screen and ${devices.tablet} {
+  //   margin-top: 1rem;
+  //   display: block;
+  //   margin-left: 0;
+  // }
 `;
 export const CountryFilterContainer = styled.div`
   padding: 1rem;

@@ -1,9 +1,10 @@
 import React from "react";
 import ReactDOM from "react-dom";
 
-import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
+import OverviewWidget from ".";
 
-import MainSummaryWidget from ".";
+import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
+import { OVERVIEW_CONFIG } from "../../constants/AppConstants";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -11,7 +12,14 @@ looker.plugins.visualizations.add({
   // form within the admin/visualizations page of Looker
   id: "react_test",
   label: "React Test",
-  options: {},
+  options: {
+    filtersConfig: {
+      type: "string",
+      label: "Filters",
+      display: "text",
+      default: JSON.stringify(OVERVIEW_CONFIG)
+    }
+  },
   // Set up the initial state of the visualization
   create: function (element, config) {
     // Insert a <style> tag with some styles we'll use later.
@@ -30,7 +38,7 @@ looker.plugins.visualizations.add({
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <MainSummaryWidget />,
+      <OverviewWidget config={OVERVIEW_CONFIG} />,
       this._textElement
     );
   },
@@ -55,17 +63,21 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    // Grab the first cell of the data
-    // let firstRow = data[0];
-    // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
+
     console.log("data overview >>>>>>", data);
+
+    let configs = null;
+    if (config.filtersConfig) {
+      configs = JSON.parse(config.filtersConfig);
+    }
+    console.log("config in overview", configs);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <MainSummaryWidget data={data} />
+        <OverviewWidget data={data} config={configs} />
       </div>,
       this._textElement
     );

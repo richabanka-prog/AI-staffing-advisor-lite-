@@ -5,7 +5,7 @@ import {
   fnaDashboardClient,
   lookerApiClient,
   LOOKER_ACCESS_TOKEN,
-  mojoApiClient,
+  jobsClient,
   publisherManagementClient
 } from "../helpers/axiosClient";
 
@@ -107,8 +107,8 @@ export const getSuggestionsFromQuery = (payload) => {
   });
 };
 
-export const getSuggestionsFromMojo = (params) => {
-  return mojoApiClient.get("jobs/job-type-ahead", {
+export const getActiveJobsSuggestions = (params) => {
+  return jobsClient.get("jobs/job-type-ahead", {
     headers: {
       AccessToken: localStorage.getItem("accessToken"),
     },
@@ -116,7 +116,16 @@ export const getSuggestionsFromMojo = (params) => {
   });
 };
 
-export const getPublisherSuggestionsFromMojo = (params) => {
+export const getInactiveJobsSuggestions = (params) => {
+  return jobsClient.get("inactive/jobs/job-type-ahead", {
+    headers: {
+      AccessToken: localStorage.getItem("accessToken"),
+    },
+    params
+  });
+};
+
+export const getPublisherSuggestions = (params) => {
   return publisherManagementClient.get("/publishers/typeahead", {
     headers: {
       accessToken: localStorage.getItem("accessToken"),

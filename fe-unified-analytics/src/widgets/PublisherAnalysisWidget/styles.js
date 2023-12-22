@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
 
 export const PublisherAnalysisContainer = styled.div`
   flex: 0.35;
@@ -33,11 +34,19 @@ export const HeaderContainer = styled.div`
   .Publisher__dropdown {
     z-index: 2;
   }
+
+  // @media screen and ${devices.tablet} {
+  //   display: block;
+  // }
 `;
 export const Filters = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
+
+  // @media screen and ${devices.tablet} {
+  //   display: block;
+  // }
 `;
 export const ChartContainer = styled.div`
   display: flex;
@@ -49,6 +58,10 @@ export const ChartContainer = styled.div`
     position: relative;
     z-index: 0;
   }
+
+  // @media screen and ${devices.tablet} {
+  //   flex-direction: column-reverse;
+  // }
 `;
 export const Circle = styled.div`
   position: absolute;
@@ -83,6 +96,10 @@ export const LegendsContainer = styled.div`
   flex-direction: column;
   gap: 0.9rem;
   margin-left: 1.2rem;
+
+  // @media screen and ${devices.tablet} {
+  //   flex-wrap: wrap;
+  // }
 `;
 export const LegendContainer = styled.div`
   display: flex;
@@ -110,4 +127,9 @@ export const Link = styled.a`
   z-index: 2;
   bottom: 0.6rem;
   right: 1rem;
+
+  // @media screen and ${devices.tablet} {
+  //   right: 0;
+  //   left: 36%;
+  // }
 `;

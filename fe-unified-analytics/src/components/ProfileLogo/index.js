@@ -32,7 +32,7 @@ const ProfileLogo = ({
   let [searchParams, setSearchParams] = useSearchParams();
 
   const [isOpen, setIsOpen] = useState(false);
-  const [isInitCurrencySet, toggleInitCurrencySet] = useState(false)
+  const [isInitCurrencySet, toggleInitCurrencySet] = useState(false);
   const dropdownRef = useRef(null);
 
   const email = localStorage.getItem("email");
@@ -87,7 +87,7 @@ const ProfileLogo = ({
 
   const isSelectedCurrency = (currencyKey) => {
     const { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: lookerCurrencyKey } =
-      lookerFilter;
+      lookerFilter || {};
 
     if (
       !!lookerCurrencyKey &&
@@ -101,7 +101,7 @@ const ProfileLogo = ({
 
   const getCurrencySymbol = () => {
     const { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: lookerCurrencyKey } =
-      lookerFilter;
+      lookerFilter || {};
 
     if (
       !!lookerCurrencyKey &&
@@ -132,7 +132,7 @@ const ProfileLogo = ({
 
   const getCurrencyLabel = () => {
     const { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: lookerCurrencyKey } =
-      lookerFilter;
+      lookerFilter || {};
 
     let selectedCurrency = primaryCurrency;
 
@@ -163,7 +163,7 @@ const ProfileLogo = ({
         {
           text: "English",
           isSelected: true,
-          onClick: () => { },
+          onClick: () => {},
         },
       ],
     },
@@ -195,16 +195,20 @@ const ProfileLogo = ({
   ];
 
   useEffect(() => {
-    const params = Object.fromEntries([...searchParams])
-    if (!isInitCurrencySet && primaryCurrency !== CURRENCY_KEYS.DOLLAR && !params[LOOKER_FILTER_KEYS.CURRENCY_RATE]) {
-      console.log("Setting primary currency", primaryCurrency)
+    const params = Object.fromEntries([...searchParams]);
+    if (
+      !isInitCurrencySet &&
+      primaryCurrency !== CURRENCY_KEYS.DOLLAR &&
+      !params[LOOKER_FILTER_KEYS.CURRENCY_RATE]
+    ) {
+      console.log("Setting primary currency", primaryCurrency);
       setSearchParams({
         ...params,
         [LOOKER_FILTER_KEYS.CURRENCY_RATE]: primaryCurrency,
       });
-      toggleInitCurrencySet(true)
+      toggleInitCurrencySet(true);
     }
-  }, [primaryCurrency, isInitCurrencySet, searchParams, setSearchParams])
+  }, [primaryCurrency, isInitCurrencySet, searchParams, setSearchParams]);
 
   return (
     <ProfileLogoContainer ref={dropdownRef}>
