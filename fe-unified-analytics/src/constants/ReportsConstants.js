@@ -312,6 +312,26 @@ export const EVENT_DIMENSION_GROUPS = [
         key: "ip_report.joveo_city",
         mojoKey: "city",
       },
+      {
+        name: "Job Country",
+        key: "ip_report.job_country",
+        mojoKey: "country",
+      },
+      {
+        name: "Joveo Country",
+        key: "ip_report.joveo_country",
+        mojoKey: "country",
+      },
+      {
+        name: "Job State",
+        key: "ip_report.job_state",
+        mojoKey: "state",
+      },
+      {
+        name: "Joveo State",
+        key: "ip_report.joveo_state",
+        mojoKey: "state",
+      },
     ],
   },
   {
@@ -337,6 +357,11 @@ export const EVENT_DIMENSION_GROUPS = [
   {
     title: "Event",
     options: [
+      {
+        name: "Event City",
+        key: "ip_report.event_city",
+        mojoKey: "city",
+      },
       {
         name: "Event Timestamp Time",
         key: "ip_report.event_timestamp_time",
