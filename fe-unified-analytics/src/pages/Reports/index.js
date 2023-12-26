@@ -51,7 +51,9 @@ import {
   REPORTS_TABS,
   REPORTS_CONFIG_MAP,
   CAMPAIGN_PERFORMANCE_VIEW,
-  JOB_PERFORMANCE_VIEW
+  JOB_PERFORMANCE_VIEW,
+  TOTAL_STATS_REPORT_TITLE,
+  TOTAL_STATS_VIEW
 } from "../../constants/ReportsConstants"
 
 import {
@@ -65,7 +67,8 @@ import {
   CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
   JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER,
   EXPANSIONS_REPORT_ROUTE_IDENTIFIER,
-  EVENT_REPORT_ROUTE_IDENTIFIER
+  EVENT_REPORT_ROUTE_IDENTIFIER,
+  TOTAL_STATS_REPORT_ROUTE_IDENTIFIER
 } from '../../constants/AppRoutes';
 import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
 import {
@@ -80,7 +83,8 @@ import {
   useFetchCampaignPerformanceMetrics,
   useFetchJobPerformanceMetrics,
   useFetchExpansionsMetrics,
-  useFetchCIFFields
+  useFetchCIFFields,
+  useFetchTotalStatsMetrics
 } from "../../api/reports"
 import {
   buildMetricPayload,
@@ -149,6 +153,14 @@ const Reports = ({
   } = useFetchExpansionsMetrics(
     buildMetricPayload(lookFilters, EXPANSIONS_REPORT_TITLE),
     parseLookerFiltersForMetrics(lookFilters, EXPANSIONS_REPORT_TITLE)
+  );
+
+  const {
+    data: { data: totalStatsMetrics = [] } = {},
+    isLoading: isTotalStatsMetricsLoading,
+  } = useFetchTotalStatsMetrics(
+    buildMetricPayload(lookFilters, TOTAL_STATS_REPORT_TITLE),
+    parseLookerFiltersForMetrics(lookFilters, TOTAL_STATS_REPORT_TITLE)
   );
 
   const {
@@ -231,14 +243,21 @@ const Reports = ({
     return parseMetrics([], '', '', EVENT_REPORT_TITLE)
   }, [])
 
+  const totalStatsMetricKeys = useMemo(() => {
+    const parseKey = `${TOTAL_STATS_VIEW}.conversion_type`
+    const typeKey = `${TOTAL_STATS_VIEW}.conversion`
+    return parseMetrics(totalStatsMetrics, parseKey, typeKey, TOTAL_STATS_REPORT_TITLE)
+  }, [totalStatsMetrics])
+
   const getColumnMetrics = useCallback(() => {
     if (selectedTab === CAMPAIGN_REPORT_TITLE) return campaignMetricKeys;
     if (selectedTab === JOB_PERFORMANCE_REPORT_TITLE) return jobPerformanceMetricKeys;
     if (selectedTab === JOB_SPONSORSHIP_REPORT_TITLE) return jobSponsorshipMetricKeys;
     if (selectedTab === EXPANSIONS_REPORT_TITLE) return expansionsMetricKeys;
     if (selectedTab === EVENT_REPORT_TITLE) return eventMetricKeys;
+    if (selectedTab === TOTAL_STATS_REPORT_TITLE) return totalStatsMetricKeys
     return campaignMetricKeys;
-  }, [selectedTab, campaignMetricKeys, jobPerformanceMetricKeys, expansionsMetricKeys, eventMetricKeys])
+  }, [selectedTab, campaignMetricKeys, jobPerformanceMetricKeys, expansionsMetricKeys, eventMetricKeys, totalStatsMetricKeys])
 
   const dimensions = useMemo(() => {
     if (!selectedTab) return null
@@ -393,6 +412,7 @@ const Reports = ({
       toSet === JOB_PERFORMANCE_REPORT_TITLE
       || toSet === EXPANSIONS_REPORT_TITLE
       || toSet === EVENT_REPORT_TITLE
+      || toSet === TOTAL_STATS_REPORT_TITLE
     ) {
       const params = Object.fromEntries([...searchParams]);
       const {
@@ -456,19 +476,11 @@ const Reports = ({
 
   const columnSelectionEnabled = selectedTab !== JOB_SPONSORSHIP_REPORT_TITLE
 
-  console.log({ advancedFilterOptions })
-
   return (
     <ReportsContainer>
       <TabContainer>
         <Tab
-          options={[
-            REPORTS_TABS[0],
-            { ...REPORTS_TABS[1], disabled: isClientReportsDisabled },
-            { ...REPORTS_TABS[2] },
-            { ...REPORTS_TABS[3], disabled: isClientReportsDisabled },
-            { ...REPORTS_TABS[4], disabled: isClientReportsDisabled }
-          ]}
+          options={REPORTS_TABS.map(item => !!item.disabledText ? { ...item, disabled: isClientReportsDisabled } : item)}
           selected={selectedTab}
           onTabChange={setSelectedTab}
         />

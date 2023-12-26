@@ -136,3 +136,34 @@ export const useFetchExpansionsMetrics = (payload, filters) => {
     }
   );
 }
+
+export const useFetchTotalStatsData = (payload, filters) => {
+  const enabled = !!filters && (!!filters[LOOKER_FILTER_KEYS.AGENCY_ID] && !!filters[LOOKER_FILTER_KEYS.CLIENT_ID])
+
+  return useQuery(
+    ['totalStats', { ...filters }],
+    () => (
+      getReportsData(payload)
+    ),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: enabled && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+    },
+  );
+}
+
+export const useFetchTotalStatsMetrics = (payload, filters) => {
+  const enabled = !!filters && (!!filters[LOOKER_FILTER_KEYS.AGENCY_ID] && !!filters[LOOKER_FILTER_KEYS.CLIENT_ID])
+  return useQuery(
+    ['totalStats', { ...filters }],
+    () => (
+      getReportsMetrics(payload)
+    ),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: enabled && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+    }
+  );
+}
