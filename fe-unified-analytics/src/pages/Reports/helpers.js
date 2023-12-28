@@ -14,18 +14,6 @@ const FIELDS_TO_REMOVE = ["Apply", "Apply Start", "Click", "Hire", "APPLY_START"
 const APPLY_CUSTOM_FIELD_LABEL = "Click to apply"
 const HIRE_CUSTOM_FIELD_LABEL = "Apply to hire"
 
-const TTH_FIELD_PREFIX_CAMPAIGN = "entity_performance.tth_"
-const TTH_FIELD_PREFIX_JOB = "job_performance.tth_"
-
-const TTH_FILTER_PREFIX_CAMPAIGN = "entity_performance.tth"
-const TTH_FILTER_PREFIX_JOB = "job_performance.tth"
-
-const CUSTON_CONV_FIELD_PREFIX_CAMPAIGN = "entity_performance.custom_conversion"
-const CUSTON_CONV_FIELD_PREFIX_JOB = "job_performance.custom_conversion"
-
-const CUSTON_CONV_FILTER_PREFIX_CAMPAIGN = "entity_performance.custom_conv"
-const CUSTON_CONV_FILTER_PREFIX_JOB = "job_performance.custom_conv"
-
 const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
 
 const UTM_FIELD_MAP = [
@@ -76,40 +64,30 @@ export const getModel = () => {
 
 export const parseMetrics = (metrics, key, typeKey, type = CAMPAIGN_REPORT_TITLE) => {
   const METRIC_GROUP = REPORTS_CONFIG_MAP[type].METRICS
+  const VIEW = REPORTS_CONFIG_MAP[type].VIEW
   const init = [...METRIC_GROUP].map(item => ({ ...item, options: item.options.map(opt => ({ ...opt, id: JSON.stringify(opt) })) }))
   if (!metrics?.length) return init
   const keys = metrics
     .filter(item => Boolean(item[key]))
     .filter(item => !FIELDS_TO_REMOVE.some(field => field.toLocaleLowerCase() === item[key].toLocaleLowerCase()))
-    .map((item, i) => ({ id: JSON.stringify(item), name: item[key], type: item[typeKey] }))
+    .map((item) => ({ id: JSON.stringify(item), name: item[key], type: item[typeKey] }))
+  let customCount = 1, tthCount = 1
   const finalMetrics = keys.reduce((acc, item) => {
     const metricType = item.type
     if (metricType === APPLY_CUSTOM_FIELD_LABEL) {
       const applies = acc.find(mg => mg.title === "Applies")
-      const options = [...applies.options, item]
+      const options = [...applies.options, { ...item, key: `${VIEW}.custom_conversion${customCount}`, filterKey: `${VIEW}.custom_conv${customCount}` }]
+      customCount++
       return [...acc.filter(a => a.title !== applies.title), { ...applies, options }]
     } else if (metricType === HIRE_CUSTOM_FIELD_LABEL) {
       const hires = acc.find(mg => mg.title === "Hires")
-      const options = [...hires.options, item]
+      const options = [...hires.options, { ...item, key: `${VIEW}.tth_${tthCount}`, filterKey: `${VIEW}.tth${tthCount}` }]
+      tthCount++
       return [...acc.filter(a => a.title !== hires.title), { ...hires, options }]
     }
     return acc
   }, init)
-    .map(metric => {
-      if (metric.title === "Applies") {
-        const options = [...metric.options]
-        const legitKeys = options.filter(opt => !!opt?.key).length
-        const newOpts = options.slice(0, 5 + legitKeys).map((opt, index) => !!opt?.key ? opt : { ...opt, key: `${type === CAMPAIGN_REPORT_TITLE ? CUSTON_CONV_FIELD_PREFIX_CAMPAIGN : CUSTON_CONV_FIELD_PREFIX_JOB}${index - legitKeys + 1}`, filterKey: `${type === CAMPAIGN_REPORT_TITLE ? CUSTON_CONV_FILTER_PREFIX_CAMPAIGN : CUSTON_CONV_FILTER_PREFIX_JOB}${index - legitKeys + 1}` })
-        return { ...metric, options: newOpts }
-      }
-      if (metric.title === "Hires") {
-        const options = [...metric.options]
-        const legitKeys = options.filter(opt => !!opt?.key).length
-        const newOpts = options.slice(0, 10 + legitKeys).map((opt, index) => !!opt?.key ? opt : { ...opt, key: `${type === CAMPAIGN_REPORT_TITLE ? TTH_FIELD_PREFIX_CAMPAIGN : TTH_FIELD_PREFIX_JOB}${index - legitKeys + 1}`, filterKey: `${type === CAMPAIGN_REPORT_TITLE ? TTH_FILTER_PREFIX_CAMPAIGN : TTH_FILTER_PREFIX_JOB}${index - legitKeys + 1}` })
-        return { ...metric, options: newOpts }
-      }
-      return metric
-    })
+
   console.log({ finalMetrics })
   return finalMetrics
 }
