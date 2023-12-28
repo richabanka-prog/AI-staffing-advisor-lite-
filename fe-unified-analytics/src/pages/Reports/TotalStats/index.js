@@ -9,6 +9,7 @@ import { TOTAL_STATS_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoute
 import { useFetchTotalStatsData } from '../../../api/reports';
 import { formatUAData } from '../../../utils/helpers'
 import { buildPayload, parseLookerFilters } from "../apiHelpers"
+import { TOTAL_STATS_REPORT_TITLE } from '../../../constants/ReportsConstants';
 
 const CURRENCY_KEY = "total_stats.currency"
 
@@ -26,8 +27,8 @@ const TotalStatsReport = ({
     data: { data = [] } = {},
     isLoading,
   } = useFetchTotalStatsData(
-    buildPayload(lookFilters, columnSelections, advancedFilters),
-    parseLookerFilters(lookFilters, columnSelections, advancedFilters)
+    buildPayload(lookFilters, columnSelections, advancedFilters, TOTAL_STATS_REPORT_TITLE),
+    parseLookerFilters(lookFilters, columnSelections, advancedFilters, TOTAL_STATS_REPORT_TITLE)
   );
 
   const columns = useMemo(() => {
@@ -44,7 +45,7 @@ const TotalStatsReport = ({
     const metrics = columnSelections.metrics.map(item => ({ label: item.name, dataTargetKey: item.key }))
 
     return [
-      ...dimensions.map((item) => ({
+      ...dimensions.map((item, index) => ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
         id: `${JSON.stringify(item)}`,
@@ -54,7 +55,7 @@ const TotalStatsReport = ({
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>
           }
-          return formatted
+          return (index === 0 || index === 1) ? <div style={{ minWidth: "16rem", wordBreak: "break-word" }}>{formatted}</div> : formatted
         },
         sortingFn: "alphanumeric"
       })),

@@ -40,6 +40,7 @@ import JobPerformanceReport from './JobPerformance';
 import JobSponsorshipReport from './JobSponsorship';
 import Expansions from './Expansions';
 import EventReport from './Event';
+import TotalStatsReport from './TotalStats';
 
 import {
   JOB_PERFORMANCE_REPORT_TITLE,
@@ -77,19 +78,23 @@ import {
   getBaseAdvancedFilterOptions,
   getLookerFiltersFromParams,
   downloadCSV,
-  getDimensionFilters
+  getDimensionFilters,
+  parseUTMTags
 } from './helpers';
 import {
   useFetchCampaignPerformanceMetrics,
   useFetchJobPerformanceMetrics,
   useFetchExpansionsMetrics,
   useFetchCIFFields,
-  useFetchTotalStatsMetrics
+  useFetchTotalStatsMetrics,
+  useFetchUtmTags
 } from "../../api/reports"
 import {
   buildMetricPayload,
   parseLookerFiltersForMetrics,
-  buildPayloadForDownload
+  buildPayloadForDownload,
+  buildUTMPayload,
+  parseUTMLookerFilters
 } from "./apiHelpers"
 
 const getDownloadButtonText = (isDownloadingReport) => {
@@ -164,6 +169,13 @@ const Reports = ({
   );
 
   const {
+    data: { data: utms = [] } = {},
+  } = useFetchUtmTags(
+    buildUTMPayload(lookFilters, selectedTab),
+    parseUTMLookerFilters(lookFilters, selectedTab)
+  );
+
+  const {
     data: { data: { fields: cifFields } = {} } = {},
   } = useFetchCIFFields(Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
@@ -216,6 +228,11 @@ const Reports = ({
       return final
     })
   }
+
+  const UTMTags = useMemo(() => {
+    if (!utms?.length) return []
+    return parseUTMTags(utms.map(item => item["filter_data.attributes"]))
+  }, [utms])
 
   const campaignMetricKeys = useMemo(() => {
     const parseKey = `${CAMPAIGN_PERFORMANCE_VIEW}.conversion_type`
@@ -278,11 +295,22 @@ const Reports = ({
         dimensions = [...dimensions.slice(0, config.JOB_NODES_LOCATION), jobAdditonalFields, ...dimensions.slice(config.JOB_NODES_LOCATION)]
       }
     }
+    if (config.UTM_TAGS_LOCATION && UTMTags?.length) {
+      const utmTags = UTMTags.map(item => ({
+        name: item.name,
+        key: item.filterKey,
+      }))
+      const utms = {
+        title: "UTM tags",
+        options: utmTags
+      }
+      dimensions = [...dimensions.slice(0, config.UTM_TAGS_LOCATION), utms, ...dimensions.slice(config.UTM_TAGS_LOCATION)]
+    }
     if (showPublisherFilter) {
       return dimensions
     }
     return dimensions.filter(dimensionOption => dimensionOption.title.toLowerCase() !== 'publisher')
-  }, [selectedTab, showPublisherFilter, cifFields])
+  }, [selectedTab, showPublisherFilter, cifFields, UTMTags])
 
   const columnsSelected = useMemo(() => {
     const metricKeys = getColumnMetrics()
@@ -337,6 +365,20 @@ const Reports = ({
     if (!config.ADDITIONAL_ADVANCED_FILTERS || !dimensions?.length) {
       return jobFilters
     }
+    if (config.UTM_TAGS_LOCATION && UTMTags?.length) {
+      jobFilters = [
+        ...jobFilters,
+        ...UTMTags.map(item => ({
+          key: item.filterKey,
+          name: item.name,
+          enabled: true,
+          field: item.filterKey,
+          filter: item.filterKey,
+          parseKey: item.name,
+          suggestionsEnabled: false
+        }))
+      ]
+    }
     if (config.DIMENSIONS) {
       jobFilters = [
         ...jobFilters,
@@ -367,7 +409,7 @@ const Reports = ({
     }
 
     return jobFilters
-  }, [showPublisherFilter, dimensions, cifFields, selectedTab])
+  }, [showPublisherFilter, dimensions, cifFields, selectedTab, UTMTags])
 
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
@@ -579,6 +621,18 @@ const Reports = ({
                 onDownload={handleReportDownload}
               />
             } />
+            <Route path={TOTAL_STATS_REPORT_ROUTE_IDENTIFIER} element={
+              <TotalStatsReport
+                lookFilters={lookFilters}
+                advancedFilters={advancedFilterOptions}
+                columnSelections={colselections}
+                pinnedColumns={pinnedColumns}
+                isDownloading={isDownloadingReport}
+                onPinnedColumnsChange={setPinnedColumns}
+                onLoad={toggleLoading}
+                onDownload={handleReportDownload}
+              />
+            } />
             <Route
               path="/"
               exact
@@ -601,6 +655,7 @@ const Reports = ({
               selectedTab === CAMPAIGN_REPORT_TITLE && !isCampaignMetricsLoading)
               || (selectedTab === JOB_PERFORMANCE_REPORT_TITLE && !isJobPerformanceMetricsLoading)
               || (selectedTab === EXPANSIONS_REPORT_TITLE && !isexpansionMetricsLoading)
+              || (selectedTab === TOTAL_STATS_REPORT_TITLE && !isTotalStatsMetricsLoading)
             ) && (
               <Outlet />
             )

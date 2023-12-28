@@ -167,3 +167,18 @@ export const useFetchTotalStatsMetrics = (payload, filters) => {
     }
   );
 }
+
+export const useFetchUtmTags = (payload, filters) => {
+  const enabled = !!filters && (!!filters[LOOKER_FILTER_KEYS.AGENCY_ID] && !!filters[LOOKER_FILTER_KEYS.CLIENT_ID])
+  return useQuery(
+    ['utmTags', { ...filters }],
+    () => (
+      getReportsMetrics(payload)
+    ),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: enabled && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+    }
+  );
+}

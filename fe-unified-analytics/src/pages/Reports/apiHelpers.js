@@ -5,8 +5,12 @@ import {
 import {
   CAMPAIGN_REPORT_TITLE,
   REPORTS_CONFIG_MAP,
+  TOTAL_STATS_REPORT_TITLE,
   UNIFIED_ANALYTICS_REPORT_MODEL
 } from "../../constants/ReportsConstants"
+import { getLookFilters } from "../../components/ViewMore/helpers"
+
+const UTM_FIELDS = ["filter_data.attributes", "filter_data.attribute_group", "filter_data.sortBy"];
 
 const getModel = () => {
   const model =
@@ -135,7 +139,7 @@ export const buildMetricPayload = (
     subtotals: null,
     cache: true,
   }
-  console.log({ payload })
+
   return payload
 };
 
@@ -209,3 +213,49 @@ export const parseLookerFiltersForMetrics = (filters, type = CAMPAIGN_REPORT_TIT
 
   return payload
 };
+
+export const buildUTMPayload = (filters, type) => {
+  if (!Object.entries(filters || {})?.length) return null
+  if (type !== TOTAL_STATS_REPORT_TITLE) return null
+
+  const payload = {
+    model: getModel(),
+    view: "filter_data",
+    fields: UTM_FIELDS,
+    pivots: null,
+    fill_fields: null,
+    filters: {
+      ...getLookFilters(filters),
+      "filter_data.view_more_filter": "source^_wise",
+    },
+    sorts: ["filter_data.sortBy", "filter_data.attributes"],
+    limit: "100",
+    column_limit: "100",
+    total: false,
+    row_total: null,
+    subtotals: null,
+  }
+
+  return payload
+}
+
+export const parseUTMLookerFilters = (filters, type) => {
+  if (!Object.entries(filters || {})?.length) return null
+  if (type !== TOTAL_STATS_REPORT_TITLE) return null
+
+  const config = REPORTS_CONFIG_MAP[type]
+  const filterMap = config.GLOBAL_FILTERS
+  const payload = {
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[filterMap.AGENCY_ID] || "",
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[filterMap.CLIENT_ID] || "",
+    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[filterMap.CAMPAIGN_ID] || "",
+    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[filterMap.JOB_GROUP_ID] || "",
+    [LOOKER_FILTER_KEYS.DATE]: filters?.[filterMap.DATE] || "this month",
+    [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters?.[filterMap.CURRENCY_RATE] || "",
+    // advanced filters
+    // ...parseAdvancedFilters(filters, advancedFilters),
+    // ...parseColumnsForFields(columns, config.ADDITIONAL_FIELDS_IN_API),
+    // ...parseColumnsForFilters(columns)
+  }
+  return payload
+}
