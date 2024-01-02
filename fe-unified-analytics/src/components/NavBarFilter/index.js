@@ -276,6 +276,7 @@ const NavBarFilter = ({
         ) {
           window.location.href = window.location.origin + "/404";
         }
+        const selectedAgencies = selectedAgenciesList.join(",");
         setAgencyFilter(selectedAgencies);
         setLastChangedFilter(DROPDOWN_ENTITY.AGENCY);
       } else {
@@ -298,6 +299,7 @@ const NavBarFilter = ({
         ) {
           window.location.href = window.location.origin + "/404";
         }
+        const selectedClients = selectedClientsList.join(",");
         setClientFilter(selectedClients);
         setLastChangedFilter(DROPDOWN_ENTITY.CLIENT);
       } else {
@@ -315,6 +317,7 @@ const NavBarFilter = ({
         if (!selectedCampaignsList || selectedCampaignsList.length === 0) {
           window.location.href = window.location.origin + "/404";
         }
+        const selectedCampaigns = selectedCampaignsList.join(",");
         setCampaignFilter(selectedCampaigns);
         setLastChangedFilter(DROPDOWN_ENTITY.CAMPAIGN);
       } else {
@@ -332,6 +335,7 @@ const NavBarFilter = ({
         if (!selectedJobGroupsList || selectedJobGroupsList.length === 0) {
           window.location.href = window.location.origin + "/404";
         }
+        const selectedJobGroups = selectedJobGroupsList.join(",");
         setJobGroupFilter(selectedJobGroups);
         setLastChangedFilter(DROPDOWN_ENTITY.JOB_GROUP);
       } else {
