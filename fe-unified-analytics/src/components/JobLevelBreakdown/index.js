@@ -90,7 +90,7 @@ const JobLevelBreakdown = ({
         ...item,
         key: item.name,
         filter: item.field,
-        suggestionsEnabled: false
+        suggestionsEnabled: true
       }))
     ]
     if (!!cifs?.length) {
@@ -101,7 +101,7 @@ const JobLevelBreakdown = ({
           ...item,
           enabled: true,
           field: item.key,
-          suggestionsEnabled: false
+          suggestionsEnabled: true
         })),
       ]
     }

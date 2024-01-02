@@ -86,7 +86,7 @@ function MainContent({
         ...item,
         key: item.name,
         filter: item.field,
-        suggestionsEnabled: false
+        suggestionsEnabled: true
       })),
     ];
     if (!!cifs?.length) {
@@ -96,7 +96,7 @@ function MainContent({
         enabled: true,
         filter: value,
         key: key,
-        suggestionsEnabled: false
+        suggestionsEnabled: true
       }));
       jobFilters = [...jobFilters, ...cif];
     }
