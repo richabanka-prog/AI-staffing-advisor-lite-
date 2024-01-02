@@ -2,12 +2,13 @@ import { useQuery } from 'react-query';
 
 import { getReportsData, getReportsMetrics, getCIFFields } from '../services/apis';
 import { LOOKER_FILTER_KEYS } from "../constants/AppConstants"
+import { withTracing } from '../utils/helpers';
 
 export const useFetchCampaignPerformanceData = (payload, filters) => {
   return useQuery(
     ['campaignPerformance', { ...filters }],
     () => (
-      getReportsData(payload)
+      withTracing(getReportsData, payload)
     ),
     {
       staleTime: Infinity,
@@ -23,7 +24,7 @@ export const useFetchJobPerformanceData = (payload, filters) => {
   return useQuery(
     ['jobPerformance', { ...filters }],
     () => (
-      getReportsData(payload)
+      withTracing(getReportsData, payload)
     ),
     {
       staleTime: Infinity,
@@ -37,7 +38,7 @@ export const useFetchCampaignPerformanceMetrics = (payload, filters) => {
   return useQuery(
     ['campaignMetrics', { ...filters }],
     () => (
-      getReportsMetrics(payload)
+      withTracing(getReportsMetrics, payload)
     ),
     {
       staleTime: Infinity,
@@ -52,7 +53,7 @@ export const useFetchJobPerformanceMetrics = (payload, filters) => {
   return useQuery(
     ['jobMetrics', { ...filters }],
     () => (
-      getReportsMetrics(payload)
+      withTracing(getReportsMetrics, payload)
     ),
     {
       staleTime: Infinity,
@@ -80,7 +81,7 @@ export const useFetchJobSponsorshipData = (payload, filters) => {
   return useQuery(
     ['jobSponsorship', { ...filters }],
     () => (
-      getReportsData(payload)
+      withTracing(getReportsData, payload)
     ),
     {
       staleTime: Infinity,
@@ -96,7 +97,7 @@ export const useFetchExpansionsData = (payload, filters) => {
   return useQuery(
     ['expansions', { ...filters }],
     () => (
-      getReportsData(payload)
+      withTracing(getReportsData, payload)
     ),
     {
       staleTime: Infinity,
@@ -112,7 +113,7 @@ export const useFetchEventReportData = (payload, filters) => {
   return useQuery(
     ['event', { ...filters }],
     () => (
-      getReportsData(payload)
+      withTracing(getReportsData, payload)
     ),
     {
       staleTime: Infinity,
@@ -127,7 +128,7 @@ export const useFetchExpansionsMetrics = (payload, filters) => {
   return useQuery(
     ['expansionsMetrics', { ...filters }],
     () => (
-      getReportsMetrics(payload)
+      withTracing(getReportsMetrics, payload)
     ),
     {
       staleTime: Infinity,
@@ -143,7 +144,7 @@ export const useFetchTotalStatsData = (payload, filters) => {
   return useQuery(
     ['totalStats', { ...filters }],
     () => (
-      getReportsData(payload)
+      withTracing(getReportsData, payload)
     ),
     {
       staleTime: Infinity,
@@ -158,7 +159,7 @@ export const useFetchTotalStatsMetrics = (payload, filters) => {
   return useQuery(
     ['totalStats', { ...filters }],
     () => (
-      getReportsMetrics(payload)
+      withTracing(getReportsMetrics, payload)
     ),
     {
       staleTime: Infinity,
@@ -173,7 +174,7 @@ export const useFetchUtmTags = (payload, filters) => {
   return useQuery(
     ['utmTags', { ...filters }],
     () => (
-      getReportsMetrics(payload)
+      withTracing(getReportsMetrics, payload)
     ),
     {
       staleTime: Infinity,

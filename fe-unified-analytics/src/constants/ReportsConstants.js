@@ -31,7 +31,7 @@ export const TOTAL_STATS_REPORT_TITLE = "Non-Joveo Stats"
 const JOB_PERFORMANCE_REPORT_DISABLED_TEXT = "Select the instance and client to enable the job performance report"
 const EVENT_REPORT_DISABLED_TEXT = "Select the instance and client to enable the event report"
 const EXPANSIONS_REPORT_DISABLED_TEXT = "Select the instance and client to enable the expansions report"
-const TOTAL_STATS_REPORT_DISABLED_TEXT = "Select the instance and client to enable the total stats report"
+const TOTAL_STATS_REPORT_DISABLED_TEXT = "Select the instance and client to enable the non-joveo stats report"
 
 export const DEVICE_TYPES = ["Mobile", "Desktop", "Unknown"]
 
