@@ -23,11 +23,11 @@ export const LOOKER_KEYS_CONV = {
   "Date": "event_publisher_date"
 }
 
-export const getLookFilters = (filters) => {
+export const getLookFilters = (filters, conversionMap = LOOKER_KEYS_CONV) => {
   const finalFilters = {}
   for (let [key, value] of Object.entries(filters)) {
-    if (!!LOOKER_KEYS_CONV[key]) {
-      finalFilters[`filter_data.${LOOKER_KEYS_CONV[key]}`] = value
+    if (!!conversionMap[key]) {
+      finalFilters[`filter_data.${conversionMap[key]}`] = value
     }
   }
   if (!filters['Date']) {

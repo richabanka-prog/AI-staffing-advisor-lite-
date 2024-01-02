@@ -12,6 +12,14 @@ import { getLookFilters } from "../../components/ViewMore/helpers"
 
 const UTM_FIELDS = ["filter_data.attributes", "filter_data.attribute_group", "filter_data.sortBy"];
 
+export const TOTAL_STATS_LOOKER_KEYS_CONVERSION = {
+  "total_stats_report.agency_id": "agency_id",
+  "total_stats_report.client_id": "client_id",
+  "total_stats_report.campaign_id": "campaign_id",
+  "total_stats_report.job_group_id": "job_group_id",
+  "total_stats_report.event_published_date": "event_publisher_date"
+}
+
 const getModel = () => {
   const model =
     UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
@@ -224,7 +232,7 @@ export const buildUTMPayload = (filters, type) => {
     pivots: null,
     fill_fields: null,
     filters: {
-      ...getLookFilters(filters),
+      ...getLookFilters(filters, TOTAL_STATS_LOOKER_KEYS_CONVERSION),
       "filter_data.view_more_filter": "source^_wise",
     },
     sorts: ["filter_data.sortBy", "filter_data.attributes"],

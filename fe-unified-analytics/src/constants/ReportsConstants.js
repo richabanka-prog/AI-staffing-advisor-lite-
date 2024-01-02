@@ -186,7 +186,8 @@ export const JOB_PERFORMANCE_DIMENSION_GROUPS = [
     title: "Job",
     options: [
       { name: "Job title", key: "job_performance.job_title", mojoKey: "title" },
-      { name: "Req ID", key: "job_performance.job_ref_number", mojoKey: "refNumber" }
+      { name: "Req ID", key: "job_performance.job_ref_number", mojoKey: "refNumber" },
+      { name: "Job company", key: "job_performance.job_company", mojoKey: "company" },
     ]
   },
   {
@@ -261,6 +262,7 @@ export const EXPANSIONS_DIMENSION_GROUPS = [
       { name: "Expanded Req ID", key: "expansion_report.job_ref_number" },
       { name: "Original job title", key: "inbound_jobs.job_title", mojoKey: "title" },
       { name: "Expanded job title", key: "expansion_report.job_title" },
+      { name: "Job company", key: "expansion_report.job_company", mojoKey: "company" },
     ]
   },
   {
@@ -313,6 +315,11 @@ export const EVENT_DIMENSION_GROUPS = [
         name: "Job Title",
         key: "ip_report.job_title",
         mojoKey: "title",
+      },
+      {
+        name: "Job company",
+        key: "ip_report.job_company",
+        mojoKey: "company"
       },
       {
         name: "Job City",
@@ -418,7 +425,8 @@ export const TOTAL_STATS_DIMENSION_GROUPS = [
     title: "Job",
     options: [
       { name: "Job title", key: "total_stats_report.job_title", mojoKey: "title" },
-      { name: "Req ID", key: "total_stats_report.job_ref_number", mojoKey: "refNumber" }
+      { name: "Req ID", key: "total_stats_report.job_ref_number", mojoKey: "refNumber" },
+      { name: "Job company", key: "total_stats_report.job_company", mojoKey: "company" },
     ]
   },
   {
