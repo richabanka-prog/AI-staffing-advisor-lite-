@@ -6,7 +6,7 @@ import {
   DatepickerContainer,
 } from "./styles";
 
-import { Datepicker } from "../common";
+import Datepicker from "../common/Datepicker";
 import Icon from "../common/Icon"
 
 const Subheader = ({
