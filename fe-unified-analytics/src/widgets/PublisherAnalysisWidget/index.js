@@ -109,7 +109,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter, uiConfig })
           initialDropdownSelectedOption
         );
 
-        const circles = generateCircles(parsedData, valueKey2, currencyKey);
+        const circles = generateCircles(parsedData, valueKey2, currencyKey, uiConfig);
         const legends = getLegends(
           data,
           config.publisherTargetKey,
