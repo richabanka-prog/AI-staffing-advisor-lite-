@@ -88,8 +88,10 @@ const getCircleText = (item, key, currencyKey) => {
 };
 
 export const generateCircles = (data, key, currencyKey, uiConfig) => {
-  const maxHeight = !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET ? 40 : 50;
-  const maxWidth = !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET ? 40 : 50;
+  const maxHeight =
+    !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET ? 40 : 50;
+  const maxWidth =
+    !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET ? 40 : 50;
   if (isNullData(data, key)) {
     return [
       ...Array.from({ length: 5 }).map((_, index) => (
@@ -127,8 +129,8 @@ export const constructChart = (
   valueKey2,
   publisherKey,
   currencyKey,
-  legends,
-  uiConfig
+  uiConfig,
+  legends
 ) => {
   if (data.every((item) => item[valueKey1] === null)) {
     return null;
@@ -152,7 +154,7 @@ export const constructChart = (
       type: "variablepie",
       height:
         !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET ? 200 : 300,
-        width:
+      width:
         !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET ? 250 : 300,
     },
     credits: {
