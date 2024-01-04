@@ -27,6 +27,10 @@ const SpendTrends = ({ data, config, uiConfig }) => {
     return null;
   }, [data, config, extremeValues]);
 
+  console.log('screen', window.screen)
+
+  console.log('screen', window.screen)
+
   useEffect(() => {
     if (!!data?.length && !!config) {
       const budgetCap = getBudgetCap(data, config);
@@ -41,6 +45,50 @@ const SpendTrends = ({ data, config, uiConfig }) => {
       setExtremeValues(extremeValuesObj);
     }
   }, [data, config]);
+
+  useEffect(() => {
+    if (chartOptions) {
+      const chart = Highcharts.charts[0];
+      if (!!chart) {
+        const spendSeries = chart.series.find(
+          (series) => series.name === "Predicted Spend"
+        );
+        const pointIndexToChange = 0;
+        const newMarkerOptions = {
+          fillColor: "#6D78D8",
+          symbol: "circle",
+        };
+
+        if (spendSeries?.data?.length) {
+          spendSeries.data[pointIndexToChange].update({
+            marker: newMarkerOptions,
+          });
+        }
+      }
+    }
+  }, [chartOptions]);
+
+  useEffect(() => {
+    if (chartOptions) {
+      const chart = Highcharts.charts[0];
+      if (!!chart) {
+        const spendSeries = chart.series.find(
+          (series) => series.name === "Predicted Spend"
+        );
+        const pointIndexToChange = 0;
+        const newMarkerOptions = {
+          fillColor: "#6D78D8",
+          symbol: "circle",
+        };
+
+        if (spendSeries?.data?.length) {
+          spendSeries.data[pointIndexToChange].update({
+            marker: newMarkerOptions,
+          });
+        }
+      }
+    }
+  }, [chartOptions]);
 
   useEffect(() => {
     if (chartOptions) {

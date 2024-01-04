@@ -84,7 +84,7 @@ export const getCurrentDateLegend = (filters, uiConfig) => {
       dateRangeString = getDateRangeString(label, filters.date);
     }
     return (
-      <Legend  screenWidth={uiConfig?.width}>
+      <Legend screenWidth={uiConfig?.width}>
         <LegendContainer>
           <span className="l2" />
           <span>{dateRangeString}</span>

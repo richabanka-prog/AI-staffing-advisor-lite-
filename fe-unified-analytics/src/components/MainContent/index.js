@@ -96,7 +96,7 @@ function MainContent({
         enabled: true,
         filter: value,
         key: key,
-        suggestionsEnabled: false
+        suggestionsEnabled: true
       }));
       jobFilters = [...jobFilters, ...cif];
     }

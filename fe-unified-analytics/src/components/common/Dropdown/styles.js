@@ -23,10 +23,10 @@ export const Button = styled.button`
     transform: ${(props) => (props.active ? "rotateX(180deg)" : "initial")};
   }
 
-  @media screen and ${devices.tablet} {
-    width: 100%;
-    margin-top: 1rem;
-  }
+  // @media screen and ${devices.tablet} {
+  //   width: 100%;
+  //   margin-top: 1rem;
+  // }
 `;
 export const OptionsContainer = styled.div`
   position: absolute;

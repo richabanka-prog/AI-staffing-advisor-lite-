@@ -99,9 +99,9 @@ export const Legend = styled.span`
     margin-left: 1rem;
 
     ${(props) =>
-      !!props.screenWidth &&
-      props.screenWidth < DEVICE_SIZES_PX.TABLET &&
-      css`
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    css`
         margin-left: 0;
         width: 0.9rem;
       `}

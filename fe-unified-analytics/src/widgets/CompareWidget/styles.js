@@ -66,9 +66,9 @@ export const Label = styled.label`
     z-index: 2;
 
     ${(props) =>
-      !!props.screenWidth &&
-      props.screenWidth < DEVICE_SIZES_PX.TABLET &&
-      css`
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    css`
         position: static;
         margin-top: 1rem;
       `}

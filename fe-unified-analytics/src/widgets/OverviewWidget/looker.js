@@ -73,7 +73,7 @@ looker.plugins.visualizations.add({
     console.log("config in overview", configs);
 
     const uiConfig =
-    queryResponse.applied_filters?.["trend_comparison.pixel_config"]?.value;
+      queryResponse.applied_filters?.["trend_comparison.pixel_config"]?.value;
 
     console.log("uiConfig in overview", uiConfig);
 

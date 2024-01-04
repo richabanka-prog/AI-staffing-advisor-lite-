@@ -1,8 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import * as Sentry from "@sentry/react";
-import { BrowserTracing } from "@sentry/tracing";
 import { Replay } from "@sentry/browser"
+import { createRoutesFromChildren, matchRoutes, useLocation, useNavigationType } from "react-router-dom";
 
 import App from "./App";
 // import Maintenance from "./pages/Maintenance"
@@ -18,10 +18,19 @@ Sentry.init({
   release: process.env.REACT_APP_SENTRY_RELEASE,
 
   integrations: [
-    new BrowserTracing(),
     new Replay({
       maskAllText: true,
       blockAllMedia: true,
+    }),
+    new Sentry.BrowserTracing({
+      // tracePropagationTargets: ["localhost", /^https:\/\/yourserver\.io\/api/],
+      routingInstrumentation: Sentry.reactRouterV6Instrumentation(
+        React.useEffect,
+        useLocation,
+        useNavigationType,
+        createRoutesFromChildren,
+        matchRoutes
+      ),
     }),
   ],
 
