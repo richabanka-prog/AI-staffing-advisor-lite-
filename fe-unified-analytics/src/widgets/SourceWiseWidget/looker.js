@@ -80,7 +80,7 @@ looker.plugins.visualizations.add({
     console.log("config in source wise", configs);
 
     const uiConfig =
-    queryResponse.applied_filters?.["entity_performance.pixel_config"].value;
+    queryResponse.applied_filters?.["entity_performance.pixel_config"]?.value;
 
     console.log("uiConfig in source wisen", uiConfig);    
 

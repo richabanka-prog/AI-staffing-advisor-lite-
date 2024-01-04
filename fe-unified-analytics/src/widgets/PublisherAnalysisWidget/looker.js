@@ -99,7 +99,7 @@ looker.plugins.visualizations.add({
     }
 
     const uiConfig =
-    queryResponse.applied_filters?.["entity_performance.pixel_config"].value;
+    queryResponse.applied_filters?.["entity_performance.pixel_config"]?.value;
 
     console.log("uiConfig in source wise", uiConfig);    
 

@@ -87,7 +87,7 @@ looker.plugins.visualizations.add({
     const uiConfig =
       queryResponse.applied_filters?.[
         "view_normalised_tracking_event.pixel_config"
-      ].value;
+      ]?.value;
 
     console.log("uiConfig in geographic distribution", uiConfig);    
 

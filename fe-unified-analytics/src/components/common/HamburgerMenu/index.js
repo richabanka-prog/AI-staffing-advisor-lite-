@@ -20,10 +20,12 @@ const HamburgerMenu = ({ setIsHamburgerMenuOpen }) => {
     {
       name: "Analytics",
       route: "/",
+      isActive: !window.location.pathname.includes("reports"),
     },
     {
       name: "Reports",
       route: REPORTS_ROUTE,
+      isActive: window.location.pathname.includes("reports"),
     },
   ];
 
@@ -31,14 +33,14 @@ const HamburgerMenu = ({ setIsHamburgerMenuOpen }) => {
     <HamburgerMenuContainer>
       <HamburgerMenuList>
         {routesList &&
-          routesList.map(({ name, route }) => (
-            <HamburgerMenuItem>
+          routesList.map(({ name, route, isActive }) => (
+            <HamburgerMenuItem isActive={isActive}>
               <Link
                 to={{ pathname: route, search: queryParams }}
                 style={{ textDecoration: "none" }}
                 onClick={() => setIsHamburgerMenuOpen(false)}
               >
-                <RouteName>{name}</RouteName>
+                <RouteName isActive={isActive}>{name}</RouteName>
               </Link>
             </HamburgerMenuItem>
           ))}
