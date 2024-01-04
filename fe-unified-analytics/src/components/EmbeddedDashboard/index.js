@@ -95,7 +95,12 @@ const EmbeddedDashboard = ({
     if (lookerFilter?.dashboardId && dashboard && shouldDashboardChange(lookerFilter.dashboardId, previousDashboard.current)) {
       console.log("Dashboard update", lookerFilter, previousDashboard.current);
       onDbLoad(true)
-      console.log("Updating dashboard filters", { ...lookerFilter });
+      console.log("Updating dashboard filters", {
+        ...lookerFilter,
+        pixelConfig: {
+          width: window.innerWidth,
+        },
+      });
       previousDashboard.current = lookerFilter.dashboardId
       document.getElementById(id).innerHTML = "";
       LookerEmbedSDK.init(lookerUrl);
@@ -125,7 +130,14 @@ const EmbeddedDashboard = ({
         .on("dashboard:delete:complete", () =>
           updateStatus("#dashboard-state", "Deleted")
         )
-        .withFilters(getLookerFilteWithoutDashboardId({ ...lookerFilter }))
+        .withFilters(
+          getLookerFilteWithoutDashboardId({
+            ...lookerFilter,
+            pixelConfig: {
+              width: window.innerWidth,
+            },
+          })
+        )
         .build()
         .connect()
         .then(setupDashboard)
@@ -143,9 +155,17 @@ const EmbeddedDashboard = ({
           combined[item] = ""
         }
       })
-      console.log("Updating filters", combined)
+      console.log("Updating filters", {
+        ...combined,
+        pixelConfig: {
+          width: window.innerWidth,
+        },
+      });
       dashboard.updateFilters({
         ...combined,
+        pixelConfig: {
+          width: window.innerWidth,
+        },
       });
       dashboard.run();
       previousLocalFilters.current = { ...combined }

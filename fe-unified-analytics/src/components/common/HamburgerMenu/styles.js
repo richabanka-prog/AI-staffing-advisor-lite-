@@ -12,10 +12,11 @@ export const HamburgerMenuContainer = styled.div`
 
 export const RouteName = styled.div`
   color: #ffffff;
-  font-size: 1.75rem;
+  font-size: ${(props) => (props.isActive ? "2rem" : "1.75rem")};
   font-style: normal;
   font-weight: 400;
   line-height: 2.5rem;
+  cursor: pointer;
 `;
 
 export const HamburgerMenuList = styled.div`
@@ -28,4 +29,6 @@ export const HamburgerMenuList = styled.div`
 
 export const HamburgerMenuItem = styled.div`
   margin-top: 1rem;
+  cursor: ${(props) => (props.isActive ? "pointer" : "not-allowed")};
+  pointer-events: ${(props) => (props.isActive ? "none" : "auto")};
 `;

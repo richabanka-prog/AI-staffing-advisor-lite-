@@ -70,6 +70,11 @@ looker.plugins.visualizations.add({
     }
     console.log("config in spend prediction widget", configs);
 
+    const uiConfig =
+      queryResponse.applied_filters?.["view_combined_event.pixel_config"]?.value;
+
+    console.log("uiConfig in spend prediction widget", uiConfig);
+
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
@@ -78,6 +83,7 @@ looker.plugins.visualizations.add({
         <SpendTrendsWidget
           data={data}
           config={configs}
+          uiConfig={uiConfig}
         />
       </div>,
       this._textElement

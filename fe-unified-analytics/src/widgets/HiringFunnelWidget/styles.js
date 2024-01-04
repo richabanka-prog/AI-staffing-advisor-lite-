@@ -1,4 +1,5 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
+import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 export const HiringFunnelContainer = styled.div`
   background: #ffffff;
@@ -39,9 +40,17 @@ export const StatsContainer = styled.div`
   width: 100%;
   display: flex;
   justify-content: space-between;
-  margin-bottom: ${props => props.isNormalWidget ? '1rem' : '0'};
-  margin-top: ${props => props.isNormalWidget ? '1rem' : '0'};
+  margin-bottom: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
+  margin-top: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    css`
+      margin-bottom: 0;
+    `}
 `;
+
 export const Stats = styled.div`
   display: flex;
   flex-direction: column;

@@ -68,7 +68,7 @@ const getPeriodCompareLegend = (dateFilter) => {
   );
 };
 
-export const getCurrentDateLegend = (filters) => {
+export const getCurrentDateLegend = (filters, uiConfig) => {
   let dateRangeString = null
   if (!!filters?.date) {
     if (filters.date === "this month to day") {
@@ -84,7 +84,7 @@ export const getCurrentDateLegend = (filters) => {
       dateRangeString = getDateRangeString(label, filters.date);
     }
     return (
-      <Legend>
+      <Legend  screenWidth={uiConfig?.width}>
         <LegendContainer>
           <span className="l2" />
           <span>{dateRangeString}</span>
@@ -95,10 +95,10 @@ export const getCurrentDateLegend = (filters) => {
   return null
 }
 
-export const getCompareDateLegend = (filters) => {
+export const getCompareDateLegend = (filters, uiConfig) => {
   if (!!filters?.date) {
     return (
-      <Legend>
+      <Legend screenWidth={uiConfig?.width}>
         <LegendContainer>
           <span className="l1" />
           <span>{getPeriodCompareLegend(filters?.date)}</span>

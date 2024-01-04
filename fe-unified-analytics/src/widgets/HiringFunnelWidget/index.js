@@ -38,7 +38,7 @@ const STATS_TITLE_STYLE = {
 const VIEW_MORE_DISABLED_TEXT =
   "Kindly choose a specific client to access detailed analytics. The Hiring Funnel details cannot be merged across multiple Mojo clients or instances.";
 
-const HiringFunnelWidget = ({ data, config, onViewMore, sortOrder }) => {
+const HiringFunnelWidget = ({ data, config, onViewMore, sortOrder, uiConfig }) => {
   const [isInfoOpen, toggleInfo] = useState(false);
 
   const chartData = useMemo(() => {
@@ -100,7 +100,7 @@ const HiringFunnelWidget = ({ data, config, onViewMore, sortOrder }) => {
             <EmptyText />
           </EmptyContainer>
         ) : null}
-        <StatsContainer isNormalWidget={!!config?.viewMore}>
+        <StatsContainer screenWidth={uiConfig?.width} isNormalWidget={!!config?.viewMore}>
           {!!chartData?.stats &&
             chartData.stats.map((stat, index) => (
               <Stats key={stat.title}>

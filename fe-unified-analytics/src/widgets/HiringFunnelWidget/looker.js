@@ -91,12 +91,19 @@ looker.plugins.visualizations.add({
         ?.value
       : null;
 
+    console.log("sortOrder in hiring funnel", sortOrder);
+
+    const uiConfig =
+        queryResponse.applied_filters?.["hiring_funnel.pixel_config"]?.value;
+  
+    console.log("uiConfig in hiring funnel", uiConfig);    
+
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: '100%' }}>
         <FontStyles />
         <GlobalStyle />
-        <HiringFunnelWidget data={data} config={configs} sortOrder={sortOrder} onViewMore={onViewMore} />
+        <HiringFunnelWidget data={data} config={configs} sortOrder={sortOrder} uiConfig={uiConfig} onViewMore={onViewMore} />
       </div>,
       this._textElement
     );
