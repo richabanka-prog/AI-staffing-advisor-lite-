@@ -1,5 +1,5 @@
-import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
+import styled, { css } from "styled-components";
+import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 export const SummaryWidgetWrapper = styled.div`
   display: flex;
@@ -27,9 +27,12 @@ export const Widget = styled.div`
     border-bottom: none;
   }
 
-  // @media screen and ${devices.tablet} {
-  //   padding: 0.9rem 1rem;
-  // }
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    css`
+      padding: 0.9rem 1rem;
+    `}
 `;
 
 export const SummaryWidgetHeader = styled.div`

@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
 
 export const SubheaderDataContainer = styled.div`
   display: flex;
@@ -47,6 +48,12 @@ export const SubheaderDataDiv = styled.div`
   &.first-child {
     border-left: 1px solid #cbd5e0;
     padding-left: 2.3rem;
+  }
+
+  @media screen and ${devices.tablet} {
+    display: flex;
+    flex-direction: column;
+    height: 2.5rem;
   }
 `;
 

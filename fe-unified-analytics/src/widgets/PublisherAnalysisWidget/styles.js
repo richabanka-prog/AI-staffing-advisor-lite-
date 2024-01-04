@@ -1,5 +1,5 @@
-import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
+import styled, { css } from "styled-components";
+import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 export const PublisherAnalysisContainer = styled.div`
   flex: 0.35;
@@ -35,18 +35,24 @@ export const HeaderContainer = styled.div`
     z-index: 2;
   }
 
-  // @media screen and ${devices.tablet} {
-  //   display: block;
-  // }
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    css`
+      display: block;
+    `}
 `;
 export const Filters = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
 
-  // @media screen and ${devices.tablet} {
-  //   display: block;
-  // }
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    css`
+      display: block;
+    `}
 `;
 export const ChartContainer = styled.div`
   display: flex;
@@ -59,9 +65,12 @@ export const ChartContainer = styled.div`
     z-index: 0;
   }
 
-  // @media screen and ${devices.tablet} {
-  //   flex-direction: column-reverse;
-  // }
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    css`
+      flex-direction: column-reverse;
+    `}
 `;
 export const Circle = styled.div`
   position: absolute;
@@ -97,9 +106,12 @@ export const LegendsContainer = styled.div`
   gap: 0.9rem;
   margin-left: 1.2rem;
 
-  // @media screen and ${devices.tablet} {
-  //   flex-wrap: wrap;
-  // }
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    css`
+      flex-wrap: wrap;
+    `}
 `;
 export const LegendContainer = styled.div`
   display: flex;
@@ -128,8 +140,11 @@ export const Link = styled.a`
   bottom: 0.6rem;
   right: 1rem;
 
-  // @media screen and ${devices.tablet} {
-  //   right: 0;
-  //   left: 36%;
-  // }
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    css`
+      right: 0;
+      left: 36%;
+    `}
 `;

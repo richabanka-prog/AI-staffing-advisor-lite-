@@ -64,7 +64,7 @@ const getInitialDropdownSelectedOption = (data, config) => {
   return initialDropdownOption;
 };
 
-const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
+const PublisherAnalysisWidget = ({ data, config, onViewMore, filter, uiConfig }) => {
   const [compareOption, setCompareOption] = useState(null);
 
   const [initialDropdownSelectedOption, setInitialDropdownSelectedOption] =
@@ -169,9 +169,9 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
   return (
     <PublisherAnalysisContainer>
       <TextContainer>
-        <HeaderContainer>
+        <HeaderContainer screenWidth={uiConfig.width}>
           {!config?.isInitialDropdown && (
-            <Filters>
+            <Filters screenWidth={uiConfig.width}>
               {!!config?.showTitle && <Title text={config?.title} />}
               {!!config?.optionSelection && (
                 <Dropdown
@@ -189,7 +189,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
           {!!config?.isInitialDropdown && (
             <div>
               {!!config?.showTitle && <Title text={config?.title} />}
-              <Filters style={{ marginTop: "1rem" }}>
+              <Filters screenWidth={uiConfig.width} style={{ marginTop: "1rem" }}>
                 {!!data && !!data?.length && (
                   <Dropdown
                     options={getInitialDropdownOptions(data, config)}
@@ -218,7 +218,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
             </div>
           )}
           {!!config?.viewMore && !!chartOptions?.options && (
-            <Link
+            <Link screenWidth={uiConfig.width}
               onClick={() =>
                 onViewMore(DASHBOARD_MAP[config?.viewMoreDbKey]?.dashboardKey)
               }
@@ -233,8 +233,8 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter }) => {
           </EmptyContainer>
         )}
       </TextContainer>
-      <ChartContainer>
-        <LegendsContainer>
+      <ChartContainer screenWidth={uiConfig.width}>
+        <LegendsContainer screenWidth={uiConfig.width}>
           {chartOptions?.options &&
             chartOptions?.legends?.map((legend) => (
               <LegendContainer key={legend.name}>

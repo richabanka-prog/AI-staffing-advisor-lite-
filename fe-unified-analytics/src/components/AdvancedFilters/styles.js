@@ -49,7 +49,7 @@ export const MoreFilter = styled.span`
   cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
   padding: 0.5rem 0.8rem;
   border-radius: 0.4rem;
-  background-color: ${props => props.active ? "#EBEDFF" : "initail"};
+  background-color: ${props => props.active ? "#EBEDFF" : "initial"};
 
   &:hover {
     background: #EBEDFF;

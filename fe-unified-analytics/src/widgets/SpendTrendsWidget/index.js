@@ -16,7 +16,7 @@ import EmptyText from "../../components/common/EmptyText";
 
 import { constructChart, getMaxValue, getBudgetCap, LEGENDS } from "./helpers";
 
-const SpendTrends = ({ data, config }) => {
+const SpendTrends = ({ data, config, uiConfig }) => {
   const [extremeValues, setExtremeValues] = useState(null);
 
   const chartOptions = useMemo(() => {
@@ -66,11 +66,11 @@ const SpendTrends = ({ data, config }) => {
 
   return (
     <SpendTrendsWidgetContainer>
-      <SpendTrendsHeaderContainer>
+      <SpendTrendsHeaderContainer screenWidth={uiConfig.width}>
         {config?.showTitle && (
           <SpendTrendsHeaderTitle>{config?.title}</SpendTrendsHeaderTitle>
         )}
-        <LegendsContainer>
+        <LegendsContainer screenWidth={uiConfig.width}>
           {LEGENDS.map((legend) => (
             <div key={legend.title}>
               <SpendTrendsHeaderLegend>

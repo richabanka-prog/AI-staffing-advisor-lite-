@@ -60,7 +60,7 @@ const getLegend = (key1, key2) => {
   );
 };
 
-const CompareWidget = ({ data, config, filters, onViewMore }) => {
+const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
   const [compareOption, setCompareOption] = useState(null);
   const [isRatioChecked, toggleRatio] = useState(false);
 
@@ -129,10 +129,10 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
   return (
     <CompareContainer>
       <TextContainer>
-        <HeaderContainer inViewMore={!!!config?.optionSelection}>
-          <CompareInnerContainer>
+        <HeaderContainer screenWidth={uiConfig.width} inViewMore={!!!config?.optionSelection}>
+          <CompareInnerContainer screenWidth={uiConfig.width}>
             {(!!config?.showTitle || !!config?.optionSelection) && (
-              <Filters>
+              <Filters screenWidth={uiConfig.width}>
                 {!!config?.showTitle && <Title text={config.title} />}
                 {!!config?.optionSelection && (
                   <Dropdown
@@ -148,7 +148,7 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
               </Filters>
             )}
             {!!config?.plotRatio && !!chartOptions && !!data?.length && (
-              <Label className={config?.viewMore && "normalWidget"}>
+              <Label screenWidth={uiConfig.width} className={config?.viewMore && "normalWidget"}>
                 <input
                   type="checkbox"
                   onChange={(e) => toggleRatio(e.target.checked)}
@@ -157,14 +157,14 @@ const CompareWidget = ({ data, config, filters, onViewMore }) => {
               </Label>
             )}
             {(!config?.viewMore && !!data?.length) && (
-              <Label>
+              <Label screenWidth={uiConfig.width} >
                 Zoom in the chart by dragging in the plot area. Hold down shift
                 key to pan
               </Label>
             )}
-          </CompareInnerContainer>
+          </CompareInnerContainer >
           {!!config?.viewMore && !!chartOptions && !!data?.length && (
-            <Link onClick={() => onViewMore("compareWidget")}>
+            <Link screenWidth={uiConfig.width} onClick={() => onViewMore("compareWidget")}>
               <DetailedInsights />
             </Link>
           )}

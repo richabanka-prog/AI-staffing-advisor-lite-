@@ -1,5 +1,5 @@
-import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
+import styled, { css } from "styled-components";
+import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 export const SpendTrendsWidgetContainer = styled.div`
   padding: 0rem 1.5rem 0.4rem 0.4rem;
@@ -24,9 +24,12 @@ export const SpendTrendsHeaderContainer = styled.div`
   align-items: center;
   margin-bottom: 1rem;
 
-  // @media screen and ${devices.tablet} {
-  //   display: block;
-  // }
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    css`
+      display: block;
+    `}
 `;
 
 export const Icon = styled.div`
@@ -59,7 +62,10 @@ export const LegendsContainer = styled.div`
   display: flex;
   margin-right: 1.3rem;
 
-  // @media screen and ${devices.tablet} {
-  //   margin-right: 0;
-  // }
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    css`
+      margin-right: 0;
+    `}
 `;
