@@ -47,13 +47,14 @@ const TrendAnalysis = ({
         key,
         displayKey: displayKey,
         daysDifference,
-        config
+        config,
+        uiConfig
       });
       return options;
     }
 
     return null;
-  }, [data, trendAnalysisOption, config]);
+  }, [data, trendAnalysisOption, config, uiConfig]);
 
   useEffect(() => {
     if (config?.options?.metrics?.length && !trendAnalysisOption) {

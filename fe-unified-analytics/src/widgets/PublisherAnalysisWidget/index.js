@@ -125,7 +125,8 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter, uiConfig })
           valueKey2,
           config.publisherTargetKey,
           currencyKey,
-          legends
+          legends,
+          uiConfig
         );
 
         return { options, circles, legends };
@@ -145,7 +146,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter, uiConfig })
           config.publisherTargetKey,
           currencyKey
         );
-        const circles = generateCircles(parsedData, valueKey2, currencyKey);
+        const circles = generateCircles(parsedData, valueKey2, currencyKey, uiConfig);
         const legends = getLegends(
           data,
           config.publisherTargetKey,

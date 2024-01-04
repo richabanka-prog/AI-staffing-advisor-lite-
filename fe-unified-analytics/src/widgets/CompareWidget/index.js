@@ -95,7 +95,8 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
           xAxisKey: config.xAxisKey,
           xAxisKeyType: config.xAxisKeyType,
           multiColor: config.multiColor,
-          config
+          config,
+          uiConfig
         });
         return options;
       }
@@ -103,7 +104,7 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
     }
 
     return null;
-  }, [data, compareOption, isRatioChecked, config, filters]);
+  }, [data, compareOption, isRatioChecked, config, filters, uiConfig]);
 
   const onFilterChange = (option) => {
     setCompareOption(option);

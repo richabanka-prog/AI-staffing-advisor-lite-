@@ -70,6 +70,7 @@ export const ChartContainer = styled.div`
     props.screenWidth < DEVICE_SIZES_PX.TABLET &&
     css`
       flex-direction: column-reverse;
+      margin-top: 2rem;
     `}
 `;
 export const Circle = styled.div`
@@ -111,6 +112,7 @@ export const LegendsContainer = styled.div`
     props.screenWidth < DEVICE_SIZES_PX.TABLET &&
     css`
       flex-wrap: wrap;
+      flex-direction: row;
     `}
 `;
 export const LegendContainer = styled.div`

@@ -62,7 +62,8 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
       const options = constructChartOptions(
         metrics,
         currencyKey,
-        filter.display
+        filter.display,
+        uiConfig
       );
       const legends = metrics.map((metric) => ({
         name: metric.source,
@@ -72,7 +73,7 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
     }
 
     return null;
-  }, [data, filter, config?.dateKey]);
+  }, [data, filter, config?.dateKey, uiConfig]);
 
   const getTrimmedText = useCallback((text) => {
     if (text) {
