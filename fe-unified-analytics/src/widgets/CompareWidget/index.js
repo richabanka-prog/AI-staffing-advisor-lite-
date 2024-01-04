@@ -129,10 +129,10 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
   return (
     <CompareContainer>
       <TextContainer>
-        <HeaderContainer screenWidth={uiConfig.width} inViewMore={!!!config?.optionSelection}>
-          <CompareInnerContainer screenWidth={uiConfig.width}>
+        <HeaderContainer screenWidth={uiConfig?.width} inViewMore={!!!config?.optionSelection}>
+          <CompareInnerContainer screenWidth={uiConfig?.width}>
             {(!!config?.showTitle || !!config?.optionSelection) && (
-              <Filters screenWidth={uiConfig.width}>
+              <Filters screenWidth={uiConfig?.width}>
                 {!!config?.showTitle && <Title text={config.title} />}
                 {!!config?.optionSelection && (
                   <Dropdown
@@ -148,7 +148,7 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
               </Filters>
             )}
             {!!config?.plotRatio && !!chartOptions && !!data?.length && (
-              <Label screenWidth={uiConfig.width} className={config?.viewMore && "normalWidget"}>
+              <Label screenWidth={uiConfig?.width} className={config?.viewMore && "normalWidget"}>
                 <input
                   type="checkbox"
                   onChange={(e) => toggleRatio(e.target.checked)}
@@ -157,14 +157,14 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
               </Label>
             )}
             {(!config?.viewMore && !!data?.length) && (
-              <Label screenWidth={uiConfig.width} >
+              <Label screenWidth={uiConfig?.width} >
                 Zoom in the chart by dragging in the plot area. Hold down shift
                 key to pan
               </Label>
             )}
           </CompareInnerContainer >
           {!!config?.viewMore && !!chartOptions && !!data?.length && (
-            <Link screenWidth={uiConfig.width} onClick={() => onViewMore("compareWidget")}>
+            <Link screenWidth={uiConfig?.width} onClick={() => onViewMore("compareWidget")}>
               <DetailedInsights />
             </Link>
           )}

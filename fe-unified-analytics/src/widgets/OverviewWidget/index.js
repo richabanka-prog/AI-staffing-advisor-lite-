@@ -49,7 +49,7 @@ const OverviewWidget = ({ data, config, uiConfig }) => {
           <OverwidgetDataContainer>
             {
               overviewData.map((item) => (
-                <Widget screenWidth={uiConfig.width} key={item.title}>
+                <Widget screenWidth={uiConfig?.width} key={item.title}>
                   <Span>
                     <Icon name={item.title.toLowerCase()} />
                     <WidgetRight>

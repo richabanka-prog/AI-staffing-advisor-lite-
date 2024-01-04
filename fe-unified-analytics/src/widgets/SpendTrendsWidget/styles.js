@@ -29,6 +29,7 @@ export const SpendTrendsHeaderContainer = styled.div`
     props.screenWidth < DEVICE_SIZES_PX.TABLET &&
     css`
       display: block;
+      margin-bottom: 0rem;
     `}
 `;
 
@@ -36,7 +37,7 @@ export const Icon = styled.div`
   padding-bottom: 0.33rem;
 `;
 
-export const SpendTrendsHeaderLegend = styled.span`
+export const SpendTrendsHeaderLegend = styled.div`
   color: #475467;
   font-style: normal;
   font-weight: 400;

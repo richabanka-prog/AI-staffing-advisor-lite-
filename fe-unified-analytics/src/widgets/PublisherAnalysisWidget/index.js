@@ -169,9 +169,9 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter, uiConfig })
   return (
     <PublisherAnalysisContainer>
       <TextContainer>
-        <HeaderContainer screenWidth={uiConfig.width}>
+        <HeaderContainer screenWidth={uiConfig?.width}>
           {!config?.isInitialDropdown && (
-            <Filters screenWidth={uiConfig.width}>
+            <Filters screenWidth={uiConfig?.width}>
               {!!config?.showTitle && <Title text={config?.title} />}
               {!!config?.optionSelection && (
                 <Dropdown
@@ -189,7 +189,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter, uiConfig })
           {!!config?.isInitialDropdown && (
             <div>
               {!!config?.showTitle && <Title text={config?.title} />}
-              <Filters screenWidth={uiConfig.width} style={{ marginTop: "1rem" }}>
+              <Filters screenWidth={uiConfig?.width} style={{ marginTop: "1rem" }}>
                 {!!data && !!data?.length && (
                   <Dropdown
                     options={getInitialDropdownOptions(data, config)}
@@ -218,7 +218,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter, uiConfig })
             </div>
           )}
           {!!config?.viewMore && !!chartOptions?.options && (
-            <Link screenWidth={uiConfig.width}
+            <Link screenWidth={uiConfig?.width}
               onClick={() =>
                 onViewMore(DASHBOARD_MAP[config?.viewMoreDbKey]?.dashboardKey)
               }
@@ -233,8 +233,8 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter, uiConfig })
           </EmptyContainer>
         )}
       </TextContainer>
-      <ChartContainer screenWidth={uiConfig.width}>
-        <LegendsContainer screenWidth={uiConfig.width}>
+      <ChartContainer screenWidth={uiConfig?.width}>
+        <LegendsContainer screenWidth={uiConfig?.width}>
           {chartOptions?.options &&
             chartOptions?.legends?.map((legend) => (
               <LegendContainer key={legend.name}>

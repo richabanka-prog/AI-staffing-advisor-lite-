@@ -7,6 +7,21 @@ export const SubheaderDataContainer = styled.div`
   background-color: #f7fafc;
   border-bottom: 1px solid #e2e8f0;
   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.03);
+
+  @media screen and ${devices.tablet} {
+    overflow-x: scroll;
+    scrollbar-width: thin; /* For Firefox */
+    scrollbar-color: transparent transparent; /* For Firefox */
+
+    /* For WebKit browsers (Chrome, Safari) */
+    ::-webkit-scrollbar {
+      width: 6px; /* Adjust the width as needed */
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background-color: transparent; /* Hide scrollbar thumb */
+    }
+  }
 `;
 
 export const TextContainer = styled.div`
@@ -53,7 +68,11 @@ export const SubheaderDataDiv = styled.div`
   @media screen and ${devices.tablet} {
     display: flex;
     flex-direction: column;
-    height: 2.5rem;
+    height: auto;
+
+    &.first-child {
+      padding-left: 1.5rem;
+    }
   }
 `;
 
@@ -62,6 +81,10 @@ export const SubheaderDataLabel = styled.span`
   font-size: 0.9rem;
   line-height: 1.25rem;
   color: #4b5563;
+
+  @media screen and ${devices.tablet} {
+    width: max-content;
+  }
 `;
 
 export const SubheaderDataValue = styled.span`

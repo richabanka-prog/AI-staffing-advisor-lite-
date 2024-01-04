@@ -103,7 +103,7 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
 
   return (
     <SourceWiseContainer>
-      <HeaderContainer screenWidth={uiConfig.width}>
+      <HeaderContainer screenWidth={uiConfig?.width}>
         {config?.showTitle && <Title text={config.title} />}
         {!!config?.optionSelection && (
           <Dropdown
@@ -116,7 +116,7 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
             customOptionStyle={CUSTOM_OPTION_STYLE}
           />
         )}
-        <LegendsContainer screenWidth={uiConfig.width}>
+        <LegendsContainer screenWidth={uiConfig?.width}>
           {chartData?.legends?.map((legend) => (
             <LegendContainer key={legend.name}>
               <Legend legend={legend.color} />
@@ -127,7 +127,7 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
           ))}
           {config?.viewMore && !!chartData && !!data?.length && (
             <Link
-              screenWidth={uiConfig.width}
+              screenWidth={uiConfig?.width}
               onMouseEnter={() => {
                 if (isViewMoreDisabled) {
                   toggleInfo(true);

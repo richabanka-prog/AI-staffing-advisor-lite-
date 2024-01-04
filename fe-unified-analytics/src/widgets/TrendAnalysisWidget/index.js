@@ -62,8 +62,8 @@ const TrendAnalysis = ({
   return (
     <TrendsAnalysisContainer>
       <TextContainer>
-        <HeaderContainer screenWidth={uiConfig.width}>
-          <HeaderLeft screenWidth={uiConfig.width}>
+        <HeaderContainer screenWidth={uiConfig?.width}>
+          <HeaderLeft screenWidth={uiConfig?.width}>
             {
               config?.showTitle && <Title text={config?.title} />
             }
@@ -79,9 +79,9 @@ const TrendAnalysis = ({
               )
             }
           </HeaderLeft>
-          <HeaderRight screenWidth={uiConfig.width}>
+          <HeaderRight screenWidth={uiConfig?.width}>
             <Text>
-              <LegendParentContainer screenWidth={uiConfig.width}>
+              <LegendParentContainer screenWidth={uiConfig?.width}>
                 {getCurrentDateLegend(filters, uiConfig)}
                 {getCompareDateLegend(filters, uiConfig)}
               </LegendParentContainer>

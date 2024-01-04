@@ -78,7 +78,7 @@ const TimeDistributionWidget = ({ data, config, filters, uiConfig, onViewMore })
   return (
     <TimeDistributionContainer>
       <HeaderContainer>
-        <Filters screenWidth={uiConfig.width}>
+        <Filters screenWidth={uiConfig?.width}>
           {!!config?.showTitle && (
             <TitleContainer>
               <Title text={config?.title || ""} />
@@ -127,7 +127,7 @@ const TimeDistributionWidget = ({ data, config, filters, uiConfig, onViewMore })
           )}
         </GlobeIconContainer>
         {config?.viewMore && !!timeChartOptions && (
-          <Link screenWidth={uiConfig.width} onClick={() => onViewMore("timeDistribution")}>
+          <Link screenWidth={uiConfig?.width} onClick={() => onViewMore("timeDistribution")}>
             <DetailedInsights />
           </Link>
         )}

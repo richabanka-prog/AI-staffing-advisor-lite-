@@ -242,8 +242,8 @@ const GeographicDistributionWidget = ({
             )}
           </CountryFilterContainer>
         )}
-      <HeaderContainer screenWidth={uiConfig.width}>
-        <TitleContainer screenWidth={uiConfig.width}>
+      <HeaderContainer screenWidth={uiConfig?.width}>
+        <TitleContainer screenWidth={uiConfig?.width}>
           {!!config?.showTitle && <Title text={config?.title || ""} />}
           {!!config?.optionSelection && (
             <Dropdown
@@ -257,7 +257,7 @@ const GeographicDistributionWidget = ({
             />
           )}
         </TitleContainer>
-        <HeaderRight screenWidth={uiConfig.width}>
+        <HeaderRight screenWidth={uiConfig?.width}>
           {!!config?.countrySelection &&
             (countriesList && countriesList.length > 1 ? (
               <Dropdown
@@ -279,7 +279,7 @@ const GeographicDistributionWidget = ({
             !isLoading &&
             !!data?.length && (
               <Link
-                screenWidth={uiConfig.width}
+                screenWidth={uiConfig?.width}
                 onClick={() => onViewMore("geographicDistribution")}
               >
                 <DetailedInsights />

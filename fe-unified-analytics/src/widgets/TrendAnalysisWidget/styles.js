@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 export const TrendsAnalysisContainer = styled.div`

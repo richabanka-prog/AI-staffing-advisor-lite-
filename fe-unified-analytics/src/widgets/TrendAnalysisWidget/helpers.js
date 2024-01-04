@@ -84,7 +84,7 @@ export const getCurrentDateLegend = (filters, uiConfig) => {
       dateRangeString = getDateRangeString(label, filters.date);
     }
     return (
-      <Legend  screenWidth={uiConfig.width}>
+      <Legend  screenWidth={uiConfig?.width}>
         <LegendContainer>
           <span className="l2" />
           <span>{dateRangeString}</span>
@@ -98,7 +98,7 @@ export const getCurrentDateLegend = (filters, uiConfig) => {
 export const getCompareDateLegend = (filters, uiConfig) => {
   if (!!filters?.date) {
     return (
-      <Legend screenWidth={uiConfig.width}>
+      <Legend screenWidth={uiConfig?.width}>
         <LegendContainer>
           <span className="l1" />
           <span>{getPeriodCompareLegend(filters?.date)}</span>

@@ -66,17 +66,17 @@ const SpendTrends = ({ data, config, uiConfig }) => {
 
   return (
     <SpendTrendsWidgetContainer>
-      <SpendTrendsHeaderContainer screenWidth={uiConfig.width}>
+      <SpendTrendsHeaderContainer screenWidth={uiConfig?.width}>
         {config?.showTitle && (
           <SpendTrendsHeaderTitle>{config?.title}</SpendTrendsHeaderTitle>
         )}
-        <LegendsContainer screenWidth={uiConfig.width}>
+        <LegendsContainer screenWidth={uiConfig?.width}>
           {LEGENDS.map((legend) => (
             <div key={legend.title}>
               <SpendTrendsHeaderLegend>
                 &nbsp;&nbsp;&nbsp;&nbsp;
                 <Icon>{legend.imageSrc}</Icon>
-                &nbsp;&nbsp; {legend.title}
+                &nbsp;&nbsp; <span>{legend.title}</span>
               </SpendTrendsHeaderLegend>
             </div>
           ))}
