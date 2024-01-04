@@ -169,7 +169,7 @@ const Reports = ({
   );
 
   const {
-    data: { data: utms = [] } = {},
+    data: utms,
   } = useFetchUtmTags(
     buildUTMPayload(lookFilters, selectedTab),
     parseUTMLookerFilters(lookFilters, selectedTab)
@@ -230,8 +230,8 @@ const Reports = ({
   }
 
   const UTMTags = useMemo(() => {
-    if (!utms?.length) return []
-    return parseUTMTags(utms.map(item => item["filter_data.attributes"]))
+    if (!utms?.data?.length) return []
+    return parseUTMTags(utms.data.map(item => item["filter_data.attributes"]))
   }, [utms])
 
   const campaignMetricKeys = useMemo(() => {
@@ -427,14 +427,15 @@ const Reports = ({
       agencyId !== prev?.[LOOKER_FILTER_KEYS.AGENCY_ID] ||
       clientId !== prev?.[LOOKER_FILTER_KEYS.CLIENT_ID] ||
       campaignId !== prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
-      jobGroupId !== prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID];
+      jobGroupId !== prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] ||
+      selectedTab !== prev?.selectedTab;
     if (shouldClear) {
       setAdvancedFilters([]);
       setLookFilters(filters)
     } else {
       setLookFilters(lf => ({ ...lf, ...filters }))
     }
-    prevFilters.current = params;
+    prevFilters.current = { ...params, selectedTab };
     if (date) {
       if (selectedDate) return
       const [d1, d2] = date.split(" to ");
@@ -444,7 +445,7 @@ const Reports = ({
     } else {
       setSelectedDate(null)
     }
-  }, [searchParams, selectedTab, selectedDate, location.state]);
+  }, [searchParams, selectedTab, selectedDate]);
 
   useEffect(() => {
     const tab = REPORTS_TABS.find(item => item.route === location.pathname)
