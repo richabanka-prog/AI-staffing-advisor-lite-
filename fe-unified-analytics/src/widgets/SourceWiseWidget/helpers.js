@@ -45,7 +45,10 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig) => {
   return {
     chart: {
       type: "areaspline",
-      height: 300,
+      height:
+      !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
+        ? 240
+        : 300,
       marginRight: 80,
     },
     title: {

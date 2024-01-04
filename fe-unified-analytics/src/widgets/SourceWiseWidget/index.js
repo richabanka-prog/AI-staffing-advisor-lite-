@@ -23,7 +23,7 @@ import DetailedInsights from "../../components/common/DetailedInsights";
 
 import { parseMetrics, constructChartOptions, isNonJoveoNull } from "./helpers";
 import { getCurrencyKey } from "../../utils/helpers";
-import { DASHBOARD_MAP } from "../../constants/AppConstants";
+import { DASHBOARD_MAP, DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: "0",
@@ -37,6 +37,11 @@ const CUSTOM_OPTION_STYLE = {
   minWidth: "10rem",
   maxWidth: "14rem",
   width: "100%",
+};
+
+const DROPDOWN_BUTTON_STYLE = {
+  width: '100%',
+  marginTop: '1rem',
 };
 
 const VIEW_MORE_DISABLED_TEXT = [
@@ -115,6 +120,7 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
             onChange={onFilterChange}
             customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
             customOptionStyle={CUSTOM_OPTION_STYLE}
+            dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
           />
         )}
         <LegendsContainer screenWidth={uiConfig?.width}>

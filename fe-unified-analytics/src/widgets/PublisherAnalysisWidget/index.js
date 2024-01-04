@@ -29,7 +29,7 @@ import Dropdown from "../../components/common/Dropdown";
 import Tooltip from "../../components/common/Tooltip";
 import EmptyText from "../../components/common/EmptyText";
 
-import { DASHBOARD_MAP } from "../../constants/AppConstants";
+import { DASHBOARD_MAP, DEVICE_SIZES_PX } from "../../constants/AppConstants";
 import DetailedInsights from "../../components/common/DetailedInsights";
 
 variablePie(Highcharts);
@@ -37,6 +37,11 @@ variablePie(Highcharts);
 const CUSTOM_OPTION_STYLE = {
   width: "auto",
 };
+
+const DROPDOWN_BUTTON_STYLE = {
+  width: '100%',
+  marginTop: '1rem',
+}
 
 const getInitialDropdownOptions = (data, config) => {
   if (!data) {
@@ -207,6 +212,7 @@ const PublisherAnalysisWidget = ({
                   onChange={(option) => setCompareOption(option)}
                   customOptionStyle={CUSTOM_OPTION_STYLE}
                   className="Publisher__dropdown"
+                  dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
                 />
               )}
             </Filters>
@@ -229,6 +235,7 @@ const PublisherAnalysisWidget = ({
                     }
                     customOptionStyle={CUSTOM_OPTION_STYLE}
                     className="Initial__dropdown"
+                    dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
                   />
                 )}
                 {!!config?.optionSelection && !!chartOptions?.options && (
@@ -240,6 +247,7 @@ const PublisherAnalysisWidget = ({
                     onChange={(option) => setCompareOption(option)}
                     customOptionStyle={CUSTOM_OPTION_STYLE}
                     className="Publisher__dropdown"
+                    dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
                   />
                 )}
               </Filters>

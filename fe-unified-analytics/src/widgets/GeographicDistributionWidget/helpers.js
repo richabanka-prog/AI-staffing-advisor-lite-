@@ -157,8 +157,15 @@ export const constructDemographicChart = async (
     chart: {
       map: mapData,
       height:
-        !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET ? 240 : 340,
-      spacing: [32, 32, 0, 32],
+      !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE
+        ? 190
+        : !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
+        ? 240
+        : 340,
+    spacing:
+      !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
+        ? [10, 32, 0, 32]
+        : [32, 32, 0, 32],
       zoomType: "null",
       marginBottom: 50,
     },

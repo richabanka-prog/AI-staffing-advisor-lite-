@@ -22,6 +22,12 @@ import {
   TextContainer,
   LegendParentContainer
 } from "./styles";
+import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
+
+const DROPDOWN_BUTTON_STYLE = {
+  width: '100%',
+  marginTop: '1rem',
+};
 
 const TrendAnalysis = ({
   data,
@@ -78,6 +84,7 @@ const TrendAnalysis = ({
                   valueKey="display"
                   selected={trendAnalysisOption}
                   onChange={onMetricChange}
+                  dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
                 />
               )
             }

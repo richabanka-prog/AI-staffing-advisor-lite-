@@ -5,6 +5,10 @@ export const FilterContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.8rem;
+
+  @media screen and ${devices.tablet} {
+    margin-right: auto;
+  }
 `;
 
 export const MultiSelectDropdownContainer = styled.div`

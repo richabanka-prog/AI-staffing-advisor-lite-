@@ -143,8 +143,12 @@ export const constructChart = ({
   return {
     chart: {
       height:
-        !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET ? 210 : 250,
-      panning: true,
+      !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE
+      ? 180
+      : !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
+      ? 210
+      : 250,
+  panning: true,
       panKey: "shift",
       zoomType: "x",
       // marginBottom: !!config?.["xAxisKey"]?.startsWith("source_wise") ? 50 : undefined,
