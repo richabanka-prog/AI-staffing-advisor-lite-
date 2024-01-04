@@ -151,14 +151,15 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter, uiConfig })
           data,
           config.publisherTargetKey,
           "value",
-          valueKey1
+          valueKey1,
+          config
         );
         return { options, circles, legends };
       }
     }
 
     return null;
-  }, [config, data, compareOption, initialDropdownSelectedOption, currencyKey]);
+  }, [config, data, compareOption, initialDropdownSelectedOption, currencyKey, uiConfig]);
 
   const getTrimmedText = useCallback((text) => {
     if (text) {

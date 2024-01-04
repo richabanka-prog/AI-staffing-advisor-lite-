@@ -101,7 +101,7 @@ looker.plugins.visualizations.add({
     const uiConfig =
     queryResponse.applied_filters?.["publisher_analysis.pixel_config"]?.value;
 
-    console.log("uiConfig in source wise", uiConfig);    
+    console.log("uiConfig in publisher analysis", uiConfig);    
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
