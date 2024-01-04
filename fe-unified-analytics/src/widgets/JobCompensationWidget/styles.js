@@ -1,5 +1,5 @@
-import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
+import styled, { css } from "styled-components";
+import { devices, DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 export const JobCompensationContainer = styled.div`
   background: #ffffff;
@@ -38,10 +38,16 @@ export const Link = styled.a`
   right: 1rem;
   z-index: 2;
 
-  @media screen and ${devices.tablet} {
-    right: 0;
-    left: 36%;
-  }
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    css`
+      left: 50%;
+      transform: translate(-50%, -50%);
+      right: 50%;
+      width: max-content;
+      bottom: 0;
+    `}
 `;
 
 export const Text = styled.div`

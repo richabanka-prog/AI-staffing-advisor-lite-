@@ -22,7 +22,7 @@ export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
   align-items: center;
-  padding: 0.4rem 1rem 0.5rem;
+  padding: 0.4rem 1rem 0rem;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -72,9 +72,12 @@ export const Link = styled.a`
     !!props.screenWidth &&
     props.screenWidth < DEVICE_SIZES_PX.TABLET &&
     css`
-      right: 0;
-      left: 36%;
-    `}
+    left: 50%;
+    transform: translate(-50%, -50%);
+    right: 50%;
+    width: max-content;
+    bottom: 0.5rem;
+  `}
 `;
 export const HeaderRight = styled.div`
   display: flex;

@@ -12,15 +12,6 @@ export const SubheaderDataContainer = styled.div`
     overflow-x: scroll;
     scrollbar-width: thin; /* For Firefox */
     scrollbar-color: transparent transparent; /* For Firefox */
-
-    /* For WebKit browsers (Chrome, Safari) */
-    ::-webkit-scrollbar {
-      width: 6px; /* Adjust the width as needed */
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background-color: transparent; /* Hide scrollbar thumb */
-    }
   }
 `;
 

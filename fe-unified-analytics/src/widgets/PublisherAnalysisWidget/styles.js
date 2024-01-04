@@ -144,7 +144,10 @@ export const Link = styled.a`
     !!props.screenWidth &&
     props.screenWidth < DEVICE_SIZES_PX.TABLET &&
     css`
-      right: 0;
-      left: 36%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      right: 50%;
+      width: max-content;
+      bottom: 0.1rem;
     `}
 `;

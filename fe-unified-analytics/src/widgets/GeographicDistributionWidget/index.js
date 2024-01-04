@@ -175,7 +175,8 @@ const GeographicDistributionWidget = ({
               config.stateTargetKey,
               config.hcTargetKey,
               config.hcValueKey,
-              config?.viewMore
+              config?.viewMore,
+              uiConfig
             );
           }
         } else if (!!filters) {
@@ -189,7 +190,8 @@ const GeographicDistributionWidget = ({
             config.stateTargetKey,
             config.hcTargetKey,
             config.hcValueKey,
-            config?.viewMore
+            config?.viewMore,
+            uiConfig
           );
         }
         setIsLoading(false);

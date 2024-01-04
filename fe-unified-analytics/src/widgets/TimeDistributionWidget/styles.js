@@ -26,7 +26,7 @@ export const HeaderContainer = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.4rem 0rem 0.5rem 0.4rem;
+  padding: 0.4rem 0rem 0rem 0.4rem;
 `;
 export const Text = styled.span`
   font-size: 0.9rem;
@@ -47,8 +47,11 @@ export const Link = styled.a`
     !!props.screenWidth &&
     props.screenWidth < DEVICE_SIZES_PX.TABLET &&
     css`
-      right: 0;
-      left: 36%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      right: 50%;
+      width: max-content;
+      bottom: 0.5rem;
     `}
 `;
 export const Filters = styled.div`

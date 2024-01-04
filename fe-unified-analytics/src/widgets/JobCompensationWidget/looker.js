@@ -82,7 +82,7 @@ looker.plugins.visualizations.add({
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <JobCompensationWidget data={data} config={configs} onViewMore={onViewMoreLink} />
+        <JobCompensationWidget data={data} config={configs} uiConfig={uiConfig} onViewMore={onViewMoreLink} />
       </div>,
       this._textElement
     );
