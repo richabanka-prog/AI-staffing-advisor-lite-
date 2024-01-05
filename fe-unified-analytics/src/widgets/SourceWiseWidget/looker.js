@@ -79,6 +79,11 @@ looker.plugins.visualizations.add({
     }
     console.log("config in source wise", configs);
 
+    const uiConfig = null;
+      // queryResponse.applied_filters?.["entity_performance.pixel_config"]?.value;
+
+    console.log("uiConfig in source wisen", uiConfig);
+
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: '100%' }}>
@@ -87,6 +92,7 @@ looker.plugins.visualizations.add({
         <SourceWiseWidget
           data={data}
           config={configs}
+          uiConfig={uiConfig}
           onViewMore={onViewMore}
         />
       </div>,

@@ -3,31 +3,30 @@ import Highcharts from "highcharts";
 import HSMap from "highcharts/modules/map";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import {
-  isColorAxisRequired,
-  formatUAData,
-} from "../../utils/helpers";
+import { isColorAxisRequired, formatUAData } from "../../utils/helpers";
 import ChartTooltip from "../../components/common/ChartTooltip";
 import JOVEO_COUNTRIES_LIST from "../../constants/countriesList";
-import { CURRENCY_KEYS } from "../../constants/AppConstants";
+import { CURRENCY_KEYS, DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 HSMap(Highcharts);
 
 const MIN_COLOR = "#E8E8E8";
 
 const CUSTOM_MAPS = {
-  "India": "https://code.highcharts.com/mapdata/countries/in/custom/in-all-disputed.topo.json",
-  "United Kingdom": "https://code.highcharts.com/mapdata/countries/gb/custom/gb-countries.topo.json"
-}
+  India:
+    "https://code.highcharts.com/mapdata/countries/in/custom/in-all-disputed.topo.json",
+  "United Kingdom":
+    "https://code.highcharts.com/mapdata/countries/gb/custom/gb-countries.topo.json",
+};
 
 const getCountryTopoJsonLink = (country) => {
-  console.log({ country })
+  console.log({ country });
   const countryData = JOVEO_COUNTRIES_LIST.find(
     (countryData) => countryData.name === country
   );
 
   if (!!CUSTOM_MAPS[country]) {
-    return CUSTOM_MAPS[country]
+    return CUSTOM_MAPS[country];
   }
 
   const countryTopoJsonLink = `https://code.highcharts.com/mapdata/countries/${countryData.code.toLowerCase()}/${countryData.code.toLowerCase()}-all.topo.json`;
@@ -66,8 +65,7 @@ const parseDataForCountry = (
               i.properties["woe-label"] === item[stateKey].value ||
               i.properties["alt-name"] === item[stateKey].value ||
               i.properties["name"] === item[stateKey].value ||
-              i.properties["hc-key"] ===
-              item[hcTargetKey][hcValueKey]
+              i.properties["hc-key"] === item[hcTargetKey][hcValueKey]
           ).properties["hc-key"],
           value: item[targetKey][valueKey],
           color: item[targetKey][valueKey] === 0 ? MIN_COLOR : "",
@@ -88,7 +86,8 @@ export const constructDemographicChart = async (
   stateKey,
   hcTargetKey,
   hcValueKey,
-  isNormalWidget
+  isNormalWidget,
+  uiConfig
 ) => {
   const isValid =
     !!data?.length &&
@@ -134,23 +133,49 @@ export const constructDemographicChart = async (
       }
     }
     return CURRENCY_KEYS.DOLLAR;
-  })()
+  })();
 
-  const getColorAxisConfig = () => {
+  const getColorAxisConfig = (uiConfig) => {
     if (isNormalWidget) {
       return {
-        align: "left",
+        align:
+          !!uiConfig &&
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.TABLET
+            ? "center"
+            : "left",
         x: -22,
       };
     }
-    return null;
+    return {
+      align:
+        !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.TABLET
+          ? "center"
+          : "left",
+    };
   };
 
   return {
     chart: {
       map: mapData,
-      height: 340,
-      spacing: [32, 32, 0, 32],
+      height:
+        !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          ? 190
+          : !!uiConfig &&
+            !!uiConfig.width &&
+            uiConfig.width < DEVICE_SIZES_PX.TABLET
+          ? 240
+          : 340,
+      spacing:
+        !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.TABLET
+          ? [10, 32, 0, 32]
+          : [32, 32, 0, 32],
       zoomType: "null",
       marginBottom: 50,
     },
@@ -178,14 +203,19 @@ export const constructDemographicChart = async (
       floating: true,
       verticalAlign: "bottom",
       y: 0,
-      ...getColorAxisConfig(),
+      ...getColorAxisConfig(uiConfig),
     },
 
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const value = formatUAData({ value: this.point.value, currency: currencyKey, column: displayKey, type: "standard" })
+        const value = formatUAData({
+          value: this.point.value,
+          currency: currencyKey,
+          column: displayKey,
+          type: "standard",
+        });
         return renderToStaticMarkup(
           <ChartTooltip title={this.key} label={displayKey} value={value} />
         );
@@ -204,7 +234,12 @@ export const constructDemographicChart = async (
       visible: colorAxisRequired,
       labels: {
         formatter: function () {
-          return formatUAData({ value: this.value, currency: currencyKey, column: displayKey, type: "compact" });
+          return formatUAData({
+            value: this.value,
+            currency: currencyKey,
+            column: displayKey,
+            type: "compact",
+          });
         },
       },
     },

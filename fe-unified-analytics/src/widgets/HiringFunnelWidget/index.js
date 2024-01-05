@@ -28,22 +28,28 @@ import { DASHBOARD_MAP } from "../../constants/AppConstants";
 import DetailedInsights from "../../components/common/DetailedInsights";
 
 const STATS_TITLE_STYLE = {
-  overflow: 'hidden',
-  textOverflow: 'ellipsis',
-  display: '-webkit-box',
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+  display: "-webkit-box",
   WebkitLineClamp: 2,
-  WebkitBoxOrient: 'vertical',
+  WebkitBoxOrient: "vertical",
 };
 
 const VIEW_MORE_DISABLED_TEXT =
   "Kindly choose a specific client to access detailed analytics. The Hiring Funnel details cannot be merged across multiple Mojo clients or instances.";
 
-const HiringFunnelWidget = ({ data, config, onViewMore, sortOrder }) => {
+const HiringFunnelWidget = ({
+  data,
+  config,
+  onViewMore,
+  sortOrder,
+  uiConfig,
+}) => {
   const [isInfoOpen, toggleInfo] = useState(false);
 
   const chartData = useMemo(() => {
     if (!!data?.length && !!config) {
-      console.timeEnd("Hiring funnel update run")
+      console.timeEnd("Hiring funnel update run");
       const nullData = isNullData(data, config);
       if (nullData) {
         return null;
@@ -60,12 +66,12 @@ const HiringFunnelWidget = ({ data, config, onViewMore, sortOrder }) => {
     }
 
     return null;
-  }, [data, config]);
+  }, [data, config, sortOrder]);
 
   return (
     <HiringFunnelContainer>
       <TextContainer>
-        <HeaderContainer>
+        <HeaderContainer screenWidth={uiConfig?.width}>
           {!!config?.showTitle && <Title text={config.title} />}
           {!!config?.viewMore && !isNullData(data, config) && !!chartData && (
             <Link
@@ -100,7 +106,10 @@ const HiringFunnelWidget = ({ data, config, onViewMore, sortOrder }) => {
             <EmptyText />
           </EmptyContainer>
         ) : null}
-        <StatsContainer isNormalWidget={!!config?.viewMore}>
+        <StatsContainer
+          screenWidth={uiConfig?.width}
+          isNormalWidget={!!config?.viewMore}
+        >
           {!!chartData?.stats &&
             chartData.stats.map((stat, index) => (
               <Stats key={stat.title}>

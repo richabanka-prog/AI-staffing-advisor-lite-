@@ -23,6 +23,7 @@ import Loader from "../../components/common/Loader";
 import EmptyText from "../../components/common/EmptyText";
 import TabFilter from "../../components/common/TabFilter";
 import DetailedInsights from "../../components/common/DetailedInsights";
+import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: "auto",
@@ -43,12 +44,18 @@ const MORE_OPTION = {
   display: "+More",
 };
 
+const DROPDOWN_BUTTON_STYLE = {
+  width: '100%',
+  marginTop: '1rem',
+}
+
 const GeographicDistributionWidget = ({
   data,
   config,
   filters,
   onViewMore,
   onCountryChange,
+  uiConfig,
 }) => {
   const [filter, setFilter] = useState(null);
   const [chartOptions, setChartOptions] = useState(null);
@@ -138,7 +145,7 @@ const GeographicDistributionWidget = ({
   useEffect(() => {
     setChartOptions(null);
     if (!config.countryFilter) {
-      setSelectedCountry(null)
+      setSelectedCountry(null);
     }
   }, [filters?.metric, data]);
 
@@ -146,10 +153,10 @@ const GeographicDistributionWidget = ({
     if (!selectedCountry) {
       if (!!countriesList?.length && !!config) {
         const defaultCountry = getDefaultCountry(countriesList);
-        console.log("setting selected country 1", defaultCountry)
+        console.log("setting selected country 1", defaultCountry);
         setSelectedCountry(defaultCountry);
         if (config.countryFilter) {
-          console.log("setting selected country 2")
+          console.log("setting selected country 2");
           onCountryFilterChange(defaultCountry);
         }
       }
@@ -159,7 +166,7 @@ const GeographicDistributionWidget = ({
   useEffect(() => {
     let res = null;
     const get = async () => {
-      console.timeEnd("Geographic Distribution update run")
+      console.timeEnd("Geographic Distribution update run");
       try {
         setIsLoading(true);
         if (config.optionSelection) {
@@ -174,7 +181,8 @@ const GeographicDistributionWidget = ({
               config.stateTargetKey,
               config.hcTargetKey,
               config.hcValueKey,
-              config?.viewMore
+              config?.viewMore,
+              uiConfig
             );
           }
         } else if (!!filters) {
@@ -188,7 +196,8 @@ const GeographicDistributionWidget = ({
             config.stateTargetKey,
             config.hcTargetKey,
             config.hcValueKey,
-            config?.viewMore
+            config?.viewMore,
+            uiConfig
           );
         }
         setIsLoading(false);
@@ -237,12 +246,13 @@ const GeographicDistributionWidget = ({
                   ...CUSTOM_OPTION_STYLE,
                   padding: "1rem 0.8rem",
                 }}
+                dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
               />
             )}
           </CountryFilterContainer>
         )}
-      <HeaderContainer>
-        <TitleContainer>
+      <HeaderContainer screenWidth={uiConfig?.width}>
+        <TitleContainer screenWidth={uiConfig?.width}>
           {!!config?.showTitle && <Title text={config?.title || ""} />}
           {!!config?.optionSelection && (
             <Dropdown
@@ -253,10 +263,11 @@ const GeographicDistributionWidget = ({
               onChange={onFilterChange}
               customOptionStyle={CUSTOM_OPTION_STYLE}
               customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+              dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
             />
           )}
         </TitleContainer>
-        <HeaderRight>
+        <HeaderRight screenWidth={uiConfig?.width}>
           {!!config?.countrySelection &&
             (countriesList && countriesList.length > 1 ? (
               <Dropdown
@@ -267,17 +278,24 @@ const GeographicDistributionWidget = ({
                 onChange={onCountryChangeLocal}
                 customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
                 customOptionStyle={CUSTOM_OPTION_STYLE}
+                dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
               />
             ) : selectedCountry && !!selectedCountry.display ? (
               <span className="Demographic__label">
                 {selectedCountry.display}
               </span>
             ) : null)}
-          {config?.viewMore && !!chartOptions && !isLoading && !!data?.length && (
-            <Link onClick={() => onViewMore("geographicDistribution")}>
-              <DetailedInsights />
-            </Link>
-          )}
+          {config?.viewMore &&
+            !!chartOptions &&
+            !isLoading &&
+            !!data?.length && (
+              <Link
+                screenWidth={uiConfig?.width}
+                onClick={() => onViewMore("geographicDistribution")}
+              >
+                <DetailedInsights />
+              </Link>
+            )}
         </HeaderRight>
       </HeaderContainer>
       {isLoading && (

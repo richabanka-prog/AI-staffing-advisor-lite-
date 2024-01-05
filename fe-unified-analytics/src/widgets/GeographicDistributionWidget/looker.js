@@ -83,6 +83,14 @@ looker.plugins.visualizations.add({
     }
 
     console.log("filters in geographic distribution", filters)
+
+    const uiConfig = null;
+      // queryResponse.applied_filters?.[
+      //   "view_normalised_tracking_event.pixel_config"
+      // ]?.value;
+
+    console.log("uiConfig in geographic distribution", uiConfig);    
+
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
@@ -93,6 +101,7 @@ looker.plugins.visualizations.add({
           config={configs}
           filters={filters}
           onViewMore={onViewMore}
+          uiConfig={uiConfig}
           onCountryChange={onFilterChangeInViewMore}
         />
       </div>,

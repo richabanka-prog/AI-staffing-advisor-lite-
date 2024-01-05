@@ -85,12 +85,17 @@ looker.plugins.visualizations.add({
     }
     console.log("filters in compare widget", filters)
 
+    const uiConfig = null;
+    // queryResponse.applied_filters?.["job_count_and_stats.pixel_config"]?.value;
+
+    console.log("uiConfig in compare widget", uiConfig);    
+
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: '100%' }}>
         <FontStyles />
         <GlobalStyle />
-        <CompareWidget data={data} config={configs} filters={filters} onViewMore={onViewMore} />
+        <CompareWidget data={data} config={configs} filters={filters} uiConfig={uiConfig} onViewMore={onViewMore} />
       </div>,
       this._textElement
     );

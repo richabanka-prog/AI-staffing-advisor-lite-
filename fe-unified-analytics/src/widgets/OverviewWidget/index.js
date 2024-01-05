@@ -22,7 +22,7 @@ import EmptyText from "../../components/common/EmptyText";
 
 import { parseOverviewData, getStats } from "./helpers";
 
-const OverviewWidget = ({ data, config }) => {
+const OverviewWidget = ({ data, config, uiConfig }) => {
   const overviewData = useMemo(() => {
     if (!data?.length) return [];
     const stats = getStats(data);
@@ -49,7 +49,7 @@ const OverviewWidget = ({ data, config }) => {
           <OverwidgetDataContainer>
             {
               overviewData.map((item) => (
-                <Widget key={item.title}>
+                <Widget screenWidth={uiConfig?.width} key={item.title}>
                   <Span>
                     <Icon name={item.title.toLowerCase()} />
                     <WidgetRight>

@@ -78,11 +78,16 @@ looker.plugins.visualizations.add({
 
     console.log("filters in time distribution", filters)
 
+    const uiConfig = null;
+    // queryResponse.applied_filters?.["combined_view.pixel_config"]?.value;
+
+    console.log("uiConfig in time distribution", uiConfig);    
+
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <TimeDistributionWidget data={data} config={configs} filters={filters} onViewMore={onViewMore} />
+        <TimeDistributionWidget data={data} config={configs} filters={filters} uiConfig={uiConfig} onViewMore={onViewMore} />
       </div>,
       this._textElement
     );

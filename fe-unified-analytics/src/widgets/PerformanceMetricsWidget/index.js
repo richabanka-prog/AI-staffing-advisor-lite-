@@ -41,6 +41,7 @@ const PerformanceMetrics = ({
   appliedDateFilter,
   onLocalFilterChange,
   onGlobalFilterChange,
+  uiConfig
 }) => {
   const [metricOption, setMetricOption] = useState("");
   const [page, setPage] = useState(1);

@@ -98,6 +98,11 @@ looker.plugins.visualizations.add({
       console.log('updatedData', updatedData);
     }
 
+    const uiConfig = null;
+    // queryResponse.applied_filters?.["publisher_analysis.pixel_config"]?.value;
+
+    console.log("uiConfig in publisher analysis", uiConfig);    
+
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }} key={filter} >
@@ -108,6 +113,7 @@ looker.plugins.visualizations.add({
           config={filters}
           onViewMore={onViewMore}
           filter={filter}
+          uiConfig={uiConfig}
         />
       </div>,
       this._textElement
