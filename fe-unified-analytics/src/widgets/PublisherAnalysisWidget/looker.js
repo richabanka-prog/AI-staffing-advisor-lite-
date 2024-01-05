@@ -98,6 +98,11 @@ looker.plugins.visualizations.add({
       console.log('updatedData', updatedData);
     }
 
+    const uiConfig =
+    queryResponse.applied_filters?.["entity_performance.pixel_config"]?.value;
+
+    console.log("uiConfig in source wise", uiConfig);    
+
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }} key={filter} >
@@ -108,6 +113,7 @@ looker.plugins.visualizations.add({
           config={filters}
           onViewMore={onViewMore}
           filter={filter}
+          uiConfig={uiConfig}
         />
       </div>,
       this._textElement

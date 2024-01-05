@@ -27,7 +27,7 @@ import { formatNumberThousandSeparatedWithoutCurrency } from "../../utils/helper
 HighchartsAccessibility(Highcharts);
 HighchartsSankey(Highcharts);
 
-const JobCompensation = ({ data, config, onViewMore }) => {
+const JobCompensation = ({ data, config, onViewMore, uiConfig }) => {
   const totalJobsData = getCompensationData(data?.[0], JOBS);
 
   const isSalaryDataAvailable = useMemo(() => {
@@ -67,6 +67,7 @@ const JobCompensation = ({ data, config, onViewMore }) => {
         {!!config?.showTitle && <Title text={config.title} />}
         {!!config?.viewMore && !!chartOptions && !!data?.length && (
           <Link
+            screenWidth={uiConfig?.width}
             onClick={() =>
               onViewMore({
                 route: config?.viewMoreLink,

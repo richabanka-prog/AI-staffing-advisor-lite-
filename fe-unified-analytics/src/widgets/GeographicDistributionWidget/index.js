@@ -49,6 +49,7 @@ const GeographicDistributionWidget = ({
   filters,
   onViewMore,
   onCountryChange,
+  uiConfig,
 }) => {
   const [filter, setFilter] = useState(null);
   const [chartOptions, setChartOptions] = useState(null);
@@ -138,7 +139,7 @@ const GeographicDistributionWidget = ({
   useEffect(() => {
     setChartOptions(null);
     if (!config.countryFilter) {
-      setSelectedCountry(null)
+      setSelectedCountry(null);
     }
   }, [filters?.metric, data]);
 
@@ -146,10 +147,10 @@ const GeographicDistributionWidget = ({
     if (!selectedCountry) {
       if (!!countriesList?.length && !!config) {
         const defaultCountry = getDefaultCountry(countriesList);
-        console.log("setting selected country 1", defaultCountry)
+        console.log("setting selected country 1", defaultCountry);
         setSelectedCountry(defaultCountry);
         if (config.countryFilter) {
-          console.log("setting selected country 2")
+          console.log("setting selected country 2");
           onCountryFilterChange(defaultCountry);
         }
       }
@@ -159,7 +160,7 @@ const GeographicDistributionWidget = ({
   useEffect(() => {
     let res = null;
     const get = async () => {
-      console.timeEnd("Geographic Distribution update run")
+      console.timeEnd("Geographic Distribution update run");
       try {
         setIsLoading(true);
         if (config.optionSelection) {
@@ -174,7 +175,8 @@ const GeographicDistributionWidget = ({
               config.stateTargetKey,
               config.hcTargetKey,
               config.hcValueKey,
-              config?.viewMore
+              config?.viewMore,
+              uiConfig
             );
           }
         } else if (!!filters) {
@@ -188,7 +190,8 @@ const GeographicDistributionWidget = ({
             config.stateTargetKey,
             config.hcTargetKey,
             config.hcValueKey,
-            config?.viewMore
+            config?.viewMore,
+            uiConfig
           );
         }
         setIsLoading(false);
@@ -241,8 +244,8 @@ const GeographicDistributionWidget = ({
             )}
           </CountryFilterContainer>
         )}
-      <HeaderContainer>
-        <TitleContainer>
+      <HeaderContainer screenWidth={uiConfig?.width}>
+        <TitleContainer screenWidth={uiConfig?.width}>
           {!!config?.showTitle && <Title text={config?.title || ""} />}
           {!!config?.optionSelection && (
             <Dropdown
@@ -256,7 +259,7 @@ const GeographicDistributionWidget = ({
             />
           )}
         </TitleContainer>
-        <HeaderRight>
+        <HeaderRight screenWidth={uiConfig?.width}>
           {!!config?.countrySelection &&
             (countriesList && countriesList.length > 1 ? (
               <Dropdown
@@ -273,11 +276,17 @@ const GeographicDistributionWidget = ({
                 {selectedCountry.display}
               </span>
             ) : null)}
-          {config?.viewMore && !!chartOptions && !isLoading && !!data?.length && (
-            <Link onClick={() => onViewMore("geographicDistribution")}>
-              <DetailedInsights />
-            </Link>
-          )}
+          {config?.viewMore &&
+            !!chartOptions &&
+            !isLoading &&
+            !!data?.length && (
+              <Link
+                screenWidth={uiConfig?.width}
+                onClick={() => onViewMore("geographicDistribution")}
+              >
+                <DetailedInsights />
+              </Link>
+            )}
         </HeaderRight>
       </HeaderContainer>
       {isLoading && (

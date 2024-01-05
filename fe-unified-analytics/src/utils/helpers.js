@@ -1,3 +1,5 @@
+import * as Sentry from "@sentry/react";
+
 import {
   CURRENCY_KEYS,
   CURRENCY_SIGN_TO_KEY_MAP,
@@ -216,4 +218,23 @@ export const parseFilterExpressions = ({ key, matcher, value }, filterKeyMap, pa
     default:
       return escapedValue
   }
+}
+
+export const withTracing = (operation, payload) => {
+  const apiCallSpan = Sentry.startInactiveSpan({
+    name: "Looker API call",
+    op: "http",
+    description: "API call to fetch data from Looker"
+  });
+  return new Promise((resolve, reject) => {
+    operation(payload)
+      .then(res => {
+        apiCallSpan?.finish()
+        resolve(res)
+      })
+      .catch(err => {
+        apiCallSpan?.finish()
+        reject(err)
+      })
+  })
 }

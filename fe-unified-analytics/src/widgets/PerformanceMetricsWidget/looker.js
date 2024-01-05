@@ -81,6 +81,11 @@ looker.plugins.visualizations.add({
     }
     console.log("filters in performance widget", filters);
 
+    const uiConfig =
+    queryResponse.applied_filters?.["view_combined_event.pixel_config"]?.value;
+
+    console.log("uiConfig in performance widget", uiConfig);    
+
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%", padding: "0.4rem 1.5rem 0.8rem" }}>
@@ -93,6 +98,7 @@ looker.plugins.visualizations.add({
           options={filters}
           appliedFilter={sortyBy}
           appliedDateFilter={dateFilter}
+          uiConfig={uiConfig}
         />
       </div>,
       this._textElement

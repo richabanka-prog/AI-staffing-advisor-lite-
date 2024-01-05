@@ -9,7 +9,9 @@ import {
   EXPANSIONS_REPORT_ROUTE_IDENTIFIER,
   EXPANSIONS_REPORT_ROUTE,
   EVENT_REPORT_ROUTE,
-  EVENT_REPORT_ROUTE_IDENTIFIER
+  EVENT_REPORT_ROUTE_IDENTIFIER,
+  TOTAL_STATS_REPORT_ROUTE_IDENTIFIER,
+  TOTAL_STATS_REPORT_ROUTE
 } from './AppRoutes';
 
 export const CAMPAIGN_PERFORMANCE_VIEW = "entity_performance"
@@ -17,16 +19,19 @@ export const JOB_PERFORMANCE_VIEW = "job_performance"
 export const JOB_SPONSORSHIP_VIEW = "job_count_at_entity_level"
 export const EXPANSIONS_VIEW = "expansion_report"
 export const EVENT_VIEW = "ip_report"
+export const TOTAL_STATS_VIEW = "total_stats_report"
 
 export const CAMPAIGN_REPORT_TITLE = 'Campaign Performance'
 export const JOB_PERFORMANCE_REPORT_TITLE = 'Job Performance'
 export const JOB_SPONSORSHIP_REPORT_TITLE = 'Job Sponsorship'
 export const EXPANSIONS_REPORT_TITLE = 'Expansions'
 export const EVENT_REPORT_TITLE = 'Event'
+export const TOTAL_STATS_REPORT_TITLE = "Non-Joveo Stats"
 
 const JOB_PERFORMANCE_REPORT_DISABLED_TEXT = "Select the instance and client to enable the job performance report"
 const EVENT_REPORT_DISABLED_TEXT = "Select the instance and client to enable the event report"
 const EXPANSIONS_REPORT_DISABLED_TEXT = "Select the instance and client to enable the expansions report"
+const TOTAL_STATS_REPORT_DISABLED_TEXT = "Select the instance and client to enable the non-joveo stats report"
 
 export const DEVICE_TYPES = ["Mobile", "Desktop", "Unknown"]
 
@@ -81,20 +86,22 @@ export const EXPANSIONS_GLOBAL_FILTERS = {
   DATE: `${EXPANSIONS_VIEW}.event_publisher_date`
 }
 
-export const REPORT_TITLE = {
-  CAMPAIGN: CAMPAIGN_REPORT_TITLE,
-  JOB_PERFORMANCE: JOB_PERFORMANCE_REPORT_TITLE,
-  JOB_SPONSORSHIP: JOB_SPONSORSHIP_REPORT_TITLE,
-  EXPANSIONS: EXPANSIONS_REPORT_TITLE,
-  EVENT: EVENT_REPORT_TITLE
+export const TOTAL_STATS_GLOBAL_FILTERS = {
+  AGENCY_ID: `${TOTAL_STATS_VIEW}.agency_id`,
+  CLIENT_ID: `${TOTAL_STATS_VIEW}.client_id`,
+  CAMPAIGN_ID: `${TOTAL_STATS_VIEW}.campaign_id`,
+  JOB_GROUP_ID: `${TOTAL_STATS_VIEW}.job_group_id`,
+  CURRENCY_RATE: `${TOTAL_STATS_VIEW}.currency_rate`,
+  DATE: `${TOTAL_STATS_VIEW}.event_published_date`
 }
 
 export const REPORTS_TABS = [
-  { title: REPORT_TITLE.CAMPAIGN, redirect: CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: PERFORMANCE_REPORT_ROUTE },
-  { title: REPORT_TITLE.JOB_PERFORMANCE, redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: JOB_PERFORMANCE_REPORT_ROUTE, disabledText: JOB_PERFORMANCE_REPORT_DISABLED_TEXT },
-  { title: REPORT_TITLE.JOB_SPONSORSHIP, redirect: JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER, route: JOB_SPONSORSHIP_REPORT_ROUTE },
-  { title: REPORT_TITLE.EXPANSIONS, redirect: EXPANSIONS_REPORT_ROUTE_IDENTIFIER, route: EXPANSIONS_REPORT_ROUTE, disabledText: EXPANSIONS_REPORT_DISABLED_TEXT },
-  { title: REPORT_TITLE.EVENT, redirect: EVENT_REPORT_ROUTE_IDENTIFIER, route: EVENT_REPORT_ROUTE, disabledText: EVENT_REPORT_DISABLED_TEXT },
+  { title: CAMPAIGN_REPORT_TITLE, redirect: CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: PERFORMANCE_REPORT_ROUTE },
+  { title: JOB_PERFORMANCE_REPORT_TITLE, redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: JOB_PERFORMANCE_REPORT_ROUTE, disabledText: JOB_PERFORMANCE_REPORT_DISABLED_TEXT },
+  { title: JOB_SPONSORSHIP_REPORT_TITLE, redirect: JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER, route: JOB_SPONSORSHIP_REPORT_ROUTE },
+  { title: EXPANSIONS_REPORT_TITLE, redirect: EXPANSIONS_REPORT_ROUTE_IDENTIFIER, route: EXPANSIONS_REPORT_ROUTE, disabledText: EXPANSIONS_REPORT_DISABLED_TEXT },
+  { title: EVENT_REPORT_TITLE, redirect: EVENT_REPORT_ROUTE_IDENTIFIER, route: EVENT_REPORT_ROUTE, disabledText: EVENT_REPORT_DISABLED_TEXT },
+  { title: TOTAL_STATS_REPORT_TITLE, redirect: TOTAL_STATS_REPORT_ROUTE_IDENTIFIER, route: TOTAL_STATS_REPORT_ROUTE, disabledText: TOTAL_STATS_REPORT_DISABLED_TEXT }
 ]
 
 export const CAMPAIGN_PERFORMANCE_ADVANCED_FILTERS = [
@@ -130,6 +137,11 @@ export const EVENT_ADVANCED_FILTERS = [
   // { name: "Publisher name", field: `${EVENT_VIEW}.publisher_name` },
   { name: "Publisher type", field: `${EVENT_VIEW}.publisher_bid_type` },
 ];
+
+export const TOTAL_STATS_ADVANCED_FILTERS = [
+  { name: "Campaign name", field: "campaign_info.campaign_name" },
+  { name: "Job group name", field: "jg_info.job_group_name" }
+]
 
 export const CAMPAIGN_PERFORMANCE_DIMENSION_GROUPS = [
   {
@@ -401,6 +413,69 @@ export const EVENT_DIMENSION_GROUPS = [
   },
 ];
 
+export const TOTAL_STATS_DIMENSION_GROUPS = [
+  {
+    title: "Job",
+    options: [
+      { name: "Job title", key: "total_stats_report.job_title", mojoKey: "title" },
+      { name: "Req ID", key: "total_stats_report.job_ref_number", mojoKey: "refNumber" }
+    ]
+  },
+  {
+    title: "Job location(Client/Joveo)",
+    options: [
+      { name: "Job Zip", key: "total_stats_report.job_zip", mojoKey: "zip" },
+      { name: "Job City", key: "total_stats_report.job_city", mojoKey: "city" },
+      // { name: "Joveo City", key: "total_stats_report.joveo_city", mojoKey: "city" },
+      { name: "Job State", key: "total_stats_report.job_state", mojoKey: "state" },
+      // { name: "Joveo State", key: "total_stats_report.joveo_state", mojoKey: "state" },
+      { name: "Job Country", key: "total_stats_report.job_country", mojoKey: "country" },
+      // { name: "Joveo Country", key: "total_stats_report.joveo_country", mojoKey: "country" },
+    ]
+  },
+  {
+    title: "Job category",
+    options: [
+      { name: "Category", key: "total_stats_report.job_category", mojoKey: "category" },
+    ]
+  },
+  {
+    title: "Client",
+    options: [
+      { name: "Client name", key: "client_info.client_name" },
+      { name: "Client ID", key: "total_stats_report.client_id" }
+    ]
+  },
+  {
+    title: "Campaign",
+    options: [
+      { name: "Campaign name", key: "campaign_info.campaign_name" },
+      { name: "Campaign ID", key: "total_stats_report.campaign_id" }
+    ]
+  },
+  {
+    title: "Job group",
+    options: [
+      { name: "Job group name", key: "jg_info.job_group_name" },
+      { name: "Job group ID", key: "total_stats_report.job_group_id" }
+    ]
+  },
+  // {
+  //   title: "Publisher",
+  //   options: [
+  //     { name: "Publisher name", key: "total_stats_report.publisher_name" },
+  //   ]
+  // },
+  {
+    title: "Date",
+    options: [
+      { name: "Day wise", key: "total_stats_report.formated_date" },
+      { name: "Week wise", key: "total_stats_report.week" },
+      { name: "Month wise", key: "total_stats_report.month" }
+    ]
+  }
+]
+
 export const JOB_DIMENSION_OPTIONS_HOME = [
   {
     title: "Job",
@@ -569,6 +644,45 @@ export const EVENT_METRIC_GROUPS = [
       { name: "Spend", key: "ip_report.spend_converted" },
     ]
   },
+]
+
+export const TOTAL_STATS_METRIC_GROUPS = [
+  {
+    title: "Clicks",
+    options: [
+      { name: "Clicks", key: "total_stats_report.clicks" },
+      // { name: "CPC", key: "total_stats_report.CPC" },
+      // { name: "Latent clicks", key: "total_stats_report.latent_clicks" },
+      // { name: "Foreign clicks", key: "total_stats_report.foreign_clicks" },
+      { name: "Bot clicks", key: "total_stats_report.bot_clicks" },
+      // { name: "Duplicate clicks", key: "total_stats_report.duplicate_clicks" },
+    ]
+  },
+  {
+    title: "Applies",
+    options: [
+      { name: "Applies", key: "total_stats_report.applies" },
+      // { name: "CPA", key: "total_stats_report.CPA" },
+      { name: "CTA", key: "total_stats_report.CTA" },
+      { name: "Apply starts", key: "total_stats_report.apply_starts" },
+      // { name: "Average Apply Time (Minute)", key: "total_stats_report.avg_apply_duration" },
+    ]
+  },
+  // {
+  //   title: "Spend",
+  //   options: [
+  //     { name: "Spend", key: "total_stats_report.spend_converted" },
+  //   ]
+  // },
+  {
+    title: "Hires",
+    options: [
+      { name: "Hires", key: "total_stats_report.hires" },
+      // { name: "CPH", key: "total_stats_report.CPH" },
+      { name: "ATH", key: "total_stats_report.ATH" },
+      // { name: "Avg. Time to Hire (Days)", key: "total_stats_report.avg_time_to_hire" }
+    ]
+  }
 ]
 
 export const CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS = {
@@ -754,6 +868,28 @@ export const EVENT_COLUMN_DEFAULTS = {
   metrics: [{ name: "Spend", key: "ip_report.spend_converted" }],
 };
 
+export const TOTAL_STATS_COLUMN_DEFAULTS = {
+  dimensions: [
+    {
+      title: "Job",
+      options: [
+        { name: "Job title", key: "total_stats_report.job_title", mojoKey: "title" },
+        { name: "Req ID", key: "total_stats_report.job_ref_number", mojoKey: "refNumber" }
+      ]
+    },
+  ],
+  metrics: [
+    { name: "Clicks", key: "total_stats_report.clicks" },
+    { name: "CPC", key: "total_stats_report.CPC" },
+    { name: "Applies", key: "total_stats_report.applies" },
+    { name: "CPA", key: "total_stats_report.CPA" },
+    { name: "CTA", key: "total_stats_report.CTA" },
+    { name: "Spend", key: "total_stats_report.spend_converted" },
+    { name: "Hires", key: "total_stats_report.hires" },
+    { name: "CPH", key: "total_stats_report.CPH" }
+  ]
+}
+
 export const REPORTS_CONFIG_MAP = {
   [CAMPAIGN_REPORT_TITLE]: {
     VIEW: CAMPAIGN_PERFORMANCE_VIEW,
@@ -823,5 +959,21 @@ export const REPORTS_CONFIG_MAP = {
     ADDITIONAL_ADVANCED_FILTERS: true,
     SORTS: [`${EVENT_VIEW}.event_timestamp_time desc`],
     JOB_ADDITIONAL_NODE_INDEX: 1
-  }
+  },
+  [TOTAL_STATS_REPORT_TITLE]: {
+    VIEW: TOTAL_STATS_VIEW,
+    GLOBAL_FILTERS: TOTAL_STATS_GLOBAL_FILTERS,
+    DEFAULT_COLUMNS: TOTAL_STATS_COLUMN_DEFAULTS,
+    BASE_ADVANCED_FILTERS: TOTAL_STATS_ADVANCED_FILTERS,
+    DIMENSIONS: TOTAL_STATS_DIMENSION_GROUPS,
+    METRICS: TOTAL_STATS_METRIC_GROUPS,
+    PREFIX: `${TOTAL_STATS_VIEW}.cif`,
+    JOB_NODES_LOCATION: 3,
+    ADDITIONAL_FIELDS_IN_DOWNLOAD: [`${TOTAL_STATS_VIEW}.currency`],
+    ADDITIONAL_FIELDS_IN_API: [`${TOTAL_STATS_VIEW}.currency`],
+    ADDITIONAL_ADVANCED_FILTERS: true,
+    SORTS: [`${TOTAL_STATS_VIEW}.clicks desc`, `${TOTAL_STATS_VIEW}.spend_converted desc`],
+    JOB_ADDITIONAL_NODE_INDEX: 3,
+    UTM_TAGS_LOCATION: 4
+  },
 }
