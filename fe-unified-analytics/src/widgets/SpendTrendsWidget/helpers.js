@@ -43,7 +43,7 @@ const getCurrentSpendData = (spendTrendData, config) => {
   for (let i = 0; i < spendTrendData.length; i++) {
     if (
       spendTrendData[i][config.identifierTargetKey]?.[
-        config.identifierValueKey
+      config.identifierValueKey
       ] !== 0
     ) {
       break;
@@ -197,40 +197,39 @@ export const constructChart = (data, config, extremes) => {
       },
       plotLines: !!config?.shouldDisplayBudget
         ? [
-            {
-              color: "#656565",
-              value: Number(budgetCap),
-              width: 2,
-            },
-          ]
+          {
+            color: "#656565",
+            value: Number(budgetCap),
+            width: 2,
+          },
+        ]
         : null,
       plotBands: !!config?.shouldDisplayBudget
         ? [
-            {
-              color: "rgba(210, 214, 220, 0.3)",
-              from: !!budgetCap ? budgetCap : Number.MAX_SAFE_INTEGER,
-              to: Number.MAX_SAFE_INTEGER,
-              zIndex: 4,
-              label: {
-                text: !!budgetCap
-                  ? "Max Budget " +
-                    formatNumberThousandSeparated(
-                      budgetCap,
-                      currencyKey,
-                      "compact"
-                    )
-                  : "",
-                align: "left",
-                style: {
-                  color: "#252F3F",
-                  fontWeight: "500",
-                  fontSize: "0.8rem",
-                  lineHeight: "1rem",
-                  marginLeft: "0.5rem",
-                },
+          {
+            color: "rgba(210, 214, 220, 0.3)",
+            from: !!budgetCap ? budgetCap : Number.MAX_SAFE_INTEGER,
+            to: Number.MAX_SAFE_INTEGER,
+            zIndex: 4,
+            label: {
+              text: !!budgetCap
+                ? "Max Budget " +
+                formatNumberThousandSeparated(
+                  budgetCap,
+                  currencyKey,
+                  "compact"
+                )
+                : "",
+              align: "left",
+              style: {
+                color: "#252F3F",
+                fontWeight: "500",
+                fontSize: "0.8rem",
+                lineHeight: "1rem",
+                marginLeft: "0.5rem",
               },
             },
-          ]
+          }]
         : null,
       minPadding: 0,
       maxPadding: 0,

@@ -16,7 +16,7 @@ import EmptyText from "../../components/common/EmptyText";
 
 import { constructChart, getMaxValue, getBudgetCap, LEGENDS } from "./helpers";
 
-const SpendTrends = ({ data, config }) => {
+const SpendTrends = ({ data, config, uiConfig }) => {
   const [extremeValues, setExtremeValues] = useState(null);
 
   const chartOptions = useMemo(() => {
@@ -26,6 +26,10 @@ const SpendTrends = ({ data, config }) => {
     }
     return null;
   }, [data, config, extremeValues]);
+
+  console.log('screen', window.screen)
+
+  console.log('screen', window.screen)
 
   useEffect(() => {
     if (!!data?.length && !!config) {
@@ -64,19 +68,63 @@ const SpendTrends = ({ data, config }) => {
     }
   }, [chartOptions]);
 
+  useEffect(() => {
+    if (chartOptions) {
+      const chart = Highcharts.charts[0];
+      if (!!chart) {
+        const spendSeries = chart.series.find(
+          (series) => series.name === "Predicted Spend"
+        );
+        const pointIndexToChange = 0;
+        const newMarkerOptions = {
+          fillColor: "#6D78D8",
+          symbol: "circle",
+        };
+
+        if (spendSeries?.data?.length) {
+          spendSeries.data[pointIndexToChange].update({
+            marker: newMarkerOptions,
+          });
+        }
+      }
+    }
+  }, [chartOptions]);
+
+  useEffect(() => {
+    if (chartOptions) {
+      const chart = Highcharts.charts[0];
+      if (!!chart) {
+        const spendSeries = chart.series.find(
+          (series) => series.name === "Predicted Spend"
+        );
+        const pointIndexToChange = 0;
+        const newMarkerOptions = {
+          fillColor: "#6D78D8",
+          symbol: "circle",
+        };
+
+        if (spendSeries?.data?.length) {
+          spendSeries.data[pointIndexToChange].update({
+            marker: newMarkerOptions,
+          });
+        }
+      }
+    }
+  }, [chartOptions]);
+
   return (
     <SpendTrendsWidgetContainer>
-      <SpendTrendsHeaderContainer>
+      <SpendTrendsHeaderContainer screenWidth={uiConfig?.width}>
         {config?.showTitle && (
           <SpendTrendsHeaderTitle>{config?.title}</SpendTrendsHeaderTitle>
         )}
-        <LegendsContainer>
+        <LegendsContainer screenWidth={uiConfig?.width}>
           {LEGENDS.map((legend) => (
             <div key={legend.title}>
               <SpendTrendsHeaderLegend>
                 &nbsp;&nbsp;&nbsp;&nbsp;
                 <Icon>{legend.imageSrc}</Icon>
-                &nbsp;&nbsp; {legend.title}
+                &nbsp;&nbsp; <span>{legend.title}</span>
               </SpendTrendsHeaderLegend>
             </div>
           ))}

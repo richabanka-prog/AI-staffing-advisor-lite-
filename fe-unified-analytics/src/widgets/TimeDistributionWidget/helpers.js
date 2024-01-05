@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../components/common/ChartTooltip";
 
 import { formatUAData, isColorAxisRequired } from "../../utils/helpers";
-import { CURRENCY_KEYS } from "../../constants/AppConstants"
+import { CURRENCY_KEYS, DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 Heat(Highcharts);
 
@@ -45,8 +45,10 @@ const parseTimeChartData = (data, config, targetKey, valueKey) => {
     const timeIndex = TIME_SLOTS.findIndex((slot) => slot === timeStart);
     const target = item[targetKey];
     for (let [day, value] of Object.entries(target)) {
-      const dayIndex = DAY_SLOTS.findIndex((slot) => day.toLocaleLowerCase().startsWith(slot.toLocaleLowerCase()));
-      const targetValue = value[valueKey] || 0
+      const dayIndex = DAY_SLOTS.findIndex((slot) =>
+        day.toLocaleLowerCase().startsWith(slot.toLocaleLowerCase())
+      );
+      const targetValue = value[valueKey] || 0;
       const slotIndex = dayIndex * TIME_SLOTS.length + timeIndex;
       timeSlots[slotIndex].value += targetValue;
       timeSlots[slotIndex].color =
@@ -62,7 +64,8 @@ export const constructTimeChart = (
   targetKey,
   valueKey,
   display,
-  isNormalWidget
+  isNormalWidget,
+  uiConfig
 ) => {
   const timeSlots = parseTimeChartData(data, config, targetKey, valueKey);
   const colorAxisRequired = isColorAxisRequired(timeSlots);
@@ -81,16 +84,24 @@ export const constructTimeChart = (
       }
     }
     return CURRENCY_KEYS.DOLLAR;
-  })()
+  })();
 
-  const getColorAxisConfig = () => {
+  const getColorAxisConfig = (uiConfig) => {
     if (isNormalWidget) {
       return {
-        align: "left",
+        align:
+          uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
+            ? "center"
+            : "left",
         x: -30,
       };
     }
-    return null;
+    return {
+      align:
+        uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
+          ? "center"
+          : "left",
+    };
   };
 
   return {
@@ -125,7 +136,7 @@ export const constructTimeChart = (
       floating: true,
       verticalAlign: "bottom",
       y: 0,
-      ...getColorAxisConfig(),
+      ...getColorAxisConfig(uiConfig),
     },
     tooltip: {
       useHTML: true,
@@ -133,7 +144,12 @@ export const constructTimeChart = (
       formatter: function () {
         const day = getPointCategoryName(this.point, "x");
         const time = getPointCategoryName(this.point, "y");
-        const value = formatUAData({ value: this.point.value, currency: currencyKey, column: displayKey, type: "standard" });
+        const value = formatUAData({
+          value: this.point.value,
+          currency: currencyKey,
+          column: displayKey,
+          type: "standard",
+        });
         return renderToStaticMarkup(
           <ChartTooltip
             title={`${day} at ${time}`}
@@ -156,7 +172,12 @@ export const constructTimeChart = (
       tickAmount: 3,
       labels: {
         formatter: function () {
-          return formatUAData({ value: this.value, currency: currencyKey, column: displayKey, type: "compact" });
+          return formatUAData({
+            value: this.value,
+            currency: currencyKey,
+            column: displayKey,
+            type: "compact",
+          });
         },
       },
     },

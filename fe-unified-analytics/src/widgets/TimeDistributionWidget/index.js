@@ -23,17 +23,29 @@ import DetailedInsights from "../../components/common/DetailedInsights";
 import Icon from "../../components/common/Icon";
 
 import { constructTimeChart } from "./helpers";
+import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 const CUSTOM_OPTION_STYLE = {
   width: "auto",
 };
+
+const CUSTOM_OPTIONS_CONTAINER_STYLE = {
+  marginTop: "1rem",
+};
+
 const INDEED_CALLOUT_TEXT = [
   "The results exclude data from",
   " Indeed",
   ", as Indeed does not provide us with statistics at the required granularity.",
 ];
 
-const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
+const TimeDistributionWidget = ({
+  data,
+  config,
+  filters,
+  uiConfig,
+  onViewMore,
+}) => {
   const [timeFilter, setTimeFilter] = useState(null);
   const [isInfoHovering, toggleHovering] = useState(false);
   const [isGlobeHovering, toggleGlobeHovering] = useState(false);
@@ -54,7 +66,8 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
           timeFilter.targetKey,
           timeFilter.valueKey,
           timeFilter.display,
-          config?.viewMore
+          config?.viewMore,
+          uiConfig
         );
       } else if (!config.optionSelection && !!filters) {
         return constructTimeChart(
@@ -63,7 +76,8 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
           config.metricTargetKey,
           config.metricValueKey,
           filters,
-          config?.viewMore
+          config?.viewMore,
+          uiConfig
         );
       }
     }
@@ -78,7 +92,7 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
   return (
     <TimeDistributionContainer>
       <HeaderContainer>
-        <Filters>
+        <Filters screenWidth={uiConfig?.width}>
           {!!config?.showTitle && (
             <TitleContainer>
               <Title text={config?.title || ""} />
@@ -107,6 +121,11 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
               selected={timeFilter}
               onChange={onFilterChange}
               customOptionStyle={CUSTOM_OPTION_STYLE}
+              customOptionsContainerStyle={
+                !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
+                  ? CUSTOM_OPTIONS_CONTAINER_STYLE
+                  : null
+              }
             />
           )}
         </Filters>
@@ -127,7 +146,10 @@ const TimeDistributionWidget = ({ data, config, filters, onViewMore }) => {
           )}
         </GlobeIconContainer>
         {config?.viewMore && !!timeChartOptions && (
-          <Link onClick={() => onViewMore("timeDistribution")}>
+          <Link
+            screenWidth={uiConfig?.width}
+            onClick={() => onViewMore("timeDistribution")}
+          >
             <DetailedInsights />
           </Link>
         )}

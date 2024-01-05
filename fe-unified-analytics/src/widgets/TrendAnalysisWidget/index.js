@@ -26,7 +26,8 @@ import {
 const TrendAnalysis = ({
   data,
   config,
-  filters
+  filters,
+  uiConfig
 }) => {
   const [trendAnalysisOption, setTrendAnalysisOption] = useState(null);
 
@@ -63,8 +64,8 @@ const TrendAnalysis = ({
   return (
     <TrendsAnalysisContainer>
       <TextContainer>
-        <HeaderContainer>
-          <HeaderLeft>
+        <HeaderContainer screenWidth={uiConfig?.width}>
+          <HeaderLeft screenWidth={uiConfig?.width}>
             {
               config?.showTitle && <Title text={config?.title} />
             }
@@ -80,11 +81,11 @@ const TrendAnalysis = ({
               )
             }
           </HeaderLeft>
-          <HeaderRight>
+          <HeaderRight screenWidth={uiConfig?.width}>
             <Text>
-              <LegendParentContainer>
-                {getCurrentDateLegend(filters)}
-                {getCompareDateLegend(filters)}
+              <LegendParentContainer screenWidth={uiConfig?.width}>
+                {getCurrentDateLegend(filters, uiConfig)}
+                {getCompareDateLegend(filters, uiConfig)}
               </LegendParentContainer>
             </Text>
           </HeaderRight>

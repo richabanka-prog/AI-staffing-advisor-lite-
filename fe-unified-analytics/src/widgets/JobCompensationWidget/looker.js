@@ -72,12 +72,17 @@ looker.plugins.visualizations.add({
 
     console.log('queryResponse job compensation', queryResponse);
 
+    const uiConfig =
+    queryResponse.applied_filters?.["hiring_funnel.pixel_config"]?.value;
+
+    console.log("uiConfig in job compensation", uiConfig);    
+
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <JobCompensationWidget data={data} config={configs} onViewMore={onViewMoreLink} />
+        <JobCompensationWidget data={data} config={configs} uiConfig={uiConfig} onViewMore={onViewMoreLink} />
       </div>,
       this._textElement
     );

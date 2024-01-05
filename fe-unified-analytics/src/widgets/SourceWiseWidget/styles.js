@@ -1,5 +1,5 @@
-import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
+import styled, { css } from "styled-components";
+import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 export const SourceWiseContainer = styled.div`
   background: #ffffff;
@@ -25,9 +25,12 @@ export const HeaderContainer = styled.div`
   padding: 0.9rem 1rem 1rem;
   box-sizing: border-box;
 
-  // @media screen and ${devices.tablet} {
-  //   display: block;
-  // }
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    css`
+      display: block;
+    `}
 `;
 
 export const LegendsContainer = styled.div`
@@ -39,10 +42,16 @@ export const LegendsContainer = styled.div`
   left: 1rem;
   bottom: 1rem;
 
-  // @media screen and ${devices.tablet} {
-  //   left: 36%;
-  //   bottom: 3rem;
-  // }
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    css`
+      left: 50%;
+      transform: translate(-50%, -50%);
+      right: 50%;
+      width: max-content;
+      bottom: 0.5rem;
+    `}
 `;
 
 export const LegendContainer = styled.div`
@@ -74,9 +83,16 @@ export const Link = styled.a`
   right: 1rem;
   z-index: 2;
 
-  // @media screen and ${devices.tablet} {
-  //   left: 36%;
-  // }
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    css`
+      left: 50%;
+      transform: translate(-50%, -50%);
+      right: 50%;
+      width: max-content;
+      bottom: 0.5rem;
+    `}
 `;
 export const InfoContainer = styled.div`
   border: 1px solid #e2e8f0;

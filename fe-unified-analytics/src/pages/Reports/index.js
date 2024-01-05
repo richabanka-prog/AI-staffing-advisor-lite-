@@ -40,6 +40,7 @@ import JobPerformanceReport from './JobPerformance';
 import JobSponsorshipReport from './JobSponsorship';
 import Expansions from './Expansions';
 import EventReport from './Event';
+import TotalStatsReport from './TotalStats';
 
 import {
   JOB_PERFORMANCE_REPORT_TITLE,
@@ -51,7 +52,9 @@ import {
   REPORTS_TABS,
   REPORTS_CONFIG_MAP,
   CAMPAIGN_PERFORMANCE_VIEW,
-  JOB_PERFORMANCE_VIEW
+  JOB_PERFORMANCE_VIEW,
+  TOTAL_STATS_REPORT_TITLE,
+  TOTAL_STATS_VIEW
 } from "../../constants/ReportsConstants"
 
 import {
@@ -65,7 +68,8 @@ import {
   CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
   JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER,
   EXPANSIONS_REPORT_ROUTE_IDENTIFIER,
-  EVENT_REPORT_ROUTE_IDENTIFIER
+  EVENT_REPORT_ROUTE_IDENTIFIER,
+  TOTAL_STATS_REPORT_ROUTE_IDENTIFIER
 } from '../../constants/AppRoutes';
 import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
 import {
@@ -74,18 +78,23 @@ import {
   getBaseAdvancedFilterOptions,
   getLookerFiltersFromParams,
   downloadCSV,
-  getDimensionFilters
+  getDimensionFilters,
+  parseUTMTags
 } from './helpers';
 import {
   useFetchCampaignPerformanceMetrics,
   useFetchJobPerformanceMetrics,
   useFetchExpansionsMetrics,
-  useFetchCIFFields
+  useFetchCIFFields,
+  useFetchTotalStatsMetrics,
+  useFetchUtmTags
 } from "../../api/reports"
 import {
   buildMetricPayload,
   parseLookerFiltersForMetrics,
-  buildPayloadForDownload
+  buildPayloadForDownload,
+  buildUTMPayload,
+  parseUTMLookerFilters
 } from "./apiHelpers"
 
 const getDownloadButtonText = (isDownloadingReport) => {
@@ -152,6 +161,21 @@ const Reports = ({
   );
 
   const {
+    data: { data: totalStatsMetrics = [] } = {},
+    isLoading: isTotalStatsMetricsLoading,
+  } = useFetchTotalStatsMetrics(
+    buildMetricPayload(lookFilters, TOTAL_STATS_REPORT_TITLE),
+    parseLookerFiltersForMetrics(lookFilters, TOTAL_STATS_REPORT_TITLE)
+  );
+
+  const {
+    data: utms,
+  } = useFetchUtmTags(
+    buildUTMPayload(lookFilters, selectedTab),
+    parseUTMLookerFilters(lookFilters, selectedTab)
+  );
+
+  const {
     data: { data: { fields: cifFields } = {} } = {},
   } = useFetchCIFFields(Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
@@ -205,6 +229,11 @@ const Reports = ({
     })
   }
 
+  const UTMTags = useMemo(() => {
+    if (!utms?.data?.length) return []
+    return parseUTMTags(utms.data.map(item => item["filter_data.attributes"]))
+  }, [utms])
+
   const campaignMetricKeys = useMemo(() => {
     const parseKey = `${CAMPAIGN_PERFORMANCE_VIEW}.conversion_type`
     const typeKey = `${CAMPAIGN_PERFORMANCE_VIEW}.conversion`
@@ -231,14 +260,21 @@ const Reports = ({
     return parseMetrics([], '', '', EVENT_REPORT_TITLE)
   }, [])
 
+  const totalStatsMetricKeys = useMemo(() => {
+    const parseKey = `${TOTAL_STATS_VIEW}.conversion_type`
+    const typeKey = `${TOTAL_STATS_VIEW}.conversion`
+    return parseMetrics(totalStatsMetrics, parseKey, typeKey, TOTAL_STATS_REPORT_TITLE)
+  }, [totalStatsMetrics])
+
   const getColumnMetrics = useCallback(() => {
     if (selectedTab === CAMPAIGN_REPORT_TITLE) return campaignMetricKeys;
     if (selectedTab === JOB_PERFORMANCE_REPORT_TITLE) return jobPerformanceMetricKeys;
     if (selectedTab === JOB_SPONSORSHIP_REPORT_TITLE) return jobSponsorshipMetricKeys;
     if (selectedTab === EXPANSIONS_REPORT_TITLE) return expansionsMetricKeys;
     if (selectedTab === EVENT_REPORT_TITLE) return eventMetricKeys;
+    if (selectedTab === TOTAL_STATS_REPORT_TITLE) return totalStatsMetricKeys
     return campaignMetricKeys;
-  }, [selectedTab, campaignMetricKeys, jobPerformanceMetricKeys, expansionsMetricKeys, eventMetricKeys])
+  }, [selectedTab, campaignMetricKeys, jobPerformanceMetricKeys, expansionsMetricKeys, eventMetricKeys, totalStatsMetricKeys])
 
   const dimensions = useMemo(() => {
     if (!selectedTab) return null
@@ -259,11 +295,22 @@ const Reports = ({
         dimensions = [...dimensions.slice(0, config.JOB_NODES_LOCATION), jobAdditonalFields, ...dimensions.slice(config.JOB_NODES_LOCATION)]
       }
     }
+    if (config.UTM_TAGS_LOCATION && UTMTags?.length) {
+      const utmTags = UTMTags.map(item => ({
+        name: item.name,
+        key: item.filterKey,
+      }))
+      const utms = {
+        title: "UTM tags",
+        options: utmTags
+      }
+      dimensions = [...dimensions.slice(0, config.UTM_TAGS_LOCATION), utms, ...dimensions.slice(config.UTM_TAGS_LOCATION)]
+    }
     if (showPublisherFilter) {
       return dimensions
     }
     return dimensions.filter(dimensionOption => dimensionOption.title.toLowerCase() !== 'publisher')
-  }, [selectedTab, showPublisherFilter, cifFields])
+  }, [selectedTab, showPublisherFilter, cifFields, UTMTags])
 
   const columnsSelected = useMemo(() => {
     const metricKeys = getColumnMetrics()
@@ -318,6 +365,20 @@ const Reports = ({
     if (!config.ADDITIONAL_ADVANCED_FILTERS || !dimensions?.length) {
       return jobFilters
     }
+    if (config.UTM_TAGS_LOCATION && UTMTags?.length) {
+      jobFilters = [
+        ...jobFilters,
+        ...UTMTags.map(item => ({
+          key: item.filterKey,
+          name: item.name,
+          enabled: true,
+          field: item.filterKey,
+          filter: item.filterKey,
+          parseKey: item.name,
+          suggestionsEnabled: false
+        }))
+      ]
+    }
     if (config.DIMENSIONS) {
       jobFilters = [
         ...jobFilters,
@@ -348,7 +409,7 @@ const Reports = ({
     }
 
     return jobFilters
-  }, [showPublisherFilter, dimensions, cifFields, selectedTab])
+  }, [showPublisherFilter, dimensions, cifFields, selectedTab, UTMTags])
 
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
@@ -366,14 +427,15 @@ const Reports = ({
       agencyId !== prev?.[LOOKER_FILTER_KEYS.AGENCY_ID] ||
       clientId !== prev?.[LOOKER_FILTER_KEYS.CLIENT_ID] ||
       campaignId !== prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
-      jobGroupId !== prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID];
+      jobGroupId !== prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] ||
+      selectedTab !== prev?.selectedTab;
     if (shouldClear) {
       setAdvancedFilters([]);
       setLookFilters(filters)
     } else {
       setLookFilters(lf => ({ ...lf, ...filters }))
     }
-    prevFilters.current = params;
+    prevFilters.current = { ...params, selectedTab };
     if (date) {
       if (selectedDate) return
       const [d1, d2] = date.split(" to ");
@@ -393,6 +455,7 @@ const Reports = ({
       toSet === JOB_PERFORMANCE_REPORT_TITLE
       || toSet === EXPANSIONS_REPORT_TITLE
       || toSet === EVENT_REPORT_TITLE
+      || toSet === TOTAL_STATS_REPORT_TITLE
     ) {
       const params = Object.fromEntries([...searchParams]);
       const {
@@ -456,19 +519,11 @@ const Reports = ({
 
   const columnSelectionEnabled = selectedTab !== JOB_SPONSORSHIP_REPORT_TITLE
 
-  console.log({ advancedFilterOptions })
-
   return (
     <ReportsContainer>
       <TabContainer>
         <Tab
-          options={[
-            REPORTS_TABS[0],
-            { ...REPORTS_TABS[1], disabled: isClientReportsDisabled },
-            { ...REPORTS_TABS[2] },
-            { ...REPORTS_TABS[3], disabled: isClientReportsDisabled },
-            { ...REPORTS_TABS[4], disabled: isClientReportsDisabled }
-          ]}
+          options={REPORTS_TABS.map(item => !!item.disabledText ? { ...item, disabled: isClientReportsDisabled } : item)}
           selected={selectedTab}
           onTabChange={setSelectedTab}
         />
@@ -567,6 +622,18 @@ const Reports = ({
                 onDownload={handleReportDownload}
               />
             } />
+            <Route path={TOTAL_STATS_REPORT_ROUTE_IDENTIFIER} element={
+              <TotalStatsReport
+                lookFilters={lookFilters}
+                advancedFilters={advancedFilterOptions}
+                columnSelections={colselections}
+                pinnedColumns={pinnedColumns}
+                isDownloading={isDownloadingReport}
+                onPinnedColumnsChange={setPinnedColumns}
+                onLoad={toggleLoading}
+                onDownload={handleReportDownload}
+              />
+            } />
             <Route
               path="/"
               exact
@@ -589,6 +656,7 @@ const Reports = ({
               selectedTab === CAMPAIGN_REPORT_TITLE && !isCampaignMetricsLoading)
               || (selectedTab === JOB_PERFORMANCE_REPORT_TITLE && !isJobPerformanceMetricsLoading)
               || (selectedTab === EXPANSIONS_REPORT_TITLE && !isexpansionMetricsLoading)
+              || (selectedTab === TOTAL_STATS_REPORT_TITLE && !isTotalStatsMetricsLoading)
             ) && (
               <Outlet />
             )

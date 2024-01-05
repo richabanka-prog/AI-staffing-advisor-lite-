@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { LookerEmbedSDK } from "@looker/embed-sdk";
+import * as Sentry from "@sentry/react";
 
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 
@@ -45,6 +46,7 @@ const EmbeddedDashboard = ({
     if (!!embedURL && !inInit && !dashboard) {
       console.log("Initialising dashboard with embed url", embedURL, inInit, dashboard);
       toggleInInit(true)
+      let dbLoadSpan
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithUrl(embedURL)
         .appendTo(document.getElementById(id))
@@ -54,11 +56,17 @@ const EmbeddedDashboard = ({
           updateStatus("#dashboard-state", "Running");
           onDbLoad(true)
           toggleInInit(false)
+          dbLoadSpan = Sentry.startInactiveSpan({
+            name: "Dashboard query",
+            op: "ui.render",
+            description: "Dashboard query run"
+          });
         })
         .on("dashboard:run:complete", () => {
           console.log("Dashboard run complete");
           updateStatus("#dashboard-state", "Done");
           onDbLoad(false)
+          dbLoadSpan?.finish()
         })
         .on("dashboard:edit:start", () => {
           console.log("Dashboard edit started");
@@ -95,9 +103,15 @@ const EmbeddedDashboard = ({
     if (lookerFilter?.dashboardId && dashboard && shouldDashboardChange(lookerFilter.dashboardId, previousDashboard.current)) {
       console.log("Dashboard update", lookerFilter, previousDashboard.current);
       onDbLoad(true)
-      console.log("Updating dashboard filters", { ...lookerFilter });
+      console.log("Updating dashboard filters", {
+        ...lookerFilter,
+        pixelConfig: {
+          width: window.innerWidth,
+        },
+      });
       previousDashboard.current = lookerFilter.dashboardId
       document.getElementById(id).innerHTML = "";
+      let dbUpdateSpan
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithId(lookerFilter.dashboardId)
         .appendTo(document.getElementById(id))
@@ -106,12 +120,17 @@ const EmbeddedDashboard = ({
           console.log("Dashboard run started during update")
           updateStatus("#dashboard-state", "Running")
           onDbLoad(true)
-        }
-        )
+          dbUpdateSpan = Sentry.startInactiveSpan({
+            name: "Dashboard query",
+            op: "ui.render",
+            description: "Dashboard query run"
+          });
+        })
         .on("dashboard:run:complete", () => {
           console.log("Dashboard loaded during update");
           updateStatus("#dashboard-state", "Done");
           onDbLoad(false)
+          dbUpdateSpan?.finish()
         })
         .on("dashboard:edit:start", () =>
           updateStatus("#dashboard-state", "Editing")
@@ -125,7 +144,14 @@ const EmbeddedDashboard = ({
         .on("dashboard:delete:complete", () =>
           updateStatus("#dashboard-state", "Deleted")
         )
-        .withFilters(getLookerFilteWithoutDashboardId({ ...lookerFilter }))
+        .withFilters(
+          getLookerFilteWithoutDashboardId({
+            ...lookerFilter,
+            pixelConfig: {
+              width: window.innerWidth,
+            },
+          })
+        )
         .build()
         .connect()
         .then(setupDashboard)
@@ -143,9 +169,17 @@ const EmbeddedDashboard = ({
           combined[item] = ""
         }
       })
-      console.log("Updating filters", combined)
+      console.log("Updating filters", {
+        ...combined,
+        pixelConfig: {
+          width: window.innerWidth,
+        },
+      });
       dashboard.updateFilters({
         ...combined,
+        pixelConfig: {
+          width: window.innerWidth,
+        },
       });
       dashboard.run();
       previousLocalFilters.current = { ...combined }

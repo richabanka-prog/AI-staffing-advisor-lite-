@@ -1000,7 +1000,7 @@ export const JOB_COMPENSATION_TABLE_CONFIG = {
     },
     {
       title: "Difference from median",
-      dataTargetKey: "difference_from_median",
+      dataTargetKey: "inbound_norm_jobs.difference_from_median",
       dataValueKey: "rendered",
       type: "compensationDifference"
     },
@@ -1435,6 +1435,12 @@ export const VIEW_ADVANCEDFILTERS_MAP = {
   [CAMPAIGN_PERFORMANCE_VIEW]: CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS,
   [JOB_PERFORMANCE_VIEW]: JOB_PERFORMANCE_GLOBAL_FILTERS,
   [HOME_DASHBOARD_VIEW]: GLOBAL_FILTERS_SUGGESTIONS_MAP
+}
+
+export const DEVICE_SIZES_PX = {
+  MOBILE: 480,
+  TABLET: 1024,
+  DESKTOP: 2560,
 }
 
 const sizes = {
