@@ -37,6 +37,10 @@ export const DropdownButton = styled.button`
   line-height: 20px;
   border: none;
   background: transparent;
+
+  @media screen and ${devices.tablet} {
+    margin-left: 2rem 
+  }
 `;
 
 export const DropdownSearch = styled.div`
