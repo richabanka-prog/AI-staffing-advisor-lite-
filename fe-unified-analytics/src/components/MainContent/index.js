@@ -86,7 +86,7 @@ function MainContent({
         ...item,
         key: item.name,
         filter: item.field,
-        suggestionsEnabled: false
+        suggestionsEnabled: true
       })),
     ];
     if (!!cifs?.length) {
