@@ -1438,13 +1438,13 @@ export const VIEW_ADVANCEDFILTERS_MAP = {
 }
 
 export const DEVICE_SIZES_PX = {
-  MOBILE: 480,
+  MOBILE: 768,
   TABLET: 1024,
   DESKTOP: 2560,
 }
 
 const sizes = {
-  mobile: '480px',
+  mobile: '768px',
   tablet: '1024px',
   desktop: '2560px',
 };

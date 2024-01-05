@@ -33,6 +33,11 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   marginTop: "1rem",
 };
 
+const DROPDOWN_BUTTON_STYLE = {
+  width: '100%',
+  marginTop: '1rem',
+};
+
 const INDEED_CALLOUT_TEXT = [
   "The results exclude data from",
   " Indeed",
@@ -122,10 +127,11 @@ const TimeDistributionWidget = ({
               onChange={onFilterChange}
               customOptionStyle={CUSTOM_OPTION_STYLE}
               customOptionsContainerStyle={
-                !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
+                !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
                   ? CUSTOM_OPTIONS_CONTAINER_STYLE
                   : null
               }
+              dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
             />
           )}
         </Filters>

@@ -25,6 +25,20 @@ export const HeaderContainer = styled.div`
   display: flex;
   justify-content: space-between;
   padding: 0.8rem 1rem 0.8rem;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    css`
+      padding-bottom: 0;
+    `}
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      padding-bottom: 0;
+    `}
 `;
 export const Link = styled.a`
   color: #283593;
@@ -47,6 +61,15 @@ export const StatsContainer = styled.div`
     !!props.screenWidth &&
     props.screenWidth < DEVICE_SIZES_PX.TABLET &&
     css`
+      margin-top: 0;
+      margin-bottom: 0;
+    `}
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    css`
+      margin-top: 0;
       margin-bottom: 0;
     `}
 `;

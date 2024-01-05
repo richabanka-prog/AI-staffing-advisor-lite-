@@ -84,10 +84,10 @@ looker.plugins.visualizations.add({
 
     console.log("filters in geographic distribution", filters)
 
-    const uiConfig =
-      queryResponse.applied_filters?.[
-        "view_normalised_tracking_event.pixel_config"
-      ]?.value;
+    const uiConfig = null;
+      // queryResponse.applied_filters?.[
+      //   "view_normalised_tracking_event.pixel_config"
+      // ]?.value;
 
     console.log("uiConfig in geographic distribution", uiConfig);    
 

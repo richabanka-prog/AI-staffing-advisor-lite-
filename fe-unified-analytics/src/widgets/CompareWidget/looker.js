@@ -85,8 +85,8 @@ looker.plugins.visualizations.add({
     }
     console.log("filters in compare widget", filters)
 
-    const uiConfig =
-    queryResponse.applied_filters?.["job_count_and_stats.pixel_config"]?.value;
+    const uiConfig = null;
+    // queryResponse.applied_filters?.["job_count_and_stats.pixel_config"]?.value;
 
     console.log("uiConfig in compare widget", uiConfig);    
 

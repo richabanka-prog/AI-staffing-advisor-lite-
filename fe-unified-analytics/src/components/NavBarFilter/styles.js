@@ -5,22 +5,26 @@ export const FilterContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.8rem;
+
+  // @media screen and ${devices.tablet} {
+  //   margin-right: auto;
+  // }
 `;
 
 export const MultiSelectDropdownContainer = styled.div`
   display: contents;
 
-  @media screen and ${devices.tablet} {
-    display: none;
-  }
+  // @media screen and ${devices.tablet} {
+  //   display: none;
+  // }
 `;
 
 export const MultiSelectDropdownContainerMobileView = styled.div`
   display: none;
 
-  @media screen and ${devices.tablet} {
-    display: block;
-  }
+  // @media screen and ${devices.tablet} {
+  //   display: block;
+  // }
 `;
 
 export const DropdownButton = styled.button`
@@ -33,6 +37,10 @@ export const DropdownButton = styled.button`
   line-height: 20px;
   border: none;
   background: transparent;
+
+  // @media screen and ${devices.tablet} {
+  //   margin-left: 2rem 
+  // }
 `;
 
 export const DropdownSearch = styled.div`

@@ -36,8 +36,8 @@ export const ProfileContainer = styled.div``;
 export const HamburgerMenuContainer = styled.span`
   display: none;
 
-  @media screen and ${devices.tablet} {
-    display: block;
-    z-index: 2;
-  }
+  // @media screen and ${devices.tablet} {
+  //   display: block;
+  //   z-index: 2;
+  // }
 `;

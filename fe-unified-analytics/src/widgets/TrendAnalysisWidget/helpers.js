@@ -11,7 +11,7 @@ import {
   getCurrencyKey,
   formatUAData,
 } from "../../utils/helpers";
-import { CURRENCY_KEY_TO_SIGN_MAP, DATE_OPTIONS, UNITS_CONFIG } from "../../constants/AppConstants";
+import { CURRENCY_KEY_TO_SIGN_MAP, DATE_OPTIONS, DEVICE_SIZES_PX, UNITS_CONFIG } from "../../constants/AppConstants";
 
 const getDateRangeString = (label, dateFilterString) => {
   const [d1, d2] = dateFilterString.split(" to ");
@@ -175,7 +175,7 @@ const getYAxisLabel = (displayKey, currency) => {
   return displayKey
 }
 
-export const constructChart = ({ data, key, displayKey, daysDifference, config }) => {
+export const constructChart = ({ data, key, displayKey, daysDifference, config, uiConfig }) => {
   if (!data?.length || !key) {
     return null;
   }
@@ -193,7 +193,8 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config }
   return {
     chart: {
       type: "spline",
-      height: 280,
+      height:
+        !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET ? 150 : 280,
     },
     title: false,
     xAxis: {
