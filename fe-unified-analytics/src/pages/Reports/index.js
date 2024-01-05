@@ -519,13 +519,16 @@ const Reports = ({
 
   const columnSelectionEnabled = selectedTab !== JOB_SPONSORSHIP_REPORT_TITLE
 
-  console.log({ advancedFilterOptions })
 
   return (
     <ReportsContainer>
       <TabContainer>
         <Tab
-          options={REPORTS_TABS.map(item => !!item.disabledText ? { ...item, disabled: isClientReportsDisabled } : item)}
+          options={
+            REPORTS_TABS
+              .filter(item => ((item.title === TOTAL_STATS_REPORT_TITLE) && (showPublisherFilter === false)) ? false : true)
+              .map(item => !!item.disabledText ? { ...item, disabled: isClientReportsDisabled } : item)
+          }
           selected={selectedTab}
           onTabChange={setSelectedTab}
         />
