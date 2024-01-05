@@ -22,6 +22,12 @@ import {
   TextContainer,
   LegendParentContainer
 } from "./styles";
+import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
+
+const DROPDOWN_BUTTON_STYLE = {
+  width: '100%',
+  marginTop: '1rem',
+};
 
 const TrendAnalysis = ({
   data,
@@ -47,13 +53,14 @@ const TrendAnalysis = ({
         key,
         displayKey: displayKey,
         daysDifference,
-        config
+        config,
+        uiConfig
       });
       return options;
     }
 
     return null;
-  }, [data, trendAnalysisOption, config]);
+  }, [data, trendAnalysisOption, config, uiConfig]);
 
   useEffect(() => {
     if (config?.options?.metrics?.length && !trendAnalysisOption) {
@@ -77,6 +84,7 @@ const TrendAnalysis = ({
                   valueKey="display"
                   selected={trendAnalysisOption}
                   onChange={onMetricChange}
+                  dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
                 />
               )
             }

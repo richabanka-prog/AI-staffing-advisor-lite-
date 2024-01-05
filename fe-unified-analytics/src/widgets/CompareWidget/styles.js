@@ -29,7 +29,7 @@ export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
   justify-content: space-between;
-  padding: 0.4rem 0.4rem 3rem;
+  padding: 0.4rem 0.4rem 1rem;
   padding-top: ${(props) => (props.inViewMore ? "1rem" : "0.4rem")};
 
   ${(props) =>
@@ -37,6 +37,7 @@ export const HeaderContainer = styled.div`
     props.screenWidth < DEVICE_SIZES_PX.TABLET &&
     css`
       display: block;
+      padding: 0.4rem 0.4rem 1rem;
     `}
 `;
 export const Filters = styled.div`
@@ -114,7 +115,7 @@ export const Link = styled.a`
       transform: translate(-50%, -50%);
       right: 50%;
       width: max-content;
-      bottom: 0;
+      bottom: -0.4rem;
     `}
 `;
 export const Text = styled.span`

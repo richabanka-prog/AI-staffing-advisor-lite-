@@ -23,6 +23,7 @@ import Loader from "../../components/common/Loader";
 import EmptyText from "../../components/common/EmptyText";
 import TabFilter from "../../components/common/TabFilter";
 import DetailedInsights from "../../components/common/DetailedInsights";
+import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: "auto",
@@ -42,6 +43,11 @@ const MORE_OPTION = {
   key: "more",
   display: "+More",
 };
+
+const DROPDOWN_BUTTON_STYLE = {
+  width: '100%',
+  marginTop: '1rem',
+}
 
 const GeographicDistributionWidget = ({
   data,
@@ -240,6 +246,7 @@ const GeographicDistributionWidget = ({
                   ...CUSTOM_OPTION_STYLE,
                   padding: "1rem 0.8rem",
                 }}
+                dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
               />
             )}
           </CountryFilterContainer>
@@ -256,6 +263,7 @@ const GeographicDistributionWidget = ({
               onChange={onFilterChange}
               customOptionStyle={CUSTOM_OPTION_STYLE}
               customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+              dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
             />
           )}
         </TitleContainer>
@@ -270,6 +278,7 @@ const GeographicDistributionWidget = ({
                 onChange={onCountryChangeLocal}
                 customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
                 customOptionStyle={CUSTOM_OPTION_STYLE}
+                dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
               />
             ) : selectedCountry && !!selectedCountry.display ? (
               <span className="Demographic__label">

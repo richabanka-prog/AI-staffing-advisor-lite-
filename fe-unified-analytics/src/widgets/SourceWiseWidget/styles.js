@@ -50,7 +50,7 @@ export const LegendsContainer = styled.div`
       transform: translate(-50%, -50%);
       right: 50%;
       width: max-content;
-      bottom: 0.5rem;
+      bottom: 1.5rem;
     `}
 `;
 
@@ -91,7 +91,7 @@ export const Link = styled.a`
       transform: translate(-50%, -50%);
       right: 50%;
       width: max-content;
-      bottom: 0.5rem;
+      bottom: -2rem;
     `}
 `;
 export const InfoContainer = styled.div`

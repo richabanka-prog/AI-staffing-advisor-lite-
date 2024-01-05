@@ -21,12 +21,18 @@ import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
 import EmptyText from "../../components/common/EmptyText";
 import DetailedInsights from "../../components/common/DetailedInsights";
+import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 HC_rounded(Highcharts);
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   width: "18rem",
 };
+
+const DROPDOWN_BUTTON_STYLE = {
+  width: '100%',
+  marginTop: '1rem',
+}
 
 const getLegendOption = (option) => {
   const [legend1, legend2] = option.split("vs");
@@ -95,7 +101,8 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
           xAxisKey: config.xAxisKey,
           xAxisKeyType: config.xAxisKeyType,
           multiColor: config.multiColor,
-          config
+          config,
+          uiConfig
         });
         return options;
       }
@@ -103,7 +110,7 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
     }
 
     return null;
-  }, [data, compareOption, isRatioChecked, config, filters]);
+  }, [data, compareOption, isRatioChecked, config, filters, uiConfig]);
 
   const onFilterChange = (option) => {
     setCompareOption(option);
@@ -143,6 +150,7 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
                     onChange={onFilterChange}
                     displayFormatter={getLegendOption}
                     customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                    dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
                   />
                 )}
               </Filters>

@@ -5,6 +5,10 @@ export const FilterContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.8rem;
+
+  @media screen and ${devices.tablet} {
+    margin-right: auto;
+  }
 `;
 
 export const MultiSelectDropdownContainer = styled.div`
@@ -33,6 +37,10 @@ export const DropdownButton = styled.button`
   line-height: 20px;
   border: none;
   background: transparent;
+
+  @media screen and ${devices.tablet} {
+    margin-left: 2rem 
+  }
 `;
 
 export const DropdownSearch = styled.div`

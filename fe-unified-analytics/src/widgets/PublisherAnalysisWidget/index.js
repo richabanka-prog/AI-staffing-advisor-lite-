@@ -29,7 +29,7 @@ import Dropdown from "../../components/common/Dropdown";
 import Tooltip from "../../components/common/Tooltip";
 import EmptyText from "../../components/common/EmptyText";
 
-import { DASHBOARD_MAP } from "../../constants/AppConstants";
+import { DASHBOARD_MAP, DEVICE_SIZES_PX } from "../../constants/AppConstants";
 import DetailedInsights from "../../components/common/DetailedInsights";
 
 variablePie(Highcharts);
@@ -37,6 +37,11 @@ variablePie(Highcharts);
 const CUSTOM_OPTION_STYLE = {
   width: "auto",
 };
+
+const DROPDOWN_BUTTON_STYLE = {
+  width: '100%',
+  marginTop: '1rem',
+}
 
 const getInitialDropdownOptions = (data, config) => {
   if (!data) {
@@ -64,7 +69,13 @@ const getInitialDropdownSelectedOption = (data, config) => {
   return initialDropdownOption;
 };
 
-const PublisherAnalysisWidget = ({ data, config, onViewMore, filter, uiConfig }) => {
+const PublisherAnalysisWidget = ({
+  data,
+  config,
+  onViewMore,
+  filter,
+  uiConfig,
+}) => {
   const [compareOption, setCompareOption] = useState(null);
 
   const [initialDropdownSelectedOption, setInitialDropdownSelectedOption] =
@@ -87,9 +98,8 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter, uiConfig })
   }, [config, data, filter, initialDropdownSelectedOption]);
 
   const chartOptions = useMemo(() => {
-
     if (!data || data?.length === 0) {
-      return null
+      return null;
     }
 
     if (config?.isJobPerformancePieChart) {
@@ -109,7 +119,12 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter, uiConfig })
           initialDropdownSelectedOption
         );
 
-        const circles = generateCircles(parsedData, valueKey2, currencyKey);
+        const circles = generateCircles(
+          parsedData,
+          valueKey2,
+          currencyKey,
+          uiConfig
+        );
         const legends = getLegends(
           data,
           config.publisherTargetKey,
@@ -125,6 +140,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter, uiConfig })
           valueKey2,
           config.publisherTargetKey,
           currencyKey,
+          uiConfig,
           legends
         );
 
@@ -143,21 +159,35 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter, uiConfig })
           valueKey1,
           valueKey2,
           config.publisherTargetKey,
-          currencyKey
+          currencyKey,
+          uiConfig
         );
-        const circles = generateCircles(parsedData, valueKey2, currencyKey);
+        const circles = generateCircles(
+          parsedData,
+          valueKey2,
+          currencyKey,
+          uiConfig
+        );
         const legends = getLegends(
           data,
           config.publisherTargetKey,
           "value",
-          valueKey1
+          valueKey1,
+          config
         );
         return { options, circles, legends };
       }
     }
 
     return null;
-  }, [config, data, compareOption, initialDropdownSelectedOption, currencyKey]);
+  }, [
+    config,
+    data,
+    compareOption,
+    initialDropdownSelectedOption,
+    currencyKey,
+    uiConfig,
+  ]);
 
   const getTrimmedText = useCallback((text) => {
     if (text) {
@@ -182,6 +212,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter, uiConfig })
                   onChange={(option) => setCompareOption(option)}
                   customOptionStyle={CUSTOM_OPTION_STYLE}
                   className="Publisher__dropdown"
+                  dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
                 />
               )}
             </Filters>
@@ -189,7 +220,10 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter, uiConfig })
           {!!config?.isInitialDropdown && (
             <div>
               {!!config?.showTitle && <Title text={config?.title} />}
-              <Filters screenWidth={uiConfig?.width} style={{ marginTop: "1rem" }}>
+              <Filters
+                screenWidth={uiConfig?.width}
+                style={{ marginTop: "1rem" }}
+              >
                 {!!data && !!data?.length && (
                   <Dropdown
                     options={getInitialDropdownOptions(data, config)}
@@ -201,6 +235,7 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter, uiConfig })
                     }
                     customOptionStyle={CUSTOM_OPTION_STYLE}
                     className="Initial__dropdown"
+                    dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
                   />
                 )}
                 {!!config?.optionSelection && !!chartOptions?.options && (
@@ -212,13 +247,15 @@ const PublisherAnalysisWidget = ({ data, config, onViewMore, filter, uiConfig })
                     onChange={(option) => setCompareOption(option)}
                     customOptionStyle={CUSTOM_OPTION_STYLE}
                     className="Publisher__dropdown"
+                    dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
                   />
                 )}
               </Filters>
             </div>
           )}
           {!!config?.viewMore && !!chartOptions?.options && (
-            <Link screenWidth={uiConfig?.width}
+            <Link
+              screenWidth={uiConfig?.width}
               onClick={() =>
                 onViewMore(DASHBOARD_MAP[config?.viewMoreDbKey]?.dashboardKey)
               }

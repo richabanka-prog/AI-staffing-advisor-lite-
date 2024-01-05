@@ -6,7 +6,7 @@ import {
   getFormattedDate
 } from "../../utils/helpers";
 import ChartTooltip from "../../components/common/ChartTooltip";
-import { CURRENCY_KEY_TO_SIGN_MAP, UNITS_CONFIG } from "../../constants/AppConstants";
+import { CURRENCY_KEY_TO_SIGN_MAP, DEVICE_SIZES_PX, UNITS_CONFIG } from "../../constants/AppConstants";
 
 const colors = ["#5C6BC080", "#7FC48580", "#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
 
@@ -41,11 +41,14 @@ const getYAxisLabel = (displayKey, currency) => {
   return displayKey
 }
 
-export const constructChartOptions = (data, currencyKey, metric) => {
+export const constructChartOptions = (data, currencyKey, metric, uiConfig) => {
   return {
     chart: {
       type: "areaspline",
-      height: 300,
+      height:
+      !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
+        ? 240
+        : 300,
       marginRight: 80,
     },
     title: {

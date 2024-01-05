@@ -6,7 +6,7 @@ import {
   formatUAData,
   getCurrencyKey,
 } from "../../utils/helpers";
-import { CURRENCY_KEY_TO_SIGN_MAP, UNITS_CONFIG } from "../../constants/AppConstants"
+import { CURRENCY_KEY_TO_SIGN_MAP, DEVICE_SIZES_PX, UNITS_CONFIG } from "../../constants/AppConstants"
 
 const COLORS = [
   "#7681E8",
@@ -59,7 +59,8 @@ export const constructChart = ({
   xAxisKey,
   xAxisKeyType,
   multiColor,
-  config
+  config, 
+  uiConfig
 }) => {
   if ((!!valueKey1 && isDataNull(data, valueKey1)) || (!!valueKey2 && isDataNull(data, valueKey2))) {
     return null;
@@ -141,8 +142,13 @@ export const constructChart = ({
 
   return {
     chart: {
-      height: 250,
-      panning: true,
+      height:
+      !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE
+      ? 180
+      : !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
+      ? 210
+      : 250,
+  panning: true,
       panKey: "shift",
       zoomType: "x",
       // marginBottom: !!config?.["xAxisKey"]?.startsWith("source_wise") ? 50 : undefined,
