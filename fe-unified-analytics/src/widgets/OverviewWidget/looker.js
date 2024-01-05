@@ -72,12 +72,17 @@ looker.plugins.visualizations.add({
     }
     console.log("config in overview", configs);
 
+    const uiConfig = null
+      // queryResponse.applied_filters?.["trend_comparison.pixel_config"]?.value;
+
+    console.log("uiConfig in overview", uiConfig);
+
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <OverviewWidget data={data} config={configs} />
+        <OverviewWidget data={data} config={configs} uiConfig={uiConfig} />
       </div>,
       this._textElement
     );

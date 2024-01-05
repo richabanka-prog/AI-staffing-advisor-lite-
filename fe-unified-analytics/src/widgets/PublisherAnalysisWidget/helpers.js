@@ -4,7 +4,11 @@ import ChartTooltip from "../../components/common/ChartTooltip";
 
 import { formatUAData } from "../../utils/helpers";
 
-import { CURRENCY_KEYS, CURRENCY_SIGN_TO_KEY_MAP } from "../../constants/AppConstants";
+import {
+  CURRENCY_KEYS,
+  CURRENCY_SIGN_TO_KEY_MAP,
+  DEVICE_SIZES_PX,
+} from "../../constants/AppConstants";
 
 import { Circle } from "./styles";
 
@@ -24,7 +28,6 @@ export const getCurrencyKey = (data) => {
   }
   return CURRENCY_KEYS.DOLLAR;
 };
-
 
 export const isNullData = (data, key) => {
   if (!data || data.length === 0) {
@@ -84,7 +87,11 @@ const getCircleText = (item, key, currencyKey) => {
   return formatUAData({ column: key, value: item, currency: currencyKey });
 };
 
-export const generateCircles = (data, key, currencyKey) => {
+export const generateCircles = (data, key, currencyKey, uiConfig) => {
+  const maxHeight =
+    !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET ? 40 : 50;
+  const maxWidth =
+    !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET ? 40 : 50;
   if (isNullData(data, key)) {
     return [
       ...Array.from({ length: 5 }).map((_, index) => (
@@ -92,8 +99,8 @@ export const generateCircles = (data, key, currencyKey) => {
           key={index}
           text={getCircleText(index, key, currencyKey)}
           style={{
-            height: `${(index + 1) * 50}px`,
-            width: `${(index + 1) * 50}px`,
+            height: `${(index + 1) * maxHeight}px`,
+            width: `${(index + 1) * maxWidth}px`,
           }}
         />
       )),
@@ -107,8 +114,8 @@ export const generateCircles = (data, key, currencyKey) => {
       key={index}
       text={getCircleText(index * chunk, key, currencyKey)}
       style={{
-        height: `${(index + 1) * 50}px`,
-        width: `${(index + 1) * 50}px`,
+        height: `${(index + 1) * maxHeight}px`,
+        width: `${(index + 1) * maxWidth}px`,
       }}
     />
   ));
@@ -122,6 +129,7 @@ export const constructChart = (
   valueKey2,
   publisherKey,
   currencyKey,
+  uiConfig,
   legends
 ) => {
   if (data.every((item) => item[valueKey1] === null)) {
@@ -144,8 +152,10 @@ export const constructChart = (
   return {
     chart: {
       type: "variablepie",
-      height: 300,
-      width: 300,
+      height:
+        !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET ? 200 : 300,
+      width:
+        !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET ? 250 : 300,
     },
     credits: {
       enabled: false,
@@ -218,7 +228,7 @@ export const constructChart = (
           z:
             pub?.[valueKey2]?.value > 0
               ? circles.length -
-              circles.findIndex((item) => pub[valueKey2].value > item)
+                circles.findIndex((item) => pub[valueKey2].value > item)
               : 1,
           color: colorsList[i],
         })),

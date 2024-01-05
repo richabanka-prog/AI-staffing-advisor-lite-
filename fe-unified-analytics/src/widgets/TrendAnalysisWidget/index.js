@@ -22,11 +22,18 @@ import {
   TextContainer,
   LegendParentContainer
 } from "./styles";
+import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
+
+const DROPDOWN_BUTTON_STYLE = {
+  width: '100%',
+  marginTop: '1rem',
+};
 
 const TrendAnalysis = ({
   data,
   config,
-  filters
+  filters,
+  uiConfig
 }) => {
   const [trendAnalysisOption, setTrendAnalysisOption] = useState(null);
 
@@ -46,13 +53,14 @@ const TrendAnalysis = ({
         key,
         displayKey: displayKey,
         daysDifference,
-        config
+        config,
+        uiConfig
       });
       return options;
     }
 
     return null;
-  }, [data, trendAnalysisOption, config]);
+  }, [data, trendAnalysisOption, config, uiConfig]);
 
   useEffect(() => {
     if (config?.options?.metrics?.length && !trendAnalysisOption) {
@@ -63,8 +71,8 @@ const TrendAnalysis = ({
   return (
     <TrendsAnalysisContainer>
       <TextContainer>
-        <HeaderContainer>
-          <HeaderLeft>
+        <HeaderContainer screenWidth={uiConfig?.width}>
+          <HeaderLeft screenWidth={uiConfig?.width}>
             {
               config?.showTitle && <Title text={config?.title} />
             }
@@ -76,15 +84,16 @@ const TrendAnalysis = ({
                   valueKey="display"
                   selected={trendAnalysisOption}
                   onChange={onMetricChange}
+                  dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
                 />
               )
             }
           </HeaderLeft>
-          <HeaderRight>
+          <HeaderRight screenWidth={uiConfig?.width}>
             <Text>
-              <LegendParentContainer>
-                {getCurrentDateLegend(filters)}
-                {getCompareDateLegend(filters)}
+              <LegendParentContainer screenWidth={uiConfig?.width}>
+                {getCurrentDateLegend(filters, uiConfig)}
+                {getCompareDateLegend(filters, uiConfig)}
               </LegendParentContainer>
             </Text>
           </HeaderRight>

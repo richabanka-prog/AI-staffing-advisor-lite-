@@ -20,6 +20,7 @@ const Dropdown = ({
   displayFormatter = (value) => value,
   customOptionsContainerStyle = {},
   customOptionStyle = {},
+  dropdownButtonStyle = {}
 }) => {
   const [isDropdownActive, toggleDropdown] = useState(false);
   const wrapperRef = useRef(null);
@@ -57,6 +58,7 @@ const Dropdown = ({
             }
             toggleDropdown(!isDropdownActive);
           }}
+          style={dropdownButtonStyle}
         >
           <Tooltip text={displayValue} position="bottom">
             {typeof displayFormatter(displayValue) === "string"

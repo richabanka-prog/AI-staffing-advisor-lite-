@@ -1,5 +1,5 @@
-import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
+import styled, { css } from "styled-components";
+import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 export const TimeDistributionContainer = styled.div`
   background: #ffffff;
@@ -26,7 +26,7 @@ export const HeaderContainer = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.4rem 0rem 0.5rem 0.4rem;
+  padding: 0.4rem 0rem 0rem 0.4rem;
 `;
 export const Text = styled.span`
   font-size: 0.9rem;
@@ -43,19 +43,28 @@ export const Link = styled.a`
   right: 1rem;
   z-index: 2;
 
-  // @media screen and ${devices.tablet} {
-  //   right: 0;
-  //   left: 36%;
-  // }
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    css`
+      left: 50%;
+      transform: translate(-50%, -50%);
+      right: 50%;
+      width: max-content;
+      bottom: 0.5rem;
+    `}
 `;
 export const Filters = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
 
-  // @media screen and ${devices.tablet} {
-  //   display: block;
-  // }
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    css`
+      display: block;
+    `}
 `;
 export const TitleContainer = styled.div`
   display: flex;

@@ -12,7 +12,7 @@ import {
   Text,
   Link,
   InfoContainer,
-  Arrow
+  Arrow,
 } from "./styles";
 
 import Title from "../../components/common/Title";
@@ -22,15 +22,15 @@ import Dropdown from "../../components/common/Dropdown";
 import DetailedInsights from "../../components/common/DetailedInsights";
 
 import { parseMetrics, constructChartOptions, isNonJoveoNull } from "./helpers";
-import { getCurrencyKey } from "../../utils/helpers"
-import { DASHBOARD_MAP } from "../../constants/AppConstants";
+import { getCurrencyKey } from "../../utils/helpers";
+import { DASHBOARD_MAP, DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: "0",
   right: 0,
   maxHeight: "50vh",
   minWidth: "10rem",
-  overflow: "hidden scroll"
+  overflow: "hidden scroll",
 };
 
 const CUSTOM_OPTION_STYLE = {
@@ -39,18 +39,37 @@ const CUSTOM_OPTION_STYLE = {
   width: "100%",
 };
 
-const VIEW_MORE_DISABLED_TEXT = ["Non-Joveo stats are currently not configured. Kindly reach out to your CSM to enable them. ", "Detailed Insights", " will remain disabled until this is completed"]
+const DROPDOWN_BUTTON_STYLE = {
+  width: '100%',
+  marginTop: '1rem',
+};
 
-const SourceWiseWidget = ({ data, config, onViewMore }) => {
+const VIEW_MORE_DISABLED_TEXT = [
+  "Non-Joveo stats are currently not configured. Kindly reach out to your CSM to enable them. ",
+  "Detailed Insights",
+  " will remain disabled until this is completed",
+];
+
+const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
   const [filter, setFilter] = useState(null);
-  const [isViewMoreDisabled, toggleViewMoreDisabled] = useState(false)
+  const [isViewMoreDisabled, toggleViewMoreDisabled] = useState(false);
   const [isInfoOpen, toggleInfo] = useState(false);
 
   const chartData = useMemo(() => {
     if (!!data?.length && !!filter) {
-      const metrics = parseMetrics(data, filter.targetKey, filter.valueKey, config?.dateKey);
+      const metrics = parseMetrics(
+        data,
+        filter.targetKey,
+        filter.valueKey,
+        config?.dateKey
+      );
       const currencyKey = getCurrencyKey(data);
-      const options = constructChartOptions(metrics, currencyKey, filter.display);
+      const options = constructChartOptions(
+        metrics,
+        currencyKey,
+        filter.display,
+        uiConfig
+      );
       const legends = metrics.map((metric) => ({
         name: metric.source,
         color: metric.color,
@@ -59,7 +78,7 @@ const SourceWiseWidget = ({ data, config, onViewMore }) => {
     }
 
     return null;
-  }, [data, filter, config?.dateKey]);
+  }, [data, filter, config?.dateKey, uiConfig]);
 
   const getTrimmedText = useCallback((text) => {
     if (text) {
@@ -81,78 +100,70 @@ const SourceWiseWidget = ({ data, config, onViewMore }) => {
   useEffect(() => {
     if (!!data?.length && !!config?.options) {
       if (isNonJoveoNull(data, config.options)) {
-        toggleViewMoreDisabled(true)
+        toggleViewMoreDisabled(true);
       } else {
-        toggleViewMoreDisabled(false)
+        toggleViewMoreDisabled(false);
       }
     }
-  }, [data, config?.options])
+  }, [data, config?.options]);
 
   return (
     <SourceWiseContainer>
-      <HeaderContainer>
-        {
-          config?.showTitle && <Title text={config.title} />
-        }
-        {
-          !!config?.optionSelection && (
-            <Dropdown
-              idKey="display"
-              valueKey="display"
-              options={config?.options}
-              selected={filter}
-              onChange={onFilterChange}
-              customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-              customOptionStyle={CUSTOM_OPTION_STYLE}
-            />
-          )
-        }
-        <LegendsContainer>
-          {
-            chartData?.legends?.map((legend) => (
-              <LegendContainer key={legend.name}>
-                <Legend legend={legend.color} />
-                <Tooltip text={legend.name}>
-                  <Text>{getTrimmedText(legend.name)}</Text>
-                </Tooltip>
-              </LegendContainer>
-            ))
-          }
-          {
-            config?.viewMore && !!chartData && !!data?.length && (
-              <Link
-                onMouseEnter={() => {
-                  if (isViewMoreDisabled) {
-                    toggleInfo(true);
-                  }
-                }}
-                onMouseLeave={() => {
-                  if (isViewMoreDisabled) {
-                    toggleInfo(false);
-                  }
-                }}
-                onClick={() => {
-                  if (!isViewMoreDisabled) {
-                    onViewMore(DASHBOARD_MAP.sourceWise.dashboardKey);
-                  }
-                }}
-              >
-                {
-                  isInfoOpen && (
-                    <>
-                      <InfoContainer>
-                        {VIEW_MORE_DISABLED_TEXT[0]}
-                        <strong>{VIEW_MORE_DISABLED_TEXT[1]}</strong>
-                        {VIEW_MORE_DISABLED_TEXT[2]}
-                      </InfoContainer>
-                      <Arrow />
-                    </>
-                  )
+      <HeaderContainer screenWidth={uiConfig?.width}>
+        {config?.showTitle && <Title text={config.title} />}
+        {!!config?.optionSelection && (
+          <Dropdown
+            idKey="display"
+            valueKey="display"
+            options={config?.options}
+            selected={filter}
+            onChange={onFilterChange}
+            customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+            customOptionStyle={CUSTOM_OPTION_STYLE}
+            dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
+          />
+        )}
+        <LegendsContainer screenWidth={uiConfig?.width}>
+          {chartData?.legends?.map((legend) => (
+            <LegendContainer key={legend.name}>
+              <Legend legend={legend.color} />
+              <Tooltip text={legend.name}>
+                <Text>{getTrimmedText(legend.name)}</Text>
+              </Tooltip>
+            </LegendContainer>
+          ))}
+          {config?.viewMore && !!chartData && !!data?.length && (
+            <Link
+              screenWidth={uiConfig?.width}
+              onMouseEnter={() => {
+                if (isViewMoreDisabled) {
+                  toggleInfo(true);
                 }
-                <DetailedInsights disabled={isViewMoreDisabled} />
-              </Link>
-            )
-          }
+              }}
+              onMouseLeave={() => {
+                if (isViewMoreDisabled) {
+                  toggleInfo(false);
+                }
+              }}
+              onClick={() => {
+                if (!isViewMoreDisabled) {
+                  onViewMore(DASHBOARD_MAP.sourceWise.dashboardKey);
+                }
+              }}
+            >
+              {isInfoOpen && (
+                <>
+                  <InfoContainer>
+                    {VIEW_MORE_DISABLED_TEXT[0]}
+                    <strong>{VIEW_MORE_DISABLED_TEXT[1]}</strong>
+                    {VIEW_MORE_DISABLED_TEXT[2]}
+                  </InfoContainer>
+                  <Arrow />
+                </>
+              )}
+              <DetailedInsights disabled={isViewMoreDisabled} />
+            </Link>
+          )}
         </LegendsContainer>
       </HeaderContainer>
       {!chartData && (

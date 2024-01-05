@@ -1,7 +1,140 @@
 import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
 
 export const FilterContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.8rem;
+
+  // @media screen and ${devices.tablet} {
+  //   margin-right: auto;
+  // }
+`;
+
+export const MultiSelectDropdownContainer = styled.div`
+  display: contents;
+
+  // @media screen and ${devices.tablet} {
+  //   display: none;
+  // }
+`;
+
+export const MultiSelectDropdownContainerMobileView = styled.div`
+  display: none;
+
+  // @media screen and ${devices.tablet} {
+  //   display: block;
+  // }
+`;
+
+export const DropdownButton = styled.button`
+  overflow: hidden;
+  color: #fff;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+  border: none;
+  background: transparent;
+
+  // @media screen and ${devices.tablet} {
+  //   margin-left: 2rem 
+  // }
+`;
+
+export const DropdownSearch = styled.div`
+  margin-top: 2rem;
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  border: 1px solid var(--Neutral-300, #e2e6f1);
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  margin-top: 1rem input {
+    color: #4a5568;
+  }
+
+  input::placeholder {
+    color: #9fa6b2;
+    font-size: 0.9rem;
+  }
+
+  .SearchImg {
+    width: 14px;
+    height: 14px;
+  }
+`;
+
+export const SearchInput = styled.input`
+  width: 100%;
+  padding: 0.375rem 0.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+`;
+
+export const DropdownOptionsContainer = styled.div`
+  display: flex;
+  padding: 0.75rem;
+  padding-left: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.5rem;
+  border-radius: 0.25rem;
+  box-shadow: 0px -4px 5px 0px rgba(0, 0, 0, 0.01) inset;
+`;
+
+export const BreadCrumbContainer = styled.div`
+  display: flex;
+  align-items: center;
+`;
+
+export const BreadCrumbText = styled.span`
+  color: var(--Plain-Gray-700, #374151);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1rem;
+`;
+
+export const EntityTextContainer = styled.div`
+  color: var(--Neutral-600, #6a7185);
+  font-weight: 400;
+  padding: 0.25rem 0.75rem;
+`;
+
+export const DropdownOptionListContainer = styled.div`
+  width: 100%;
+  padding: 0.25rem 0.75rem;
+  height: 250px;
+  overflow-y: scroll;
+`;
+
+export const DropdownOption = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+  padding: 0.25rem 0.75rem;
+  background-color: ${(props) =>
+    props.isSelected ? "rgba(170, 178, 232, 0.50);" : "initial"};
+  border-radius: ${(props) => (props.isSelected ? "0.25rem" : "0")};
+`;
+
+export const DropdownLabel = styled.span`
+  color: var(--Plain-Gray-700, #374151);
+  font-weight: 400;
+`;
+
+export const ApplyButton = styled.button`
+  border-radius: 0.25rem;
+  background: var(--Primary-700, #202a76);
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  color: var(--White, #fff);
+  border: none;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
 `;
