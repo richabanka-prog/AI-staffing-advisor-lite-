@@ -139,7 +139,9 @@ export const constructDemographicChart = async (
     if (isNormalWidget) {
       return {
         align:
-          uiConfig.width && uiConfig?.width < DEVICE_SIZES_PX.TABLET
+          !!uiConfig &&
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.TABLET
             ? "center"
             : "left",
         x: -22,
@@ -147,7 +149,9 @@ export const constructDemographicChart = async (
     }
     return {
       align:
-        uiConfig.width && uiConfig?.width < DEVICE_SIZES_PX.TABLET
+        !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.TABLET
           ? "center"
           : "left",
     };
@@ -157,15 +161,21 @@ export const constructDemographicChart = async (
     chart: {
       map: mapData,
       height:
-      !!uiConfig.width && uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-        ? 190
-        : !!uiConfig.width && uiConfig?.width < DEVICE_SIZES_PX.TABLET
-        ? 240
-        : 340,
-    spacing:
-      !!uiConfig.width && uiConfig?.width < DEVICE_SIZES_PX.TABLET
-        ? [10, 32, 0, 32]
-        : [32, 32, 0, 32],
+        !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          ? 190
+          : !!uiConfig &&
+            !!uiConfig.width &&
+            uiConfig.width < DEVICE_SIZES_PX.TABLET
+          ? 240
+          : 340,
+      spacing:
+        !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.TABLET
+          ? [10, 32, 0, 32]
+          : [32, 32, 0, 32],
       zoomType: "null",
       marginBottom: 50,
     },
