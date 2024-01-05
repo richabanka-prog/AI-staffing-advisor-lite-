@@ -143,9 +143,9 @@ export const constructChart = ({
   return {
     chart: {
       height:
-      !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE
+      !!uiConfig.width && uiConfig?.width < DEVICE_SIZES_PX.MOBILE
       ? 180
-      : !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
+      : !!uiConfig.width && uiConfig?.width < DEVICE_SIZES_PX.TABLET
       ? 210
       : 250,
   panning: true,

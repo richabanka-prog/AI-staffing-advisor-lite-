@@ -93,8 +93,8 @@ looker.plugins.visualizations.add({
 
     console.log("sortOrder in hiring funnel", sortOrder);
 
-    const uiConfig =
-        queryResponse.applied_filters?.["hiring_funnel.pixel_config"]?.value;
+    const uiConfig = null;
+        // queryResponse.applied_filters?.["hiring_funnel.pixel_config"]?.value;
   
     console.log("uiConfig in hiring funnel", uiConfig);    
 

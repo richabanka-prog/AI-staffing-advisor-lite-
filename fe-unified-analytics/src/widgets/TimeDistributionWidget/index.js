@@ -127,7 +127,7 @@ const TimeDistributionWidget = ({
               onChange={onFilterChange}
               customOptionStyle={CUSTOM_OPTION_STYLE}
               customOptionsContainerStyle={
-                !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
+                !!uiConfig.width && uiConfig?.width < DEVICE_SIZES_PX.TABLET
                   ? CUSTOM_OPTIONS_CONTAINER_STYLE
                   : null
               }

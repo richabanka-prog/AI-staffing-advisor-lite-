@@ -90,7 +90,7 @@ export const constructTimeChart = (
     if (isNormalWidget) {
       return {
         align:
-          uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
+          uiConfig.width && uiConfig?.width < DEVICE_SIZES_PX.TABLET
             ? "center"
             : "left",
         x: -30,
@@ -98,7 +98,7 @@ export const constructTimeChart = (
     }
     return {
       align:
-        uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
+        uiConfig.width && uiConfig?.width < DEVICE_SIZES_PX.TABLET
           ? "center"
           : "left",
     };
@@ -109,13 +109,13 @@ export const constructTimeChart = (
       type: "heatmap",
       plotBorderWidth: 0,
       height:
-        !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE
+        !!uiConfig.width && uiConfig?.width < DEVICE_SIZES_PX.MOBILE
           ? 225
-          : !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
+          : !!uiConfig.width && uiConfig?.width < DEVICE_SIZES_PX.TABLET
           ? 290
           : 340,
       spacing:
-        !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
+        !!uiConfig.width && uiConfig?.width < DEVICE_SIZES_PX.TABLET
           ? [10, 32, 0, 32]
           : [32, 32, 0, 32],
       marginBottom: 100,

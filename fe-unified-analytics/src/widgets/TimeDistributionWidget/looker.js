@@ -78,8 +78,8 @@ looker.plugins.visualizations.add({
 
     console.log("filters in time distribution", filters)
 
-    const uiConfig =
-    queryResponse.applied_filters?.["combined_view.pixel_config"]?.value;
+    const uiConfig = null;
+    // queryResponse.applied_filters?.["combined_view.pixel_config"]?.value;
 
     console.log("uiConfig in time distribution", uiConfig);    
 
