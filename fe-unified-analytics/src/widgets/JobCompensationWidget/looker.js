@@ -72,8 +72,7 @@ looker.plugins.visualizations.add({
 
     console.log('queryResponse job compensation', queryResponse);
 
-    const uiConfig = null;
-    // queryResponse.applied_filters?.["hiring_funnel.pixel_config"]?.value;
+    const uiConfig = queryResponse.applied_filters?.["hiring_funnel.pixel_config"]?.value;
 
     console.log("uiConfig in job compensation", uiConfig);    
 

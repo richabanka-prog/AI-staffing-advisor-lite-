@@ -98,8 +98,7 @@ looker.plugins.visualizations.add({
       console.log('updatedData', updatedData);
     }
 
-    const uiConfig = null;
-    // queryResponse.applied_filters?.["publisher_analysis.pixel_config"]?.value;
+    const uiConfig = queryResponse.applied_filters?.["publisher_analysis.pixel_config"]?.value;
 
     console.log("uiConfig in publisher analysis", uiConfig);    
 

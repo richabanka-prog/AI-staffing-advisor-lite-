@@ -10,10 +10,10 @@ export const SubheaderContainer = styled.div`
   padding: 1rem 2.2rem 0.5rem 2.5rem;
   background-color: #f5f5f5;
 
-  // @media screen and ${devices.tablet} {
-  //   display: block;
-  //   padding: 1rem 0.2rem 0.5rem 0.5rem;
-  // }
+  @media screen and ${devices.tablet} {
+    display: block;
+    padding: 1rem 0.2rem 0.5rem 0.5rem;
+  }
 `;
 
 export const TextContainer = styled.div`
@@ -36,7 +36,7 @@ export const TextContainer = styled.div`
 `;
 
 export const DatepickerContainer = styled.div`
-  // @media screen and ${devices.tablet} {
-  //   margin-top: 1.25rem;
-  // }
+  @media screen and ${devices.tablet} {
+    margin-top: 1.25rem;
+  }
 `;
