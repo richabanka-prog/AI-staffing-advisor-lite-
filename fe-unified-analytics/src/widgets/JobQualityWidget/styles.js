@@ -2,7 +2,13 @@ import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 export const JobQualityContainer = styled.div`
-  
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin: 5rem;
+  padding: 0.6rem;
+  border-radius: 0.5rem;
 `
 export const HeaderContainer = styled.div`
   width: 100%;
@@ -10,7 +16,7 @@ export const HeaderContainer = styled.div`
   align-items: center;
   justify-content: flex-start;
   gap: 1rem;
-  padding: 0.9rem 1rem 1rem;
+  padding: 0.4rem 0rem 0rem 0.4rem;
   box-sizing: border-box;
 
   ${(props) =>
@@ -24,10 +30,6 @@ export const FooterContainer = styled.div`
   display: flex;
   gap: 0.7rem;
   flex-wrap: wrap;
-  position: fixed;
-  z-index: 2;
-  left: 1rem;
-  bottom: 1rem;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -40,11 +42,6 @@ export const FooterContainer = styled.div`
       bottom: 1.5rem;
     `}
 `
-export const Text = styled.span`
-  font-size: 0.9rem;
-  font-weight: 400;
-  color: #475467;
-`;
 export const Link = styled.a`
   color: #283593;
   font-weight: 500;
@@ -76,3 +73,44 @@ export const EmptyContainer = styled.div`
     color: #9fa6b2;
   }
 `;
+export const ScoreBanner = styled.div`
+  background-color: #f7f9fb;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 0.6rem;
+`
+export const IconContainer = styled.div`
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem;
+  background: #e7ebf7;
+  border: 0.36px solid #F2F2F2;
+  box-shadow: 0px 2.857142686843872px 21.428569793701172px 0px #0000000A;
+`
+export const BannerText = styled.span`
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #6A7185;
+`
+export const ScoreComparisonBanner = styled.div`
+  background: #f9f9f9;
+  border-radius: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem;
+`
+export const Labels = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+`
+export const LabelText = styled.span`
+  color: #929AAF;
+  font-size: 0.8rem;
+  font-weight: 400;
+`
