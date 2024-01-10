@@ -27,7 +27,6 @@ function App() {
       <AuthenticatedRoute>
         <Router>
           <SentryRoutes>
-            <Route path="error" element={<UnauthorizedAccess />} />
             <Route path="/*" element={<MainApp />} />
             <Route path="404" exact element={<PageNotFound />} />
           </SentryRoutes>

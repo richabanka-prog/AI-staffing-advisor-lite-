@@ -147,7 +147,7 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
               }}
               onClick={() => {
                 if (!isViewMoreDisabled) {
-                  onViewMore(DASHBOARD_MAP.sourceWise.dashboardKey);
+                  onViewMore(DASHBOARD_MAP.sourceWise.dashboardKey, uiConfig);
                 }
               }}
             >

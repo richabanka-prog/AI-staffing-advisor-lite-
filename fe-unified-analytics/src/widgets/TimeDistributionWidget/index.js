@@ -154,7 +154,7 @@ const TimeDistributionWidget = ({
         {config?.viewMore && !!timeChartOptions && (
           <Link
             screenWidth={uiConfig?.width}
-            onClick={() => onViewMore("timeDistribution")}
+            onClick={() => onViewMore("timeDistribution", uiConfig)}
           >
             <DetailedInsights />
           </Link>

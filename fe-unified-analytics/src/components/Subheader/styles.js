@@ -12,7 +12,7 @@ export const SubheaderContainer = styled.div`
 
   @media screen and ${devices.tablet} {
     display: block;
-    padding: 1rem 0.2rem 0.5rem 0.5rem;
+    padding: 1rem 0.2rem 0.5rem 1rem;
   }
 `;
 

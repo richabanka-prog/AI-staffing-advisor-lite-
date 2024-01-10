@@ -291,7 +291,7 @@ const GeographicDistributionWidget = ({
             !!data?.length && (
               <Link
                 screenWidth={uiConfig?.width}
-                onClick={() => onViewMore("geographicDistribution")}
+                onClick={() => onViewMore("geographicDistribution", uiConfig)}
               >
                 <DetailedInsights />
               </Link>

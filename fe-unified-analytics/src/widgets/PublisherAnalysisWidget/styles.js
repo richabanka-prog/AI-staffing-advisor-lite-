@@ -150,6 +150,6 @@ export const Link = styled.a`
       transform: translate(-50%, -50%);
       right: 50%;
       width: max-content;
-      bottom: 0.1rem;
+      bottom: -0.6rem;
     `}
 `;

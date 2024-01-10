@@ -172,7 +172,7 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
             )}
           </CompareInnerContainer >
           {!!config?.viewMore && !!chartOptions && !!data?.length && (
-            <Link screenWidth={uiConfig?.width} onClick={() => onViewMore("compareWidget")}>
+            <Link screenWidth={uiConfig?.width} onClick={() => onViewMore("compareWidget", uiConfig)}>
               <DetailedInsights />
             </Link>
           )}

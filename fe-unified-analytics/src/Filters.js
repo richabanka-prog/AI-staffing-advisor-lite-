@@ -18,11 +18,11 @@ export const onGlobalFilterChange = (payload) => {
   window.parent.parent.postMessage(eventData, '*')
 }
 
-export const onViewMore = (key) => {
+export const onViewMore = (key, uiConfig) => {
   const eventData = {
     type: "viewMore",
-    widget: DASHBOARD_MAP[key]
-  }
+    widget: { ...DASHBOARD_MAP[key], uiConfig },
+  };
   console.log("Opening view more for ", key);
   window.parent.parent.postMessage(eventData, "*");
 }
@@ -54,10 +54,10 @@ export const onClickJobCompareLink = (payload) => {
   window.parent.parent.postMessage(eventData, "*");
 }
 
-export const onViewMoreLink = (payload) => {
+export const onViewMoreLink = (payload, uiConfig) => {
   const eventData = {
     type: "viewMoreLink",
-    payload,
+    payload: { ...payload, uiConfig },
   };
   console.log("Opening view more link for ", payload);
   window.parent.parent.postMessage(eventData, "*");

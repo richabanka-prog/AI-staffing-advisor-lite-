@@ -5,7 +5,6 @@ import {
   refreshAndRefetchAccessToken,
   saveLookerAccessToken,
 } from "./authHelper";
-import { MOJO_API_URL } from "../constants/ApiRoutes";
 
 const REFRESH_TOKEN = "refreshToken";
 const ACCESS_TOKEN = "accessToken";
@@ -67,10 +66,8 @@ export const publisherManagementClient = axios.create({
 userClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response && error.response.status === 401) {
+    if (error.response && error.response.status) {
       logoutAndInvalidate();
-    } else if (error.response && error.response.status) {
-      window.location.href = window.location.origin + "/error";
     }
     return Promise.reject(error);
   }

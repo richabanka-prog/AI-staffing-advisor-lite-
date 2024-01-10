@@ -257,7 +257,7 @@ const PublisherAnalysisWidget = ({
             <Link
               screenWidth={uiConfig?.width}
               onClick={() =>
-                onViewMore(DASHBOARD_MAP[config?.viewMoreDbKey]?.dashboardKey)
+                onViewMore(DASHBOARD_MAP[config?.viewMoreDbKey]?.dashboardKey, uiConfig)
               }
             >
               <DetailedInsights />

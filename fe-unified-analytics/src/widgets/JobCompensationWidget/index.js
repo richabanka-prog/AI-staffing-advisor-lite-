@@ -72,7 +72,7 @@ const JobCompensation = ({ data, config, onViewMore, uiConfig }) => {
               onViewMore({
                 route: config?.viewMoreLink,
                 title: "Job Compensation",
-              })
+              }, uiConfig)
             }
           >
             <DetailedInsights />
