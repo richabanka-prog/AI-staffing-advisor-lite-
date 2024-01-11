@@ -4,13 +4,18 @@ export const GuageContainer = styled.div`
   position: relative;
 
   img {
-    width: 100%;
+    width: 60vh;
+    height: 30vh
   }
 `
 export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 0.4rem;
+  position: absolute;
+  top: 16vh;
+  left: 21%;
 `
 export const ScoreText = styled.h2`
   font-weight: 700;

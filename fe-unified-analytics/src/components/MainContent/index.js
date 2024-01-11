@@ -4,6 +4,7 @@ import { Navigate, Route, Routes, useSearchParams } from "react-router-dom";
 import { MainContentContainer } from "./styles";
 
 import Analytics from "../../pages/Analytics";
+import JobQuality from "../../pages/JobQuality"
 import ViewMoreFullPage from "../ViewMoreFullPage";
 
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
@@ -126,6 +127,13 @@ function MainContent({
           }
         />
         <Route
+          path="job-quality"
+          element={
+            <JobQuality
+            />
+          }
+        />
+        <Route
           path="/"
           exact
           element={
@@ -148,7 +156,7 @@ function MainContent({
             />
           }
         />
-        <Route path="*" element={<Navigate to="404" />} />
+        {/* <Route path="*" element={<Navigate to="404" />} /> */}
       </Routes>
     </MainContentContainer>
   );

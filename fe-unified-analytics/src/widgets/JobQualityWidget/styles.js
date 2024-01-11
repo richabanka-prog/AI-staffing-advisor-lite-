@@ -6,9 +6,13 @@ export const JobQualityContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
-  margin: 5rem;
   padding: 0.6rem;
   border-radius: 0.5rem;
+
+
+  /* margin: 5rem;
+  height: 70vh;
+  overflow-y: auto; */
 `
 export const HeaderContainer = styled.div`
   width: 100%;

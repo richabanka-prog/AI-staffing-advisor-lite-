@@ -10,10 +10,11 @@ import Icon from "../Icon"
 const SearchBox = ({
   placeholder,
   value,
+  className,
   onChange
 }) => {
   return (
-    <SearchBoxContainer>
+    <SearchBoxContainer className={className}>
       <Icon name="search" className="SearchImg" />
       <SearchInput
         type="text"

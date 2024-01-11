@@ -5,8 +5,8 @@ export const SearchBoxContainer = styled.div`
   border: 1px solid #E8E8E8;
   display: flex;
   align-items: center;
-  flex: 1;
   border-radius: 0.25rem;
+  background-color: inherit;
 
   input {
     color: #4a5568;
@@ -29,4 +29,5 @@ export const SearchInput = styled.input`
   border: none;
   border-radius: 0.25rem;
   font-size: 0.9rem;
+  background-color: inherit;
 `;
