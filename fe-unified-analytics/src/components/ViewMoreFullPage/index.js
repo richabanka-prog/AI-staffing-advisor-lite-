@@ -5,6 +5,7 @@ import {
   HeaderContainer,
   HomeButtonLink,
   HomeButtomText,
+  TitleContainer
 } from "./styles";
 
 import ViewMore from "../ViewMore";
@@ -17,7 +18,7 @@ const ViewMoreFullPage = ({
   lookerFilter,
   advancedFilters,
   advancedFilterOptions,
-  pixelConfig,
+  uiConfig,
 }) => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
@@ -37,8 +38,8 @@ const ViewMoreFullPage = ({
 
   return (
     <ViewMoreFullPageContainer>
-      <HeaderContainer>
-        <HomeButtonLink>
+      <HeaderContainer screenWidth={uiConfig?.width}>
+        <HomeButtonLink screenWidth={uiConfig?.width}>
           <Icon
             name="arrow-circle-left"
             onClick={handleNavigateToHome}
@@ -46,8 +47,15 @@ const ViewMoreFullPage = ({
           />{" "}
           <HomeButtomText onClick={handleNavigateToHome}>Home</HomeButtomText>
         </HomeButtonLink>
+        <TitleContainer screenWidth={uiConfig?.width}>
+        <Icon
+            name="arrow-left"
+            onClick={handleNavigateToHome}
+            style={{ cursor: "pointer", color: '#000000' }}
+          />
         <Title
-          text={dbDetails?.title}
+         text={'Compare'}
+          // text={dbDetails?.title}
           styles={{
             color: "var(--gray-900, #101828)",
             fontSize: "1.25rem",
@@ -56,6 +64,7 @@ const ViewMoreFullPage = ({
             lineHeight: "2.25rem",
           }}
         />
+        </TitleContainer>
       </HeaderContainer>
       <ViewMore
         dashboards={dashboards}
@@ -65,7 +74,7 @@ const ViewMoreFullPage = ({
         advancedFilterOptions={advancedFilterOptions}
         isFullPage={true}
         loaderContainerStyle={{ position: "absolute", top: "-10%" }}
-        pixelConfig={pixelConfig}
+        pixelConfig={uiConfig}
       />
     </ViewMoreFullPageContainer>
   );

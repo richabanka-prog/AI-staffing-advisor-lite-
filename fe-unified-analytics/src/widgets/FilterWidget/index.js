@@ -32,6 +32,7 @@ const FilterWidget = ({
   filters,
   onFilterChange,
   dashboardKey,
+  setIsOpen = () => {},
 }) => {
   const [selected, setSelected] = useState([]);
   const [previousSelected, setPreviousSelected] = useState([])
@@ -74,6 +75,7 @@ const FilterWidget = ({
       setPreviousSelected(selected);
       setFilterGroups([...filterGroups]);
       setPreviousGroups([...filterGroups]);
+      setIsOpen(false)
       onFilterChange(payload);
     }
   };
@@ -110,6 +112,7 @@ const FilterWidget = ({
     if (dashboardKey === SOURCE_WISE_CONFIG_HOME.viewMoreDbKey && (groupIndex === 1)) {
       payload["compareByLabel"] = option.displayValue
     }
+    setIsOpen(false);
     onFilterChange(payload);
   };
 

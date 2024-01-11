@@ -112,7 +112,7 @@ function MainContent({
               dbDetails={
                 viewMoreDb
               }
-              pixelConfig={{
+              uiConfig={{
                 width: window.innerWidth,
               }}
               advancedFilters={advancedFilters}
