@@ -54,11 +54,11 @@ export const onClickJobCompareLink = (payload) => {
   window.parent.parent.postMessage(eventData, "*");
 }
 
-export const onViewMoreLink = (payload, uiConfig) => {
+export const onViewMoreLink = (key, uiConfig) => {
   const eventData = {
     type: "viewMoreLink",
-    payload: { ...payload, uiConfig },
+    widget: { ...DASHBOARD_MAP[key], uiConfig },
   };
-  console.log("Opening view more link for ", payload);
+  console.log("Opening view more link for ", key);
   window.parent.parent.postMessage(eventData, "*");
 };

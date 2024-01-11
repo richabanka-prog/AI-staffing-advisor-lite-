@@ -44,10 +44,10 @@ const ViewMore = ({
   const filterWidgetFilters = useMemo(() => {
     let filters = null;
     if (!!dbDetails?.filtersConfig?.defaultFilters) {
-      filters = dbDetails.filtersConfig.defaultFilters.map(item => item.name)
+      filters = dbDetails?.filtersConfig.defaultFilters.map(item => item.name)
     }
     return filters;
-  }, [dbDetails.filtersConfig]);
+  }, [dbDetails?.filtersConfig]);
 
   const getFields = () => {
     const fields = ["filter_data.attributes", "filter_data.attribute_group", "filter_data.attribute_label"];

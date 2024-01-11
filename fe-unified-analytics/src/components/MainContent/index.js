@@ -6,11 +6,7 @@ import { MainContentContainer } from "./styles";
 import Analytics from "../../pages/Analytics";
 import ViewMoreFullPage from "../ViewMoreFullPage";
 
-import {
-  DASHBOARD_MAP,
-  JOB_COMPENSATION_CONFIG_HOME,
-  LOOKER_FILTER_KEYS,
-} from "../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { JOB_DIMENSION_OPTIONS_HOME } from "../../constants/ReportsConstants";
 import { useFetchCIFFields } from "../../api/reports";
 
@@ -59,7 +55,7 @@ function MainContent({
 }) {
   let [searchParams] = useSearchParams();
   const [advancedFilters, setAdvancedFilters] = useState([]);
-
+  
   const { data: { data: { fields: cifFields } = {} } = {} } = useFetchCIFFields(
     Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.CLIENT_ID]
   );
@@ -108,12 +104,13 @@ function MainContent({
       <Routes>
         <Route
           path="/detailed-insights"
+          exact
           element={
             <ViewMoreFullPage
               lookerFilter={lookerFilter}
               dashboards={dashboards}
               dbDetails={
-                DASHBOARD_MAP[JOB_COMPENSATION_CONFIG_HOME.viewMoreDbKey]
+                viewMoreDb
               }
               pixelConfig={{
                 width: window.innerWidth,

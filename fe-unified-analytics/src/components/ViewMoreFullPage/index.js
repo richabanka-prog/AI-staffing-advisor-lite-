@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback } from "react";
 
 import {
   ViewMoreFullPageContainer,
@@ -17,19 +17,23 @@ const ViewMoreFullPage = ({
   lookerFilter,
   advancedFilters,
   advancedFilterOptions,
-  pixelConfig
+  pixelConfig,
 }) => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
 
-  const handleNavigateToHome = () => {
+  const handleNavigateToHome = useCallback(() => {
     const params = Object.fromEntries([...searchParams]);
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
     navigate({
       pathname: "/",
       search: urlSearchParams,
     });
-  };
+  }, [navigate, searchParams]);
+
+  // if (!dbDetails) {
+  //   handleNavigateToHome();
+  // }
 
   return (
     <ViewMoreFullPageContainer>

@@ -271,6 +271,7 @@ function MainApp() {
         console.log("View more link", event.data);
         const params = Object.fromEntries([...searchParams]);
         const urlSearchParams = "?" + new URLSearchParams(params).toString();
+        setViewMoreDb(event.data?.widget);
         navigate({
           pathname: '/detailed-insights',
           search: urlSearchParams,
@@ -358,6 +359,8 @@ function MainApp() {
     };
   }, [dashboards, hierarchyData, searchParams, setSearchParams]);
 
+  console.log('window.location mainapp', viewMoreDb , window.location)
+
   return (
     <MainAppContainer>
       <NavBar
@@ -381,7 +384,7 @@ function MainApp() {
               hierarchyData={hierarchyData}
               embedUrl={embedURL}
             />} />
-            <Route path="/" exact element={<MainContent
+            <Route path="*" element={<MainContent
               embedURL={embedURL}
               lookerFilter={lookerFilter}
               localWidgetFilters={localWidgetFilters}
@@ -395,7 +398,6 @@ function MainApp() {
               jobGroupDetails={jobGroupDetails}
               setJobGroupDetails={setJobGroupDetails}
             />} />
-            <Route path="*" element={<Navigate to="404" />} />
           </Routes>
           {
             !isDataLoaded && (
