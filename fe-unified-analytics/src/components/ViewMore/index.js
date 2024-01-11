@@ -255,12 +255,16 @@ const ViewMore = ({
     setIsDropdownModalOpen(true);
   };
 
+  const handleBottomModalClose = () => {
+    setIsDropdownModalOpen(false)
+  }
+
   return (
     <ViewMoreContainer isFullPage={isFullPage}>
       <MultiSelectDropdownContainerMobileView>
         <DropdownButton onClick={handleDropdownOpen}></DropdownButton>
         {isDropdownModalOpen && (
-          <BottomModal isOpen={isDropdownModalOpen} onClose={handleModalClose}>
+          <BottomModal isOpen={isDropdownModalOpen} onClose={handleBottomModalClose}>
             {!!filterData && !isFilterDataLoading && (
               <FilterWidget
                 data={filterData}
