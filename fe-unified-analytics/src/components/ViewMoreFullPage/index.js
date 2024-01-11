@@ -32,9 +32,9 @@ const ViewMoreFullPage = ({
     });
   }, [navigate, searchParams]);
 
-  // if (!dbDetails) {
-  //   handleNavigateToHome();
-  // }
+  if (!dbDetails) {
+    return null;
+  }
 
   return (
     <ViewMoreFullPageContainer>

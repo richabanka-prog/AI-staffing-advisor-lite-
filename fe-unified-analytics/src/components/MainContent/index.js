@@ -10,7 +10,6 @@ import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { JOB_DIMENSION_OPTIONS_HOME } from "../../constants/ReportsConstants";
 import { useFetchCIFFields } from "../../api/reports";
 
-
 const getAdvancedFilterOptions = (showPublisherFilter) => [
   { id: 1, name: "Campaign name", enabled: true, field: "campaignName" },
   { id: 2, name: "Job group name", enabled: true, field: "jobgroupName" },
@@ -38,7 +37,6 @@ const getJobFields = () => [
   })),
 ];
 
-
 function MainContent({
   embedURL,
   lookerFilter,
@@ -52,10 +50,11 @@ function MainContent({
   jobGroupDetails,
   setViewMoreDb,
   setJobGroupDetails,
+  dbDetails,
 }) {
   let [searchParams] = useSearchParams();
   const [advancedFilters, setAdvancedFilters] = useState([]);
-  
+
   const { data: { data: { fields: cifFields } = {} } = {} } = useFetchCIFFields(
     Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.CLIENT_ID]
   );
@@ -82,7 +81,7 @@ function MainContent({
         ...item,
         key: item.name,
         filter: item.field,
-        suggestionsEnabled: true
+        suggestionsEnabled: true,
       })),
     ];
     if (!!cifs?.length) {
@@ -92,7 +91,7 @@ function MainContent({
         enabled: true,
         filter: value,
         key: key,
-        suggestionsEnabled: true
+        suggestionsEnabled: true,
       }));
       jobFilters = [...jobFilters, ...cif];
     }
@@ -109,9 +108,7 @@ function MainContent({
             <ViewMoreFullPage
               lookerFilter={lookerFilter}
               dashboards={dashboards}
-              dbDetails={
-                viewMoreDb
-              }
+              dbDetails={dbDetails}
               uiConfig={{
                 width: window.innerWidth,
               }}

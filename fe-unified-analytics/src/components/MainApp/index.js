@@ -73,7 +73,8 @@ function MainApp() {
   const [showPublisherFilter, setShowPublisherFilter] = useState(true);
   const [exchangeVisibility, setExchangeVisibility] = useState(EXCHANGE_VISIBILITY.NA);
   const [jobGroupDetails, setJobGroupDetails] = useState(null);
-  const [isHamburgerMenuOpen, setIsHamburgerMenuOpen] = useState(false);
+  const [isHamburgerMenuOpen, setIsHamburgerMenuOpen] = useState(false); 
+  const [dbDetails, setDbDetails] = useState(null);
 
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
@@ -271,7 +272,7 @@ function MainApp() {
         console.log("View more link", event.data);
         const params = Object.fromEntries([...searchParams]);
         const urlSearchParams = "?" + new URLSearchParams(params).toString();
-        setViewMoreDb(event.data?.widget);
+        setDbDetails(event.data?.widget);
         navigate({
           pathname: '/detailed-insights',
           search: urlSearchParams,
@@ -397,6 +398,7 @@ function MainApp() {
               dashboards={dashboards}
               jobGroupDetails={jobGroupDetails}
               setJobGroupDetails={setJobGroupDetails}
+              dbDetails={dbDetails}
             />} />
           </Routes>
           {
