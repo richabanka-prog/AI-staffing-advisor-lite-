@@ -107,7 +107,7 @@ function MainContent({
     <MainContentContainer>
       <Routes>
         <Route
-          path="/job-compensation"
+          path="/detailed-insights"
           element={
             <ViewMoreFullPage
               lookerFilter={lookerFilter}
@@ -115,6 +115,9 @@ function MainContent({
               dbDetails={
                 DASHBOARD_MAP[JOB_COMPENSATION_CONFIG_HOME.viewMoreDbKey]
               }
+              pixelConfig={{
+                width: window.innerWidth,
+              }}
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
             />

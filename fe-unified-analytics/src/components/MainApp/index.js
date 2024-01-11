@@ -272,7 +272,7 @@ function MainApp() {
         const params = Object.fromEntries([...searchParams]);
         const urlSearchParams = "?" + new URLSearchParams(params).toString();
         navigate({
-          pathname: event.data?.payload?.route,
+          pathname: '/detailed-insights',
           search: urlSearchParams,
         });
       }

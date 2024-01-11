@@ -16,7 +16,8 @@ const ViewMoreFullPage = ({
   dbDetails,
   lookerFilter,
   advancedFilters,
-  advancedFilterOptions
+  advancedFilterOptions,
+  pixelConfig
 }) => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
@@ -42,7 +43,7 @@ const ViewMoreFullPage = ({
           <HomeButtomText onClick={handleNavigateToHome}>Home</HomeButtomText>
         </HomeButtonLink>
         <Title
-          text={"Job Compensation"}
+          text={dbDetails?.title}
           styles={{
             color: "var(--gray-900, #101828)",
             fontSize: "1.25rem",
@@ -60,6 +61,7 @@ const ViewMoreFullPage = ({
         advancedFilterOptions={advancedFilterOptions}
         isFullPage={true}
         loaderContainerStyle={{ position: "absolute", top: "-10%" }}
+        pixelConfig={pixelConfig}
       />
     </ViewMoreFullPageContainer>
   );

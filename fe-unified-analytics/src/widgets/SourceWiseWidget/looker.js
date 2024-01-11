@@ -3,8 +3,8 @@ import ReactDOM from 'react-dom'
 import SourceWiseWidget from '.';
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { SOURCE_WISE_CONFIG_HOME } from '../../constants/AppConstants';
-import { onViewMore } from '../../Filters';
+import { DEVICE_SIZES_PX, SOURCE_WISE_CONFIG_HOME } from '../../constants/AppConstants';
+import { onViewMore, onViewMoreLink } from '../../Filters';
 
 
 looker.plugins.visualizations.add({
@@ -83,6 +83,9 @@ looker.plugins.visualizations.add({
 
     console.log("uiConfig in source wisen", uiConfig);
 
+    const onViewMoreFunc =
+    uiConfig.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;
+
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: '100%' }}>
@@ -92,7 +95,7 @@ looker.plugins.visualizations.add({
           data={data}
           config={configs}
           uiConfig={uiConfig}
-          onViewMore={onViewMore}
+          onViewMore={onViewMoreFunc}
         />
       </div>,
       this._textElement

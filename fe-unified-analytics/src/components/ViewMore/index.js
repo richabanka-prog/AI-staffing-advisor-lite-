@@ -24,7 +24,8 @@ const ViewMore = ({
   advancedFilters,
   advancedFilterOptions,
   isFullPage = false,
-  loaderContainerStyle = {}
+  loaderContainerStyle = {},
+  pixelConfig = {}
 }) => {
   const [dashboard, setDashboard] = useState(null);
   const [lookerFilters, setLookerFilters] = useState(null);
@@ -119,27 +120,23 @@ const ViewMore = ({
       LookerEmbedSDK.createDashboardWithId(viewMoreDbId)
         .appendTo(document.getElementById("view-more-db"))
         .withClassName("view-more-db-iframe")
-        .withFilters(getLookerFilteWithoutDashboardId(initFilters))
+        .withFilters(
+          getLookerFilteWithoutDashboardId({ ...initFilters, pixelConfig })
+        )
         .on("dashboard:run:start", () => {
-          console.log("Dashboard run started")
-        }
-        )
+          console.log("Dashboard run started");
+        })
         .on("dashboard:run:complete", () => {
-          console.log('Dashboard run complete')
-          toggleDbSetup(true)
-        }
-        )
+          console.log("Dashboard run complete");
+          toggleDbSetup(true);
+        })
         .on("dashboard:edit:start", () => {
-          console.log("Dashboard edit started")
-        }
-        )
-        .on("dashboard:edit:cancel", () =>
-          console.log("Dashboard edit cancel")
-        )
+          console.log("Dashboard edit started");
+        })
+        .on("dashboard:edit:cancel", () => console.log("Dashboard edit cancel"))
         .on("dashboard:save:complete", () => {
-          console.log("Dashboard save complete")
-        }
-        )
+          console.log("Dashboard save complete");
+        })
         .on("dashboard:delete:complete", () =>
           console.log("Dashboard delete complete")
         )
@@ -150,20 +147,21 @@ const ViewMore = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [viewMoreDbId, lookerFilter, advancedFilters, dashboard, advancedFilterOptions])
+  }, [viewMoreDbId, lookerFilter, advancedFilters, dashboard, advancedFilterOptions, pixelConfig])
 
   useEffect(() => {
     if (isDbSetupDone) {
       if (!!dashboard && (!!lookerFilters || !!lookerFilter)) {
-        console.log("Updating filters", { ...lookerFilters, ...lookerFilter })
+        console.log("Updating filters", { ...lookerFilters, ...lookerFilter });
         dashboard.updateFilters({
           ...lookerFilters,
-          ...lookerFilter
-        })
-        dashboard.run()
+          ...lookerFilter,
+          pixelConfig,
+        });
+        dashboard.run();
       }
     }
-  }, [lookerFilters, dashboard, lookerFilter, isDbSetupDone])
+  }, [lookerFilters, dashboard, lookerFilter, isDbSetupDone, pixelConfig]);
 
   useEffect(() => {
     function listener(event) {

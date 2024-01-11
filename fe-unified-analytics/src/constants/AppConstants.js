@@ -944,7 +944,6 @@ export const JOB_COMPENSATION_CONFIG_HOME = {
   title: "Compensations",
   viewMore: true,
   viewMoreDbKey: "jobCompensation",
-  viewMoreLink: '/job-compensation',
   viewMorePageTitle: 'Job compensation'
 };
 

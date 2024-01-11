@@ -3,7 +3,6 @@ import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "react-query";
 import * as Sentry from "@sentry/react";
 
-import UnauthorizedAccess from "./components/UnauthorizedAccess";
 import MainApp from "./components/MainApp";
 import { AuthenticatedRoute } from "./components/common";
 import PageNotFound from "./components/PageNotFound";

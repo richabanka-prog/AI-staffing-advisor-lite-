@@ -3,8 +3,8 @@ import ReactDOM from 'react-dom'
 import CompareWidget from '.';
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { COMPARE_CONFIG_HOME } from '../../constants/AppConstants';
-import { onViewMore } from '../../Filters';
+import { COMPARE_CONFIG_HOME, DEVICE_SIZES_PX } from '../../constants/AppConstants';
+import { onViewMore, onViewMoreLink } from '../../Filters';
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -89,12 +89,21 @@ looker.plugins.visualizations.add({
 
     console.log("uiConfig in compare widget", uiConfig);    
 
+    const onViewMoreFunc =
+      uiConfig.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;
+
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: '100%' }}>
+      <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <CompareWidget data={data} config={configs} filters={filters} uiConfig={uiConfig} onViewMore={onViewMore} />
+        <CompareWidget
+          data={data}
+          config={configs}
+          filters={filters}
+          uiConfig={uiConfig}
+          onViewMore={onViewMoreFunc}
+        />
       </div>,
       this._textElement
     );
