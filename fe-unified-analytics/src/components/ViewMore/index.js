@@ -276,24 +276,25 @@ const ViewMore = ({
           </DropdownButtonTitle>
           <Icon name="chevron-down" />
         </DropdownButton>
-        {isDropdownModalOpen && (
-          <BottomModal
-            isOpen={isDropdownModalOpen}
-            onClose={handleBottomModalClose}
-          >
-            {!!filterData && !isFilterDataLoading && (
-              <FilterWidget
-                data={filterData}
-                config={dbDetails?.filtersConfig}
-                filters={filterWidgetFilters}
-                onFilterChange={onFilterChange}
-                dashboardKey={dbDetails?.dashboardKey}
-                setIsOpen={setIsDropdownModalOpen}
-                uiConfig={{ width: window.innerWidth }}
-              />
-            )}
-          </BottomModal>
-        )}
+        {
+          isDropdownModalOpen && (
+            <BottomModal
+              isOpen={isDropdownModalOpen}
+              onClose={handleBottomModalClose}
+            >
+              {!!filterData && !isFilterDataLoading && (
+                <FilterWidget
+                  data={filterData}
+                  config={dbDetails?.filtersConfig}
+                  filters={filterWidgetFilters}
+                  onFilterChange={onFilterChange}
+                  dashboardKey={dbDetails?.dashboardKey}
+                  setIsOpen={setIsDropdownModalOpen}
+                  uiConfig={{ width: window.innerWidth }}
+                />
+              )}
+            </BottomModal>
+          )}
       </MultiSelectDropdownContainerMobileView>
       <FilterContainer
         screenWidth={window.innerWidth}
@@ -326,10 +327,12 @@ const ViewMore = ({
         )}
         <ViewMoreDb id="view-more-db" setupDone={isDbSetupDone} />
       </ViewMoreDBContainer>
-      {jobCompareLinkModalOpen && (
-        <JobCompare modalData={modalData} onClose={handleModalClose} />
-      )}
-    </ViewMoreContainer>
+      {
+        jobCompareLinkModalOpen && (
+          <JobCompare modalData={modalData} onClose={handleModalClose} />
+        )
+      }
+    </ViewMoreContainer >
   );
 };
 

@@ -32,7 +32,7 @@ const FilterWidget = ({
   filters,
   onFilterChange,
   dashboardKey,
-  setIsOpen = () => {},
+  setIsOpen = () => { },
 }) => {
   const [selected, setSelected] = useState([]);
   const [previousSelected, setPreviousSelected] = useState([]);
