@@ -48,21 +48,21 @@ const ViewMoreFullPage = ({
           <HomeButtomText onClick={handleNavigateToHome}>Home</HomeButtomText>
         </HomeButtonLink>
         <TitleContainer screenWidth={uiConfig?.width}>
-        <Icon
+          <Icon
             name="chevron-left-black"
             onClick={handleNavigateToHome}
             style={{ cursor: "pointer", color: '#000000' }}
           />
-        <Title
-          text={dbDetails?.title}
-          styles={{
-            color: "var(--gray-900, #101828)",
-            fontSize: "1.25rem",
-            fontStyle: "normal",
-            fontWeight: 600,
-            lineHeight: "2.25rem",
-          }}
-        />
+          <Title
+            text={dbDetails?.title}
+            styles={{
+              color: "var(--gray-900, #101828)",
+              fontSize: "1.25rem",
+              fontStyle: "normal",
+              fontWeight: 600,
+              lineHeight: "2.25rem",
+            }}
+          />
         </TitleContainer>
       </HeaderContainer>
       <ViewMore

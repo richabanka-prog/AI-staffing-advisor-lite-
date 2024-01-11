@@ -73,7 +73,7 @@ function MainApp() {
   const [showPublisherFilter, setShowPublisherFilter] = useState(true);
   const [exchangeVisibility, setExchangeVisibility] = useState(EXCHANGE_VISIBILITY.NA);
   const [jobGroupDetails, setJobGroupDetails] = useState(null);
-  const [isHamburgerMenuOpen, setIsHamburgerMenuOpen] = useState(false); 
+  const [isHamburgerMenuOpen, setIsHamburgerMenuOpen] = useState(false);
   const [dbDetails, setDbDetails] = useState(null);
 
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
@@ -359,6 +359,8 @@ function MainApp() {
       window.onmessage = null;
     };
   }, [dashboards, hierarchyData, searchParams, setSearchParams]);
+
+  console.log('window.location mainapp', viewMoreDb, window.location)
 
   return (
     <MainAppContainer>
