@@ -52,6 +52,11 @@ export const ViewMoreContainer = styled.div`
       margin: 0 0 0 -1.5rem;
     }
   }
+
+  @media only screen and (max-width: 768px) {
+    height: 100vh;
+    display: block;
+  }
 `;
 export const FilterContainer = styled.div`
   position: absolute;
@@ -86,6 +91,7 @@ export const ViewMoreDBContainer = styled.div`
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       width: 100%;
+      margin-left: 0;
     `}
 `;
 export const ViewMoreDb = styled.div`
@@ -139,17 +145,17 @@ export const MultiSelectDropdownContainerMobileView = styled.div`
 `;
 
 export const DropdownButton = styled.button`
-  overflow: hidden;
-  color: #fff;
-  text-overflow: ellipsis;
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 20px;
-  border: none;
-  background: transparent;
+  display: flex;
+  padding: 8px 16px;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  align-self: stretch;
+  border-radius: 0.25rem;
+  border: 1px solid var(--Neutral-300, #e2e6f1);
+  background: var(--White, #fff);
 
   @media screen and ${devices.tablet} {
-    margin-left: 2rem 
+    margin-left: 2rem;
   }
 `;

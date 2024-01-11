@@ -11,7 +11,7 @@ import {
   DropdownButton,
 } from "./styles";
 
-import { Loader } from "../common";
+import { Icon, Loader } from "../common";
 import FilterWidget from "../../widgets/FilterWidget";
 import JobCompare from "../JobCompare";
 
@@ -262,7 +262,7 @@ const ViewMore = ({
   return (
     <ViewMoreContainer isFullPage={isFullPage}>
       <MultiSelectDropdownContainerMobileView>
-        <DropdownButton onClick={handleDropdownOpen}></DropdownButton>
+        <DropdownButton onClick={handleDropdownOpen}><span>{dbDetails?.filtersConfig?.title || 'Performance Metrics'}</span><Icon name="chevron-left-black"/></DropdownButton>
         {isDropdownModalOpen && (
           <BottomModal isOpen={isDropdownModalOpen} onClose={handleBottomModalClose}>
             {!!filterData && !isFilterDataLoading && (

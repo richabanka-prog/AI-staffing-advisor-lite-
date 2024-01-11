@@ -49,13 +49,12 @@ const ViewMoreFullPage = ({
         </HomeButtonLink>
         <TitleContainer screenWidth={uiConfig?.width}>
         <Icon
-            name="arrow-left"
+            name="chevron-left-black"
             onClick={handleNavigateToHome}
             style={{ cursor: "pointer", color: '#000000' }}
           />
         <Title
-         text={'Compare'}
-          // text={dbDetails?.title}
+          text={dbDetails?.title}
           styles={{
             color: "var(--gray-900, #101828)",
             fontSize: "1.25rem",
