@@ -20,6 +20,12 @@ export const GroupTitle = styled.div`
   color: var(--plain-gray-800, #252f3f);
   font-style: normal;
   font-weight: 500;
+
+  @media screen and ${devices.mobile} {
+    display: flex;
+    background-color: #f7fafc;
+    padding: 0;
+  }
 `;
 
 export const Options = styled.div`
@@ -58,5 +64,6 @@ export const GroupTitleContainer = styled.div`
   @media screen and ${devices.mobile} {
     display: flex;
     background-color: #f7fafc;
+    padding: 0.75rem;
   }
 `;

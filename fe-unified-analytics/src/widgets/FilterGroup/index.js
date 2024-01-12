@@ -43,7 +43,7 @@ const FilterGroup = ({
           <GroupTitle>{item.name}</GroupTitle>
           {collapsible && (
             <Icon
-              name={collapsible ? "minus" : "plus"}
+              name={isOpen ? "minus" : "plus"}
               onClick={toggleCollapse}
             />
           )}
