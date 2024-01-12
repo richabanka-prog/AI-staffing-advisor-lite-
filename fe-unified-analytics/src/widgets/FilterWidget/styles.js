@@ -1,4 +1,5 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
+import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 export const FilterWidgetContainer = styled.div`
   background: #ffffff;
@@ -7,6 +8,14 @@ export const FilterWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   height: 100%;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+  overflow: scroll;
+  height: 500px;
+`}
 `;
 export const Header = styled.div`
   display: flex;

@@ -23,7 +23,10 @@ import RadioButton from "../../components/common/RadioButton";
 import Title from "../../components/common/Title";
 import Icon from "../../components/common/Icon";
 
-import { HIRING_FUNNEL_CONFIG_HOME, SOURCE_WISE_CONFIG_HOME } from "../../constants/AppConstants";
+import {
+  HIRING_FUNNEL_CONFIG_HOME,
+  SOURCE_WISE_CONFIG_HOME,
+} from "../../constants/AppConstants";
 import { parseGroupData, filterSourceWiseData } from "./helpers";
 
 const FilterWidget = ({
@@ -35,10 +38,10 @@ const FilterWidget = ({
   setIsOpen = () => {},
 }) => {
   const [selected, setSelected] = useState([]);
-  const [previousSelected, setPreviousSelected] = useState([])
+  const [previousSelected, setPreviousSelected] = useState([]);
   const [filterGroups, setFilterGroups] = useState([]);
   const [previousGroups, setPreviousGroups] = useState([]);
-  const [isInitFiltersSet, toggleInitFiltersSet] = useState(false)
+  const [isInitFiltersSet, toggleInitFiltersSet] = useState(false);
 
   const handleSelect = (option) => {
     if (!selected.includes(option)) {
@@ -75,42 +78,54 @@ const FilterWidget = ({
       setPreviousSelected(selected);
       setFilterGroups([...filterGroups]);
       setPreviousGroups([...filterGroups]);
-      setIsOpen(false)
+      setIsOpen(false);
       onFilterChange(payload);
     }
   };
 
   const handleRadioButtonSelect = (option, groupIndex = 0) => {
     let payload = {
-      [config.filtersToUpdate[!!config?.groupedFilters ? groupIndex : 0].name]: option.filterValue,
-    }
+      [config.filtersToUpdate[!!config?.groupedFilters ? groupIndex : 0].name]:
+        option.filterValue,
+    };
     if (!config?.groupedFilters) {
       setSelected([option.filterValue]);
     } else if (groupIndex === 0) {
-      const sourceWise = filterSourceWiseData(data, option.filterValue, config, "Compare by")
-      const grouped = parseGroupData(sourceWise, config)
+      const sourceWise = filterSourceWiseData(
+        data,
+        option.filterValue,
+        config,
+        "Compare by"
+      );
+      const grouped = parseGroupData(sourceWise, config);
       const toSet = [
         ...selected.slice(0, groupIndex),
         option.filterValue,
-        ...selected.slice(groupIndex + 1)
-      ]
+        ...selected.slice(groupIndex + 1),
+      ];
       toSet.forEach((item, index) => {
-        const isSelected = grouped[index].options.find(opt => opt.filterValue === item)
+        const isSelected = grouped[index].options.find(
+          (opt) => opt.filterValue === item
+        );
         if (!isSelected) {
-          payload[config.filtersToUpdate[index].name] = grouped[index].options[0].filterValue
-          toSet[index] = grouped[index].options[0].filterValue
+          payload[config.filtersToUpdate[index].name] =
+            grouped[index].options[0].filterValue;
+          toSet[index] = grouped[index].options[0].filterValue;
         }
-      })
-      setSelected(toSet)
+      });
+      setSelected(toSet);
     } else {
-      setSelected(sel => ([
+      setSelected((sel) => [
         ...sel.slice(0, groupIndex),
         option.filterValue,
-        ...sel.slice(groupIndex + 1)
-      ]))
+        ...sel.slice(groupIndex + 1),
+      ]);
     }
-    if (dashboardKey === SOURCE_WISE_CONFIG_HOME.viewMoreDbKey && (groupIndex === 1)) {
-      payload["compareByLabel"] = option.displayValue
+    if (
+      dashboardKey === SOURCE_WISE_CONFIG_HOME.viewMoreDbKey &&
+      groupIndex === 1
+    ) {
+      payload["compareByLabel"] = option.displayValue;
     }
     setIsOpen(false);
     onFilterChange(payload);
@@ -124,47 +139,54 @@ const FilterWidget = ({
   const filteredData = useMemo(() => {
     if (!!data) {
       if (dashboardKey === SOURCE_WISE_CONFIG_HOME.viewMoreDbKey) {
-        let filter = ""
+        let filter = "";
         if (!selected?.length) {
-          filter = filters?.[0]
+          filter = filters?.[0];
         } else {
-          filter = selected[0]
+          filter = selected[0];
         }
-        return filterSourceWiseData(data, filter, config, "Compare by")
+        return filterSourceWiseData(data, filter, config, "Compare by");
       }
-      return data
+      return data;
     }
-    return []
-  }, [data, selected, filters, config, dashboardKey])
+    return [];
+  }, [data, selected, filters, config, dashboardKey]);
 
   useEffect(() => {
     if (!!filteredData?.length && !!config) {
-      const initialFilterGroups = parseGroupData(filteredData, config)
-      setFilterGroups(initialFilterGroups)
-      setPreviousGroups(initialFilterGroups)
+      const initialFilterGroups = parseGroupData(filteredData, config);
+      setFilterGroups(initialFilterGroups);
+      setPreviousGroups(initialFilterGroups);
     }
-  }, [filteredData, config])
+  }, [filteredData, config]);
 
   useEffect(() => {
-    let toSet = null
-    if (!selected?.length && (isInitFiltersSet === false) && !!config && !!filterGroups?.length) {
-      const allOptions = filterGroups.flatMap(group => group.options.map(opt => opt.filterValue)).filter(Boolean)
+    let toSet = null;
+    if (
+      !selected?.length &&
+      isInitFiltersSet === false &&
+      !!config &&
+      !!filterGroups?.length
+    ) {
+      const allOptions = filterGroups
+        .flatMap((group) => group.options.map((opt) => opt.filterValue))
+        .filter(Boolean);
       if (config?.getInitFiltersFromData) {
-        toSet = allOptions.slice(0, config?.maxSelection)
-        setSelected(toSet)
-        setPreviousSelected(toSet)
+        toSet = allOptions.slice(0, config?.maxSelection);
+        setSelected(toSet);
+        setPreviousSelected(toSet);
       } else {
-        toSet = allOptions.filter((item) => filters?.includes(item))
-        setSelected(toSet)
-        setPreviousSelected(toSet)
+        toSet = allOptions.filter((item) => filters?.includes(item));
+        setSelected(toSet);
+        setPreviousSelected(toSet);
       }
-      toggleInitFiltersSet(true)
+      toggleInitFiltersSet(true);
       if (config?.updateFilterOnLoad) {
         let payload = null;
         if (config?.combineFilterValues) {
           payload = {
             [config?.filtersToUpdate[0].name]: toSet.join(","),
-          }
+          };
         }
         if (dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey) {
           payload["sortOrder"] = toSet.join(",");
@@ -175,7 +197,7 @@ const FilterWidget = ({
         onFilterChange(payload);
       }
     }
-  }, [selected, filterGroups, config, filters, dashboardKey])
+  }, [selected, filterGroups, config, filters, dashboardKey]);
 
   const isInitialAndCurrentFiltersSame = useMemo(() => {
     if (!previousSelected || !selected) {
@@ -206,7 +228,7 @@ const FilterWidget = ({
       // for grouped checkboxes
       const { source, destination } = result;
 
-      const filterGroupsCopy = JSON.parse(JSON.stringify(filterGroups))
+      const filterGroupsCopy = JSON.parse(JSON.stringify(filterGroups));
 
       // Find the source and destination groups
       const sourceGroup = filterGroupsCopy.find(
@@ -249,14 +271,16 @@ const FilterWidget = ({
   return (
     <FilterWidgetContainer>
       <Header addBottomPadding={config.inputType === "radio" && config?.title}>
-        {
-          !!config?.title && <Title text={!!config?.title ? config.title : ""} />
-        }
+        {!!config?.title && (
+          <Title text={!!config?.title ? config.title : ""} />
+        )}
         {!!config?.selectionText && (
           <Selection>{config.selectionText}</Selection>
         )}
       </Header>
-      {filteredData?.length && config.inputType === "radio" && !!config?.title && <BlankLine />}
+      {filteredData?.length &&
+        config.inputType === "radio" &&
+        !!config?.title && <BlankLine />}
       {!filteredData?.length && (
         <EmptyContainer>
           <EmptyText />
@@ -310,8 +334,7 @@ const FilterWidget = ({
                                     name={item.name}
                                     disabled={
                                       !selected.includes(option.filterValue) &&
-                                      selected.length ===
-                                      config?.maxSelection
+                                      selected.length === config?.maxSelection
                                     }
                                     onChange={() =>
                                       handleSelect(option.filterValue)
@@ -326,9 +349,11 @@ const FilterWidget = ({
                                     shouldShow={isDragAndDropEnabled}
                                   >
                                     <Icon
-                                      name={snapshot.isDragging
-                                        ? "activeDragAndDrop"
-                                        : "dragAndDrop"}
+                                      name={
+                                        snapshot.isDragging
+                                          ? "activeDragAndDrop"
+                                          : "dragAndDrop"
+                                      }
                                       alt="Drag and Drop icon"
                                     />
                                   </DragAndDropIconContainer>
@@ -348,8 +373,7 @@ const FilterWidget = ({
                                     name={option.displayValue}
                                     disabled={
                                       !selected.includes(option.filterValue) &&
-                                      selected.length ===
-                                      config?.maxSelection
+                                      selected.length === config?.maxSelection
                                     }
                                     onChange={() =>
                                       handleRadioButtonSelect(
@@ -400,9 +424,7 @@ const FilterWidget = ({
                       !selected.includes(option.filterValue) &&
                       selected.length === config?.maxSelection
                     }
-                    onChange={() =>
-                      handleRadioButtonSelect(option)
-                    }
+                    onChange={() => handleRadioButtonSelect(option)}
                   />
                 )}
               </Option>
@@ -416,8 +438,7 @@ const FilterWidget = ({
             text="Reset"
             disabled={
               selected.length === 0 ||
-              (config?.selectMax &&
-                selected.length !== config?.maxSelection) ||
+              (config?.selectMax && selected.length !== config?.maxSelection) ||
               isInitialAndCurrentFiltersSame
             }
             onClick={onReset}
@@ -429,8 +450,7 @@ const FilterWidget = ({
             type="submit"
             disabled={
               selected.length === 0 ||
-              (config?.selectMax &&
-                selected.length !== config?.maxSelection) ||
+              (config?.selectMax && selected.length !== config?.maxSelection) ||
               isInitialAndCurrentFiltersSame
             }
             onClick={onSubmit}
