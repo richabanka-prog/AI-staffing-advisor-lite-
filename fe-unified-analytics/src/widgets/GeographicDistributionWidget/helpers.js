@@ -87,7 +87,8 @@ export const constructDemographicChart = async (
   hcTargetKey,
   hcValueKey,
   isNormalWidget,
-  uiConfig
+  uiConfig,
+  config
 ) => {
   const isValid =
     !!data?.length &&
@@ -160,16 +161,17 @@ export const constructDemographicChart = async (
   return {
     chart: {
       map: mapData,
-      height:
-        !!uiConfig &&
-        !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? 190
-          : !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.TABLET
-          ? 240
-          : 340,
+      height: !config?.viewMore
+        ? 280
+        : !!uiConfig &&
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE
+        ? 190
+        : !!uiConfig &&
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.TABLET
+        ? 240
+        : 340,
       spacing:
         !!uiConfig &&
         !!uiConfig.width &&

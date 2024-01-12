@@ -158,15 +158,6 @@ export const DropdownButton = styled.button`
   border: 1px solid var(--Neutral-300, #e2e6f1);
   background: var(--White, #fff);
   width: 100%;
-
-  @media screen and ${devices.tablet} {
-    margin-left: 2rem;
-  }
-
-  @media screen and ${devices.mobile} {
-    margin-left: 1.5rem;
-    margin-bottom: 0.5rem;
-  }
 `;
 
 export const DropdownButtonTitle = styled.span`

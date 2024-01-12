@@ -34,8 +34,8 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
 };
 
 const DROPDOWN_BUTTON_STYLE = {
-  width: '100%',
-  marginTop: '1rem',
+  width: "100%",
+  marginTop: "1rem",
 };
 
 const INDEED_CALLOUT_TEXT = [
@@ -127,11 +127,17 @@ const TimeDistributionWidget = ({
               onChange={onFilterChange}
               customOptionStyle={CUSTOM_OPTION_STYLE}
               customOptionsContainerStyle={
-                !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
+                !!uiConfig &&
+                !!uiConfig.width &&
+                uiConfig.width < DEVICE_SIZES_PX.TABLET
                   ? CUSTOM_OPTIONS_CONTAINER_STYLE
                   : null
               }
-              dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
+              dropdownButtonStyle={
+                uiConfig?.width < DEVICE_SIZES_PX.TABLET
+                  ? DROPDOWN_BUTTON_STYLE
+                  : {}
+              }
             />
           )}
         </Filters>

@@ -98,7 +98,7 @@ looker.plugins.visualizations.add({
     console.log("uiConfig in hiring funnel", uiConfig);    
 
     const onViewMoreFunc =
-    uiConfig.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;
+    uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

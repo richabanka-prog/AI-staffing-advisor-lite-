@@ -1,31 +1,39 @@
-import styled from 'styled-components'
+import styled from "styled-components";
 
 export const TabFilterContainer = styled.div`
   display: flex;
   /* flex-wrap: wrap; */
-  border: 1px solid #D0D5DD;
+  border: 1px solid #d0d5dd;
   border-radius: 0.3rem;
 `;
 export const Option = styled.div`
   padding: 0.5rem 1rem;
   cursor: pointer;
-  border-right: 1px solid #D0D5DD;
-  background-color: ${props => props.active ? '#F4F5F7' : '#FFFFFF'};
+  border-right: 1px solid #d0d5dd;
+  background-color: ${(props) => (props.active ? "#F4F5F7" : "#FFFFFF")};
   text-align: center;
   white-space: nowrap;
   flex: 1;
-  border-radius: 0.3rem;
 
   &:hover {
-    background-color: #EDF2F7;
+    background-color: #edf2f7;
+  }
+
+  &:first-child {
+    border-radius: 0.3rem;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
   }
 
   &:last-child {
-    border-right: none;
+    border-radius: 0.3rem;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-right: 0
   }
 `;
 export const Text = styled.span`
-  color: ${props => props.active ? '#1D2939' : '#344054'};
-  font-weight: ${props => props.active ? '600' : '400'};
+  color: ${(props) => (props.active ? "#1D2939" : "#344054")};
+  font-weight: ${(props) => (props.active ? "600" : "400")};
   font-size: 0.9rem;
 `;

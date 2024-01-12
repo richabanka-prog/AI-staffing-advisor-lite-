@@ -9,7 +9,7 @@ import {
   LoaderContainer,
   MultiSelectDropdownContainerMobileView,
   DropdownButton,
-  DropdownButtonTitle
+  DropdownButtonTitle,
 } from "./styles";
 
 import { Icon, Loader } from "../common";
@@ -39,7 +39,6 @@ const ViewMore = ({
   advancedFilterOptions,
   isFullPage = false,
   loaderContainerStyle = {},
-  pixelConfig = {},
 }) => {
   const [dashboard, setDashboard] = useState(null);
   const [lookerFilters, setLookerFilters] = useState(null);
@@ -143,6 +142,9 @@ const ViewMore = ({
         ...getLookerFilteWithoutDashboardId(lookerFilter),
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: viewMoreDbId,
         ...combined,
+        pixelConfig: {
+          width: window.innerWidth,
+        },
       };
       let lookerUrl = window.__RUNTIME_CONFIG__
         ? window.__RUNTIME_CONFIG__.LOOKER_URL
@@ -160,9 +162,7 @@ const ViewMore = ({
       LookerEmbedSDK.createDashboardWithId(viewMoreDbId)
         .appendTo(document.getElementById("view-more-db"))
         .withClassName("view-more-db-iframe")
-        .withFilters(
-          getLookerFilteWithoutDashboardId({ ...initFilters, pixelConfig })
-        )
+        .withFilters(getLookerFilteWithoutDashboardId(initFilters))
         .on("dashboard:run:start", () => {
           console.log("Dashboard run started");
         })
@@ -193,22 +193,29 @@ const ViewMore = ({
     advancedFilters,
     dashboard,
     advancedFilterOptions,
-    pixelConfig,
   ]);
 
   useEffect(() => {
     if (isDbSetupDone) {
       if (!!dashboard && (!!lookerFilters || !!lookerFilter)) {
-        console.log("Updating filters", { ...lookerFilters, ...lookerFilter });
+        console.log("Updating filters", {
+          ...lookerFilters,
+          ...lookerFilter,
+          pixelConfig: {
+            width: window.innerWidth,
+          },
+        });
         dashboard.updateFilters({
           ...lookerFilters,
           ...lookerFilter,
-          pixelConfig,
+          pixelConfig: {
+            width: window.innerWidth,
+          },
         });
         dashboard.run();
       }
     }
-  }, [lookerFilters, dashboard, lookerFilter, isDbSetupDone, pixelConfig]);
+  }, [lookerFilters, dashboard, lookerFilter, isDbSetupDone]);
 
   useEffect(() => {
     function listener(event) {
@@ -257,15 +264,23 @@ const ViewMore = ({
   };
 
   const handleBottomModalClose = () => {
-    setIsDropdownModalOpen(false)
-  }
+    setIsDropdownModalOpen(false);
+  };
 
   return (
     <ViewMoreContainer isFullPage={isFullPage}>
       <MultiSelectDropdownContainerMobileView>
-        <DropdownButton onClick={handleDropdownOpen}><DropdownButtonTitle>{dbDetails?.filtersConfig?.title || 'Performance Metrics'}</DropdownButtonTitle><Icon name="chevron-down"/></DropdownButton>
+        <DropdownButton onClick={handleDropdownOpen}>
+          <DropdownButtonTitle>
+            {dbDetails?.filtersConfig?.title || "Performance Metrics"}
+          </DropdownButtonTitle>
+          <Icon name="chevron-down" />
+        </DropdownButton>
         {isDropdownModalOpen && (
-          <BottomModal isOpen={isDropdownModalOpen} onClose={handleBottomModalClose}>
+          <BottomModal
+            isOpen={isDropdownModalOpen}
+            onClose={handleBottomModalClose}
+          >
             {!!filterData && !isFilterDataLoading && (
               <FilterWidget
                 data={filterData}
@@ -274,14 +289,14 @@ const ViewMore = ({
                 onFilterChange={onFilterChange}
                 dashboardKey={dbDetails?.dashboardKey}
                 setIsOpen={setIsDropdownModalOpen}
-                uiConfig={pixelConfig}
+                uiConfig={{ width: window.innerWidth }}
               />
             )}
           </BottomModal>
         )}
       </MultiSelectDropdownContainerMobileView>
       <FilterContainer
-        screenWidth={pixelConfig?.width}
+        screenWidth={window.innerWidth}
         isFullPage={isFullPage}
         setupDone={!isFilterDataLoading}
       >
@@ -301,7 +316,7 @@ const ViewMore = ({
         )}
       </FilterContainer>
       <ViewMoreDBContainer
-        screenWidth={pixelConfig?.width}
+        screenWidth={window.innerWidth}
         isFullPage={isFullPage}
       >
         {(!isDbSetupDone || (!isDbSetupDone && isFilterDataLoading)) && (

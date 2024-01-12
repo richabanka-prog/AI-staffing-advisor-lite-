@@ -73,7 +73,6 @@ const ViewMoreFullPage = ({
         advancedFilterOptions={advancedFilterOptions}
         isFullPage={true}
         loaderContainerStyle={{ position: "absolute", top: "-10%" }}
-        pixelConfig={uiConfig}
       />
     </ViewMoreFullPageContainer>
   );

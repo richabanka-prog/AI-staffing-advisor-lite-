@@ -182,7 +182,8 @@ const GeographicDistributionWidget = ({
               config.hcTargetKey,
               config.hcValueKey,
               config?.viewMore,
-              uiConfig
+              uiConfig,
+              config
             );
           }
         } else if (!!filters) {
@@ -197,7 +198,8 @@ const GeographicDistributionWidget = ({
             config.hcTargetKey,
             config.hcValueKey,
             config?.viewMore,
-            uiConfig
+            uiConfig,
+            config
           );
         }
         setIsLoading(false);
@@ -216,7 +218,7 @@ const GeographicDistributionWidget = ({
     ) {
       get();
     }
-  }, [data, filter, config, selectedCountry, filters, chartOptions]);
+  }, [data, filter, config, selectedCountry, filters, chartOptions, uiConfig]);
 
   return (
     <GeographicDistributionContainer>

@@ -83,7 +83,7 @@ looker.plugins.visualizations.add({
     console.log("uiConfig in time distribution", uiConfig);    
 
     const onViewMoreFunc =
-    uiConfig.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;
+    uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;
 
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
