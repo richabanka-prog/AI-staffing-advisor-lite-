@@ -9,6 +9,7 @@ import {
   LoaderContainer,
   MultiSelectDropdownContainerMobileView,
   DropdownButton,
+  DropdownButtonTitle
 } from "./styles";
 
 import { Icon, Loader } from "../common";
@@ -262,7 +263,7 @@ const ViewMore = ({
   return (
     <ViewMoreContainer isFullPage={isFullPage}>
       <MultiSelectDropdownContainerMobileView>
-        <DropdownButton onClick={handleDropdownOpen}><span>{dbDetails?.filtersConfig?.title || 'Performance Metrics'}</span><Icon name="chevron-left-black"/></DropdownButton>
+        <DropdownButton onClick={handleDropdownOpen}><DropdownButtonTitle>{dbDetails?.filtersConfig?.title || 'Performance Metrics'}</DropdownButtonTitle><Icon name="chevron-down"/></DropdownButton>
         {isDropdownModalOpen && (
           <BottomModal isOpen={isDropdownModalOpen} onClose={handleBottomModalClose}>
             {!!filterData && !isFilterDataLoading && (

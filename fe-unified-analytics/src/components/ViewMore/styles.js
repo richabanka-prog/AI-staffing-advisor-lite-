@@ -141,6 +141,9 @@ export const MultiSelectDropdownContainerMobileView = styled.div`
 
   @media screen and ${devices.mobile} {
     display: block;
+    margin-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    margin-right: 1.5rem;
   }
 `;
 
@@ -154,8 +157,21 @@ export const DropdownButton = styled.button`
   border-radius: 0.25rem;
   border: 1px solid var(--Neutral-300, #e2e6f1);
   background: var(--White, #fff);
+  width: 100%;
 
   @media screen and ${devices.tablet} {
     margin-left: 2rem;
   }
+
+  @media screen and ${devices.mobile} {
+    margin-left: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+`;
+
+export const DropdownButtonTitle = styled.span`
+  color: var(--Neutral-800, #373f50);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 20px;
 `;
