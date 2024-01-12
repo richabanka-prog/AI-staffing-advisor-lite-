@@ -65,5 +65,6 @@ export const GroupTitleContainer = styled.div`
     display: flex;
     background-color: #f7fafc;
     padding: 0.75rem;
+    justify-content: space-between;
   }
 `;
