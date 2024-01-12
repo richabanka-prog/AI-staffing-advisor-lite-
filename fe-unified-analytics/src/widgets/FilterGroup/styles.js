@@ -67,8 +67,8 @@ export const GroupTitleContainer = styled.div`
     padding: 0.75rem 1.25rem 0.75rem 0.75rem;
     justify-content: space-between;
     border-top-left-radius: ${(props) =>
-      props.isFirstChild ? "1rem" : "none"};
+    props.isFirstChild ? "1rem" : "none"};
     border-top-right-radius: ${(props) =>
-      props.isFirstChild ? "1rem" : "none"};
+    props.isFirstChild ? "1rem" : "none"};
   }
 `;
