@@ -1387,7 +1387,7 @@ export const DASHBOARD_MAP = {
   sourceWise: {
     title: "Source wise distribution",
     dashboardKey: "sourceWise",
-    filterConfigKey: "source^_wise",
+    filterConfigKey: "sourceWiseReport",
     filtersConfig: SOURCE_WISE_FILTER_CONFIG
   }
 };

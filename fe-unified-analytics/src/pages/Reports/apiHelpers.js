@@ -10,7 +10,7 @@ import {
 } from "../../constants/ReportsConstants"
 import { getLookFilters } from "../../components/ViewMore/helpers"
 
-const UTM_FIELDS = ["filter_data.attributes", "filter_data.attribute_group", "filter_data.sortBy"];
+const UTM_FIELDS = ["filter_data.attributes", "filter_data.attribute_group", "filter_data.sortBy", "filter_data.attribute_label"];
 
 export const TOTAL_STATS_LOOKER_KEYS_CONVERSION = {
   "total_stats_report.agency_id": "agency_id",
