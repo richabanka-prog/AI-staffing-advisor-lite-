@@ -289,6 +289,7 @@ const FilterWidget = ({
           filterGroups.map((item, groupIndex) => (
             <FilterGroup
               key={item.name}
+              item={item}
               config={config}
               groupIndex={groupIndex}
               onDragEnd={onDragEnd}
