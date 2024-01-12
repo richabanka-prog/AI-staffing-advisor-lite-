@@ -39,24 +39,7 @@ export const Selection = styled.div`
   font-size: 0.8rem;
   border: 1px solid #e2e8f0;
 `;
-export const GroupContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 1.2rem 0;
-  border-bottom: ${props => props.border ? "1px solid var(--cool-gray-300, #e2e8f0)" : "none"};
-  
-  &:last-child {
-    border-bottom: none;
-  }
-`;
-export const GroupTitle = styled.div`
-  font-size: 1rem;
-  padding: 0rem 2rem;
-  color: var(--plain-gray-800, #252f3f);
-  font-style: normal;
-  font-weight: 500;
-`;
+
 export const Options = styled.div`
   display: flex;
   flex-direction: column;

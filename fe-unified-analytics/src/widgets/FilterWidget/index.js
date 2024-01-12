@@ -1,18 +1,14 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 
 import {
   FilterWidgetContainer,
   Header,
-  GroupContainer,
-  GroupTitle,
   Option,
   Options,
   Selection,
   Footer,
   EmptyContainer,
   Body,
-  DragAndDropIconContainer,
   BlankLine,
 } from "./styles";
 
@@ -21,13 +17,14 @@ import EmptyText from "../../components/common/EmptyText";
 import Button from "../../components/common/Button";
 import RadioButton from "../../components/common/RadioButton";
 import Title from "../../components/common/Title";
-import Icon from "../../components/common/Icon";
 
 import {
+  DEVICE_SIZES_PX,
   HIRING_FUNNEL_CONFIG_HOME,
   SOURCE_WISE_CONFIG_HOME,
 } from "../../constants/AppConstants";
 import { parseGroupData, filterSourceWiseData } from "./helpers";
+import FilterGroup from "../FilterGroup";
 
 const FilterWidget = ({
   data,
@@ -290,109 +287,18 @@ const FilterWidget = ({
         {!!filteredData?.length &&
           filterGroups.length &&
           filterGroups.map((item, groupIndex) => (
-            <GroupContainer key={item.name} border={config?.groupSeparator}>
-              {item.name && item?.options?.length ? (
-                <GroupTitle>{item.name}</GroupTitle>
-              ) : null}
-              <DragDropContext
-                onDragEnd={(result) => onDragEnd(result, item.name)}
-              >
-                <Droppable
-                  droppableId={item.name}
-                  isDropDisabled={!isDragAndDropEnabled}
-                >
-                  {(provided) => (
-                    <Options
-                      ref={provided.innerRef}
-                      {...provided.droppableProps}
-                    >
-                      {!!item?.options &&
-                        item.options.map((option, index) => (
-                          <Draggable
-                            key={option.displayValue}
-                            draggableId={option.displayValue}
-                            index={index}
-                          >
-                            {(provided, snapshot) =>
-                              config?.inputType === "checkbox" ? (
-                                <Option
-                                  key={option.displayValue}
-                                  ref={provided.innerRef}
-                                  isHiringFunnelViewMore={isDragAndDropEnabled}
-                                  className={
-                                    snapshot.isDragging ? "isDraging" : ""
-                                  }
-                                  {...provided.draggableProps}
-                                >
-                                  <Checkbox
-                                    type={item.inputType}
-                                    id={option.displayValue}
-                                    label={option.displayValue}
-                                    checked={selected.includes(
-                                      option.filterValue
-                                    )}
-                                    name={item.name}
-                                    disabled={
-                                      !selected.includes(option.filterValue) &&
-                                      selected.length === config?.maxSelection
-                                    }
-                                    onChange={() =>
-                                      handleSelect(option.filterValue)
-                                    }
-                                    isPreSelected={isPreSelectedItem(
-                                      option.filterValue
-                                    )}
-                                  />
-                                  <DragAndDropIconContainer
-                                    {...provided.dragHandleProps}
-                                    isDragging={snapshot.isDragging}
-                                    shouldShow={isDragAndDropEnabled}
-                                  >
-                                    <Icon
-                                      name={
-                                        snapshot.isDragging
-                                          ? "activeDragAndDrop"
-                                          : "dragAndDrop"
-                                      }
-                                      alt="Drag and Drop icon"
-                                    />
-                                  </DragAndDropIconContainer>
-                                </Option>
-                              ) : (
-                                <Option
-                                  key={option.displayValue}
-                                  ref={provided.innerRef}
-                                  isRadioType={true}
-                                >
-                                  <RadioButton
-                                    id={option.displayValue}
-                                    label={option.displayValue}
-                                    checked={selected.includes(
-                                      option.filterValue
-                                    )}
-                                    name={option.displayValue}
-                                    disabled={
-                                      !selected.includes(option.filterValue) &&
-                                      selected.length === config?.maxSelection
-                                    }
-                                    onChange={() =>
-                                      handleRadioButtonSelect(
-                                        option,
-                                        groupIndex
-                                      )
-                                    }
-                                  />
-                                </Option>
-                              )
-                            }
-                          </Draggable>
-                        ))}
-                      {provided.placeholder}
-                    </Options>
-                  )}
-                </Droppable>
-              </DragDropContext>
-            </GroupContainer>
+            <FilterGroup
+              key={item.name}
+              config={config}
+              groupIndex={groupIndex}
+              onDragEnd={onDragEnd}
+              isDragAndDropEnabled={isDragAndDropEnabled}
+              selected={selected}
+              handleSelect={handleSelect}
+              isPreSelectedItem={isPreSelectedItem}
+              handleRadioButtonSelect={handleRadioButtonSelect}
+              collapsible={window.innerWidth < DEVICE_SIZES_PX.MOBILE}
+            />
           ))}
         {!!filteredData?.length && !filterGroups && !!config?.options && (
           <Options>
