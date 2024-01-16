@@ -86,13 +86,14 @@ export const constructTimeChart = (
     return CURRENCY_KEYS.DOLLAR;
   })();
 
-  const getColorAxisConfig = (uiConfig) => {
+  const getColorAxisConfig = () => {
     if (isNormalWidget) {
       return {
         align:
           !!uiConfig &&
           !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.TABLET
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE &&
+          !!config?.viewMore
             ? "center"
             : "left",
         x: -30,
@@ -102,7 +103,7 @@ export const constructTimeChart = (
       align:
         !!uiConfig &&
         !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.TABLET
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
           ? "center"
           : "left",
     };
@@ -155,7 +156,7 @@ export const constructTimeChart = (
       floating: true,
       verticalAlign: "bottom",
       y: 0,
-      ...getColorAxisConfig(uiConfig),
+      ...getColorAxisConfig(),
     },
     tooltip: {
       useHTML: true,

@@ -16,9 +16,9 @@ const TabFilter = ({ options, selected, onChange, uiConfig }) => {
               onChange(option);
             }}
           >
-            <Tooltip text={option.display} position="top">
-              <Text active={selected.key === option.key}>{option.display.length > 14 ? `${option.display.substring(0, 14)}...` : option.display}</Text>
-            </Tooltip>
+            {/* <Tooltip text={option.display} position="top"> */}
+              <Text active={selected.key === option.key}>{option.display}</Text>
+            {/* </Tooltip> */}
           </Option>
         ))
       }

@@ -87,11 +87,19 @@ const getCircleText = (item, key, currencyKey) => {
   return formatUAData({ column: key, value: item, currency: currencyKey });
 };
 
-export const generateCircles = (data, key, currencyKey, uiConfig) => {
+export const generateCircles = (data, key, currencyKey, uiConfig, config) => {
   const maxHeight =
-    !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE ? 40 : 50;
+    !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE
+      ? !config.viewMore
+        ? 35
+        : 40
+      : 50;
   const maxWidth =
-    !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE ? 40 : 50;
+    !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE
+      ? !config.viewMore
+        ? 35
+        : 40
+      : 50;
   if (isNullData(data, key)) {
     return [
       ...Array.from({ length: 5 }).map((_, index) => (
@@ -122,6 +130,7 @@ export const generateCircles = (data, key, currencyKey, uiConfig) => {
 };
 
 export const constructChart = (
+  config,
   data,
   display1,
   display2,
@@ -153,9 +162,19 @@ export const constructChart = (
     chart: {
       type: "variablepie",
       height:
-        !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE ? 200 : 300,
+        !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          ? !config.viewMore
+            ? 140
+            : 200
+          : 300,
       width:
-        !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE ? 250 : 300,
+        !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          ? 250
+          : 300,
     },
     credits: {
       enabled: false,

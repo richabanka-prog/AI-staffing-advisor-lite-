@@ -136,13 +136,14 @@ export const constructDemographicChart = async (
     return CURRENCY_KEYS.DOLLAR;
   })();
 
-  const getColorAxisConfig = (uiConfig) => {
+  const getColorAxisConfig = () => {
     if (isNormalWidget) {
       return {
         align:
           !!uiConfig &&
           !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE &&
+          !!config?.viewMore
             ? "center"
             : "left",
         x: -22,
@@ -205,7 +206,7 @@ export const constructDemographicChart = async (
       floating: true,
       verticalAlign: "bottom",
       y: 0,
-      ...getColorAxisConfig(uiConfig),
+      ...getColorAxisConfig(),
     },
 
     tooltip: {

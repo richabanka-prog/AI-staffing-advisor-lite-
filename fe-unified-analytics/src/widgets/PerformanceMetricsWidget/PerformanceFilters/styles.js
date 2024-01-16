@@ -6,6 +6,7 @@ export const PerformanceFiltersContainer = styled.div`
   border: 1px solid #cbd5e0;
   margin-left: 2rem;
   margin-right: 1rem;
+  overflow-x: scroll;
 `;
 export const Filter = styled.div`
   padding: 0.5rem 1rem;

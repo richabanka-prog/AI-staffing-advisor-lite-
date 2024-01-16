@@ -123,7 +123,8 @@ const PublisherAnalysisWidget = ({
           parsedData,
           valueKey2,
           currencyKey,
-          uiConfig
+          uiConfig,
+          config
         );
         const legends = getLegends(
           data,
@@ -133,6 +134,7 @@ const PublisherAnalysisWidget = ({
           config
         );
         const options = constructChart(
+          config,
           parsedData,
           display1,
           display2,
@@ -153,6 +155,7 @@ const PublisherAnalysisWidget = ({
         const parsedData = parseData(data, valueKey1);
 
         const options = constructChart(
+          config,
           parsedData,
           display1,
           display2,
@@ -166,7 +169,8 @@ const PublisherAnalysisWidget = ({
           parsedData,
           valueKey2,
           currencyKey,
-          uiConfig
+          uiConfig,
+          config
         );
         const legends = getLegends(
           data,
@@ -189,12 +193,18 @@ const PublisherAnalysisWidget = ({
     uiConfig,
   ]);
 
-  const getTrimmedText = useCallback((text) => {
+  const getTrimmedText = useCallback((config, text) => {
+    if (!config?.viewMore) {
+      return text;
+    }
+
     if (text) {
       return text.length > 20 ? `${text.substring(0, 20).trim()}...` : text;
     }
     return "";
   }, []);
+
+  console.log('config',config)
 
   return (
     <PublisherAnalysisContainer>
@@ -244,6 +254,12 @@ const PublisherAnalysisWidget = ({
                         ? DROPDOWN_BUTTON_STYLE
                         : {}
                     }
+                    style={
+                      !config.viewMore &&
+                      uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                        ? { zIndex: 3 }
+                        : {}
+                    }
                   />
                 )}
                 {!!config?.optionSelection && !!chartOptions?.options && (
@@ -285,18 +301,10 @@ const PublisherAnalysisWidget = ({
           </EmptyContainer>
         )}
       </TextContainer>
-      <ChartContainer screenWidth={uiConfig?.width}>
-        <LegendsContainer screenWidth={uiConfig?.width}>
-          {chartOptions?.options &&
-            chartOptions?.legends?.map((legend) => (
-              <LegendContainer key={legend.name}>
-                <Legend color={legend.color} />
-                <Tooltip text={legend.name}>
-                  <Text>{getTrimmedText(legend.name)}</Text>
-                </Tooltip>
-              </LegendContainer>
-            ))}
-        </LegendsContainer>
+      <ChartContainer
+        screenWidth={uiConfig?.width}
+        isViewMore={!config?.viewMore}
+      >
         <div className="chart-container">
           {!!chartOptions && (
             <HighchartsReact
@@ -307,6 +315,24 @@ const PublisherAnalysisWidget = ({
           {chartOptions?.options && chartOptions?.circles?.map((item) => item)}
         </div>
       </ChartContainer>
+      <LegendsContainer
+        screenWidth={uiConfig?.width}
+        isViewMore={!config?.viewMore}
+      >
+        {chartOptions?.options &&
+          chartOptions?.legends?.map((legend) => (
+            <LegendContainer
+              key={legend.name}
+              screenWidth={uiConfig?.width}
+              isViewMore={!config?.viewMore}
+            >
+              <Legend color={legend.color} />
+              <Tooltip text={legend.name}>
+                <Text>{getTrimmedText(config, legend.name)}</Text>
+              </Tooltip>
+            </LegendContainer>
+          ))}
+      </LegendsContainer>
     </PublisherAnalysisContainer>
   );
 };

@@ -69,8 +69,17 @@ export const ChartContainer = styled.div`
     !!props.screenWidth &&
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
-      flex-direction: column-reverse;
       margin-top: 2rem;
+    `}
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    props.isViewMore &&
+    css`
+      gap: 0;
+      margin-top: 1rem;
+      margin-bottom: 1.5rem;
     `}
 `;
 export const Circle = styled.div`
@@ -114,11 +123,27 @@ export const LegendsContainer = styled.div`
       flex-wrap: wrap;
       flex-direction: row;
     `}
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    props.isViewMore &&
+    css`
+      gap: 0;
+    `}
 `;
 export const LegendContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    props.isViewMore &&
+    css`
+      width: 48%;
+    `}
 `;
 export const Legend = styled.div`
   height: 0.5rem;
