@@ -84,6 +84,7 @@ export const JdScoreSection = styled.div`
 export const JDContainer = styled.div`
   width: 100%;
   height: 40vh;
+  overflow: auto;
   background: #F9F9FF;
   border-radius: 0.5rem;
 `
