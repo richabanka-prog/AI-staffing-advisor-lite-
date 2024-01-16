@@ -233,7 +233,7 @@ export const buildUTMPayload = (filters, type) => {
     fill_fields: null,
     filters: {
       ...getLookFilters(filters, TOTAL_STATS_LOOKER_KEYS_CONVERSION),
-      "filter_data.view_more_filter": "source^_wise",
+      "filter_data.view_more_filter": "sourceWiseReport",
     },
     sorts: ["filter_data.sortBy", "filter_data.attributes"],
     limit: "100",
