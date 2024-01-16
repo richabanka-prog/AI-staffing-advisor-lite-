@@ -204,8 +204,6 @@ const PublisherAnalysisWidget = ({
     return "";
   }, []);
 
-  console.log('config',config)
-
   return (
     <PublisherAnalysisContainer>
       <TextContainer>
@@ -305,6 +303,24 @@ const PublisherAnalysisWidget = ({
         screenWidth={uiConfig?.width}
         isViewMore={!config?.viewMore}
       >
+        <LegendsContainer
+          screenWidth={uiConfig?.width}
+          isViewMore={!config?.viewMore}
+        >
+          {chartOptions?.options &&
+            chartOptions?.legends?.map((legend) => (
+              <LegendContainer
+                key={legend.name}
+                screenWidth={uiConfig?.width}
+                isViewMore={!config?.viewMore}
+              >
+                <Legend color={legend.color} />
+                <Tooltip text={legend.name}>
+                  <Text>{getTrimmedText(config, legend.name)}</Text>
+                </Tooltip>
+              </LegendContainer>
+            ))}
+        </LegendsContainer>
         <div className="chart-container">
           {!!chartOptions && (
             <HighchartsReact
@@ -315,24 +331,6 @@ const PublisherAnalysisWidget = ({
           {chartOptions?.options && chartOptions?.circles?.map((item) => item)}
         </div>
       </ChartContainer>
-      <LegendsContainer
-        screenWidth={uiConfig?.width}
-        isViewMore={!config?.viewMore}
-      >
-        {chartOptions?.options &&
-          chartOptions?.legends?.map((legend) => (
-            <LegendContainer
-              key={legend.name}
-              screenWidth={uiConfig?.width}
-              isViewMore={!config?.viewMore}
-            >
-              <Legend color={legend.color} />
-              <Tooltip text={legend.name}>
-                <Text>{getTrimmedText(config, legend.name)}</Text>
-              </Tooltip>
-            </LegendContainer>
-          ))}
-      </LegendsContainer>
     </PublisherAnalysisContainer>
   );
 };

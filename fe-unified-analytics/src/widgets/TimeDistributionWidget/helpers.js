@@ -103,7 +103,8 @@ export const constructTimeChart = (
       align:
         !!uiConfig &&
         !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE &&
+        !!config?.viewMore
           ? "center"
           : "left",
     };

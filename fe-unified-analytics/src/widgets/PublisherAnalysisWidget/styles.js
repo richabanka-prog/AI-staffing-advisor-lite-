@@ -68,20 +68,20 @@ export const ChartContainer = styled.div`
   ${(props) =>
     !!props.screenWidth &&
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    props.isViewMore &&
     css`
-      margin-top: 2rem;
+      margin-top: 1rem;
     `}
 
   ${(props) =>
     !!props.screenWidth &&
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    props.isViewMore &&
+    !props.isViewMore &&
     css`
-      gap: 0;
       margin-top: 1rem;
-      margin-bottom: 1.5rem;
     `}
 `;
+
 export const Circle = styled.div`
   position: absolute;
   left: 0;
@@ -120,8 +120,7 @@ export const LegendsContainer = styled.div`
     !!props.screenWidth &&
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
-      flex-wrap: wrap;
-      flex-direction: row;
+      flex-direction: column;
     `}
 
   ${(props) =>
@@ -136,14 +135,6 @@ export const LegendContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    props.isViewMore &&
-    css`
-      width: 48%;
-    `}
 `;
 export const Legend = styled.div`
   height: 0.5rem;

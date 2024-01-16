@@ -35,7 +35,7 @@ export const isNullData = (data, key) => {
   }
 
   return data.every(
-    (item) => item[key].value === 0 || item[key].value === null
+    (item) => item[key]?.value === 0 || item[key]?.value === null
   );
 };
 
