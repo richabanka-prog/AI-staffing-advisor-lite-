@@ -24,10 +24,11 @@ import ParameterVsScore from "./ParameterVsScore";
 import Modal from "../../components/common/Modal";
 import Dialog from "../../components/common/Dialog";
 import JobOptimisation from "./JobOptimisation";
+import GroupDropdown from "./GroupDropdown";
 
 const GROUP_OPTIONS = [
-  { id: 1, value: "Jobgroup" },
-  { id: 2, value: "Campaign" }
+  { id: 1, label: "Jobgroup" },
+  { id: 2, label: "Campaign" }
 ]
 
 const PARAM_VS_SCORE = [
@@ -48,7 +49,7 @@ const JobQuality = ({
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
   const [searchQuery, setSearchQuery] = useState("")
-  const [groupFilter, setGroupFilter] = useState("Campaign")
+  const [groupFilter, setGroupFilter] = useState(GROUP_OPTIONS[0].label)
   const [isGroupDropdownOpen, toggleGroupDropdown] = useState(false)
   const [isJobExpanded, toggleJobExpansion] = useState(false)
 
@@ -101,11 +102,17 @@ const JobQuality = ({
           >
             <img src={Group} />
             {`Group by: ${groupFilter}`}
-            {/* {
+            {
               isGroupDropdownOpen && (
-                
+                <GroupDropdown
+                  options={GROUP_OPTIONS}
+                  selected={groupFilter}
+                  className="JobQuality__Group-dropdown"
+                  onSelect={(opt) => setGroupFilter(opt.label)}
+                  onClose={() => toggleGroupDropdown(false)}
+                />
               )
-            } */}
+            }
           </GroupFilter>
         </FiltersContainer>
         <JobDetails

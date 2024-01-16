@@ -12,6 +12,7 @@ const JobDetails = ({
       {
         jobs?.map(job => (
           <JobRow
+            key={JSON.stringify(job)}
             title="Job group 1"
             label={3}
             score="4/10"

@@ -13,15 +13,19 @@ import {
   Labels,
   LabelText,
   OptimisationText,
-  IconContainer
+  IconContainer,
+  ScoreTitle,
 } from "./styles"
 import ScoreScale from "../../assets/icons/scoreProgressBar.svg"
+import OgScore from "../../assets/icons/originalScore.svg"
+import OptScore from "../../assets/icons/optimisedScore.svg"
 
 import DetailedInsights from '../../components/common/DetailedInsights';
 import Title from "../../components/common/Title";
 import EmptyText from "../../components/common/EmptyText";
 import Icon from "../../components/common/Icon";
 import Guage from './Guage';
+import { default as ScoreIndicator } from "../../pages/JobQuality/ScoreBanner"
 
 import { onViewMore } from '../../Filters';
 import { DASHBOARD_MAP } from '../../constants/AppConstants';
@@ -34,24 +38,6 @@ const JobQualityWidget = ({
 }) => {
   const chartData = useMemo(() => {
     if (!!data?.length && !!config) {
-      // const metrics = parseMetrics(
-      //   data,
-      //   filter.targetKey,
-      //   filter.valueKey,
-      //   config?.dateKey
-      // );
-      // const currencyKey = getCurrencyKey(data);
-      // const options = constructChartOptions(
-      //   metrics,
-      //   currencyKey,
-      //   filter.display,
-      //   uiConfig
-      // );
-      // const legends = metrics.map((metric) => ({
-      //   name: metric.source,
-      //   color: metric.color,
-      // }));
-      // return { options, legends, metrics };
     }
 
     return {};
@@ -59,17 +45,20 @@ const JobQualityWidget = ({
 
   return (
     <JobQualityContainer>
-      <HeaderContainer screenWidth={uiConfig?.width}>
-        {
-          config?.showTitle && <Title text={config.title} />
-        }
-      </HeaderContainer>
+      {
+        config?.showTitle && (
+          <HeaderContainer screenWidth={uiConfig?.width}>
+            <Title text={config.title} />
+          </HeaderContainer>
+        )
+      }
       <ScoreBanner>
         <IconContainer>
           <Icon name="info" width="100%" />
         </IconContainer>
         <BannerText>{`Scores are derived from ${getJobCount(data, config)} sample data points`}</BannerText>
       </ScoreBanner>
+      <ScoreTitle>Overall score</ScoreTitle>
       <Guage value={getOriginalScore(data, config)} />
       <ScoreComparisonBanner>
         <img src={ScoreScale} width="100%" />
@@ -78,6 +67,8 @@ const JobQualityWidget = ({
           <LabelText>High</LabelText>
         </Labels>
         <BannerText>{`Optimisation can increase your original score up to  ${getOptimisedScore(data, config)} 🚀`}</BannerText>
+        <ScoreIndicator type="original" className="JobQuality__ScoreBanner-og" style={{ left: "20%" }} />
+        <ScoreIndicator type="optimised" className="JobQuality__ScoreBanner-opt" style={{ left: "60%" }} />
       </ScoreComparisonBanner>
       <FooterContainer screenWidth={uiConfig?.width}>
         {

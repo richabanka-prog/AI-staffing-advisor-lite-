@@ -13,13 +13,15 @@ import {
   TabSectionTitle,
   JDContainer,
   JdSection,
-  JdScoreSection
+  JdScoreSection,
+  ScoreIndicator,
 } from "./styles"
 import ScoreScale from "../../../assets/icons/scoreProgressBarLong.svg"
 
 import Tab from '../../../components/common/Tab';
 import JDScoreTable from '../JDScoreTable';
 import JobOptimisePrompt from "../JobOptimisePrompt"
+import ScoreBanner from '../ScoreBanner';
 
 const TABS = [
   { title: "Original job description", },
@@ -29,7 +31,6 @@ const JobOptimisation = () => {
   const [selectedTab, setSelectedTab] = useState(TABS[0].title)
 
   const handleTabChange = (tab) => {
-    console.log({ tab })
     setSelectedTab(tab)
   }
 
@@ -44,6 +45,8 @@ const JobOptimisation = () => {
           <img src={ScoreScale} width="100%" />
           <Label type="low">Low</Label>
           <Label type="high">High</Label>
+          <ScoreBanner type="original" length="long" className="JobOptimisation__ScoreBanner" style={{ left: "20%" }} />
+          <ScoreBanner type="optimised" length="long" className=" JobOptimisation__ScoreBanner" style={{ left: "70%" }} />
         </ScoreBarContainer>
         <TabsContainer>
           <Tab

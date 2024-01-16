@@ -10,6 +10,8 @@ import {
 
 import ScoreIndicatorBar from '../ScoreIndicatorBar';
 
+import { Tooltip } from '../../../components/common';
+
 const ParameterVsScore = ({
   scores = []
 }) => {
@@ -19,8 +21,10 @@ const ParameterVsScore = ({
       <ContentWrapper>
         {
           scores?.map(item => (
-            <ScoreContainer>
-              <Label>{item.parameter}</Label>
+            <ScoreContainer key={JSON.stringify(item)}>
+              <Tooltip text={item.parameter}>
+                <Label>{item.parameter}</Label>
+              </Tooltip>
               <ScoreIndicatorBar type={item.score} />
             </ScoreContainer>
           ))

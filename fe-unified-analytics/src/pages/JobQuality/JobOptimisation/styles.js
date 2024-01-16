@@ -30,6 +30,12 @@ export const ScoreBarContainer = styled.div`
   border-radius: 0.5rem;
   padding: 0.5rem;
   position: relative;
+  padding-top: 5rem;
+
+  .JobOptimisation__ScoreBanner {
+    position: absolute;
+    bottom: 0.4rem;
+  }
 `
 export const Label = styled.span`
   color: #6A7185;

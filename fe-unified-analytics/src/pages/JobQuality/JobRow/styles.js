@@ -30,13 +30,13 @@ export const TitleText = styled.h5`
 `
 export const LabelContainer = styled.div`
   background: #64748B;
-  padding: 0.2rem 0.4rem;
+  padding: 0.3rem 0.4rem;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #FFFFFF;
   border-radius: 0.2rem;
-  font-size: 0.7rem;
+  font-size: 0.6rem;
 `
 export const ScoreContainer = styled.div`
   display: flex;

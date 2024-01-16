@@ -8,11 +8,6 @@ export const JobQualityContainer = styled.div`
   gap: 0.8rem;
   padding: 0.6rem;
   border-radius: 0.5rem;
-
-
-  /* margin: 5rem;
-  height: 70vh;
-  overflow-y: auto; */
 `
 export const HeaderContainer = styled.div`
   width: 100%;
@@ -29,6 +24,13 @@ export const HeaderContainer = styled.div`
     css`
       display: block;
     `}
+`
+export const ScoreTitle = styled.h5`
+  color: #6A7185;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
 `
 export const FooterContainer = styled.div`
   display: flex;
@@ -101,12 +103,23 @@ export const BannerText = styled.span`
   color: #6A7185;
 `
 export const ScoreComparisonBanner = styled.div`
+  position: relative;
   background: #f9f9f9;
   border-radius: 0.6rem;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
   padding: 1rem;
+  padding-top: 3rem;
+
+  .JobQuality__ScoreBanner-og {
+    position: absolute;
+    top: 1.25rem;
+  }
+  .JobQuality__ScoreBanner-opt {
+    position: absolute;
+    top: 0.9rem;
+  }
 `
 export const Labels = styled.div`
   display: flex;

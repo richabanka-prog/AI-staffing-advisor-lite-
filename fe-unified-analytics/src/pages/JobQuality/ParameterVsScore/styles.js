@@ -1,9 +1,12 @@
 import styled from "styled-components";
+import { TooltipContainer } from "../../../components/common/Tooltip/styles";
+import { ScoreIndicatorBarContainer } from "../ScoreIndicatorBar/styles";
 
 export const ParameterVsScoreContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.6rem;
+  padding: 1rem;
 `
 export const Title = styled.h3`
   font-size: 0.8rem;
@@ -19,14 +22,20 @@ export const Label = styled.span`
   font-size: 0.9rem;
   font-weight: 500;
   color: #373F50;
-  width: 5rem;
-  text-overflow: ellipsis;
-  overflow-x: hidden;
-  white-space: nowrap;
+  width: 100%;
 `
 export const ScoreContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-  min-height: 3rem;
+  min-height: 2.8rem;
+
+  ${TooltipContainer} {
+   flex: 2;
+
+    ${ScoreIndicatorBarContainer} {
+      flex: 3;
+      
+    }
+  }
 `

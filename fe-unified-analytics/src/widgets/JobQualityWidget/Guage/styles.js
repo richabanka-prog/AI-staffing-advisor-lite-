@@ -2,11 +2,6 @@ import styled from "styled-components";
 
 export const GuageContainer = styled.div`
   position: relative;
-
-  img {
-    width: 60vh;
-    height: 30vh
-  }
 `
 export const TextContainer = styled.div`
   display: flex;
@@ -14,8 +9,8 @@ export const TextContainer = styled.div`
   align-items: center;
   gap: 0.4rem;
   position: absolute;
-  top: 16vh;
-  left: 21%;
+  top: 7vh;
+  left: 28%;
 `
 export const ScoreText = styled.h2`
   font-weight: 700;

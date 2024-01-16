@@ -35,7 +35,7 @@ const getData = (onExpand) => Array.from({ length: 4 }).map((_, index) => ({
     },
     {
       id: 3,
-      element: <div className="Table__score">
+      element: index === 0 ? <div className="Table__score">3/10</div> : <div className="Table__score">
         <GetScoreButton>
           <img src={GetScore} />
           Get your score

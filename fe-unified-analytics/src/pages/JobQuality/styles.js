@@ -1,7 +1,13 @@
 import styled from "styled-components";
 
 export const JobQualityContainer = styled.div`
+  background: #FFFFFF;
   position: relative;
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  padding-right: 1rem;
+  height: calc(100vh - 4rem);
 `;
 export const ContentContainer = styled.div`
   display: flex;
@@ -9,15 +15,14 @@ export const ContentContainer = styled.div`
   padding: 1.5rem 1.2rem;
   gap: 1.2rem;
   width: calc(100vw - 25rem);
-  height: calc(100vh - 5rem);
+  height: calc(100vh - 4rem);
   overflow-y: scroll;
 `
 export const ScoreContainer = styled.div`
-  position: fixed;
-  right: 1rem;
-  top: 4rem;
+  margin-top: 1rem;
   width: 20rem;
-  height: calc(100vh - 5rem);
+  height: 100%;
+  overflow-y: scroll;
   border-radius: 0.5rem;
   border: 1px solid #E2E6F1;
 `
@@ -49,9 +54,6 @@ export const FiltersContainer = styled.div`
   .Job-quality__SearchBox {
     width: 20rem;
   }
-  .Job-quality__Group-dropdown {
-    z-index: 999;
-  }
 `
 export const GroupFilter = styled.button`
   position: relative;
@@ -66,4 +68,13 @@ export const GroupFilter = styled.button`
   border: none;
   border-radius: 0.3rem;
   cursor: pointer;
+
+  .JobQuality__Group-dropdown {
+    position: absolute;
+    top: calc(100% + 0.2rem);
+    left: 0;
+    z-index: 2;
+    width: 100%;
+    border-radius: 0.3rem;
+  }
 `
