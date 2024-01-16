@@ -46,7 +46,7 @@ export const DatepickerContainer = styled.div`
         min-width: 40vw;
       }
 
-      @media screen and ${devices.mobile} {
+      @media screen and (min-width: 320px) and (max-width: 767px) {
         height: 35rem;
         box-shadow: none;
         border: none;
@@ -171,7 +171,118 @@ export const DatepickerContainer = styled.div`
         right: 6%;
       }
 
-      @media screen and ${devices.mobile} {
+      @media screen and (min-width: 350px) and (max-width: 375px) {
+        .react-datepicker__day-name {
+          width: 2.8rem !important;
+          height: 2.8rem !important;
+          font-size: 1.2rem !important;
+          line-height: 2.7rem;
+        }
+        .react-datepicker__day {
+          width: 2.8rem !important;
+          height: 2.8rem !important;
+          font-size: 1.2rem !important;
+          line-height: 2.7rem;
+        }
+      }
+
+      @media screen and (min-width: 375px) and (max-width: 400px) {
+        .react-datepicker__day-name {
+          width: 3rem !important;
+          height: 3rem !important;
+          font-size: 1.2rem !important;
+          line-height: 2.7rem;
+        }
+        .react-datepicker__day {
+          width: 3rem !important;
+          height: 3rem !important;
+          font-size: 1.2rem !important;
+          line-height: 2.7rem;
+        }
+      }
+
+      @media screen and (min-width: 400px) and (max-width: 430px) {
+        .react-datepicker__day-name {
+          width: 3.2rem !important;
+          height: 3.2rem !important;
+          font-size: 1.2rem !important;
+          line-height: 2.7rem;
+        }
+        .react-datepicker__day {
+          width: 3.2rem !important;
+          height: 3.2rem !important;
+          font-size: 1.2rem !important;
+          line-height: 2.7rem;
+        }
+      }
+
+      @media screen and (min-width: 431px) and (max-width: 550px) {
+        .react-datepicker__day-name {
+          width: 3.6rem !important;
+          height: 3.6rem !important;
+          font-size: 1.2rem !important;
+          line-height: 2.7rem;
+        }
+        .react-datepicker__day {
+          width: 3.6rem !important;
+          height: 3.6rem !important;
+          font-size: 1.2rem !important;
+          line-height: 2.7rem;
+        }
+        .react-datepicker__week {
+          display: flex;
+          justify-content: center;
+        }
+        .react-datepicker__navigation--previous {
+          left: 3rem;
+        }
+        .react-datepicker__navigation--next {
+          right: 3rem;
+        }
+      }
+
+      @media screen and (min-width: 550px) and (max-width: 767px) {
+        .react-datepicker__day-name {
+          width: 2.6rem !important;
+          height: 2.6rem !important;
+          font-size: 1.2rem !important;
+          line-height: 2.7rem;
+        }
+        .react-datepicker__day {
+          width: 2.6rem !important;
+          height: 2.6rem !important;
+          font-size: 1.2rem !important;
+          line-height: 2.7rem;
+        }
+        .react-datepicker__month-container {
+          position: absolute;
+          top: 6rem;
+          left: 1%;
+          width: 100%;
+          padding: 0 0.5rem;
+        }
+        .react-datepicker__navigation {
+          position: absolute;
+          top: 6.5rem;
+          height: 4rem;
+          width: 4rem;
+        }
+        .react-datepicker__children-container {
+          width: 100%;
+        }
+        .react-datepicker__week {
+          display: flex;
+          justify-content: center;
+        }
+        .react-datepicker__navigation--previous {
+          left: 3rem;
+        }
+        .react-datepicker__navigation--next {
+          right: 3rem;
+        }
+      }
+
+      @media screen and (min-width: 350px) and (max-width: 767px) {
         .react-datepicker__month-container {
           position: absolute;
           top: 6rem;
@@ -201,20 +312,14 @@ export const DatepickerContainer = styled.div`
         .react-datepicker__header {
           background: #F9FAFB !important;
         }
-        .react-datepicker__day {
-          width: 3.2rem !important;
-          height: 3.2rem !important;
-          font-size: 1.2rem !important;
-          line-height: 2.7rem;
-        }
-        .react-datepicker__day-name {
-          width: 3.2rem !important;
-          height: 3.2rem !important;
-          font-size: 1.2rem !important;
-          line-height: 2.7rem;
-        }
         .react-datepicker__children-container {
           width: 100%;
+        }
+      }
+
+      @media screen and (min-width: 768px) and (max-width: 1023px) {
+        .react-datepicker__triangle {
+          left: -30% !important;
         }
       }
     }
@@ -260,7 +365,7 @@ export const OptionsContainer = styled.div`
     cursor: pointer;
   }
 
-  @media screen and ${devices.mobile} {
+  @media screen and (min-width: 320px) and (max-width: 767px) {
     flex-direction: row;
     width: 87vw;
     overflow-x: auto;
@@ -296,7 +401,7 @@ export const Option = styled.span`
     color: #303F9F;
   }
 
-  @media screen and ${devices.mobile} {
+  @media screen and (min-width: 320px) and (max-width: 767px) {
     padding: 0.5rem 1rem;
     border: 1px solid #E2E6F1;
     border-radius: 0.3rem;
@@ -319,7 +424,7 @@ export const ButtonsContainer = styled.div`
   bottom: 1rem;
   right: 3rem;
 
-  @media screen and ${devices.mobile} {
+  @media screen and (min-width: 320px) and (max-width: 767px) {
     width: calc(100vw - 2rem);
     padding: 0 1rem;
     align-items: center;
@@ -339,7 +444,7 @@ export const CalendarButton = styled.button`
   border-radius: 0.3rem;
   cursor: ${props => props.disabled ? 'not-allowed' : 'pointer'};
 
-  @media screen and ${devices.mobile} {
+  @media screen and (min-width: 320px) and (max-width: 767px) {
     flex: 1;
     font-size: 1.1rem;
   }

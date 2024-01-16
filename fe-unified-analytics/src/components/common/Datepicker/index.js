@@ -22,6 +22,7 @@ const CustomInput = forwardRef(({ value, label, disabled, onClick, }, ref) => (
 const Datepicker = ({
   selected,
   disabled = false,
+  className = "",
   onChange
 }) => {
   const [dateRange, setDateRange] = useState(null);
@@ -122,7 +123,7 @@ const Datepicker = ({
   }, [window.innerWidth])
 
   return (
-    <DatepickerContainer>
+    <DatepickerContainer className={className}>
       {
         isMobileView ? (
           <>

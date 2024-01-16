@@ -1449,6 +1449,7 @@ const sizes = {
 };
 
 export const devices = {
+  mobileSmall: `(max-width: ${sizes.mobileSmall})`,
   mobile: `(max-width: ${sizes.mobile})`,
   tablet: `(max-width: ${sizes.tablet})`,
   desktop: `(max-width: ${sizes.desktop})`,

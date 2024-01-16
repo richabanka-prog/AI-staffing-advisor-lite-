@@ -36,6 +36,19 @@ export const TextContainer = styled.div`
 `;
 
 export const DatepickerContainer = styled.div`
+
+  .MainPage__Datepicker {
+    @media screen and ${devices.mobileSmall} {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1rem 0 0;
+
+      & > * {
+        flex: 1;
+      }
+    }
+  }
   @media screen and ${devices.tablet} {
     margin-top: 1.25rem;
   }
