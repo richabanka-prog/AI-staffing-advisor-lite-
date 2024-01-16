@@ -30,9 +30,9 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
 };
 
 const DROPDOWN_BUTTON_STYLE = {
-  width: '100%',
-  marginTop: '1rem',
-}
+  width: "100%",
+  marginTop: "1rem",
+};
 
 const getLegendOption = (option) => {
   const [legend1, legend2] = option.split("vs");
@@ -72,7 +72,7 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
 
   const chartOptions = useMemo(() => {
     if (!!data?.length && !!config) {
-      console.timeEnd("Compare widget update run")
+      console.timeEnd("Compare widget update run");
       let displayKey1, displayKey2, valueKey1, valueKey2;
       if (config.optionSelection) {
         if (!!compareOption) {
@@ -86,10 +86,10 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
         valueKey2 = config.dataColumns?.[1]?.dataTargetKey;
       }
       const isValid = (() => {
-        const length = config.dataColumns?.length
-        if (length === 1) return !!displayKey1 && !!valueKey1
+        const length = config.dataColumns?.length;
+        if (length === 1) return !!displayKey1 && !!valueKey1;
         return !!displayKey1 && !!displayKey2 && !!valueKey1 && !!valueKey2;
-      })()
+      })();
       if (isValid) {
         const options = constructChart({
           data,
@@ -102,7 +102,7 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
           xAxisKeyType: config.xAxisKeyType,
           multiColor: config.multiColor,
           config,
-          uiConfig
+          uiConfig,
         });
         return options;
       }
@@ -136,7 +136,10 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
   return (
     <CompareContainer>
       <TextContainer>
-        <HeaderContainer screenWidth={uiConfig?.width} inViewMore={!!!config?.optionSelection}>
+        <HeaderContainer
+          screenWidth={uiConfig?.width}
+          inViewMore={!!!config?.optionSelection}
+        >
           <CompareInnerContainer screenWidth={uiConfig?.width}>
             {(!!config?.showTitle || !!config?.optionSelection) && (
               <Filters screenWidth={uiConfig?.width}>
@@ -149,14 +152,28 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
                     selected={compareOption}
                     onChange={onFilterChange}
                     displayFormatter={getLegendOption}
-                    customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                    dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
+                    customOptionsContainerStyle={
+                      uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                        ? {
+                            ...CUSTOM_OPTIONS_CONTAINER_STYLE,
+                            right: 0,
+                          }
+                        : { ...CUSTOM_OPTIONS_CONTAINER_STYLE }
+                    }
+                    dropdownButtonStyle={
+                      uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                        ? DROPDOWN_BUTTON_STYLE
+                        : {}
+                    }
                   />
                 )}
               </Filters>
             )}
             {!!config?.plotRatio && !!chartOptions && !!data?.length && (
-              <Label screenWidth={uiConfig?.width} className={config?.viewMore && "normalWidget"}>
+              <Label
+                screenWidth={uiConfig?.width}
+                className={config?.viewMore && "normalWidget"}
+              >
                 <input
                   type="checkbox"
                   onChange={(e) => toggleRatio(e.target.checked)}
@@ -164,15 +181,18 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
                 {!!config?.optionSelection ? "Plot ratio" : ratioText}
               </Label>
             )}
-            {(!config?.viewMore && !!data?.length) && (
-              <Label screenWidth={uiConfig?.width} >
+            {!config?.viewMore && !!data?.length && (
+              <Label screenWidth={uiConfig?.width}>
                 Zoom in the chart by dragging in the plot area. Hold down shift
                 key to pan
               </Label>
             )}
-          </CompareInnerContainer >
+          </CompareInnerContainer>
           {!!config?.viewMore && !!chartOptions && !!data?.length && (
-            <Link screenWidth={uiConfig?.width} onClick={() => onViewMore("compareWidget", uiConfig)}>
+            <Link
+              screenWidth={uiConfig?.width}
+              onClick={() => onViewMore("compareWidget", uiConfig)}
+            >
               <DetailedInsights />
             </Link>
           )}
@@ -189,7 +209,11 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
         ) : null}
       </TextContainer>
       {!!chartOptions && (
-        <HighchartsReact highcharts={Highcharts} options={chartOptions} immutable />
+        <HighchartsReact
+          highcharts={Highcharts}
+          options={chartOptions}
+          immutable
+        />
       )}
     </CompareContainer>
   );

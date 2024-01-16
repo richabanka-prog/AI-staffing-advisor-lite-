@@ -26,7 +26,7 @@ export const SpendTrendsHeaderContainer = styled.div`
 
   ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       display: block;
       margin-bottom: 0rem;
@@ -65,7 +65,7 @@ export const LegendsContainer = styled.div`
 
   ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       margin-right: 0;
     `}

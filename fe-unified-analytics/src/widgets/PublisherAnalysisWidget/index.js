@@ -39,9 +39,9 @@ const CUSTOM_OPTION_STYLE = {
 };
 
 const DROPDOWN_BUTTON_STYLE = {
-  width: '100%',
-  marginTop: '1rem',
-}
+  width: "100%",
+  marginTop: "1rem",
+};
 
 const getInitialDropdownOptions = (data, config) => {
   if (!data) {
@@ -212,7 +212,11 @@ const PublisherAnalysisWidget = ({
                   onChange={(option) => setCompareOption(option)}
                   customOptionStyle={CUSTOM_OPTION_STYLE}
                   className="Publisher__dropdown"
-                  dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
+                  dropdownButtonStyle={
+                    uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                      ? DROPDOWN_BUTTON_STYLE
+                      : {}
+                  }
                 />
               )}
             </Filters>
@@ -235,7 +239,11 @@ const PublisherAnalysisWidget = ({
                     }
                     customOptionStyle={CUSTOM_OPTION_STYLE}
                     className="Initial__dropdown"
-                    dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
+                    dropdownButtonStyle={
+                      uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                        ? DROPDOWN_BUTTON_STYLE
+                        : {}
+                    }
                   />
                 )}
                 {!!config?.optionSelection && !!chartOptions?.options && (
@@ -247,7 +255,11 @@ const PublisherAnalysisWidget = ({
                     onChange={(option) => setCompareOption(option)}
                     customOptionStyle={CUSTOM_OPTION_STYLE}
                     className="Publisher__dropdown"
-                    dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
+                    dropdownButtonStyle={
+                      uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                        ? DROPDOWN_BUTTON_STYLE
+                        : {}
+                    }
                   />
                 )}
               </Filters>
@@ -257,7 +269,10 @@ const PublisherAnalysisWidget = ({
             <Link
               screenWidth={uiConfig?.width}
               onClick={() =>
-                onViewMore(DASHBOARD_MAP[config?.viewMoreDbKey]?.dashboardKey, uiConfig)
+                onViewMore(
+                  DASHBOARD_MAP[config?.viewMoreDbKey]?.dashboardKey,
+                  uiConfig
+                )
               }
             >
               <DetailedInsights />

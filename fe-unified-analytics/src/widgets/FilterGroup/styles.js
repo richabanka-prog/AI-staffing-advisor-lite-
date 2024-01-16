@@ -64,7 +64,11 @@ export const GroupTitleContainer = styled.div`
   @media screen and ${devices.mobile} {
     display: flex;
     background-color: #f7fafc;
-    padding: 0.75rem;
+    padding: 0.75rem 1.25rem 0.75rem 0.75rem;
     justify-content: space-between;
+    border-top-left-radius: ${(props) =>
+      props.isFirstChild ? "1rem" : "none"};
+    border-top-right-radius: ${(props) =>
+      props.isFirstChild ? "1rem" : "none"};
   }
 `;

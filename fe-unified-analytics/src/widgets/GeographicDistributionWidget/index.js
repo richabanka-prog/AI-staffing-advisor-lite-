@@ -26,8 +26,8 @@ import DetailedInsights from "../../components/common/DetailedInsights";
 import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-  left: "auto",
-  right: 0,
+  left: 0,
+  right: "auto",
   maxHeight: "50vh",
 };
 
@@ -45,9 +45,9 @@ const MORE_OPTION = {
 };
 
 const DROPDOWN_BUTTON_STYLE = {
-  width: '100%',
-  marginTop: '1rem',
-}
+  width: "100%",
+  marginTop: "1rem",
+};
 
 const GeographicDistributionWidget = ({
   data,
@@ -230,6 +230,7 @@ const GeographicDistributionWidget = ({
               options={countryOptions}
               selected={isCountryDropdownOpen ? MORE_OPTION : selectedCountry}
               onChange={onCountryFilterChange}
+              uiConfig={uiConfig}
             />
             {isCountryDropdownOpen && (
               <Dropdown
@@ -248,7 +249,11 @@ const GeographicDistributionWidget = ({
                   ...CUSTOM_OPTION_STYLE,
                   padding: "1rem 0.8rem",
                 }}
-                dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
+                dropdownButtonStyle={
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                    ? DROPDOWN_BUTTON_STYLE
+                    : {}
+                }
               />
             )}
           </CountryFilterContainer>
@@ -266,6 +271,7 @@ const GeographicDistributionWidget = ({
               customOptionStyle={CUSTOM_OPTION_STYLE}
               customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
               dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
+              style={{ zIndex: 2 }}
             />
           )}
         </TitleContainer>
@@ -280,7 +286,11 @@ const GeographicDistributionWidget = ({
                 onChange={onCountryChangeLocal}
                 customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
                 customOptionStyle={CUSTOM_OPTION_STYLE}
-                dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
+                dropdownButtonStyle={
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                    ? DROPDOWN_BUTTON_STYLE
+                    : {}
+                }
               />
             ) : selectedCountry && !!selectedCountry.display ? (
               <span className="Demographic__label">

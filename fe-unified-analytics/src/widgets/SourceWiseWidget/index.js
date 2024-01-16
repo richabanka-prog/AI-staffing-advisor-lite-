@@ -120,7 +120,7 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
             onChange={onFilterChange}
             customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
             customOptionStyle={CUSTOM_OPTION_STYLE}
-            dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
+            dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? DROPDOWN_BUTTON_STYLE : {}}
           />
         )}
         <LegendsContainer screenWidth={uiConfig?.width}>

@@ -126,15 +126,10 @@ const TimeDistributionWidget = ({
               selected={timeFilter}
               onChange={onFilterChange}
               customOptionStyle={CUSTOM_OPTION_STYLE}
-              customOptionsContainerStyle={
+              dropdownButtonStyle={
                 !!uiConfig &&
                 !!uiConfig.width &&
-                uiConfig.width < DEVICE_SIZES_PX.TABLET
-                  ? CUSTOM_OPTIONS_CONTAINER_STYLE
-                  : null
-              }
-              dropdownButtonStyle={
-                uiConfig?.width < DEVICE_SIZES_PX.TABLET
+                uiConfig.width < DEVICE_SIZES_PX.MOBILE
                   ? DROPDOWN_BUTTON_STYLE
                   : {}
               }

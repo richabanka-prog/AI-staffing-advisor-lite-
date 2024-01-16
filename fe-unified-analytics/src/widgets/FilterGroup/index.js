@@ -38,7 +38,7 @@ const FilterGroup = ({
   return (
     <GroupContainer key={item.name} border={config?.groupSeparator}>
       {item.name && item?.options?.length ? (
-        <GroupTitleContainer>
+        <GroupTitleContainer isFirstChild={groupIndex === 0}>
           {" "}
           <GroupTitle>{item.name}</GroupTitle>
           {collapsible && (

@@ -142,7 +142,7 @@ export const constructDemographicChart = async (
         align:
           !!uiConfig &&
           !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.TABLET
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE
             ? "center"
             : "left",
         x: -22,
@@ -152,7 +152,7 @@ export const constructDemographicChart = async (
       align:
         !!uiConfig &&
         !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.TABLET
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
           ? "center"
           : "left",
     };
