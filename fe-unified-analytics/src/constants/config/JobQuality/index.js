@@ -3,10 +3,10 @@ export const JOB_QUALITY_CONFIG = {
   title: "Quality of jobs",
   viewMore: true,
   viewMoreDbKey: "jobQuality",
-  jobCountTargetKey: "job_quality.no_of_jobs",
+  jobCountTargetKey: "job_quality.total_jobs",
   jobCountValueKey: "value",
-  originalScoreTargetKey: "job_quality.score",
-  originalScoreValueKey: "value",
-  optimisedScoreTargetKey: "job_quality.optimised_score",
-  optimisedScoreValueKey: "value"
+  originalScoreTargetKey: "job_quality.original_job_overall_score",
+  originalScoreValueKey: "rendered",
+  optimisedScoreTargetKey: "job_quality.optimized_job_overall_score",
+  optimisedScoreValueKey: "rendered"
 }

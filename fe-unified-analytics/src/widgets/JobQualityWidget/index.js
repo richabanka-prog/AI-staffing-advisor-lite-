@@ -56,19 +56,19 @@ const JobQualityWidget = ({
         <IconContainer>
           <Icon name="info" width="100%" />
         </IconContainer>
-        <BannerText>{`Scores are derived from ${getJobCount(data, config)} sample data points`}</BannerText>
+        <BannerText>{`Scores are derived from ${getJobCount(data?.[0], config)} sample data points`}</BannerText>
       </ScoreBanner>
       <ScoreTitle>Overall score</ScoreTitle>
-      <Guage value={getOriginalScore(data, config)} />
+      <Guage value={getOriginalScore(data?.[0], config)} />
       <ScoreComparisonBanner>
         <img src={ScoreScale} width="100%" />
         <Labels>
           <LabelText>Low</LabelText>
           <LabelText>High</LabelText>
         </Labels>
-        <BannerText>{`Optimisation can increase your original score up to  ${getOptimisedScore(data, config)} 🚀`}</BannerText>
-        <ScoreIndicator type="original" className="JobQuality__ScoreBanner-og" style={{ left: "20%" }} />
-        <ScoreIndicator type="optimised" className="JobQuality__ScoreBanner-opt" style={{ left: "60%" }} />
+        <BannerText>{`Optimisation can increase your original score up to  ${getOptimisedScore(data?.[0], config)} 🚀`}</BannerText>
+        <ScoreIndicator type="original" className="JobQuality__ScoreBanner-og" style={{ left: getOriginalScore(data?.[0], config) }} />
+        <ScoreIndicator type="optimised" className="JobQuality__ScoreBanner-opt" style={{ left: getOptimisedScore(data?.[0], config) }} />
       </ScoreComparisonBanner>
       <FooterContainer screenWidth={uiConfig?.width}>
         {
