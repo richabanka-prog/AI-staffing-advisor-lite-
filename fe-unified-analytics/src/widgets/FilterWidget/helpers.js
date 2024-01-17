@@ -5,11 +5,12 @@ export const getGroups = (data, config) => {
   return Object.values(
     data.reduce((acc, item) => {
       const groupName = item["filter_data.attribute_group"];
-      const attributeName = item["filter_data.attributes"];
+      const displayValue = item["filter_data.attribute_label"];
+      const filterValue = item["filter_data.attributes"]
 
       acc[groupName] = acc[groupName] || { name: groupName, options: [] };
       acc[groupName]["inputType"] = config.inputType;
-      acc[groupName].options.push({ displayValue: attributeName });
+      acc[groupName].options.push({ displayValue, filterValue });
 
       return acc;
     }, {})
@@ -31,7 +32,7 @@ export const filterSourceWiseData = (data, filter, config, groupName) => {
   }
   const grouped = data.filter(item => {
     if (item["filter_data.attribute_group"] !== groupName) return true
-    return !!options.find(opt => opt.displayValue === item["filter_data.attributes"])
+    return !!options.find(opt => opt.displayValue === item["filter_data.attribute_label"])
   })
   return grouped
 }

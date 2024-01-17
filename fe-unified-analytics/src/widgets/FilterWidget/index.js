@@ -80,32 +80,35 @@ const FilterWidget = ({
 
   const handleRadioButtonSelect = (option, groupIndex = 0) => {
     let payload = {
-      [config.filtersToUpdate[!!config?.groupedFilters ? groupIndex : 0].name]: option,
+      [config.filtersToUpdate[!!config?.groupedFilters ? groupIndex : 0].name]: option.filterValue,
     }
     if (!config?.groupedFilters) {
-      setSelected([option]);
+      setSelected([option.filterValue]);
     } else if (groupIndex === 0) {
-      const sourceWise = filterSourceWiseData(data, option, config, "Compare by")
+      const sourceWise = filterSourceWiseData(data, option.filterValue, config, "Compare by")
       const grouped = parseGroupData(sourceWise, config)
       const toSet = [
         ...selected.slice(0, groupIndex),
-        option,
+        option.filterValue,
         ...selected.slice(groupIndex + 1)
       ]
       toSet.forEach((item, index) => {
-        const isSelected = grouped[index].options.find(opt => opt.displayValue === item)
+        const isSelected = grouped[index].options.find(opt => opt.filterValue === item)
         if (!isSelected) {
-          payload[config.filtersToUpdate[index].name] = grouped[index].options[0].displayValue
-          toSet[index] = grouped[index].options[0].displayValue
+          payload[config.filtersToUpdate[index].name] = grouped[index].options[0].filterValue
+          toSet[index] = grouped[index].options[0].filterValue
         }
       })
       setSelected(toSet)
     } else {
       setSelected(sel => ([
         ...sel.slice(0, groupIndex),
-        option,
+        option.filterValue,
         ...sel.slice(groupIndex + 1)
       ]))
+    }
+    if (dashboardKey === SOURCE_WISE_CONFIG_HOME.viewMoreDbKey && (groupIndex === 1)) {
+      payload["compareByLabel"] = option.displayValue
     }
     onFilterChange(payload);
   };
@@ -142,7 +145,7 @@ const FilterWidget = ({
   useEffect(() => {
     let toSet = null
     if (!selected?.length && (isInitFiltersSet === false) && !!config && !!filterGroups?.length) {
-      const allOptions = filterGroups.flatMap(group => group.options.map(opt => opt.displayValue)).filter(Boolean)
+      const allOptions = filterGroups.flatMap(group => group.options.map(opt => opt.filterValue)).filter(Boolean)
       if (config?.getInitFiltersFromData) {
         toSet = allOptions.slice(0, config?.maxSelection)
         setSelected(toSet)
@@ -181,11 +184,11 @@ const FilterWidget = ({
     return initialFiltersString === selectedFiltersString;
   }, [selected, previousSelected]);
 
-  const isPreSelectedItem = (displayValue) => {
+  const isPreSelectedItem = (filterValue) => {
     if (!previousSelected) {
       return false;
     }
-    return previousSelected.includes(displayValue);
+    return previousSelected.includes(filterValue);
   };
 
   const onDragEnd = (result, key) => {
@@ -227,8 +230,8 @@ const FilterWidget = ({
 
       filterGroupsCopy.forEach((item) => {
         item.options.forEach((option) => {
-          if (selected.includes(option.displayValue)) {
-            final.push(option.displayValue);
+          if (selected.includes(option.filterValue)) {
+            final.push(option.filterValue);
           }
         });
       });
@@ -299,19 +302,19 @@ const FilterWidget = ({
                                     id={option.displayValue}
                                     label={option.displayValue}
                                     checked={selected.includes(
-                                      option.displayValue
+                                      option.filterValue
                                     )}
                                     name={item.name}
                                     disabled={
-                                      !selected.includes(option.displayValue) &&
+                                      !selected.includes(option.filterValue) &&
                                       selected.length ===
                                       config?.maxSelection
                                     }
                                     onChange={() =>
-                                      handleSelect(option.displayValue)
+                                      handleSelect(option.filterValue)
                                     }
                                     isPreSelected={isPreSelectedItem(
-                                      option.displayValue
+                                      option.filterValue
                                     )}
                                   />
                                   <DragAndDropIconContainer
@@ -337,17 +340,17 @@ const FilterWidget = ({
                                     id={option.displayValue}
                                     label={option.displayValue}
                                     checked={selected.includes(
-                                      option.displayValue
+                                      option.filterValue
                                     )}
                                     name={option.displayValue}
                                     disabled={
-                                      !selected.includes(option.displayValue) &&
+                                      !selected.includes(option.filterValue) &&
                                       selected.length ===
                                       config?.maxSelection
                                     }
                                     onChange={() =>
                                       handleRadioButtonSelect(
-                                        option.displayValue,
+                                        option,
                                         groupIndex
                                       )
                                     }
@@ -375,27 +378,27 @@ const FilterWidget = ({
                   <Checkbox
                     id={option.displayValue}
                     label={option.displayValue}
-                    checked={selected.includes(option.displayValue)}
+                    checked={selected.includes(option.filterValue)}
                     name={option.displayValue}
                     disabled={
-                      !selected.includes(option.displayValue) &&
+                      !selected.includes(option.filterValue) &&
                       selected.length === config?.maxSelection
                     }
-                    onChange={() => handleSelect(option.displayValue)}
-                    isPreSelected={isPreSelectedItem(option.displayValue)}
+                    onChange={() => handleSelect(option.filterValue)}
+                    isPreSelected={isPreSelectedItem(option.filterValue)}
                   />
                 ) : (
                   <RadioButton
                     id={option.displayValue}
                     label={option.displayValue}
-                    checked={selected.includes(option.displayValue)}
+                    checked={selected.includes(option.filterValue)}
                     name={option.displayValue}
                     disabled={
-                      !selected.includes(option.displayValue) &&
+                      !selected.includes(option.filterValue) &&
                       selected.length === config?.maxSelection
                     }
                     onChange={() =>
-                      handleRadioButtonSelect(option.displayValue)
+                      handleRadioButtonSelect(option)
                     }
                   />
                 )}
