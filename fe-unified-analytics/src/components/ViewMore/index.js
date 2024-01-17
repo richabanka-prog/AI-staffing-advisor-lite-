@@ -49,7 +49,7 @@ const ViewMore = ({
   }, [dbDetails.filtersConfig]);
 
   const getFields = () => {
-    const fields = ["filter_data.attributes", "filter_data.attribute_group"];
+    const fields = ["filter_data.attributes", "filter_data.attribute_group", "filter_data.attribute_label"];
 
     if (dbDetails?.dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey) {
       fields.push("filter_data.value");

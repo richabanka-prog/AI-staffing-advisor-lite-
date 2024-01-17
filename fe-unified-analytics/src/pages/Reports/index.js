@@ -231,7 +231,7 @@ const Reports = ({
 
   const UTMTags = useMemo(() => {
     if (!utms?.data?.length) return []
-    return parseUTMTags(utms.data.map(item => item["filter_data.attributes"]))
+    return parseUTMTags(utms.data)
   }, [utms])
 
   const campaignMetricKeys = useMemo(() => {
@@ -299,6 +299,7 @@ const Reports = ({
       const utmTags = UTMTags.map(item => ({
         name: item.name,
         key: item.filterKey,
+        columnFilterKey: item.columnFilterKey
       }))
       const utms = {
         title: "UTM tags",

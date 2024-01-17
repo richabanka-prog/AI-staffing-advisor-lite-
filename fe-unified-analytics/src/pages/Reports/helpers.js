@@ -16,45 +16,6 @@ const HIRE_CUSTOM_FIELD_LABEL = "Apply to hire"
 
 const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
 
-const UTM_FIELD_MAP = [
-  {
-    name: "UTM Audience",
-    filterKey: "total_stats_report.utm_audience"
-  },
-  {
-    name: "UTM Campaign",
-    filterKey: "total_stats_report.utm_campaign"
-  },
-  {
-    name: "UTM Content",
-    filterKey: "total_stats_report.utm_content"
-  },
-  {
-    name: "UTM Job ID",
-    filterKey: "total_stats_report.utm_job_id"
-  },
-  {
-    name: "UTM Medium",
-    filterKey: "total_stats_report.utm_medium"
-  },
-  {
-    name: "UTM Page",
-    filterKey: "total_stats_report.utm_page"
-  },
-  {
-    name: "UTM Source",
-    filterKey: "total_stats_report.utm_source"
-  },
-  {
-    name: "UTM Source Type",
-    filterKey: "total_stats_report.utm_source_type"
-  },
-  {
-    name: "UTM Term",
-    filterKey: "total_stats_report.utm_term"
-  },
-]
-
 export const getModel = () => {
   const model =
     UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
@@ -215,6 +176,10 @@ export const downloadCSV = (csvData, selectedTab) => {
 
 export const parseUTMTags = (utms) => {
   if (!utms?.length) return []
-  const utmTags = UTM_FIELD_MAP.filter(item => !!utms.find(i => item.name.toLocaleLowerCase() === i.toLocaleLowerCase()))
+  const utmTags = utms.filter(item => item["filter_data.attributes"].toLocaleLowerCase().startsWith("utm")).map(item => ({
+    name: item["filter_data.attribute_label"],
+    filterKey: `total_stats_report.${item["filter_data.attributes"]}`,
+    columnFilterKey: `total_stats_report.${item["filter_data.attributes"]}_label`
+  }))
   return utmTags
 }
