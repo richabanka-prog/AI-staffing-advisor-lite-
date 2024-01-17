@@ -178,7 +178,8 @@ export const parseUTMTags = (utms) => {
   if (!utms?.length) return []
   const utmTags = utms.filter(item => item["filter_data.attributes"].toLocaleLowerCase().startsWith("utm")).map(item => ({
     name: item["filter_data.attribute_label"],
-    filterKey: `total_stats_report.${item["filter_data.attributes"]}`
+    filterKey: `total_stats_report.${item["filter_data.attributes"]}`,
+    columnFilterKey: `total_stats_report.${item["filter_data.attributes"]}_label`
   }))
   return utmTags
 }

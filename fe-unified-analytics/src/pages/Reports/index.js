@@ -299,6 +299,7 @@ const Reports = ({
       const utmTags = UTMTags.map(item => ({
         name: item.name,
         key: item.filterKey,
+        columnFilterKey: item.columnFilterKey
       }))
       const utms = {
         title: "UTM tags",
