@@ -59,15 +59,7 @@ export const StatsContainer = styled.div`
 
   ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
-    css`
-      margin-top: 0;
-      margin-bottom: 0;
-    `}
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       margin-top: 0;
       margin-bottom: 0;

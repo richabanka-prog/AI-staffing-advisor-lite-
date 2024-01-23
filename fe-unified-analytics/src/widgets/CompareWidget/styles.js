@@ -34,7 +34,7 @@ export const HeaderContainer = styled.div`
 
   ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       display: block;
       padding: 0.4rem 0.4rem 1rem;
@@ -47,7 +47,7 @@ export const Filters = styled.div`
 
   ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       display: block;
     `}
@@ -68,7 +68,7 @@ export const Label = styled.label`
 
     ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
         position: static;
         margin-top: 1rem;
@@ -109,7 +109,7 @@ export const Link = styled.a`
 
   ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       left: 50%;
       transform: translate(-50%, -50%);
@@ -130,7 +130,7 @@ export const CompareInnerContainer = styled.div`
 
   ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       display: block;
     `}

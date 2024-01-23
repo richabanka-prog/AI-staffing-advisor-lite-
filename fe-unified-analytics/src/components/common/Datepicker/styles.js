@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { devices } from '../../../constants/AppConstants';
 
 export const DatepickerContainer = styled.div`
 
@@ -173,6 +174,10 @@ export const Button = styled.button`
     align-items: center;
     gap: 0.9rem;
     cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
+
+    @media screen and ${devices.mobile} {
+        width: 100%
+    }
 `;
 
 export const Label = styled.div`

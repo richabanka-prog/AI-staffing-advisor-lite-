@@ -11,7 +11,7 @@ import {
   constructChart,
   getDayDifference,
   getCurrentDateLegend,
-  getCompareDateLegend
+  getCompareDateLegend,
 } from "./helpers";
 import {
   TrendsAnalysisContainer,
@@ -20,24 +20,19 @@ import {
   HeaderRight,
   HeaderContainer,
   TextContainer,
-  LegendParentContainer
+  LegendParentContainer,
 } from "./styles";
 import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 const DROPDOWN_BUTTON_STYLE = {
-  width: '100%',
-  marginTop: '1rem',
+  width: "100%",
+  marginTop: "1rem",
 };
 
-const TrendAnalysis = ({
-  data,
-  config,
-  filters,
-  uiConfig
-}) => {
+const TrendAnalysis = ({ data, config, filters, uiConfig }) => {
   const [trendAnalysisOption, setTrendAnalysisOption] = useState(null);
 
-  console.log('navigator', navigator.userAgent)
+  console.log("navigator", navigator.userAgent);
 
   const onMetricChange = (option) => {
     setTrendAnalysisOption(option);
@@ -54,7 +49,7 @@ const TrendAnalysis = ({
         displayKey: displayKey,
         daysDifference,
         config,
-        uiConfig
+        uiConfig,
       });
       return options;
     }
@@ -73,21 +68,21 @@ const TrendAnalysis = ({
       <TextContainer>
         <HeaderContainer screenWidth={uiConfig?.width}>
           <HeaderLeft screenWidth={uiConfig?.width}>
-            {
-              config?.showTitle && <Title text={config?.title} />
-            }
-            {
-              config?.optionSelection && (
-                <Dropdown
-                  options={config?.options?.metrics}
-                  idKey="key"
-                  valueKey="display"
-                  selected={trendAnalysisOption}
-                  onChange={onMetricChange}
-                  dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
-                />
-              )
-            }
+            {config?.showTitle && <Title text={config?.title} />}
+            {config?.optionSelection && (
+              <Dropdown
+                options={config?.options?.metrics}
+                idKey="key"
+                valueKey="display"
+                selected={trendAnalysisOption}
+                onChange={onMetricChange}
+                dropdownButtonStyle={
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                    ? DROPDOWN_BUTTON_STYLE
+                    : {}
+                }
+              />
+            )}
           </HeaderLeft>
           <HeaderRight screenWidth={uiConfig?.width}>
             <Text>
@@ -98,19 +93,15 @@ const TrendAnalysis = ({
             </Text>
           </HeaderRight>
         </HeaderContainer>
-        {
-          !chartOptions && (
-            <EmptyContainer>
-              <EmptyText />
-            </EmptyContainer>
-          )
-        }
+        {!chartOptions && (
+          <EmptyContainer>
+            <EmptyText />
+          </EmptyContainer>
+        )}
       </TextContainer>
-      {
-        !!chartOptions && (
-          <HighchartsReact highcharts={Highcharts} options={chartOptions} />
-        )
-      }
+      {!!chartOptions && (
+        <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+      )}
     </TrendsAnalysisContainer>
   );
 };

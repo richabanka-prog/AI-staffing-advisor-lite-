@@ -86,11 +86,14 @@ export const constructTimeChart = (
     return CURRENCY_KEYS.DOLLAR;
   })();
 
-  const getColorAxisConfig = (uiConfig) => {
+  const getColorAxisConfig = () => {
     if (isNormalWidget) {
       return {
         align:
-          !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
+          !!uiConfig &&
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE &&
+          !!config?.viewMore
             ? "center"
             : "left",
         x: -30,
@@ -98,7 +101,10 @@ export const constructTimeChart = (
     }
     return {
       align:
-        !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
+        !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE &&
+        !!config?.viewMore
           ? "center"
           : "left",
     };
@@ -108,14 +114,21 @@ export const constructTimeChart = (
     chart: {
       type: "heatmap",
       plotBorderWidth: 0,
-      height:
-        !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? 225
-          : !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
-          ? 290
-          : 340,
+      height: !config?.viewMore
+        ? 290
+        : !!uiConfig &&
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE
+        ? 225
+        : !!uiConfig &&
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.TABLET
+        ? 290
+        : 340,
       spacing:
-        !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
+        !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.TABLET
           ? [10, 32, 0, 32]
           : [32, 32, 0, 32],
       marginBottom: 100,
@@ -144,7 +157,7 @@ export const constructTimeChart = (
       floating: true,
       verticalAlign: "bottom",
       y: 0,
-      ...getColorAxisConfig(uiConfig),
+      ...getColorAxisConfig(),
     },
     tooltip: {
       useHTML: true,

@@ -29,13 +29,9 @@ const CUSTOM_OPTION_STYLE = {
   width: "auto",
 };
 
-const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-  marginTop: "1rem",
-};
-
 const DROPDOWN_BUTTON_STYLE = {
-  width: '100%',
-  marginTop: '1rem',
+  width: "100%",
+  marginTop: "1rem",
 };
 
 const INDEED_CALLOUT_TEXT = [
@@ -126,12 +122,13 @@ const TimeDistributionWidget = ({
               selected={timeFilter}
               onChange={onFilterChange}
               customOptionStyle={CUSTOM_OPTION_STYLE}
-              customOptionsContainerStyle={
-                !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
-                  ? CUSTOM_OPTIONS_CONTAINER_STYLE
-                  : null
+              dropdownButtonStyle={
+                !!uiConfig &&
+                !!uiConfig.width &&
+                uiConfig.width < DEVICE_SIZES_PX.MOBILE
+                  ? DROPDOWN_BUTTON_STYLE
+                  : {}
               }
-              dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
             />
           )}
         </Filters>
@@ -154,7 +151,7 @@ const TimeDistributionWidget = ({
         {config?.viewMore && !!timeChartOptions && (
           <Link
             screenWidth={uiConfig?.width}
-            onClick={() => onViewMore("timeDistribution")}
+            onClick={() => onViewMore("timeDistribution", uiConfig)}
           >
             <DetailedInsights />
           </Link>
