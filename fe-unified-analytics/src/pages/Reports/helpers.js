@@ -168,10 +168,17 @@ export const downloadCSV = (csvData, selectedTab) => {
   // Add the worksheet to the workbook
   XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet1");
 
-  // Generate an XLSX file
+  const new_workbook = XLSX.utils.book_new();
+  workbook.SheetNames.forEach((name) => {
+    const csv = XLSX.utils.sheet_to_csv(workbook.Sheets[name]);
+    const wb = XLSX.read(csv, { type: "string" });
+    XLSX.utils.book_append_sheet(new_workbook, wb.Sheets.Sheet1, name);
+  });
+
+  // Your existing code to create the XLSX file
   const excelFileName =
     `${selectedTab} report ` + getCurrentFormattedDate() + ".xlsx";
-  XLSX.writeFile(workbook, excelFileName);
+  XLSX.writeFile(new_workbook, excelFileName);
 };
 
 export const parseUTMTags = (utms) => {

@@ -10,10 +10,10 @@ import {
   BottomBarContainer,
 } from "./styles";
 
-const BottomModal = ({ isOpen, onClose, children }) => {
+const BottomModal = ({ isOpen, onClose, children, style }) => {
   return (
     <>
-      <StyledModalContainer isOpen={isOpen}>
+      <StyledModalContainer isOpen={isOpen} style={style}>
         <StyledModalContent>
           <HeaderBarContainer>
             <HeaderBar></HeaderBar>

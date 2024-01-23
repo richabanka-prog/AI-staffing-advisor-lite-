@@ -360,8 +360,6 @@ function MainApp() {
     };
   }, [dashboards, hierarchyData, searchParams, setSearchParams]);
 
-  console.log('window.location mainapp', viewMoreDb , window.location)
-
   return (
     <MainAppContainer>
       <NavBar

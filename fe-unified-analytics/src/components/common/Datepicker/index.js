@@ -9,7 +9,7 @@ import Icon from "../Icon"
 
 import { DATE_OPTIONS } from '../../../constants/AppConstants'
 
-const CustomInput = forwardRef(({ value, label, disabled, onClick }, ref) => (
+const CustomInput = forwardRef(({ value, label, disabled, onClick,  }, ref) => (
     <Button onClick={onClick} ref={ref} disabled={disabled}>
         <Icon name="calendar" />
         {label && <Label>{label}</Label>}

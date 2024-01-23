@@ -29,10 +29,6 @@ const CUSTOM_OPTION_STYLE = {
   width: "auto",
 };
 
-const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-  marginTop: "1rem",
-};
-
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
   marginTop: "1rem",
