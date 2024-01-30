@@ -11,7 +11,6 @@ import {
   ContentContainer,
   ScoreContainer
 } from "./styles";
-import Group from "../../assets/icons/group.svg"
 
 import Icon from "../../components/common/Icon";
 import Title from "../../components/common/Title";
@@ -171,7 +170,7 @@ const JobQuality = () => {
           <GroupFilter
             onClick={() => toggleGroupDropdown(!isGroupDropdownOpen)}
           >
-            <img src={Group} alt="group by" />
+            <Icon name="group" alt="group by" />
             {`Group by: ${groupFilter}`}
             {
               isGroupDropdownOpen && (
