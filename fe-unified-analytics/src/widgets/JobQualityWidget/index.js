@@ -14,7 +14,6 @@ import {
   IconContainer,
   ScoreTitle,
 } from "./styles"
-import ScoreScale from "../../assets/icons/scoreProgressBar.svg"
 
 import DetailedInsights from '../../components/common/DetailedInsights';
 import Title from "../../components/common/Title";
@@ -68,7 +67,7 @@ const JobQualityWidget = ({
             <ScoreTitle>Overall score</ScoreTitle>
             <GaugeChart value={getOriginalScore(data?.[0], config)} />
             <ScoreComparisonBanner>
-              <img src={ScoreScale} width="100%" alt="Score scale" />
+              <Icon name="scoreProgressBar" width="100%" alt="Score scale" />
               <Labels>
                 <LabelText>Low</LabelText>
                 <LabelText>High</LabelText>

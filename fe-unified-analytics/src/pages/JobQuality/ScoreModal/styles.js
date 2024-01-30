@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import BgLines from "../../../assets/images/BgLines.svg"
+import { UNIFIED_ANALYTICS_CLOUDFRONT_URL } from "../../../constants/ApiRoutes";
 
 export const ScoreModalContainer = styled.div`
   display: flex;
@@ -23,7 +23,7 @@ export const ScoreModalContainer = styled.div`
     width: 100%;
     height: 60%;
     opacity: 0.3;
-    background-image: url(${BgLines});
+    background-image: url(${`${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/images/BgLines.svg`});
     background-repeat: no-repeat;
     background-position: 25% 0;
     background-size: cover;

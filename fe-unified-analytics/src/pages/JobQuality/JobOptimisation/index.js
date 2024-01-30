@@ -18,8 +18,6 @@ import {
   ExpansionText,
   CopyButton
 } from "./styles"
-import ScoreScale from "../../../assets/icons/scoreProgressBarLong.svg"
-import Copy from "../../../assets/icons/copy.svg"
 
 import Tab from '../../../components/common/Tab';
 import JDScoreTable from '../JDScoreTable';
@@ -73,7 +71,7 @@ const JobOptimisation = ({
       <ScoreContainer>
         <ScoreText>Your score</ScoreText>
         <ScoreBarContainer>
-          <img src={ScoreScale} width="100%" alt="score scale" />
+          <Icon name="scoreProgressBarLong" width="100%" alt="score scale" />
           <Label type="low">Low</Label>
           <Label type="high">High</Label>
           <ScoreBanner
@@ -127,7 +125,7 @@ const JobOptimisation = ({
                         {isOptJDExpanded ? "Show less" : "Show more"}
                       </ExpansionText>
                       <CopyButton onClick={handleCopyJD}>
-                        <img src={Copy} alt="copy" />
+                        <Icon name="copy" alt="copy" />
                         Copy JD
                       </CopyButton>
                     </JDContainerOuter>

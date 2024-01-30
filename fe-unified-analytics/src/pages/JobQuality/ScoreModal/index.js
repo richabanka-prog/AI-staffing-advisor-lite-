@@ -13,19 +13,8 @@ import {
   ScoreText,
   Button
 } from './styles';
-import Checked from "../../../assets/icons/checked-green.svg"
-import Stage11 from "../assets/stage1.1.svg"
-import Stage12 from "../assets/stage1.2.svg"
-import Stage13 from "../assets/stage1.3.svg"
-import Stage21 from "../assets/stage2.1.svg"
-import Stage22 from "../assets/stage2.2.svg"
-import Stage23 from "../assets/stage2.3.svg"
-import Stage31 from "../assets/stage3.1.svg"
-import Stage32 from "../assets/stage3.2.svg"
-import Stage33 from "../assets/stage3.3.svg"
 
 import Modal from "../../../components/common/Modal";
-import Loader from '../../../components/common/Loader';
 
 import { useFetchJobScore } from '../../../api/jobs';
 import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
@@ -156,9 +145,9 @@ const sampledata = {
 }
 
 const STAGES = [
-  { text: "Reading your job titles", assets: [Stage11, Stage12, Stage13] },
-  { text: "Reading your job descriptions", assets: [Stage21, Stage22, Stage23] },
-  { text: "Scoring your job descriptions", assets: [Stage31, Stage32, Stage33] }
+  { text: "Reading your job titles", assets: ["jqstage1.1", "jqstage1.2", "jqstage1.3"] },
+  { text: "Reading your job descriptions", assets: ["jqstage2.1", "jqstage2.2", "jqstage2.3"] },
+  { text: "Scoring your job descriptions", assets: ["jqstage3.1", "jqstage3.2", "jqstage3.3"] }
 ]
 
 const ScoreModal = ({
@@ -211,7 +200,7 @@ const ScoreModal = ({
     }
   }, [currentStage])
 
-  const getAsset = () => {
+  const getAssetName = () => {
     const stage = STAGES[currentStage - 1]
     const index = progressValue === 0 ? 0 : progressValue === 33 ? 1 : 2
     return stage.assets[index]
@@ -226,7 +215,7 @@ const ScoreModal = ({
         <ContentContainer>
           {
             currentStage <= 3
-              ? <Fade in={inProp} src={getAsset()} />
+              ? <Fade in={inProp} assetName={getAssetName()} />
               : <ScoreText>{`${parseInt(jobScore?.["originalJobOverallScore"] * 100)}%`}</ScoreText>
           }
           <ScoreProgressBar stage={currentStage} value={progressValue} />
@@ -237,7 +226,7 @@ const ScoreModal = ({
                 <TextLine key={JSON.stringify(item)}>
                   {
                     (currentStage > index + 1)
-                      ? <img src={Checked} alt="checked" />
+                      ? <Icon name="checked-green" alt="checked" />
                       : <Bullet />
                   }
                   <Text done={currentStage > index + 1}>{item.text}</Text>

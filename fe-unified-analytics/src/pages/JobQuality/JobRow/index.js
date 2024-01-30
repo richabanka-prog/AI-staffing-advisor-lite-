@@ -11,7 +11,6 @@ import {
   GetScoreButton,
   EmptyContainer
 } from "./styles";
-import GetScore from "../../../assets/icons/getScore.svg"
 
 import Icon from '../../../components/common/Icon';
 import EmptyText from '../../../components/common/EmptyText';
@@ -59,7 +58,7 @@ const getData = (jobs, onGetScore, onExpand) => jobs?.map((job) => ({
             ? `${parseInt(job?.[JOBS_BREAKDOWN_ORIGINAL_SCORE_KEY] * 100)}%`
             : (
               <GetScoreButton onClick={() => onGetScore(job)}>
-                <img src={GetScore} alt="get score" />
+                <Icon name="getScore" alt="get score" />
                 Get your score
               </GetScoreButton>
             )

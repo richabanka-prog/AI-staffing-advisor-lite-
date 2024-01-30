@@ -1,6 +1,8 @@
 import { Transition } from 'react-transition-group';
 import React, { useRef } from 'react';
 
+import Icon from '../../../../components/common/Icon';
+
 const duration = 200;
 
 const defaultStyle = {
@@ -15,7 +17,7 @@ const transitionStyles = {
   exited: { opacity: 0 },
 };
 
-function Fade({ in: inProp, src: src }) {
+function Fade({ in: inProp, assetName }) {
   const nodeRef = useRef(null);
 
   return (
@@ -26,7 +28,7 @@ function Fade({ in: inProp, src: src }) {
           ...defaultStyle,
           ...transitionStyles[state],
         }}>
-          <img src={src} style={{ justifySelf: "center" }} />
+          <Icon name={assetName} style={{ justifySelf: "center" }} />
         </div>
       )}
     </Transition>

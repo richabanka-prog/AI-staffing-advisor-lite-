@@ -4,11 +4,8 @@ import {
   ScoreIndicator,
   Banner
 } from "./styles"
-import OgScoreLong from "../../../assets/icons/originalScoreLong.svg"
-import OptScoreLong from "../../../assets/icons/optimisedScoreLong.svg"
-import OgScoreShort from "../../../assets/icons/originalScore.svg"
-import OptScoreShort from "../../../assets/icons/optimisedScore.svg"
-import Optimise from "../../../assets/icons/optimiseWhite.svg"
+
+import Icon from "../Icon"
 
 const ScoreBanner = ({
   originalScore = "",
@@ -22,7 +19,7 @@ const ScoreBanner = ({
       {
         length === "short" ? "Original score" : <Banner type={type}>Ouality score: {originalScore}</Banner>
       }
-      <img src={length === "long" ? OgScoreLong : OgScoreShort} alt="score banner" />
+      <Icon name={length === "long" ? "originalScoreLong" : "originalScore"} alt="score banner" />
     </ScoreIndicator>
   }
   if (type === "optimised") {
@@ -30,12 +27,12 @@ const ScoreBanner = ({
       {
         length === "short" ? "Optimal score" : (
           <Banner type={type}>
-            <img src={Optimise} alt="optmised" />
+            <Icon name="optimiseWhite" alt="optmised" />
             Optimised score: {optmisedScore}
           </Banner>
         )
       }
-      <img src={length === "long" ? OptScoreLong : OptScoreShort} alt="score banner" />
+      <Icon name={length === "long" ? "optimisedScoreLong" : "optimisedScore"} alt="score banner" />
     </ScoreIndicator>
   }
 }
