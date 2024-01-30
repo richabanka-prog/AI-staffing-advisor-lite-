@@ -1,5 +1,7 @@
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../utils/helpers"
+
 export const getJobCount = (data, config) => {
-  return data?.[config.jobCountTargetKey]?.[config.jobCountValueKey] || 0
+  return formatNumberThousandSeparatedWithoutCurrency(data?.[config.jobCountTargetKey]?.[config.jobCountValueKey] || 0, "compact", 0, 0)
 }
 
 export const getOriginalScore = (data, config) => {

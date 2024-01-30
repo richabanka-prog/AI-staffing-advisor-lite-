@@ -30,6 +30,8 @@ export const IconContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0px 4px 40px 0px #CCD3FF3D;
+  border: 0.5px solid #EAECFD;
 `
 export const ProgressBar = styled.div`
   height: 3px;

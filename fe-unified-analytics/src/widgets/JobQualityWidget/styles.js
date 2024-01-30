@@ -70,7 +70,7 @@ export const Link = styled.a`
     `}
 `;
 export const EmptyContainer = styled.div`
-  min-height: 50vh;
+  min-height: 40vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -118,7 +118,7 @@ export const ScoreComparisonBanner = styled.div`
   }
   .JobQuality__ScoreBanner-opt {
     position: absolute;
-    top: 0.9rem;
+    top: 0.7rem;
   }
 `
 export const Labels = styled.div`

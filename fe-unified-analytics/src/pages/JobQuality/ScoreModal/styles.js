@@ -1,0 +1,97 @@
+import styled from "styled-components";
+import BgLines from "../../../assets/images/BgLines.svg"
+
+export const ScoreModalContainer = styled.div`
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 1rem;
+  height: 50vh;
+  width: 50vw;
+  background: #FFF;
+  border-radius: 1rem;
+  position: relative;
+  padding: 1rem;
+
+  &:before {
+    content: ' ';
+    display: block;
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 60%;
+    opacity: 0.3;
+    background-image: url(${BgLines});
+    background-repeat: no-repeat;
+    background-position: 25% 0;
+    background-size: cover;
+  }
+`
+export const Header = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  z-index: 2;
+`
+export const ContentContainer = styled.div`
+  display: grid;
+  grid-template-rows: 16vh auto auto auto;
+  gap: 1.2rem;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+
+  img {
+    justify-self: center;
+  }
+`
+export const TextContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+`
+export const Title = styled.h3`
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: ${props => props.done ? "#008843" : "#000000"};
+  text-align: center;
+`
+export const Text = styled.h3`
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: ${props => props.done ? "#373F50" : "#929AAF"};
+`
+export const TextLine = styled.div`
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+`
+export const Bullet = styled.div`
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  border: 2px solid #E2E6F1;
+`
+export const ScoreText = styled.h2`
+  font-weight: 700;
+  font-size: 4rem;
+  color: #374151;
+  text-align: center;
+`
+export const Button = styled.button`
+  background: #283593;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 0.3rem;
+  border: none;
+  cursor: pointer;
+  justify-self: center;
+`

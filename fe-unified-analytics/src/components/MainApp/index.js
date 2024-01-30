@@ -278,6 +278,15 @@ function MainApp() {
           search: urlSearchParams,
         });
       }
+      if (event.data?.type === "viewMoreJQ") {
+        console.log("View more link Job quality", event.data);
+        const params = Object.fromEntries([...searchParams]);
+        const urlSearchParams = "?" + new URLSearchParams(params).toString();
+        navigate({
+          pathname: '/job-quality',
+          search: urlSearchParams,
+        });
+      }
       if (event.data?.type === "filter") {
         let agencyId, clientId, campaignId, jobGroupId, jobGroupName;
         if (!!event.data.payload[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) {

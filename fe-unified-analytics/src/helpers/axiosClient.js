@@ -63,6 +63,13 @@ export const publisherManagementClient = axios.create({
   },
 });
 
+export const jobLocationServiceClient = axios.create({
+  baseURL: "/job-scoring-service/v1",
+  headers: {
+    accessToken: localStorage.getItem(ACCESS_TOKEN),
+  },
+});
+
 userClient.interceptors.response.use(
   (response) => response,
   (error) => {

@@ -130,6 +130,8 @@ function MainContent({
           path="job-quality"
           element={
             <JobQuality
+              advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
             />
           }
         />

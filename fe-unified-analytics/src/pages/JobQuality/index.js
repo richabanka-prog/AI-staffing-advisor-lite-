@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
 import {
@@ -17,41 +17,103 @@ import Icon from "../../components/common/Icon";
 import Title from "../../components/common/Title";
 import SearchBox from "../../components/common/SearchBox";
 import JobQualityWidget from "../../widgets/JobQualityWidget"
-import Dropdown from "../../components/common/Dropdown";
 import JobDetails from "./JobDetails";
-import ScoreIndicatorBar from "./ScoreIndicatorBar";
 import ParameterVsScore from "./ParameterVsScore";
 import Modal from "../../components/common/Modal";
 import Dialog from "../../components/common/Dialog";
 import JobOptimisation from "./JobOptimisation";
 import GroupDropdown from "./GroupDropdown";
 
+import { JOB_QUALITY_CONFIG } from "../../constants/config/JobQuality";
+import {
+  useFetchJobInsights,
+  useFetchJobsAggregated,
+  useFetchJobsOverview
+} from "../../api/jobs";
+import {
+  AGGREGATED_TYPE,
+  CAMPAIGN_GROUP,
+  INSIGHTS_TYPE,
+  JOBGROUP_GROUP,
+  JOBS_API_CONFIG,
+  JOB_AGGREGATED_CAMPAIGN_FIELD,
+  JOB_AGGREGATED_JOBGROUP_FIELD,
+  SCORE_TYPE,
+} from "./constants";
+import {
+  buildPayload,
+  parseFilters,
+  parseJobInsights,
+  parseJobScore
+} from "./helpers";
+import {
+  LOOKER_FILTER_INITIAL_VALUES
+} from "../../constants/AppConstants";
+import ScoreModal from "./ScoreModal";
+
 const GROUP_OPTIONS = [
-  { id: 1, label: "Jobgroup" },
-  { id: 2, label: "Campaign" }
+  { id: 1, label: JOBGROUP_GROUP },
+  { id: 2, label: CAMPAIGN_GROUP }
 ]
 
-const PARAM_VS_SCORE = [
-  { parameter: "Work flexibility", score: "high" },
-  { parameter: "SEO friendly", score: "low" },
-  { parameter: "Work flexibility", score: "medium" },
-  { parameter: "Roles and responsibilities", score: "medium" },
-  { parameter: "Qualifications", score: "high" },
-  { parameter: "Location", score: "low" },
-  { parameter: "Job title", score: "low" },
-  { parameter: "Company information", score: "high" },
-  { parameter: "Benefits", score: "medium" },
-]
-
-const JobQuality = ({
-
-}) => {
+const JobQuality = () => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
   const [searchQuery, setSearchQuery] = useState("")
   const [groupFilter, setGroupFilter] = useState(GROUP_OPTIONS[0].label)
   const [isGroupDropdownOpen, toggleGroupDropdown] = useState(false)
   const [isJobExpanded, toggleJobExpansion] = useState(false)
+  const [expandedJob, setExpandedJob] = useState(null)
+  const [isGetScoreExpanded, toggleGetScore] = useState(false)
+  const [scoreJob, setScoreJob] = useState(null)
+
+  const filters = useMemo(() => {
+    const params = Object.fromEntries([...searchParams])
+    if (!Object.entries(params || {})?.length) return LOOKER_FILTER_INITIAL_VALUES
+    return params
+  }, [searchParams])
+
+  const {
+    data: { data: jobsAggregated = [] } = {},
+    isLoading: isJobsAggregationLoading,
+  } = useFetchJobsAggregated(
+    buildPayload(
+      filters,
+      JOBS_API_CONFIG[AGGREGATED_TYPE][groupFilter]
+    ),
+    parseFilters(
+      filters,
+      JOBS_API_CONFIG[AGGREGATED_TYPE][groupFilter]?.FIELDS
+    )
+  );
+
+  const {
+    data: { data: jobScore = [] } = {},
+    isLoading: isJobsScoreLoading,
+  } = useFetchJobsOverview(
+    buildPayload(
+      filters,
+      JOBS_API_CONFIG[SCORE_TYPE]
+    ),
+    parseFilters(
+      filters,
+      JOBS_API_CONFIG.SCORE.FIELDS
+    )
+  );
+
+  const {
+    data: { data: jobInsights = [] } = {},
+    isLoading: isJobsInsightsLoading,
+  } = useFetchJobInsights(
+    buildPayload(
+      filters,
+      JOBS_API_CONFIG[INSIGHTS_TYPE]
+    ),
+    parseFilters(
+      filters,
+      JOBS_API_CONFIG.INSIGHTS.FIELDS
+    )
+  );
 
   const handleNavigateToHome = () => {
     const params = Object.fromEntries([...searchParams]);
@@ -63,9 +125,18 @@ const JobQuality = ({
   };
 
   const handleJobExpand = (job) => {
-    console.log("in job handle")
+    setExpandedJob(job)
+    toggleGetScore(false)
     toggleJobExpansion(true)
   }
+
+  const handleGetScore = (job) => {
+    console.log({ job })
+    setScoreJob(job)
+    toggleGetScore(true)
+  }
+
+  const searchColumn = groupFilter === JOBGROUP_GROUP ? JOB_AGGREGATED_JOBGROUP_FIELD : JOB_AGGREGATED_CAMPAIGN_FIELD
 
   return (
     <JobQualityContainer>
@@ -92,7 +163,7 @@ const JobQuality = ({
         </HeaderContainer>
         <FiltersContainer>
           <SearchBox
-            placeholder="Search by jobgroup, job title, campaigns"
+            placeholder="Search by jobgroup, campaigns"
             value={searchQuery}
             className="Job-quality__SearchBox"
             onChange={setSearchQuery}
@@ -100,7 +171,7 @@ const JobQuality = ({
           <GroupFilter
             onClick={() => toggleGroupDropdown(!isGroupDropdownOpen)}
           >
-            <img src={Group} />
+            <img src={Group} alt="group by" />
             {`Group by: ${groupFilter}`}
             {
               isGroupDropdownOpen && (
@@ -109,28 +180,56 @@ const JobQuality = ({
                   selected={groupFilter}
                   className="JobQuality__Group-dropdown"
                   onSelect={(opt) => setGroupFilter(opt.label)}
-                  onClose={() => toggleGroupDropdown(false)}
+                  onClose={() => {
+                    toggleGroupDropdown(false)
+                    setExpandedJob(null)
+                  }}
                 />
               )
             }
           </GroupFilter>
         </FiltersContainer>
         <JobDetails
-          jobs={Array.from({ length: 20 })}
+          jobs={jobsAggregated?.filter(item => item[searchColumn].toLocaleLowerCase().includes(searchQuery.toLocaleLowerCase()))}
+          filters={filters}
+          type={groupFilter}
+          isLoading={isJobsAggregationLoading}
+          onGetScore={handleGetScore}
           onJobExpand={handleJobExpand}
         />
       </ContentContainer>
       <ScoreContainer>
-        <JobQualityWidget />
-        <ParameterVsScore scores={PARAM_VS_SCORE} />
+        <JobQualityWidget
+          config={{ ...JOB_QUALITY_CONFIG, showTitle: false, viewMore: false }}
+          data={parseJobScore(jobScore)}
+          isLoading={isJobsScoreLoading}
+        />
+        <ParameterVsScore
+          scores={parseJobInsights(jobInsights)}
+          isLoading={isJobsInsightsLoading}
+        />
       </ScoreContainer>
       {
         isJobExpanded && (
           <Modal onClose={() => toggleJobExpansion(false)}>
             <Dialog onClose={() => toggleJobExpansion(false)}>
-              <JobOptimisation />
+              <JobOptimisation
+                job={expandedJob}
+                filters={filters}
+                type={groupFilter}
+                onClose={() => toggleJobExpansion(false)}
+              />
             </Dialog>
           </Modal>
+        )
+      }
+      {
+        isGetScoreExpanded && (
+          <ScoreModal
+            job={scoreJob}
+            onExpand={handleJobExpand}
+            onClose={() => toggleGetScore(false)}
+          />
         )
       }
     </JobQualityContainer>

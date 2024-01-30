@@ -3,6 +3,8 @@ import styled from "styled-components";
 export const JDScoreTableContainer = styled.div`
 
   .JobRow__table {
+    height: 100%;
+
     td {
       color: #373F50;
       font-size: 0.9rem;

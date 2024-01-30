@@ -5,6 +5,16 @@ export const JobRowContainer = styled.div`
   flex-direction: column;
   gap: 0.5rem;
 `
+export const EmptyContainer = styled.div`
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    color: #9fa6b2;
+  }
+`;
 export const RowContainer = styled.div`
   position: relative;
   padding: 1.5rem 1rem;
@@ -80,6 +90,15 @@ export const TableContainer = styled.div`
 
     &:hover, &:active {
       opacity: 1; 
+    }
+  }
+  .Table__link-disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    transition: none;
+
+    &:hover, &:active {
+      opacity: 0.5; 
     }
   }
 

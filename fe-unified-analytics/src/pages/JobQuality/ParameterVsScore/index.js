@@ -5,22 +5,39 @@ import {
   Title,
   ScoreContainer,
   Label,
-  ContentWrapper
+  ContentWrapper,
+  EmptyContainer
 } from "./styles"
 
 import ScoreIndicatorBar from '../ScoreIndicatorBar';
-
-import { Tooltip } from '../../../components/common';
+import Tooltip from '../../../components/common/Tooltip';
+import EmptyText from '../../../components/common/EmptyText';
+import Loader from '../../../components/common/Loader';
 
 const ParameterVsScore = ({
-  scores = []
+  scores = [],
+  isLoading
 }) => {
   return (
     <ParameterVsScoreContainer>
-      <Title>PARAMETER VS SCORE</Title>
+      {!isLoading && <Title>PARAMETER VS SCORE</Title>}
       <ContentWrapper>
         {
-          scores?.map(item => (
+          isLoading && (
+            <EmptyContainer>
+              <Loader />
+            </EmptyContainer>
+          )
+        }
+        {
+          (!isLoading && !scores?.length) && (
+            <EmptyContainer>
+              <EmptyText />
+            </EmptyContainer>
+          )
+        }
+        {
+          (!isLoading && !!scores?.length) && scores?.map(item => (
             <ScoreContainer key={JSON.stringify(item)}>
               <Tooltip text={item.parameter}>
                 <Label>{item.parameter}</Label>

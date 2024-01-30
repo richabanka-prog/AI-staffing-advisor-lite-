@@ -8,6 +8,16 @@ export const ParameterVsScoreContainer = styled.div`
   gap: 0.6rem;
   padding: 1rem;
 `
+export const EmptyContainer = styled.div`
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    color: #9fa6b2;
+  }
+`;
 export const Title = styled.h3`
   font-size: 0.8rem;
   font-weight: 700;

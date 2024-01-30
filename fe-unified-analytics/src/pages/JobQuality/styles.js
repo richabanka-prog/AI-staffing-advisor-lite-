@@ -8,6 +8,12 @@ export const JobQualityContainer = styled.div`
   padding-bottom: 1rem;
   padding-right: 1rem;
   height: calc(100vh - 4rem);
+
+  .ScoreModal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 `;
 export const ContentContainer = styled.div`
   display: flex;
@@ -60,7 +66,7 @@ export const GroupFilter = styled.button`
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.8rem 0.5rem;
+  padding: 0.7rem 0.5rem;
   background: #E9ECFF;
   color: #3A4BC9;
   font-size: 0.9rem;

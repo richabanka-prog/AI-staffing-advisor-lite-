@@ -6,6 +6,7 @@ export const JobOptimisationContainer = styled.div`
 export const Header = styled.div`
   display: flex;
   align-items: center;
+  justify-content: space-between;
   padding: 1.5rem 1rem;
   border-bottom: 1px solid #E2E6F1;
 `
@@ -30,7 +31,7 @@ export const ScoreBarContainer = styled.div`
   border-radius: 0.5rem;
   padding: 0.5rem;
   position: relative;
-  padding-top: 5rem;
+  margin-top: 5rem;
 
   .JobOptimisation__ScoreBanner {
     position: absolute;
@@ -81,10 +82,57 @@ export const JdScoreSection = styled.div`
   border-top: 1px solid #E2E6F1;
   padding-top: 1rem;
 `
-export const JDContainer = styled.div`
+export const JDContainerOuter = styled.div`
   width: 100%;
-  height: 40vh;
-  overflow: auto;
+  height: ${props => props.expanded ? "100%" : props.type === "opt" ? "19vh" : "15vh"};
+  padding: 1rem;
   background: #F9F9FF;
   border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6A7185;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+
+  @media only screen and (max-width: 960px) {
+    width: calc(95vw - 4rem);
+  }
+
+  @media only screen and (min-width: 960px) and (max-width: 1080px) {
+    width: calc(90vw - 4rem);
+  }
+  @media only screen and (min-width: 1080px) and (max-width: 1440px) {
+    width: calc(90vw - 4rem);
+  }
+  @media only screen and (min-width: 1440px) {
+    width: calc(80vw - 4rem);
+  }
 `
+export const JDContainerInner = styled.div`
+  height: ${props => props.expanded ? "100%" : props.type === "opt" ? "16vh" : "10vh"};
+  width: 100%;
+  overflow: ${props => props.expanded ? "auto" : "hidden"};
+`
+export const ExpansionText = styled.p`
+  color: #5665D1;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+`
+export const CopyButton = styled.button`
+  cursor: pointer;
+  color: #3A4BC9;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 0.3rem;
+  padding: 0.4rem 0.2rem;
+  border: 1px solid #3A4BC9;
+  background: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  width: 6rem;
+`
+

@@ -10,7 +10,8 @@ export const ScoreIndicator = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.3rem;
+  gap: ${props => props.type === "optimised" && props.length === "short" ? "0.55rem" : "0.3rem"};
+  white-space: nowrap;
 `
 export const Banner = styled.div`
   background: ${props => props.type === "original" ? "#3A4BC9" : "#161E2E"};

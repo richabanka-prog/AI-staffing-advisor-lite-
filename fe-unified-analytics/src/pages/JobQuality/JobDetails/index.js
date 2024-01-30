@@ -1,21 +1,53 @@
 import React from 'react';
 
-import { JobDetailsContainer } from "./styles";
+import {
+  JobDetailsContainer,
+  EmptyContainer
+} from "./styles";
+
 import JobRow from '../JobRow';
+import EmptyText from '../../../components/common/EmptyText';
+import Loader from '../../../components/common/Loader';
+
+import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
 
 const JobDetails = ({
   jobs = [],
+  filters,
+  type,
+  isLoading,
+  onGetScore,
   onJobExpand
 }) => {
+  const filtersStripped = {
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+  }
+
   return (
     <JobDetailsContainer>
       {
-        jobs?.map(job => (
+        isLoading && (
+          <EmptyContainer>
+            <Loader size="medium" />
+          </EmptyContainer>
+        )
+      }
+      {
+        !jobs?.length && !isLoading && (
+          <EmptyContainer>
+            <EmptyText />
+          </EmptyContainer>
+        )
+      }
+      {
+        (!!jobs?.length && !isLoading) && jobs?.map(job => (
           <JobRow
             key={JSON.stringify(job)}
-            title="Job group 1"
-            label={3}
-            score="4/10"
+            job={job}
+            filters={filtersStripped}
+            type={type}
+            onGetScore={onGetScore}
             onExpand={onJobExpand}
           />
         ))

@@ -1,0 +1,46 @@
+<svg width="681" height="403" viewBox="0 0 681 403" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_389_40564)">
+<g clip-path="url(#clip1_389_40564)">
+<line y1="0.885312" x2="701" y2="0.885312" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line y1="50.9568" x2="701" y2="50.9568" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line y1="101.028" x2="701" y2="101.028" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line y1="151.1" x2="701" y2="151.1" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line y1="201.171" x2="701" y2="201.171" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line y1="251.242" x2="701" y2="251.242" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line y1="301.314" x2="701" y2="301.314" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line y1="351.385" x2="701" y2="351.385" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line y1="401.457" x2="701" y2="401.457" stroke="#E2E6F1" stroke-width="2.08631"/>
+</g>
+<rect x="1.04315" y="-297.457" width="698.914" height="698.914" stroke="#E2E6F1" stroke-width="2.08631"/>
+<g opacity="0.6">
+<g clip-path="url(#clip2_389_40564)">
+<line x1="1.04315" y1="-298.5" x2="1.04315" y2="402.5" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line x1="51.1144" y1="-298.5" x2="51.1144" y2="402.5" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line x1="101.186" y1="-298.5" x2="101.186" y2="402.5" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line x1="151.258" y1="-298.5" x2="151.258" y2="402.5" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line x1="201.329" y1="-298.5" x2="201.329" y2="402.5" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line x1="251.401" y1="-298.5" x2="251.401" y2="402.5" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line x1="301.472" y1="-298.5" x2="301.472" y2="402.5" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line x1="351.543" y1="-298.5" x2="351.543" y2="402.5" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line x1="401.614" y1="-298.5" x2="401.614" y2="402.5" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line x1="451.686" y1="-298.5" x2="451.686" y2="402.5" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line x1="501.758" y1="-298.5" x2="501.758" y2="402.5" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line x1="551.829" y1="-298.5" x2="551.829" y2="402.5" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line x1="601.9" y1="-298.5" x2="601.9" y2="402.5" stroke="#E2E6F1" stroke-width="2.08631"/>
+<line x1="651.972" y1="-298.5" x2="651.972" y2="402.5" stroke="#E2E6F1" stroke-width="2.08631"/>
+</g>
+<rect x="1.04315" y="-297.457" width="698.914" height="698.914" stroke="#E2E6F1" stroke-width="2.08631"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_389_40564">
+<rect width="701" height="701" fill="white" transform="translate(0 -298.5)"/>
+</clipPath>
+<clipPath id="clip1_389_40564">
+<rect y="-298.5" width="701" height="701" fill="white"/>
+</clipPath>
+<clipPath id="clip2_389_40564">
+<rect y="-298.5" width="701" height="701" fill="white"/>
+</clipPath>
+</defs>
+</svg>

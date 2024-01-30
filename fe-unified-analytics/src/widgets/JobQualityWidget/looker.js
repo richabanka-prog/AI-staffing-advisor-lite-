@@ -4,7 +4,7 @@ import JobQualityWidget from '.';
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { JOB_QUALITY_CONFIG } from '../../constants/config/JobQuality';
-import { onViewMore } from '../../Filters';
+import { onViewMoreLink } from '../../Filters';
 
 looker.plugins.visualizations.add({
   id: "react_test",
@@ -26,8 +26,6 @@ looker.plugins.visualizations.add({
       </style>
     `;
 
-    console.log("Compare widget initial run")
-
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";
@@ -43,33 +41,29 @@ looker.plugins.visualizations.add({
     );
 
   },
-  // Render in response to the data or settings changing
   updateAsync: function (data, element, config, queryResponse, details, done) {
-    // Clear any errors from previous updates
     this.clearErrors();
 
-    // Set the size to the user-selected size
     if (config.font_size == "small") {
       this._textElement.className = "hello-world-text-small";
     } else {
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.log("data in compare widget >>>>>>", data);
+    console.log("query response in job quality widget", queryResponse);
+    console.log("data in job quality widget", data);
+
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig)
     }
     console.log('configs in job quality widget', configs)
 
-    console.log("query response in job quality widget", queryResponse);
-
     const uiConfig =
       queryResponse.applied_filters?.["job_count_and_stats.pixel_config"]?.value;
 
     console.log("uiConfig in job quality widget", uiConfig);
 
-    // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: '100%' }}>
         <FontStyles />
@@ -78,13 +72,12 @@ looker.plugins.visualizations.add({
           data={data}
           config={configs}
           uiConfig={uiConfig}
-          onViewMore={onViewMore}
+          onViewMore={onViewMoreLink}
         />
       </div>,
       this._textElement
     );
 
-    // We are done rendering! Let Looker know.
     done()
   }
 });

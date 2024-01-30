@@ -23,7 +23,7 @@ const JbOptimisePrompt = () => {
         <Text><Bullet />Clear and Concise Job Titles</Text>
       </Ul>
       <Button>
-        <img src={Optimise} />
+        <img src={Optimise} alt="optimise" />
         Optimise your Job description
       </Button>
     </JbOptimisePromptContainer>

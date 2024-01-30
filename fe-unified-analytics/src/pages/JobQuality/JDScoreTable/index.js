@@ -5,7 +5,7 @@ import {
 } from "./styles"
 
 import ScoreIndicatorBar from "../ScoreIndicatorBar"
-import { Table } from '../../../components/common';
+import Table from '../../../components/common/Table';
 
 const COLUMNS = [
   <div className="Table__title">Name</div>,
@@ -13,22 +13,12 @@ const COLUMNS = [
   <div className="Table__title">Insights</div>,
 ]
 
-const PARAM_VS_SCORE = [
-  { parameter: "Title", score: "high" },
-  { parameter: "Location", score: "low" },
-  { parameter: "Format and readibility", score: "medium" },
-  { parameter: "Roles and responsibilities", score: "medium" },
-  { parameter: "Qualifications", score: "high" },
-  { parameter: "Company information", score: "high" },
-  { parameter: "Salary", score: "medium" },
-]
-
-const getData = () => PARAM_VS_SCORE.map((item, index) => ({
-  id: index,
+const getData = (data) => data?.map((item) => ({
+  id: JSON.stringify(item),
   elements: [
     {
       id: 1,
-      element: <span className="JDScore__table">{item.parameter}</span>
+      element: <span className="JDScore__table">{item?.name}</span>
     },
     {
       id: 2,
@@ -36,19 +26,22 @@ const getData = () => PARAM_VS_SCORE.map((item, index) => ({
     },
     {
       id: 3,
-      element: <div className="JDScore__table">The job description mentions the requires skills to work in the organization</div>,
+      element: <div className="JDScore__table">{item?.explanation}</div>,
     },
   ]
-}));
+})) || []
 
 
-const JDScoreTable = () => {
+const JDScoreTable = ({
+  insights
+}) => {
+  console.log({ insights })
   return (
     <JDScoreTableContainer>
       <Table
         className="JobRow__table"
         columns={COLUMNS}
-        data={getData()}
+        data={getData(insights || [])}
       />
     </JDScoreTableContainer>
   );

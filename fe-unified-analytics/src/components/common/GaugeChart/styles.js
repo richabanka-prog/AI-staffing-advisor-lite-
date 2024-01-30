@@ -1,16 +1,11 @@
-import styled from "styled-components";
+import styled from "styled-components"
 
-export const GuageContainer = styled.div`
-  position: relative;
-`
 export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.4rem;
-  position: absolute;
-  top: 7vh;
-  left: 28%;
+  font-family: 'San Francisco';
 `
 export const ScoreText = styled.h2`
   font-weight: 700;
