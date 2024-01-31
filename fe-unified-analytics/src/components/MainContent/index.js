@@ -27,6 +27,8 @@ const getAdvancedFilterOptions = (showPublisherFilter) => [
   },
 ];
 
+const COMPANY_FILTER = { name: "Job company", enabled: true, field: "jobCompany" }
+
 const getJobFields = () => [
   ...JOB_DIMENSION_OPTIONS_HOME.flatMap((item) => item.options).map((item) => ({
     ...item,
@@ -83,6 +85,12 @@ function MainContent({
         filter: item.field,
         suggestionsEnabled: true,
       })),
+      {
+        ...COMPANY_FILTER,
+        key: COMPANY_FILTER.name,
+        filter: COMPANY_FILTER.field,
+        suggestionsEnabled: false
+      }
     ];
     if (!!cifs?.length) {
       const cif = cifs.map(([key, value]) => ({
