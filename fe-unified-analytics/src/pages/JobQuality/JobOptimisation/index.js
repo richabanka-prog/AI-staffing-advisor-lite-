@@ -109,7 +109,7 @@ const JobOptimisation = ({
                   </JdSection>
                   <JdScoreSection>
                     <TabSectionTitle>Original Job description score</TabSectionTitle>
-                    <JDScoreTable insights={JSON.parse(originalJdInsights)} />
+                    <JDScoreTable insights={typeof (originalJdInsights) === "string" ? JSON.parse(originalJdInsights) : originalJdInsights} />
                   </JdScoreSection>
                 </>
               )
@@ -132,7 +132,7 @@ const JobOptimisation = ({
                   </JdSection>
                   <JdScoreSection>
                     <TabSectionTitle>Optimised Job description score</TabSectionTitle>
-                    <JDScoreTable insights={JSON.parse(optimisedJdInsights)} />
+                    <JDScoreTable insights={typeof (optimisedJdInsights) === "string" ? JSON.parse(optimisedJdInsights) : optimisedJdInsights} />
                   </JdScoreSection>
                 </>
               )

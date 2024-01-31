@@ -131,3 +131,28 @@ export const LabelText = styled.span`
   font-size: 0.8rem;
   font-weight: 400;
 `
+export const InfoContainer = styled.div`
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  color: #252f3f;
+  font-weight: 400;
+  font-size: 0.8rem;
+  line-height: 1.5rem;
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1rem;
+  width: 20rem;
+  padding: 1rem 1.2rem;
+  z-index: 1;
+  background-color: #ffffff;
+`;
+export const Arrow = styled.div`
+  position: absolute;
+  bottom: 1rem;
+  right: 2rem;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #e2e8f0;
+`;

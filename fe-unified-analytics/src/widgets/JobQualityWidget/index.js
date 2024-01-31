@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import {
   JobQualityContainer,
@@ -13,6 +13,8 @@ import {
   EmptyContainer,
   IconContainer,
   ScoreTitle,
+  InfoContainer,
+  Arrow
 } from "./styles"
 
 import DetailedInsights from '../../components/common/DetailedInsights';
@@ -25,6 +27,9 @@ import Loader from '../../components/common/Loader';
 
 import { getOptimisedScore, getJobCount, getOriginalScore } from './helpers';
 
+const VIEW_MORE_DISABLED_TEXT =
+  "Kindly choose a specific client to access detailed analytics. The Job quality details cannot be merged across multiple Mojo clients or instances.";
+
 const JobQualityWidget = ({
   data,
   config,
@@ -32,6 +37,8 @@ const JobQualityWidget = ({
   isLoading = false,
   onViewMore
 }) => {
+  const [isInfoOpen, toggleInfo] = useState(false);
+
   return (
     <JobQualityContainer>
       {
@@ -81,11 +88,29 @@ const JobQualityWidget = ({
                 config?.viewMore && !!data?.[0] && (
                   <Link
                     screenWidth={uiConfig?.width}
+                    onMouseEnter={() => {
+                      if (config?.viewMoreDisabled) {
+                        toggleInfo(true);
+                      }
+                    }}
+                    onMouseLeave={() => {
+                      if (config?.viewMoreDisabled) {
+                        toggleInfo(false);
+                      }
+                    }}
                     onClick={() => {
-                      onViewMore();
+                      if (!config?.viewMoreDisabled) {
+                        onViewMore();
+                      }
                     }}
                   >
-                    <DetailedInsights />
+                    {isInfoOpen && (
+                      <>
+                        <InfoContainer>{VIEW_MORE_DISABLED_TEXT}</InfoContainer>
+                        <Arrow />
+                      </>
+                    )}
+                    <DetailedInsights disabled={config?.viewMoreDisabled} />
                   </Link>
                 )
               }

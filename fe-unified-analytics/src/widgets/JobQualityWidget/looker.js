@@ -4,7 +4,7 @@ import JobQualityWidget from '.';
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { JOB_QUALITY_CONFIG } from '../../constants/config/JobQuality';
-import { onViewMoreLink } from '../../Filters';
+import { onViewMoreJobQuality } from '../../Filters';
 
 looker.plugins.visualizations.add({
   id: "react_test",
@@ -53,14 +53,20 @@ looker.plugins.visualizations.add({
     console.log("query response in job quality widget", queryResponse);
     console.log("data in job quality widget", data);
 
+    const viewMoreDisabled = (() => {
+      if (!queryResponse.applied_filters["job_quality.agency_id"]?.value) return true
+      if (!queryResponse.applied_filters["job_quality.client_id"]?.value) return true;
+      return false
+    })()
+
     let configs = null;
     if (config.filtersConfig) {
-      configs = JSON.parse(config.filtersConfig)
+      configs = { ...JSON.parse(config.filtersConfig), viewMoreDisabled }
     }
     console.log('configs in job quality widget', configs)
 
     const uiConfig =
-      queryResponse.applied_filters?.["job_count_and_stats.pixel_config"]?.value;
+      queryResponse.applied_filters?.["job_quality.pixel_config"]?.value;
 
     console.log("uiConfig in job quality widget", uiConfig);
 
@@ -72,7 +78,7 @@ looker.plugins.visualizations.add({
           data={data}
           config={configs}
           uiConfig={uiConfig}
-          onViewMore={onViewMoreLink}
+          onViewMore={onViewMoreJobQuality}
         />
       </div>,
       this._textElement
