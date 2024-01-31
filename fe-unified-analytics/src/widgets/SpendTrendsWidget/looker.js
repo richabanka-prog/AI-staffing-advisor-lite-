@@ -70,8 +70,7 @@ looker.plugins.visualizations.add({
     }
     console.log("config in spend prediction widget", configs);
 
-    const uiConfig = null;
-      // queryResponse.applied_filters?.["view_combined_event.pixel_config"]?.value;
+    const uiConfig = queryResponse.applied_filters?.["view_combined_event.pixel_config"]?.value;
 
     console.log("uiConfig in spend prediction widget", uiConfig);
 

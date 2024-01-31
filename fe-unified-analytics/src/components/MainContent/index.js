@@ -6,14 +6,9 @@ import { MainContentContainer } from "./styles";
 import Analytics from "../../pages/Analytics";
 import ViewMoreFullPage from "../ViewMoreFullPage";
 
-import {
-  DASHBOARD_MAP,
-  JOB_COMPENSATION_CONFIG_HOME,
-  LOOKER_FILTER_KEYS,
-} from "../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { JOB_DIMENSION_OPTIONS_HOME } from "../../constants/ReportsConstants";
 import { useFetchCIFFields } from "../../api/reports";
-
 
 const getAdvancedFilterOptions = (showPublisherFilter) => [
   { id: 1, name: "Campaign name", enabled: true, field: "campaignName" },
@@ -32,6 +27,8 @@ const getAdvancedFilterOptions = (showPublisherFilter) => [
   },
 ];
 
+const COMPANY_FILTER = { name: "Job company", enabled: true, field: "jobCompany" }
+
 const getJobFields = () => [
   ...JOB_DIMENSION_OPTIONS_HOME.flatMap((item) => item.options).map((item) => ({
     ...item,
@@ -41,7 +38,6 @@ const getJobFields = () => [
     field: item.key,
   })),
 ];
-
 
 function MainContent({
   embedURL,
@@ -56,6 +52,7 @@ function MainContent({
   jobGroupDetails,
   setViewMoreDb,
   setJobGroupDetails,
+  dbDetails,
 }) {
   let [searchParams] = useSearchParams();
   const [advancedFilters, setAdvancedFilters] = useState([]);
@@ -86,8 +83,14 @@ function MainContent({
         ...item,
         key: item.name,
         filter: item.field,
-        suggestionsEnabled: true
+        suggestionsEnabled: true,
       })),
+      {
+        ...COMPANY_FILTER,
+        key: COMPANY_FILTER.name,
+        filter: COMPANY_FILTER.field,
+        suggestionsEnabled: false
+      }
     ];
     if (!!cifs?.length) {
       const cif = cifs.map(([key, value]) => ({
@@ -96,7 +99,7 @@ function MainContent({
         enabled: true,
         filter: value,
         key: key,
-        suggestionsEnabled: true
+        suggestionsEnabled: true,
       }));
       jobFilters = [...jobFilters, ...cif];
     }
@@ -107,14 +110,16 @@ function MainContent({
     <MainContentContainer>
       <Routes>
         <Route
-          path="/job-compensation"
+          path="/detailed-insights"
+          exact
           element={
             <ViewMoreFullPage
               lookerFilter={lookerFilter}
               dashboards={dashboards}
-              dbDetails={
-                DASHBOARD_MAP[JOB_COMPENSATION_CONFIG_HOME.viewMoreDbKey]
-              }
+              dbDetails={dbDetails}
+              uiConfig={{
+                width: window.innerWidth,
+              }}
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
             />

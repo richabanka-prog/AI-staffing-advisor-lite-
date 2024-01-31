@@ -87,7 +87,7 @@ const HiringFunnelWidget = ({
               }}
               onClick={() => {
                 if (!config?.viewMoreDisabled) {
-                  onViewMore(DASHBOARD_MAP.hiringFunnel.dashboardKey);
+                  onViewMore(DASHBOARD_MAP.hiringFunnel.dashboardKey, uiConfig);
                 }
               }}
             >

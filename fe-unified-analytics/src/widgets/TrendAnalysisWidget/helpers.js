@@ -194,7 +194,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
     chart: {
       type: "spline",
       height:
-        !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET ? 150 : 280,
+        !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE ? 150 : 280,
     },
     title: false,
     xAxis: {

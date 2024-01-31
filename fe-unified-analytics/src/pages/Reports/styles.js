@@ -1,4 +1,5 @@
-import styled from 'styled-components'
+import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
 
 export const ReportsContainer = styled.div`
   height: calc(100vh - 4rem);
@@ -8,12 +9,16 @@ export const ReportsContainer = styled.div`
     justify-content: center;
     align-items: center;
   }
-`
+`;
 export const FilterContainer = styled.div`
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-`
+
+  @media screen and ${devices.mobile} {
+    display: block;
+  }
+`;
 export const LeftFilters = styled.div`
   display: flex;
   align-items: center;
@@ -34,12 +39,20 @@ export const LeftFilters = styled.div`
   .Multiselect {
     top: 4rem !important;
   }
-`
+
+  @media screen and ${devices.mobile} {
+    display: block;
+  }
+`;
 export const RightFilters = styled.div`
   display: flex;
   gap: 0.5rem;
   flex-shrink: 0;
-`
+
+  @media screen and ${devices.mobile} {
+    display: block;
+  }
+`;
 export const MoreFilter = styled.span`
   font-size: 1rem;
   font-weight: 500;
@@ -53,10 +66,10 @@ export const MoreFilter = styled.span`
     left: 0;
     max-width: 10rem;
   }
-`
-export const Button = styled.button`
-  background-color: #FFFFFF;
-  border: 1px solid #E5E7EB;
+`;
+export const SelectColumnButton = styled.button`
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
   border-radius: 0.3rem;
   padding: 0.6rem 0.7rem;
   color: #374151;
@@ -65,7 +78,12 @@ export const Button = styled.button`
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
+  cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
+
+  @media screen and ${devices.mobile} {
+    margin-top: 0.75rem;
+    width: 100%;
+  }
 `;
 export const Content = styled.div`
   padding: 1rem;
@@ -74,18 +92,18 @@ export const Content = styled.div`
   gap: 1rem;
   height: calc(100vh - 6rem);
   overflow: auto;
-`
+`;
 export const WidgetContainer = styled.div`
   overflow-y: scroll;
   flex: 1 1 auto;
-`
+`;
 export const ReportsTableContainer = styled.div`
   height: 100%;
   width: 100%;
   position: relative;
-  
+
   iframe {
-    display: ${props => props.setupDone ? "initial" : "none"};
+    display: ${(props) => (props.setupDone ? "initial" : "none")};
   }
 
   .performance-reports-table-iframe {
@@ -99,8 +117,8 @@ export const HeaderMask = styled.div`
   right: 10px;
   height: 2.5rem;
   width: 20%;
-  background-color: #FFFFFF;
-  display: ${props => props.setupDone ? "initial" : "none"};
+  background-color: #ffffff;
+  display: ${(props) => (props.setupDone ? "initial" : "none")};
 `;
 export const LoaderContainer = styled.div`
   height: 100%;
@@ -119,13 +137,21 @@ export const TabContainer = styled.div`
   a {
     text-decoration: none;
   }
+
+  @media screen and ${devices.mobile} {
+    display: none;
+  }
 `;
 export const DownloadContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: flex-end;
   flex: 0 0 3rem;
-`
+
+  @media screen and ${devices.mobile} {
+    display: none;
+  }
+`;
 export const DownloadReport = styled.button`
   background-color: #283593;
   border: none;
@@ -134,7 +160,7 @@ export const DownloadReport = styled.button`
   padding: 0.6rem 1.25rem;
   justify-content: center;
   align-items: center;
-  cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
+  cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
   transition: all 0.3s ease;
 
   .buttonTextContainer {
@@ -162,4 +188,96 @@ export const DownloadReport = styled.button`
   .loading-svg {
     animation: rotate 3s linear infinite;
   }
+`;
+
+export const LeftFilterDownloadContainer = styled.div`
+  display: none;
+
+  @media screen and ${devices.mobile} {
+    display: block;
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+`;
+
+export const TabDropdownContainer = styled.div`
+  display: none;
+
+  @media screen and ${devices.mobile} {
+    display: block;
+    border: 1px solid var(--Neutral-300, #e2e6f1);
+    background: var(--White, #fff);
+    box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.04);
+    cursor: pointer;
+  }
+`;
+
+export const TabDropdownButton = styled.button`
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+`;
+
+export const TabDropdownButtonText = styled.span`
+  color: var(--Neutral-800, #373f50);
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+`;
+
+export const TabListContainer = styled.div`
+  padding-top: 10%;
+  padding-bottom: 10%;
+`;
+export const TabList = styled.div``;
+export const TabListItem = styled.div`
+  padding: 10px 8px;
+  display: flex;
+  justify-content: space-between;
+  color: ${(props) =>
+    props.isSelected
+      ? "var(--Indigo-700, #303F9F)"
+      : props.isDisabled
+      ? "var(--Neutral-500, #929AAF)"
+      : "#374151"};
+  cursor: ${(props) => (props.isDisabled ? "not-allowed" : "pointer")};
+`;
+
+export const InfoContainer = styled.div`
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  color: #252f3f;
+  font-weight: 400;
+  font-size: 0.8rem;
+  line-height: 1.5rem;
+  position: absolute;
+  padding: 1rem 1.2rem;
+  z-index: 2;
+  background-color: #ffffff;
+  left: -3rem;
+  width: 15rem;
+  bottom: 2rem;
+`;
+
+export const Arrow = styled.div`
+  position: absolute;
+  top: -0.7rem;
+  right: -1px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #e2e8f0;
+  transform: rotateZ(180deg);
+`;
+
+export const TabListItemTitleContainer = styled.div`
+  display: flex;
+`;
+
+export const IconContainer = styled.span`
+  position: relative;
 `;

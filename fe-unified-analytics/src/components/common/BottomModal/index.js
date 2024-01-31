@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 
 import {
   StyledBackdrop,
@@ -8,12 +8,14 @@ import {
   BottomBar,
   HeaderBarContainer,
   BottomBarContainer,
-} from "./styles";
+} from "./styles"
 
-const BottomModal = ({ isOpen, onClose, children }) => {
+import useOnClickOutside from "../../../utils/useOnClickOutside";
+
+const BottomModal = ({ isOpen, onClose, children, style }) => {
   return (
     <>
-      <StyledModalContainer isOpen={isOpen}>
+      <StyledModalContainer isOpen={isOpen} style={style}>
         <StyledModalContent>
           <HeaderBarContainer>
             <HeaderBar></HeaderBar>

@@ -6,7 +6,7 @@ import {
   DatepickerContainer,
 } from "./styles";
 
-import { Datepicker } from "../common";
+import Datepicker from "../common/Datepicker";
 import Icon from "../common/Icon"
 
 const Subheader = ({
@@ -29,7 +29,12 @@ const Subheader = ({
         <p>Track, manage and forecast your campaign performance</p>
       </TextContainer>
       <DatepickerContainer>
-        <Datepicker selected={selectedDate} onChange={onDateChange} disabled={datePickerDisabled} />
+        <Datepicker
+          selected={selectedDate}
+          disabled={datePickerDisabled}
+          className="MainPage__Datepicker"
+          onChange={onDateChange}
+        />
       </DatepickerContainer>
     </SubheaderContainer>
   );

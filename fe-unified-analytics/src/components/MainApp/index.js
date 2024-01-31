@@ -74,6 +74,7 @@ function MainApp() {
   const [exchangeVisibility, setExchangeVisibility] = useState(EXCHANGE_VISIBILITY.NA);
   const [jobGroupDetails, setJobGroupDetails] = useState(null);
   const [isHamburgerMenuOpen, setIsHamburgerMenuOpen] = useState(false);
+  const [dbDetails, setDbDetails] = useState(null);
 
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
@@ -271,8 +272,9 @@ function MainApp() {
         console.log("View more link", event.data);
         const params = Object.fromEntries([...searchParams]);
         const urlSearchParams = "?" + new URLSearchParams(params).toString();
+        setDbDetails(event.data?.widget);
         navigate({
-          pathname: event.data?.payload?.route,
+          pathname: '/detailed-insights',
           search: urlSearchParams,
         });
       }
@@ -358,6 +360,8 @@ function MainApp() {
     };
   }, [dashboards, hierarchyData, searchParams, setSearchParams]);
 
+  console.log('window.location mainapp', viewMoreDb, window.location)
+
   return (
     <MainAppContainer>
       <NavBar
@@ -381,7 +385,7 @@ function MainApp() {
               hierarchyData={hierarchyData}
               embedUrl={embedURL}
             />} />
-            <Route path="/" exact element={<MainContent
+            <Route path="*" element={<MainContent
               embedURL={embedURL}
               lookerFilter={lookerFilter}
               localWidgetFilters={localWidgetFilters}
@@ -394,8 +398,8 @@ function MainApp() {
               dashboards={dashboards}
               jobGroupDetails={jobGroupDetails}
               setJobGroupDetails={setJobGroupDetails}
+              dbDetails={dbDetails}
             />} />
-            <Route path="*" element={<Navigate to="404" />} />
           </Routes>
           {
             !isDataLoaded && (

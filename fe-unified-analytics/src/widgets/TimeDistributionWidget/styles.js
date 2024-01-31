@@ -45,7 +45,7 @@ export const Link = styled.a`
 
   ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       left: 50%;
       transform: translate(-50%, -50%);
@@ -61,7 +61,7 @@ export const Filters = styled.div`
 
   ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       display: block;
     `}
@@ -90,7 +90,7 @@ export const InfoContainer = styled.div`
   left: 1rem;
   width: 20rem;
   padding: 1rem 1.2rem;
-  z-index: 1;
+  z-index: 2;
   background-color: #ffffff;
 `;
 export const Arrow = styled.div`

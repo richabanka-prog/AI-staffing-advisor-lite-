@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useCallback } from "react";
 
 import {
   ViewMoreFullPageContainer,
   HeaderContainer,
   HomeButtonLink,
   HomeButtomText,
+  TitleContainer
 } from "./styles";
 
 import ViewMore from "../ViewMore";
@@ -16,24 +17,29 @@ const ViewMoreFullPage = ({
   dbDetails,
   lookerFilter,
   advancedFilters,
-  advancedFilterOptions
+  advancedFilterOptions,
+  uiConfig,
 }) => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
 
-  const handleNavigateToHome = () => {
+  const handleNavigateToHome = useCallback(() => {
     const params = Object.fromEntries([...searchParams]);
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
     navigate({
       pathname: "/",
       search: urlSearchParams,
     });
-  };
+  }, [navigate, searchParams]);
+
+  if (!dbDetails) {
+    return null;
+  }
 
   return (
     <ViewMoreFullPageContainer>
-      <HeaderContainer>
-        <HomeButtonLink>
+      <HeaderContainer screenWidth={uiConfig?.width}>
+        <HomeButtonLink screenWidth={uiConfig?.width}>
           <Icon
             name="arrow-circle-left"
             onClick={handleNavigateToHome}
@@ -41,16 +47,23 @@ const ViewMoreFullPage = ({
           />{" "}
           <HomeButtomText onClick={handleNavigateToHome}>Home</HomeButtomText>
         </HomeButtonLink>
-        <Title
-          text={"Job Compensation"}
-          styles={{
-            color: "var(--gray-900, #101828)",
-            fontSize: "1.25rem",
-            fontStyle: "normal",
-            fontWeight: 600,
-            lineHeight: "2.25rem",
-          }}
-        />
+        <TitleContainer screenWidth={uiConfig?.width}>
+          <Icon
+            name="chevron-left-black"
+            onClick={handleNavigateToHome}
+            style={{ cursor: "pointer", color: '#000000' }}
+          />
+          <Title
+            text={dbDetails?.title}
+            styles={{
+              color: "var(--gray-900, #101828)",
+              fontSize: "1.25rem",
+              fontStyle: "normal",
+              fontWeight: 600,
+              lineHeight: "2.25rem",
+            }}
+          />
+        </TitleContainer>
       </HeaderContainer>
       <ViewMore
         dashboards={dashboards}
