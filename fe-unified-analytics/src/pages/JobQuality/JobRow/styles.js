@@ -16,7 +16,6 @@ export const EmptyContainer = styled.div`
   }
 `;
 export const RowContainer = styled.div`
-  position: relative;
   padding: 1.5rem 1rem;
   display: flex;
   align-items: center;
@@ -56,9 +55,20 @@ export const ScoreContainer = styled.div`
 export const TableContainer = styled.div`
   height: ${props => props.isOpen ? "100%" : "0"};
   transition: height 0.2s linear;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  thead, tr, th {
+    position: static !important;
+  }
+
+  table {
+    border-collapse: collapse;
+    border-radius: 0.3rem;
+  }
 
   .JobRow__table {
-    height: 100%;
     border-radius: 0.3rem;
   }
   .Table__title {
@@ -108,12 +118,11 @@ export const TableContainer = styled.div`
   }
   td {
     background: #FBFDFF !important;
-    border: none;
     padding: 1rem 1.4rem;
   }
   th {
-    border: none;
-    padding: 1rem 1.4rem;
+    padding: 0;
+    border-top-right-radius: 0.3rem;
   }
 `
 export const GetScoreButton = styled.button`
@@ -129,3 +138,10 @@ export const GetScoreButton = styled.button`
   align-items: center;
   gap: 0.3rem;
 `
+export const PaginationContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 1rem;
+  /* border: 1px solid #edf2f7; */
+`;

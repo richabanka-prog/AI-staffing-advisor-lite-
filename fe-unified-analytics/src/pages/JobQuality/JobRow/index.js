@@ -9,13 +9,14 @@ import {
   ScoreContainer,
   TableContainer,
   GetScoreButton,
-  EmptyContainer
+  EmptyContainer,
+  PaginationContainer
 } from "./styles";
 
 import Icon from '../../../components/common/Icon';
 import EmptyText from '../../../components/common/EmptyText';
-import Table from '../../../components/common/Table';
 import Loader from '../../../components/common/Loader';
+import SearchBox from "../../../components/common/SearchBox";
 
 import { useFetchJobs } from '../../../api/jobs';
 import { buildPayload, parseFilters } from './helpers';
@@ -29,63 +30,89 @@ import {
   JOBS_BREAKDOWN_ORIGINAL_SCORE_KEY
 } from '../constants';
 import Tooltip from '../../../components/common/Tooltip';
+import DataTable from '../../../components/common/DataTable';
+import Pagination from '../../../components/common/Pagination';
 
-const getColumns = (type) => {
-  return [
-    <div className="Table__title">Job title</div>,
-    <div className="Table__title">{type === JOBGROUP_GROUP ? "Campaign name" : "Jobgroup name"}</div>,
-    <div className="Table__title">Quality score</div>,
-    <div className="Table__title"></div>
-  ]
-}
-
-const getData = (jobs, onGetScore, onExpand) => jobs?.map((job) => ({
-  id: JSON.stringify(job),
-  elements: [
-    {
-      id: 1,
-      element: job[JOBS_BREAKDOWN_JOB_TITLE_KEY]
+const COLUMNS = [
+  {
+    label: "Job title",
+    keyParser: () => JOBS_BREAKDOWN_JOB_TITLE_KEY,
+    headerParser: (label) => {
+      return <div className="Table__title">{label}</div>
     },
-    {
-      id: 2,
-      element: <div className="Table__text">{job?.[JOBS_BREAKDOWN_CAMPAIGN_FIELD] || job?.[JOBS_BREAKDOWN_JOB_GROUP_FIELD]}</div>,
+    cellParser: ({ cell }) => {
+      return <div className="Table__text">{cell.getValue()}</div>
+    }
+  },
+  {
+    label: "Campaign name",
+    keyParser: (type) => {
+      return type === JOBGROUP_GROUP ? JOBS_BREAKDOWN_CAMPAIGN_FIELD : JOBS_BREAKDOWN_JOB_GROUP_FIELD
     },
-    {
-      id: 3,
-      element: <div className="Table__score">
+    headerParser: (_, type) => {
+      return <div className="Table__title">{type === JOBGROUP_GROUP ? "Campaign name" : "Jobgroup name"}</div>
+    },
+    cellParser: ({ cell }) => {
+      return <div className="Table__text">{cell.getValue()}</div>
+    }
+  },
+  {
+    label: "Quality score",
+    keyParser: () => JOBS_BREAKDOWN_ORIGINAL_SCORE_KEY,
+    headerParser: (label) => {
+      return <div className="Table__title">{label}</div>
+    },
+    cellParser: ({ cell, onGetScore }) => {
+      return <div className="Table__score">
         {
-          job?.[JOBS_BREAKDOWN_ORIGINAL_SCORE_KEY]
-            ? `${parseInt(job?.[JOBS_BREAKDOWN_ORIGINAL_SCORE_KEY] * 100)}%`
+          !!cell.getValue()
+            ? `${parseInt(cell.getValue() * 100)}%`
             : (
-              <GetScoreButton onClick={() => onGetScore(job)}>
+              <GetScoreButton onClick={() => onGetScore({ ...cell.row.original })}>
                 <Icon name="getScore" alt="get score" />
                 Get your score
               </GetScoreButton>
             )
         }
-      </div>,
-    },
-    {
-      id: 4,
-      element: <div className="Table__text">
-        <Tooltip text={!!job?.[JOBS_BREAKDOWN_ORIGINAL_SCORE_KEY] ? "Expand job" : "Job details unavailable"}>
+      </div>
+    }
+  },
+  {
+    label: "",
+    keyParser: () => JOBS_BREAKDOWN_ORIGINAL_SCORE_KEY,
+    headerParser: () => "",
+    cellParser: ({ cell, onExpand }) => {
+      return <div className="Table__text">
+        <Tooltip text={!!cell.getValue() ? "Expand job" : "Job details unavailable"}>
           <Icon
             name="link"
             alt="link"
-            disabled={!job?.[JOBS_BREAKDOWN_ORIGINAL_SCORE_KEY]}
-            className={`Table__link ${!job?.[JOBS_BREAKDOWN_ORIGINAL_SCORE_KEY] ? " Table__link-disabled" : " "}`}
+            disabled={!cell.getValue()}
+            className={`Table__link ${!cell.getValue() ? " Table__link-disabled" : " "}`}
             onClick={() => {
-              if (!!job?.[JOBS_BREAKDOWN_ORIGINAL_SCORE_KEY]) {
-                onExpand(job)
+              if (!!cell.getValue()) {
+                console.log("clicked", cell)
+                onExpand({ ...cell.row.original })
               }
             }}
           />
         </Tooltip>
       </div>
-    },
+    }
+  },
+]
 
-  ]
-})) || []
+const getColumns = ({ type, onExpand, onGetScore }) => {
+  const columns = COLUMNS.map((item) => ({
+    header: item.headerParser(item.label, type),
+    accessorFn: (row) => row[item.keyParser(type)],
+    backgroundColor: "#F7F8FA",
+    id: `${JSON.stringify(item)}`,
+    cell: (cell) => item.cellParser({ cell, onExpand, onGetScore }),
+    sortingFn: "alphanumeric"
+  }))
+  return columns
+}
 
 const JobRow = ({
   job,
@@ -95,6 +122,9 @@ const JobRow = ({
   onExpand
 }) => {
   const [isJobsOpen, toggleJobs] = useState(false)
+  const [page, setPage] = useState(1)
+  const [pageCount, setPageCount] = useState(1)
+  const [searchQuery, setSearchQuery] = useState("")
 
   const { title, label, score } = (() => {
     const config = JOBS_API_CONFIG.AGGREGATED[type]
@@ -149,11 +179,39 @@ const JobRow = ({
         }
         {
           (!isJobsLoading && !!jobs?.length) && (
-            <Table
-              className="JobRow__table"
-              columns={getColumns(type)}
-              data={getData(jobs, onGetScore, onExpand)}
-            />
+            <>
+              <SearchBox
+                placeholder="Search jobs"
+                value={searchQuery}
+                className="Job-quality__SearchBox"
+                onChange={setSearchQuery}
+              />
+              <DataTable
+                data={jobs}
+                columns={getColumns({ type, onGetScore, onExpand })}
+                pinnedColumns={[]}
+                className="JobRow__table"
+                searchText={searchQuery}
+                page={page}
+                onPageCountChange={(pg) => {
+                  setPageCount(pg)
+                  setPage(1)
+                }}
+                onPinnedColumnsChange={() => { }}
+              />
+              <PaginationContainer>
+                <Pagination
+                  pageCount={pageCount}
+                  currentPage={page}
+                  onPageChange={setPage}
+                />
+              </PaginationContainer>
+            </>
+            // <Table
+            //   className="JobRow__table"
+            //   columns={getColumns(type)}
+            //   data={getData(jobs, onGetScore, onExpand)}
+            // />
           )
         }
       </TableContainer>
