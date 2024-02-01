@@ -98,8 +98,8 @@ function MainApp() {
   }
 
   async function handleFetchAdditionalDashboards() {
-      const additionalDashboards = await fetchAdditionalDashboards();
-      setAdditionalDashboards(additionalDashboards);
+    const additionalDashboards = await fetchAdditionalDashboards();
+    setAdditionalDashboards(additionalDashboards);
   }
 
   async function getEmbeddedURL(params) {
@@ -401,8 +401,8 @@ function MainApp() {
     const UA_DASHBOARD = {
       name: "Programmatic Analytics",
       id: getCurrentUADashboardId(),
-      iconName: currentDashboardId === getCurrentUADashboardId()  ? "main-dashboard-active": 'main-dashboard-inactive',
-      isActive: currentDashboardId === getCurrentUADashboardId() ,
+      iconName: currentDashboardId === getCurrentUADashboardId() ? "main-dashboard-active" : 'main-dashboard-inactive',
+      isActive: currentDashboardId === getCurrentUADashboardId(),
     };
     if (!additionalDashboards) {
       return [UA_DASHBOARD];
@@ -426,7 +426,7 @@ function MainApp() {
       id: getCurrentUADashboardId(),
       iconName:
         currentDashboardId === getCurrentUADashboardId() &&
-        !window.location.pathname.includes("reports")
+          !window.location.pathname.includes("reports")
           ? "main-dashboard-hamburger-active"
           : "main-dashboard-hamburger-inactive",
       isActive:
@@ -450,7 +450,7 @@ function MainApp() {
           !window.location.pathname.includes("reports"),
         iconName:
           currentDashboardId === dashboardObj?.id &&
-          !window.location.pathname.includes("reports")
+            !window.location.pathname.includes("reports")
             ? "custom-dashboard-hamburger-active"
             : "custom-dashboard-hamburger-inactive",
         iconStyle: {
@@ -465,7 +465,7 @@ function MainApp() {
 
   const isCurrentDashboardUADashboard = useMemo(() => {
 
-    if(!dashboards){
+    if (!dashboards) {
       return true;
     }
 
