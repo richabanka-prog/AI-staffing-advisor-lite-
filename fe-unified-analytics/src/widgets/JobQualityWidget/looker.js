@@ -14,7 +14,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(COMPARE_CONFIG_HOME)
+      default: JSON.stringify(JOB_QUALITY_CONFIG)
     }
   },
   // Set up the initial state of the visualization
