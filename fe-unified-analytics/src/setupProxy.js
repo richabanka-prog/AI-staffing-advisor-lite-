@@ -51,4 +51,11 @@ module.exports = function (app) {
       pathRewrite: { "^/jobs-api/": "" },
     })
   );
+  app.use(
+    "/job-scoring-service/v1",
+    createProxyMiddleware({
+      target: "http://fna-location-service.prod.joveo.com:8070", // the target server
+      changeOrigin: true, // enable/disable the host header
+    })
+  );
 };

@@ -4,6 +4,7 @@ import { Navigate, Route, Routes, useSearchParams } from "react-router-dom";
 import { MainContentContainer } from "./styles";
 
 import Analytics from "../../pages/Analytics";
+import JobQuality from "../../pages/JobQuality"
 import ViewMoreFullPage from "../ViewMoreFullPage";
 
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
@@ -120,6 +121,15 @@ function MainContent({
               uiConfig={{
                 width: window.innerWidth,
               }}
+              advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
+            />
+          }
+        />
+        <Route
+          path="job-quality"
+          element={
+            <JobQuality
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
             />

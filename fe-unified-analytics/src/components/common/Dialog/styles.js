@@ -36,8 +36,8 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.5rem;
-  padding-bottom: ${props => props.subtitle ? "0.5rem" : "1rem"};
+  padding: ${props => props.title ? "1.5rem" : "0"};
+  padding-bottom: ${props => props.subtitle ? "0.5rem" : props.title ? "1rem" : "0"};
 `
 export const Title = styled.div`
   font-weight: 600;

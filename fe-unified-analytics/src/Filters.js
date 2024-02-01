@@ -62,3 +62,11 @@ export const onViewMoreLink = (key, uiConfig) => {
   console.log("Opening view more link for ", key);
   window.parent.parent.postMessage(eventData, "*");
 };
+
+export const onViewMoreJobQuality = () => {
+  const eventData = {
+    type: "viewMoreJQ",
+  };
+  console.log("Opening view more link for Job quality");
+  window.parent.parent.postMessage(eventData, "*");
+};

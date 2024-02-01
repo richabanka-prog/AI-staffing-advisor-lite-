@@ -5,7 +5,6 @@ import { TabContainer, Option, InfoContainer, Arrow } from './styles'
 
 const Tab = ({
   options,
-  idKey = "id",
   displayKey = "title",
   linkKey = "redirect",
   selected,
@@ -58,7 +57,7 @@ const Tab = ({
               >
                 {item[displayKey]}
                 {
-                  (isHovering && (hoverId === JSON.stringify(item))) && (
+                  (isHovering && (hoverId === JSON.stringify(item)) && item?.disabledText) && (
                     <>
                       <InfoContainer>{item?.disabledText}</InfoContainer>
                       <Arrow />

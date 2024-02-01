@@ -85,6 +85,10 @@ export const ReportHeader = styled.div`
   display: flex;
   align-items: center;
   gap: 0.6rem;
+
+  .Job-breakdown__SearchBox {
+    flex: 1;
+  }
 `
 export const Button = styled.button`
   background-color: #FFFFFF;
