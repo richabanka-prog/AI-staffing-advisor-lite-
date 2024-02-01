@@ -199,7 +199,7 @@ const JobQuality = () => {
       </ContentContainer>
       <ScoreContainer>
         <JobQualityWidget
-          config={{ ...JOB_QUALITY_CONFIG, showTitle: false, viewMore: false }}
+          config={{ ...JOB_QUALITY_CONFIG, showTitle: false, viewMore: false, showSubtitle: true }}
           data={parseJobScore(jobScore)}
           isLoading={isJobsScoreLoading}
         />

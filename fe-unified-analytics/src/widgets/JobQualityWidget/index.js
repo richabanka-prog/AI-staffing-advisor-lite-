@@ -71,7 +71,9 @@ const JobQualityWidget = ({
               </IconContainer>
               <BannerText>{`Scores are derived from ${getJobCount(data?.[0], config)} sample data points`}</BannerText>
             </ScoreBanner>
-            <ScoreTitle>Overall score</ScoreTitle>
+            {
+              config?.showSubtitle && <ScoreTitle>Overall score</ScoreTitle>
+            }
             <GaugeChart value={getOriginalScore(data?.[0], config)} />
             <ScoreComparisonBanner>
               <Icon name="scoreProgressBar" width="100%" alt="Score scale" />

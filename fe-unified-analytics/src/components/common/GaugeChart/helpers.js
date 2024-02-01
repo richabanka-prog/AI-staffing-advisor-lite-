@@ -17,7 +17,9 @@ export const constructChart = (value) => {
       plotBackgroundImage: null,
       plotBorderWidth: 0,
       plotShadow: false,
-      height: 160
+      height: 150,
+      spacingBottom: 0,
+      spacingTop: 0
     },
     title: {
       text: ""

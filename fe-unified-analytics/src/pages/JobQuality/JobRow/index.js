@@ -78,9 +78,9 @@ const COLUMNS = [
     }
   },
   {
-    label: "",
+    label: "Detailed view",
     keyParser: () => JOBS_BREAKDOWN_ORIGINAL_SCORE_KEY,
-    headerParser: () => "",
+    headerParser: () => <div className="Table__title">Detailed view</div>,
     cellParser: ({ cell, onExpand }) => {
       return <div className="Table__text">
         <Tooltip text={!!cell.getValue() ? "Expand job" : "Job details unavailable"}>
