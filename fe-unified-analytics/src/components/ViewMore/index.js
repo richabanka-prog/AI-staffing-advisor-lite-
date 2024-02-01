@@ -18,7 +18,6 @@ import JobCompare from "../JobCompare";
 
 import {
   LOOKER_FILTER_KEYS,
-  HOME_ADVANCED_FILTERS,
   HIRING_FUNNEL_CONFIG_HOME,
 } from "../../constants/AppConstants";
 

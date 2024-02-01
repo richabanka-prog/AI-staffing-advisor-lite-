@@ -44,7 +44,8 @@ function Analytics({
   setJobGroupDetails,
   advancedFilters,
   advancedFilterOptions,
-  setAdvancedFilters
+  setAdvancedFilters,
+  isCurrentDashboardUADashboard
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
 
@@ -191,6 +192,7 @@ function Analytics({
         lookerFilter={lookerFilter}
         localWidgetFilters={localFilters}
         onDbLoad={toggleDbLoad}
+        isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
       />
       {isDialogOpen && (
         <Modal onClose={() => toggleDialog(false)}>

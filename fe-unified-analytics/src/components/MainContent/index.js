@@ -54,6 +54,7 @@ function MainContent({
   setViewMoreDb,
   setJobGroupDetails,
   dbDetails,
+  isCurrentDashboardUADashboard
 }) {
   let [searchParams] = useSearchParams();
   const [advancedFilters, setAdvancedFilters] = useState([]);
@@ -155,6 +156,7 @@ function MainContent({
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
               setAdvancedFilters={setAdvancedFilters}
+              isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
             />
           }
         />

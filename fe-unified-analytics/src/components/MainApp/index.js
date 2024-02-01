@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useMemo, useCallback } from "react";
 import { useSearchParams, Route, Routes, Outlet, useLocation, Navigate, useNavigate } from "react-router-dom";
 
 import NavBar from "../NavBar";
@@ -13,7 +13,8 @@ import {
   fetchEntityCountData,
   fetchLookerEmbededURL,
   fetchLookerAccessToken,
-  removeItemFromLocalStorage
+  removeItemFromLocalStorage,
+  fetchAdditionalDashboards
 } from "../../helpers/commonHelper";
 
 import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
@@ -75,6 +76,8 @@ function MainApp() {
   const [jobGroupDetails, setJobGroupDetails] = useState(null);
   const [isHamburgerMenuOpen, setIsHamburgerMenuOpen] = useState(false);
   const [dbDetails, setDbDetails] = useState(null);
+  const [additionalDashboards, setAdditionalDashboards] = useState(null);
+  const [currentDashboardId, setCurrentDashboardId] = useState(null);
 
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
@@ -92,6 +95,11 @@ function MainApp() {
         saveLookerAccessToken(lookerAccessToken.authToken)
       }
     }
+  }
+
+  async function handleFetchAdditionalDashboards() {
+      const additionalDashboards = await fetchAdditionalDashboards();
+      setAdditionalDashboards(additionalDashboards);
   }
 
   async function getEmbeddedURL(params) {
@@ -199,6 +207,7 @@ function MainApp() {
         saveUsername();
         await fetchAndSaveLookerAccessToken()
         await getEmbeddedURL(params);
+        await handleFetchAdditionalDashboards()
         toggleDataLoaded(true);
         await getHierarchyData();
       } catch (error) {
@@ -367,9 +376,113 @@ function MainApp() {
     return () => {
       window.onmessage = null;
     };
-  }, [dashboards, hierarchyData, searchParams, setSearchParams]);
+  }, [dashboards, hierarchyData, navigate, searchParams]);
 
-  console.log('window.location mainapp', viewMoreDb, window.location)
+  useEffect(() => {
+    setCurrentDashboardId(lookerFilter?.[LOOKER_FILTER_KEYS.DASHBOARD_ID]);
+  }, [lookerFilter]);
+
+  const getCurrentUADashboardId = useCallback(() => {
+    if (!!lookerFilter?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
+      return dashboards?.jobGroup?.id;
+    }
+    if (!!lookerFilter?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) {
+      return dashboards?.campaign?.id;
+    }
+    return dashboards?.client?.id;
+  }, [
+    dashboards?.campaign?.id,
+    dashboards?.client?.id,
+    dashboards?.jobGroup?.id,
+    lookerFilter,
+  ]);
+
+  const getWebViewDashboardList = useCallback(() => {
+    const UA_DASHBOARD = {
+      name: "Programmatic Analytics",
+      id: getCurrentUADashboardId(),
+      iconName: currentDashboardId === getCurrentUADashboardId()  ? "main-dashboard-active": 'main-dashboard-inactive',
+      isActive: currentDashboardId === getCurrentUADashboardId() ,
+    };
+    if (!additionalDashboards) {
+      return [UA_DASHBOARD];
+    }
+    const additionalDashboardsWebView = additionalDashboards.map(
+      (dashboardObj) => ({
+        ...dashboardObj,
+        isActive: currentDashboardId === dashboardObj?.id,
+        iconName:
+          getCurrentUADashboardId() === dashboardObj?.id
+            ? "custom-dashboard-active"
+            : "custom-dashboard-inactive",
+      })
+    );
+    return [UA_DASHBOARD].concat(additionalDashboardsWebView);
+  }, [additionalDashboards, currentDashboardId, getCurrentUADashboardId]);
+
+  const getMobileViewDashboardList = useCallback(() => {
+    const UA_DASHBOARD = {
+      name: "Programmatic Analytics",
+      id: getCurrentUADashboardId(),
+      iconName:
+        currentDashboardId === getCurrentUADashboardId() && !window.location.pathname.includes("reports") 
+          ? "main-dashboard-hamburger-active"
+          : "main-dashboard-hamburger-inactive",
+      isActive: currentDashboardId === getCurrentUADashboardId() && !window.location.pathname.includes("reports"),
+      iconStyle: {
+        width: "19px",
+        height: "19px",
+        marginRight: "0.5rem",
+        cursor: 'pointer'
+      },
+    };
+    if (!additionalDashboards) {
+      return [UA_DASHBOARD];
+    }
+    const additionalDashboardsMobileView = additionalDashboards.map(
+      (dashboardObj) => ({
+        ...dashboardObj,
+        isActive: currentDashboardId === dashboardObj?.id && !window.location.pathname.includes("reports"),
+        iconName: "custom-dashboard-hamburger-inactive",
+        iconStyle: {
+          width: "19px",
+          height: "19px",
+          marginRight: "0.5rem",
+        },
+      })
+    );
+    return [UA_DASHBOARD].concat(additionalDashboardsMobileView);
+  }, [additionalDashboards, currentDashboardId, getCurrentUADashboardId]);
+
+  const isCurrentDashboardUADashboard = useMemo(() => {
+
+    if(!dashboards){
+      return true;
+    }
+
+    const UADashboardList = Object.values(dashboards).map(
+      (dashboardObj) => dashboardObj.id
+    );
+    return UADashboardList.includes(currentDashboardId);
+  }, [currentDashboardId, dashboards]);
+
+  const isNavbarFilterVisible = useMemo(() => {
+    if (!dashboards || !hierarchyData) {
+      return false;
+    }
+    if (!!hierarchyData && isCurrentDashboardUADashboard) {
+      return true;
+    }
+    return false;
+  }, [dashboards, hierarchyData, isCurrentDashboardUADashboard]);
+
+  const handleUpdateDashboard = (dashboardId) => {
+    const params = Object.fromEntries([...searchParams]);
+    setSearchParams({
+      ...params,
+      [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
+    });
+  };
 
   return (
     <MainAppContainer>
@@ -384,9 +497,10 @@ function MainApp() {
         exchangeVisibility={exchangeVisibility}
         setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
         isHamburgerMenuOpen={isHamburgerMenuOpen}
+        isNavbarFilterVisible={isNavbarFilterVisible}
       />
       <Wrapper>
-        <Sidebar />
+        <Sidebar dashboardList={getWebViewDashboardList()} updateDashboard={handleUpdateDashboard} />
         <ContentContainer>
           <Routes>
             <Route path="/reports/*" element={<Reports
@@ -408,6 +522,7 @@ function MainApp() {
               jobGroupDetails={jobGroupDetails}
               setJobGroupDetails={setJobGroupDetails}
               dbDetails={dbDetails}
+              isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
             />} />
           </Routes>
           {
@@ -423,7 +538,7 @@ function MainApp() {
             )
           }
         </ContentContainer>
-        {isHamburgerMenuOpen && <HamburgerMenu setIsHamburgerMenuOpen={setIsHamburgerMenuOpen} />}
+        {isHamburgerMenuOpen && <HamburgerMenu setIsHamburgerMenuOpen={setIsHamburgerMenuOpen} updateDashboard={handleUpdateDashboard} dashboardList={getMobileViewDashboardList()} />}
       </Wrapper>
     </MainAppContainer>
   );

@@ -3,6 +3,7 @@ import { LookerEmbedSDK } from "@looker/embed-sdk";
 import * as Sentry from "@sentry/react";
 
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { useSearchParams } from "react-router-dom";
 
 const updateStatus = (selector, state) => {
   console.log("Status .....", state);
@@ -28,7 +29,9 @@ const EmbeddedDashboard = ({
   lookerFilter,
   localWidgetFilters,
   onDbLoad,
+  isCurrentDashboardUADashboard
 }) => {
+  let [searchParams, setSearchParams] = useSearchParams();
   const [dashboard, setDashboard] = useState(null);
   const [inInit, toggleInInit] = useState(false)
   const previousLocalFilters = useRef(null)
@@ -61,6 +64,11 @@ const EmbeddedDashboard = ({
             op: "ui.render",
             description: "Dashboard query run"
           });
+          if(!isCurrentDashboardUADashboard){
+            setSearchParams({
+              ...searchParams,
+            })
+          }
         })
         .on("dashboard:run:complete", () => {
           console.log("Dashboard run complete");

@@ -36,6 +36,14 @@ export const getLookerAccessToken = () => {
   });
 }
 
+export const getAdditionalDashboards = () => {
+  return unifiedAnalyticsClient.get("/additional-dashboards", {
+    headers: {
+      accessToken: localStorage.getItem("accessToken"),
+    },
+  });
+}
+
 export const getHierarchyData = () => {
   return campaignManagementClient.get("/hierarchy", {
     headers: {

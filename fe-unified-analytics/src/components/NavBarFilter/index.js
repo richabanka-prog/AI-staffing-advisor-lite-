@@ -527,6 +527,8 @@ const NavBarFilter = ({
     }
   };
 
+  console.log('isOpen',isOpen)
+
   return (
     <FilterContainer>
       <MultiSelectDropdownContainer>
@@ -621,7 +623,7 @@ const NavBarFilter = ({
             </DropdownSearch>
             <DropdownOptionsContainer>
               <BreadCrumbContainer>
-                {!!selectedAgencyOption.id && (
+                {!!selectedAgencyOption?.id && (
                   <Icon
                     name="arrow-left"
                     onClick={handleBackStage}
