@@ -92,7 +92,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
             activeImg="dashboard-active"
             active={!location.pathname.includes(REPORTS_ROUTE)}
             title="Analytics"
-            onClick={() => {}}
+            onClick={() => { }}
           />
         </Link>
       )}
@@ -105,7 +105,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
           activeImg="report-active-v1"
           title="Reports"
           active={location.pathname.includes(REPORTS_ROUTE)}
-          onClick={() => {}}
+          onClick={() => { }}
         />
       </Link>
     </SidebarContainer>
