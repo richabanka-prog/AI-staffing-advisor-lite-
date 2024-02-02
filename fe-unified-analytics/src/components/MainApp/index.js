@@ -425,15 +425,18 @@ function MainApp() {
       name: "Programmatic Analytics",
       id: getCurrentUADashboardId(),
       iconName:
-        currentDashboardId === getCurrentUADashboardId() && !window.location.pathname.includes("reports") 
+        currentDashboardId === getCurrentUADashboardId() &&
+        !window.location.pathname.includes("reports")
           ? "main-dashboard-hamburger-active"
           : "main-dashboard-hamburger-inactive",
-      isActive: currentDashboardId === getCurrentUADashboardId() && !window.location.pathname.includes("reports"),
+      isActive:
+        currentDashboardId === getCurrentUADashboardId() &&
+        !window.location.pathname.includes("reports"),
       iconStyle: {
         width: "19px",
         height: "19px",
         marginRight: "0.5rem",
-        cursor: 'pointer'
+        cursor: "pointer",
       },
     };
     if (!additionalDashboards) {
@@ -442,8 +445,14 @@ function MainApp() {
     const additionalDashboardsMobileView = additionalDashboards.map(
       (dashboardObj) => ({
         ...dashboardObj,
-        isActive: currentDashboardId === dashboardObj?.id && !window.location.pathname.includes("reports"),
-        iconName: "custom-dashboard-hamburger-inactive",
+        isActive:
+          currentDashboardId === dashboardObj?.id &&
+          !window.location.pathname.includes("reports"),
+        iconName:
+          currentDashboardId === dashboardObj?.id &&
+          !window.location.pathname.includes("reports")
+            ? "custom-dashboard-hamburger-active"
+            : "custom-dashboard-hamburger-inactive",
         iconStyle: {
           width: "19px",
           height: "19px",
@@ -522,7 +531,6 @@ function MainApp() {
               jobGroupDetails={jobGroupDetails}
               setJobGroupDetails={setJobGroupDetails}
               dbDetails={dbDetails}
-              isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
             />} />
           </Routes>
           {

@@ -153,10 +153,8 @@ const GeographicDistributionWidget = ({
     if (!selectedCountry) {
       if (!!countriesList?.length && !!config) {
         const defaultCountry = getDefaultCountry(countriesList);
-        console.log("setting selected country 1", defaultCountry);
         setSelectedCountry(defaultCountry);
         if (config.countryFilter) {
-          console.log("setting selected country 2");
           onCountryFilterChange(defaultCountry);
         }
       }

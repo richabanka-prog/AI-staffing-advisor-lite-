@@ -32,8 +32,6 @@ const DROPDOWN_BUTTON_STYLE = {
 const TrendAnalysis = ({ data, config, filters, uiConfig }) => {
   const [trendAnalysisOption, setTrendAnalysisOption] = useState(null);
 
-  console.log("navigator", navigator.userAgent);
-
   const onMetricChange = (option) => {
     setTrendAnalysisOption(option);
   };

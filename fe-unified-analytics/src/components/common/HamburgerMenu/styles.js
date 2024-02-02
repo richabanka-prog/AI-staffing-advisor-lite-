@@ -53,7 +53,7 @@ export const DashboardName = styled.div`
 
 export const DashboardItem = styled.div`
   display: flex;
-  margin: 0.5rem auto;
+  margin: 0.5rem 0;
   align-items: center;
   padding-left: 1.75rem;
   padding-right: 1.75rem;
@@ -64,7 +64,7 @@ export const DashboardItem = styled.div`
 
 export const DisabledLink = styled.div`
   display: flex;
-  margin: 0.5rem auto;
+  margin: 0.5rem 0;
   -webkit-box-align: center;
   align-items: center;
   cursor: pointer;
