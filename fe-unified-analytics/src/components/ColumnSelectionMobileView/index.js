@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import {
   ColumnSelectionContainer,
@@ -10,7 +10,7 @@ import {
   EntityList,
   EntityListItem,
   EntityCount,
-  EntityCountContainer
+  EntityCountContainer,
 } from "./styles";
 
 import Icon from "../common/Icon";
@@ -101,15 +101,15 @@ const ColumnSelectionMobileView = ({
     setSelectedEntity(entityName);
   };
 
-  const getMultiSelectListOptions = () => {
+  const multiSelectListOptions = useMemo(() => {
     if (selectedEntity === DIMENSIONS) return dimensions;
     return metrics;
-  };
+  }, [dimensions, metrics, selectedEntity]);
 
-  const getMultiSelectListValue = () => {
+  const multiSelectListValue = useMemo(() => {
     if (selectedEntity === DIMENSIONS) return selectedDimensions;
     return selectedMetrics;
-  };
+  }, [selectedDimensions, selectedEntity, selectedMetrics]);
 
   const handleMuliSelectListChange = (selectedOptions) => {
     if (selectedEntity === DIMENSIONS) {
@@ -139,11 +139,13 @@ const ColumnSelectionMobileView = ({
                 key={entityItem.name}
                 isSelected={selectedEntity === entityItem.name}
                 onClick={() => handleEntityClick(entityItem.name)}
-              > <EntityCountContainer>
-                <span>{entityItem.name}</span>{" "}
-                <EntityCount isSelected={selectedEntity === entityItem.name}>
-                  {entityItem.count}
-                </EntityCount>{" "}
+              >
+                {" "}
+                <EntityCountContainer>
+                  <span>{entityItem.name}</span>{" "}
+                  <EntityCount isSelected={selectedEntity === entityItem.name}>
+                    {entityItem.count}
+                  </EntityCount>{" "}
                 </EntityCountContainer>
                 <Icon
                   style={{
@@ -157,8 +159,8 @@ const ColumnSelectionMobileView = ({
           </EntityList>
         </EntityListContainer>
         <MultiSelectListMobileView
-          options={getMultiSelectListOptions()}
-          value={getMultiSelectListValue()}
+          options={multiSelectListOptions}
+          value={multiSelectListValue}
           onChange={handleMuliSelectListChange}
         />
       </Body>

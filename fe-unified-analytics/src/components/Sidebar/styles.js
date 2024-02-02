@@ -17,9 +17,9 @@ export const SidebarContainer = styled.div`
   position: absolute;
   height: 100%;
 
-  @media screen and ${devices.tablet} {
-    display: none;
-  }
+  // @media screen and ${devices.tablet} {
+  //   display: none;
+  // }
 `;
 
 export const LinkContainer = styled.div`

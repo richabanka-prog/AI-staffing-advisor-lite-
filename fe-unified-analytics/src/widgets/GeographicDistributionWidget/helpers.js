@@ -140,10 +140,14 @@ export const constructDemographicChart = async (
     if (isNormalWidget) {
       return {
         align:
+          !config?.viewMore &&
           !!uiConfig &&
           !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE &&
-          !!config?.viewMore
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE
+            ? "center"
+            : !!uiConfig &&
+              !!uiConfig.width &&
+              uiConfig.width < DEVICE_SIZES_PX.MOBILE
             ? "center"
             : "left",
         x: -22,
@@ -151,10 +155,15 @@ export const constructDemographicChart = async (
     }
     return {
       align:
+        !config?.viewMore &&
         !!uiConfig &&
         !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.MOBILE &&
-        !!config?.viewMore
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          ? "center"
+          : !!uiConfig &&
+            !!uiConfig.width &&
+            uiConfig.width < DEVICE_SIZES_PX.MOBILE &&
+            !!config?.viewMore
           ? "center"
           : "left",
     };
@@ -163,17 +172,21 @@ export const constructDemographicChart = async (
   return {
     chart: {
       map: mapData,
-      height: !config?.viewMore
-        ? 280
-        : !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
-        ? 190
-        : !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.TABLET
-        ? 240
-        : 340,
+      height:
+        !config?.viewMore &&
+        !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          ? 280
+          : !!uiConfig &&
+            !!uiConfig.width &&
+            uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          ? 190
+          : !!uiConfig &&
+            !!uiConfig.width &&
+            uiConfig.width < DEVICE_SIZES_PX.TABLET
+          ? 240
+          : 340,
       spacing:
         !!uiConfig &&
         !!uiConfig.width &&

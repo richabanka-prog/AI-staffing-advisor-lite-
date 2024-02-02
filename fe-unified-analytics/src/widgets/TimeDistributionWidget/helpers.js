@@ -90,10 +90,16 @@ export const constructTimeChart = (
     if (isNormalWidget) {
       return {
         align:
-          !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE &&
-          !!config?.viewMore
+          (!config?.viewMore &&
+            !!uiConfig &&
+            !!uiConfig.width &&
+            uiConfig.width < DEVICE_SIZES_PX.MOBILE) ||
+          (config?.viewMore &&
+            !(
+              !!uiConfig &&
+              !!uiConfig.width &&
+              uiConfig.width < DEVICE_SIZES_PX.MOBILE
+            ))
             ? "center"
             : "left",
         x: -30,
@@ -101,10 +107,16 @@ export const constructTimeChart = (
     }
     return {
       align:
-        !!uiConfig &&
-        !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.MOBILE &&
-        !!config?.viewMore
+        (!config?.viewMore &&
+          !!uiConfig &&
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE) ||
+        (config?.viewMore &&
+          !(
+            !!uiConfig &&
+            !!uiConfig.width &&
+            uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          ))
           ? "center"
           : "left",
     };
@@ -114,17 +126,21 @@ export const constructTimeChart = (
     chart: {
       type: "heatmap",
       plotBorderWidth: 0,
-      height: !config?.viewMore
-        ? 290
-        : !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
-        ? 225
-        : !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.TABLET
-        ? 290
-        : 340,
+      height:
+        !config?.viewMore &&
+        !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          ? 290
+          : !!uiConfig &&
+            !!uiConfig.width &&
+            uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          ? 225
+          : !!uiConfig &&
+            !!uiConfig.width &&
+            uiConfig.width < DEVICE_SIZES_PX.TABLET
+          ? 290
+          : 340,
       spacing:
         !!uiConfig &&
         !!uiConfig.width &&

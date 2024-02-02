@@ -89,6 +89,14 @@ const MultiSelectListMobileView = ({
     }
   }, [value]);
 
+  useEffect(() => {
+    if (options) {
+      setSearchedOptions(options);
+    }
+  }, [options]);
+
+  console.log("options value", options, value);
+
   return (
     <MultiselectContainer>
       <SearchBox

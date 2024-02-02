@@ -65,6 +65,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
             right: "-30%",
             top: "1.3rem",
             transform: "translate(-50%, -50%)",
+            display: 'none'
           }}
           alt="nav"
         />
