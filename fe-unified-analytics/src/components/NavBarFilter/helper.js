@@ -21,12 +21,21 @@ export const getAgencyOptions = (hierarchyData, exchangeVisibility) => {
       hierarchyDataObj.status === STATUS_OPTIONS.ACTIVE ||
       hierarchyDataObj.status === STATUS_OPTIONS.PAUSED
   );
-  const mappedAgencyOptions = activeAgencyOptions.map((hierarchyDataObj) => ({
-    ...hierarchyDataObj,
-    value: hierarchyDataObj.name,
-  }));
+  const mappedAgencyOptions = activeAgencyOptions.map((hierarchyDataObj) => {
+    let value = hierarchyDataObj.name
+    if (!!hierarchyDataObj?.subAccount) {
+      value += ` - ${hierarchyDataObj.subAccount}`
+    }
+    if (!!hierarchyDataObj?.currency?.name && !!hierarchyDataObj?.currency?.unicode) {
+      value += ` - ${hierarchyDataObj.currency.unicode} ${hierarchyDataObj.currency.name}`
+    }
+    return {
+      ...hierarchyDataObj,
+      value,
+    }
+  });
 
-  if(exchangeVisibility === EXCHANGE_VISIBILITY.OPEN){
+  if (exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) {
     return mappedAgencyOptions;
   }
 
