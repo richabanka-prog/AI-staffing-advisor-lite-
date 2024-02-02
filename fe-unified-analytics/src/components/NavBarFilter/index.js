@@ -522,8 +522,6 @@ const NavBarFilter = ({
     }
   };
 
-  console.log('isOpen',isOpen)
-
   return (
     <FilterContainer>
       <MultiSelectDropdownContainer>
