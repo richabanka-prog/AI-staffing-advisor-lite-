@@ -26,9 +26,9 @@ export const Title = styled.span`
   font-size: 1.1rem;
   color: #e8eaf6;
 
-  // @media screen and ${devices.tablet} {
-  //   display: none;
-  // }
+  @media screen and ${devices.tablet} {
+    display: none;
+  }
 `;
 
 export const ProfileContainer = styled.div``;
@@ -36,8 +36,9 @@ export const ProfileContainer = styled.div``;
 export const HamburgerMenuContainer = styled.span`
   display: none;
 
-  // @media screen and ${devices.tablet} {
-  //   display: block;
-  //   z-index: 2;
-  // }
+  @media screen and ${devices.tablet} {
+    display: block;
+    z-index: 3;
+    cursor: pointer;
+  }
 `;

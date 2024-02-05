@@ -4,8 +4,8 @@ import PublisherAnalysisWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
-import { PUBLISHER_ANALYSIS_CONFIG_HOME } from "../../constants/AppConstants";
-import { onViewMore } from "../../Filters";
+import { DEVICE_SIZES_PX, PUBLISHER_ANALYSIS_CONFIG_HOME } from "../../constants/AppConstants";
+import { onViewMore, onViewMoreLink } from "../../Filters";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -98,10 +98,12 @@ looker.plugins.visualizations.add({
       console.log('updatedData', updatedData);
     }
 
-    const uiConfig = null;
-    // queryResponse.applied_filters?.["publisher_analysis.pixel_config"]?.value;
+    const uiConfig = queryResponse.applied_filters?.["publisher_analysis.pixel_config"]?.value;
 
-    console.log("uiConfig in publisher analysis", uiConfig);    
+    console.log("uiConfig in publisher analysis", uiConfig);  
+    
+    const onViewMoreFunc =
+    uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
@@ -111,7 +113,7 @@ looker.plugins.visualizations.add({
         <PublisherAnalysisWidget
           data={updatedData}
           config={filters}
-          onViewMore={onViewMore}
+          onViewMore={onViewMoreFunc}
           filter={filter}
           uiConfig={uiConfig}
         />

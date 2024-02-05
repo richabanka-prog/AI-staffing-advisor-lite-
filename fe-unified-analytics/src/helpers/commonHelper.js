@@ -5,6 +5,7 @@ import {
   getEntityCount,
   getReportsMetrics,
   getLookerAccessToken,
+  getAdditionalDashboards,
 } from "../services/apis";
 
 export const removeItemFromLocalStorage = (key) => localStorage.removeItem(key);
@@ -48,6 +49,15 @@ export const fetchLookerEmbededURL = async (params) => {
 export const fetchLookerAccessToken = async () => {
   try {
     const apiResponse = await getLookerAccessToken();
+    return apiResponse?.data;
+  } catch (error) {
+    console.log("error", error);
+  }
+}
+
+export const fetchAdditionalDashboards = async () => {
+  try {
+    const apiResponse = await getAdditionalDashboards();
     return apiResponse?.data;
   } catch (error) {
     console.log("error", error);

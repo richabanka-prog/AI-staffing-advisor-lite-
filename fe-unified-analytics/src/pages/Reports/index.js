@@ -6,7 +6,8 @@ import {
   Outlet,
   Navigate,
   useLocation,
-  useNavigate
+  useNavigate,
+  Link
 } from "react-router-dom";
 import {
   parse,
@@ -21,12 +22,23 @@ import {
   FilterContainer,
   LeftFilters,
   RightFilters,
-  Button,
+  SelectColumnButton,
   Content,
   WidgetContainer,
   TabContainer,
   DownloadReport,
-  DownloadContainer
+  DownloadContainer,
+  LeftFilterDownloadContainer,
+  TabDropdownContainer,
+  TabDropdownButton,
+  TabDropdownButtonText,
+  TabListContainer,
+  TabList, 
+  TabListItem,
+  InfoContainer,
+  Arrow,
+  TabListItemTitleContainer,
+  IconContainer
 } from './styles'
 
 import CampaignPerformanceReport from './CampaignPerformance';
@@ -61,6 +73,7 @@ import {
   LOOKER_FILTER_KEYS,
   DATE_OPTIONS,
   formatDate,
+  DEVICE_SIZES_PX,
 } from '../../constants/AppConstants';
 import { parseFilterExpressions } from "../../utils/helpers"
 import {
@@ -96,6 +109,8 @@ import {
   buildUTMPayload,
   parseUTMLookerFilters
 } from "./apiHelpers"
+import BottomModal from '../../components/common/BottomModal';
+import ColumnSelectionMobileView from '../../components/ColumnSelectionMobileView';
 
 const getDownloadButtonText = (isDownloadingReport) => {
   if (isDownloadingReport) {
@@ -133,6 +148,12 @@ const Reports = ({
   const [isLoading, toggleLoading] = useState(false);
   const [isDownloadingReport, setIsDownloadingReport] = useState(false)
   const [pinnedColumns, setPinnedColumns] = useState([])
+
+  const [isTabDropdownOpen, setIsTabDropdownOpen] = useState(false);
+  const [isColumnSelectionBottomModalOpen, setIsColumnSelectionBottomModalOpen] = useState(false);
+
+  const [isInfoHovering, toggleHovering] = useState(false);
+  const [hoverId, setHoverId] = useState("")
 
   const prevFilters = useRef(null);
 
@@ -274,7 +295,7 @@ const Reports = ({
     if (selectedTab === EVENT_REPORT_TITLE) return eventMetricKeys;
     if (selectedTab === TOTAL_STATS_REPORT_TITLE) return totalStatsMetricKeys
     return campaignMetricKeys;
-  }, [selectedTab, campaignMetricKeys, jobPerformanceMetricKeys, expansionsMetricKeys, eventMetricKeys, totalStatsMetricKeys])
+  }, [selectedTab, campaignMetricKeys, jobPerformanceMetricKeys, jobSponsorshipMetricKeys, expansionsMetricKeys, eventMetricKeys, totalStatsMetricKeys])
 
   const dimensions = useMemo(() => {
     if (!selectedTab) return null
@@ -518,22 +539,44 @@ const Reports = ({
     return !(agencyId && clientId)
   })();
 
-  const columnSelectionEnabled = selectedTab !== JOB_SPONSORSHIP_REPORT_TITLE
+  const columnSelectionEnabled = selectedTab !== JOB_SPONSORSHIP_REPORT_TITLE;
 
+  const tabOptions = REPORTS_TABS
+  .filter(item => ((item.title === TOTAL_STATS_REPORT_TITLE) && (showPublisherFilter === false)) ? false : true)
+  .map(item => !!item.disabledText ? { ...item, disabled: isClientReportsDisabled } : item)
+
+  const handleTabDropdownModalClose = () => {
+    setIsTabDropdownOpen(false);
+  };
+
+  const handleTabDropdownOpen = () => {
+    setIsTabDropdownOpen(true);
+  }
+
+  const handleColumnSelectionBottomModalClose = () => {
+    setIsColumnSelectionBottomModalOpen(false);
+  };
+
+  const handleColumnSelectionBottomModalOpen = () => {
+    setIsColumnSelectionBottomModalOpen(true);
+  }
 
   return (
     <ReportsContainer>
       <TabContainer>
         <Tab
           options={
-            REPORTS_TABS
-              .filter(item => ((item.title === TOTAL_STATS_REPORT_TITLE) && (showPublisherFilter === false)) ? false : true)
-              .map(item => !!item.disabledText ? { ...item, disabled: isClientReportsDisabled } : item)
+            tabOptions
           }
           selected={selectedTab}
           onTabChange={setSelectedTab}
         />
       </TabContainer>
+      <TabDropdownContainer>
+        <TabDropdownButton onClick={handleTabDropdownOpen}>
+          <TabDropdownButtonText>{selectedTab}</TabDropdownButtonText> <Icon name="chevron-down" />{" "}
+        </TabDropdownButton>
+      </TabDropdownContainer>
       <Content>
         <FilterContainer>
           <LeftFilters>
@@ -546,6 +589,18 @@ const Reports = ({
               disabled={isLoading}
               className="AdvancedFilters_Reports"
             />
+            <LeftFilterDownloadContainer>
+              {
+                !isLoading && (
+                  <DownloadReport
+                    onClick={handleReportDownload}
+                    disabled={isLoading || isDownloadingReport}
+                    style={{width: '100%'}}
+                  >
+                    {getDownloadButtonText(isDownloadingReport)}
+                  </DownloadReport>)
+              }
+            </LeftFilterDownloadContainer>
           </LeftFilters>
           <RightFilters>
             <Datepicker
@@ -555,14 +610,14 @@ const Reports = ({
             />
             {
               columnSelectionEnabled &&
-              <Button onClick={() => {
-                toggleColumnSelection(!isColumnSelectionOpen)
+              <SelectColumnButton onClick={() => {
+               window.innerWidth <= DEVICE_SIZES_PX.MOBILE ? handleColumnSelectionBottomModalOpen() : toggleColumnSelection(!isColumnSelectionOpen)
               }}
                 disabled={isLoading}
               >
                 <Icon name="column" />
-                Select columns
-              </Button>
+                <span>Select columns</span>
+              </SelectColumnButton>
             }
           </RightFilters>
         </FilterContainer>
@@ -695,6 +750,89 @@ const Reports = ({
           </Modal>
         )
       }
+      {isTabDropdownOpen && (
+        <BottomModal
+          isOpen={isTabDropdownOpen}
+          onClose={handleTabDropdownModalClose}
+          style={{ height: "auto" }}
+        >
+          <TabListContainer>
+            <TabList>
+              {tabOptions.map((tabOption) => (
+                <Link
+                  to={{
+                    pathname: tabOption.redirect,
+                    search: new URLSearchParams(
+                      Object.fromEntries([...searchParams])
+                    ).toString(),
+                  }}
+                  key={JSON.stringify(tabOption)}
+                  onClick={(e) => {
+                    if (tabOption?.disabled) {
+                      e.preventDefault();
+                    }
+                  }}
+                  style={{ textDecoration: "none" }}
+                >
+                  <TabListItem
+                    isSelected={selectedTab === tabOption.title}
+                    isDisabled={!!tabOption.disabled}
+                    onClick={() => {
+                      setSelectedTab(tabOption.title);  
+                      setIsTabDropdownOpen(false);
+                    }}
+                  >
+                    <TabListItemTitleContainer>
+                      <span>{tabOption.title}</span>
+                      {!!tabOption.disabled && (
+                        <IconContainer
+                          onClick={() => {
+                            toggleHovering(true);
+                            setHoverId(tabOption.title);
+                          }}
+                          onMouseLeave={() => {
+                            setHoverId(tabOption.title);
+                            toggleHovering(false);
+                          }}
+                        >
+                          <Icon name="info" style={{ marginLeft: "0.25rem" }} />
+                          {isInfoHovering && hoverId === tabOption.title && (
+                            <>
+                              <InfoContainer>
+                                {tabOption.disabledText}
+                              </InfoContainer>
+                              <Arrow />
+                            </>
+                          )}
+                        </IconContainer>
+                      )}
+                    </TabListItemTitleContainer>
+                    {selectedTab === tabOption.title && (
+                      <Icon name="checked-blue" />
+                    )}
+                  </TabListItem>
+                </Link>
+              ))}
+            </TabList>
+          </TabListContainer>
+        </BottomModal>
+      )}
+      {isColumnSelectionBottomModalOpen && (
+        <BottomModal
+          isOpen={isColumnSelectionBottomModalOpen}
+          onClose={handleColumnSelectionBottomModalClose}
+        >
+          <ColumnSelectionMobileView
+            dimensions={dimensions}
+            metrics={getColumnMetrics()}
+            selections={columnsSelected}
+            onSubmit={handleColumnSelection}
+            onClose={() => {
+              handleColumnSelectionBottomModalClose();
+            }}
+          />
+        </BottomModal>
+      )}
     </ReportsContainer >
   );
 }

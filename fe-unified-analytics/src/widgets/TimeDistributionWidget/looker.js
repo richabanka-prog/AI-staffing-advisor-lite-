@@ -3,8 +3,8 @@ import ReactDOM from "react-dom";
 import TimeDistributionWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
-import { TIME_DISTRIBUTION_CONFIG_HOME } from "../../constants/AppConstants";
-import { onViewMore } from '../../Filters';
+import { DEVICE_SIZES_PX, TIME_DISTRIBUTION_CONFIG_HOME } from "../../constants/AppConstants";
+import { onViewMore, onViewMoreLink } from '../../Filters';
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -78,16 +78,18 @@ looker.plugins.visualizations.add({
 
     console.log("filters in time distribution", filters)
 
-    const uiConfig = null;
-    // queryResponse.applied_filters?.["combined_view.pixel_config"]?.value;
+    const uiConfig = queryResponse.applied_filters?.["combined_view.pixel_config"]?.value;
 
     console.log("uiConfig in time distribution", uiConfig);    
+
+    const onViewMoreFunc =
+    uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;
 
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <TimeDistributionWidget data={data} config={configs} filters={filters} uiConfig={uiConfig} onViewMore={onViewMore} />
+        <TimeDistributionWidget data={data} config={configs} filters={filters} uiConfig={uiConfig} onViewMore={onViewMoreFunc} />
       </div>,
       this._textElement
     );

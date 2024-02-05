@@ -14,6 +14,10 @@ export const HeaderContainer = styled.div`
   justify-content: space-between;
   align-items: center;
   padding-left: 0.4rem;
+
+  @media only screen and (max-width: 736px) {
+    display: block;
+  }
 `;
 export const TitleContainer = styled.div`
   display: flex;
@@ -35,10 +39,10 @@ export const PaginationContainer = styled.div`
   align-items: center;
   justify-content: flex-end;
   padding: 1rem;
-  border: 1px solid #EDF2F7;
+  border: 1px solid #edf2f7;
 `;
 export const Body = styled.div`
-  border: 1px solid #EDF2F7;
+  border: 1px solid #edf2f7;
 
   .Table__right-align {
     text-align: right;
@@ -52,5 +56,5 @@ export const ProjectedSpend = styled.div`
   word-break: keep-all;
 `;
 export const Pacing = styled.span`
-  color: ${props => props.color};
+  color: ${(props) => props.color};
 `;

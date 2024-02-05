@@ -44,7 +44,7 @@ function Analytics({
   setJobGroupDetails,
   advancedFilters,
   advancedFilterOptions,
-  setAdvancedFilters
+  setAdvancedFilters,
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
 
