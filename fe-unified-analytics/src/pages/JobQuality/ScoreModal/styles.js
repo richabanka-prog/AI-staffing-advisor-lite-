@@ -38,9 +38,9 @@ export const Header = styled.div`
 `
 export const ContentContainer = styled.div`
   display: grid;
-  grid-template-rows: 16vh auto auto auto;
-  gap: 1.2rem;
-  align-items: center;
+  grid-template-rows: ${props => props.done ? "14vh auto auto auto" : "16vh auto auto auto"};
+  gap:  ${props => props.done ? "0" : "1.2rem"};
+  align-items: ${props => props.done ? "flex-end" : "center"};
   justify-content: center;
   z-index: 2;
 
@@ -52,6 +52,7 @@ export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  margin-top:  ${props => props.done ? "2rem" : "0"};;
 `
 export const Title = styled.h3`
   font-weight: 600;
@@ -70,8 +71,8 @@ export const TextLine = styled.div`
   align-items: center;
 `
 export const Bullet = styled.div`
-  height: 10px;
-  width: 10px;
+  height: 12px;
+  width: 12px;
   border-radius: 50%;
   border: 2px solid #E2E6F1;
 `
@@ -94,4 +95,12 @@ export const Button = styled.button`
   border: none;
   cursor: pointer;
   justify-self: center;
+  margin-top: 2rem;
+`
+export const IconContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.5rem;
+  width: 2rem;
 `

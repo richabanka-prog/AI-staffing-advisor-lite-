@@ -26,8 +26,8 @@ export const JOB_INSIGHTS_FILTER_MAP = {
 }
 
 export const JOB_BREAKDOWN_FILTER_MAP = {
-  AGENCY_ID: `${JOB_QUALITY_VIEW}.agency_id`,
-  CLIENT_ID: `${JOB_QUALITY_VIEW}.client_id`,
+  AGENCY_ID: `${JOB_BREAKDOWN_VIEW}.agency_id`,
+  CLIENT_ID: `${JOB_BREAKDOWN_VIEW}.client_id`,
 }
 
 export const JOB_DETAILS_FILTER_MAP = {

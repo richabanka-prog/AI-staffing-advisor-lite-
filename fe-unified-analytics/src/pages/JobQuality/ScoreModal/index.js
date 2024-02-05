@@ -11,7 +11,8 @@ import {
   Header,
   ContentContainer,
   ScoreText,
-  Button
+  Button,
+  IconContainer
 } from './styles';
 
 import Modal from "../../../components/common/Modal";
@@ -33,9 +34,9 @@ import Loader from '../../../components/common/Loader';
 import Fade from './Fade';
 
 const STAGES = [
-  { text: "Reading your job titles", assets: ["jqstage1.1", "jqstage1.2", "jqstage1.3"] },
-  { text: "Reading your job descriptions", assets: ["jqstage2.1", "jqstage2.2", "jqstage2.3"] },
-  { text: "Scoring your job descriptions", assets: ["jqstage3.1", "jqstage3.2", "jqstage3.3"] }
+  { text: "Reading your job title", assets: ["jqstage1.1", "jqstage1.2", "jqstage1.3"] },
+  { text: "Reading your job description", assets: ["jqstage2.1", "jqstage2.2", "jqstage2.3"] },
+  { text: "Scoring your job description", assets: ["jqstage3.1", "jqstage3.2", "jqstage3.3"] }
 ]
 
 const ScoreModal = ({
@@ -114,25 +115,29 @@ const ScoreModal = ({
         <Header>
           <Icon name="close" width="16" height="16" style={{ cursor: 'pointer' }} onClick={onClose} />
         </Header>
-        <ContentContainer>
+        <ContentContainer done={currentStage > 3}>
           {
             currentStage <= 3
               ? <Fade in={inProp} assetName={getAssetName()} />
               : <ScoreText>{`${parseInt(jobScore?.["originalJobOverallScore"] * 100)}%`}</ScoreText>
           }
-          <ScoreProgressBar stage={currentStage} value={progressValue} />
+          {
+            currentStage <= 3 && <ScoreProgressBar stage={currentStage} value={progressValue} />
+          }
           <Title done={currentStage > 3}>{currentStage <= 3 ? "Calculating your score..." : "Score calculated"}</Title>
-          <TextContainer>
+          <TextContainer done={currentStage > 3}>
             {
               STAGES.map((item, index) => (
                 <TextLine key={JSON.stringify(item)}>
-                  {
-                    (currentStage === index + 1)
-                      ? <Loader size="small" height="32" width="32" />
-                      : (currentStage > index + 1)
-                        ? <Icon name="checked-green" alt="checked" />
-                        : <Bullet />
-                  }
+                  <IconContainer>
+                    {
+                      (currentStage === index + 1)
+                        ? <Loader size="small" height="32" width="32" />
+                        : (currentStage > index + 1)
+                          ? <Icon name="checked-green" alt="checked" />
+                          : <Bullet />
+                    }
+                  </IconContainer>
                   <Text done={currentStage > index + 1}>{item.text}</Text>
                 </TextLine>
               ))

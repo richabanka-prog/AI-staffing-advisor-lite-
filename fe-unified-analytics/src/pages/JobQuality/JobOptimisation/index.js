@@ -28,7 +28,7 @@ import { parseJobDetails } from './helpers';
 
 const TABS = [
   { title: "Original job description", },
-  { title: "Optimised job description", },
+  { title: "Optimised job description", badge: "New" },
 ]
 const JobOptimisation = ({
   job,
