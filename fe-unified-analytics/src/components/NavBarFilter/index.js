@@ -356,11 +356,6 @@ const NavBarFilter = ({
     return null;
   }
 
-  const getInstanceDropdownDisplayLabel = (instanceOption) => {
-    return `${instanceOption.value}${!!instanceOption.subAccount ? ` - ${instanceOption.subAccount}` : ""
-      }`;
-  };
-
   const isAgencyDropdownDisabled = hierarchyData.length === 1;
   const isClientDropdownDisabled =
     hierarchyData.length === 1 && hierarchyData?.[0]?.clients?.length === 1;
@@ -527,6 +522,8 @@ const NavBarFilter = ({
     }
   };
 
+  console.log('isOpen',isOpen)
+
   return (
     <FilterContainer>
       <MultiSelectDropdownContainer>
@@ -536,7 +533,6 @@ const NavBarFilter = ({
           selected={agencyFilter}
           onChange={handleAgencyFilterChange}
           dropdownSubtextVisible={isInstanceDropdownSubtextVisible()}
-          displayFormatter={getInstanceDropdownDisplayLabel}
           placeholder="Search instances"
           isLastChangedFilter={
             lastChangedFilter === DROPDOWN_ENTITY.AGENCY &&
@@ -621,7 +617,7 @@ const NavBarFilter = ({
             </DropdownSearch>
             <DropdownOptionsContainer>
               <BreadCrumbContainer>
-                {!!selectedAgencyOption.id && (
+                {!!selectedAgencyOption?.id && (
                   <Icon
                     name="arrow-left"
                     onClick={handleBackStage}

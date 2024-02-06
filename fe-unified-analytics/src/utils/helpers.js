@@ -5,11 +5,20 @@ import {
   CURRENCY_SIGN_TO_KEY_MAP,
   CURRENCY_SIGNS,
   STRING_SEPARATOR,
+  UNIFIED_ANALYTICS_ORIGIN,
   UNITS_CONFIG
 } from "../constants/AppConstants";
+import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../constants/ReportsConstants";
 
 const COMMA_ESCAPE = "^,"
 const SPACE_ESCAPE = "^ ^ "
+
+export const getModel = () => {
+  const model =
+    UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
+    UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
+  return model;
+};
 
 export const formatNumberThousandSeparated = (
   num,
@@ -44,12 +53,12 @@ export const formatNumberThousandSeparated = (
   return formattedNumber;
 };
 
-export const formatNumberThousandSeparatedWithoutCurrency = (num, type = "standard", minDecimal = 0) => {
+export const formatNumberThousandSeparatedWithoutCurrency = (num, type = "standard", minDecimal = 0, maxDecimal = 2) => {
   if (typeof num !== "number") return "N/A";
   const options = {
     notation: type,
     minimumFractionDigits: minDecimal,
-    maximumFractionDigits: 2,
+    maximumFractionDigits: maxDecimal,
     useGrouping: true,
   };
   const formattedNumber = num.toLocaleString(undefined, options);

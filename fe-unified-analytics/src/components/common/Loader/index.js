@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import Icon from "../Icon"
 
-const Loader = ({ size = 'small' }) => {
+const Loader = ({ size = 'small', ...props }) => {
     const pixelCount = useMemo(() => {
         switch (size) {
             case 'small':
@@ -16,7 +16,7 @@ const Loader = ({ size = 'small' }) => {
     }, [size]);
 
     return (
-        <Icon name="loader" height={pixelCount} width={pixelCount} alt="loader" />
+        <Icon name="loader" height={pixelCount} width={pixelCount} alt="loader" {...props} />
     );
 }
 

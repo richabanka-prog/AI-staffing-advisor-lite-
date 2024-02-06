@@ -99,6 +99,10 @@ looker.plugins.visualizations.add({
 
     console.log("filtered data job compensation compare >>>>>>", filteredData);
 
+    const uiConfig = queryResponse.applied_filters?.["inbound_norm_jobs.pixel_config"]?.value;
+  
+    console.log("uiConfig in job compensation compare", uiConfig);    
+
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
@@ -108,6 +112,7 @@ looker.plugins.visualizations.add({
           data={filteredData}
           config={configs}
           filters={filters}
+          uiConfig={uiConfig}
         />
       </div>,
       this._textElement

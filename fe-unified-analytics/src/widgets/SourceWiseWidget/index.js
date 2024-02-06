@@ -27,7 +27,6 @@ import { DASHBOARD_MAP, DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: "0",
-  right: 0,
   maxHeight: "50vh",
   minWidth: "10rem",
   overflow: "hidden scroll",
@@ -118,9 +117,9 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
             options={config?.options}
             selected={filter}
             onChange={onFilterChange}
-            customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+            customOptionsContainerStyle={uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? CUSTOM_OPTIONS_CONTAINER_STYLE : {...CUSTOM_OPTIONS_CONTAINER_STYLE, right: 0}}
             customOptionStyle={CUSTOM_OPTION_STYLE}
-            dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
+            dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? DROPDOWN_BUTTON_STYLE : {}}
           />
         )}
         <LegendsContainer screenWidth={uiConfig?.width}>
@@ -147,7 +146,7 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
               }}
               onClick={() => {
                 if (!isViewMoreDisabled) {
-                  onViewMore(DASHBOARD_MAP.sourceWise.dashboardKey);
+                  onViewMore(DASHBOARD_MAP.sourceWise.dashboardKey, uiConfig);
                 }
               }}
             >

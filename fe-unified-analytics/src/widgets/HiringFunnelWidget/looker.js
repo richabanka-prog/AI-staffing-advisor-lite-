@@ -4,8 +4,8 @@ import HiringFunnelWidget from '.';
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
-import { HIRING_FUNNEL_CONFIG_HOME, HIRING_FUNNEL_CONFIG_VIEW_MORE } from '../../constants/AppConstants';
-import { onViewMore } from '../../Filters';
+import { DEVICE_SIZES_PX, HIRING_FUNNEL_CONFIG_HOME, HIRING_FUNNEL_CONFIG_VIEW_MORE } from '../../constants/AppConstants';
+import { onViewMore, onViewMoreLink } from '../../Filters';
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -93,17 +93,19 @@ looker.plugins.visualizations.add({
 
     console.log("sortOrder in hiring funnel", sortOrder);
 
-    const uiConfig = null;
-        // queryResponse.applied_filters?.["hiring_funnel.pixel_config"]?.value;
+    const uiConfig = queryResponse.applied_filters?.["hiring_funnel.pixel_config"]?.value;
   
     console.log("uiConfig in hiring funnel", uiConfig);    
+
+    const onViewMoreFunc =
+    uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: '100%' }}>
         <FontStyles />
         <GlobalStyle />
-        <HiringFunnelWidget data={data} config={configs} sortOrder={sortOrder} uiConfig={uiConfig} onViewMore={onViewMore} />
+        <HiringFunnelWidget data={data} config={configs} sortOrder={sortOrder} uiConfig={uiConfig} onViewMore={onViewMoreFunc} />
       </div>,
       this._textElement
     );

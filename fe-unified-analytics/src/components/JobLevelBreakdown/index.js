@@ -269,7 +269,12 @@ const JobLevelBreakdown = ({
       />
       <ReportContainer>
         <ReportHeader>
-          <SearchBox placeholder="Search jobs with title/req id" value={searchText} onChange={setSearchText} />
+          <SearchBox
+            placeholder="Search jobs with title/req id"
+            value={searchText}
+            className="Job-breakdown__SearchBox"
+            onChange={setSearchText}
+          />
           <Button onClick={() => {
             toggleColumnSelection(!isColumnSelectionOpen)
           }}

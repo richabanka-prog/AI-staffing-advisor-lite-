@@ -5,7 +5,6 @@ import {
   refreshAndRefetchAccessToken,
   saveLookerAccessToken,
 } from "./authHelper";
-import { MOJO_API_URL } from "../constants/ApiRoutes";
 
 const REFRESH_TOKEN = "refreshToken";
 const ACCESS_TOKEN = "accessToken";
@@ -64,13 +63,18 @@ export const publisherManagementClient = axios.create({
   },
 });
 
+export const jobLocationServiceClient = axios.create({
+  baseURL: "/job-scoring-service/v1",
+  headers: {
+    accessToken: localStorage.getItem(ACCESS_TOKEN),
+  },
+});
+
 userClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response && error.response.status === 401) {
+    if (error.response && error.response.status) {
       logoutAndInvalidate();
-    } else if (error.response && error.response.status) {
-      window.location.href = window.location.origin + "/error";
     }
     return Promise.reject(error);
   }

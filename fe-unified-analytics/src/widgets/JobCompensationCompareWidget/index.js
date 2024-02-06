@@ -27,15 +27,16 @@ const JobCompensationCompareWidget = ({
   data: jobCompensationCompareData,
   config,
   filters,
+  uiConfig
 }) => {
   
   const chartOptions = useMemo(() => {
     if (!!jobCompensationCompareData?.length) {
-      const options = constructChartOptions(jobCompensationCompareData, config);
+      const options = constructChartOptions(jobCompensationCompareData, config, uiConfig);
       return options;
     }
     return null;
-  }, [config, jobCompensationCompareData]);
+  }, [config, jobCompensationCompareData, uiConfig]);
 
   return (
     <JobCompensationCompareContainer>
@@ -57,7 +58,7 @@ const JobCompensationCompareWidget = ({
         <HighchartsReact highcharts={Highcharts} options={chartOptions} immutable />
       )}
       {!!chartOptions && (
-        <LegendsContainer>
+        <LegendsContainer screenWidth={uiConfig?.width}>
           {config?.dataColumns.map(({ name, color }) => (
             <span className="legend-div">
               <span
