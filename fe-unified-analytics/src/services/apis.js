@@ -6,7 +6,8 @@ import {
   lookerApiClient,
   LOOKER_ACCESS_TOKEN,
   jobsClient,
-  publisherManagementClient
+  publisherManagementClient,
+  jobLocationServiceClient
 } from "../helpers/axiosClient";
 
 export const getAccessToken = (payload) => {
@@ -29,6 +30,14 @@ export const getLookerEmbeddedURL = (params) => {
 
 export const getLookerAccessToken = () => {
   return unifiedAnalyticsClient.get("/token", {
+    headers: {
+      accessToken: localStorage.getItem("accessToken"),
+    },
+  });
+}
+
+export const getAdditionalDashboards = () => {
+  return unifiedAnalyticsClient.get("/additional-dashboards", {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
@@ -131,5 +140,13 @@ export const getPublisherSuggestions = (params) => {
       accessToken: localStorage.getItem("accessToken"),
     },
     params
+  });
+};
+
+export const getJobScore = (clientId, jobId) => {
+  return jobLocationServiceClient.get(`/client/${clientId}/job/${jobId}`, {
+    headers: {
+      accessToken: localStorage.getItem("accessToken"),
+    },
   });
 };

@@ -81,8 +81,7 @@ looker.plugins.visualizations.add({
     }
     console.log("filters in performance widget", filters);
 
-    const uiConfig = null;
-    // queryResponse.applied_filters?.["view_combined_event.pixel_config"]?.value;
+    const uiConfig = queryResponse.applied_filters?.["view_combined_event.pixel_config"]?.value;
 
     console.log("uiConfig in performance widget", uiConfig);    
 

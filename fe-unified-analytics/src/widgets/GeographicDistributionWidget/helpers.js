@@ -87,7 +87,8 @@ export const constructDemographicChart = async (
   hcTargetKey,
   hcValueKey,
   isNormalWidget,
-  uiConfig
+  uiConfig,
+  config
 ) => {
   const isValid =
     !!data?.length &&
@@ -135,13 +136,18 @@ export const constructDemographicChart = async (
     return CURRENCY_KEYS.DOLLAR;
   })();
 
-  const getColorAxisConfig = (uiConfig) => {
+  const getColorAxisConfig = () => {
     if (isNormalWidget) {
       return {
         align:
+          !config?.viewMore &&
           !!uiConfig &&
           !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.TABLET
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE
+            ? "center"
+            : !!uiConfig &&
+              !!uiConfig.width &&
+              uiConfig.width < DEVICE_SIZES_PX.MOBILE
             ? "center"
             : "left",
         x: -22,
@@ -149,9 +155,15 @@ export const constructDemographicChart = async (
     }
     return {
       align:
+        !config?.viewMore &&
         !!uiConfig &&
         !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.TABLET
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          ? "center"
+          : !!uiConfig &&
+            !!uiConfig.width &&
+            uiConfig.width < DEVICE_SIZES_PX.MOBILE &&
+            !!config?.viewMore
           ? "center"
           : "left",
     };
@@ -161,9 +173,14 @@ export const constructDemographicChart = async (
     chart: {
       map: mapData,
       height:
+        !config?.viewMore &&
         !!uiConfig &&
         !!uiConfig.width &&
         uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          ? 280
+          : !!uiConfig &&
+            !!uiConfig.width &&
+            uiConfig.width < DEVICE_SIZES_PX.MOBILE
           ? 190
           : !!uiConfig &&
             !!uiConfig.width &&
@@ -203,7 +220,7 @@ export const constructDemographicChart = async (
       floating: true,
       verticalAlign: "bottom",
       y: 0,
-      ...getColorAxisConfig(uiConfig),
+      ...getColorAxisConfig(),
     },
 
     tooltip: {

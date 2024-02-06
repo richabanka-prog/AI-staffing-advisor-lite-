@@ -4,8 +4,14 @@ import { Table as TableStyles } from "./styles";
 
 import EmptyText from "../EmptyText";
 
-const Table = ({ data, columns, fillEmptyRows = false, maxRows = 10 }) => (
-  <TableStyles>
+const Table = ({
+  data,
+  columns,
+  fillEmptyRows = false,
+  maxRows = 10,
+  className
+}) => (
+  <TableStyles className={className}>
     <table>
       <thead>
         <tr>

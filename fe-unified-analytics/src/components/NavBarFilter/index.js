@@ -621,7 +621,7 @@ const NavBarFilter = ({
             </DropdownSearch>
             <DropdownOptionsContainer>
               <BreadCrumbContainer>
-                {!!selectedAgencyOption.id && (
+                {!!selectedAgencyOption?.id && (
                   <Icon
                     name="arrow-left"
                     onClick={handleBackStage}

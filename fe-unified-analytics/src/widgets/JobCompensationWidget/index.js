@@ -23,6 +23,7 @@ import Title from "../../components/common/Title";
 import EmptyText from "../../components/common/EmptyText";
 import DetailedInsights from "../../components/common/DetailedInsights";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../utils/helpers";
+import { DASHBOARD_MAP } from "../../constants/AppConstants";
 
 HighchartsAccessibility(Highcharts);
 HighchartsSankey(Highcharts);
@@ -69,10 +70,7 @@ const JobCompensation = ({ data, config, onViewMore, uiConfig }) => {
           <Link
             screenWidth={uiConfig?.width}
             onClick={() =>
-              onViewMore({
-                route: config?.viewMoreLink,
-                title: "Job Compensation",
-              })
+              onViewMore(DASHBOARD_MAP?.jobCompensation?.dashboardKey, uiConfig)
             }
           >
             <DetailedInsights />

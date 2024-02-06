@@ -39,9 +39,9 @@ const CUSTOM_OPTION_STYLE = {
 };
 
 const DROPDOWN_BUTTON_STYLE = {
-  width: '100%',
-  marginTop: '1rem',
-}
+  width: "100%",
+  marginTop: "1rem",
+};
 
 const getInitialDropdownOptions = (data, config) => {
   if (!data) {
@@ -123,7 +123,8 @@ const PublisherAnalysisWidget = ({
           parsedData,
           valueKey2,
           currencyKey,
-          uiConfig
+          uiConfig,
+          config
         );
         const legends = getLegends(
           data,
@@ -133,6 +134,7 @@ const PublisherAnalysisWidget = ({
           config
         );
         const options = constructChart(
+          config,
           parsedData,
           display1,
           display2,
@@ -153,6 +155,7 @@ const PublisherAnalysisWidget = ({
         const parsedData = parseData(data, valueKey1);
 
         const options = constructChart(
+          config,
           parsedData,
           display1,
           display2,
@@ -166,7 +169,8 @@ const PublisherAnalysisWidget = ({
           parsedData,
           valueKey2,
           currencyKey,
-          uiConfig
+          uiConfig,
+          config
         );
         const legends = getLegends(
           data,
@@ -189,7 +193,11 @@ const PublisherAnalysisWidget = ({
     uiConfig,
   ]);
 
-  const getTrimmedText = useCallback((text) => {
+  const getTrimmedText = useCallback((config, text) => {
+    if (!config?.viewMore) {
+      return text;
+    }
+
     if (text) {
       return text.length > 20 ? `${text.substring(0, 20).trim()}...` : text;
     }
@@ -212,7 +220,11 @@ const PublisherAnalysisWidget = ({
                   onChange={(option) => setCompareOption(option)}
                   customOptionStyle={CUSTOM_OPTION_STYLE}
                   className="Publisher__dropdown"
-                  dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
+                  dropdownButtonStyle={
+                    uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                      ? DROPDOWN_BUTTON_STYLE
+                      : {}
+                  }
                 />
               )}
             </Filters>
@@ -235,7 +247,17 @@ const PublisherAnalysisWidget = ({
                     }
                     customOptionStyle={CUSTOM_OPTION_STYLE}
                     className="Initial__dropdown"
-                    dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
+                    dropdownButtonStyle={
+                      uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                        ? DROPDOWN_BUTTON_STYLE
+                        : {}
+                    }
+                    style={
+                      !config.viewMore &&
+                      uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                        ? { zIndex: 3 }
+                        : {}
+                    }
                   />
                 )}
                 {!!config?.optionSelection && !!chartOptions?.options && (
@@ -247,7 +269,11 @@ const PublisherAnalysisWidget = ({
                     onChange={(option) => setCompareOption(option)}
                     customOptionStyle={CUSTOM_OPTION_STYLE}
                     className="Publisher__dropdown"
-                    dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
+                    dropdownButtonStyle={
+                      uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                        ? DROPDOWN_BUTTON_STYLE
+                        : {}
+                    }
                   />
                 )}
               </Filters>
@@ -257,7 +283,10 @@ const PublisherAnalysisWidget = ({
             <Link
               screenWidth={uiConfig?.width}
               onClick={() =>
-                onViewMore(DASHBOARD_MAP[config?.viewMoreDbKey]?.dashboardKey)
+                onViewMore(
+                  DASHBOARD_MAP[config?.viewMoreDbKey]?.dashboardKey,
+                  uiConfig
+                )
               }
             >
               <DetailedInsights />
@@ -270,14 +299,24 @@ const PublisherAnalysisWidget = ({
           </EmptyContainer>
         )}
       </TextContainer>
-      <ChartContainer screenWidth={uiConfig?.width}>
-        <LegendsContainer screenWidth={uiConfig?.width}>
+      <ChartContainer
+        screenWidth={uiConfig?.width}
+        isViewMore={!config?.viewMore}
+      >
+        <LegendsContainer
+          screenWidth={uiConfig?.width}
+          isViewMore={!config?.viewMore}
+        >
           {chartOptions?.options &&
             chartOptions?.legends?.map((legend) => (
-              <LegendContainer key={legend.name}>
+              <LegendContainer
+                key={legend.name}
+                screenWidth={uiConfig?.width}
+                isViewMore={!config?.viewMore}
+              >
                 <Legend color={legend.color} />
                 <Tooltip text={legend.name}>
-                  <Text>{getTrimmedText(legend.name)}</Text>
+                  <Text>{getTrimmedText(config, legend.name)}</Text>
                 </Tooltip>
               </LegendContainer>
             ))}
