@@ -1,17 +1,5 @@
-import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants"
-import {
-  CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS,
-  CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS,
-  CAMPAIGN_PERFORMANCE_VIEW,
-  CAMPAIGN_REPORT_TITLE,
-  INIT_CAMPAIGN_FIELDS,
-  INIT_JOB_PERFORMANCE_FIELDS,
-  JOB_PERFORMANCE_COLUMN_DEFAULTS,
-  JOB_PERFORMANCE_GLOBAL_FILTERS,
-  JOB_PERFORMANCE_VIEW,
-  JOB_SPONSORSHIP_REPORT_TITLE,
-  UNIFIED_ANALYTICS_REPORT_MODEL
-} from "../../constants/ReportsConstants";
+import { UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants"
+import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants";
 
 const PAGE_TYPE = {
   AGENCY_SUMMARY: "AGENCY_SUMMARY",
@@ -24,9 +12,6 @@ export const JOB_OPTIONS = [
   { id: 1, title: "View jobs", icon: "link" },
   { id: 2, title: "View job group insights", icon: "link" }
 ]
-
-const CAMPAIGN_ADDITIONAL_FIELDS = ["entity_performance.currency"]
-const JOB_ADDITIONAL_FIELDS = ["job_performance.currency", "job_performance.job_id"]
 
 export const getEntityCountPayload = (entityDataObj) => {
   const nonEmptyEntities = Object.keys(entityDataObj).filter(

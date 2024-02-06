@@ -37,7 +37,7 @@ export const HeaderContainer = styled.div`
 
   ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       display: block;
     `}
@@ -49,7 +49,7 @@ export const Filters = styled.div`
 
   ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       display: block;
     `}
@@ -67,12 +67,21 @@ export const ChartContainer = styled.div`
 
   ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    props.isViewMore &&
     css`
-      flex-direction: column-reverse;
-      margin-top: 2rem;
+      margin-top: 1rem;
+    `}
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    !props.isViewMore &&
+    css`
+      margin-top: 1rem;
     `}
 `;
+
 export const Circle = styled.div`
   position: absolute;
   left: 0;
@@ -109,10 +118,17 @@ export const LegendsContainer = styled.div`
 
   ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
-      flex-wrap: wrap;
-      flex-direction: row;
+      flex-direction: column;
+    `}
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    props.isViewMore &&
+    css`
+      gap: 0;
     `}
 `;
 export const LegendContainer = styled.div`
@@ -144,12 +160,12 @@ export const Link = styled.a`
 
   ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       left: 50%;
       transform: translate(-50%, -50%);
       right: 50%;
       width: max-content;
-      bottom: 0.1rem;
+      bottom: -0.6rem;
     `}
 `;

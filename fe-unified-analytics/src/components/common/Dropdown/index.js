@@ -20,7 +20,8 @@ const Dropdown = ({
   displayFormatter = (value) => value,
   customOptionsContainerStyle = {},
   customOptionStyle = {},
-  dropdownButtonStyle = {}
+  dropdownButtonStyle = {},
+  style,
 }) => {
   const [isDropdownActive, toggleDropdown] = useState(false);
   const wrapperRef = useRef(null);
@@ -48,7 +49,7 @@ const Dropdown = ({
   });
 
   return (
-    <DropdownContainer className={className ? className : ""} ref={wrapperRef}>
+    <DropdownContainer className={className ? className : ""} ref={wrapperRef} style={style}>
       {showSelected && (
         <Button
           active={isDropdownActive}

@@ -17,6 +17,7 @@ export const StyledModalContainer = styled.div`
 export const StyledModalContent = styled.div`
   padding: 1rem 1rem 0.5rem;
   background-color: #F9FAFB;
+  height: 95%;
 `;
 
 export const StyledBackdrop = styled.div`

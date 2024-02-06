@@ -40,7 +40,7 @@ export const Link = styled.a`
 
   ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       left: 50%;
       transform: translate(-50%, -50%);

@@ -38,6 +38,7 @@ export const HamburgerMenuContainer = styled.span`
 
   // @media screen and ${devices.tablet} {
   //   display: block;
-  //   z-index: 2;
+  //   z-index: 3;
+  //   cursor: pointer;
   // }
 `;

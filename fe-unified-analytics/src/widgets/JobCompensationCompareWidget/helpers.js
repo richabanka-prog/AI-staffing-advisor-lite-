@@ -1,5 +1,6 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 export const ENTITY_PLURAL = {
   Category: "categories",
@@ -9,17 +10,6 @@ export const ENTITY_PLURAL = {
   Campaign: "campaigns",
   "Job group": "job groups",
 };
-
-const truncateDecimals = (number, maxDecimalPlaces) =>
-  parseFloat(
-    number
-      .toString()
-      .split(".")
-      .map((part, index) =>
-        index === 1 ? part.substring(0, maxDecimalPlaces) : part
-      )
-      .join(".")
-  );
 
 const getRangeData = (key, jobCompensationCompareData) =>
   key ? jobCompensationCompareData.map((obj) => obj[key]?.value) : [];
@@ -33,13 +23,22 @@ const getSeries = (config, jobCompensationCompareData) => {
   return series;
 };
 
-export const constructChartOptions = (jobCompensationCompareData, config) => {
+export const constructChartOptions = (
+  jobCompensationCompareData,
+  config,
+  uiConfig
+) => {
   return {
     chart: {
       type: "column",
       panning: true,
       zoomType: "x",
-      height: 280,
+      height:
+        !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          ? 180
+          : 280,
     },
     title: null,
     credits: {

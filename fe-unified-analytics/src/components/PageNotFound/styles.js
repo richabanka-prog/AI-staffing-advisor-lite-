@@ -26,7 +26,7 @@ export const PageNotFoundContainer = styled.div`
     color: #475467;
     font-size: 1.3rem;
     font-weight: 400;
-    max-width: 768px;
+    max-width: 736px;
     line-height: 2rem;
   }
 

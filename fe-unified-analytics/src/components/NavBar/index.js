@@ -24,6 +24,7 @@ const NavBar = ({
   exchangeVisibility,
   setIsHamburgerMenuOpen,
   isHamburgerMenuOpen,
+  isNavbarFilterVisible
 }) => {
   const handleHamburgerClick = (event) => {
     event.preventDefault();
@@ -57,7 +58,7 @@ const NavBar = ({
         <Logo name="ua" />
         <Title>Analytics</Title>
       </LogoContainer>
-      {!!hierarchyData ? (
+      {!!isNavbarFilterVisible ? (
         <NavBarFilter
           hierarchyData={hierarchyData}
           lookerFilter={lookerFilter}

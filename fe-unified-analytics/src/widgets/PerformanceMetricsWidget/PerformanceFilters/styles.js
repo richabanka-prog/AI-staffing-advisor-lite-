@@ -6,6 +6,16 @@ export const PerformanceFiltersContainer = styled.div`
   border: 1px solid #cbd5e0;
   margin-left: 2rem;
   margin-right: 1rem;
+  overflow-x: scroll;
+
+  @media only screen and (max-width: 736px) {
+    width: 100%;
+    margin-left: 0;
+    border: none;
+    margin-right: 0;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
 `;
 export const Filter = styled.div`
   padding: 0.5rem 1rem;
@@ -19,6 +29,12 @@ export const Filter = styled.div`
 
   &:last-child {
     border-right: none;
+  }
+
+  @media only screen and (max-width: 736px) {
+    border: 1px solid #cbd5e0;
+    border-radius: 0.3rem;
+    white-space: nowrap; 
   }
 `;
 export const Text = styled.span`

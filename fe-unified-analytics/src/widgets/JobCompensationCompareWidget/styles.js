@@ -1,4 +1,5 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
+import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 export const JobCompensationCompareContainer = styled.div`
   background: #ffffff;
@@ -42,6 +43,19 @@ export const LegendsContainer = styled.div`
     font-style: normal;
     font-weight: 400;
   }
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    css`
+      flex-wrap: wrap;
+
+      .legend-div {
+        width: 50%;
+        justify-content: center;
+        margin-right: 0rem;
+      }
+    `}
 `;
 
 export const SubText = styled.p`
@@ -49,6 +63,6 @@ export const SubText = styled.p`
   font-size: 1rem;
   font-style: normal;
   font-weight: 400;
-  line-height: 20px; 
-  margin-top: 0.6rem
+  line-height: 20px;
+  margin-top: 0.6rem;
 `;

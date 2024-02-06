@@ -12,7 +12,7 @@ export const MainContentContainer = styled.div`
     width: calc(100% + 3rem);
     margin: 0 1.5rem 0 -1.5rem;
 
-    // @media screen and ${devices.tablet} {
+    // @media screen and ${devices.mobile} {
     //   width: 100%;
     //   margin: 0 0.75rem 0 0;
     // }
