@@ -5,6 +5,7 @@ import { differenceInDays, format, subDays } from "date-fns";
 import { Legend, LegendContainer, DateRangeString, PeriodFilterString } from "./styles"
 
 import ChartTooltip from "../../components/common/ChartTooltip";
+import Dropdown from "../../components/common/Dropdown";
 
 import {
   getFormattedDate,

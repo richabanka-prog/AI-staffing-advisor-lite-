@@ -7,6 +7,7 @@ export const TrendsAnalysisContainer = styled.div`
   grid-area: seven;
   max-height: 500px;
   border-radius: 0.5rem;
+  margin: 3rem;
 `;
 
 export const EmptyContainer = styled.div`
@@ -101,9 +102,9 @@ export const Legend = styled.span`
     background-color: #249e97;
 
     ${(props) =>
-      !!props.screenWidth &&
-      props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-      css`
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
         margin-left: 0;
         width: 0.8rem;
       `}
