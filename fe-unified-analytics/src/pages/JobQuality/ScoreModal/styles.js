@@ -93,7 +93,7 @@ export const Button = styled.button`
   font-weight: 500;
   border-radius: 0.3rem;
   border: none;
-  cursor: pointer;
+  cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
   justify-self: center;
   margin-top: 2rem;
 `

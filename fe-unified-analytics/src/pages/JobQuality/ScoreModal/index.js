@@ -145,7 +145,7 @@ const ScoreModal = ({
           </TextContainer>
           {
             currentStage > 3 && (
-              <Button onClick={handleJobExpand}>
+              <Button onClick={handleJobExpand} disabled={!jobScore?.["originalJobOverallScore"]}>
                 View job details
               </Button>
             )

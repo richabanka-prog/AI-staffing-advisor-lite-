@@ -74,7 +74,7 @@ const JobQualityWidget = ({
             {
               config?.showSubtitle && <ScoreTitle>Overall score</ScoreTitle>
             }
-            <GaugeChart value={getOriginalScore(data?.[0], config)} />
+            <GaugeChart value={getOriginalScore(data?.[0], config)} width={uiConfig?.width} />
             <ScoreComparisonBanner>
               <Icon name="scoreProgressBar" width="100%" alt="Score scale" />
               <Labels>
