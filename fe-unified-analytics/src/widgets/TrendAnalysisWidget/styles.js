@@ -7,6 +7,7 @@ export const TrendsAnalysisContainer = styled.div`
   grid-area: seven;
   max-height: 500px;
   border-radius: 0.5rem;
+  margin: 3rem;
 `;
 
 export const EmptyContainer = styled.div`
@@ -95,12 +96,6 @@ export const Legend = styled.span`
       display: block;
     `}
   
-  div {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
   div {
     display: flex;
     align-items: center;
