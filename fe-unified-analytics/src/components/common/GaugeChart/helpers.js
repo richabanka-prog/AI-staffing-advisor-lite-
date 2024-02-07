@@ -3,8 +3,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 
 import { LabelText, ScoreText, TextContainer } from "./styles";
 
-import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
-
 export const constructChart = (value, width) => {
   const tickColor = (() => {
     if (value <= 60) return "#D76A66"
@@ -20,7 +18,7 @@ export const constructChart = (value, width) => {
       plotBorderWidth: 0,
       plotShadow: false,
       height: 180,
-      ...(width <= DEVICE_SIZES_PX.MOBILE && {
+      ...(!!width && {
         height: 140,
         spacingBottom: 0,
         spacingTop: 0
