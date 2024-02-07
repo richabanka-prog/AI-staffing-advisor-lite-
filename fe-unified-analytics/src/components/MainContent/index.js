@@ -28,7 +28,7 @@ const getAdvancedFilterOptions = (showPublisherFilter) => [
   },
 ];
 
-const COMPANY_FILTER = { name: "Job company", enabled: true, field: "jobCompany" }
+const COMPANY_FILTER = { name: "Job Company", enabled: true, field: "jobCompany" }
 
 const getJobFields = () => [
   ...JOB_DIMENSION_OPTIONS_HOME.flatMap((item) => item.options).map((item) => ({

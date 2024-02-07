@@ -119,7 +119,7 @@ const ScoreModal = ({
           {
             currentStage <= 3
               ? <Fade in={inProp} assetName={getAssetName()} />
-              : <ScoreText>{`${parseInt(jobScore?.["originalJobOverallScore"] * 100)}%`}</ScoreText>
+              : <ScoreText>{!!jobScore?.["originalJobOverallScore"] ? `${parseInt(jobScore["originalJobOverallScore"] * 100)}%` : "N/A"}</ScoreText>
           }
           {
             currentStage <= 3 && <ScoreProgressBar stage={currentStage} value={progressValue} />
