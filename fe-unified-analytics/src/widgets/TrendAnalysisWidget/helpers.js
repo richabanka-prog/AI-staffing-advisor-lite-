@@ -5,6 +5,7 @@ import { differenceInDays, format, subDays } from "date-fns";
 import { Legend, LegendContainer, DateRangeString } from "./styles"
 
 import ChartTooltip from "../../components/common/ChartTooltip";
+import Dropdown from "../../components/common/Dropdown";
 
 import {
   getFormattedDate,
@@ -166,7 +167,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
     xAxis: {
       categories: dates,
       labels: {
-        step: !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE ? 7 :  Math.ceil(dates.length / 15), // show max 15 labels on x axis
+        step: !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE ? 7 : Math.ceil(dates.length / 15), // show max 15 labels on x axis
         allowOverlap: true,
         style: {
           color: "#777777",
