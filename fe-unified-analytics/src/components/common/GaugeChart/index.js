@@ -16,6 +16,7 @@ const GaugeChart = ({ value, width }) => {
     if (!value) return null
 
     const options = constructChart(parseInt(value.split("%")[0]), width)
+    console.log("guage options", options, width)
     return options
   }, [value])
 
