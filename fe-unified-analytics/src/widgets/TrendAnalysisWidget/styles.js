@@ -7,6 +7,7 @@ export const TrendsAnalysisContainer = styled.div`
   grid-area: seven;
   max-height: 500px;
   border-radius: 0.5rem;
+  margin: 3rem;
 `;
 
 export const EmptyContainer = styled.div`
@@ -32,7 +33,8 @@ export const TextContainer = styled.div`
 export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
-  padding: 0.4rem 0rem 1rem;
+  padding: 0.4rem 1rem 1rem 0;
+  justify-content: space-between;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -90,6 +92,12 @@ export const Legend = styled.span`
     css`
       display: block;
     `}
+  
+  div {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
 
   .l1 {
     width: 0.8rem;

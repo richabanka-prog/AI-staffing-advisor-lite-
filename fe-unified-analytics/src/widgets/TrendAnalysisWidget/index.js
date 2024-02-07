@@ -12,6 +12,7 @@ import {
   getDayDifference,
   getCurrentDateLegend,
   getCompareDateLegend,
+  getPeriodCompareLegend,
 } from "./helpers";
 import {
   TrendsAnalysisContainer,
@@ -31,10 +32,15 @@ const DROPDOWN_BUTTON_STYLE = {
 
 const TrendAnalysis = ({ data, config, filters, uiConfig }) => {
   const [trendAnalysisOption, setTrendAnalysisOption] = useState(null);
+  const [periodOption, setPeriodOption] = useState(null);
 
   const onMetricChange = (option) => {
     setTrendAnalysisOption(option);
   };
+
+  const onPeriodChange = (option) => {
+    setPeriodOption(option)
+  }
 
   const chartOptions = useMemo(() => {
     if (data?.length && trendAnalysisOption?.key && !!config) {

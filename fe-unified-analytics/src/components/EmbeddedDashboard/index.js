@@ -51,6 +51,7 @@ const EmbeddedDashboard = ({
       LookerEmbedSDK.createDashboardWithUrl(embedURL)
         .appendTo(document.getElementById(id))
         .withClassName("embeddedDashboard")
+        // .withApiHost
         .on("dashboard:run:start", () => {
           console.log("Dashboard run started");
           updateStatus("#dashboard-state", "Running");

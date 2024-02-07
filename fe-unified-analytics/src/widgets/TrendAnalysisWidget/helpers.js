@@ -5,6 +5,7 @@ import { differenceInDays, format, subDays } from "date-fns";
 import { Legend, LegendContainer } from "./styles"
 
 import ChartTooltip from "../../components/common/ChartTooltip";
+import Dropdown from "../../components/common/Dropdown";
 
 import {
   getFormattedDate,
@@ -36,33 +37,37 @@ export const getDayDifference = (dateFilter) => {
   return diff;
 }
 
-const getPeriodCompareLegend = (dateFilter) => {
-  let periodString = "";
-  let dateFilterStr = "";
-  if (!!dateFilter) {
-    if (dateFilter === "this month to day") {
-      const option = DATE_OPTIONS.find((item) => item.key === "this month");
-      dateFilterStr = option.getDateFilterString();
-    } else {
-      dateFilterStr = dateFilter;
-    }
-    const [d1, d2] = dateFilterStr.split(" to ");
-    const date1 = new Date(d1.split(" ")[0]);
-    const date2 = new Date(d2.split(" ")[0]);
-    const diff = differenceInDays(date2, date1) + 1;
-    const start = subDays(date1, diff);
-    const end = subDays(date2, diff);
-    periodString = `${format(start, "dd MMM")} - ${format(
-      end,
-      "dd MMM"
-    )}, ${end.getFullYear()}`;
-  }
+export const getPeriodCompareLegend = (dateFilter) => {
+  // let periodString = "";
+  // let dateFilterStr = "";
+  // if (!!dateFilter) {
+  //   if (dateFilter === "this month to day") {
+  //     const option = DATE_OPTIONS.find((item) => item.key === "this month");
+  //     dateFilterStr = option.getDateFilterString();
+  //   } else {
+  //     dateFilterStr = dateFilter;
+  //   }
+  //   const [d1, d2] = dateFilterStr.split(" to ");
+  //   const date1 = new Date(d1.split(" ")[0]);
+  //   const date2 = new Date(d2.split(" ")[0]);
+  //   const diff = differenceInDays(date2, date1) + 1;
+  //   const start = subDays(date1, diff);
+  //   const end = subDays(date2, diff);
+  //   periodString = `${format(start, "dd MMM")} - ${format(
+  //     end,
+  //     "dd MMM"
+  //   )}, ${end.getFullYear()}`;
+  // }
+  console.log("period compare", dateFilter)
+  // const periodString = dateFilter.split("(")[0]
+  // console.log("period compare w", periodString)
 
   return (
     <Legend>
       <div>
         <span className="l1" />
-        Compare : Preceeding period {periodString}
+        {/* Compare : Preceeding period {periodString} */}
+        {dateFilter}
       </div>
     </Legend>
   );
@@ -95,15 +100,28 @@ export const getCurrentDateLegend = (filters, uiConfig) => {
   return null
 }
 
-export const getCompareDateLegend = (filters, uiConfig) => {
+export const getCompareDateLegend = (options, filters, uiConfig) => {
   if (!!filters?.date) {
     return (
-      <Legend screenWidth={uiConfig?.width}>
-        <LegendContainer>
-          <span className="l1" />
-          <span>{getPeriodCompareLegend(filters?.date)}</span>
-        </LegendContainer>
-      </Legend>
+      // <Legend screenWidth={uiConfig?.width}>
+      //   <LegendContainer>
+      //     <span className="l1" />
+      //     <span>{getPeriodCompareLegend(filters?.date)}</span>
+      //   </LegendContainer>
+      // </Legend>
+      <Dropdown
+        options={options}
+        idKey="key"
+        valueKey="display"
+        displayFormatter={getPeriodCompareLegend}
+      // selected={trendAnalysisOption}
+      // onChange={onMetricChange}
+      // dropdownButtonStyle={
+      //   uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+      //     ? DROPDOWN_BUTTON_STYLE
+      //     : {}
+      // }
+      />
     );
   }
 }
