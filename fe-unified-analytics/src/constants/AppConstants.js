@@ -27,6 +27,8 @@ export const formatDate = (date, type) => {
     }`;
 };
 
+export const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
+
 export const PERFORMANCE_METRICS_FILTERS = {
   mainDashboardFilter: "Clients",
   options: [

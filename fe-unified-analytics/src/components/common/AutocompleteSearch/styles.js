@@ -68,3 +68,11 @@ export const FilterName = styled.div`
   color: #252F3F;
   cursor: pointer;
 `
+export const Banner = styled.div`
+  border: 1px solid #EDF2F7;
+  background-color: #F7FAFC;
+  padding: 0.8rem;
+  color: #6B7280;
+  font-weight: 400;
+  font-size: 0.7rem;
+`

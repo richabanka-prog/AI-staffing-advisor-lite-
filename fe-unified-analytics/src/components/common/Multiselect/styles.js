@@ -89,6 +89,11 @@ export const Submit = styled.span`
   font-weight: 500;
   color: #3F51B5;
 `
-
-
-
+export const Banner = styled.div`
+  border: 1px solid #EDF2F7;
+  background-color: #F7FAFC;
+  padding: 0.8rem;
+  color: #6B7280;
+  font-weight: 400;
+  font-size: 0.7rem;
+`

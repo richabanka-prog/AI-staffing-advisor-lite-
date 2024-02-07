@@ -10,12 +10,14 @@ import {
   Footer,
   Submit,
   Header,
-  Title
+  Title,
+  Banner
 } from "./styles";
 
 import Icon from '../Icon'
 import Checkbox from '../Checkbox'
 import Tooltip from "../Tooltip";
+import { PUBLISHER_FILTERS } from "../../../constants/AppConstants";
 
 const MultiSelect = ({
   options,
@@ -109,6 +111,13 @@ const MultiSelect = ({
           )}
         </Options>
       </Body>
+      {
+        PUBLISHER_FILTERS.includes(title) && (
+          <Banner>
+            <strong>Note</strong> : Sponsored job count will not be impacted with this filter
+          </Banner>
+        )
+      }
       <Footer disabled={!selectedOptions.length} onClick={!!selectedOptions.length ? handleSubmit : null}>
         <Tooltip text={!selectedOptions.length ? "Select atleast 1 option" : ""}>
           <Submit>DONE</Submit>
