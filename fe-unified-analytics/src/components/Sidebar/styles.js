@@ -24,6 +24,7 @@ export const SidebarContainer = styled.div`
 
 export const LinkContainer = styled.div`
   position: relative;
+  cursor: pointer;
 `;
 
 export const DropdownDiv = styled.div`
