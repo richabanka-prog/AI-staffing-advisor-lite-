@@ -14,6 +14,7 @@ export const AnalyticsContainer = styled.div`
 
     @media screen and ${devices.tablet} {
       width: 100%;
+      height: calc(100vh - 19rem);
       margin: 0 0.75rem 0 0;
     }
   }

@@ -54,7 +54,7 @@ export const ViewMoreContainer = styled.div`
   }
 
   @media only screen and (max-width: 736px) {
-    height: 100vh;
+    height: calc(100vh - 11rem);
     display: block;
   }
 `;
@@ -158,6 +158,7 @@ export const DropdownButton = styled.button`
   border: 1px solid var(--Neutral-300, #e2e6f1);
   background: var(--White, #fff);
   width: 100%;
+  cursor: pointer;
 `;
 
 export const DropdownButtonTitle = styled.span`

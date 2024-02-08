@@ -181,12 +181,14 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
                 {!!config?.optionSelection ? "Plot ratio" : ratioText}
               </Label>
             )}
-            {!config?.viewMore && !!data?.length && (
-              <Label screenWidth={uiConfig?.width}>
-                Zoom in the chart by dragging in the plot area. Hold down shift
-                key to pan
-              </Label>
-            )}
+            {!config?.viewMore &&
+              !!data?.length &&
+              uiConfig?.width > DEVICE_SIZES_PX.MOBILE && (
+                <Label screenWidth={uiConfig?.width}>
+                  Zoom in the chart by dragging in the plot area. Hold down
+                  shift key to pan
+                </Label>
+              )}
           </CompareInnerContainer>
           {!!config?.viewMore && !!chartOptions && !!data?.length && (
             <Link

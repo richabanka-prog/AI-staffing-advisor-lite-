@@ -146,6 +146,18 @@ export const Text = styled.span`
   font-size: 0.9rem;
   font-weight: 400;
   color: #6b7280;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      word-break: break-all;
+    `}
 `;
 export const Link = styled.a`
   color: #283593;
