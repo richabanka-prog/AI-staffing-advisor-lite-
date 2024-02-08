@@ -40,7 +40,10 @@ export const DropdownButton = styled.button`
   cursor: pointer;
 
   @media screen and ${devices.tablet} {
-    margin-left: 2rem 
+    margin-left: 2rem;
+    margin-right: 2rem;
+    display: flex;
+    align-items: center;
   }
 `;
 
@@ -155,4 +158,13 @@ export const NavbarDashboardName = styled.span`
   font-size: 1rem;
   color: #ffffff;
   line-height: 1.25rem;
+`;
+
+export const DropdownButtonText = styled.span`
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  word-break: break-all;
 `;
