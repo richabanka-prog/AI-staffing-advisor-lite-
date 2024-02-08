@@ -6,6 +6,7 @@ import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
 import { PERFORMANCE_METRICS_FILTERS } from "../../constants/AppConstants";
 import { onLocalFilterChange, onGlobalFilterChange } from "../../Filters";
+import { getPixelConfig } from "../../utils/helpers";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -81,9 +82,9 @@ looker.plugins.visualizations.add({
     }
     console.log("filters in performance widget", filters);
 
-    const uiConfig = queryResponse.applied_filters?.["view_combined_event.pixel_config"]?.value;
+    const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in performance widget", uiConfig);    
+    console.log("uiConfig in performance widget", uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

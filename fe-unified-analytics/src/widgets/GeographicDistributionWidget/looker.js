@@ -5,6 +5,7 @@ import GeographicDistributionWidget from ".";
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { DEVICE_SIZES_PX, GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME, GEOGRAPHIC_DISTRIBUTION_OPTIONS } from "../../constants/AppConstants";
 import { onFilterChangeInViewMore, onViewMore, onViewMoreLink } from '../../Filters';
+import { getPixelConfig } from "../../utils/helpers";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -84,14 +85,12 @@ looker.plugins.visualizations.add({
 
     console.log("filters in geographic distribution", filters)
 
-    const uiConfig = queryResponse.applied_filters?.[
-        "view_normalised_tracking_event.pixel_config"
-      ]?.value;
+    const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in geographic distribution", uiConfig);    
+    console.log("uiConfig in geographic distribution", uiConfig);
 
     const onViewMoreFunc =
-    uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;
+      uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

@@ -247,3 +247,14 @@ export const withTracing = (operation, payload) => {
       })
   })
 }
+
+export const getPixelConfig = (queryResponse) => {
+  const pixelConfigKey = Object.keys(queryResponse.applied_filters).find(
+    (key) => key.includes("pixel_config")
+  );
+  if (pixelConfigKey) {
+    return JSON.parse(queryResponse.applied_filters[pixelConfigKey].value);
+  } else {
+    return null;
+  }
+};

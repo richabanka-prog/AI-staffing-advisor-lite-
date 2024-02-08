@@ -4,6 +4,7 @@ import JobCompensationCompareWidget from ".";
 import { JOB_COMPENSATION_COMPARE_VIEW_MORE_CONFIG } from "../../constants/AppConstants";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
+import { getPixelConfig } from "../../utils/helpers";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -79,7 +80,7 @@ looker.plugins.visualizations.add({
           ...acc,
           [item.key]:
             queryResponse.applied_filters?.[item.filterTargetKey]?.[
-              item.filterValueKey
+            item.filterValueKey
             ],
         }),
         {}
@@ -92,16 +93,16 @@ looker.plugins.visualizations.add({
 
     const filteredData =
       !!data &&
-      !!data.length ?
-      data.filter(
-        (dataObj) => !!dataObj?.[configs?.dimensionKey]?.value
-      ) : data;
+        !!data.length ?
+        data.filter(
+          (dataObj) => !!dataObj?.[configs?.dimensionKey]?.value
+        ) : data;
 
     console.log("filtered data job compensation compare >>>>>>", filteredData);
 
-    const uiConfig = queryResponse.applied_filters?.["inbound_norm_jobs.pixel_config"]?.value;
-  
-    console.log("uiConfig in job compensation compare", uiConfig);    
+    const uiConfig = getPixelConfig(queryResponse);
+
+    console.log("uiConfig in job compensation compare", uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

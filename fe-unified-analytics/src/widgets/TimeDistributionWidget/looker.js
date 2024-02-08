@@ -5,6 +5,7 @@ import TimeDistributionWidget from ".";
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { DEVICE_SIZES_PX, TIME_DISTRIBUTION_CONFIG_HOME } from "../../constants/AppConstants";
 import { onViewMore, onViewMoreLink } from '../../Filters';
+import { getPixelConfig } from "../../utils/helpers";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -78,12 +79,12 @@ looker.plugins.visualizations.add({
 
     console.log("filters in time distribution", filters)
 
-    const uiConfig = queryResponse.applied_filters?.["combined_view.pixel_config"]?.value;
+    const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in time distribution", uiConfig);    
+    console.log("uiConfig in time distribution", uiConfig);
 
     const onViewMoreFunc =
-    uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;
+      uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;
 
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>

@@ -5,6 +5,7 @@ import OverviewWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { OVERVIEW_CONFIG } from "../../constants/AppConstants";
+import { getPixelConfig } from "../../utils/helpers";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -72,7 +73,7 @@ looker.plugins.visualizations.add({
     }
     console.log("config in overview", configs);
 
-    const uiConfig = queryResponse.applied_filters?.["trend_comparison.pixel_config"]?.value;
+    const uiConfig = getPixelConfig(queryResponse);
 
     console.log("uiConfig in overview", uiConfig);
 

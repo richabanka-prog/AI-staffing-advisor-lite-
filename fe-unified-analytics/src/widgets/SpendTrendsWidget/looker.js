@@ -4,6 +4,7 @@ import SpendTrendsWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { DATE_OPTIONS, SPEND_PREDICTION_CONFIG } from "../../constants/AppConstants";
+import { getPixelConfig } from "../../utils/helpers";
 
 const NOT_JOB_FIELDS = [
   "campaign_info.campaign_name",
@@ -70,7 +71,7 @@ looker.plugins.visualizations.add({
     }
     console.log("config in spend prediction widget", configs);
 
-    const uiConfig = queryResponse.applied_filters?.["view_combined_event.pixel_config"]?.value;
+    const uiConfig = getPixelConfig(queryResponse);
 
     console.log("uiConfig in spend prediction widget", uiConfig);
 
