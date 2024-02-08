@@ -734,22 +734,22 @@ const NavBarFilter = ({
     if (currentEntity === DROPDOWN_ENTITY.CLIENT) {
       return (
         dropdownOption.id ===
-          mobileViewNavigationFilter[LOOKER_FILTER_KEYS.CLIENT_ID] || ""
+        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.CLIENT_ID] || ""
       );
     } else if (currentEntity === DROPDOWN_ENTITY.CAMPAIGN) {
       return (
         dropdownOption.id ===
-          mobileViewNavigationFilter[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || ""
+        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || ""
       );
     } else if (currentEntity === DROPDOWN_ENTITY.JOB_GROUP) {
       return (
         dropdownOption.id ===
-          mobileViewNavigationFilter[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || ""
+        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || ""
       );
     } else {
       return (
         dropdownOption.id ===
-          mobileViewNavigationFilter[LOOKER_FILTER_KEYS.AGENCY_ID] || ""
+        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.AGENCY_ID] || ""
       );
     }
   };
