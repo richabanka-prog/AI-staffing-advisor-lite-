@@ -149,3 +149,10 @@ export const ApplyButton = styled.button`
   margin-bottom: 1rem;
   cursor: pointer;
 `;
+
+export const NavbarDashboardName = styled.span`
+  font-weight: 500;
+  font-size: 1rem;
+  color: #ffffff;
+  line-height: 1.25rem;
+`;

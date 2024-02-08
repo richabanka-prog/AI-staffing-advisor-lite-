@@ -16,6 +16,7 @@ import {
   DropdownOption,
   DropdownLabel,
   ApplyButton,
+  NavbarDashboardName,
 } from "./styles";
 import BottomModal from "../common/BottomModal";
 
@@ -137,13 +138,15 @@ const NavBarFilter = ({
         [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.client]?.id,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]:
+          dashboards?.[DASHBOARD_MAP.client]?.id,
       });
     } else {
       setMobileViewNavigationFilter({
         ...mobileViewNavigationFilter,
         [LOOKER_FILTER_KEYS.AGENCY_ID]: selectedIds,
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.client]?.id,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]:
+          dashboards?.[DASHBOARD_MAP.client]?.id,
       });
     }
   };
@@ -167,13 +170,15 @@ const NavBarFilter = ({
         [LOOKER_FILTER_KEYS.CLIENT_ID]: selectedIds,
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.client]?.id,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]:
+          dashboards?.[DASHBOARD_MAP.client]?.id,
       });
     } else {
       setMobileViewNavigationFilter({
         ...mobileViewNavigationFilter,
         [LOOKER_FILTER_KEYS.CLIENT_ID]: selectedIds,
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.client]?.id,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]:
+          dashboards?.[DASHBOARD_MAP.client]?.id,
       });
     }
   };
@@ -262,7 +267,8 @@ const NavBarFilter = ({
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientOptions?.[1]?.id,
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.client]?.id,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]:
+          dashboards?.[DASHBOARD_MAP.client]?.id,
       });
       setLastChangedFilter(DROPDOWN_ENTITY.CAMPAIGN);
       return;
@@ -279,7 +285,8 @@ const NavBarFilter = ({
         [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.client]?.id,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]:
+          dashboards?.[DASHBOARD_MAP.client]?.id,
       });
       setLastChangedFilter(DROPDOWN_ENTITY.CLIENT);
       return;
@@ -731,27 +738,27 @@ const NavBarFilter = ({
     if (currentEntity === DROPDOWN_ENTITY.CLIENT) {
       return (
         dropdownOption.id ===
-        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.CLIENT_ID] || ""
+          mobileViewNavigationFilter[LOOKER_FILTER_KEYS.CLIENT_ID] || ""
       );
     } else if (currentEntity === DROPDOWN_ENTITY.CAMPAIGN) {
       return (
         dropdownOption.id ===
-        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || ""
+          mobileViewNavigationFilter[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || ""
       );
     } else if (currentEntity === DROPDOWN_ENTITY.JOB_GROUP) {
       return (
         dropdownOption.id ===
-        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || ""
+          mobileViewNavigationFilter[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || ""
       );
     } else {
       return (
         dropdownOption.id ===
-        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.AGENCY_ID] || ""
+          mobileViewNavigationFilter[LOOKER_FILTER_KEYS.AGENCY_ID] || ""
       );
     }
   };
 
-  console.log('isOpen', isOpen)
+  console.log("isOpen", isOpen);
 
   return (
     <FilterContainer>
@@ -834,7 +841,11 @@ const NavBarFilter = ({
           )}
         </DropdownButton>
         {isOpen && (
-          <BottomModal isOpen={isOpen} onClose={handleModalClose}>
+          <BottomModal
+            isOpen={isOpen}
+            onClose={handleModalClose}
+            style={{ height: "550px" }}
+          >
             <DropdownSearch>
               <Icon name="search" className="SearchImg" />
               <SearchInput
@@ -846,7 +857,7 @@ const NavBarFilter = ({
             </DropdownSearch>
             <DropdownOptionsContainer>
               <BreadCrumbContainer>
-                {!!selectedAgencyOption?.id && (
+                {currentEntity !== DROPDOWN_ENTITY.AGENCY && (
                   <Icon
                     name="arrow-left"
                     onClick={handleBackStage}
@@ -874,9 +885,7 @@ const NavBarFilter = ({
                 ))}
               </DropdownOptionListContainer>
             </DropdownOptionsContainer>
-            {currentEntity === DROPDOWN_ENTITY.JOB_GROUP && (
-              <ApplyButton onClick={handleModalClose}>Apply</ApplyButton>
-            )}
+            <ApplyButton onClick={handleApply}>Apply</ApplyButton>
           </BottomModal>
         )}
       </MultiSelectDropdownContainerMobileView>
