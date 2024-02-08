@@ -80,7 +80,7 @@ looker.plugins.visualizations.add({
     }
     console.log("config in source wise", configs);
 
-    const uiConfig = getPixelConfig(queryResponse);
+    const uiConfig = getPixelConfig(queryResponse); 
 
     console.log("uiConfig in source wisen", uiConfig);
 

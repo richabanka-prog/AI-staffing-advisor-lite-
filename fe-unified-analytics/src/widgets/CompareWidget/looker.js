@@ -86,7 +86,7 @@ looker.plugins.visualizations.add({
     }
     console.log("filters in compare widget", filters)
 
-    const uiConfig = getPixelConfig(queryResponse);
+    const uiConfig = getPixelConfig(queryResponse); 
 
     console.log("uiConfig in compare widget", uiConfig);
 

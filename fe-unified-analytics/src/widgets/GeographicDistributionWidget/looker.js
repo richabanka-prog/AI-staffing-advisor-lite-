@@ -85,7 +85,7 @@ looker.plugins.visualizations.add({
 
     console.log("filters in geographic distribution", filters)
 
-    const uiConfig = getPixelConfig(queryResponse);
+    const uiConfig = getPixelConfig(queryResponse); 
 
     console.log("uiConfig in geographic distribution", uiConfig);
 

@@ -100,9 +100,9 @@ looker.plugins.visualizations.add({
 
     console.log("filtered data job compensation compare >>>>>>", filteredData);
 
-    const uiConfig = getPixelConfig(queryResponse);
-
-    console.log("uiConfig in job compensation compare", uiConfig);
+    const uiConfig = getPixelConfig(queryResponse); 
+  
+    console.log("uiConfig in job compensation compare", uiConfig);    
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

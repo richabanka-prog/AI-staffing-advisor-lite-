@@ -73,7 +73,7 @@ looker.plugins.visualizations.add({
     }
     console.log("config in overview", configs);
 
-    const uiConfig = getPixelConfig(queryResponse);
+    const uiConfig = getPixelConfig(queryResponse); 
 
     console.log("uiConfig in overview", uiConfig);
 

@@ -94,9 +94,9 @@ looker.plugins.visualizations.add({
 
     console.log("sortOrder in hiring funnel", sortOrder);
 
-    const uiConfig = getPixelConfig(queryResponse);
-
-    console.log("uiConfig in hiring funnel", uiConfig);
+    const uiConfig = getPixelConfig(queryResponse); 
+  
+    console.log("uiConfig in hiring funnel", uiConfig);    
 
     const onViewMoreFunc =
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;
