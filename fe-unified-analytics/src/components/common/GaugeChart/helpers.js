@@ -19,7 +19,7 @@ export const constructChart = (value, width) => {
       plotShadow: false,
       height: 180,
       ...(!!width && {
-        height: 140,
+        height: 130,
         spacingBottom: 0,
         spacingTop: 0
       }),
