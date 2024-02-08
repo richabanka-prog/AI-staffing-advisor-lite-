@@ -33,7 +33,7 @@ export const JOB_BREAKDOWN_FILTER_MAP = {
 export const JOB_DETAILS_FILTER_MAP = {
   AGENCY_ID: `${JOB_DETAILS_VIEW}.agency_id`,
   CLIENT_ID: `${JOB_DETAILS_VIEW}.client_id`,
-  JOB_ID: `${JOB_DETAILS_VIEW}.job_ref_number`,
+  JOB_ID: `${JOB_DETAILS_VIEW}.job_id`,
 }
 
 export const JOB_AGGREGATED_CAMPAIGN_FIELD = "campaign_info.campaign_name"
@@ -50,7 +50,7 @@ export const JOB_SCORE_TOTAL_JOBS_KEY = "job_quality.total_jobs"
 export const JOB_INSIGHTS_JOB_NAME_KEY = "job_content_optimized_data.original_job_name"
 export const JOB_INSIGHTS_JOB_SCORE_KEY = "job_content_optimized_data.original_job_score"
 
-export const JOBS_BREAKDOWN_JOB_ID_KEY = "view_more_job_quality.job_ref_number"
+export const JOBS_BREAKDOWN_JOB_ID_KEY = "view_more_job_quality.job_id"
 export const JOBS_BREAKDOWN_JOB_TITLE_KEY = "view_more_job_quality.job_title"
 export const JOBS_BREAKDOWN_ORIGINAL_SCORE_KEY = "job_content_optimized_data.original_jd_overall_score"
 export const JOBS_BREAKDOWN_ORIGINAL_JD_KEY = "job_content_optimized_data.original_job_description"
