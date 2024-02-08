@@ -315,7 +315,7 @@ const PublisherAnalysisWidget = ({
                 isViewMore={!config?.viewMore}
               >
                 <Legend color={legend.color} />
-                <Tooltip text={legend.name} style={{ width: uiConfig?.width <= DEVICE_SIZES_PX.MOBILE ? '7rem' : 'auto' }}>
+                <Tooltip text={legend.name} style={{ width: uiConfig?.width <= DEVICE_SIZES_PX.MOBILE ? '6rem' : 'auto' }}>
                   <Text screenWidth={uiConfig?.width}>{getTrimmedText(config, legend.name)}</Text>
                 </Tooltip>
               </LegendContainer>
