@@ -10,7 +10,7 @@ export const ViewMoreContainer = styled.div`
 
   .view-more-db-iframe {
     height: ${(props) =>
-      props.isFullPage ? "calc(100vh - 12rem)" : "calc(100vh - 4rem)"};
+    props.isFullPage ? "calc(100vh - 12rem)" : "calc(100vh - 4rem)"};
     width: calc(100% + 4rem);
     margin: 0 0 0 -2rem;
     background: #f5f5f5;
