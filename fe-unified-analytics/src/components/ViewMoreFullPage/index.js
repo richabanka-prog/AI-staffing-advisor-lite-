@@ -5,7 +5,7 @@ import {
   HeaderContainer,
   HomeButtonLink,
   HomeButtomText,
-  TitleContainer
+  TitleContainer,
 } from "./styles";
 
 import ViewMore from "../ViewMore";
@@ -33,7 +33,8 @@ const ViewMoreFullPage = ({
   }, [navigate, searchParams]);
 
   if (!dbDetails) {
-    return null;
+    handleNavigateToHome();
+    return;
   }
 
   return (
@@ -51,7 +52,7 @@ const ViewMoreFullPage = ({
           <Icon
             name="chevron-left-black"
             onClick={handleNavigateToHome}
-            style={{ cursor: "pointer", color: '#000000' }}
+            style={{ cursor: "pointer", color: "#000000" }}
           />
           <Title
             text={dbDetails?.title}
