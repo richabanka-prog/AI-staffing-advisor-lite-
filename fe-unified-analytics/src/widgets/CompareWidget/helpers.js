@@ -148,7 +148,7 @@ export const constructChart = ({
 
   return {
     chart: {
-      height: !uiConfig?.viewMore
+      height: !config?.viewMore
         ? 250
         : !!uiConfig &&
           !!uiConfig.width &&
