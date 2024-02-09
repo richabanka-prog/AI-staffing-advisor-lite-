@@ -45,16 +45,18 @@ const HamburgerMenu = ({
     {
       name: "Analytics",
       iconName: "bar-chart-hamburger-inactive",
+      route: "/", // needs to be removed
+      isActive: !window.location.pathname.includes("reports"), // needs to be removed later
       iconStyle: {
         height: "19px",
         width: "19px",
         marginRight: "0.5rem",
         cursor: "auto",
       },
-      disabled: true,
-      dashboardList,
+      // disabled: true, to be added later
+      // dashboardList,
       linkStyle: {
-        cursor: "auto",
+        cursor: "pointer", // to be changed to auto
       },
     },
     {

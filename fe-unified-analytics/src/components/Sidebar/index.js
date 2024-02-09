@@ -47,7 +47,8 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
 
   return (
     <SidebarContainer>
-      {dashboardList?.length > 1 ? (
+      {/* {dashboardList?.length > 1 ? ( */}
+      {false ? (
         <LinkContainer>
           <NavButton
             img="dashboard"
