@@ -547,14 +547,42 @@ const NavBarFilter = ({
 
   const handleDropdownOpen = () => {
     if (!!selectedCampaignOption.id || !!selectedJobGroupOption.id) {
+      const clientOptions = getClientOptions(
+        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+        agencyOptions
+      );
+
+      const campaignOptions = getCampaignOptions(
+        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+        clientOptions
+      );
+
+      const jobGroupOptions = getJobGroupOptions(
+        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
+        campaignOptions
+      );
+
       setCurrentEntity(DROPDOWN_ENTITY.JOB_GROUP);
       setEntityDropdownOptions(jobGroupOptions);
       setFilteredEntityDropdownOptions(jobGroupOptions);
     } else if (!!selectedClientOption.id) {
+      const clientOptions = getClientOptions(
+        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+        agencyOptions
+      );
+
+      const campaignOptions = getCampaignOptions(
+        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+        clientOptions
+      );
       setCurrentEntity(DROPDOWN_ENTITY.CAMPAIGN);
       setEntityDropdownOptions(campaignOptions);
       setFilteredEntityDropdownOptions(campaignOptions);
     } else if (!!selectedAgencyOption.id) {
+      const clientOptions = getClientOptions(
+        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+        agencyOptions
+      );
       setCurrentEntity(DROPDOWN_ENTITY.CLIENT);
       setEntityDropdownOptions(clientOptions);
       setFilteredEntityDropdownOptions(clientOptions);
@@ -579,6 +607,11 @@ const NavBarFilter = ({
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
       });
     } else if (currentEntity === DROPDOWN_ENTITY.CAMPAIGN) {
+      const clientOptions = getClientOptions(
+        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+        agencyOptions
+      );
+
       setCurrentEntity(DROPDOWN_ENTITY.CLIENT);
       setEntityDropdownOptions(clientOptions);
       setFilteredEntityDropdownOptions(clientOptions);
@@ -588,6 +621,16 @@ const NavBarFilter = ({
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
       });
     } else if (currentEntity === DROPDOWN_ENTITY.JOB_GROUP) {
+      const clientOptions = getClientOptions(
+        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+        agencyOptions
+      );
+
+      const campaignOptions = getCampaignOptions(
+        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+        clientOptions
+      );
+
       setCurrentEntity(DROPDOWN_ENTITY.CAMPAIGN);
       setEntityDropdownOptions(campaignOptions);
       setFilteredEntityDropdownOptions(campaignOptions);
@@ -612,10 +655,38 @@ const NavBarFilter = ({
 
   const getCurrentEntityDropdownCount = () => {
     if (currentEntity === DROPDOWN_ENTITY.CLIENT) {
+      const clientOptions = getClientOptions(
+        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+        agencyOptions
+      );
+
       return clientOptions.length;
     } else if (currentEntity === DROPDOWN_ENTITY.CAMPAIGN) {
+      const clientOptions = getClientOptions(
+        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+        agencyOptions
+      );
+
+      const campaignOptions = getCampaignOptions(
+        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+        clientOptions
+      );
       return campaignOptions.length;
     } else if (currentEntity === DROPDOWN_ENTITY.JOB_GROUP) {
+      const clientOptions = getClientOptions(
+        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+        agencyOptions
+      );
+
+      const campaignOptions = getCampaignOptions(
+        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+        clientOptions
+      );
+
+      const jobGroupOptions = getJobGroupOptions(
+        mobileViewNavigationFilter[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
+        campaignOptions
+      );
       return jobGroupOptions.length;
     } else {
       return agencyOptions.length;
@@ -631,37 +702,58 @@ const NavBarFilter = ({
     if (currentEntity === DROPDOWN_ENTITY.CLIENT) {
       handleClientFilterChange(selectedOption.id);
       if (!!selectedOption.id) {
+        const clientOptions = getClientOptions(
+          mobileViewNavigationFilter[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+          agencyOptions
+        );
+
+        const campaignOptions = getCampaignOptions(
+          selectedOption?.id,
+          clientOptions
+        );
+
         setCurrentEntity(DROPDOWN_ENTITY.CAMPAIGN);
-        setEntityDropdownOptions(
-          getCampaignOptions(selectedOption.id, clientOptions)
-        );
-        setFilteredEntityDropdownOptions(
-          getCampaignOptions(selectedOption.id, clientOptions)
-        );
+        console.log("clientOptions", campaignOptions);
+        setEntityDropdownOptions(campaignOptions);
+        setFilteredEntityDropdownOptions(campaignOptions);
       }
     } else if (currentEntity === DROPDOWN_ENTITY.CAMPAIGN) {
       handleCampaignFilterChange(selectedOption.id);
       if (!!selectedOption.id) {
+        const clientOptions = getClientOptions(
+          mobileViewNavigationFilter[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+          agencyOptions
+        );
+
+        const campaignOptions = getCampaignOptions(
+          mobileViewNavigationFilter[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+          clientOptions
+        );
+
+        const jobGroupOptions = getJobGroupOptions(
+          selectedOption?.id || "",
+          campaignOptions
+        );
+
         setCurrentEntity(DROPDOWN_ENTITY.JOB_GROUP);
-        setEntityDropdownOptions(
-          getJobGroupOptions(selectedOption.id, campaignOptions)
-        );
-        setFilteredEntityDropdownOptions(
-          getJobGroupOptions(selectedOption.id, campaignOptions)
-        );
+        console.log("campaignOptions", jobGroupOptions);
+        setEntityDropdownOptions(jobGroupOptions);
+        setFilteredEntityDropdownOptions(jobGroupOptions);
       }
     } else if (currentEntity === DROPDOWN_ENTITY.JOB_GROUP) {
       handleJobGroupFilterChange(selectedOption.id);
     } else if (currentEntity === DROPDOWN_ENTITY.AGENCY) {
       handleAgencyFilterChange(selectedOption.id);
       if (!!selectedOption.id) {
+        const clientOptions = getClientOptions(
+          selectedOption?.id,
+          agencyOptions
+        );
+
         setCurrentEntity(DROPDOWN_ENTITY.CLIENT);
-        setEntityDropdownOptions(
-          getClientOptions(selectedOption.id, agencyOptions)
-        );
-        setFilteredEntityDropdownOptions(
-          getClientOptions(selectedOption.id, agencyOptions)
-        );
+        console.log("agencyOptions", clientOptions);
+        setEntityDropdownOptions(clientOptions);
+        setFilteredEntityDropdownOptions(clientOptions);
       }
     }
   };
@@ -691,6 +783,8 @@ const NavBarFilter = ({
   };
 
   console.log('isOpen', isOpen)
+
+  console.log("filteredEntityDropdownOptions", filteredEntityDropdownOptions);
 
   return (
     <FilterContainer>

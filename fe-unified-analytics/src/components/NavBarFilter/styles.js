@@ -99,18 +99,24 @@ export const BreadCrumbText = styled.span`
   font-style: normal;
   font-weight: 700;
   font-size: 1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-all;
 `;
 
 export const EntityTextContainer = styled.div`
   color: var(--Neutral-600, #6a7185);
   font-weight: 400;
-  padding: 0.25rem 0.75rem;
+  padding: 0.25rem 1.5rem;
 `;
 
 export const DropdownOptionListContainer = styled.div`
   width: 100%;
   padding: 0.25rem 0.75rem;
-  height: 250px;
+  height: 220px;
   overflow-y: scroll;
 `;
 

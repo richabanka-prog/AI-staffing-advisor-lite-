@@ -138,7 +138,7 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
       <TextContainer>
         <HeaderContainer
           screenWidth={uiConfig?.width}
-          inViewMore={!!!config?.optionSelection}
+          inViewMore={!config?.viewMore}
         >
           <CompareInnerContainer screenWidth={uiConfig?.width}>
             {(!!config?.showTitle || !!config?.optionSelection) && (
@@ -199,7 +199,7 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
             </Link>
           )}
           {!!config?.legends && (
-            <LegendContainer>
+            <LegendContainer screenWidth={uiConfig?.width} inViewMore={!config?.viewMore}>
               {getLegend(filters?.[0], filters?.[1])}
             </LegendContainer>
           )}
