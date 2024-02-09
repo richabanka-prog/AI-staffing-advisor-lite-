@@ -17,7 +17,7 @@ import {
   DropdownLabel,
   ApplyButton,
   NavbarDashboardName,
-  DropdownButtonText
+  DropdownButtonText,
 } from "./styles";
 import BottomModal from "../common/BottomModal";
 
@@ -760,6 +760,8 @@ const NavBarFilter = ({
   };
 
   console.log("isOpen", isOpen);
+
+  console.log("filteredEntityDropdownOptions", filteredEntityDropdownOptions);
 
   return (
     <FilterContainer>
