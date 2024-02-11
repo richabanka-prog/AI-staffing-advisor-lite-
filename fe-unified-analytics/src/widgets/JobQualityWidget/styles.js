@@ -35,12 +35,13 @@ export const ScoreTitle = styled.h5`
 `
 export const FooterContainer = styled.div`
   display: flex;
+  flex-direction: column;
   gap: 0.7rem;
-  flex-wrap: wrap;
+  /* flex-wrap: wrap; */
   position: fixed;
   z-index: 2;
   right: 1rem;
-  bottom: 1rem;
+  bottom: 0;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -58,6 +59,7 @@ export const Link = styled.a`
   font-weight: 500;
   font-size: 0.9rem;
   cursor: pointer;
+  align-self: flex-end;
 `;
 export const EmptyContainer = styled.div`
   min-height: 40vh;

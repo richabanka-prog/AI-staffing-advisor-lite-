@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
 import {
@@ -22,6 +22,7 @@ import Modal from "../../components/common/Modal";
 import Dialog from "../../components/common/Dialog";
 import JobOptimisation from "./JobOptimisation";
 import GroupDropdown from "./GroupDropdown";
+import ScoreModal from "./ScoreModal";
 
 import { JOB_QUALITY_CONFIG } from "../../constants/config/JobQuality";
 import {
@@ -46,9 +47,9 @@ import {
   parseJobScore
 } from "./helpers";
 import {
-  LOOKER_FILTER_INITIAL_VALUES
+  LOOKER_FILTER_INITIAL_VALUES,
+  LOOKER_FILTER_KEYS
 } from "../../constants/AppConstants";
-import ScoreModal from "./ScoreModal";
 
 const GROUP_OPTIONS = [
   { id: 1, label: JOBGROUP_GROUP },
@@ -137,17 +138,27 @@ const JobQuality = () => {
 
   const searchColumn = groupFilter === JOBGROUP_GROUP ? JOB_AGGREGATED_JOBGROUP_FIELD : JOB_AGGREGATED_CAMPAIGN_FIELD
 
+  useEffect(() => {
+    const params = Object.fromEntries([...searchParams]);
+    const {
+      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
+    } = params || {};
+    if (!(agencyId && clientId)) {
+      handleNavigateToHome()
+    }
+  }, [searchParams])
+
   return (
     <JobQualityContainer>
       <ContentContainer>
         <HeaderContainer>
-          <HomeButtonLink>
+          <HomeButtonLink onClick={handleNavigateToHome}>
             <Icon
               name="arrow-circle-left"
-              onClick={handleNavigateToHome}
               style={{ cursor: "pointer" }}
             />{" "}
-            <HomeButtomText onClick={handleNavigateToHome}>Home</HomeButtomText>
+            <HomeButtomText>Home</HomeButtomText>
           </HomeButtonLink>
           <Title
             text={"Quality of jobs"}
@@ -162,7 +173,7 @@ const JobQuality = () => {
         </HeaderContainer>
         <FiltersContainer>
           <SearchBox
-            placeholder="Search by jobgroup, campaigns"
+            placeholder="Search for jobgroups, campaigns"
             value={searchQuery}
             className="Job-quality__SearchBox"
             onChange={setSearchQuery}

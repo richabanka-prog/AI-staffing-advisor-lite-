@@ -91,7 +91,6 @@ const COLUMNS = [
             className={`Table__link ${!cell.getValue() ? " Table__link-disabled" : " "}`}
             onClick={() => {
               if (!!cell.getValue()) {
-                console.log("clicked", cell)
                 onExpand({ ...cell.row.original })
               }
             }}
@@ -118,10 +117,11 @@ const JobRow = ({
   job,
   filters,
   type,
+  isExpanded,
+  onRowExpand,
   onGetScore,
   onExpand
 }) => {
-  const [isJobsOpen, toggleJobs] = useState(false)
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(1)
   const [searchQuery, setSearchQuery] = useState("")
@@ -142,7 +142,7 @@ const JobRow = ({
       JOBS_API_CONFIG[BREAKDOWN_TYPE][type]
     ),
     parseFilters(
-      { filters, isJobsOpen },
+      { filters, isExpanded },
       {
         ...JOBS_API_CONFIG[BREAKDOWN_TYPE][type].FIELDS,
         ...JOBS_API_CONFIG[BREAKDOWN_TYPE][type].getAdditionalFilters(job)
@@ -152,7 +152,7 @@ const JobRow = ({
 
   return (
     <JobRowContainer>
-      <RowContainer onClick={() => toggleJobs(!isJobsOpen)} isOpen={isJobsOpen}>
+      <RowContainer onClick={onRowExpand} isOpen={isExpanded}>
         <TitleContainer>
           <TitleText>{title}</TitleText>
           <LabelContainer>{label}</LabelContainer>
@@ -162,7 +162,7 @@ const JobRow = ({
           <Icon name="arrow-left" className="JobRow__arrow" />
         </ScoreContainer>
       </RowContainer>
-      <TableContainer isOpen={isJobsOpen}>
+      <TableContainer isOpen={isExpanded}>
         {
           isJobsLoading && (
             <EmptyContainer>
@@ -171,7 +171,7 @@ const JobRow = ({
           )
         }
         {
-          (!isJobsLoading && !jobs?.length && isJobsOpen) && (
+          (!isJobsLoading && !jobs?.length && isExpanded) && (
             <EmptyContainer>
               <EmptyText />
             </EmptyContainer>
@@ -193,6 +193,7 @@ const JobRow = ({
                 className="JobRow__table"
                 searchText={searchQuery}
                 page={page}
+                headerOptionsEnabled={false}
                 onPageCountChange={(pg) => {
                   setPageCount(pg)
                   setPage(1)
@@ -207,11 +208,6 @@ const JobRow = ({
                 />
               </PaginationContainer>
             </>
-            // <Table
-            //   className="JobRow__table"
-            //   columns={getColumns(type)}
-            //   data={getData(jobs, onGetScore, onExpand)}
-            // />
           )
         }
       </TableContainer>

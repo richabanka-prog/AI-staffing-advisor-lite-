@@ -6,8 +6,9 @@ export const ScoreModalContainer = styled.div`
   align-items: center;
   flex-direction: column;
   gap: 1rem;
-  height: 50vh;
+  min-height: 50vh;
   width: 50vw;
+  height: 100%;
   background: #FFF;
   border-radius: 1rem;
   position: relative;
@@ -38,7 +39,7 @@ export const Header = styled.div`
 `
 export const ContentContainer = styled.div`
   display: grid;
-  grid-template-rows: ${props => props.done ? "14vh auto auto auto" : "16vh auto auto auto"};
+  grid-template-rows: ${props => props.done ? "14vh auto auto auto" : "auto auto auto auto"};
   gap:  ${props => props.done ? "0" : "1.2rem"};
   align-items: ${props => props.done ? "flex-end" : "center"};
   justify-content: center;
