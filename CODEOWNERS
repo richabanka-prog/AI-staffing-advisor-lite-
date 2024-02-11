@@ -7,7 +7,6 @@
 /.gitmodules @prmishra
 /CODEOWNERS @prmishra
 /CONTRIBUTING.md @prmishra
-/PULL_REQUEST_TEMPLATE.md @prmishra
 /Jenkinsfile @prmishra
 /repo.cfg @prmishra
 
@@ -15,7 +14,7 @@
 # the repo. Unless a later match takes precedence,
 # @global-owner1 and @global-owner2 will be requested for
 # review when someone opens a pull request.
-*       @gnaveen0808 @ph7-me @sidv93 @anujsoni26
+ *  @lakshay-joveo @pH7-me @JhaRajesh @sagar122333 @ankur-kr-singh @sekhar2015 @iamgurudayal @saisiddhu17 @anujsoni26
 
 # Order is important; the last matching pattern takes the most
 # precedence. When someone opens a pull request that only
