@@ -72,6 +72,7 @@ export const JOBS_BREAKDOWN_CAMPAIGN_ID_FILTER_KEY = "view_more_job_quality.camp
 export const JOBS_BREAKDOWN_JOBGROUP_ID_FILTER_KEY = "view_more_job_quality.job_group_id"
 export const JOBS_BREAKDOWN_CAMPAIGN_ID_FIELD = "job_quality_per_entity.campaign_id"
 export const JOBS_BREAKDOWN_JOBGROUP_ID_FIELD = "job_quality_per_entity.job_group_id"
+export const JOBS_BREAKDOWN_SORT_FIELD = "job_content_optimized_data.original_jd_overall_score"
 
 export const JOB_AGGREGATED_FIELDS = [
   JOB_AGGREGATED_TOTAL_JOBS_KEY,
@@ -127,12 +128,14 @@ export const JOBS_API_CONFIG = {
       VIEW: JOB_BREAKDOWN_VIEW,
       FIELDS: [...JOB_BREAKDOWN_FIELDS, JOBS_BREAKDOWN_CAMPAIGN_FIELD],
       FILTER_MAP: JOB_BREAKDOWN_FILTER_MAP,
+      SORTS: [JOBS_BREAKDOWN_SORT_FIELD],
       getAdditionalFilters: (filters) => ({ [JOBS_BREAKDOWN_JOBGROUP_ID_FILTER_KEY]: filters[JOBS_BREAKDOWN_JOBGROUP_ID_FIELD] }),
     },
     [CAMPAIGN_GROUP]: {
       VIEW: JOB_BREAKDOWN_VIEW,
       FIELDS: [...JOB_BREAKDOWN_FIELDS, JOBS_BREAKDOWN_JOB_GROUP_FIELD],
       FILTER_MAP: JOB_BREAKDOWN_FILTER_MAP,
+      SORTS: [JOBS_BREAKDOWN_SORT_FIELD],
       getAdditionalFilters: (filters) => ({ [JOBS_BREAKDOWN_CAMPAIGN_ID_FILTER_KEY]: filters[JOBS_BREAKDOWN_CAMPAIGN_ID_FIELD] }),
     }
   }
