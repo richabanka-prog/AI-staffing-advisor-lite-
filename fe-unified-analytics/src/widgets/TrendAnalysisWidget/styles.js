@@ -7,7 +7,6 @@ export const TrendsAnalysisContainer = styled.div`
   grid-area: seven;
   max-height: 500px;
   border-radius: 0.5rem;
-  margin: 3rem;
 `;
 
 export const EmptyContainer = styled.div`
