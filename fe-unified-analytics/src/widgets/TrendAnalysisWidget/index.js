@@ -30,7 +30,13 @@ const DROPDOWN_BUTTON_STYLE = {
   marginTop: "1rem",
 };
 
-const TrendAnalysis = ({ data, config, filters, uiConfig }) => {
+const TrendAnalysis = ({
+  data,
+  config,
+  filters,
+  uiConfig,
+  onPeriodChange
+}) => {
   const [trendAnalysisOption, setTrendAnalysisOption] = useState(null);
   const [periodOption, setPeriodOption] = useState(null);
 
@@ -38,8 +44,9 @@ const TrendAnalysis = ({ data, config, filters, uiConfig }) => {
     setTrendAnalysisOption(option);
   };
 
-  const onPeriodChange = (option) => {
+  const onPeriodChangeLocal = (option) => {
     setPeriodOption(option)
+    onPeriodChange(option)
   }
 
   const chartOptions = useMemo(() => {
@@ -64,6 +71,13 @@ const TrendAnalysis = ({ data, config, filters, uiConfig }) => {
   useEffect(() => {
     if (config?.options?.metrics?.length && !trendAnalysisOption) {
       setTrendAnalysisOption(config?.options.metrics[0]);
+    }
+  }, [config?.options?.metrics, trendAnalysisOption]);
+
+  useEffect(() => {
+    if (config?.options?.period?.length && !periodOption && filters?.period) {
+      const option = config.options.period?.find(item => item.value === filters.period)
+      setPeriodOption(option);
     }
   }, [config?.options?.metrics, trendAnalysisOption]);
 

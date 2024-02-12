@@ -80,6 +80,8 @@ looker.plugins.visualizations.add({
 
     console.log("uiConfig in trend analysis widget", uiConfig);
 
+    const vis = this
+
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
@@ -90,6 +92,14 @@ looker.plugins.visualizations.add({
           config={configs}
           uiConfig={uiConfig}
           filters={trendAnalysisFilters}
+          onPeriodChange={(opt) => {
+            console.log("period option changed", opt)
+            vis.trigger("filter", [{
+              field: "trend_comparison.period_selection", // the name of the field to filter
+              value: opt?.value, // the "advanced syntax" for the filter
+              run: true, // whether to re-run the query with the new filter
+            }]);
+          }}
         />
       </div>,
       this._textElement
