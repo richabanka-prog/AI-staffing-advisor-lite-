@@ -37,11 +37,14 @@ export const FooterContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
-  /* flex-wrap: wrap; */
   position: fixed;
   z-index: 2;
-  right: 1rem;
-  bottom: 0;
+  width: 100%;
+  left: 1rem;
+  bottom: 1rem;
+  padding: 0 1rem;
+  padding-right: 2rem;
+    
 
   ${(props) =>
     !!props.screenWidth &&

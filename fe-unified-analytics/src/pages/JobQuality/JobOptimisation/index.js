@@ -25,7 +25,7 @@ import JDScoreTable from '../JDScoreTable';
 import ScoreBanner from '../../../components/common/ScoreBanner';
 import Icon from '../../../components/common/Icon';
 
-import { parseJobDetails } from './helpers';
+import { getBannerPosition, parseJobDetails } from './helpers';
 
 const TABS = [
   { title: "Original job description", },
@@ -75,6 +75,9 @@ const JobOptimisation = ({
     }
   }, [isCopied])
 
+  const optimisedJobScoreValue = optimisedJobScore.split("%")[0]
+  const originalJobScoreValue = originalJobScore.split("%")[0]
+
   return (
     <JobOptimisationContainer>
       <Header>
@@ -92,14 +95,14 @@ const JobOptimisation = ({
             type="original"
             length="long"
             className="JobOptimisation__ScoreBanner"
-            style={{ left: originalJobScore.split("%")[0] >= 90 ? "88%" : originalJobScore }}
+            style={{ left: getBannerPosition(originalJobScoreValue) }}
           />
           <ScoreBanner
             optmisedScore={optimisedJobScore}
             type="optimised"
             length="long"
             className=" JobOptimisation__ScoreBanner"
-            style={{ left: optimisedJobScore.split("%")[0] >= 90 ? "88%" : optimisedJobScore }}
+            style={{ left: getBannerPosition(optimisedJobScoreValue) }}
           />
         </ScoreBarContainer>
         <TabsContainer>
