@@ -93,11 +93,10 @@ looker.plugins.visualizations.add({
           uiConfig={uiConfig}
           filters={trendAnalysisFilters}
           onPeriodChange={(opt) => {
-            console.log("period option changed", opt, this)
             vis.trigger("filter", [{
               field: "trend_comparison.period_selection",
               value: opt?.value,
-              // run: true,
+              run: true,
             }]);
           }}
         />

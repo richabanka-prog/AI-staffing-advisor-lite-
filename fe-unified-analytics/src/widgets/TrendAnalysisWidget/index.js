@@ -11,7 +11,6 @@ import {
   constructChart,
   getDayDifference,
   getCurrentDateLegend,
-  getCompareDateLegend,
   getPeriodCompareLegend,
 } from "./helpers";
 import {
