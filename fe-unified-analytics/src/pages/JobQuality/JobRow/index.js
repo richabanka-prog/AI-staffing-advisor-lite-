@@ -207,7 +207,11 @@ const JobRow = ({
                   currentPage={page}
                   onPageChange={(p) => {
                     setPage(p)
-                    rowRef.current.scrollIntoView({ behavior: "smooth" })
+                    if (p === 1) {
+                      rowRef.current.parentNode.scrollTop = rowRef.current.offsetTop - rowRef.current.parentNode.offsetTop;
+                    } else {
+                      rowRef.current.parentNode.scrollTo({ top: rowRef.current.offsetTop - rowRef.current.parentNode.offsetTop, behavior: "smooth" })
+                    }
                   }}
                 />
               </PaginationContainer>

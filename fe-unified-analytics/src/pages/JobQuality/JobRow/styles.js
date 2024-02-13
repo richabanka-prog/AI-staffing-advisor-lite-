@@ -58,6 +58,7 @@ export const TableContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  overflow: clip;
 
   thead, tr, th {
     position: static !important;
