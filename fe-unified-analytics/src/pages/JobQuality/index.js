@@ -173,7 +173,7 @@ const JobQuality = () => {
         </HeaderContainer>
         <FiltersContainer>
           <SearchBox
-            placeholder="Search for jobgroups, campaigns"
+            placeholder={`Search ${groupFilter.toLocaleLowerCase()}`}
             value={searchQuery}
             className="Job-quality__SearchBox"
             onChange={setSearchQuery}
