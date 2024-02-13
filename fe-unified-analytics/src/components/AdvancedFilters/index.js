@@ -252,7 +252,7 @@ const AdvancedFilters = ({
                 suggestions={isJobFilter(currentFilter) ? [...activeSuggestions, ...inactiveSuggestions] : suggestions}
                 title={currentFilter?.name}
                 style={{ left: getPosition() }}
-                filters={currentFilter?.name === "Publisher name" ? EXTENDED_FILTERS.slice(1) : EXTENDED_FILTERS}
+                filters={EXTENDED_FILTERS}
                 selected={clickedLabel}
                 suggestionsEnabled={currentFilter?.suggestionsEnabled}
                 className="ExtendedFilter"
