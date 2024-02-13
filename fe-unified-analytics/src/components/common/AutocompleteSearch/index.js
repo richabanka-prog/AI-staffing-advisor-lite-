@@ -72,7 +72,7 @@ const AutocompleteSearch = ({
         <Title>{title}</Title>
         <Icon name="close" className="Close_Icon" onClick={onClose} />
       </Header>
-      <Body>
+      <Body isPublisher={PUBLISHER_FILTERS.includes(title)}>
         {
           !!filters?.length && filters.map(item => (
             <div key={JSON.stringify(item)} style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>

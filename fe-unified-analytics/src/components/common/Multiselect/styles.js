@@ -48,7 +48,7 @@ export const Body = styled.div`
 `
 export const Options = styled.div`
   padding: 0;
-  max-height: 16rem;
+  max-height: ${props => props.isPublisher ? "12rem" : "16rem"};
   overflow: scroll;
 `;
 export const CheckboxContainer = styled.div`

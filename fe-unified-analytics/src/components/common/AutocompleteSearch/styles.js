@@ -39,6 +39,8 @@ export const Title = styled.span`
 `
 export const Body = styled.div`
   min-height: 30vh;
+  max-height: ${props => props.isPublisher ? "30vh" : "none"};
+  overflow-y: scroll;
   padding: 1rem 1.5rem;
   display: flex;
   flex-direction: column;

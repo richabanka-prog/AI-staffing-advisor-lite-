@@ -93,7 +93,7 @@ const MultiSelect = ({
         <Icon name="close" className="Close_Icon" onClick={onClose} />
       </Header>
       <Body>
-        <Options>
+        <Options isPublisher={PUBLISHER_FILTERS.includes(title)}>
           {options.length > 0 ? (
             options.map((option) => (
               <CheckboxContainer key={JSON.stringify(option)}>

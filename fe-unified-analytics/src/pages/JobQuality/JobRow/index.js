@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 import {
   JobRowContainer,
@@ -125,6 +125,7 @@ const JobRow = ({
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(1)
   const [searchQuery, setSearchQuery] = useState("")
+  const rowRef = useRef(null)
 
   const { title, label, score } = (() => {
     const config = JOBS_API_CONFIG.AGGREGATED[type]
@@ -151,7 +152,7 @@ const JobRow = ({
   );
 
   return (
-    <JobRowContainer>
+    <JobRowContainer ref={rowRef}>
       <RowContainer onClick={onRowExpand} isOpen={isExpanded}>
         <TitleContainer>
           <TitleText>{title}</TitleText>
@@ -204,7 +205,10 @@ const JobRow = ({
                 <Pagination
                   pageCount={pageCount}
                   currentPage={page}
-                  onPageChange={setPage}
+                  onPageChange={(p) => {
+                    setPage(p)
+                    rowRef.current.scrollIntoView({ behavior: "smooth" })
+                  }}
                 />
               </PaginationContainer>
             </>
