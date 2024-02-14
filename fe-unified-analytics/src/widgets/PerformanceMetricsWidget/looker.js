@@ -63,11 +63,11 @@ looker.plugins.visualizations.add({
     console.log("config in performance widget", configs);
 
     const sortBy =
-      queryResponse.applied_filters[configs?.[sortFilterTargetKey]]?.[sortFilterValueKey];
+      queryResponse.applied_filters[configs?.["sortFilterTargetKey"]]?.[configs?.["sortFilterValueKey"]];
     console.log("sort filter in performance metrics", sortBy);
 
     const dateFilter =
-      queryResponse.applied_filters[configs?.[dateFilterTargetKey]]?.[dateFilterValueKey];
+      queryResponse.applied_filters[configs?.["dateFilterTargetKey"]]?.[configs?.["dateFilterValueKey"]];
     console.log("date filter in performance metrics", dateFilter);
 
     const filters = {

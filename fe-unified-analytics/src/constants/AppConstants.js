@@ -214,10 +214,10 @@ export const PERFORMANCE_METRICS_CONFIG = {
   levelOptions: PERFORMANCE_METRICS_LEVELS,
   sortSelection: true,
   sortOptions: PERFORMANCE_METRICS_SORTS,
-  level: "Jobgroups",
-  sortFilterTargetKey: "view_combined_event.sort_by",
+  level: "Campaigns",
+  sortFilterTargetKey: "entity_performance.sort_by",
   sortFilterValueKey: "value",
-  dateFilterTargetKey: "view_combined_event.date",
+  dateFilterTargetKey: "entity_performance.event_publisher_date",
   dateFilterValueKey: "value",
   sortFilterKey: "sort_by",
   levelFilterKey: "widget_filter"
