@@ -35,11 +35,11 @@ export const PERFORMANCE_METRICS_SORTS = [
     "display": "All"
   },
   {
-    "key": "Over Pacing",
+    "key": "Over pacing",
     "display": "Over Pacing"
   },
   {
-    "key": "Less Clicks",
+    "key": "Less clicks",
     "display": "Less Clicks"
   },
   {
@@ -47,7 +47,7 @@ export const PERFORMANCE_METRICS_SORTS = [
     "display": "High CPC"
   },
   {
-    "key": "Less Applies",
+    "key": "Less applies",
     "display": "Less Applies"
   },
   {
