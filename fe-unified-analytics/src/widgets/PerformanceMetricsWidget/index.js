@@ -14,6 +14,7 @@ import {
 import Title from "../../components/common/Title";
 import Table from "../../components/common/Table";
 import Pagination from "../../components/common/Pagination";
+import Dropdown from "../../components/common/Dropdown";
 
 import PerformanceFilters from "./PerformanceFilters";
 import { parseMetricsData } from "./helper";
@@ -36,39 +37,45 @@ const COMMON_COLUMNS = [
 
 const PerformanceMetrics = ({
   data,
-  options,
-  appliedFilter,
-  appliedDateFilter,
-  onLocalFilterChange,
+  config,
+  filters,
+  onLevelChange,
+  onSortChange,
   onGlobalFilterChange,
   uiConfig
 }) => {
-  const [metricOption, setMetricOption] = useState("");
+  const [level, setLevel] = useState(null)
   const [page, setPage] = useState(1);
 
   const currencyKey = getCurrencyKey(data);
 
-  const onFilterChange = (option) => {
-    // setFilter(option);
+  const onSortFilterChange = (option) => {
     setPage(1);
-    if (onLocalFilterChange) {
-      onLocalFilterChange({
-        performanceMetricSort: option,
-      });
+    console.log("sort", option)
+    if (onSortChange) {
+      onSortChange(option.key);
     }
   };
+
+  const handleLevelChange = (option) => {
+    setPage(1);
+    console.log("level", option)
+    if (onLevelChange) {
+      onLevelChange(option.key);
+    }
+  }
 
   const getCampaignElement = useCallback(
     (data, index) => {
       return (
         <Dimension
           data={data}
-          filter={options?.mainDashboardFilter}
+          filter={config?.level}
           onFilterChange={onGlobalFilterChange}
           index={index}
         />
       );
-    }, [onGlobalFilterChange, options?.mainDashboardFilter])
+    }, [onGlobalFilterChange, config?.level])
 
   const getProjectedSpend = useCallback(
     (data) => {
@@ -162,10 +169,10 @@ const PerformanceMetrics = ({
       });
 
       if (
-        appliedDateFilter === "this month" ||
+        filters?.date === "this month" ||
         DATE_OPTIONS.find(
           (item) => item.key === "this month"
-        ).getDateFilterStringTillEnd() === appliedDateFilter
+        ).getDateFilterStringTillEnd() === filters?.date
       ) {
         return tData;
       }
@@ -177,7 +184,7 @@ const PerformanceMetrics = ({
       }));
     }
     return null;
-  }, [filteredData, appliedDateFilter]);
+  }, [filteredData, filters]);
 
   const pageCount = useMemo(() => {
     if (data?.length) {
@@ -187,40 +194,42 @@ const PerformanceMetrics = ({
   }, [data]);
 
   const columns = useMemo(() => {
-    let cols = [metricOption, ...COMMON_COLUMNS];
+    let cols = [level?.display, ...COMMON_COLUMNS];
     if (
-      appliedDateFilter === "this month" ||
+      filters?.date === "this month" ||
       DATE_OPTIONS.find(
         (item) => item.key === "this month"
-      ).getDateFilterStringTillEnd() === appliedDateFilter
+      ).getDateFilterStringTillEnd() === filters?.date
     ) {
       return cols.map((item, index) => index !== 0 ? <div className="Table__right-align Table__title">{item}</div> : item);
     }
     return cols.filter((_, index) => index !== 2 && index !== 3).map((item, index) => index !== 0 ? <div className="Table__right-align Table__title">{item}</div> : item);
-  }, [metricOption, appliedDateFilter]);
+  }, [level, filters]);
 
   useEffect(() => {
-    if (options?.mainDashboardFilter) {
-      setMetricOption(options.mainDashboardFilter);
+    if (config?.level) {
+      setLevel(config?.levelOptions?.find(item => item.display === config.level));
     }
-  }, [options]);
+  }, [config]);
 
   return (
     <PerformanceMetricsContainer>
       <HeaderContainer>
         <TitleContainer>
           <Title text="Performance breakdown" />
-          {/* <Dropdown
-            options={METRICS_OPTIONS}
-            selected={metricOption}
+          <Dropdown
+            options={config?.levelOptions}
+            idKey="key"
+            valueKey="display"
+            selected={level}
             className="Table-dropdown"
-            onChange={(option) => setMetricOption(option)}
-          /> */}
+            onChange={handleLevelChange}
+          />
         </TitleContainer>
         <PerformanceFilters
-          options={options?.options}
-          selected={appliedFilter}
-          onFilterChange={onFilterChange}
+          options={config?.sortOptions}
+          selected={filters?.sort}
+          onChange={onSortFilterChange}
         />
       </HeaderContainer>
       <Body>

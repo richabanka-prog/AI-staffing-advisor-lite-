@@ -29,18 +29,42 @@ export const formatDate = (date, type) => {
 
 export const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
 
-export const PERFORMANCE_METRICS_FILTERS = {
-  mainDashboardFilter: "Clients",
-  options: [
-    { key: "clicks", display: "Clicks" },
-    { key: "cpc", display: "CPC" },
-    { key: "cpa", display: "CPA" },
-    { key: "applies", display: "Applies" },
-    { key: "cta", display: "CTA" },
-    { key: "pacing", display: "Pacing" },
-    // { key: 'lowCTA', display: 'Low CTA %' },
-  ],
-};
+export const PERFORMANCE_METRICS_SORTS = [
+  {
+    "key": "All",
+    "display": "All"
+  },
+  {
+    "key": "Over Pacing",
+    "display": "Over Pacing"
+  },
+  {
+    "key": "Less Clicks",
+    "display": "Less Clicks"
+  },
+  {
+    "key": "High CPC",
+    "display": "High CPC"
+  },
+  {
+    "key": "Less Applies",
+    "display": "Less Applies"
+  },
+  {
+    "key": "High CPA",
+    "display": "High CPA"
+  },
+  {
+    "key": "Low CTA",
+    "display": "Low CTA"
+  }
+]
+
+export const PERFORMANCE_METRICS_LEVELS = [
+  { key: "client", display: "Clients" },
+  { key: "campaigns", display: "Campaigns" },
+  { key: "jobGroup", display: "Jobgroups" },
+]
 
 export const COMPARE_OPTIONS = [
   {
@@ -182,6 +206,22 @@ export const TIME_DISTRIBUTION_OPTIONS = [
   { targetKey: "combined_view.applies", valueKey: "value", display: "Applies" },
   { targetKey: "combined_view.hires", valueKey: "value", display: "Hires" },
 ];
+
+export const PERFORMANCE_METRICS_CONFIG = {
+  title: "Performance breakdown",
+  showTitle: true,
+  levelSelection: true,
+  levelOptions: PERFORMANCE_METRICS_LEVELS,
+  sortSelection: true,
+  sortOptions: PERFORMANCE_METRICS_SORTS,
+  level: "Jobgroups",
+  sortFilterTargetKey: "view_combined_event.sort_by",
+  sortFilterValueKey: "value",
+  dateFilterTargetKey: "view_combined_event.date",
+  dateFilterValueKey: "value",
+  sortFilterKey: "sort_by",
+  levelFilterKey: "widget_filter"
+}
 
 export const TIME_DISTRIBUTION_CONFIG_HOME = {
   showTitle: true,
