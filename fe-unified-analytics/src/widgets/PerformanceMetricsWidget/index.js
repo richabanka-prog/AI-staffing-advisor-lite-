@@ -51,7 +51,7 @@ const PerformanceMetrics = ({
 
   const onSortFilterChange = (option) => {
     setPage(1);
-    console.log("sort", option)
+    console.log("sort option", option)
     if (onSortChange) {
       onSortChange(option.key);
     }
@@ -59,7 +59,7 @@ const PerformanceMetrics = ({
 
   const handleLevelChange = (option) => {
     setPage(1);
-    console.log("level", option)
+    console.log("level change", option)
     if (onLevelChange) {
       onLevelChange(option.key);
     }
