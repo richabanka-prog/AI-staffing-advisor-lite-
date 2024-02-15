@@ -58,6 +58,7 @@ const PerformanceMetrics = ({
   };
 
   const handleLevelChange = (option) => {
+    setLevel(option)
     setPage(1);
     console.log("level change", option)
     if (onLevelChange) {
@@ -207,10 +208,13 @@ const PerformanceMetrics = ({
   }, [level, filters]);
 
   useEffect(() => {
-    if (config?.level) {
-      setLevel(config?.levelOptions?.find(item => item.display === config.level));
-    }
-  }, [config]);
+    setLevel(lev => {
+      if (!lev) {
+        return config?.levelOptions?.[0]
+      }
+      return lev
+    });
+  }, [config?.levelOptions]);
 
   return (
     <PerformanceMetricsContainer>

@@ -214,7 +214,6 @@ export const PERFORMANCE_METRICS_CONFIG = {
   levelOptions: PERFORMANCE_METRICS_LEVELS,
   sortSelection: true,
   sortOptions: PERFORMANCE_METRICS_SORTS,
-  level: "Campaigns",
   sortFilterTargetKey: "entity_performance.sort_by",
   sortFilterValueKey: "value",
   dateFilterTargetKey: "entity_performance.event_publisher_date",
