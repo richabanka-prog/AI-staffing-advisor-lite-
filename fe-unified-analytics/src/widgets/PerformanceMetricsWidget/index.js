@@ -76,7 +76,7 @@ const PerformanceMetrics = ({
           index={index}
         />
       );
-    }, [onGlobalFilterChange, config?.level])
+    }, [onGlobalFilterChange, level])
 
   const getProjectedSpend = useCallback(
     (data) => {
