@@ -19,29 +19,29 @@ const parseColumnData = (value, currency, column) => {
 }
 
 const METRICS_KEYS = {
-  NAME: "name",
-  BUDGET: "budget",
-  SPEND: "view_combined_event.Spend_converted",
-  CLICKS: "view_combined_event.Clicks",
-  CPC: "view_combined_event.CPC_converted",
-  APPLIES: "view_combined_event.Applies",
-  CPA: "view_combined_event.CPA_converted",
-  CTA: "view_combined_event.CTA",
-  CPH: "view_combined_event.CPH_converted",
-  HIRES: "view_combined_event.Hires",
-  STATUS: "status",
-  PROJECTED_SPEND: "projected_spend_converted",
-  PACING: "pacing",
-  CAMPAIGN_ID: "view_combined_event.campaignid",
-  JOB_GROUP_ID: "view_combined_event.jobgroupid",
+  NAME: "entity_performance.entity",
+  BUDGET: "entity_performance.budget",
+  SPEND: "entity_performance.spend_converted",
+  CLICKS: "entity_performance.clicks",
+  CPC: "entity_performance.CPC",
+  APPLIES: "entity_performance.applies",
+  CPA: "entity_performance.CPA",
+  CTA: "entity_performance.CTA",
+  CPH: "entity_performance.CPH",
+  HIRES: "entity_performance.hires",
+  STATUS: "entity_performance.status",
+  PROJECTED_SPEND: "entity_performance.projected_spend",
+  PACING: "entity_performance.pacing",
+  CAMPAIGN_ID: "entity_performance.campaignid",
+  JOB_GROUP_ID: "entity_performance.jobgroupid",
 };
 
 export const parseMetricsData = (data, currencyKey) => {
   return data
     .filter(
       (item) =>
-        (item["status"]?.value === "A" || item["status"]?.value === "P") &&
-        !!item["name"].value
+        (item[METRICS_KEYS.STATUS]?.value === "A" || item[METRICS_KEYS.STATUS]?.value === "P") &&
+        !!item[METRICS_KEYS.NAME]?.value
     )
     .map((d) => ({
       name: d[METRICS_KEYS.NAME]?.value || "N/A",

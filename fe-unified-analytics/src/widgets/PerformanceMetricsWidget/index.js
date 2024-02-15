@@ -71,7 +71,7 @@ const PerformanceMetrics = ({
       return (
         <Dimension
           data={data}
-          filter={config?.level}
+          filter={level?.display}
           onFilterChange={onGlobalFilterChange}
           index={index}
         />
