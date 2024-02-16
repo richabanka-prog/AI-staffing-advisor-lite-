@@ -39,6 +39,10 @@ export const PERFORMANCE_METRICS_SORTS = [
     "display": "Over Pacing"
   },
   {
+    "key": "Under pacing",
+    "display": "Over Pacing"
+  },
+  {
     "key": "Less clicks",
     "display": "Less Clicks"
   },
@@ -61,9 +65,9 @@ export const PERFORMANCE_METRICS_SORTS = [
 ]
 
 export const PERFORMANCE_METRICS_LEVELS = [
-  { key: "client", display: "Clients" },
-  { key: "campaigns", display: "Campaigns" },
-  { key: "jobGroup", display: "Jobgroups" },
+  { key: "Clients", display: "Clients" },
+  { key: "Campaigns", display: "Campaigns" },
+  { key: "JobGroup", display: "Jobgroups" },
 ]
 
 export const COMPARE_OPTIONS = [
