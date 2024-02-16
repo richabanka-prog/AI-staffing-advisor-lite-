@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 
 import {
-  Campaign,
   HeaderContainer,
   PerformanceMetricsContainer,
   TitleContainer,
@@ -15,12 +14,12 @@ import Title from "../../components/common/Title";
 import Table from "../../components/common/Table";
 import Pagination from "../../components/common/Pagination";
 import Dropdown from "../../components/common/Dropdown";
-
+import Dimension from "./Dimension";
 import PerformanceFilters from "./PerformanceFilters";
+
 import { parseMetricsData } from "./helper";
 import { DATE_OPTIONS } from "../../constants/AppConstants";
 import { getCurrencyKey } from "../../utils/helpers";
-import Dimension from "./Dimension";
 
 const COMMON_COLUMNS = [
   "spend",
@@ -51,7 +50,6 @@ const PerformanceMetrics = ({
 
   const onSortFilterChange = (option) => {
     setPage(1);
-    console.log("sort option", option)
     if (onSortChange) {
       onSortChange(option.key);
     }
@@ -60,23 +58,21 @@ const PerformanceMetrics = ({
   const handleLevelChange = (option) => {
     setLevel(option)
     setPage(1);
-    console.log("level change", option)
     if (onLevelChange) {
       onLevelChange(option.key);
     }
   }
 
-  const getCampaignElement = useCallback(
-    (data, index) => {
-      return (
-        <Dimension
-          data={data}
-          filter={level?.display}
-          onFilterChange={onGlobalFilterChange}
-          index={index}
-        />
-      );
-    }, [onGlobalFilterChange, level])
+  const getCampaignElement = (data, index, level) => {
+    return (
+      <Dimension
+        data={data}
+        filter={level?.display}
+        onFilterChange={onGlobalFilterChange}
+        index={index}
+      />
+    );
+  }
 
   const getProjectedSpend = useCallback(
     (data) => {
@@ -123,7 +119,7 @@ const PerformanceMetrics = ({
           elements: [
             {
               id: 1,
-              element: getCampaignElement(campaign, index),
+              element: getCampaignElement(campaign, index, level),
             },
             {
               id: 2,
@@ -185,7 +181,7 @@ const PerformanceMetrics = ({
       }));
     }
     return null;
-  }, [filteredData, filters]);
+  }, [filteredData, filters, level]);
 
   const pageCount = useMemo(() => {
     if (data?.length) {

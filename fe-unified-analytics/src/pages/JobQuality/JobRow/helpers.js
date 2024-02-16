@@ -17,7 +17,7 @@ export const buildPayload = (filters, row, config) => {
 
     },
     "fill_fields": null,
-    // "limit": "100",
+    "limit": "-1",
     "sorts": config.SORTS,
     "column_limit": "100",
     "total": false,
