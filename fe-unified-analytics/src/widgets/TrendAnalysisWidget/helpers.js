@@ -2,7 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { differenceInDays, format, subDays } from "date-fns";
 
-import { Legend, LegendContainer } from "./styles"
+import { Legend, LegendContainer, DateRangeString } from "./styles"
 
 import ChartTooltip from "../../components/common/ChartTooltip";
 
@@ -66,7 +66,7 @@ export const getCurrentDateLegend = (filters, uiConfig) => {
       <Legend screenWidth={uiConfig?.width}>
         <LegendContainer>
           <span className="l2" />
-          <span>{dateRangeString}</span>
+          <DateRangeString>{dateRangeString}</DateRangeString>
         </LegendContainer>
       </Legend>
     )

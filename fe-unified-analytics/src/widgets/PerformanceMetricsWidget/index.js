@@ -18,7 +18,7 @@ import Dimension from "./Dimension";
 import PerformanceFilters from "./PerformanceFilters";
 
 import { parseMetricsData } from "./helper";
-import { DATE_OPTIONS } from "../../constants/AppConstants";
+import { DATE_OPTIONS, DEVICE_SIZES_PX } from "../../constants/AppConstants";
 import { getCurrencyKey } from "../../utils/helpers";
 
 const COMMON_COLUMNS = [
@@ -41,9 +41,9 @@ const PerformanceMetrics = ({
   onLevelChange,
   onSortChange,
   onGlobalFilterChange,
-  uiConfig
+  uiConfig,
 }) => {
-  const [level, setLevel] = useState(null)
+  const [level, setLevel] = useState(null);
   const [page, setPage] = useState(1);
 
   const currencyKey = getCurrencyKey(data);
@@ -56,12 +56,12 @@ const PerformanceMetrics = ({
   };
 
   const handleLevelChange = (option) => {
-    setLevel(option)
+    setLevel(option);
     setPage(1);
     if (onLevelChange) {
       onLevelChange(option.key);
     }
-  }
+  };
 
   const getCampaignElement = (data, index, level) => {
     return (
@@ -72,7 +72,7 @@ const PerformanceMetrics = ({
         index={index}
       />
     );
-  }
+  };
 
   const getProjectedSpend = useCallback(
     (data) => {
@@ -123,43 +123,83 @@ const PerformanceMetrics = ({
             },
             {
               id: 2,
-              element: <div className="Table__right-align Table__text">{campaign.spend}</div>,
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.spend}
+                </div>
+              ),
             },
             {
               id: 3,
-              element: <div className="Table__right-align Table__text">{campaign.budget}</div>,
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.budget}
+                </div>
+              ),
             },
             {
               id: 4,
-              element: <div className="Table__right-align Table__text">{getProjectedSpend(campaign)}</div>
+              element: (
+                <div className="Table__right-align Table__text">
+                  {getProjectedSpend(campaign)}
+                </div>
+              ),
             },
             {
               id: 5,
-              element: <div className="Table__right-align Table__text">{campaign.clicks}</div>
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.clicks}
+                </div>
+              ),
             },
             {
               id: 6,
-              element: <div className="Table__right-align Table__text">{campaign.cpc}</div>
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.cpc}
+                </div>
+              ),
             },
             {
               id: 7,
-              element: <div className="Table__right-align Table__text">{campaign.applies}</div>
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.applies}
+                </div>
+              ),
             },
             {
               id: 8,
-              element: <div className="Table__right-align Table__text">{campaign.cpa}</div>
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.cpa}
+                </div>
+              ),
             },
             {
               id: 9,
-              element: <div className="Table__right-align Table__text">{campaign.cta || "-"}</div>
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.cta || "-"}
+                </div>
+              ),
             },
             {
               id: 10,
-              element: <div className="Table__right-align Table__text">{campaign.hires}</div>
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.hires}
+                </div>
+              ),
             },
             {
               id: 11,
-              element: <div className="Table__right-align Table__text">{campaign.cph}</div>
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.cph}
+                </div>
+              ),
             },
           ],
         });
@@ -198,19 +238,52 @@ const PerformanceMetrics = ({
         (item) => item.key === "this month"
       ).getDateFilterStringTillEnd() === filters?.date
     ) {
-      return cols.map((item, index) => index !== 0 ? <div className="Table__right-align Table__title">{item}</div> : item);
+      return cols.map((item, index) =>
+        index !== 0 ? (
+          <div className="Table__right-align Table__title">{item}</div>
+        ) : (
+          item
+        )
+      );
     }
-    return cols.filter((_, index) => index !== 2 && index !== 3).map((item, index) => index !== 0 ? <div className="Table__right-align Table__title">{item}</div> : item);
+    return cols
+      .filter((_, index) => index !== 2 && index !== 3)
+      .map((item, index) =>
+        index !== 0 ? (
+          <div className="Table__right-align Table__title">{item}</div>
+        ) : (
+          item
+        )
+      );
   }, [level, filters]);
 
   useEffect(() => {
-    setLevel(lev => {
+    setLevel((lev) => {
       if (!lev) {
-        return config?.levelOptions?.[0]
+        return config?.levelOptions?.[0];
       }
-      return lev
+      return lev;
     });
   }, [config?.levelOptions]);
+
+  const getCustomOptionStyle = () => {
+    if (uiConfig?.width > DEVICE_SIZES_PX.MOBILE) {
+      return {};
+    }
+    return {
+      maxWidth: "8rem",
+    };
+  };
+
+  const getCustomOptionsContainerStyle = () => {
+    if (uiConfig?.width > DEVICE_SIZES_PX.MOBILE) {
+      return {};
+    }
+    return {
+      left: "auto",
+      right: "0",
+    };
+  };
 
   return (
     <PerformanceMetricsContainer>
@@ -224,6 +297,8 @@ const PerformanceMetrics = ({
             selected={level}
             className="Table-dropdown"
             onChange={handleLevelChange}
+            customOptionStyle={getCustomOptionStyle()}
+            customOptionsContainerStyle={getCustomOptionsContainerStyle()}
           />
         </TitleContainer>
         <PerformanceFilters
@@ -233,10 +308,7 @@ const PerformanceMetrics = ({
         />
       </HeaderContainer>
       <Body>
-        <Table
-          columns={columns}
-          data={tableData}
-        />
+        <Table columns={columns} data={tableData} />
         {pageCount > 0 && (
           <PaginationContainer>
             <Pagination

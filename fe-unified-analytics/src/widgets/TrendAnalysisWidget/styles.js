@@ -91,7 +91,7 @@ export const Legend = styled.span`
     css`
       display: block;
     `}
-  
+
   div {
     display: flex;
     align-items: center;
@@ -105,9 +105,9 @@ export const Legend = styled.span`
     background-color: #249e97;
 
     ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
+      !!props.screenWidth &&
+      props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+      css`
         margin-left: 0;
         width: 0.9rem;
       `}
@@ -154,4 +154,13 @@ export const Text = styled.span`
   font-size: 1.2rem;
   font-weight: 500;
   color: #252f3f;
+`;
+
+export const DateRangeString = styled.span`
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  word-break: break-all;
 `;

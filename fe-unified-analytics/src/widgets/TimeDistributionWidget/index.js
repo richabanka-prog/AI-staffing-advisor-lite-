@@ -26,7 +26,8 @@ import { constructTimeChart } from "./helpers";
 import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 const CUSTOM_OPTION_STYLE = {
-  width: "auto",
+  maxWidth: "10rem",
+  minWidth: "auto",
 };
 
 const DROPDOWN_BUTTON_STYLE = {
