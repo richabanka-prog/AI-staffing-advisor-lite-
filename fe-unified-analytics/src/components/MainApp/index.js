@@ -113,6 +113,7 @@ function MainApp() {
       ...(params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && {
         currencyRate: params[LOOKER_FILTER_KEYS.CURRENCY_RATE],
       }),
+      isCustomDashboard: false
     };
     const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
     setEmbedURL(lookerEmbedData.embedUrl);
