@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../../constants/AppConstants";
 
 export const PerformanceFiltersContainer = styled.div`
   display: flex;
@@ -8,7 +9,7 @@ export const PerformanceFiltersContainer = styled.div`
   margin-right: 1rem;
   overflow-x: scroll;
 
-  @media only screen and (max-width: 736px) {
+  @media screen and ${devices.tablet} {
     width: 100%;
     margin-left: 0;
     border: none;
@@ -31,7 +32,7 @@ export const Filter = styled.div`
     border-right: none;
   }
 
-  @media only screen and (max-width: 736px) {
+  @media screen and ${devices.tablet} {
     border: 1px solid #cbd5e0;
     border-radius: 0.3rem;
     white-space: nowrap; 

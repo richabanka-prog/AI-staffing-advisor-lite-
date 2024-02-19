@@ -53,7 +53,7 @@ export const ViewMoreContainer = styled.div`
     }
   }
 
-  @media only screen and (max-width: 736px) {
+  @media screen and ${devices.tablet} {
     height: calc(100vh - 11rem);
     display: block;
   }

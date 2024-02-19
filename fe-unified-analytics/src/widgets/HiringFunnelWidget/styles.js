@@ -63,6 +63,7 @@ export const StatsContainer = styled.div`
     css`
       margin-top: 0;
       margin-bottom: 0;
+      overflow-x: scroll;
     `}
 `;
 

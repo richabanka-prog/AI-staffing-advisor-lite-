@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
 
 export const PerformanceMetricsContainer = styled.div`
   display: flex;
@@ -15,7 +16,7 @@ export const HeaderContainer = styled.div`
   align-items: center;
   padding-left: 0.4rem;
 
-  @media only screen and (max-width: 736px) {
+  @media screen and ${devices.tablet} {
     display: block;
   }
 `;

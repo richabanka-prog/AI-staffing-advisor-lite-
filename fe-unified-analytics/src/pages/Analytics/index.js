@@ -54,6 +54,7 @@ function Analytics({
   const [isJobDialogOpen, toggleJobDialog] = useState(false);
 
   const prevFilters = useRef(null);
+  const AnalyticsContainerRef = useRef(null)
 
   const onDateChange = (date, option) => {
     console.log("in date change", date);
@@ -165,7 +166,7 @@ function Analytics({
   if (!embedURL) return null;
 
   return (
-    <AnalyticsContainer>
+    <AnalyticsContainer ref={AnalyticsContainerRef} >
       <SubheaderData
         lookerFilter={lookerFilter}
         entityCountData={entityCountData}
@@ -185,6 +186,7 @@ function Analytics({
         showPublisherFilter={showPublisherFilter}
         className="AdvancedFilters_Main"
         disabled={isDbLoading}
+        AnalyticsContainerRef={AnalyticsContainerRef}
       />
       <EmbeddedDashboard
         embedURL={embedURL}

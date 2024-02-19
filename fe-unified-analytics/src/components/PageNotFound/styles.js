@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
 
 export const PageNotFoundContainer = styled.div`
   background-color: #f5f5f5;
@@ -45,6 +46,29 @@ export const PageNotFoundContainer = styled.div`
       line-height: 1.75rem;
       margin-left: 0.75rem;
       cursor: pointer;
+    }
+  }
+
+  @media screen and ${devices.tablet} {
+    .page-not-found {
+      font-size: 1.5rem;
+      line-height: 2.5rem;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .error-description {
+      margin-top: 0;
+      font-size: 1.1rem;
+      max-width: auto;
+    }
+
+    .buttons-container {
+      margin-top: 1rem;
+    }
+
+    .error-text {
+      margin-top: 1rem;
     }
   }
 `;
