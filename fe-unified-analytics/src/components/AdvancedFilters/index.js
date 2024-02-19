@@ -65,7 +65,7 @@ const AdvancedFilters = ({
   const [clickedLabel, setClickedLabel] = useState(null)
   const [jobSearchText, setJobSearchText] = useState("")
 
-  const containerRef = useRef(null)
+  const containerRef = useRef(null) 
 
   const {
     data: { data: { data: publishers = [] } = {} } = {},
