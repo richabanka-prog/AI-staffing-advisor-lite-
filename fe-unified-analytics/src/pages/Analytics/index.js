@@ -54,6 +54,7 @@ function Analytics({
   const [isJobDialogOpen, toggleJobDialog] = useState(false);
 
   const prevFilters = useRef(null);
+  const AnalyticsContainerRef = useRef(null)
 
   const onDateChange = (date, option) => {
     console.log("in date change", date);
