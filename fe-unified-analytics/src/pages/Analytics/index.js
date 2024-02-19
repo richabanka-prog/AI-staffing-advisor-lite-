@@ -1,7 +1,5 @@
 import React, { useEffect, useMemo, useState, useRef } from "react";
-import {
-  useSearchParams,
-} from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import {
   parse,
   startOfWeek,
@@ -54,7 +52,6 @@ function Analytics({
   const [isJobDialogOpen, toggleJobDialog] = useState(false);
 
   const prevFilters = useRef(null);
-  const AnalyticsContainerRef = useRef(null)
 
   const onDateChange = (date, option) => {
     console.log("in date change", date);
@@ -166,7 +163,7 @@ function Analytics({
   if (!embedURL) return null;
 
   return (
-    <AnalyticsContainer ref={AnalyticsContainerRef} >
+    <AnalyticsContainer className="AnalyticsContainer">
       <SubheaderData
         lookerFilter={lookerFilter}
         entityCountData={entityCountData}
@@ -186,7 +183,6 @@ function Analytics({
         showPublisherFilter={showPublisherFilter}
         className="AdvancedFilters_Main"
         disabled={isDbLoading}
-        AnalyticsContainerRef={AnalyticsContainerRef}
       />
       <EmbeddedDashboard
         embedURL={embedURL}

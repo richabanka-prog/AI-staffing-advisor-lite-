@@ -51,7 +51,6 @@ const AdvancedFilters = ({
   disabled,
   value,
   onChange,
-  AnalyticsContainerRef
 }) => {
   let [searchParams] = useSearchParams();
   const [isFilterSelectionOpen, toggleFilterSelection] = useState(false)
@@ -204,13 +203,9 @@ const AdvancedFilters = ({
   ) || [];
 
   const scrollToBottomAutoComplete = () => {
-    const container = AnalyticsContainerRef.current;
-  if (container) {
-    container.scrollTop = container.scrollHeight; // Try scrollTop first
-    container.scrollTo({
-      top: container.scrollHeight,
-      behavior: 'smooth', // Optionally, use smooth scrolling
-    }); // If scrollTop doesn't work, try scrollTo
+    const analyticsContainerElem = document.getElementsByClassName('AnalyticsContainer')[0];
+  if (analyticsContainerElem) {
+    analyticsContainerElem.scrollIntoView({ behavior: "smooth", block: "end", inline: "nearest" })
   }
   };
 
