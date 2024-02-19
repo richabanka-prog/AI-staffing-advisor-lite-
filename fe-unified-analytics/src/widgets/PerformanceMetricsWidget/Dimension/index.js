@@ -34,8 +34,6 @@ const Dimension = ({
     toggleDropdown(false)
   });
 
-  console.log("filter", filter, data)
-
   if (!filter || !data) return null
 
   return (

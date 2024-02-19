@@ -8,6 +8,7 @@ import {
   Body,
   ProjectedSpend,
   Pacing,
+  Note,
 } from "./styles";
 
 import Title from "../../components/common/Title";
@@ -311,6 +312,10 @@ const PerformanceMetrics = ({
         <Table columns={columns} data={tableData} />
         {pageCount > 0 && (
           <PaginationContainer>
+            <Note>
+              <strong>Note : </strong>
+              {`Showing only ${level?.display.toLocaleLowerCase()} with activity.`}
+            </Note>
             <Pagination
               pageCount={pageCount}
               currentPage={page}

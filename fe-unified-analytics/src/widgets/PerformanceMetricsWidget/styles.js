@@ -38,7 +38,7 @@ export const Title = styled.span`
 export const PaginationContainer = styled.div`
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   padding: 1rem;
   border: 1px solid #edf2f7;
 `;
@@ -59,3 +59,8 @@ export const ProjectedSpend = styled.div`
 export const Pacing = styled.span`
   color: ${(props) => props.color};
 `;
+export const Note = styled.p`
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #6A7185;
+`
