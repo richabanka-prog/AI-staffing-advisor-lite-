@@ -159,16 +159,16 @@ export const constructChart = (
       type: "variablepie",
       height:
         !!uiConfig &&
-        !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE
           ? !config.viewMore
             ? window.innerHeight / 2
             : 200
           : 200,
       width:
         !!uiConfig &&
-        !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE
           ? window.innerHeight / 2
           : 200,
     },
@@ -187,7 +187,7 @@ export const constructChart = (
         const value2 = config?.isInitialDropdown
           ? data?.[0]?.[valueKey2]?.[name]?.value
           : data.find((item) => item[publisherKey].value === name)[valueKey2]
-              .value;
+            .value;
 
         const series = [
           {
@@ -246,15 +246,15 @@ export const constructChart = (
           z: config?.isInitialDropdown
             ? pub?.[valueKey2]?.[pub?.[publisherKey]?.value]?.value > 0
               ? circles.length -
-                circles.findIndex(
-                  (item) =>
-                    pub?.[valueKey2]?.[pub?.[publisherKey]?.value]?.value > item
-                )
+              circles.findIndex(
+                (item) =>
+                  pub?.[valueKey2]?.[pub?.[publisherKey]?.value]?.value > item
+              )
               : 1
             : pub?.[valueKey2]?.value > 0
-            ? circles.length -
+              ? circles.length -
               circles.findIndex((item) => pub[valueKey2].value > item)
-            : 1,
+              : 1,
           color: colorsList[i],
         })),
       },
