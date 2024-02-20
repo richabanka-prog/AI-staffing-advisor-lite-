@@ -21,6 +21,7 @@ import JobLevelBreakdown from "../../components/JobLevelBreakdown";
 
 import {
   DATE_OPTIONS,
+  DEVICE_SIZES_PX,
   HOME_DASHBOARD_VIEW,
   LOOKER_FILTER_KEYS,
   formatDate,
@@ -155,7 +156,7 @@ function Analytics({
   }, []);
 
   useEffect(() => {
-    if (!!jobGroupDetails) {
+    if (!!jobGroupDetails && (window.innerWidth > DEVICE_SIZES_PX.MOBILE)) {
       toggleJobDialog(true);
     }
   }, [jobGroupDetails]);

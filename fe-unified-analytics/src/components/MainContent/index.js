@@ -10,6 +10,7 @@ import ViewMoreFullPage from "../ViewMoreFullPage";
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { JOB_DIMENSION_OPTIONS_HOME } from "../../constants/ReportsConstants";
 import { useFetchCIFFields } from "../../api/reports";
+import JobLevelBreakdown from "../JobLevelBreakdown";
 
 const getAdvancedFilterOptions = (showPublisherFilter) => [
   { id: 1, name: "Campaign name", enabled: true, field: "campaignName" },
@@ -132,6 +133,16 @@ function MainContent({
             <JobQuality
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
+            />
+          }
+        />
+        <Route
+          path="jobs-breakdown"
+          element={
+            <JobLevelBreakdown
+              jobGroupDetails={jobGroupDetails}
+              advancedFiltersFromParent={advancedFilters}
+              showPublisherFilter={showPublisherFilter}
             />
           }
         />

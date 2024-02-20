@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import {
   JgBreakdownContainer,
@@ -7,7 +8,10 @@ import {
   ReportHeader,
   Button,
   PaginationContainer,
-  TableContainer
+  TableContainer,
+  Header,
+  TitleContainer,
+  Subtitle
 } from './styles'
 
 import Loader from '../common/Loader';
@@ -15,6 +19,7 @@ import AdvancedFilters from '../AdvancedFilters';
 import SearchBox from '../common/SearchBox';
 import DataTable from '../common/DataTable';
 import Icon from '../common/Icon';
+import Title from '../common/Title';
 
 import {
   DEVICE_SIZES_PX,
@@ -52,6 +57,7 @@ const JobLevelBreakdown = ({
   advancedFiltersFromParent,
   showPublisherFilter
 }) => {
+  let navigate = useNavigate();
   const [advancedFilters, setAdvancedFilters] = useState([])
   const [advancedFiltersForApi, setAdvancedFiltersForApi] = useState(null)
   const [columnSelections, setColumnSelections] = useState(null)
@@ -262,6 +268,17 @@ const JobLevelBreakdown = ({
 
   return (
     <JgBreakdownContainer>
+      <Header>
+        <TitleContainer>
+          <Icon
+            name="arrow-left"
+            alt="back"
+            onClick={() => navigate(-1)}
+          />
+          <Title text="Job level breakdown" />
+        </TitleContainer>
+        <Subtitle>Job group : {jobGroupDetails?.jobGroupName || ""}</Subtitle>
+      </Header>
       <AdvancedFilters
         filters={advancedFilterOptions}
         view={JOB_PERFORMANCE_VIEW}
@@ -296,7 +313,7 @@ const JobLevelBreakdown = ({
                 columns={columns}
                 searchText={searchText}
                 page={page}
-                className="JobBreakdownTable"
+                className={window.innerWidth > DEVICE_SIZES_PX.MOBILE ? "JobBreakdownTable" : ""}
                 pinnedColumns={pinnedColumns}
                 onPinnedColumnsChange={setPinnedColumns}
                 onPageCountChange={(count) => {

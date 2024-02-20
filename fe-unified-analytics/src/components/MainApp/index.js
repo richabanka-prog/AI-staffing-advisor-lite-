@@ -37,6 +37,7 @@ import {
   CURRENCY_KEYS,
   LOOKER_FILTER_INITIAL_VALUES,
   EXCHANGE_VISIBILITY,
+  DEVICE_SIZES_PX,
 } from "../../constants/AppConstants";
 import { saveLookerAccessToken, getLookerAccessToken } from "../../helpers/authHelper";
 import {
@@ -345,11 +346,12 @@ function MainApp() {
               }
             }
           }
-          console.log({ clientId, agencyId, campaignId, jobGroupId, jobGroupName });
           const params = Object.fromEntries([...searchParams]);
           console.log("Existing filter params", params);
           if (!!clientId && !!agencyId && !!campaignId && !!jobGroupId) {
             if (event.data.payload?.type === JOB_OPTIONS[0].title) {
+              const params = Object.fromEntries([...searchParams]);
+              const urlSearchParams = "?" + new URLSearchParams(params).toString();
               setJobGroupDetails({
                 [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
                 [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
@@ -359,6 +361,12 @@ function MainApp() {
                 [LOOKER_FILTER_KEYS.CURRENCY_RATE]: params[LOOKER_FILTER_KEYS.CURRENCY_RATE] || "",
                 jobGroupName
               })
+              if (window.innerWidth < DEVICE_SIZES_PX.MOBILE) {
+                navigate({
+                  pathname: '/job-breakdown',
+                  search: urlSearchParams,
+                });
+              }
             } else if (event.data.payload?.type === JOB_OPTIONS[1].title) {
               setSearchParams({
                 ...params,
