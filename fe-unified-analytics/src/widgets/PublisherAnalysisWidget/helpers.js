@@ -90,15 +90,11 @@ const getCircleText = (item, key, currencyKey) => {
 export const generateCircles = (data, key, currencyKey, uiConfig, config) => {
   const maxHeight =
     !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE
-      ? !config.viewMore
         ? 35
-        : 40
       : 50;
   const maxWidth =
     !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE
-      ? !config.viewMore
         ? 35
-        : 40
       : 50;
   if (isNullData(data, key)) {
     return [

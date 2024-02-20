@@ -29,7 +29,6 @@ import DetailedInsights from "../../components/common/DetailedInsights";
 
 const STATS_TITLE_STYLE = {
   overflow: "hidden",
-  textOverflow: "ellipsis",
   display: "-webkit-box",
   WebkitLineClamp: 2,
   WebkitBoxOrient: "vertical",
@@ -124,7 +123,7 @@ const HiringFunnelWidget = ({
                     {index !== 0 ? <Stat>{getDrop(stat.drop)}</Stat> : null}
                   </>
                 ) : (
-                  <EmptyText text="No data" />
+                  <EmptyText text="No data" style={{ width: "max-content" }} />
                 )}
               </Stats>
             ))}

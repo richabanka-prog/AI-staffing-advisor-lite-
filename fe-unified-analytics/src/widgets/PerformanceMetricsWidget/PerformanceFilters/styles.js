@@ -9,7 +9,7 @@ export const PerformanceFiltersContainer = styled.div`
   margin-right: 1rem;
   overflow-x: scroll;
 
-  @media screen and ${devices.tablet} {
+  @media screen and ${devices.mobile} {
     width: 100%;
     margin-left: 0;
     border: none;
@@ -32,7 +32,7 @@ export const Filter = styled.div`
     border-right: none;
   }
 
-  @media screen and ${devices.tablet} {
+  @media screen and ${devices.mobile} {
     border: 1px solid #cbd5e0;
     border-radius: 0.3rem;
     white-space: nowrap; 

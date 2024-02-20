@@ -6,7 +6,7 @@ export const FilterContainer = styled.div`
   align-items: center;
   gap: 0.8rem;
 
-  @media screen and ${devices.tablet} {
+  @media screen and ${devices.mobile} {
     margin-right: auto;
   }
 `;

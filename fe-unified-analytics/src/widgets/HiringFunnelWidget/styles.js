@@ -72,6 +72,7 @@ export const Stats = styled.div`
   flex-direction: column;
   -webkit-box-align: center;
   padding-left: 1rem;
+  padding-right: 1rem;
   flex: 1 1 0%;
   gap: 0.3rem;
   border-right: 1px solid rgb(226, 232, 240);

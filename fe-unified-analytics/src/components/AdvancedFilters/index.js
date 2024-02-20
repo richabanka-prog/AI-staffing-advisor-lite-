@@ -204,7 +204,8 @@ const AdvancedFilters = ({
 
   const scrollToBottomAutoComplete = () => {
     const analyticsContainerElem = document.getElementsByClassName('AnalyticsContainer')[0];
-  if (analyticsContainerElem) {
+    if (analyticsContainerElem) {
+    console.log('scrollToBottomAutoComplete')
     analyticsContainerElem.scrollIntoView({ behavior: "smooth", block: "end", inline: "nearest" })
   }
   };
@@ -273,6 +274,7 @@ const AdvancedFilters = ({
                 }}
                 onSubmit={handleExtendedFilterSelection}
                 onTextChange={(text) => setSearchText(text)}
+                onSelect={scrollToBottomAutoComplete}
               />
               :
               <MultiSelect

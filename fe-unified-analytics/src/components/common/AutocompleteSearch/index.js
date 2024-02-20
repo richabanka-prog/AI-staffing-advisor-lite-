@@ -32,6 +32,7 @@ const AutocompleteSearch = ({
   onClose,
   onSubmit,
   onTextChange,
+  onSelect,
   ...props
 }) => {
   const [expandedFilter, setExpandedFilter] = useState("")
@@ -51,6 +52,7 @@ const AutocompleteSearch = ({
     if (!doesExist) {
       setSelections(s => [...s, option])
     }
+    onSelect()
   }
 
   useEffect(() => {

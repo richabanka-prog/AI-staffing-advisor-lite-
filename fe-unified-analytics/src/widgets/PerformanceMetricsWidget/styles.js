@@ -16,7 +16,7 @@ export const HeaderContainer = styled.div`
   align-items: center;
   padding-left: 0.4rem;
 
-  @media screen and ${devices.tablet} {
+  @media screen and ${devices.mobile} {
     display: block;
   }
 `;

@@ -37,7 +37,7 @@ export const AnalyticsContainer = styled.div`
     top: 4rem !important;
   }
 
-  @media screen and ${devices.tablet} {
+  @media screen and ${devices.mobile} {
     .embeddedDashboard {
       width: 100%;
       height: calc(100vh - 19rem);

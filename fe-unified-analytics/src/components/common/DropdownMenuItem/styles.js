@@ -74,7 +74,7 @@ export const DropdownSubMenuItemListContainer = styled.div`
     display: block;
   }
 
-  @media screen and ${devices.tablet} {
+  @media screen and ${devices.mobile} {
     right: auto;
     left: 0;
     z-index: 2;

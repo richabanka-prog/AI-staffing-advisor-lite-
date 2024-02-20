@@ -53,7 +53,7 @@ export const ViewMoreContainer = styled.div`
     }
   }
 
-  @media screen and ${devices.tablet} {
+  @media screen and ${devices.mobile} {
     height: calc(100vh - 11rem);
     display: block;
   }
