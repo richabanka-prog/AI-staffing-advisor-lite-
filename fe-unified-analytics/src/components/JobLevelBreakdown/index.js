@@ -17,6 +17,7 @@ import DataTable from '../common/DataTable';
 import Icon from '../common/Icon';
 
 import {
+  DEVICE_SIZES_PX,
   LOOKER_FILTER_KEYS
 } from "../../constants/AppConstants";
 import {
@@ -39,6 +40,8 @@ import { parseColumnSelected, parseMetrics } from '../../pages/Reports/helpers';
 import Modal from '../common/Modal';
 import ColumnSelection from '../ColumnSelection';
 import { Pagination } from '../common';
+import BottomModal from '../common/BottomModal';
+import ColumnSelectionMobileView from '../ColumnSelectionMobileView';
 
 const JOB_PERFORMANCE_PARSE_KEY = "job_performance.conversion_type"
 const JOB_PERFORMANCE_TYPE_KEY = "job_performance.conversion"
@@ -57,6 +60,7 @@ const JobLevelBreakdown = ({
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
   const [pinnedColumns, setPinnedColumns] = useState([])
+  const [isColumnSelectionBottomModalOpen, setIsColumnSelectionBottomModalOpen] = useState(false);
 
   const filters = {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.AGENCY_ID],
@@ -276,7 +280,7 @@ const JobLevelBreakdown = ({
             onChange={setSearchText}
           />
           <Button onClick={() => {
-            toggleColumnSelection(!isColumnSelectionOpen)
+            window.innerWidth <= DEVICE_SIZES_PX.MOBILE ? setIsColumnSelectionBottomModalOpen(true) : toggleColumnSelection(!isColumnSelectionOpen)
           }}
             disabled={isDataLoading}
           >
@@ -336,6 +340,24 @@ const JobLevelBreakdown = ({
           </Modal>
         )
       }
+      {isColumnSelectionBottomModalOpen && (
+        <BottomModal
+          isOpen={isColumnSelectionBottomModalOpen}
+          onClose={() => {
+            setIsColumnSelectionBottomModalOpen(false)
+          }}
+        >
+          <ColumnSelectionMobileView
+            dimensions={dimensions}
+            metrics={jobMetricKeys}
+            selections={columnsSelected}
+            onSubmit={handleColumnSelection}
+            onClose={() => {
+              setIsColumnSelectionBottomModalOpen(false)
+            }}
+          />
+        </BottomModal>
+      )}
     </JgBreakdownContainer>
   );
 }

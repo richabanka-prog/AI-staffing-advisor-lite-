@@ -1,4 +1,5 @@
 import styled from 'styled-components'
+import { devices } from "../../constants/AppConstants";
 
 export const JgBreakdownContainer = styled.div`
   display: flex;
@@ -8,8 +9,12 @@ export const JgBreakdownContainer = styled.div`
   height: 100%;
   padding: 1.5rem;
 
+  @media only screen and ${devices.mobile} {
+    width: 100vw;
+    padding-bottom: 0;
+  }
 
-  @media only screen and (max-width: 960px) {
+  @media only screen and (min-width: 736px) and (max-width: 960px) {
     width: 95vw;
   }
 
@@ -68,6 +73,11 @@ export const LoaderContainer = styled.div`
   align-items: center;
   justify-content: center;
   background: #FFFFFF;
+
+  @media only screen and ${devices.mobile} {
+    flex: 1;
+    min-height: 70vh;
+  }
 `;
 export const ReportContainer = styled.div`
   background: #FFFFFF;
@@ -86,8 +96,13 @@ export const ReportHeader = styled.div`
   align-items: center;
   gap: 0.6rem;
 
+  @media only screen and ${devices.mobile} {
+    flex-direction: column-reverse;
+  }
+
   .Job-breakdown__SearchBox {
     flex: 1;
+    width: 100%;
   }
 `
 export const Button = styled.button`
@@ -102,6 +117,11 @@ export const Button = styled.button`
   align-items: center;
   gap: 0.9rem;
   cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
+
+  @media only screen and ${devices.mobile} {
+    width: 100%;
+    justify-content: center;
+  }
 `;
 export const TableContainer = styled.div`
   border-bottom: 1px solid #E5E7EB;
