@@ -18,6 +18,7 @@ import Modal from "../../components/common/Modal";
 import Dialog from "../../components/common/Dialog";
 import ViewMore from "../../components/ViewMore";
 import JobLevelBreakdown from "../../components/JobLevelBreakdown";
+import SaveFilters from "../../components/SaveFilter";
 
 import {
   DATE_OPTIONS,
@@ -28,6 +29,9 @@ import {
 } from "../../constants/AppConstants";
 import { parseFilterExpressions } from "../../utils/helpers";
 import Mixpanel from "../../services/MixPanel";
+
+const SAVE_FILTER_TITLE = "Save as new"
+const UPDATE_FILTER_TITLE = "Save view"
 
 function Analytics({
   embedURL,
@@ -53,9 +57,40 @@ function Analytics({
   const [isDialogOpen, toggleDialog] = useState(false);
   const [isDbLoading, toggleDbLoad] = useState(false);
   const [isJobDialogOpen, toggleJobDialog] = useState(false);
+  const [isSaveFiltersModalOpen, toggleSaveFiltersModal] = useState(false)
+  const [saveFiltersTitle, setSaveFiltersTitle] = useState("")
 
   const prevFilters = useRef(null);
   const AnalyticsContainerRef = useRef(null)
+
+  const localFilters = useMemo(() => {
+    if (!advancedFilters.length) return localWidgetFilters;
+    const combined = advancedFilters
+      .map((item) => ({
+        ...item,
+        ...advancedFilterOptions.find((i) => i.name === item.key),
+      }))
+      .reduce(
+        (acc, item) => ({
+          ...acc,
+          ...parseFilterExpressions(item, advancedFilterOptions),
+        }),
+        {}
+      );
+    console.log("localfilters", {
+      ...localWidgetFilters,
+      ...combined,
+    });
+    return {
+      ...localWidgetFilters,
+      ...combined,
+    };
+  }, [localWidgetFilters, advancedFilters, advancedFilterOptions]);
+
+  const handleFilterSelection = (filters) => {
+    console.log("filter selection", { filters });
+    setAdvancedFilters(filters);
+  };
 
   const onDateChange = (date, option) => {
     console.log("in date change", date);
@@ -84,34 +119,16 @@ function Analytics({
     });
   };
 
-  const handleFilterSelection = (filters) => {
-    console.log("filter selection", { filters });
-    setAdvancedFilters(filters);
-  };
 
-  const localFilters = useMemo(() => {
-    if (!advancedFilters.length) return localWidgetFilters;
-    const combined = advancedFilters
-      .map((item) => ({
-        ...item,
-        ...advancedFilterOptions.find((i) => i.name === item.key),
-      }))
-      .reduce(
-        (acc, item) => ({
-          ...acc,
-          ...parseFilterExpressions(item, advancedFilterOptions),
-        }),
-        {}
-      );
-    console.log("localfilters", {
-      ...localWidgetFilters,
-      ...combined,
-    });
-    return {
-      ...localWidgetFilters,
-      ...combined,
-    };
-  }, [localWidgetFilters, advancedFilters, advancedFilterOptions]);
+  const handleSaveAsNew = () => {
+    setSaveFiltersTitle(SAVE_FILTER_TITLE)
+    toggleSaveFiltersModal(true)
+  }
+
+  const handleSaveChanges = () => {
+    setSaveFiltersTitle(UPDATE_FILTER_TITLE)
+    toggleSaveFiltersModal(true)
+  }
 
   useEffect(() => {
     if (!!lookerFilter) {
@@ -188,6 +205,8 @@ function Analytics({
           selectedDate={selectedDate}
           onDateChange={onDateChange}
           datePickerDisabled={isDbLoading}
+          onSaveAsNew={handleSaveAsNew}
+          onSaveChanges={handleSaveChanges}
         />
       )}
       {isCurrentDashboardUADashboard && (
@@ -237,6 +256,16 @@ function Analytics({
           </Dialog>
         </Modal>
       )}
+      {
+        isSaveFiltersModalOpen && (
+          <Modal position="center" className="SaveFilterModal" onClose={() => toggleSaveFiltersModal(false)}>
+            <SaveFilters
+              title={saveFiltersTitle}
+              onClose={() => toggleSaveFiltersModal(false)}
+            />
+          </Modal>
+        )
+      }
     </AnalyticsContainer>
   );
 }

@@ -14,6 +14,10 @@ export const SubheaderContainer = styled.div`
     display: block;
     padding: 1rem 0.2rem 0.5rem 1rem;
   }
+
+  .Subheader__button {
+    padding: 0 0.8rem;
+  }
 `;
 
 export const TextContainer = styled.div`
@@ -36,6 +40,8 @@ export const TextContainer = styled.div`
 `;
 
 export const DatepickerContainer = styled.div`
+  display: flex;
+  gap: 1rem;
 
   .MainPage__Datepicker {
     @media screen and ${devices.mobileSmall} {

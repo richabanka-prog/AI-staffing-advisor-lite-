@@ -8,12 +8,16 @@ import {
 
 import Datepicker from "../common/Datepicker";
 import Icon from "../common/Icon"
+import Button from "../common/Button"
 
+const SUBTITLE = "Track, manage and forecast your campaign performanc"
 const Subheader = ({
   name,
   selectedDate,
   datePickerDisabled = false,
-  onDateChange
+  onDateChange,
+  onSaveChanges,
+  onSaveAsNew
 }) => {
   if (!name) {
     return null;
@@ -26,9 +30,11 @@ const Subheader = ({
           <strong>Welcome,</strong>&nbsp;{name}&nbsp;
           <Icon name="wave" height="24" width="24" />
         </span>
-        <p>Track, manage and forecast your campaign performance</p>
+        <p>{SUBTITLE}</p>
       </TextContainer>
       <DatepickerContainer>
+        <Button text="Save changes" className="Subheader__button" onClick={onSaveChanges} />
+        <Button text="Save as new" className="Subheader__button" onClick={onSaveAsNew} />
         <Datepicker
           selected={selectedDate}
           disabled={datePickerDisabled}
