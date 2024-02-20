@@ -14,17 +14,17 @@ export const FilterContainer = styled.div`
 export const MultiSelectDropdownContainer = styled.div`
   display: contents;
 
-  // @media screen and ${devices.tablet} {
-  //   display: none;
-  // }
+  @media screen and ${devices.mobile} {
+    display: none;
+  }
 `;
 
 export const MultiSelectDropdownContainerMobileView = styled.div`
   display: none;
 
-  // @media screen and ${devices.tablet} {
-  //   display: block;
-  // }
+  @media screen and ${devices.mobile} {
+    display: block;
+  }
 `;
 
 export const DropdownButton = styled.button`
@@ -39,7 +39,7 @@ export const DropdownButton = styled.button`
   background: transparent;
   cursor: pointer;
 
-  @media screen and ${devices.tablet} {
+  @media screen and ${devices.mobile} {
     margin-left: 2rem;
     margin-right: 2rem;
     display: flex;

@@ -30,8 +30,9 @@ import DetailedInsights from "../../components/common/DetailedInsights";
 const STATS_TITLE_STYLE = {
   overflow: "hidden",
   display: "-webkit-box",
-  WebkitLineClamp: 2,
   WebkitBoxOrient: "vertical",
+  wordBreak: "break-all",
+  width: "max-content",
 };
 
 const VIEW_MORE_DISABLED_TEXT =

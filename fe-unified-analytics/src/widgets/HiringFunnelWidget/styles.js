@@ -85,11 +85,16 @@ export const Value = styled.span`
   font-size: 1.1rem;
   font-weight: 600;
   color: #252f3f;
+  width: max-content;
+  word-break: break-all;
 `;
 export const Stat = styled.span`
   font-size: 0.9rem;
   font-weight: 400;
   color: #7f7f7f;
+  width: max-content
+  word-break: break-all;
+  width: max-content;
 `;
 export const InfoContainer = styled.div`
   border: 1px solid #e2e8f0;
