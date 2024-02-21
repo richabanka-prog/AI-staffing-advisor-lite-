@@ -396,6 +396,7 @@ export const LOOKER_FILTER_KEYS = {
   CURRENCY_RATE: "currencyRate",
   DATE: "Date",
   DATE_PROJECTED_SPEND: "dateProjectedSpend",
+  CUSTOM_DASHBOARD: "customDashboard",
 };
 
 export const UNITS_CONFIG = [
@@ -1060,6 +1061,15 @@ export const JOB_COMPENSATION_TABLE_CONFIG = {
       name: "inbound_norm_jobs.select_dimension",
     },
   ],
+  search: true,
+  searchPlaceholder: 'Search by ',
+  searchFields: [
+    {
+      dataTargetKey: "inbound_norm_jobs.job_title",
+      dataValueKey: "value",
+      title: 'Job Title'
+    },
+  ]
 };
 
 export const JOB_COMPENSATION_COMPARE_VIEW_MORE_CONFIG = {
@@ -1113,6 +1123,7 @@ export const JOB_COMPENSATION_COMPENSATION_VS_PERFORMANCE_VIEW_MORE_CONFIG = {
   optionSelection: true,
   addTotalRowInData: true,
   isJobPerformancePieChart: true,
+  jobCountKey: 'inbound_norm_jobs_and_stats.count',
   valueKey2: 'value2',
   dimensionKey: 'inbound_norm_jobs_and_stats.selected_dimension',
   filterTargetKey: 'inbound_norm_jobs_and_stats.select_dimension',

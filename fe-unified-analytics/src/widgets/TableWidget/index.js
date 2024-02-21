@@ -169,7 +169,8 @@ const TableWidget = ({
       }
       finalData =
         !!searchText && !!searchText.length
-          ? finalData.filter((item) => config.searchFields.some((searchField) => {
+          ? finalData.filter((item) =>
+              config.searchFields.some((searchField) => {
                 const target =
                   item?.[searchField.dataTargetKey]?.[searchField.dataValueKey];
                 return target.toLowerCase().includes(searchText.toLowerCase());
@@ -381,6 +382,7 @@ const TableWidget = ({
           placeholder={getPlaceHolderText()}
           value={searchText}
           onChange={handleSearch}
+          searchBoxContainerStyle={{ padding: "0.2rem 1rem" }}
         />
       )}
       <Table

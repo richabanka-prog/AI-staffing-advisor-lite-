@@ -63,6 +63,10 @@ const MULTISELECT_DROPDOWN_MENU_STYLE = {
   marginTop: "0",
 };
 
+const MULTISELECT_OPTIONS_CONTAINER_STYLE = {
+  maxheight: "10rem",
+};
+
 const getInitialDropdownOptions = (data, config) => {
   if (!data) {
     return [];
@@ -264,6 +268,9 @@ const PublisherAnalysisWidget = ({
                     placeholder={`Search by ${filter.toLowerCase()}`}
                     dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
                     dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
+                    customOptionsContainerStyle={
+                      MULTISELECT_OPTIONS_CONTAINER_STYLE
+                    }
                     idKey="value"
                   />
                 )}

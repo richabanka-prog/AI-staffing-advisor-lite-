@@ -217,7 +217,7 @@ function MainApp() {
         await handleFetchAndSaveAccessToken();
         saveUsername();
         await fetchAndSaveLookerAccessToken()
-        await handleFetchAdditionalDashboards()
+        await handleFetchAdditionalDashboards();
         await getEmbeddedURL(params);
         toggleDataLoaded(true);
         await getHierarchyData();
@@ -502,12 +502,30 @@ function MainApp() {
     return false;
   }, [dashboards, hierarchyData, isCurrentDashboardUADashboard]);
 
+  const isDashboardUADashboard = (dashboardId) => {
+    const UADashboardList = Object.values(dashboards).map(
+      (dashboardObj) => dashboardObj.id
+    );
+    return UADashboardList.includes(dashboardId);
+  }
+
   const handleUpdateDashboard = (dashboardId) => {
-    const params = Object.fromEntries([...searchParams]);
-    setSearchParams({
-      ...params,
-      [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
-    });
+    if(isDashboardUADashboard(dashboardId)) {
+      searchParams.delete([LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD]);
+      const params = Object.fromEntries([...searchParams]);
+      setSearchParams({
+        ...params,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
+      });
+    }
+    else {
+      const params = Object.fromEntries([...searchParams]);
+      setSearchParams({
+        ...params,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
+        [LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD]: true,
+      });
+    }
   };
 
   return (
