@@ -14,7 +14,6 @@ import {
   fetchLookerEmbededURL,
   fetchLookerAccessToken,
   removeItemFromLocalStorage,
-  fetchAdditionalDashboards
 } from "../../helpers/commonHelper";
 
 import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
@@ -491,13 +490,6 @@ function MainApp() {
 
   const handleUpdateDashboard = (dashboardId) => {
     const params = new URLSearchParams(searchParams);
-
-    if (isDashboardUADashboard(dashboardId)) {
-      params.delete(LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD);
-    } else {
-      params.set(LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD, true);
-    }
-
     params.set(LOOKER_FILTER_KEYS.DASHBOARD_ID, dashboardId);
 
     navigate({

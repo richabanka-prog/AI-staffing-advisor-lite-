@@ -20,7 +20,7 @@ export const getAccessToken = (payload) => {
 };
 
 export const getLookerEmbeddedURL = (params) => {
-  return unifiedAnalyticsClient.get("/sso/embedded-url", {
+  return unifiedAnalyticsClient.get("/sso/embed-url", {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
       embedDomain: window.location.origin,
