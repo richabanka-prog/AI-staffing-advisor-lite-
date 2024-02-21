@@ -12,6 +12,8 @@ import {
   sub,
 } from "date-fns";
 
+export const UA_PRODUCT_ID = "UNIFIED_ANALYTICS"
+
 export const STRING_SEPARATOR = "$$$"
 export const API_CACHE_STALE_TIME = 30000
 
@@ -216,7 +218,7 @@ export const TIME_DISTRIBUTION_OPTIONS = [
 export const PERFORMANCE_METRICS_CONFIG = {
   title: "Performance breakdown",
   showTitle: true,
-  level: "Clients",
+  level: "Jobgroups",
   levelSelection: false,
   levelOptions: PERFORMANCE_METRICS_LEVELS,
   sortSelection: true,

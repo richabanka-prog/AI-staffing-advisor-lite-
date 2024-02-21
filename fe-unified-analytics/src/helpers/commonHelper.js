@@ -1,3 +1,4 @@
+import { UA_PRODUCT_ID } from "../constants/AppConstants";
 import {
   getAccessToken,
   getLookerEmbeddedURL,
@@ -5,7 +6,6 @@ import {
   getEntityCount,
   getReportsMetrics,
   getLookerAccessToken,
-  getAdditionalDashboards,
 } from "../services/apis";
 
 export const removeItemFromLocalStorage = (key) => localStorage.removeItem(key);
@@ -20,7 +20,7 @@ export const fetchAndSaveAccessToken = async () => {
 
   const payload = {
     email: localStorage.getItem("email"),
-    productId: "unifiedanalytics",
+    productId: UA_PRODUCT_ID,
   };
 
   const identityProvider = localStorage.getItem('identityProvider');
@@ -49,15 +49,6 @@ export const fetchLookerEmbededURL = async (params) => {
 export const fetchLookerAccessToken = async () => {
   try {
     const apiResponse = await getLookerAccessToken();
-    return apiResponse?.data;
-  } catch (error) {
-    console.log("error", error);
-  }
-}
-
-export const fetchAdditionalDashboards = async () => {
-  try {
-    const apiResponse = await getAdditionalDashboards();
     return apiResponse?.data;
   } catch (error) {
     console.log("error", error);

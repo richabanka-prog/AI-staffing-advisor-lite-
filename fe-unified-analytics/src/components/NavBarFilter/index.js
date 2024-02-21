@@ -27,6 +27,7 @@ import {
 } from "./helper";
 
 import {
+  DASHBOARD_MAP,
   DEVICE_SIZES_PX,
   EXCHANGE_VISIBILITY,
   LOOKER_FILTER_KEYS,
@@ -136,13 +137,13 @@ const NavBarFilter = ({
         [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.client?.id,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.client]?.id,
       });
     } else {
       setMobileViewNavigationFilter({
         ...mobileViewNavigationFilter,
         [LOOKER_FILTER_KEYS.AGENCY_ID]: selectedIds,
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.client?.id,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.client]?.id,
       });
     }
   };
@@ -166,13 +167,13 @@ const NavBarFilter = ({
         [LOOKER_FILTER_KEYS.CLIENT_ID]: selectedIds,
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.client?.id,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.client]?.id,
       });
     } else {
       setMobileViewNavigationFilter({
         ...mobileViewNavigationFilter,
         [LOOKER_FILTER_KEYS.CLIENT_ID]: selectedIds,
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.client?.id,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.client]?.id,
       });
     }
   };
@@ -196,16 +197,16 @@ const NavBarFilter = ({
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: selectedIds,
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: !!selectedIds
-          ? dashboards?.campaign?.id
-          : dashboards?.client?.id,
+          ? dashboards?.[DASHBOARD_MAP.campaign]?.id
+          : dashboards?.[DASHBOARD_MAP.client]?.id,
       });
     } else {
       setMobileViewNavigationFilter({
         ...mobileViewNavigationFilter,
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: selectedIds,
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: !!selectedIds
-          ? dashboards?.campaign?.id
-          : dashboards?.client?.id,
+          ? dashboards?.[DASHBOARD_MAP.campaign]?.id
+          : dashboards?.[DASHBOARD_MAP.client]?.id,
       });
     }
   };
@@ -228,16 +229,16 @@ const NavBarFilter = ({
         ...Object.fromEntries([...searchParams]),
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: selectedIds,
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: !!selectedIds
-          ? dashboards?.jobGroup?.id
-          : dashboards?.campaign?.id,
+          ? dashboards?.[DASHBOARD_MAP.jobGroup]?.id
+          : dashboards?.[DASHBOARD_MAP.campaign]?.id,
       });
     } else {
       setMobileViewNavigationFilter({
         ...mobileViewNavigationFilter,
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: selectedIds,
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: !!selectedIds
-          ? dashboards?.jobGroup?.id
-          : dashboards?.campaign?.id,
+          ? dashboards?.[DASHBOARD_MAP.jobGroup]?.id
+          : dashboards?.[DASHBOARD_MAP.campaign]?.id,
       });
     }
   };
@@ -261,7 +262,7 @@ const NavBarFilter = ({
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientOptions?.[1]?.id,
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.client?.id,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.client]?.id,
       });
       setLastChangedFilter(DROPDOWN_ENTITY.CAMPAIGN);
       return;
@@ -278,14 +279,14 @@ const NavBarFilter = ({
         [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.client?.id,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.client]?.id,
       });
       setLastChangedFilter(DROPDOWN_ENTITY.CLIENT);
       return;
     }
   }, [
     agencyOptions,
-    dashboards?.client?.id,
+    dashboards?.[DASHBOARD_MAP.client]?.id,
     exchangeVisibility,
     hierarchyData,
     lookerFilter,

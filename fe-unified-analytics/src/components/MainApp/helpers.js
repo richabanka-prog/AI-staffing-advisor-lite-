@@ -1,4 +1,4 @@
-import { UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants"
+import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants"
 import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants";
 
 const PAGE_TYPE = {
@@ -68,4 +68,11 @@ export const getTokenExpirationTime = (token) => {
   const expirationTime = payload.exp * 1000;
 
   return new Date(expirationTime);
+};
+
+
+export const getLookerFilteWithoutDashboardId = (filters) => {
+  const filtersCopy = { ...filters };
+  delete filtersCopy[LOOKER_FILTER_KEYS.DASHBOARD_ID];
+  return filtersCopy;
 };

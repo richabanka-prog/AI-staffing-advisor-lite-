@@ -14,7 +14,6 @@ import {
   fetchLookerEmbededURL,
   fetchLookerAccessToken,
   removeItemFromLocalStorage,
-  fetchAdditionalDashboards
 } from "../../helpers/commonHelper";
 
 import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
@@ -30,7 +29,8 @@ import {
   getEntityCountPayload,
   getPageType,
   getTokenExpirationTime,
-  JOB_OPTIONS
+  JOB_OPTIONS,
+  getLookerFilteWithoutDashboardId
 } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
@@ -38,6 +38,7 @@ import {
   LOOKER_FILTER_INITIAL_VALUES,
   EXCHANGE_VISIBILITY,
   DEVICE_SIZES_PX,
+  DASHBOARD_MAP,
 } from "../../constants/AppConstants";
 import { saveLookerAccessToken, getLookerAccessToken } from "../../helpers/authHelper";
 import {
@@ -100,30 +101,12 @@ function MainApp() {
     }
   }
 
-  async function handleFetchAdditionalDashboards() {
-    const additionalDashboards = await fetchAdditionalDashboards();
-    additionalDashboardsLocal = additionalDashboards;
-    setAdditionalDashboards(additionalDashboards);
-  }
-
   async function getEmbeddedURL(params) {
-    const dashboardId = searchParams.get(LOOKER_FILTER_KEYS.DASHBOARD_ID);
-    const isCustomDashboard = additionalDashboardsLocal && additionalDashboardsLocal.map(dashboard => dashboard.id).includes(dashboardId);
-
+    const filters = getLookerFilteWithoutDashboardId(params)
     const paramsToPass = {
-      ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
-        clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
-      }),
-      ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
-        agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
-      }),
-      ...(params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && {
-        currencyRate: params[LOOKER_FILTER_KEYS.CURRENCY_RATE],
-      }),
-      ...(isCustomDashboard && {
-        isCustomDashboard,
-        dashboardId
-      })
+      ...(!!Object.entries(filters || {})?.length && { filters: new URLSearchParams(filters).toString() }),
+      isCustomDashboard: filters?.[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] === "true",
+      ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] })
     };
     const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
     setEmbedURL(lookerEmbedData.embedUrl);
@@ -132,6 +115,7 @@ function MainApp() {
     setTimezone(lookerEmbedData.timezone);
     setShowPublisherFilter(lookerEmbedData.showPublisherFilter);
     setExchangeVisibility(lookerEmbedData.exchangeVisibility);
+    setAdditionalDashboards(lookerEmbedData.additionalDashboards);
   }
 
   async function getHierarchyData() {
@@ -263,7 +247,7 @@ function MainApp() {
     const params = Object.fromEntries([...searchParams]);
     console.log("Search params in main app", params)
     if (!params[LOOKER_FILTER_KEYS.DASHBOARD_ID]) {
-      params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.client.id;
+      params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[DASHBOARD_MAP.client].id;
     }
     setLookerFilter({
       ...LOOKER_FILTER_INITIAL_VALUES,
@@ -333,7 +317,7 @@ function MainApp() {
               [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
               [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
               [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-              [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.campaign?.id,
+              [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.campaign]?.id,
             });
           }
         } else if (!!event.data.payload[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
@@ -383,7 +367,7 @@ function MainApp() {
                 [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
                 [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
                 [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
-                [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.jobGroup?.id,
+                [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.jobGroup]?.id,
               });
             }
 
@@ -402,16 +386,16 @@ function MainApp() {
 
   const getCurrentUADashboardId = useCallback(() => {
     if (!!lookerFilter?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
-      return dashboards?.jobGroup?.id;
+      return dashboards?.[DASHBOARD_MAP.jobGroup]?.id;
     }
     if (!!lookerFilter?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) {
-      return dashboards?.campaign?.id;
+      return dashboards?.[DASHBOARD_MAP.campaign]?.id;
     }
-    return dashboards?.client?.id;
+    return dashboards?.[DASHBOARD_MAP.client]?.id;
   }, [
-    dashboards?.campaign?.id,
-    dashboards?.client?.id,
-    dashboards?.jobGroup?.id,
+    dashboards?.[DASHBOARD_MAP.campaign]?.id,
+    dashboards?.[DASHBOARD_MAP.client]?.id,
+    dashboards?.[DASHBOARD_MAP.jobGroup]?.id,
     lookerFilter,
   ]);
 
@@ -511,13 +495,6 @@ function MainApp() {
 
   const handleUpdateDashboard = (dashboardId) => {
     const params = new URLSearchParams(searchParams);
-
-    if (isDashboardUADashboard(dashboardId)) {
-      params.delete(LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD);
-    } else {
-      params.set(LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD, true);
-    }
-
     params.set(LOOKER_FILTER_KEYS.DASHBOARD_ID, dashboardId);
 
     navigate({
