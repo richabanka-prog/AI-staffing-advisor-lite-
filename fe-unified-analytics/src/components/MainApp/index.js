@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef, useMemo, useCallback } from "react";
-import { useSearchParams, Route, Routes, Outlet, useLocation, Navigate, useNavigate } from "react-router-dom";
+import { useSearchParams, Route, Routes, Outlet, useLocation, useNavigate } from "react-router-dom";
 
 import NavBar from "../NavBar";
 import MainContent from "../MainContent";
@@ -80,8 +80,6 @@ function MainApp() {
   const [dbDetails, setDbDetails] = useState(null);
   const [additionalDashboards, setAdditionalDashboards] = useState(null);
   const [currentDashboardId, setCurrentDashboardId] = useState(null);
-
-  let additionalDashboardsLocal = additionalDashboards;
 
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
@@ -201,7 +199,6 @@ function MainApp() {
         await handleFetchAndSaveAccessToken();
         saveUsername();
         await fetchAndSaveLookerAccessToken()
-        await handleFetchAdditionalDashboards();
         await getEmbeddedURL(params);
         toggleDataLoaded(true);
         await getHierarchyData();
@@ -485,13 +482,6 @@ function MainApp() {
     }
     return false;
   }, [dashboards, hierarchyData, isCurrentDashboardUADashboard]);
-
-  const isDashboardUADashboard = (dashboardId) => {
-    const UADashboardList = Object.values(dashboards).map(
-      (dashboardObj) => dashboardObj.id
-    );
-    return UADashboardList.includes(dashboardId);
-  }
 
   const handleUpdateDashboard = (dashboardId) => {
     const params = new URLSearchParams(searchParams);
