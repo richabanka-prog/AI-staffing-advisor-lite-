@@ -50,7 +50,7 @@ const MULTISELECT_DROPDOWN_MENU_STYLE = {
 };
 
 const MULTISELECT_OPTIONS_CONTAINER_STYLE = {
-  maxheight: "10rem",
+  maxHeight: "10rem",
 };
 
 const getInitialDropdownOptions = (data, config) => {
