@@ -144,8 +144,6 @@ export const constructChart = (
     return null;
   }
 
-  console.log(display1, display2, valueKey1, valueKey2, publisherKey);
-
   const sortedByKey2 = config?.isInitialDropdown
     ? Object.values(data?.[0]?.[valueKey2]).sort((a, b) => a.value - b.value)
     : [...data].sort((a, b) => a?.[valueKey2]?.value - b?.[valueKey2]?.value);

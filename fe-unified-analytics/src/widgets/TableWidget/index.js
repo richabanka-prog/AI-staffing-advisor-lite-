@@ -382,7 +382,7 @@ const TableWidget = ({
           placeholder={getPlaceHolderText()}
           value={searchText}
           onChange={handleSearch}
-          searchBoxContainerStyle={{ padding: "0.2rem 1rem" }}
+          searchBoxContainerStyle={{ padding: "0.5rem 1rem" }}
         />
       )}
       <Table

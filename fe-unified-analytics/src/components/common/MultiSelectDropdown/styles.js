@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 
 import { getIconUrl } from "../../../constants/ApiRoutes";
 
@@ -26,6 +26,14 @@ export const DropdownControl = styled.button`
   .last-changed-filter {
     font-weight: 500;
   }
+
+  ${(props) =>
+    !!props.activeDropdown &&
+    css`
+      img {
+        filter: invert(0%);
+      }
+    `}
 `;
 
 export const DropdownMenu = styled.div`
@@ -256,15 +264,15 @@ export const OptionText = styled.div`
 `;
 export const Footer = styled.div`
   padding: 1.2rem 1rem;
-  background-color: #F9FAFB;
-  border: 1px solid #E5E7EB;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
   display: flex;
   align-items: center;
   justify-content: center;
-`
+`;
 export const Submit = styled.span`
   font-size: 0.9rem;
   font-weight: 500;
-  color: #3F51B5;
+  color: #3f51b5;
   cursor: pointer;
-`
+`;

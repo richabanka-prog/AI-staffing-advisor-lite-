@@ -44,23 +44,9 @@ const DROPDOWN_BUTTON_STYLE = {
   marginTop: "1rem",
 };
 
-const MULTISELECT_DROPDOWN_BUTTON_STYLE = {
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  gap: "1rem",
-  backgroundColor: "#ffffff",
-  padding: "0.5rem 1rem",
-  border: "1px solid rgba(0, 0, 0, 0.12)",
-  borderRadius: "0.3rem",
-  color: "#374151",
-  fontSize: "0.9rem",
-  fontWeight: "500",
-  cursor: "pointer",
-};
-
 const MULTISELECT_DROPDOWN_MENU_STYLE = {
   marginTop: "0",
+  zIndex: "3",
 };
 
 const MULTISELECT_OPTIONS_CONTAINER_STYLE = {
@@ -103,6 +89,24 @@ const PublisherAnalysisWidget = ({
     useState(getInitialDropdownSelectedOptionValue(data, config));
 
   const currencyKey = getCurrencyKey(data);
+
+  const MULTISELECT_DROPDOWN_BUTTON_STYLE = {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "1rem",
+    backgroundColor: "#ffffff",
+    padding: "0.5rem 1rem",
+    border: "1px solid rgba(0, 0, 0, 0.12)",
+    borderRadius: "0.3rem",
+    color: "#374151",
+    fontSize: "0.9rem",
+    fontWeight: "500",
+    cursor: "pointer",
+    ...(uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
+      width: '100%'
+    })
+  };
 
   useEffect(() => {
     if (config?.options?.length && !compareOption) {
@@ -262,6 +266,7 @@ const PublisherAnalysisWidget = ({
                     title={filter}
                     options={getInitialDropdownOptions(data, config)}
                     selected={initialDropdownSelectedOption}
+                    activeDropdown={true}
                     onChange={(option) => {
                       setInitialDropdownSelectedOption(option);
                     }}

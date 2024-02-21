@@ -42,7 +42,8 @@ const MultiSelectDropdown = ({
   displayFormatter = (value) => value[valueKey],
   isDisabled = false,
   dropdownButtonStyle = {},
-  dropdownMenuStyle = {}
+  dropdownMenuStyle = {},
+  activeDropdown = false
 }) => {
   const initialSelectedOptionIdList = selected.split(",");
   const [isDropdownActive, toggleDropdown] = useState(false);
@@ -209,6 +210,7 @@ const MultiSelectDropdown = ({
         isDisabled={isDisabled}
         onClick={() => handleDropdownControlClick()}
         style={dropdownButtonStyle}
+        activeDropdown={activeDropdown}
       >
         <span className={isLastChangedFilter ? "last-changed-filter" : ""}>
           {getDropdownControlText()}
