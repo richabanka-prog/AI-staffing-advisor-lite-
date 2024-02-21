@@ -1,9 +1,6 @@
 import React, { useMemo, useState } from "react";
 
-import {
-  TableWidgetContainer,
-  PaginationContainer,
-} from "./styles";
+import { TableWidgetContainer, PaginationContainer } from "./styles";
 
 import Table from "../../components/common/Table";
 import Pagination from "../../components/common/Pagination";
@@ -13,8 +10,9 @@ import {
   formatUAData,
   formatNumberThousandSeparatedWithoutCurrency,
   formatNumberThousandSeparated,
-  getCurrencyKey
+  getCurrencyKey,
 } from "../../utils/helpers";
+import SearchBox from "../../components/common/SearchBox";
 
 const RIGHT_ALIGN_TYPES = ["number", "percentage", "currency"];
 
@@ -31,7 +29,7 @@ const DifferenceFromMedian = ({ value }) => {
     display: "inline-block",
     marginRight: "0.5rem",
     marginLeft: "0.5rem",
-    wordBreak: "keep-all"
+    wordBreak: "keep-all",
   };
 
   if (!value || value === "null") {
@@ -137,9 +135,11 @@ const TableWidget = ({
   config,
   filters,
   sortOrder,
-  onClickJobCompareLink
+  onClickJobCompareLink,
 }) => {
   const [page, setPage] = useState(1);
+
+  const [searchText, setSearchText] = useState("");
 
   const data = getSortedData(unsortedData, sortOrder);
 
@@ -150,11 +150,11 @@ const TableWidget = ({
         finalData = data.filter((item) =>
           !!filters
             ? filters.find(
-              (i) =>
-                item[config.columns[0].dataTargetKey][
-                  config.columns[0].dataValueKey
-                ].toLocaleLowerCase() === i.displayValue.toLocaleLowerCase()
-            )
+                (i) =>
+                  item[config.columns[0].dataTargetKey][
+                    config.columns[0].dataValueKey
+                  ].toLocaleLowerCase() === i.displayValue.toLocaleLowerCase()
+              )
             : true
         );
       }
@@ -167,10 +167,19 @@ const TableWidget = ({
       if (config?.pagination) {
         finalData = finalData.slice((page - 1) * 10, (page - 1) * 10 + 10);
       }
+      finalData =
+        !!searchText && !!searchText.length
+          ? finalData.filter((item) => config.searchFields.some((searchField) => {
+                const target =
+                  item?.[searchField.dataTargetKey]?.[searchField.dataValueKey];
+                return target.toLowerCase().includes(searchText.toLowerCase());
+              })
+            )
+          : finalData;
       return finalData;
     }
     return [];
-  }, [page, data, filters, config]);
+  }, [page, data, filters, config, searchText]);
 
   const columns = useMemo(() => {
     if (!config?.dynamicColumns && !config?.dynamicRows) {
@@ -220,13 +229,15 @@ const TableWidget = ({
   }, [columns, config]);
 
   const handleLinkClick = ({ row, value, currency }) => {
-    onClickJobCompareLink({ row, value, currency })
+    onClickJobCompareLink({ row, value, currency });
   };
 
   const formatValueWithUnits = (value, currency, column, unitsConfig, row) => {
     const title = column.title;
-    const titleUnit = unitsConfig?.find((item) =>
-      title.toLocaleLowerCase().startsWith(item.name.toLocaleLowerCase()) && !title.toLocaleLowerCase().includes("ratio")
+    const titleUnit = unitsConfig?.find(
+      (item) =>
+        title.toLocaleLowerCase().startsWith(item.name.toLocaleLowerCase()) &&
+        !title.toLocaleLowerCase().includes("ratio")
     );
     const type = titleUnit?.type || column?.type;
 
@@ -235,7 +246,7 @@ const TableWidget = ({
         row["inbound_norm_jobs.avg_median_market_rate"]["value"];
       if (!medianCompensation) return null;
       return (
-        <div className="Table__text link" >
+        <div className="Table__text link">
           <Icon
             name="link"
             alt="link"
@@ -259,7 +270,13 @@ const TableWidget = ({
         <div className="Table__text">
           <>
             <span style={{ textTransform: "capitalize", fontSize: "1rem" }}>
-              {formatUAData({ value, currency, placeholder: "-", column: type, maxDecimal: 1 })}
+              {formatUAData({
+                value,
+                currency,
+                placeholder: "-",
+                column: type,
+                maxDecimal: 1,
+              })}
             </span>
             &nbsp;<span style={{ fontSize: "0.9rem" }}>/year</span>
           </>
@@ -272,10 +289,23 @@ const TableWidget = ({
     if (!!type) {
       switch (type) {
         case "currency": {
-          if (title.toLocaleLowerCase() === "spend" || column?.label?.toLocaleLowerCase() === "spend") {
-            formatted = formatNumberThousandSeparated(value, currency, "standard", 0, 0)
+          if (
+            title.toLocaleLowerCase() === "spend" ||
+            column?.label?.toLocaleLowerCase() === "spend"
+          ) {
+            formatted = formatNumberThousandSeparated(
+              value,
+              currency,
+              "standard",
+              0,
+              0
+            );
           } else {
-            formatted = formatNumberThousandSeparated(value, currency, "standard")
+            formatted = formatNumberThousandSeparated(
+              value,
+              currency,
+              "standard"
+            );
           }
           break;
         }
@@ -302,14 +332,14 @@ const TableWidget = ({
       currency,
       cell,
       config?.units,
-      row,
+      row
     );
   };
 
   const tableData = useMemo(() => {
     if (!!filteredData?.length && !!columns?.length) {
       let tData = [];
-      const currency = getCurrencyKey(filteredData)
+      const currency = getCurrencyKey(filteredData);
       filteredData.forEach((item) => {
         tData.push({
           id: JSON.stringify(item),
@@ -322,7 +352,7 @@ const TableWidget = ({
       return tData;
     }
     return null;
-  }, [filteredData, columns, config]);
+  }, [filteredData, columns, config, searchText]);
 
   const pageCount = useMemo(() => {
     if (data?.length) {
@@ -331,8 +361,28 @@ const TableWidget = ({
     return 0;
   }, [data]);
 
+  const getPlaceHolderText = () => {
+    return (
+      config.searchPlaceholder +
+      config.searchFields
+        .map((searchField) => searchField.title.toLowerCase())
+        .join(", ")
+    );
+  };
+
+  const handleSearch = (updatedSearchText) => {
+    setSearchText(updatedSearchText);
+  };
+
   return (
     <TableWidgetContainer empty={!tableData?.length}>
+      {config?.search && (
+        <SearchBox
+          placeholder={getPlaceHolderText()}
+          value={searchText}
+          onChange={handleSearch}
+        />
+      )}
       <Table
         columns={columnHeaders}
         data={tableData}
@@ -348,7 +398,6 @@ const TableWidget = ({
           />
         </PaginationContainer>
       )}
-
     </TableWidgetContainer>
   );
 };

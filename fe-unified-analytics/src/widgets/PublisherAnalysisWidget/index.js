@@ -28,6 +28,7 @@ import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
 import Tooltip from "../../components/common/Tooltip";
 import EmptyText from "../../components/common/EmptyText";
+import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
 
 import { DASHBOARD_MAP, DEVICE_SIZES_PX } from "../../constants/AppConstants";
 import DetailedInsights from "../../components/common/DetailedInsights";
@@ -43,6 +44,25 @@ const DROPDOWN_BUTTON_STYLE = {
   marginTop: "1rem",
 };
 
+const MULTISELECT_DROPDOWN_BUTTON_STYLE = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: "1rem",
+  backgroundColor: "#ffffff",
+  padding: "0.5rem 1rem",
+  border: "1px solid rgba(0, 0, 0, 0.12)",
+  borderRadius: "0.3rem",
+  color: "#374151",
+  fontSize: "0.9rem",
+  fontWeight: "500",
+  cursor: "pointer",
+};
+
+const MULTISELECT_DROPDOWN_MENU_STYLE = {
+  marginTop: "0",
+};
+
 const getInitialDropdownOptions = (data, config) => {
   if (!data) {
     return [];
@@ -56,15 +76,12 @@ const getInitialDropdownOptions = (data, config) => {
   return dimensionOptions;
 };
 
-const getInitialDropdownSelectedOption = (data, config) => {
+const getInitialDropdownSelectedOptionValue = (data, config) => {
   if (!data) {
     return null;
   }
 
-  const initialDropdownOption = {
-    value: data?.[0]?.[config?.dimensionKey]?.value,
-    label: data?.[0]?.[config?.dimensionKey]?.value,
-  };
+  const initialDropdownOption = data?.[0]?.[config?.dimensionKey]?.value;
 
   return initialDropdownOption;
 };
@@ -79,7 +96,7 @@ const PublisherAnalysisWidget = ({
   const [compareOption, setCompareOption] = useState(null);
 
   const [initialDropdownSelectedOption, setInitialDropdownSelectedOption] =
-    useState(getInitialDropdownSelectedOption(data, config));
+    useState(getInitialDropdownSelectedOptionValue(data, config));
 
   const currencyKey = getCurrencyKey(data);
 
@@ -92,7 +109,7 @@ const PublisherAnalysisWidget = ({
   useEffect(() => {
     if (!!data?.length && !!filter && !initialDropdownSelectedOption) {
       setInitialDropdownSelectedOption(
-        getInitialDropdownSelectedOption(data, config)
+        getInitialDropdownSelectedOptionValue(data, config)
       );
     }
   }, [config, data, filter, initialDropdownSelectedOption]);
@@ -108,9 +125,9 @@ const PublisherAnalysisWidget = ({
           return null;
         }
 
-        const valueKey1 = "dimensionValue";
+        const valueKey1 = config.jobCountKey;
         const valueKey2 = compareOption.key;
-        const display1 = initialDropdownSelectedOption?.label;
+        const display1 = initialDropdownSelectedOption;
         const display2 = compareOption.display;
         const parsedData = parseData(
           data,
@@ -237,27 +254,17 @@ const PublisherAnalysisWidget = ({
                 style={{ marginTop: "1rem" }}
               >
                 {!!data && !!data?.length && (
-                  <Dropdown
+                  <MultiSelectDropdown
+                    title={filter}
                     options={getInitialDropdownOptions(data, config)}
-                    idKey="label"
-                    valueKey="label"
                     selected={initialDropdownSelectedOption}
-                    onChange={(option) =>
-                      setInitialDropdownSelectedOption(option)
-                    }
-                    customOptionStyle={CUSTOM_OPTION_STYLE}
-                    className="Initial__dropdown"
-                    dropdownButtonStyle={
-                      uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                        ? DROPDOWN_BUTTON_STYLE
-                        : {}
-                    }
-                    style={
-                      !config.viewMore &&
-                      uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                        ? { zIndex: 3 }
-                        : {}
-                    }
+                    onChange={(option) => {
+                      setInitialDropdownSelectedOption(option);
+                    }}
+                    placeholder={`Search by ${filter.toLowerCase()}`}
+                    dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
+                    dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
+                    idKey="value"
                   />
                 )}
                 {!!config?.optionSelection && !!chartOptions?.options && (
@@ -315,8 +322,18 @@ const PublisherAnalysisWidget = ({
                 isViewMore={!config?.viewMore}
               >
                 <Legend color={legend.color} />
-                <Tooltip text={legend.name} style={{ width: uiConfig?.width <= DEVICE_SIZES_PX.MOBILE ? '6rem' : 'auto' }}>
-                  <Text screenWidth={uiConfig?.width}>{getTrimmedText(config, legend.name)}</Text>
+                <Tooltip
+                  text={legend.name}
+                  style={{
+                    width:
+                      uiConfig?.width <= DEVICE_SIZES_PX.MOBILE
+                        ? "6rem"
+                        : "auto",
+                  }}
+                >
+                  <Text screenWidth={uiConfig?.width}>
+                    {getTrimmedText(config, legend.name)}
+                  </Text>
                 </Tooltip>
               </LegendContainer>
             ))}

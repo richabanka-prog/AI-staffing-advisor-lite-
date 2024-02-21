@@ -48,8 +48,7 @@ export const parseData = (
   if (config?.isInitialDropdown) {
     const initialDropdownSelectedData = data.find(
       (dataObj) =>
-        dataObj[config.dimensionKey]?.value ===
-        initialDropdownSelectedOption.value
+        dataObj[config.dimensionKey]?.value === initialDropdownSelectedOption
     );
 
     const parsedData = config.legends.map((dataObj) => ({
@@ -57,7 +56,6 @@ export const parseData = (
       [config.publisherTargetKey]: {
         value: dataObj.name,
       },
-      dimensionValue: initialDropdownSelectedData?.[dataObj.key],
       ...initialDropdownSelectedData,
     }));
 
@@ -90,11 +88,11 @@ const getCircleText = (item, key, currencyKey) => {
 export const generateCircles = (data, key, currencyKey, uiConfig, config) => {
   const maxHeight =
     !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE
-        ? 35
+      ? 35
       : 50;
   const maxWidth =
     !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE
-        ? 35
+      ? 35
       : 50;
   if (isNullData(data, key)) {
     return [
@@ -110,8 +108,13 @@ export const generateCircles = (data, key, currencyKey, uiConfig, config) => {
       )),
     ];
   }
-  const sorted = data.sort((a, b) => a?.[key]?.value - b?.[key]?.value);
-  const max = sorted?.[sorted.length - 1]?.[key]?.value || 0;
+  const sorted = config?.isInitialDropdown
+    ? Object.values(data?.[0]?.[key]).sort((a, b) => a.value - b.value)
+    : data.sort((a, b) => a?.[key]?.value - b?.[key]?.value);
+  const max = config?.isInitialDropdown
+    ? sorted?.[sorted.length - 1]?.value || 0
+    : sorted?.[sorted.length - 1]?.[key]?.value || 0;
+
   const chunk = max / 5;
   return Array.from({ length: 5 }).map((_, index) => (
     <Circle
@@ -141,10 +144,15 @@ export const constructChart = (
     return null;
   }
 
-  const sortedByKey2 = [...data].sort(
-    (a, b) => a?.[valueKey2]?.value - b?.[valueKey2]?.value
-  );
-  const max = sortedByKey2?.[sortedByKey2.length - 1]?.[valueKey2]?.value || 0;
+  console.log(display1, display2, valueKey1, valueKey2, publisherKey);
+
+  const sortedByKey2 = config?.isInitialDropdown
+    ? Object.values(data?.[0]?.[valueKey2]).sort((a, b) => a.value - b.value)
+    : [...data].sort((a, b) => a?.[valueKey2]?.value - b?.[valueKey2]?.value);
+
+  const max = config?.isInitialDropdown
+    ? sortedByKey2?.[sortedByKey2.length - 1]?.value || 0
+    : sortedByKey2?.[sortedByKey2.length - 1]?.[valueKey2]?.value || 0;
   const chunk = max / 5;
   const circles = Array.from({ length: 5 })
     .map((_, index) => index * chunk)
@@ -184,9 +192,10 @@ export const constructChart = (
       formatter: function () {
         const name = this.key;
         const value1 = this.y;
-        const value2 = data.find((item) => item[publisherKey].value === name)[
-          valueKey2
-        ].value;
+        const value2 = config?.isInitialDropdown
+          ? data?.[0]?.[valueKey2]?.[name]?.value
+          : data.find((item) => item[publisherKey].value === name)[valueKey2]
+              .value;
 
         const series = [
           {
@@ -239,12 +248,21 @@ export const constructChart = (
         innerSize: "1%",
         data: data.map((pub, i) => ({
           name: pub?.[publisherKey]?.value,
-          y: pub?.[valueKey1]?.value,
-          z:
-            pub?.[valueKey2]?.value > 0
+          y: config?.isInitialDropdown
+            ? pub?.[valueKey1]?.[pub[publisherKey]?.value]?.value
+            : pub?.[valueKey1]?.value,
+          z: config?.isInitialDropdown
+            ? pub?.[valueKey2]?.[pub[publisherKey]?.value].value > 0
               ? circles.length -
-                circles.findIndex((item) => pub[valueKey2].value > item)
-              : 1,
+                circles.findIndex(
+                  (item) =>
+                    pub?.[valueKey2]?.[pub[publisherKey]?.value].value > item
+                )
+              : 1
+            : pub?.[valueKey2]?.value > 0
+            ? circles.length -
+              circles.findIndex((item) => pub[valueKey2].value > item)
+            : 1,
           color: colorsList[i],
         })),
       },

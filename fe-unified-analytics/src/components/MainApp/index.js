@@ -80,6 +80,8 @@ function MainApp() {
   const [additionalDashboards, setAdditionalDashboards] = useState(null);
   const [currentDashboardId, setCurrentDashboardId] = useState(null);
 
+  let additionalDashboardsLocal;
+
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
   const {
@@ -100,10 +102,14 @@ function MainApp() {
 
   async function handleFetchAdditionalDashboards() {
     const additionalDashboards = await fetchAdditionalDashboards();
+    additionalDashboardsLocal = additionalDashboards;
     setAdditionalDashboards(additionalDashboards);
   }
 
   async function getEmbeddedURL(params) {
+    const dashboardId = searchParams.get(LOOKER_FILTER_KEYS.DASHBOARD_ID);
+    const isCustomDashboard = additionalDashboardsLocal.map(dashboard => dashboard.id).includes(dashboardId);
+
     const paramsToPass = {
       ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
         clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
@@ -114,7 +120,10 @@ function MainApp() {
       ...(params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && {
         currencyRate: params[LOOKER_FILTER_KEYS.CURRENCY_RATE],
       }),
-      isCustomDashboard: false
+      ...(isCustomDashboard && {
+        isCustomDashboard,
+        dashboardId
+      })
     };
     const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
     setEmbedURL(lookerEmbedData.embedUrl);
@@ -208,8 +217,8 @@ function MainApp() {
         await handleFetchAndSaveAccessToken();
         saveUsername();
         await fetchAndSaveLookerAccessToken()
-        await getEmbeddedURL(params);
         await handleFetchAdditionalDashboards()
+        await getEmbeddedURL(params);
         toggleDataLoaded(true);
         await getHierarchyData();
       } catch (error) {
@@ -473,7 +482,6 @@ function MainApp() {
   }, [additionalDashboards, currentDashboardId, getCurrentUADashboardId]);
 
   const isCurrentDashboardUADashboard = useMemo(() => {
-
     if (!dashboards) {
       return true;
     }
