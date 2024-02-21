@@ -168,14 +168,14 @@ export const constructChart = (
         !!uiConfig.width &&
         uiConfig.width < DEVICE_SIZES_PX.MOBILE
           ? !config.viewMore
-            ? 140
+            ? window.innerHeight / 2
             : 200
           : 300,
       width:
         !!uiConfig &&
         !!uiConfig.width &&
         uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? 250
+          ? window.innerHeight / 2
           : 300,
     },
     credits: {
