@@ -247,8 +247,8 @@ export const constructChart = (
         data: data.map((pub, i) => ({
           name: pub?.[publisherKey]?.value,
           y: config?.isInitialDropdown
-            ? pub?.[valueKey1]?.[pub?.[publisherKey]?.value]?.value
-            : pub?.[valueKey1]?.value,
+            ? pub?.[valueKey1]?.[pub?.[publisherKey]?.value]?.value || 0
+            : pub?.[valueKey1]?.value || 0,
           z: config?.isInitialDropdown
             ? pub?.[valueKey2]?.[pub?.[publisherKey]?.value]?.value > 0
               ? circles.length -
