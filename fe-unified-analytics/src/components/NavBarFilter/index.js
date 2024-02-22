@@ -684,7 +684,6 @@ const NavBarFilter = ({
         );
 
         setCurrentEntity(DROPDOWN_ENTITY.CAMPAIGN);
-        console.log("clientOptions", campaignOptions);
         setEntityDropdownOptions(campaignOptions);
         setFilteredEntityDropdownOptions(campaignOptions);
       }
@@ -707,7 +706,6 @@ const NavBarFilter = ({
         );
 
         setCurrentEntity(DROPDOWN_ENTITY.JOB_GROUP);
-        console.log("campaignOptions", jobGroupOptions);
         setEntityDropdownOptions(jobGroupOptions);
         setFilteredEntityDropdownOptions(jobGroupOptions);
       }
@@ -722,7 +720,6 @@ const NavBarFilter = ({
         );
 
         setCurrentEntity(DROPDOWN_ENTITY.CLIENT);
-        console.log("agencyOptions", clientOptions);
         setEntityDropdownOptions(clientOptions);
         setFilteredEntityDropdownOptions(clientOptions);
       }
