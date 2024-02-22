@@ -510,20 +510,30 @@ function MainApp() {
   }
 
   const handleUpdateDashboard = (dashboardId) => {
-    if(isDashboardUADashboard(dashboardId)) {
+    if (isDashboardUADashboard(dashboardId)) {
       searchParams.delete([LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD]);
       const params = Object.fromEntries([...searchParams]);
-      setSearchParams({
+      const updatedParams = {
         ...params,
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
+      };
+
+      const urlSearchParams = "?" + new URLSearchParams(updatedParams).toString();
+      navigate({
+        pathname: "/detailed-insights",
+        search: urlSearchParams,
       });
-    }
-    else {
+    } else {
       const params = Object.fromEntries([...searchParams]);
-      setSearchParams({
+      const updatedParams = {
         ...params,
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
         [LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD]: true,
+      };
+      const urlSearchParams = "?" + new URLSearchParams(updatedParams).toString();
+      navigate({
+        pathname: "/detailed-insights",
+        search: urlSearchParams,
       });
     }
   };
