@@ -80,7 +80,7 @@ function MainApp() {
   const [additionalDashboards, setAdditionalDashboards] = useState(null);
   const [currentDashboardId, setCurrentDashboardId] = useState(null);
 
-  let additionalDashboardsLocal;
+  let additionalDashboardsLocal = additionalDashboards;
 
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
@@ -510,32 +510,20 @@ function MainApp() {
   }
 
   const handleUpdateDashboard = (dashboardId) => {
-    if (isDashboardUADashboard(dashboardId)) {
-      searchParams.delete([LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD]);
-      const params = Object.fromEntries([...searchParams]);
-      const updatedParams = {
-        ...params,
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
-      };
+    const params = new URLSearchParams(searchParams);
 
-      const urlSearchParams = "?" + new URLSearchParams(updatedParams).toString();
-      navigate({
-        pathname: "/detailed-insights",
-        search: urlSearchParams,
-      });
+    if (isDashboardUADashboard(dashboardId)) {
+      params.delete(LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD);
     } else {
-      const params = Object.fromEntries([...searchParams]);
-      const updatedParams = {
-        ...params,
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
-        [LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD]: true,
-      };
-      const urlSearchParams = "?" + new URLSearchParams(updatedParams).toString();
-      navigate({
-        pathname: "/detailed-insights",
-        search: urlSearchParams,
-      });
+      params.set(LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD, true);
     }
+
+    params.set(LOOKER_FILTER_KEYS.DASHBOARD_ID, dashboardId);
+
+    navigate({
+      pathname: "/",
+      search: params.toString(),
+    });
   };
 
   return (
