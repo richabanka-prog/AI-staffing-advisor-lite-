@@ -52,7 +52,9 @@ const PerformanceMetrics = ({
   const onSortFilterChange = (option) => {
     setPage(1);
     if (onSortChange) {
-      onSortChange(option.key);
+      onSortChange({
+        [config?.sortFilterKey]: option.key,
+      });
     }
   };
 
@@ -68,7 +70,7 @@ const PerformanceMetrics = ({
     return (
       <Dimension
         data={data}
-        filter={level?.display}
+        filter={level}
         onFilterChange={onGlobalFilterChange}
         index={index}
       />
@@ -120,7 +122,7 @@ const PerformanceMetrics = ({
           elements: [
             {
               id: 1,
-              element: getCampaignElement(campaign, index, level),
+              element: getCampaignElement(campaign, index, config?.level),
             },
             {
               id: 2,
@@ -222,7 +224,7 @@ const PerformanceMetrics = ({
       }));
     }
     return null;
-  }, [filteredData, filters, level]);
+  }, [filteredData, filters, config?.level]);
 
   const pageCount = useMemo(() => {
     if (data?.length) {
@@ -232,7 +234,7 @@ const PerformanceMetrics = ({
   }, [data]);
 
   const columns = useMemo(() => {
-    let cols = [level?.display, ...COMMON_COLUMNS];
+    let cols = [config?.level, ...COMMON_COLUMNS];
     if (
       filters?.date === "this month" ||
       DATE_OPTIONS.find(
@@ -256,7 +258,7 @@ const PerformanceMetrics = ({
           item
         )
       );
-  }, [level, filters]);
+  }, [config?.level, filters]);
 
   useEffect(() => {
     setLevel((lev) => {
@@ -291,7 +293,7 @@ const PerformanceMetrics = ({
       <HeaderContainer>
         <TitleContainer>
           <Title text="Performance breakdown" />
-          <Dropdown
+          {/* <Dropdown
             options={config?.levelOptions}
             idKey="key"
             valueKey="display"
@@ -300,7 +302,7 @@ const PerformanceMetrics = ({
             onChange={handleLevelChange}
             customOptionStyle={getCustomOptionStyle()}
             customOptionsContainerStyle={getCustomOptionsContainerStyle()}
-          />
+          /> */}
         </TitleContainer>
         <PerformanceFilters
           options={config?.sortOptions}
@@ -314,7 +316,7 @@ const PerformanceMetrics = ({
           <PaginationContainer>
             <Note>
               <strong>Note : </strong>
-              {`Showing only ${level?.display.toLocaleLowerCase()} with activity.`}
+              {`Showing only ${config?.level.toLocaleLowerCase()} with activity.`}
             </Note>
             <Pagination
               pageCount={pageCount}

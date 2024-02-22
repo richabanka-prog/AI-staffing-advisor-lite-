@@ -5,7 +5,7 @@ import PerformanceMetricsWidget from ".";
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
 import { PERFORMANCE_METRICS_CONFIG } from "../../constants/AppConstants";
-import { onGlobalFilterChange } from "../../Filters";
+import { onGlobalFilterChange, onLocalFilterChange } from "../../Filters";
 import { getPixelConfig } from "../../utils/helpers";
 
 looker.plugins.visualizations.add({
@@ -91,20 +91,21 @@ looker.plugins.visualizations.add({
           filters={filters}
           uiConfig={uiConfig}
           onGlobalFilterChange={onGlobalFilterChange}
-          onLevelChange={(opt) => {
-            this.trigger("filter", [{
-              field: configs?.levelFilterKey,
-              value: opt,
-              run: true,
-            }]);
-          }}
-          onSortChange={(opt) => {
-            this.trigger("filter", [{
-              field: configs?.sortFilterKey,
-              value: opt,
-              run: true,
-            }]);
-          }}
+          onSortChange={onLocalFilterChange}
+        // onLevelChange={(opt) => {
+        //   this.trigger("filter", [{
+        //     field: configs?.levelFilterKey,
+        //     value: opt,
+        //     run: true,
+        //   }]);
+        // }}
+        // onSortChange={(opt) => {
+        //   this.trigger("filter", [{
+        //     field: configs?.sortFilterKey,
+        //     value: opt,
+        //     run: true,
+        //   }]);
+        // }}
         />
       </div>,
       this._textElement
