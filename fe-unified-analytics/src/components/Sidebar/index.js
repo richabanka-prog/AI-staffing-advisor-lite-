@@ -72,7 +72,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
                         : "custom-dashboard"
                     }
                   />
-                  <DashboardName selected={true}>
+                  <DashboardName selected={dashboardObj.isActive}>
                     {dashboardObj.name}
                   </DashboardName>
                 </DashboardDiv>
