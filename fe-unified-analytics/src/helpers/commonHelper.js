@@ -33,7 +33,7 @@ export const fetchAndSaveAccessToken = async () => {
 
   const apiResponse = await getAccessToken(payload);
   const accessToken = apiResponse?.data?.accessToken;
-  await setKeyValueLocalStorage("accessToken", accessToken);
+  setKeyValueLocalStorage("accessToken", accessToken);
   return accessToken;
 };
 
