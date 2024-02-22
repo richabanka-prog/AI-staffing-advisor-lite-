@@ -51,6 +51,10 @@ export const AnalyticsContainer = styled.div`
     .ExtendedFilter {
       top: 2.5rem !important;
     }
+
+    .Multiselect {
+      top: 2.5rem !important;
+    }
   }
 `;
 export const EmptyContainer = styled.div`
