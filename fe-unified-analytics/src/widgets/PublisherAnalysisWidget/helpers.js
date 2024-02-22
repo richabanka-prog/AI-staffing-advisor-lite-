@@ -170,13 +170,13 @@ export const constructChart = (
           ? !config.viewMore
             ? window.innerHeight / 2
             : 200
-          : 300,
+          : 250,
       width:
         !!uiConfig &&
         !!uiConfig.width &&
         uiConfig.width < DEVICE_SIZES_PX.MOBILE
           ? window.innerHeight / 2
-          : 300,
+          : 250,
     },
     credits: {
       enabled: false,

@@ -21,6 +21,7 @@ import {
   OptionText,
   Footer,
   Submit,
+  DropdownControlText
 } from "./styles";
 import Icon from "../Icon";
 
@@ -212,9 +213,9 @@ const MultiSelectDropdown = ({
         style={dropdownButtonStyle}
         activeDropdown={activeDropdown}
       >
-        <span className={isLastChangedFilter ? "last-changed-filter" : ""}>
+        <DropdownControlText className={isLastChangedFilter ? "last-changed-filter" : ""}>
           {getDropdownControlText()}
-        </span>
+        </DropdownControlText>
         {!isDisabled && <Icon name="arrow-down-solid" />}
       </DropdownControl>
       {isDropdownActive && (

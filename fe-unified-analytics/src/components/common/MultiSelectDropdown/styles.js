@@ -276,3 +276,12 @@ export const Submit = styled.span`
   color: #3f51b5;
   cursor: pointer;
 `;
+
+export const DropdownControlText = styled.span`
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  word-break: break-all;
+`;
