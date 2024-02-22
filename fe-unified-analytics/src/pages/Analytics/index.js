@@ -190,6 +190,7 @@ function Analytics({
         lookerFilter={lookerFilter}
         localWidgetFilters={localFilters}
         onDbLoad={toggleDbLoad}
+        dashboards={dashboards}
       />
       {isDialogOpen && (
         <Modal onClose={() => toggleDialog(false)}>

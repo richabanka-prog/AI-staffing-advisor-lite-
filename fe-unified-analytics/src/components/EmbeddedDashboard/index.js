@@ -28,6 +28,7 @@ const EmbeddedDashboard = ({
   lookerFilter,
   localWidgetFilters,
   onDbLoad,
+  dashboards
 }) => {
   const [dashboard, setDashboard] = useState(null);
   const [inInit, toggleInInit] = useState(false)
@@ -39,6 +40,13 @@ const EmbeddedDashboard = ({
     setDashboard(d);
     window.lookerDashboardRef = d;
   };
+
+  const isDashboardUADashboard = (dashboardId) => {
+    const UADashboardList = Object.values(dashboards).map(
+      (dashboardObj) => dashboardObj.id
+    );
+    return UADashboardList.includes(dashboardId);
+  }
 
   useEffect(() => {
     let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
