@@ -53,7 +53,7 @@ const PerformanceMetrics = ({
     setPage(1);
     if (onSortChange) {
       onSortChange({
-        [config?.sortFilterKey]: option.key,
+        [config?.sortFilterKey]: option,
       });
     }
   };
