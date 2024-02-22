@@ -181,15 +181,17 @@ const EmbeddedDashboard = ({
       })
       console.log("Updating filters", {
         ...combined,
-        pixelConfig: {
+        theme: isDashboardUADashboard(lookerFilter.dashboardId) ? 'Theme_2' : 'custom_dashboard_theme',
+        pixelConfig: JSON.stringify({
           width: window.innerWidth,
-        },
+        }),
       });
       dashboard.updateFilters({
         ...combined,
-        pixelConfig: {
+        theme: isDashboardUADashboard(lookerFilter.dashboardId) ? 'Theme_2' : 'custom_dashboard_theme',
+        pixelConfig: JSON.stringify({
           width: window.innerWidth,
-        },
+        }),
       });
       dashboard.run();
       previousLocalFilters.current = { ...combined }
