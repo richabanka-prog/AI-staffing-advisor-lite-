@@ -761,8 +761,6 @@ const NavBarFilter = ({
 
   console.log("isOpen", isOpen);
 
-  console.log("filteredEntityDropdownOptions", filteredEntityDropdownOptions);
-
   return (
     <FilterContainer>
       <MultiSelectDropdownContainer>

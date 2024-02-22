@@ -490,13 +490,32 @@ function MainApp() {
   }, [dashboards, hierarchyData, isCurrentDashboardUADashboard]);
 
   const handleUpdateDashboard = (dashboardId) => {
-    const params = new URLSearchParams(searchParams);
-    params.set(LOOKER_FILTER_KEYS.DASHBOARD_ID, dashboardId);
+    if (isDashboardUADashboard(dashboardId)) {
+      searchParams.delete([LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD]);
+      const params = Object.fromEntries([...searchParams]);
+      const updatedParams = {
+        ...params,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
+      };
 
-    navigate({
-      pathname: "/",
-      search: params.toString(),
-    });
+      const urlSearchParams = "?" + new URLSearchParams(updatedParams).toString();
+      navigate({
+        pathname: "/detailed-insights",
+        search: urlSearchParams,
+      });
+    } else {
+      const params = Object.fromEntries([...searchParams]);
+      const updatedParams = {
+        ...params,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
+        [LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD]: true,
+      };
+      const urlSearchParams = "?" + new URLSearchParams(updatedParams).toString();
+      navigate({
+        pathname: "/detailed-insights",
+        search: urlSearchParams,
+      });
+    }
   };
 
   return (
