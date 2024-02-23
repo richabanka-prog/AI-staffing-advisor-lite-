@@ -80,8 +80,9 @@ const PerformanceMetrics = ({
   const getProjectedSpend = useCallback(
     (data) => {
       if (data.projectedSpend === "N/A") return "-";
+      if (!data.pacing) return "-"
       const { projectedSpend, pacing } = data;
-      const pacingNum = Number(pacing.split("%")[0]);
+      const pacingNum = Number(pacing?.split("%")[0]) || 0;
       let color = (() => {
         if (pacingNum < 70 || pacingNum > 105) return "#E06553";
         if (
