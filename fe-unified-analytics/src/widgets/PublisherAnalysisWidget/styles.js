@@ -157,16 +157,14 @@ export const Text = styled.span`
   font-size: 0.9rem;
   font-weight: 400;
   color: #6b7280;
+  white-space: nowrap;
+  overflow-x: scroll;
+  overflow-y: hidden;
 
   ${(props) =>
     !!props.screenWidth &&
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
       word-break: break-all;
     `}
 `;
