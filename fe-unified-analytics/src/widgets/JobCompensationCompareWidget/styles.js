@@ -76,11 +76,9 @@ export const SubText = styled.p`
   font-weight: 400;
   line-height: 20px;
   margin-top: 0.6rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
+  white-space: nowrap;
+  overflow-x: scroll;
+  overflow-y: hidden;
   word-break: break-all;
 
   ${(props) =>
