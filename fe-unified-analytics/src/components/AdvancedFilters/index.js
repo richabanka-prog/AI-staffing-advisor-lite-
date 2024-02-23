@@ -205,7 +205,6 @@ const AdvancedFilters = ({
   const scrollToBottomAutoComplete = () => {
     const analyticsContainerElem = document.getElementsByClassName('AnalyticsContainer')[0];
     if (analyticsContainerElem) {
-    console.log('scrollToBottomAutoComplete')
     analyticsContainerElem.scrollIntoView({ behavior: "smooth", block: "end", inline: "nearest" })
   }
   };
