@@ -191,7 +191,6 @@ const AdvancedFilters = ({
       }
     };
     if (searchText.length >= 1) {
-      console.log("Getting suggestions for ", searchText)
       fetchSuggestions(searchText);
     } else {
       setSuggestions([])
