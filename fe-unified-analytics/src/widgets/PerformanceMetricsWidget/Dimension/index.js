@@ -24,7 +24,7 @@ const Dimension = ({
 
   const handleSelect = (option) => {
     onFilterChange({
-      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: data.jobGroupId,
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: data.entityId,
       type: option.title
     });
     toggleDropdown(false)
@@ -45,7 +45,7 @@ const Dimension = ({
             .includes("campaign") ||
           !!filter
             .toLocaleLowerCase()
-            .includes("job group")
+            .includes("jobgroup")
         }
         onClick={() => {
           if (
@@ -55,7 +55,7 @@ const Dimension = ({
               .includes("campaign")
           ) {
             onFilterChange({
-              [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.campaignId,
+              [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.entityId,
             });
             return;
           }
@@ -63,7 +63,7 @@ const Dimension = ({
             onFilterChange &&
             !!filter
               .toLocaleLowerCase()
-              .includes("job group")
+              .includes("jobgroup")
           ) {
             toggleDropdown(!isDropdownOpen)
           }

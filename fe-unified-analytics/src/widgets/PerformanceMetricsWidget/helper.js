@@ -34,6 +34,7 @@ const METRICS_KEYS = {
   PACING: "entity_performance.pacing",
   CAMPAIGN_ID: "entity_performance.campaignid",
   JOB_GROUP_ID: "entity_performance.jobgroupid",
+  ENTITY_ID: "entity_performance.entity_id"
 };
 
 export const parseMetricsData = (data, currencyKey) => {
@@ -59,5 +60,6 @@ export const parseMetricsData = (data, currencyKey) => {
       pacing: d[METRICS_KEYS.PACING].rendered,
       campaignId: d[METRICS_KEYS.CAMPAIGN_ID]?.value,
       jobGroupId: d[METRICS_KEYS.JOB_GROUP_ID]?.value,
+      entityId: d[METRICS_KEYS.ENTITY_ID]?.value,
     }));
 };
