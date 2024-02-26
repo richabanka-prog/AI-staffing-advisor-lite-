@@ -92,7 +92,6 @@ export const Stat = styled.span`
   font-size: 0.9rem;
   font-weight: 400;
   color: #7f7f7f;
-  width: max-content
   word-break: break-all;
   width: max-content;
 `;

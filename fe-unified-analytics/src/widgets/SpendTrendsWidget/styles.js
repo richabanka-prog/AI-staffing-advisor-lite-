@@ -72,3 +72,8 @@ export const LegendsContainer = styled.div`
       overflow: scroll;
     `}
 `;
+
+export const SpendTrendsHeaderLegendTitle = styled.span`
+  word-break: break-all;
+  width: max-content;
+`;

@@ -58,7 +58,7 @@ export const ChartContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  height: 300px;
 
   .chart-container {
     position: relative;
@@ -67,26 +67,9 @@ export const ChartContainer = styled.div`
 
   ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    props.isViewMore &&
-    css`
-      margin-top: 1rem;
-    `}
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    !props.isViewMore &&
-    css`
-      margin-top: 1rem;
-    `}
-
-  ${(props) =>
-    !!props.screenWidth &&
     props.screenWidth <= DEVICE_SIZES_PX.MOBILE &&
-    props.isViewMore &&
     css`
-      height: auto;
+      margin-top: 1rem;
     `}
 
   ${(props) =>
