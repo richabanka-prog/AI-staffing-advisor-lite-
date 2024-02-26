@@ -8,6 +8,7 @@ import { formatNumberThousandSeparated } from "../../utils/helpers";
 import Modal from "../common/Modal";
 import Dialog from "../common/Dialog";
 import { getChartDataOptions } from "./helpers";
+import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 HCBellcurve(Highcharts);
 
@@ -31,7 +32,7 @@ const JobCompare = ({ modalData, onClose }) => {
         fontWeight: 400,
         paddingLeft: "1.5rem",
         paddingRight: "1.5rem",
-        maxWidth: "100vw",
+        maxWidth: window.innerWidth < DEVICE_SIZES_PX.MOBILE ? "100vw" : "80vw",
       }}
     >
       Typical compensation ranges from{" "}
@@ -51,7 +52,10 @@ const JobCompare = ({ modalData, onClose }) => {
     <Modal
       position="center"
       onClose={onClose}
-      modalDialogStyle={{ width: "100vw", height: "550px" }}
+      modalDialogStyle={{
+        width: window.innerWidth < DEVICE_SIZES_PX.MOBILE ? "100vw" : "80vw",
+        height: "550px",
+      }}
       modalContentStyle={{
         position: "fixed",
         top: "50%",
@@ -65,9 +69,8 @@ const JobCompare = ({ modalData, onClose }) => {
         onClose={onClose}
         dialogContainerStyle={{
           backgroundColor: "white",
-          width: "100vw",
+          width: window.innerWidth < DEVICE_SIZES_PX.MOBILE ? "100vw" : "80vw",
           height: "550px",
-          minWidth: "1000px",
           borderRadius: "0.4rem",
         }}
       >
