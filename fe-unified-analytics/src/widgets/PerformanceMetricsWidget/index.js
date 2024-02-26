@@ -210,7 +210,7 @@ const PerformanceMetrics = ({
       });
 
       if (
-        filters?.date === "this month" ||
+        filters?.date?.includes("this month") ||
         DATE_OPTIONS.find(
           (item) => item.key === "this month"
         ).getDateFilterStringTillEnd() === filters?.date
@@ -237,7 +237,7 @@ const PerformanceMetrics = ({
   const columns = useMemo(() => {
     let cols = [config?.level, ...COMMON_COLUMNS];
     if (
-      filters?.date === "this month" ||
+      filters?.date?.includes("this month") ||
       DATE_OPTIONS.find(
         (item) => item.key === "this month"
       ).getDateFilterStringTillEnd() === filters?.date
