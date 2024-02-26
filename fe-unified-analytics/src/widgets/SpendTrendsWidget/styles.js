@@ -68,5 +68,7 @@ export const LegendsContainer = styled.div`
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       margin-right: 0;
+      width: 100%;
+      overflow: scroll;
     `}
 `;

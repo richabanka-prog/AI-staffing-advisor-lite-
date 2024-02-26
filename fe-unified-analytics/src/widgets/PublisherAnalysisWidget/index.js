@@ -224,7 +224,7 @@ const PublisherAnalysisWidget = ({
     }
 
     if (text) {
-      return text.length > 20 ? `${text.substring(0, 20).trim()}...` : text;
+      return text;
     }
     return "";
   }, []);

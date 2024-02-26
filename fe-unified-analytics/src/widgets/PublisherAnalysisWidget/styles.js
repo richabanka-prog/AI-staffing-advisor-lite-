@@ -121,6 +121,7 @@ export const LegendsContainer = styled.div`
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       flex-direction: column;
+      margin-left: 0;
     `}
 
   ${(props) =>
@@ -141,6 +142,8 @@ export const Legend = styled.div`
   width: 1rem;
   border-radius: 0.4rem;
   background: ${(props) => props.color};
+  min-width: 1rem;
+  max-width: 1rem;
 `;
 export const Text = styled.span`
   font-size: 0.9rem;
