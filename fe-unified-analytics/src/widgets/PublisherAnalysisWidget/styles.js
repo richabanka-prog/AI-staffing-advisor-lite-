@@ -80,6 +80,14 @@ export const ChartContainer = styled.div`
     css`
       margin-top: 1rem;
     `}
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth <= DEVICE_SIZES_PX.MOBILE &&
+    props.isViewMore &&
+    css`
+      height: auto;
+    `}
 `;
 
 export const Circle = styled.div`
