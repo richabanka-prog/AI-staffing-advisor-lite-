@@ -96,7 +96,7 @@ looker.plugins.visualizations.add({
         },
       });
 
-      console.log('updatedData', updatedData);
+      console.log('updatedData publisher analysis >>>>>>', updatedData);
     }
 
     const uiConfig = getPixelConfig(queryResponse);
