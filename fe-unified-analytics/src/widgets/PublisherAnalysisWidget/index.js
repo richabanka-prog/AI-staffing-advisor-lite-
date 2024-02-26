@@ -219,14 +219,10 @@ const PublisherAnalysisWidget = ({
   ]);
 
   const getTrimmedText = useCallback((config, text) => {
-    if (!config?.viewMore) {
-      return text;
+    if (!text) {
+      return "";
     }
-
-    if (text) {
-      return text;
-    }
-    return "";
+    return text;
   }, []);
 
   return (
