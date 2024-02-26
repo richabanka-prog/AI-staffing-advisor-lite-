@@ -19,6 +19,8 @@ export const CAMPAIGN_PERFORMANCE_VIEW = "entity_performance"
 export const JOB_PERFORMANCE_VIEW = "job_performance"
 export const HOME_DASHBOARD_VIEW = "view_combined_event"
 
+export const UNIFIED_ANALYTICS_FEEDBACK_EMAIL = "feedback_ua@joveo.com"
+
 export const formatDate = (date, type) => {
   const month =
     date.getMonth() + 1 <= 9 ? `0${date.getMonth() + 1}` : date.getMonth() + 1;

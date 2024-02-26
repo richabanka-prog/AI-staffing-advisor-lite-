@@ -1,15 +1,21 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
 import {
   JobQualityContainer,
   HeaderContainer,
   HomeButtonLink,
-  HomeButtomText,
+  HomeButtonText,
   FiltersContainer,
   GroupFilter,
   ContentContainer,
-  ScoreContainer
+  ScoreContainer,
+  BetaText,
+  TitleContainer,
+  InfoContainer,
+  Arrow,
+  Link,
+  InfoTitle
 } from "./styles";
 
 import Icon from "../../components/common/Icon";
@@ -48,13 +54,17 @@ import {
 } from "./helpers";
 import {
   LOOKER_FILTER_INITIAL_VALUES,
-  LOOKER_FILTER_KEYS
+  LOOKER_FILTER_KEYS,
+  UNIFIED_ANALYTICS_FEEDBACK_EMAIL
 } from "../../constants/AppConstants";
+import useOnClickOutside from "../../utils/useOnClickOutside";
 
 const GROUP_OPTIONS = [
   { id: 1, label: JOBGROUP_GROUP },
   { id: 2, label: CAMPAIGN_GROUP }
 ]
+
+const BETA_TEXT = ["We are improving the way to score jobs quality. If you have any feedback to share, ", "Click here"]
 
 const JobQuality = () => {
   let navigate = useNavigate();
@@ -66,6 +76,8 @@ const JobQuality = () => {
   const [expandedJob, setExpandedJob] = useState(null)
   const [isGetScoreExpanded, toggleGetScore] = useState(false)
   const [scoreJob, setScoreJob] = useState(null)
+  const [isBetaPopupExpanded, toggleBetaPopup] = useState(false)
+  const popupRef = useRef(null)
 
   const filters = useMemo(() => {
     const params = Object.fromEntries([...searchParams])
@@ -149,6 +161,10 @@ const JobQuality = () => {
     }
   }, [searchParams])
 
+  useOnClickOutside(popupRef, () => {
+    toggleBetaPopup(false)
+  })
+
   return (
     <JobQualityContainer>
       <ContentContainer>
@@ -158,18 +174,36 @@ const JobQuality = () => {
               name="arrow-circle-left"
               style={{ cursor: "pointer" }}
             />{" "}
-            <HomeButtomText>Home</HomeButtomText>
+            <HomeButtonText >Home</HomeButtonText>
           </HomeButtonLink>
-          <Title
-            text={"Quality of jobs"}
-            styles={{
-              color: "var(--gray-900, #101828)",
-              fontSize: "1.25rem",
-              fontStyle: "normal",
-              fontWeight: 600,
-              lineHeight: "2.25rem",
-            }}
-          />
+          <TitleContainer>
+            <Title
+              text={"Quality of jobs"}
+              styles={{
+                color: "var(--gray-900, #101828)",
+                fontSize: "1.25rem",
+                fontStyle: "normal",
+                fontWeight: 600,
+                lineHeight: "2.25rem",
+              }}
+            />
+            <BetaText onClick={() => toggleBetaPopup(!isBetaPopupExpanded)}>
+              beta
+              <Icon name="info" alt="info" />
+              {
+                isBetaPopupExpanded && (
+                  <div ref={popupRef}>
+                    <InfoContainer>
+                      <InfoTitle>Beta feature</InfoTitle>
+                      {BETA_TEXT[0]}
+                      <Link href={`mailto:${UNIFIED_ANALYTICS_FEEDBACK_EMAIL}`}>{BETA_TEXT[1]}</Link>
+                    </InfoContainer>
+                    <Arrow />
+                  </div>
+                )
+              }
+            </BetaText>
+          </TitleContainer>
         </HeaderContainer>
         <FiltersContainer>
           <SearchBox
