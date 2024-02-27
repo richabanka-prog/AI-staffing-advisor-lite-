@@ -108,6 +108,13 @@ const PublisherAnalysisWidget = ({
     })
   };
 
+  const CUSTOM_OPTIONS_CONTAINER_STYLE = {
+    ...(uiConfig && uiConfig?.width < DEVICE_SIZES_PX.MOBILE && ({
+      width: '100%'
+    }))
+  };
+
+
   useEffect(() => {
     if (config?.options?.length && !compareOption) {
       setCompareOption(config?.options[0]);
@@ -245,6 +252,9 @@ const PublisherAnalysisWidget = ({
                     uiConfig?.width < DEVICE_SIZES_PX.MOBILE
                       ? DROPDOWN_BUTTON_STYLE
                       : {}
+                  }
+                  customOptionsContainerStyle={
+                    CUSTOM_OPTIONS_CONTAINER_STYLE
                   }
                 />
               )}

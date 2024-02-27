@@ -56,22 +56,6 @@ const ViewMoreFullPage = ({
             style={{ cursor: "pointer" }}
           />{" "}
           <HomeButtomText onClick={handleNavigateToHome}>Home</HomeButtomText>
-          { dbDetails?.showBetaFeature && <BetaText onClick={() => toggleBetaPopup(!isBetaPopupExpanded)}>
-            beta
-            <Icon name="info" alt="info" />
-            {isBetaPopupExpanded && (
-              <div ref={popupRef}>
-                <InfoContainer>
-                  <InfoTitle>Beta feature</InfoTitle>
-                  {dbDetails.betaText[0]}
-                  <Link href={`mailto:${UNIFIED_ANALYTICS_FEEDBACK_EMAIL}`}>
-                    {dbDetails.betaText[1]}
-                  </Link>
-                </InfoContainer>
-                <Arrow />
-              </div>
-            )}
-          </BetaText> }
         </HomeButtonLink>
         <TitleContainer screenWidth={uiConfig?.width}>
           <Icon
@@ -89,6 +73,22 @@ const ViewMoreFullPage = ({
               lineHeight: "2.25rem",
             }}
           />
+          { dbDetails?.showBetaFeature && <BetaText onClick={() => toggleBetaPopup(!isBetaPopupExpanded)}>
+            beta
+            <Icon name="info" alt="info" />
+            {isBetaPopupExpanded && (
+              <div ref={popupRef}>
+                <InfoContainer>
+                  <InfoTitle>Beta feature</InfoTitle>
+                  {dbDetails.betaText[0]}
+                  <Link href={`mailto:${UNIFIED_ANALYTICS_FEEDBACK_EMAIL}`}>
+                    {dbDetails.betaText[1]}
+                  </Link>
+                </InfoContainer>
+                <Arrow />
+              </div>
+            )}
+          </BetaText> }
         </TitleContainer>
       </HeaderContainer>
       <ViewMore

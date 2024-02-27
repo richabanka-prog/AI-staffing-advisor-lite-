@@ -13,7 +13,7 @@ export const HamburgerMenuContainer = styled.div`
 
 export const RouteName = styled.div`
   color: ${(props) => (props.isActive ? "#AEB9FF" : "#ffffff")};
-  font-size: 1.75rem;
+  font-size: 1.2rem;
   font-style: normal;
   font-weight: 400;
   line-height: 2.5rem;
@@ -42,7 +42,7 @@ export const HamburgerMenuItem = styled.div`
 
 export const DashboardName = styled.div`
   color: ${(props) => (props.isActive ? "#AEB9FF" : "#ffffff")};
-  font-size: 1.75rem;
+  font-size: 1.2rem;
   font-style: normal;
   font-weight: 400;
   line-height: 2.5rem;

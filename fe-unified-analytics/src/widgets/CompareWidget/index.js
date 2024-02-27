@@ -155,7 +155,6 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
                     customOptionsContainerStyle={
                       uiConfig?.width < DEVICE_SIZES_PX.MOBILE
                         ? {
-                            ...CUSTOM_OPTIONS_CONTAINER_STYLE,
                             right: 0,
                           }
                         : { ...CUSTOM_OPTIONS_CONTAINER_STYLE }

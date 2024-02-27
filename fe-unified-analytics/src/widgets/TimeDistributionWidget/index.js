@@ -35,6 +35,11 @@ const DROPDOWN_BUTTON_STYLE = {
   marginTop: "1rem",
 };
 
+const CUSTOM_OPTIONS_CONTAINER_STYLE = {
+  width: "100%",
+
+};
+
 const INDEED_CALLOUT_TEXT = [
   "The results exclude data from",
   " Indeed",
@@ -128,6 +133,13 @@ const TimeDistributionWidget = ({
                 !!uiConfig.width &&
                 uiConfig.width < DEVICE_SIZES_PX.MOBILE
                   ? DROPDOWN_BUTTON_STYLE
+                  : {}
+              }
+              customOptionsContainerStyle={
+                !!uiConfig &&
+                !!uiConfig.width &&
+                uiConfig.width < DEVICE_SIZES_PX.MOBILE
+                  ? CUSTOM_OPTIONS_CONTAINER_STYLE
                   : {}
               }
             />
