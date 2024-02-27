@@ -166,7 +166,8 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
     xAxis: {
       categories: dates,
       labels: {
-        step: Math.ceil(dates.length / 15), // show max 15 labels on x axis
+        step: !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE ? 7 :  Math.ceil(dates.length / 15), // show max 15 labels on x axis
+        allowOverlap: true,
         style: {
           color: "#777777",
           fontStyle: "normal",

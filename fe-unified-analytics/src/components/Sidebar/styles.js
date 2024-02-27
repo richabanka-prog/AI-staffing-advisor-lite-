@@ -60,10 +60,14 @@ export const DashboardDiv = styled.div`
   display: flex;
   align-items: center;
   cursor: pointer;
-  background-color: ${(props) => (props.selected ? "#F8F8F8" : "#FFFFFF")};
-  padding: 0.25rem 0.75rem;
+  background-color: ${(props) => (props.selected ? "#DFE4FF" : "#FFFFFF")};
+  padding: 0.5rem 0.75rem;
   margin: 0.5rem;
   border-radius: ${(props) => (props.selected ? "0.25rem" : "0")};
+
+  &:hover {
+    background-color: ${(props) => (props.selected ? "#DFE4FF" : "F8F8F8")};
+  }
 `;
 
 export const DashboardName = styled.span`
