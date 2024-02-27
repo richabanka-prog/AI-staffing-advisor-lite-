@@ -55,3 +55,63 @@ export const TitleContainer = styled.div`
       }
     `}
 `;
+
+export const Arrow = styled.div`
+  display: initial;
+  position: absolute;
+  top: 100%;
+  right 4%;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #e2e8f0;
+  transform: rotateZ(180deg);
+`;
+
+export const Link = styled.a`
+  color: #303f9f;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 500;
+`;
+
+export const InfoTitle = styled.h4`
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #3d4759;
+  margin-bottom: 0.3rem;
+`;
+
+export const BetaText = styled.p`
+  color: #3d5afe;
+  font-size: 0.9rem;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  cursor: pointer;
+  position: relative;
+
+  img {
+    margin-top: 0.1rem;
+  }
+`;
+
+export const InfoContainer = styled.div`
+  display: initial;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  color: #252f3f;
+  font-weight: 400;
+  font-size: 0.8rem;
+  line-height: 1.5rem;
+  position: absolute;
+  top: 140%;
+  left: -8rem;
+  width: 20rem;
+  padding: 1rem 1.2rem;
+  z-index: 1;
+  cursor: default;
+  background-color: #ffffff;
+`;

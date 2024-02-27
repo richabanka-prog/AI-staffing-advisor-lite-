@@ -6,10 +6,11 @@ export const ViewMoreContainer = styled.div`
   display: flex;
   background: #f5f5f5;
   height: ${(props) =>
-    props.isFullPage ? "calc(100vh - 12rem)" : "calc(100vh - 6rem)"};
+    props.isFullPage ? "calc(100vh - 10rem)" : "calc(100vh - 6rem)"};
 
   .view-more-db-iframe {
-    height: calc(100vh - 4rem);
+    height: ${(props) =>
+      props.isFullPage ? "calc(100vh - 10rem)" : "calc(100vh - 4rem)"}
     width: calc(100% + 4rem);
     margin: 0 0 0 -2rem;
     background: #f5f5f5;
@@ -97,7 +98,7 @@ export const ViewMoreDBContainer = styled.div`
 export const ViewMoreDb = styled.div`
   height: 100%;
   width: 100%;
-  overflow: hidden;
+  overflow: scroll;
   box-shadow: ${(props) =>
     !props.setupDone
       ? "rgba(0, 0, 0, 0.11) 0px 2px 12px, rgba(0, 0, 0, 0.04) 0px 1px 4px"

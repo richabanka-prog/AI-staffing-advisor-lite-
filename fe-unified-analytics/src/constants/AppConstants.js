@@ -1002,6 +1002,8 @@ export const JOB_COMPENSATION_FILTER_CONFIG = {
   metricValueKey: "value",
   filterTargetKey: "filter_data.keys",
   filterValueKey: "value",
+  showBetaFeature: true,
+  betaText: ["We are improving the way to calculate jobs compensation. If you have any feedback to share, ", "Click here"],
   filtersToUpdate: [
     {
       name: "selectDimension",

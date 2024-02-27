@@ -1,4 +1,4 @@
-import React, { useCallback } from "react";
+import React, { useCallback, useRef, useState } from "react";
 
 import {
   ViewMoreFullPageContainer,
@@ -6,11 +6,17 @@ import {
   HomeButtonLink,
   HomeButtomText,
   TitleContainer,
+  BetaText,
+  InfoContainer,
+  InfoTitle,
+  Link,
+  Arrow,
 } from "./styles";
 
 import ViewMore from "../ViewMore";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Icon, Title } from "../common";
+import { UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
 
 const ViewMoreFullPage = ({
   dashboards,
@@ -22,6 +28,9 @@ const ViewMoreFullPage = ({
 }) => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
+
+  const [isBetaPopupExpanded, toggleBetaPopup] = useState(true);
+  const popupRef = useRef(null)
 
   const handleNavigateToHome = useCallback(() => {
     const params = Object.fromEntries([...searchParams]);
@@ -47,6 +56,22 @@ const ViewMoreFullPage = ({
             style={{ cursor: "pointer" }}
           />{" "}
           <HomeButtomText onClick={handleNavigateToHome}>Home</HomeButtomText>
+          { dbDetails?.showBetaFeature && <BetaText onClick={() => toggleBetaPopup(!isBetaPopupExpanded)}>
+            beta
+            <Icon name="info" alt="info" />
+            {isBetaPopupExpanded && (
+              <div ref={popupRef}>
+                <InfoContainer>
+                  <InfoTitle>Beta feature</InfoTitle>
+                  {dbDetails.betaText[0]}
+                  <Link href={`mailto:${UNIFIED_ANALYTICS_FEEDBACK_EMAIL}`}>
+                    {dbDetails.betaText[1]}
+                  </Link>
+                </InfoContainer>
+                <Arrow />
+              </div>
+            )}
+          </BetaText> }
         </HomeButtonLink>
         <TitleContainer screenWidth={uiConfig?.width}>
           <Icon
