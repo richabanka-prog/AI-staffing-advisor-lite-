@@ -139,13 +139,13 @@ export const PUBLISHER_ANALYSIS_OPTIONS = [
 
 export const TREND_ANALYSIS_OPTIONS = {
   metrics: [
-    { key: "trend_comparison.Spend_converted", display: "Spend" },
-    { key: "trend_comparison.Clicks", display: "Clicks" },
-    { key: 'trend_comparison.Applies', display: "Applies" },
-    { key: 'trend_comparison.Hires', display: "Hires" },
-    { key: 'trend_comparison.CTA', display: "CTA" },
-    { key: 'trend_comparison.CPC_converted', display: "CPC" },
-    { key: 'trend_comparison.CPA_converted', display: "CPA" },
+    { key: "entity_performance.spend_converted", display: "Spend" },
+    { key: "entity_performance.clicks", display: "Clicks" },
+    { key: 'entity_performance.applies', display: "Applies" },
+    { key: 'entity_performance.hires', display: "Hires" },
+    { key: 'entity_performance.CTA', display: "CTA" },
+    { key: 'entity_performance.CPC', display: "CPC" },
+    { key: 'entity_performance.CPA', display: "CPA" },
   ],
   period: [
     {
@@ -218,16 +218,17 @@ export const TIME_DISTRIBUTION_OPTIONS = [
 export const PERFORMANCE_METRICS_CONFIG = {
   title: "Performance breakdown",
   showTitle: true,
+  view: "entity_performance",
   level: "Jobgroups",
   levelSelection: false,
   levelOptions: PERFORMANCE_METRICS_LEVELS,
   sortSelection: true,
   sortOptions: PERFORMANCE_METRICS_SORTS,
-  sortFilterTargetKey: "view_combined_event.sort_by",
+  sortFilterTargetKey: "entity_performance.sort_by",
   sortFilterValueKey: "value",
-  dateFilterTargetKey: "view_combined_event.date",
+  dateFilterTargetKey: "entity_performance.date",
   dateFilterValueKey: "value",
-  sortFilterKey: "sort_by",
+  sortFilterKey: "performanceMetricSort",
   levelFilterKey: "widget_filter"
 }
 export const TIME_DISTRIBUTION_CONFIG_HOME = {
@@ -1276,27 +1277,60 @@ export const SOURCE_WISE_FILTER_CONFIG = {
 export const OVERVIEW_CONFIG = {
   showTitle: true,
   title: "Overview",
-  valueSuffix: "_converted",
-  diffSuffix: "_converted_diff"
+  metrics: [
+    {
+      title: "Spend",
+      metricTargetKey: "entity_performance.spend_converted",
+      metricValueKey: "value",
+      diffTargetKey: "Spend_converted_diff",
+      diffValueKey: "rendered"
+    },
+    {
+      title: "CPC",
+      metricTargetKey: "entity_performance.CPC",
+      metricValueKey: "value",
+      diffTargetKey: "CPC_converted_diff",
+      diffValueKey: "rendered"
+    },
+    {
+      title: "CPA",
+      metricTargetKey: "entity_performance.CPA",
+      metricValueKey: "value",
+      diffTargetKey: "CPA_converted_diff",
+      diffValueKey: "rendered"
+    },
+    {
+      title: "CPH",
+      metricTargetKey: "entity_performance.CPH",
+      metricValueKey: "value",
+      diffTargetKey: "CPH_converted_diff",
+      diffValueKey: "rendered"
+    }
+  ],
 }
 
 export const TREND_ANALYSIS_CONFIG = {
   showTitle: true,
   title: "Period over period comparison on",
   optionSelection: true,
-  dateTargetKey: "trend_comparison.modified_date",
+  dateTargetKey: "entity_performance.event_publisher_date",
   dateValueKey: "value",
-  periodTargetKey: "trend_comparison.Prev_Current",
+  periodTargetKey: "entity_performance.prev_current",
   periodValueKey: "value",
-  modifiedDateTargetKey: "trend_comparison.date_output",
+  modifiedDateTargetKey: "entity_performance.modified_date",
   modifiedDateValueKey: "value",
+  periodFilterTargetKey: "entity_performance.period_selection",
+  periodFilterValueKey: "value",
+  dateFilterTargetKey: "entity_performance.trend_period_filter",
+  dateFilterValueKey: "value",
+  periodUpdateFilter: "entity_performance.period_selection",
   options: TREND_ANALYSIS_OPTIONS
 }
 
 export const SPEND_PREDICTION_CONFIG = {
   showTitle: true,
   title: "Spend analysis",
-  dateTargetKey: "view_combined_event.date",
+  dateTargetKey: "entity_performance.event_publisher_date",
   dateValueKey: "value",
   budgetTargetKey: "budget",
   budgetValueKey: "value",

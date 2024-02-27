@@ -69,3 +69,11 @@ export const onViewMoreJobQuality = () => {
   console.log("Opening view more link for Job quality");
   window.parent.parent.postMessage(eventData, "*");
 };
+
+export const onTriggerLocalFilter = ({ field, value }) => {
+  this.trigger("filter", [{
+    field,
+    value,
+    run: true,
+  }]);
+}

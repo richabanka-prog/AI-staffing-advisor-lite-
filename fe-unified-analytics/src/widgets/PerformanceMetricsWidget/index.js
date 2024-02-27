@@ -18,29 +18,15 @@ import Dropdown from "../../components/common/Dropdown";
 import Dimension from "./Dimension";
 import PerformanceFilters from "./PerformanceFilters";
 
-import { parseMetricsData } from "./helper";
+import { COMMON_COLUMNS, parseMetricsData } from "./helper";
 import { DATE_OPTIONS, DEVICE_SIZES_PX } from "../../constants/AppConstants";
 import { getCurrencyKey } from "../../utils/helpers";
-
-const COMMON_COLUMNS = [
-  "spend",
-  "budget",
-  "projected spend",
-  "clicks",
-  "CPC",
-  "applies",
-  "CPA",
-  "CTA %",
-  "hires",
-  "CPH",
-];
 
 const PerformanceMetrics = ({
   data,
   config,
   filters,
-  onLevelChange,
-  onSortChange,
+  onTriggerLocalFilter,
   onGlobalFilterChange,
   uiConfig,
 }) => {
@@ -51,9 +37,10 @@ const PerformanceMetrics = ({
 
   const onSortFilterChange = (option) => {
     setPage(1);
-    if (onSortChange) {
-      onSortChange({
-        [config?.sortFilterKey]: option,
+    if (onTriggerLocalFilter) {
+      onTriggerLocalFilter({
+        field: config?.sortFilterKey,
+        value: option
       });
     }
   };
@@ -61,8 +48,11 @@ const PerformanceMetrics = ({
   const handleLevelChange = (option) => {
     setLevel(option);
     setPage(1);
-    if (onLevelChange) {
-      onLevelChange(option.key);
+    if (onTriggerLocalFilter) {
+      onTriggerLocalFilter({
+        field: config?.levelFilterKey,
+        value: option.key
+      })
     }
   };
 
@@ -114,9 +104,9 @@ const PerformanceMetrics = ({
   }, [page, data]);
 
   const tableData = useMemo(() => {
-    if (!!filteredData?.length) {
+    if (!!filteredData?.length && !!config) {
       let tData = [];
-      const parsedData = parseMetricsData(filteredData, currencyKey);
+      const parsedData = parseMetricsData(filteredData, config, currencyKey);
       parsedData.forEach((campaign, index) => {
         tData.push({
           id: JSON.stringify(campaign),
@@ -225,7 +215,7 @@ const PerformanceMetrics = ({
       }));
     }
     return null;
-  }, [filteredData, filters, config?.level]);
+  }, [filteredData, filters, config]);
 
   const pageCount = useMemo(() => {
     if (data?.length) {
@@ -281,7 +271,9 @@ const PerformanceMetrics = ({
 
   const getCustomOptionsContainerStyle = () => {
     if (uiConfig?.width > DEVICE_SIZES_PX.MOBILE) {
-      return {};
+      return {
+        minWidth: "100%"
+      };
     }
     return {
       left: "auto",
@@ -294,7 +286,7 @@ const PerformanceMetrics = ({
       <HeaderContainer>
         <TitleContainer>
           <Title text="Performance breakdown" />
-          {/* <Dropdown
+          <Dropdown
             options={config?.levelOptions}
             idKey="key"
             valueKey="display"
@@ -303,7 +295,7 @@ const PerformanceMetrics = ({
             onChange={handleLevelChange}
             customOptionStyle={getCustomOptionStyle()}
             customOptionsContainerStyle={getCustomOptionsContainerStyle()}
-          /> */}
+          />
         </TitleContainer>
         <PerformanceFilters
           options={config?.sortOptions}

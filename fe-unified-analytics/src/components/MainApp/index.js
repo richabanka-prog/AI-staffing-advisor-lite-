@@ -103,7 +103,6 @@ function MainApp() {
     const filters = getLookerFilteWithoutDashboardId(params)
     const paramsToPass = {
       ...(!!Object.entries(filters || {})?.length && { filters: new URLSearchParams(filters).toString() }),
-      // isCustomDashboard: filters?.[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] === "true",
       ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] })
     };
     const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);

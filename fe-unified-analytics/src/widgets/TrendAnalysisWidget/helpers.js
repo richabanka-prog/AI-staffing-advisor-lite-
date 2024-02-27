@@ -23,7 +23,7 @@ const getDateRangeString = (label, dateFilterString) => {
 
 export const getDayDifference = (dateFilter) => {
   let dateFilterStr = "";
-  if (dateFilter === "this month to day") {
+  if (dateFilter.includes("this month")) {
     const option = DATE_OPTIONS.find((item) => item.key === "this month");
     dateFilterStr = option.getDateFilterString();
   } else {
@@ -50,7 +50,7 @@ export const getPeriodCompareLegend = (periodFilter) => {
 export const getCurrentDateLegend = (filters, uiConfig) => {
   let dateRangeString = null
   if (!!filters?.date) {
-    if (filters.date === "this month to day") {
+    if (filters.date.includes("this month")) {
       const option = DATE_OPTIONS.find((item) => item.key === "this month");
       let label = option ? option.display : "Custom";
       const dateFilterString = option.getDateFilterString();

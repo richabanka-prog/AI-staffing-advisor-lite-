@@ -29,25 +29,45 @@ const DROPDOWN_BUTTON_STYLE = {
   marginTop: "1rem",
 };
 
-const TrendAnalysis = ({ data, config, filters, uiConfig, onPeriodChange }) => {
+const getCustomOptionStyle = (uiConfig) => {
+  if (uiConfig?.width > DEVICE_SIZES_PX.MOBILE) {
+    return { minWidth: "100%" };
+  }
+  return {
+    maxWidth: "8rem",
+  };
+};
+
+const TrendAnalysis = ({
+  data,
+  config,
+  filters,
+  uiConfig,
+  onTriggerLocalFilter
+}) => {
   const [trendAnalysisOption, setTrendAnalysisOption] = useState(null);
   const [periodOption, setPeriodOption] = useState(null);
 
   const CUSTOM_OPTIONS_CONTAINER_STYLE = {
     ...(uiConfig &&
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-        width: "100%",
-      }),
+      width: "100%",
+    }),
   };
 
   const onMetricChange = (option) => {
     setTrendAnalysisOption(option);
   };
 
-  const onPeriodChangeLocal = (option) => {
-    setPeriodOption(option);
-    onPeriodChange(option);
-  };
+  const onPeriodChange = (option) => {
+    if (!!onTriggerLocalFilter) {
+      setPeriodOption(option)
+      onTriggerLocalFilter({
+        field: config?.periodUpdateFilter,
+        value: option.value
+      })
+    }
+  }
 
   const chartOptions = useMemo(() => {
     if (data?.length && trendAnalysisOption?.key && !!config) {
@@ -109,7 +129,20 @@ const TrendAnalysis = ({ data, config, filters, uiConfig, onPeriodChange }) => {
             <Text>
               <LegendParentContainer screenWidth={uiConfig?.width}>
                 {getCurrentDateLegend(filters, uiConfig)}
-                {getCompareDateLegend(filters, uiConfig)}
+                <Dropdown
+                  options={config?.options?.period}
+                  idKey="value"
+                  valueKey="display"
+                  displayFormatter={getPeriodCompareLegend}
+                  selected={periodOption}
+                  onChange={onPeriodChange}
+                  dropdownButtonStyle={
+                    uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                      ? DROPDOWN_BUTTON_STYLE
+                      : {}
+                  }
+                  customOptionStyle={getCustomOptionStyle(uiConfig)}
+                />
               </LegendParentContainer>
             </Text>
           </HeaderRight>
