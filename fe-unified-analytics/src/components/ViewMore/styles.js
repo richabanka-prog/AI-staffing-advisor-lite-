@@ -6,11 +6,11 @@ export const ViewMoreContainer = styled.div`
   display: flex;
   background: #f5f5f5;
   height: ${(props) =>
-    props.isFullPage ? "calc(100vh - 10rem)" : "calc(100vh - 6rem)"};
+    props.isFullPage ? "calc(100vh - 12rem)" : "calc(100vh - 6rem)"};
 
   .view-more-db-iframe {
     height: ${(props) =>
-      props.isFullPage ? "calc(100vh - 10rem)" : "calc(100vh - 4rem)"}
+      props.isFullPage ? "calc(100vh - 12rem)" : "calc(100vh - 4rem)"};
     width: calc(100% + 4rem);
     margin: 0 0 0 -2rem;
     background: #f5f5f5;

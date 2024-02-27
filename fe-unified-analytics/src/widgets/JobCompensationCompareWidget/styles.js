@@ -24,6 +24,8 @@ export const LegendsContainer = styled.div`
   margin-bottom: 0.75rem;
   padding-left: 1rem;
   padding-right: 1rem;
+  width: 100%;
+  overflow: scroll;
 
   .legend-div {
     display: flex;
@@ -34,6 +36,7 @@ export const LegendsContainer = styled.div`
   .legend-row {
     display: flex;
     gap: 1rem;
+    width: 100%;
   }
 
   .legend-color-span {
@@ -48,11 +51,8 @@ export const LegendsContainer = styled.div`
     font-size: 0.9rem;
     font-style: normal;
     font-weight: 400;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: -webkit-box;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
+    white-space: nowrap;
+  overflow-x: scroll;
     word-break: break-all;
   }
 
