@@ -86,8 +86,8 @@ const getCircleText = (item, key, currencyKey) => {
 };
 
 export const generateCircles = (data, key, currencyKey, uiConfig, config) => {
-  const maxHeight = 50;
-  const maxWidth = 50;
+  const maxHeight = 35;
+  const maxWidth = 35;
   if (isNullData(data, key)) {
     return [
       ...Array.from({ length: 5 }).map((_, index) => (
@@ -158,9 +158,19 @@ export const constructChart = (
     chart: {
       type: "variablepie",
       height:
-       300,
+        !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          ? !config.viewMore
+            ? window.innerHeight / 2
+            : 200
+          : 200,
       width:
-        300,
+        !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          ? window.innerHeight / 2
+          : 200,
     },
     credits: {
       enabled: false,
