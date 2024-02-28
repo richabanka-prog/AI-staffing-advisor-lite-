@@ -59,8 +59,8 @@ export const TitleContainer = styled.div`
 export const Arrow = styled.div`
   display: initial;
   position: absolute;
-  top: 100%;
-  right 4%;
+  top: 75%;
+  right: 20%;
   width: 0;
   height: 0;
   border-left: 10px solid transparent;
@@ -92,6 +92,7 @@ export const BetaText = styled.p`
   gap: 0.2rem;
   cursor: pointer;
   position: relative;
+  margin-left: 0.5rem;
 
   img {
     margin-top: 0.1rem;
@@ -107,11 +108,19 @@ export const InfoContainer = styled.div`
   font-size: 0.8rem;
   line-height: 1.5rem;
   position: absolute;
-  top: 140%;
-  left: -8rem;
+  top: 100%;
+  left: -9rem;
   width: 20rem;
   padding: 1rem 1.2rem;
   z-index: 1;
   cursor: default;
   background-color: #ffffff;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      top: 100%;
+      left: -12rem;
+    `}
 `;

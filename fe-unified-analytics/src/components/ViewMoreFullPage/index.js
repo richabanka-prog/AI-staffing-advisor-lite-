@@ -29,8 +29,8 @@ const ViewMoreFullPage = ({
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
 
-  const [isBetaPopupExpanded, toggleBetaPopup] = useState(true);
-  const popupRef = useRef(null)
+  const [isBetaPopupExpanded, toggleBetaPopup] = useState(false);
+  const popupRef = useRef(null);
 
   const handleNavigateToHome = useCallback(() => {
     const params = Object.fromEntries([...searchParams]);
@@ -73,22 +73,24 @@ const ViewMoreFullPage = ({
               lineHeight: "2.25rem",
             }}
           />
-          { dbDetails?.filtersConfig?.showBetaFeature && <BetaText onClick={() => toggleBetaPopup(!isBetaPopupExpanded)}>
-            beta
-            <Icon name="info" alt="info" />
-            {isBetaPopupExpanded && (
-              <div ref={popupRef}>
-                <InfoContainer>
-                  <InfoTitle>Beta feature</InfoTitle>
-                  {dbDetails?.filtersConfig?.betaText[0]}
-                  <Link href={`mailto:${UNIFIED_ANALYTICS_FEEDBACK_EMAIL}`}>
-                    {dbDetails?.filtersConfig?.betaText[1]}
-                  </Link>
-                </InfoContainer>
-                <Arrow />
-              </div>
-            )}
-          </BetaText> }
+          {dbDetails?.filtersConfig?.showBetaFeature && (
+            <BetaText onClick={() => toggleBetaPopup(!isBetaPopupExpanded)}>
+              beta
+              <Icon name="info" alt="info" />
+              {isBetaPopupExpanded && (
+                <div ref={popupRef}>
+                  <InfoContainer screenWidth={uiConfig?.width}>
+                    <InfoTitle>Beta feature</InfoTitle>
+                    {dbDetails?.filtersConfig?.betaText[0]}
+                    <Link href={`mailto:${UNIFIED_ANALYTICS_FEEDBACK_EMAIL}`}>
+                      {dbDetails?.filtersConfig?.betaText[1]}
+                    </Link>
+                  </InfoContainer>
+                  <Arrow screenWidth={uiConfig?.width} />
+                </div>
+              )}
+            </BetaText>
+          )}
         </TitleContainer>
       </HeaderContainer>
       <ViewMore
