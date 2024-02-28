@@ -47,7 +47,6 @@ export const DashboardName = styled.div`
   font-weight: 400;
   line-height: 2.5rem;
   cursor: pointer;
-  opacity: ${(props) => (props.isActive ? 1 : 0.4)};
   border-radius: ${(props) => props.isActive && "10px"};
 `;
 

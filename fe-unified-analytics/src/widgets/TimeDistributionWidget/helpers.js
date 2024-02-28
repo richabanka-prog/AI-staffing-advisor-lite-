@@ -145,7 +145,7 @@ export const constructTimeChart = (
         !!uiConfig &&
         !!uiConfig.width &&
         uiConfig.width < DEVICE_SIZES_PX.TABLET
-          ? [10, 32, 0, 32]
+          ? [10, 10, 0, 10]
           : [32, 32, 0, 32],
       marginBottom: 100,
     },

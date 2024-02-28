@@ -55,6 +55,10 @@ export const AnalyticsContainer = styled.div`
     .Multiselect {
       top: 2.5rem !important;
     }
+
+    .AdvancedFilters_Main {
+      padding: 0.2rem 2.3rem;
+    }
   }
 `;
 export const EmptyContainer = styled.div`
