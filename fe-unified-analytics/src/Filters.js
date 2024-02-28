@@ -50,7 +50,6 @@ export const onClickJobCompareLink = (payload) => {
     type: "jobCompareLink",
     payload
   }
-  console.log("Payload for job compare ", payload);
   window.parent.parent.postMessage(eventData, "*");
 }
 
