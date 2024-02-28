@@ -43,7 +43,7 @@ const TrendAnalysis = ({
   config,
   filters,
   uiConfig,
-  onTriggerLocalFilter
+  onTriggerLocalFilter,
 }) => {
   const [trendAnalysisOption, setTrendAnalysisOption] = useState(null);
   const [periodOption, setPeriodOption] = useState(null);
@@ -51,8 +51,8 @@ const TrendAnalysis = ({
   const CUSTOM_OPTIONS_CONTAINER_STYLE = {
     ...(uiConfig &&
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-      width: "100%",
-    }),
+        width: "100%",
+      }),
   };
 
   const onMetricChange = (option) => {
@@ -61,13 +61,13 @@ const TrendAnalysis = ({
 
   const onPeriodChange = (option) => {
     if (!!onTriggerLocalFilter) {
-      setPeriodOption(option)
+      setPeriodOption(option);
       onTriggerLocalFilter({
         field: config?.periodUpdateFilter,
-        value: option.value
-      })
+        value: option.value,
+      });
     }
-  }
+  };
 
   const chartOptions = useMemo(() => {
     if (data?.length && trendAnalysisOption?.key && !!config) {
@@ -142,6 +142,9 @@ const TrendAnalysis = ({
                       : {}
                   }
                   customOptionStyle={getCustomOptionStyle(uiConfig)}
+                  style={
+                    uiConfig?.width < DEVICE_SIZES_PX.MOBILE && { zIndex: 2 }
+                  }
                 />
               </LegendParentContainer>
             </Text>
