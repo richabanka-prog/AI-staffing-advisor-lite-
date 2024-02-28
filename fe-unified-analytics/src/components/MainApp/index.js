@@ -108,7 +108,7 @@ function MainApp() {
 
   async function getEmbeddedURL(params) {
     const dashboardId = searchParams.get(LOOKER_FILTER_KEYS.DASHBOARD_ID);
-    const isCustomDashboard = additionalDashboardsLocal.map(dashboard => dashboard.id).includes(dashboardId);
+    const isCustomDashboard = additionalDashboardsLocal && additionalDashboardsLocal.map(dashboard => dashboard.id).includes(dashboardId);
 
     const paramsToPass = {
       ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
