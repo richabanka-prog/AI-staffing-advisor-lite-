@@ -61,7 +61,7 @@ export const SubheaderDataDiv = styled.div`
     flex-direction: column;
     height: auto;
     padding-top: 3px;
-    padding-bottom: 3px 
+    padding-bottom: 3px;
 
     &.first-child {
       padding-left: 1.5rem;

@@ -51,8 +51,8 @@ const TrendAnalysis = ({
   const CUSTOM_OPTIONS_CONTAINER_STYLE = {
     ...(uiConfig &&
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-      width: "100%",
-    }),
+        width: "100%",
+      }),
   };
 
   const onMetricChange = (option) => {
@@ -122,32 +122,34 @@ const TrendAnalysis = ({
                     : {}
                 }
                 customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                style={
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? { zIndex: 3 } : {}
+                }
               />
             )}
           </HeaderLeft>
           <HeaderRight screenWidth={uiConfig?.width}>
-            <Text>
+            <Text style={{ display: "block" }}>
               <LegendParentContainer screenWidth={uiConfig?.width}>
                 {getCurrentDateLegend(filters, uiConfig)}
-                <Dropdown
-                  options={config?.options?.period}
-                  idKey="value"
-                  valueKey="display"
-                  displayFormatter={getPeriodCompareLegend}
-                  selected={periodOption}
-                  onChange={onPeriodChange}
-                  dropdownButtonStyle={
-                    uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                      ? DROPDOWN_BUTTON_STYLE
-                      : {}
-                  }
-                  customOptionStyle={getCustomOptionStyle(uiConfig)}
-                  style={
-                    uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? { zIndex: 2 } : {}
-                  }
-                />
               </LegendParentContainer>
             </Text>
+            <Dropdown
+              options={config?.options?.period}
+              idKey="value"
+              valueKey="display"
+              displayFormatter={getPeriodCompareLegend}
+              selected={periodOption}
+              onChange={onPeriodChange}
+              dropdownButtonStyle={
+                uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                  ? DROPDOWN_BUTTON_STYLE
+                  : {}
+              }
+              customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+              customOptionStyle={getCustomOptionStyle(uiConfig)}
+              style={{ width: "100%" }}
+            />
           </HeaderRight>
         </HeaderContainer>
         {!chartOptions && (

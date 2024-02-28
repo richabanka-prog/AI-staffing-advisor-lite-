@@ -66,8 +66,10 @@ export const HeaderRight = styled.div`
     !!props.screenWidth &&
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
+      display: block;
       margin-left: 0;
       margin-top: 1rem;
+      width: 100%;
     `}
 `;
 
@@ -84,6 +86,7 @@ export const Legend = styled.span`
   display: flex;
   align-items: center;
   gap: 1.2rem;
+  width: max-content;
 
   ${(props) =>
     !!props.screenWidth &&

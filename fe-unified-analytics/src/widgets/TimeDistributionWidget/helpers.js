@@ -144,7 +144,7 @@ export const constructTimeChart = (
       spacing:
         !!uiConfig &&
         !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.TABLET
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
           ? [10, 10, 0, 10]
           : [32, 32, 0, 32],
       marginBottom: 100,
