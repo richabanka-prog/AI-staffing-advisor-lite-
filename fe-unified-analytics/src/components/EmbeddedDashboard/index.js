@@ -102,76 +102,77 @@ const EmbeddedDashboard = ({
     }
   }, [embedURL, inInit, dashboard]);
 
-  useEffect(() => {
-    let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
-    lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
+  // useEffect(() => {
+  //   let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
+  //   lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
 
-    if (!previousDashboard.current) {
-      previousDashboard.current = lookerFilter?.dashboardId
-    }
-    if (lookerFilter?.dashboardId && dashboard && shouldDashboardChange(lookerFilter.dashboardId, previousDashboard.current)) {
-      console.log("Dashboard update", lookerFilter, previousDashboard.current);
-      onDbLoad(true)
-      console.log("Updating dashboard filters", {
-        ...lookerFilter,
-        pixelConfig: {
-          width: window.innerWidth,
-        },
-      });
-      previousDashboard.current = lookerFilter.dashboardId
-      document.getElementById(id).innerHTML = "";
-      let dbUpdateSpan
-      LookerEmbedSDK.init(lookerUrl);
-      LookerEmbedSDK.createDashboardWithId(lookerFilter.dashboardId)
-        .appendTo(document.getElementById(id))
-        .withClassName("embeddedDashboard")
-        .on("dashboard:run:start", () => {
-          console.log("Dashboard run started during update")
-          updateStatus("#dashboard-state", "Running")
-          onDbLoad(true)
-          dbUpdateSpan = Sentry.startInactiveSpan({
-            name: "Dashboard query",
-            op: "ui.render",
-            description: "Dashboard query run"
-          });
-        })
-        .on("dashboard:run:complete", () => {
-          console.log("Dashboard loaded during update");
-          updateStatus("#dashboard-state", "Done");
-          onDbLoad(false)
-          dbUpdateSpan?.finish()
-        })
-        .on("dashboard:edit:start", () =>
-          updateStatus("#dashboard-state", "Editing")
-        )
-        .on("dashboard:edit:cancel", () =>
-          updateStatus("#dashboard-state", "Editing cancelled")
-        )
-        .on("dashboard:save:complete", () =>
-          updateStatus("#dashboard-state", "Saved")
-        )
-        .on("dashboard:delete:complete", () =>
-          updateStatus("#dashboard-state", "Deleted")
-        )
-        .withFilters(
-          getLookerFilteWithoutDashboardId({
-            ...lookerFilter,
-            pixelConfig: {
-              width: window.innerWidth,
-            },
-          })
-        )
-        .build()
-        .connect()
-        .then(setupDashboard)
-        .catch((error) => {
-          console.error("An unexpected error occurred", error);
-        });
-    }
-  }, [lookerFilter]);
+  //   if (!previousDashboard.current) {
+  //     previousDashboard.current = lookerFilter?.dashboardId
+  //   }
+  //   if (lookerFilter?.dashboardId && dashboard && shouldDashboardChange(lookerFilter.dashboardId, previousDashboard.current)) {
+  //     console.log("Dashboard update", lookerFilter, previousDashboard.current);
+  //     onDbLoad(true)
+  //     console.log("Updating dashboard filters", {
+  //       ...lookerFilter,
+  //       pixelConfig: JSON.stringify({
+  //         width: window.innerWidth,
+  //       }),
+  //     });
+  //     previousDashboard.current = lookerFilter.dashboardId
+  //     document.getElementById(id).innerHTML = "";
+  //     let dbUpdateSpan
+  //     LookerEmbedSDK.init(lookerUrl);
+  //     LookerEmbedSDK.createDashboardWithId(lookerFilter.dashboardId)
+  //       .appendTo(document.getElementById(id))
+  //       .withClassName("embeddedDashboard")
+  //       .on("dashboard:run:start", () => {
+  //         console.log("Dashboard run started during update")
+  //         updateStatus("#dashboard-state", "Running")
+  //         onDbLoad(true)
+  //         dbUpdateSpan = Sentry.startInactiveSpan({
+  //           name: "Dashboard query",
+  //           op: "ui.render",
+  //           description: "Dashboard query run"
+  //         });
+  //       })
+  //       .on("dashboard:run:complete", () => {
+  //         console.log("Dashboard loaded during update");
+  //         updateStatus("#dashboard-state", "Done");
+  //         onDbLoad(false)
+  //         dbUpdateSpan?.finish()
+  //       })
+  //       .on("dashboard:edit:start", () =>
+  //         updateStatus("#dashboard-state", "Editing")
+  //       )
+  //       .on("dashboard:edit:cancel", () =>
+  //         updateStatus("#dashboard-state", "Editing cancelled")
+  //       )
+  //       .on("dashboard:save:complete", () =>
+  //         updateStatus("#dashboard-state", "Saved")
+  //       )
+  //       .on("dashboard:delete:complete", () =>
+  //         updateStatus("#dashboard-state", "Deleted")
+  //       )
+  //       .withFilters(
+  //         getLookerFilteWithoutDashboardId({
+  //           ...lookerFilter,
+  //           theme: isDashboardUADashboard(lookerFilter.dashboardId) ? 'Theme_2' : 'custom_dashboard_theme',
+  //           pixelConfig: JSON.stringify({
+  //             width: window.innerWidth,
+  //           }),
+  //         })
+  //       )
+  //       .build()
+  //       .connect()
+  //       .then(setupDashboard)
+  //       .catch((error) => {
+  //         console.error("An unexpected error occurred", error);
+  //       });
+  //   }
+  // }, [lookerFilter]);
 
   useEffect(() => {
-    if (!!dashboard && !shouldDashboardChange(localWidgetFilters?.dashboardId, previousDashboard.current) && !inInit) {
+    if (!!dashboard && !inInit) {
       let combined = getLookerFilteWithoutDashboardId(localWidgetFilters)
       Object.keys(previousLocalFilters?.current || {})?.forEach(item => {
         if (!combined[item]) {

@@ -252,7 +252,7 @@ export const getPixelConfig = (queryResponse) => {
   const pixelConfigKey = Object.keys(queryResponse.applied_filters).find(
     (key) => key.includes("pixel_config")
   );
-  if (pixelConfigKey) {
+  if (!!queryResponse.applied_filters[pixelConfigKey]?.value) {
     return JSON.parse(queryResponse.applied_filters[pixelConfigKey].value);
   } else {
     return null;

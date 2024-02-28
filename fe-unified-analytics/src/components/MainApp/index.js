@@ -14,6 +14,7 @@ import {
   fetchLookerEmbededURL,
   fetchLookerAccessToken,
   removeItemFromLocalStorage,
+  fetchAdditionalDashboards
 } from "../../helpers/commonHelper";
 
 import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
@@ -99,6 +100,11 @@ function MainApp() {
     }
   }
 
+  async function handleFetchAdditionalDashboards() {
+    const additionalDashboards = await fetchAdditionalDashboards();
+    setAdditionalDashboards(additionalDashboards);
+  }
+
   async function getEmbeddedURL(params) {
     const filters = getLookerFilteWithoutDashboardId(params)
     const paramsToPass = {
@@ -112,7 +118,7 @@ function MainApp() {
     setTimezone(lookerEmbedData.timezone);
     setShowPublisherFilter(lookerEmbedData.showPublisherFilter);
     setExchangeVisibility(lookerEmbedData.exchangeVisibility);
-    setAdditionalDashboards(lookerEmbedData.additionalDashboards);
+    // setAdditionalDashboards(lookerEmbedData.additionalDashboards);
   }
 
   async function getHierarchyData() {
@@ -199,6 +205,7 @@ function MainApp() {
         saveUsername();
         await fetchAndSaveLookerAccessToken()
         await getEmbeddedURL(params);
+        await handleFetchAdditionalDashboards()
         toggleDataLoaded(true);
         await getHierarchyData();
       } catch (error) {

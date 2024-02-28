@@ -7,7 +7,8 @@ import {
   LOOKER_ACCESS_TOKEN,
   jobsClient,
   publisherManagementClient,
-  jobLocationServiceClient
+  jobLocationServiceClient,
+  viewsClient
 } from "../helpers/axiosClient";
 
 export const getAccessToken = (payload) => {
@@ -19,7 +20,7 @@ export const getAccessToken = (payload) => {
 };
 
 export const getLookerEmbeddedURL = (params) => {
-  return unifiedAnalyticsClient.get("/sso/embed-url", {
+  return unifiedAnalyticsClient.get("/sso/embedded-url", {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
       embedDomain: window.location.origin,
@@ -29,7 +30,7 @@ export const getLookerEmbeddedURL = (params) => {
 };
 
 export const getLookerAccessToken = () => {
-  return unifiedAnalyticsClient.get("/user", {
+  return unifiedAnalyticsClient.get("/token", {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
@@ -43,6 +44,14 @@ export const getHierarchyData = () => {
     },
   });
 };
+
+export const getAdditionalDashboards = () => {
+  return unifiedAnalyticsClient.get("/additional-dashboards", {
+    headers: {
+      accessToken: localStorage.getItem("accessToken"),
+    },
+  })
+}
 
 export const getEntityCount = (payload, pageType) => {
   return fnaDashboardClient.post(
@@ -137,6 +146,30 @@ export const getPublisherSuggestions = (params) => {
 
 export const getJobScore = (clientId, jobId) => {
   return jobLocationServiceClient.get(`/client/${clientId}/job/${jobId}`, {
+    headers: {
+      accessToken: localStorage.getItem("accessToken"),
+    },
+  });
+};
+
+export const getViews = () => {
+  return viewsClient.get(`views`, {
+    headers: {
+      accessToken: localStorage.getItem("accessToken"),
+    },
+  });
+};
+
+export const editView = (payload) => {
+  return viewsClient.put(`views`, payload, {
+    headers: {
+      accessToken: localStorage.getItem("accessToken"),
+    },
+  });
+};
+
+export const deleteView = (viewId) => {
+  return viewsClient.delete(`views/${viewId}`, {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },

@@ -6,6 +6,7 @@ import {
   getEntityCount,
   getReportsMetrics,
   getLookerAccessToken,
+  getAdditionalDashboards
 } from "../services/apis";
 
 export const removeItemFromLocalStorage = (key) => localStorage.removeItem(key);
@@ -60,6 +61,15 @@ export const handleFetchAndSaveAccessToken = async () => {
     await fetchAndSaveAccessToken();
   }
 };
+
+export const fetchAdditionalDashboards = async () => {
+  try {
+    const apiResponse = await getAdditionalDashboards();
+    return apiResponse?.data;
+  } catch (error) {
+    console.log("error", error);
+  }
+}
 
 export const fetchHierarchyData = async () => {
   try {
