@@ -113,7 +113,7 @@ const PerformanceMetrics = ({
           elements: [
             {
               id: 1,
-              element: getCampaignElement(campaign, index, config?.level),
+              element: getCampaignElement(campaign, index, level?.key),
             },
             {
               id: 2,
@@ -215,7 +215,7 @@ const PerformanceMetrics = ({
       }));
     }
     return null;
-  }, [filteredData, filters, config]);
+  }, [filteredData, filters, config, level]);
 
   const pageCount = useMemo(() => {
     if (data?.length) {
@@ -225,7 +225,7 @@ const PerformanceMetrics = ({
   }, [data]);
 
   const columns = useMemo(() => {
-    let cols = [config?.level, ...COMMON_COLUMNS];
+    let cols = [level?.display, ...COMMON_COLUMNS];
     if (
       filters?.date?.includes("this month") ||
       DATE_OPTIONS.find(
@@ -249,7 +249,7 @@ const PerformanceMetrics = ({
           item
         )
       );
-  }, [config?.level, filters]);
+  }, [level, filters, level]);
 
   useEffect(() => {
     setLevel((lev) => {
@@ -309,7 +309,7 @@ const PerformanceMetrics = ({
           <PaginationContainer>
             <Note>
               <strong>Note : </strong>
-              {`Showing only ${config?.level.toLocaleLowerCase()} with activity.`}
+              {`Showing only ${level?.display?.toLocaleLowerCase()} with activity.`}
             </Note>
             <Pagination
               pageCount={pageCount}

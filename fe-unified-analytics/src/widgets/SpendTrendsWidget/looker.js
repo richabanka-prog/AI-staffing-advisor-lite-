@@ -10,14 +10,13 @@ const NOT_JOB_FIELDS = [
   "campaign_info.campaign_name",
   "client_info.client_name",
   "jg_info.job_group_name",
-  "view_combined_event.agencyid",
-  "view_combined_event.campaignid",
-  "view_combined_event.clientid",
-  "view_combined_event.curreny_rate",
-  "view_combined_event.date",
-  "view_combined_event.final_publisher_name",
-  "view_combined_event.jobgroupid",
-  "view_combined_event.sort_by"
+  "entity_performance.agency_id",
+  "entity_performance.campaign_id",
+  "entity_performance.client_id",
+  "entity_performance.curreny_rate",
+  "entity_performance.event_publisher_date",
+  "entity_performance.publisher_name",
+  "entity_performance.job_group_id",
 ]
 
 looker.plugins.visualizations.add({

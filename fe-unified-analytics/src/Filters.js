@@ -70,7 +70,7 @@ export const onViewMoreJobQuality = () => {
   window.parent.parent.postMessage(eventData, "*");
 };
 
-export const onTriggerLocalFilter = ({ field, value }) => {
+export function onTriggerLocalFilter({ field, value }) {
   this.trigger("filter", [{
     field,
     value,
