@@ -91,7 +91,9 @@ looker.plugins.visualizations.add({
           filters={filters}
           uiConfig={uiConfig}
           onGlobalFilterChange={onGlobalFilterChange}
-          onTriggerLocalFilter={onTriggerLocalFilter}
+          onTriggerLocalFilter={(option) => {
+            onTriggerLocalFilter.call(this, option)
+          }}
         />
       </div>,
       this._textElement

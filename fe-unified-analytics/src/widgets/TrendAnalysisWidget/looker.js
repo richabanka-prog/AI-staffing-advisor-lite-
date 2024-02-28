@@ -87,7 +87,9 @@ looker.plugins.visualizations.add({
           config={configs}
           uiConfig={uiConfig}
           filters={trendAnalysisFilters}
-          onTriggerLocalFilter={onTriggerLocalFilter}
+          onTriggerLocalFilter={(option) => {
+            onTriggerLocalFilter.call(this, option)
+          }}
         />
       </div>,
       this._textElement

@@ -17,6 +17,8 @@ const NOT_JOB_FIELDS = [
   "entity_performance.event_publisher_date",
   "entity_performance.publisher_name",
   "entity_performance.job_group_id",
+  "entity_performance.entity_parameter",
+  "entity_performance.pixel_config"
 ]
 
 looker.plugins.visualizations.add({
