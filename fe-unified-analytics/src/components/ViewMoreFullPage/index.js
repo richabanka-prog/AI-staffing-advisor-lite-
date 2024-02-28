@@ -17,6 +17,7 @@ import ViewMore from "../ViewMore";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Icon, Title } from "../common";
 import { UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
+import useOnClickOutside from "../../utils/useOnClickOutside";
 
 const ViewMoreFullPage = ({
   dashboards,
@@ -32,6 +33,8 @@ const ViewMoreFullPage = ({
   const [isBetaPopupExpanded, toggleBetaPopup] = useState(false);
   const popupRef = useRef(null);
 
+  const wrapperRef = useRef(null);
+
   const handleNavigateToHome = useCallback(() => {
     const params = Object.fromEntries([...searchParams]);
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
@@ -45,6 +48,12 @@ const ViewMoreFullPage = ({
     handleNavigateToHome();
     return;
   }
+
+  useOnClickOutside(wrapperRef, () => {
+    if (isBetaPopupExpanded) {
+      toggleBetaPopup(false);
+    }
+  });
 
   return (
     <ViewMoreFullPageContainer>
@@ -74,9 +83,12 @@ const ViewMoreFullPage = ({
             }}
           />
           {dbDetails?.filtersConfig?.showBetaFeature && (
-            <BetaText onClick={() => toggleBetaPopup(!isBetaPopupExpanded)}>
+            <BetaText
+              onClick={() => toggleBetaPopup(!isBetaPopupExpanded)}
+              ref={wrapperRef}
+            >
               beta
-              <Icon name="info" alt="info" style={{ display: 'block' }} />
+              <Icon name="info" alt="info" style={{ display: "block" }} />
               {isBetaPopupExpanded && (
                 <div ref={popupRef}>
                   <InfoContainer screenWidth={uiConfig?.width}>
