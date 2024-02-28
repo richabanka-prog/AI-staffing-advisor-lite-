@@ -1314,6 +1314,7 @@ export const TREND_ANALYSIS_CONFIG = {
   showTitle: true,
   title: "Period over period comparison on",
   optionSelection: true,
+  periodSelection: false,
   dateTargetKey: "entity_performance.event_publisher_date",
   dateValueKey: "value",
   periodTargetKey: "entity_performance.prev_current",

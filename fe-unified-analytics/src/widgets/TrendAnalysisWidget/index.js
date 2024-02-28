@@ -51,8 +51,8 @@ const TrendAnalysis = ({
   const CUSTOM_OPTIONS_CONTAINER_STYLE = {
     ...(uiConfig &&
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-        width: "100%",
-      }),
+      width: "100%",
+    }),
   };
 
   const onMetricChange = (option) => {
@@ -132,6 +132,27 @@ const TrendAnalysis = ({
             <Text style={{ display: "block" }}>
               <LegendParentContainer screenWidth={uiConfig?.width}>
                 {getCurrentDateLegend(filters, uiConfig)}
+                {
+                  !!config?.periodSelection && (
+                    <Dropdown
+                      options={config?.options?.period}
+                      idKey="value"
+                      valueKey="display"
+                      displayFormatter={getPeriodCompareLegend}
+                      selected={periodOption}
+                      onChange={onPeriodChange}
+                      dropdownButtonStyle={
+                        uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                          ? DROPDOWN_BUTTON_STYLE
+                          : {}
+                      }
+                      customOptionStyle={getCustomOptionStyle(uiConfig)}
+                      style={
+                        uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? { zIndex: 2 } : {}
+                      }
+                    />
+                  )
+                }
               </LegendParentContainer>
             </Text>
             <Dropdown
