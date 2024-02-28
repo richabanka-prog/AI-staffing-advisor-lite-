@@ -55,7 +55,6 @@ const ViewMoreFullPage = ({
     return;
   }
 
-
   return (
     <ViewMoreFullPageContainer>
       <HeaderContainer screenWidth={uiConfig?.width}>
