@@ -8,7 +8,7 @@ import {
   jobsClient,
   publisherManagementClient,
   jobLocationServiceClient,
-  viewsClient
+  filtersClient
 } from "../helpers/axiosClient";
 
 export const getAccessToken = (payload) => {
@@ -144,24 +144,33 @@ export const getJobScore = (clientId, jobId) => {
   });
 };
 
-export const getViews = () => {
-  return viewsClient.get(`views`, {
+export const getFilters = (userId, params) => {
+  return filtersClient.get(`user/${userId}/filters`, {
+    headers: {
+      accessToken: localStorage.getItem("accessToken"),
+    },
+    params
+  });
+};
+
+export const createFilters = (userId, payload) => {
+  return filtersClient.post(`user/${userId}/filters`, payload, {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
   });
 };
 
-export const editView = (payload) => {
-  return viewsClient.put(`views`, payload, {
+export const editFilters = (userId, filterId, payload) => {
+  return filtersClient.put(`user/${userId}/filters/${filterId}`, payload, {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
   });
 };
 
-export const deleteView = (viewId) => {
-  return viewsClient.delete(`views/${viewId}`, {
+export const deleteFilters = (userId, filterId) => {
+  return filtersClient.delete(`user/${userId}/filters/${filterId}`, {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },

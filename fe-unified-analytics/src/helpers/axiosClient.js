@@ -73,7 +73,7 @@ export const jobLocationServiceClient = axios.create({
   },
 });
 
-export const viewsClient = axios.create({
+export const filtersClient = axios.create({
   baseURL: "/job-scoring-service/v1",
   headers: {
     accessToken: localStorage.getItem(ACCESS_TOKEN),
@@ -160,7 +160,7 @@ jobsClient.interceptors.response.use(
   }
 );
 
-viewsClient.interceptors.response.use(
+filtersClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {

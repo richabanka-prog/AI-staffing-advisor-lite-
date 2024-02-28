@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 
 import {
   NavBarContainer,
@@ -14,9 +14,10 @@ import Logo from "../common/Logo";
 import Icon from "../common/Icon";
 import SelectView from "../SelectView";
 
-import { useDeleteView, useEditView, useFetchViews } from "../../api/views";
+import { useDeleteFilter, useEditFilter, useFetchFilters } from "../../api/filters";
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 
-const VIEWS = [
+const FILTERS = [
   {
     name: "Uber monthly report",
     selections: ["Uber clients", "Uber eats", "Australia", "All job groups"]
@@ -69,12 +70,12 @@ const NavBar = ({
   isNavbarFilterVisible
 }) => {
   const {
-    data: { data: views = VIEWS } = {},
-    isLoading: isViewsLoading,
-  } = useFetchViews()
+    data: { data: filters = FILTERS } = {},
+    isLoading: isFiltersLoading,
+  } = useFetchFilters()
 
-  const { mutateAsync: editView, isLoading: isEditLoading } = useEditView();
-  const { mutateAsync: deleteView, isLoading: isDeleteLoading } = useDeleteView();
+  const { mutateAsync: editFilter, isLoading: isEditLoading } = useEditFilter();
+  const { mutateAsync: deleteFilter, isLoading: isDeleteLoading } = useDeleteFilter();
 
   const handleHamburgerClick = (event) => {
     event.preventDefault();
@@ -90,19 +91,20 @@ const NavBar = ({
     switch (opt) {
       case "select":
         console.log("select")
-        // setSearchParams({
-        //   ...Object.fromEntries([...searchParams]),
-        //   [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
-        //   [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-        //   [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-        //   [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-        // });
+        setSearchParams({
+          ...Object.fromEntries([...searchParams]),
+          [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
+          [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
+          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
+          [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
+          [LOOKER_FILTER_KEYS.DATE]: "",
+        });
         break
 
       case "edit":
         console.log("edit", opt, changed)
         try {
-          const { data } = await editView(changed);
+          const { data } = await editFilter(changed);
           console.log({ data })
         } catch (error) {
           const { message } = error;
@@ -112,7 +114,7 @@ const NavBar = ({
       case "delete":
         console.log("delete")
         try {
-          const { data } = await deleteView(changed);
+          const { data } = await deleteFilter(changed);
           console.log({ data })
         } catch (error) {
           const { message } = error;
@@ -148,9 +150,9 @@ const NavBar = ({
         <Logo name="ua" />
         <Title>Analytics</Title>
         <SelectView
-          views={views}
+          views={filters}
           loadingStates={{
-            get: isViewsLoading,
+            get: isFiltersLoading,
             edit: isEditLoading,
             delete: isDeleteLoading
           }}

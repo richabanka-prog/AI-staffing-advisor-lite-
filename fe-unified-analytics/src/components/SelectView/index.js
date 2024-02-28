@@ -17,6 +17,7 @@ import View from './View';
 import EmptyText from '../common/EmptyText';
 import Loader from '../common/Loader';
 import Icon from '../common/Icon';
+
 import useOnClickOutside from '../../utils/useOnClickOutside';
 
 const VIEW_TYPES = [
