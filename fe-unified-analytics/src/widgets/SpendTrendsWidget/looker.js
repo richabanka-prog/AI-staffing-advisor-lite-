@@ -74,7 +74,7 @@ looker.plugins.visualizations.add({
 
     configs = { ...configs, shouldDisplayBudget };
 
-    const uiConfig = getPixelConfig(queryResponse); 
+    const uiConfig = getPixelConfig(queryResponse);
 
     console.log("uiConfig in spend prediction widget", uiConfig);
 
