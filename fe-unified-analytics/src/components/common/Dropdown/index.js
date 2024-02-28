@@ -23,7 +23,6 @@ const Dropdown = ({
   dropdownButtonStyle = {},
   style,
 }) => {
-  console.log('style',style)
   const [isDropdownActive, toggleDropdown] = useState(false);
   const wrapperRef = useRef(null);
 
