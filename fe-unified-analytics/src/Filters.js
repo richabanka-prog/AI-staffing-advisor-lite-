@@ -71,6 +71,7 @@ export const onViewMoreJobQuality = () => {
 };
 
 export function onTriggerLocalFilter({ field, value }) {
+  console.log("Filter update triggered", field, value)
   this.trigger("filter", [{
     field,
     value,

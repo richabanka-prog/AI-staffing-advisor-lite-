@@ -51,8 +51,8 @@ const TrendAnalysis = ({
   const CUSTOM_OPTIONS_CONTAINER_STYLE = {
     ...(uiConfig &&
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-        width: "100%",
-      }),
+      width: "100%",
+    }),
   };
 
   const onMetricChange = (option) => {
@@ -143,7 +143,7 @@ const TrendAnalysis = ({
                   }
                   customOptionStyle={getCustomOptionStyle(uiConfig)}
                   style={
-                    uiConfig?.width < DEVICE_SIZES_PX.MOBILE && { zIndex: 2 }
+                    uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? { zIndex: 2 } : {}
                   }
                 />
               </LegendParentContainer>
