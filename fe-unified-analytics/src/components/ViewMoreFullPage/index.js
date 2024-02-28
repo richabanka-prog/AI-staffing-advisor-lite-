@@ -76,7 +76,7 @@ const ViewMoreFullPage = ({
           {dbDetails?.filtersConfig?.showBetaFeature && (
             <BetaText onClick={() => toggleBetaPopup(!isBetaPopupExpanded)}>
               beta
-              <Icon name="info" alt="info" />
+              <Icon name="info" alt="info" style={{ display: 'block' }} />
               {isBetaPopupExpanded && (
                 <div ref={popupRef}>
                   <InfoContainer screenWidth={uiConfig?.width}>

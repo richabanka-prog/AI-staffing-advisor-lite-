@@ -60,7 +60,7 @@ export const Arrow = styled.div`
   display: initial;
   position: absolute;
   top: 75%;
-  right: 20%;
+  right: 0;
   width: 0;
   height: 0;
   border-left: 10px solid transparent;
