@@ -44,16 +44,17 @@ const ViewMoreFullPage = ({
     });
   }, [navigate, searchParams]);
 
-  if (!dbDetails) {
-    handleNavigateToHome();
-    return;
-  }
-
   useOnClickOutside(wrapperRef, () => {
     if (isBetaPopupExpanded) {
       toggleBetaPopup(false);
     }
   });
+
+  if (!dbDetails) {
+    handleNavigateToHome();
+    return;
+  }
+
 
   return (
     <ViewMoreFullPageContainer>
