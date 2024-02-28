@@ -46,12 +46,21 @@ looker.plugins.visualizations.add({
     this.clearErrors();
 
     console.log("query response spend prediction", queryResponse);
+
+    console.log("data spend prediction >>>>>>", data);
+
+    let configs = null;
+    if (config.filtersConfig) {
+      configs = JSON.parse(config.filtersConfig);
+    }
+    console.log("config in spend prediction widget", configs);
+
     const dateFilter =
-      queryResponse.applied_filters["view_combined_event.date"]?.value;
+      queryResponse.applied_filters?.[configs?.dateFilterTargetKey]?.[configs?.dateFilterValueKey];
     console.log("date filter spend prediction", dateFilter);
 
     const shouldDisplayBudget = (() => {
-      const isDateValid = dateFilter.startsWith("this month") ||
+      const isDateValid = dateFilter?.startsWith("this month") ||
         DATE_OPTIONS.find(
           (item) => item.key === "this month"
         ).getDateFilterStringTillEnd() === dateFilter;
@@ -60,16 +69,9 @@ looker.plugins.visualizations.add({
       const isJobFiltersApplied = filters.filter(([key]) => !NOT_JOB_FIELDS.includes(key)).some(([key, value]) => !!value?.value)
       return isDateValid && (!isJobFiltersApplied)
     })()
-
     console.log("Budget displayed", shouldDisplayBudget)
 
-    console.log("data spend prediction >>>>>>", data);
-
-    let configs = null;
-    if (config.filtersConfig) {
-      configs = { ...JSON.parse(config.filtersConfig), shouldDisplayBudget };
-    }
-    console.log("config in spend prediction widget", configs);
+    configs = { ...configs, shouldDisplayBudget };
 
     const uiConfig = getPixelConfig(queryResponse);
 

@@ -1338,7 +1338,9 @@ export const SPEND_PREDICTION_CONFIG = {
   identifierValueKey: "value",
   metricTargetKey: "final_spend_calc",
   metricValueKey: "value",
-  shouldDisplayBudget: true
+  shouldDisplayBudget: true,
+  dateFilterTargetKey: "entity_performance.event_publisher_date",
+  dateFilterValueKey: "value",
 }
 
 export const CURRENCY_KEYS = {
