@@ -13,7 +13,7 @@ const NOT_JOB_FIELDS = [
   "entity_performance.agency_id",
   "entity_performance.campaign_id",
   "entity_performance.client_id",
-  "entity_performance.curreny_rate",
+  "entity_performance.currency_rate",
   "entity_performance.event_publisher_date",
   "entity_performance.publisher_name",
   "entity_performance.job_group_id",

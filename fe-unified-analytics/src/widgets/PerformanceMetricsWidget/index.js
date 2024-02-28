@@ -46,7 +46,6 @@ const PerformanceMetrics = ({
   };
 
   const handleLevelChange = (option) => {
-    setLevel(option);
     setPage(1);
     if (onTriggerLocalFilter) {
       onTriggerLocalFilter({
@@ -252,13 +251,9 @@ const PerformanceMetrics = ({
   }, [level, filters, level]);
 
   useEffect(() => {
-    setLevel((lev) => {
-      if (!lev) {
-        return config?.levelOptions?.[0];
-      }
-      return lev;
-    });
-  }, [config?.levelOptions]);
+    if (!!filters?.level && !!config?.levelOptions)
+      setLevel(config.levelOptions.find(item => item.key === filters.level));
+  }, [filters, config?.levelOptions]);
 
   const getCustomOptionStyle = () => {
     if (uiConfig?.width > DEVICE_SIZES_PX.MOBILE) {

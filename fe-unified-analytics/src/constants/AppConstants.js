@@ -219,8 +219,7 @@ export const PERFORMANCE_METRICS_CONFIG = {
   title: "Performance breakdown",
   showTitle: true,
   view: "entity_performance",
-  level: "Jobgroups",
-  levelSelection: false,
+  levelSelection: true,
   levelOptions: PERFORMANCE_METRICS_LEVELS,
   sortSelection: true,
   sortOptions: PERFORMANCE_METRICS_SORTS,
@@ -228,6 +227,8 @@ export const PERFORMANCE_METRICS_CONFIG = {
   sortFilterValueKey: "value",
   dateFilterTargetKey: "entity_performance.date",
   dateFilterValueKey: "value",
+  levelFilterTargetKey: "entity_performance.entity_parameter",
+  levelFilterValueKey: "value",
   sortFilterKey: "performanceMetricSort",
   levelFilterKey: "widget_filter"
 }

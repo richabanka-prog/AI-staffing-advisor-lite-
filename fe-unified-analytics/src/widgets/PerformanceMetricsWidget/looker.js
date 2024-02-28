@@ -70,9 +70,14 @@ looker.plugins.visualizations.add({
       queryResponse.applied_filters[configs?.["dateFilterTargetKey"]]?.[configs?.["dateFilterValueKey"]];
     console.log("date filter in performance metrics", dateFilter);
 
+    const levelFilter =
+      queryResponse.applied_filters[configs?.["levelFilterTargetKey"]]?.[configs?.["levelFilterValueKey"]];
+    console.log("level filter in performance metrics", levelFilter);
+
     const filters = {
       sort: sortBy,
-      date: dateFilter
+      date: dateFilter,
+      level: levelFilter
     }
 
     console.log("filters in performance metrics", filters)
