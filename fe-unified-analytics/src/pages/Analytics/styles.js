@@ -10,8 +10,8 @@ export const AnalyticsContainer = styled.div`
   .embeddedDashboard {
     height: ${(props) =>
       props.isCurrentDashboardUADashboard
-        ? "calc(100vh - 3.5rem)"
-        : "calc(100vh - 15rem)"};
+        ? "calc(100vh - 15rem)"
+        : "calc(100vh - 3.5rem)"};
     width: calc(100% + 3rem);
     margin: 0 1.5rem 0 -1.5rem;
   }
@@ -45,8 +45,8 @@ export const AnalyticsContainer = styled.div`
       width: 100%;
       height: ${(props) =>
         props.isCurrentDashboardUADashboard
-          ? "calc(100vh - 3.5rem)"
-          : "calc(100vh - 19rem)"};
+          ? "calc(100vh - 19rem)"
+          : "calc(100vh - 3.5rem)"};
       margin: 0 0.75rem 0 0;
     }
 
