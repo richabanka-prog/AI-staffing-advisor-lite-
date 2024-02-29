@@ -165,7 +165,7 @@ function Analytics({
   if (!embedURL) return null;
 
   return (
-    <AnalyticsContainer className="AnalyticsContainer">
+    <AnalyticsContainer className="AnalyticsContainer" isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}>
       {isCurrentDashboardUADashboard && (
         <SubheaderData
           lookerFilter={lookerFilter}

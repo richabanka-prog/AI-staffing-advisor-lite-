@@ -8,7 +8,10 @@ export const AnalyticsContainer = styled.div`
   overflow-x: hidden;
 
   .embeddedDashboard {
-    height: calc(100vh - 15rem);
+    height: ${(props) =>
+      props.isCurrentDashboardUADashboard
+        ? "calc(100vh - 3.5rem)"
+        : "calc(100vh - 15rem)"};
     width: calc(100% + 3rem);
     margin: 0 1.5rem 0 -1.5rem;
   }
@@ -40,7 +43,10 @@ export const AnalyticsContainer = styled.div`
   @media screen and ${devices.mobile} {
     .embeddedDashboard {
       width: 100%;
-      height: calc(100vh - 19rem);
+      height: ${(props) =>
+        props.isCurrentDashboardUADashboard
+          ? "calc(100vh - 3.5rem)"
+          : "calc(100vh - 19rem)"};
       margin: 0 0.75rem 0 0;
     }
 
