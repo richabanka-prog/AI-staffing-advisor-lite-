@@ -30,6 +30,24 @@ const Dimension = ({
     toggleDropdown(false)
   }
 
+  const onDimensionClick = () => {
+    if (!!filter.toLocaleLowerCase().includes("jobgroup")) {
+      toggleDropdown(!isDropdownOpen)
+    }
+    if (onFilterChange) {
+      if (!!filter.toLocaleLowerCase().includes("client")) {
+        onFilterChange({
+          [LOOKER_FILTER_KEYS.CLIENT_ID]: data.entityId,
+        })
+      }
+      if (!!filter.toLocaleLowerCase().includes("campaign")) {
+        onFilterChange({
+          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.entityId,
+        })
+      }
+    }
+  }
+
   useOnClickOutside(optionsRef, () => {
     toggleDropdown(false)
   });
@@ -39,35 +57,8 @@ const Dimension = ({
   return (
     <DimensionContainer>
       <Campaign
-        active={
-          !!filter
-            .toLocaleLowerCase()
-            .includes("campaign") ||
-          !!filter
-            .toLocaleLowerCase()
-            .includes("jobgroup")
-        }
-        onClick={() => {
-          if (
-            onFilterChange &&
-            !!filter
-              .toLocaleLowerCase()
-              .includes("campaign")
-          ) {
-            onFilterChange({
-              [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.entityId,
-            });
-            return;
-          }
-          if (
-            onFilterChange &&
-            !!filter
-              .toLocaleLowerCase()
-              .includes("jobgroup")
-          ) {
-            toggleDropdown(!isDropdownOpen)
-          }
-        }}
+        active
+        onClick={onDimensionClick}
       >
         <Bullet type={data.status === "A" ? "success" : "info"} />
         {data.name}

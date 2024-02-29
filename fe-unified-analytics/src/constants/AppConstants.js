@@ -225,13 +225,14 @@ export const PERFORMANCE_METRICS_CONFIG = {
   sortOptions: PERFORMANCE_METRICS_SORTS,
   sortFilterTargetKey: "entity_performance.sort_by",
   sortFilterValueKey: "value",
-  dateFilterTargetKey: "entity_performance.date",
+  dateFilterTargetKey: "entity_performance.event_publisher_date",
   dateFilterValueKey: "value",
   levelFilterTargetKey: "entity_performance.entity_parameter",
   levelFilterValueKey: "value",
-  sortFilterKey: "performanceMetricSort",
-  levelFilterKey: "widget_filter"
+  sortFilterKey: "entity_performance.sort_by",
+  levelFilterKey: "entity_performance.entity_parameter"
 }
+
 export const TIME_DISTRIBUTION_CONFIG_HOME = {
   showTitle: true,
   title: "Time distribution on",
