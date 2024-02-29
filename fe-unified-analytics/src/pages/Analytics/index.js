@@ -44,6 +44,7 @@ function Analytics({
   advancedFilters,
   advancedFilterOptions,
   setAdvancedFilters,
+  isCurrentDashboardUADashboard,
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
 
@@ -156,7 +157,7 @@ function Analytics({
   }, []);
 
   useEffect(() => {
-    if (!!jobGroupDetails && (window.innerWidth > DEVICE_SIZES_PX.MOBILE)) {
+    if (!!jobGroupDetails && window.innerWidth > DEVICE_SIZES_PX.MOBILE) {
       toggleJobDialog(true);
     }
   }, [jobGroupDetails]);
@@ -165,26 +166,32 @@ function Analytics({
 
   return (
     <AnalyticsContainer className="AnalyticsContainer">
-      <SubheaderData
-        lookerFilter={lookerFilter}
-        entityCountData={entityCountData}
-      />
-      <Subheader
-        name={username}
-        selectedDate={selectedDate}
-        onDateChange={onDateChange}
-        datePickerDisabled={isDbLoading}
-      />
-      <AdvancedFilters
-        filters={advancedFilterOptions}
-        view={HOME_DASHBOARD_VIEW}
-        onChange={handleFilterSelection}
-        value={advancedFilters}
-        hierarchyData={hierarchyData}
-        showPublisherFilter={showPublisherFilter}
-        className="AdvancedFilters_Main"
-        disabled={isDbLoading}
-      />
+      {isCurrentDashboardUADashboard && (
+        <SubheaderData
+          lookerFilter={lookerFilter}
+          entityCountData={entityCountData}
+        />
+      )}
+      {isCurrentDashboardUADashboard && (
+        <Subheader
+          name={username}
+          selectedDate={selectedDate}
+          onDateChange={onDateChange}
+          datePickerDisabled={isDbLoading}
+        />
+      )}
+      {isCurrentDashboardUADashboard && (
+        <AdvancedFilters
+          filters={advancedFilterOptions}
+          view={HOME_DASHBOARD_VIEW}
+          onChange={handleFilterSelection}
+          value={advancedFilters}
+          hierarchyData={hierarchyData}
+          showPublisherFilter={showPublisherFilter}
+          className="AdvancedFilters_Main"
+          disabled={isDbLoading}
+        />
+      )}
       <EmbeddedDashboard
         embedURL={embedURL}
         lookerFilter={lookerFilter}

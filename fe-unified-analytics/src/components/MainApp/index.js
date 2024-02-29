@@ -537,6 +537,7 @@ function MainApp() {
               jobGroupDetails={jobGroupDetails}
               setJobGroupDetails={setJobGroupDetails}
               dbDetails={dbDetails}
+              isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
             />} />
           </Routes>
           {
