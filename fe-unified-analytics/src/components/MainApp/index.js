@@ -296,31 +296,49 @@ function MainApp() {
       }
       if (event.data?.type === "filter") {
         let agencyId, clientId, campaignId, jobGroupId, jobGroupName;
-        if (!!event.data.payload[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) {
+        if (
+          !!event.data.payload[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
+          !!event.data.payload[LOOKER_FILTER_KEYS.CLIENT_ID]
+        ) {
           campaignId = event.data.payload[LOOKER_FILTER_KEYS.CAMPAIGN_ID];
-          for (let item of hierarchyData) {
-            const clients = item.clients;
-            const client = clients.find((cl) => {
-              const campaigns = cl.campaigns;
-              return !!campaigns.find((c) => c.id === campaignId);
-            });
-            if (!!client) {
-              clientId = client.id;
-              agencyId = item.id;
-              break;
+          clientId = event.data.payload[LOOKER_FILTER_KEYS.CLIENT_ID];
+          if (!!clientId) {
+            for (let item of hierarchyData) {
+              const clients = item.clients;
+              if (!!clientId) {
+                const client = clients.find((cl) => cl.id === clientId)
+                if (!!client) {
+                  agencyId = item.id;
+                  break
+                }
+              }
             }
           }
-          console.log({ clientId, agencyId, campaignId, jobGroupId });
+          if (!!campaignId) {
+            for (let item of hierarchyData) {
+              const clients = item.clients;
+              const client = clients.find((cl) => {
+                const campaigns = cl.campaigns;
+                return !!campaigns.find((c) => c.id === campaignId);
+              });
+              if (!!client) {
+                clientId = client.id;
+                agencyId = item.id;
+                break;
+              }
+            }
+          }
+          console.log({ clientId, agencyId, campaignId });
           console.log("Updating global filters", event.data);
           const params = Object.fromEntries([...searchParams]);
           console.log("Existing filter params", params);
-          if (!!clientId && !!agencyId && !!campaignId) {
+          if ((!!agencyId && !!clientId) || !!campaignId) {
             setSearchParams({
               ...params,
               [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
               [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-              [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-              [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.campaign]?.id,
+              ...(!!campaignId && { [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId }),
+              // [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.campaign]?.id,
             });
           }
         } else if (!!event.data.payload[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
