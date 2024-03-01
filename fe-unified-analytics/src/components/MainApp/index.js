@@ -296,12 +296,14 @@ function MainApp() {
       }
       if (event.data?.type === "filter") {
         let agencyId, clientId, campaignId, jobGroupId, jobGroupName;
+        console.log("event data ", event.data)
         if (
           !!event.data.payload[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
           !!event.data.payload[LOOKER_FILTER_KEYS.CLIENT_ID]
         ) {
           campaignId = event.data.payload[LOOKER_FILTER_KEYS.CAMPAIGN_ID];
           clientId = event.data.payload[LOOKER_FILTER_KEYS.CLIENT_ID];
+          console.log("client", clientId, "campaign", campaignId)
           if (!!clientId) {
             for (let item of hierarchyData) {
               const clients = item.clients;
