@@ -65,8 +65,9 @@ export const logoutFromUAApp = () => {
 
 export const logoutAndInvalidate = () => {
   cleanUp();
-  const url = `${getAccountAppUrl()}/validate?redirect=${window.location.origin
-    }&productId=unifiedanalytics&invalidate=true`;
+  const url = `${getAccountAppUrl()}/validate?redirect=${
+    window.location.origin
+  }&productId=unifiedanalytics&invalidate=true`;
   window.location.href = url;
 };
 
