@@ -38,7 +38,7 @@ export const getDayDifference = (dateFilter) => {
 
 export const getPeriodCompareLegend = (periodFilter, uiConfig) => {
   return (
-    <Legend>
+    <Legend screenWidth={uiConfig?.width}>
       <div>
         <span className="l1" />
         <PeriodFilterString screenWidth={uiConfig?.width}>{periodFilter}</PeriodFilterString>

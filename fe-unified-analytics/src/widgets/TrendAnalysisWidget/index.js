@@ -127,6 +127,7 @@ const TrendAnalysis = ({
                 style={
                   uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? { zIndex: 3 } : {}
                 }
+                uiConfig={uiConfig}
               />
             )}
           </HeaderLeft>
@@ -155,6 +156,7 @@ const TrendAnalysis = ({
                         ? { zIndex: 2 }
                         : {}
                     }
+                    uiConfig= {uiConfig}
                   />
                 )}
               </LegendParentContainer>
