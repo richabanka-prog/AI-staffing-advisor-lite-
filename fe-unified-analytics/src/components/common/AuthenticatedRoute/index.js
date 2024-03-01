@@ -21,7 +21,7 @@ const AuthenticatedRoute = ({ children }) => {
       // logoutFromUAApp();
       return;
     }
-    // toggleLoggedIn(true);
+    toggleLoggedIn(true);
     console.log('End of useEffect')
   }, []);
 
