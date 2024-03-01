@@ -34,6 +34,7 @@ function App() {
     // toggleLoggedIn(true);
     console.log('End of useEffect')
   }, [])
+
   return (
     <QueryClientProvider client={queryClient}>
       {/* <AuthenticatedRoute>
