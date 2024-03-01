@@ -21,7 +21,6 @@ export const EmptyContainer = styled.div`
 export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
-  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding: 0.4rem 0.6rem 0rem 1rem;
@@ -107,7 +106,6 @@ export const GlobeIconContainer = styled.div`
   position: relative;
   cursor: pointer;
   margin-right: 1.5rem;
-  top: ${(props) => (props.inViewMore ? "-0.7rem" : "-0.25rem")};
 
   .GlobeIcon {
     height: 1rem;
