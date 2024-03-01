@@ -11,12 +11,11 @@ import {
 const AuthenticatedRoute = ({ children }) => {
   const [isLoggedIn, toggleLoggedIn] = useState(false);
 
-  
   useEffect(() => {
     console.log('Start of useEffect')
     setLocalStorageFromCookies();
 
-    console.log('refreshToken',localStorage.getItem("refreshToken"))
+    console.log('refreshToken', localStorage.getItem("refreshToken"))
     if (!localStorage.getItem("refreshToken")) {
       console.log('refreshToken not available')
       logoutFromUAApp();
