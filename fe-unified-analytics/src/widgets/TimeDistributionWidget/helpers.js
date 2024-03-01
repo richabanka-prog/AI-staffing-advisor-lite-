@@ -102,7 +102,7 @@ export const constructTimeChart = (
             ))
             ? "center"
             : "left",
-        x: -30,
+        x: 10,
       };
     }
     return {

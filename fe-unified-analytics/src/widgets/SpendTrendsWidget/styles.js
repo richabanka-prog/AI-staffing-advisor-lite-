@@ -44,6 +44,8 @@ export const SpendTrendsHeaderLegend = styled.div`
   display: flex;
   align-items: center;
   font-size: 1rem;
+   width: max-content;
+  word-break: break-all;
 `;
 
 export const EmptyContainer = styled.div`
