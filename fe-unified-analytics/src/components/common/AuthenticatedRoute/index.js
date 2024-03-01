@@ -11,7 +11,6 @@ import {
 const AuthenticatedRoute = ({ children }) => {
   const [isLoggedIn, toggleLoggedIn] = useState(false);
 
-  
   useEffect(() => {
     console.log('Start of useEffect')
     setLocalStorageFromCookies();
