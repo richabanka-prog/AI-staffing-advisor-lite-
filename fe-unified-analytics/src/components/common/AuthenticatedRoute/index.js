@@ -18,7 +18,7 @@ const AuthenticatedRoute = ({ children }) => {
     console.log('refreshToken', localStorage.getItem("refreshToken"))
     if (!localStorage.getItem("refreshToken")) {
       console.log('refreshToken not available')
-      // logoutFromUAApp();
+      logoutFromUAApp();
       return;
     }
     toggleLoggedIn(true);
