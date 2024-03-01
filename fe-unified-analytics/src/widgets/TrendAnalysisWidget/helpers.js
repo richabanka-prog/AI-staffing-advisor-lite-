@@ -2,7 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { differenceInDays, format, subDays } from "date-fns";
 
-import { Legend, LegendContainer, DateRangeString } from "./styles"
+import { Legend, LegendContainer, DateRangeString, PeriodFilterString } from "./styles"
 
 import ChartTooltip from "../../components/common/ChartTooltip";
 
@@ -36,12 +36,12 @@ export const getDayDifference = (dateFilter) => {
   return diff;
 }
 
-export const getPeriodCompareLegend = (periodFilter) => {
+export const getPeriodCompareLegend = (periodFilter, uiConfig) => {
   return (
     <Legend>
       <div>
         <span className="l1" />
-        {periodFilter}
+        <PeriodFilterString screenWidth={uiConfig?.width}>{periodFilter}</PeriodFilterString>
       </div>
     </Legend>
   );

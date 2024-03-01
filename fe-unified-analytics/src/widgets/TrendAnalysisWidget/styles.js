@@ -94,7 +94,7 @@ export const Legend = styled.span`
     css`
       display: block;
     `}
-  
+
   div {
     display: flex;
     align-items: center;
@@ -166,4 +166,21 @@ export const DateRangeString = styled.span`
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   word-break: break-all;
+`;
+
+export const PeriodFilterString = styled.span`
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  word-break: break-all;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      max-width: 90%;
+      width: fit-content;
+    `}
 `;
