@@ -7,7 +7,8 @@ import {
   LOOKER_ACCESS_TOKEN,
   jobsClient,
   publisherManagementClient,
-  jobLocationServiceClient
+  jobLocationServiceClient,
+  viewsClient
 } from "../helpers/axiosClient";
 
 export const getAccessToken = (payload) => {
@@ -36,14 +37,6 @@ export const getLookerAccessToken = () => {
   });
 }
 
-export const getAdditionalDashboards = () => {
-  return unifiedAnalyticsClient.get("/additional-dashboards", {
-    headers: {
-      accessToken: localStorage.getItem("accessToken"),
-    },
-  });
-}
-
 export const getHierarchyData = () => {
   return campaignManagementClient.get("/hierarchy", {
     headers: {
@@ -51,6 +44,14 @@ export const getHierarchyData = () => {
     },
   });
 };
+
+export const getAdditionalDashboards = () => {
+  return unifiedAnalyticsClient.get("/additional-dashboards", {
+    headers: {
+      accessToken: localStorage.getItem("accessToken"),
+    },
+  })
+}
 
 export const getEntityCount = (payload, pageType) => {
   return fnaDashboardClient.post(
@@ -145,6 +146,30 @@ export const getPublisherSuggestions = (params) => {
 
 export const getJobScore = (clientId, jobId) => {
   return jobLocationServiceClient.get(`/client/${clientId}/job/${jobId}`, {
+    headers: {
+      accessToken: localStorage.getItem("accessToken"),
+    },
+  });
+};
+
+export const getViews = () => {
+  return viewsClient.get(`views`, {
+    headers: {
+      accessToken: localStorage.getItem("accessToken"),
+    },
+  });
+};
+
+export const editView = (payload) => {
+  return viewsClient.put(`views`, payload, {
+    headers: {
+      accessToken: localStorage.getItem("accessToken"),
+    },
+  });
+};
+
+export const deleteView = (viewId) => {
+  return viewsClient.delete(`views/${viewId}`, {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },

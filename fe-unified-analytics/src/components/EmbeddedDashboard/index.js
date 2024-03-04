@@ -28,6 +28,7 @@ const EmbeddedDashboard = ({
   lookerFilter,
   localWidgetFilters,
   onDbLoad,
+  dashboards
 }) => {
   const [dashboard, setDashboard] = useState(null);
   const [inInit, toggleInInit] = useState(false)
@@ -40,6 +41,13 @@ const EmbeddedDashboard = ({
     window.lookerDashboardRef = d;
   };
 
+  const isDashboardUADashboard = (dashboardId) => {
+    const UADashboardList = Object.values(dashboards).map(
+      (dashboardObj) => dashboardObj.id
+    );
+    return UADashboardList.includes(dashboardId);
+  }
+
   useEffect(() => {
     let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
     lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
@@ -51,6 +59,7 @@ const EmbeddedDashboard = ({
       LookerEmbedSDK.createDashboardWithUrl(embedURL)
         .appendTo(document.getElementById(id))
         .withClassName("embeddedDashboard")
+        // .withApiHost
         .on("dashboard:run:start", () => {
           console.log("Dashboard run started");
           updateStatus("#dashboard-state", "Running");
@@ -105,9 +114,9 @@ const EmbeddedDashboard = ({
       onDbLoad(true)
       console.log("Updating dashboard filters", {
         ...lookerFilter,
-        pixelConfig: {
+        pixelConfig: JSON.stringify({
           width: window.innerWidth,
-        },
+        }),
       });
       previousDashboard.current = lookerFilter.dashboardId
       document.getElementById(id).innerHTML = "";
@@ -147,9 +156,10 @@ const EmbeddedDashboard = ({
         .withFilters(
           getLookerFilteWithoutDashboardId({
             ...lookerFilter,
-            pixelConfig: {
+            theme: isDashboardUADashboard(lookerFilter.dashboardId) ? 'Theme_2' : 'custom_dashboard_theme',
+            pixelConfig: JSON.stringify({
               width: window.innerWidth,
-            },
+            }),
           })
         )
         .build()
@@ -162,7 +172,7 @@ const EmbeddedDashboard = ({
   }, [lookerFilter]);
 
   useEffect(() => {
-    if (!!dashboard && !shouldDashboardChange(localWidgetFilters?.dashboardId, previousDashboard.current) && !inInit) {
+    if (!!dashboard && !inInit) {
       let combined = getLookerFilteWithoutDashboardId(localWidgetFilters)
       Object.keys(previousLocalFilters?.current || {})?.forEach(item => {
         if (!combined[item]) {
@@ -171,15 +181,17 @@ const EmbeddedDashboard = ({
       })
       console.log("Updating filters", {
         ...combined,
-        pixelConfig: {
+        theme: isDashboardUADashboard(lookerFilter.dashboardId) ? 'Theme_2' : 'custom_dashboard_theme',
+        pixelConfig: JSON.stringify({
           width: window.innerWidth,
-        },
+        }),
       });
       dashboard.updateFilters({
         ...combined,
-        pixelConfig: {
+        theme: isDashboardUADashboard(lookerFilter.dashboardId) ? 'Theme_2' : 'custom_dashboard_theme',
+        pixelConfig: JSON.stringify({
           width: window.innerWidth,
-        },
+        }),
       });
       dashboard.run();
       previousLocalFilters.current = { ...combined }

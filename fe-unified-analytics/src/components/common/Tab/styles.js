@@ -14,14 +14,30 @@ export const Option = styled.div`
   padding: 1rem 1.2rem;
   font-size: 1rem;
   font-weight: 500;
+  background-color: #FFFFFF;
   color: ${props => props.active ? "#283593" : props.disabled ? "#252F3F66" : "#252F3F"};
-  border-bottom: ${props => props.active ? "2px solid #283593" : props.disabled ? "none" : "none"};
+  border-bottom: ${props => props.active ? "2px solid #283593" : props.disabled ? "none" : "2px solid #FFFFFF"};
   cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
 
   &:hover {
     background-color:  #EDF2F7;
     border-bottom: ${props => props.active ? "2px solid #283593" : "2px solid #EDF2F7"};
   }
+`
+export const Badge = styled.div`
+  background-color: #64748B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 0.6rem;
+  font-weight: 500;
+  padding: 0.3rem;
+  border-radius: 0.3rem;
 `
 export const InfoContainer = styled.div`
   border: 1px solid #e2e8f0;

@@ -39,7 +39,7 @@ const ParameterVsScore = ({
         {
           (!isLoading && !!scores?.length) && scores?.map(item => (
             <ScoreContainer key={JSON.stringify(item)}>
-              <Tooltip text={item.parameter}>
+              <Tooltip text={item.parameter} position="right">
                 <Label>{item.parameter}</Label>
               </Tooltip>
               <ScoreIndicatorBar type={item.score} />

@@ -2,7 +2,7 @@ import React from "react";
 
 import { PerformanceFiltersContainer, Filter, Text } from "./styles";
 
-const PerformanceFilters = ({ onFilterChange, options, selected }) => {
+const PerformanceFilters = ({ onChange, options, selected }) => {
   return (
     <PerformanceFiltersContainer>
       {!!options &&
@@ -11,8 +11,7 @@ const PerformanceFilters = ({ onFilterChange, options, selected }) => {
             active={selected === filter.key}
             key={filter.key}
             onClick={() => {
-              // setActive(filter.key);
-              onFilterChange(filter.key);
+              onChange(filter.key);
             }}
           >
             <Text>{filter.display}</Text>
