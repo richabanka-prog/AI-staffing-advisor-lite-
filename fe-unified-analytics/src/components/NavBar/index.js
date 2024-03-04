@@ -1,4 +1,5 @@
 import React from "react";
+import { useSearchParams } from "react-router-dom";
 
 import {
   NavBarContainer,
@@ -15,7 +16,8 @@ import Icon from "../common/Icon";
 import SelectView from "../SelectView";
 
 import { useDeleteFilter, useEditFilter, useFetchFilters } from "../../api/filters";
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { filterApiUtil } from "./helpers";
 
 const FILTERS = [
   {
@@ -69,10 +71,12 @@ const NavBar = ({
   isHamburgerMenuOpen,
   isNavbarFilterVisible
 }) => {
+  const { searchParams, setSearchParams } = useSearchParams()
+
   const {
     data: { data: filters = FILTERS } = {},
     isLoading: isFiltersLoading,
-  } = useFetchFilters()
+  } = useFetchFilters({ [LOOKER_FILTER_KEYS.DASHBOARD_ID]: lookerFilter?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] || dashboards?.[DASHBOARD_MAP.client] })
 
   const { mutateAsync: editFilter, isLoading: isEditLoading } = useEditFilter();
   const { mutateAsync: deleteFilter, isLoading: isDeleteLoading } = useDeleteFilter();
@@ -88,43 +92,18 @@ const NavBar = ({
   };
 
   const handleViewOptionChange = async (opt, changed) => {
-    switch (opt) {
-      case "select":
-        console.log("select")
-        setSearchParams({
-          ...Object.fromEntries([...searchParams]),
-          [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
-          [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-          [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-          [LOOKER_FILTER_KEYS.DATE]: "",
-        });
-        break
-
-      case "edit":
-        console.log("edit", opt, changed)
-        try {
-          const { data } = await editFilter(changed);
-          console.log({ data })
-        } catch (error) {
-          const { message } = error;
-          console.error("Error when editing view", message)
-        }
-        break
-      case "delete":
-        console.log("delete")
-        try {
-          const { data } = await deleteFilter(changed);
-          console.log({ data })
-        } catch (error) {
-          const { message } = error;
-          console.error("Error when deleting view", message)
-        }
-        break
-
-      default:
-        console.log("default")
-        break
+    try {
+      const res = await filterApiUtil({
+        option: opt,
+        searchParams,
+        setSearchParams,
+        changed,
+        editFilter,
+        deleteFilter
+      })
+      console.log({ res })
+    } catch (e) {
+      console.log("error in filters", e)
     }
   }
 

@@ -2,10 +2,10 @@ import { useMutation, useQuery, useQueryClient } from 'react-query';
 
 import { createFilter, deleteFilter, editFilter, getFilters } from '../services/apis';
 
-export const useFetchFilters = () => {
+export const useFetchFilters = (params) => {
   return useQuery(
     ['filters'],
-    (params) => (
+    () => (
       getFilters(params)
     ),
     {
