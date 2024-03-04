@@ -20,19 +20,7 @@ const queryClient = new QueryClient({
 const SentryRoutes = Sentry.withSentryReactRouterV6Routing(Routes);
 
 function App() {
-  useEffect(() => {
-    console.log('Start of useEffect')
-    setLocalStorageFromCookies();
 
-    console.log('refreshToken', localStorage.getItem("refreshToken"))
-    if (!localStorage.getItem("refreshToken")) {
-      console.log('refreshToken not available')
-      // logoutFromUAApp();
-      return;
-    }
-    // toggleLoggedIn(true);
-    console.log('End of useEffect')
-  }, [])
   return (
     <QueryClientProvider client={queryClient}>
       <AuthenticatedRoute>
