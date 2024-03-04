@@ -135,4 +135,8 @@ export const CopyButton = styled.button`
   gap: 0.3rem;
   width: 6rem;
 `
-
+export const CopyContainer = styled.div`
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+`

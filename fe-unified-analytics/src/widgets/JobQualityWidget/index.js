@@ -65,25 +65,60 @@ const JobQualityWidget = ({
       {
         (!isLoading && !!data?.[0]) && (
           <>
-            <ScoreBanner>
-              <IconContainer>
-                <Icon name="info" width="100%" />
-              </IconContainer>
-              <BannerText>{`Scores are derived from ${getJobCount(data?.[0], config)} sample data points`}</BannerText>
-            </ScoreBanner>
-            <ScoreTitle>Overall score</ScoreTitle>
-            <GaugeChart value={getOriginalScore(data?.[0], config)} />
-            <ScoreComparisonBanner>
-              <Icon name="scoreProgressBar" width="100%" alt="Score scale" />
-              <Labels>
-                <LabelText>Low</LabelText>
-                <LabelText>High</LabelText>
-              </Labels>
-              <BannerText>{`Optimisation can increase your original score up to  ${getOptimisedScore(data?.[0], config)} 🚀`}</BannerText>
-              <ScoreIndicator type="original" className="JobQuality__ScoreBanner-og" style={{ left: getOriginalScore(data?.[0], config) }} />
-              <ScoreIndicator type="optimised" className="JobQuality__ScoreBanner-opt" style={{ left: getOptimisedScore(data?.[0], config) }} />
-            </ScoreComparisonBanner>
+            {
+              !uiConfig?.width && (
+                <ScoreBanner>
+                  <IconContainer>
+                    <Icon name="info" width="100%" />
+                  </IconContainer>
+                  <BannerText>{`Scores are derived from ${getJobCount(data?.[0], config)} sample data points`}</BannerText>
+                </ScoreBanner>
+              )
+            }
+            {
+              config?.showSubtitle && <ScoreTitle>Overall score</ScoreTitle>
+            }
+            {
+              !uiConfig?.width && (
+                <>
+                  <GaugeChart value={getOriginalScore(data?.[0], config)} width={uiConfig?.width} />
+                  <ScoreComparisonBanner>
+                    <Icon name="scoreProgressBar" width="100%" alt="Score scale" />
+                    <Labels>
+                      <LabelText>Low</LabelText>
+                      <LabelText>High</LabelText>
+                    </Labels>
+                    <BannerText>{`Optimisation can increase your original score up to  ${getOptimisedScore(data?.[0], config)} 🚀`}</BannerText>
+                    <ScoreIndicator type="original" className="JobQuality__ScoreBanner-og" style={{ left: getOriginalScore(data?.[0], config) }} />
+                    <ScoreIndicator type="optimised" className="JobQuality__ScoreBanner-opt" style={{ left: getOptimisedScore(data?.[0], config) }} />
+                  </ScoreComparisonBanner>
+                </>
+              )
+            }
             <FooterContainer screenWidth={uiConfig?.width}>
+              {
+                !!uiConfig?.width && (
+                  <>
+                    <ScoreBanner>
+                      <IconContainer>
+                        <Icon name="info" width="100%" />
+                      </IconContainer>
+                      <BannerText>{`Scores are derived from ${getJobCount(data?.[0], config)} sample data points`}</BannerText>
+                    </ScoreBanner>
+                    <GaugeChart value={getOriginalScore(data?.[0], config)} width={uiConfig?.width} />
+                    <ScoreComparisonBanner>
+                      <Icon name="scoreProgressBar" width="100%" alt="Score scale" />
+                      <Labels>
+                        <LabelText>Low</LabelText>
+                        <LabelText>High</LabelText>
+                      </Labels>
+                      <BannerText>{`Optimisation can increase your original score up to  ${getOptimisedScore(data?.[0], config)} 🚀`}</BannerText>
+                      <ScoreIndicator type="original" className="JobQuality__ScoreBanner-og" style={{ left: getOriginalScore(data?.[0], config) }} />
+                      <ScoreIndicator type="optimised" className="JobQuality__ScoreBanner-opt" style={{ left: getOptimisedScore(data?.[0], config) }} />
+                    </ScoreComparisonBanner>
+                  </>
+                )
+              }
               {
                 config?.viewMore && !!data?.[0] && (
                   <Link

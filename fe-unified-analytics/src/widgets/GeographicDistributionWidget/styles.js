@@ -29,6 +29,7 @@ export const HeaderContainer = styled.div`
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       display: block;
+      margin-bottom: 0.5rem;
     `}
 
   .Demographic__label {
@@ -39,6 +40,15 @@ export const HeaderContainer = styled.div`
     background: #ffffff;
     border: 1px solid #e5e7eb;
     border-radius: 4px;
+
+    ${(props) =>
+      !!props.screenWidth &&
+      props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+      css`
+        width: 100%;
+        display: block;
+        text-align: center;
+      `}
   }
 `;
 export const TitleContainer = styled.div`
@@ -72,12 +82,12 @@ export const Link = styled.a`
     !!props.screenWidth &&
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
-    left: 50%;
-    transform: translate(-50%, -50%);
-    right: 50%;
-    width: max-content;
-    bottom: 0.5rem;
-  `}
+      left: 50%;
+      transform: translate(-50%, -50%);
+      right: 50%;
+      width: max-content;
+      bottom: 0.5rem;
+    `}
 `;
 export const HeaderRight = styled.div`
   display: flex;

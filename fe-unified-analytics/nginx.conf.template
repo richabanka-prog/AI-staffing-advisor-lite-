@@ -56,6 +56,9 @@ server {
     set ${DOLLAR}jobs_api_endpoint http://${SERVICES_API_SERVICE_URL};
     set ${DOLLAR}jobs_api_endpoint_host ${SERVICES_API_SERVICE_URL};
 
+    set ${DOLLAR}fna_location_service_endpoint http://${FNA_LOCATION_SERVICE_URL}:${FNA_LOCATION_SERVICE_PORT};
+    set ${DOLLAR}fna_location_service_endpoint_host ${FNA_LOCATION_SERVICE_URL};
+
     location ~* \.(?:ico|css|js|gif|jpe?g|png|svg|mp4|woff2|woff|eot|ttf)${DOLLAR} {
         root /usr/share/nginx/html;
         expires 1y;
@@ -152,6 +155,19 @@ server {
         rewrite ^/jobs-api(.*) ${DOLLAR}1 break;
         proxy_pass        ${DOLLAR}jobs_api_endpoint;
         proxy_set_header   Host             ${DOLLAR}jobs_api_endpoint_host;
+        proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
+        proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
+        add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
+        add_header X-Content-Type-Options "nosniff";
+    }
+
+    location /job-scoring-service/v1 {
+        add_header "Access-Control-Allow-Origin" ${DOLLAR}http_origin;
+        add_header "Access-Control-Allow-Credentials" "true";
+
+        resolver ${RESOLVER};
+        proxy_pass        ${DOLLAR}fna_location_service_endpoint;
+        proxy_set_header   Host             ${DOLLAR}fna_location_service_endpoint_host;
         proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
         proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
         add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";

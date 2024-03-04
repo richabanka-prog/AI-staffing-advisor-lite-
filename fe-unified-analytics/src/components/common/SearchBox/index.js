@@ -11,10 +11,11 @@ const SearchBox = ({
   placeholder,
   value,
   className,
-  onChange
+  onChange,
+  searchBoxContainerStyle = {}
 }) => {
   return (
-    <SearchBoxContainer className={className}>
+    <SearchBoxContainer className={className} style={searchBoxContainerStyle}>
       <Icon name="search" className="SearchImg" />
       <SearchInput
         type="text"

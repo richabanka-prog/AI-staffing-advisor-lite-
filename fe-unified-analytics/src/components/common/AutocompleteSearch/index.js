@@ -7,7 +7,8 @@ import {
   Body,
   Footer,
   Submit,
-  FilterName
+  FilterName,
+  Banner
 } from './styles'
 
 import Icon from '../Icon'
@@ -16,7 +17,7 @@ import Tooltip from '../Tooltip';
 
 import useOnClickOutside from '../../../utils/useOnClickOutside';
 
-import { STRING_SEPARATOR } from '../../../constants/AppConstants';
+import { PUBLISHER_FILTERS, STRING_SEPARATOR } from '../../../constants/AppConstants';
 
 const AUTOCOMPLETE_FILTERS = ["is", "is not"]
 
@@ -31,6 +32,7 @@ const AutocompleteSearch = ({
   onClose,
   onSubmit,
   onTextChange,
+  onSelect,
   ...props
 }) => {
   const [expandedFilter, setExpandedFilter] = useState("")
@@ -50,6 +52,7 @@ const AutocompleteSearch = ({
     if (!doesExist) {
       setSelections(s => [...s, option])
     }
+    onSelect()
   }
 
   useEffect(() => {
@@ -71,7 +74,7 @@ const AutocompleteSearch = ({
         <Title>{title}</Title>
         <Icon name="close" className="Close_Icon" onClick={onClose} />
       </Header>
-      <Body>
+      <Body isPublisher={PUBLISHER_FILTERS.includes(title)}>
         {
           !!filters?.length && filters.map(item => (
             <div key={JSON.stringify(item)} style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
@@ -105,6 +108,13 @@ const AutocompleteSearch = ({
           ))
         }
       </Body>
+      {
+        PUBLISHER_FILTERS.includes(title) && (
+          <Banner>
+            <strong>Note</strong> : Sponsored job count will not be impacted with this filter
+          </Banner>
+        )
+      }
       <Footer onClick={!!selections.length ? handleSubmit : null} disabled={!selections.length}>
         <Tooltip text={!selections.length ? "Select atleast 1 option" : ""}>
           <Submit>DONE</Submit>

@@ -247,3 +247,22 @@ export const withTracing = (operation, payload) => {
       })
   })
 }
+
+export const getPixelConfig = (queryResponse) => {
+  const pixelConfigKey = Object.keys(queryResponse.applied_filters).find(
+    (key) => key.includes("pixel_config")
+  );
+  if (!!queryResponse.applied_filters[pixelConfigKey]?.value) {
+    return JSON.parse(queryResponse.applied_filters[pixelConfigKey].value);
+  } else {
+    return null;
+  }
+};
+
+export const chunkArray = (array, size) => {
+  const chunkedArray = [];
+  for (let i = 0; i < array.length; i += size) {
+    chunkedArray.push(array.slice(i, i + size));
+  }
+  return chunkedArray;
+}
