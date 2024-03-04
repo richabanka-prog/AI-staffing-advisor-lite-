@@ -5,7 +5,6 @@ export const TooltipContainer = styled.div`
     display: inline-flex;
     width: 100%;
     overflow: hidden;
-    justify-content: center;
 
     .content-bottom{
         bottom: unset;
