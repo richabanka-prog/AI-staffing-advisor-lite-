@@ -18,10 +18,10 @@ const AuthenticatedRoute = ({ children }) => {
     console.log('refreshToken', localStorage.getItem("refreshToken"))
     if (!localStorage.getItem("refreshToken")) {
       console.log('refreshToken not available')
-      // logoutFromUAApp();
+      logoutFromUAApp();
       return;
     }
-    // toggleLoggedIn(true);
+    toggleLoggedIn(true);
     console.log('End of useEffect')
   }, []);
 
