@@ -61,7 +61,6 @@ const TrendAnalysis = ({
 
   const onPeriodChange = (option) => {
     if (!!onTriggerLocalFilter) {
-      setPeriodOption(option);
       onTriggerLocalFilter({
         field: config?.periodUpdateFilter,
         value: option.value,
@@ -95,13 +94,13 @@ const TrendAnalysis = ({
   }, [config?.options?.metrics, trendAnalysisOption]);
 
   useEffect(() => {
-    if (config?.options?.period?.length && !periodOption && filters?.period) {
+    if (config?.options?.period?.length && filters?.period) {
       const option = config.options.period?.find(
         (item) => item.value === filters.period
       );
       setPeriodOption(option);
     }
-  }, [config?.options?.metrics, trendAnalysisOption]);
+  }, [config?.options?.period, filters]);
 
   return (
     <TrendsAnalysisContainer>
