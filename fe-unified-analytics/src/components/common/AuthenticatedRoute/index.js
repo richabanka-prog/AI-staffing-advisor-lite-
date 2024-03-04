@@ -12,23 +12,17 @@ const AuthenticatedRoute = ({ children }) => {
   const [isLoggedIn, toggleLoggedIn] = useState(false);
 
   useEffect(() => {
-    if (window["safari"] !== undefined) {
-      setLocalStorageFromCookies();
-    }
+    console.log('Start of useEffect')
+    setLocalStorageFromCookies();
 
-    if (
-      !localStorage.getItem("refreshToken") &&
-      !localStorage.getItem("accessToken")
-    ) {
-      logoutFromUAApp();
-      return;
-    }
-
+    console.log('refreshToken', localStorage.getItem("refreshToken"))
     if (!localStorage.getItem("refreshToken")) {
+      console.log('refreshToken not available')
       logoutFromUAApp();
       return;
     }
     toggleLoggedIn(true);
+    console.log('End of useEffect')
   }, []);
 
   if (!isLoggedIn) {
