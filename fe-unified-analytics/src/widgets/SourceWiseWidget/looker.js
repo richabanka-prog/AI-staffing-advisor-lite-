@@ -5,6 +5,7 @@ import SourceWiseWidget from '.';
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { DEVICE_SIZES_PX, SOURCE_WISE_CONFIG_HOME } from '../../constants/AppConstants';
 import { onViewMore, onViewMoreLink } from '../../Filters';
+import { getPixelConfig } from '../../utils/helpers';
 
 
 looker.plugins.visualizations.add({
@@ -79,12 +80,12 @@ looker.plugins.visualizations.add({
     }
     console.log("config in source wise", configs);
 
-    const uiConfig = queryResponse.applied_filters?.["entity_performance.pixel_config"]?.value;
+    const uiConfig = getPixelConfig(queryResponse); 
 
     console.log("uiConfig in source wisen", uiConfig);
 
     const onViewMoreFunc =
-    uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;
+      uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

@@ -2,11 +2,12 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../components/common/ChartTooltip";
+import { formatUAData, getCurrencyKey } from "../../utils/helpers";
 import {
-  formatUAData,
-  getCurrencyKey,
-} from "../../utils/helpers";
-import { CURRENCY_KEY_TO_SIGN_MAP, DEVICE_SIZES_PX, UNITS_CONFIG } from "../../constants/AppConstants"
+  CURRENCY_KEY_TO_SIGN_MAP,
+  DEVICE_SIZES_PX,
+  UNITS_CONFIG,
+} from "../../constants/AppConstants";
 
 const COLORS = [
   "#7681E8",
@@ -39,15 +40,17 @@ const isDataNull = (data, key) => {
 };
 
 const getYAxisLabel = (displayKey, currency) => {
-  const type = UNITS_CONFIG.find(item => item.name === displayKey.toLowerCase())?.type
+  const type = UNITS_CONFIG.find(
+    (item) => item.name === displayKey.toLowerCase()
+  )?.type;
   if (type === "currency") {
-    return `${displayKey} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`
+    return `${displayKey} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`;
   }
   if (type === "percentage") {
-    return `${displayKey} (%)`
+    return `${displayKey} (%)`;
   }
-  return displayKey
-}
+  return displayKey;
+};
 
 export const constructChart = ({
   data,
@@ -59,10 +62,13 @@ export const constructChart = ({
   xAxisKey,
   xAxisKeyType,
   multiColor,
-  config, 
-  uiConfig
+  config,
+  uiConfig,
 }) => {
-  if ((!!valueKey1 && isDataNull(data, valueKey1)) || (!!valueKey2 && isDataNull(data, valueKey2))) {
+  if (
+    (!!valueKey1 && isDataNull(data, valueKey1)) ||
+    (!!valueKey2 && isDataNull(data, valueKey2))
+  ) {
     return null;
   }
 
@@ -72,7 +78,7 @@ export const constructChart = ({
       : a[xAxisKey].value - b[xAxisKey].value
   );
 
-  let series = []
+  let series = [];
 
   if (!isRatio) {
     if (!!displayKey1 && !!valueKey1) {
@@ -88,7 +94,7 @@ export const constructChart = ({
           color: multiColor ? COLORS[index % COLORS.length] : COLUMN_COLOR,
           name: item[xAxisKey].value,
         })),
-      },)
+      });
     }
     if (!!displayKey2 && !!valueKey2) {
       series.push({
@@ -109,7 +115,7 @@ export const constructChart = ({
               : item[valueKey2].value) || 0,
           name: item[xAxisKey].value,
         })),
-      },)
+      });
     }
   } else {
     series = [
@@ -129,9 +135,9 @@ export const constructChart = ({
           y:
             item[valueKey1].value && item[valueKey2].value
               ? item[valueKey1].value /
-              (valueKey2.includes("CTA")
-                ? Number(item[valueKey2].rendered.split("%")[0])
-                : item[valueKey2].value)
+                (valueKey2.includes("CTA")
+                  ? Number(item[valueKey2].rendered.split("%")[0])
+                  : item[valueKey2].value)
               : 0,
         })),
       },
@@ -142,17 +148,24 @@ export const constructChart = ({
 
   return {
     chart: {
-      height:
-      !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE
-      ? 180
-      : !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.TABLET
-      ? 210
-      : 250,
-  panning: true,
+      height: !config?.viewMore
+        ? 250
+        : !!uiConfig &&
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE
+        ? 180
+        : !!uiConfig &&
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.TABLET
+        ? 210
+        : 250,
+      panning: true,
       panKey: "shift",
       zoomType: "x",
       // marginBottom: !!config?.["xAxisKey"]?.startsWith("source_wise") ? 50 : undefined,
-      spacingBottom: !!config?.["xAxisKey"]?.startsWith("source_wise") ? 10 : 15,
+      spacingBottom: !!config?.["xAxisKey"]?.startsWith("source_wise")
+        ? 10
+        : 15,
     },
     credits: {
       enabled: false,
@@ -182,18 +195,30 @@ export const constructChart = ({
             xAxisKeyType === "date"
               ? Date.parse(item[xAxisKey].value) === this.x
               : item[xAxisKey].value === this.key
-          )[key][(key.includes("CTA") || key.includes("ATH")) ? "rendered" : "value"] || 0;
+          )[key][
+            key.includes("CTA") || key.includes("ATH") ? "rendered" : "value"
+          ] || 0;
         const seriesValue1 = key === valueKey2 ? value1 : value2;
         const seriesValue2 = key === valueKey1 ? value1 : value2;
 
         const multiSeriesList = [
           {
             label: displayKey1,
-            value: formatUAData({ column: displayKey1, value: seriesValue1, currency: currencyKey, type: "standard" }),
+            value: formatUAData({
+              column: displayKey1,
+              value: seriesValue1,
+              currency: currencyKey,
+              type: "standard",
+            }),
           },
           {
             label: displayKey2,
-            value: formatUAData({ column: displayKey2, value: seriesValue2, currency: currencyKey, type: "standard" }),
+            value: formatUAData({
+              column: displayKey2,
+              value: seriesValue2,
+              currency: currencyKey,
+              type: "standard",
+            }),
           },
         ];
 
@@ -208,7 +233,9 @@ export const constructChart = ({
     xAxis: [
       {
         type: xAxisKeyType === "date" ? "datetime" : "category",
-        ...(xAxisKeyType !== "date" && { categories: sortedData.map(item => item[xAxisKey].value) }),
+        ...(xAxisKeyType !== "date" && {
+          categories: sortedData.map((item) => item[xAxisKey].value),
+        }),
         tickLength: 0.8,
         labels: {
           formatter: function () {
@@ -236,19 +263,23 @@ export const constructChart = ({
           },
         },
       },
-      ...(!!displayKey2 ? [{
-        min: 0,
-        title: {
-          text: getYAxisLabel(displayKey2, currencyKey),
-          enabled: !isRatio,
-        },
-        labels: {
-          style: {
-            color: "#777777",
-          },
-        },
-        opposite: true,
-      }] : []),
+      ...(!!displayKey2
+        ? [
+            {
+              min: 0,
+              title: {
+                text: getYAxisLabel(displayKey2, currencyKey),
+                enabled: !isRatio,
+              },
+              labels: {
+                style: {
+                  color: "#777777",
+                },
+              },
+              opposite: true,
+            },
+          ]
+        : []),
     ],
     legend: {
       enabled: false,

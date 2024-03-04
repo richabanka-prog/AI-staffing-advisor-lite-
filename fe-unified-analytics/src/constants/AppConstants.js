@@ -12,12 +12,16 @@ import {
   sub,
 } from "date-fns";
 
+export const UA_PRODUCT_ID = "unifiedanalytics"
+
 export const STRING_SEPARATOR = "$$$"
 export const API_CACHE_STALE_TIME = 30000
 
 export const CAMPAIGN_PERFORMANCE_VIEW = "entity_performance"
 export const JOB_PERFORMANCE_VIEW = "job_performance"
 export const HOME_DASHBOARD_VIEW = "view_combined_event"
+
+export const UNIFIED_ANALYTICS_FEEDBACK_EMAIL = "feedback_ua@joveo.com"
 
 export const formatDate = (date, type) => {
   const month =
@@ -27,18 +31,48 @@ export const formatDate = (date, type) => {
     }`;
 };
 
-export const PERFORMANCE_METRICS_FILTERS = {
-  mainDashboardFilter: "Clients",
-  options: [
-    { key: "clicks", display: "Clicks" },
-    { key: "cpc", display: "CPC" },
-    { key: "cpa", display: "CPA" },
-    { key: "applies", display: "Applies" },
-    { key: "cta", display: "CTA" },
-    { key: "pacing", display: "Pacing" },
-    // { key: 'lowCTA', display: 'Low CTA %' },
-  ],
-};
+export const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
+
+export const PERFORMANCE_METRICS_SORTS = [
+  {
+    "key": "All",
+    "display": "All"
+  },
+  {
+    "key": "Over pacing",
+    "display": "Over Pacing"
+  },
+  {
+    "key": "Under pacing",
+    "display": "Over Pacing"
+  },
+  {
+    "key": "Less clicks",
+    "display": "Less Clicks"
+  },
+  {
+    "key": "High CPC",
+    "display": "High CPC"
+  },
+  {
+    "key": "Less applies",
+    "display": "Less Applies"
+  },
+  {
+    "key": "High CPA",
+    "display": "High CPA"
+  },
+  {
+    "key": "Low CTA",
+    "display": "Low CTA"
+  }
+]
+
+export const PERFORMANCE_METRICS_LEVELS = [
+  { key: "Clients", display: "Clients" },
+  { key: "Campaigns", display: "Campaigns" },
+  { key: "JobGroup", display: "Jobgroups" },
+]
 
 export const COMPARE_OPTIONS = [
   {
@@ -105,21 +139,21 @@ export const PUBLISHER_ANALYSIS_OPTIONS = [
 
 export const TREND_ANALYSIS_OPTIONS = {
   metrics: [
-    { key: "trend_comparison.Spend_converted", display: "Spend" },
-    { key: "trend_comparison.Clicks", display: "Clicks" },
-    { key: 'trend_comparison.Applies', display: "Applies" },
-    { key: 'trend_comparison.Hires', display: "Hires" },
-    { key: 'trend_comparison.CTA', display: "CTA" },
-    { key: 'trend_comparison.CPC_converted', display: "CPC" },
-    { key: 'trend_comparison.CPA_converted', display: "CPA" },
+    { key: "entity_performance.spend_converted", display: "Spend" },
+    { key: "entity_performance.clicks", display: "Clicks" },
+    { key: 'entity_performance.applies', display: "Applies" },
+    { key: 'entity_performance.hires', display: "Hires" },
+    { key: 'entity_performance.CTA', display: "CTA" },
+    { key: 'entity_performance.CPC', display: "CPC" },
+    { key: 'entity_performance.CPA', display: "CPA" },
   ],
   period: [
     {
-      display: `Preceding period (Match day of week)`,
+      display: "Preceding period (Match day of week)",
       value: "ppmdw"
     },
     {
-      display: `Same period last year (Match day of week)`,
+      display: "Same period last year (Match day of week)",
       value: "spmdw"
     },
     {
@@ -180,6 +214,55 @@ export const TIME_DISTRIBUTION_OPTIONS = [
   { targetKey: "combined_view.applies", valueKey: "value", display: "Applies" },
   { targetKey: "combined_view.hires", valueKey: "value", display: "Hires" },
 ];
+
+export const PERFORMANCE_METRICS_CONFIG = {
+  title: "Performance breakdown",
+  showTitle: true,
+  view: "entity_performance",
+  levelSelection: true,
+  levelOptions: PERFORMANCE_METRICS_LEVELS,
+  sortSelection: true,
+  sortOptions: PERFORMANCE_METRICS_SORTS,
+  filterTargets: [
+    {
+      name: "sort",
+      target: "entity_performance.sort_by",
+      value: "value"
+    },
+    {
+      name: "date",
+      target: "entity_performance.event_publisher_date",
+      value: "value"
+    },
+    {
+      name: "level",
+      target: "entity_performance.entity_parameter",
+      value: "value"
+    },
+    {
+      name: "agencyId",
+      target: "entity_performance.agency_id",
+      value: "value"
+    },
+    {
+      name: "clientId",
+      target: "entity_performance.client_id",
+      value: "value"
+    },
+    {
+      name: "campaignId",
+      target: "entity_performance.campaign_id",
+      value: "value"
+    },
+    {
+      name: "jobgroupId",
+      target: "entity_performance.job_group_id",
+      value: "value"
+    }
+  ],
+  sortFilterKey: "entity_performance.sort_by",
+  levelFilterKey: "entity_performance.entity_parameter"
+}
 
 export const TIME_DISTRIBUTION_CONFIG_HOME = {
   showTitle: true,
@@ -351,6 +434,7 @@ export const LOOKER_FILTER_KEYS = {
   CURRENCY_RATE: "currencyRate",
   DATE: "Date",
   DATE_PROJECTED_SPEND: "dateProjectedSpend",
+  CUSTOM_DASHBOARD: "customDashboard",
 };
 
 export const UNITS_CONFIG = [
@@ -954,6 +1038,8 @@ export const JOB_COMPENSATION_FILTER_CONFIG = {
   metricValueKey: "value",
   filterTargetKey: "filter_data.keys",
   filterValueKey: "value",
+  showBetaFeature: true,
+  betaText: ["We are improving the way to calculate jobs compensation. If you have any feedback to share, ", "Click here"],
   filtersToUpdate: [
     {
       name: "selectDimension",
@@ -1015,6 +1101,15 @@ export const JOB_COMPENSATION_TABLE_CONFIG = {
       name: "inbound_norm_jobs.select_dimension",
     },
   ],
+  search: true,
+  searchPlaceholder: 'Search by ',
+  searchFields: [
+    {
+      dataTargetKey: "inbound_norm_jobs.job_title",
+      dataValueKey: "value",
+      title: 'Job Title'
+    },
+  ]
 };
 
 export const JOB_COMPENSATION_COMPARE_VIEW_MORE_CONFIG = {
@@ -1068,6 +1163,7 @@ export const JOB_COMPENSATION_COMPENSATION_VS_PERFORMANCE_VIEW_MORE_CONFIG = {
   optionSelection: true,
   addTotalRowInData: true,
   isJobPerformancePieChart: true,
+  jobCountKey: 'inbound_norm_jobs_and_stats.count',
   valueKey2: 'value2',
   dimensionKey: 'inbound_norm_jobs_and_stats.selected_dimension',
   filterTargetKey: 'inbound_norm_jobs_and_stats.select_dimension',
@@ -1214,27 +1310,61 @@ export const SOURCE_WISE_FILTER_CONFIG = {
 export const OVERVIEW_CONFIG = {
   showTitle: true,
   title: "Overview",
-  valueSuffix: "_converted",
-  diffSuffix: "_converted_diff"
+  metrics: [
+    {
+      title: "Spend",
+      metricTargetKey: "entity_performance.spend_converted",
+      metricValueKey: "value",
+      diffTargetKey: "Spend_converted_diff",
+      diffValueKey: "rendered"
+    },
+    {
+      title: "CPC",
+      metricTargetKey: "entity_performance.CPC",
+      metricValueKey: "value",
+      diffTargetKey: "CPC_converted_diff",
+      diffValueKey: "rendered"
+    },
+    {
+      title: "CPA",
+      metricTargetKey: "entity_performance.CPA",
+      metricValueKey: "value",
+      diffTargetKey: "CPA_converted_diff",
+      diffValueKey: "rendered"
+    },
+    {
+      title: "CPH",
+      metricTargetKey: "entity_performance.CPH",
+      metricValueKey: "value",
+      diffTargetKey: "CPH_converted_diff",
+      diffValueKey: "rendered"
+    }
+  ],
 }
 
 export const TREND_ANALYSIS_CONFIG = {
   showTitle: true,
   title: "Period over period comparison on",
   optionSelection: true,
-  dateTargetKey: "trend_comparison.modified_date",
+  periodSelection: false,
+  dateTargetKey: "entity_performance.event_publisher_date",
   dateValueKey: "value",
-  periodTargetKey: "trend_comparison.Prev_Current",
+  periodTargetKey: "entity_performance.prev_current",
   periodValueKey: "value",
-  modifiedDateTargetKey: "trend_comparison.date_output",
+  modifiedDateTargetKey: "entity_performance.modified_date",
   modifiedDateValueKey: "value",
+  periodFilterTargetKey: "entity_performance.period_selection",
+  periodFilterValueKey: "value",
+  dateFilterTargetKey: "entity_performance.trend_period_filter",
+  dateFilterValueKey: "value",
+  periodUpdateFilter: "entity_performance.period_selection",
   options: TREND_ANALYSIS_OPTIONS
 }
 
 export const SPEND_PREDICTION_CONFIG = {
   showTitle: true,
   title: "Spend analysis",
-  dateTargetKey: "view_combined_event.date",
+  dateTargetKey: "entity_performance.event_publisher_date",
   dateValueKey: "value",
   budgetTargetKey: "budget",
   budgetValueKey: "value",
@@ -1242,7 +1372,9 @@ export const SPEND_PREDICTION_CONFIG = {
   identifierValueKey: "value",
   metricTargetKey: "final_spend_calc",
   metricValueKey: "value",
-  shouldDisplayBudget: true
+  shouldDisplayBudget: true,
+  dateFilterTargetKey: "entity_performance.event_publisher_date",
+  dateFilterValueKey: "value",
 }
 
 export const CURRENCY_KEYS = {

@@ -65,7 +65,11 @@ const ViewMore = ({
   }, [dbDetails?.filtersConfig]);
 
   const getFields = () => {
-    const fields = ["filter_data.attributes", "filter_data.attribute_group", "filter_data.attribute_label"];
+    const fields = [
+      "filter_data.attributes",
+      "filter_data.attribute_group",
+      "filter_data.attribute_label",
+    ];
 
     if (dbDetails?.dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey) {
       fields.push("filter_data.value");
@@ -141,9 +145,9 @@ const ViewMore = ({
         ...getLookerFilteWithoutDashboardId(lookerFilter),
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: viewMoreDbId,
         ...combined,
-        pixelConfig: {
+        pixelConfig: JSON.stringify({
           width: window.innerWidth,
-        },
+        }),
       };
       let lookerUrl = window.__RUNTIME_CONFIG__
         ? window.__RUNTIME_CONFIG__.LOOKER_URL
@@ -200,16 +204,16 @@ const ViewMore = ({
         console.log("Updating filters", {
           ...lookerFilters,
           ...lookerFilter,
-          pixelConfig: {
+          pixelConfig: JSON.stringify({
             width: window.innerWidth,
-          },
+          }),
         });
         dashboard.updateFilters({
           ...lookerFilters,
           ...lookerFilter,
-          pixelConfig: {
+          pixelConfig: JSON.stringify({
             width: window.innerWidth,
-          },
+          }),
         });
         dashboard.run();
       }
@@ -275,25 +279,24 @@ const ViewMore = ({
           </DropdownButtonTitle>
           <Icon name="chevron-down" />
         </DropdownButton>
-        {
-          isDropdownModalOpen && (
-            <BottomModal
-              isOpen={isDropdownModalOpen}
-              onClose={handleBottomModalClose}
-            >
-              {!!filterData && !isFilterDataLoading && (
-                <FilterWidget
-                  data={filterData}
-                  config={dbDetails?.filtersConfig}
-                  filters={filterWidgetFilters}
-                  onFilterChange={onFilterChange}
-                  dashboardKey={dbDetails?.dashboardKey}
-                  setIsOpen={setIsDropdownModalOpen}
-                  uiConfig={{ width: window.innerWidth }}
-                />
-              )}
-            </BottomModal>
-          )}
+        {isDropdownModalOpen && (
+          <BottomModal
+            isOpen={isDropdownModalOpen}
+            onClose={handleBottomModalClose}
+          >
+            {!!filterData && !isFilterDataLoading && (
+              <FilterWidget
+                data={filterData}
+                config={dbDetails?.filtersConfig}
+                filters={filterWidgetFilters}
+                onFilterChange={onFilterChange}
+                dashboardKey={dbDetails?.dashboardKey}
+                setIsOpen={setIsDropdownModalOpen}
+                uiConfig={{ width: window.innerWidth }}
+              />
+            )}
+          </BottomModal>
+        )}
       </MultiSelectDropdownContainerMobileView>
       <FilterContainer
         screenWidth={window.innerWidth}
@@ -326,12 +329,10 @@ const ViewMore = ({
         )}
         <ViewMoreDb id="view-more-db" setupDone={isDbSetupDone} />
       </ViewMoreDBContainer>
-      {
-        jobCompareLinkModalOpen && (
-          <JobCompare modalData={modalData} onClose={handleModalClose} />
-        )
-      }
-    </ViewMoreContainer >
+      {jobCompareLinkModalOpen && (
+        <JobCompare modalData={modalData} onClose={handleModalClose} />
+      )}
+    </ViewMoreContainer>
   );
 };
 

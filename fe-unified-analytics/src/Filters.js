@@ -50,7 +50,6 @@ export const onClickJobCompareLink = (payload) => {
     type: "jobCompareLink",
     payload
   }
-  console.log("Payload for job compare ", payload);
   window.parent.parent.postMessage(eventData, "*");
 }
 
@@ -70,3 +69,12 @@ export const onViewMoreJobQuality = () => {
   console.log("Opening view more link for Job quality");
   window.parent.parent.postMessage(eventData, "*");
 };
+
+export function onTriggerLocalFilter({ field, value }) {
+  console.log("Filter update triggered", field, value)
+  this.trigger("filter", [{
+    field,
+    value,
+    run: true,
+  }]);
+}
