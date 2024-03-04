@@ -340,7 +340,6 @@ function MainApp() {
               [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
               [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
               ...(!!campaignId && { [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId }),
-              // [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.campaign]?.id,
             });
           }
         } else if (!!event.data.payload[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
@@ -390,7 +389,6 @@ function MainApp() {
                 [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
                 [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
                 [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
-                [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.jobGroup]?.id,
               });
             }
 

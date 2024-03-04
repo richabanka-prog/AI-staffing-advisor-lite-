@@ -62,23 +62,12 @@ looker.plugins.visualizations.add({
     }
     console.log("config in performance widget", configs);
 
-    const sortBy =
-      queryResponse.applied_filters[configs?.["sortFilterTargetKey"]]?.[configs?.["sortFilterValueKey"]];
-    console.log("sort filter in performance metrics", sortBy);
+    const targetKeys = config?.filterTargets
 
-    const dateFilter =
-      queryResponse.applied_filters[configs?.["dateFilterTargetKey"]]?.[configs?.["dateFilterValueKey"]];
-    console.log("date filter in performance metrics", dateFilter);
-
-    const levelFilter =
-      queryResponse.applied_filters[configs?.["levelFilterTargetKey"]]?.[configs?.["levelFilterValueKey"]];
-    console.log("level filter in performance metrics", levelFilter);
-
-    const filters = {
-      sort: sortBy,
-      date: dateFilter,
-      level: levelFilter
-    }
+    const filters = {}
+    targetKeys.forEach((item) => {
+      filters[item.name] = queryResponse.applied_filters[item.target]?.[item.value]
+    })
 
     console.log("filters in performance metrics", filters)
 

@@ -19,7 +19,7 @@ const getLookerFilteWithoutDashboardId = (lookerFilter) => {
 };
 
 const shouldDashboardChange = (current, previous) => {
-  return current !== previous
+  return (!!current && !!previous) && current !== previous
 }
 
 const EmbeddedDashboard = ({
@@ -112,7 +112,7 @@ const EmbeddedDashboard = ({
     if (lookerFilter?.dashboardId && dashboard && shouldDashboardChange(lookerFilter.dashboardId, previousDashboard.current)) {
       console.log("Dashboard update", lookerFilter, previousDashboard.current);
       onDbLoad(true)
-      console.log("Updating dashboard filters", {
+      console.log("Updating dashboard", {
         ...lookerFilter,
         pixelConfig: JSON.stringify({
           width: window.innerWidth,

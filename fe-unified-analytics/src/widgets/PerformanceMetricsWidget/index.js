@@ -36,7 +36,6 @@ const PerformanceMetrics = ({
   const currencyKey = getCurrencyKey(data);
 
   const onSortFilterChange = (option) => {
-    setPage(1);
     if (onTriggerLocalFilter) {
       onTriggerLocalFilter({
         field: config?.sortFilterKey,
@@ -46,7 +45,6 @@ const PerformanceMetrics = ({
   };
 
   const handleLevelChange = (option) => {
-    setPage(1);
     if (onTriggerLocalFilter) {
       onTriggerLocalFilter({
         field: config?.levelFilterKey,
@@ -55,11 +53,11 @@ const PerformanceMetrics = ({
     }
   };
 
-  const getCampaignElement = (data, index, level) => {
+  const getCampaignElement = (data, index, filters) => {
     return (
       <Dimension
         data={data}
-        filter={level}
+        filters={filters}
         onFilterChange={onGlobalFilterChange}
         index={index}
       />
@@ -112,7 +110,7 @@ const PerformanceMetrics = ({
           elements: [
             {
               id: 1,
-              element: getCampaignElement(campaign, index, level?.key),
+              element: getCampaignElement(campaign, index, filters),
             },
             {
               id: 2,
@@ -249,6 +247,10 @@ const PerformanceMetrics = ({
         )
       );
   }, [level, filters, level]);
+
+  useEffect(() => {
+    setPage(1)
+  }, [data])
 
   useEffect(() => {
     if (!!filters?.level && !!config?.levelOptions)

@@ -223,12 +223,43 @@ export const PERFORMANCE_METRICS_CONFIG = {
   levelOptions: PERFORMANCE_METRICS_LEVELS,
   sortSelection: true,
   sortOptions: PERFORMANCE_METRICS_SORTS,
-  sortFilterTargetKey: "entity_performance.sort_by",
-  sortFilterValueKey: "value",
-  dateFilterTargetKey: "entity_performance.event_publisher_date",
-  dateFilterValueKey: "value",
-  levelFilterTargetKey: "entity_performance.entity_parameter",
-  levelFilterValueKey: "value",
+  filterTargets: [
+    {
+      name: "sort",
+      target: "entity_performance.sort_by",
+      value: "value"
+    },
+    {
+      name: "date",
+      target: "entity_performance.event_publisher_date",
+      value: "value"
+    },
+    {
+      name: "level",
+      target: "entity_performance.entity_parameter",
+      value: "value"
+    },
+    {
+      name: "agencyId",
+      target: "entity_performance.agency_id",
+      value: "value"
+    },
+    {
+      name: "clientId",
+      target: "entity_performance.client_id",
+      value: "value"
+    },
+    {
+      name: "campaignId",
+      target: "entity_performance.campaign_id",
+      value: "value"
+    },
+    {
+      name: "jobgroupId",
+      target: "entity_performance.job_group_id",
+      value: "value"
+    }
+  ],
   sortFilterKey: "entity_performance.sort_by",
   levelFilterKey: "entity_performance.entity_parameter"
 }

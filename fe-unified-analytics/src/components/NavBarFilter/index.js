@@ -201,17 +201,15 @@ const NavBarFilter = ({
         ...Object.fromEntries([...searchParams]),
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: selectedIds,
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: !!selectedIds
-          ? dashboards?.[DASHBOARD_MAP.campaign]?.id
-          : dashboards?.[DASHBOARD_MAP.client]?.id,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]:
+          dashboards?.[DASHBOARD_MAP.client]?.id,
       });
     } else {
       setMobileViewNavigationFilter({
         ...mobileViewNavigationFilter,
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: selectedIds,
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: !!selectedIds
-          ? dashboards?.[DASHBOARD_MAP.campaign]?.id
-          : dashboards?.[DASHBOARD_MAP.client]?.id,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]:
+          dashboards?.[DASHBOARD_MAP.client]?.id,
       });
     }
   };
@@ -233,17 +231,15 @@ const NavBarFilter = ({
       setSearchParams({
         ...Object.fromEntries([...searchParams]),
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: selectedIds,
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: !!selectedIds
-          ? dashboards?.[DASHBOARD_MAP.jobGroup]?.id
-          : dashboards?.[DASHBOARD_MAP.campaign]?.id,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]:
+          dashboards?.[DASHBOARD_MAP.client]?.id,
       });
     } else {
       setMobileViewNavigationFilter({
         ...mobileViewNavigationFilter,
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: selectedIds,
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: !!selectedIds
-          ? dashboards?.[DASHBOARD_MAP.jobGroup]?.id
-          : dashboards?.[DASHBOARD_MAP.campaign]?.id,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]:
+          dashboards?.[DASHBOARD_MAP.client]?.id,
       });
     }
   };
@@ -293,7 +289,7 @@ const NavBarFilter = ({
     }
   }, [
     agencyOptions,
-    dashboards?.[DASHBOARD_MAP.client]?.id,
+    dashboards,
     exchangeVisibility,
     hierarchyData,
     lookerFilter,
