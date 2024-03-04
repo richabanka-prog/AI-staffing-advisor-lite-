@@ -155,22 +155,6 @@ const TrendAnalysis = ({
                 }
               </LegendParentContainer>
             </Text>
-            <Dropdown
-              options={config?.options?.period}
-              idKey="value"
-              valueKey="display"
-              displayFormatter={getPeriodCompareLegend}
-              selected={periodOption}
-              onChange={onPeriodChange}
-              dropdownButtonStyle={
-                uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                  ? DROPDOWN_BUTTON_STYLE
-                  : {}
-              }
-              customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-              customOptionStyle={getCustomOptionStyle(uiConfig)}
-              style={{ width: "100%" }}
-            />
           </HeaderRight>
         </HeaderContainer>
         {!chartOptions && (
