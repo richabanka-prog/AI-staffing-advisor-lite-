@@ -33,6 +33,7 @@ const Dimension = ({
   const onDimensionClick = () => {
     if (!!filter.toLocaleLowerCase().includes("jobgroup")) {
       toggleDropdown(!isDropdownOpen)
+      return
     }
     if (onFilterChange) {
       if (!!filter.toLocaleLowerCase().includes("client")) {
