@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef, useMemo, useCallback } from "react";
-import { useSearchParams, Route, Routes, Outlet, useLocation, Navigate, useNavigate } from "react-router-dom";
+import { useSearchParams, Route, Routes, Outlet, useLocation, useNavigate } from "react-router-dom";
 
 import NavBar from "../NavBar";
 import MainContent from "../MainContent";
@@ -30,13 +30,16 @@ import {
   getEntityCountPayload,
   getPageType,
   getTokenExpirationTime,
-  JOB_OPTIONS
+  JOB_OPTIONS,
+  getLookerFilteWithoutDashboardId
 } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
   CURRENCY_KEYS,
   LOOKER_FILTER_INITIAL_VALUES,
   EXCHANGE_VISIBILITY,
+  DEVICE_SIZES_PX,
+  DASHBOARD_MAP,
 } from "../../constants/AppConstants";
 import { saveLookerAccessToken, getLookerAccessToken } from "../../helpers/authHelper";
 import {
@@ -103,16 +106,10 @@ function MainApp() {
   }
 
   async function getEmbeddedURL(params) {
+    const filters = getLookerFilteWithoutDashboardId(params)
     const paramsToPass = {
-      ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
-        clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
-      }),
-      ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
-        agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
-      }),
-      ...(params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && {
-        currencyRate: params[LOOKER_FILTER_KEYS.CURRENCY_RATE],
-      }),
+      ...(!!Object.entries(filters || {})?.length && { filters: new URLSearchParams(filters).toString() }),
+      ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] })
     };
     const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
     setEmbedURL(lookerEmbedData.embedUrl);
@@ -121,6 +118,7 @@ function MainApp() {
     setTimezone(lookerEmbedData.timezone);
     setShowPublisherFilter(lookerEmbedData.showPublisherFilter);
     setExchangeVisibility(lookerEmbedData.exchangeVisibility);
+    // setAdditionalDashboards(lookerEmbedData.additionalDashboards);
   }
 
   async function getHierarchyData() {
@@ -252,7 +250,7 @@ function MainApp() {
     const params = Object.fromEntries([...searchParams]);
     console.log("Search params in main app", params)
     if (!params[LOOKER_FILTER_KEYS.DASHBOARD_ID]) {
-      params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.client.id;
+      params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[DASHBOARD_MAP.client].id;
     }
     setLookerFilter({
       ...LOOKER_FILTER_INITIAL_VALUES,
@@ -298,31 +296,50 @@ function MainApp() {
       }
       if (event.data?.type === "filter") {
         let agencyId, clientId, campaignId, jobGroupId, jobGroupName;
-        if (!!event.data.payload[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) {
+        console.log("event data ", event.data)
+        if (
+          !!event.data.payload[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
+          !!event.data.payload[LOOKER_FILTER_KEYS.CLIENT_ID]
+        ) {
           campaignId = event.data.payload[LOOKER_FILTER_KEYS.CAMPAIGN_ID];
-          for (let item of hierarchyData) {
-            const clients = item.clients;
-            const client = clients.find((cl) => {
-              const campaigns = cl.campaigns;
-              return !!campaigns.find((c) => c.id === campaignId);
-            });
-            if (!!client) {
-              clientId = client.id;
-              agencyId = item.id;
-              break;
+          clientId = event.data.payload[LOOKER_FILTER_KEYS.CLIENT_ID];
+          console.log("client", clientId, "campaign", campaignId)
+          if (!!clientId) {
+            for (let item of hierarchyData) {
+              const clients = item.clients;
+              if (!!clientId) {
+                const client = clients.find((cl) => cl.id === clientId)
+                if (!!client) {
+                  agencyId = item.id;
+                  break
+                }
+              }
             }
           }
-          console.log({ clientId, agencyId, campaignId, jobGroupId });
+          if (!!campaignId) {
+            for (let item of hierarchyData) {
+              const clients = item.clients;
+              const client = clients.find((cl) => {
+                const campaigns = cl.campaigns;
+                return !!campaigns.find((c) => c.id === campaignId);
+              });
+              if (!!client) {
+                clientId = client.id;
+                agencyId = item.id;
+                break;
+              }
+            }
+          }
+          console.log({ clientId, agencyId, campaignId });
           console.log("Updating global filters", event.data);
           const params = Object.fromEntries([...searchParams]);
           console.log("Existing filter params", params);
-          if (!!clientId && !!agencyId && !!campaignId) {
+          if ((!!agencyId && !!clientId) || !!campaignId) {
             setSearchParams({
               ...params,
               [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
               [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-              [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-              [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.campaign?.id,
+              ...(!!campaignId && { [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId }),
             });
           }
         } else if (!!event.data.payload[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
@@ -344,11 +361,12 @@ function MainApp() {
               }
             }
           }
-          console.log({ clientId, agencyId, campaignId, jobGroupId, jobGroupName });
           const params = Object.fromEntries([...searchParams]);
           console.log("Existing filter params", params);
           if (!!clientId && !!agencyId && !!campaignId && !!jobGroupId) {
             if (event.data.payload?.type === JOB_OPTIONS[0].title) {
+              const params = Object.fromEntries([...searchParams]);
+              const urlSearchParams = "?" + new URLSearchParams(params).toString();
               setJobGroupDetails({
                 [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
                 [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
@@ -358,6 +376,12 @@ function MainApp() {
                 [LOOKER_FILTER_KEYS.CURRENCY_RATE]: params[LOOKER_FILTER_KEYS.CURRENCY_RATE] || "",
                 jobGroupName
               })
+              if (window.innerWidth < DEVICE_SIZES_PX.MOBILE) {
+                navigate({
+                  pathname: '/job-breakdown',
+                  search: urlSearchParams,
+                });
+              }
             } else if (event.data.payload?.type === JOB_OPTIONS[1].title) {
               setSearchParams({
                 ...params,
@@ -365,7 +389,6 @@ function MainApp() {
                 [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
                 [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
                 [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
-                [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.jobGroup?.id,
               });
             }
 
@@ -384,16 +407,16 @@ function MainApp() {
 
   const getCurrentUADashboardId = useCallback(() => {
     if (!!lookerFilter?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
-      return dashboards?.jobGroup?.id;
+      return dashboards?.[DASHBOARD_MAP.jobGroup]?.id;
     }
     if (!!lookerFilter?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) {
-      return dashboards?.campaign?.id;
+      return dashboards?.[DASHBOARD_MAP.campaign]?.id;
     }
-    return dashboards?.client?.id;
+    return dashboards?.[DASHBOARD_MAP.client]?.id;
   }, [
-    dashboards?.campaign?.id,
-    dashboards?.client?.id,
-    dashboards?.jobGroup?.id,
+    dashboards?.[DASHBOARD_MAP.campaign]?.id,
+    dashboards?.[DASHBOARD_MAP.client]?.id,
+    dashboards?.[DASHBOARD_MAP.jobGroup]?.id,
     lookerFilter,
   ]);
 
@@ -464,7 +487,6 @@ function MainApp() {
   }, [additionalDashboards, currentDashboardId, getCurrentUADashboardId]);
 
   const isCurrentDashboardUADashboard = useMemo(() => {
-
     if (!dashboards) {
       return true;
     }
@@ -486,10 +508,12 @@ function MainApp() {
   }, [dashboards, hierarchyData, isCurrentDashboardUADashboard]);
 
   const handleUpdateDashboard = (dashboardId) => {
-    const params = Object.fromEntries([...searchParams]);
-    setSearchParams({
-      ...params,
-      [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
+    const params = new URLSearchParams(searchParams);
+    params.set(LOOKER_FILTER_KEYS.DASHBOARD_ID, dashboardId);
+
+    navigate({
+      pathname: "/",
+      search: params.toString(),
     });
   };
 
@@ -531,6 +555,7 @@ function MainApp() {
               jobGroupDetails={jobGroupDetails}
               setJobGroupDetails={setJobGroupDetails}
               dbDetails={dbDetails}
+              isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
             />} />
           </Routes>
           {

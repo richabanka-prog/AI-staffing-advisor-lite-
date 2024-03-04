@@ -4,13 +4,11 @@ import PerformanceMetricsWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
-import { PERFORMANCE_METRICS_FILTERS } from "../../constants/AppConstants";
-import { onLocalFilterChange, onGlobalFilterChange } from "../../Filters";
+import { PERFORMANCE_METRICS_CONFIG } from "../../constants/AppConstants";
+import { onGlobalFilterChange, onTriggerLocalFilter } from "../../Filters";
+import { getPixelConfig } from "../../utils/helpers";
 
 looker.plugins.visualizations.add({
-  // Id and Label are legacy properties that no longer have any function besides documenting
-  // what the visualization used to have. The properties are now set via the manifest
-  // form within the admin/visualizations page of Looker
   id: "react_test",
   label: "React Test",
   options: {
@@ -18,10 +16,9 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(PERFORMANCE_METRICS_FILTERS),
+      default: JSON.stringify(PERFORMANCE_METRICS_CONFIG),
     },
   },
-  // Set up the initial state of the visualization
   create: function (element, config) {
     // Insert a <style> tag with some styles we'll use later.
     element.innerHTML = `
@@ -39,7 +36,7 @@ looker.plugins.visualizations.add({
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <PerformanceMetricsWidget />,
+      <PerformanceMetricsWidget config={PERFORMANCE_METRICS_CONFIG} />,
       this._textElement
     );
   },
@@ -48,22 +45,6 @@ looker.plugins.visualizations.add({
     // Clear any errors from previous updates
     this.clearErrors();
 
-    console.log("filters", config);
-    console.log("query response performance metrics", queryResponse);
-    const sortyBy =
-      queryResponse.applied_filters["view_combined_event.sort_by"]?.value;
-    console.log("sort by in performance metrics", sortyBy);
-    const dateFilter =
-      queryResponse.applied_filters["view_combined_event.date"]?.value;
-    console.log("date filter performance metrics", dateFilter);
-
-    // Throw some errors and exit if the shape of the data isn't what this chart needs
-    if (queryResponse.fields.dimensions.length == 0) {
-      // this.addError({ title: "No Dimensions", message: "This chart requires dimensions." });
-      // return;
-      console.log("dimensions error");
-    }
-
     // Set the size to the user-selected size
     if (config.font_size == "small") {
       this._textElement.className = "hello-world-text-small";
@@ -71,33 +52,42 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    // Grab the first cell of the data
-    // let firstRow = data[0];
-    // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
-    console.log("data performance widget >>>>>>", data);
-    let filters = null;
+    console.log("data in performance metrics", data);
+
+    console.log("query response in performance metrics", queryResponse);
+
+    let configs = null;
     if (config.filtersConfig) {
-      filters = JSON.parse(config.filtersConfig);
+      configs = JSON.parse(config.filtersConfig);
     }
-    console.log("filters in performance widget", filters);
+    console.log("config in performance widget", configs);
 
-    const uiConfig = queryResponse.applied_filters?.["view_combined_event.pixel_config"]?.value;
+    const targetKeys = config?.filterTargets
 
-    console.log("uiConfig in performance widget", uiConfig);    
+    const filters = {}
+    targetKeys.forEach((item) => {
+      filters[item.name] = queryResponse.applied_filters[item.target]?.[item.value]
+    })
 
-    // Finally update the state with our new data
+    console.log("filters in performance metrics", filters)
+
+    const uiConfig = getPixelConfig(queryResponse);
+
+    console.log("uiConfig in performance metrics", uiConfig);
+
     this.chart = ReactDOM.render(
       <div style={{ width: "100%", padding: "0.4rem 1.5rem 0.8rem" }}>
         <FontStyles />
         <GlobalStyle />
         <PerformanceMetricsWidget
           data={data}
-          onLocalFilterChange={onLocalFilterChange}
-          onGlobalFilterChange={onGlobalFilterChange}
-          options={filters}
-          appliedFilter={sortyBy}
-          appliedDateFilter={dateFilter}
+          config={configs}
+          filters={filters}
           uiConfig={uiConfig}
+          onGlobalFilterChange={onGlobalFilterChange}
+          onTriggerLocalFilter={(option) => {
+            onTriggerLocalFilter.call(this, option)
+          }}
         />
       </div>,
       this._textElement

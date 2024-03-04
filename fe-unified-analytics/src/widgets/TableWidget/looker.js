@@ -83,7 +83,9 @@ looker.plugins.visualizations.add({
     ]?.value
       ? queryResponse?.applied_filters?.["view_more_hiring_funnel.sort_order"]
         ?.value
-      : null;
+        : null;
+
+    console.log("sortOrder in table widget", sortOrder);
 
     this.chart = ReactDOM.render(
       <div style={{ width: "calc(100% + 1.3rem)", margin: "-0.65rem" }}>

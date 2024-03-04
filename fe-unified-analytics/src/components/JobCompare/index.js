@@ -8,6 +8,7 @@ import { formatNumberThousandSeparated } from "../../utils/helpers";
 import Modal from "../common/Modal";
 import Dialog from "../common/Dialog";
 import { getChartDataOptions } from "./helpers";
+import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 HCBellcurve(Highcharts);
 
@@ -23,7 +24,7 @@ const JobCompare = ({ modalData, onClose }) => {
   const avgMaxMarketCompensation =
     row["inbound_norm_jobs.avg_max_market_rate"]["value"];
   const subText = (
-    <div
+    <p
       style={{
         color: "#6B7280",
         fontSize: "0.9rem",
@@ -31,13 +32,14 @@ const JobCompare = ({ modalData, onClose }) => {
         fontWeight: 400,
         paddingLeft: "1.5rem",
         paddingRight: "1.5rem",
+        maxWidth: window.innerWidth < DEVICE_SIZES_PX.MOBILE ? "100vw" : "80vw",
       }}
     >
       Typical compensation ranges from{" "}
       {formatNumberThousandSeparated(avgMinMarketCompensation, currency)} to{" "}
       {formatNumberThousandSeparated(avgMaxMarketCompensation, currency)} for{" "}
       <span style={{ fontWeight: 600 }}>{job}</span> job
-    </div>
+    </p>
   );
 
   const chartDataOptions = getChartDataOptions({
@@ -50,12 +52,16 @@ const JobCompare = ({ modalData, onClose }) => {
     <Modal
       position="center"
       onClose={onClose}
-      modalDialogStyle={{ width: "1000px", height: "550px" }}
+      modalDialogStyle={{
+        width: window.innerWidth < DEVICE_SIZES_PX.MOBILE ? "100vw" : "80vw",
+        height: "550px",
+      }}
       modalContentStyle={{
         position: "fixed",
         top: "50%",
         left: "50%",
         transform: "translate(-50%, -50%)",
+        maxWidth: "100%",
       }}
     >
       <Dialog
@@ -63,9 +69,8 @@ const JobCompare = ({ modalData, onClose }) => {
         onClose={onClose}
         dialogContainerStyle={{
           backgroundColor: "white",
-          width: "1000px",
+          width: window.innerWidth < DEVICE_SIZES_PX.MOBILE ? "100vw" : "80vw",
           height: "550px",
-          minWidth: "1000px",
           borderRadius: "0.4rem",
         }}
       >

@@ -10,6 +10,7 @@ import ViewMoreFullPage from "../ViewMoreFullPage";
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { JOB_DIMENSION_OPTIONS_HOME } from "../../constants/ReportsConstants";
 import { useFetchCIFFields } from "../../api/reports";
+import JobLevelBreakdown from "../JobLevelBreakdown";
 
 const getAdvancedFilterOptions = (showPublisherFilter) => [
   { id: 1, name: "Campaign name", enabled: true, field: "campaignName" },
@@ -28,7 +29,7 @@ const getAdvancedFilterOptions = (showPublisherFilter) => [
   },
 ];
 
-const COMPANY_FILTER = { name: "Job company", enabled: true, field: "jobCompany" }
+const COMPANY_FILTER = { name: "Job Company", enabled: true, field: "jobCompany" }
 
 const getJobFields = () => [
   ...JOB_DIMENSION_OPTIONS_HOME.flatMap((item) => item.options).map((item) => ({
@@ -54,6 +55,7 @@ function MainContent({
   setViewMoreDb,
   setJobGroupDetails,
   dbDetails,
+  isCurrentDashboardUADashboard,
 }) {
   let [searchParams] = useSearchParams();
   const [advancedFilters, setAdvancedFilters] = useState([]);
@@ -136,6 +138,16 @@ function MainContent({
           }
         />
         <Route
+          path="jobs-breakdown"
+          element={
+            <JobLevelBreakdown
+              jobGroupDetails={jobGroupDetails}
+              advancedFiltersFromParent={advancedFilters}
+              showPublisherFilter={showPublisherFilter}
+            />
+          }
+        />
+        <Route
           path="/"
           exact
           element={
@@ -155,6 +167,7 @@ function MainContent({
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
               setAdvancedFilters={setAdvancedFilters}
+              isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
             />
           }
         />

@@ -4,6 +4,8 @@ import TrendAnalysisWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { TREND_ANALYSIS_CONFIG } from "../../constants/AppConstants";
+import { getPixelConfig } from "../../utils/helpers";
+import { onTriggerLocalFilter } from "../../Filters";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -44,22 +46,7 @@ looker.plugins.visualizations.add({
 
     // Clear any errors from previous updates
     this.clearErrors();
-    console.log("filters", config);
     console.log("query response trend analysis", queryResponse);
-    const dateFilter =
-      queryResponse.applied_filters["trend_comparison.event_publisher_date"]
-        ?.value;
-    const periodFilter = queryResponse.applied_filters["trend_comparison.period_selection"]?.value
-    const trendAnalysisFilters = {
-      date: dateFilter,
-      period: periodFilter
-    }
-    console.log("filters in trend analysis widget", trendAnalysisFilters);
-
-    // Throw some errors and exit if the shape of the data isn't what this chart needs
-    if (queryResponse.fields.dimensions.length == 0) {
-      console.log("dimensions error");
-    }
 
     // Set the size to the user-selected size
     if (config.font_size == "small") {
@@ -75,9 +62,20 @@ looker.plugins.visualizations.add({
     }
     console.log("config in trend analysis widget", configs);
 
-    const uiConfig = queryResponse.applied_filters?.["trend_comparison.pixel_config"]?.value;
+    const dateFilter =
+      queryResponse.applied_filters[configs?.dateFilterTargetKey]?.[configs?.dateFilterValueKey];
+    const periodFilter = queryResponse.applied_filters[configs?.periodFilterTargetKey]?.[configs?.periodFilterValueKey]
+    const trendAnalysisFilters = {
+      date: dateFilter,
+      period: periodFilter
+    }
+    console.log("filters in trend analysis widget", trendAnalysisFilters);
+
+    const uiConfig = getPixelConfig(queryResponse);
 
     console.log("uiConfig in trend analysis widget", uiConfig);
+
+    const vis = this
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
@@ -89,6 +87,9 @@ looker.plugins.visualizations.add({
           config={configs}
           uiConfig={uiConfig}
           filters={trendAnalysisFilters}
+          onTriggerLocalFilter={(option) => {
+            onTriggerLocalFilter.call(this, option)
+          }}
         />
       </div>,
       this._textElement
