@@ -88,13 +88,6 @@ export const Legend = styled.span`
   gap: 1.2rem;
   width: max-content;
 
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      display: block;
-    `}
-  
   div {
     display: flex;
     align-items: center;
@@ -112,7 +105,7 @@ export const Legend = styled.span`
       props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
       css`
         margin-left: 0;
-        width: 0.9rem;
+        width: 0.8rem;
       `}
   }
 
@@ -122,6 +115,17 @@ export const Legend = styled.span`
     border-radius: 50%;
     background-color: #3e5193;
   }
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      display: block;
+
+      div {
+        gap: 0.5rem;
+      }
+    `}
 `;
 
 export const LegendParentContainer = styled.span`
@@ -166,4 +170,20 @@ export const DateRangeString = styled.span`
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   word-break: break-all;
+`;
+
+export const PeriodFilterString = styled.span`
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  word-break: break-all;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      width: fit-content;
+    `}
 `;

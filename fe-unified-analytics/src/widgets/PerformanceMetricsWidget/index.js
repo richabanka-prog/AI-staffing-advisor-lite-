@@ -260,7 +260,8 @@ const PerformanceMetrics = ({
       return {};
     }
     return {
-      maxWidth: "8rem",
+      minWidth: "10rem",
+      maxWidth: "10rem",
     };
   };
 

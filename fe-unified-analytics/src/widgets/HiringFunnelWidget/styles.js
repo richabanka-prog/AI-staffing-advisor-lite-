@@ -48,7 +48,10 @@ export const Link = styled.a`
   position: fixed;
   z-index: 2;
   bottom: 0.8rem;
-  right: 1rem;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  right: 50%;
+  width: max-content;
 `;
 export const StatsContainer = styled.div`
   width: 100%;
@@ -109,6 +112,15 @@ export const InfoContainer = styled.div`
   padding: 1rem 1.2rem;
   z-index: 1;
   background-color: #ffffff;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      width: 14rem;
+      left: -2rem;
+      right: auto;
+    `}
 `;
 export const Arrow = styled.div`
   position: absolute;

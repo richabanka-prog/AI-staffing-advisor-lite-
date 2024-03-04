@@ -347,6 +347,7 @@ const PublisherAnalysisWidget = ({
                       uiConfig?.width <= DEVICE_SIZES_PX.MOBILE
                         ? "6rem"
                         : "auto",
+                    justifyContent: 'left'
                   }}
                 >
                   <Text screenWidth={uiConfig?.width}>

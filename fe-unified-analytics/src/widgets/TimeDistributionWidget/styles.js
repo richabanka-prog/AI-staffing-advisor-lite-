@@ -21,7 +21,6 @@ export const EmptyContainer = styled.div`
 export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
-  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding: 0.4rem 0.6rem 0rem 1rem;
@@ -90,6 +89,13 @@ export const InfoContainer = styled.div`
   padding: 1rem 1.2rem;
   z-index: 2;
   background-color: #ffffff;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      width: 14rem;
+    `}
 `;
 export const Arrow = styled.div`
   position: absolute;
@@ -107,7 +113,6 @@ export const GlobeIconContainer = styled.div`
   position: relative;
   cursor: pointer;
   margin-right: 1.5rem;
-  top: ${(props) => (props.inViewMore ? "-0.7rem" : "-0.25rem")};
 
   .GlobeIcon {
     height: 1rem;
