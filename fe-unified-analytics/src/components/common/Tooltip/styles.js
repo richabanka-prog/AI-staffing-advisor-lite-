@@ -3,6 +3,8 @@ import styled from 'styled-components';
 export const TooltipContainer = styled.div`
     position: relative;
     display: inline-flex;
+    width: 100%;
+    overflow: hidden;
 
     .content-bottom{
         bottom: unset;

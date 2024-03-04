@@ -24,10 +24,29 @@ const Dimension = ({
 
   const handleSelect = (option) => {
     onFilterChange({
-      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: data.jobGroupId,
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: data.entityId,
       type: option.title
     });
     toggleDropdown(false)
+  }
+
+  const onDimensionClick = () => {
+    if (!!filter.toLocaleLowerCase().includes("jobgroup")) {
+      toggleDropdown(!isDropdownOpen)
+      return
+    }
+    if (onFilterChange) {
+      if (!!filter.toLocaleLowerCase().includes("client")) {
+        onFilterChange({
+          [LOOKER_FILTER_KEYS.CLIENT_ID]: data.entityId,
+        })
+      }
+      if (!!filter.toLocaleLowerCase().includes("campaign")) {
+        onFilterChange({
+          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.entityId,
+        })
+      }
+    }
   }
 
   useOnClickOutside(optionsRef, () => {
@@ -39,35 +58,8 @@ const Dimension = ({
   return (
     <DimensionContainer>
       <Campaign
-        active={
-          !!filter
-            .toLocaleLowerCase()
-            .includes("campaign") ||
-          !!filter
-            .toLocaleLowerCase()
-            .includes("job group")
-        }
-        onClick={() => {
-          if (
-            onFilterChange &&
-            !!filter
-              .toLocaleLowerCase()
-              .includes("campaign")
-          ) {
-            onFilterChange({
-              [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.campaignId,
-            });
-            return;
-          }
-          if (
-            onFilterChange &&
-            !!filter
-              .toLocaleLowerCase()
-              .includes("job group")
-          ) {
-            toggleDropdown(!isDropdownOpen)
-          }
-        }}
+        active
+        onClick={onDimensionClick}
       >
         <Bullet type={data.status === "A" ? "success" : "info"} />
         {data.name}
@@ -79,7 +71,6 @@ const Dimension = ({
             ref={optionsRef}
             className={`Options__position ${index >= 7 ? " Options__position_end" : ""}`}
             onSelect={handleSelect}
-            red
           />
         )
       }

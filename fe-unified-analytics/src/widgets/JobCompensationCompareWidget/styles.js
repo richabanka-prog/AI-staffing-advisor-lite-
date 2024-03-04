@@ -16,18 +16,27 @@ export const EmptyContainer = styled.div`
 `;
 export const HeaderContainer = styled.div`
   width: 100%;
-  padding: 0.8rem 1rem 0.8rem;
+  padding: 0rem 1rem 0.8rem 1rem;
 `;
 
 export const LegendsContainer = styled.div`
   display: flex;
-  justify-content: center;
   margin-bottom: 0.75rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  width: 100%;
+  overflow: scroll;
 
   .legend-div {
     display: flex;
     align-items: center;
     margin-right: 0.9rem;
+  }
+
+  .legend-row {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
   }
 
   .legend-color-span {
@@ -39,19 +48,21 @@ export const LegendsContainer = styled.div`
   .legend-text {
     margin-left: 0.5rem;
     color: var(--gray-600, #475467);
-    font-size: 1rem;
+    font-size: 0.9rem;
     font-style: normal;
     font-weight: 400;
+    white-space: nowrap;
+  overflow-x: scroll;
+    word-break: break-all;
   }
 
   ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       flex-wrap: wrap;
 
       .legend-div {
-        width: 50%;
         justify-content: center;
         margin-right: 0rem;
       }
@@ -65,4 +76,15 @@ export const SubText = styled.p`
   font-weight: 400;
   line-height: 20px;
   margin-top: 0.6rem;
+  white-space: nowrap;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  word-break: break-all;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      margin-top: 0.3rem;
+    `}
 `;

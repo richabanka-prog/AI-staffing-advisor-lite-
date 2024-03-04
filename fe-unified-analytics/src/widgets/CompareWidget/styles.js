@@ -67,9 +67,9 @@ export const Label = styled.label`
     z-index: 2;
 
     ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
+      !!props.screenWidth &&
+      props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+      css`
         position: static;
         margin-top: 1rem;
       `}
@@ -140,4 +140,12 @@ export const LegendContainer = styled.div`
   display: flex;
   justify-content: center;
   margin-right: 1rem;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    !!props.isViewMore &&
+    css`
+      margin-top: 2rem;
+    `}
 `;
