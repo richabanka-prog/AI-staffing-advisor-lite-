@@ -71,7 +71,7 @@ export const PERFORMANCE_METRICS_SORTS = [
 export const PERFORMANCE_METRICS_LEVELS = [
   { key: "Clients", display: "Clients" },
   { key: "Campaigns", display: "Campaigns" },
-  { key: "JobGroup", display: "Jobgroups" },
+  { key: "Jobgroups", display: "Jobgroups" },
 ]
 
 export const COMPARE_OPTIONS = [
