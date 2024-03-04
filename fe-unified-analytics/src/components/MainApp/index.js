@@ -405,20 +405,9 @@ function MainApp() {
     setCurrentDashboardId(lookerFilter?.[LOOKER_FILTER_KEYS.DASHBOARD_ID]);
   }, [lookerFilter]);
 
-  const getCurrentUADashboardId = useCallback(() => {
-    if (!!lookerFilter?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
-      return dashboards?.[DASHBOARD_MAP.jobGroup]?.id;
-    }
-    if (!!lookerFilter?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) {
-      return dashboards?.[DASHBOARD_MAP.campaign]?.id;
-    }
+  const getCurrentUADashboardId = () => {
     return dashboards?.[DASHBOARD_MAP.client]?.id;
-  }, [
-    dashboards?.[DASHBOARD_MAP.campaign]?.id,
-    dashboards?.[DASHBOARD_MAP.client]?.id,
-    dashboards?.[DASHBOARD_MAP.jobGroup]?.id,
-    lookerFilter,
-  ]);
+  }
 
   const getWebViewDashboardList = useCallback(() => {
     const UA_DASHBOARD = {
