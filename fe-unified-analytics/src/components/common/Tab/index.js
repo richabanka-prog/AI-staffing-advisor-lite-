@@ -1,12 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
-import { TabContainer, Option, InfoContainer, Arrow } from './styles'
+import {
+  TabContainer,
+  Option,
+  InfoContainer,
+  Arrow,
+  Badge
+} from './styles'
 
 const Tab = ({
   options,
   displayKey = "title",
   linkKey = "redirect",
+  badgeKey = "badge",
   selected,
   onTabChange
 }) => {
@@ -56,6 +63,9 @@ const Tab = ({
                 }}
               >
                 {item[displayKey]}
+                {
+                  !!item?.[badgeKey] && <Badge>{item[badgeKey]}</Badge>
+                }
                 {
                   (isHovering && (hoverId === JSON.stringify(item)) && item?.disabledText) && (
                     <>

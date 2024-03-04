@@ -11,7 +11,7 @@ import {
   constructChart,
   getDayDifference,
   getCurrentDateLegend,
-  getCompareDateLegend,
+  getPeriodCompareLegend,
 } from "./helpers";
 import {
   TrendsAnalysisContainer,
@@ -29,11 +29,44 @@ const DROPDOWN_BUTTON_STYLE = {
   marginTop: "1rem",
 };
 
-const TrendAnalysis = ({ data, config, filters, uiConfig }) => {
+const getCustomOptionStyle = (uiConfig) => {
+  if (uiConfig?.width > DEVICE_SIZES_PX.MOBILE) {
+    return { minWidth: "100%" };
+  }
+  return {
+    maxWidth: "8rem",
+  };
+};
+
+const TrendAnalysis = ({
+  data,
+  config,
+  filters,
+  uiConfig,
+  onTriggerLocalFilter,
+}) => {
   const [trendAnalysisOption, setTrendAnalysisOption] = useState(null);
+  const [periodOption, setPeriodOption] = useState(null);
+
+  const CUSTOM_OPTIONS_CONTAINER_STYLE = {
+    ...(uiConfig &&
+      uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
+      width: "100%",
+    }),
+  };
 
   const onMetricChange = (option) => {
     setTrendAnalysisOption(option);
+  };
+
+  const onPeriodChange = (option) => {
+    if (!!onTriggerLocalFilter) {
+      setPeriodOption(option);
+      onTriggerLocalFilter({
+        field: config?.periodUpdateFilter,
+        value: option.value,
+      });
+    }
   };
 
   const chartOptions = useMemo(() => {
@@ -61,6 +94,15 @@ const TrendAnalysis = ({ data, config, filters, uiConfig }) => {
     }
   }, [config?.options?.metrics, trendAnalysisOption]);
 
+  useEffect(() => {
+    if (config?.options?.period?.length && !periodOption && filters?.period) {
+      const option = config.options.period?.find(
+        (item) => item.value === filters.period
+      );
+      setPeriodOption(option);
+    }
+  }, [config?.options?.metrics, trendAnalysisOption]);
+
   return (
     <TrendsAnalysisContainer>
       <TextContainer>
@@ -79,14 +121,38 @@ const TrendAnalysis = ({ data, config, filters, uiConfig }) => {
                     ? DROPDOWN_BUTTON_STYLE
                     : {}
                 }
+                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                style={
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? { zIndex: 3 } : {}
+                }
               />
             )}
           </HeaderLeft>
           <HeaderRight screenWidth={uiConfig?.width}>
-            <Text>
+            <Text style={{ display: "block" }}>
               <LegendParentContainer screenWidth={uiConfig?.width}>
                 {getCurrentDateLegend(filters, uiConfig)}
-                {getCompareDateLegend(filters, uiConfig)}
+                {
+                  !!config?.periodSelection && (
+                    <Dropdown
+                      options={config?.options?.period}
+                      idKey="value"
+                      valueKey="display"
+                      displayFormatter={getPeriodCompareLegend}
+                      selected={periodOption}
+                      onChange={onPeriodChange}
+                      dropdownButtonStyle={
+                        uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                          ? DROPDOWN_BUTTON_STYLE
+                          : {}
+                      }
+                      customOptionStyle={getCustomOptionStyle(uiConfig)}
+                      style={
+                        uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? { zIndex: 2 } : {}
+                      }
+                    />
+                  )
+                }
               </LegendParentContainer>
             </Text>
           </HeaderRight>

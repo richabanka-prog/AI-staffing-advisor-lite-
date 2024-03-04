@@ -21,6 +21,7 @@ import {
   OptionText,
   Footer,
   Submit,
+  DropdownControlText
 } from "./styles";
 import Icon from "../Icon";
 
@@ -41,6 +42,9 @@ const MultiSelectDropdown = ({
   submitButton = false,
   displayFormatter = (value) => value[valueKey],
   isDisabled = false,
+  dropdownButtonStyle = {},
+  dropdownMenuStyle = {},
+  activeDropdown = false
 }) => {
   const initialSelectedOptionIdList = selected.split(",");
   const [isDropdownActive, toggleDropdown] = useState(false);
@@ -206,15 +210,18 @@ const MultiSelectDropdown = ({
         active={isDropdownActive && !isDisabled}
         isDisabled={isDisabled}
         onClick={() => handleDropdownControlClick()}
+        style={dropdownButtonStyle}
+        activeDropdown={activeDropdown}
       >
-        <span className={isLastChangedFilter ? "last-changed-filter" : ""}>
+        <DropdownControlText className={isLastChangedFilter ? "last-changed-filter" : ""}>
           {getDropdownControlText()}
-        </span>
+        </DropdownControlText>
         {!isDisabled && <Icon name="arrow-down-solid" />}
       </DropdownControl>
       {isDropdownActive && (
         <DropdownMenu
           className={dropdownSubtextVisible ? "active-dropdown" : ""}
+          style={dropdownMenuStyle}
         >
           <DropdownTitle>
             <TitleText>{title}</TitleText>

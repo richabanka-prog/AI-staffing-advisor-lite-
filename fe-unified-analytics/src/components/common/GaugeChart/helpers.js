@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 
 import { LabelText, ScoreText, TextContainer } from "./styles";
 
-export const constructChart = (value) => {
+export const constructChart = (value, width) => {
   const tickColor = (() => {
     if (value <= 60) return "#D76A66"
     if (value <= 80) return "#E2A54D"
@@ -17,7 +17,12 @@ export const constructChart = (value) => {
       plotBackgroundImage: null,
       plotBorderWidth: 0,
       plotShadow: false,
-      height: 160
+      height: 180,
+      ...(!!width && {
+        height: 130,
+        spacingBottom: 0,
+        spacingTop: 0
+      }),
     },
     title: {
       text: ""

@@ -2,7 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { differenceInDays, format, subDays } from "date-fns";
 
-import { Legend, LegendContainer } from "./styles"
+import { Legend, LegendContainer, DateRangeString } from "./styles"
 
 import ChartTooltip from "../../components/common/ChartTooltip";
 
@@ -23,7 +23,7 @@ const getDateRangeString = (label, dateFilterString) => {
 
 export const getDayDifference = (dateFilter) => {
   let dateFilterStr = "";
-  if (dateFilter === "this month to day") {
+  if (dateFilter.includes("this month")) {
     const option = DATE_OPTIONS.find((item) => item.key === "this month");
     dateFilterStr = option.getDateFilterString();
   } else {
@@ -36,33 +36,12 @@ export const getDayDifference = (dateFilter) => {
   return diff;
 }
 
-const getPeriodCompareLegend = (dateFilter) => {
-  let periodString = "";
-  let dateFilterStr = "";
-  if (!!dateFilter) {
-    if (dateFilter === "this month to day") {
-      const option = DATE_OPTIONS.find((item) => item.key === "this month");
-      dateFilterStr = option.getDateFilterString();
-    } else {
-      dateFilterStr = dateFilter;
-    }
-    const [d1, d2] = dateFilterStr.split(" to ");
-    const date1 = new Date(d1.split(" ")[0]);
-    const date2 = new Date(d2.split(" ")[0]);
-    const diff = differenceInDays(date2, date1) + 1;
-    const start = subDays(date1, diff);
-    const end = subDays(date2, diff);
-    periodString = `${format(start, "dd MMM")} - ${format(
-      end,
-      "dd MMM"
-    )}, ${end.getFullYear()}`;
-  }
-
+export const getPeriodCompareLegend = (periodFilter) => {
   return (
     <Legend>
       <div>
         <span className="l1" />
-        Compare : Preceeding period {periodString}
+        {periodFilter}
       </div>
     </Legend>
   );
@@ -71,7 +50,7 @@ const getPeriodCompareLegend = (dateFilter) => {
 export const getCurrentDateLegend = (filters, uiConfig) => {
   let dateRangeString = null
   if (!!filters?.date) {
-    if (filters.date === "this month to day") {
+    if (filters.date.includes("this month")) {
       const option = DATE_OPTIONS.find((item) => item.key === "this month");
       let label = option ? option.display : "Custom";
       const dateFilterString = option.getDateFilterString();
@@ -87,25 +66,12 @@ export const getCurrentDateLegend = (filters, uiConfig) => {
       <Legend screenWidth={uiConfig?.width}>
         <LegendContainer>
           <span className="l2" />
-          <span>{dateRangeString}</span>
+          <DateRangeString>{dateRangeString}</DateRangeString>
         </LegendContainer>
       </Legend>
     )
   }
   return null
-}
-
-export const getCompareDateLegend = (filters, uiConfig) => {
-  if (!!filters?.date) {
-    return (
-      <Legend screenWidth={uiConfig?.width}>
-        <LegendContainer>
-          <span className="l1" />
-          <span>{getPeriodCompareLegend(filters?.date)}</span>
-        </LegendContainer>
-      </Legend>
-    );
-  }
 }
 
 const formatNumber = (num) => {
@@ -200,7 +166,8 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
     xAxis: {
       categories: dates,
       labels: {
-        step: Math.ceil(dates.length / 15), // show max 15 labels on x axis
+        step: !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE ? 7 : Math.ceil(dates.length / 15), // show max 15 labels on x axis
+        allowOverlap: true,
         style: {
           color: "#777777",
           fontStyle: "normal",

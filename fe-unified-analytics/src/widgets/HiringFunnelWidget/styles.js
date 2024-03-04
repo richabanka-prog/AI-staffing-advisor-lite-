@@ -63,6 +63,7 @@ export const StatsContainer = styled.div`
     css`
       margin-top: 0;
       margin-bottom: 0;
+      overflow-x: scroll;
     `}
 `;
 
@@ -71,6 +72,7 @@ export const Stats = styled.div`
   flex-direction: column;
   -webkit-box-align: center;
   padding-left: 1rem;
+  padding-right: 1rem;
   flex: 1 1 0%;
   gap: 0.3rem;
   border-right: 1px solid rgb(226, 232, 240);
@@ -83,11 +85,15 @@ export const Value = styled.span`
   font-size: 1.1rem;
   font-weight: 600;
   color: #252f3f;
+  width: max-content;
+  word-break: break-all;
 `;
 export const Stat = styled.span`
   font-size: 0.9rem;
   font-weight: 400;
   color: #7f7f7f;
+  word-break: break-all;
+  width: max-content;
 `;
 export const InfoContainer = styled.div`
   border: 1px solid #e2e8f0;

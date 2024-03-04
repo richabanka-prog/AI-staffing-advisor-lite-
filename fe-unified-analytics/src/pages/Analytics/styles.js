@@ -8,14 +8,12 @@ export const AnalyticsContainer = styled.div`
   overflow-x: hidden;
 
   .embeddedDashboard {
-    height: calc(100vh - 15rem);
+    height: ${(props) =>
+    props.isCurrentDashboardUADashboard
+      ? "calc(100vh - 15rem)"
+      : "calc(100vh - 3.5rem)"};
     width: calc(100% + 3rem);
     margin: 0 1.5rem 0 -1.5rem;
-
-    @media screen and ${devices.tablet} {
-      width: 100%;
-      margin: 0 0.75rem 0 0;
-    }
   }
 
   #looker-dashboard {
@@ -40,6 +38,33 @@ export const AnalyticsContainer = styled.div`
 
   .Multiselect {
     top: 4rem !important;
+  }
+
+  @media screen and ${devices.mobile} {
+    .embeddedDashboard {
+      width: 100%;
+      height: ${(props) =>
+    props.isCurrentDashboardUADashboard
+      ? "calc(100vh - 19rem)"
+      : "calc(100vh - 3.5rem)"};
+      margin: 0 0.75rem 0 0;
+    }
+
+    .SearchFilter {
+      top: 2.5rem !important;
+    }
+
+    .ExtendedFilter {
+      top: 2.5rem !important;
+    }
+
+    .Multiselect {
+      top: 2.5rem !important;
+    }
+
+    .AdvancedFilters_Main {
+      padding: 0.2rem 2.3rem;
+    }
   }
 `;
 export const EmptyContainer = styled.div`

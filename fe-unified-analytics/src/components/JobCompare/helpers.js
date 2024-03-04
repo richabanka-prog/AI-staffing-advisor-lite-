@@ -22,6 +22,7 @@ export const getChartDataOptions = ({
   return {
     chart: {
       margin: [50, 0, 50, 50],
+      width: window.innerWidth * 0.9,
       events: {
         load: function () {
           const seriesData = this.series[0].data;
@@ -123,7 +124,9 @@ export const getChartDataOptions = ({
             suffix = "K";
           }
 
-          return CURRENCY_KEY_TO_SIGN_MAP[currency] + Math.trunc(value) + suffix;
+          return (
+            CURRENCY_KEY_TO_SIGN_MAP[currency] + Math.trunc(value) + suffix
+          );
         },
       },
     },

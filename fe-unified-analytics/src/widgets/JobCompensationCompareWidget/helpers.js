@@ -37,7 +37,7 @@ export const constructChartOptions = (
         !!uiConfig &&
         !!uiConfig.width &&
         uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? 180
+          ? 230
           : 280,
     },
     title: null,

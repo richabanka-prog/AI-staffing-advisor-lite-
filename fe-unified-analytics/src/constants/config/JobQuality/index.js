@@ -1,5 +1,6 @@
 export const JOB_QUALITY_CONFIG = {
   showTitle: true,
+  showSubtitle: false,
   title: "Quality of jobs",
   viewMore: true,
   viewMoreDbKey: "jobQuality",

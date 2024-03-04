@@ -23,6 +23,7 @@ const Th = ({
   onSort,
   onOptionSelect,
   isLastHeaderColumn,
+  optionsEnabled = true,
   ...props
 }) => {
   const [isOptionsOpen, toggleOptions] = useState(false)
@@ -58,23 +59,31 @@ const Th = ({
             header.getContext()
           )
       }
-      <OptionsContainer className={isLastHeaderColumn && 'lastColumnOption'}>
-        <ImageContainer active={isOptionsOpen} onClick={() => {
-          toggleOptions(!isOptionsOpen)
-        }}>
-          <Icon name="three-dots" />
-        </ImageContainer>
-        {/* <ImageContainer sort={header.column.getIsSorted()} onClick={header.column.getToggleSortingHandler()}>
+      {
+        optionsEnabled && (
+          <OptionsContainer className={isLastHeaderColumn && 'lastColumnOption'}>
+            <ImageContainer active={isOptionsOpen} onClick={() => {
+              toggleOptions(!isOptionsOpen)
+            }}>
+              <Icon name="three-dots" />
+            </ImageContainer>
+            {/* <ImageContainer sort={header.column.getIsSorted()} onClick={header.column.getToggleSortingHandler()}>
           <Icon name={getSortSrc(header.column.getIsSorted())} alt="sort" />
         </ImageContainer> */}
-      </OptionsContainer>
-      <div
-        {...{
-          onMouseDown: header.getResizeHandler(),
-          onTouchStart: header.getResizeHandler(),
-          className: `resizer ${header.column.getIsResizing() ? "isResizing" : ""}`,
-        }}
-      />
+          </OptionsContainer>
+        )
+      }
+      {
+        optionsEnabled && (
+          <div
+            {...{
+              onMouseDown: header.getResizeHandler(),
+              onTouchStart: header.getResizeHandler(),
+              className: `resizer ${header.column.getIsResizing() ? "isResizing" : ""}`,
+            }}
+          />
+        )
+      }
       {
         isOptionsOpen && (
           <OptionsList

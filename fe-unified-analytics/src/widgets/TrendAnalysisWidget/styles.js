@@ -32,7 +32,8 @@ export const TextContainer = styled.div`
 export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
-  padding: 0.4rem 0rem 1rem;
+  padding: 0.4rem 1rem 1rem 0;
+  justify-content: space-between;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -65,8 +66,10 @@ export const HeaderRight = styled.div`
     !!props.screenWidth &&
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
+      display: block;
       margin-left: 0;
       margin-top: 1rem;
+      width: 100%;
     `}
 `;
 
@@ -83,6 +86,7 @@ export const Legend = styled.span`
   display: flex;
   align-items: center;
   gap: 1.2rem;
+  width: max-content;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -90,6 +94,12 @@ export const Legend = styled.span`
     css`
       display: block;
     `}
+  
+  div {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
 
   .l1 {
     width: 0.8rem;
@@ -98,9 +108,9 @@ export const Legend = styled.span`
     background-color: #249e97;
 
     ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
+      !!props.screenWidth &&
+      props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+      css`
         margin-left: 0;
         width: 0.9rem;
       `}
@@ -147,4 +157,13 @@ export const Text = styled.span`
   font-size: 1.2rem;
   font-weight: 500;
   color: #252f3f;
+`;
+
+export const DateRangeString = styled.span`
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  word-break: break-all;
 `;
