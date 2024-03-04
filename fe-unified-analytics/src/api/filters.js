@@ -5,13 +5,13 @@ import { createFilter, deleteFilter, editFilter, getFilters } from '../services/
 export const useFetchFilters = () => {
   return useQuery(
     ['filters'],
-    () => (
-      getFilters()
+    (params) => (
+      getFilters(params)
     ),
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!localStorage.getItem("accessToken")
+      enabled: !!localStorage.getItem("accessToken") && !!localStorage.getItem("email")
     },
   );
 }

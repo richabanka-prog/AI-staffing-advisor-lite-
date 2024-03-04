@@ -20,7 +20,7 @@ export const getAccessToken = (payload) => {
 };
 
 export const getLookerEmbeddedURL = (params) => {
-  return unifiedAnalyticsClient.get("/sso/embedded-url", {
+  return unifiedAnalyticsClient.get("/sso/embed-url", {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
       embedDomain: window.location.origin,
@@ -144,16 +144,18 @@ export const getJobScore = (clientId, jobId) => {
   });
 };
 
-export const getFilters = (userId, params) => {
+export const getFilters = (params) => {
+  const userId = localStorage.getItem("email")
   return filtersClient.get(`user/${userId}/filters`, {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
-    params
+    ...(!!params && { params })
   });
 };
 
-export const createFilters = (userId, payload) => {
+export const createFilter = (payload) => {
+  const userId = localStorage.getItem("email")
   return filtersClient.post(`user/${userId}/filters`, payload, {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
@@ -161,7 +163,8 @@ export const createFilters = (userId, payload) => {
   });
 };
 
-export const editFilters = (userId, filterId, payload) => {
+export const editFilter = (filterId, payload) => {
+  const userId = localStorage.getItem("email")
   return filtersClient.put(`user/${userId}/filters/${filterId}`, payload, {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
@@ -169,7 +172,8 @@ export const editFilters = (userId, filterId, payload) => {
   });
 };
 
-export const deleteFilters = (userId, filterId) => {
+export const deleteFilter = (filterId) => {
+  const userId = localStorage.getItem("email")
   return filtersClient.delete(`user/${userId}/filters/${filterId}`, {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
