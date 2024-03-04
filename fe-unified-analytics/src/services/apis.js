@@ -11,7 +11,7 @@ import {
 } from "../helpers/axiosClient";
 
 export const getAccessToken = (payload) => {
-  return userClient.post("/account/token", payload, {
+  return userClient.post("/token", payload, {
     headers: {
       refreshToken: localStorage.getItem("refreshToken"),
     },
