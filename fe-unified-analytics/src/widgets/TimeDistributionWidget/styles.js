@@ -89,6 +89,15 @@ export const InfoContainer = styled.div`
   padding: 1rem 1.2rem;
   z-index: 2;
   background-color: #ffffff;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      width: 14rem;
+      left: -2rem;
+      right: auto;
+    `}
 `;
 export const Arrow = styled.div`
   position: absolute;

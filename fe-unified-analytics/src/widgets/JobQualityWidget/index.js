@@ -141,7 +141,7 @@ const JobQualityWidget = ({
                   >
                     {isInfoOpen && (
                       <>
-                        <InfoContainer>{VIEW_MORE_DISABLED_TEXT}</InfoContainer>
+                        <InfoContainer screenWidth={uiConfig?.width}>{VIEW_MORE_DISABLED_TEXT}</InfoContainer>
                         <Arrow />
                       </>
                     )}

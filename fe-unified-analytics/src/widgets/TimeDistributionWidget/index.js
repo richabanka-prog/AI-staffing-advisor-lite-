@@ -110,7 +110,7 @@ const TimeDistributionWidget = ({
               />
               {isInfoHovering && (
                 <>
-                  <InfoContainer>
+                  <InfoContainer screenWidth={uiConfig?.width}>
                     {INDEED_CALLOUT_TEXT[0]}
                     <strong>{INDEED_CALLOUT_TEXT[1]}</strong>
                     {INDEED_CALLOUT_TEXT[2]}

@@ -155,7 +155,7 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
             >
               {isInfoOpen && (
                 <>
-                  <InfoContainer>
+                  <InfoContainer screenWidth={uiConfig?.width}>
                     {VIEW_MORE_DISABLED_TEXT[0]}
                     <strong>{VIEW_MORE_DISABLED_TEXT[1]}</strong>
                     {VIEW_MORE_DISABLED_TEXT[2]}

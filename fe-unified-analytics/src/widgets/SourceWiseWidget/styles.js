@@ -113,7 +113,9 @@ export const InfoContainer = styled.div`
     !!props.screenWidth &&
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
-      right: -6rem;
+      width: 14rem;
+      left: -2rem;
+      right: auto;
     `}
 `;
 export const Arrow = styled.div`
