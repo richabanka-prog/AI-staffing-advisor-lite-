@@ -129,7 +129,7 @@ function MainContent({
           }
         />
         <Route
-          path="job-quality"
+          path="/job-quality"
           element={
             <JobQuality
               advancedFilters={advancedFilters}
@@ -138,7 +138,7 @@ function MainContent({
           }
         />
         <Route
-          path="jobs-breakdown"
+          path="/jobs-breakdown"
           element={
             <JobLevelBreakdown
               jobGroupDetails={jobGroupDetails}

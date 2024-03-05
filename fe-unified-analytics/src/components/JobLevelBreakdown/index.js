@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 
 import {
   JgBreakdownContainer,
@@ -57,7 +57,9 @@ const JobLevelBreakdown = ({
   advancedFiltersFromParent,
   showPublisherFilter
 }) => {
+  let [searchParams] = useSearchParams()
   let navigate = useNavigate();
+  let location = useLocation()
   const [advancedFilters, setAdvancedFilters] = useState([])
   const [advancedFiltersForApi, setAdvancedFiltersForApi] = useState(null)
   const [columnSelections, setColumnSelections] = useState(null)
@@ -68,14 +70,21 @@ const JobLevelBreakdown = ({
   const [pinnedColumns, setPinnedColumns] = useState([])
   const [isColumnSelectionBottomModalOpen, setIsColumnSelectionBottomModalOpen] = useState(false);
 
-  const filters = {
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.AGENCY_ID],
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CLIENT_ID],
-    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CAMPAIGN_ID],
-    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.JOB_GROUP_ID],
-    [LOOKER_FILTER_KEYS.DATE]: jobGroupDetails[LOOKER_FILTER_KEYS.DATE],
-    [LOOKER_FILTER_KEYS.CURRENCY_RATE]: jobGroupDetails[LOOKER_FILTER_KEYS.CURRENCY_RATE],
-  } = jobGroupDetails || {};
+  const jgDetails = useMemo(() => {
+    if (!!location?.state) {
+      return location.state
+    } else if (!!jobGroupDetails) {
+      return {
+        [LOOKER_FILTER_KEYS.AGENCY_ID]: jobGroupDetails?.[LOOKER_FILTER_KEYS.AGENCY_ID],
+        [LOOKER_FILTER_KEYS.CLIENT_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CLIENT_ID],
+        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CAMPAIGN_ID],
+        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.JOB_GROUP_ID],
+        [LOOKER_FILTER_KEYS.DATE]: jobGroupDetails[LOOKER_FILTER_KEYS.DATE],
+        [LOOKER_FILTER_KEYS.CURRENCY_RATE]: jobGroupDetails[LOOKER_FILTER_KEYS.CURRENCY_RATE],
+      }
+    }
+    return null
+  }, [jobGroupDetails, location])
 
   const {
     data: { data: { fields: cifFields } = {} } = {},
@@ -85,8 +94,8 @@ const JobLevelBreakdown = ({
     data: { data: jobMetrics = [] } = {},
     isLoading: isJobMetricsLoading,
   } = useFetchJobPerformanceMetrics(
-    buildMetricPayload(filters, "job", "job"),
-    parseLookerFiltersForMetric(filters, "job")
+    buildMetricPayload(jgDetails, "job", "job"),
+    parseLookerFiltersForMetric(jgDetails, "job")
   );
 
   const jobMetricKeys = useMemo(() => {
@@ -179,8 +188,8 @@ const JobLevelBreakdown = ({
     data: { data = [] } = {},
     isLoading: isDataLoading,
   } = useFetchJobPerformanceData(
-    buildJobPayload(withAdvancedFilters(filters, advancedFiltersForApi), colselections, advancedFilterOptions),
-    parseJobLookerFilters(withAdvancedFilters(filters, advancedFiltersForApi), colselections, advancedFilterOptions)
+    buildJobPayload(withAdvancedFilters(jgDetails, advancedFiltersForApi), colselections, advancedFilterOptions),
+    parseJobLookerFilters(withAdvancedFilters(jgDetails, advancedFiltersForApi), colselections, advancedFilterOptions)
   );
 
   const cifDimensions = useMemo(() => {
@@ -264,7 +273,7 @@ const JobLevelBreakdown = ({
     }
   }, [advancedFiltersFromParent, advancedFilterOptions, cifDimensions])
 
-  if (!jobGroupDetails) return null;
+  if (!Object.keys(jgDetails || {})?.length) return null;
 
   return (
     <JgBreakdownContainer>
@@ -273,7 +282,14 @@ const JobLevelBreakdown = ({
           <Icon
             name="arrow-left"
             alt="back"
-            onClick={() => navigate(-1)}
+            onClick={() => {
+              const params = Object.fromEntries([...searchParams]);
+              const urlSearchParams = "?" + new URLSearchParams(params).toString();
+              navigate({
+                pathname: "/",
+                search: urlSearchParams,
+              });
+            }}
           />
           <Title text="Job level breakdown" />
         </TitleContainer>

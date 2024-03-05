@@ -153,7 +153,7 @@ function Analytics({
       setViewMoreDb(null);
       toggleDialog(false);
       toggleJobDialog(false);
-      setJobGroupDetails(null);
+      // setJobGroupDetails(null);
     };
   }, []);
 

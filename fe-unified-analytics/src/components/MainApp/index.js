@@ -363,11 +363,12 @@ function MainApp() {
           }
           const params = Object.fromEntries([...searchParams]);
           console.log("Existing filter params", params);
+          console.log("params", { clientId, agencyId, campaignId, jobGroupId, jobGroupName })
           if (!!clientId && !!agencyId && !!campaignId && !!jobGroupId) {
             if (event.data.payload?.type === JOB_OPTIONS[0].title) {
               const params = Object.fromEntries([...searchParams]);
               const urlSearchParams = "?" + new URLSearchParams(params).toString();
-              setJobGroupDetails({
+              const jgDetails = {
                 [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
                 [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
                 [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
@@ -375,11 +376,12 @@ function MainApp() {
                 [LOOKER_FILTER_KEYS.DATE]: params[LOOKER_FILTER_KEYS.DATE] || "this month",
                 [LOOKER_FILTER_KEYS.CURRENCY_RATE]: params[LOOKER_FILTER_KEYS.CURRENCY_RATE] || "",
                 jobGroupName
-              })
+              }
+              setJobGroupDetails({ ...jgDetails })
               if (window.innerWidth < DEVICE_SIZES_PX.MOBILE) {
-                navigate({
-                  pathname: '/job-breakdown',
+                navigate("jobs-breakdown", {
                   search: urlSearchParams,
+                  state: jgDetails
                 });
               }
             } else if (event.data.payload?.type === JOB_OPTIONS[1].title) {
