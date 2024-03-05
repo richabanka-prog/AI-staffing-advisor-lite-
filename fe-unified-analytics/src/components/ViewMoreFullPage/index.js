@@ -1,16 +1,23 @@
-import React, { useCallback } from "react";
+import React, { useCallback, useRef, useState } from "react";
 
 import {
   ViewMoreFullPageContainer,
   HeaderContainer,
   HomeButtonLink,
   HomeButtomText,
-  TitleContainer
+  TitleContainer,
+  BetaText,
+  InfoContainer,
+  InfoTitle,
+  Link,
+  Arrow,
 } from "./styles";
 
 import ViewMore from "../ViewMore";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Icon, Title } from "../common";
+import { UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
+import useOnClickOutside from "../../utils/useOnClickOutside";
 
 const ViewMoreFullPage = ({
   dashboards,
@@ -23,6 +30,11 @@ const ViewMoreFullPage = ({
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
 
+  const [isBetaPopupExpanded, toggleBetaPopup] = useState(false);
+  const popupRef = useRef(null);
+
+  const wrapperRef = useRef(null);
+
   const handleNavigateToHome = useCallback(() => {
     const params = Object.fromEntries([...searchParams]);
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
@@ -32,8 +44,15 @@ const ViewMoreFullPage = ({
     });
   }, [navigate, searchParams]);
 
+  useOnClickOutside(wrapperRef, () => {
+    if (isBetaPopupExpanded) {
+      toggleBetaPopup(false);
+    }
+  });
+
   if (!dbDetails) {
-    return null;
+    handleNavigateToHome();
+    return;
   }
 
   return (
@@ -51,7 +70,7 @@ const ViewMoreFullPage = ({
           <Icon
             name="chevron-left-black"
             onClick={handleNavigateToHome}
-            style={{ cursor: "pointer", color: '#000000' }}
+            style={{ cursor: "pointer", color: "#000000" }}
           />
           <Title
             text={dbDetails?.title}
@@ -63,6 +82,27 @@ const ViewMoreFullPage = ({
               lineHeight: "2.25rem",
             }}
           />
+          {dbDetails?.filtersConfig?.showBetaFeature && (
+            <BetaText
+              onClick={() => toggleBetaPopup(!isBetaPopupExpanded)}
+              ref={wrapperRef}
+            >
+              beta
+              <Icon name="info" alt="info" style={{ display: "block" }} />
+              {isBetaPopupExpanded && (
+                <div ref={popupRef}>
+                  <InfoContainer screenWidth={uiConfig?.width}>
+                    <InfoTitle>Beta feature</InfoTitle>
+                    {dbDetails?.filtersConfig?.betaText[0]}
+                    <Link href={`mailto:${UNIFIED_ANALYTICS_FEEDBACK_EMAIL}`}>
+                      {dbDetails?.filtersConfig?.betaText[1]}
+                    </Link>
+                  </InfoContainer>
+                  <Arrow screenWidth={uiConfig?.width} />
+                </div>
+              )}
+            </BetaText>
+          )}
         </TitleContainer>
       </HeaderContainer>
       <ViewMore

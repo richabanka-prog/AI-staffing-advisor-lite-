@@ -27,10 +27,6 @@ const SpendTrends = ({ data, config, uiConfig }) => {
     return null;
   }, [data, config, extremeValues]);
 
-  console.log('screen', window.screen)
-
-  console.log('screen', window.screen)
-
   useEffect(() => {
     if (!!data?.length && !!config) {
       const budgetCap = getBudgetCap(data, config);
