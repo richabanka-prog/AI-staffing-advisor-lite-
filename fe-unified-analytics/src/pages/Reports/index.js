@@ -33,7 +33,7 @@ import {
   TabDropdownButton,
   TabDropdownButtonText,
   TabListContainer,
-  TabList, 
+  TabList,
   TabListItem,
   InfoContainer,
   Arrow,
@@ -53,6 +53,10 @@ import JobSponsorshipReport from './JobSponsorship';
 import Expansions from './Expansions';
 import EventReport from './Event';
 import TotalStatsReport from './TotalStats';
+import BottomModal from '../../components/common/BottomModal';
+import ColumnSelectionMobileView from '../../components/ColumnSelectionMobileView';
+import Button from '../../components/common/Button';
+import SaveFilters from '../../components/SaveFilter';
 
 import {
   JOB_PERFORMANCE_REPORT_TITLE,
@@ -109,9 +113,9 @@ import {
   buildUTMPayload,
   parseUTMLookerFilters
 } from "./apiHelpers"
-import BottomModal from '../../components/common/BottomModal';
-import ColumnSelectionMobileView from '../../components/ColumnSelectionMobileView';
+
 import Mixpanel from '../../services/MixPanel';
+import { useCreateFilter } from '../../api/filters';
 
 const getDownloadButtonText = (isDownloadingReport) => {
   if (isDownloadingReport) {
@@ -132,6 +136,9 @@ const getDownloadButtonText = (isDownloadingReport) => {
 
 const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"]
 
+const SAVE_FILTER_TITLE = "Save as new"
+const UPDATE_FILTER_TITLE = "Save view"
+
 const Reports = ({
   embedUrl,
   hierarchyData,
@@ -149,14 +156,16 @@ const Reports = ({
   const [isLoading, toggleLoading] = useState(false);
   const [isDownloadingReport, setIsDownloadingReport] = useState(false)
   const [pinnedColumns, setPinnedColumns] = useState([])
-
   const [isTabDropdownOpen, setIsTabDropdownOpen] = useState(false);
   const [isColumnSelectionBottomModalOpen, setIsColumnSelectionBottomModalOpen] = useState(false);
-
   const [isInfoHovering, toggleHovering] = useState(false);
   const [hoverId, setHoverId] = useState("")
+  const [isSaveFiltersModalOpen, toggleSaveFiltersModal] = useState(false)
+  const [saveFiltersTitle, setSaveFiltersTitle] = useState("")
 
   const prevFilters = useRef(null);
+
+  const { mutateAsync: createFilter, isLoading: isCreateFilterLoading } = useCreateFilter();
 
   const {
     data: { data: campaignMetrics = [] } = {},
@@ -200,6 +209,21 @@ const Reports = ({
   const {
     data: { data: { fields: cifFields } = {} } = {},
   } = useFetchCIFFields(Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.CLIENT_ID]);
+
+  const handleSaveFilter = async (payload) => {
+    console.log("filter saved", payload)
+    try {
+      const { data } = await createFilter({
+        payload, params: {
+          [LOOKER_FILTER_KEYS.DASHBOARD_ID]: selectedTab
+        }
+      });
+      console.log({ data })
+    } catch (error) {
+      const { message } = error;
+      console.error("Error when creating filter", message)
+    }
+  }
 
   const onDateChange = (date, option) => {
     console.log("In date change reports", date);
@@ -547,8 +571,8 @@ const Reports = ({
   const columnSelectionEnabled = selectedTab !== JOB_SPONSORSHIP_REPORT_TITLE;
 
   const tabOptions = REPORTS_TABS
-  .filter(item => ((item.title === TOTAL_STATS_REPORT_TITLE) && (showPublisherFilter === false)) ? false : true)
-  .map(item => !!item.disabledText ? { ...item, disabled: isClientReportsDisabled } : item)
+    .filter(item => ((item.title === TOTAL_STATS_REPORT_TITLE) && (showPublisherFilter === false)) ? false : true)
+    .map(item => !!item.disabledText ? { ...item, disabled: isClientReportsDisabled } : item)
 
   const handleTabDropdownModalClose = () => {
     setIsTabDropdownOpen(false);
@@ -600,7 +624,7 @@ const Reports = ({
                   <DownloadReport
                     onClick={handleReportDownload}
                     disabled={isLoading || isDownloadingReport}
-                    style={{width: '100%'}}
+                    style={{ width: '100%' }}
                   >
                     {getDownloadButtonText(isDownloadingReport)}
                   </DownloadReport>)
@@ -608,6 +632,22 @@ const Reports = ({
             </LeftFilterDownloadContainer>
           </LeftFilters>
           <RightFilters>
+            <Button
+              text="Save changes"
+              className="Subheader__button"
+              onClick={() => {
+                setSaveFiltersTitle(SAVE_FILTER_TITLE)
+                toggleSaveFiltersModal(true)
+              }}
+            />
+            <Button
+              text="Save as new"
+              className="Subheader__button"
+              onClick={() => {
+                setSaveFiltersTitle(UPDATE_FILTER_TITLE)
+                toggleSaveFiltersModal(true)
+              }}
+            />
             <Datepicker
               selected={selectedDate}
               onChange={onDateChange}
@@ -616,7 +656,7 @@ const Reports = ({
             {
               columnSelectionEnabled &&
               <SelectColumnButton onClick={() => {
-               window.innerWidth <= DEVICE_SIZES_PX.MOBILE ? handleColumnSelectionBottomModalOpen() : toggleColumnSelection(!isColumnSelectionOpen)
+                window.innerWidth <= DEVICE_SIZES_PX.MOBILE ? handleColumnSelectionBottomModalOpen() : toggleColumnSelection(!isColumnSelectionOpen)
               }}
                 disabled={isLoading}
               >
@@ -783,7 +823,7 @@ const Reports = ({
                     isSelected={selectedTab === tabOption.title}
                     isDisabled={!!tabOption.disabled}
                     onClick={() => {
-                      setSelectedTab(tabOption.title);  
+                      setSelectedTab(tabOption.title);
                       setIsTabDropdownOpen(false);
                     }}
                   >
@@ -838,6 +878,17 @@ const Reports = ({
           />
         </BottomModal>
       )}
+      {
+        isSaveFiltersModalOpen && (
+          <Modal position="center" className="SaveFilterModal" onClose={() => toggleSaveFiltersModal(false)}>
+            <SaveFilters
+              title={saveFiltersTitle}
+              onSubmit={handleSaveFilter}
+              onClose={() => toggleSaveFiltersModal(false)}
+            />
+          </Modal>
+        )
+      }
     </ReportsContainer >
   );
 }

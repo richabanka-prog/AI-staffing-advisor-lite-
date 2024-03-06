@@ -53,7 +53,6 @@ function Analytics({
   isCurrentDashboardUADashboard,
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
-
   const [selectedDate, setSelectedDate] = useState(null);
   const [isDialogOpen, toggleDialog] = useState(false);
   const [isDbLoading, toggleDbLoad] = useState(false);
@@ -66,9 +65,12 @@ function Analytics({
   const { mutateAsync: createFilter, isLoading: isCreateLoading } = useCreateFilter();
 
   const handleSaveFilter = async (payload) => {
-    console.log("filter saved")
     try {
-      const { data } = await createFilter(payload);
+      const { data } = await createFilter({
+        payload, params: {
+          [LOOKER_FILTER_KEYS.DASHBOARD_ID]: Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.DASHBOARD_ID]
+        }
+      });
       console.log({ data })
     } catch (error) {
       const { message } = error;

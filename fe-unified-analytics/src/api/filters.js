@@ -4,14 +4,14 @@ import { createFilter, deleteFilter, editFilter, getFilters } from '../services/
 
 export const useFetchFilters = (params) => {
   return useQuery(
-    ['filters'],
+    ['filters', { ...params }],
     () => (
       getFilters(params)
     ),
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!localStorage.getItem("accessToken") && !!localStorage.getItem("email")
+      enabled: !!localStorage.getItem("accessToken") && !!localStorage.getItem("email") && !!Object.keys(params || {}).length
     },
   );
 }
@@ -20,8 +20,8 @@ export const useCreateFilter = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    (payload) => (
-      createFilter(payload)
+    ({ payload, params }) => (
+      createFilter(payload, params)
     ),
     {
       onSuccess: () => {
@@ -35,8 +35,8 @@ export const useEditFilter = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    (payload) => (
-      editFilter(payload)
+    ({ filterId, payload, params }) => (
+      editFilter(filterId, payload, params)
     ),
     {
       onSuccess: () => {
@@ -50,8 +50,8 @@ export const useDeleteFilter = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    (filterId) => (
-      deleteFilter(filterId)
+    ({ filterId, params }) => (
+      deleteFilter(filterId, params)
     ),
     {
       onSuccess: () => {

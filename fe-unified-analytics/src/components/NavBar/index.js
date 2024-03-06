@@ -19,45 +19,6 @@ import { useDeleteFilter, useEditFilter, useFetchFilters } from "../../api/filte
 import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { filterApiUtil } from "./helpers";
 
-const FILTERS = [
-  {
-    name: "Uber monthly report",
-    selections: ["Uber clients", "Uber eats", "Australia", "All job groups"]
-  },
-  {
-    name: "Uber monthly report",
-    selections: ["Uber clients", "Uber eats", "Australia", "All job groups"]
-  },
-  {
-    name: "Uber monthly report",
-    selections: ["Uber clients", "Uber eats", "Australia", "All job groups"]
-  },
-  {
-    name: "Uber monthly report",
-    selections: ["Uber clients", "Uber eats", "Australia", "All job groups"]
-  },
-  {
-    name: "Uber monthly report",
-    selections: ["Uber clients", "Uber eats", "Australia", "All job groups"]
-  },
-  {
-    name: "Uber monthly report",
-    selections: ["Uber clients", "Uber eats", "Australia", "All job groups"]
-  },
-  {
-    name: "Uber monthly report",
-    selections: ["Uber clients", "Uber eats", "Australia", "All job groups"]
-  },
-  {
-    name: "Uber monthly report",
-    selections: ["Uber clients", "Uber eats", "Australia", "All job groups"]
-  },
-  {
-    name: "Amazon monthly report",
-    selections: ["Uber clients", "Uber eats", "Australia", "All job groups"]
-  }
-]
-
 const NavBar = ({
   hierarchyData,
   lookerFilter,
@@ -71,12 +32,16 @@ const NavBar = ({
   isHamburgerMenuOpen,
   isNavbarFilterVisible
 }) => {
-  const { searchParams, setSearchParams } = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
 
   const {
-    data: { data: filters = FILTERS } = {},
+    data: { data: filters = [] } = {},
     isLoading: isFiltersLoading,
-  } = useFetchFilters({ [LOOKER_FILTER_KEYS.DASHBOARD_ID]: lookerFilter?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] || dashboards?.[DASHBOARD_MAP.client] })
+  } = useFetchFilters({
+    ...(!!lookerFilter?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] && {
+      [LOOKER_FILTER_KEYS.DASHBOARD_ID]: lookerFilter?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] || dashboards?.[DASHBOARD_MAP.client]
+    })
+  })
 
   const { mutateAsync: editFilter, isLoading: isEditLoading } = useEditFilter();
   const { mutateAsync: deleteFilter, isLoading: isDeleteLoading } = useDeleteFilter();
@@ -91,13 +56,13 @@ const NavBar = ({
     setIsHamburgerMenuOpen(false);
   };
 
-  const handleViewOptionChange = async (opt, changed) => {
+  const handleViewOptionChange = async (opt, payload) => {
     try {
       const res = await filterApiUtil({
         option: opt,
         searchParams,
         setSearchParams,
-        changed,
+        payload,
         editFilter,
         deleteFilter
       })

@@ -9,6 +9,12 @@ export const ReportsContainer = styled.div`
     justify-content: center;
     align-items: center;
   }
+
+  .SaveFilterModal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 `;
 export const FilterContainer = styled.div`
   display: flex;
@@ -48,6 +54,10 @@ export const RightFilters = styled.div`
   display: flex;
   gap: 0.5rem;
   flex-shrink: 0;
+
+  .Subheader__button {
+    padding: 0 0.8rem;
+  }
 
   @media screen and ${devices.mobile} {
     display: block;
@@ -241,8 +251,8 @@ export const TabListItem = styled.div`
     props.isSelected
       ? "var(--Indigo-700, #303F9F)"
       : props.isDisabled
-      ? "var(--Neutral-500, #929AAF)"
-      : "#374151"};
+        ? "var(--Neutral-500, #929AAF)"
+        : "#374151"};
   cursor: ${(props) => (props.isDisabled ? "not-allowed" : "pointer")};
 `;
 

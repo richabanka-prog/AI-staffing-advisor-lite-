@@ -34,11 +34,13 @@ export const InputContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
+  flex: 1;
 `
 export const Inputs = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  flex: 1;
 `
 export const Label = styled.div`
   font-size: 0.9rem,;
@@ -54,4 +56,17 @@ export const Footer = styled.div`
   display: flex;
   justify-content: flex-end;
   gap: 1rem;
+`
+export const TextBox = styled.div`
+  border: 1px solid #E2E8F0;
+  border-radius: 0.3rem;
+  color: #6A7185;
+  font-size: 0.9rem;
+  font-weight: 400;
+  cursor: not-allowed;
+  padding: 0.6rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* width: 100%; */
 `

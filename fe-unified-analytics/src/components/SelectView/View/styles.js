@@ -41,7 +41,8 @@ export const OptionsContainer = styled.div`
 
   .View__options {
     position: absolute;
-    top: 100%;
+    top: ${props => props.isLast ? "initial" : "100%"};
+    bottom: ${props => props.isLast ? "100%" : "initial"};
     right: 0;
     z-index: 2;
   }

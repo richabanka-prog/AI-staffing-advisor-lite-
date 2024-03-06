@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import {
   SaveFiltersContainer,
@@ -9,7 +10,8 @@ import {
   Inputs,
   Label,
   InputContainer,
-  Selections
+  Selections,
+  TextBox
 } from "./styles"
 
 import Icon from '../common/Icon';
@@ -18,15 +20,17 @@ import Tooltip from '../common/Tooltip';
 import TextInput from '../common/TextInput';
 import Checkbox from '../common/Checkbox';
 
+import { LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
+
 const NOTE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard and all the detailed insights"
 
 const CHECKBOX_OPTIONS = [
   {
     name: "Make it my default view"
   },
-  {
-    name: "Make it private"
-  }
+  // {
+  //   name: "Make it private"
+  // }
 ]
 
 const SaveFilters = ({
@@ -34,15 +38,34 @@ const SaveFilters = ({
   onClose,
   onSubmit
 }) => {
+  let [searchParams] = useSearchParams();
   const [name, setName] = useState("")
-  const [selection, setSelection] = useState("")
+  const [isDefault, toggleDefault] = useState(false)
+
+  const selection = (() => {
+    const filters = Object.fromEntries([...searchParams])
+    const {
+      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
+      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
+    } = filters || {};
+    return {
+      ...(!!agencyId && { agencyId }),
+      ...(!!clientId && { clientId }),
+      ...(!!campaignId && { campaignId }),
+      ...(!!jobGroupId && { jobGroupId }),
+    }
+  })()
+
+  const selectionText = Object.values(selection)?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
 
   const handleSubmit = () => {
     onSubmit({
       name,
-      selection,
-      private: false,
-      default: false
+      value: new URLSearchParams(selection).toString(),
+      // private: false,
+      isDefault
     })
   }
 
@@ -67,25 +90,20 @@ const SaveFilters = ({
             />
           </InputContainer>
           <InputContainer>
-            <Label>Selection</Label>
-            <TextInput
-              value={selection}
-              onChange={(e) => setSelection(e.target.value)}
-            />
+            <Label>Selection <span style={{ color: "red" }}>&nbsp;*</span></Label>
+            <TextBox title={selectionText}>
+              {selectionText}
+            </TextBox>
           </InputContainer>
         </Inputs>
         <Selections>
-          {
-            CHECKBOX_OPTIONS.map(option => (
-              <Checkbox
-                key={option?.name}
-                id={option?.name}
-                label={option?.name}
-              // checked={!!selectedOptions?.find(s => s[idKey] === option[idKey])}
-              // onChange={() => handleOnChange(option)}
-              />
-            ))
-          }
+          <Checkbox
+            key={CHECKBOX_OPTIONS[0].name}
+            id={CHECKBOX_OPTIONS[0].name}
+            label={CHECKBOX_OPTIONS[0].name}
+            checked={isDefault}
+            onChange={() => toggleDefault(val => !val)}
+          />
         </Selections>
       </Body>
       <Footer>

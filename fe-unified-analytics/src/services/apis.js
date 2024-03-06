@@ -12,7 +12,7 @@ import {
 } from "../helpers/axiosClient";
 
 export const getAccessToken = (payload) => {
-  return userClient.post("/token", payload, {
+  return userClient.post("/account/token", payload, {
     headers: {
       refreshToken: localStorage.getItem("refreshToken"),
     },
@@ -145,38 +145,41 @@ export const getJobScore = (clientId, jobId) => {
 };
 
 export const getFilters = (params) => {
-  const userId = localStorage.getItem("email")
-  return filtersClient.get(`user/${userId}/filters`, {
+  const userId = encodeURIComponent(localStorage.getItem("email"))
+  return unifiedAnalyticsClient.get(`user/${userId}/filters`, {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
-    ...(!!params && { params })
+    params
   });
 };
 
-export const createFilter = (payload) => {
-  const userId = localStorage.getItem("email")
-  return filtersClient.post(`user/${userId}/filters`, payload, {
+export const createFilter = (payload, params) => {
+  const userId = encodeURIComponent(localStorage.getItem("email"))
+  return unifiedAnalyticsClient.post(`user/${userId}/filters`, payload, {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
+    params
   });
 };
 
-export const editFilter = (filterId, payload) => {
-  const userId = localStorage.getItem("email")
-  return filtersClient.put(`user/${userId}/filters/${filterId}`, payload, {
+export const editFilter = (filterId, payload, params) => {
+  const userId = encodeURIComponent(localStorage.getItem("email"))
+  return unifiedAnalyticsClient.put(`user/${userId}/filters/${filterId}`, payload, {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
+    params
   });
 };
 
-export const deleteFilter = (filterId) => {
-  const userId = localStorage.getItem("email")
-  return filtersClient.delete(`user/${userId}/filters/${filterId}`, {
+export const deleteFilter = (filterId, params) => {
+  const userId = encodeURIComponent(localStorage.getItem("email"))
+  return unifiedAnalyticsClient.delete(`user/${userId}/filters/${filterId}`, {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
+    params
   });
 };

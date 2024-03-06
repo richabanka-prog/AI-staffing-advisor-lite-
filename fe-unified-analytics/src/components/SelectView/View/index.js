@@ -26,6 +26,7 @@ const OPTIONS = [
 
 const View = ({
   view = null,
+  isLast,
   loadingStates,
   onOptionChange,
 }) => {
@@ -36,20 +37,16 @@ const View = ({
   const optionsRef = useRef(null)
 
   const handleOptionSelect = (opt) => {
-    console.log("opt in view", opt)
     switch (opt.title.toLocaleLowerCase()) {
       case "edit":
-        console.log("edit in view")
         toggleEditing(true)
         break
 
       case "delete":
-        console.log("delete in view")
-        onOptionChange(opt)
+        onOptionChange("delete", view)
         break
 
       default:
-        console.log("default in view")
         onOptionChange("select")
         break
     }
@@ -67,15 +64,20 @@ const View = ({
     toggleOptionsDropdown(false)
   });
 
-  console.log({ loadingStates })
+  const selectionText = (() => {
+    if (!!view?.value) {
+      return view.value?.split("&")?.map(item => item.split("=")[1])?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+    }
+    return ""
+  })()
 
   return (
     <ViewContainer onClick={() => {
-      onOptionChange("select")
+      onOptionChange("select", view)
     }}>
       <ContentContainer>
         <Selections>
-          {view?.selections?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""}
+          {selectionText}
         </Selections>
         {
           !isEditing && (
@@ -102,7 +104,7 @@ const View = ({
                 !loadingStates?.edit && !loadingStates?.delete && (
                   <div style={{ display: "flex", gap: "0.5rem" }}>
                     <Tooltip text="Submit">
-                      <Button icon="tick" className="View__edit_button" onClick={() => onOptionChange("edit", textInput)} />
+                      <Button icon="tick" className="View__edit_button" onClick={() => onOptionChange("edit", { ...view, name: textInput })} />
                     </Tooltip>
                     <Tooltip text="Cancel">
                       <Button icon="close" className="View__edit_button" onClick={() => toggleEditing(false)} />
@@ -114,7 +116,7 @@ const View = ({
           )
         }
       </ContentContainer>
-      <OptionsContainer onClick={() => {
+      <OptionsContainer isLast={isLast} onClick={() => {
         toggleOptionsDropdown(!isOptionsDropdownOpen)
       }} >
         <Icon name="three-dots" alt="option" />
@@ -122,6 +124,7 @@ const View = ({
           isOptionsDropdownOpen && (
             <OptionsList
               ref={optionsRef}
+
               className="View__options"
               options={OPTIONS}
               onSelect={handleOptionSelect}
