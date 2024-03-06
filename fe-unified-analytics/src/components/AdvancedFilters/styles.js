@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
 
 export const AdvancedFilterContainer = styled.div`
   display: flex;
@@ -41,6 +42,11 @@ export const FilterContainer = styled.div`
   gap: 0.5rem;
   position: relative;
   flex-wrap: wrap;
+
+  @media only screen and ${devices.mobile} {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 `
 export const MoreFilter = styled.span`
   font-size: 1rem;

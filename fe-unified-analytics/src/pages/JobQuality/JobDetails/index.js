@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import {
   JobDetailsContainer,
@@ -19,6 +19,8 @@ const JobDetails = ({
   onGetScore,
   onJobExpand
 }) => {
+  const [expandedRow, setExpandedRow] = useState(0)
+
   const filtersStripped = {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
     [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
@@ -41,12 +43,20 @@ const JobDetails = ({
         )
       }
       {
-        (!!jobs?.length && !isLoading) && jobs?.map(job => (
+        (!!jobs?.length && !isLoading) && jobs?.map((job, index) => (
           <JobRow
             key={JSON.stringify(job)}
             job={job}
             filters={filtersStripped}
             type={type}
+            isExpanded={index === (expandedRow - 1)}
+            onRowExpand={() => {
+              if (expandedRow === (index + 1)) {
+                setExpandedRow(0)
+              } else {
+                setExpandedRow(index + 1)
+              }
+            }}
             onGetScore={onGetScore}
             onExpand={onJobExpand}
           />

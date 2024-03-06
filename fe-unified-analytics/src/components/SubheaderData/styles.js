@@ -8,7 +8,7 @@ export const SubheaderDataContainer = styled.div`
   border-bottom: 1px solid #e2e8f0;
   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.03);
 
-  @media screen and ${devices.tablet} {
+  @media screen and ${devices.mobile} {
     overflow-x: scroll;
     scrollbar-width: thin; /* For Firefox */
     scrollbar-color: transparent transparent; /* For Firefox */
@@ -56,10 +56,12 @@ export const SubheaderDataDiv = styled.div`
     padding-left: 2.3rem;
   }
 
-  @media screen and ${devices.tablet} {
+  @media screen and ${devices.mobile} {
     display: flex;
     flex-direction: column;
     height: auto;
+    padding-top: 3px;
+    padding-bottom: 3px;
 
     &.first-child {
       padding-left: 1.5rem;
@@ -73,7 +75,7 @@ export const SubheaderDataLabel = styled.span`
   line-height: 1.25rem;
   color: #4b5563;
 
-  @media screen and ${devices.tablet} {
+  @media screen and ${devices.mobile} {
     width: max-content;
   }
 `;

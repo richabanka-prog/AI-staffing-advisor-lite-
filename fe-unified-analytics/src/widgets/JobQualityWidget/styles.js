@@ -8,6 +8,7 @@ export const JobQualityContainer = styled.div`
   gap: 0.8rem;
   padding: 0.6rem;
   border-radius: 0.5rem;
+  position: relative;
 `
 export const HeaderContainer = styled.div`
   width: 100%;
@@ -34,12 +35,20 @@ export const ScoreTitle = styled.h5`
 `
 export const FooterContainer = styled.div`
   display: flex;
+  flex-direction: column;
   gap: 0.7rem;
-  flex-wrap: wrap;
+  position: fixed;
+  z-index: 2;
+  width: 100%;
+  left: 1rem;
+  bottom: 1rem;
+  padding: 0 1rem;
+  padding-right: 2rem;
+    
 
   ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       left: 50%;
       transform: translate(-50%, -50%);
@@ -53,21 +62,7 @@ export const Link = styled.a`
   font-weight: 500;
   font-size: 0.9rem;
   cursor: pointer;
-  position: fixed;
-  bottom: 1rem;
-  right: 1rem;
-  z-index: 2;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
-    css`
-      left: 50%;
-      transform: translate(-50%, -50%);
-      right: 50%;
-      width: max-content;
-      bottom: -2rem;
-    `}
+  align-self: flex-end;
 `;
 export const EmptyContainer = styled.div`
   min-height: 40vh;
@@ -145,6 +140,15 @@ export const InfoContainer = styled.div`
   padding: 1rem 1.2rem;
   z-index: 1;
   background-color: #ffffff;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      right: auto;
+        width: 14rem;
+        left: -2rem;
+    `}
 `;
 export const Arrow = styled.div`
   position: absolute;
