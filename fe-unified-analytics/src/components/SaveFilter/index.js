@@ -39,6 +39,7 @@ const SaveFilters = ({
   onClose,
   onSubmit
 }) => {
+  let [searchParams] = useSearchParams();
   const [name, setName] = useState("")
   const [isDefault, toggleDefault] = useState(false)
   const [isNameNotUnique, toggleNameUnique] = useState(false)

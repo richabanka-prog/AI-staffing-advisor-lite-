@@ -11,7 +11,7 @@ import {
 } from "../helpers/axiosClient";
 
 export const getAccessToken = (payload) => {
-  return userClient.post("/token", payload, {
+  return userClient.post("/account/token", payload, {
     headers: {
       refreshToken: localStorage.getItem("refreshToken"),
     },
@@ -173,6 +173,7 @@ export const editFilter = ({ filterId, payload }) => {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
+    params
   });
 };
 
@@ -198,6 +199,7 @@ export const scheduleReport = (payload) => {
     headers: {
       Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
     },
+    params
   });
 }
 

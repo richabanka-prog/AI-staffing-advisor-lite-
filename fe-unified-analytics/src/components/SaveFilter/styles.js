@@ -84,3 +84,16 @@ export const TextBox = styled.div`
   overflow: hidden;
   text-overflow: ellipsis;
 `
+export const TextBox = styled.div`
+  border: 1px solid #E2E8F0;
+  border-radius: 0.3rem;
+  color: #6A7185;
+  font-size: 0.9rem;
+  font-weight: 400;
+  cursor: not-allowed;
+  padding: 0.6rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* width: 100%; */
+`
