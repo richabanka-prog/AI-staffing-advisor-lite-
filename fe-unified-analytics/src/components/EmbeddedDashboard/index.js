@@ -91,6 +91,11 @@ const EmbeddedDashboard = ({
         .on("dashboard:delete:complete", () =>
           updateStatus("#dashboard-state", "Deleted")
         )
+        .withFilters(
+          {
+            theme: isDashboardUADashboard(lookerFilter.dashboardId) ? 'Theme_2' : 'custom_dashboard_theme',
+          }
+        )
         .build()
         .connect()
         .then((d) => {
