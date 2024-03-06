@@ -48,10 +48,18 @@ export const Link = styled.a`
   position: fixed;
   z-index: 2;
   bottom: 0.8rem;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  right: 50%;
-  width: max-content;
+  right: 1rem;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      left: 50%;
+      transform: translate(-50%, -50%);
+      right: 50%;
+      width: max-content;
+      bottom: 0.3rem;
+    `}
 `;
 export const StatsContainer = styled.div`
   width: 100%;
