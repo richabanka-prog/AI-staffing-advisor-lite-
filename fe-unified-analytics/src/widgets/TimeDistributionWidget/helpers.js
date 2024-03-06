@@ -87,19 +87,6 @@ export const constructTimeChart = (
   })();
 
   const getColorAxisConfig = () => {
-    console.log(
-      !config?.viewMore &&
-        !!uiConfig &&
-        !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.MOBILE,
-      config?.viewMore &&
-        !(
-          !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
-        )
-    );
-
     if (isNormalWidget) {
       return {
         align:
