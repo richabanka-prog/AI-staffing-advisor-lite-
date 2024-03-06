@@ -112,7 +112,7 @@ export const Arrow = styled.div`
 export const GlobeIconContainer = styled.div`
   position: relative;
   cursor: pointer;
-  margin-right: 1.5rem;
+  margin-right: 3rem;
 
   .GlobeIcon {
     height: 1rem;
