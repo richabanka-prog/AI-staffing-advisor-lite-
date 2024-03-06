@@ -44,6 +44,8 @@ export const SpendTrendsHeaderLegend = styled.div`
   display: flex;
   align-items: center;
   font-size: 1rem;
+   width: max-content;
+  word-break: break-all;
 `;
 
 export const EmptyContainer = styled.div`
@@ -68,5 +70,12 @@ export const LegendsContainer = styled.div`
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       margin-right: 0;
+      width: 100%;
+      overflow: scroll;
     `}
+`;
+
+export const SpendTrendsHeaderLegendTitle = styled.span`
+  word-break: break-all;
+  width: max-content;
 `;

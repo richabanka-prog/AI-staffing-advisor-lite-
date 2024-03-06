@@ -48,7 +48,7 @@ export const Body = styled.div`
 `
 export const Options = styled.div`
   padding: 0;
-  max-height: 16rem;
+  max-height: ${props => props.isPublisher ? "12rem" : "16rem"};
   overflow: scroll;
 `;
 export const CheckboxContainer = styled.div`
@@ -89,6 +89,11 @@ export const Submit = styled.span`
   font-weight: 500;
   color: #3F51B5;
 `
-
-
-
+export const Banner = styled.div`
+  border: 1px solid #EDF2F7;
+  background-color: #F7FAFC;
+  padding: 0.8rem;
+  color: #6B7280;
+  font-weight: 400;
+  font-size: 0.7rem;
+`

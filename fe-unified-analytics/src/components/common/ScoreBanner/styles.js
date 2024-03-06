@@ -12,6 +12,10 @@ export const ScoreIndicator = styled.div`
   align-items: center;
   gap: ${props => props.type === "optimised" && props.length === "short" ? "0.55rem" : "0.3rem"};
   white-space: nowrap;
+
+  .Position__right {
+    align-self: flex-end;
+  }
 `
 export const Banner = styled.div`
   background: ${props => props.type === "original" ? "#3A4BC9" : "#161E2E"};
@@ -28,7 +32,7 @@ export const Banner = styled.div`
 
   &::after{
     position: absolute;
-    left: calc(50% - 5px);
+    left: ${props => props.position === "right" ? "calc(90% + 4px)" : "calc(50% - 5px)"};
     top: 100%;
     content: '';
     width: 1px;
