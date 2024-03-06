@@ -14,7 +14,7 @@ const NavButton = ({
   return (
 
     <NavButtonContainer onClick={onClick} active={active}>
-      <Tooltip text={title} style={{ justifyContent: "center" }}>
+      <Tooltip text={title}>
         <Icon name={active ? activeImg : img} alt="nav" />
       </Tooltip>
     </NavButtonContainer>
