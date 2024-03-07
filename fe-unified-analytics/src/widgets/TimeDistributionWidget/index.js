@@ -37,7 +37,6 @@ const DROPDOWN_BUTTON_STYLE = {
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   width: "100%",
-
 };
 
 const INDEED_CALLOUT_TEXT = [
@@ -127,7 +126,13 @@ const TimeDistributionWidget = ({
               options={config?.options}
               selected={timeFilter}
               onChange={onFilterChange}
-              customOptionStyle={CUSTOM_OPTION_STYLE}
+              customOptionStyle={
+                !!uiConfig &&
+                !!uiConfig.width &&
+                uiConfig.width < DEVICE_SIZES_PX.MOBILE
+                  ? CUSTOM_OPTION_STYLE
+                  : { ...CUSTOM_OPTION_STYLE, minWidth: "10rem" }
+              }
               dropdownButtonStyle={
                 !!uiConfig &&
                 !!uiConfig.width &&

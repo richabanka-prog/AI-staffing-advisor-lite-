@@ -91,15 +91,15 @@ export const constructTimeChart = (
       return {
         align:
           (!config?.viewMore &&
-            !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.MOBILE) ||
-          (config?.viewMore &&
             !(
               !!uiConfig &&
               !!uiConfig.width &&
               uiConfig.width < DEVICE_SIZES_PX.MOBILE
-            ))
+            )) ||
+          (config?.viewMore &&
+            !!uiConfig &&
+            !!uiConfig.width &&
+            uiConfig.width < DEVICE_SIZES_PX.MOBILE)
             ? "center"
             : "left",
         x: 10,
@@ -108,15 +108,15 @@ export const constructTimeChart = (
     return {
       align:
         (!config?.viewMore &&
-          !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE) ||
-        (config?.viewMore &&
           !(
             !!uiConfig &&
             !!uiConfig.width &&
             uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ))
+          )) ||
+        (config?.viewMore &&
+          !!uiConfig &&
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE)
           ? "center"
           : "left",
     };

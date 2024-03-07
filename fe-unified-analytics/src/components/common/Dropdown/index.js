@@ -79,7 +79,6 @@ const Dropdown = ({
             <Tooltip
               text={displayValue}
               position="bottom"
-              style={{ justifyContent: "center" }}
             >
               {typeof displayFormatter(displayValue) === "string"
                 ? displayValue.length > 25
