@@ -1,3 +1,5 @@
+import { clarity } from 'react-microsoft-clarity';
+
 import { LOOKER_ACCESS_TOKEN } from "./axiosClient";
 import { removeItemFromLocalStorage } from "./commonHelper";
 
@@ -65,8 +67,9 @@ export const logoutFromUAApp = () => {
 
 export const logoutAndInvalidate = () => {
   cleanUp();
-  const url = `${getAccountAppUrl()}/validate?redirect=${window.location.origin
-    }&productId=unifiedanalytics&invalidate=true`;
+  const url = `${getAccountAppUrl()}/validate?redirect=${
+    window.location.origin
+  }&productId=unifiedanalytics&invalidate=true`;
   window.location.href = url;
 };
 
@@ -90,18 +93,25 @@ export const saveLookerAccessToken = (token) => {
 };
 
 export const setLocalStorageFromCookies = () => {
-  console.log("setting local storage from cookies")
-  const refreshToken = getCookie("refreshToken")
-  const email = getCookie("email")
-  const identityProvider = getCookie("identityProvider")
+  console.log("setting local storage from cookies");
+  const refreshToken = getCookie("refreshToken");
+  const email = getCookie("email");
+  const identityProvider = getCookie("identityProvider");
   if (refreshToken) {
     localStorage.setItem("refreshToken", refreshToken);
   }
   if (email) {
     localStorage.setItem("email", email);
+   // Initialize Clarity with your project ID
+   clarity.init("ij7y96rq1g");
+
+   // Identify the user once the component mounts
+   clarity.identify("USER_ID", {
+     email
+   });
   }
   if (identityProvider) {
     localStorage.setItem("identityProvider", identityProvider);
   }
-  console.log('details from cookies', refreshToken, email, identityProvider)
+  console.log("details from cookies", refreshToken, email, identityProvider);
 };
