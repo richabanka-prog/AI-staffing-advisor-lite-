@@ -1,5 +1,3 @@
-import { clarity } from "react-microsoft-clarity";
-
 import { LOOKER_ACCESS_TOKEN } from "./axiosClient";
 import { removeItemFromLocalStorage } from "./commonHelper";
 
@@ -102,15 +100,6 @@ export const setLocalStorageFromCookies = () => {
   }
   if (email) {
     localStorage.setItem("email", email);
-    console.log("clarity", clarity);
-       // Initialize Clarity with your project ID
-   clarity.init("ij7y96rq1g");
-
-   // Identify the user once the component mounts
-   clarity.identify("USER_ID", {
-     email
-   });
-
   }
   if (identityProvider) {
     localStorage.setItem("identityProvider", identityProvider);
