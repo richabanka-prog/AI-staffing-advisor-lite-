@@ -41,11 +41,7 @@ const ProfileLogo = ({
     setIsOpen(!isOpen);
     if (!isOpen && !!window.clarity) {
       window.clarity("consent");
-      window.clarity("set", "Profile Icon Clicked", {
-        action: "Clicked button",
-      });
-
-      window.clarity("log", "Profile Icon Clicked", {
+      window.clarity("event", "Profile Icon Clicked", {
         action: "Clicked button",
       });
     }
