@@ -20,10 +20,9 @@ export const Header = styled.div`
   justify-content: space-between;
 `
 export const Note = styled.p`
-
   color: #6A7185;
   font-weight: 400;
-  font-weight: 0.8rem;
+  font-size: 0.9rem;
 `
 export const Body = styled.div`
   display: flex;
@@ -43,7 +42,7 @@ export const Inputs = styled.div`
   flex: 1;
 `
 export const Label = styled.div`
-  font-size: 0.9rem,;
+  font-size: 0.9rem;
   font-weight: 400;
   color: #374151;
 `
@@ -68,5 +67,4 @@ export const TextBox = styled.div`
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  /* width: 100%; */
 `

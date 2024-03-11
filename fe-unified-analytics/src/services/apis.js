@@ -8,7 +8,6 @@ import {
   jobsClient,
   publisherManagementClient,
   jobLocationServiceClient,
-  filtersClient
 } from "../helpers/axiosClient";
 
 export const getAccessToken = (payload) => {
@@ -93,6 +92,14 @@ export const getReportsData = (payload) => {
   });
 };
 
+export const getReportsQuery = (payload) => {
+  return lookerApiClient.post("queries", payload, {
+    headers: {
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+    },
+  });
+};
+
 export const getCIFFields = (clientId) => {
   return campaignManagementClient.get(`/clients/${clientId}/cifs`, {
     headers: {
@@ -145,8 +152,7 @@ export const getJobScore = (clientId, jobId) => {
 };
 
 export const getFilters = (params) => {
-  const userId = encodeURIComponent(localStorage.getItem("email"))
-  return unifiedAnalyticsClient.get(`user/${userId}/filters`, {
+  return unifiedAnalyticsClient.get("/filters", {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
@@ -154,9 +160,24 @@ export const getFilters = (params) => {
   });
 };
 
-export const createFilter = (payload, params) => {
-  const userId = encodeURIComponent(localStorage.getItem("email"))
-  return unifiedAnalyticsClient.post(`user/${userId}/filters`, payload, {
+export const createFilter = (payload) => {
+  return unifiedAnalyticsClient.post("/filters", payload, {
+    headers: {
+      accessToken: localStorage.getItem("accessToken"),
+    }
+  });
+};
+
+export const editFilter = ({ filterId, payload }) => {
+  return unifiedAnalyticsClient.put(`/filters/${filterId}`, payload, {
+    headers: {
+      accessToken: localStorage.getItem("accessToken"),
+    },
+  });
+};
+
+export const deleteFilter = ({ filterId, params }) => {
+  return unifiedAnalyticsClient.delete(`/filters/${filterId}`, {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
@@ -164,22 +185,10 @@ export const createFilter = (payload, params) => {
   });
 };
 
-export const editFilter = (filterId, payload, params) => {
-  const userId = encodeURIComponent(localStorage.getItem("email"))
-  return unifiedAnalyticsClient.put(`user/${userId}/filters/${filterId}`, payload, {
+export const scheduleReport = (payload) => {
+  return unifiedAnalyticsClient.post("/schedules", payload, {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
-    params
   });
-};
-
-export const deleteFilter = (filterId, params) => {
-  const userId = encodeURIComponent(localStorage.getItem("email"))
-  return unifiedAnalyticsClient.delete(`user/${userId}/filters/${filterId}`, {
-    headers: {
-      accessToken: localStorage.getItem("accessToken"),
-    },
-    params
-  });
-};
+}

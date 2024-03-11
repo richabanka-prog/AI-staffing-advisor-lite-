@@ -35,10 +35,11 @@ const TABS = [
 const SelectView = ({
   views = [],
   loadingStates,
+  selected,
   onOptionChange
 }) => {
   const [isExpanded, toggleExpanded] = useState(false)
-  const [selectedView, setSelectedView] = useState("")
+  const [selectedViewType, setSelectedViewType] = useState("")
   const [selectedTab, setSelectedTab] = useState("")
   const [searchText, setSearchText] = useState("")
   const contentRef = useRef(null)
@@ -56,7 +57,7 @@ const SelectView = ({
   }, [searchText, views, selectedTab])
 
   useEffect(() => {
-    setSelectedView(view => !view ? VIEW_TYPES[0].name : view)
+    setSelectedViewType(view => !view ? VIEW_TYPES[0].name : view)
     setSelectedTab(tab => !tab ? TABS[0].name : tab)
   }, [])
 
@@ -73,7 +74,7 @@ const SelectView = ({
         isOpen={isExpanded}
       >
         <Icon name="report" alt="saved reports" />
-        Uber daily report
+        {selected?.name || "Select view"}
         <Icon name="arrow-left" alt="arrow" className="SelectView__arrow" />
       </LabelContainer>
       {
@@ -85,10 +86,10 @@ const SelectView = ({
                   <Button
                     key={type.name}
                     text={type.name}
-                    type={selectedView === type.name ? "active" : ""}
+                    type={selectedViewType === type.name ? "active" : ""}
                     className="SelectView__button"
                     onClick={() => {
-                      setSelectedView(type.name)
+                      setSelectedViewType(type.name)
                     }}
                   />
                 ))
@@ -118,7 +119,6 @@ const SelectView = ({
                       key={JSON.stringify(view)}
                       view={view}
                       loadingStates={loadingStates}
-                      isLast={index === (filteredViews.length - 1)}
                       onOptionChange={onOptionChange}
                     />
                   ))

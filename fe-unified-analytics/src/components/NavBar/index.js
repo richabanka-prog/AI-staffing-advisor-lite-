@@ -1,5 +1,5 @@
-import React from "react";
-import { useSearchParams } from "react-router-dom";
+import React, { useState } from "react";
+import { useSearchParams, useNavigate } from "react-router-dom";
 
 import {
   NavBarContainer,
@@ -15,9 +15,9 @@ import Logo from "../common/Logo";
 import Icon from "../common/Icon";
 import SelectView from "../SelectView";
 
-import { useDeleteFilter, useEditFilter, useFetchFilters } from "../../api/filters";
-import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { useDeleteFilter, useEditFilter } from "../../api/filters";
 import { filterApiUtil } from "./helpers";
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 
 const NavBar = ({
   hierarchyData,
@@ -30,18 +30,11 @@ const NavBar = ({
   exchangeVisibility,
   setIsHamburgerMenuOpen,
   isHamburgerMenuOpen,
-  isNavbarFilterVisible
+  isNavbarFilterVisible,
+  filters,
 }) => {
   const [searchParams, setSearchParams] = useSearchParams()
-
-  const {
-    data: { data: filters = [] } = {},
-    isLoading: isFiltersLoading,
-  } = useFetchFilters({
-    ...(!!lookerFilter?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] && {
-      [LOOKER_FILTER_KEYS.DASHBOARD_ID]: lookerFilter?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] || dashboards?.[DASHBOARD_MAP.client]
-    })
-  })
+  let navigate = useNavigate()
 
   const { mutateAsync: editFilter, isLoading: isEditLoading } = useEditFilter();
   const { mutateAsync: deleteFilter, isLoading: isDeleteLoading } = useDeleteFilter();
@@ -64,13 +57,17 @@ const NavBar = ({
         setSearchParams,
         payload,
         editFilter,
-        deleteFilter
+        deleteFilter,
+        dashboards,
+        navigate
       })
       console.log({ res })
     } catch (e) {
       console.log("error in filters", e)
     }
   }
+
+  const selectedFilter = filters?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
 
   return (
     <NavBarContainer>
@@ -96,10 +93,10 @@ const NavBar = ({
         <SelectView
           views={filters}
           loadingStates={{
-            get: isFiltersLoading,
             edit: isEditLoading,
             delete: isDeleteLoading
           }}
+          selected={selectedFilter}
           onOptionChange={handleViewOptionChange}
         />
       </LogoContainer>

@@ -18,6 +18,10 @@ export const SubheaderContainer = styled.div`
   .Subheader__button {
     padding: 0 0.8rem;
   }
+
+  .Schedule_button {
+    padding: 0.0.8rem;
+  }
 `;
 
 export const TextContainer = styled.div`

@@ -26,7 +26,6 @@ const OPTIONS = [
 
 const View = ({
   view = null,
-  isLast,
   loadingStates,
   onOptionChange,
 }) => {
@@ -116,7 +115,7 @@ const View = ({
           )
         }
       </ContentContainer>
-      <OptionsContainer isLast={isLast} onClick={() => {
+      <OptionsContainer onClick={() => {
         toggleOptionsDropdown(!isOptionsDropdownOpen)
       }} >
         <Icon name="three-dots" alt="option" />
@@ -124,7 +123,6 @@ const View = ({
           isOptionsDropdownOpen && (
             <OptionsList
               ref={optionsRef}
-
               className="View__options"
               options={OPTIONS}
               onSelect={handleOptionSelect}

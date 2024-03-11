@@ -439,6 +439,7 @@ export const LOOKER_FILTER_KEYS = {
   DATE: "Date",
   DATE_PROJECTED_SPEND: "dateProjectedSpend",
   CUSTOM_DASHBOARD: "isCustomDashboard",
+  FILTER_ID: "filterId"
 };
 
 export const UNITS_CONFIG = [

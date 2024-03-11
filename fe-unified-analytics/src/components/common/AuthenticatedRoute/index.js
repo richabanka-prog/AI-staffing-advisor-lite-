@@ -12,17 +12,14 @@ const AuthenticatedRoute = ({ children }) => {
   const [isLoggedIn, toggleLoggedIn] = useState(false);
 
   useEffect(() => {
-    console.log('Start of useEffect')
     setLocalStorageFromCookies();
 
-    console.log('refreshToken', localStorage.getItem("refreshToken"))
     if (!localStorage.getItem("refreshToken")) {
-      console.log('refreshToken not available')
+      console.log('RefreshToken not available')
       logoutFromUAApp();
       return;
     }
     toggleLoggedIn(true);
-    console.log('End of useEffect')
   }, []);
 
   if (!isLoggedIn) {

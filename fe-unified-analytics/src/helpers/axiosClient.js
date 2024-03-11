@@ -73,13 +73,6 @@ export const jobLocationServiceClient = axios.create({
   },
 });
 
-export const filtersClient = axios.create({
-  baseURL: "/job-scoring-service/v1",
-  headers: {
-    accessToken: localStorage.getItem(ACCESS_TOKEN),
-  },
-});
-
 userClient.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -147,20 +140,6 @@ fnaDashboardClient.interceptors.response.use(
 );
 
 jobsClient.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    if (error.response && error.response.status === 401) {
-      refreshAndRefetchAccessToken();
-    }
-    if (error.response && error.response.status === 413) {
-      cleanupAllCookies()
-      logoutFromUAApp()
-    }
-    return Promise.reject(error);
-  }
-);
-
-filtersClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {

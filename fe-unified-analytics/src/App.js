@@ -2,6 +2,8 @@ import React from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "react-query";
 import * as Sentry from "@sentry/react";
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 import MainApp from "./components/MainApp";
 import AuthenticatedRoute from "./components/common/AuthenticatedRoute";
@@ -31,6 +33,7 @@ function App() {
           </SentryRoutes>
         </Router>
       </AuthenticatedRoute>
+      <ToastContainer />
     </QueryClientProvider>
   );
 }

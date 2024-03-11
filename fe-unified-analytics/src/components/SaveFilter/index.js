@@ -35,37 +35,20 @@ const CHECKBOX_OPTIONS = [
 
 const SaveFilters = ({
   title,
+  selection,
   onClose,
   onSubmit
 }) => {
-  let [searchParams] = useSearchParams();
   const [name, setName] = useState("")
   const [isDefault, toggleDefault] = useState(false)
 
-  const selection = (() => {
-    const filters = Object.fromEntries([...searchParams])
-    const {
-      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
-      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
-      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
-      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
-    } = filters || {};
-    return {
-      ...(!!agencyId && { agencyId }),
-      ...(!!clientId && { clientId }),
-      ...(!!campaignId && { campaignId }),
-      ...(!!jobGroupId && { jobGroupId }),
-    }
-  })()
-
-  const selectionText = Object.values(selection)?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+  const selectionText = Object.values(selection.name)?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
 
   const handleSubmit = () => {
     onSubmit({
       name,
-      value: new URLSearchParams(selection).toString(),
-      // private: false,
-      isDefault
+      value: new URLSearchParams(selection.id).toString(),
+      isDefault,
     })
   }
 

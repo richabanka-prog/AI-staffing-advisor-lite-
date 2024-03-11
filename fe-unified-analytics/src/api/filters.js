@@ -11,7 +11,7 @@ export const useFetchFilters = (params) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!localStorage.getItem("accessToken") && !!localStorage.getItem("email") && !!Object.keys(params || {}).length
+      enabled: !!localStorage.getItem("accessToken") && !!localStorage.getItem("email")
     },
   );
 }
@@ -20,9 +20,7 @@ export const useCreateFilter = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    ({ payload, params }) => (
-      createFilter(payload, params)
-    ),
+    createFilter,
     {
       onSuccess: () => {
         queryClient.invalidateQueries('filters');
@@ -35,9 +33,7 @@ export const useEditFilter = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    ({ filterId, payload, params }) => (
-      editFilter(filterId, payload, params)
-    ),
+    editFilter,
     {
       onSuccess: () => {
         queryClient.invalidateQueries('filters');
@@ -50,9 +46,7 @@ export const useDeleteFilter = () => {
   const queryClient = useQueryClient();
 
   return useMutation(
-    ({ filterId, params }) => (
-      deleteFilter(filterId, params)
-    ),
+    deleteFilter,
     {
       onSuccess: () => {
         queryClient.invalidateQueries(['filter']);
