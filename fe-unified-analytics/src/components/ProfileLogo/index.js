@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
-import { clarity } from 'react-microsoft-clarity';
+import { clarity } from "react-microsoft-clarity";
 
 import DropdownMenuItem from "../common/DropdownMenuItem";
 
@@ -41,9 +41,13 @@ const ProfileLogo = ({
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
     if (!isOpen) {
-      clarity("log","Profile Icon Clicked", {
+      console.log("clarity", clarity);
+      clarity.log("Profile Icon Clicked", {
         action: "Clicked button",
       });
+      // clarity("log","Profile Icon Clicked", {
+      //   action: "Clicked button",
+      // });
     }
   };
 
