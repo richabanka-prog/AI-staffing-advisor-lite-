@@ -34,6 +34,7 @@ export const filterApiUtil = async ({
       break
 
     case "edit":
+      console.log("in edit", payload)
       try {
         await editFilter({
           filterId: payload.filterId,

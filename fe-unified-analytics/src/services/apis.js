@@ -190,7 +190,6 @@ export const getScheduledReports = (params) => {
     headers: {
       Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
     },
-    params
   });
 }
 

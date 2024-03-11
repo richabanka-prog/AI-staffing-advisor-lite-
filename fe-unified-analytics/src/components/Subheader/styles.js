@@ -20,6 +20,10 @@ export const SubheaderContainer = styled.div`
     justify-content: center;
     align-items: center;
   }
+
+  .Schedule_button {
+    padding: 0.0.8rem;
+  }
 `;
 
 export const TextContainer = styled.div`
