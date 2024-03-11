@@ -58,7 +58,7 @@ export const ChartContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  height: 300px;
 
   .chart-container {
     position: relative;
@@ -67,18 +67,25 @@ export const ChartContainer = styled.div`
 
   ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    props.isViewMore &&
+    props.screenWidth <= DEVICE_SIZES_PX.MOBILE &&
     css`
       margin-top: 1rem;
     `}
 
   ${(props) =>
     !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    !props.isViewMore &&
+    props.screenWidth <= DEVICE_SIZES_PX.MOBILE &&
+    props.isViewMore &&
     css`
-      margin-top: 1rem;
+      height: auto;
+    `}
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth <= DEVICE_SIZES_PX.MOBILE &&
+    props.isViewMore &&
+    css`
+      height: auto;
     `}
 `;
 
@@ -121,6 +128,7 @@ export const LegendsContainer = styled.div`
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       flex-direction: column;
+      margin-left: 0;
     `}
 
   ${(props) =>
@@ -141,11 +149,25 @@ export const Legend = styled.div`
   width: 1rem;
   border-radius: 0.4rem;
   background: ${(props) => props.color};
+  min-width: 1rem;
+  max-width: 1rem;
 `;
 export const Text = styled.span`
   font-size: 0.9rem;
   font-weight: 400;
   color: #6b7280;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      word-break: break-all;
+    `}
 `;
 export const Link = styled.a`
   color: #283593;

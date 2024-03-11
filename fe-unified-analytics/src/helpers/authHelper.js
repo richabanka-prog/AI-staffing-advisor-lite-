@@ -65,8 +65,9 @@ export const logoutFromUAApp = () => {
 
 export const logoutAndInvalidate = () => {
   cleanUp();
-  const url = `${getAccountAppUrl()}/validate?redirect=${window.location.origin
-    }&productId=unifiedanalytics&invalidate=true`;
+  const url = `${getAccountAppUrl()}/validate?redirect=${
+    window.location.origin
+  }&productId=unifiedanalytics&invalidate=true`;
   window.location.href = url;
 };
 
@@ -90,10 +91,10 @@ export const saveLookerAccessToken = (token) => {
 };
 
 export const setLocalStorageFromCookies = () => {
-  console.log("setting local storage from cookies")
-  const refreshToken = getCookie("refreshToken")
-  const email = getCookie("email")
-  const identityProvider = getCookie("identityProvider")
+  console.log("setting local storage from cookies");
+  const refreshToken = getCookie("refreshToken");
+  const email = getCookie("email");
+  const identityProvider = getCookie("identityProvider");
   if (refreshToken) {
     localStorage.setItem("refreshToken", refreshToken);
   }
@@ -103,5 +104,5 @@ export const setLocalStorageFromCookies = () => {
   if (identityProvider) {
     localStorage.setItem("identityProvider", identityProvider);
   }
-  console.log('details from cookies', refreshToken, email, identityProvider)
+  console.log("details from cookies", refreshToken, email, identityProvider);
 };

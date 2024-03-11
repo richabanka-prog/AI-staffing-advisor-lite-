@@ -15,6 +15,68 @@ export const JobQualityContainer = styled.div`
     justify-content: center;
   }
 `;
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+`
+export const BetaText = styled.p`
+  color: #3D5AFE;
+  font-size: 0.9rem;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  cursor: pointer;
+  position: relative;
+
+  img {
+    margin-top: 0.1rem;
+  }
+`
+export const InfoContainer = styled.div`
+  display: initial;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  color: #252f3f;
+  font-weight: 400;
+  font-size: 0.8rem;
+  line-height: 1.5rem;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-20%);
+  left: calc(100%  + 0.9rem);
+  width: 20rem;
+  padding: 1rem 1.2rem;
+  z-index: 1;
+  cursor: default;
+  background-color: #ffffff;
+`;
+export const Arrow = styled.div`
+  display: initial;
+  position: absolute;
+  top: 20%;
+  left: calc(100%);
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #e2e8f0;
+  transform: rotateZ(90deg);
+`;
+export const Link = styled.a`
+  color: #303F9F;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 500;
+`
+export const InfoTitle = styled.h4`
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #3D4759;
+  margin-bottom: 0.3rem;
+`
 export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
@@ -33,22 +95,24 @@ export const ScoreContainer = styled.div`
   border: 1px solid #E2E6F1;
 `
 export const HeaderContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  align-items: flex-start;
 `;
 
 export const HomeButtonLink = styled.div`
   display: flex;
-  margin-bottom: 1rem;
-  margin-left: -0.3rem;
+  cursor: pointer;
 `;
 
-export const HomeButtomText = styled.div`
+export const HomeButtonText = styled.div`
   color: var(--indigo-800, #283593);
   font-size: 0.9rem;
   font-style: normal;
   font-weight: 600;
   line-height: 1.25rem;
   margin-left: 0.25rem;
-  cursor: pointer;
 `;
 export const FiltersContainer = styled.div`
   display: flex;
