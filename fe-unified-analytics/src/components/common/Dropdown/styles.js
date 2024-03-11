@@ -3,6 +3,7 @@ import styled from "styled-components";
 export const DropdownContainer = styled.div`
   position: relative;
   z-index: 1;
+  ${(props) => props.style};
 `;
 export const Button = styled.button`
   display: flex;

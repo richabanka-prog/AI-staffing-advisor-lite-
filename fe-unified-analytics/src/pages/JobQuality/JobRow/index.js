@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 import {
   JobRowContainer,
@@ -78,9 +78,9 @@ const COLUMNS = [
     }
   },
   {
-    label: "",
+    label: "Detailed view",
     keyParser: () => JOBS_BREAKDOWN_ORIGINAL_SCORE_KEY,
-    headerParser: () => "",
+    headerParser: () => <div className="Table__title">Detailed view</div>,
     cellParser: ({ cell, onExpand }) => {
       return <div className="Table__text">
         <Tooltip text={!!cell.getValue() ? "Expand job" : "Job details unavailable"}>
@@ -91,7 +91,6 @@ const COLUMNS = [
             className={`Table__link ${!cell.getValue() ? " Table__link-disabled" : " "}`}
             onClick={() => {
               if (!!cell.getValue()) {
-                console.log("clicked", cell)
                 onExpand({ ...cell.row.original })
               }
             }}
@@ -118,13 +117,15 @@ const JobRow = ({
   job,
   filters,
   type,
+  isExpanded,
+  onRowExpand,
   onGetScore,
   onExpand
 }) => {
-  const [isJobsOpen, toggleJobs] = useState(false)
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(1)
   const [searchQuery, setSearchQuery] = useState("")
+  const rowRef = useRef(null)
 
   const { title, label, score } = (() => {
     const config = JOBS_API_CONFIG.AGGREGATED[type]
@@ -142,7 +143,7 @@ const JobRow = ({
       JOBS_API_CONFIG[BREAKDOWN_TYPE][type]
     ),
     parseFilters(
-      { filters, isJobsOpen },
+      { filters, isExpanded },
       {
         ...JOBS_API_CONFIG[BREAKDOWN_TYPE][type].FIELDS,
         ...JOBS_API_CONFIG[BREAKDOWN_TYPE][type].getAdditionalFilters(job)
@@ -151,8 +152,8 @@ const JobRow = ({
   );
 
   return (
-    <JobRowContainer>
-      <RowContainer onClick={() => toggleJobs(!isJobsOpen)} isOpen={isJobsOpen}>
+    <JobRowContainer ref={rowRef}>
+      <RowContainer onClick={onRowExpand} isOpen={isExpanded}>
         <TitleContainer>
           <TitleText>{title}</TitleText>
           <LabelContainer>{label}</LabelContainer>
@@ -162,7 +163,7 @@ const JobRow = ({
           <Icon name="arrow-left" className="JobRow__arrow" />
         </ScoreContainer>
       </RowContainer>
-      <TableContainer isOpen={isJobsOpen}>
+      <TableContainer isOpen={isExpanded}>
         {
           isJobsLoading && (
             <EmptyContainer>
@@ -171,7 +172,7 @@ const JobRow = ({
           )
         }
         {
-          (!isJobsLoading && !jobs?.length && isJobsOpen) && (
+          (!isJobsLoading && !jobs?.length && isExpanded) && (
             <EmptyContainer>
               <EmptyText />
             </EmptyContainer>
@@ -193,6 +194,7 @@ const JobRow = ({
                 className="JobRow__table"
                 searchText={searchQuery}
                 page={page}
+                headerOptionsEnabled={false}
                 onPageCountChange={(pg) => {
                   setPageCount(pg)
                   setPage(1)
@@ -203,15 +205,17 @@ const JobRow = ({
                 <Pagination
                   pageCount={pageCount}
                   currentPage={page}
-                  onPageChange={setPage}
+                  onPageChange={(p) => {
+                    setPage(p)
+                    if (p === 1) {
+                      rowRef.current.parentNode.scrollTop = rowRef.current.offsetTop - rowRef.current.parentNode.offsetTop;
+                    } else {
+                      rowRef.current.parentNode.scrollTo({ top: rowRef.current.offsetTop - rowRef.current.parentNode.offsetTop, behavior: "smooth" })
+                    }
+                  }}
                 />
               </PaginationContainer>
             </>
-            // <Table
-            //   className="JobRow__table"
-            //   columns={getColumns(type)}
-            //   data={getData(jobs, onGetScore, onExpand)}
-            // />
           )
         }
       </TableContainer>

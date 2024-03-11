@@ -22,7 +22,7 @@ export const Campaign = styled.div`
   align-items: center;
   justify-content: flex-start;
   gap: 0.6rem;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: #303f9f;
   font-size: 0.9rem;
   font-weight: 500;
