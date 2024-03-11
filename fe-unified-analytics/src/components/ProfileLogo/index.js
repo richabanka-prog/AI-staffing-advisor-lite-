@@ -42,12 +42,12 @@ const ProfileLogo = ({
     setIsOpen(!isOpen);
     if (!isOpen) {
       console.log("clarity", clarity);
-      clarity.log("Profile Icon Clicked", {
+      clarity.setTag("Profile Icon Clicked", {
         action: "Clicked button",
       });
-      // clarity("log","Profile Icon Clicked", {
-      //   action: "Clicked button",
-      // });
+      window.clarity("log","Profile Icon Clicked", {
+        action: "Clicked button",
+      });
     }
   };
 
