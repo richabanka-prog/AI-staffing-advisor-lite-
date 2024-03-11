@@ -56,6 +56,10 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
             active={!location.pathname.includes(REPORTS_ROUTE)}
             title="Analytics"
           />
+          <Icon
+            name="three-dots"
+            style={{ position: "absolute", top: "37%", right: "-0.5rem" }}
+          />
           {isOpen && (
             <DropdownDiv ref={wrapperRef}>
               <DropdownTitle>Dashboard</DropdownTitle>
