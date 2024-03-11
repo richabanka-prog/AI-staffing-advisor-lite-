@@ -182,7 +182,6 @@ export const deleteFilter = ({ filterId, params }) => {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
-    params
   });
 };
 
