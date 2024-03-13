@@ -19,3 +19,11 @@ export const parseJobDetails = (job) => {
     optimisedJdInsights: job[JOBS_BREAKDOWN_OPTIMISED_INSIGHTS_KEY]
   }
 }
+
+export const getBannerPosition = (score) => {
+  if (score < 85) return `${score}%`
+  if (score >= 85 && score < 90) return `calc(${score}% - 1rem)`
+  if (score >= 90 && score <= 95) return `calc(${score}% - 8rem)`
+  if (score > 95 && score <= 98) return `calc(${score}% - 10rem)`
+  return `calc(${score}% - 12rem)`
+}

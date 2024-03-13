@@ -15,7 +15,7 @@ const OPTIONS = [
 
 const Dimension = ({
   data,
-  filter,
+  filters,
   index,
   onFilterChange
 }) => {
@@ -24,50 +24,49 @@ const Dimension = ({
 
   const handleSelect = (option) => {
     onFilterChange({
-      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: data.jobGroupId,
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: data.entityId,
       type: option.title
     });
     toggleDropdown(false)
   }
 
+  const onDimensionClick = () => {
+    if (!!filters?.level.toLocaleLowerCase().includes("jobgroup")) {
+      toggleDropdown(!isDropdownOpen)
+      return
+    }
+    if (onFilterChange) {
+      if (!!filters?.level.toLocaleLowerCase().includes("client")) {
+        onFilterChange({
+          [LOOKER_FILTER_KEYS.CLIENT_ID]: data.entityId,
+        })
+      }
+      if (!!filters?.level.toLocaleLowerCase().includes("campaign")) {
+        onFilterChange({
+          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.entityId,
+        })
+      }
+    }
+  }
+
+  const isActive = (() => {
+    if (filters?.level.toLocaleLowerCase().includes("client") && (data.entityId === filters?.clientId)) return false
+    if (filters?.level.toLocaleLowerCase().includes("campaign") && (data.entityId === filters?.campaignId)) return false
+    if (filters?.level.toLocaleLowerCase().includes("jobgroup") && (data.entityId === filters?.jobgroupId)) return false
+    return true
+  })()
+
   useOnClickOutside(optionsRef, () => {
     toggleDropdown(false)
   });
 
-  if (!filter || !data) return null
+  if (!filters || !data) return null
 
   return (
     <DimensionContainer>
       <Campaign
-        active={
-          !!filter
-            .toLocaleLowerCase()
-            .includes("campaign") ||
-          !!filter
-            .toLocaleLowerCase()
-            .includes("job group")
-        }
-        onClick={() => {
-          if (
-            onFilterChange &&
-            !!filter
-              .toLocaleLowerCase()
-              .includes("campaign")
-          ) {
-            onFilterChange({
-              [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.campaignId,
-            });
-            return;
-          }
-          if (
-            onFilterChange &&
-            !!filter
-              .toLocaleLowerCase()
-              .includes("job group")
-          ) {
-            toggleDropdown(!isDropdownOpen)
-          }
-        }}
+        active={isActive}
+        onClick={onDimensionClick}
       >
         <Bullet type={data.status === "A" ? "success" : "info"} />
         {data.name}
@@ -79,7 +78,6 @@ const Dimension = ({
             ref={optionsRef}
             className={`Options__position ${index >= 7 ? " Options__position_end" : ""}`}
             onSelect={handleSelect}
-            red
           />
         )
       }

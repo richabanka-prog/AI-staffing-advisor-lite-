@@ -36,7 +36,6 @@ export const buildPayload = (filters, config) => {
       [filterMap.JOB_GROUP_ID]: filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
     },
     "fill_fields": null,
-    "limit": "100",
     "sorts": [],
     "column_limit": "100",
     "total": false,

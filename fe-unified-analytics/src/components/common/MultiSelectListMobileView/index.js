@@ -95,8 +95,6 @@ const MultiSelectListMobileView = ({
     }
   }, [options]);
 
-  console.log("options value", options, value);
-
   return (
     <MultiselectContainer>
       <SearchBox

@@ -25,13 +25,6 @@ import { parseMetrics, constructChartOptions, isNonJoveoNull } from "./helpers";
 import { getCurrencyKey } from "../../utils/helpers";
 import { DASHBOARD_MAP, DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
-const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-  left: "0",
-  maxHeight: "50vh",
-  minWidth: "10rem",
-  overflow: "hidden scroll",
-};
-
 const CUSTOM_OPTION_STYLE = {
   minWidth: "10rem",
   maxWidth: "14rem",
@@ -53,6 +46,16 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
   const [filter, setFilter] = useState(null);
   const [isViewMoreDisabled, toggleViewMoreDisabled] = useState(false);
   const [isInfoOpen, toggleInfo] = useState(false);
+
+  const CUSTOM_OPTIONS_CONTAINER_STYLE = {
+    left: "0",
+    maxHeight: "50vh",
+    minWidth: "10rem",
+    overflow: "hidden scroll",
+    ...(uiConfig && uiConfig?.width < DEVICE_SIZES_PX.MOBILE && ({
+      width: '100%'
+    }))
+  };
 
   const chartData = useMemo(() => {
     if (!!data?.length && !!filter) {
@@ -152,7 +155,7 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
             >
               {isInfoOpen && (
                 <>
-                  <InfoContainer>
+                  <InfoContainer screenWidth={uiConfig?.width}>
                     {VIEW_MORE_DISABLED_TEXT[0]}
                     <strong>{VIEW_MORE_DISABLED_TEXT[1]}</strong>
                     {VIEW_MORE_DISABLED_TEXT[2]}

@@ -58,6 +58,7 @@ export const TableContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  overflow: clip;
 
   thead, tr, th {
     position: static !important;
@@ -104,11 +105,11 @@ export const TableContainer = styled.div`
   }
   .Table__link-disabled {
     cursor: not-allowed;
-    opacity: 0.5;
+    opacity: 0.3;
     transition: none;
 
     &:hover, &:active {
-      opacity: 0.5; 
+      opacity: 0.3; 
     }
   }
 

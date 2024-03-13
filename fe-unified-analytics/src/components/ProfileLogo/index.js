@@ -39,6 +39,10 @@ const ProfileLogo = ({
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
+    if (!isOpen && !!window.clarity) {
+      window.clarity("event", "Profile Icon Clicked");
+      window.clarity("set","Profile Icon Clicked", "Profile")
+    }
   };
 
   const handleLogout = () => {
@@ -201,7 +205,6 @@ const ProfileLogo = ({
       primaryCurrency !== CURRENCY_KEYS.DOLLAR &&
       !params[LOOKER_FILTER_KEYS.CURRENCY_RATE]
     ) {
-      console.log("Setting primary currency", primaryCurrency);
       setSearchParams({
         ...params,
         [LOOKER_FILTER_KEYS.CURRENCY_RATE]: primaryCurrency,
