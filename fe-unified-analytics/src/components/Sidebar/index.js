@@ -58,6 +58,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
           />
           <Icon
             name="three-dots"
+            onClick={handleToggle}
             style={{ position: "absolute", top: "37%", right: "-0.5rem" }}
           />
           {isOpen && (
