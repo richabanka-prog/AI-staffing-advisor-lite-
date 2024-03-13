@@ -41,7 +41,7 @@ export const DropdownDiv = styled.div`
 
 export const DropdownTitle = styled.p`
   color: var(--Neutral-600, #6a7185);
-  font-size: 1.25rem;
+  font-size: 0.9rem;
   font-weight: 500;
   line-height: 1.25rem;
   margin: 0.75rem 1rem;
@@ -53,7 +53,7 @@ export const Separator = styled.div`
 `;
 
 export const DashboardDiv = styled.div`
-  font-size: 1.25rem;
+  font-size: 0.9rem;
   font-weight: 500;
   line-height: 1.25rem;
   margin: 0.75rem 1rem;
