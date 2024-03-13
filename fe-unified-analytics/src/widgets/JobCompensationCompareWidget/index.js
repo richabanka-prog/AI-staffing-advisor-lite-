@@ -13,6 +13,8 @@ import { constructChartOptions, ENTITY_PLURAL } from "./helpers";
 
 import Title from "../../components/common/Title";
 import EmptyText from "../../components/common/EmptyText";
+import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
+import { chunkArray } from "../../utils/helpers";
 
 const getTitle = (config, filters) => {
   let title = config.title;
@@ -27,12 +29,15 @@ const JobCompensationCompareWidget = ({
   data: jobCompensationCompareData,
   config,
   filters,
-  uiConfig
+  uiConfig,
 }) => {
-  
   const chartOptions = useMemo(() => {
     if (!!jobCompensationCompareData?.length) {
-      const options = constructChartOptions(jobCompensationCompareData, config, uiConfig);
+      const options = constructChartOptions(
+        jobCompensationCompareData,
+        config,
+        uiConfig
+      );
       return options;
     }
     return null;
@@ -43,9 +48,13 @@ const JobCompensationCompareWidget = ({
       <HeaderContainer>
         {config?.showTitle && <Title text={getTitle(config, filters)} />}
         {!!chartOptions && (
-          <SubText>
-            Job compensation variations across {ENTITY_PLURAL[filters.entity]},
-            revealing salary trends and potential inequalities.
+          <SubText screenWidth={uiConfig?.width}>
+            {uiConfig?.width <= DEVICE_SIZES_PX.MOBILE
+              ? "Job quality across categories, revealing potential inequalities"
+              : `Job compensation variations across ${
+                  ENTITY_PLURAL[filters.entity]
+                },
+            revealing salary trends and potential inequalities.`}
           </SubText>
         )}
       </HeaderContainer>
@@ -55,29 +64,26 @@ const JobCompensationCompareWidget = ({
         </EmptyContainer>
       )}
       {!!chartOptions && (
-        <HighchartsReact highcharts={Highcharts} options={chartOptions} immutable />
+        <HighchartsReact
+          highcharts={Highcharts}
+          options={chartOptions}
+          immutable
+        />
       )}
       {!!chartOptions && (
         <LegendsContainer screenWidth={uiConfig?.width}>
-          {config?.dataColumns.map(({ name, color }) => (
-            <span className="legend-div">
-              <span
-                style={{ backgroundColor: color }}
-                className="legend-color-span"
-              ></span>
-              <span
-                className="legend-text"
-                style={{
-                  marginLeft: "0.5rem",
-                  color: "var(--gray-600, #475467)",
-                  fontSize: "1rem",
-                  fontStyle: "normal",
-                  fontWeight: "400",
-                }}
-              >
-                {name}
-              </span>
-            </span>
+          {chunkArray(config?.dataColumns, 2).map((row, rowIndex) => (
+            <div key={rowIndex} className="legend-row">
+              {row.map(({ name, color }) => (
+                <span className="legend-div" key={name}>
+                  <span
+                    style={{ backgroundColor: color }}
+                    className="legend-color-span"
+                  ></span>
+                  <span className="legend-text">{name}</span>
+                </span>
+              ))}
+            </div>
           ))}
         </LegendsContainer>
       )}

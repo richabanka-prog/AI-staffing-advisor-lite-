@@ -1,15 +1,21 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
 import {
   JobQualityContainer,
   HeaderContainer,
   HomeButtonLink,
-  HomeButtomText,
+  HomeButtonText,
   FiltersContainer,
   GroupFilter,
   ContentContainer,
-  ScoreContainer
+  ScoreContainer,
+  BetaText,
+  TitleContainer,
+  InfoContainer,
+  Arrow,
+  Link,
+  InfoTitle
 } from "./styles";
 
 import Icon from "../../components/common/Icon";
@@ -22,6 +28,7 @@ import Modal from "../../components/common/Modal";
 import Dialog from "../../components/common/Dialog";
 import JobOptimisation from "./JobOptimisation";
 import GroupDropdown from "./GroupDropdown";
+import ScoreModal from "./ScoreModal";
 
 import { JOB_QUALITY_CONFIG } from "../../constants/config/JobQuality";
 import {
@@ -46,14 +53,18 @@ import {
   parseJobScore
 } from "./helpers";
 import {
-  LOOKER_FILTER_INITIAL_VALUES
+  LOOKER_FILTER_INITIAL_VALUES,
+  LOOKER_FILTER_KEYS,
+  UNIFIED_ANALYTICS_FEEDBACK_EMAIL
 } from "../../constants/AppConstants";
-import ScoreModal from "./ScoreModal";
+import useOnClickOutside from "../../utils/useOnClickOutside";
 
 const GROUP_OPTIONS = [
   { id: 1, label: JOBGROUP_GROUP },
   { id: 2, label: CAMPAIGN_GROUP }
 ]
+
+const BETA_TEXT = ["We are improving the way to score jobs quality. If you have any feedback to share, ", "Click here"]
 
 const JobQuality = () => {
   let navigate = useNavigate();
@@ -65,6 +76,8 @@ const JobQuality = () => {
   const [expandedJob, setExpandedJob] = useState(null)
   const [isGetScoreExpanded, toggleGetScore] = useState(false)
   const [scoreJob, setScoreJob] = useState(null)
+  const [isBetaPopupExpanded, toggleBetaPopup] = useState(false)
+  const popupRef = useRef(null)
 
   const filters = useMemo(() => {
     const params = Object.fromEntries([...searchParams])
@@ -137,32 +150,64 @@ const JobQuality = () => {
 
   const searchColumn = groupFilter === JOBGROUP_GROUP ? JOB_AGGREGATED_JOBGROUP_FIELD : JOB_AGGREGATED_CAMPAIGN_FIELD
 
+  useEffect(() => {
+    const params = Object.fromEntries([...searchParams]);
+    const {
+      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
+    } = params || {};
+    if (!(agencyId && clientId)) {
+      handleNavigateToHome()
+    }
+  }, [searchParams])
+
+  useOnClickOutside(popupRef, () => {
+    toggleBetaPopup(false)
+  })
+
   return (
     <JobQualityContainer>
       <ContentContainer>
         <HeaderContainer>
-          <HomeButtonLink>
+          <HomeButtonLink onClick={handleNavigateToHome}>
             <Icon
               name="arrow-circle-left"
-              onClick={handleNavigateToHome}
               style={{ cursor: "pointer" }}
             />{" "}
-            <HomeButtomText onClick={handleNavigateToHome}>Home</HomeButtomText>
+            <HomeButtonText >Home</HomeButtonText>
           </HomeButtonLink>
-          <Title
-            text={"Quality of jobs"}
-            styles={{
-              color: "var(--gray-900, #101828)",
-              fontSize: "1.25rem",
-              fontStyle: "normal",
-              fontWeight: 600,
-              lineHeight: "2.25rem",
-            }}
-          />
+          <TitleContainer>
+            <Title
+              text={"Quality of jobs"}
+              styles={{
+                color: "var(--gray-900, #101828)",
+                fontSize: "1.25rem",
+                fontStyle: "normal",
+                fontWeight: 600,
+                lineHeight: "2.25rem",
+              }}
+            />
+            <BetaText onClick={() => toggleBetaPopup(!isBetaPopupExpanded)}>
+              beta
+              <Icon name="info" alt="info" />
+              {
+                isBetaPopupExpanded && (
+                  <div ref={popupRef}>
+                    <InfoContainer>
+                      <InfoTitle>Beta feature</InfoTitle>
+                      {BETA_TEXT[0]}
+                      <Link href={`mailto:${UNIFIED_ANALYTICS_FEEDBACK_EMAIL}`}>{BETA_TEXT[1]}</Link>
+                    </InfoContainer>
+                    <Arrow />
+                  </div>
+                )
+              }
+            </BetaText>
+          </TitleContainer>
         </HeaderContainer>
         <FiltersContainer>
           <SearchBox
-            placeholder="Search by jobgroup, campaigns"
+            placeholder={`Search ${groupFilter.toLocaleLowerCase()}`}
             value={searchQuery}
             className="Job-quality__SearchBox"
             onChange={setSearchQuery}
@@ -199,7 +244,7 @@ const JobQuality = () => {
       </ContentContainer>
       <ScoreContainer>
         <JobQualityWidget
-          config={{ ...JOB_QUALITY_CONFIG, showTitle: false, viewMore: false }}
+          config={{ ...JOB_QUALITY_CONFIG, showTitle: false, viewMore: false, showSubtitle: true }}
           data={parseJobScore(jobScore)}
           isLoading={isJobsScoreLoading}
         />

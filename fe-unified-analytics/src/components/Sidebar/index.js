@@ -47,7 +47,45 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
 
   return (
     <SidebarContainer>
-      <LinkContainer>
+      {dashboardList?.length > 1 ? (
+        <LinkContainer>
+          <NavButton
+            img="dashboard"
+            activeImg="dashboard-active"
+            onClick={handleToggle}
+            active={!location.pathname.includes(REPORTS_ROUTE)}
+            title="Analytics"
+          />
+          <Icon
+            name="three-dots"
+            onClick={handleToggle}
+            style={{ position: "absolute", top: "37%", right: "-0.5rem" }}
+          />
+          {isOpen && (
+            <DropdownDiv ref={wrapperRef}>
+              <DropdownTitle>Dashboard</DropdownTitle>
+              <Separator />
+              {dashboardList.map((dashboardObj) => (
+                <DashboardDiv
+                  selected={dashboardObj.isActive}
+                  onClick={() => handleDashboardUpdate(dashboardObj?.id)}
+                >
+                  <Icon
+                    name={
+                      dashboardObj.iconName
+                        ? dashboardObj.iconName
+                        : "custom-dashboard"
+                    }
+                  />
+                  <DashboardName selected={dashboardObj.isActive}>
+                    {dashboardObj.name}
+                  </DashboardName>
+                </DashboardDiv>
+              ))}
+            </DropdownDiv>
+          )}
+        </LinkContainer>
+      ) : (
         <Link to={{ pathname: "/", search: queryParams }}>
           <NavButton
             img="dashboard"
@@ -57,42 +95,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
             onClick={() => {}}
           />
         </Link>
-        <Icon
-          name={"three-dots"}
-          onClick={handleToggle}
-          style={{
-            position: "absolute",
-            right: "-30%",
-            top: "1.3rem",
-            transform: "translate(-50%, -50%)",
-            display: 'none'
-          }}
-          alt="nav"
-        />
-        {isOpen && (
-          <DropdownDiv ref={wrapperRef}>
-            <DropdownTitle>Dashboard</DropdownTitle>
-            <Separator />
-            {dashboardList.map((dashboardObj) => (
-              <DashboardDiv
-                selected={dashboardObj.isActive}
-                onClick={() => handleDashboardUpdate(dashboardObj?.id)}
-              >
-                <Icon
-                  name={
-                    dashboardObj.iconName
-                      ? dashboardObj.iconName
-                      : "custom-dashboard"
-                  }
-                />
-                <DashboardName selected={true}>
-                  {dashboardObj.name}
-                </DashboardName>
-              </DashboardDiv>
-            ))}
-          </DropdownDiv>
-        )}
-      </LinkContainer>
+      )}
       <Link to={{ pathname: REPORTS_ROUTE, search: queryParams }}>
         <NavButton
           img="report"
@@ -102,9 +105,6 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
           onClick={() => {}}
         />
       </Link>
-      {/* <NavButton>
-          <Icon name="users" alt="users" />
-      </NavButton> */}
     </SidebarContainer>
   );
 };

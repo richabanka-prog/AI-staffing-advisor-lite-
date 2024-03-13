@@ -91,32 +91,32 @@ export const constructTimeChart = (
       return {
         align:
           (!config?.viewMore &&
-            !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.MOBILE) ||
-          (config?.viewMore &&
             !(
               !!uiConfig &&
               !!uiConfig.width &&
               uiConfig.width < DEVICE_SIZES_PX.MOBILE
-            ))
+            )) ||
+          (config?.viewMore &&
+            !!uiConfig &&
+            !!uiConfig.width &&
+            uiConfig.width < DEVICE_SIZES_PX.MOBILE)
             ? "center"
             : "left",
-        x: -30,
+        x: 10,
       };
     }
     return {
       align:
         (!config?.viewMore &&
-          !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE) ||
-        (config?.viewMore &&
           !(
             !!uiConfig &&
             !!uiConfig.width &&
             uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ))
+          )) ||
+        (config?.viewMore &&
+          !!uiConfig &&
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE)
           ? "center"
           : "left",
     };
@@ -144,8 +144,8 @@ export const constructTimeChart = (
       spacing:
         !!uiConfig &&
         !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.TABLET
-          ? [10, 32, 0, 32]
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          ? [10, 10, 0, 10]
           : [32, 32, 0, 32],
       marginBottom: 100,
     },
