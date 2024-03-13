@@ -41,8 +41,8 @@ export const DropdownDiv = styled.div`
 
 export const DropdownTitle = styled.p`
   color: var(--Neutral-600, #6a7185);
-  font-size: 1rem;
-  font-weight: 400;
+  font-size: 1.25rem;
+  font-weight: 500;
   line-height: 1.25rem;
   margin: 0.75rem 1rem;
 `;
@@ -53,8 +53,8 @@ export const Separator = styled.div`
 `;
 
 export const DashboardDiv = styled.div`
-  font-size: 1rem;
-  font-weight: 400;
+  font-size: 1.25rem;
+  font-weight: 500;
   line-height: 1.25rem;
   margin: 0.75rem 1rem;
   display: flex;
@@ -75,9 +75,9 @@ export const DashboardName = styled.span`
     props.selected
       ? "var(--Neutral-800, #373F50)"
       : "var(--Neutral-600, #6A7185)"};
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-style: normal;
-  font-weight: ${(props) => (props.selected ? 500 : 400)};
+  font-weight: 500;
   line-height: 1.25rem;
   margin-left: 0.5rem;
 `;

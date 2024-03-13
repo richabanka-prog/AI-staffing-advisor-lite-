@@ -99,7 +99,6 @@ export const setLocalStorageFromCookies = () => {
     localStorage.setItem("refreshToken", refreshToken);
   }
   if (email) {
-    window.clarity("consent");
     localStorage.setItem("email", email);
   }
   if (identityProvider) {
