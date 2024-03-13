@@ -12,8 +12,7 @@ const NavButton = ({
   onClick
 }) => {
   return (
-
-    <NavButtonContainer onClick={onClick} active={active}>
+    <NavButtonContainer onClick={onClick}>
       <Tooltip text={title}>
         <Icon name={active ? activeImg : img} alt="nav" />
       </Tooltip>
