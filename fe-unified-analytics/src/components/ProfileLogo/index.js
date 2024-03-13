@@ -39,15 +39,9 @@ const ProfileLogo = ({
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
-    if (!isOpen) {
-      clarity("consent");
-      clarity("set","Profile Icon Clicked", {
-        action: "Clicked button",
-      });
-
-      clarity("log","Profile Icon Clicked", {
-        action: "Clicked button",
-      });
+    if (!isOpen && !!window.clarity) {
+      window.clarity("event", "Profile Icon Clicked");
+      window.clarity("set","Profile Icon Clicked", "Profile")
     }
   };
 
