@@ -227,7 +227,7 @@ const PerformanceMetrics = ({
       filters?.date?.includes("this month") ||
       DATE_OPTIONS.find(
         (item) => item.key === "this month"
-      ).getDateFilterStringTillEnd() === filters?.date
+      ).getDateFilterString() === filters?.date
     ) {
       return cols.map((item, index) =>
         index !== 0 ? (
