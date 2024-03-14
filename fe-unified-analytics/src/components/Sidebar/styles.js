@@ -46,6 +46,7 @@ export const DropdownTitle = styled.p`
   font-weight: 500;
   line-height: 1.25rem;
   margin: 0.75rem 1rem;
+  cursor: auto;
 `;
 
 export const Separator = styled.div`
@@ -64,10 +65,10 @@ export const DashboardDiv = styled.div`
   background-color: ${(props) => (props.selected ? "#DFE4FF" : "#FFFFFF")};
   padding: 0.5rem 0.75rem;
   margin: 0.5rem;
-  border-radius: ${(props) => (props.selected ? "0.25rem" : "0")};
+  border-radius: 0.25rem;
 
   &:hover {
-    background-color: ${(props) => (props.selected ? "#DFE4FF" : "F8F8F8")};
+    background-color: ${(props) => (props.selected ? "#DFE4FF" : "#EDF2F7")};
   }
 `;
 

@@ -20,7 +20,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
   const location = useLocation();
   let [searchParams] = useSearchParams();
 
-  const [isHovered, setIsHovered] = useState(false);
+  const [isHovered, setIsHovered] = useState(true);
   const wrapperRef = useRef(null);
 
   const queryParams = useMemo(() => {
@@ -56,7 +56,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
           />
           <Icon
             name="three-dots"
-            style={{ position: "absolute", top: "50%", right: "10%" }}
+            style={{ position: "absolute", top: "52%", right: "13%" }}
           />
           {isHovered && (
             <DropdownDiv ref={wrapperRef}>
