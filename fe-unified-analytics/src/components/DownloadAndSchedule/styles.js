@@ -1,4 +1,6 @@
 import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
+import { TooltipContainer } from "../common/Tooltip/styles";
 
 export const DownloadAndScheduleContainer = styled.div`
   background-color: #FFFFFF;
@@ -10,6 +12,10 @@ export const DownloadAndScheduleContainer = styled.div`
   max-width: 35vw;
   padding: 1.2rem;
   gap: 1rem;
+
+  @media screen and ${devices.mobile} {
+    max-width: 100%;
+  }
 `
 export const Header = styled.div`
   font-size: 1.1rem;
@@ -34,6 +40,14 @@ export const InputContainer = styled.div`
   flex-direction: column;
   gap: 0.3rem;
   flex: 1;
+
+  .DownloadSchedule__dropdown {
+    z-index: auto;
+  }
+`
+export const FrequencyContainer = styled.div`
+  display: flex;
+  gap: 1rem;
 `
 export const Inputs = styled.div`
   display: flex;
@@ -47,7 +61,7 @@ export const Selections = styled.div`
   gap: 1rem;
   height: ${props => props.visible ? "100%" : 0};
   transition: height 0.3s ease-in;
-  overflow-y: hidden;
+  overflow: ${props => props.visible ? "visible" : "hidden"};
 `
 export const Label = styled.div`
   font-size: 0.9rem;
@@ -58,6 +72,26 @@ export const Footer = styled.div`
   display: flex;
   justify-content: flex-end;
   gap: 1rem;
+
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .loading-svg {
+
+    img {
+      animation: rotate 3s linear infinite;
+    }
+  }
+
+  ${TooltipContainer} {
+    width: auto;
+  }
 `
 export const TextBox = styled.div`
   border: 1px solid #E2E8F0;

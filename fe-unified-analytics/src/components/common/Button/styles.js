@@ -13,6 +13,9 @@ export const ButtonContainer = styled.button`
     props.type === "submit" ? "#283593" : props.type === "active" ? "#E2E6F1" : "#FFFFFF"};
   cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
   opacity: ${props => props.disabled ? 0.5 : 1};
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
 
   &:hover {
     box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.26);

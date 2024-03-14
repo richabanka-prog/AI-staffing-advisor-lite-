@@ -5,6 +5,8 @@ import {
   SubheaderContainer,
   TextContainer,
   DatepickerContainer,
+  OptionsContainer,
+  Buttons,
 } from "./styles";
 
 import Datepicker from "../common/Datepicker";
@@ -15,10 +17,11 @@ import DownloadAndSchedule from "../DownloadAndSchedule";
 import SaveFilters from "../SaveFilter";
 import { alert } from "../common/Toast";
 
-import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { DASHBOARD_MAP, DEVICE_SIZES_PX, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { useScheduleReport } from "../../api/reports";
 import { searchHierarchyData } from "../MainApp/helpers";
 import { useCreateFilter } from "../../api/filters";
+import BottomModal from "../common/BottomModal";
 
 const SUBTITLE = "Track, manage and forecast your campaign performance"
 const SAVE_FILTER_TITLE = "Save as new"
@@ -38,8 +41,8 @@ const Subheader = ({
   const [isSaveFiltersModalOpen, toggleSaveFiltersModal] = useState(false)
   const [saveFiltersTitle, setSaveFiltersTitle] = useState("")
 
-  const { mutateAsync: createFilter } = useCreateFilter();
-  const { mutateAsync: scheduleReport } = useScheduleReport();
+  const { mutateAsync: createFilter, isLoading: isCreateFilterLoading } = useCreateFilter();
+  const { mutateAsync: scheduleReport, isLoading: isScheduleLoading } = useScheduleReport();
 
   const handleSaveFilter = async (payload) => {
     try {
@@ -63,21 +66,24 @@ const Subheader = ({
   const handleDownloadAndSchedule = async (payload) => {
     try {
       if (!!payload) {
-        let { isSchedule, ...body } = payload
+        let { isSchedule, once, ...body } = payload
         if (isSchedule) {
-          const dashboardId = Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.DASHBOARD_ID];
-          body = { ...body, dashboardId }
+          const lookml_dashboard_id = Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.DASHBOARD_ID];
+          body = { ...body, lookml_dashboard_id }
         }
-        console.log("payload in download subheader", payload)
-
-        await scheduleReport(body)
+        await scheduleReport({ payload: body, type: once ? "once" : "" })
+        alert("Report scheduled successfully")
+        toggleScheduleModal(false)
       }
     } catch (e) {
       console.log("Error when scheduling", e)
+      alert("Report schedule failed", "error")
     }
   }
 
   const selection = searchHierarchyData(hierarchyData, Object.fromEntries([...searchParams]))
+
+  const isMobile = window.innerWidth <= DEVICE_SIZES_PX.MOBILE
 
   if (!name) {
     return null;
@@ -92,70 +98,93 @@ const Subheader = ({
         </span>
         <p>{SUBTITLE}</p>
       </TextContainer>
-      <DatepickerContainer>
-        {
-          viewMode === "update" && (
-            <Button
-              text="Save changes"
-              className="Subheader__button"
-              onClick={() => {
-                setSaveFiltersTitle(UPDATE_FILTER_TITLE)
-                toggleSaveFiltersModal(true)
-              }}
-            />
-          )
-        }
-        {
-          !!viewMode && (
-            <Button
-              text="Save as new"
-              className="Subheader__button"
-              onClick={() => {
-                setSaveFiltersTitle(SAVE_FILTER_TITLE)
-                toggleSaveFiltersModal(true)
-              }}
-            />
-          )
-        }
-        <Datepicker
-          selected={selectedDate}
-          disabled={datePickerDisabled}
-          className="MainPage__Datepicker"
-          onChange={onDateChange}
-        />
-        <Button
-          text="Schedule report"
-          type="submit"
-          className="Schedule_button"
-          onClick={() => {
-            toggleScheduleModal(true)
-          }}
-        />
-      </DatepickerContainer>
+      <OptionsContainer>
+        <Buttons>
+          {
+            viewMode === "update" && (
+              <Button
+                text="Save changes"
+                className="Subheader__button"
+                onClick={() => {
+                  setSaveFiltersTitle(UPDATE_FILTER_TITLE)
+                  toggleSaveFiltersModal(true)
+                }}
+              />
+            )
+          }
+          {
+            !!viewMode && (
+              <Button
+                text="Save as new"
+                className="Subheader__button"
+                onClick={() => {
+                  setSaveFiltersTitle(SAVE_FILTER_TITLE)
+                  toggleSaveFiltersModal(true)
+                }}
+              />
+            )
+          }
+          <Button
+            text="Schedule report"
+            type="submit"
+            className="Subheader__button"
+            onClick={() => {
+              toggleScheduleModal(true)
+            }}
+          />
+        </Buttons>
+        <DatepickerContainer>
+          <Datepicker
+            selected={selectedDate}
+            disabled={datePickerDisabled}
+            className="MainPage__Datepicker"
+            onChange={onDateChange}
+          />
+        </DatepickerContainer>
+      </OptionsContainer>
       {
         isSaveFiltersModalOpen && (
-          <Modal position="center" className="SaveFilterModal" onClose={() => toggleSaveFiltersModal(false)}>
+          isMobile ? <BottomModal isOpen onClose={() => toggleSaveFiltersModal(false)} style={{ height: "auto" }}>
             <SaveFilters
               title={saveFiltersTitle}
               selection={selection}
+              isLoading={isCreateFilterLoading}
               onSubmit={handleSaveFilter}
               onClose={() => toggleSaveFiltersModal(false)}
             />
-          </Modal>
+          </BottomModal> :
+            <Modal position="center" className="SaveFilterModal" onClose={() => toggleSaveFiltersModal(false)}>
+              <SaveFilters
+                title={saveFiltersTitle}
+                selection={selection}
+                isLoading={isCreateFilterLoading}
+                onSubmit={handleSaveFilter}
+                onClose={() => toggleSaveFiltersModal(false)}
+              />
+            </Modal>
         )
       }
       {
         isScheduleModalOpen && (
-          <Modal position="center" className="SaveFilterModal" onClose={() => toggleScheduleModal(false)}>
+          isMobile ? <BottomModal isOpen onClose={() => toggleScheduleModal(false)} style={{ height: "auto" }}>
             <DownloadAndSchedule
               selection={selection}
+              isLoading={isScheduleLoading}
               onClose={() => toggleScheduleModal(false)}
               onSubmit={handleDownloadAndSchedule}
             />
-          </Modal>
+          </BottomModal> :
+            <Modal position="center" className="SaveFilterModal" onClose={() => toggleScheduleModal(false)}>
+              <DownloadAndSchedule
+                selection={selection}
+                isLoading={isScheduleLoading}
+                onClose={() => toggleScheduleModal(false)}
+                onSubmit={handleDownloadAndSchedule}
+              />
+            </Modal>
         )
       }
-    </SubheaderContainer>
+    </SubheaderContainer >
   );
 };
 

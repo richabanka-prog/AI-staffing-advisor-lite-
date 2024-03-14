@@ -1,23 +1,10 @@
 import styled from "styled-components";
 
-export const SelectViewContainer = styled.div`
-  position: relative;
-`
-export const LabelContainer = styled.div`
-  background: #314874;
-  border-radius: 1rem;
-  padding: 0.4rem 0.6rem;
-  cursor: pointer;
-  color: #FFFFFF;
-  font-size: 0.8rem;
-  font-weight: 400;
+export const ViewSelectionContainer = styled.div`
   display: flex;
-  align-items: center;
-  gap: 0.6rem;
-
-  .SelectView__arrow {
-    transform: ${props => props.isOpen ? "rotate(90deg)" : "rotate(270deg)"};
-  }
+  flex-direction: column;
+  min-width: 40vw;
+  gap: 1rem;
 `
 export const ContentContainer = styled.div`
   position: absolute;

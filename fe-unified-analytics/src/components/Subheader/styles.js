@@ -14,14 +14,6 @@ export const SubheaderContainer = styled.div`
     display: block;
     padding: 1rem 0.2rem 0.5rem 1rem;
   }
-
-  .Subheader__button {
-    padding: 0 0.8rem;
-  }
-
-  .Schedule_button {
-    padding: 0.0.8rem;
-  }
 `;
 
 export const TextContainer = styled.div`
@@ -42,11 +34,24 @@ export const TextContainer = styled.div`
     margin: 2px 0 0 0;
   }
 `;
-
-export const DatepickerContainer = styled.div`
+export const OptionsContainer = styled.div`
   display: flex;
   gap: 1rem;
 
+  @media screen and ${devices.mobile} {
+    flex-direction: column-reverse;
+  }
+`
+export const Buttons = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+
+  .Subheader__button {
+    padding: 0.5rem 0.8rem;
+  }
+`
+export const DatepickerContainer = styled.div`
   .MainPage__Datepicker {
     @media screen and ${devices.mobileSmall} {
       display: flex;

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 
 import {
@@ -13,11 +13,9 @@ import ProfileLogo from "../ProfileLogo";
 import NavBarFilter from "../NavBarFilter";
 import Logo from "../common/Logo";
 import Icon from "../common/Icon";
-import SelectView from "../SelectView";
 
 import { useDeleteFilter, useEditFilter } from "../../api/filters";
 import { filterApiUtil } from "./helpers";
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 
 const NavBar = ({
   hierarchyData,
@@ -51,7 +49,7 @@ const NavBar = ({
 
   const handleViewOptionChange = async (opt, payload) => {
     try {
-      const res = await filterApiUtil({
+      await filterApiUtil({
         option: opt,
         searchParams,
         setSearchParams,
@@ -61,13 +59,10 @@ const NavBar = ({
         dashboards,
         navigate
       })
-      console.log({ res })
     } catch (e) {
       console.log("error in filters", e)
     }
   }
-
-  const selectedFilter = filters?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
 
   return (
     <NavBarContainer>
@@ -90,15 +85,6 @@ const NavBar = ({
         </HamburgerMenuContainer>
         <Logo name="ua" />
         <Title>Analytics</Title>
-        <SelectView
-          views={filters}
-          loadingStates={{
-            edit: isEditLoading,
-            delete: isDeleteLoading
-          }}
-          selected={selectedFilter}
-          onOptionChange={handleViewOptionChange}
-        />
       </LogoContainer>
       {!!isNavbarFilterVisible ? (
         <NavBarFilter
@@ -106,6 +92,12 @@ const NavBar = ({
           lookerFilter={lookerFilter}
           dashboards={dashboards}
           exchangeVisibility={exchangeVisibility}
+          views={filters}
+          loadingStates={{
+            edit: isEditLoading,
+            delete: isDeleteLoading
+          }}
+          onFilterChange={handleViewOptionChange}
         />
       ) : null}
       {!!username ? (

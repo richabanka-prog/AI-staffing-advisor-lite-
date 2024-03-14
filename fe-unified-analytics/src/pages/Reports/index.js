@@ -38,7 +38,8 @@ import {
   InfoContainer,
   Arrow,
   TabListItemTitleContainer,
-  IconContainer
+  IconContainer,
+  SaveFiltersContainer
 } from './styles'
 
 import CampaignPerformanceReport from './CampaignPerformance';
@@ -57,6 +58,8 @@ import BottomModal from '../../components/common/BottomModal';
 import ColumnSelectionMobileView from '../../components/ColumnSelectionMobileView';
 import Button from '../../components/common/Button';
 import SaveFilters from '../../components/SaveFilter';
+import DownloadAndSchedule from '../../components/DownloadAndSchedule';
+import { alert } from '../../components/common/Toast';
 
 import {
   JOB_PERFORMANCE_REPORT_TITLE,
@@ -104,7 +107,9 @@ import {
   useFetchExpansionsMetrics,
   useFetchCIFFields,
   useFetchTotalStatsMetrics,
-  useFetchUtmTags
+  useFetchUtmTags,
+  useScheduleReport,
+  useCreateReportQuery
 } from "../../api/reports"
 import {
   buildMetricPayload,
@@ -116,6 +121,7 @@ import {
 
 import Mixpanel from '../../services/MixPanel';
 import { useCreateFilter } from '../../api/filters';
+import { searchHierarchyData } from '../../components/MainApp/helpers';
 
 const getDownloadButtonText = (isDownloadingReport) => {
   if (isDownloadingReport) {
@@ -129,7 +135,7 @@ const getDownloadButtonText = (isDownloadingReport) => {
   return (
     <span className="buttonTextContainer">
       <Icon name="download" />{" "}
-      <span className="buttonText">Download now</span>
+      <span className="buttonText">Download and schedule</span>
     </span>
   );
 };
@@ -143,6 +149,7 @@ const Reports = ({
   embedUrl,
   hierarchyData,
   showPublisherFilter = true,
+  viewMode
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation()
@@ -162,10 +169,14 @@ const Reports = ({
   const [hoverId, setHoverId] = useState("")
   const [isSaveFiltersModalOpen, toggleSaveFiltersModal] = useState(false)
   const [saveFiltersTitle, setSaveFiltersTitle] = useState("")
+  const [isScheduleModalOpen, toggleScheduleModal] = useState(false)
 
   const prevFilters = useRef(null);
 
   const { mutateAsync: createFilter, isLoading: isCreateFilterLoading } = useCreateFilter();
+  const { mutateAsync: createQuery, isLoading: isCreateQueryLoading } = useCreateReportQuery();
+  const { mutateAsync: scheduleReport, isLoading: isScheduleLoading } = useScheduleReport();
+
 
   const {
     data: { data: campaignMetrics = [] } = {},
@@ -213,12 +224,9 @@ const Reports = ({
   const handleSaveFilter = async (payload) => {
     console.log("filter saved", payload)
     try {
-      const { data } = await createFilter({
-        payload, params: {
-          [LOOKER_FILTER_KEYS.DASHBOARD_ID]: selectedTab
-        }
-      });
-      console.log({ data })
+      await createFilter({ ...payload, dashboardId: selectedTab });
+      toggleSaveFiltersModal(false)
+      alert("View created successfully")
     } catch (error) {
       const { message } = error;
       console.error("Error when creating filter", message)
@@ -557,7 +565,28 @@ const Reports = ({
     }
   };
 
-  if (!embedUrl) return null;
+  const handleDownloadAndSchedule = async (payload) => {
+    try {
+      if (!!payload) {
+        let { isSchedule, once, ...body } = payload
+        if (isSchedule) {
+          const downloadPayload = buildPayloadForDownload(lookFilters, colselections, selectedTab, advancedFilterOptions)
+          const queryRes = await createQuery(downloadPayload)
+          if (!!queryRes?.data) {
+            body = { ...body, query_id: queryRes?.data?.id }
+            await scheduleReport({ payload: body, type: once ? "once" : "" })
+          }
+        }
+      }
+      alert("Report scheduled successfully")
+      toggleScheduleModal(false)
+      await handleReportDownload()
+    } catch (e) {
+      console.log("Error when scheduling", e)
+      alert("Report schedule failed", "error")
+    }
+  }
+
 
   const isClientReportsDisabled = (() => {
     const params = Object.fromEntries([...searchParams]);
@@ -590,6 +619,10 @@ const Reports = ({
     setIsColumnSelectionBottomModalOpen(true);
   }
 
+  const selection = searchHierarchyData(hierarchyData, Object.fromEntries([...searchParams]))
+
+  if (!embedUrl) return null;
+
   return (
     <ReportsContainer>
       <TabContainer>
@@ -619,6 +652,32 @@ const Reports = ({
               className="AdvancedFilters_Reports"
             />
             <LeftFilterDownloadContainer>
+              <SaveFiltersContainer>
+                {
+                  viewMode === "update" && (
+                    <Button
+                      text="Save changes"
+                      className="Subheader__button"
+                      onClick={() => {
+                        setSaveFiltersTitle(UPDATE_FILTER_TITLE)
+                        toggleSaveFiltersModal(true)
+                      }}
+                    />
+                  )
+                }
+                {
+                  !!viewMode && (
+                    <Button
+                      text="Save as new"
+                      className="Subheader__button"
+                      onClick={() => {
+                        setSaveFiltersTitle(SAVE_FILTER_TITLE)
+                        toggleSaveFiltersModal(true)
+                      }}
+                    />
+                  )
+                }
+              </SaveFiltersContainer>
               {
                 !isLoading && (
                   <DownloadReport
@@ -632,22 +691,6 @@ const Reports = ({
             </LeftFilterDownloadContainer>
           </LeftFilters>
           <RightFilters>
-            <Button
-              text="Save changes"
-              className="Subheader__button"
-              onClick={() => {
-                setSaveFiltersTitle(SAVE_FILTER_TITLE)
-                toggleSaveFiltersModal(true)
-              }}
-            />
-            <Button
-              text="Save as new"
-              className="Subheader__button"
-              onClick={() => {
-                setSaveFiltersTitle(UPDATE_FILTER_TITLE)
-                toggleSaveFiltersModal(true)
-              }}
-            />
             <Datepicker
               selected={selectedDate}
               onChange={onDateChange}
@@ -772,7 +815,9 @@ const Reports = ({
           !isLoading && (
             <DownloadContainer>
               <DownloadReport
-                onClick={handleReportDownload}
+                onClick={() => {
+                  toggleScheduleModal(true)
+                }}
                 disabled={isLoading || isDownloadingReport}
               >
                 {getDownloadButtonText(isDownloadingReport)}
@@ -883,8 +928,22 @@ const Reports = ({
           <Modal position="center" className="SaveFilterModal" onClose={() => toggleSaveFiltersModal(false)}>
             <SaveFilters
               title={saveFiltersTitle}
+              selection={selection}
+              isLoading={isCreateFilterLoading}
               onSubmit={handleSaveFilter}
               onClose={() => toggleSaveFiltersModal(false)}
+            />
+          </Modal>
+        )
+      }
+      {
+        isScheduleModalOpen && (
+          <Modal position="center" className="SaveFilterModal" onClose={() => toggleScheduleModal(false)}>
+            <DownloadAndSchedule
+              selection={selection}
+              isLoading={isScheduleLoading || isCreateQueryLoading}
+              onClose={() => toggleScheduleModal(false)}
+              onSubmit={handleDownloadAndSchedule}
             />
           </Modal>
         )

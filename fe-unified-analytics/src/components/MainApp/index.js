@@ -33,7 +33,10 @@ import {
   getPageType,
   getTokenExpirationTime,
   JOB_OPTIONS,
-  getLookerFilteWithoutDashboardId
+  getLookerFilteWithoutDashboardId,
+  hasGlobalFiltersChanged,
+  hasFilterChanged,
+  hasFilterBeenApplied,
 } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
@@ -50,6 +53,8 @@ import {
   useFetchCIFFields
 } from "../../api/reports";
 import HamburgerMenu from "../common/HamburgerMenu";
+import { useFetchFilters } from "../../api/filters";
+import { filterApiUtil } from "../NavBar/helpers";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -85,8 +90,13 @@ function MainApp() {
   const [dbDetails, setDbDetails] = useState(null);
   const [additionalDashboards, setAdditionalDashboards] = useState(null);
   const [currentDashboardId, setCurrentDashboardId] = useState(null);
+  const [viewMode, setViewMode] = useState("")
 
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
+
+  const {
+    data: { data: filters } = {},
+  } = useFetchFilters()
 
   const {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
@@ -251,23 +261,23 @@ function MainApp() {
       setEmbedURL("")
       fetchData()
     }
-  }, [location, prevLocation])
+  }, [location, prevLocation, searchParams])
 
   useEffect(() => {
     if (!!hierarchyData) {
-      if (!!entityCountData) {
-        setEntityCountData(null);
-      }
       getEntityCount({ agencyId, clientId, campaignId, jobGroupId });
     }
   }, [agencyId, clientId, campaignId, jobGroupId, hierarchyData]);
 
   useEffect(() => {
-    if (!dashboards) return
+    if (!dashboards || !filters) return
+
     const params = Object.fromEntries([...searchParams]);
     console.log("Search params in main app", params)
-    if (!params[LOOKER_FILTER_KEYS.DASHBOARD_ID]) {
-      params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[DASHBOARD_MAP.client].id;
+    if (!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && !!dashboards) {
+      params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[DASHBOARD_MAP.client]?.id || "";
+      setSearchParams(params)
+      return
     }
     let dbs = Object.values(dashboards).map(item => item.id)
     if (!!additionalDashboards?.length) {
@@ -282,9 +292,29 @@ function MainApp() {
       return
     }
 
-    setLookerFilter({
-      ...LOOKER_FILTER_INITIAL_VALUES,
-      ...params
+    const defaultFilter = filters?.find(item => !!item.isDefault)
+    if (!!defaultFilter && (!params[LOOKER_FILTER_KEYS.FILTER_ID])) {
+      filterApiUtil({
+        option: "select",
+        payload: defaultFilter,
+        navigate,
+        searchParams
+      })
+      return
+    }
+
+    setLookerFilter(lf => {
+      if (hasFilterChanged(lf, params) || hasFilterBeenApplied(lf, params)) {
+        setViewMode("")
+      } else if (!params[LOOKER_FILTER_KEYS.FILTER_ID] && hasGlobalFiltersChanged(lf, params)) {
+        setViewMode("new")
+      } else if (!!params[LOOKER_FILTER_KEYS.FILTER_ID] && hasGlobalFiltersChanged(lf, params)) {
+        setViewMode("update")
+      }
+      return {
+        ...LOOKER_FILTER_INITIAL_VALUES,
+        ...params
+      }
     });
     setLocalWidgetFilters({
       ...LOOKER_FILTER_INITIAL_VALUES,
@@ -337,12 +367,10 @@ function MainApp() {
           if (!!clientId) {
             for (let item of hierarchyData) {
               const clients = item.clients;
-              if (!!clientId) {
-                const client = clients.find((cl) => cl.id === clientId)
-                if (!!client) {
-                  agencyId = item.id;
-                  break
-                }
+              const client = clients.find((cl) => cl.id === clientId)
+              if (!!client) {
+                agencyId = item.id;
+                break
               }
             }
           }
@@ -557,6 +585,7 @@ function MainApp() {
         setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
         isHamburgerMenuOpen={isHamburgerMenuOpen}
         isNavbarFilterVisible={isNavbarFilterVisible}
+        filters={filters}
       />
       <Wrapper>
         <Sidebar dashboardList={getWebViewDashboardList()} updateDashboard={handleUpdateDashboard} />
@@ -566,6 +595,7 @@ function MainApp() {
               showPublisherFilter={showPublisherFilter}
               hierarchyData={hierarchyData}
               embedUrl={embedURL}
+              viewMode={viewMode}
             />} />
             <Route path="/error" element={
               <ErrorPage />
@@ -585,6 +615,7 @@ function MainApp() {
               setJobGroupDetails={setJobGroupDetails}
               dbDetails={dbDetails}
               isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
+              viewMode={viewMode}
             />} />
           </Routes>
           {

@@ -18,7 +18,6 @@ import Modal from "../../components/common/Modal";
 import Dialog from "../../components/common/Dialog";
 import ViewMore from "../../components/ViewMore";
 import JobLevelBreakdown from "../../components/JobLevelBreakdown";
-import SaveFilters from "../../components/SaveFilter";
 
 import {
   DATE_OPTIONS,
@@ -29,10 +28,6 @@ import {
 } from "../../constants/AppConstants";
 import { parseFilterExpressions } from "../../utils/helpers";
 import Mixpanel from "../../services/MixPanel";
-import { useCreateFilter } from "../../api/filters";
-
-const SAVE_FILTER_TITLE = "Save as new"
-const UPDATE_FILTER_TITLE = "Save view"
 
 function Analytics({
   embedURL,
@@ -51,32 +46,14 @@ function Analytics({
   advancedFilterOptions,
   setAdvancedFilters,
   isCurrentDashboardUADashboard,
+  viewMode,
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
   const [selectedDate, setSelectedDate] = useState(null);
   const [isDialogOpen, toggleDialog] = useState(false);
   const [isDbLoading, toggleDbLoad] = useState(false);
   const [isJobDialogOpen, toggleJobDialog] = useState(false);
-  const [isSaveFiltersModalOpen, toggleSaveFiltersModal] = useState(false)
-  const [saveFiltersTitle, setSaveFiltersTitle] = useState("")
   const prevFilters = useRef(null);
-  const AnalyticsContainerRef = useRef(null)
-
-  const { mutateAsync: createFilter, isLoading: isCreateLoading } = useCreateFilter();
-
-  const handleSaveFilter = async (payload) => {
-    try {
-      const { data } = await createFilter({
-        payload, params: {
-          [LOOKER_FILTER_KEYS.DASHBOARD_ID]: Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.DASHBOARD_ID]
-        }
-      });
-      console.log({ data })
-    } catch (error) {
-      const { message } = error;
-      console.error("Error when creating filter", message)
-    }
-  }
 
   const localFilters = useMemo(() => {
     if (!advancedFilters.length) return localWidgetFilters;
@@ -133,16 +110,6 @@ function Analytics({
       dateProjectedSpend: toEndDate,
     });
   };
-
-  const handleSaveAsNew = () => {
-    setSaveFiltersTitle(SAVE_FILTER_TITLE)
-    toggleSaveFiltersModal(true)
-  }
-
-  const handleSaveChanges = () => {
-    setSaveFiltersTitle(UPDATE_FILTER_TITLE)
-    toggleSaveFiltersModal(true)
-  }
 
   useEffect(() => {
     if (!!lookerFilter) {
@@ -217,10 +184,11 @@ function Analytics({
         <Subheader
           name={username}
           selectedDate={selectedDate}
+          hierarchyData={hierarchyData}
+          dashboards={dashboards}
+          viewMode={viewMode}
           onDateChange={onDateChange}
           datePickerDisabled={isDbLoading}
-          onSaveAsNew={handleSaveAsNew}
-          onSaveChanges={handleSaveChanges}
         />
       )}
       {isCurrentDashboardUADashboard && (
@@ -270,17 +238,6 @@ function Analytics({
           </Dialog>
         </Modal>
       )}
-      {
-        isSaveFiltersModalOpen && (
-          <Modal position="center" className="SaveFilterModal" onClose={() => toggleSaveFiltersModal(false)}>
-            <SaveFilters
-              title={saveFiltersTitle}
-              onSubmit={handleSaveFilter}
-              onClose={() => toggleSaveFiltersModal(false)}
-            />
-          </Modal>
-        )
-      }
     </AnalyticsContainer>
   );
 }

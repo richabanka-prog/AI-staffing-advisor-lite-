@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
 
 import {
   SaveFiltersContainer,
@@ -20,22 +19,18 @@ import Tooltip from '../common/Tooltip';
 import TextInput from '../common/TextInput';
 import Checkbox from '../common/Checkbox';
 
-import { LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
-
 const NOTE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard and all the detailed insights"
 
 const CHECKBOX_OPTIONS = [
   {
     name: "Make it my default view"
   },
-  // {
-  //   name: "Make it private"
-  // }
 ]
 
 const SaveFilters = ({
   title,
   selection,
+  isLoading,
   onClose,
   onSubmit
 }) => {
@@ -98,7 +93,8 @@ const SaveFilters = ({
           <Button
             text="Save view"
             type="submit"
-            disabled={disabled}
+            icon={isLoading && "loading"}
+            disabled={disabled || isLoading}
             onClick={handleSubmit}
           />
         </Tooltip>

@@ -49,7 +49,7 @@ export const useDeleteFilter = () => {
     deleteFilter,
     {
       onSuccess: () => {
-        queryClient.invalidateQueries(['filter']);
+        queryClient.invalidateQueries(['filters']);
       },
     },
   );

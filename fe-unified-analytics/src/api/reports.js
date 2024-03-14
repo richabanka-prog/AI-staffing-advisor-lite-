@@ -1,6 +1,6 @@
-import { useQuery } from 'react-query';
+import { useMutation, useQuery } from 'react-query';
 
-import { getReportsData, getReportsMetrics, getCIFFields } from '../services/apis';
+import { getReportsData, getReportsMetrics, getCIFFields, scheduleReport, getReportsQuery, scheduleReportOnce } from '../services/apis';
 import { LOOKER_FILTER_KEYS } from "../constants/AppConstants"
 import { withTracing } from '../utils/helpers';
 
@@ -181,5 +181,15 @@ export const useFetchUtmTags = (payload, filters) => {
       retry: 1,
       enabled: enabled && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
     }
+  );
+}
+
+export const useCreateReportQuery = () => {
+  return useMutation(getReportsQuery);
+}
+
+export const useScheduleReport = () => {
+  return useMutation(
+    ({ payload, type }) => type === "once" ? scheduleReportOnce(payload) : scheduleReport(payload)
   );
 }

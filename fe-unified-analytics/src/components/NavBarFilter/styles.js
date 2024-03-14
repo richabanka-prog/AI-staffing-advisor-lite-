@@ -1,15 +1,46 @@
 import styled from "styled-components";
 import { devices } from "../../constants/AppConstants";
 
-export const FilterContainer = styled.div`
+export const NavbarFilterContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.8rem;
+  position: relative;
 
   @media screen and ${devices.mobile} {
-    margin-right: auto;
+    .Navbar__dropdown {
+      display: none;
+    }
   }
 `;
+export const NavbarTextContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+
+  @media screen and ${devices.mobile} {
+    display: none;
+  }
+`
+
+export const SelectionText = styled.p`
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #929AAF;
+`
+export const LabelContainer = styled.div`
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #E2E6F1;
+
+  .SelectView__arrow {
+    transform: ${props => props.isOpen ? "rotate(90deg)" : "rotate(270deg)"};
+  }
+`
 
 export const MultiSelectDropdownContainer = styled.div`
   display: contents;

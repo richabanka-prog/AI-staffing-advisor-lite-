@@ -169,7 +169,7 @@ export const createFilter = (payload) => {
 };
 
 export const editFilter = ({ filterId, payload }) => {
-  return unifiedAnalyticsClient.put(`/filters/${filterId}`, payload, {
+  return unifiedAnalyticsClient.put(`/filter/${filterId}`, payload, {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
@@ -177,7 +177,7 @@ export const editFilter = ({ filterId, payload }) => {
 };
 
 export const deleteFilter = ({ filterId, params }) => {
-  return unifiedAnalyticsClient.delete(`/filters/${filterId}`, {
+  return unifiedAnalyticsClient.delete(`/filter/${filterId}`, {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
@@ -186,9 +186,17 @@ export const deleteFilter = ({ filterId, params }) => {
 };
 
 export const scheduleReport = (payload) => {
-  return unifiedAnalyticsClient.post("/schedules", payload, {
+  return lookerApiClient.post("scheduled_plans", payload, {
     headers: {
-      accessToken: localStorage.getItem("accessToken"),
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+    },
+  });
+}
+
+export const scheduleReportOnce = (payload) => {
+  return lookerApiClient.post("scheduled_plans/run_once", payload, {
+    headers: {
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
     },
   });
 }

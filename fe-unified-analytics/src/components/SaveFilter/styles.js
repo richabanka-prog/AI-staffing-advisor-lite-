@@ -1,4 +1,6 @@
 import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
+import { TooltipContainer } from "../common/Tooltip/styles";
 
 export const SaveFiltersContainer = styled.div`
   background-color: #FFFFFF;
@@ -10,6 +12,10 @@ export const SaveFiltersContainer = styled.div`
   max-width: 35vw;
   padding: 1.2rem;
   gap: 1rem;
+
+  @media screen and ${devices.mobile} {
+    max-width: 100%;
+  }
 `
 export const Header = styled.div`
   font-size: 1.1rem;
@@ -55,6 +61,10 @@ export const Footer = styled.div`
   display: flex;
   justify-content: flex-end;
   gap: 1rem;
+
+  ${TooltipContainer} {
+    width: auto;
+  }
 `
 export const TextBox = styled.div`
   border: 1px solid #E2E8F0;

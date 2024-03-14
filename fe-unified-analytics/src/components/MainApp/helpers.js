@@ -76,3 +76,93 @@ export const getLookerFilteWithoutDashboardId = (filters) => {
   delete filtersCopy[LOOKER_FILTER_KEYS.DASHBOARD_ID];
   return filtersCopy;
 };
+
+export const searchHierarchyData = (hierarchy, filters) => {
+  const {
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
+    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
+    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobgroupId = "",
+  } = filters || {};
+  if (!!agencyId && !!hierarchy) {
+    for (const agency of hierarchy) {
+      if (!!agencyId && agency.id !== agencyId) continue
+      if (!clientId) {
+        return {
+          id: {
+            [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id
+          },
+          name: {
+            [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.name
+          }
+        }
+      }
+      for (const client of agency.clients) {
+        if (!!clientId && client.id !== clientId) continue
+        if (!campaignId) {
+          return {
+            id: {
+              [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
+              [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id
+            },
+            name: {
+              [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.name,
+              [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name
+            }
+          }
+        }
+        for (const campaign of client.campaigns) {
+          if (!!campaignId && campaign.id !== campaignId) continue
+          if (!jobgroupId) {
+            return {
+              id: {
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
+                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id
+              },
+              name: {
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.name,
+                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
+                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.name
+              }
+            }
+          }
+          for (const jobGroup of campaign.jobGroups) {
+            if (!!jobgroupId && jobGroup.id !== jobgroupId) continue
+            return {
+              id: {
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
+                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id,
+                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroup.id
+              },
+              name: {
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.name,
+                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
+                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.name,
+                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroup.name
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  return null
+}
+
+export const hasFilterChanged = (prev, current) => {
+  return (!!prev?.[LOOKER_FILTER_KEYS.FILTER_ID] && !!current?.[LOOKER_FILTER_KEYS.FILTER_ID]) &&
+    (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] !== current?.[LOOKER_FILTER_KEYS.FILTER_ID])
+}
+
+export const hasFilterBeenApplied = (prev, current) => {
+  return (!prev?.[LOOKER_FILTER_KEYS.FILTER_ID] && !!current?.[LOOKER_FILTER_KEYS.FILTER_ID])
+}
+
+export const hasGlobalFiltersChanged = (prev, current) => {
+  return (prev?.[LOOKER_FILTER_KEYS.AGENCY_ID] !== current?.[LOOKER_FILTER_KEYS.AGENCY_ID]) ||
+    (prev?.[LOOKER_FILTER_KEYS.CLIENT_ID] !== current?.[LOOKER_FILTER_KEYS.CLIENT_ID]) ||
+    (prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] !== current?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) ||
+    (prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] !== current?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID])
+}

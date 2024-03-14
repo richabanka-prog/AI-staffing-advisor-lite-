@@ -9,19 +9,19 @@ import {
   TextContainer
 } from "./styles";
 
-import Title from '../../common/Title';
-import Icon from '../../common/Icon';
-import OptionsList from '../../common/OptionsList';
-import TextInput from '../../common/TextInput';
-import Button from '../../common/Button';
-import Tooltip from '../../common/Tooltip';
-import Loader from '../../common/Loader';
+import Title from '../../../common/Title';
+import Icon from '../../../common/Icon';
+import OptionsList from '../../../common/OptionsList';
+import TextInput from '../../../common/TextInput';
+import Button from '../../../common/Button';
+import Tooltip from '../../../common/Tooltip';
+import Loader from '../../../common/Loader';
 
-import useOnClickOutside from '../../../utils/useOnClickOutside';
+import useOnClickOutside from '../../../../utils/useOnClickOutside';
 
 const OPTIONS = [
-  { title: "Edit", icon: "cpc" },
-  { title: "Delete", icon: "cpa" }
+  { title: "Edit", icon: "edit" },
+  { title: "Delete", icon: "delete" }
 ]
 
 const View = ({
@@ -55,7 +55,6 @@ const View = ({
   useEffect(() => {
     if (isEditing && !!view?.name) {
       setTextInput(view.name)
-      // toggleEditing(false)
     }
   }, [isEditing, view])
 
@@ -115,7 +114,8 @@ const View = ({
           )
         }
       </ContentContainer>
-      <OptionsContainer onClick={() => {
+      <OptionsContainer onClick={(e) => {
+        e.stopPropagation()
         toggleOptionsDropdown(!isOptionsDropdownOpen)
       }} >
         <Icon name="three-dots" alt="option" />
@@ -125,6 +125,7 @@ const View = ({
               ref={optionsRef}
               className="View__options"
               options={OPTIONS}
+              idKey="title"
               onSelect={handleOptionSelect}
             />
           )
