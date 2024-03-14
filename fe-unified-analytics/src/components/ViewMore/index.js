@@ -81,6 +81,12 @@ const ViewMore = ({
   };
 
   useEffect(() => {
+    mixpanel.trackEvent("Detailed Insights Opened", {
+      widgetName: dbDetails?.title
+    });
+  }, []);
+
+  useEffect(() => {
     const fetchAndSaveFilterData = async () => {
       const sorts =
         dbDetails?.dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey

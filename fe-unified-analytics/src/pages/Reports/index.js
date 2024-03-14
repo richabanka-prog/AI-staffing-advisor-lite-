@@ -250,6 +250,10 @@ const Reports = ({
     })
   }
 
+  useEffect(() => {
+    mixpanel.trackEvent("Reports Page Opened");
+  }, []);
+
   const UTMTags = useMemo(() => {
     if (!utms?.data?.length) return []
     return parseUTMTags(utms.data)
