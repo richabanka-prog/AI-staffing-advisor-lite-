@@ -83,7 +83,10 @@ const ViewMore = ({
 
   useEffect(() => {
     Mixpanel.trackEvent("Detailed Insights Opened", {
-      widgetName: dbDetails?.title
+      'Widget': dbDetails?.title,
+      'Extra Details': {
+        'email': localStorage.getItem('email')
+      }
     });
   }, []);
 
