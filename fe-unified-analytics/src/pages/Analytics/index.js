@@ -27,7 +27,7 @@ import {
   formatDate,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions } from "../../utils/helpers";
-import mixpanel from "../../services/MixPanel";
+import Mixpanel from "../../services/MixPanel";
 
 function Analytics({
   embedURL,
@@ -165,7 +165,7 @@ function Analytics({
   }, [jobGroupDetails]);
 
   useEffect(() => {
-    mixpanel.trackEvent("Analytics Screen Opened");
+    Mixpanel.trackEvent("Analytics Screen Opened");
   }, []);
 
   if (!embedURL) return null;

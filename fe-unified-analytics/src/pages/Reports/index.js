@@ -111,6 +111,7 @@ import {
 } from "./apiHelpers"
 import BottomModal from '../../components/common/BottomModal';
 import ColumnSelectionMobileView from '../../components/ColumnSelectionMobileView';
+import Mixpanel from '../../services/MixPanel';
 
 const getDownloadButtonText = (isDownloadingReport) => {
   if (isDownloadingReport) {
@@ -251,7 +252,7 @@ const Reports = ({
   }
 
   useEffect(() => {
-    mixpanel.trackEvent("Reports Page Opened");
+    Mixpanel.trackEvent("Reports Page Opened");
   }, []);
 
   const UTMTags = useMemo(() => {

@@ -15,7 +15,7 @@ const Mixpanel = {
   },
   people: {
     setProperties: (userProps) => {
-      if (isProduction) mixpanel.people.set(userProps);
+      mixpanel.people.set(userProps);
     },
   },
 };

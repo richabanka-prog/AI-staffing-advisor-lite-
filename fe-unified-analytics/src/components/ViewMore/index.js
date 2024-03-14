@@ -29,6 +29,7 @@ import {
   getModel,
 } from "./helpers";
 import BottomModal from "../common/BottomModal";
+import Mixpanel from "../../services/MixPanel";
 
 const ViewMore = ({
   dashboards,
@@ -81,7 +82,7 @@ const ViewMore = ({
   };
 
   useEffect(() => {
-    mixpanel.trackEvent("Detailed Insights Opened", {
+    Mixpanel.trackEvent("Detailed Insights Opened", {
       widgetName: dbDetails?.title
     });
   }, []);
