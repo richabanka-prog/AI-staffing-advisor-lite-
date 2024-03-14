@@ -587,7 +587,6 @@ const Reports = ({
     }
   }
 
-
   const isClientReportsDisabled = (() => {
     const params = Object.fromEntries([...searchParams]);
     const {
@@ -620,6 +619,8 @@ const Reports = ({
   }
 
   const selection = searchHierarchyData(hierarchyData, Object.fromEntries([...searchParams]))
+
+  const isMobile = window.innerWidth <= DEVICE_SIZES_PX.MOBILE
 
   if (!embedUrl) return null;
 
@@ -681,7 +682,7 @@ const Reports = ({
               {
                 !isLoading && (
                   <DownloadReport
-                    onClick={handleReportDownload}
+                    onClick={() => toggleScheduleModal(true)}
                     disabled={isLoading || isDownloadingReport}
                     style={{ width: '100%' }}
                   >
@@ -925,7 +926,7 @@ const Reports = ({
       )}
       {
         isSaveFiltersModalOpen && (
-          <Modal position="center" className="SaveFilterModal" onClose={() => toggleSaveFiltersModal(false)}>
+          isMobile ? <BottomModal isOpen onClose={() => toggleSaveFiltersModal(false)} style={{ height: "auto" }}>
             <SaveFilters
               title={saveFiltersTitle}
               selection={selection}
@@ -933,19 +934,36 @@ const Reports = ({
               onSubmit={handleSaveFilter}
               onClose={() => toggleSaveFiltersModal(false)}
             />
-          </Modal>
+          </BottomModal> :
+            <Modal position="center" className="SaveFilterModal" onClose={() => toggleSaveFiltersModal(false)}>
+              <SaveFilters
+                title={saveFiltersTitle}
+                selection={selection}
+                isLoading={isCreateFilterLoading}
+                onSubmit={handleSaveFilter}
+                onClose={() => toggleSaveFiltersModal(false)}
+              />
+            </Modal>
         )
       }
       {
         isScheduleModalOpen && (
-          <Modal position="center" className="SaveFilterModal" onClose={() => toggleScheduleModal(false)}>
+          isMobile ? <BottomModal isOpen onClose={() => toggleScheduleModal(false)} style={{ height: "auto" }}>
             <DownloadAndSchedule
               selection={selection}
               isLoading={isScheduleLoading || isCreateQueryLoading}
               onClose={() => toggleScheduleModal(false)}
               onSubmit={handleDownloadAndSchedule}
             />
-          </Modal>
+          </BottomModal> :
+            <Modal position="center" className="SaveFilterModal" onClose={() => toggleScheduleModal(false)}>
+              <DownloadAndSchedule
+                selection={selection}
+                isLoading={isScheduleLoading || isCreateQueryLoading}
+                onClose={() => toggleScheduleModal(false)}
+                onSubmit={handleDownloadAndSchedule}
+              />
+            </Modal>
         )
       }
     </ReportsContainer >

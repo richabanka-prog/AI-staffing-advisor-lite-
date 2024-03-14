@@ -107,7 +107,7 @@ const DownloadAndSchedule = ({
     format: FORMAT_OPTIONS[0]
   })
 
-  const selectionText = Object.values(selection?.name)?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+  const selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
 
   const handleSubmit = () => {
     const email = localStorage.getItem(EMAIL_LS_KEY)
