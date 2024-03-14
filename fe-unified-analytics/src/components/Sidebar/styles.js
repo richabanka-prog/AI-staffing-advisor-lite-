@@ -5,11 +5,9 @@ export const SidebarContainer = styled.div`
   width: 4rem;
   background: #fff;
   color: #e2e8f0;
-  /* border-right: 1px solid #e2e8f0; */
   border-width: 0px, 1px, 0px, 0px;
   border-style: solid;
   border-color: #e2e8f0;
-  padding: 0.8rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -25,12 +23,15 @@ export const SidebarContainer = styled.div`
 export const LinkContainer = styled.div`
   position: relative;
   cursor: pointer;
+  padding-top: 0.8rem;
+  padding-left: 0.8rem;
+  padding-right: 0.8rem;
 `;
 
 export const DropdownDiv = styled.div`
   position: absolute;
-  left: 150%;
-  top: 0rem;
+  left: 100%;
+  top: 25%;
   border-radius: 6px;
   border: var(--State, 1px) solid var(--Neutral-300, #e2e6f1);
   opacity: var(--State, 1);
