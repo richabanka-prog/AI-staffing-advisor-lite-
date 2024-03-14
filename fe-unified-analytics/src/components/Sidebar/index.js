@@ -13,8 +13,6 @@ import {
 
 import NavButton from "../common/NavButton";
 
-import useOnClickOutside from "../../utils/useOnClickOutside";
-
 import { REPORTS_ROUTE } from "../../constants/AppRoutes";
 import { Icon } from "../common";
 
@@ -22,7 +20,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
   const location = useLocation();
   let [searchParams] = useSearchParams();
 
-  const [isOpen, setIsOpen] = useState(false);
+  const [isHovered, setIsHovered] = useState(true);
   const wrapperRef = useRef(null);
 
   const queryParams = useMemo(() => {
@@ -30,33 +28,37 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
     return "?" + new URLSearchParams(params).toString();
   }, [searchParams]);
 
-  const handleToggle = () => {
-    setIsOpen(!isOpen);
+  const handleMouseEnter = () => {
+    setIsHovered(true);
   };
 
-  const handleClose = () => {
-    setIsOpen(false);
+  const handleMouseLeave = () => {
+    setIsHovered(false);
   };
-
-  useOnClickOutside(wrapperRef, handleClose);
 
   const handleDashboardUpdate = (dashboardId) => {
     updateDashboard(dashboardId);
-    handleClose();
+    handleMouseLeave();
   };
 
   return (
     <SidebarContainer>
       {dashboardList?.length > 1 ? (
-        <LinkContainer>
+        <LinkContainer
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+        >
           <NavButton
             img="dashboard"
             activeImg="dashboard-active"
-            onClick={handleToggle}
             active={!location.pathname.includes(REPORTS_ROUTE)}
-            title="Analytics"
+            title="Dashboard"
           />
-          {isOpen && (
+          <Icon
+            name="three-dots"
+            style={{ position: "absolute", top: "52%", right: "13%" }}
+          />
+          {isHovered && (
             <DropdownDiv ref={wrapperRef}>
               <DropdownTitle>Dashboard</DropdownTitle>
               <Separator />
@@ -81,7 +83,10 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
           )}
         </LinkContainer>
       ) : (
-        <Link to={{ pathname: "/", search: queryParams }}>
+        <Link
+          to={{ pathname: "/", search: queryParams }}
+          style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}
+        >
           <NavButton
             img="dashboard"
             activeImg="dashboard-active"
@@ -91,7 +96,10 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
           />
         </Link>
       )}
-      <Link to={{ pathname: REPORTS_ROUTE, search: queryParams }}>
+      <Link
+        to={{ pathname: REPORTS_ROUTE, search: queryParams }}
+        style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}
+      >
         <NavButton
           img="report"
           activeImg="report-active"

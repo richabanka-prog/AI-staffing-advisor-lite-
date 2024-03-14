@@ -5,11 +5,9 @@ export const SidebarContainer = styled.div`
   width: 4rem;
   background: #fff;
   color: #e2e8f0;
-  /* border-right: 1px solid #e2e8f0; */
   border-width: 0px, 1px, 0px, 0px;
   border-style: solid;
   border-color: #e2e8f0;
-  padding: 0.8rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -25,12 +23,15 @@ export const SidebarContainer = styled.div`
 export const LinkContainer = styled.div`
   position: relative;
   cursor: pointer;
+  padding-top: 0.8rem;
+  padding-left: 0.8rem;
+  padding-right: 0.8rem;
 `;
 
 export const DropdownDiv = styled.div`
   position: absolute;
-  left: 150%;
-  top: 0rem;
+  left: 100%;
+  top: 25%;
   border-radius: 6px;
   border: var(--State, 1px) solid var(--Neutral-300, #e2e6f1);
   opacity: var(--State, 1);
@@ -41,10 +42,11 @@ export const DropdownDiv = styled.div`
 
 export const DropdownTitle = styled.p`
   color: var(--Neutral-600, #6a7185);
-  font-size: 1rem;
-  font-weight: 400;
+  font-size: 0.9rem;
+  font-weight: 500;
   line-height: 1.25rem;
   margin: 0.75rem 1rem;
+  cursor: auto;
 `;
 
 export const Separator = styled.div`
@@ -53,8 +55,8 @@ export const Separator = styled.div`
 `;
 
 export const DashboardDiv = styled.div`
-  font-size: 1rem;
-  font-weight: 400;
+  font-size: 0.9rem;
+  font-weight: 500;
   line-height: 1.25rem;
   margin: 0.75rem 1rem;
   display: flex;
@@ -63,10 +65,10 @@ export const DashboardDiv = styled.div`
   background-color: ${(props) => (props.selected ? "#DFE4FF" : "#FFFFFF")};
   padding: 0.5rem 0.75rem;
   margin: 0.5rem;
-  border-radius: ${(props) => (props.selected ? "0.25rem" : "0")};
+  border-radius: 0.25rem;
 
   &:hover {
-    background-color: ${(props) => (props.selected ? "#DFE4FF" : "F8F8F8")};
+    background-color: ${(props) => (props.selected ? "#DFE4FF" : "#EDF2F7")};
   }
 `;
 
@@ -75,9 +77,9 @@ export const DashboardName = styled.span`
     props.selected
       ? "var(--Neutral-800, #373F50)"
       : "var(--Neutral-600, #6A7185)"};
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-style: normal;
-  font-weight: ${(props) => (props.selected ? 500 : 400)};
+  font-weight: 500;
   line-height: 1.25rem;
   margin-left: 0.5rem;
 `;
