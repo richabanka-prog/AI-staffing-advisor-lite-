@@ -29,7 +29,7 @@ import {
   getModel,
 } from "./helpers";
 import BottomModal from "../common/BottomModal";
-import Mixpanel from "../../services/MixPanel";
+import Mixpanel from "../../services/MixPane";
 
 const ViewMore = ({
   dashboards,
