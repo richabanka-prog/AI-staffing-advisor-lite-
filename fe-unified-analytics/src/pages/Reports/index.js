@@ -1176,6 +1176,18 @@ const Reports = ({
             </Modal>
         )
       }
+      {
+        isScheduleModalOpen && (
+          <Modal position="center" className="SaveFilterModal" onClose={() => toggleScheduleModal(false)}>
+            <DownloadAndSchedule
+              selection={selection}
+              isLoading={isScheduleLoading || isCreateQueryLoading}
+              onClose={() => toggleScheduleModal(false)}
+              onSubmit={handleDownloadAndSchedule}
+            />
+          </Modal>
+        )
+      }
     </ReportsContainer >
   );
 }

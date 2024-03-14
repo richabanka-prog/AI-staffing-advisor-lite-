@@ -180,10 +180,10 @@ export const editFilter = ({ filterId, payload }) => {
 export const deleteFilter = ({ filterId, params }) => {
   return unifiedAnalyticsClient.delete(`/filter/${filterId}`, {
     headers: {
-      accessToken: localStorage.getItem("accessToken"),
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
     },
   });
-};
+}
 
 export const getScheduledReports = (params) => {
   return lookerApiClient.get("scheduled_plans", {

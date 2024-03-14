@@ -16,7 +16,6 @@ import Icon from "../common/Icon";
 
 import { useDeleteFilter, useEditFilter } from "../../api/filters";
 import { filterApiUtil } from "./helpers";
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 
 const NavBar = ({
   hierarchyData,
@@ -64,8 +63,6 @@ const NavBar = ({
       console.log("error in filters", e)
     }
   }
-
-  const selectedFilter = filters?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
 
   return (
     <NavBarContainer>
