@@ -52,7 +52,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
             img="dashboard"
             activeImg="dashboard-active"
             active={!location.pathname.includes(REPORTS_ROUTE)}
-            title="Analytics"
+            title="Dashboard"
           />
           <Icon
             name="three-dots"
