@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import {
   JobOptimisationContainer,
@@ -16,7 +16,8 @@ import {
   JdSection,
   JdScoreSection,
   ExpansionText,
-  CopyButton
+  CopyButton,
+  CopyContainer
 } from "./styles"
 
 import Tab from '../../../components/common/Tab';
@@ -24,11 +25,11 @@ import JDScoreTable from '../JDScoreTable';
 import ScoreBanner from '../../../components/common/ScoreBanner';
 import Icon from '../../../components/common/Icon';
 
-import { parseJobDetails } from './helpers';
+import { getBannerPosition, parseJobDetails } from './helpers';
 
 const TABS = [
   { title: "Original job description", },
-  { title: "Optimised job description", },
+  { title: "Optimised job description", badge: "New" },
 ]
 const JobOptimisation = ({
   job,
@@ -37,6 +38,7 @@ const JobOptimisation = ({
   const [selectedTab, setSelectedTab] = useState(TABS[0].title)
   const [isOgJDExpanded, toggleOgJd] = useState(false)
   const [isOptJDExpanded, toggleOptJd] = useState(false)
+  const [isCopied, toggleCopied] = useState(false)
 
   const handleTabChange = (tab) => {
     setSelectedTab(tab)
@@ -57,10 +59,24 @@ const JobOptimisation = ({
   const handleCopyJD = async () => {
     try {
       await navigator.clipboard.writeText(optimisedJd);
+      toggleCopied(true)
     } catch (error) {
       console.error("Error in copying JD to clipboard", error.message);
     }
   }
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      toggleCopied(copied => copied ? !copied : copied)
+    }, 3000)
+
+    return () => {
+      clearTimeout(timeout)
+    }
+  }, [isCopied])
+
+  const optimisedJobScoreValue = optimisedJobScore.split("%")[0]
+  const originalJobScoreValue = originalJobScore.split("%")[0]
 
   return (
     <JobOptimisationContainer>
@@ -79,14 +95,14 @@ const JobOptimisation = ({
             type="original"
             length="long"
             className="JobOptimisation__ScoreBanner"
-            style={{ left: originalJobScore.split("%")[0] >= 90 ? "88%" : originalJobScore }}
+            style={{ left: getBannerPosition(originalJobScoreValue) }}
           />
           <ScoreBanner
             optmisedScore={optimisedJobScore}
             type="optimised"
             length="long"
             className=" JobOptimisation__ScoreBanner"
-            style={{ left: optimisedJobScore.split("%")[0] >= 90 ? "88%" : optimisedJobScore }}
+            style={{ left: getBannerPosition(optimisedJobScoreValue) }}
           />
         </ScoreBarContainer>
         <TabsContainer>
@@ -124,10 +140,12 @@ const JobOptimisation = ({
                       <ExpansionText onClick={() => toggleOptJd(!isOptJDExpanded)}>
                         {isOptJDExpanded ? "Show less" : "Show more"}
                       </ExpansionText>
-                      <CopyButton onClick={handleCopyJD}>
-                        <Icon name="copy" alt="copy" />
-                        Copy JD
-                      </CopyButton>
+                      <CopyContainer>
+                        <CopyButton onClick={handleCopyJD}>
+                          <Icon name="copy" alt="copy" />
+                          {isCopied ? "Copied!" : "Copy JD"}
+                        </CopyButton>
+                      </CopyContainer>
                     </JDContainerOuter>
                   </JdSection>
                   <JdScoreSection>

@@ -25,11 +25,7 @@ import TabFilter from "../../components/common/TabFilter";
 import DetailedInsights from "../../components/common/DetailedInsights";
 import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
-const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-  left: 0,
-  right: "auto",
-  maxHeight: "50vh",
-};
+
 
 const CUSTOM_OPTION_STYLE = {
   minWidth: "10rem",
@@ -66,6 +62,16 @@ const GeographicDistributionWidget = ({
   );
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [isCountryDropdownOpen, toggleCountryDropdown] = useState(false);
+
+  const CUSTOM_OPTIONS_CONTAINER_STYLE = {
+    left: 0,
+    right: "auto",
+    maxHeight: "50vh",
+    ...(uiConfig &&
+      uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
+        width: "100%",
+      }),
+  };
 
   const onFilterChange = (option) => {
     setFilter(option);

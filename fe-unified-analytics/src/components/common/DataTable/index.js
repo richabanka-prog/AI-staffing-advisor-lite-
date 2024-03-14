@@ -21,6 +21,7 @@ const DataTable = ({
   page,
   pinnedColumns = [],
   className,
+  headerOptionsEnabled = true,
   onPageCountChange,
   onPinnedColumnsChange
 }) => {
@@ -154,7 +155,14 @@ const DataTable = ({
                     },
                   }}
                 >
-                  <Th header={header} isLastHeaderColumn={index === headers.length - 1} render={flexRender} onOptionSelect={(opt) => handleOptionSelect(header.id, opt)} isPinned={columns.find(col => col.id === header.id).isPinned} />
+                  <Th
+                    header={header}
+                    isLastHeaderColumn={index === headers.length - 1}
+                    render={flexRender}
+                    optionsEnabled={headerOptionsEnabled}
+                    onOptionSelect={(opt) => handleOptionSelect(header.id, opt)}
+                    isPinned={columns.find(col => col.id === header.id).isPinned}
+                  />
                 </th>
               ))}
             </tr>

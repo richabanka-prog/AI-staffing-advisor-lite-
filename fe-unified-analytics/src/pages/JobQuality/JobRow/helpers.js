@@ -17,8 +17,8 @@ export const buildPayload = (filters, row, config) => {
 
     },
     "fill_fields": null,
-    "limit": "100",
-    "sorts": [],
+    "limit": "-1",
+    "sorts": config.SORTS,
     "column_limit": "100",
     "total": false,
     "row_total": null,
@@ -31,7 +31,7 @@ export const buildPayload = (filters, row, config) => {
 
 export const parseFilters = (filters, fields) => {
   if (!Object.keys(filters || {})?.length) return null
-  if (!filters.isJobsOpen) return null
+  if (!filters.isExpanded) return null
 
   let agencyId, clientId
 
