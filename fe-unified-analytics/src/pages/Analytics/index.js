@@ -27,7 +27,7 @@ import {
   formatDate,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions } from "../../utils/helpers";
-import Mixpanel from "../../services/MixPane";
+import Mixpanel from "../../services/MixPanel";
 
 function Analytics({
   embedURL,

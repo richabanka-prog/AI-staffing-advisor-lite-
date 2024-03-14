@@ -111,7 +111,7 @@ import {
 } from "./apiHelpers"
 import BottomModal from '../../components/common/BottomModal';
 import ColumnSelectionMobileView from '../../components/ColumnSelectionMobileView';
-import Mixpanel from '../../services/MixPane';
+import Mixpanel from '../../services/MixPanel';
 
 const getDownloadButtonText = (isDownloadingReport) => {
   if (isDownloadingReport) {

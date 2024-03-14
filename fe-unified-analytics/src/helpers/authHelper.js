@@ -1,4 +1,4 @@
-import Mixpanel from "../services/MixPane";
+import Mixpanel from "../services/MixPanel";
 import { LOOKER_ACCESS_TOKEN } from "./axiosClient";
 import { removeItemFromLocalStorage } from "./commonHelper";
 
