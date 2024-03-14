@@ -133,7 +133,7 @@ const Subheader = ({
     Object.fromEntries([...searchParams])
   );
 
-  const isMobile = window.innerWidth <= DEVICE_SIZES_PX.MOBILE;
+  const isMobile = window.innerWidth <= DEVICE_SIZES_PX.MOBILE
 
   if (!name) {
     return null;

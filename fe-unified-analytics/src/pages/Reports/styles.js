@@ -62,6 +62,12 @@ export const LeftFilters = styled.div`
     }
   }
 `;
+export const SaveFiltersContainer = styled.div`
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  justify-content: space-between;
+`
 export const RightFilters = styled.div`
   display: flex;
   gap: 0.5rem;

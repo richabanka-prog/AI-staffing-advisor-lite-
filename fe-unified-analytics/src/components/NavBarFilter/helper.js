@@ -39,7 +39,7 @@ export const getAgencyOptions = (hierarchyData, exchangeVisibility) => {
 
 export const getClientOptions = (agencyFilter, agencyOptions) => {
   if (!agencyFilter) {
-    return CLIENTS;
+    return [];
   }
 
   const clientOptions = agencyFilter.split(",").reduce((acc, curr) => {
@@ -69,7 +69,7 @@ export const getClientOptions = (agencyFilter, agencyOptions) => {
 
 export const getCampaignOptions = (clientFilter, clientOptions) => {
   if (!clientFilter) {
-    return CAMPAIGNS;
+    return [];
   }
 
   const campaignOptions = clientFilter.split(",").reduce((acc, curr) => {
@@ -102,7 +102,7 @@ export const getCampaignOptions = (clientFilter, clientOptions) => {
 
 export const getJobGroupOptions = (campaignFilter, campaignOptions) => {
   if (!campaignFilter) {
-    return JOB_GROUPS;
+    return [];
   }
 
   const jobGroupOptions = campaignFilter.split(",").reduce((acc, curr) => {

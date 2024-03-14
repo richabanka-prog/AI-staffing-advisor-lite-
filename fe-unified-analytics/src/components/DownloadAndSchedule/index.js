@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
 
 import {
   DownloadAndScheduleContainer,
@@ -11,7 +10,8 @@ import {
   Label,
   InputContainer,
   TextBox,
-  Selections
+  Selections,
+  FrequencyContainer
 } from "./styles"
 
 import Icon from '../common/Icon';
@@ -21,11 +21,15 @@ import TextInput from '../common/TextInput';
 import Switch from '../common/Switch';
 import Dropdown from '../common/Dropdown';
 
-import { EMAIL_LS_KEY, LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
+import { EMAIL_LS_KEY, LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
 
 const NOTE_TEXT = "This view will be downloaded with all the filters applied throughout the main dashboard and all the detailed insights"
 
 const FREQUENCY_OPTIONS = [
+  {
+    name: "Daily",
+    value: "0 6 * * *"
+  },
   {
     name: "Weekly",
     value: "0 6 * * *"
@@ -35,10 +39,16 @@ const FREQUENCY_OPTIONS = [
     value: "0 6 * * *"
   },
   {
-    name: "Quarterly",
+    name: "Send now",
     value: "0 6 * * *"
   }
 ]
+
+const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
+const TIMINGS = ["06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00", "22:00", "23:00"]
+
+const DATES = Array.from({ length: 30 }, (_, i) => i + 1)
 
 const DESTINATION_OPTIONS = [
   {
@@ -50,32 +60,54 @@ const DESTINATION_OPTIONS = [
 const FORMAT_OPTIONS = [
   {
     name: "PDF",
-    value: "pdf"
+    value: "wysiwyg_pdf"
   },
   {
     name: "CSV",
-    value: "csv"
+    value: "csv_zip"
   },
   {
     name: "PNG",
-    value: "png"
+    value: "wysiwyg_png"
   }
 ]
 
+const getCronExpression = ({ recurrence, time, day, date }) => {
+  switch (recurrence) {
+    case "Daily":
+      return `* ${time.split(":")[0]} * * *`
+
+    case "Weekly":
+      return `* ${time.split(":")[0]} * * ${day}`
+
+    case "Monthly":
+      return `* ${time.split(":")[0]} ${date} * *`
+
+    default:
+      return ""
+  }
+}
+
 const DownloadAndSchedule = ({
   selection,
+  isLoading,
   onClose,
   onSubmit
 }) => {
   const [name, setName] = useState("")
   const [isSchedule, toggleSchedule] = useState(false)
   const [formState, setFormState] = useState({
-    frequency: FREQUENCY_OPTIONS[0],
+    frequency: {
+      day: { name: DAYS[0], id: JSON.stringify(DAYS[0]) },
+      date: { name: DATES[0], id: JSON.stringify(DATES[0]) },
+      time: { name: TIMINGS[0], id: JSON.stringify(TIMINGS[0]) },
+      recurrence: FREQUENCY_OPTIONS[0]
+    },
     destination: DESTINATION_OPTIONS[0],
     format: FORMAT_OPTIONS[0]
   })
 
-  const selectionText = Object.values(selection.name)?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+  const selectionText = Object.values(selection?.name)?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
 
   const handleSubmit = () => {
     const email = localStorage.getItem(EMAIL_LS_KEY)
@@ -83,18 +115,19 @@ const DownloadAndSchedule = ({
 
     onSubmit({
       name,
-      filterString: new URLSearchParams(selection.id).toString(),
+      filters_string: `?${new URLSearchParams(selection.id).toString()}`,
       isSchedule,
       ...(isSchedule && {
-        "scheduled_plan_destination": [
+        scheduled_plan_destination: [
           {
             type: formState.destination.value,
-            email,
+            address: email,
             format: formState.format.value
           }
         ],
-        lookerUserId,
-        crontab: formState.frequency.value,
+        user_id: lookerUserId,
+        once: formState.frequency.recurrence.name === FREQUENCY_OPTIONS[3].name,
+        ...(formState.frequency.recurrence.name !== FREQUENCY_OPTIONS[3].name && { crontab: getCronExpression(formState.frequency) }),
       })
     })
   }
@@ -130,24 +163,90 @@ const DownloadAndSchedule = ({
           value={isSchedule}
           label="Schedule"
           onChange={(e) => {
-            console.log("change", e)
             toggleSchedule(e.target.checked)
           }}
         />
         <Selections visible={isSchedule}>
           <InputContainer>
             <Label>Frequency</Label>
-            <Dropdown
-              options={FREQUENCY_OPTIONS.map(item => ({ ...item, id: JSON.stringify(item) }))}
-              selected={formState.frequency}
-              valueKey="name"
-              onChange={(opt) => {
-                setFormState(form => ({
-                  ...form,
-                  frequency: opt
-                }))
-              }}
-            />
+            <FrequencyContainer>
+              <Dropdown
+                options={FREQUENCY_OPTIONS.map(item => ({ ...item, id: JSON.stringify(item) }))}
+                selected={formState.frequency.recurrence}
+                valueKey="name"
+                className="DownloadSchedule__dropdown"
+                onChange={(opt) => {
+                  setFormState(form => ({
+                    ...form,
+                    frequency: {
+                      ...form.frequency,
+                      recurrence: opt
+                    }
+                  }))
+                }}
+                customOptionsContainerStyle={{ width: "100%" }}
+              />
+              {
+                (formState.frequency.recurrence.name === FREQUENCY_OPTIONS[2].name) && (
+                  <Dropdown
+                    options={DATES.map(item => ({ name: item, id: JSON.stringify(item) }))}
+                    selected={formState.frequency.date}
+                    valueKey="name"
+                    className="DownloadSchedule__dropdown"
+                    onChange={(opt) => {
+                      setFormState(form => ({
+                        ...form,
+                        frequency: {
+                          ...form.frequency,
+                          day: opt.name
+                        }
+                      }))
+                    }}
+                    customOptionsContainerStyle={{ width: "100%" }}
+                  />
+                )
+              }
+              {
+                (formState.frequency.recurrence.name === FREQUENCY_OPTIONS[1].name) && (
+                  <Dropdown
+                    options={DAYS.map(item => ({ name: item, id: JSON.stringify(item) }))}
+                    selected={formState.frequency.day}
+                    valueKey="name"
+                    className="DownloadSchedule__dropdown"
+                    onChange={(opt) => {
+                      setFormState(form => ({
+                        ...form,
+                        frequency: {
+                          ...form.frequency,
+                          day: opt.name
+                        }
+                      }))
+                    }}
+                    customOptionsContainerStyle={{ width: "100%" }}
+                  />
+                )
+              }
+              {
+                formState.frequency.recurrence.name !== FREQUENCY_OPTIONS[3].name && (
+                  <Dropdown
+                    options={TIMINGS.map(item => ({ name: item, id: JSON.stringify(item) }))}
+                    selected={formState.frequency.time}
+                    valueKey="name"
+                    className="DownloadSchedule__dropdown"
+                    onChange={(opt) => {
+                      setFormState(form => ({
+                        ...form,
+                        frequency: {
+                          ...form.frequency,
+                          time: opt.name
+                        }
+                      }))
+                    }}
+                    customOptionsContainerStyle={{ width: "100%" }}
+                  />
+                )
+              }
+            </FrequencyContainer>
           </InputContainer>
           <InputContainer>
             <Label>Destination</Label>
@@ -155,6 +254,7 @@ const DownloadAndSchedule = ({
               options={DESTINATION_OPTIONS.map(item => ({ ...item, id: JSON.stringify(item) }))}
               selected={formState.destination}
               valueKey="name"
+              className="DownloadSchedule__dropdown"
               onChange={(opt) => {
                 setFormState(form => ({
                   ...form,
@@ -169,6 +269,7 @@ const DownloadAndSchedule = ({
               options={FORMAT_OPTIONS.map(item => ({ ...item, id: JSON.stringify(item) }))}
               selected={formState.format}
               valueKey="name"
+              className="DownloadSchedule__dropdown"
               onChange={(opt) => {
                 setFormState(form => ({
                   ...form,
@@ -186,9 +287,11 @@ const DownloadAndSchedule = ({
         />
         <Tooltip text={disabled ? "Enter view name" : ""}>
           <Button
-            text="Download and schedule"
+            text={"Download and schedule"}
+            icon={isLoading && "loading"}
+            className="loading-svg"
             type="submit"
-            disabled={disabled}
+            disabled={disabled || isLoading}
             onClick={handleSubmit}
           />
         </Tooltip>
