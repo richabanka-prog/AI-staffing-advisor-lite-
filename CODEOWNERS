@@ -1,14 +1,10 @@
 # This is a comment.
 # Each line is a file pattern followed by one or more owners.
 
-/.util/ @prmishra
 /.dockerignore @prmishra
 /.gitignore @prmishra
-/.gitmodules @prmishra
 /CODEOWNERS @prmishra
 /CONTRIBUTING.md @prmishra
-/Jenkinsfile @prmishra
-/repo.cfg @prmishra
 
 # These owners will be the default owners for everything in
 # the repo. Unless a later match takes precedence,
