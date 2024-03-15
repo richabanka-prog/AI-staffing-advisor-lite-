@@ -67,13 +67,6 @@ looker.plugins.visualizations.add({
 
     console.log("data source wise >>>>>>", data);
 
-    // const viewMoreDisabled = (() => {
-    //   if (!queryResponse.applied_filters["entity_performance.agency_id"]?.value) return true
-    //   if (!queryResponse.applied_filters["entity_performance.client_id"]?.value) return true;
-    //   return false
-    // })()
-    // console.log("View more disabled source wise", viewMoreDisabled)
-
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig)
