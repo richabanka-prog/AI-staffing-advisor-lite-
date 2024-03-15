@@ -177,7 +177,6 @@ export const tickPrototype = (Highcharts) => {
 
       // Checking series to draw dots
       if (isCirclePoint) {  //draw new dial
-        console.log(point);
         point.shapeType = 'circle';
         point.shapeArgs = {
           cx: -rearLength,
