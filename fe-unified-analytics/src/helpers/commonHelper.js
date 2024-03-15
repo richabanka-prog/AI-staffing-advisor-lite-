@@ -1,3 +1,4 @@
+import { UA_PRODUCT_ID } from "../constants/AppConstants";
 import {
   getAccessToken,
   getLookerEmbeddedURL,
@@ -5,7 +6,7 @@ import {
   getEntityCount,
   getReportsMetrics,
   getLookerAccessToken,
-  getAdditionalDashboards,
+  getAdditionalDashboards
 } from "../services/apis";
 
 export const removeItemFromLocalStorage = (key) => localStorage.removeItem(key);
@@ -20,7 +21,7 @@ export const fetchAndSaveAccessToken = async () => {
 
   const payload = {
     email: localStorage.getItem("email"),
-    productId: "unifiedanalytics",
+    productId: UA_PRODUCT_ID,
   };
 
   const identityProvider = localStorage.getItem('identityProvider');
@@ -33,7 +34,7 @@ export const fetchAndSaveAccessToken = async () => {
 
   const apiResponse = await getAccessToken(payload);
   const accessToken = apiResponse?.data?.accessToken;
-  await setKeyValueLocalStorage("accessToken", accessToken);
+  setKeyValueLocalStorage("accessToken", accessToken);
   return accessToken;
 };
 
@@ -55,6 +56,12 @@ export const fetchLookerAccessToken = async () => {
   }
 }
 
+export const handleFetchAndSaveAccessToken = async () => {
+  if (!localStorage.getItem("accessToken")) {
+    await fetchAndSaveAccessToken();
+  }
+};
+
 export const fetchAdditionalDashboards = async () => {
   try {
     const apiResponse = await getAdditionalDashboards();
@@ -63,12 +70,6 @@ export const fetchAdditionalDashboards = async () => {
     console.log("error", error);
   }
 }
-
-export const handleFetchAndSaveAccessToken = async () => {
-  if (!localStorage.getItem("accessToken")) {
-    await fetchAndSaveAccessToken();
-  }
-};
 
 export const fetchHierarchyData = async () => {
   try {

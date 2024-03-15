@@ -51,6 +51,7 @@ const AdvancedFilters = ({
   disabled,
   value,
   onChange,
+  AnalyticsContainerRef
 }) => {
   let [searchParams] = useSearchParams();
   const [isFilterSelectionOpen, toggleFilterSelection] = useState(false)
@@ -64,7 +65,7 @@ const AdvancedFilters = ({
   const [clickedLabel, setClickedLabel] = useState(null)
   const [jobSearchText, setJobSearchText] = useState("")
 
-  const containerRef = useRef(null)
+  const containerRef = useRef(null) 
 
   const {
     data: { data: { data: publishers = [] } = {} } = {},
@@ -84,6 +85,7 @@ const AdvancedFilters = ({
     setCurrentFilter(option)
     toggleFilterSelection(false)
     toggleExtendedFilters(true)
+    scrollToBottomAutoComplete()
   }
 
   const handleExtendedFilterSelection = (payload) => {
@@ -122,6 +124,9 @@ const AdvancedFilters = ({
     setClickedLabelIndex(index)
     setClickedLabel(item)
     setCurrentFilter(filterOptions.find(i => i.name === item.key))
+    if (!isExtendedFiltersOpen) {
+      scrollToBottomAutoComplete()
+    }
   }
 
   const getPosition = () => {
@@ -187,7 +192,6 @@ const AdvancedFilters = ({
       }
     };
     if (searchText.length >= 1) {
-      console.log("Getting suggestions for ", searchText)
       fetchSuggestions(searchText);
     } else {
       setSuggestions([])
@@ -197,6 +201,13 @@ const AdvancedFilters = ({
   const filterOptions = filters?.filter(
     (item) => !!item.enabled
   ) || [];
+
+  const scrollToBottomAutoComplete = () => {
+    const analyticsContainerElem = document.getElementsByClassName('AnalyticsContainer')[0];
+    if (analyticsContainerElem) {
+      analyticsContainerElem.scrollIntoView({ behavior: "smooth", block: "end", inline: "nearest" })
+    }
+  };
 
   return (
     <AdvancedFilterContainer className={className}>
@@ -252,7 +263,7 @@ const AdvancedFilters = ({
                 suggestions={isJobFilter(currentFilter) ? [...activeSuggestions, ...inactiveSuggestions] : suggestions}
                 title={currentFilter?.name}
                 style={{ left: getPosition() }}
-                filters={currentFilter?.name === "Publisher name" ? EXTENDED_FILTERS.slice(1) : EXTENDED_FILTERS}
+                filters={EXTENDED_FILTERS}
                 selected={clickedLabel}
                 suggestionsEnabled={currentFilter?.suggestionsEnabled}
                 className="ExtendedFilter"
@@ -262,6 +273,7 @@ const AdvancedFilters = ({
                 }}
                 onSubmit={handleExtendedFilterSelection}
                 onTextChange={(text) => setSearchText(text)}
+                onSelect={scrollToBottomAutoComplete}
               />
               :
               <MultiSelect

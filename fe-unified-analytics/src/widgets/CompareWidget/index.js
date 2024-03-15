@@ -138,7 +138,7 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
       <TextContainer>
         <HeaderContainer
           screenWidth={uiConfig?.width}
-          inViewMore={!!!config?.optionSelection}
+          inViewMore={!config?.viewMore}
         >
           <CompareInnerContainer screenWidth={uiConfig?.width}>
             {(!!config?.showTitle || !!config?.optionSelection) && (
@@ -155,7 +155,6 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
                     customOptionsContainerStyle={
                       uiConfig?.width < DEVICE_SIZES_PX.MOBILE
                         ? {
-                            ...CUSTOM_OPTIONS_CONTAINER_STYLE,
                             right: 0,
                           }
                         : { ...CUSTOM_OPTIONS_CONTAINER_STYLE }
@@ -181,12 +180,14 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
                 {!!config?.optionSelection ? "Plot ratio" : ratioText}
               </Label>
             )}
-            {!config?.viewMore && !!data?.length && (
-              <Label screenWidth={uiConfig?.width}>
-                Zoom in the chart by dragging in the plot area. Hold down shift
-                key to pan
-              </Label>
-            )}
+            {!config?.viewMore &&
+              !!data?.length &&
+              uiConfig?.width > DEVICE_SIZES_PX.MOBILE && (
+                <Label screenWidth={uiConfig?.width}>
+                  Zoom in the chart by dragging in the plot area. Hold down
+                  shift key to pan
+                </Label>
+              )}
           </CompareInnerContainer>
           {!!config?.viewMore && !!chartOptions && !!data?.length && (
             <Link
@@ -197,7 +198,7 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
             </Link>
           )}
           {!!config?.legends && (
-            <LegendContainer>
+            <LegendContainer screenWidth={uiConfig?.width} inViewMore={!config?.viewMore}>
               {getLegend(filters?.[0], filters?.[1])}
             </LegendContainer>
           )}

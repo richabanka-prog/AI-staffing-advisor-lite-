@@ -67,6 +67,8 @@ export async function getSuggestions({
 
 export const buildParams = (searchParams) => {
   const params = Object.fromEntries([...searchParams]);
+  if (!Object.entries(params || {})?.length) return null
+
   const payload = {
     ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
       agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],

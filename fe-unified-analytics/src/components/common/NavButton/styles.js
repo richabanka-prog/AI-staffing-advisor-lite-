@@ -7,7 +7,7 @@ export const NavButtonContainer = styled.div`
   align-items: center;
   justify-content: center;
   border-radius: 0.3rem;
-  background-color: ${props => props.active ? "#EDF2F7" : "#FFFFFF"};
+  background-color: #FFFFFF;
 
   &:hover {
     background-color: #EDF2F7;
