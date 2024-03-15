@@ -13,12 +13,11 @@ export const HamburgerMenuContainer = styled.div`
 
 export const RouteName = styled.div`
   color: ${(props) => (props.isActive ? "#AEB9FF" : "#ffffff")};
-  font-size: 1.75rem;
+  font-size: 1.2rem;
   font-style: normal;
   font-weight: 400;
   line-height: 2.5rem;
   cursor: ${(props) => (props.isDisabled ? "auto" : "pointer")};
-  opacity: ${(props) => (props.isActive ? 1 : 0.4)};
   border-radius: ${(props) => props.isActive && "10px"};
 `;
 
@@ -42,12 +41,11 @@ export const HamburgerMenuItem = styled.div`
 
 export const DashboardName = styled.div`
   color: ${(props) => (props.isActive ? "#AEB9FF" : "#ffffff")};
-  font-size: 1.75rem;
+  font-size: 1.2rem;
   font-style: normal;
   font-weight: 400;
   line-height: 2.5rem;
   cursor: pointer;
-//   opacity: ${(props) => (props.isActive ? 1 : 0.4)};
   border-radius: ${(props) => props.isActive && "10px"};
 `;
 

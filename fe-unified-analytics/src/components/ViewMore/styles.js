@@ -9,7 +9,8 @@ export const ViewMoreContainer = styled.div`
     props.isFullPage ? "calc(100vh - 12rem)" : "calc(100vh - 6rem)"};
 
   .view-more-db-iframe {
-    height: calc(100vh - 4rem);
+    height: ${(props) =>
+    props.isFullPage ? "calc(100vh - 12rem)" : "calc(100vh - 4rem)"};
     width: calc(100% + 4rem);
     margin: 0 0 0 -2rem;
     background: #f5f5f5;
@@ -53,8 +54,8 @@ export const ViewMoreContainer = styled.div`
     }
   }
 
-  @media only screen and (max-width: 736px) {
-    height: 100vh;
+  @media screen and ${devices.mobile} {
+    height: calc(100vh - 11rem);
     display: block;
   }
 `;
@@ -97,7 +98,7 @@ export const ViewMoreDBContainer = styled.div`
 export const ViewMoreDb = styled.div`
   height: 100%;
   width: 100%;
-  overflow: hidden;
+  overflow: scroll;
   box-shadow: ${(props) =>
     !props.setupDone
       ? "rgba(0, 0, 0, 0.11) 0px 2px 12px, rgba(0, 0, 0, 0.04) 0px 1px 4px"
@@ -158,6 +159,7 @@ export const DropdownButton = styled.button`
   border: 1px solid var(--Neutral-300, #e2e6f1);
   background: var(--White, #fff);
   width: 100%;
+  cursor: pointer;
 `;
 
 export const DropdownButtonTitle = styled.span`

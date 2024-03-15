@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 
 import {
-  Campaign,
   HeaderContainer,
   PerformanceMetricsContainer,
   TitleContainer,
@@ -9,72 +8,68 @@ import {
   Body,
   ProjectedSpend,
   Pacing,
+  Note,
 } from "./styles";
 
 import Title from "../../components/common/Title";
 import Table from "../../components/common/Table";
 import Pagination from "../../components/common/Pagination";
-
-import PerformanceFilters from "./PerformanceFilters";
-import { parseMetricsData } from "./helper";
-import { DATE_OPTIONS } from "../../constants/AppConstants";
-import { getCurrencyKey } from "../../utils/helpers";
+import Dropdown from "../../components/common/Dropdown";
 import Dimension from "./Dimension";
+import PerformanceFilters from "./PerformanceFilters";
 
-const COMMON_COLUMNS = [
-  "spend",
-  "budget",
-  "projected spend",
-  "clicks",
-  "CPC",
-  "applies",
-  "CPA",
-  "CTA %",
-  "hires",
-  "CPH",
-];
+import { COMMON_COLUMNS, parseMetricsData } from "./helper";
+import { DATE_OPTIONS, DEVICE_SIZES_PX } from "../../constants/AppConstants";
+import { getCurrencyKey } from "../../utils/helpers";
 
 const PerformanceMetrics = ({
   data,
-  options,
-  appliedFilter,
-  appliedDateFilter,
-  onLocalFilterChange,
+  config,
+  filters,
+  onTriggerLocalFilter,
   onGlobalFilterChange,
-  uiConfig
+  uiConfig,
 }) => {
-  const [metricOption, setMetricOption] = useState("");
+  const [level, setLevel] = useState(null);
   const [page, setPage] = useState(1);
 
   const currencyKey = getCurrencyKey(data);
 
-  const onFilterChange = (option) => {
-    // setFilter(option);
-    setPage(1);
-    if (onLocalFilterChange) {
-      onLocalFilterChange({
-        performanceMetricSort: option,
+  const onSortFilterChange = (option) => {
+    if (onTriggerLocalFilter) {
+      onTriggerLocalFilter({
+        field: config?.sortFilterKey,
+        value: option
       });
     }
   };
 
-  const getCampaignElement = useCallback(
-    (data, index) => {
-      return (
-        <Dimension
-          data={data}
-          filter={options?.mainDashboardFilter}
-          onFilterChange={onGlobalFilterChange}
-          index={index}
-        />
-      );
-    }, [onGlobalFilterChange, options?.mainDashboardFilter])
+  const handleLevelChange = (option) => {
+    if (onTriggerLocalFilter) {
+      onTriggerLocalFilter({
+        field: config?.levelFilterKey,
+        value: option.key
+      })
+    }
+  };
+
+  const getCampaignElement = (data, index, filters) => {
+    return (
+      <Dimension
+        data={data}
+        filters={filters}
+        onFilterChange={onGlobalFilterChange}
+        index={index}
+      />
+    );
+  };
 
   const getProjectedSpend = useCallback(
     (data) => {
       if (data.projectedSpend === "N/A") return "-";
+      if (!data.pacing) return "-"
       const { projectedSpend, pacing } = data;
-      const pacingNum = Number(pacing.split("%")[0]);
+      const pacingNum = Number(pacing?.split("%")[0]) || 0;
       let color = (() => {
         if (pacingNum < 70 || pacingNum > 105) return "#E06553";
         if (
@@ -106,66 +101,106 @@ const PerformanceMetrics = ({
   }, [page, data]);
 
   const tableData = useMemo(() => {
-    if (!!filteredData?.length) {
+    if (!!filteredData?.length && !!config) {
       let tData = [];
-      const parsedData = parseMetricsData(filteredData, currencyKey);
+      const parsedData = parseMetricsData(filteredData, config, currencyKey);
       parsedData.forEach((campaign, index) => {
         tData.push({
           id: JSON.stringify(campaign),
           elements: [
             {
               id: 1,
-              element: getCampaignElement(campaign, index),
+              element: getCampaignElement(campaign, index, filters),
             },
             {
               id: 2,
-              element: <div className="Table__right-align Table__text">{campaign.spend}</div>,
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.spend}
+                </div>
+              ),
             },
             {
               id: 3,
-              element: <div className="Table__right-align Table__text">{campaign.budget}</div>,
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.budget}
+                </div>
+              ),
             },
             {
               id: 4,
-              element: <div className="Table__right-align Table__text">{getProjectedSpend(campaign)}</div>
+              element: (
+                <div className="Table__right-align Table__text">
+                  {getProjectedSpend(campaign)}
+                </div>
+              ),
             },
             {
               id: 5,
-              element: <div className="Table__right-align Table__text">{campaign.clicks}</div>
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.clicks}
+                </div>
+              ),
             },
             {
               id: 6,
-              element: <div className="Table__right-align Table__text">{campaign.cpc}</div>
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.cpc}
+                </div>
+              ),
             },
             {
               id: 7,
-              element: <div className="Table__right-align Table__text">{campaign.applies}</div>
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.applies}
+                </div>
+              ),
             },
             {
               id: 8,
-              element: <div className="Table__right-align Table__text">{campaign.cpa}</div>
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.cpa}
+                </div>
+              ),
             },
             {
               id: 9,
-              element: <div className="Table__right-align Table__text">{campaign.cta || "-"}</div>
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.cta || "-"}
+                </div>
+              ),
             },
             {
               id: 10,
-              element: <div className="Table__right-align Table__text">{campaign.hires}</div>
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.hires}
+                </div>
+              ),
             },
             {
               id: 11,
-              element: <div className="Table__right-align Table__text">{campaign.cph}</div>
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.cph}
+                </div>
+              ),
             },
           ],
         });
       });
 
       if (
-        appliedDateFilter === "this month" ||
+        filters?.date?.includes("this month") ||
         DATE_OPTIONS.find(
           (item) => item.key === "this month"
-        ).getDateFilterStringTillEnd() === appliedDateFilter
+        ).getDateFilterString() === filters?.date
       ) {
         return tData;
       }
@@ -177,7 +212,7 @@ const PerformanceMetrics = ({
       }));
     }
     return null;
-  }, [filteredData, appliedDateFilter]);
+  }, [filteredData, filters, config, level]);
 
   const pageCount = useMemo(() => {
     if (data?.length) {
@@ -187,49 +222,93 @@ const PerformanceMetrics = ({
   }, [data]);
 
   const columns = useMemo(() => {
-    let cols = [metricOption, ...COMMON_COLUMNS];
+    let cols = [level?.display, ...COMMON_COLUMNS];
     if (
-      appliedDateFilter === "this month" ||
+      filters?.date?.includes("this month") ||
       DATE_OPTIONS.find(
         (item) => item.key === "this month"
-      ).getDateFilterStringTillEnd() === appliedDateFilter
+      ).getDateFilterString() === filters?.date
     ) {
-      return cols.map((item, index) => index !== 0 ? <div className="Table__right-align Table__title">{item}</div> : item);
+      return cols.map((item, index) =>
+        index !== 0 ? (
+          <div className="Table__right-align Table__title">{item}</div>
+        ) : (
+          item
+        )
+      );
     }
-    return cols.filter((_, index) => index !== 2 && index !== 3).map((item, index) => index !== 0 ? <div className="Table__right-align Table__title">{item}</div> : item);
-  }, [metricOption, appliedDateFilter]);
+    return cols
+      .filter((_, index) => index !== 2 && index !== 3)
+      .map((item, index) =>
+        index !== 0 ? (
+          <div className="Table__right-align Table__title">{item}</div>
+        ) : (
+          item
+        )
+      );
+  }, [level, filters, level]);
 
   useEffect(() => {
-    if (options?.mainDashboardFilter) {
-      setMetricOption(options.mainDashboardFilter);
+    setPage(1)
+  }, [data])
+
+  useEffect(() => {
+    if (!!filters?.level && !!config?.levelOptions)
+      setLevel(config.levelOptions.find(item => item.key === filters.level));
+  }, [filters, config?.levelOptions]);
+
+  const getCustomOptionStyle = () => {
+    if (uiConfig?.width > DEVICE_SIZES_PX.MOBILE) {
+      return {};
     }
-  }, [options]);
+    return {
+      minWidth: "10rem",
+      maxWidth: "10rem",
+    };
+  };
+
+  const getCustomOptionsContainerStyle = () => {
+    if (uiConfig?.width > DEVICE_SIZES_PX.MOBILE) {
+      return {
+        minWidth: "100%"
+      };
+    }
+    return {
+      left: "auto",
+      right: "0",
+    };
+  };
 
   return (
     <PerformanceMetricsContainer>
       <HeaderContainer>
         <TitleContainer>
           <Title text="Performance breakdown" />
-          {/* <Dropdown
-            options={METRICS_OPTIONS}
-            selected={metricOption}
+          <Dropdown
+            options={config?.levelOptions}
+            idKey="key"
+            valueKey="display"
+            selected={level}
             className="Table-dropdown"
-            onChange={(option) => setMetricOption(option)}
-          /> */}
+            onChange={handleLevelChange}
+            customOptionStyle={getCustomOptionStyle()}
+            customOptionsContainerStyle={getCustomOptionsContainerStyle()}
+          />
         </TitleContainer>
         <PerformanceFilters
-          options={options?.options}
-          selected={appliedFilter}
-          onFilterChange={onFilterChange}
+          options={config?.sortOptions}
+          selected={filters?.sort}
+          onChange={onSortFilterChange}
         />
       </HeaderContainer>
       <Body>
-        <Table
-          columns={columns}
-          data={tableData}
-        />
+        <Table columns={columns} data={tableData} />
         {pageCount > 0 && (
           <PaginationContainer>
+            <Note>
+              <strong>Note : </strong>
+              {`Showing only ${level?.display?.toLocaleLowerCase()} with activity.`}
+            </Note>
             <Pagination
               pageCount={pageCount}
               currentPage={page}

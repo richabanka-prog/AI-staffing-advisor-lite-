@@ -60,7 +60,7 @@ const parseColumnsForFilters = (columns) => {
 }
 
 export const parseLookerFilters = (filters, columns, advancedFilters) => {
-  if (!filters) return filters
+  if (!Object.keys(filters || {})?.length) return null
   if (Object.keys(filters)[0].startsWith("entity_performance")) return null
   if (!columns?.dimensions?.length || !columns?.metrics?.length) return null
   const payload = {
@@ -79,7 +79,7 @@ export const parseLookerFilters = (filters, columns, advancedFilters) => {
 }
 
 export const buildJobPayload = (filters, columns, advancedFilters) => {
-  if (!filters) return filters
+  if (!Object.keys(filters || {})?.length) return null
   if (Object.keys(filters)[0].startsWith("entity_performance")) return null
   if (!columns?.dimensions?.length || !columns?.metrics?.length) return null
   const advancedFiltersSelected = parseAdvancedFilters(filters, advancedFilters)
@@ -114,7 +114,7 @@ export const buildJobPayload = (filters, columns, advancedFilters) => {
 }
 
 export const parseJobLookerFilters = (filters) => {
-  if (!filters) return null
+  if (!Object.keys(filters || {})?.length) return null
   const payload = {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
     [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",

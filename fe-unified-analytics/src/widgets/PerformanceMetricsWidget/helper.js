@@ -1,5 +1,18 @@
 import { formatUAData } from "../../utils/helpers";
 
+export const COMMON_COLUMNS = [
+  "spend",
+  "budget",
+  "projected spend",
+  "clicks",
+  "CPC",
+  "applies",
+  "CPA",
+  "CTA %",
+  "hires",
+  "CPH",
+];
+
 export const parseColumns = (data) => {
   const columns = [];
   for (const key of Object.keys(data[0])) {
@@ -18,31 +31,31 @@ const parseColumnData = (value, currency, column) => {
   return formatUAData({ value, currency, column, placeholder: "-", type: "standard" })
 }
 
-const METRICS_KEYS = {
-  NAME: "name",
-  BUDGET: "budget",
-  SPEND: "view_combined_event.Spend_converted",
-  CLICKS: "view_combined_event.Clicks",
-  CPC: "view_combined_event.CPC_converted",
-  APPLIES: "view_combined_event.Applies",
-  CPA: "view_combined_event.CPA_converted",
-  CTA: "view_combined_event.CTA",
-  CPH: "view_combined_event.CPH_converted",
-  HIRES: "view_combined_event.Hires",
-  STATUS: "status",
-  PROJECTED_SPEND: "projected_spend_converted",
-  PACING: "pacing",
-  CAMPAIGN_ID: "view_combined_event.campaignid",
-  JOB_GROUP_ID: "view_combined_event.jobgroupid",
-};
 
-export const parseMetricsData = (data, currencyKey) => {
-  return data
-    .filter(
-      (item) =>
-        (item["status"]?.value === "A" || item["status"]?.value === "P") &&
-        !!item["name"].value
-    )
+export const parseMetricsData = (data, config, currencyKey) => {
+  const METRICS_KEYS = {
+    NAME: `${config?.view}.entity`,
+    BUDGET: `${config?.view}.budget`,
+    SPEND: `${config?.view}.spend_converted`,
+    CLICKS: `${config?.view}.clicks`,
+    CPC: `${config?.view}.CPC`,
+    APPLIES: `${config?.view}.applies`,
+    CPA: `${config?.view}.CPA`,
+    CTA: `${config?.view}.CTA`,
+    CPH: `${config?.view}.CPH`,
+    HIRES: `${config?.view}.hires`,
+    STATUS: `${config?.view}.status`,
+    PROJECTED_SPEND: `${config?.view}.projected_spend`,
+    PACING: `${config?.view}.pacing`,
+    CAMPAIGN_ID: `${config?.view}.campaignid`,
+    JOB_GROUP_ID: `${config?.view}.jobgroupid`,
+    ENTITY_ID: `${config?.view}.entity_id`
+  };
+  return data.filter(
+    (item) =>
+      (item[METRICS_KEYS.STATUS]?.value === "A" || item[METRICS_KEYS.STATUS]?.value === "P") &&
+      !!item[METRICS_KEYS.NAME]?.value
+  )
     .map((d) => ({
       name: d[METRICS_KEYS.NAME]?.value || "N/A",
       budget: parseColumnData(d[METRICS_KEYS.BUDGET]?.value, currencyKey, "spend"),
@@ -59,5 +72,6 @@ export const parseMetricsData = (data, currencyKey) => {
       pacing: d[METRICS_KEYS.PACING].rendered,
       campaignId: d[METRICS_KEYS.CAMPAIGN_ID]?.value,
       jobGroupId: d[METRICS_KEYS.JOB_GROUP_ID]?.value,
+      entityId: d[METRICS_KEYS.ENTITY_ID]?.value,
     }));
 };

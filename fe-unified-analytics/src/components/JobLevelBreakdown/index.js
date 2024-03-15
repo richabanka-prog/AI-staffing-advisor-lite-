@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 
 import {
   JgBreakdownContainer,
@@ -7,7 +8,10 @@ import {
   ReportHeader,
   Button,
   PaginationContainer,
-  TableContainer
+  TableContainer,
+  Header,
+  TitleContainer,
+  Subtitle
 } from './styles'
 
 import Loader from '../common/Loader';
@@ -15,8 +19,10 @@ import AdvancedFilters from '../AdvancedFilters';
 import SearchBox from '../common/SearchBox';
 import DataTable from '../common/DataTable';
 import Icon from '../common/Icon';
+import Title from '../common/Title';
 
 import {
+  DEVICE_SIZES_PX,
   LOOKER_FILTER_KEYS
 } from "../../constants/AppConstants";
 import {
@@ -39,6 +45,8 @@ import { parseColumnSelected, parseMetrics } from '../../pages/Reports/helpers';
 import Modal from '../common/Modal';
 import ColumnSelection from '../ColumnSelection';
 import { Pagination } from '../common';
+import BottomModal from '../common/BottomModal';
+import ColumnSelectionMobileView from '../ColumnSelectionMobileView';
 
 const JOB_PERFORMANCE_PARSE_KEY = "job_performance.conversion_type"
 const JOB_PERFORMANCE_TYPE_KEY = "job_performance.conversion"
@@ -49,6 +57,9 @@ const JobLevelBreakdown = ({
   advancedFiltersFromParent,
   showPublisherFilter
 }) => {
+  let [searchParams] = useSearchParams()
+  let navigate = useNavigate();
+  let location = useLocation()
   const [advancedFilters, setAdvancedFilters] = useState([])
   const [advancedFiltersForApi, setAdvancedFiltersForApi] = useState(null)
   const [columnSelections, setColumnSelections] = useState(null)
@@ -57,15 +68,23 @@ const JobLevelBreakdown = ({
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
   const [pinnedColumns, setPinnedColumns] = useState([])
+  const [isColumnSelectionBottomModalOpen, setIsColumnSelectionBottomModalOpen] = useState(false);
 
-  const filters = {
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.AGENCY_ID],
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CLIENT_ID],
-    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CAMPAIGN_ID],
-    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.JOB_GROUP_ID],
-    [LOOKER_FILTER_KEYS.DATE]: jobGroupDetails[LOOKER_FILTER_KEYS.DATE],
-    [LOOKER_FILTER_KEYS.CURRENCY_RATE]: jobGroupDetails[LOOKER_FILTER_KEYS.CURRENCY_RATE],
-  } = jobGroupDetails || {};
+  const jgDetails = useMemo(() => {
+    if (!!location?.state) {
+      return location.state
+    } else if (!!jobGroupDetails) {
+      return {
+        [LOOKER_FILTER_KEYS.AGENCY_ID]: jobGroupDetails?.[LOOKER_FILTER_KEYS.AGENCY_ID],
+        [LOOKER_FILTER_KEYS.CLIENT_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CLIENT_ID],
+        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CAMPAIGN_ID],
+        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.JOB_GROUP_ID],
+        [LOOKER_FILTER_KEYS.DATE]: jobGroupDetails[LOOKER_FILTER_KEYS.DATE],
+        [LOOKER_FILTER_KEYS.CURRENCY_RATE]: jobGroupDetails[LOOKER_FILTER_KEYS.CURRENCY_RATE],
+      }
+    }
+    return null
+  }, [jobGroupDetails, location])
 
   const {
     data: { data: { fields: cifFields } = {} } = {},
@@ -75,8 +94,8 @@ const JobLevelBreakdown = ({
     data: { data: jobMetrics = [] } = {},
     isLoading: isJobMetricsLoading,
   } = useFetchJobPerformanceMetrics(
-    buildMetricPayload(filters, "job", "job"),
-    parseLookerFiltersForMetric(filters, "job")
+    buildMetricPayload(jgDetails, "job", "job"),
+    parseLookerFiltersForMetric(jgDetails, "job")
   );
 
   const jobMetricKeys = useMemo(() => {
@@ -169,8 +188,8 @@ const JobLevelBreakdown = ({
     data: { data = [] } = {},
     isLoading: isDataLoading,
   } = useFetchJobPerformanceData(
-    buildJobPayload(withAdvancedFilters(filters, advancedFiltersForApi), colselections, advancedFilterOptions),
-    parseJobLookerFilters(withAdvancedFilters(filters, advancedFiltersForApi), colselections, advancedFilterOptions)
+    buildJobPayload(withAdvancedFilters(jgDetails, advancedFiltersForApi), colselections, advancedFilterOptions),
+    parseJobLookerFilters(withAdvancedFilters(jgDetails, advancedFiltersForApi), colselections, advancedFilterOptions)
   );
 
   const cifDimensions = useMemo(() => {
@@ -254,10 +273,28 @@ const JobLevelBreakdown = ({
     }
   }, [advancedFiltersFromParent, advancedFilterOptions, cifDimensions])
 
-  if (!jobGroupDetails) return null;
+  if (!Object.keys(jgDetails || {})?.length) return null;
 
   return (
     <JgBreakdownContainer>
+      <Header>
+        <TitleContainer>
+          <Icon
+            name="arrow-left"
+            alt="back"
+            onClick={() => {
+              const params = Object.fromEntries([...searchParams]);
+              const urlSearchParams = "?" + new URLSearchParams(params).toString();
+              navigate({
+                pathname: "/",
+                search: urlSearchParams,
+              });
+            }}
+          />
+          <Title text="Job level breakdown" />
+        </TitleContainer>
+        <Subtitle>Job group : {jobGroupDetails?.jobGroupName || ""}</Subtitle>
+      </Header>
       <AdvancedFilters
         filters={advancedFilterOptions}
         view={JOB_PERFORMANCE_VIEW}
@@ -276,7 +313,7 @@ const JobLevelBreakdown = ({
             onChange={setSearchText}
           />
           <Button onClick={() => {
-            toggleColumnSelection(!isColumnSelectionOpen)
+            window.innerWidth <= DEVICE_SIZES_PX.MOBILE ? setIsColumnSelectionBottomModalOpen(true) : toggleColumnSelection(!isColumnSelectionOpen)
           }}
             disabled={isDataLoading}
           >
@@ -292,7 +329,7 @@ const JobLevelBreakdown = ({
                 columns={columns}
                 searchText={searchText}
                 page={page}
-                className="JobBreakdownTable"
+                className={window.innerWidth > DEVICE_SIZES_PX.MOBILE ? "JobBreakdownTable" : ""}
                 pinnedColumns={pinnedColumns}
                 onPinnedColumnsChange={setPinnedColumns}
                 onPageCountChange={(count) => {
@@ -336,6 +373,24 @@ const JobLevelBreakdown = ({
           </Modal>
         )
       }
+      {isColumnSelectionBottomModalOpen && (
+        <BottomModal
+          isOpen={isColumnSelectionBottomModalOpen}
+          onClose={() => {
+            setIsColumnSelectionBottomModalOpen(false)
+          }}
+        >
+          <ColumnSelectionMobileView
+            dimensions={dimensions}
+            metrics={jobMetricKeys}
+            selections={columnsSelected}
+            onSubmit={handleColumnSelection}
+            onClose={() => {
+              setIsColumnSelectionBottomModalOpen(false)
+            }}
+          />
+        </BottomModal>
+      )}
     </JgBreakdownContainer>
   );
 }

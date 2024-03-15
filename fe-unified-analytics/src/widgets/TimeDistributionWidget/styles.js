@@ -5,8 +5,6 @@ export const TimeDistributionContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   position: relative;
-  padding-left: 0.6rem;
-  padding-right: 0.6rem;
 `;
 export const EmptyContainer = styled.div`
   width: 100%;
@@ -23,10 +21,9 @@ export const EmptyContainer = styled.div`
 export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
-  align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.4rem 0rem 0rem 0.4rem;
+  padding: 0.4rem 0.6rem 0rem 1rem;
 `;
 export const Text = styled.span`
   font-size: 0.9rem;
@@ -92,6 +89,13 @@ export const InfoContainer = styled.div`
   padding: 1rem 1.2rem;
   z-index: 2;
   background-color: #ffffff;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      width: 14rem;
+    `}
 `;
 export const Arrow = styled.div`
   position: absolute;
@@ -108,8 +112,7 @@ export const Arrow = styled.div`
 export const GlobeIconContainer = styled.div`
   position: relative;
   cursor: pointer;
-  margin-right: 1.5rem;
-  top: ${(props) => (props.inViewMore ? "-0.7rem" : "-0.25rem")};
+  margin-right: 3rem;
 
   .GlobeIcon {
     height: 1rem;
