@@ -45,7 +45,7 @@ export const DropdownTitle = styled.p`
   font-size: 0.9rem;
   font-weight: 500;
   line-height: 1.25rem;
-  margin: 0.75rem 1rem;
+  padding: 0.75rem 1rem;
   cursor: auto;
 `;
 
