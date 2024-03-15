@@ -5,6 +5,7 @@ import { JOB_COMPENSATION_CONFIG_HOME } from "../../constants/AppConstants";
 import { onViewMoreLink } from "../../Filters";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
+import { getPixelConfig } from "../../utils/helpers";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -72,9 +73,9 @@ looker.plugins.visualizations.add({
 
     console.log('queryResponse job compensation', queryResponse);
 
-    const uiConfig = queryResponse.applied_filters?.["inbound_norm_jobs.pixel_config"]?.value;
+    const uiConfig = getPixelConfig(queryResponse); 
 
-    console.log("uiConfig in job compensation", uiConfig);    
+    console.log("uiConfig in job compensation", uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

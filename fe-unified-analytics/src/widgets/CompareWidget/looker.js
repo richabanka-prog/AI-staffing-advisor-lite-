@@ -5,6 +5,7 @@ import CompareWidget from '.';
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { COMPARE_CONFIG_HOME, DEVICE_SIZES_PX } from '../../constants/AppConstants';
 import { onViewMore, onViewMoreLink } from '../../Filters';
+import { getPixelConfig } from '../../utils/helpers';
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -85,9 +86,9 @@ looker.plugins.visualizations.add({
     }
     console.log("filters in compare widget", filters)
 
-    const uiConfig = queryResponse.applied_filters?.["job_count_and_stats.pixel_config"]?.value;
+    const uiConfig = getPixelConfig(queryResponse); 
 
-    console.log("uiConfig in compare widget", uiConfig);    
+    console.log("uiConfig in compare widget", uiConfig);
 
     const onViewMoreFunc =
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;

@@ -1,7 +1,5 @@
 import React, { useEffect, useMemo, useState, useRef } from "react";
-import {
-  useSearchParams,
-} from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import {
   parse,
   startOfWeek,
@@ -23,11 +21,13 @@ import JobLevelBreakdown from "../../components/JobLevelBreakdown";
 
 import {
   DATE_OPTIONS,
+  DEVICE_SIZES_PX,
   HOME_DASHBOARD_VIEW,
   LOOKER_FILTER_KEYS,
   formatDate,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions } from "../../utils/helpers";
+import Mixpanel from "../../services/MixPanel";
 
 function Analytics({
   embedURL,
@@ -45,6 +45,7 @@ function Analytics({
   advancedFilters,
   advancedFilterOptions,
   setAdvancedFilters,
+  isCurrentDashboardUADashboard,
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
 
@@ -54,6 +55,7 @@ function Analytics({
   const [isJobDialogOpen, toggleJobDialog] = useState(false);
 
   const prevFilters = useRef(null);
+  const AnalyticsContainerRef = useRef(null)
 
   const onDateChange = (date, option) => {
     console.log("in date change", date);
@@ -152,45 +154,56 @@ function Analytics({
       setViewMoreDb(null);
       toggleDialog(false);
       toggleJobDialog(false);
-      setJobGroupDetails(null);
+      // setJobGroupDetails(null);
     };
   }, []);
 
   useEffect(() => {
-    if (!!jobGroupDetails) {
+    if (!!jobGroupDetails && window.innerWidth > DEVICE_SIZES_PX.MOBILE) {
       toggleJobDialog(true);
     }
   }, [jobGroupDetails]);
 
+  useEffect(() => {
+    Mixpanel.trackEvent("Analytics Screen Opened");
+  }, []);
+
   if (!embedURL) return null;
 
   return (
-    <AnalyticsContainer>
-      <SubheaderData
-        lookerFilter={lookerFilter}
-        entityCountData={entityCountData}
-      />
-      <Subheader
-        name={username}
-        selectedDate={selectedDate}
-        onDateChange={onDateChange}
-        datePickerDisabled={isDbLoading}
-      />
-      <AdvancedFilters
-        filters={advancedFilterOptions}
-        view={HOME_DASHBOARD_VIEW}
-        onChange={handleFilterSelection}
-        value={advancedFilters}
-        hierarchyData={hierarchyData}
-        showPublisherFilter={showPublisherFilter}
-        className="AdvancedFilters_Main"
-        disabled={isDbLoading}
-      />
+    <AnalyticsContainer className="AnalyticsContainer" isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}>
+      {isCurrentDashboardUADashboard && (
+        <SubheaderData
+          lookerFilter={lookerFilter}
+          entityCountData={entityCountData}
+        />
+      )}
+      {isCurrentDashboardUADashboard && (
+        <Subheader
+          name={username}
+          selectedDate={selectedDate}
+          onDateChange={onDateChange}
+          datePickerDisabled={isDbLoading}
+        />
+      )}
+      {isCurrentDashboardUADashboard && (
+        <AdvancedFilters
+          filters={advancedFilterOptions}
+          view={HOME_DASHBOARD_VIEW}
+          onChange={handleFilterSelection}
+          value={advancedFilters}
+          hierarchyData={hierarchyData}
+          showPublisherFilter={showPublisherFilter}
+          className="AdvancedFilters_Main"
+          disabled={isDbLoading}
+        />
+      )}
       <EmbeddedDashboard
         embedURL={embedURL}
         lookerFilter={lookerFilter}
         localWidgetFilters={localFilters}
         onDbLoad={toggleDbLoad}
+        dashboards={dashboards}
       />
       {isDialogOpen && (
         <Modal onClose={() => toggleDialog(false)}>

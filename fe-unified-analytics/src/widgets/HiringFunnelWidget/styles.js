@@ -49,6 +49,17 @@ export const Link = styled.a`
   z-index: 2;
   bottom: 0.8rem;
   right: 1rem;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      left: 50%;
+      transform: translate(-50%, -50%);
+      right: 50%;
+      width: max-content;
+      bottom: 0.3rem;
+    `}
 `;
 export const StatsContainer = styled.div`
   width: 100%;
@@ -63,6 +74,7 @@ export const StatsContainer = styled.div`
     css`
       margin-top: 0;
       margin-bottom: 0;
+      overflow-x: scroll;
     `}
 `;
 
@@ -71,6 +83,7 @@ export const Stats = styled.div`
   flex-direction: column;
   -webkit-box-align: center;
   padding-left: 1rem;
+  padding-right: 1rem;
   flex: 1 1 0%;
   gap: 0.3rem;
   border-right: 1px solid rgb(226, 232, 240);
@@ -83,11 +96,15 @@ export const Value = styled.span`
   font-size: 1.1rem;
   font-weight: 600;
   color: #252f3f;
+  width: max-content;
+  word-break: break-all;
 `;
 export const Stat = styled.span`
   font-size: 0.9rem;
   font-weight: 400;
   color: #7f7f7f;
+  word-break: break-all;
+  width: max-content;
 `;
 export const InfoContainer = styled.div`
   border: 1px solid #e2e8f0;
@@ -103,6 +120,15 @@ export const InfoContainer = styled.div`
   padding: 1rem 1.2rem;
   z-index: 1;
   background-color: #ffffff;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      width: 14rem;
+      left: -2rem;
+      right: auto;
+    `}
 `;
 export const Arrow = styled.div`
   position: absolute;
