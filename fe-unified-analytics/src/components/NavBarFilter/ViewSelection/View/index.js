@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useMemo } from 'react';
 
 import {
   ViewContainer,
@@ -18,6 +18,7 @@ import Tooltip from '../../../common/Tooltip';
 import Loader from '../../../common/Loader';
 
 import useOnClickOutside from '../../../../utils/useOnClickOutside';
+import { searchHierarchyData } from '../../../MainApp/helpers';
 
 const OPTIONS = [
   { title: "Edit", icon: "edit" },
@@ -26,12 +27,15 @@ const OPTIONS = [
 
 const View = ({
   view = null,
+  isSeleted = false,
   loadingStates,
+  hierarchyData,
   onOptionChange,
 }) => {
   const [isOptionsDropdownOpen, toggleOptionsDropdown] = useState(false)
   const [isEditing, toggleEditing] = useState(false)
   const [textInput, setTextInput] = useState("")
+  const [isDeleting, toggleDeleting] = useState(false)
 
   const optionsRef = useRef(null)
 
@@ -43,6 +47,7 @@ const View = ({
 
       case "delete":
         onOptionChange("delete", view)
+        toggleDeleting(true)
         break
 
       default:
@@ -58,21 +63,37 @@ const View = ({
     }
   }, [isEditing, view])
 
+  useEffect(() => {
+    if (!loadingStates?.delete) {
+      toggleDeleting(false)
+    }
+  }, [loadingStates?.delete])
+
   useOnClickOutside(optionsRef, () => {
     toggleOptionsDropdown(false)
   });
 
-  const selectionText = (() => {
+  const selectionText = useMemo(() => {
     if (!!view?.value) {
-      return view.value?.split("&")?.map(item => item.split("=")[1])?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+      const filterMap = view.value?.split("&").reduce((acc, item) => {
+        const [key, value] = item.split("=")
+        return { ...acc, [key]: value }
+      }, {})
+      const selection = searchHierarchyData(hierarchyData, filterMap)
+      return Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
     }
     return ""
-  })()
+  }, [view?.value, hierarchyData])
 
   return (
-    <ViewContainer onClick={() => {
-      onOptionChange("select", view)
-    }}>
+    <ViewContainer
+      selected={isSeleted}
+      onClick={() => {
+        if (!isEditing) {
+          onOptionChange("select", view)
+        }
+      }}
+    >
       <ContentContainer>
         <Selections>
           {selectionText}
@@ -94,7 +115,7 @@ const View = ({
                 />
               </TextContainer>
               {
-                (!!loadingStates?.edit || !!loadingStates?.delete) && (
+                !!loadingStates?.edit && (
                   <Loader size="small" />
                 )
               }
@@ -114,10 +135,18 @@ const View = ({
           )
         }
       </ContentContainer>
-      <OptionsContainer onClick={(e) => {
-        e.stopPropagation()
-        toggleOptionsDropdown(!isOptionsDropdownOpen)
-      }} >
+      {
+        (isDeleting && !!loadingStates?.delete) && (
+          <Loader size="small" height="40" width="40" />
+        )
+      }
+      <OptionsContainer
+        selected={isSeleted}
+        onClick={(e) => {
+          e.stopPropagation()
+          toggleOptionsDropdown(!isOptionsDropdownOpen)
+        }}
+      >
         <Icon name="three-dots" alt="option" />
         {
           isOptionsDropdownOpen && (

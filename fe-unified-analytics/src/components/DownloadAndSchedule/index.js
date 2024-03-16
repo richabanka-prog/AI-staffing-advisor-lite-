@@ -89,6 +89,7 @@ const getCronExpression = ({ recurrence, time, day, date }) => {
 }
 
 const DownloadAndSchedule = ({
+  mode = "download",
   selection,
   isLoading,
   onClose,
@@ -137,7 +138,7 @@ const DownloadAndSchedule = ({
   return (
     <DownloadAndScheduleContainer>
       <Header>
-        <span>Download and Schedule</span>
+        <span>{mode === "download" ? "Download and schedule" : "Schedule"}</span>
         <Icon name="close" width="14" height="14" style={{ cursor: 'pointer' }} onClick={onClose} />
       </Header>
       <Note>
@@ -198,7 +199,7 @@ const DownloadAndSchedule = ({
                         ...form,
                         frequency: {
                           ...form.frequency,
-                          day: opt.name
+                          date: opt
                         }
                       }))
                     }}
@@ -218,7 +219,7 @@ const DownloadAndSchedule = ({
                         ...form,
                         frequency: {
                           ...form.frequency,
-                          day: opt.name
+                          day: opt
                         }
                       }))
                     }}
@@ -238,7 +239,7 @@ const DownloadAndSchedule = ({
                         ...form,
                         frequency: {
                           ...form.frequency,
-                          time: opt.name
+                          time: opt
                         }
                       }))
                     }}
@@ -287,7 +288,7 @@ const DownloadAndSchedule = ({
         />
         <Tooltip text={disabled ? "Enter view name" : ""}>
           <Button
-            text={"Download and schedule"}
+            text={mode === "download" ? "Download and schedule" : "Schedule"}
             icon={isLoading && "loading"}
             className="loading-svg"
             type="submit"

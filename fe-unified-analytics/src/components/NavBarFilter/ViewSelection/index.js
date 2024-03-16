@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import {
   ViewSelectionContainer,
@@ -14,6 +15,7 @@ import EmptyText from '../../common/EmptyText';
 import Loader from '../../common/Loader';
 
 import { REPORTS_TABS } from '../../../constants/ReportsConstants';
+import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
 
 const TABS = [
   { name: "Analytics" },
@@ -22,9 +24,11 @@ const TABS = [
 
 const ViewSelection = ({
   views = [],
+  hierarchyData,
   loadingStates,
   onOptionChange
 }) => {
+  let [searchParams] = useSearchParams();
   const [selectedTab, setSelectedTab] = useState("")
   const [searchText, setSearchText] = useState("")
 
@@ -69,6 +73,8 @@ const ViewSelection = ({
               <View
                 key={JSON.stringify(view)}
                 view={view}
+                isSeleted={view?.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID]}
+                hierarchyData={hierarchyData}
                 loadingStates={loadingStates}
                 onOptionChange={onOptionChange}
               />

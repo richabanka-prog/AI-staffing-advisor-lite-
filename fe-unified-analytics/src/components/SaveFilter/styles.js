@@ -24,6 +24,12 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
+
+  @media screen and ${devices.mobile} {
+    img {
+      display: none;
+    }
+  }
 `
 export const Note = styled.p`
   color: #6A7185;

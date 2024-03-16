@@ -176,6 +176,7 @@ const Subheader = ({
           </BottomModal> :
             <Modal position="center" className="SaveFilterModal" onClose={() => toggleScheduleModal(false)}>
               <DownloadAndSchedule
+                mode="schedule"
                 selection={selection}
                 isLoading={isScheduleLoading}
                 onClose={() => toggleScheduleModal(false)}

@@ -14,6 +14,12 @@ export const SubheaderContainer = styled.div`
     display: block;
     padding: 1rem 0.2rem 0.5rem 1rem;
   }
+
+  .SaveFilterModal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 `;
 
 export const TextContainer = styled.div`
@@ -46,6 +52,7 @@ export const Buttons = styled.div`
   display: flex;
   align-items: center;
   gap: 0.7rem;
+  justify-content: flex-end;
 
   .Subheader__button {
     padding: 0.5rem 0.8rem;

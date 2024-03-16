@@ -7,6 +7,7 @@ export const ViewContainer = styled.div`
   cursor: pointer;
   border-radius: 0.3rem;
   padding: 1rem;
+  background-color: ${props => props.selected ? "#DFE4FF" : "inherit"};
 
   &:hover {
     background-color: #DFE4FF;
@@ -37,6 +38,7 @@ export const OptionsContainer = styled.div`
   width: 1.2rem;
   border-radius: 0.3rem;
   border: 1px solid #E2E6F1;
+  border-color: ${props => props.selected ? "#d0d5dd" : "intial"};
   display: flex;
   align-items: center;
   justify-content: center;

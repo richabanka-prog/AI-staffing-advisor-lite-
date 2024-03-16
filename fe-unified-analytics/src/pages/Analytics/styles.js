@@ -40,12 +40,6 @@ export const AnalyticsContainer = styled.div`
     top: 4rem !important;
   }
 
-  .SaveFilterModal {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
   @media screen and ${devices.tablet} {
     .embeddedDashboard {
       width: 100%;

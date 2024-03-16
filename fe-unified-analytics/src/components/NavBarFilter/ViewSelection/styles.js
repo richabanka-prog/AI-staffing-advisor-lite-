@@ -1,4 +1,6 @@
 import styled from "styled-components";
+import { devices } from "../../../constants/AppConstants";
+import { TabContainer } from "../../common/Tab/styles";
 
 export const ViewSelectionContainer = styled.div`
   display: flex;
@@ -27,6 +29,14 @@ export const ContentContainer = styled.div`
 
   .SelectView__SearchBox {
     flex: 1;
+  }
+
+  @media screen and ${devices.mobile} {
+    background-color: inherit;
+
+    ${TabContainer} & {
+      background-color: red;
+    }
   }
 `
 export const EmptyContainer = styled.div`

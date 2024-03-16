@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import {
   NavbarFilterDropdownContainer,
@@ -22,6 +22,7 @@ const VIEW_TYPES = [
 const NavbarFilterDropdown = ({
   metadata,
   views = [],
+  hierarchyData,
   loadingStates,
   onFilterChange,
   onClose,
@@ -80,6 +81,7 @@ const NavbarFilterDropdown = ({
             selectedViewType === VIEW_TYPES[1].name && (
               <ViewSelection
                 views={views}
+                hierarchyData={hierarchyData}
                 loadingStates={loadingStates}
                 onOptionChange={onFilterChange}
               />

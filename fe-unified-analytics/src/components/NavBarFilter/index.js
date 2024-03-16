@@ -3,25 +3,11 @@ import { useSearchParams } from "react-router-dom";
 
 import {
   NavbarFilterContainer,
-  MultiSelectDropdownContainerMobileView,
-  DropdownButton,
-  DropdownSearch,
-  SearchInput,
-  DropdownOptionsContainer,
-  BreadCrumbContainer,
-  BreadCrumbText,
-  EntityTextContainer,
-  DropdownOptionListContainer,
-  DropdownOption,
-  DropdownLabel,
-  ApplyButton,
-  DropdownButtonText,
   SelectionText,
   LabelContainer,
   NavbarTextContainer,
 } from "./styles";
 
-import BottomModal from "../common/BottomModal";
 import Icon from "../common/Icon";
 import NavbarFilterDropdown from "./NavbarFilterDropdown";
 
@@ -37,6 +23,7 @@ import {
   LOOKER_FILTER_KEYS,
 } from "../../constants/AppConstants";
 import { searchHierarchyData } from "../MainApp/helpers";
+import NavbarFilterMobile from "./Mobile";
 
 const DROPDOWN_ENTITY = {
   AGENCY: "Accounts",
@@ -84,8 +71,6 @@ const NavBarFilter = ({
     () => getJobGroupOptions(navFilters[LOOKER_FILTER_KEYS.CAMPAIGN_ID], campaignOptions),
     [navFilters, campaignOptions]
   );
-
-  const isAgencyDropdownDisabled = hierarchyData?.length === 1;
 
   const handleSubmitAndCancel = (type = "cancel") => {
     toggleFilter(false);
@@ -391,7 +376,7 @@ const NavBarFilter = ({
 
   const entityDropdownOptions = (() => {
     if (!!searchValue) {
-      return filtersMetadata[currentEntity]?.options?.filter(item => item.title.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) || []
+      return filtersMetadata[currentEntity]?.options?.filter(item => item?.value?.toLocaleLowerCase().includes(searchValue?.toLocaleLowerCase())) || []
     }
     return filtersMetadata[currentEntity]?.options || []
   })()
@@ -418,10 +403,8 @@ const NavBarFilter = ({
           <NavbarFilterDropdown
             metadata={Object.values(filtersMetadata || {})}
             onSubmit={() => handleSubmitAndCancel("submit")}
-            onClose={() => {
-              console.log("nav filter dropdown close")
-              toggleFilter(false)
-            }}
+            onClose={() => toggleFilter(false)}
+            hierarchyData={hierarchyData}
             views={views}
             loadingStates={loadingStates}
             onFilterChange={(opt, payload) => {
@@ -433,71 +416,25 @@ const NavBarFilter = ({
           />
         )
       }
-      <MultiSelectDropdownContainerMobileView>
-        <DropdownButton onClick={() => toggleFilter(true)}>
-          <DropdownButtonText>
-            {" "}
-            {selectedAgencyOption?.value}
-          </DropdownButtonText>
-          {!isAgencyDropdownDisabled && (
-            <Icon
-              name="arrow-down-solid"
-              style={{
-                transform: isFilterOpen ? "rotateX(180deg)" : "initial",
-                filter: "invert(75%)",
-              }}
-            />
-          )}
-        </DropdownButton>
-        {isFilterOpen && (
-          <BottomModal
-            isOpen={isFilterOpen}
-            onClose={handleSubmitAndCancel}
-            style={{ height: "550px" }}
-          >
-            <DropdownSearch>
-              <Icon name="search" className="SearchImg" />
-              <SearchInput
-                type="text"
-                placeholder="Search"
-                value={searchValue}
-                onChange={(e) => setSearchValue(e.target.value)}
-              />
-            </DropdownSearch>
-            <DropdownOptionsContainer>
-              <BreadCrumbContainer>
-                {currentEntity !== LOOKER_FILTER_KEYS.AGENCY_ID && (
-                  <Icon
-                    name="arrow-left"
-                    onClick={filtersMetadata[currentEntity]?.onBack}
-                    style={{ cursor: "pointer" }}
-                  />
-                )}{" "}
-                <BreadCrumbText>{selectionBreadcrumbMobile}</BreadCrumbText>
-              </BreadCrumbContainer>
-              <EntityTextContainer>
-                {filtersMetadata?.[currentEntity].title || ""} (
-                {filtersMetadata?.[currentEntity].count || ""})
-              </EntityTextContainer>
-              <DropdownOptionListContainer>
-                {entityDropdownOptions.map((dropdownOption) => (
-                  <DropdownOption
-                    key={dropdownOption.id}
-                    onClick={() => filtersMetadata?.[currentEntity]?.onSelect(dropdownOption.id)}
-                    isSelected={dropdownOption?.id === navFilters[currentEntity]}
-                  >
-                    <DropdownLabel>{dropdownOption.value}</DropdownLabel>
-                    <span>
-                      <Icon name="arrow-right" style={{ cursor: "pointer" }} />
-                    </span>
-                  </DropdownOption>
-                ))}
-              </DropdownOptionListContainer>
-            </DropdownOptionsContainer>
-            <ApplyButton onClick={() => handleSubmitAndCancel("submit")}>Apply</ApplyButton>
-          </BottomModal>
-        )}
-      </MultiSelectDropdownContainerMobileView>
+      <NavbarFilterMobile
+        isOpen={isFilterOpen}
+        currentEntity={currentEntity}
+        filtersMetadata={filtersMetadata}
+        navFilters={navFilters}
+        hierarchyData={hierarchyData}
+        entityDropdownOptions={entityDropdownOptions}
+        breadCrumbText={selectionBreadcrumbMobile}
+        onSearchValueChange={setSearchValue}
+        onSubmitAndCancel={handleSubmitAndCancel}
+        views={views}
+        loadingStates={loadingStates}
+        onFilterChange={(opt, payload) => {
+          if (opt === "select") {
+            toggleFilter(false)
+          }
+          onFilterChange(opt, payload)
+        }}
+      />
     </NavbarFilterContainer>
   );
 };

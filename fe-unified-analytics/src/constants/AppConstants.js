@@ -48,7 +48,7 @@ export const PERFORMANCE_METRICS_SORTS = [
   },
   {
     "key": "Under pacing",
-    "display": "Over Pacing"
+    "display": "Under Pacing"
   },
   {
     "key": "Less clicks",
