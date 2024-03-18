@@ -434,7 +434,7 @@ export const LOOKER_FILTER_KEYS = {
   CURRENCY_RATE: "currencyRate",
   DATE: "Date",
   DATE_PROJECTED_SPEND: "dateProjectedSpend",
-  CUSTOM_DASHBOARD: "customDashboard",
+  CUSTOM_DASHBOARD: "isCustomDashboard",
 };
 
 export const UNITS_CONFIG = [

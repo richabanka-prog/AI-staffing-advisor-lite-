@@ -109,7 +109,8 @@ function MainApp() {
     const filters = getLookerFilteWithoutDashboardId(params)
     const paramsToPass = {
       ...(!!Object.entries(filters || {})?.length && { filters: new URLSearchParams(filters).toString() }),
-      ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] })
+      ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] }),
+      isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false
     };
     const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
     setEmbedURL(lookerEmbedData.embedUrl);
@@ -501,6 +502,9 @@ function MainApp() {
   const handleUpdateDashboard = (dashboardId) => {
     const params = new URLSearchParams(searchParams);
     params.set(LOOKER_FILTER_KEYS.DASHBOARD_ID, dashboardId);
+
+    const isAdditional = additionalDashboards?.find(item => item?.id === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.DASHBOARD_ID])
+    params.set(LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD, !!isAdditional);
 
     navigate({
       pathname: "/",
