@@ -109,8 +109,10 @@ function MainApp() {
     const filters = getLookerFilteWithoutDashboardId(params)
     const paramsToPass = {
       ...(!!Object.entries(filters || {})?.length && { filters: new URLSearchParams(filters).toString() }),
-      ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] })
+      ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] }),
+      isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false
     };
+    console.log("calling embed url api", paramsToPass)
     const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
     setEmbedURL(lookerEmbedData.embedUrl);
     setDashboards(lookerEmbedData.dashboards);
@@ -118,7 +120,6 @@ function MainApp() {
     setTimezone(lookerEmbedData.timezone);
     setShowPublisherFilter(lookerEmbedData.showPublisherFilter);
     setExchangeVisibility(lookerEmbedData.exchangeVisibility);
-    // setAdditionalDashboards(lookerEmbedData.additionalDashboards);
   }
 
   async function getHierarchyData() {
@@ -501,6 +502,10 @@ function MainApp() {
   const handleUpdateDashboard = (dashboardId) => {
     const params = new URLSearchParams(searchParams);
     params.set(LOOKER_FILTER_KEYS.DASHBOARD_ID, dashboardId);
+
+    const isAdditional = additionalDashboards?.find(item => item?.id === dashboardId)
+    console.log("setting is custom dashboard", !!isAdditional)
+    params.set(LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD, !!isAdditional);
 
     navigate({
       pathname: "/",
