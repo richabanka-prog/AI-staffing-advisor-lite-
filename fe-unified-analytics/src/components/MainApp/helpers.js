@@ -1,5 +1,5 @@
 import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants"
-import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants";
+import { REPORTS_TABS, UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants";
 
 const PAGE_TYPE = {
   AGENCY_SUMMARY: "AGENCY_SUMMARY",
@@ -161,8 +161,46 @@ export const hasFilterBeenApplied = (prev, current) => {
 }
 
 export const hasGlobalFiltersChanged = (prev, current) => {
-  return (prev?.[LOOKER_FILTER_KEYS.AGENCY_ID] !== current?.[LOOKER_FILTER_KEYS.AGENCY_ID]) ||
-    (prev?.[LOOKER_FILTER_KEYS.CLIENT_ID] !== current?.[LOOKER_FILTER_KEYS.CLIENT_ID]) ||
-    (prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] !== current?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) ||
-    (prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] !== current?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID])
+  return !!current?.[LOOKER_FILTER_KEYS.AGENCY_ID] &&
+    ((prev?.[LOOKER_FILTER_KEYS.AGENCY_ID] !== current?.[LOOKER_FILTER_KEYS.AGENCY_ID]) ||
+      (prev?.[LOOKER_FILTER_KEYS.CLIENT_ID] !== current?.[LOOKER_FILTER_KEYS.CLIENT_ID]) ||
+      (prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] !== current?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) ||
+      (prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] !== current?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) &&
+      (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+}
+
+export const doesGlobalFiltersExist = (filters) => {
+  const {
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
+    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
+    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
+  } = filters || {};
+  return !!agencyId || !!clientId || !!campaignId || !!jobGroupId
+}
+
+export const searchFiltersForParams = (filters, params, type = "dashboard") => {
+  const reportTitles = REPORTS_TABS.map(item => item.title)
+  const dbFilters = filters.filter(item => !reportTitles.includes(item.dashboardId))
+  const reportFilters = filters.filter(item => reportTitles.includes(item.dashboardId))
+  const filtersByType = type === "dashboard" ? dbFilters : reportFilters
+  return filtersByType?.find(item => {
+    const itemFilterMap = item?.value.split("&").reduce((acc, item) => {
+      const [key, value] = item.split("=")
+      return {
+        ...acc,
+        [key]: value
+      }
+    }, {})
+    const filterKeys = [LOOKER_FILTER_KEYS.AGENCY_ID, LOOKER_FILTER_KEYS.CLIENT_ID, LOOKER_FILTER_KEYS.CAMPAIGN_ID, LOOKER_FILTER_KEYS.JOB_GROUP_ID]
+    return filterKeys.every(key => {
+      if ((!!itemFilterMap?.[key]) && (!!params?.[key])) {
+        return itemFilterMap[key] === params[key]
+      }
+      else if ((!itemFilterMap?.[key]) && !(params?.[key])) {
+        return true
+      }
+      return false
+    })
+  })
 }

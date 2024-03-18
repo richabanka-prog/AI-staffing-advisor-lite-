@@ -50,23 +50,18 @@ export const LeftFilters = styled.div`
     display: block;
   }
 `;
-export const SaveFiltersContainer = styled.div`
-  display: flex;
-  gap: 1rem;
-  width: 100%;
-  justify-content: space-between;
-`
 export const RightFilters = styled.div`
   display: flex;
   gap: 0.5rem;
   flex-shrink: 0;
 
-  .Subheader__button {
-    padding: 0 0.8rem;
-  }
 
   @media screen and ${devices.mobile} {
     display: block;
+
+    .Subheader__button {
+      display: none;
+    }
   }
 `;
 export const MoreFilter = styled.span`
@@ -209,12 +204,23 @@ export const DownloadReport = styled.button`
 export const LeftFilterDownloadContainer = styled.div`
   display: none;
 
+  button:nth-child(2) {
+    flex: 1;
+    width: auto;
+  }
+
+  .Subheader__button {
+    padding: 0 0.8rem;
+  }
+
   @media screen and ${devices.mobile} {
     display: flex;
-    flex-direction: column;
+    flex: 1;
     gap: 0.5rem;
     margin-top: 0.75rem;
     margin-bottom: 0.75rem;
+
+  
   }
 `;
 

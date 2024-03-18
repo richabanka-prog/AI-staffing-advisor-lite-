@@ -39,7 +39,6 @@ import {
   Arrow,
   TabListItemTitleContainer,
   IconContainer,
-  SaveFiltersContainer
 } from './styles'
 
 import CampaignPerformanceReport from './CampaignPerformance';
@@ -653,32 +652,18 @@ const Reports = ({
               className="AdvancedFilters_Reports"
             />
             <LeftFilterDownloadContainer>
-              <SaveFiltersContainer>
-                {
-                  viewMode === "update" && (
-                    <Button
-                      text="Save changes"
-                      className="Subheader__button"
-                      onClick={() => {
-                        setSaveFiltersTitle(UPDATE_FILTER_TITLE)
-                        toggleSaveFiltersModal(true)
-                      }}
-                    />
-                  )
-                }
-                {
-                  !!viewMode && (
-                    <Button
-                      text="Save as new"
-                      className="Subheader__button"
-                      onClick={() => {
-                        setSaveFiltersTitle(SAVE_FILTER_TITLE)
-                        toggleSaveFiltersModal(true)
-                      }}
-                    />
-                  )
-                }
-              </SaveFiltersContainer>
+              {
+                !!viewMode && (
+                  <Button
+                    text="Save filter"
+                    className="Subheader__button"
+                    onClick={() => {
+                      setSaveFiltersTitle(viewMode === "new" ? SAVE_FILTER_TITLE : UPDATE_FILTER_TITLE)
+                      toggleSaveFiltersModal(true)
+                    }}
+                  />
+                )
+              }
               {
                 !isLoading && (
                   <DownloadReport
@@ -692,6 +677,18 @@ const Reports = ({
             </LeftFilterDownloadContainer>
           </LeftFilters>
           <RightFilters>
+            {
+              !!viewMode && (
+                <Button
+                  text="Save filter"
+                  className="Subheader__button"
+                  onClick={() => {
+                    setSaveFiltersTitle(viewMode === "new" ? SAVE_FILTER_TITLE : UPDATE_FILTER_TITLE)
+                    toggleSaveFiltersModal(true)
+                  }}
+                />
+              )
+            }
             <Datepicker
               selected={selectedDate}
               onChange={onDateChange}
