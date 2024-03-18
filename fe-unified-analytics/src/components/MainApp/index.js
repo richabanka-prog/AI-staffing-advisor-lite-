@@ -503,7 +503,7 @@ function MainApp() {
     const params = new URLSearchParams(searchParams);
     params.set(LOOKER_FILTER_KEYS.DASHBOARD_ID, dashboardId);
 
-    const isAdditional = additionalDashboards?.find(item => item?.id === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.DASHBOARD_ID])
+    const isAdditional = additionalDashboards?.find(item => item?.id === dashboardId)
     console.log("setting is custom dashboard", !!isAdditional)
     params.set(LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD, !!isAdditional);
 
