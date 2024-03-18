@@ -101,24 +101,12 @@ const Subheader = ({
       <OptionsContainer>
         <Buttons>
           {
-            viewMode === "update" && (
-              <Button
-                text="Save changes"
-                className="Subheader__button"
-                onClick={() => {
-                  setSaveFiltersTitle(UPDATE_FILTER_TITLE)
-                  toggleSaveFiltersModal(true)
-                }}
-              />
-            )
-          }
-          {
             !!viewMode && (
               <Button
-                text="Save as new"
+                text="Save filter"
                 className="Subheader__button"
                 onClick={() => {
-                  setSaveFiltersTitle(SAVE_FILTER_TITLE)
+                  setSaveFiltersTitle(viewMode === "new" ? SAVE_FILTER_TITLE : UPDATE_FILTER_TITLE)
                   toggleSaveFiltersModal(true)
                 }}
               />

@@ -45,7 +45,7 @@ const ViewSelection = ({
   }, [searchText, views, selectedTab])
 
   useEffect(() => {
-    setSelectedTab(tab => !tab ? TABS[0].name : tab)
+    setSelectedTab(window.location.pathname?.includes("report") ? TABS[1].name : TABS[0].name)
   }, [])
 
   return (
