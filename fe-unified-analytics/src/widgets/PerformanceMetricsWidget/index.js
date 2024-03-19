@@ -20,7 +20,8 @@ import PerformanceFilters from "./PerformanceFilters";
 
 import { COMMON_COLUMNS, parseMetricsData } from "./helper";
 import { DATE_OPTIONS, DEVICE_SIZES_PX } from "../../constants/AppConstants";
-import { getCurrencyKey } from "../../utils/helpers";
+import { getCurrencyKey, getUserAndOtherAttributes } from "../../utils/helpers";
+import Mixpanel from "../../services/MixPanel";
 
 const PerformanceMetrics = ({
   data,
@@ -36,17 +37,10 @@ const PerformanceMetrics = ({
   const currencyKey = getCurrencyKey(data);
 
   const onSortFilterChange = (option) => {
-    console.log(
-      "Performance Breakdown Widget Action sort",
-      config,
-      option,
-      filters,
-      level
-    );
     Mixpanel.trackEvent("Performance Breakdown Widget Action", {
       ...getUserAndOtherAttributes(),
       "Widget Name": config.title,
-      "Option Selected": option?.display,
+      "Option Selected": option,
       "Level Selected": level?.display,
     });
     if (onTriggerLocalFilter) {
@@ -58,17 +52,10 @@ const PerformanceMetrics = ({
   };
 
   const handleLevelChange = (option) => {
-    console.log(
-      "Performance Breakdown Widget Action level",
-      config,
-      option,
-      filters,
-      level
-    );
     Mixpanel.trackEvent("Performance Breakdown Widget Action", {
       ...getUserAndOtherAttributes(),
       "Widget Name": config.title,
-      "Option Selected": filters?.sort?.display,
+      "Option Selected": filters?.sort,
       "Level Selected": option?.display,
     });
     if (onTriggerLocalFilter) {

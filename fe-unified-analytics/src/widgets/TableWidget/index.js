@@ -11,6 +11,7 @@ import {
   formatNumberThousandSeparatedWithoutCurrency,
   formatNumberThousandSeparated,
   getCurrencyKey,
+  getUserAndOtherAttributes,
 } from "../../utils/helpers";
 import SearchBox from "../../components/common/SearchBox";
 import { JOB_COMPENSATION_CONFIG_HOME, MIXPANEL_ATTRIBUTES_KEY } from "../../constants/AppConstants";

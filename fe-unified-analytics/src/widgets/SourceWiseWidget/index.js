@@ -22,7 +22,7 @@ import Dropdown from "../../components/common/Dropdown";
 import DetailedInsights from "../../components/common/DetailedInsights";
 
 import { parseMetrics, constructChartOptions, isNonJoveoNull } from "./helpers";
-import { getCurrencyKey } from "../../utils/helpers";
+import { getCurrencyKey, getUserAndOtherAttributes } from "../../utils/helpers";
 import { DASHBOARD_MAP, DEVICE_SIZES_PX } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
 

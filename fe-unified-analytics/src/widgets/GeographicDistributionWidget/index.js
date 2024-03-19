@@ -25,6 +25,7 @@ import TabFilter from "../../components/common/TabFilter";
 import DetailedInsights from "../../components/common/DetailedInsights";
 import { DEVICE_SIZES_PX, GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
+import { getUserAndOtherAttributes } from "../../utils/helpers";
 
 const CUSTOM_OPTION_STYLE = {
   minWidth: "10rem",

@@ -33,6 +33,7 @@ import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
 import { DASHBOARD_MAP, DEVICE_SIZES_PX, JOB_COMPENSATION_CONFIG_HOME, MIXPANEL_ATTRIBUTES_KEY } from "../../constants/AppConstants";
 import DetailedInsights from "../../components/common/DetailedInsights";
 import Mixpanel from "../../services/MixPanel";
+import { getUserAndOtherAttributes } from "../../utils/helpers";
 
 variablePie(Highcharts);
 

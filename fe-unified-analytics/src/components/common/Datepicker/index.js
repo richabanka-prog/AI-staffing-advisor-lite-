@@ -47,7 +47,7 @@ const Datepicker = ({
       Mixpanel.trackEvent("Date Filter Applied", {
         ...getUserAndOtherAttributes(),
         'Screen Name': window.location.pathname.includes("reports") ? 'Reports': 'Analytics',
-        'Selected Time Frame': dateOption.getDateFilterString(dateRange)
+        'Selected Time Frame': dateOption?.display
       })
       if (isOpen) {
         togglePicker(false)

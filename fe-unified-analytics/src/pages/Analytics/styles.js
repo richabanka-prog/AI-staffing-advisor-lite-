@@ -29,11 +29,11 @@ export const AnalyticsContainer = styled.div`
   }
 
   .SearchFilter {
-    top: 4rem !important;
+    top: 2.5rem !important;
   }
 
   .ExtendedFilter {
-    top: 4rem !important;
+    top: 2.5rem !important;
   }
 
   .Multiselect {

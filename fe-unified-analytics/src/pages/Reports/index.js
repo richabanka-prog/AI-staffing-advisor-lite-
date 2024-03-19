@@ -551,16 +551,15 @@ const Reports = ({
     }
   }, [location?.state, advancedFilterOptions])
 
-  const getColumnNamesList = (columns, additionalFields) => {
+  const getColumnNamesList = (columns) => {
     const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.name))
     const metrics = [...columns.metrics].map(item => item.name)
-    const combined = [...dimensions, ...metrics, ...additionalFields]
+    const combined = [...dimensions, ...metrics]
     return combined
   }
 
-  const getColumnNamesFromReport = (colselections, selectedTab) => {
-    const config = REPORTS_CONFIG_MAP[selectedTab]
-    const columnNamesList = getColumnNamesList(colselections, [ ...config.ADDITIONAL_FIELDS_IN_API, ...config.ADDITIONAL_FIELDS_IN_DOWNLOAD ])
+  const getColumnNamesFromReport = (colselections) => {
+    const columnNamesList = getColumnNamesList(colselections)
     return columnNamesList;
   }
 
@@ -570,12 +569,11 @@ const Reports = ({
         return;
       }
       setIsDownloadingReport(true);
-      console.log('Detailed Report Downloaded', selectedTab,advancedFilters,getColumnNamesFromReport(colselections, selectedTab))
       Mixpanel.trackEvent("Detailed Report Downloaded", {
         ...getUserAndOtherAttributes(),
         "Report Type": selectedTab,
         Filters: advancedFilters,
-        Columns: getColumnNamesFromReport(colselections, selectedTab),
+        Columns: getColumnNamesFromReport(colselections),
       });
       const payload = buildPayloadForDownload(lookFilters, colselections, selectedTab, advancedFilterOptions)
       const response = await getReportsDownloadUsingRunInlineQuery(payload);

@@ -96,7 +96,7 @@ const AdvancedFilters = ({
       const index = selectedFilters.findIndex(item => item.key === payload.key)
       const filterValue = [...selectedFilters.slice(0, index), payload, ...selectedFilters.slice(index + 1)]
       onChange(filterValue)
-      console.log('mixpanel filterValue', filterValue)
+      console.log('mixpanel filterValue', filterValue, ...getUserAndOtherAttributes())
       Mixpanel.trackEvent("Filter Applied", {
         ...getUserAndOtherAttributes(),
         Filters: filterValue,
@@ -104,7 +104,7 @@ const AdvancedFilters = ({
       });  
     } else {
       onChange([...selectedFilters, payload])
-      console.log('mixpanel Filters', [...selectedFilters, payload])
+      console.log('mixpanel Filters', [...selectedFilters, payload], ...getUserAndOtherAttributes())
       Mixpanel.trackEvent("Filter Applied", {
         ...getUserAndOtherAttributes(),
         Filters: [...selectedFilters, payload],
