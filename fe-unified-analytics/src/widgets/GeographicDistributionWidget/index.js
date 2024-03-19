@@ -76,6 +76,11 @@ const GeographicDistributionWidget = ({
   const onFilterChange = (option) => {
     setFilter(option);
     setChartOptions(null);
+    Mixpanel.trackEvent("Geographic Distribution Option Selected", {
+      ...getUserAndOtherAttributes(),
+      "Widget Name": config.title,
+      "Selection Made": option?.display,
+    });
   };
 
   const onCountryChangeLocal = (option) => {

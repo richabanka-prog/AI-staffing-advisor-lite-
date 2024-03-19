@@ -6,7 +6,9 @@ import {
   CURRENCY_SIGNS,
   STRING_SEPARATOR,
   UNIFIED_ANALYTICS_ORIGIN,
-  UNITS_CONFIG
+  UNITS_CONFIG,
+  MIXPANEL_ATTRIBUTES_KEY,
+  MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY
 } from "../constants/AppConstants";
 import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../constants/ReportsConstants";
 
@@ -266,3 +268,45 @@ export const chunkArray = (array, size) => {
   }
   return chunkedArray;
 }
+
+export const getUserAndOtherAttributes = () => {
+  return {
+    [MIXPANEL_ATTRIBUTES_KEY.USER_NAME]: localStorage.getItem(
+      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.USER_NAME
+    ),
+    [MIXPANEL_ATTRIBUTES_KEY.USER_EMAIL]: localStorage.getItem(
+      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.USER_EMAIL
+    ),
+    [MIXPANEL_ATTRIBUTES_KEY.TIMESTAMP]: localStorage.getItem(
+      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.TIMESTAMP
+    ),
+    ...(localStorage.getItem(
+      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
+    ) && {
+      [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: localStorage.getItem(
+        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
+      ),
+    }),
+    ...(localStorage.getItem(
+      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
+    ) && {
+      [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: localStorage.getItem(
+        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
+      ),
+    }),
+    ...(localStorage.getItem(
+      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
+    ) && {
+      [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: localStorage.getItem(
+        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
+      ),
+    }),
+    ...(localStorage.getItem(
+      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
+    ) && {
+      [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]: localStorage.getItem(
+        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
+      ),
+    }),
+  };
+};

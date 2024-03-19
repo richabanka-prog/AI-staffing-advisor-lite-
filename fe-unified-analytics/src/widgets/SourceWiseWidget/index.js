@@ -91,6 +91,11 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
 
   const onFilterChange = (option) => {
     setFilter(option);
+    Mixpanel.trackEvent("Source Wise Distribution Option Selected", {
+      ...getUserAndOtherAttributes(),
+      "Widget Name": config.title,
+      "Selection Made": option?.display,
+    });
   };
 
   useEffect(() => {

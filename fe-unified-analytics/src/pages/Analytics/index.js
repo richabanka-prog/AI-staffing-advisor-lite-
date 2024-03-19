@@ -26,7 +26,7 @@ import {
   LOOKER_FILTER_KEYS,
   formatDate,
 } from "../../constants/AppConstants";
-import { parseFilterExpressions } from "../../utils/helpers";
+import { getUserAndOtherAttributes, parseFilterExpressions } from "../../utils/helpers";
 import Mixpanel from "../../services/MixPanel";
 
 function Analytics({
@@ -167,13 +167,18 @@ function Analytics({
   }, [jobGroupDetails]);
 
   useEffect(() => {
-    Mixpanel.trackEvent("Analytics Screen Opened");
+    Mixpanel.trackEvent("Analytics Screen Opened", {
+      ...getUserAndOtherAttributes(),
+    });
   }, []);
 
   if (!embedURL) return null;
 
   return (
-    <AnalyticsContainer className="AnalyticsContainer" isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}>
+    <AnalyticsContainer
+      className="AnalyticsContainer"
+      isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
+    >
       {isCurrentDashboardUADashboard && (
         <SubheaderData
           lookerFilter={lookerFilter}

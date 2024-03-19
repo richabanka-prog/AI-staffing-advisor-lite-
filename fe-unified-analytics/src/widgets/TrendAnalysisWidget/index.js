@@ -23,6 +23,8 @@ import {
   LegendParentContainer,
 } from "./styles";
 import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
+import Mixpanel from "../../services/MixPanel";
+import { getUserAndOtherAttributes } from "../../utils/helpers";
 
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
@@ -57,10 +59,21 @@ const TrendAnalysis = ({
 
   const onMetricChange = (option) => {
     setTrendAnalysisOption(option);
+    Mixpanel.trackEvent("Performance Breakdown Widget Action", {
+      ...getUserAndOtherAttributes(),
+      "Widget Name": config.title,
+      "Option Selected": option?.display,
+    });
   };
 
   const onPeriodChange = (option) => {
     setPeriodOption(option);
+    Mixpanel.trackEvent("Performance Breakdown Widget Action", {
+      ...getUserAndOtherAttributes(),
+      "Widget Name": config.title,
+      "Option Selected": option?.display,
+    });
+
     if (!!onTriggerLocalFilter) {
       onTriggerLocalFilter({
         field: config?.periodUpdateFilter,

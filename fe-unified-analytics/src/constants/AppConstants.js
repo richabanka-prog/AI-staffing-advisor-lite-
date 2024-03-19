@@ -1591,3 +1591,27 @@ export const devices = {
   tablet: `(max-width: ${sizes.tablet})`,
   desktop: `(max-width: ${sizes.desktop})`,
 };
+
+export const MIXPANEL_ATTRIBUTES_KEY = {
+  USER_NAME: 'User Name',
+  USER_EMAIL: 'User Email',
+  TIMESTAMP: 'Timestamp',
+  INSTANCE_NAME: 'Instance Name',
+  CLIENT_NAME: 'Client Name',
+  CAMPAIGN_NAME: 'Campaign Name',
+  JOB_GROUP_NAME: 'Job Group Name',
+  WIDGET_NAME: 'Widget Name',
+  FILTERS: 'Filters'
+}
+
+export const MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY = {
+  USER_NAME: 'USER_NAME',
+  USER_EMAIL: 'USER_EMAIL',
+  TIMESTAMP: 'TIMESTAMP',
+  INSTANCE_NAME: 'INSTANCE_NAME',
+  CLIENT_NAME: 'CLIENT_NAME',
+  CAMPAIGN_NAME: 'CAMPAIGN_NAME',
+  JOB_GROUP_NAME: 'JOB_GROUP_NAME',
+  WIDGET_NAME: 'WIDGET_NAME',
+  FILTERS: 'FILTERS'
+}

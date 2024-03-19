@@ -47,6 +47,7 @@ import {
   DASHBOARD_MAP,
   LOOKER_USER_ID_KEY,
   USERNAME_LS_KEY,
+  MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
 } from "../../constants/AppConstants";
 import { saveLookerAccessToken, getLookerAccessToken } from "../../helpers/authHelper";
 import {
@@ -465,6 +466,63 @@ function MainApp() {
   useEffect(() => {
     setCurrentDashboardId(lookerFilter?.[LOOKER_FILTER_KEYS.DASHBOARD_ID]);
   }, [lookerFilter]);
+
+  useEffect(() => {
+    const params = Object.fromEntries([...searchParams]);
+    const selectedAgencyOption =
+      hierarchyData &&
+      hierarchyData.find(
+        (agencyOption) =>
+          agencyOption.id === params[LOOKER_FILTER_KEYS.AGENCY_ID]
+      );
+
+    if (!!selectedAgencyOption) {
+      localStorage.setItem(
+        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME,
+        selectedAgencyOption.name
+      );
+    }
+
+    const selectedClientOption = selectedAgencyOption && selectedAgencyOption.clients.find(
+      (clientOption) => clientOption.id === params[LOOKER_FILTER_KEYS.CLIENT_ID]
+    );
+
+    if (!!selectedClientOption) {
+      localStorage.setItem(
+        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME,
+        selectedClientOption.name
+      );
+    }
+
+    const selectedCampaignOption = selectedClientOption && selectedClientOption.campaigns.find(
+      (campaignOption) =>
+        campaignOption.id === params[LOOKER_FILTER_KEYS.CAMPAIGN_ID]
+    );
+
+    if (!!selectedCampaignOption) {
+      localStorage.setItem(
+        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME,
+        selectedCampaignOption.name
+      );
+    }
+
+    const selectedJobGroupOption = selectedCampaignOption && selectedCampaignOption.jobGroups.find(
+      (jobGroupOption) =>
+        jobGroupOption.id === params[LOOKER_FILTER_KEYS.JOB_GROUP_ID]
+    );
+
+    if (!!selectedJobGroupOption) {
+      localStorage.setItem(
+        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME,
+        selectedJobGroupOption.name
+      );
+    }
+
+    localStorage.setItem(
+      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.TIMESTAMP,
+      params[LOOKER_FILTER_KEYS.DATE] || "this month"
+    );
+  }, [searchParams]);
 
   const getCurrentUADashboardId = () => {
     return dashboards?.[DASHBOARD_MAP.client]?.id;

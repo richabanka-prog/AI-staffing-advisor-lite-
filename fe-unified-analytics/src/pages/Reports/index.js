@@ -81,7 +81,7 @@ import {
   formatDate,
   DEVICE_SIZES_PX,
 } from '../../constants/AppConstants';
-import { parseFilterExpressions } from "../../utils/helpers"
+import { getUserAndOtherAttributes, parseFilterExpressions } from "../../utils/helpers"
 import {
   JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
   CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
@@ -283,7 +283,9 @@ const Reports = ({
   }
 
   useEffect(() => {
-    Mixpanel.trackEvent("Reports Page Opened");
+    Mixpanel.trackEvent("Reports Page Opened", {
+      ...getUserAndOtherAttributes(),
+    });
   }, []);
 
   const UTMTags = useMemo(() => {
@@ -549,12 +551,31 @@ const Reports = ({
     }
   }, [location?.state, advancedFilterOptions])
 
+  const getColumnNamesList = (columns, additionalFields) => {
+    const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.name))
+    const metrics = [...columns.metrics].map(item => item.name)
+    const combined = [...dimensions, ...metrics, ...additionalFields]
+    return combined
+  }
+
+  const getColumnNamesFromReport = (colselections, selectedTab) => {
+    const config = REPORTS_CONFIG_MAP[selectedTab]
+    const columnNamesList = getColumnNamesList(colselections, [ ...config.ADDITIONAL_FIELDS_IN_API, ...config.ADDITIONAL_FIELDS_IN_DOWNLOAD ])
+    return columnNamesList;
+  }
+
   const handleReportDownload = async () => {
     try {
       if (!selectedTab) {
         return;
       }
       setIsDownloadingReport(true);
+      Mixpanel.trackEvent("Detailed Report Downloaded", {
+        ...getUserAndOtherAttributes(),
+        "Report Type": selectedTab,
+        Filters: advancedFilters,
+        Columns: getColumnNamesFromReport(colselections, selectedTab),
+      });
       const payload = buildPayloadForDownload(lookFilters, colselections, selectedTab, advancedFilterOptions)
       const response = await getReportsDownloadUsingRunInlineQuery(payload);
       downloadCSV(response.data, selectedTab);

@@ -25,6 +25,8 @@ import {
 } from "../../constants/AppConstants";
 import { parseGroupData, filterSourceWiseData } from "./helpers";
 import FilterGroup from "../FilterGroup";
+import Mixpanel from "../../services/MixPanel";
+import { getUserAndOtherAttributes } from "../../utils/helpers";
 
 const FilterWidget = ({
   data,
@@ -32,7 +34,7 @@ const FilterWidget = ({
   filters,
   onFilterChange,
   dashboardKey,
-  setIsOpen = () => { },
+  setIsOpen = () => {},
 }) => {
   const [selected, setSelected] = useState([]);
   const [previousSelected, setPreviousSelected] = useState([]);
@@ -77,6 +79,11 @@ const FilterWidget = ({
       setPreviousGroups([...filterGroups]);
       setIsOpen(false);
       onFilterChange(payload);
+      Mixpanel.trackEvent("Detailed Insights Action", {
+        ...getUserAndOtherAttributes(),
+        "Widget Name": config.title,
+        "Option Selected": Object.values(payload),
+      });
     }
   };
 
@@ -126,6 +133,13 @@ const FilterWidget = ({
     }
     setIsOpen(false);
     onFilterChange(payload);
+    const selectedOptionsCopy = [...selected];
+    selectedOptionsCopy[groupIndex] = option?.displayValue;
+    Mixpanel.trackEvent("Detailed Insights Action", {
+      ...getUserAndOtherAttributes(),
+      "Widget Name": config.title,
+      "Option Selected": selectedOptionsCopy.filter(value => !!value),
+    });
   };
 
   const onReset = () => {

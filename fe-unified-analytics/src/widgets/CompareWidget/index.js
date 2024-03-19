@@ -22,6 +22,7 @@ import Dropdown from "../../components/common/Dropdown";
 import EmptyText from "../../components/common/EmptyText";
 import DetailedInsights from "../../components/common/DetailedInsights";
 import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
+import { getUserAndOtherAttributes } from "../../utils/helpers";
 
 HC_rounded(Highcharts);
 
@@ -114,6 +115,11 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
 
   const onFilterChange = (option) => {
     setCompareOption(option);
+    Mixpanel.trackEvent("Compare Option Selected", {
+      ...getUserAndOtherAttributes(),
+      "Widget Name": config.title,
+      "Selection Made": option?.display,
+    });
   };
 
   const ratioText = useMemo(() => {
@@ -175,7 +181,14 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
               >
                 <input
                   type="checkbox"
-                  onChange={(e) => toggleRatio(e.target.checked)}
+                  onChange={(e) => {
+                    toggleRatio(e.target.checked);
+                    Mixpanel.trackEvent("Compare Widget Action", {
+                      ...getUserAndOtherAttributes(),
+                      "Widget Name": config.title,
+                      Action: "Plot Ratio",
+                    });
+                  }}
                 />
                 {!!config?.optionSelection ? "Plot ratio" : ratioText}
               </Label>
@@ -198,7 +211,10 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
             </Link>
           )}
           {!!config?.legends && (
-            <LegendContainer screenWidth={uiConfig?.width} inViewMore={!config?.viewMore}>
+            <LegendContainer
+              screenWidth={uiConfig?.width}
+              inViewMore={!config?.viewMore}
+            >
               {getLegend(filters?.[0], filters?.[1])}
             </LegendContainer>
           )}
