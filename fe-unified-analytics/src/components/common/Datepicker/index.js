@@ -44,7 +44,7 @@ const Datepicker = ({
     if (!!dateOption && isValid) {
       onChange(dateOption.getDateFilterString(dateRange), dateOption);
       ref.current.setOpen(false);
-      Mixpanel.trackEvent("Columns Selected", {
+      Mixpanel.trackEvent("Date Filter Applied", {
         ...getUserAndOtherAttributes(),
         'Screen Name': window.location.pathname.includes("reports") ? 'Reports': 'Analytics',
         'Selected Time Frame': dateOption
