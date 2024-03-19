@@ -975,6 +975,7 @@ const Reports = ({
           </BottomModal> :
             <Modal position="center" className="SaveFilterModal" onClose={() => toggleScheduleModal(false)}>
               <DownloadAndSchedule
+                type="report"
                 selection={selection}
                 isLoading={isScheduleLoading || isCreateQueryLoading}
                 onClose={() => toggleScheduleModal(false)}

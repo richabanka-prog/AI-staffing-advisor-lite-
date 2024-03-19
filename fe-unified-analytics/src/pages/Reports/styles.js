@@ -63,6 +63,11 @@ export const RightFilters = styled.div`
       display: none;
     }
   }
+
+  .Subheader__button {
+    padding: 0.6rem 0.8rem;
+    align-self: center;
+  }
 `;
 export const MoreFilter = styled.span`
   font-size: 1rem;
@@ -210,7 +215,8 @@ export const LeftFilterDownloadContainer = styled.div`
   }
 
   .Subheader__button {
-    padding: 0 0.8rem;
+    padding: 0.6rem 0.8rem;
+    align-self: center;
   }
 
   @media screen and ${devices.mobile} {
