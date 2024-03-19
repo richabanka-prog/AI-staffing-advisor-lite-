@@ -39,7 +39,6 @@ export const InputContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
-  flex: 1;
 
   .DownloadSchedule__dropdown {
     z-index: auto;
@@ -48,6 +47,8 @@ export const InputContainer = styled.div`
 export const FrequencyContainer = styled.div`
   display: flex;
   gap: 1rem;
+  align-items: center;
+  justify-content: flex-start;
 `
 export const Inputs = styled.div`
   display: flex;

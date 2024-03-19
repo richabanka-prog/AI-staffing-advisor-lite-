@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 import {
   DownloadAndScheduleContainer,
@@ -57,7 +57,7 @@ const DESTINATION_OPTIONS = [
   }
 ]
 
-const FORMAT_OPTIONS = [
+const DB_FORMAT_OPTIONS = [
   {
     name: "PDF",
     value: "wysiwyg_pdf"
@@ -72,16 +72,23 @@ const FORMAT_OPTIONS = [
   }
 ]
 
+const REPORT_FORMAT_OPTIONS = [
+  {
+    name: "CSV",
+    value: "csv"
+  },
+]
+
 const getCronExpression = ({ recurrence, time, day, date }) => {
-  switch (recurrence) {
+  switch (recurrence.name) {
     case "Daily":
-      return `* ${time.split(":")[0]} * * *`
+      return `* ${time.name.split(":")[0]} * * *`
 
     case "Weekly":
-      return `* ${time.split(":")[0]} * * ${day}`
+      return `* ${time.name.split(":")[0]} * * ${day.name}`
 
     case "Monthly":
-      return `* ${time.split(":")[0]} ${date} * *`
+      return `* ${time.name.split(":")[0]} ${date.name} * *`
 
     default:
       return ""
@@ -104,7 +111,7 @@ const DownloadAndSchedule = ({
       recurrence: FREQUENCY_OPTIONS[0]
     },
     destination: DESTINATION_OPTIONS[0],
-    format: FORMAT_OPTIONS[0]
+    format: type === "dashboard" ? DB_FORMAT_OPTIONS[0] : REPORT_FORMAT_OPTIONS[0]
   })
 
   const selectionText = Object.values(selection?.name)?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
@@ -132,6 +139,14 @@ const DownloadAndSchedule = ({
     })
   }
 
+  useEffect(() => {
+    setFormState(fs => ({
+      ...fs,
+      format: type === "dashboard" ? DB_FORMAT_OPTIONS[0] : REPORT_FORMAT_OPTIONS[0]
+    }))
+  }, [type])
+
+  const FORMAT_OPTIONS = type === "dashboard" ? DB_FORMAT_OPTIONS : REPORT_FORMAT_OPTIONS
   const disabled = !name
 
   return (
@@ -167,9 +182,9 @@ const DownloadAndSchedule = ({
           }}
         />
         <Selections visible={isSchedule}>
-          <InputContainer>
-            <Label>Frequency</Label>
-            <FrequencyContainer>
+          <FrequencyContainer>
+            <InputContainer>
+              <Label>Frequency</Label>
               <Dropdown
                 options={FREQUENCY_OPTIONS.map(item => ({ ...item, id: JSON.stringify(item) }))}
                 selected={formState.frequency.recurrence}
@@ -184,10 +199,13 @@ const DownloadAndSchedule = ({
                     }
                   }))
                 }}
-                customOptionsContainerStyle={{ width: "100%" }}
+                customOptionsContainerStyle={{ maxHeight: "15vh", width: "100%" }}
               />
-              {
-                (formState.frequency.recurrence.name === FREQUENCY_OPTIONS[2].name) && (
+            </InputContainer>
+            {
+              (formState.frequency.recurrence.name === FREQUENCY_OPTIONS[2].name) && (
+                <InputContainer>
+                  <Label>Date</Label>
                   <Dropdown
                     options={DATES.map(item => ({ name: item, id: JSON.stringify(item) }))}
                     selected={formState.frequency.date}
@@ -202,12 +220,15 @@ const DownloadAndSchedule = ({
                         }
                       }))
                     }}
-                    customOptionsContainerStyle={{ width: "100%" }}
+                    customOptionsContainerStyle={{ maxHeight: "15vh", width: "100%" }}
                   />
-                )
-              }
-              {
-                (formState.frequency.recurrence.name === FREQUENCY_OPTIONS[1].name) && (
+                </InputContainer>
+              )
+            }
+            {
+              (formState.frequency.recurrence.name === FREQUENCY_OPTIONS[1].name) && (
+                <InputContainer>
+                  <Label>Day</Label>
                   <Dropdown
                     options={DAYS.map(item => ({ name: item, id: JSON.stringify(item) }))}
                     selected={formState.frequency.day}
@@ -222,12 +243,15 @@ const DownloadAndSchedule = ({
                         }
                       }))
                     }}
-                    customOptionsContainerStyle={{ width: "100%" }}
+                    customOptionsContainerStyle={{ maxHeight: "15vh", width: "100%" }}
                   />
-                )
-              }
-              {
-                formState.frequency.recurrence.name !== FREQUENCY_OPTIONS[3].name && (
+                </InputContainer>
+              )
+            }
+            {
+              formState.frequency.recurrence.name !== FREQUENCY_OPTIONS[3].name && (
+                <InputContainer>
+                  <Label>Time</Label>
                   <Dropdown
                     options={TIMINGS.map(item => ({ name: item, id: JSON.stringify(item) }))}
                     selected={formState.frequency.time}
@@ -242,12 +266,12 @@ const DownloadAndSchedule = ({
                         }
                       }))
                     }}
-                    customOptionsContainerStyle={{ width: "100%" }}
+                    customOptionsContainerStyle={{ maxHeight: "15vh", width: "100%" }}
                   />
-                )
-              }
-            </FrequencyContainer>
-          </InputContainer>
+                </InputContainer>
+              )
+            }
+          </FrequencyContainer>
           <InputContainer>
             <Label>Destination</Label>
             <Dropdown
@@ -261,6 +285,8 @@ const DownloadAndSchedule = ({
                   destination: opt
                 }))
               }}
+              customOptionsContainerStyle={{ width: "100%" }}
+              dropdownButtonStyle={{ width: "100%", justifyContent: "space-between" }}
             />
           </InputContainer>
           <InputContainer>
@@ -276,6 +302,8 @@ const DownloadAndSchedule = ({
                   format: opt
                 }))
               }}
+              customOptionsContainerStyle={{ maxHeight: "8vh", width: "100%" }}
+              dropdownButtonStyle={{ width: "100%", justifyContent: "space-between" }}
             />
           </InputContainer>
         </Selections>
