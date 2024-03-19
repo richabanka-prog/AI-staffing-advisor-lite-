@@ -219,7 +219,16 @@ const Subheader = ({
             }}
           />
         </Buttons>
-        <DatepickerContainer>
+        <DatepickerContainer
+          onClick={() => {
+            Mixpanel.trackEvent("Date Selector Clicked", {
+              ...getUserAndOtherAttributes(),
+              "Screen Name": window.location.pathname.includes("reports")
+                ? "Reports"
+                : "Analytics",
+            });
+          }}
+        >
           <Datepicker
             selected={selectedDate}
             disabled={datePickerDisabled}

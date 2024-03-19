@@ -112,8 +112,8 @@ const PublisherAnalysisWidget = ({
   const CUSTOM_OPTIONS_CONTAINER_STYLE = {
     ...(uiConfig &&
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-        width: "100%",
-      }),
+      width: "100%",
+    }),
   };
 
   useEffect(() => {

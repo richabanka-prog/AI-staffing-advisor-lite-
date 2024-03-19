@@ -68,8 +68,8 @@ const GeographicDistributionWidget = ({
     maxHeight: "50vh",
     ...(uiConfig &&
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-        width: "100%",
-      }),
+      width: "100%",
+    }),
   };
 
   const onFilterChange = (option) => {

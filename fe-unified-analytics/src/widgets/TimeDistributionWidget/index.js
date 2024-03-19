@@ -134,22 +134,22 @@ const TimeDistributionWidget = ({
               onChange={onFilterChange}
               customOptionStyle={
                 !!uiConfig &&
-                !!uiConfig.width &&
-                uiConfig.width < DEVICE_SIZES_PX.MOBILE
+                  !!uiConfig.width &&
+                  uiConfig.width < DEVICE_SIZES_PX.MOBILE
                   ? CUSTOM_OPTION_STYLE
                   : { ...CUSTOM_OPTION_STYLE, minWidth: "10rem" }
               }
               dropdownButtonStyle={
                 !!uiConfig &&
-                !!uiConfig.width &&
-                uiConfig.width < DEVICE_SIZES_PX.MOBILE
+                  !!uiConfig.width &&
+                  uiConfig.width < DEVICE_SIZES_PX.MOBILE
                   ? DROPDOWN_BUTTON_STYLE
                   : {}
               }
               customOptionsContainerStyle={
                 !!uiConfig &&
-                !!uiConfig.width &&
-                uiConfig.width < DEVICE_SIZES_PX.MOBILE
+                  !!uiConfig.width &&
+                  uiConfig.width < DEVICE_SIZES_PX.MOBILE
                   ? CUSTOM_OPTIONS_CONTAINER_STYLE
                   : {}
               }

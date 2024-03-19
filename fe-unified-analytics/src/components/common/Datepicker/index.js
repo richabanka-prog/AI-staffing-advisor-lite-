@@ -46,7 +46,7 @@ const Datepicker = ({
       ref.current.setOpen(false);
       Mixpanel.trackEvent("Date Filter Applied", {
         ...getUserAndOtherAttributes(),
-        'Screen Name': window.location.pathname.includes("reports") ? 'Reports': 'Analytics',
+        'Screen Name': window.location.pathname.includes("reports") ? 'Reports' : 'Analytics',
         'Selected Time Frame': dateOption?.display
       })
       if (isOpen) {
@@ -136,7 +136,7 @@ const Datepicker = ({
               disabled={disabled}
               onClick={() => {
                 togglePicker(true)
-                if(!isOpen){
+                if (!isOpen) {
                   Mixpanel.trackEvent("Date Selector Clicked", {
                     ...getUserAndOtherAttributes(),
                     "Screen Name": window.location.pathname.includes("reports")
@@ -184,7 +184,7 @@ const Datepicker = ({
                         "Screen Name": window.location.pathname.includes("reports")
                           ? "Reports"
                           : "Analytics",
-                      });          
+                      });
                     }}
                     inline
                   >

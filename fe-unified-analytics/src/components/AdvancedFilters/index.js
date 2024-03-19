@@ -99,15 +99,15 @@ const AdvancedFilters = ({
       Mixpanel.trackEvent("Filter Applied", {
         ...getUserAndOtherAttributes(),
         Filters: filterValue,
-        'Screen Name': window.location.pathname.includes("reports") ? 'Reports': 'Analytics'
-      });  
+        'Screen Name': window.location.pathname.includes("reports") ? 'Reports' : 'Analytics'
+      });
     } else {
       onChange([...selectedFilters, payload])
       Mixpanel.trackEvent("Filter Applied", {
         ...getUserAndOtherAttributes(),
         Filters: [...selectedFilters, payload],
-        'Screen Name': window.location.pathname.includes("reports") ? 'Reports': 'Analytics'
-      });  
+        'Screen Name': window.location.pathname.includes("reports") ? 'Reports' : 'Analytics'
+      });
     }
     toggleExtendedFilters(false)
   }
@@ -249,7 +249,7 @@ const AdvancedFilters = ({
                   setClickedLabel(null);
                   Mixpanel.trackEvent("More Filters Clicked", {
                     ...getUserAndOtherAttributes(),
-                    'Screen Name': window.location.pathname.includes("reports") ? 'Reports': 'Analytics'
+                    'Screen Name': window.location.pathname.includes("reports") ? 'Reports' : 'Analytics'
                   })
                 }
               }}>
