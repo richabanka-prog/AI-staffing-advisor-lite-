@@ -570,6 +570,7 @@ const Reports = ({
         return;
       }
       setIsDownloadingReport(true);
+      console.log('Detailed Report Downloaded', selectedTab,advancedFilters,getColumnNamesFromReport(colselections, selectedTab))
       Mixpanel.trackEvent("Detailed Report Downloaded", {
         ...getUserAndOtherAttributes(),
         "Report Type": selectedTab,

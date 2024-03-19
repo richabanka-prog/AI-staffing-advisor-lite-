@@ -23,7 +23,7 @@ import DetailedInsights from "../../components/common/DetailedInsights";
 import Icon from "../../components/common/Icon";
 
 import { constructTimeChart } from "./helpers";
-import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
+import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../constants/AppConstants";
 import { getUserAndOtherAttributes } from "../../utils/helpers";
 
 const CUSTOM_OPTION_STYLE = {
@@ -94,9 +94,10 @@ const TimeDistributionWidget = ({
 
   const onFilterChange = (option) => {
     setTimeFilter(option);
+    console.log('Time Distribution on Option Selected', option)
     Mixpanel.trackEvent("Time Distribution on Option Selected", {
       ...getUserAndOtherAttributes(),
-      "Widget Name": config.title,
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Selection Made": option?.display,
     });
   };

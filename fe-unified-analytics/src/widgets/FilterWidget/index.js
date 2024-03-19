@@ -21,6 +21,7 @@ import Title from "../../components/common/Title";
 import {
   DEVICE_SIZES_PX,
   HIRING_FUNNEL_CONFIG_HOME,
+  MIXPANEL_ATTRIBUTES_KEY,
   SOURCE_WISE_CONFIG_HOME,
 } from "../../constants/AppConstants";
 import { parseGroupData, filterSourceWiseData } from "./helpers";
@@ -82,7 +83,7 @@ const FilterWidget = ({
       console.log('Detailed Insights Action', payload)
       Mixpanel.trackEvent("Detailed Insights Action", {
         ...getUserAndOtherAttributes(),
-        "Widget Name": config.title,
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
         "Option Selected": Object.values(payload),
       });
     }
@@ -139,7 +140,7 @@ const FilterWidget = ({
     console.log('Detailed Insights Action', selectedOptionsCopy)
     Mixpanel.trackEvent("Detailed Insights Action", {
       ...getUserAndOtherAttributes(),
-      "Widget Name": config.title,
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Option Selected": selectedOptionsCopy.filter(value => !!value),
     });
   };

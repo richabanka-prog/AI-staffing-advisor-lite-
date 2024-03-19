@@ -76,6 +76,7 @@ const GeographicDistributionWidget = ({
   const onFilterChange = (option) => {
     setFilter(option);
     setChartOptions(null);
+    console.log('Geographic Distribution Option Selected', option)
     Mixpanel.trackEvent("Geographic Distribution Option Selected", {
       ...getUserAndOtherAttributes(),
       "Widget Name": config.title,

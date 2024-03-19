@@ -22,7 +22,7 @@ import {
   TextContainer,
   LegendParentContainer,
 } from "./styles";
-import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
+import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
 import { getUserAndOtherAttributes } from "../../utils/helpers";
 
@@ -59,18 +59,20 @@ const TrendAnalysis = ({
 
   const onMetricChange = (option) => {
     setTrendAnalysisOption(option);
+    console.log('Performance Breakdown Widget Action', option)
     Mixpanel.trackEvent("Performance Breakdown Widget Action", {
       ...getUserAndOtherAttributes(),
-      "Widget Name": config.title,
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Option Selected": option?.display,
     });
   };
 
   const onPeriodChange = (option) => {
     setPeriodOption(option);
+    console.log('Performance Breakdown Widget Action', option)
     Mixpanel.trackEvent("Performance Breakdown Widget Action", {
       ...getUserAndOtherAttributes(),
-      "Widget Name": config.title,
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Option Selected": option?.display,
     });
 

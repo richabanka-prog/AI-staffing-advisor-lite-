@@ -30,7 +30,7 @@ import Tooltip from "../../components/common/Tooltip";
 import EmptyText from "../../components/common/EmptyText";
 import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
 
-import { DASHBOARD_MAP, DEVICE_SIZES_PX } from "../../constants/AppConstants";
+import { DASHBOARD_MAP, DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../constants/AppConstants";
 import DetailedInsights from "../../components/common/DetailedInsights";
 
 variablePie(Highcharts);
@@ -247,11 +247,12 @@ const PublisherAnalysisWidget = ({
                   selected={compareOption}
                   onChange={(option) => {
                     setCompareOption(option);
+                    console.log('Publisher Comparison Option Selected', option)
                     Mixpanel.trackEvent(
                       "Publisher Comparison Option Selected",
                       {
                         ...getUserAndOtherAttributes(),
-                        "Widget Name": config.title,
+                        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
                         "Selection Made": option?.display,
                       }
                     );
@@ -283,11 +284,12 @@ const PublisherAnalysisWidget = ({
                     activeDropdown={true}
                     onChange={(option) => {
                       setInitialDropdownSelectedOption(option);
+                      console.log('Publisher Comparison Option Selected', option)
                       Mixpanel.trackEvent(
                         "Publisher Comparison Option Selected",
                         {
                           ...getUserAndOtherAttributes(),
-                          "Widget Name": config.title,
+                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
                           "Selection Made": option?.display,
                         }
                       );
@@ -309,11 +311,12 @@ const PublisherAnalysisWidget = ({
                     selected={compareOption}
                     onChange={(option) => {
                       setCompareOption(option);
+                      console.log('Publisher Comparison Option Selected', option)
                       Mixpanel.trackEvent(
                         "Publisher Comparison Option Selected",
                         {
                           ...getUserAndOtherAttributes(),
-                          "Widget Name": config.title,
+                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
                           "Selection Made": option?.display,
                         }
                       );
