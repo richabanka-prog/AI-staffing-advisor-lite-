@@ -1595,7 +1595,7 @@ export const devices = {
 export const MIXPANEL_ATTRIBUTES_KEY = {
   USER_NAME: 'User Name',
   USER_EMAIL: 'User Email',
-  TIMESTAMP: 'Timestamp',
+  TIMEFRAME: 'Timeframe',
   INSTANCE_NAME: 'Instance Name',
   CLIENT_NAME: 'Client Name',
   CAMPAIGN_NAME: 'Campaign Name',
@@ -1606,8 +1606,8 @@ export const MIXPANEL_ATTRIBUTES_KEY = {
 
 export const MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY = {
   USER_NAME: 'USER_NAME',
-  USER_EMAIL: 'USER_EMAIL',
-  TIMESTAMP: 'TIMESTAMP',
+  USER_EMAIL: 'email',
+  TIMEFRAME: 'TIMEFRAME',
   INSTANCE_NAME: 'INSTANCE_NAME',
   CLIENT_NAME: 'CLIENT_NAME',
   CAMPAIGN_NAME: 'CAMPAIGN_NAME',

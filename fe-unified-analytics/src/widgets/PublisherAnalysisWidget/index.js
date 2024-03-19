@@ -30,8 +30,9 @@ import Tooltip from "../../components/common/Tooltip";
 import EmptyText from "../../components/common/EmptyText";
 import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
 
-import { DASHBOARD_MAP, DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../constants/AppConstants";
+import { DASHBOARD_MAP, DEVICE_SIZES_PX, JOB_COMPENSATION_CONFIG_HOME, MIXPANEL_ATTRIBUTES_KEY } from "../../constants/AppConstants";
 import DetailedInsights from "../../components/common/DetailedInsights";
+import Mixpanel from "../../services/MixPanel";
 
 variablePie(Highcharts);
 
@@ -284,13 +285,14 @@ const PublisherAnalysisWidget = ({
                     activeDropdown={true}
                     onChange={(option) => {
                       setInitialDropdownSelectedOption(option);
-                      console.log('Publisher Comparison Option Selected', option)
+                      console.log('Compensation Performance Action', option, compareOption)
                       Mixpanel.trackEvent(
-                        "Publisher Comparison Option Selected",
+                        "Compensation Performance Action",
                         {
                           ...getUserAndOtherAttributes(),
-                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                          "Selection Made": option?.display,
+                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
+                          "Category Selected": option?.label,
+                          "Metric Selected": compareOption?.display
                         }
                       );
                     }}
@@ -311,13 +313,14 @@ const PublisherAnalysisWidget = ({
                     selected={compareOption}
                     onChange={(option) => {
                       setCompareOption(option);
-                      console.log('Publisher Comparison Option Selected', option)
+                      console.log('Compensation Performance Action', option, initialDropdownSelectedOption)
                       Mixpanel.trackEvent(
-                        "Publisher Comparison Option Selected",
+                        "Compensation Performance Action",
                         {
                           ...getUserAndOtherAttributes(),
-                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                          "Selection Made": option?.display,
+                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
+                          "Category Selected": initialDropdownSelectedOption?.[config?.dimensionKey]?.value,
+                          "Metric Selected": option?.display
                         }
                       );
                     }}

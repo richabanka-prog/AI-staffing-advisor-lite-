@@ -212,7 +212,6 @@ const JobLevelBreakdown = ({
       }
     })()
 
-    console.log("Columns selected job", colselections)
     const dimensions = colselections.dimensions.flatMap(item => item.options.map(opt => ({ label: opt.name, dataTargetKey: opt.key })))
     const metrics = colselections.metrics.map(item => ({ label: item.name, dataTargetKey: item.key }))
 

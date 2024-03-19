@@ -59,8 +59,8 @@ const TrendAnalysis = ({
 
   const onMetricChange = (option) => {
     setTrendAnalysisOption(option);
-    console.log('Performance Breakdown Widget Action', option)
-    Mixpanel.trackEvent("Performance Breakdown Widget Action", {
+    console.log('Period Over Period Comparison Selected', option)
+    Mixpanel.trackEvent("Period Over Period Comparison Selected", {
       ...getUserAndOtherAttributes(),
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Option Selected": option?.display,
@@ -69,8 +69,8 @@ const TrendAnalysis = ({
 
   const onPeriodChange = (option) => {
     setPeriodOption(option);
-    console.log('Performance Breakdown Widget Action', option)
-    Mixpanel.trackEvent("Performance Breakdown Widget Action", {
+    console.log('Period Over Period Comparison Selected', option)
+    Mixpanel.trackEvent("Period Over Period Comparison Selected", {
       ...getUserAndOtherAttributes(),
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Option Selected": option?.display,

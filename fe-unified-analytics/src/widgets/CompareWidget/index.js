@@ -23,6 +23,7 @@ import EmptyText from "../../components/common/EmptyText";
 import DetailedInsights from "../../components/common/DetailedInsights";
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../constants/AppConstants";
 import { getUserAndOtherAttributes } from "../../utils/helpers";
+import Mixpanel from "../../services/MixPanel";
 
 HC_rounded(Highcharts);
 

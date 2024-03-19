@@ -519,7 +519,7 @@ function MainApp() {
     }
 
     localStorage.setItem(
-      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.TIMESTAMP,
+      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.TIMEFRAME,
       params[LOOKER_FILTER_KEYS.DATE] || "this month"
     );
   }, [searchParams]);

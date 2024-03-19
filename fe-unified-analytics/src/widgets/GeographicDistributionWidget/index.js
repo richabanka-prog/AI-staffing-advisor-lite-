@@ -23,9 +23,8 @@ import Loader from "../../components/common/Loader";
 import EmptyText from "../../components/common/EmptyText";
 import TabFilter from "../../components/common/TabFilter";
 import DetailedInsights from "../../components/common/DetailedInsights";
-import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
-
-
+import { DEVICE_SIZES_PX, GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME } from "../../constants/AppConstants";
+import Mixpanel from "../../services/MixPanel";
 
 const CUSTOM_OPTION_STYLE = {
   minWidth: "10rem",
@@ -76,16 +75,23 @@ const GeographicDistributionWidget = ({
   const onFilterChange = (option) => {
     setFilter(option);
     setChartOptions(null);
-    console.log('Geographic Distribution Option Selected', option)
+    console.log("Geographic Distribution Option Selected", option);
     Mixpanel.trackEvent("Geographic Distribution Option Selected", {
       ...getUserAndOtherAttributes(),
       "Widget Name": config.title,
-      "Selection Made": option?.display,
+      "Option Selected": option?.display,
+      "Country Selected": selectedCountry?.display,
     });
   };
 
   const onCountryChangeLocal = (option) => {
     setSelectedCountry(option);
+    Mixpanel.trackEvent("Geographic Distribution Option Selected", {
+      ...getUserAndOtherAttributes(),
+      "Widget Name": config.title,
+      "Option Selected": filter?.display,
+      "Country Selected": option?.display,
+    });
     setChartOptions(null);
   };
 
@@ -239,7 +245,16 @@ const GeographicDistributionWidget = ({
             <TabFilter
               options={countryOptions}
               selected={isCountryDropdownOpen ? MORE_OPTION : selectedCountry}
-              onChange={onCountryFilterChange}
+              onChange={(option) => {
+                onCountryFilterChange(option);
+                console.log('Geographic Distribution Option Selected tab', option);
+                Mixpanel.trackEvent("Geographic Distribution Option Selected", {
+                  ...getUserAndOtherAttributes(),
+                  "Widget Name": GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME?.title,
+                  "Screen Name": "Detailed Insights Page",
+                  "Country Selected": option?.display
+                });
+              }}
               uiConfig={uiConfig}
             />
             {isCountryDropdownOpen && (
@@ -249,7 +264,19 @@ const GeographicDistributionWidget = ({
                 showSelected={false}
                 isOpen
                 options={dropdownOptions}
-                onChange={onCountryFilterChange}
+                onChange={(option) => {
+                  onCountryFilterChange(option);
+                  console.log('Geographic Distribution Option Selected dropdown', option);
+                  Mixpanel.trackEvent(
+                    "Geographic Distribution Option Selected",
+                    {
+                      ...getUserAndOtherAttributes(),
+                      "Widget Name": GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME?.title,
+                      "Screen Name": "Detailed Insights Page",
+                      "Country Selected": option?.display
+                    }
+                  );
+                }}
                 onClose={() => toggleCountryDropdown(false)}
                 customOptionsContainerStyle={{
                   ...CUSTOM_OPTIONS_CONTAINER_STYLE,
@@ -280,7 +307,11 @@ const GeographicDistributionWidget = ({
               onChange={onFilterChange}
               customOptionStyle={CUSTOM_OPTION_STYLE}
               customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-              dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.TABLET ? DROPDOWN_BUTTON_STYLE : {}}
+              dropdownButtonStyle={
+                uiConfig?.width < DEVICE_SIZES_PX.TABLET
+                  ? DROPDOWN_BUTTON_STYLE
+                  : {}
+              }
               style={{ zIndex: 2 }}
             />
           )}
