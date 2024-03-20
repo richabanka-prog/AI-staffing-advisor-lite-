@@ -57,6 +57,8 @@ import {
 import HamburgerMenu from "../common/HamburgerMenu";
 import { useFetchFilters } from "../../api/filters";
 import { filterApiUtil } from "../NavBar/helpers";
+import Mixpanel from "../../services/MixPanel";
+import { getUserAndOtherAttributes } from "../../utils/helpers";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -346,6 +348,14 @@ function MainApp() {
         navigate({
           pathname: '/detailed-insights',
           search: urlSearchParams,
+        });
+      }
+      if (event.data?.type === "trackMixPanelEvent") {
+        console.log("MixPanel Event Data", event.data);
+        const { eventName, eventProps } = event.data;
+        Mixpanel.trackEvent(eventName, {
+          ...getUserAndOtherAttributes(),
+          ...eventProps,
         });
       }
       if (event.data?.type === "viewMoreJQ") {

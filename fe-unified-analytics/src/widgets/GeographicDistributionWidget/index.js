@@ -24,8 +24,7 @@ import EmptyText from "../../components/common/EmptyText";
 import TabFilter from "../../components/common/TabFilter";
 import DetailedInsights from "../../components/common/DetailedInsights";
 import { DEVICE_SIZES_PX, GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME } from "../../constants/AppConstants";
-import Mixpanel from "../../services/MixPanel";
-import { getUserAndOtherAttributes } from "../../utils/helpers";
+import { onTrackMixPanelEvent } from "../../Filters";
 
 const CUSTOM_OPTION_STYLE = {
   minWidth: "10rem",
@@ -77,8 +76,7 @@ const GeographicDistributionWidget = ({
     setFilter(option);
     setChartOptions(null);
     console.log("Geographic Distribution Option Selected", option);
-    Mixpanel.trackEvent("Geographic Distribution Option Selected", {
-      ...getUserAndOtherAttributes(),
+    onTrackMixPanelEvent("Geographic Distribution Option Selected", {
       "Widget Name": config.title,
       "Option Selected": option?.display,
       "Country Selected": selectedCountry?.display,
@@ -87,8 +85,7 @@ const GeographicDistributionWidget = ({
 
   const onCountryChangeLocal = (option) => {
     setSelectedCountry(option);
-    Mixpanel.trackEvent("Geographic Distribution Option Selected", {
-      ...getUserAndOtherAttributes(),
+    onTrackMixPanelEvent("Geographic Distribution Option Selected", {
       "Widget Name": config.title,
       "Option Selected": filter?.display,
       "Country Selected": option?.display,
@@ -249,8 +246,7 @@ const GeographicDistributionWidget = ({
               onChange={(option) => {
                 onCountryFilterChange(option);
                 console.log('Geographic Distribution Option Selected tab', option);
-                Mixpanel.trackEvent("Geographic Distribution Option Selected", {
-                  ...getUserAndOtherAttributes(),
+                onTrackMixPanelEvent("Geographic Distribution Option Selected", {
                   "Widget Name": GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME?.title,
                   "Screen Name": "Detailed Insights Page",
                   "Country Selected": option?.display
@@ -268,10 +264,9 @@ const GeographicDistributionWidget = ({
                 onChange={(option) => {
                   onCountryFilterChange(option);
                   console.log('Geographic Distribution Option Selected dropdown', option);
-                  Mixpanel.trackEvent(
+                  onTrackMixPanelEvent(
                     "Geographic Distribution Option Selected",
                     {
-                      ...getUserAndOtherAttributes(),
                       "Widget Name": GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME?.title,
                       "Screen Name": "Detailed Insights Page",
                       "Country Selected": option?.display

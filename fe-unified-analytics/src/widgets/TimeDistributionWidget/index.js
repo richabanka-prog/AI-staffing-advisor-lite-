@@ -25,7 +25,7 @@ import Icon from "../../components/common/Icon";
 import { constructTimeChart } from "./helpers";
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../constants/AppConstants";
 import { getUserAndOtherAttributes } from "../../utils/helpers";
-import Mixpanel from "../../services/MixPanel";
+import { onTrackMixPanelEvent } from "../../Filters";
 
 const CUSTOM_OPTION_STYLE = {
   maxWidth: "10rem",
@@ -96,8 +96,7 @@ const TimeDistributionWidget = ({
   const onFilterChange = (option) => {
     setTimeFilter(option);
     console.log('Time Distribution on Option Selected', option)
-    Mixpanel.trackEvent("Time Distribution on Option Selected", {
-      ...getUserAndOtherAttributes(),
+    onTrackMixPanelEvent("Time Distribution on Option Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Selection Made": option?.display,
     });

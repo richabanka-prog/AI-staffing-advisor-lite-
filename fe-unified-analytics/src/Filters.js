@@ -78,3 +78,12 @@ export function onTriggerLocalFilter({ field, value }) {
     run: true,
   }]);
 }
+
+export const onTrackMixPanelEvent = (eventName, eventProps) => {
+  const eventData = {
+    type: "trackMixPanelEvent",
+    eventName,
+    eventProps
+  };
+  window.parent.parent.postMessage(eventData, "*");
+};

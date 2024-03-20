@@ -21,9 +21,12 @@ import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
 import EmptyText from "../../components/common/EmptyText";
 import DetailedInsights from "../../components/common/DetailedInsights";
-import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../constants/AppConstants";
+import {
+  DEVICE_SIZES_PX,
+  MIXPANEL_ATTRIBUTES_KEY,
+} from "../../constants/AppConstants";
 import { getUserAndOtherAttributes } from "../../utils/helpers";
-import Mixpanel from "../../services/MixPanel";
+import { onTrackMixPanelEvent } from "../../Filters";
 
 HC_rounded(Highcharts);
 
@@ -116,9 +119,8 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
 
   const onFilterChange = (option) => {
     setCompareOption(option);
-    console.log('Compare Option Selected', option)
-    Mixpanel.trackEvent("Compare Option Selected", {
-      ...getUserAndOtherAttributes(),
+    console.log("Compare Option Selected", option);
+    onTrackMixPanelEvent("Compare Option Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Selection Made": option?.display,
     });
@@ -185,7 +187,7 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
                   type="checkbox"
                   onChange={(e) => {
                     toggleRatio(e.target.checked);
-                    Mixpanel.trackEvent("Compare Widget Action", {
+                    onTrackMixPanelEvent("Compare Widget Action", {
                       ...getUserAndOtherAttributes(),
                       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
                       Action: "Plot Ratio",
