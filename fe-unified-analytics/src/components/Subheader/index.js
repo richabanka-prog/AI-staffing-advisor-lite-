@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 import {
   SubheaderContainer,
@@ -210,6 +210,7 @@ const Subheader = ({
               }
             </ButtonContainer>
           )}
+          {/* <Link to={`/schedules`}> */}
           <Button
             text="Schedule report"
             type="submit"
@@ -218,6 +219,7 @@ const Subheader = ({
               toggleScheduleModal(true);
             }}
           />
+          {/* </Link> */}
         </Buttons>
         <DatepickerContainer
           onClick={() => {
