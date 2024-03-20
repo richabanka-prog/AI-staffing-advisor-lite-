@@ -185,6 +185,15 @@ export const deleteFilter = ({ filterId, params }) => {
   });
 };
 
+export const getScheduledReports = (params) => {
+  return lookerApiClient.get("scheduled_plans", {
+    headers: {
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+    },
+    params
+  });
+}
+
 export const scheduleReport = (payload) => {
   return lookerApiClient.post("scheduled_plans", payload, {
     headers: {
@@ -195,6 +204,22 @@ export const scheduleReport = (payload) => {
 
 export const scheduleReportOnce = (payload) => {
   return lookerApiClient.post("scheduled_plans/run_once", payload, {
+    headers: {
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+    },
+  });
+}
+
+export const editScheduledReport = (scheduleId, payload) => {
+  return lookerApiClient.patch(`scheduled_plans/${scheduleId}`, payload, {
+    headers: {
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+    },
+  });
+}
+
+export const deleteScheduledReport = (scheduleId) => {
+  return lookerApiClient.delete(`scheduled_plans/${scheduleId}`, {
     headers: {
       Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
     },

@@ -48,6 +48,7 @@ import {
   LOOKER_USER_ID_KEY,
   USERNAME_LS_KEY,
   MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
+  USERNAME_LS_KEY,
 } from "../../constants/AppConstants";
 import { saveLookerAccessToken, getLookerAccessToken } from "../../helpers/authHelper";
 import {
@@ -117,6 +118,7 @@ function MainApp() {
       }
       if (!!lookerAccessToken?.userName) {
         setKeyValueLocalStorage(USERNAME_LS_KEY, lookerAccessToken.userName)
+        setKeyValueLocalStorage(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.USER_NAME, lookerAccessToken.userName)
         setUsername(lookerAccessToken.userName)
       }
     } else if (getItemFromLocalStorage(USERNAME_LS_KEY)) {

@@ -1,6 +1,6 @@
 import { useMutation, useQuery } from 'react-query';
 
-import { getReportsData, getReportsMetrics, getCIFFields, scheduleReport, getReportsQuery, scheduleReportOnce } from '../services/apis';
+import { getReportsData, getReportsMetrics, getCIFFields, getReportsQuery } from '../services/apis';
 import { LOOKER_FILTER_KEYS } from "../constants/AppConstants"
 import { withTracing } from '../utils/helpers';
 
@@ -188,8 +188,3 @@ export const useCreateReportQuery = () => {
   return useMutation(getReportsQuery);
 }
 
-export const useScheduleReport = () => {
-  return useMutation(
-    ({ payload, type }) => type === "once" ? scheduleReportOnce(payload) : scheduleReport(payload)
-  );
-}

@@ -107,9 +107,9 @@ import {
   useFetchCIFFields,
   useFetchTotalStatsMetrics,
   useFetchUtmTags,
-  useScheduleReport,
   useCreateReportQuery
 } from "../../api/reports"
+import { useScheduleReport } from "../../api/schedules"
 import {
   buildMetricPayload,
   parseLookerFiltersForMetrics,
@@ -558,8 +558,9 @@ const Reports = ({
     return combined
   }
 
-  const getColumnNamesFromReport = (colselections) => {
-    const columnNamesList = getColumnNamesList(colselections)
+  const getColumnNamesFromReport = (colselections, selectedTab) => {
+    const config = REPORTS_CONFIG_MAP[selectedTab]
+    const columnNamesList = getColumnNamesList(colselections, [...config.ADDITIONAL_FIELDS_IN_API, ...config.ADDITIONAL_FIELDS_IN_DOWNLOAD])
     return columnNamesList;
   }
 
@@ -569,6 +570,7 @@ const Reports = ({
         return;
       }
       setIsDownloadingReport(true);
+      console.log('Detailed Report Downloaded', selectedTab, advancedFilters, getColumnNamesFromReport(colselections, selectedTab))
       Mixpanel.trackEvent("Detailed Report Downloaded", {
         ...getUserAndOtherAttributes(),
         "Report Type": selectedTab,

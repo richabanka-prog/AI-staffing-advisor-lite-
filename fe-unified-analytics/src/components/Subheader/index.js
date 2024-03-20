@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 import {
   SubheaderContainer,
@@ -22,12 +22,12 @@ import {
   DEVICE_SIZES_PX,
   LOOKER_FILTER_KEYS,
 } from "../../constants/AppConstants";
-import { useScheduleReport } from "../../api/reports";
 import { searchHierarchyData } from "../MainApp/helpers";
 import { useCreateFilter } from "../../api/filters";
 import BottomModal from "../common/BottomModal";
 import Mixpanel from "../../services/MixPanel";
 import { getUserAndOtherAttributes } from "../../utils/helpers";
+import { useScheduleReport } from "../../api/schedules";
 
 const SUBTITLE = "Track, manage and forecast your campaign performance";
 const SAVE_FILTER_TITLE = "Save as new";
@@ -58,7 +58,7 @@ const Subheader = ({
         ...payload,
         dashboardId:
           Object.fromEntries([...searchParams])[
-            LOOKER_FILTER_KEYS.DASHBOARD_ID
+          LOOKER_FILTER_KEYS.DASHBOARD_ID
           ] || dashboards?.[DASHBOARD_MAP.client]?.id,
       });
       alert("View created successfully");
@@ -128,6 +128,7 @@ const Subheader = ({
               }}
             />
           )}
+          {/* <Link to={`/schedules`}> */}
           <Button
             text="Schedule report"
             type="submit"
@@ -136,6 +137,7 @@ const Subheader = ({
               toggleScheduleModal(true);
             }}
           />
+          {/* </Link> */}
         </Buttons>
         <DatepickerContainer>
           <Datepicker
