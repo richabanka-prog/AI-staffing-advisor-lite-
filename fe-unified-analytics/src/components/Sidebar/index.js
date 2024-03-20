@@ -85,14 +85,18 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
       ) : (
         <Link
           to={{ pathname: "/", search: queryParams }}
-          style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}
+          style={{
+            paddingLeft: "0.8rem",
+            paddingRight: "0.8rem",
+            paddingTop: "0.8rem",
+          }}
         >
           <NavButton
             img="dashboard"
             activeImg="dashboard-active"
             active={!location.pathname.includes(REPORTS_ROUTE)}
             title="Analytics"
-            onClick={() => { }}
+            onClick={() => {}}
           />
         </Link>
       )}
@@ -105,7 +109,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
           activeImg="report-active-v1"
           title="Reports"
           active={location.pathname.includes(REPORTS_ROUTE)}
-          onClick={() => { }}
+          onClick={() => {}}
         />
       </Link>
     </SidebarContainer>
