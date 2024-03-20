@@ -93,7 +93,6 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
 
   const onFilterChange = (option) => {
     setFilter(option);
-    console.log("Source Wise Distribution Option Selected", option);
     onTrackMixPanelEvent("Source Wise Distribution Option Selected", {
       "Widget Name": config.title,
       "Selection Made": option?.display,

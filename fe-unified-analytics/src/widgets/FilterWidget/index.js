@@ -80,7 +80,6 @@ const FilterWidget = ({
       setPreviousGroups([...filterGroups]);
       setIsOpen(false);
       onFilterChange(payload);
-      console.log('Detailed Insights Action', payload)
       Mixpanel.trackEvent("Detailed Insights Action", {
         ...getUserAndOtherAttributes(),
         [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
@@ -137,7 +136,6 @@ const FilterWidget = ({
     onFilterChange(payload);
     const selectedOptionsCopy = [...selected];
     selectedOptionsCopy[groupIndex] = option?.displayValue;
-    console.log('Detailed Insights Action', selectedOptionsCopy)
     Mixpanel.trackEvent("Detailed Insights Action", {
       ...getUserAndOtherAttributes(),
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,

@@ -61,7 +61,6 @@ const TrendAnalysis = ({
 
   const onMetricChange = (option) => {
     setTrendAnalysisOption(option);
-    console.log("Period Over Period Comparison Selected", option);
     onTrackMixPanelEvent("Period Over Period Comparison Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Option Selected": option?.display,
@@ -70,7 +69,6 @@ const TrendAnalysis = ({
 
   const onPeriodChange = (option) => {
     setPeriodOption(option);
-    console.log("Period Over Period Comparison Selected", option);
     onTrackMixPanelEvent("Period Over Period Comparison Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Option Selected": option?.display,

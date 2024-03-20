@@ -248,7 +248,6 @@ const PublisherAnalysisWidget = ({
                   selected={compareOption}
                   onChange={(option) => {
                     setCompareOption(option);
-                    console.log('Publisher Comparison Option Selected', option)
                     onTrackMixPanelEvent(
                       "Publisher Comparison Option Selected",
                       {
@@ -284,7 +283,6 @@ const PublisherAnalysisWidget = ({
                     activeDropdown={true}
                     onChange={(option) => {
                       setInitialDropdownSelectedOption(option);
-                      console.log('Compensation Performance Action', option, compareOption)
                       onTrackMixPanelEvent(
                         "Compensation Performance Action",
                         {
@@ -311,7 +309,6 @@ const PublisherAnalysisWidget = ({
                     selected={compareOption}
                     onChange={(option) => {
                       setCompareOption(option);
-                      console.log('Compensation Performance Action', option, initialDropdownSelectedOption)
                       onTrackMixPanelEvent(
                         "Compensation Performance Action",
                         {

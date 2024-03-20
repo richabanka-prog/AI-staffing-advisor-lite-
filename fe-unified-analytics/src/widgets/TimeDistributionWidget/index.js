@@ -95,7 +95,6 @@ const TimeDistributionWidget = ({
 
   const onFilterChange = (option) => {
     setTimeFilter(option);
-    console.log('Time Distribution on Option Selected', option)
     onTrackMixPanelEvent("Time Distribution on Option Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Selection Made": option?.display,

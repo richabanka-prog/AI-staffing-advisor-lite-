@@ -75,7 +75,6 @@ const GeographicDistributionWidget = ({
   const onFilterChange = (option) => {
     setFilter(option);
     setChartOptions(null);
-    console.log("Geographic Distribution Option Selected", option);
     onTrackMixPanelEvent("Geographic Distribution Option Selected", {
       "Widget Name": config.title,
       "Option Selected": option?.display,
@@ -245,7 +244,6 @@ const GeographicDistributionWidget = ({
               selected={isCountryDropdownOpen ? MORE_OPTION : selectedCountry}
               onChange={(option) => {
                 onCountryFilterChange(option);
-                console.log('Geographic Distribution Option Selected tab', option);
                 onTrackMixPanelEvent("Geographic Distribution Option Selected", {
                   "Widget Name": GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME?.title,
                   "Screen Name": "Detailed Insights Page",
@@ -263,7 +261,6 @@ const GeographicDistributionWidget = ({
                 options={dropdownOptions}
                 onChange={(option) => {
                   onCountryFilterChange(option);
-                  console.log('Geographic Distribution Option Selected dropdown', option);
                   onTrackMixPanelEvent(
                     "Geographic Distribution Option Selected",
                     {

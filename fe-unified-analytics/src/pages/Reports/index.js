@@ -569,14 +569,13 @@ const Reports = ({
       if (!selectedTab) {
         return;
       }
-      setIsDownloadingReport(true);
-      console.log('Detailed Report Downloaded', selectedTab, advancedFilters, getColumnNamesFromReport(colselections, selectedTab))
       Mixpanel.trackEvent("Detailed Report Downloaded", {
         ...getUserAndOtherAttributes(),
         "Report Type": selectedTab,
         Filters: advancedFilters,
         Columns: getColumnNamesFromReport(colselections),
       });
+      setIsDownloadingReport(true);
       const payload = buildPayloadForDownload(lookFilters, colselections, selectedTab, advancedFilterOptions)
       const response = await getReportsDownloadUsingRunInlineQuery(payload);
       downloadCSV(response.data, selectedTab);

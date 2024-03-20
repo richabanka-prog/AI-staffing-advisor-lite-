@@ -35,11 +35,11 @@ export const LeftFilters = styled.div`
   }
 
   .SearchFilter {
-    top: 4rem !important;
+    top: 2.5rem !important;
   }
 
   .ExtendedFilter {
-    top: 4rem !important;
+    top: 2.5rem !important;
   }
 
   .Multiselect {
@@ -48,6 +48,18 @@ export const LeftFilters = styled.div`
 
   @media screen and ${devices.mobile} {
     display: block;
+
+    .SearchFilter {
+      top: 2.5rem !important;
+    }
+
+    .ExtendedFilter {
+      top: 2.5rem !important;
+    }
+
+    .Multiselect {
+      top: 2.5rem !important;
+    }
   }
 `;
 export const RightFilters = styled.div`
