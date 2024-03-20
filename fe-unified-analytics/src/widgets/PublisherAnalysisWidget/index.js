@@ -289,7 +289,7 @@ const PublisherAnalysisWidget = ({
                         "Compensation Performance Action",
                         {
                           [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
-                          "Category Selected": option?.label,
+                          "Category Selected": option,
                           "Metric Selected": compareOption?.display
                         }
                       );
@@ -316,7 +316,7 @@ const PublisherAnalysisWidget = ({
                         "Compensation Performance Action",
                         {
                           [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
-                          "Category Selected": initialDropdownSelectedOption?.[config?.dimensionKey]?.value,
+                          "Category Selected": initialDropdownSelectedOption,
                           "Metric Selected": option?.display
                         }
                       );
