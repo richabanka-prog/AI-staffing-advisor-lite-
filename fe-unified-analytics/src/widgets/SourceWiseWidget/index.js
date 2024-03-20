@@ -22,9 +22,9 @@ import Dropdown from "../../components/common/Dropdown";
 import DetailedInsights from "../../components/common/DetailedInsights";
 
 import { parseMetrics, constructChartOptions, isNonJoveoNull } from "./helpers";
-import { getCurrencyKey, getUserAndOtherAttributes } from "../../utils/helpers";
+import { getCurrencyKey } from "../../utils/helpers";
 import { DASHBOARD_MAP, DEVICE_SIZES_PX } from "../../constants/AppConstants";
-import Mixpanel from "../../services/MixPanel";
+import { onTrackMixPanelEvent } from "../../Filters";
 
 const CUSTOM_OPTION_STYLE = {
   minWidth: "10rem",
@@ -94,8 +94,7 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
   const onFilterChange = (option) => {
     setFilter(option);
     console.log("Source Wise Distribution Option Selected", option);
-    Mixpanel.trackEvent("Source Wise Distribution Option Selected", {
-      ...getUserAndOtherAttributes(),
+    onTrackMixPanelEvent("Source Wise Distribution Option Selected", {
       "Widget Name": config.title,
       "Selection Made": option?.display,
     });

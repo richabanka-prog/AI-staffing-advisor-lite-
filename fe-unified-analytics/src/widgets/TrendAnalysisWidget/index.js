@@ -22,9 +22,11 @@ import {
   TextContainer,
   LegendParentContainer,
 } from "./styles";
-import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../constants/AppConstants";
-import Mixpanel from "../../services/MixPanel";
-import { getUserAndOtherAttributes } from "../../utils/helpers";
+import {
+  DEVICE_SIZES_PX,
+  MIXPANEL_ATTRIBUTES_KEY,
+} from "../../constants/AppConstants";
+import { onTrackMixPanelEvent } from "../../Filters";
 
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
@@ -53,15 +55,14 @@ const TrendAnalysis = ({
   const CUSTOM_OPTIONS_CONTAINER_STYLE = {
     ...(uiConfig &&
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-      width: "100%",
-    }),
+        width: "100%",
+      }),
   };
 
   const onMetricChange = (option) => {
     setTrendAnalysisOption(option);
-    console.log('Period Over Period Comparison Selected', option)
-    Mixpanel.trackEvent("Period Over Period Comparison Selected", {
-      ...getUserAndOtherAttributes(),
+    console.log("Period Over Period Comparison Selected", option);
+    onTrackMixPanelEvent("Period Over Period Comparison Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Option Selected": option?.display,
     });
@@ -69,9 +70,8 @@ const TrendAnalysis = ({
 
   const onPeriodChange = (option) => {
     setPeriodOption(option);
-    console.log('Period Over Period Comparison Selected', option)
-    Mixpanel.trackEvent("Period Over Period Comparison Selected", {
-      ...getUserAndOtherAttributes(),
+    console.log("Period Over Period Comparison Selected", option);
+    onTrackMixPanelEvent("Period Over Period Comparison Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Option Selected": option?.display,
     });

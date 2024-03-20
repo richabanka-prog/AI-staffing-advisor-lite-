@@ -11,11 +11,13 @@ import {
   formatNumberThousandSeparatedWithoutCurrency,
   formatNumberThousandSeparated,
   getCurrencyKey,
-  getUserAndOtherAttributes,
 } from "../../utils/helpers";
 import SearchBox from "../../components/common/SearchBox";
-import { JOB_COMPENSATION_CONFIG_HOME, MIXPANEL_ATTRIBUTES_KEY } from "../../constants/AppConstants";
-import Mixpanel from "../../services/MixPanel";
+import {
+  JOB_COMPENSATION_CONFIG_HOME,
+  MIXPANEL_ATTRIBUTES_KEY,
+} from "../../constants/AppConstants";
+import { onTrackMixPanelEvent } from "../../Filters";
 
 const RIGHT_ALIGN_TYPES = ["number", "percentage", "currency"];
 
@@ -234,11 +236,11 @@ const TableWidget = ({
 
   const handleLinkClick = ({ row, value, currency }) => {
     onClickJobCompareLink({ row, value, currency });
-    Mixpanel.trackEvent("Compensation Positioning Option Clicked", {
-      ...getUserAndOtherAttributes(),
-      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
-      'Job Title': row?.["inbound_norm_jobs.job_title"]?.["value"]
-    })
+    onTrackMixPanelEvent("Compensation Positioning Option Clicked", {
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]:
+        JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
+      "Job Title": row?.["inbound_norm_jobs.job_title"]?.["value"],
+    });
   };
 
   const formatValueWithUnits = (value, currency, column, unitsConfig, row) => {

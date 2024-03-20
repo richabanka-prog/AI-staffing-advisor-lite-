@@ -32,8 +32,7 @@ import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
 
 import { DASHBOARD_MAP, DEVICE_SIZES_PX, JOB_COMPENSATION_CONFIG_HOME, MIXPANEL_ATTRIBUTES_KEY } from "../../constants/AppConstants";
 import DetailedInsights from "../../components/common/DetailedInsights";
-import Mixpanel from "../../services/MixPanel";
-import { getUserAndOtherAttributes } from "../../utils/helpers";
+import { onTrackMixPanelEvent } from "../../Filters";
 
 variablePie(Highcharts);
 
@@ -250,10 +249,9 @@ const PublisherAnalysisWidget = ({
                   onChange={(option) => {
                     setCompareOption(option);
                     console.log('Publisher Comparison Option Selected', option)
-                    Mixpanel.trackEvent(
+                    onTrackMixPanelEvent(
                       "Publisher Comparison Option Selected",
                       {
-                        ...getUserAndOtherAttributes(),
                         [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
                         "Selection Made": option?.display,
                       }
@@ -287,10 +285,9 @@ const PublisherAnalysisWidget = ({
                     onChange={(option) => {
                       setInitialDropdownSelectedOption(option);
                       console.log('Compensation Performance Action', option, compareOption)
-                      Mixpanel.trackEvent(
+                      onTrackMixPanelEvent(
                         "Compensation Performance Action",
                         {
-                          ...getUserAndOtherAttributes(),
                           [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
                           "Category Selected": option?.label,
                           "Metric Selected": compareOption?.display
@@ -315,10 +312,9 @@ const PublisherAnalysisWidget = ({
                     onChange={(option) => {
                       setCompareOption(option);
                       console.log('Compensation Performance Action', option, initialDropdownSelectedOption)
-                      Mixpanel.trackEvent(
+                      onTrackMixPanelEvent(
                         "Compensation Performance Action",
                         {
-                          ...getUserAndOtherAttributes(),
                           [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
                           "Category Selected": initialDropdownSelectedOption?.[config?.dimensionKey]?.value,
                           "Metric Selected": option?.display
