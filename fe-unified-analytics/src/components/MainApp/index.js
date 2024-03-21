@@ -108,6 +108,15 @@ function MainApp() {
   async function getEmbeddedURL(params) {
     const filters = getLookerFilteWithoutDashboardId(params)
     const paramsToPass = {
+      ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
+        clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
+      }),
+      ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
+        agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
+      }),
+      ...(params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && {
+        currencyRate: params[LOOKER_FILTER_KEYS.CURRENCY_RATE],
+      }),
       ...(!!Object.entries(filters || {})?.length && { filters: new URLSearchParams(filters).toString() }),
       ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] }),
       isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false
