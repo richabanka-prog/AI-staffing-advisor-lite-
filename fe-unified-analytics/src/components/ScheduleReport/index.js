@@ -34,17 +34,20 @@ import {
   getCronExpressionFromState,
   getStateFromCronExpression
 } from './helpers';
+import { getFiltersFromQueryString, searchHierarchyData } from '../../utils/helpers';
 
 const ScheduleReport = ({
   schedule,
   type = "dashboard",
   selection,
+  hierarchyData,
   isLoading,
   onClose,
   onSubmit
 }) => {
   const [formState, setFormState] = useState({
     name: "",
+    selectionText: "",
     frequency: {
       day: { name: DAYS[0], id: DAYS[0] },
       date: { name: DATES[0], id: DATES[0] },
@@ -55,15 +58,13 @@ const ScheduleReport = ({
     format: type === "dashboard" ? DB_FORMAT_OPTIONS[0] : REPORT_FORMAT_OPTIONS[0]
   })
 
-  const selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || "All instances"
-
   const handleSubmit = () => {
     const email = localStorage.getItem(EMAIL_LS_KEY)
     const lookerUserId = localStorage.getItem(LOOKER_USER_ID_KEY)
 
-    onSubmit({
+    const payload = {
       name: formState.name,
-      filters_string: `?${new URLSearchParams(selection.id).toString()}`,
+      ...(!schedule && { filters_string: `?${new URLSearchParams(selection.id).toString()}` }),
       scheduled_plan_destination: [
         {
           type: formState.destination.value,
@@ -71,10 +72,12 @@ const ScheduleReport = ({
           format: formState.format.value
         }
       ],
-      user_id: lookerUserId,
-      once: formState.frequency.recurrence.name === FREQUENCY_OPTIONS[3].name,
-      ...(formState.frequency.recurrence.name !== FREQUENCY_OPTIONS[3].name && { crontab: getCronExpressionFromState(formState.frequency) })
-    })
+      ...(!schedule && { user_id: lookerUserId }),
+      once: formState.frequency.recurrence.name === FREQUENCY_OPTIONS[3],
+      ...(formState.frequency.recurrence.name !== FREQUENCY_OPTIONS[3] && { crontab: getCronExpressionFromState(formState.frequency) })
+    }
+
+    onSubmit(payload)
   }
 
   useEffect(() => {
@@ -86,16 +89,24 @@ const ScheduleReport = ({
 
   useEffect(() => {
     if (!!schedule) {
+      const filters = getFiltersFromQueryString(schedule.filters_string)
+      const selection = searchHierarchyData(hierarchyData, filters);
       setFormState({
         name: schedule.name,
+        selectionText: Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || "All instances",
         frequency: {
           ...getStateFromCronExpression(schedule.crontab)
         },
         destination: DESTINATION_OPTIONS.find(item => item.value === schedule.scheduled_plan_destination[0].type),
         format: [...DB_FORMAT_OPTIONS, ...REPORT_FORMAT_OPTIONS].find(item => item.value === schedule.scheduled_plan_destination[0].format)
       })
+    } else if (!!selection) {
+      setFormState(fs => ({
+        ...fs,
+        selectionText: Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || "All instances"
+      }))
     }
-  }, [schedule])
+  }, [schedule, selection])
 
   const FORMAT_OPTIONS = type === "dashboard" ? DB_FORMAT_OPTIONS : REPORT_FORMAT_OPTIONS
   const disabled = !formState.name
@@ -120,8 +131,8 @@ const ScheduleReport = ({
           </InputContainer>
           <InputContainer>
             <Label>Selection <span style={{ color: "red" }}>&nbsp;*</span></Label>
-            <TextBox title={selectionText}>
-              {selectionText}
+            <TextBox title={formState.selectionText}>
+              {formState.selectionText}
             </TextBox>
           </InputContainer>
         </Inputs>

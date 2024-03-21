@@ -23,11 +23,10 @@ import {
   DEVICE_SIZES_PX,
   LOOKER_FILTER_KEYS,
 } from "../../constants/AppConstants";
-import { searchHierarchyData } from "../MainApp/helpers";
 import { useCreateFilter } from "../../api/filters";
 import BottomModal from "../common/BottomModal";
 import Mixpanel from "../../services/MixPanel";
-import { getUserAndOtherAttributes } from "../../utils/helpers";
+import { getUserAndOtherAttributes, searchHierarchyData } from "../../utils/helpers";
 import { useScheduleReport } from "../../api/schedules";
 
 const SUBTITLE = "Track, manage and forecast your campaign performance";
@@ -47,6 +46,7 @@ const Subheader = ({
   const [isScheduleModalOpen, toggleScheduleModal] = useState(false);
   const [isSaveFiltersModalOpen, toggleSaveFiltersModal] = useState(false);
   const [saveFiltersTitle, setSaveFiltersTitle] = useState("");
+  const [isSaveOptionsOpen, toggleSaveOptions] = useState(false)
 
   const { mutateAsync: createFilter, isLoading: isCreateFilterLoading } =
     useCreateFilter();
@@ -131,9 +131,20 @@ const Subheader = ({
                 icon="arrow-down-solid"
                 className="Subheader__button"
                 onClick={() => {
-                  // toggleScheduleModal(true);
+                  toggleSaveOptions(!isSaveOptionsOpen);
                 }}
               /> */}
+              {/* {
+                isSaveOptionsOpen && (
+                  <Button
+                    text="Save as new"
+                    className="Subheader__button"
+                    onClick={() => {
+                      
+                    }}
+                  />
+                )
+              } */}
             </ButtonContainer>
           )}
           {/* <Link to={`/schedules`}> */}

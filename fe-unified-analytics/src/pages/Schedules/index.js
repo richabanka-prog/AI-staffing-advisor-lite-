@@ -59,23 +59,17 @@ const Schedules = ({
   }
 
   const handleSchedule = async (payload) => {
-    // try {
-    //   if (!!payload) {
-    //     let { isSchedule, once, ...body } = payload;
-    //     if (isSchedule) {
-    //       const lookml_dashboard_id = Object.fromEntries([...searchParams])[
-    //         LOOKER_FILTER_KEYS.DASHBOARD_ID
-    //       ];
-    //       body = { ...body, lookml_dashboard_id };
-    //     }
-    //     await scheduleReport({ payload: body, type: once ? "once" : "" });
-    //     alert("Report scheduled successfully");
-    //     toggleScheduleModal(false);
-    //   }
-    // } catch (e) {
-    //   console.log("Error when scheduling", e);
-    //   alert("Report schedule failed", "error");
-    // }
+    try {
+      if (!!payload) {
+        let { once, ...body } = payload;
+        await editSchedule({ payload: body, scheduleId: scheduleToEdit.id });
+        alert("Schedule updated successfully");
+        toggleScheduleModal(false);
+      }
+    } catch (e) {
+      console.log("Error when scheduling", e);
+      alert("Schedule update failed", "error");
+    }
   }
 
   const columns = [
@@ -94,7 +88,7 @@ const Schedules = ({
       <Header>
         <TitleContainer>
           <Title>{TITLE_TEXT}</Title>
-          <Subtitle>{SUBTITLE_TEXT}</Subtitle>
+          {/* <Subtitle>{SUBTITLE_TEXT}</Subtitle> */}
         </TitleContainer>
         {/* <Icon name="close" onClick={onClose} alt="close" /> */}
       </Header>
@@ -148,8 +142,9 @@ const Schedules = ({
           >
             <ScheduleReport
               schedule={scheduleToEdit}
-              // selection={selection}
-              // isLoading={isScheduleLoading}
+              type={!!scheduleToEdit?.lookml_dashboard_id ? "dashboard" : "reports"}
+              hierarchyData={hierarchyData}
+              isLoading={isEditScheduleLoading}
               onClose={() => {
                 setScheduleToEdit(null)
                 toggleScheduleModal(false)

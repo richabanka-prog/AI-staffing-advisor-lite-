@@ -9,7 +9,8 @@ import {
   UNIFIED_ANALYTICS_ORIGIN,
   UNITS_CONFIG,
   MIXPANEL_ATTRIBUTES_KEY,
-  MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY
+  MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
+  LOOKER_FILTER_KEYS
 } from "../constants/AppConstants";
 import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../constants/ReportsConstants";
 
@@ -314,4 +315,90 @@ export const getUserAndOtherAttributes = () => {
 
 export const getReadableCronDescription = (expr) => {
   return cronstrue.toString(expr);
+}
+
+export const searchHierarchyData = (hierarchy, filters) => {
+  const {
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
+    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
+    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobgroupId = "",
+  } = filters || {};
+  if (!!agencyId && !!hierarchy) {
+    for (const agency of hierarchy) {
+      if (!!agencyId && agency.id !== agencyId) continue
+      if (!clientId) {
+        return {
+          id: {
+            [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id
+          },
+          name: {
+            [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.name
+          }
+        }
+      }
+      for (const client of agency.clients) {
+        if (!!clientId && client.id !== clientId) continue
+        if (!campaignId) {
+          return {
+            id: {
+              [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
+              [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id
+            },
+            name: {
+              [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.name,
+              [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name
+            }
+          }
+        }
+        for (const campaign of client.campaigns) {
+          if (!!campaignId && campaign.id !== campaignId) continue
+          if (!jobgroupId) {
+            return {
+              id: {
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
+                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id
+              },
+              name: {
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.name,
+                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
+                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.name
+              }
+            }
+          }
+          for (const jobGroup of campaign.jobGroups) {
+            if (!!jobgroupId && jobGroup.id !== jobgroupId) continue
+            return {
+              id: {
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
+                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id,
+                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroup.id
+              },
+              name: {
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.name,
+                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
+                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.name,
+                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroup.name
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  return null
+}
+
+export const getFiltersFromQueryString = (query) => {
+  if (!query) return null
+  let str = query?.startsWith("?") ? query.split("?")[1] : query
+  return str.split("&").reduce((acc, item) => {
+    const [key, value] = item.split("=")
+    return {
+      ...acc,
+      [key]: value
+    }
+  }, {})
 }

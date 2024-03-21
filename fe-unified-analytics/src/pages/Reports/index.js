@@ -82,7 +82,7 @@ import {
   formatDate,
   DEVICE_SIZES_PX,
 } from '../../constants/AppConstants';
-import { getUserAndOtherAttributes, parseFilterExpressions } from "../../utils/helpers"
+import { getUserAndOtherAttributes, parseFilterExpressions, searchHierarchyData } from "../../utils/helpers"
 import {
   JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
   CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
@@ -121,7 +121,6 @@ import {
 
 import Mixpanel from '../../services/MixPanel';
 import { useCreateFilter } from '../../api/filters';
-import { searchHierarchyData } from '../../components/MainApp/helpers';
 
 const getDownloadButtonText = (isDownloadingReport) => {
   if (isDownloadingReport) {

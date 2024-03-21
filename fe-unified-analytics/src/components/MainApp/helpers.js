@@ -1,5 +1,6 @@
 import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants"
 import { REPORTS_TABS, UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants";
+import { getFiltersFromQueryString } from "../../utils/helpers";
 
 const PAGE_TYPE = {
   AGENCY_SUMMARY: "AGENCY_SUMMARY",
@@ -77,80 +78,6 @@ export const getLookerFilteWithoutDashboardId = (filters) => {
   return filtersCopy;
 };
 
-export const searchHierarchyData = (hierarchy, filters) => {
-  const {
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
-    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
-    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobgroupId = "",
-  } = filters || {};
-  if (!!agencyId && !!hierarchy) {
-    for (const agency of hierarchy) {
-      if (!!agencyId && agency.id !== agencyId) continue
-      if (!clientId) {
-        return {
-          id: {
-            [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id
-          },
-          name: {
-            [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.name
-          }
-        }
-      }
-      for (const client of agency.clients) {
-        if (!!clientId && client.id !== clientId) continue
-        if (!campaignId) {
-          return {
-            id: {
-              [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
-              [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id
-            },
-            name: {
-              [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.name,
-              [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name
-            }
-          }
-        }
-        for (const campaign of client.campaigns) {
-          if (!!campaignId && campaign.id !== campaignId) continue
-          if (!jobgroupId) {
-            return {
-              id: {
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id
-              },
-              name: {
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.name,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.name
-              }
-            }
-          }
-          for (const jobGroup of campaign.jobGroups) {
-            if (!!jobgroupId && jobGroup.id !== jobgroupId) continue
-            return {
-              id: {
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id,
-                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroup.id
-              },
-              name: {
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.name,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.name,
-                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroup.name
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-  return null
-}
-
 export const hasFilterChanged = (prev, current) => {
   return (!!prev?.[LOOKER_FILTER_KEYS.FILTER_ID] && !!current?.[LOOKER_FILTER_KEYS.FILTER_ID]) &&
     (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] !== current?.[LOOKER_FILTER_KEYS.FILTER_ID])
@@ -185,13 +112,7 @@ export const searchFiltersForParams = (filters, params, type = "dashboard") => {
   const reportFilters = filters.filter(item => reportTitles.includes(item.dashboardId))
   const filtersByType = type === "dashboard" ? dbFilters : reportFilters
   return filtersByType?.find(item => {
-    const itemFilterMap = item?.value.split("&").reduce((acc, item) => {
-      const [key, value] = item.split("=")
-      return {
-        ...acc,
-        [key]: value
-      }
-    }, {})
+    const itemFilterMap = getFiltersFromQueryString(item?.value)
     const filterKeys = [LOOKER_FILTER_KEYS.AGENCY_ID, LOOKER_FILTER_KEYS.CLIENT_ID, LOOKER_FILTER_KEYS.CAMPAIGN_ID, LOOKER_FILTER_KEYS.JOB_GROUP_ID]
     return filterKeys.every(key => {
       if ((!!itemFilterMap?.[key]) && (!!params?.[key])) {

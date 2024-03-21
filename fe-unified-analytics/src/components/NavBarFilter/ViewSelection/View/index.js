@@ -18,7 +18,7 @@ import Tooltip from '../../../common/Tooltip';
 import Loader from '../../../common/Loader';
 
 import useOnClickOutside from '../../../../utils/useOnClickOutside';
-import { searchHierarchyData } from '../../../MainApp/helpers';
+import { getFiltersFromQueryString, searchHierarchyData } from '../../../../utils/helpers';
 
 const OPTIONS = [
   { title: "Edit", icon: "edit" },
@@ -75,10 +75,7 @@ const View = ({
 
   const selectionText = useMemo(() => {
     if (!!view?.value) {
-      const filterMap = view.value?.split("&").reduce((acc, item) => {
-        const [key, value] = item.split("=")
-        return { ...acc, [key]: value }
-      }, {})
+      const filterMap = getFiltersFromQueryString(view.value)
       const selection = searchHierarchyData(hierarchyData, filterMap)
       return Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
     }

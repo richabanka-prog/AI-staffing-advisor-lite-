@@ -22,7 +22,7 @@ import {
   EXCHANGE_VISIBILITY,
   LOOKER_FILTER_KEYS,
 } from "../../constants/AppConstants";
-import { searchHierarchyData } from "../MainApp/helpers";
+import { searchHierarchyData } from "../../utils/helpers";
 import NavbarFilterMobile from "./Mobile";
 
 const DROPDOWN_ENTITY = {

@@ -210,7 +210,7 @@ export const scheduleReportOnce = (payload) => {
   });
 }
 
-export const editScheduledReport = (scheduleId, payload) => {
+export const editScheduledReport = ({ scheduleId, payload }) => {
   return lookerApiClient.patch(`scheduled_plans/${scheduleId}`, payload, {
     headers: {
       Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),

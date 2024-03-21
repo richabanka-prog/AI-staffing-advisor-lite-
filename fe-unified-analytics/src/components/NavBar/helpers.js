@@ -1,5 +1,6 @@
 import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { REPORTS_TABS } from "../../constants/ReportsConstants";
+import { getFiltersFromQueryString } from "../../utils/helpers";
 import { alert } from "../common/Toast";
 
 export const filterApiUtil = async ({
@@ -13,13 +14,7 @@ export const filterApiUtil = async ({
 }) => {
   switch (option) {
     case "select":
-      const filters = payload?.value.split("&").reduce((acc, item) => {
-        const [key, value] = item.split("=")
-        return {
-          ...acc,
-          [key]: value
-        }
-      }, {})
+      const filters = getFiltersFromQueryString(payload?.value)
       const dashboardId = payload.dashboardId
       const report = REPORTS_TABS.find(item => item.title === dashboardId)
       const pathname = !!report ? report.route : "/"

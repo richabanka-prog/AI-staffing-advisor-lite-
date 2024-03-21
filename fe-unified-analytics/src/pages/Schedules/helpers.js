@@ -4,8 +4,7 @@ import { ReportName, ReportType, TableText } from './styles';
 
 import Badge from './Badge';
 import Action from './Action';
-import { searchHierarchyData } from '../../components/MainApp/helpers';
-import { getReadableCronDescription } from '../../utils/helpers';
+import { getFiltersFromQueryString, getReadableCronDescription, searchHierarchyData } from '../../utils/helpers';
 
 export const TITLE_TEXT = "Scheduled Reports"
 export const SUBTITLE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard"
@@ -33,13 +32,7 @@ export const getColumns = ({
       name: "Selection",
       accessorFn: (row) => row["filters_string"],
       cellProcessor: (cell) => {
-        const filters = cell.getValue().split("?")[1].split("&").reduce((acc, item) => {
-          const [key, value] = item.split("=")
-          return {
-            ...acc,
-            [key]: value
-          }
-        }, {})
+        const filters = getFiltersFromQueryString(cell.getValue())
         const selection = searchHierarchyData(
           hierarchyData,
           filters
