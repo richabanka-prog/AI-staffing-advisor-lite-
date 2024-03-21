@@ -19,6 +19,7 @@ concurrency:
 
 jobs:
   review:
+    if: github.event.pull_request.base.ref == 'release' && startsWith(github.event.pull_request.head.ref, 'jira/')
     runs-on: ubuntu-latest
     steps:
       - name: AI-based PR Reviewer
