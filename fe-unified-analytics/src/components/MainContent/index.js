@@ -153,7 +153,10 @@ function MainContent({
         <Route
           path={SCHEDULES_ROUTE}
           element={
-            <Schedules />
+            <Schedules
+              hierarchyData={hierarchyData}
+              dashboards={dashboards}
+            />
           }
         />
         <Route

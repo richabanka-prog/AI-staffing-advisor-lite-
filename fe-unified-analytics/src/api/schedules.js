@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "react-query";
+import { useMutation, useQuery, useQueryClient } from "react-query";
 
 import {
   getScheduledReports,
@@ -24,29 +24,40 @@ export const useFetchSchedules = (params) => {
 }
 
 export const useScheduleReport = () => {
+  const queryClient = useQueryClient();
+
   return useMutation(
     ({ payload, type }) => type === "once" ? scheduleReportOnce(payload) : scheduleReport(payload),
+    {
+      onSuccess: () => {
+        queryClient.invalidateQueries(['schedules']);
+      }
+    }
   );
 }
 
-// export const editScheduleReport = () => {
-//   return useMutation(
-//     editSchedule,
-//     {
-//       onSuccess: () => {
-//         queryClient.invalidateQueries(['schedules']);
-//       },
-//     },
-//   );
-// }
+export const useEditScheduleReport = () => {
+  const queryClient = useQueryClient();
 
-// export const deleteScheduleReport = () => {
-//   return useMutation(
-//     deleteSchedule,
-//     {
-//       onSuccess: () => {
-//         queryClient.invalidateQueries(['schedules']);
-//       },
-//     },
-//   );
-// }
+  return useMutation(
+    editSchedule,
+    {
+      onSuccess: () => {
+        queryClient.invalidateQueries(['schedules']);
+      },
+    },
+  );
+}
+
+export const useDeleteScheduleReport = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    deleteSchedule,
+    {
+      onSuccess: () => {
+        queryClient.invalidateQueries(['schedules']);
+      },
+    },
+  );
+}

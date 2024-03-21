@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 
 import {
   SubheaderContainer,
@@ -7,13 +7,14 @@ import {
   DatepickerContainer,
   OptionsContainer,
   Buttons,
+  ButtonContainer,
 } from "./styles";
 
 import Datepicker from "../common/Datepicker";
 import Icon from "../common/Icon";
 import Button from "../common/Button";
 import Modal from "../common/Modal";
-import DownloadAndSchedule from "../DownloadAndSchedule";
+import ScheduleReport from "../ScheduleReport";
 import SaveFilters from "../SaveFilter";
 import { alert } from "../common/Toast";
 
@@ -74,16 +75,14 @@ const Subheader = ({
     }
   };
 
-  const handleDownloadAndSchedule = async (payload) => {
+  const handleSchedule = async (payload) => {
     try {
       if (!!payload) {
-        let { isSchedule, once, ...body } = payload;
-        if (isSchedule) {
-          const lookml_dashboard_id = Object.fromEntries([...searchParams])[
-            LOOKER_FILTER_KEYS.DASHBOARD_ID
-          ];
-          body = { ...body, lookml_dashboard_id };
-        }
+        let { once, ...body } = payload;
+        const lookml_dashboard_id = Object.fromEntries([...searchParams])[
+          LOOKER_FILTER_KEYS.DASHBOARD_ID
+        ];
+        body = { ...body, lookml_dashboard_id };
         await scheduleReport({ payload: body, type: once ? "once" : "" });
         alert("Report scheduled successfully");
         toggleScheduleModal(false);
@@ -117,18 +116,26 @@ const Subheader = ({
       <OptionsContainer>
         <Buttons>
           {!!viewMode && (
-            <Button
-              text="Save filter"
-              className="Subheader__button"
-              onClick={() => {
-                setSaveFiltersTitle(
-                  viewMode === "new" ? SAVE_FILTER_TITLE : UPDATE_FILTER_TITLE
-                );
-                toggleSaveFiltersModal(true);
-              }}
-            />
+            <ButtonContainer>
+              <Button
+                text="Save filter"
+                className="Subheader__button"
+                onClick={() => {
+                  setSaveFiltersTitle(
+                    viewMode === "new" ? SAVE_FILTER_TITLE : UPDATE_FILTER_TITLE
+                  );
+                  toggleSaveFiltersModal(true);
+                }}
+              />
+              {/* <Button
+                icon="arrow-down-solid"
+                className="Subheader__button"
+                onClick={() => {
+                  // toggleScheduleModal(true);
+                }}
+              /> */}
+            </ButtonContainer>
           )}
-          {/* <Link to={`/schedules`}> */}
           <Button
             text="Schedule report"
             type="submit"
@@ -137,7 +144,6 @@ const Subheader = ({
               toggleScheduleModal(true);
             }}
           />
-          {/* </Link> */}
         </Buttons>
         <DatepickerContainer>
           <Datepicker
@@ -185,11 +191,11 @@ const Subheader = ({
             onClose={() => toggleScheduleModal(false)}
             style={{ height: "auto" }}
           >
-            <DownloadAndSchedule
+            <ScheduleReport
               selection={selection}
               isLoading={isScheduleLoading}
               onClose={() => toggleScheduleModal(false)}
-              onSubmit={handleDownloadAndSchedule}
+              onSubmit={handleSchedule}
             />
           </BottomModal>
         ) : (
@@ -198,12 +204,12 @@ const Subheader = ({
             className="SaveFilterModal"
             onClose={() => toggleScheduleModal(false)}
           >
-            <DownloadAndSchedule
+            <ScheduleReport
               mode="schedule"
               selection={selection}
               isLoading={isScheduleLoading}
               onClose={() => toggleScheduleModal(false)}
-              onSubmit={handleDownloadAndSchedule}
+              onSubmit={handleSchedule}
             />
           </Modal>
         ))}

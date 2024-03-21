@@ -39,6 +39,7 @@ import {
   Arrow,
   TabListItemTitleContainer,
   IconContainer,
+  ButtonContainer,
 } from './styles'
 
 import CampaignPerformanceReport from './CampaignPerformance';
@@ -57,7 +58,7 @@ import BottomModal from '../../components/common/BottomModal';
 import ColumnSelectionMobileView from '../../components/ColumnSelectionMobileView';
 import Button from '../../components/common/Button';
 import SaveFilters from '../../components/SaveFilter';
-import DownloadAndSchedule from '../../components/DownloadAndSchedule';
+import ScheduleReport from '../../components/ScheduleReport';
 import { alert } from '../../components/common/Toast';
 
 import {
@@ -169,6 +170,8 @@ const Reports = ({
   const [isSaveFiltersModalOpen, toggleSaveFiltersModal] = useState(false)
   const [saveFiltersTitle, setSaveFiltersTitle] = useState("")
   const [isScheduleModalOpen, toggleScheduleModal] = useState(false)
+  const [isDownloadOptionsOpen, toggleDownloadOptions] = useState(false)
+  const [selectedOption, setSelectedOption] = useState("download")
 
   const prevFilters = useRef(null);
 
@@ -569,13 +572,18 @@ const Reports = ({
       if (!selectedTab) {
         return;
       }
-      Mixpanel.trackEvent("Detailed Report Downloaded", {
-        ...getUserAndOtherAttributes(),
-        "Report Type": selectedTab,
-        Filters: advancedFilters,
-        Columns: getColumnNamesFromReport(colselections),
-      });
       setIsDownloadingReport(true);
+      console.log('Detailed Report Downloaded', selectedTab, advancedFilters, getColumnNamesFromReport(colselections, selectedTab))
+      try {
+        Mixpanel.trackEvent("Detailed Report Downloaded", {
+          ...getUserAndOtherAttributes(),
+          "Report Type": selectedTab,
+          Filters: advancedFilters,
+          Columns: getColumnNamesFromReport(colselections, selectedTab),
+        });
+      } catch (e) {
+        console.log("Mix panel error", e)
+      }
       const payload = buildPayloadForDownload(lookFilters, colselections, selectedTab, advancedFilterOptions)
       const response = await getReportsDownloadUsingRunInlineQuery(payload);
       downloadCSV(response.data, selectedTab);
@@ -585,22 +593,19 @@ const Reports = ({
     }
   };
 
-  const handleDownloadAndSchedule = async (payload) => {
+  const handleSchedule = async (payload) => {
     try {
       if (!!payload) {
-        let { isSchedule, once, ...body } = payload
-        if (isSchedule) {
-          const downloadPayload = buildPayloadForDownload(lookFilters, colselections, selectedTab, advancedFilterOptions)
-          const queryRes = await createQuery(downloadPayload)
-          if (!!queryRes?.data) {
-            body = { ...body, query_id: queryRes?.data?.id }
-            await scheduleReport({ payload: body, type: once ? "once" : "" })
-          }
+        let { once, ...body } = payload
+        const downloadPayload = buildPayloadForDownload(lookFilters, colselections, selectedTab, advancedFilterOptions)
+        const queryRes = await createQuery(downloadPayload)
+        if (!!queryRes?.data) {
+          body = { ...body, query_id: queryRes?.data?.id }
+          await scheduleReport({ payload: body, type: once ? "once" : "" })
         }
+        alert("Report scheduled successfully")
+        toggleScheduleModal(false)
       }
-      alert("Report scheduled successfully")
-      toggleScheduleModal(false)
-      await handleReportDownload()
     } catch (e) {
       console.log("Error when scheduling", e)
       alert("Report schedule failed", "error")
@@ -710,6 +715,15 @@ const Reports = ({
                 />
               )
             }
+            <Button
+              text="Schedule"
+              // icon="download"
+              type="submit"
+              className="Subheader__button"
+              onClick={() => {
+                toggleScheduleModal(true);
+              }}
+            />
             <Datepicker
               selected={selectedDate}
               onChange={onDateChange}
@@ -833,14 +847,73 @@ const Reports = ({
         {
           !isLoading && (
             <DownloadContainer>
-              <DownloadReport
+              <Button
+                text={`${isDownloadingReport ? "Downloading" : "Download now"}`}
+                icon={isDownloadingReport ? "loading" : "download"}
+                type="submit"
+                className={`Download__button ${isDownloadingReport ? "loading-svg" : ""}`}
+                onClick={handleReportDownload}
+              />
+              {/* <ButtonContainer> */}
+              {/* {
+                  selectedOption === "download" ?
+                    <Button
+                      text={`${isDownloadingReport ? "Downloading" : "Download now"}`}
+                      icon={isDownloadingReport ? "loading" : "download"}
+                      type="submit"
+                      className={`Download__button ${isDownloadingReport ? "loading-svg" : ""}`}
+                      onClick={handleReportDownload}
+                    /> : <Button
+                      text="Schedule"
+                      icon="download"
+                      type="submit"
+                      className="Download__button"
+                      onClick={() => {
+                        toggleScheduleModal(true);
+                      }}
+                    />
+                }
+                <Button
+                  icon="arrow-down-solid"
+                  type="submit"
+                  className="Download__button-arrow"
+                  onClick={() => {
+                    toggleDownloadOptions(!isDownloadOptionsOpen);
+                  }}
+                />
+                {
+                  isDownloadOptionsOpen && (
+                    selectedOption === "download" ?
+                      <Button
+                        text="Schedule"
+                        icon="download"
+                        type="submit"
+                        className="Download__options"
+                        onClick={() => {
+                          setSelectedOption("schedule")
+                          toggleDownloadOptions(false)
+                        }}
+                      /> : <Button
+                        text="Download now"
+                        icon="download"
+                        type="submit"
+                        className="Download__options"
+                        onClick={() => {
+                          setSelectedOption("download")
+                          toggleDownloadOptions(false)
+                        }}
+                      />
+                  )
+                } */}
+              {/* </ButtonContainer> */}
+              {/* <DownloadReport
                 onClick={() => {
                   toggleScheduleModal(true)
                 }}
                 disabled={isLoading || isDownloadingReport}
               >
                 {getDownloadButtonText(isDownloadingReport)}
-              </DownloadReport>
+              </DownloadReport> */}
             </DownloadContainer>
           )
         }
@@ -967,20 +1040,20 @@ const Reports = ({
       {
         isScheduleModalOpen && (
           isMobile ? <BottomModal isOpen onClose={() => toggleScheduleModal(false)} style={{ height: "auto" }}>
-            <DownloadAndSchedule
+            <ScheduleReport
               selection={selection}
               isLoading={isScheduleLoading || isCreateQueryLoading}
               onClose={() => toggleScheduleModal(false)}
-              onSubmit={handleDownloadAndSchedule}
+              onSubmit={handleSchedule}
             />
           </BottomModal> :
             <Modal position="center" className="SaveFilterModal" onClose={() => toggleScheduleModal(false)}>
-              <DownloadAndSchedule
+              <ScheduleReport
                 type="report"
                 selection={selection}
                 isLoading={isScheduleLoading || isCreateQueryLoading}
                 onClose={() => toggleScheduleModal(false)}
-                onSubmit={handleDownloadAndSchedule}
+                onSubmit={handleSchedule}
               />
             </Modal>
         )

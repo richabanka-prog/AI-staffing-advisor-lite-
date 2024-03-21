@@ -4,11 +4,15 @@ import { ReportName, ReportType, TableText } from './styles';
 
 import Badge from './Badge';
 import Action from './Action';
+import { searchHierarchyData } from '../../components/MainApp/helpers';
+import { getReadableCronDescription } from '../../utils/helpers';
 
 export const TITLE_TEXT = "Scheduled Reports"
 export const SUBTITLE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard"
 
 export const getColumns = ({
+  hierarchyData,
+  dashboards,
   handleOptionSelect
 }) => {
   return [
@@ -22,23 +26,40 @@ export const getColumns = ({
       accessorFn: (row) => ({ name: row["name"], type: row["lookml_dashboard_id"] }),
       cellProcessor: (cell) => <div style={{ display: "flex", flexDirection: "column", gap: "0.2rem" }}>
         <ReportName>{cell.getValue().name}</ReportName>
-        <ReportType>{cell.getValue().type}</ReportType>
+        <ReportType>{Object.values(dashboards || {})?.find(item => item.id === cell.getValue().type) ? "Analytics" : "Reports"}</ReportType>
       </div>
     },
     {
       name: "Selection",
       accessorFn: (row) => row["filters_string"],
-      cellProcessor: (cell) => <TableText>{cell.getValue()}</TableText>
+      cellProcessor: (cell) => {
+        const filters = cell.getValue().split("?")[1].split("&").reduce((acc, item) => {
+          const [key, value] = item.split("=")
+          return {
+            ...acc,
+            [key]: value
+          }
+        }, {})
+        const selection = searchHierarchyData(
+          hierarchyData,
+          filters
+        );
+        const selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+        return <TableText>{selectionText}</TableText>
+      }
     },
     {
       name: "Scheduled",
       accessorFn: (row) => row["crontab"],
-      cellProcessor: (cell) => <TableText>{cell.getValue()}</TableText>
+      cellProcessor: (cell) => <TableText>{getReadableCronDescription(cell.getValue())}</TableText>
     },
     {
       name: "Action",
       accessorFn: () => "",
-      cellProcessor: () => <Action onSelect={handleOptionSelect} />
+      cellProcessor: (cell) => {
+        const row = cell.row.original
+        return <Action onSelect={(opt) => handleOptionSelect(opt, row)} />
+      }
     }
   ]
 }

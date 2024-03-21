@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, useNavigate } from "react-router-dom";
 
 import DropdownMenuItem from "../common/DropdownMenuItem";
 
@@ -22,6 +22,7 @@ import {
   Separator,
 } from "./styles";
 import { getCurrencySymbolImg } from "./helper";
+import { SCHEDULES_ROUTE } from "../../constants/AppRoutes";
 
 const ProfileLogo = ({
   username,
@@ -30,7 +31,7 @@ const ProfileLogo = ({
   primaryCurrency,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
-
+  let navigate = useNavigate()
   const [isOpen, setIsOpen] = useState(false);
   const [isInitCurrencySet, toggleInitCurrencySet] = useState(false);
   const dropdownRef = useRef(null);
@@ -163,7 +164,7 @@ const ProfileLogo = ({
         {
           text: "English",
           isSelected: true,
-          onClick: () => {},
+          onClick: () => { },
         },
       ],
     },
@@ -184,6 +185,21 @@ const ProfileLogo = ({
       },
       isDisabled:
         !getCurrencySubmenuList() || getCurrencySubmenuList().length <= 1,
+    },
+    {
+      text: "Scheduled reports",
+      // prefixIconRequired: true,
+      onClick: () => {
+        const params = Object.fromEntries([...searchParams]);
+        const urlSearchParams = "?" + new URLSearchParams(params).toString();
+        navigate({
+          pathname: SCHEDULES_ROUTE,
+          search: urlSearchParams,
+        });
+        setIsOpen(false)
+      },
+      // prefixIconSrc: "logout",
+      // prefixIconAltText: "logout",
     },
     {
       text: "Logout",

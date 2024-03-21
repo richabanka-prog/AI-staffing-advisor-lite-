@@ -2,7 +2,7 @@ import styled from "styled-components";
 import { devices } from "../../constants/AppConstants";
 import { TooltipContainer } from "../common/Tooltip/styles";
 
-export const DownloadAndScheduleContainer = styled.div`
+export const ScheduleReportContainer = styled.div`
   background-color: #FFFFFF;
   box-shadow: 0px 4px 6px 0px #0000000D;
   box-shadow: 0px 10px 15px 0px #0000001A;
@@ -66,9 +66,7 @@ export const Selections = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  height: ${props => props.visible ? "100%" : 0};
   transition: height 0.3s ease-in;
-  overflow: ${props => props.visible ? "visible" : "hidden"};
 `
 export const Label = styled.div`
   font-size: 0.9rem;

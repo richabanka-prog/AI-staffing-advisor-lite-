@@ -1,4 +1,5 @@
 import * as Sentry from "@sentry/react";
+import cronstrue from "cronstrue"
 
 import {
   CURRENCY_KEYS,
@@ -310,3 +311,7 @@ export const getUserAndOtherAttributes = () => {
     }),
   };
 };
+
+export const getReadableCronDescription = (expr) => {
+  return cronstrue.toString(expr);
+}

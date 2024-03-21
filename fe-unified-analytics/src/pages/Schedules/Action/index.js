@@ -1,6 +1,9 @@
 import React, { useRef, useState } from 'react';
 
-import { ActionContainer } from './styles';
+import {
+  ActionContainer,
+  IconContainer
+} from './styles';
 
 import Icon from '../../../components/common/Icon';
 import OptionsList from '../../../components/common/OptionsList';
@@ -24,8 +27,8 @@ const Action = ({
   });
 
   return (
-    <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
-      <ActionContainer
+    <ActionContainer>
+      <IconContainer
         onClick={(e) => {
           e.stopPropagation()
           toggleOptions(!isOptionsOpen)
@@ -47,8 +50,8 @@ const Action = ({
             />
           )
         }
-      </ActionContainer>
-    </div>
+      </IconContainer>
+    </ActionContainer>
   );
 }
 

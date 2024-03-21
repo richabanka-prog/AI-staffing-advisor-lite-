@@ -1,13 +1,20 @@
 import styled from "styled-components";
 import { devices } from "../../constants/AppConstants";
+import { TextInputContainer } from "../../components/common/TextInput/styles";
 
 export const SchedulesContainer = styled.div`
   background-color: #ffffff;
   padding: 1.5rem;
-  border-radius: 1rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  height: calc(100vh - 3.5rem);
+
+  .Schedule_report {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 `
 export const LoaderContainer = styled.div`
   min-height: 80vh;
@@ -37,19 +44,44 @@ export const TitleContainer = styled.div`
   flex-direction: column;
   gap: 0.2rem;
 `
+export const Title = styled.h3`
+  color: #161E2E;
+  font-size: 1.2rem;
+  font-weight: 600;
+`
 export const Subtitle = styled.div`
   color: #6A7185;
   font-weight: 400;
   font-size: 0.8rem;
 `
 export const Body = styled.div`
-  box-shadow: 0px -1px 0px 0px #CBD5E0 inset;
   border: 1px solid #CBD5E0;
   border-radius: 0.3rem;
-  padding-bottom: 0.4rem;
+  padding-bottom: 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+
+  ${TextInputContainer} {
+    border: none;
+    border-bottom: 1px solid #E2E8F0;
+  }
+
+  .ScheduleTable {
+    flex: 1;
+  }
 
   th, td, table {
     border: none !important;
+  }
+
+  td {
+    border-top: 1px solid #EDF2F7 !important;
+    border-bottom: 1px solid #EDF2F7 !important;
+  }
+
+  table {
+    border-bottom: 1px solid #EDF2F7 !important;
   }
 `
 export const PaginationContainer = styled.div`
@@ -58,6 +90,7 @@ export const PaginationContainer = styled.div`
   align-items: center;
   padding: 0 0.6rem;
   justify-self: flex-end;
+  align-self: flex-end;
 
   @media only screen and ${devices.mobile} {
     flex: 0 0 auto;

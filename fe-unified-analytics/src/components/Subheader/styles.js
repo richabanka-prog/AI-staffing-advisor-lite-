@@ -56,7 +56,15 @@ export const Buttons = styled.div`
 
   .Subheader__button {
     padding: 0.5rem 0.8rem;
+
+    img {
+      filter: invert(75%);
+    }
   }
+`
+export const ButtonContainer = styled.div`
+  display: flex;
+  gap: 0.05rem;
 `
 export const DatepickerContainer = styled.div`
   .MainPage__Datepicker {

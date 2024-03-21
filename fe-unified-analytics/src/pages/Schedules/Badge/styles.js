@@ -10,4 +10,5 @@ export const BadgeContainer = styled.div`
   justify-content: center;
   color: ${props => props.type === "active" ? "#2E7D32" : props.type === "completed" ? "#3D4759" : "#E65100"};
   background: ${props => props.type === "active" ? "#E8F5E9" : props.type === "completed" ? "#EDF2F7" : "#FFF3E0"};
+  width: fit-content;
 `
