@@ -91,7 +91,7 @@ const EmbeddedDashboard = ({
           console.error("An unexpected error occurred", error);
         });
     }
-  }, [embedURL, inInit, dashboard, lookerFilter]);
+  }, [embedURL, inInit, dashboard]);
 
   useEffect(() => {
     let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
