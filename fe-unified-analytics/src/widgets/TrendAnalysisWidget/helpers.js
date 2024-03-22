@@ -82,7 +82,7 @@ const formatNumber = (num) => {
   }
 };
 
-const getDateList = (data, key, periodTargetKey, periodValueKey) => {
+const getDateList = (data, dateKey, periodTargetKey, periodValueKey) => {
   const currentValuesList = data
     .filter(
       (item) => item[periodTargetKey]?.[periodValueKey] === "Current"
@@ -92,9 +92,9 @@ const getDateList = (data, key, periodTargetKey, periodValueKey) => {
       (item) => item[periodTargetKey]?.[periodValueKey] === "Previous"
     )
   if (currentValuesList.length > prevValueList.length) {
-    return currentValuesList.map((trendAnalysisObj) => trendAnalysisObj[key].value);
+    return currentValuesList.map((trendAnalysisObj) => trendAnalysisObj[dateKey].value);
   }
-  return prevValueList.map((trendAnalysisObj) => trendAnalysisObj[key].value);
+  return prevValueList.map((trendAnalysisObj) => trendAnalysisObj[dateKey].value);
 };
 
 const getPreviousData = (data, key, periodTargetKey, periodValueKey) => {
@@ -152,7 +152,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
       new Date(b[config.dateTargetKey][config.dateValueKey])
   );
 
-  const dates = getDateList(data, config.dateTargetKey, config.periodTargetKey, config.periodValueKey);
+  const dates = getDateList(data, config.modifiedDateTargetKey, config.periodTargetKey, config.periodValueKey);
 
   const currencyKey = getCurrencyKey(data);
 
