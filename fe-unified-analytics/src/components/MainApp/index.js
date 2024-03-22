@@ -121,7 +121,7 @@ function MainApp() {
       ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] }),
       isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false
     };
-    console.log("calling embed url api", paramsToPass)
+    console.log("Calling embed url api", paramsToPass)
     const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
     setEmbedURL(lookerEmbedData.embedUrl);
     setDashboards(lookerEmbedData.dashboards);
