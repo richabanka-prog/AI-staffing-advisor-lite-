@@ -1,6 +1,6 @@
 import styled from "styled-components";
 import { devices } from "../../constants/AppConstants";
-import { TextInputContainer } from "../../components/common/TextInput/styles";
+import { SearchBoxContainer } from "../../components/common/SearchBox/styles";
 
 export const SchedulesContainer = styled.div`
   background-color: #ffffff;
@@ -61,8 +61,9 @@ export const Body = styled.div`
   flex: 1;
   display: flex;
   flex-direction: column;
+  overflow-x: auto;
 
-  ${TextInputContainer} {
+  ${SearchBoxContainer} {
     border: none;
     border-bottom: 1px solid #E2E8F0;
   }

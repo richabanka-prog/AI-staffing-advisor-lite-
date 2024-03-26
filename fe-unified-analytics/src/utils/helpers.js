@@ -333,7 +333,7 @@ export const searchHierarchyData = (hierarchy, filters) => {
             [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id
           },
           name: {
-            [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.name
+            [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.value
           }
         }
       }
@@ -346,7 +346,7 @@ export const searchHierarchyData = (hierarchy, filters) => {
               [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id
             },
             name: {
-              [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.name,
+              [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.value,
               [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name
             }
           }
@@ -361,7 +361,7 @@ export const searchHierarchyData = (hierarchy, filters) => {
                 [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id
               },
               name: {
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.name,
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.value,
                 [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
                 [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.name
               }
@@ -377,7 +377,7 @@ export const searchHierarchyData = (hierarchy, filters) => {
                 [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroup.id
               },
               name: {
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.name,
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.value,
                 [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
                 [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.name,
                 [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroup.name

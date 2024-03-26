@@ -10,12 +10,14 @@ import {
 
 import Icon from "../common/Icon";
 import NavbarFilterDropdown from "./NavbarFilterDropdown";
+import NavbarFilterMobile from "./Mobile";
 
 import {
   getAgencyOptions,
   getClientOptions,
   getCampaignOptions,
   getJobGroupOptions,
+  searchHierarchyAndViews,
 } from "./helper";
 import {
   DASHBOARD_MAP,
@@ -23,7 +25,7 @@ import {
   LOOKER_FILTER_KEYS,
 } from "../../constants/AppConstants";
 import { searchHierarchyData } from "../../utils/helpers";
-import NavbarFilterMobile from "./Mobile";
+import useDebounce from "../../utils/useDebounce";
 
 const DROPDOWN_ENTITY = {
   AGENCY: "Accounts",
@@ -50,6 +52,9 @@ const NavBarFilter = ({
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
   })
   const [searchValue, setSearchValue] = useState("");
+  const debouncedInputValue = useDebounce(searchValue, 500);
+  const [searchResults, setSearchResults] = useState([])
+  const [isSearching, toggleSearching] = useState(false)
   const [currentEntity, setCurrentEntity] = useState(LOOKER_FILTER_KEYS.AGENCY_ID)
 
   const agencyOptions = useMemo(
@@ -368,6 +373,18 @@ const NavBarFilter = ({
     }
   }, [isFilterOpen, lookerFilter])
 
+  useEffect(() => {
+    if (!debouncedInputValue || debouncedInputValue.length <= 1) {
+      setSearchResults([])
+      return
+    }
+    toggleSearching(true)
+    const results = searchHierarchyAndViews({ hierarchyData, views, searchValue: debouncedInputValue })
+    setSearchResults(results)
+    toggleSearching(false)
+  }, [debouncedInputValue, views, hierarchyData])
+
+
   const selection = searchHierarchyData(hierarchyData, Object.fromEntries([...searchParams]))
   const selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
   const selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.AGENCY_ID] || "All instances"
@@ -381,6 +398,13 @@ const NavBarFilter = ({
     return filtersMetadata[currentEntity]?.options || []
   })()
 
+  const currentLevel = (() => {
+    if (!!navFilters[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) return DROPDOWN_ENTITY.JOB_GROUP
+    if (!!navFilters[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) return DROPDOWN_ENTITY.CAMPAIGN
+    if (!!navFilters[LOOKER_FILTER_KEYS.CLIENT_ID]) return DROPDOWN_ENTITY.CLIENT
+    return DROPDOWN_ENTITY.AGENCY
+  })()
+
   if (!hierarchyData) {
     return null;
   }
@@ -390,7 +414,10 @@ const NavBarFilter = ({
       <NavbarTextContainer>
         <SelectionText>{selectionText}</SelectionText>
         <LabelContainer
-          onClick={() => toggleFilter(!isFilterOpen)}
+          onClick={() => {
+            toggleFilter(!isFilterOpen)
+            setSearchValue("")
+          }}
           isOpen={isFilterOpen}
         >
           <Icon name="navbar-filter" alt="saved reports" />
@@ -405,8 +432,12 @@ const NavBarFilter = ({
             onSubmit={() => handleSubmitAndCancel("submit")}
             onClose={() => toggleFilter(false)}
             hierarchyData={hierarchyData}
+            searchValue={searchValue}
+            onSearchTextChange={setSearchValue}
+            searchResults={searchResults}
+            currentLevel={currentLevel}
             views={views}
-            loadingStates={loadingStates}
+            loadingStates={{ ...loadingStates, get: isSearching }}
             onFilterChange={(opt, payload) => {
               if (opt === "select") {
                 toggleFilter(false)
@@ -424,10 +455,12 @@ const NavBarFilter = ({
         hierarchyData={hierarchyData}
         entityDropdownOptions={entityDropdownOptions}
         breadCrumbText={selectionBreadcrumbMobile}
-        onSearchValueChange={setSearchValue}
+        searchValue={searchValue}
+        onSearchTextChange={setSearchValue}
+        searchResults={searchResults}
         onSubmitAndCancel={handleSubmitAndCancel}
         views={views}
-        loadingStates={loadingStates}
+        loadingStates={{ ...loadingStates, get: isSearching }}
         onFilterChange={(opt, payload) => {
           if (opt === "select") {
             toggleFilter(false)

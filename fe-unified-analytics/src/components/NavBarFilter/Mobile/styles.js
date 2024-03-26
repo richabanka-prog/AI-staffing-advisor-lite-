@@ -15,7 +15,12 @@ export const Header = styled.div`
 
   .NavbarFilterDropdown__button {
     padding: 0.4rem 0.6rem;
+    white-space: nowrap;
   }
+`
+export const HeaderFilterContainer = styled.div`
+  display: flex;
+  gap: 1rem;
 `
 export const ContentContainer = styled.div`
   display: flex;
@@ -26,28 +31,6 @@ export const ContentContainer = styled.div`
 export const FilterContainer = styled.div`
   display: flex;
   flex-direction: column;
-`;
-export const DropdownSearch = styled.div`
-  margin-top: 2rem;
-  padding: 0.6rem 1rem;
-  border-radius: 4px;
-  border: 1px solid var(--Neutral-300, #e2e6f1);
-  display: flex;
-  align-items: center;
-  background-color: #ffffff;
-  margin-top: 1rem input {
-    color: #4a5568;
-  }
-
-  input::placeholder {
-    color: #9fa6b2;
-    font-size: 0.9rem;
-  }
-
-  .SearchImg {
-    width: 14px;
-    height: 14px;
-  }
 `;
 
 export const SearchInput = styled.input`
@@ -138,4 +121,21 @@ export const NavbarDashboardName = styled.span`
   font-size: 1rem;
   color: #ffffff;
   line-height: 1.25rem;
+`;
+
+export const ViewSelectionContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  min-width: 40vw;
+  gap: 1rem;
+`
+export const TabsContainer = styled.div`
+  display: flex;
+  justify-content: space-between;
+  background-color: #ffffff;
+  align-items: center;
+
+  a {
+    text-decoration: none;
+  }
 `;

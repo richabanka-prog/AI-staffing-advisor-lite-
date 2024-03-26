@@ -10,12 +10,13 @@ export const filterApiUtil = async ({
   editFilter,
   deleteFilter,
   dashboards,
-  navigate
+  navigate,
+  setSearchParams
 }) => {
   switch (option) {
     case "select":
       const filters = getFiltersFromQueryString(payload?.value)
-      const dashboardId = payload.dashboardId
+      const dashboardId = payload?.dashboardId
       const report = REPORTS_TABS.find(item => item.title === dashboardId)
       const pathname = !!report ? report.route : "/"
       const params = {
@@ -24,7 +25,7 @@ export const filterApiUtil = async ({
         [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
-        [LOOKER_FILTER_KEYS.FILTER_ID]: payload?.filterId || ""
+        ...(!!payload?.filterId && { [LOOKER_FILTER_KEYS.FILTER_ID]: payload?.filterId })
       }
       navigate({
         pathname,
@@ -33,7 +34,6 @@ export const filterApiUtil = async ({
       break
 
     case "edit":
-      console.log("in edit", payload)
       try {
         await editFilter({
           filterId: payload.filterId,
@@ -42,6 +42,7 @@ export const filterApiUtil = async ({
             dashboardId: payload?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] || dashboards?.[DASHBOARD_MAP.client]?.id
           }
         });
+        alert("View updated successfully")
       } catch (error) {
         const { message } = error;
         console.error("Error when editing view", message)
@@ -56,6 +57,12 @@ export const filterApiUtil = async ({
             [LOOKER_FILTER_KEYS.DASHBOARD_ID]: payload?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] || dashboards?.[DASHBOARD_MAP.client]?.id
           }
         });
+        const params = Object.fromEntries([...searchParams])
+        if (payload.filterId === params[LOOKER_FILTER_KEYS.FILTER_ID]) {
+          delete params[LOOKER_FILTER_KEYS.FILTER_ID]
+          setSearchParams(params)
+        }
+        alert("View deleted successfully")
       } catch (error) {
         const { message } = error;
         console.error("Error when deleting view", message)

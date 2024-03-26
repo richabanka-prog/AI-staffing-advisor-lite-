@@ -4,6 +4,8 @@ import { ReportName, ReportType, TableText } from './styles';
 
 import Badge from './Badge';
 import Action from './Action';
+import Loader from '../../components/common/Loader';
+
 import { getFiltersFromQueryString, getReadableCronDescription, searchHierarchyData } from '../../utils/helpers';
 
 export const TITLE_TEXT = "Scheduled Reports"
@@ -12,7 +14,9 @@ export const SUBTITLE_TEXT = "This view will be saved with all the filters appli
 export const getColumns = ({
   hierarchyData,
   dashboards,
-  handleOptionSelect
+  handleOptionSelect,
+  isDeleting,
+  scheduleToDelete
 }) => {
   return [
     {
@@ -51,6 +55,7 @@ export const getColumns = ({
       accessorFn: () => "",
       cellProcessor: (cell) => {
         const row = cell.row.original
+        if (isDeleting && scheduleToDelete.id === row.id) return <Loader size="small" height="32" width="32" />
         return <Action onSelect={(opt) => handleOptionSelect(opt, row)} />
       }
     }

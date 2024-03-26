@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 
 import {
   SchedulesContainer,
@@ -11,17 +11,17 @@ import {
   LoaderContainer
 } from './styles';
 
-import TextInput from '../../components/common/TextInput';
 import Pagination from '../../components/common/Pagination';
 import DataTable from '../../components/common/DataTable';
 import Loader from '../../components/common/Loader';
 import Modal from '../../components/common/Modal';
 import ScheduleReport from '../../components/ScheduleReport';
+import { alert } from '../../components/common/Toast';
+import SearchBox from '../../components/common/SearchBox';
 
 import { SUBTITLE_TEXT, TITLE_TEXT, getColumns } from './helpers';
 import { useDeleteScheduleReport, useEditScheduleReport, useFetchSchedules } from '../../api/schedules';
-import { DEVICE_SIZES_PX, LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
-import { alert } from '../../components/common/Toast';
+import { LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
 
 const Schedules = ({
   hierarchyData,
@@ -32,6 +32,7 @@ const Schedules = ({
   const [pageCount, setPageCount] = useState(0)
   const [isScheduleModalOpen, toggleScheduleModal] = useState(false)
   const [scheduleToEdit, setScheduleToEdit] = useState(null)
+  const [scheduleToDelete, setScheduleToDelete] = useState(null)
 
   const {
     data: { data: schedules = [] } = {},
@@ -43,12 +44,18 @@ const Schedules = ({
   const { mutateAsync: deleteSchedule, isLoading: isDeleteScheduleLoading } =
     useDeleteScheduleReport();
 
+  const filteredSchedules = useMemo(() => {
+    if (!searchText) return schedules
+    return schedules.filter(schedule => schedule.name.toLocaleLowerCase().includes(searchText.toLocaleLowerCase()))
+  }, [schedules, searchText])
+
   const handleOptionSelect = async (opt, payload) => {
     if (opt.title === "Edit") {
       toggleScheduleModal(true)
       setScheduleToEdit(payload)
     } else if (opt.title === "Delete") {
       try {
+        setScheduleToDelete(payload)
         await deleteSchedule(payload?.id)
         alert("Scheduled report deleted")
       } catch (e) {
@@ -73,7 +80,7 @@ const Schedules = ({
   }
 
   const columns = [
-    ...getColumns({ handleOptionSelect, hierarchyData, dashboards }).map((item) => ({
+    ...getColumns({ handleOptionSelect, hierarchyData, dashboards, isDeleting: isDeleteScheduleLoading, scheduleToDelete }).map((item) => ({
       header: item.name,
       accessorFn: item.accessorFn,
       id: `${JSON.stringify(item)}`,
@@ -90,7 +97,6 @@ const Schedules = ({
           <Title>{TITLE_TEXT}</Title>
           {/* <Subtitle>{SUBTITLE_TEXT}</Subtitle> */}
         </TitleContainer>
-        {/* <Icon name="close" onClick={onClose} alt="close" /> */}
       </Header>
       {
         isSchedulesLoading && (
@@ -102,18 +108,17 @@ const Schedules = ({
       {
         !isSchedulesLoading && (
           <Body>
-            <TextInput
-              icon="search"
+            <SearchBox
+              placeholder="Search scheduled reports"
               value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
+              onChange={setSearchText}
             />
             <DataTable
-              data={schedules}
+              data={filteredSchedules}
               columns={columns}
-              searchText={searchText}
               page={page}
               headerOptionsEnabled={false}
-              className={window.innerWidth > DEVICE_SIZES_PX.MOBILE ? "ScheduleTable" : ""}
+              className="ScheduleTable"
               onPageCountChange={(count) => {
                 setPageCount(count)
                 setPage(1)

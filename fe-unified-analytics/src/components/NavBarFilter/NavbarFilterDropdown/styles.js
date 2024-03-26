@@ -32,18 +32,13 @@ export const NavbarFilterDropdownContainer = styled.div`
 `
 export const Header = styled.div`
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+`
+export const HeaderFilterContainer = styled.div`
+  display: flex;
   gap: 1rem;
 `
-export const TabsContainer = styled.div`
-  display: flex;
-  justify-content: space-between;
-  background-color: #ffffff;
-  align-items: center;
-
-  a {
-    text-decoration: none;
-  }
-`;
 export const ContentContainer = styled.div`
   display: flex;
   justify-content: space-between;
@@ -63,3 +58,19 @@ export const ButtonsContainer = styled.div`
   display: flex;
   gap: 1rem;
 `
+export const ViewSelectionContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  min-width: 40vw;
+  gap: 1rem;
+`
+export const TabsContainer = styled.div`
+  display: flex;
+  justify-content: space-between;
+  background-color: #ffffff;
+  align-items: center;
+
+  a {
+    text-decoration: none;
+  }
+`;

@@ -49,16 +49,6 @@ export const Header = styled.div`
   display: flex;
   gap: 1rem;
 `
-export const TabsContainer = styled.div`
-  display: flex;
-  justify-content: space-between;
-  background-color: #ffffff;
-  align-items: center;
-
-  a {
-    text-decoration: none;
-  }
-`;
 export const ViewsContainer = styled.div`
   max-height: 40vh;
   overflow: auto;

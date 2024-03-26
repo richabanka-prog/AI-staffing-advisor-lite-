@@ -2,6 +2,13 @@ import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../../constants/Ap
 import { REPORTS_TABS, UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants";
 import { getFiltersFromQueryString } from "../../utils/helpers";
 
+const GLOBAL_FILTERS = [
+  LOOKER_FILTER_KEYS.AGENCY_ID,
+  LOOKER_FILTER_KEYS.CLIENT_ID,
+  LOOKER_FILTER_KEYS.CAMPAIGN_ID,
+  LOOKER_FILTER_KEYS.JOB_GROUP_ID
+]
+
 const PAGE_TYPE = {
   AGENCY_SUMMARY: "AGENCY_SUMMARY",
   CLIENT_SUMMARY: "CLIENT_SUMMARY",
@@ -71,12 +78,44 @@ export const getTokenExpirationTime = (token) => {
   return new Date(expirationTime);
 };
 
+export const processHierarchyData = (hierarchyData) => {
+  if (!hierarchyData || hierarchyData.length === 0) {
+    return [];
+  }
+
+  const processedData = hierarchyData.map((hierarchyDataObj) => {
+    let value = hierarchyDataObj.name
+    if (!!hierarchyDataObj?.subAccount) {
+      value += ` - ${hierarchyDataObj.subAccount}`
+    }
+    if (!!hierarchyDataObj?.currency?.name && !!hierarchyDataObj?.currency?.unicode) {
+      value += ` - ${hierarchyDataObj.currency.unicode} ${hierarchyDataObj.currency.name}`
+    }
+    return {
+      ...hierarchyDataObj,
+      value,
+    }
+  });
+
+  return processedData
+}
 
 export const getLookerFilteWithoutDashboardId = (filters) => {
   const filtersCopy = { ...filters };
   delete filtersCopy[LOOKER_FILTER_KEYS.DASHBOARD_ID];
   return filtersCopy;
 };
+
+export const doesGlobalFiltersExist = (filters) => {
+  return GLOBAL_FILTERS.some(item => !!filters[item])
+}
+
+export const doesFilterExistForParams = (filters, params) => {
+  return filters.find(item => {
+    const filterMap = getFiltersFromQueryString(item.value)
+    return GLOBAL_FILTERS.every(gf => (!!filterMap[gf] && !!params[gf]) ? (filterMap[gf] === params[gf]) : ((!filterMap[gf] && !params[gf]) ? true : false))
+  })
+}
 
 export const hasFilterChanged = (prev, current) => {
   return (!!prev?.[LOOKER_FILTER_KEYS.FILTER_ID] && !!current?.[LOOKER_FILTER_KEYS.FILTER_ID]) &&
@@ -94,16 +133,6 @@ export const hasGlobalFiltersChanged = (prev, current) => {
       (prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] !== current?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) ||
       (prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] !== current?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) &&
       (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
-}
-
-export const doesGlobalFiltersExist = (filters) => {
-  const {
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
-    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
-    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
-  } = filters || {};
-  return !!agencyId || !!clientId || !!campaignId || !!jobGroupId
 }
 
 export const searchFiltersForParams = (filters, params, type = "dashboard") => {

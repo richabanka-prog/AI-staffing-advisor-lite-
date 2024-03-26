@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 
 import {
   SubheaderContainer,
@@ -23,7 +23,7 @@ import {
   DEVICE_SIZES_PX,
   LOOKER_FILTER_KEYS,
 } from "../../constants/AppConstants";
-import { useCreateFilter } from "../../api/filters";
+import { useCreateFilter, useEditFilter } from "../../api/filters";
 import BottomModal from "../common/BottomModal";
 import Mixpanel from "../../services/MixPanel";
 import { getUserAndOtherAttributes, searchHierarchyData } from "../../utils/helpers";
@@ -33,41 +33,62 @@ const SUBTITLE = "Track, manage and forecast your campaign performance";
 const SAVE_FILTER_TITLE = "Save as new";
 const UPDATE_FILTER_TITLE = "Save view";
 
+const SAVE_FILTER_OPTIONS = [
+  { name: "Save filter", title: UPDATE_FILTER_TITLE },
+  { name: "Save as new", title: SAVE_FILTER_TITLE }
+]
+
 const Subheader = ({
   name,
   selectedDate,
   hierarchyData,
   dashboards,
   viewMode,
+  views,
   datePickerDisabled = false,
   onDateChange,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   const [isScheduleModalOpen, toggleScheduleModal] = useState(false);
   const [isSaveFiltersModalOpen, toggleSaveFiltersModal] = useState(false);
-  const [saveFiltersTitle, setSaveFiltersTitle] = useState("");
   const [isSaveOptionsOpen, toggleSaveOptions] = useState(false)
+  const [saveFilterOption, setSaveFilterOption] = useState(SAVE_FILTER_OPTIONS[0])
+  const [filterToEdit, setFilterToEdit] = useState(null)
 
   const { mutateAsync: createFilter, isLoading: isCreateFilterLoading } =
     useCreateFilter();
+  const { mutateAsync: updateFilter, isLoading: isUpdateFilterLoading } =
+    useEditFilter();
   const { mutateAsync: scheduleReport, isLoading: isScheduleLoading } =
     useScheduleReport();
 
   const handleSaveFilter = async (payload) => {
     try {
-      const { data } = await createFilter({
-        ...payload,
-        dashboardId:
-          Object.fromEntries([...searchParams])[
-          LOOKER_FILTER_KEYS.DASHBOARD_ID
-          ] || dashboards?.[DASHBOARD_MAP.client]?.id,
-      });
-      alert("View created successfully");
-      toggleSaveFiltersModal(false);
-      setSearchParams({
-        ...Object.fromEntries([...searchParams]),
-        [LOOKER_FILTER_KEYS.FILTER_ID]: data?.filterId,
-      });
+      if (saveFilterOption.name === SAVE_FILTER_OPTIONS[0].name) {
+        await updateFilter({
+          payload: {
+            ...filterToEdit,
+            ...payload
+          },
+          filterId: filterToEdit.filterId
+        });
+        alert("View updated successfully");
+        toggleSaveFiltersModal(false);
+      } else {
+        const { data } = await createFilter({
+          ...payload,
+          dashboardId:
+            Object.fromEntries([...searchParams])[
+            LOOKER_FILTER_KEYS.DASHBOARD_ID
+            ] || dashboards?.[DASHBOARD_MAP.client]?.id,
+        });
+        alert("View created successfully");
+        toggleSaveFiltersModal(false);
+        setSearchParams({
+          ...Object.fromEntries([...searchParams]),
+          [LOOKER_FILTER_KEYS.FILTER_ID]: data?.filterId,
+        });
+      }
     } catch (error) {
       const { message } = error;
       console.error("Error when creating filter", message);
@@ -118,36 +139,39 @@ const Subheader = ({
           {!!viewMode && (
             <ButtonContainer>
               <Button
-                text="Save filter"
+                text={saveFilterOption?.name}
                 className="Subheader__button"
                 onClick={() => {
-                  setSaveFiltersTitle(
-                    viewMode === "new" ? SAVE_FILTER_TITLE : UPDATE_FILTER_TITLE
-                  );
                   toggleSaveFiltersModal(true);
+                  if (saveFilterOption?.title === SAVE_FILTER_OPTIONS[0].title) {
+                    const toEdit = views?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
+                    setFilterToEdit(toEdit)
+                  } else {
+                    setFilterToEdit(null)
+                  }
                 }}
               />
-              {/* <Button
+              <Button
                 icon="arrow-down-solid"
                 className="Subheader__button"
                 onClick={() => {
                   toggleSaveOptions(!isSaveOptionsOpen);
                 }}
-              /> */}
-              {/* {
+              />
+              {
                 isSaveOptionsOpen && (
                   <Button
-                    text="Save as new"
-                    className="Subheader__button"
+                    text={SAVE_FILTER_OPTIONS.find(item => item.name !== saveFilterOption.name).name}
+                    className="Subheader__button Subheader__button-option"
                     onClick={() => {
-                      
+                      setSaveFilterOption(SAVE_FILTER_OPTIONS.find(item => item.name !== saveFilterOption.name))
+                      toggleSaveOptions(false)
                     }}
                   />
                 )
-              } */}
+              }
             </ButtonContainer>
           )}
-          {/* <Link to={`/schedules`}> */}
           <Button
             text="Schedule report"
             type="submit"
@@ -156,7 +180,6 @@ const Subheader = ({
               toggleScheduleModal(true);
             }}
           />
-          {/* </Link> */}
         </Buttons>
         <DatepickerContainer>
           <Datepicker
@@ -175,9 +198,10 @@ const Subheader = ({
             style={{ height: "auto" }}
           >
             <SaveFilters
-              title={saveFiltersTitle}
+              title={saveFilterOption?.title}
               selection={selection}
-              isLoading={isCreateFilterLoading}
+              filter={filterToEdit}
+              isLoading={isCreateFilterLoading || isUpdateFilterLoading}
               onSubmit={handleSaveFilter}
               onClose={() => toggleSaveFiltersModal(false)}
             />
@@ -189,9 +213,10 @@ const Subheader = ({
             onClose={() => toggleSaveFiltersModal(false)}
           >
             <SaveFilters
-              title={saveFiltersTitle}
+              title={saveFilterOption?.title}
               selection={selection}
-              isLoading={isCreateFilterLoading}
+              filter={filterToEdit}
+              isLoading={isCreateFilterLoading || isUpdateFilterLoading}
               onSubmit={handleSaveFilter}
               onClose={() => toggleSaveFiltersModal(false)}
             />

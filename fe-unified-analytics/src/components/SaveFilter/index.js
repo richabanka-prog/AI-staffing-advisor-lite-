@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 import {
   SaveFiltersContainer,
@@ -30,6 +30,7 @@ const CHECKBOX_OPTIONS = [
 const SaveFilters = ({
   title,
   selection,
+  filter,
   isLoading,
   onClose,
   onSubmit
@@ -37,7 +38,7 @@ const SaveFilters = ({
   const [name, setName] = useState("")
   const [isDefault, toggleDefault] = useState(false)
 
-  const selectionText = Object.values(selection.name)?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+  const selectionText = Object.values(selection?.name)?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || "All instances"
 
   const handleSubmit = () => {
     onSubmit({
@@ -46,6 +47,13 @@ const SaveFilters = ({
       isDefault,
     })
   }
+
+  useEffect(() => {
+    if (!!filter) {
+      setName(filter.name)
+      toggleDefault(filter.isDefault)
+    }
+  }, [])
 
   const disabled = !name
 

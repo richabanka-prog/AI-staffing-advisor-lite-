@@ -65,6 +65,16 @@ export const Buttons = styled.div`
 export const ButtonContainer = styled.div`
   display: flex;
   gap: 0.05rem;
+  position: relative;
+
+  .Subheader__button-option {
+    position: absolute;
+    top: calc(100% + 0.2rem);
+    left: 0;
+    width: 100%;
+    justify-content: center;
+    z-index: 2;
+  }
 `
 export const DatepickerContainer = styled.div`
   .MainPage__Datepicker {

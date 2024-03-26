@@ -64,7 +64,7 @@ const ScheduleReport = ({
 
     const payload = {
       name: formState.name,
-      ...(!schedule && { filters_string: `?${new URLSearchParams(selection.id).toString()}` }),
+      ...((!schedule || !!selection) && { filters_string: `?${new URLSearchParams(selection.id).toString()}` }),
       scheduled_plan_destination: [
         {
           type: formState.destination.value,
@@ -104,6 +104,11 @@ const ScheduleReport = ({
       setFormState(fs => ({
         ...fs,
         selectionText: Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || "All instances"
+      }))
+    } else if (!selection) {
+      setFormState(fs => ({
+        ...fs,
+        selectionText: "All instances"
       }))
     }
   }, [schedule, selection])

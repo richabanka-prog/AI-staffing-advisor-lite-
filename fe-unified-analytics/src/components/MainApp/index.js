@@ -37,6 +37,9 @@ import {
   hasGlobalFiltersChanged,
   hasFilterChanged,
   hasFilterBeenApplied,
+  doesFilterExistForParams,
+  doesGlobalFiltersExist,
+  processHierarchyData,
 } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
@@ -163,7 +166,8 @@ function MainApp() {
 
   async function getHierarchyData() {
     const hierarchyData = await fetchHierarchyData();
-    setHierarchyData(hierarchyData);
+    const processedData = processHierarchyData(hierarchyData)
+    setHierarchyData(processedData);
   }
 
   async function getEntityCount({
@@ -308,13 +312,36 @@ function MainApp() {
       return
     }
 
+    const filterWithIdInParams = filters?.find(item => item.filterId === params[LOOKER_FILTER_KEYS.FILTER_ID])
+    if (!!params[LOOKER_FILTER_KEYS.FILTER_ID] && !filterWithIdInParams) {
+      const paramsCopy = { ...params }
+      delete paramsCopy[LOOKER_FILTER_KEYS.FILTER_ID]
+      setSearchParams(paramsCopy)
+      return
+    }
+
+    const exisingFilter = doesFilterExistForParams(filters, params)
+    console.log("existing filter", filters, params, doesFilterExistForParams(filters, params))
+    if (!params[LOOKER_FILTER_KEYS.FILTER_ID] && !!exisingFilter) {
+      console.log("applying existing filter", exisingFilter)
+      filterApiUtil({
+        option: "select",
+        payload: exisingFilter,
+        navigate,
+        searchParams
+      })
+      return
+    }
+
     setLookerFilter(lf => {
-      if (hasFilterChanged(lf, params) || hasFilterBeenApplied(lf, params)) {
-        setViewMode("")
-      } else if (!params[LOOKER_FILTER_KEYS.FILTER_ID] && hasGlobalFiltersChanged(lf, params)) {
+      if (!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
         setViewMode("new")
-      } else if (!!params[LOOKER_FILTER_KEYS.FILTER_ID] && hasGlobalFiltersChanged(lf, params)) {
+      } else if (hasFilterChanged(lf, params) || hasFilterBeenApplied(lf, params)) {
+        setViewMode("")
+      } else if (hasGlobalFiltersChanged(lf, params)) {
         setViewMode("update")
+      } else {
+        setViewMode("")
       }
       return {
         ...LOOKER_FILTER_INITIAL_VALUES,
@@ -666,6 +693,7 @@ function MainApp() {
               hierarchyData={hierarchyData}
               embedUrl={embedURL}
               viewMode={viewMode}
+              views={filters}
             />} />
             <Route path="/error" element={
               <ErrorPage />
@@ -686,6 +714,7 @@ function MainApp() {
               dbDetails={dbDetails}
               isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
               viewMode={viewMode}
+              views={filters}
             />} />
           </Routes>
           {

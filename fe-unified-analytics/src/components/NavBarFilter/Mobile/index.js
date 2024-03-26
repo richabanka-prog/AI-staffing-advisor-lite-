@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useMemo } from 'react'
 
 import {
   NavbarFilterContainerMobile,
@@ -9,24 +9,33 @@ import {
   DropdownOption,
   DropdownOptionListContainer,
   DropdownOptionsContainer,
-  DropdownSearch,
   EntityTextContainer,
-  SearchInput,
   Header,
   ContentContainer,
-  FilterContainer
+  FilterContainer,
+  HeaderFilterContainer,
+  ViewSelectionContainer,
+  TabsContainer
 } from './styles';
 
 import Icon from '../../common/Icon';
 import BottomModal from '../../common/BottomModal';
 import Button from '../../common/Button';
+import SearchBox from '../../common/SearchBox';
+import Tab from '../../common/Tab';
+import ViewSelection from '../ViewSelection';
 
 import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
-import ViewSelection from '../ViewSelection';
+import { REPORTS_TABS } from '../../../constants/ReportsConstants';
 
 const VIEW_TYPES = [
   { name: "All" },
   { name: "Saved views" },
+]
+
+const VIEW_TABS = [
+  { name: "Analytics" },
+  { name: "Reports" }
 ]
 
 const NavbarFilterMobile = ({
@@ -37,22 +46,33 @@ const NavbarFilterMobile = ({
   navFilters,
   entityDropdownOptions,
   breadCrumbText,
-  onSearchValueChange,
+  searchValue,
+  onSearchTextChange,
   onSubmitAndCancel,
-  views,
+  searchResults = [],
+  views = [],
   loadingStates,
   onFilterChange
 }) => {
-  const [searchValue, setSearchValue] = useState("")
   const [selectedViewType, setSelectedViewType] = useState("")
+  const [selectedTab, setSelectedTab] = useState("")
+
+  const filteredViews = useMemo(() => {
+    if (!views?.length) return []
+    const reports = REPORTS_TABS.map(item => item.title)
+    const analyticsViews = views.filter(item => !reports.includes(item.dashboardId))
+    const reportsViews = views.filter(item => reports.includes(item.dashboardId))
+    const viewsToReturn = selectedTab === VIEW_TABS[0].name ? analyticsViews : reportsViews
+    return viewsToReturn
+  }, [views, selectedTab])
 
   useEffect(() => {
     setSelectedViewType(view => !view ? VIEW_TYPES[0].name : view)
   }, [])
 
   useEffect(() => {
-    onSearchValueChange(searchValue)
-  }, [onSearchValueChange, searchValue])
+    setSelectedTab(window.location.pathname?.includes("report") ? VIEW_TABS[1].name : VIEW_TABS[0].name)
+  }, [])
 
   return (
     <NavbarFilterContainerMobile>
@@ -61,37 +81,44 @@ const NavbarFilterMobile = ({
           <BottomModal
             isOpen={isOpen}
             onClose={onSubmitAndCancel}
-          // style={{ height: "550px" }}
+            style={{ height: "550px" }}
           >
             <ContentContainer>
               <Header>
-                {
-                  VIEW_TYPES.map(type => (
-                    <Button
-                      key={type.name}
-                      text={type.name}
-                      type={selectedViewType === type.name ? "active" : ""}
-                      className="NavbarFilterDropdown__button"
-                      onClick={() => {
-                        setSelectedViewType(type.name)
-                      }}
-                    />
-                  ))
-                }
-              </Header>
-
-              {
-                selectedViewType === VIEW_TYPES[0].name && (
-                  <FilterContainer>
-                    <DropdownSearch>
-                      <Icon name="search" className="SearchImg" />
-                      <SearchInput
-                        type="text"
-                        placeholder="Search"
-                        value={searchValue}
-                        onChange={(e) => setSearchValue(e.target.value)}
+                <HeaderFilterContainer>
+                  {
+                    VIEW_TYPES.map(type => (
+                      <Button
+                        key={type.name}
+                        text={type.name}
+                        type={selectedViewType === type.name ? "active" : ""}
+                        className="NavbarFilterDropdown__button"
+                        onClick={() => {
+                          setSelectedViewType(type.name)
+                        }}
                       />
-                    </DropdownSearch>
+                    ))
+                  }
+                </HeaderFilterContainer>
+                <SearchBox
+                  placeholder='Search'
+                  value={searchValue}
+                  onChange={onSearchTextChange}
+                />
+              </Header>
+              {
+                !!searchResults?.length && (
+                  <ViewSelection
+                    views={searchResults}
+                    hierarchyData={hierarchyData}
+                    loadingStates={loadingStates}
+                    onOptionChange={onFilterChange}
+                  />
+                )
+              }
+              {
+                (!searchResults?.length && selectedViewType === VIEW_TYPES[0].name) && (
+                  <FilterContainer>
                     <DropdownOptionsContainer>
                       <BreadCrumbContainer>
                         {currentEntity !== LOOKER_FILTER_KEYS.AGENCY_ID && (
@@ -127,13 +154,23 @@ const NavbarFilterMobile = ({
                 )
               }
               {
-                selectedViewType === VIEW_TYPES[1].name && (
-                  <ViewSelection
-                    views={views}
-                    hierarchyData={hierarchyData}
-                    loadingStates={loadingStates}
-                    onOptionChange={onFilterChange}
-                  />
+                (!searchResults?.length && selectedViewType === VIEW_TYPES[1].name) && (
+                  <ViewSelectionContainer>
+                    <TabsContainer>
+                      <Tab
+                        options={VIEW_TABS}
+                        displayKey="name"
+                        selected={selectedTab}
+                        onTabChange={setSelectedTab}
+                      />
+                    </TabsContainer>
+                    <ViewSelection
+                      views={filteredViews}
+                      hierarchyData={hierarchyData}
+                      loadingStates={loadingStates}
+                      onOptionChange={onFilterChange}
+                    />
+                  </ViewSelectionContainer>
                 )
               }
             </ContentContainer>

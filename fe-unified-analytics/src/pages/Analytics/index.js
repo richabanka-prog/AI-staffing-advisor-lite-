@@ -47,6 +47,7 @@ function Analytics({
   setAdvancedFilters,
   isCurrentDashboardUADashboard,
   viewMode,
+  views
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
   const [selectedDate, setSelectedDate] = useState(null);
@@ -192,6 +193,7 @@ function Analytics({
           hierarchyData={hierarchyData}
           dashboards={dashboards}
           viewMode={viewMode}
+          views={views}
           onDateChange={onDateChange}
           datePickerDisabled={isDbLoading}
         />

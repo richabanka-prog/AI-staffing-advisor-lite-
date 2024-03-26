@@ -137,26 +137,30 @@ const View = ({
           <Loader size="small" height="40" width="40" />
         )
       }
-      <OptionsContainer
-        selected={isSeleted}
-        onClick={(e) => {
-          e.stopPropagation()
-          toggleOptionsDropdown(!isOptionsDropdownOpen)
-        }}
-      >
-        <Icon name="three-dots" alt="option" />
-        {
-          isOptionsDropdownOpen && (
-            <OptionsList
-              ref={optionsRef}
-              className="View__options"
-              options={OPTIONS}
-              idKey="title"
-              onSelect={handleOptionSelect}
-            />
-          )
-        }
-      </OptionsContainer>
+      {
+        !!view?.filterId && (
+          <OptionsContainer
+            selected={isSeleted}
+            onClick={(e) => {
+              e.stopPropagation()
+              toggleOptionsDropdown(!isOptionsDropdownOpen)
+            }}
+          >
+            <Icon name="three-dots" alt="option" />
+            {
+              isOptionsDropdownOpen && (
+                <OptionsList
+                  ref={optionsRef}
+                  className="View__options"
+                  options={OPTIONS}
+                  idKey="title"
+                  onSelect={handleOptionSelect}
+                />
+              )
+            }
+          </OptionsContainer>
+        )
+      }
     </ViewContainer>
   );
 }
