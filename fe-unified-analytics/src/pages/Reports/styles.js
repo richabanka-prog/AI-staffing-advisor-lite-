@@ -402,31 +402,3 @@ export const TabListItemTitleContainer = styled.div`
 export const IconContainer = styled.span`
   position: relative;
 `;
-
-export const ButtonContainer = styled.div`
-  display: flex;
-  gap: 0.05rem;
-  position: relative;
-
-  .Download__button {
-    padding: 0.5rem 0.8rem;
-  }
-
- .Download__button-arrow {
-    padding: 0.5rem 0.8rem;
-
-    img {
-        filter: invert(100%);
-        transform: rotateX(180deg);
-      }
-  }
-
-  .Download__options {
-    position: absolute;
-    bottom: 100%;
-    left: 0;
-    width: 100%;
-    justify-content: center;
-    padding: 0.5rem 0.8rem;
-  }
-`

@@ -57,6 +57,7 @@ export const getColumns = ({
       cellProcessor: (cell) => {
         const row = cell.row.original
         if (isDeleting && scheduleToDelete.id === row.id) return <Loader size="small" height="32" width="32" />
+        return <Action onSelect={(opt) => handleOptionSelect(opt, row)} />
       }
     }
   ]
