@@ -90,6 +90,10 @@ const Schedules = ({
     })),
   ]
 
+  const checkScheduleUniqueness = (name) => {
+    return schedules?.some(item => item.name === name)
+  }
+
   return (
     <SchedulesContainer>
       <Header>
@@ -147,6 +151,7 @@ const Schedules = ({
           >
             <ScheduleReport
               schedule={scheduleToEdit}
+              checkUniqueness={checkScheduleUniqueness}
               type={!!scheduleToEdit?.lookml_dashboard_id ? "dashboard" : "reports"}
               hierarchyData={hierarchyData}
               isLoading={isEditScheduleLoading}

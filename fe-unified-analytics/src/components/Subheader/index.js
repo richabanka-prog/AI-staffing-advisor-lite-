@@ -22,12 +22,13 @@ import {
   DASHBOARD_MAP,
   DEVICE_SIZES_PX,
   LOOKER_FILTER_KEYS,
+  LOOKER_USER_ID_KEY
 } from "../../constants/AppConstants";
 import { useCreateFilter, useEditFilter } from "../../api/filters";
 import BottomModal from "../common/BottomModal";
 import Mixpanel from "../../services/MixPanel";
 import { getUserAndOtherAttributes, searchHierarchyData } from "../../utils/helpers";
-import { useScheduleReport } from "../../api/schedules";
+import { useScheduleReport, useFetchSchedules } from "../../api/schedules";
 
 const SUBTITLE = "Track, manage and forecast your campaign performance";
 const SAVE_FILTER_TITLE = "Save as new";
@@ -54,6 +55,10 @@ const Subheader = ({
   const [isSaveOptionsOpen, toggleSaveOptions] = useState(false)
   const [saveFilterOption, setSaveFilterOption] = useState(SAVE_FILTER_OPTIONS[0])
   const [filterToEdit, setFilterToEdit] = useState(null)
+
+  const {
+    data: { data: schedules = [] } = {},
+  } = useFetchSchedules({ user_id: localStorage.getItem(LOOKER_USER_ID_KEY) })
 
   const { mutateAsync: createFilter, isLoading: isCreateFilterLoading } =
     useCreateFilter();
@@ -113,6 +118,14 @@ const Subheader = ({
       alert("Report schedule failed", "error");
     }
   };
+
+  const checkFilterUniqueness = (name) => {
+    return views?.some(item => item.name === name)
+  }
+
+  const checkScheduleUniquness = (name) => {
+    return schedules?.some(item => item.name === name)
+  }
 
   const selection = searchHierarchyData(
     hierarchyData,
@@ -201,6 +214,7 @@ const Subheader = ({
               title={saveFilterOption?.title}
               selection={selection}
               filter={filterToEdit}
+              checkUniqueness={checkFilterUniqueness}
               isLoading={isCreateFilterLoading || isUpdateFilterLoading}
               onSubmit={handleSaveFilter}
               onClose={() => toggleSaveFiltersModal(false)}
@@ -216,6 +230,7 @@ const Subheader = ({
               title={saveFilterOption?.title}
               selection={selection}
               filter={filterToEdit}
+              checkUniqueness={checkFilterUniqueness}
               isLoading={isCreateFilterLoading || isUpdateFilterLoading}
               onSubmit={handleSaveFilter}
               onClose={() => toggleSaveFiltersModal(false)}
@@ -232,6 +247,7 @@ const Subheader = ({
             <ScheduleReport
               selection={selection}
               isLoading={isScheduleLoading}
+              checkUniqueness={checkScheduleUniquness}
               onClose={() => toggleScheduleModal(false)}
               onSubmit={handleSchedule}
             />
@@ -243,8 +259,8 @@ const Subheader = ({
             onClose={() => toggleScheduleModal(false)}
           >
             <ScheduleReport
-              mode="schedule"
               selection={selection}
+              checkUniqueness={checkScheduleUniquness}
               isLoading={isScheduleLoading}
               onClose={() => toggleScheduleModal(false)}
               onSubmit={handleSchedule}

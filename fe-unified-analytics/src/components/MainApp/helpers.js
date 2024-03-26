@@ -110,8 +110,12 @@ export const doesGlobalFiltersExist = (filters) => {
   return GLOBAL_FILTERS.some(item => !!filters[item])
 }
 
-export const doesFilterExistForParams = (filters, params) => {
-  return filters.find(item => {
+export const doesFilterExistForParams = (filters, params, location) => {
+  const reports = REPORTS_TABS.map(item => item.title)
+  const analyticsViews = filters.filter(item => !reports.includes(item.dashboardId))
+  const reportsViews = filters.filter(item => reports.includes(item.dashboardId))
+  const viewsToSearch = location.pathname.includes("report") ? reportsViews : analyticsViews
+  return viewsToSearch.find(item => {
     const filterMap = getFiltersFromQueryString(item.value)
     return GLOBAL_FILTERS.every(gf => (!!filterMap[gf] && !!params[gf]) ? (filterMap[gf] === params[gf]) : ((!filterMap[gf] && !params[gf]) ? true : false))
   })

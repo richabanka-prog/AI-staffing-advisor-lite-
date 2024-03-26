@@ -18,6 +18,7 @@ import Button from '../common/Button';
 import Tooltip from '../common/Tooltip';
 import TextInput from '../common/TextInput';
 import Checkbox from '../common/Checkbox';
+import ErrorMessage from '../common/ErrorMessage';
 
 const NOTE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard and all the detailed insights"
 
@@ -32,13 +33,15 @@ const SaveFilters = ({
   selection,
   filter,
   isLoading,
+  checkUniqueness,
   onClose,
   onSubmit
 }) => {
   const [name, setName] = useState("")
   const [isDefault, toggleDefault] = useState(false)
+  const [isNameNotUnique, toggleNameUnique] = useState(false)
 
-  const selectionText = Object.values(selection?.name)?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || "All instances"
+  const selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || "All instances"
 
   const handleSubmit = () => {
     onSubmit({
@@ -55,7 +58,19 @@ const SaveFilters = ({
     }
   }, [filter])
 
-  const disabled = !name
+  useEffect(() => {
+    if (!!name && (filter?.name !== name)) {
+      if (checkUniqueness(name)) {
+        toggleNameUnique(true)
+      } else {
+        toggleNameUnique(false)
+      }
+    } else {
+      toggleNameUnique(false)
+    }
+  }, [name, checkUniqueness, filter])
+
+  const disabled = !name || isNameNotUnique
 
   return (
     <SaveFiltersContainer>
@@ -74,6 +89,11 @@ const SaveFilters = ({
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
+            {
+              isNameNotUnique && (
+                <ErrorMessage text="Name already exists" />
+              )
+            }
           </InputContainer>
           <InputContainer>
             <Label>Selection <span style={{ color: "red" }}>&nbsp;*</span></Label>
@@ -97,7 +117,7 @@ const SaveFilters = ({
           text="Cancel"
           onClick={onClose}
         />
-        <Tooltip text={disabled ? "Enter view name" : ""}>
+        <Tooltip text={disabled ? `Enter ${isNameNotUnique ? "unique" : ""} view name` : ""}>
           <Button
             text="Save view"
             type="submit"

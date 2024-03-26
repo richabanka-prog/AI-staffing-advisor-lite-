@@ -18,8 +18,8 @@ import Icon from '../common/Icon';
 import Button from '../common/Button';
 import Tooltip from '../common/Tooltip';
 import TextInput from '../common/TextInput';
-import Switch from '../common/Switch';
 import Dropdown from '../common/Dropdown';
+import ErrorMessage from '../common/ErrorMessage';
 
 import { EMAIL_LS_KEY, LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
 import {
@@ -41,6 +41,7 @@ const ScheduleReport = ({
   type = "dashboard",
   selection,
   hierarchyData,
+  checkUniqueness,
   isLoading,
   onClose,
   onSubmit
@@ -57,6 +58,7 @@ const ScheduleReport = ({
     destination: DESTINATION_OPTIONS[0],
     format: type === "dashboard" ? DB_FORMAT_OPTIONS[0] : REPORT_FORMAT_OPTIONS[0]
   })
+  const [isNameNotUnique, toggleNameUnique] = useState(false)
 
   const handleSubmit = () => {
     const email = localStorage.getItem(EMAIL_LS_KEY)
@@ -113,8 +115,20 @@ const ScheduleReport = ({
     }
   }, [schedule, selection])
 
+  useEffect(() => {
+    if (!!formState.name && (schedule?.name !== formState.name)) {
+      if (checkUniqueness(formState.name)) {
+        toggleNameUnique(true)
+      } else {
+        toggleNameUnique(false)
+      }
+    } else {
+      toggleNameUnique(false)
+    }
+  }, [formState.name, checkUniqueness, schedule])
+
   const FORMAT_OPTIONS = type === "dashboard" ? DB_FORMAT_OPTIONS : REPORT_FORMAT_OPTIONS
-  const disabled = !formState.name
+  const disabled = !formState.name || isNameNotUnique
 
   return (
     <ScheduleReportContainer>
@@ -133,6 +147,11 @@ const ScheduleReport = ({
               value={formState.name}
               onChange={(e) => setFormState(fs => ({ ...fs, name: e.target.value }))}
             />
+            {
+              isNameNotUnique && (
+                <ErrorMessage text="Name already exists" />
+              )
+            }
           </InputContainer>
           <InputContainer>
             <Label>Selection <span style={{ color: "red" }}>&nbsp;*</span></Label>
@@ -141,13 +160,6 @@ const ScheduleReport = ({
             </TextBox>
           </InputContainer>
         </Inputs>
-        {/* <Switch
-          value={isSchedule}
-          label="Schedule"
-          onChange={(e) => {
-            toggleSchedule(e.target.checked)
-          }}
-        /> */}
         <Selections>
           <FrequencyContainer>
             <InputContainer>
@@ -280,7 +292,7 @@ const ScheduleReport = ({
           text="Cancel"
           onClick={onClose}
         />
-        <Tooltip text={disabled ? "Enter view name" : ""}>
+        <Tooltip text={disabled ? `Enter ${isNameNotUnique ? "unique" : ""} schedule name` : ""}>
           <Button
             text="Schedule"
             icon={isLoading && "loading"}

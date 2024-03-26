@@ -81,6 +81,7 @@ import {
   DATE_OPTIONS,
   formatDate,
   DEVICE_SIZES_PX,
+  LOOKER_USER_ID_KEY,
 } from '../../constants/AppConstants';
 import { getUserAndOtherAttributes, parseFilterExpressions, searchHierarchyData } from "../../utils/helpers"
 import {
@@ -110,7 +111,7 @@ import {
   useFetchUtmTags,
   useCreateReportQuery
 } from "../../api/reports"
-import { useScheduleReport } from "../../api/schedules"
+import { useScheduleReport, useFetchSchedules } from "../../api/schedules"
 import {
   buildMetricPayload,
   parseLookerFiltersForMetrics,
@@ -174,6 +175,9 @@ const Reports = ({
   const { mutateAsync: createQuery, isLoading: isCreateQueryLoading } = useCreateReportQuery();
   const { mutateAsync: scheduleReport, isLoading: isScheduleLoading } = useScheduleReport();
 
+  const {
+    data: { data: schedules = [] } = {},
+  } = useFetchSchedules({ user_id: localStorage.getItem(LOOKER_USER_ID_KEY) })
 
   const {
     data: { data: campaignMetrics = [] } = {},
@@ -657,6 +661,14 @@ const Reports = ({
     setIsColumnSelectionBottomModalOpen(true);
   }
 
+  const checkFilterUniqueness = (name) => {
+    return views?.some(item => item.name === name)
+  }
+
+  const checkScheduleUniqueness = (name) => {
+    return schedules?.some(item => item.name === name)
+  }
+
   const selection = searchHierarchyData(hierarchyData, Object.fromEntries([...searchParams]))
 
   const isMobile = window.innerWidth <= DEVICE_SIZES_PX.MOBILE
@@ -1055,6 +1067,7 @@ const Reports = ({
               title={saveFilterOption?.title}
               selection={selection}
               filter={filterToEdit}
+              checkUniqueness={checkFilterUniqueness}
               isLoading={isCreateFilterLoading || isUpdateFilterLoading}
               onSubmit={handleSaveFilter}
               onClose={() => toggleSaveFiltersModal(false)}
@@ -1065,6 +1078,7 @@ const Reports = ({
                 title={saveFilterOption?.title}
                 selection={selection}
                 filter={filterToEdit}
+                checkUniqueness={checkFilterUniqueness}
                 isLoading={isCreateFilterLoading || isUpdateFilterLoading}
                 onSubmit={handleSaveFilter}
                 onClose={() => toggleSaveFiltersModal(false)}
@@ -1076,7 +1090,9 @@ const Reports = ({
         isScheduleModalOpen && (
           isMobile ? <BottomModal isOpen onClose={() => toggleScheduleModal(false)} style={{ height: "auto" }}>
             <ScheduleReport
+              type="report"
               selection={selection}
+              checkUniqueness={checkScheduleUniqueness}
               isLoading={isScheduleLoading || isCreateQueryLoading}
               onClose={() => toggleScheduleModal(false)}
               onSubmit={handleSchedule}
@@ -1086,6 +1102,7 @@ const Reports = ({
               <ScheduleReport
                 type="report"
                 selection={selection}
+                checkUniqueness={checkScheduleUniqueness}
                 isLoading={isScheduleLoading || isCreateQueryLoading}
                 onClose={() => toggleScheduleModal(false)}
                 onSubmit={handleSchedule}

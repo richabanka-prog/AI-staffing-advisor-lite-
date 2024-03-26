@@ -320,17 +320,19 @@ function MainApp() {
       return
     }
 
-    const exisingFilter = doesFilterExistForParams(filters, params)
-    console.log("existing filter", filters, params, doesFilterExistForParams(filters, params))
-    if (!params[LOOKER_FILTER_KEYS.FILTER_ID] && !!exisingFilter) {
-      console.log("applying existing filter", exisingFilter)
-      filterApiUtil({
-        option: "select",
-        payload: exisingFilter,
-        navigate,
-        searchParams
-      })
-      return
+    const exisingFilter = doesFilterExistForParams(filters, params, location)
+    console.log("existing filter", exisingFilter)
+    if (!!exisingFilter) {
+      if (!params[LOOKER_FILTER_KEYS.FILTER_ID] || (!!params[LOOKER_FILTER_KEYS.FILTER_ID] && params[LOOKER_FILTER_KEYS.FILTER_ID] !== exisingFilter.filterId)) {
+        console.log("applying existing filter", exisingFilter)
+        filterApiUtil({
+          option: "select",
+          payload: exisingFilter,
+          navigate,
+          searchParams
+        })
+        return
+      }
     }
 
     setLookerFilter(lf => {
@@ -352,7 +354,7 @@ function MainApp() {
       ...LOOKER_FILTER_INITIAL_VALUES,
       ...params
     });
-  }, [searchParams, dashboards, additionalDashboards]);
+  }, [searchParams, dashboards, filters, location, additionalDashboards]);
 
   useEffect(() => {
     window.onmessage = (event) => {
