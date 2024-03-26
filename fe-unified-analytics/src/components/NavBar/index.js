@@ -58,7 +58,6 @@ const NavBar = ({
         deleteFilter,
         dashboards,
         navigate,
-        setSearchParams
       })
     } catch (e) {
       console.log("error in filters", e)

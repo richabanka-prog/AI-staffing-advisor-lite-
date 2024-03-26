@@ -254,7 +254,7 @@ export const MobileFiltersContainer = styled.div`
     display: flex;
     flex: 1;
     gap: 0.5rem;
-    justify-content: space-between;
+    justify-content: ${props => !!props.viewMode ? "space-between" : "flex-end"};
     margin-top: 0.75rem;
     margin-bottom: 0.75rem;
   }

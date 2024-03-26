@@ -129,8 +129,8 @@ const SAVE_FILTER_TITLE = "Save as new"
 const UPDATE_FILTER_TITLE = "Save view"
 
 const SAVE_FILTER_OPTIONS = [
-  { name: "Save filter", title: UPDATE_FILTER_TITLE },
-  { name: "Save as new", title: SAVE_FILTER_TITLE }
+  { name: "Update filter", title: UPDATE_FILTER_TITLE },
+  { name: "Save filter as new", title: SAVE_FILTER_TITLE }
 ]
 
 const SCHEDULE_DOWNLOAD_OPTIONS = [
@@ -703,40 +703,57 @@ const Reports = ({
               disabled={isLoading}
               className="AdvancedFilters_Reports"
             />
-            <MobileFiltersContainer>
+            <MobileFiltersContainer viewMode={viewMode}>
               {
                 !!viewMode && (
                   <ButtonContainer>
-                    <Button
-                      text={saveFilterOption?.name}
-                      className="Report__button"
-                      onClick={() => {
-                        toggleSaveFiltersModal(true);
-                        if (saveFilterOption?.title === SAVE_FILTER_OPTIONS[0].title) {
-                          const toEdit = views?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
-                          setFilterToEdit(toEdit)
-                        } else {
-                          setFilterToEdit(null)
-                        }
-                      }}
-                    />
-                    <Button
-                      icon="arrow-down-solid"
-                      className="Report__button"
-                      onClick={() => {
-                        toggleSaveOptions(!isSaveOptionsOpen);
-                      }}
-                    />
                     {
-                      isSaveOptionsOpen && (
+                      viewMode === "new" && (
                         <Button
-                          text={SAVE_FILTER_OPTIONS.find(item => item.name !== saveFilterOption.name).name}
-                          className="Report__button Report__options"
+                          text={SAVE_FILTER_OPTIONS[1].name}
+                          className="Report__button"
                           onClick={() => {
-                            setSaveFilterOption(SAVE_FILTER_OPTIONS.find(item => item.name !== saveFilterOption.name))
-                            toggleSaveOptions(false)
+                            toggleSaveFiltersModal(true);
                           }}
                         />
+                      )
+                    }
+                    {
+                      viewMode === "update" && (
+                        <>
+                          <Button
+                            text={saveFilterOption?.name}
+                            className="Report__button"
+                            onClick={() => {
+                              toggleSaveFiltersModal(true);
+                              if (saveFilterOption?.title === SAVE_FILTER_OPTIONS[0].title) {
+                                const toEdit = views?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
+                                setFilterToEdit(toEdit)
+                              } else {
+                                setFilterToEdit(null)
+                              }
+                            }}
+                          />
+                          <Button
+                            icon="arrow-down-solid"
+                            className="Report__button"
+                            onClick={() => {
+                              toggleSaveOptions(!isSaveOptionsOpen);
+                            }}
+                          />
+                          {
+                            isSaveOptionsOpen && (
+                              <Button
+                                text={SAVE_FILTER_OPTIONS.find(item => item.name !== saveFilterOption.name).name}
+                                className="Report__button Report__options"
+                                onClick={() => {
+                                  setSaveFilterOption(SAVE_FILTER_OPTIONS.find(item => item.name !== saveFilterOption.name))
+                                  toggleSaveOptions(false)
+                                }}
+                              />
+                            )
+                          }
+                        </>
                       )
                     }
                   </ButtonContainer>
@@ -785,36 +802,53 @@ const Reports = ({
               {
                 !!viewMode && (
                   <ButtonContainer>
-                    <Button
-                      text={saveFilterOption?.name}
-                      className="Report__button"
-                      onClick={() => {
-                        toggleSaveFiltersModal(true);
-                        if (saveFilterOption?.title === SAVE_FILTER_OPTIONS[0].title) {
-                          const toEdit = views?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
-                          setFilterToEdit(toEdit)
-                        } else {
-                          setFilterToEdit(null)
-                        }
-                      }}
-                    />
-                    <Button
-                      icon="arrow-down-solid"
-                      className="Report__button Report__button_dropdown"
-                      onClick={() => {
-                        toggleSaveOptions(!isSaveOptionsOpen);
-                      }}
-                    />
                     {
-                      isSaveOptionsOpen && (
+                      viewMode === "new" && (
                         <Button
-                          text={SAVE_FILTER_OPTIONS.find(item => item.name !== saveFilterOption.name).name}
-                          className="Report__button Report__options"
+                          text={SAVE_FILTER_OPTIONS[1].name}
+                          className="Report__button"
                           onClick={() => {
-                            setSaveFilterOption(SAVE_FILTER_OPTIONS.find(item => item.name !== saveFilterOption.name))
-                            toggleSaveOptions(false)
+                            toggleSaveFiltersModal(true);
                           }}
                         />
+                      )
+                    }
+                    {
+                      viewMode === "update" && (
+                        <>
+                          <Button
+                            text={saveFilterOption?.name}
+                            className="Report__button"
+                            onClick={() => {
+                              toggleSaveFiltersModal(true);
+                              if (saveFilterOption?.title === SAVE_FILTER_OPTIONS[0].title) {
+                                const toEdit = views?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
+                                setFilterToEdit(toEdit)
+                              } else {
+                                setFilterToEdit(null)
+                              }
+                            }}
+                          />
+                          <Button
+                            icon="arrow-down-solid"
+                            className="Report__button Report__button_dropdown"
+                            onClick={() => {
+                              toggleSaveOptions(!isSaveOptionsOpen);
+                            }}
+                          />
+                          {
+                            isSaveOptionsOpen && (
+                              <Button
+                                text={SAVE_FILTER_OPTIONS.find(item => item.name !== saveFilterOption.name).name}
+                                className="Report__button Report__options"
+                                onClick={() => {
+                                  setSaveFilterOption(SAVE_FILTER_OPTIONS.find(item => item.name !== saveFilterOption.name))
+                                  toggleSaveOptions(false)
+                                }}
+                              />
+                            )
+                          }
+                        </>
                       )
                     }
                   </ButtonContainer>

@@ -35,8 +35,8 @@ const SAVE_FILTER_TITLE = "Save as new";
 const UPDATE_FILTER_TITLE = "Save view";
 
 const SAVE_FILTER_OPTIONS = [
-  { name: "Save filter", title: UPDATE_FILTER_TITLE },
-  { name: "Save as new", title: SAVE_FILTER_TITLE }
+  { name: "Update filter", title: UPDATE_FILTER_TITLE },
+  { name: "Save filter as new", title: SAVE_FILTER_TITLE }
 ]
 
 const Subheader = ({
@@ -151,36 +151,53 @@ const Subheader = ({
         <Buttons>
           {!!viewMode && (
             <ButtonContainer>
-              <Button
-                text={saveFilterOption?.name}
-                className="Subheader__button"
-                onClick={() => {
-                  toggleSaveFiltersModal(true);
-                  if (saveFilterOption?.title === SAVE_FILTER_OPTIONS[0].title) {
-                    const toEdit = views?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
-                    setFilterToEdit(toEdit)
-                  } else {
-                    setFilterToEdit(null)
-                  }
-                }}
-              />
-              <Button
-                icon="arrow-down-solid"
-                className="Subheader__button"
-                onClick={() => {
-                  toggleSaveOptions(!isSaveOptionsOpen);
-                }}
-              />
               {
-                isSaveOptionsOpen && (
+                viewMode === "new" && (
                   <Button
-                    text={SAVE_FILTER_OPTIONS.find(item => item.name !== saveFilterOption.name).name}
-                    className="Subheader__button Subheader__button-option"
+                    text={SAVE_FILTER_OPTIONS[1].name}
+                    className="Subheader__button"
                     onClick={() => {
-                      setSaveFilterOption(SAVE_FILTER_OPTIONS.find(item => item.name !== saveFilterOption.name))
-                      toggleSaveOptions(false)
+                      toggleSaveFiltersModal(true);
                     }}
                   />
+                )
+              }
+              {
+                viewMode === "update" && (
+                  <>
+                    <Button
+                      text={saveFilterOption?.name}
+                      className="Subheader__button"
+                      onClick={() => {
+                        toggleSaveFiltersModal(true);
+                        if (saveFilterOption?.title === SAVE_FILTER_OPTIONS[0].title) {
+                          const toEdit = views?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
+                          setFilterToEdit(toEdit)
+                        } else {
+                          setFilterToEdit(null)
+                        }
+                      }}
+                    />
+                    <Button
+                      icon="arrow-down-solid"
+                      className="Subheader__button"
+                      onClick={() => {
+                        toggleSaveOptions(!isSaveOptionsOpen);
+                      }}
+                    />
+                    {
+                      isSaveOptionsOpen && (
+                        <Button
+                          text={SAVE_FILTER_OPTIONS.find(item => item.name !== saveFilterOption.name).name}
+                          className="Subheader__button Subheader__button-option"
+                          onClick={() => {
+                            setSaveFilterOption(SAVE_FILTER_OPTIONS.find(item => item.name !== saveFilterOption.name))
+                            toggleSaveOptions(false)
+                          }}
+                        />
+                      )
+                    }
+                  </>
                 )
               }
             </ButtonContainer>

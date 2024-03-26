@@ -121,13 +121,10 @@ export const doesFilterExistForParams = (filters, params, location) => {
   })
 }
 
-export const hasFilterChanged = (prev, current) => {
-  return (!!prev?.[LOOKER_FILTER_KEYS.FILTER_ID] && !!current?.[LOOKER_FILTER_KEYS.FILTER_ID]) &&
-    (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] !== current?.[LOOKER_FILTER_KEYS.FILTER_ID])
-}
-
-export const hasFilterBeenApplied = (prev, current) => {
-  return (!prev?.[LOOKER_FILTER_KEYS.FILTER_ID] && !!current?.[LOOKER_FILTER_KEYS.FILTER_ID])
+export const hasFilterBeenChangedOrApplied = (prev, current) => {
+  return (!prev?.[LOOKER_FILTER_KEYS.FILTER_ID] && !!current?.[LOOKER_FILTER_KEYS.FILTER_ID]) ||
+    ((!!prev?.[LOOKER_FILTER_KEYS.FILTER_ID] && !!current?.[LOOKER_FILTER_KEYS.FILTER_ID]) &&
+      (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] !== current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
 }
 
 export const hasGlobalFiltersChanged = (prev, current) => {
@@ -137,6 +134,12 @@ export const hasGlobalFiltersChanged = (prev, current) => {
       (prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] !== current?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) ||
       (prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] !== current?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) &&
       (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+}
+
+export const hasFilterLevelChanged = (prev, current) => {
+  const prevChangeCount = GLOBAL_FILTERS.findIndex(item => !prev[item])
+  const currentChangeCount = GLOBAL_FILTERS.findIndex(item => !current[item])
+  return prevChangeCount !== currentChangeCount
 }
 
 export const searchFiltersForParams = (filters, params, type = "dashboard") => {

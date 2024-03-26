@@ -21,6 +21,10 @@ const ViewSelection = ({
 }) => {
   let [searchParams] = useSearchParams();
 
+  const checkViewUniqueness = (name) => {
+    return views?.some(item => item.name === name)
+  }
+
   return (
     <ViewSelectionContainer>
       <ViewsContainer>
@@ -31,6 +35,7 @@ const ViewSelection = ({
                 key={JSON.stringify(view)}
                 view={view}
                 isSeleted={!!view?.filterId && (view?.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])}
+                checkUniqueness={checkViewUniqueness}
                 hierarchyData={hierarchyData}
                 loadingStates={loadingStates}
                 onOptionChange={onOptionChange}

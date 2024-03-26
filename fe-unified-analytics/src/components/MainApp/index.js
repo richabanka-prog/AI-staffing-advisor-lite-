@@ -40,6 +40,8 @@ import {
   doesFilterExistForParams,
   doesGlobalFiltersExist,
   processHierarchyData,
+  hasFilterBeenChangedOrApplied,
+  hasFilterLevelChanged,
 } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
@@ -338,8 +340,14 @@ function MainApp() {
     setLookerFilter(lf => {
       if (!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
         setViewMode("new")
-      } else if (hasFilterChanged(lf, params) || hasFilterBeenApplied(lf, params)) {
+      } else if (hasFilterBeenChangedOrApplied(lf, params)) {
         setViewMode("")
+      } else if (hasFilterLevelChanged(lf, params)) {
+        if (!!exisingFilter) {
+          setViewMode("")
+        } else {
+          setViewMode("new")
+        }
       } else if (hasGlobalFiltersChanged(lf, params)) {
         setViewMode("update")
       } else {

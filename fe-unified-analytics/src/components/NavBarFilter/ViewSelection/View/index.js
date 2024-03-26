@@ -16,6 +16,7 @@ import TextInput from '../../../common/TextInput';
 import Button from '../../../common/Button';
 import Tooltip from '../../../common/Tooltip';
 import Loader from '../../../common/Loader';
+import ErrorMessage from '../../../common/ErrorMessage';
 
 import useOnClickOutside from '../../../../utils/useOnClickOutside';
 import { getFiltersFromQueryString, searchHierarchyData } from '../../../../utils/helpers';
@@ -30,12 +31,14 @@ const View = ({
   isSeleted = false,
   loadingStates,
   hierarchyData,
+  checkUniqueness,
   onOptionChange,
 }) => {
   const [isOptionsDropdownOpen, toggleOptionsDropdown] = useState(false)
   const [isEditing, toggleEditing] = useState(false)
   const [textInput, setTextInput] = useState("")
   const [isDeleting, toggleDeleting] = useState(false)
+  const [isNameNotUnique, toggleNameUnique] = useState(false)
 
   const optionsRef = useRef(null)
 
@@ -69,6 +72,18 @@ const View = ({
     }
   }, [loadingStates?.delete])
 
+  useEffect(() => {
+    if (!!textInput && (view?.name !== textInput)) {
+      if (checkUniqueness(textInput)) {
+        toggleNameUnique(true)
+      } else {
+        toggleNameUnique(false)
+      }
+    } else {
+      toggleNameUnique(false)
+    }
+  }, [textInput])
+
   useOnClickOutside(optionsRef, () => {
     toggleOptionsDropdown(false)
   });
@@ -81,6 +96,8 @@ const View = ({
     }
     return ""
   }, [view?.value, hierarchyData])
+
+  const disabled = !textInput || isNameNotUnique
 
   return (
     <ViewContainer
@@ -110,6 +127,11 @@ const View = ({
                   disabled={!!loadingStates?.edit || !!loadingStates?.delete}
                   onChange={(e) => setTextInput(e.target.value)}
                 />
+                {
+                  isNameNotUnique && (
+                    <ErrorMessage text="Name already exists" />
+                  )
+                }
               </TextContainer>
               {
                 !!loadingStates?.edit && (
@@ -119,8 +141,13 @@ const View = ({
               {
                 !loadingStates?.edit && !loadingStates?.delete && (
                   <div style={{ display: "flex", gap: "0.5rem" }}>
-                    <Tooltip text="Submit">
-                      <Button icon="tick" className="View__edit_button" onClick={() => onOptionChange("edit", { ...view, name: textInput })} />
+                    <Tooltip text={isNameNotUnique ? "Enter unique view name" : "Submit"}>
+                      <Button
+                        icon="tick"
+                        className="View__edit_button"
+                        disabled={disabled}
+                        onClick={() => onOptionChange("edit", { ...view, name: textInput })}
+                      />
                     </Tooltip>
                     <Tooltip text="Cancel">
                       <Button icon="close" className="View__edit_button" onClick={() => toggleEditing(false)} />

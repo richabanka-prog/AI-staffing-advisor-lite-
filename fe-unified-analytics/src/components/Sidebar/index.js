@@ -24,7 +24,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
   const wrapperRef = useRef(null);
 
   const queryParams = useMemo(() => {
-    const params = Object.fromEntries([...searchParams]);
+    const { filterId, ...params } = Object.fromEntries([...searchParams]);
     return "?" + new URLSearchParams(params).toString();
   }, [searchParams]);
 
@@ -96,7 +96,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
             activeImg="dashboard-active"
             active={!location.pathname.includes(REPORTS_ROUTE)}
             title="Analytics"
-            onClick={() => {}}
+            onClick={() => { }}
           />
         </Link>
       )}
@@ -109,7 +109,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
           activeImg="report-active-v1"
           title="Reports"
           active={location.pathname.includes(REPORTS_ROUTE)}
-          onClick={() => {}}
+          onClick={() => { }}
         />
       </Link>
     </SidebarContainer>

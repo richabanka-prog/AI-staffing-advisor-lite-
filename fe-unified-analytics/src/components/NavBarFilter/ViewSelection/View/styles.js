@@ -87,4 +87,7 @@ export const EditContainer = styled.div`
 `
 export const TextContainer = styled.div`
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
 `
