@@ -53,7 +53,7 @@ const SaveFilters = ({
       setName(filter.name)
       toggleDefault(filter.isDefault)
     }
-  }, [])
+  }, [filter])
 
   const disabled = !name
 
