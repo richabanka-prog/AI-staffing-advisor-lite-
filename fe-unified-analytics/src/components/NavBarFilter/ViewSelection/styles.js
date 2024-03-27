@@ -52,4 +52,8 @@ export const Header = styled.div`
 export const ViewsContainer = styled.div`
   max-height: 40vh;
   overflow: auto;
+
+  @media screen and ${devices.mobile} {
+   max-height: 50vh;
+  }
 `

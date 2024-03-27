@@ -109,7 +109,7 @@ const View = ({
       }}
     >
       <ContentContainer>
-        <Selections>
+        <Selections title={selectionText}>
           {selectionText}
         </Selections>
         {

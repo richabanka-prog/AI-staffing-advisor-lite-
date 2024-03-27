@@ -62,6 +62,23 @@ export const Buttons = styled.div`
     }
   }
 `
+export const ButtonsDropdownContainer = styled.div`
+  position: absolute;
+  top: calc(100% + 0.2rem);
+  left: 0;
+  width: 100%;
+  justify-content: center;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+
+  .Subheader__button {
+    padding: 0.5rem 0.8rem;
+    justify-content: center;
+    white-space: nowrap;
+  }
+`
 export const ButtonContainer = styled.div`
   display: flex;
   gap: 0.05rem;

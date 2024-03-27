@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { devices } from "../../../constants/AppConstants";
+import { SearchBoxContainer } from "../../common/SearchBox/styles";
 
 export const NavbarFilterDropdownContainer = styled.div`
   margin-top: 3.4rem;
@@ -33,11 +34,26 @@ export const NavbarFilterDropdownContainer = styled.div`
 export const Header = styled.div`
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: ${props => props.isSearching ? "flex-start" : "space-between"};
+  gap: ${props => props.isSearching ? "1rem" : ""};
+
+  ${SearchBoxContainer} {
+    width: ${props => props.isSearching ? "100%" : "30%"};
+    transition: width 0.3s ease-in;
+  }
 `
 export const HeaderFilterContainer = styled.div`
   display: flex;
   gap: 1rem;
+`
+export const SearchHeaderContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  .Back__icon {
+    cursor: pointer;
+  }
 `
 export const ContentContainer = styled.div`
   display: flex;

@@ -23,6 +23,23 @@ export const SearchBoxContainer = styled.div`
   }
 `
 
+export const ClearIconContainer = styled.div`
+  width: 1.5rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(83, 71, 71, 0.1);
+
+  img {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+
+`
+
 export const SearchInput = styled.input`
   width: 100%;
   padding: 0.375rem 0.5rem;

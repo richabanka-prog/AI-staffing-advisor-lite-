@@ -8,6 +8,7 @@ import {
   OptionsContainer,
   Buttons,
   ButtonContainer,
+  ButtonsDropdownContainer,
 } from "./styles";
 
 import Datepicker from "../common/Datepicker";
@@ -167,16 +168,10 @@ const Subheader = ({
                 viewMode === "update" && (
                   <>
                     <Button
-                      text={saveFilterOption?.name}
+                      text="Save filter"
                       className="Subheader__button"
                       onClick={() => {
-                        toggleSaveFiltersModal(true);
-                        if (saveFilterOption?.title === SAVE_FILTER_OPTIONS[0].title) {
-                          const toEdit = views?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
-                          setFilterToEdit(toEdit)
-                        } else {
-                          setFilterToEdit(null)
-                        }
+                        toggleSaveOptions(!isSaveOptionsOpen);
                       }}
                     />
                     <Button
@@ -188,14 +183,26 @@ const Subheader = ({
                     />
                     {
                       isSaveOptionsOpen && (
-                        <Button
-                          text={SAVE_FILTER_OPTIONS.find(item => item.name !== saveFilterOption.name).name}
-                          className="Subheader__button Subheader__button-option"
-                          onClick={() => {
-                            setSaveFilterOption(SAVE_FILTER_OPTIONS.find(item => item.name !== saveFilterOption.name))
-                            toggleSaveOptions(false)
-                          }}
-                        />
+                        <ButtonsDropdownContainer>
+                          {
+                            SAVE_FILTER_OPTIONS.map(opt => (
+                              <Button
+                                text={opt.name}
+                                className="Subheader__button"
+                                onClick={() => {
+                                  toggleSaveFiltersModal(true);
+                                  if (opt?.title === SAVE_FILTER_OPTIONS[0].title) {
+                                    const toEdit = views?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
+                                    setFilterToEdit(toEdit)
+                                  } else {
+                                    setFilterToEdit(null)
+                                  }
+                                  toggleSaveOptions(false)
+                                }}
+                              />
+                            ))
+                          }
+                        </ButtonsDropdownContainer>
                       )
                     }
                   </>

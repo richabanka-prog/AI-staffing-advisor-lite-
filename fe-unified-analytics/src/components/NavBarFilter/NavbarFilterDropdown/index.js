@@ -9,7 +9,8 @@ import {
   ButtonsContainer,
   HeaderFilterContainer,
   ViewSelectionContainer,
-  TabsContainer
+  TabsContainer,
+  SearchHeaderContainer
 } from "./styles";
 
 import Button from '../../common/Button';
@@ -17,7 +18,10 @@ import Modal from '../../common/Modal';
 import ViewSelection from '../ViewSelection';
 import FilterSelection from '../FilterSelection';
 import SearchBox from '../../common/SearchBox';
+import Icon from '../../common/Icon';
 import Tab from '../../common/Tab';
+import Title from '../../common/Title';
+
 import { REPORTS_TABS } from '../../../constants/ReportsConstants';
 
 const VIEW_TYPES = [
@@ -45,6 +49,7 @@ const NavbarFilterDropdown = ({
 }) => {
   const [selectedViewType, setSelectedViewType] = useState("")
   const [selectedTab, setSelectedTab] = useState("")
+  const [isSearching, toggleSearching] = useState(false)
 
   const filteredViews = useMemo(() => {
     if (!views?.length) return []
@@ -63,27 +68,48 @@ const NavbarFilterDropdown = ({
     setSelectedTab(window.location.pathname?.includes("report") ? VIEW_TABS[1].name : VIEW_TABS[0].name)
   }, [])
 
+  useEffect(() => {
+    toggleSearching(searchValue?.length > 1)
+  }, [searchValue])
+
   return (
     <Modal position="center" transparent className="Navbar__dropdown" onClose={onClose}>
       <NavbarFilterDropdownContainer>
-        <Header>
-          <HeaderFilterContainer>
-            {
-              VIEW_TYPES.map(type => (
-                <Button
-                  key={type.name}
-                  text={type.name}
-                  type={selectedViewType === type.name ? "active" : ""}
-                  className="NavbarFilterDropdown__button"
-                  onClick={() => {
-                    setSelectedViewType(type.name)
-                  }}
+        <Header isSearching={isSearching}>
+          {
+            !isSearching && (
+              <HeaderFilterContainer>
+                {
+                  VIEW_TYPES.map(type => (
+                    <Button
+                      key={type.name}
+                      text={type.name}
+                      type={selectedViewType === type.name ? "active" : ""}
+                      className="NavbarFilterDropdown__button"
+                      onClick={() => {
+                        setSelectedViewType(type.name)
+                      }}
+                    />
+                  ))
+                }
+              </HeaderFilterContainer>
+            )
+          }
+          {
+            isSearching && (
+              <SearchHeaderContainer>
+                <Icon
+                  name="arrow-left"
+                  className="Back__icon"
+                  onClick={() => onSearchTextChange("")}
                 />
-              ))
-            }
-          </HeaderFilterContainer>
+                <Title text="Search" />
+              </SearchHeaderContainer>
+            )
+          }
           <SearchBox
             placeholder='Search'
+            clearIcon
             value={searchValue}
             onChange={onSearchTextChange}
           />

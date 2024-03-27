@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { devices } from "../../../constants/AppConstants";
+import { SearchBoxContainer } from "../../common/SearchBox/styles";
 
 export const NavbarFilterContainerMobile = styled.div`
   display: none;
@@ -17,10 +18,23 @@ export const Header = styled.div`
     padding: 0.4rem 0.6rem;
     white-space: nowrap;
   }
+
+  ${SearchBoxContainer} {
+    width: 100%;
+  }
 `
 export const HeaderFilterContainer = styled.div`
   display: flex;
   gap: 1rem;
+`
+export const SearchHeaderContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  .Back__icon {
+    cursor: pointer;
+  }
 `
 export const ContentContainer = styled.div`
   display: flex;

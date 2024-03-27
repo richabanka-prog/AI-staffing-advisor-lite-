@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../../../constants/AppConstants";
 
 export const ViewContainer = styled.div`
   display: flex;
@@ -26,11 +27,18 @@ export const ContentContainer = styled.div`
   gap: 0.7rem;
 `
 export const Selections = styled.div`
-  display: flex;
-  align-items: center;
+  display: inline-block;
   color: #6A7185;
   font-size: 0.8rem;
   font-weight: 400;
+  width: 35vw;
+  overflow-x: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  @media screen and ${devices.mobile} {
+   width: 85vw;
+  }
 `
 export const OptionsContainer = styled.div`
   position: relative;

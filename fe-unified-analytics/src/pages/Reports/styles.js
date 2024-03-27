@@ -296,6 +296,25 @@ export const ButtonContainer = styled.div`
   }
 `
 
+export const ButtonsDropdownContainer = styled.div`
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  justify-content: center;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+
+  .Report__button {
+    padding: 0.5rem 0.8rem;
+    justify-content: center;
+    white-space: nowrap;
+    width: 100%;
+  }
+`
+
 export const TabDropdownContainer = styled.div`
   display: none;
 

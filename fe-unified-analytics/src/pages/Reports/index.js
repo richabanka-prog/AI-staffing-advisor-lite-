@@ -40,6 +40,7 @@ import {
   IconContainer,
   ButtonContainer,
   FiltersContainer,
+  ButtonsDropdownContainer,
 } from './styles'
 
 import CampaignPerformanceReport from './CampaignPerformance';
@@ -723,7 +724,7 @@ const Reports = ({
                       viewMode === "update" && (
                         <>
                           <Button
-                            text={saveFilterOption?.name}
+                            text="Save filter"
                             className="Report__button"
                             onClick={() => {
                               toggleSaveFiltersModal(true);
@@ -744,14 +745,27 @@ const Reports = ({
                           />
                           {
                             isSaveOptionsOpen && (
-                              <Button
-                                text={SAVE_FILTER_OPTIONS.find(item => item.name !== saveFilterOption.name).name}
-                                className="Report__button Report__options"
-                                onClick={() => {
-                                  setSaveFilterOption(SAVE_FILTER_OPTIONS.find(item => item.name !== saveFilterOption.name))
-                                  toggleSaveOptions(false)
-                                }}
-                              />
+                              <ButtonsDropdownContainer>
+                                {
+                                  SAVE_FILTER_OPTIONS.map(opt => (
+                                    <Button
+                                      text={opt.name}
+                                      className="Report__button"
+                                      onClick={() => {
+                                        setSaveFilterOption(opt)
+                                        toggleSaveOptions(false)
+                                        toggleSaveFiltersModal(true);
+                                        if (opt?.title === SAVE_FILTER_OPTIONS[0].title) {
+                                          const toEdit = views?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
+                                          setFilterToEdit(toEdit)
+                                        } else {
+                                          setFilterToEdit(null)
+                                        }
+                                      }}
+                                    />
+                                  ))
+                                }
+                              </ButtonsDropdownContainer>
                             )
                           }
                         </>
@@ -762,16 +776,12 @@ const Reports = ({
               }
               <ButtonContainer>
                 <Button
-                  text={scheduleDownloadOption?.name === SCHEDULE_DOWNLOAD_OPTIONS[1].name ? `${isDownloadingReport ? "Downloading" : "Download now"}` : scheduleDownloadOption?.name}
+                  text="Download and schedule"
                   icon={scheduleDownloadOption?.name === SCHEDULE_DOWNLOAD_OPTIONS[1].name ? (isDownloadingReport ? "loading" : "download") : ""}
                   type="submit"
                   className={`Report__button ${isDownloadingReport ? " loading-svg" : ""}`}
                   onClick={() => {
-                    if (scheduleDownloadOption?.name === SCHEDULE_DOWNLOAD_OPTIONS[0].name) {
-                      toggleScheduleModal(true)
-                    } else {
-                      handleReportDownload()
-                    }
+                    toggleScheduleDownloadOptions(!isScheduleDownloadOptionsOpen);
                   }}
                 />
                 <Button
@@ -784,15 +794,26 @@ const Reports = ({
                 />
                 {
                   isScheduleDownloadOptionsOpen && (
-                    <Button
-                      text={SCHEDULE_DOWNLOAD_OPTIONS.find(item => item.name !== scheduleDownloadOption.name).name}
-                      type="submit"
-                      className="Report__button Report__options"
-                      onClick={() => {
-                        setScheduleDownloadOption(SCHEDULE_DOWNLOAD_OPTIONS.find(item => item.name !== scheduleDownloadOption.name))
-                        toggleScheduleDownloadOptions(false)
-                      }}
-                    />
+                    <ButtonsDropdownContainer>
+                      {
+                        SCHEDULE_DOWNLOAD_OPTIONS.map(opt => (
+                          <Button
+                            text={opt.name}
+                            type="submit"
+                            className="Report__button"
+                            onClick={() => {
+                              if (opt.name === SCHEDULE_DOWNLOAD_OPTIONS[0].name) {
+                                toggleScheduleModal(true)
+                              } else {
+                                handleReportDownload()
+                              }
+                              setScheduleDownloadOption(opt)
+                              toggleScheduleDownloadOptions(false)
+                            }}
+                          />
+                        ))
+                      }
+                    </ButtonsDropdownContainer>
                   )
                 }
               </ButtonContainer>
@@ -818,16 +839,10 @@ const Reports = ({
                       viewMode === "update" && (
                         <>
                           <Button
-                            text={saveFilterOption?.name}
+                            text="Save filter"
                             className="Report__button"
                             onClick={() => {
-                              toggleSaveFiltersModal(true);
-                              if (saveFilterOption?.title === SAVE_FILTER_OPTIONS[0].title) {
-                                const toEdit = views?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
-                                setFilterToEdit(toEdit)
-                              } else {
-                                setFilterToEdit(null)
-                              }
+                              toggleSaveOptions(!isSaveOptionsOpen)
                             }}
                           />
                           <Button
@@ -839,14 +854,27 @@ const Reports = ({
                           />
                           {
                             isSaveOptionsOpen && (
-                              <Button
-                                text={SAVE_FILTER_OPTIONS.find(item => item.name !== saveFilterOption.name).name}
-                                className="Report__button Report__options"
-                                onClick={() => {
-                                  setSaveFilterOption(SAVE_FILTER_OPTIONS.find(item => item.name !== saveFilterOption.name))
-                                  toggleSaveOptions(false)
-                                }}
-                              />
+                              <ButtonsDropdownContainer>
+                                {
+                                  SAVE_FILTER_OPTIONS.map(opt => (
+                                    <Button
+                                      text={opt.name}
+                                      className="Report__button"
+                                      onClick={() => {
+                                        setSaveFilterOption(opt)
+                                        toggleSaveOptions(false)
+                                        toggleSaveFiltersModal(true);
+                                        if (opt?.title === SAVE_FILTER_OPTIONS[0].title) {
+                                          const toEdit = views?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
+                                          setFilterToEdit(toEdit)
+                                        } else {
+                                          setFilterToEdit(null)
+                                        }
+                                      }}
+                                    />
+                                  ))
+                                }
+                              </ButtonsDropdownContainer>
                             )
                           }
                         </>

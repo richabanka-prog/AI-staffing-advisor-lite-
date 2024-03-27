@@ -4,7 +4,7 @@ export const FilterSelectionContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
-  width: ${props => props.isCurrentLevel ? "20vw" : "12vw"};
+  width: ${props => props.isCurrentLevel ? "20vw" : "14vw"};
   min-width: 12vw;
   padding-bottom: 0;
   transition: width 0.2s linear;
