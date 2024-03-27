@@ -1,3 +1,5 @@
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
+
 export const MAIN_DB_NOTE_TEXT = "This view will be downloaded with all the filters applied throughout the main dashboard."
 export const REPORTS_NOTE_TEXT = "This view will be downloaded with all the filters applied throughout reports."
 
@@ -5,7 +7,7 @@ export const FREQUENCY_OPTIONS = ["Daily", "Weekly", "Monthly", "Send now"]
 
 export const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
-export const TIMINGS = ["06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00", "22:00", "23:00"]
+export const TIMINGS = ["00:00", "01:00", "02:00", "03:00", "04:00", "05:00", "06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00", "22:00", "23:00"]
 
 export const DATES = Array.from({ length: 30 }, (_, i) => `${i + 1}`)
 
@@ -36,6 +38,20 @@ export const REPORT_FORMAT_OPTIONS = [
     name: "CSV",
     value: "csv"
   },
+]
+
+export const FILTERS_TO_HIDE = [
+  LOOKER_FILTER_KEYS.AGENCY_ID,
+  LOOKER_FILTER_KEYS.CLIENT_ID,
+  LOOKER_FILTER_KEYS.CAMPAIGN_ID,
+  LOOKER_FILTER_KEYS.JOB_GROUP_ID,
+  LOOKER_FILTER_KEYS.CURRENCY_RATE,
+  LOOKER_FILTER_KEYS.DATE,
+  LOOKER_FILTER_KEYS.DASHBOARD_ID,
+  LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND,
+  "widgetFilter",
+  "performanceMetricSort",
+  "periodSelection"
 ]
 
 export const getCronExpressionFromState = ({ recurrence, time, day, date }) => {

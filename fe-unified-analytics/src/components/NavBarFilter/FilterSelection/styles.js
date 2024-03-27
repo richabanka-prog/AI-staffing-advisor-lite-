@@ -4,17 +4,17 @@ export const FilterSelectionContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
-  max-width: 16rem;
-  min-width: 15rem;
+  width: ${props => props.isCurrentLevel ? "20vw" : "12vw"};
+  min-width: 12vw;
   padding-bottom: 0;
+  transition: width 0.2s linear;
 
   &:last-child {
     border-right: none;
   }
 
   @media screen and (max-width: 1100px) {
-    min-width: 20vw;
-    max-width: 20vw;
+    width: ${props => props.isCurrentLevel ? "30vw" : "15vw"};
   }
 `
 export const Title = styled.span`
@@ -31,10 +31,10 @@ export const OptionsContainer = styled.div`
   border-top: 1px solid #E2E6F1;
   border-right: 1px solid #E2E6F1;
   padding: 1rem 0.8rem;
-  height: 25vh;
+  height: 30vh;
 
-  @media screen and (max-width: 110px) {
-    height: 32vh;
+  @media screen and (max-height: 500px) {
+    height: 40vh;
   }
 `
 export const OptionListContainer = styled.div`

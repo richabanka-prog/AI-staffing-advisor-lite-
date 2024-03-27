@@ -23,7 +23,7 @@ const FilterSelection = ({
   onSelect
 }) => {
   return (
-    <FilterSelectionContainer>
+    <FilterSelectionContainer isCurrentLevel={currentLevel === title}>
       <Title>{`${title} (${count})`}</Title>
       {
         !options?.length && (

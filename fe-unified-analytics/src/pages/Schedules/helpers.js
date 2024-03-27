@@ -7,6 +7,7 @@ import Action from './Action';
 import Loader from '../../components/common/Loader';
 
 import { getFiltersFromQueryString, getReadableCronDescription, searchHierarchyData } from '../../utils/helpers';
+import { getStateFromCronExpression } from '../../components/ScheduleReport/helpers';
 
 export const TITLE_TEXT = "Scheduled Reports"
 export const SUBTITLE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard"
@@ -48,7 +49,7 @@ export const getColumns = ({
     {
       name: "Scheduled",
       accessorFn: (row) => row["crontab"],
-      cellProcessor: (cell) => <TableText>{getReadableCronDescription(cell.getValue())}</TableText>
+      cellProcessor: (cell) => <TableText>{`${getStateFromCronExpression(cell.getValue())?.recurrence.name}. ${getReadableCronDescription(cell.getValue())}`}</TableText>
     },
     {
       name: "Action",

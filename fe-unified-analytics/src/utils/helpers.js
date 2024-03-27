@@ -314,7 +314,7 @@ export const getUserAndOtherAttributes = () => {
 };
 
 export const getReadableCronDescription = (expr) => {
-  return cronstrue.toString(expr);
+  return cronstrue.toString(expr, { use24HourTimeFormat: true });
 }
 
 export const searchHierarchyData = (hierarchy, filters) => {

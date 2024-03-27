@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import {
   ScheduleReportContainer,
@@ -21,10 +22,9 @@ import TextInput from '../common/TextInput';
 import Dropdown from '../common/Dropdown';
 import ErrorMessage from '../common/ErrorMessage';
 
-import { EMAIL_LS_KEY, LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
+import { EMAIL_LS_KEY, LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
 import {
   DAYS,
-  NOTE_TEXT,
   FREQUENCY_OPTIONS,
   TIMINGS,
   DATES,
@@ -34,7 +34,8 @@ import {
   getCronExpressionFromState,
   getStateFromCronExpression,
   MAIN_DB_NOTE_TEXT,
-  REPORTS_NOTE_TEXT
+  REPORTS_NOTE_TEXT,
+  FILTERS_TO_HIDE
 } from './helpers';
 import { getFiltersFromQueryString, searchHierarchyData } from '../../utils/helpers';
 
@@ -48,6 +49,8 @@ const ScheduleReport = ({
   onClose,
   onSubmit
 }) => {
+  let [searchParams, setSearchParams] = useSearchParams()
+
   const [formState, setFormState] = useState({
     name: "",
     selectionText: "",
@@ -65,10 +68,14 @@ const ScheduleReport = ({
   const handleSubmit = () => {
     const email = localStorage.getItem(EMAIL_LS_KEY)
     const lookerUserId = localStorage.getItem(LOOKER_USER_ID_KEY)
+    const currencyRate = Object.fromEntries([...searchParams])?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] || ""
+    const filtersToHideStr = FILTERS_TO_HIDE.reduce((acc, item) => `${acc}&hide_filter=${item}`, "")
+    const finalFilters = { ...selection?.id, currencyRate }
+    const filters_string = `?${new URLSearchParams(finalFilters).toString()}${filtersToHideStr}`
 
     const payload = {
       name: formState.name,
-      ...((!schedule || !!selection) && { filters_string: `?${new URLSearchParams(selection.id).toString()}` }),
+      ...((!schedule || !!selection) && { filters_string }),
       scheduled_plan_destination: [
         {
           type: formState.destination.value,
