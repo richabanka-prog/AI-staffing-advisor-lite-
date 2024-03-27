@@ -20,7 +20,8 @@ import TextInput from '../common/TextInput';
 import Checkbox from '../common/Checkbox';
 import ErrorMessage from '../common/ErrorMessage';
 
-const NOTE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard and all the detailed insights"
+const MAIN_DBNOTE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard."
+const REPORTS_NOTE_TEXT = "This view will be saved with all the filters applied throughout reports."
 
 const CHECKBOX_OPTIONS = [
   {
@@ -29,6 +30,7 @@ const CHECKBOX_OPTIONS = [
 ]
 
 const SaveFilters = ({
+  type = "dashboard",
   title,
   selection,
   filter,
@@ -79,7 +81,7 @@ const SaveFilters = ({
         <Icon name="close" width="14" height="14" style={{ cursor: 'pointer' }} onClick={onClose} />
       </Header>
       <Note>
-        {NOTE_TEXT}
+        {type === "dashboard" ? MAIN_DBNOTE_TEXT : REPORTS_NOTE_TEXT}
       </Note>
       <Body>
         <Inputs>

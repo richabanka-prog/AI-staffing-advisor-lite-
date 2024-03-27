@@ -32,7 +32,9 @@ import {
   DB_FORMAT_OPTIONS,
   REPORT_FORMAT_OPTIONS,
   getCronExpressionFromState,
-  getStateFromCronExpression
+  getStateFromCronExpression,
+  MAIN_DB_NOTE_TEXT,
+  REPORTS_NOTE_TEXT
 } from './helpers';
 import { getFiltersFromQueryString, searchHierarchyData } from '../../utils/helpers';
 
@@ -137,7 +139,7 @@ const ScheduleReport = ({
         <Icon name="close" width="14" height="14" style={{ cursor: 'pointer' }} onClick={onClose} />
       </Header>
       <Note>
-        {NOTE_TEXT}
+        {type === "dashboard" ? MAIN_DB_NOTE_TEXT : REPORTS_NOTE_TEXT}
       </Note>
       <Body>
         <Inputs>

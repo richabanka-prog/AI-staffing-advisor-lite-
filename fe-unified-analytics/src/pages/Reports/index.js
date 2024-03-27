@@ -614,7 +614,7 @@ const Reports = ({
   const handleSchedule = async (payload) => {
     try {
       if (!!payload) {
-        let { once, ...body } = payload
+        let { once, filters_string, ...body } = payload
         const downloadPayload = buildPayloadForDownload(lookFilters, colselections, selectedTab, advancedFilterOptions)
         const queryRes = await createQuery(downloadPayload)
         if (!!queryRes?.data) {
@@ -713,6 +713,7 @@ const Reports = ({
                           text={SAVE_FILTER_OPTIONS[1].name}
                           className="Report__button"
                           onClick={() => {
+                            setSaveFilterOption(SAVE_FILTER_OPTIONS[1])
                             toggleSaveFiltersModal(true);
                           }}
                         />
@@ -1098,6 +1099,7 @@ const Reports = ({
         isSaveFiltersModalOpen && (
           isMobile ? <BottomModal isOpen onClose={() => toggleSaveFiltersModal(false)} style={{ height: "auto" }}>
             <SaveFilters
+              type="reports"
               title={saveFilterOption?.title}
               selection={selection}
               filter={filterToEdit}
@@ -1109,6 +1111,7 @@ const Reports = ({
           </BottomModal> :
             <Modal position="center" className="SaveFilterModal" onClose={() => toggleSaveFiltersModal(false)}>
               <SaveFilters
+                type="reports"
                 title={saveFilterOption?.title}
                 selection={selection}
                 filter={filterToEdit}

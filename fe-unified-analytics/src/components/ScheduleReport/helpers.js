@@ -1,4 +1,5 @@
-export const NOTE_TEXT = "This view will be downloaded with all the filters applied throughout the main dashboard."
+export const MAIN_DB_NOTE_TEXT = "This view will be downloaded with all the filters applied throughout the main dashboard."
+export const REPORTS_NOTE_TEXT = "This view will be downloaded with all the filters applied throughout reports."
 
 export const FREQUENCY_OPTIONS = ["Daily", "Weekly", "Monthly", "Send now"]
 

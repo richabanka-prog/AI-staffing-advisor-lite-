@@ -157,6 +157,7 @@ const Subheader = ({
                     text={SAVE_FILTER_OPTIONS[1].name}
                     className="Subheader__button"
                     onClick={() => {
+                      setSaveFilterOption(SAVE_FILTER_OPTIONS[1])
                       toggleSaveFiltersModal(true);
                     }}
                   />

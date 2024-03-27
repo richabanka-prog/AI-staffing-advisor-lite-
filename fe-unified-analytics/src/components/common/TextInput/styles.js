@@ -21,5 +21,5 @@ export const Field = styled.input`
   outline: none;
   border: 1px solid #ffffff;
   border-radius: 0.3rem;
-  cursor: ${props => props.disabled ? "not-allowed" : "default"}
+  cursor: ${props => props.disabled ? "not-allowed" : "auto"}
 `

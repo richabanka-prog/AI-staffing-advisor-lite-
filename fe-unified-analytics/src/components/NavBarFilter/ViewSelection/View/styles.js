@@ -38,7 +38,7 @@ export const OptionsContainer = styled.div`
   width: 1.2rem;
   border-radius: 0.3rem;
   border: 1px solid #E2E6F1;
-  border-color: ${props => props.selected ? "#d0d5dd" : "intial"};
+  border-color: ${props => props.selected ? "#d0d5dd" : "#E8E8E8"};
   display: flex;
   align-items: center;
   justify-content: center;
