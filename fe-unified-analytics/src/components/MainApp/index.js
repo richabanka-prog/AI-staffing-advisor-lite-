@@ -156,6 +156,7 @@ function MainApp() {
       setDashboards(lookerEmbedData.dashboards);
       setPrimaryCurrency(lookerEmbedData.primaryCurrency.toLowerCase());
       setTimezone(lookerEmbedData.timezone);
+      setKeyValueLocalStorage(TIMEZONE_LS_KEY, lookerEmbedData.timezone)
       setShowPublisherFilter(lookerEmbedData.showPublisherFilter);
       setExchangeVisibility(lookerEmbedData.exchangeVisibility);
       setAdditionalDashboards(lookerEmbedData.additionalDashboards);
