@@ -23,6 +23,7 @@ import Tab from '../../common/Tab';
 import Title from '../../common/Title';
 
 import { REPORTS_TABS } from '../../../constants/ReportsConstants';
+import { DROPDOWN_ENTITY } from '../helper';
 
 const VIEW_TYPES = [
   { name: "All" },
@@ -138,6 +139,7 @@ const NavbarFilterDropdown = ({
                         options={item.options}
                         selected={item.selected}
                         currentLevel={currentLevel}
+                        expandable={item.title !== DROPDOWN_ENTITY.JOB_GROUP}
                         onSelect={item.onSelect}
                       />
                     ))

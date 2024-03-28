@@ -18,6 +18,7 @@ import {
   getCampaignOptions,
   getJobGroupOptions,
   searchHierarchyAndViews,
+  DROPDOWN_ENTITY,
 } from "./helper";
 import {
   DASHBOARD_MAP,
@@ -26,13 +27,6 @@ import {
 } from "../../constants/AppConstants";
 import { searchHierarchyData } from "../../utils/helpers";
 import useDebounce from "../../utils/useDebounce";
-
-const DROPDOWN_ENTITY = {
-  AGENCY: "Accounts",
-  CLIENT: "Clients",
-  CAMPAIGN: "Campaigns",
-  JOB_GROUP: "Job Groups",
-};
 
 const NavBarFilter = ({
   hierarchyData,

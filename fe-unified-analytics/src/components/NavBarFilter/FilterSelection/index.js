@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React from 'react';
 import {
   FilterSelectionContainer,
   Title,
@@ -19,6 +19,7 @@ const FilterSelection = ({
   displayKey = "value",
   valueKey = "id",
   currentLevel,
+  expandable = true,
   selected,
   onSelect
 }) => {
@@ -45,7 +46,11 @@ const FilterSelection = ({
                     isCurrentLevel={currentLevel === title}
                   >
                     <Label>{option[displayKey]}</Label>
-                    <Icon name="arrow-right" style={{ cursor: "pointer" }} />
+                    {
+                      expandable && (
+                        <Icon name="arrow-right" style={{ cursor: "pointer" }} />
+                      )
+                    }
                   </Option>
                 ))
               }

@@ -12,6 +12,13 @@ const CAMPAIGNS = [{ id: "", value: "All Campaigns" }];
 
 const JOB_GROUPS = [{ id: "", value: "All Job Groups" }];
 
+export const DROPDOWN_ENTITY = {
+  AGENCY: "Accounts",
+  CLIENT: "Clients",
+  CAMPAIGN: "Campaigns",
+  JOB_GROUP: "Job Groups",
+};
+
 export const getAgencyOptions = (hierarchyData, exchangeVisibility) => {
   if (!hierarchyData || hierarchyData.length === 0) {
     return AGENCIES;

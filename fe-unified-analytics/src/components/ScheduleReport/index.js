@@ -22,7 +22,7 @@ import TextInput from '../common/TextInput';
 import Dropdown from '../common/Dropdown';
 import ErrorMessage from '../common/ErrorMessage';
 
-import { EMAIL_LS_KEY, LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
+import { EMAIL_LS_KEY, LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY, TIMEZONE_LS_KEY } from '../../constants/AppConstants';
 import {
   DAYS,
   FREQUENCY_OPTIONS,
@@ -38,6 +38,7 @@ import {
   FILTERS_TO_HIDE
 } from './helpers';
 import { getFiltersFromQueryString, searchHierarchyData } from '../../utils/helpers';
+import { getItemFromLocalStorage } from '../../helpers/commonHelper';
 
 const ScheduleReport = ({
   schedule,
@@ -49,7 +50,7 @@ const ScheduleReport = ({
   onClose,
   onSubmit
 }) => {
-  let [searchParams, setSearchParams] = useSearchParams()
+  let [searchParams] = useSearchParams()
 
   const [formState, setFormState] = useState({
     name: "",
@@ -72,9 +73,11 @@ const ScheduleReport = ({
     const filtersToHideStr = FILTERS_TO_HIDE.reduce((acc, item) => `${acc}&hide_filter=${item}`, "")
     const finalFilters = { ...selection?.id, currencyRate }
     const filters_string = `?${new URLSearchParams(finalFilters).toString()}${filtersToHideStr}`
+    const timezone = getItemFromLocalStorage(TIMEZONE_LS_KEY)
 
     const payload = {
       name: formState.name,
+      timezone,
       ...((!schedule || !!selection) && { filters_string }),
       scheduled_plan_destination: [
         {

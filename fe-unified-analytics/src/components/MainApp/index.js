@@ -54,6 +54,7 @@ import {
   USERNAME_LS_KEY,
   MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
   USERNAME_LS_KEY,
+  TIMEZONE_LS_KEY,
 } from "../../constants/AppConstants";
 import { saveLookerAccessToken, getLookerAccessToken } from "../../helpers/authHelper";
 import {
@@ -135,7 +136,6 @@ function MainApp() {
 
   async function getEmbeddedURL(params) {
     try {
-
       const filters = getLookerFilteWithoutDashboardId(params)
       const paramsToPass = {
         ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
