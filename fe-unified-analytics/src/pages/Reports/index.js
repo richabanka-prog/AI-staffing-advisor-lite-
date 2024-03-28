@@ -231,7 +231,7 @@ const Reports = ({
             ...filterToEdit,
             ...payload
           },
-          filterId: filterToEdit.filterId
+          filterId: filterToEdit?.filterId
         });
         alert("View updated successfully");
         toggleSaveFiltersModal(false);
@@ -830,6 +830,7 @@ const Reports = ({
                           text={SAVE_FILTER_OPTIONS[1].name}
                           className="Report__button"
                           onClick={() => {
+                            setSaveFilterOption(SAVE_FILTER_OPTIONS[1])
                             toggleSaveFiltersModal(true);
                           }}
                         />
