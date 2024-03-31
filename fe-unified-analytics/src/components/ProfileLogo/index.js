@@ -188,7 +188,7 @@ const ProfileLogo = ({
     },
     {
       text: "Scheduled reports",
-      // prefixIconRequired: true,
+      prefixIconRequired: true,
       onClick: () => {
         const params = Object.fromEntries([...searchParams]);
         const urlSearchParams = "?" + new URLSearchParams(params).toString();
@@ -198,8 +198,8 @@ const ProfileLogo = ({
         });
         setIsOpen(false)
       },
-      // prefixIconSrc: "logout",
-      // prefixIconAltText: "logout",
+      prefixIconSrc: "scheduledreport",
+      prefixIconAltText: "schedules",
     },
     {
       text: "Logout",

@@ -13,7 +13,7 @@ const CAMPAIGNS = [{ id: "", value: "All Campaigns" }];
 const JOB_GROUPS = [{ id: "", value: "All Job Groups" }];
 
 export const DROPDOWN_ENTITY = {
-  AGENCY: "Accounts",
+  AGENCY: "Instances",
   CLIENT: "Clients",
   CAMPAIGN: "Campaigns",
   JOB_GROUP: "Job Groups",
