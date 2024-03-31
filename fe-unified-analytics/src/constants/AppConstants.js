@@ -12,7 +12,7 @@ import {
   sub,
 } from "date-fns";
 
-export const UA_PRODUCT_ID = "unifiedanalytics"
+export const UA_PRODUCT_ID = "UNIFIED_ANALYTICS"
 
 export const STRING_SEPARATOR = "$$$"
 export const API_CACHE_STALE_TIME = 30000
