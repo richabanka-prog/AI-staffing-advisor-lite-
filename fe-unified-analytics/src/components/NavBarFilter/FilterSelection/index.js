@@ -25,7 +25,7 @@ const FilterSelection = ({
 }) => {
   return (
     <FilterSelectionContainer isCurrentLevel={currentLevel === title}>
-      <Title>{`${title} (${count})`}</Title>
+      <Title>{`${title} ${count !== 0 ? `(${count})` : ""}`}</Title>
       {
         !options?.length && (
           <EmptyContainer>
