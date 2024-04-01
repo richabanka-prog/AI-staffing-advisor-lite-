@@ -10,6 +10,8 @@ import {
 
 export const removeItemFromLocalStorage = (key) => localStorage.removeItem(key);
 
+export const getItemFromLocalStorage = (key) => localStorage.getItem(key)
+
 export const setKeyValueLocalStorage = (key, value) =>
   localStorage.setItem(key, value);
 

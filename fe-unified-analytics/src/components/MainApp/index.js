@@ -14,6 +14,8 @@ import {
   fetchLookerEmbededURL,
   fetchLookerAccessToken,
   removeItemFromLocalStorage,
+  getItemFromLocalStorage,
+  setKeyValueLocalStorage,
 } from "../../helpers/commonHelper";
 
 import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
@@ -39,6 +41,8 @@ import {
   EXCHANGE_VISIBILITY,
   DEVICE_SIZES_PX,
   DASHBOARD_MAP,
+  LOOKER_USER_ID_KEY,
+  USERNAME_LS_KEY,
 } from "../../constants/AppConstants";
 import { saveLookerAccessToken, getLookerAccessToken } from "../../helpers/authHelper";
 import {
@@ -96,6 +100,15 @@ function MainApp() {
       if (!!lookerAccessToken?.authToken) {
         saveLookerAccessToken(lookerAccessToken.authToken)
       }
+      if (!!lookerAccessToken?.userId) {
+        setKeyValueLocalStorage(LOOKER_USER_ID_KEY, lookerAccessToken.userId)
+      }
+      if (!!lookerAccessToken?.userName) {
+        setKeyValueLocalStorage(USERNAME_LS_KEY, lookerAccessToken.userName)
+        setUsername(lookerAccessToken.userName)
+      }
+    } else if (getItemFromLocalStorage(USERNAME_LS_KEY)) {
+      setUsername(getItemFromLocalStorage(USERNAME_LS_KEY))
     }
   }
 
@@ -129,15 +142,6 @@ function MainApp() {
   async function getHierarchyData() {
     const hierarchyData = await fetchHierarchyData();
     setHierarchyData(hierarchyData);
-  }
-
-  const saveUsername = () => {
-    const token = localStorage.getItem("accessToken");
-    let username = ""
-    if (token) {
-      username = JSON.parse(atob(token.split(".")[1]))?.name;
-    }
-    setUsername(username)
   }
 
   async function getEntityCount({
@@ -207,7 +211,7 @@ function MainApp() {
       try {
         const params = Object.fromEntries([...searchParams]);
         await handleFetchAndSaveAccessToken();
-        saveUsername();
+        // saveUsername();
         await fetchAndSaveLookerAccessToken()
         await getEmbeddedURL(params);
         toggleDataLoaded(true);
@@ -251,11 +255,21 @@ function MainApp() {
   }, [agencyId, clientId, campaignId, jobGroupId, hierarchyData]);
 
   useEffect(() => {
+    if (!dashboards) return
     const params = Object.fromEntries([...searchParams]);
     console.log("Search params in main app", params)
     if (!params[LOOKER_FILTER_KEYS.DASHBOARD_ID]) {
       params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[DASHBOARD_MAP.client].id;
     }
+    const isCorrectDbInParams = Object.values(dashboards).map(item => item.id).includes(params[LOOKER_FILTER_KEYS.DASHBOARD_ID])
+    if (!isCorrectDbInParams) {
+      setSearchParams({
+        ...params,
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.client].id
+      })
+      return
+    }
+
     setLookerFilter({
       ...LOOKER_FILTER_INITIAL_VALUES,
       ...params

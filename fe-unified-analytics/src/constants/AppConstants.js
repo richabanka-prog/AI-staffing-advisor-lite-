@@ -23,6 +23,10 @@ export const HOME_DASHBOARD_VIEW = "view_combined_event"
 
 export const UNIFIED_ANALYTICS_FEEDBACK_EMAIL = "feedback_ua@joveo.com"
 
+export const LOOKER_USER_ID_KEY = "lookerUserId"
+export const EMAIL_LS_KEY = "email"
+export const USERNAME_LS_KEY = "username"
+
 export const formatDate = (date, type) => {
   const month =
     date.getMonth() + 1 <= 9 ? `0${date.getMonth() + 1}` : date.getMonth() + 1;
