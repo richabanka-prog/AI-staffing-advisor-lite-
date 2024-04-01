@@ -20,7 +20,7 @@ export const getAccessToken = (payload) => {
 };
 
 export const getLookerEmbeddedURL = (params) => {
-  return unifiedAnalyticsClient.get("/sso/embedded-url", {
+  return unifiedAnalyticsClient.get("/sso/embed-url", {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
       embedDomain: window.location.origin,
@@ -30,7 +30,7 @@ export const getLookerEmbeddedURL = (params) => {
 };
 
 export const getLookerAccessToken = () => {
-  return unifiedAnalyticsClient.get("/token", {
+  return unifiedAnalyticsClient.get("/user", {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
@@ -44,14 +44,6 @@ export const getHierarchyData = () => {
     },
   });
 };
-
-export const getAdditionalDashboards = () => {
-  return unifiedAnalyticsClient.get("/additional-dashboards", {
-    headers: {
-      accessToken: localStorage.getItem("accessToken"),
-    },
-  })
-}
 
 export const getEntityCount = (payload, pageType) => {
   return fnaDashboardClient.post(
