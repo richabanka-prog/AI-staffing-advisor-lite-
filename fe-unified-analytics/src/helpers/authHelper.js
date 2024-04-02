@@ -15,7 +15,6 @@ const getAccountAppUrl = () => {
 };
 
 const cleanUpCookies = () => {
-  if (window["safari"] !== undefined) {
     document.cookie = `refreshToken=; expires=${new Date(
       0
     ).toUTCString()};  domain=joveo.com`;
@@ -25,7 +24,6 @@ const cleanUpCookies = () => {
     document.cookie = `identityProvider=; expires=${new Date(
       0
     ).toUTCString()};  domain=joveo.com`;
-  }
 };
 
 const getCookie = (cname) => {
@@ -106,5 +104,6 @@ export const setLocalStorageFromCookies = () => {
   if (identityProvider) {
     localStorage.setItem("identityProvider", identityProvider);
   }
+  cleanUpCookies();
   console.log("details from cookies", refreshToken, email, identityProvider);
 };
