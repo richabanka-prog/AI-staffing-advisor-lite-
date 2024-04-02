@@ -261,7 +261,11 @@ function MainApp() {
     if (!params[LOOKER_FILTER_KEYS.DASHBOARD_ID]) {
       params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[DASHBOARD_MAP.client].id;
     }
-    const isCorrectDbInParams = Object.values(dashboards).map(item => item.id).includes(params[LOOKER_FILTER_KEYS.DASHBOARD_ID])
+    let dbs = Object.values(dashboards).map(item => item.id)
+    if (!!additionalDashboards?.length) {
+      dbs.push(...additionalDashboards.map(item => item.id))
+    }
+    const isCorrectDbInParams = dbs.includes(params[LOOKER_FILTER_KEYS.DASHBOARD_ID])
     if (!isCorrectDbInParams) {
       setSearchParams({
         ...params,
@@ -278,7 +282,7 @@ function MainApp() {
       ...LOOKER_FILTER_INITIAL_VALUES,
       ...params
     });
-  }, [searchParams, dashboards]);
+  }, [searchParams, dashboards, additionalDashboards]);
 
   useEffect(() => {
     window.onmessage = (event) => {
