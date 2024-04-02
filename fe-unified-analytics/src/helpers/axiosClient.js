@@ -5,6 +5,7 @@ import {
   refreshAndRefetchAccessToken,
   saveLookerAccessToken,
 } from "./authHelper";
+import { getItemFromLocalStorage } from "./commonHelper";
 
 const REFRESH_TOKEN = "refreshToken";
 const ACCESS_TOKEN = "accessToken";
@@ -92,6 +93,12 @@ unifiedAnalyticsClient.interceptors.response.use(
   (error) => {
     if (error.response && error.response.status === 401) {
       refreshAndRefetchAccessToken();
+    }
+    if (error.response && error.response.status === 500) {
+      const token = getItemFromLocalStorage("accessToken")
+      if (!!token && token?.length > 3000) {
+        logoutAndInvalidate();
+      }
     }
     return Promise.reject(error);
   }
