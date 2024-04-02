@@ -15,15 +15,17 @@ const getAccountAppUrl = () => {
 };
 
 const cleanUpCookies = () => {
-    document.cookie = `refreshToken=; expires=${new Date(
-      0
-    ).toUTCString()};  domain=joveo.com`;
-    document.cookie = `email=; expires=${new Date(
-      0
-    ).toUTCString()};  domain=joveo.com`;
-    document.cookie = `identityProvider=; expires=${new Date(
-      0
-    ).toUTCString()};  domain=joveo.com`;
+  // if (window["safari"] !== undefined) {
+  document.cookie = `refreshToken=; expires=${new Date(
+    0
+  ).toUTCString()};  domain=joveo.com`;
+  document.cookie = `email=; expires=${new Date(
+    0
+  ).toUTCString()};  domain=joveo.com`;
+  document.cookie = `identityProvider=; expires=${new Date(
+    0
+  ).toUTCString()};  domain=joveo.com`;
+  // }
 };
 
 const getCookie = (cname) => {
@@ -106,4 +108,5 @@ export const setLocalStorageFromCookies = () => {
   }
   cleanUpCookies();
   console.log("details from cookies", refreshToken, email, identityProvider);
+  cleanUpCookies()
 };
