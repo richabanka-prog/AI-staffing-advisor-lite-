@@ -153,7 +153,7 @@ lookerApiClient.interceptors.response.use(
     const { response, config } = error;
     if (response.status === 401) {
       return axios
-        .get("/unified-analytics/v1/token", {
+        .get("/unified-analytics/v1/user", {
           headers: { accessToken: localStorage.getItem("accessToken") },
         })
         .then((tokenRes) => {

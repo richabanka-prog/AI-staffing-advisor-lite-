@@ -20,7 +20,7 @@ const queryClient = new QueryClient({
 const SentryRoutes = Sentry.withSentryReactRouterV6Routing(Routes);
 
 function App() {
-  
+
   return (
     <QueryClientProvider client={queryClient}>
       <AuthenticatedRoute>

@@ -1,3 +1,4 @@
+import { UA_PRODUCT_ID } from "../constants/AppConstants";
 import Mixpanel from "../services/MixPanel";
 import { LOOKER_ACCESS_TOKEN } from "./axiosClient";
 import { removeItemFromLocalStorage } from "./commonHelper";
@@ -46,7 +47,7 @@ const getCookie = (cname) => {
 export const redirectToAccountApp = () => {
   const redirectURL = `${window.location.origin}`;
 
-  const url = `${getAccountAppUrl()}/validate?redirect=${redirectURL}&productId=unifiedanalytics`;
+  const url = `${getAccountAppUrl()}/validate?redirect=${redirectURL}&productId=${UA_PRODUCT_ID}`;
   window.location.href = url;
 };
 
@@ -66,9 +67,8 @@ export const logoutFromUAApp = () => {
 
 export const logoutAndInvalidate = () => {
   cleanUp();
-  const url = `${getAccountAppUrl()}/validate?redirect=${
-    window.location.origin
-  }&productId=unifiedanalytics&invalidate=true`;
+  const url = `${getAccountAppUrl()}/validate?redirect=${window.location.origin
+    }&productId=${UA_PRODUCT_ID}&invalidate=true`;
   window.location.href = url;
 };
 

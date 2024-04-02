@@ -12,7 +12,7 @@ import {
   sub,
 } from "date-fns";
 
-export const UA_PRODUCT_ID = "unifiedanalytics"
+export const UA_PRODUCT_ID = "UNIFIED_ANALYTICS"
 
 export const STRING_SEPARATOR = "$$$"
 export const API_CACHE_STALE_TIME = 30000
@@ -22,6 +22,10 @@ export const JOB_PERFORMANCE_VIEW = "job_performance"
 export const HOME_DASHBOARD_VIEW = "view_combined_event"
 
 export const UNIFIED_ANALYTICS_FEEDBACK_EMAIL = "feedback_ua@joveo.com"
+
+export const LOOKER_USER_ID_KEY = "lookerUserId"
+export const EMAIL_LS_KEY = "email"
+export const USERNAME_LS_KEY = "username"
 
 export const formatDate = (date, type) => {
   const month =
