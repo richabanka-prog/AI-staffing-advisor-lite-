@@ -23,7 +23,6 @@ export const PageNotFoundContainer = styled.div`
   }
 
   .error-description {
-    margin-top: 0.75rem;
     color: #475467;
     font-size: 1rem;
     font-weight: 400;

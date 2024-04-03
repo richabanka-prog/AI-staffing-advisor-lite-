@@ -13,10 +13,10 @@ export const ErrorContainer = styled.div`
     font-size: 2rem;
     font-weight: 600;
     line-height: 4rem;
+    margin-top: 0.75rem;
   }
 
   .error-description {
-    margin-top: 0.75rem;
     color: #475467;
     font-size: 1rem;
     font-weight: 400;
