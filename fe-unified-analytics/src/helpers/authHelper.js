@@ -108,5 +108,4 @@ export const setLocalStorageFromCookies = () => {
   }
   cleanUpCookies();
   console.log("details from cookies", refreshToken, email, identityProvider);
-  cleanUpCookies()
 };
