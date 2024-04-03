@@ -36,10 +36,6 @@ export const SearchHeaderContainer = styled.div`
     cursor: pointer;
   }
 `
-export const HeaderFilterContainer = styled.div`
-  display: flex;
-  gap: 1rem;
-`
 export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
