@@ -1,7 +1,9 @@
 import axios from "axios";
 
 import {
+  cleanupAllCookies,
   logoutAndInvalidate,
+  logoutFromUAApp,
   refreshAndRefetchAccessToken,
   saveLookerAccessToken,
 } from "./authHelper";
@@ -94,6 +96,10 @@ unifiedAnalyticsClient.interceptors.response.use(
     if (error.response && error.response.status === 401) {
       refreshAndRefetchAccessToken();
     }
+    if (error.response && error.response.status === 413) {
+      cleanupAllCookies()
+      logoutFromUAApp()
+    }
     return Promise.reject(error);
   }
 );
@@ -103,6 +109,10 @@ campaignManagementClient.interceptors.response.use(
   (error) => {
     if (error.response && error.response.status === 401) {
       refreshAndRefetchAccessToken();
+    }
+    if (error.response && error.response.status === 413) {
+      cleanupAllCookies()
+      logoutFromUAApp()
     }
     return Promise.reject(error);
   }
@@ -114,6 +124,10 @@ publisherManagementClient.interceptors.response.use(
     if (error.response && error.response.status === 401) {
       refreshAndRefetchAccessToken();
     }
+    if (error.response && error.response.status === 413) {
+      cleanupAllCookies()
+      logoutFromUAApp()
+    }
     return Promise.reject(error);
   }
 );
@@ -123,6 +137,10 @@ fnaDashboardClient.interceptors.response.use(
   (error) => {
     if (error.response && error.response.status === 401) {
       refreshAndRefetchAccessToken();
+    }
+    if (error.response && error.response.status === 413) {
+      cleanupAllCookies()
+      logoutFromUAApp()
     }
     return Promise.reject(error);
   }
@@ -134,6 +152,10 @@ jobsClient.interceptors.response.use(
     if (error.response && error.response.status === 401) {
       refreshAndRefetchAccessToken();
     }
+    if (error.response && error.response.status === 413) {
+      cleanupAllCookies()
+      logoutFromUAApp()
+    }
     return Promise.reject(error);
   }
 );
@@ -143,6 +165,10 @@ viewsClient.interceptors.response.use(
   (error) => {
     if (error.response && error.response.status === 401) {
       refreshAndRefetchAccessToken();
+    }
+    if (error.response && error.response.status === 413) {
+      cleanupAllCookies()
+      logoutFromUAApp()
     }
     return Promise.reject(error);
   }

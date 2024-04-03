@@ -14,19 +14,30 @@ const getAccountAppUrl = () => {
     : window.location.origin.replace("analytics", "accounts");
 };
 
-const cleanUpCookies = () => {
-  // if (window["safari"] !== undefined) {
-  document.cookie = `refreshToken=; expires=${new Date(
-    0
-  ).toUTCString()};  domain=joveo.com`;
-  document.cookie = `email=; expires=${new Date(
-    0
-  ).toUTCString()};  domain=joveo.com`;
-  document.cookie = `identityProvider=; expires=${new Date(
-    0
-  ).toUTCString()};  domain=joveo.com`;
-  // }
+const cleanUpUACookies = () => {
+  if (window["safari"] !== undefined) {
+    document.cookie = `refreshToken=; expires=${new Date(
+      0
+    ).toUTCString()};  domain=joveo.com`;
+    document.cookie = `email=; expires=${new Date(
+      0
+    ).toUTCString()};  domain=joveo.com`;
+    document.cookie = `identityProvider=; expires=${new Date(
+      0
+    ).toUTCString()};  domain=joveo.com`;
+  }
 };
+
+export const cleanupAllCookies = () => {
+  const cookies = document.cookie.split(";");
+  console.log("cookies before cleanup", cookies)
+  cookies.forEach(cookie => {
+    const eqPos = cookie.indexOf("=");
+    const name = eqPos > -1 ? cookie.substr(0, eqPos) : cookie;
+    document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+  })
+  console.log("cookies after cleanup", document.cookie)
+}
 
 const getCookie = (cname) => {
   const name = cname + "=";
@@ -52,7 +63,7 @@ export const redirectToAccountApp = () => {
 };
 
 export const cleanUp = () => {
-  cleanUpCookies();
+  cleanUpUACookies();
   removeItemFromLocalStorage("accessToken");
   removeItemFromLocalStorage("email");
   removeItemFromLocalStorage("refreshToken");
@@ -106,6 +117,6 @@ export const setLocalStorageFromCookies = () => {
   if (identityProvider) {
     localStorage.setItem("identityProvider", identityProvider);
   }
-  cleanUpCookies();
+  cleanUpUACookies();
   console.log("details from cookies", refreshToken, email, identityProvider);
 };
