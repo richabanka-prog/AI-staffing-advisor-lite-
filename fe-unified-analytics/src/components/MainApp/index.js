@@ -511,14 +511,14 @@ function MainApp() {
   }, [currentDashboardId, dashboards]);
 
   const isNavbarFilterVisible = useMemo(() => {
-    if (!dashboards || !hierarchyData) {
+    if (!dashboards || !hierarchyData || !embedURL) {
       return false;
     }
     if (!!hierarchyData && isCurrentDashboardUADashboard) {
       return true;
     }
     return false;
-  }, [dashboards, hierarchyData, isCurrentDashboardUADashboard]);
+  }, [dashboards, hierarchyData, isCurrentDashboardUADashboard, embedURL]);
 
   const handleUpdateDashboard = (dashboardId) => {
     const params = new URLSearchParams(searchParams);

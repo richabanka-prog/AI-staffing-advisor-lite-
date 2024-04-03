@@ -17,22 +17,22 @@ export const PageNotFoundContainer = styled.div`
 
   .page-not-found {
     color: #101828;
-    font-size: 4rem;
+    font-size: 2rem;
     font-weight: 600;
-    line-height: 4.5rem;
+    line-height: 4rem;
   }
 
   .error-description {
     margin-top: 0.75rem;
     color: #475467;
-    font-size: 1.3rem;
+    font-size: 1rem;
     font-weight: 400;
     max-width: 736px;
-    line-height: 2rem;
+    line-height: 1.5rem;
   }
 
   .buttons-container {
-    margin-top: 3.5rem;
+    margin-top: 2rem;
 
     .homepage-button {
       color: #ffffff;
@@ -40,10 +40,10 @@ export const PageNotFoundContainer = styled.div`
       border: 1px solid #283593;
       box-shadow: 0px 1px 2px rgba(16, 24, 40, 0.05);
       border-radius: 0.5rem;
-      padding: 1rem 2rem;
-      font-weight: 600;
-      font-size: 1.1rem;
-      line-height: 1.75rem;
+      padding: 0.8rem 1.1rem;
+      font-weight: 500;
+      font-size: 1rem;
+      line-height: 1.5rem;
       margin-left: 0.75rem;
       cursor: pointer;
     }
@@ -59,8 +59,8 @@ export const PageNotFoundContainer = styled.div`
 
     .error-description {
       margin-top: 0;
-      font-size: 1.1rem;
-      max-width: auto;
+      font-size: 1rem;
+      max-width: 60vw;
     }
 
     .buttons-container {
@@ -75,4 +75,7 @@ export const PageNotFoundContainer = styled.div`
 
 export const ContentContainer = styled.div`
   padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 `;
