@@ -1,11 +1,19 @@
 import React, { useEffect, useState, useRef, useMemo, useCallback } from "react";
-import { useSearchParams, Route, Routes, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { useSearchParams, Route, Routes, Outlet, useLocation, useNavigate, Navigate } from "react-router-dom";
+
+import {
+  Wrapper,
+  MainAppContainer,
+  EmptyContainer,
+  ContentContainer
+} from "./styles";
 
 import NavBar from "../NavBar";
 import MainContent from "../MainContent";
 import Loader from "../common/Loader";
 import Sidebar from "../Sidebar"
 import Reports from "../../pages/Reports";
+import ErrorPage from "../../pages/Error";
 
 import {
   handleFetchAndSaveAccessToken,
@@ -19,13 +27,6 @@ import {
 } from "../../helpers/commonHelper";
 
 import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
-
-import {
-  Wrapper,
-  MainAppContainer,
-  EmptyContainer,
-  ContentContainer
-} from "./styles";
 
 import {
   getEntityCountPayload,
@@ -209,9 +210,9 @@ function MainApp() {
   useEffect(() => {
     const fetchData = async () => {
       try {
+        toggleDataLoaded(false);
         const params = Object.fromEntries([...searchParams]);
         await handleFetchAndSaveAccessToken();
-        // saveUsername();
         await fetchAndSaveLookerAccessToken()
         await getEmbeddedURL(params);
         toggleDataLoaded(true);
@@ -223,7 +224,6 @@ function MainApp() {
     };
     if (!hierarchyData) {
       fetchData();
-      toggleDataLoaded(true);
     }
   }, []);
 
@@ -558,6 +558,9 @@ function MainApp() {
               hierarchyData={hierarchyData}
               embedUrl={embedURL}
             />} />
+            <Route path="/error" element={
+              <ErrorPage />
+            } />
             <Route path="/*" exact element={<MainContent
               embedURL={embedURL}
               lookerFilter={lookerFilter}
@@ -583,7 +586,12 @@ function MainApp() {
             )
           }
           {
-            !!isDataLoaded && (
+            (!!isDataLoaded && !embedURL) && (
+              <Navigate to="/error" replace={true} />
+            )
+          }
+          {
+            (!!isDataLoaded && !!embedURL) && (
               <Outlet />
             )
           }
