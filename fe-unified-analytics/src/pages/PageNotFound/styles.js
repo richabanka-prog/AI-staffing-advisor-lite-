@@ -31,7 +31,7 @@ export const PageNotFoundContainer = styled.div`
   }
 
   .buttons-container {
-    margin-top: 2rem;
+    margin-top: 1.8rem;
 
     .homepage-button {
       color: #ffffff;
@@ -52,8 +52,8 @@ export const PageNotFoundContainer = styled.div`
     .page-not-found {
       font-size: 1.5rem;
       line-height: 2.5rem;
-      margin-top: 1rem;
-      margin-bottom: 1rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
     }
 
     .error-description {
@@ -67,7 +67,7 @@ export const PageNotFoundContainer = styled.div`
     }
 
     .error-text {
-      margin-top: 1rem;
+      margin-top: 2rem;
     }
   }
 `;

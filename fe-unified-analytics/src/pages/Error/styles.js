@@ -47,7 +47,7 @@ export const ErrorContainer = styled.div`
     .page-not-found {
       font-size: 1.5rem;
       line-height: 2.5rem;
-      margin-top: 1rem;
+      margin-top: 1.2rem;
       margin-bottom: 1rem;
     }
 
