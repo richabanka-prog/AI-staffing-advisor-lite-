@@ -53,7 +53,6 @@ import {
   LOOKER_USER_ID_KEY,
   USERNAME_LS_KEY,
   MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
-  USERNAME_LS_KEY,
   TIMEZONE_LS_KEY,
 } from "../../constants/AppConstants";
 import { saveLookerAccessToken, getLookerAccessToken } from "../../helpers/authHelper";
