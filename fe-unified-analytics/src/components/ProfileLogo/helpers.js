@@ -1,14 +1,18 @@
-import {
-  CURRENCY_KEYS,
-  CURRENCY_KEY_TO_SIGN_MAP,
-  LOOKER_FILTER_KEYS,
-} from "../../constants/AppConstants";
-import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
-
 import Icon from "../common/Icon";
 import Switch from "../common/Switch";
 
 import { JAXItemContainer, JAXItemText } from "./styles";
+
+import {
+  CURRENCY_KEYS,
+  CURRENCY_KEY_TO_SIGN_MAP,
+  EXCHANGE_VISIBILITY,
+  LOOKER_FILTER_KEYS,
+} from "../../constants/AppConstants";
+import { SCHEDULES_ROUTE } from "../../constants/AppRoutes";
+import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
+
+
 
 const CURRENCY_ICON_MAP = {
   [CURRENCY_KEYS.DOLLAR]: "dollar",
@@ -135,7 +139,10 @@ export const getMenuItems = ({
   handleLogout,
   isJaxSet,
   exchangeVisibility,
-  handleJAXExchange
+  searchParams,
+  handleJAXExchange,
+  navigate,
+  setIsOpen
 }) => (
   [
     {
@@ -176,11 +183,26 @@ export const getMenuItems = ({
       isDisabled:
         !getCurrencySubmenuList(lookerFilter, primaryCurrency, supportedCurrencies, handleUpdateCurrency) || getCurrencySubmenuList(lookerFilter, primaryCurrency, supportedCurrencies, handleUpdateCurrency).length <= 1,
     },
-    {
+    ...(exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) ? [{
       element: () => {
         console.log({ isJaxSet, handleJAXExchange })
         return getExchangeVisibility(isJaxSet, handleJAXExchange)
       }
+    }] : [],
+    {
+      text: "Scheduled reports",
+      prefixIconRequired: true,
+      onClick: () => {
+        const params = Object.fromEntries([...searchParams]);
+        const urlSearchParams = "?" + new URLSearchParams(params).toString();
+        navigate({
+          pathname: SCHEDULES_ROUTE,
+          search: urlSearchParams,
+        });
+        setIsOpen(false)
+      },
+      prefixIconSrc: "scheduledreport",
+      prefixIconAltText: "schedules",
     },
     {
       text: "Logout",

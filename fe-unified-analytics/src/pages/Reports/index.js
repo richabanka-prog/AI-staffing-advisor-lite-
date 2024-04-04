@@ -282,7 +282,6 @@ const Reports = ({
   };
 
   const handleColumnSelection = (columns) => {
-    console.log({ columns })
     setColumnSelections(columns)
     toggleColumnSelection(false)
   }

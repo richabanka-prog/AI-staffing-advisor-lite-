@@ -106,10 +106,6 @@ export const getLookerFilteWithoutDashboardId = (filters) => {
   return filtersCopy;
 };
 
-export const doesGlobalFiltersExist = (filters) => {
-  return GLOBAL_FILTERS.some(item => !!filters[item])
-}
-
 export const doesFilterExistForParams = (filters, params, location) => {
   const reports = REPORTS_TABS.map(item => item.title)
   const analyticsViews = filters.filter(item => !reports.includes(item.dashboardId))

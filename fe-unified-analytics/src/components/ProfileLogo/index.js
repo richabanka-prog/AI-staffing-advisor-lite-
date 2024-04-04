@@ -1,12 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-
-import DropdownMenuItem from "../common/DropdownMenuItem";
-
-import {
-  CURRENCY_KEYS,
-  LOOKER_FILTER_KEYS,
-} from "../../constants/AppConstants";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import {
   DropdownButton,
@@ -18,11 +11,18 @@ import {
   Separator,
 } from "./styles";
 
+import DropdownMenuItem from "../common/DropdownMenuItem";
+
+import {
+  CURRENCY_KEYS,
+  EXCHANGE_VISIBILITY_VALUES,
+  LOOKER_FILTER_KEYS,
+} from "../../constants/AppConstants";
+
 import {
   getAvatarText,
   getMenuItems,
 } from "./helpers";
-
 import { logoutAndInvalidate } from "../../helpers/authHelper";
 import useOnClickOutside from "../../utils/useOnClickOutside";
 
@@ -34,6 +34,8 @@ const ProfileLogo = ({
   exchangeVisibility
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate()
+
   const [isOpen, setIsOpen] = useState(false);
   const [isInitCurrencySet, toggleInitCurrencySet] = useState(false);
   const [isExchangeSet, toggleExchange] = useState(false)
@@ -60,12 +62,17 @@ const ProfileLogo = ({
   };
 
   const handleJAXExchange = () => {
-    console.log("in set")
-    toggleExchange(!isExchangeSet)
+    const toSet = !isExchangeSet
+    const jaxValue = toSet ? EXCHANGE_VISIBILITY_VALUES.OPEN : EXCHANGE_VISIBILITY_VALUES.CLOSE
+    toggleExchange(toSet)
+    setSearchParams({
+      ...Object.fromEntries([...searchParams]),
+      [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: jaxValue,
+    });
   }
 
   const MENU_ITEMS = getMenuItems({
-    lookerFilter, primaryCurrency, supportedCurrencies, handleLogout, handleUpdateCurrency, exchangeVisibility, isJaxSet: isExchangeSet, handleJAXExchange
+    lookerFilter, primaryCurrency, supportedCurrencies, handleLogout, handleUpdateCurrency, exchangeVisibility, isJaxSet: isExchangeSet, handleJAXExchange, searchParams, navigate, setIsOpen
   })
 
   useEffect(() => {

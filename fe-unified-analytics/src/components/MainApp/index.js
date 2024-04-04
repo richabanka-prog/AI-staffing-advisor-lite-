@@ -35,10 +35,7 @@ import {
   JOB_OPTIONS,
   getLookerFilteWithoutDashboardId,
   hasGlobalFiltersChanged,
-  hasFilterChanged,
-  hasFilterBeenApplied,
   doesFilterExistForParams,
-  doesGlobalFiltersExist,
   processHierarchyData,
   hasFilterBeenChangedOrApplied,
   hasFilterLevelChanged,
@@ -56,9 +53,7 @@ import {
   TIMEZONE_LS_KEY,
 } from "../../constants/AppConstants";
 import { saveLookerAccessToken, getLookerAccessToken } from "../../helpers/authHelper";
-import {
-  useFetchCIFFields
-} from "../../api/reports";
+import { useFetchCIFFields } from "../../api/reports";
 import HamburgerMenu from "../common/HamburgerMenu";
 import { useFetchFilters } from "../../api/filters";
 import { filterApiUtil } from "../NavBar/helpers";
