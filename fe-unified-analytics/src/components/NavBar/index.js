@@ -106,6 +106,7 @@ const NavBar = ({
             username={username}
             lookerFilter={lookerFilter}
             supportedCurrencies={supportedCurrencies}
+            exchangeVisibility={exchangeVisibility}
             primaryCurrency={primaryCurrency}
             timezone={timezone}
           />
