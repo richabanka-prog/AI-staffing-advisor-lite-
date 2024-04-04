@@ -65,12 +65,12 @@ import Mixpanel from "../../services/MixPanel";
 import mixpanel from "mixpanel-browser";
 import { getAdvancedFiltersFromFilters } from "../../pages/Programmatic/helpers";
 import { toFilterExpression } from "../../utils/helpers"
-import { getUserAndOtherAttributes } from "../../utils/helpers";
-import { CAREER_SITE_ROUTE, CRM_ROUTE, CRM_ROUTE_IDENTIFIER, MARKET_INSIGHTS_ROUTE, UNIFIED_VIEW_ROUTE } from "../../constants/AppRoutes";
+import { CAREER_SITE_ROUTE, CRM_ROUTE_IDENTIFIER, MARKET_INSIGHTS_ROUTE, UNIFIED_VIEW_ROUTE } from "../../constants/AppRoutes";
 import MarketInsights from "../../pages/MarketInsights";
 import CareerSite from "../../pages/CareerSite";
 import CRM from "../../pages/CRM";
 import UnifiedView from "../../pages/UnifiedView";
+import { getUserAndOtherAttributes } from "../../utils/helpers";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -229,13 +229,13 @@ function MainApp() {
       setShowPublisherFilter(lookerEmbedData.showPublisherFilter);
       setExchangeVisibility(lookerEmbedData.exchangeVisibility);
       setAdditionalDashboards(lookerEmbedData.additionalDashboards);
-      if (lookerEmbedData?.showMarketInsights){
+      if (lookerEmbedData?.showMarketInsights) {
         localStorage.setItem(LOCAL_STORAGE_KEY.SHOW_MARKET_INSIGHTS, JSON.stringify(lookerEmbedData?.showMarketInsights))
       }
-      if (lookerEmbedData?.dashboards?.marketInsights?.id){
+      if (lookerEmbedData?.dashboards?.marketInsights?.id) {
         localStorage.setItem(LOCAL_STORAGE_KEY.MARKET_INSIGHTS_DASHBOARD_ID, JSON.stringify(lookerEmbedData?.dashboards?.marketInsights?.id));
       }
-      if (lookerEmbedData?.dashboards?.crm?.id){
+      if (lookerEmbedData?.dashboards?.crm?.id) {
         localStorage.setItem(LOCAL_STORAGE_KEY.CRM_DASHBOARD_ID, JSON.stringify(lookerEmbedData?.dashboards?.crm?.id));
       }
     } catch (e) {
@@ -444,7 +444,7 @@ function MainApp() {
     const params = Object.fromEntries([...searchParams]);
     console.log("Search params in main app", params)
     if (!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && !!dashboards) {
-      params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = (window.location.pathname === MARKET_INSIGHTS_ROUTE || window.location.pathname === CRM_ROUTE ) ?  "" :  dashboards?.[DASHBOARD_MAP.client]?.id;
+      params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = (window.location.pathname === MARKET_INSIGHTS_ROUTE || window.location.pathname === CRM_ROUTE) ? "" : dashboards?.[DASHBOARD_MAP.client]?.id;
       setSearchParams(params)
       return
     }
@@ -716,12 +716,12 @@ function MainApp() {
       id: getCurrentUADashboardId(),
       iconName:
         currentDashboardId === getCurrentUADashboardId() &&
-          !window.location.pathname.includes("reports") &&  !window.location.pathname.includes("market-insights")
+          !window.location.pathname.includes("reports") && !window.location.pathname.includes("market-insights")
           ? "main-dashboard-hamburger-active"
           : "main-dashboard-hamburger-inactive",
       isActive:
         currentDashboardId === getCurrentUADashboardId() &&
-        !window.location.pathname.includes("reports") &&  !window.location.pathname.includes("market-insights"),
+        !window.location.pathname.includes("reports") && !window.location.pathname.includes("market-insights"),
       iconStyle: {
         width: "19px",
         height: "19px",
