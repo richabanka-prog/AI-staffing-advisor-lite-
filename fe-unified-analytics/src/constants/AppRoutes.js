@@ -15,3 +15,5 @@ export const DETAILED_INSIGHTS_ROUTE = "/detailed-insights"
 export const JOB_QUALITY_ROUTE = "/job-quality"
 export const JOBS_BREAKDOWN_ROUTE = "/jobs-breakdown"
 export const SCHEDULES_ROUTE = "/schedules"
+export const MARKET_INSIGHTS_ROUTE_IDENTIFIER = "market-insights"
+export const MARKET_INSIGHTS_ROUTE = `/${MARKET_INSIGHTS_ROUTE_IDENTIFIER}`

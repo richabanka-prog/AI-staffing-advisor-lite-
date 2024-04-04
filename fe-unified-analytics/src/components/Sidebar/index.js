@@ -13,7 +13,7 @@ import {
 
 import NavButton from "../common/NavButton";
 
-import { REPORTS_ROUTE } from "../../constants/AppRoutes";
+import { MARKET_INSIGHTS_ROUTE, MARKET_INSIGHTS_ROUTE_IDENTIFIER, REPORTS_ROUTE } from "../../constants/AppRoutes";
 import { Icon } from "../common";
 
 const Sidebar = ({ dashboardList, updateDashboard }) => {
@@ -109,6 +109,18 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
           activeImg="report-active-v1"
           title="Reports"
           active={location.pathname.includes(REPORTS_ROUTE)}
+          onClick={() => { }}
+        />
+      </Link>
+      <Link
+        to={{ pathname: MARKET_INSIGHTS_ROUTE, search: queryParams }}
+        style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}
+      >
+        <NavButton
+          img="report"
+          activeImg="report-active-v1"
+          title="Market insights"
+          active={location.pathname.includes(MARKET_INSIGHTS_ROUTE_IDENTIFIER)}
           onClick={() => { }}
         />
       </Link>
