@@ -154,13 +154,17 @@ function Analytics({
       setViewMoreDb(null);
       toggleDialog(false);
       toggleJobDialog(false);
-      // setJobGroupDetails(null);
+      if (window.innerWidth > DEVICE_SIZES_PX.MOBILE) {
+        setJobGroupDetails(null);
+      }
     };
   }, []);
 
   useEffect(() => {
     if (!!jobGroupDetails && window.innerWidth > DEVICE_SIZES_PX.MOBILE) {
       toggleJobDialog(true);
+    } else if (window.innerWidth > DEVICE_SIZES_PX.MOBILE) {
+      toggleJobDialog(false);
     }
   }, [jobGroupDetails]);
 

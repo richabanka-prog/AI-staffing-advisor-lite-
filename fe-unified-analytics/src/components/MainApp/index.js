@@ -409,7 +409,8 @@ function MainApp() {
               }
               setJobGroupDetails({ ...jgDetails })
               if (window.innerWidth < DEVICE_SIZES_PX.MOBILE) {
-                navigate("jobs-breakdown", {
+                navigate({
+                  pathname: "jobs-breakdown",
                   search: urlSearchParams,
                   state: jgDetails
                 });
