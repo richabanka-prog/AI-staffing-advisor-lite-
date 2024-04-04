@@ -1,7 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
-import Logo from "../common/Logo"
+import Logo from "../../components/common/Logo"
 
 import { PageNotFoundContainer, ContentContainer } from "./styles";
 

@@ -1,11 +1,19 @@
 import React, { useEffect, useState, useRef, useMemo, useCallback } from "react";
 import { useSearchParams, Route, Routes, Outlet, useLocation, useNavigate } from "react-router-dom";
 
+import {
+  Wrapper,
+  MainAppContainer,
+  EmptyContainer,
+  ContentContainer
+} from "./styles";
+
 import NavBar from "../NavBar";
 import MainContent from "../MainContent";
 import Loader from "../common/Loader";
 import Sidebar from "../Sidebar"
 import Reports from "../../pages/Reports";
+import ErrorPage from "../../pages/Error";
 
 import {
   handleFetchAndSaveAccessToken,
@@ -19,13 +27,6 @@ import {
 } from "../../helpers/commonHelper";
 
 import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
-
-import {
-  Wrapper,
-  MainAppContainer,
-  EmptyContainer,
-  ContentContainer
-} from "./styles";
 
 import {
   getEntityCountPayload,
@@ -113,30 +114,36 @@ function MainApp() {
   }
 
   async function getEmbeddedURL(params) {
-    const filters = getLookerFilteWithoutDashboardId(params)
-    const paramsToPass = {
-      ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
-        clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
-      }),
-      ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
-        agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
-      }),
-      ...(params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && {
-        currencyRate: params[LOOKER_FILTER_KEYS.CURRENCY_RATE],
-      }),
-      ...(!!Object.entries(filters || {})?.length && { filters: new URLSearchParams(filters).toString() }),
-      ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] }),
-      isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false
-    };
-    console.log("Calling embed url api", paramsToPass)
-    const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
-    setEmbedURL(lookerEmbedData.embedUrl);
-    setDashboards(lookerEmbedData.dashboards);
-    setPrimaryCurrency(lookerEmbedData.primaryCurrency.toLowerCase());
-    setTimezone(lookerEmbedData.timezone);
-    setShowPublisherFilter(lookerEmbedData.showPublisherFilter);
-    setExchangeVisibility(lookerEmbedData.exchangeVisibility);
-    setAdditionalDashboards(lookerEmbedData.additionalDashboards);
+    try {
+
+      const filters = getLookerFilteWithoutDashboardId(params)
+      const paramsToPass = {
+        ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
+          clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
+        }),
+        ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
+          agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
+        }),
+        ...(params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && {
+          currencyRate: params[LOOKER_FILTER_KEYS.CURRENCY_RATE],
+        }),
+        ...(!!Object.entries(filters || {})?.length && { filters: new URLSearchParams(filters).toString() }),
+        ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] }),
+        isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false
+      };
+      console.log("Calling embed url api", paramsToPass)
+      const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
+      setEmbedURL(lookerEmbedData.embedUrl);
+      setDashboards(lookerEmbedData.dashboards);
+      setPrimaryCurrency(lookerEmbedData.primaryCurrency.toLowerCase());
+      setTimezone(lookerEmbedData.timezone);
+      setShowPublisherFilter(lookerEmbedData.showPublisherFilter);
+      setExchangeVisibility(lookerEmbedData.exchangeVisibility);
+      setAdditionalDashboards(lookerEmbedData.additionalDashboards);
+    } catch (e) {
+      console.log("Error in getting embedded url", e)
+      throw new Error("Error in getting embedded url")
+    }
   }
 
   async function getHierarchyData() {
@@ -209,21 +216,21 @@ function MainApp() {
   useEffect(() => {
     const fetchData = async () => {
       try {
+        toggleDataLoaded(false);
         const params = Object.fromEntries([...searchParams]);
         await handleFetchAndSaveAccessToken();
-        // saveUsername();
         await fetchAndSaveLookerAccessToken()
         await getEmbeddedURL(params);
         toggleDataLoaded(true);
         await getHierarchyData();
       } catch (error) {
         console.log(error);
+        navigate("/error");
       } finally {
       }
     };
     if (!hierarchyData) {
       fetchData();
-      toggleDataLoaded(true);
     }
   }, []);
 
@@ -236,6 +243,7 @@ function MainApp() {
         toggleDataLoaded(true);
       } catch (error) {
         console.log(error);
+        navigate("/error");
       } finally {
       }
     }
@@ -511,14 +519,14 @@ function MainApp() {
   }, [currentDashboardId, dashboards]);
 
   const isNavbarFilterVisible = useMemo(() => {
-    if (!dashboards || !hierarchyData) {
+    if (!dashboards || !hierarchyData || !embedURL) {
       return false;
     }
     if (!!hierarchyData && isCurrentDashboardUADashboard) {
       return true;
     }
     return false;
-  }, [dashboards, hierarchyData, isCurrentDashboardUADashboard]);
+  }, [dashboards, hierarchyData, isCurrentDashboardUADashboard, embedURL]);
 
   const handleUpdateDashboard = (dashboardId) => {
     const params = new URLSearchParams(searchParams);
@@ -558,6 +566,9 @@ function MainApp() {
               hierarchyData={hierarchyData}
               embedUrl={embedURL}
             />} />
+            <Route path="/error" element={
+              <ErrorPage />
+            } />
             <Route path="/*" exact element={<MainContent
               embedURL={embedURL}
               lookerFilter={lookerFilter}
@@ -583,7 +594,7 @@ function MainApp() {
             )
           }
           {
-            !!isDataLoaded && (
+            (!!isDataLoaded && !!embedURL) && (
               <Outlet />
             )
           }

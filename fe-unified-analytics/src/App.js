@@ -4,8 +4,8 @@ import { QueryClient, QueryClientProvider } from "react-query";
 import * as Sentry from "@sentry/react";
 
 import MainApp from "./components/MainApp";
-import { AuthenticatedRoute } from "./components/common";
-import PageNotFound from "./components/PageNotFound";
+import AuthenticatedRoute from "./components/common/AuthenticatedRoute";
+import PageNotFound from "./pages/PageNotFound";
 
 const queryClient = new QueryClient({
   defaultOptions: {
