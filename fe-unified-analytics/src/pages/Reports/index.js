@@ -593,20 +593,16 @@ const Reports = ({
       }
       setIsDownloadingReport(true);
       console.log('Detailed Report Downloaded', selectedTab, advancedFilters, getColumnNamesFromReport(colselections, selectedTab))
-      try {
-        Mixpanel.trackEvent("Detailed Report Downloaded", {
-          ...getUserAndOtherAttributes(),
-          "Report Type": selectedTab,
-          Filters: advancedFilters,
-          Columns: getColumnNamesFromReport(colselections, selectedTab),
-        });
-      } catch (e) {
-        console.log("Mix panel error", e)
-      }
       const payload = buildPayloadForDownload(lookFilters, colselections, selectedTab, advancedFilterOptions)
       const response = await getReportsDownloadUsingRunInlineQuery(payload);
       downloadCSV(response.data, selectedTab);
       setIsDownloadingReport(false);
+      Mixpanel.trackEvent("Detailed Report Downloaded", {
+        ...getUserAndOtherAttributes(),
+        "Report Type": selectedTab,
+        Filters: advancedFilters,
+        Columns: getColumnNamesFromReport(colselections, selectedTab),
+      });
     } catch (error) {
       setIsDownloadingReport(false);
     }
