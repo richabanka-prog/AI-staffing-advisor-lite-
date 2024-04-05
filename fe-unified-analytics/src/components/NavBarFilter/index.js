@@ -24,9 +24,11 @@ import {
   DASHBOARD_MAP,
   EXCHANGE_VISIBILITY,
   LOOKER_FILTER_KEYS,
+  MIXPANEL_ATTRIBUTES_KEY,
 } from "../../constants/AppConstants";
 import { searchHierarchyData } from "../../utils/helpers";
 import useDebounce from "../../utils/useDebounce";
+import Mixpanel from "../../services/MixPanel";
 
 const NavBarFilter = ({
   hierarchyData,
