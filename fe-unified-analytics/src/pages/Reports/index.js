@@ -176,6 +176,8 @@ const Reports = ({
   const { mutateAsync: createQuery, isLoading: isCreateQueryLoading } = useCreateReportQuery();
   const { mutateAsync: scheduleReport, isLoading: isScheduleLoading } = useScheduleReport();
 
+  const params = Object.fromEntries([...searchParams]);
+
   const {
     data: { data: schedules = [] } = {},
   } = useFetchSchedules({ user_id: localStorage.getItem(LOOKER_USER_ID_KEY) })
@@ -307,7 +309,12 @@ const Reports = ({
     Mixpanel.trackEvent("Reports Page Opened", {
       ...getUserAndOtherAttributes(),
     });
-  }, []);
+  }, [
+    params?.[LOOKER_FILTER_KEYS.AGENCY_ID],
+    params?.[LOOKER_FILTER_KEYS.CLIENT_ID],
+    params?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID],
+    params?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID],
+  ]);
 
   const UTMTags = useMemo(() => {
     if (!utms?.data?.length) return []

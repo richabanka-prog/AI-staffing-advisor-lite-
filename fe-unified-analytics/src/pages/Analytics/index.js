@@ -166,16 +166,16 @@ function Analytics({
       toggleJobDialog(false);
     }
   }, [jobGroupDetails]);
-  
+
   useEffect(() => {
     Mixpanel.trackEvent("Analytics Screen Opened", {
       ...getUserAndOtherAttributes(),
     });
   }, [
-    lookerFilter[LOOKER_FILTER_KEYS.AGENCY_ID],
-    lookerFilter[LOOKER_FILTER_KEYS.CLIENT_ID],
-    lookerFilter[LOOKER_FILTER_KEYS.CAMPAIGN_ID],
-    lookerFilter[LOOKER_FILTER_KEYS.JOB_GROUP_ID],
+    lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID],
+    lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID],
+    lookerFilter?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID],
+    lookerFilter?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID],
   ]);
   if (!embedURL) return null;
 

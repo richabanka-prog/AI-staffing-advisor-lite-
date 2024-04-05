@@ -75,10 +75,41 @@ const NavBarFilter = ({
     toggleFilter(false);
     setSearchValue("");
     if (type === "submit") {
-      setSearchParams({
+      const updatedSearchParams = {
         ...Object.fromEntries([...searchParams]),
         ...navFilters,
+      }
+      Mixpanel.trackEvent("Navigation Filter Action", {
+        ...(updatedSearchParams[
+          LOOKER_FILTER_KEYS.AGENCY_ID
+         ] && {
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: updatedSearchParams[
+            LOOKER_FILTER_KEYS.AGENCY_ID
+          ],
+        }),
+        ...(updatedSearchParams[
+          LOOKER_FILTER_KEYS.CLIENT_ID
+        ] && {
+          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: updatedSearchParams[
+            LOOKER_FILTER_KEYS.CLIENT_ID
+          ],
+        }),
+        ...(updatedSearchParams[
+          LOOKER_FILTER_KEYS.CAMPAIGN_ID
+        ] && {
+          [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: updatedSearchParams[
+            LOOKER_FILTER_KEYS.CAMPAIGN_ID
+          ],
+        }),
+        ...(updatedSearchParams[
+          LOOKER_FILTER_KEYS.JOB_GROUP_ID
+        ] && {
+          [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]: updatedSearchParams[
+            LOOKER_FILTER_KEYS.JOB_GROUP_ID
+          ],
+        }),
       });
+      setSearchParams(updatedSearchParams);
     }
   }
 
