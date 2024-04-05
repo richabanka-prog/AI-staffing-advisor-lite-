@@ -26,7 +26,7 @@ import {
   LOOKER_FILTER_KEYS,
   formatDate,
 } from "../../constants/AppConstants";
-import { parseFilterExpressions } from "../../utils/helpers";
+import { getUserAndOtherAttributes, parseFilterExpressions } from "../../utils/helpers";
 import Mixpanel from "../../services/MixPanel";
 
 function Analytics({
@@ -46,16 +46,44 @@ function Analytics({
   advancedFilterOptions,
   setAdvancedFilters,
   isCurrentDashboardUADashboard,
+  viewMode,
+  views
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
-
   const [selectedDate, setSelectedDate] = useState(null);
   const [isDialogOpen, toggleDialog] = useState(false);
   const [isDbLoading, toggleDbLoad] = useState(false);
   const [isJobDialogOpen, toggleJobDialog] = useState(false);
-
   const prevFilters = useRef(null);
-  const AnalyticsContainerRef = useRef(null)
+
+  const localFilters = useMemo(() => {
+    if (!advancedFilters.length) return localWidgetFilters;
+    const combined = advancedFilters
+      .map((item) => ({
+        ...item,
+        ...advancedFilterOptions.find((i) => i.name === item.key),
+      }))
+      .reduce(
+        (acc, item) => ({
+          ...acc,
+          ...parseFilterExpressions(item, advancedFilterOptions),
+        }),
+        {}
+      );
+    console.log("localfilters", {
+      ...localWidgetFilters,
+      ...combined,
+    });
+    return {
+      ...localWidgetFilters,
+      ...combined,
+    };
+  }, [localWidgetFilters, advancedFilters, advancedFilterOptions]);
+
+  const handleFilterSelection = (filters) => {
+    console.log("filter selection", { filters });
+    setAdvancedFilters(filters);
+  };
 
   const onDateChange = (date, option) => {
     console.log("in date change", date);
@@ -83,35 +111,6 @@ function Analytics({
       dateProjectedSpend: toEndDate,
     });
   };
-
-  const handleFilterSelection = (filters) => {
-    console.log("filter selection", { filters });
-    setAdvancedFilters(filters);
-  };
-
-  const localFilters = useMemo(() => {
-    if (!advancedFilters.length) return localWidgetFilters;
-    const combined = advancedFilters
-      .map((item) => ({
-        ...item,
-        ...advancedFilterOptions.find((i) => i.name === item.key),
-      }))
-      .reduce(
-        (acc, item) => ({
-          ...acc,
-          ...parseFilterExpressions(item, advancedFilterOptions),
-        }),
-        {}
-      );
-    console.log("localfilters", {
-      ...localWidgetFilters,
-      ...combined,
-    });
-    return {
-      ...localWidgetFilters,
-      ...combined,
-    };
-  }, [localWidgetFilters, advancedFilters, advancedFilterOptions]);
 
   useEffect(() => {
     if (!!lookerFilter) {
@@ -169,13 +168,18 @@ function Analytics({
   }, [jobGroupDetails]);
 
   useEffect(() => {
-    Mixpanel.trackEvent("Analytics Screen Opened");
+    Mixpanel.trackEvent("Analytics Screen Opened", {
+      ...getUserAndOtherAttributes(),
+    });
   }, []);
 
   if (!embedURL) return null;
 
   return (
-    <AnalyticsContainer className="AnalyticsContainer" isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}>
+    <AnalyticsContainer
+      className="AnalyticsContainer"
+      isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
+    >
       {isCurrentDashboardUADashboard && (
         <SubheaderData
           lookerFilter={lookerFilter}
@@ -186,6 +190,10 @@ function Analytics({
         <Subheader
           name={username}
           selectedDate={selectedDate}
+          hierarchyData={hierarchyData}
+          dashboards={dashboards}
+          viewMode={viewMode}
+          views={views}
           onDateChange={onDateChange}
           datePickerDisabled={isDbLoading}
         />

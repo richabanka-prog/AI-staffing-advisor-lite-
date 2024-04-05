@@ -19,9 +19,10 @@ import JobCompare from "../JobCompare";
 import {
   LOOKER_FILTER_KEYS,
   HIRING_FUNNEL_CONFIG_HOME,
+  MIXPANEL_ATTRIBUTES_KEY,
 } from "../../constants/AppConstants";
 
-import { parseFilterExpressions } from "../../utils/helpers";
+import { getUserAndOtherAttributes, parseFilterExpressions } from "../../utils/helpers";
 import { fetchReportsMetrics as fetchFilterData } from "../../helpers/commonHelper";
 import {
   getLookFilters,
@@ -83,12 +84,10 @@ const ViewMore = ({
 
   useEffect(() => {
     Mixpanel.trackEvent("Detailed Insights Opened", {
-      'Widget': dbDetails?.title,
-      'Extra Details': {
-        'email': localStorage.getItem('email')
-      }
+      ...getUserAndOtherAttributes(),
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: dbDetails?.title,
     });
-  }, []);
+  }, [lookerFilter]);
 
   useEffect(() => {
     const fetchAndSaveFilterData = async () => {

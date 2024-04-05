@@ -30,8 +30,6 @@ looker.plugins.visualizations.add({
       </style>
     `;
 
-    console.log("Compare widget initial run")
-
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";
@@ -86,7 +84,7 @@ looker.plugins.visualizations.add({
     }
     console.log("filters in compare widget", filters)
 
-    const uiConfig = getPixelConfig(queryResponse); 
+    const uiConfig = getPixelConfig(queryResponse);
 
     console.log("uiConfig in compare widget", uiConfig);
 

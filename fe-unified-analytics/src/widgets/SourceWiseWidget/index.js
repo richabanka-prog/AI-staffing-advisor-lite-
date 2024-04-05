@@ -24,6 +24,7 @@ import DetailedInsights from "../../components/common/DetailedInsights";
 import { parseMetrics, constructChartOptions, isNonJoveoNull } from "./helpers";
 import { getCurrencyKey } from "../../utils/helpers";
 import { DASHBOARD_MAP, DEVICE_SIZES_PX } from "../../constants/AppConstants";
+import { onTrackMixPanelEvent } from "../../Filters";
 
 const CUSTOM_OPTION_STYLE = {
   minWidth: "10rem",
@@ -32,8 +33,8 @@ const CUSTOM_OPTION_STYLE = {
 };
 
 const DROPDOWN_BUTTON_STYLE = {
-  width: '100%',
-  marginTop: '1rem',
+  width: "100%",
+  marginTop: "1rem",
 };
 
 const VIEW_MORE_DISABLED_TEXT = [
@@ -52,9 +53,10 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
     maxHeight: "50vh",
     minWidth: "10rem",
     overflow: "hidden scroll",
-    ...(uiConfig && uiConfig?.width < DEVICE_SIZES_PX.MOBILE && ({
-      width: '100%'
-    }))
+    ...(uiConfig &&
+      uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
+      width: "100%",
+    }),
   };
 
   const chartData = useMemo(() => {
@@ -91,6 +93,10 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
 
   const onFilterChange = (option) => {
     setFilter(option);
+    onTrackMixPanelEvent("Source Wise Distribution Option Selected", {
+      "Widget Name": config.title,
+      "Selection Made": option?.display,
+    });
   };
 
   useEffect(() => {
@@ -120,9 +126,17 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
             options={config?.options}
             selected={filter}
             onChange={onFilterChange}
-            customOptionsContainerStyle={uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? CUSTOM_OPTIONS_CONTAINER_STYLE : {...CUSTOM_OPTIONS_CONTAINER_STYLE, right: 0}}
+            customOptionsContainerStyle={
+              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                ? CUSTOM_OPTIONS_CONTAINER_STYLE
+                : { ...CUSTOM_OPTIONS_CONTAINER_STYLE, right: 0 }
+            }
             customOptionStyle={CUSTOM_OPTION_STYLE}
-            dropdownButtonStyle={uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? DROPDOWN_BUTTON_STYLE : {}}
+            dropdownButtonStyle={
+              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                ? DROPDOWN_BUTTON_STYLE
+                : {}
+            }
           />
         )}
         <LegendsContainer screenWidth={uiConfig?.width}>

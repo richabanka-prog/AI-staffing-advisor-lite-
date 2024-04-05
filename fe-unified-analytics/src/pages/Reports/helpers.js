@@ -1,6 +1,7 @@
 import * as XLSX from 'xlsx';
 
 import {
+  EXCHANGE_VISIBILITY_VALUES,
   LOOKER_FILTER_KEYS,
   UNIFIED_ANALYTICS_ORIGIN,
 } from "../../constants/AppConstants";
@@ -119,7 +120,8 @@ export const getLookerFiltersFromParams = ({
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
     [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currency = "",
-    [LOOKER_FILTER_KEYS.DATE]: date = "",
+    [LOOKER_FILTER_KEYS.DATE]: date = "this month",
+    [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: exchangeVisibility = EXCHANGE_VISIBILITY_VALUES.CLOSE
   } = filters || {};
   const globalFiltersMap = REPORTS_CONFIG_MAP[type].GLOBAL_FILTERS
   return {
@@ -128,7 +130,8 @@ export const getLookerFiltersFromParams = ({
     [globalFiltersMap.CAMPAIGN_ID]: campaignId,
     [globalFiltersMap.JOB_GROUP_ID]: jobGroupId,
     [globalFiltersMap.CURRENCY_RATE]: currency,
-    [globalFiltersMap.DATE]: date || "this month",
+    [globalFiltersMap.DATE]: date,
+    [globalFiltersMap.EXCHANGE_VISIBILITY]: exchangeVisibility
   }
 }
 

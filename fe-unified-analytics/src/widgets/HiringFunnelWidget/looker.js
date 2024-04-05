@@ -39,8 +39,6 @@ looker.plugins.visualizations.add({
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
 
-    console.log("Hiring funnel first load")
-
     // Render to the target element
     this.chart = ReactDOM.render(
       <HiringFunnelWidget config={HIRING_FUNNEL_CONFIG_HOME} />,
@@ -94,9 +92,9 @@ looker.plugins.visualizations.add({
 
     console.log("sortOrder in hiring funnel", sortOrder);
 
-    const uiConfig = getPixelConfig(queryResponse); 
-  
-    console.log("uiConfig in hiring funnel", uiConfig);    
+    const uiConfig = getPixelConfig(queryResponse);
+
+    console.log("uiConfig in hiring funnel", uiConfig);
 
     const onViewMoreFunc =
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;

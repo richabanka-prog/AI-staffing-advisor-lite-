@@ -22,7 +22,11 @@ import {
   TextContainer,
   LegendParentContainer,
 } from "./styles";
-import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
+import {
+  DEVICE_SIZES_PX,
+  MIXPANEL_ATTRIBUTES_KEY,
+} from "../../constants/AppConstants";
+import { onTrackMixPanelEvent } from "../../Filters";
 
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
@@ -51,16 +55,25 @@ const TrendAnalysis = ({
   const CUSTOM_OPTIONS_CONTAINER_STYLE = {
     ...(uiConfig &&
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-        width: "100%",
-      }),
+      width: "100%",
+    }),
   };
 
   const onMetricChange = (option) => {
     setTrendAnalysisOption(option);
+    onTrackMixPanelEvent("Period Over Period Comparison Selected", {
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+      "Option Selected": option?.display,
+    });
   };
 
   const onPeriodChange = (option) => {
     setPeriodOption(option);
+    onTrackMixPanelEvent("Period Over Period Comparison Selected", {
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+      "Option Selected": option?.display,
+    });
+
     if (!!onTriggerLocalFilter) {
       onTriggerLocalFilter({
         field: config?.periodUpdateFilter,
@@ -154,7 +167,7 @@ const TrendAnalysis = ({
                         ? { zIndex: 2 }
                         : {}
                     }
-                    uiConfig= {uiConfig}
+                    uiConfig={uiConfig}
                   />
                 )}
               </LegendParentContainer>

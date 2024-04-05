@@ -1,0 +1,195 @@
+import React, { useEffect, useRef, useState, useMemo } from 'react';
+
+import {
+  ViewContainer,
+  Selections,
+  OptionsContainer,
+  ContentContainer,
+  EditContainer,
+  TextContainer
+} from "./styles";
+
+import Title from '../../../common/Title';
+import Icon from '../../../common/Icon';
+import OptionsList from '../../../common/OptionsList';
+import TextInput from '../../../common/TextInput';
+import Button from '../../../common/Button';
+import Tooltip from '../../../common/Tooltip';
+import Loader from '../../../common/Loader';
+import ErrorMessage from '../../../common/ErrorMessage';
+
+import useOnClickOutside from '../../../../utils/useOnClickOutside';
+import { getFiltersFromQueryString, searchHierarchyData } from '../../../../utils/helpers';
+
+const OPTIONS = [
+  { title: "Edit", icon: "edit" },
+  { title: "Delete", icon: "delete" }
+]
+
+const View = ({
+  view = null,
+  isSeleted = false,
+  loadingStates,
+  hierarchyData,
+  checkUniqueness,
+  onOptionChange,
+}) => {
+  const [isOptionsDropdownOpen, toggleOptionsDropdown] = useState(false)
+  const [isEditing, toggleEditing] = useState(false)
+  const [textInput, setTextInput] = useState("")
+  const [isDeleting, toggleDeleting] = useState(false)
+  const [isNameNotUnique, toggleNameUnique] = useState(false)
+
+  const optionsRef = useRef(null)
+
+  const handleOptionSelect = (opt) => {
+    switch (opt.title.toLocaleLowerCase()) {
+      case "edit":
+        toggleEditing(true)
+        break
+
+      case "delete":
+        onOptionChange("delete", view)
+        toggleDeleting(true)
+        break
+
+      default:
+        onOptionChange("select")
+        break
+    }
+    toggleOptionsDropdown(false)
+  }
+
+  useEffect(() => {
+    if (isEditing && !!view?.name) {
+      setTextInput(view.name)
+    }
+  }, [isEditing, view])
+
+  useEffect(() => {
+    if (!loadingStates?.delete) {
+      toggleDeleting(false)
+    }
+  }, [loadingStates?.delete])
+
+  useEffect(() => {
+    if (!!textInput && (view?.name !== textInput)) {
+      if (checkUniqueness(textInput)) {
+        toggleNameUnique(true)
+      } else {
+        toggleNameUnique(false)
+      }
+    } else {
+      toggleNameUnique(false)
+    }
+  }, [textInput])
+
+  useOnClickOutside(optionsRef, () => {
+    toggleOptionsDropdown(false)
+  });
+
+  const selectionText = useMemo(() => {
+    if (!!view?.value) {
+      const filterMap = getFiltersFromQueryString(view.value)
+      const selection = searchHierarchyData(hierarchyData, filterMap)
+      return Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+    }
+    return ""
+  }, [view?.value, hierarchyData])
+
+  const disabled = !textInput || isNameNotUnique
+
+  return (
+    <ViewContainer
+      selected={isSeleted}
+      onClick={() => {
+        if (!isEditing) {
+          onOptionChange("select", view)
+        }
+      }}
+    >
+      <ContentContainer>
+        <Selections title={selectionText}>
+          {selectionText}
+        </Selections>
+        {
+          !isEditing && (
+            <Title text={view?.name || ""} />
+          )
+        }
+        {
+          isEditing && (
+            <EditContainer>
+              <TextContainer>
+                <TextInput
+                  className="View__text_input"
+                  value={textInput}
+                  disabled={!!loadingStates?.edit || !!loadingStates?.delete}
+                  onChange={(e) => setTextInput(e.target.value)}
+                />
+                {
+                  isNameNotUnique && (
+                    <ErrorMessage text="Name already exists" />
+                  )
+                }
+              </TextContainer>
+              {
+                !!loadingStates?.edit && (
+                  <Loader size="small" />
+                )
+              }
+              {
+                !loadingStates?.edit && !loadingStates?.delete && (
+                  <div style={{ display: "flex", gap: "0.5rem" }}>
+                    <Tooltip text={isNameNotUnique ? "Enter unique view name" : "Submit"}>
+                      <Button
+                        icon="tick"
+                        className="View__edit_button"
+                        disabled={disabled}
+                        onClick={() => onOptionChange("edit", { ...view, name: textInput })}
+                      />
+                    </Tooltip>
+                    <Tooltip text="Cancel">
+                      <Button icon="close" className="View__edit_button" onClick={() => toggleEditing(false)} />
+                    </Tooltip>
+                  </div>
+                )
+              }
+            </EditContainer>
+          )
+        }
+      </ContentContainer>
+      {
+        (isDeleting && !!loadingStates?.delete) && (
+          <Loader size="small" height="40" width="40" />
+        )
+      }
+      {
+        !!view?.filterId && (
+          <OptionsContainer
+            selected={isSeleted}
+            onClick={(e) => {
+              e.stopPropagation()
+              toggleOptionsDropdown(!isOptionsDropdownOpen)
+            }}
+          >
+            <Icon name="three-dots" alt="option" />
+            {
+              isOptionsDropdownOpen && (
+                <OptionsList
+                  ref={optionsRef}
+                  className="View__options"
+                  options={OPTIONS}
+                  idKey="title"
+                  onSelect={handleOptionSelect}
+                />
+              )
+            }
+          </OptionsContainer>
+        )
+      }
+    </ViewContainer>
+  );
+}
+
+export default View;

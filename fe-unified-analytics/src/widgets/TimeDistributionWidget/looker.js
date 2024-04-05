@@ -29,8 +29,6 @@ looker.plugins.visualizations.add({
       </style>
     `;
 
-    console.log("Time Distribution initial run")
-
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";
@@ -79,7 +77,7 @@ looker.plugins.visualizations.add({
 
     console.log("filters in time distribution", filters)
 
-    const uiConfig = getPixelConfig(queryResponse); 
+    const uiConfig = getPixelConfig(queryResponse);
 
     console.log("uiConfig in time distribution", uiConfig);
 

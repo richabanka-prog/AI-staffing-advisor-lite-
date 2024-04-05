@@ -1,4 +1,5 @@
 import {
+  EXCHANGE_VISIBILITY_VALUES,
   LOOKER_FILTER_KEYS,
   UNIFIED_ANALYTICS_ORIGIN
 } from "../../constants/AppConstants";
@@ -86,6 +87,7 @@ export const buildPayload = (filters, columns, advancedFilters, type = CAMPAIGN_
       [filterMap.JOB_GROUP_ID]: filters?.[filterMap.JOB_GROUP_ID] || "",
       ...(!!filterMap?.CURRENCY_RATE && { [filterMap.CURRENCY_RATE]: filters?.[filterMap.CURRENCY_RATE] || "" }),
       [filterMap.DATE]: filters?.[filterMap.DATE] || "this month",
+      ...(!!filterMap?.EXCHANGE_VISIBILITY && { [filterMap.EXCHANGE_VISIBILITY]: filters?.[filterMap.EXCHANGE_VISIBILITY] || EXCHANGE_VISIBILITY_VALUES.CLOSE }),
       ...advancedFiltersSelected,
       ...customFilters,
     },
@@ -183,6 +185,7 @@ export const parseLookerFilters = (filters, columns, advancedFilters, type = CAM
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[filterMap.JOB_GROUP_ID] || "",
     [LOOKER_FILTER_KEYS.DATE]: filters?.[filterMap.DATE] || "this month",
     [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters?.[filterMap.CURRENCY_RATE] || "",
+    ...(!!filterMap?.EXCHANGE_VISIBILITY && { [filterMap.EXCHANGE_VISIBILITY]: filters?.[filterMap.EXCHANGE_VISIBILITY] || EXCHANGE_VISIBILITY_VALUES.CLOSE }),
     // advanced filters
     ...parseAdvancedFilters(filters, advancedFilters),
     ...parseColumnsForFields(columns, config.ADDITIONAL_FIELDS_IN_API),

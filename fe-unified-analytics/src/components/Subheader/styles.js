@@ -14,6 +14,16 @@ export const SubheaderContainer = styled.div`
     display: block;
     padding: 1rem 0.2rem 0.5rem 1rem;
   }
+
+  .SaveFilterModal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .Schedule_button {
+    padding: 0.0.8rem;
+  }
 `;
 
 export const TextContainer = styled.div`
@@ -34,9 +44,60 @@ export const TextContainer = styled.div`
     margin: 2px 0 0 0;
   }
 `;
+export const OptionsContainer = styled.div`
+  display: flex;
+  gap: 1rem;
 
+  @media screen and ${devices.mobile} {
+    flex-direction: column-reverse;
+  }
+`
+export const Buttons = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  justify-content: flex-end;
+
+  .Subheader__button {
+    padding: 0.5rem 0.8rem;
+
+    img {
+      filter: invert(75%);
+    }
+  }
+`
+export const ButtonsDropdownContainer = styled.div`
+  position: absolute;
+  top: calc(100% + 0.2rem);
+  left: 0;
+  width: 100%;
+  justify-content: center;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+
+  .Subheader__button {
+    padding: 0.5rem 0.8rem;
+    justify-content: center;
+    white-space: nowrap;
+  }
+`
+export const ButtonContainer = styled.div`
+  display: flex;
+  gap: 0.05rem;
+  position: relative;
+
+  .Subheader__button-option {
+    position: absolute;
+    top: calc(100% + 0.2rem);
+    left: 0;
+    width: 100%;
+    justify-content: center;
+    z-index: 2;
+  }
+`
 export const DatepickerContainer = styled.div`
-
   .MainPage__Datepicker {
     @media screen and ${devices.mobileSmall} {
       display: flex;

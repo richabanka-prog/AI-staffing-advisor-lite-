@@ -21,6 +21,7 @@ import PerformanceFilters from "./PerformanceFilters";
 import { COMMON_COLUMNS, parseMetricsData } from "./helper";
 import { DATE_OPTIONS, DEVICE_SIZES_PX } from "../../constants/AppConstants";
 import { getCurrencyKey } from "../../utils/helpers";
+import { onTrackMixPanelEvent } from "../../Filters";
 
 const PerformanceMetrics = ({
   data,
@@ -36,20 +37,30 @@ const PerformanceMetrics = ({
   const currencyKey = getCurrencyKey(data);
 
   const onSortFilterChange = (option) => {
+    onTrackMixPanelEvent("Performance Breakdown Widget Action", {
+      "Widget Name": config.title,
+      "Option Selected": option,
+      "Level Selected": level?.display,
+    });
     if (onTriggerLocalFilter) {
       onTriggerLocalFilter({
         field: config?.sortFilterKey,
-        value: option
+        value: option?.display,
       });
     }
   };
 
   const handleLevelChange = (option) => {
+    onTrackMixPanelEvent("Performance Breakdown Widget Action", {
+      "Widget Name": config.title,
+      "Option Selected": filters?.sort,
+      "Level Selected": option?.display,
+    });
     if (onTriggerLocalFilter) {
       onTriggerLocalFilter({
         field: config?.levelFilterKey,
-        value: option.key
-      })
+        value: option.key,
+      });
     }
   };
 
@@ -67,7 +78,7 @@ const PerformanceMetrics = ({
   const getProjectedSpend = useCallback(
     (data) => {
       if (data.projectedSpend === "N/A") return "-";
-      if (!data.pacing) return "-"
+      if (!data.pacing) return "-";
       const { projectedSpend, pacing } = data;
       const pacingNum = Number(pacing?.split("%")[0]) || 0;
       let color = (() => {
@@ -249,12 +260,12 @@ const PerformanceMetrics = ({
   }, [level, filters, level]);
 
   useEffect(() => {
-    setPage(1)
-  }, [data])
+    setPage(1);
+  }, [data]);
 
   useEffect(() => {
     if (!!filters?.level && !!config?.levelOptions)
-      setLevel(config.levelOptions.find(item => item.key === filters.level));
+      setLevel(config.levelOptions.find((item) => item.key === filters.level));
   }, [filters, config?.levelOptions]);
 
   const getCustomOptionStyle = () => {
@@ -270,7 +281,7 @@ const PerformanceMetrics = ({
   const getCustomOptionsContainerStyle = () => {
     if (uiConfig?.width > DEVICE_SIZES_PX.MOBILE) {
       return {
-        minWidth: "100%"
+        minWidth: "100%",
       };
     }
     return {

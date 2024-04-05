@@ -30,8 +30,9 @@ import Tooltip from "../../components/common/Tooltip";
 import EmptyText from "../../components/common/EmptyText";
 import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
 
-import { DASHBOARD_MAP, DEVICE_SIZES_PX } from "../../constants/AppConstants";
+import { DASHBOARD_MAP, DEVICE_SIZES_PX, JOB_COMPENSATION_CONFIG_HOME, MIXPANEL_ATTRIBUTES_KEY } from "../../constants/AppConstants";
 import DetailedInsights from "../../components/common/DetailedInsights";
+import { onTrackMixPanelEvent } from "../../Filters";
 
 variablePie(Highcharts);
 
@@ -104,16 +105,16 @@ const PublisherAnalysisWidget = ({
     fontWeight: "500",
     cursor: "pointer",
     ...(uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-      width: '100%'
-    })
+      width: "100%",
+    }),
   };
 
   const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-    ...(uiConfig && uiConfig?.width < DEVICE_SIZES_PX.MOBILE && ({
-      width: '100%'
-    }))
+    ...(uiConfig &&
+      uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
+      width: "100%",
+    }),
   };
-
 
   useEffect(() => {
     if (config?.options?.length && !compareOption) {
@@ -245,7 +246,16 @@ const PublisherAnalysisWidget = ({
                   idKey="label"
                   valueKey="label"
                   selected={compareOption}
-                  onChange={(option) => setCompareOption(option)}
+                  onChange={(option) => {
+                    setCompareOption(option);
+                    onTrackMixPanelEvent(
+                      "Publisher Comparison Option Selected",
+                      {
+                        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+                        "Selection Made": option?.display,
+                      }
+                    );
+                  }}
                   customOptionStyle={CUSTOM_OPTION_STYLE}
                   className="Publisher__dropdown"
                   dropdownButtonStyle={
@@ -253,9 +263,7 @@ const PublisherAnalysisWidget = ({
                       ? DROPDOWN_BUTTON_STYLE
                       : {}
                   }
-                  customOptionsContainerStyle={
-                    CUSTOM_OPTIONS_CONTAINER_STYLE
-                  }
+                  customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
                 />
               )}
             </Filters>
@@ -275,6 +283,14 @@ const PublisherAnalysisWidget = ({
                     activeDropdown={true}
                     onChange={(option) => {
                       setInitialDropdownSelectedOption(option);
+                      onTrackMixPanelEvent(
+                        "Compensation Performance Action",
+                        {
+                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
+                          "Category Selected": option,
+                          "Metric Selected": compareOption?.display
+                        }
+                      );
                     }}
                     placeholder={`Search by ${filter.toLowerCase()}`}
                     dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
@@ -291,7 +307,17 @@ const PublisherAnalysisWidget = ({
                     idKey="label"
                     valueKey="label"
                     selected={compareOption}
-                    onChange={(option) => setCompareOption(option)}
+                    onChange={(option) => {
+                      setCompareOption(option);
+                      onTrackMixPanelEvent(
+                        "Compensation Performance Action",
+                        {
+                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
+                          "Category Selected": initialDropdownSelectedOption,
+                          "Metric Selected": option?.display
+                        }
+                      );
+                    }}
                     customOptionStyle={CUSTOM_OPTION_STYLE}
                     className="Publisher__dropdown"
                     dropdownButtonStyle={

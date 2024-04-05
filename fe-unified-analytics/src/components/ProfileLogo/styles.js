@@ -162,3 +162,21 @@ export const TimezoneItem = styled.div`
   border-bottom: 1px solid #e5e7eb;
   word-break: break-all;
 `;
+export const JAXItemContainer = styled.div`
+  display: flex;
+  align-items: center;
+  padding: 0.8rem;
+  padding-left: 1.2rem;
+  gap: 0.4rem;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #e3f2fd;
+    color: #1565c0;
+  }
+`
+export const JAXItemText = styled.span`
+  color: #374151;
+  font-weight: 400;
+  font-size: 0.9rem;
+`
