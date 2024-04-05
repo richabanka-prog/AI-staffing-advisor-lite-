@@ -10,7 +10,7 @@ const Switch = ({
 }) => {
   return (
     <SwitchContainer {...props}>
-      <Base type="checkbox" value={value} onChange={onChange} />
+      <Base type="checkbox" checked={value} onChange={onChange} />
       {
         !!label && (
           <Text>{label}</Text>

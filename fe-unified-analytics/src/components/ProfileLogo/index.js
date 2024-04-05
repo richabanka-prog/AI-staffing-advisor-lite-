@@ -15,6 +15,7 @@ import DropdownMenuItem from "../common/DropdownMenuItem";
 
 import {
   CURRENCY_KEYS,
+  EXCHANGE_VISIBILITY,
   EXCHANGE_VISIBILITY_VALUES,
   LOOKER_FILTER_KEYS,
 } from "../../constants/AppConstants";
@@ -69,7 +70,16 @@ const ProfileLogo = ({
       ...Object.fromEntries([...searchParams]),
       [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: jaxValue,
     });
+    setIsOpen(false)
   }
+
+  useEffect(() => {
+    if (exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) {
+      const params = Object.fromEntries([...searchParams])
+      const exchangeSet = params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] === EXCHANGE_VISIBILITY_VALUES.OPEN
+      toggleExchange(exchangeSet)
+    }
+  }, [searchParams, exchangeVisibility])
 
   const MENU_ITEMS = getMenuItems({
     lookerFilter, primaryCurrency, supportedCurrencies, handleLogout, handleUpdateCurrency, exchangeVisibility, isJaxSet: isExchangeSet, handleJAXExchange, searchParams, navigate, setIsOpen
@@ -82,7 +92,6 @@ const ProfileLogo = ({
       primaryCurrency !== CURRENCY_KEYS.DOLLAR &&
       !params[LOOKER_FILTER_KEYS.CURRENCY_RATE]
     ) {
-      console.log("Setting primary currency", primaryCurrency);
       setSearchParams({
         ...params,
         [LOOKER_FILTER_KEYS.CURRENCY_RATE]: primaryCurrency,

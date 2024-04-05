@@ -185,7 +185,6 @@ export const getMenuItems = ({
     },
     ...(exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) ? [{
       element: () => {
-        console.log({ isJaxSet, handleJAXExchange })
         return getExchangeVisibility(isJaxSet, handleJAXExchange)
       }
     }] : [],

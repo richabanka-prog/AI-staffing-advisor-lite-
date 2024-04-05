@@ -185,6 +185,7 @@ export const parseLookerFilters = (filters, columns, advancedFilters, type = CAM
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[filterMap.JOB_GROUP_ID] || "",
     [LOOKER_FILTER_KEYS.DATE]: filters?.[filterMap.DATE] || "this month",
     [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters?.[filterMap.CURRENCY_RATE] || "",
+    ...(!!filterMap?.EXCHANGE_VISIBILITY && { [filterMap.EXCHANGE_VISIBILITY]: filters?.[filterMap.EXCHANGE_VISIBILITY] || EXCHANGE_VISIBILITY_VALUES.CLOSE }),
     // advanced filters
     ...parseAdvancedFilters(filters, advancedFilters),
     ...parseColumnsForFields(columns, config.ADDITIONAL_FIELDS_IN_API),
