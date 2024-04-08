@@ -1,6 +1,6 @@
-import { useQuery } from 'react-query';
+import { useMutation, useQuery } from 'react-query';
 
-import { getReportsData, getReportsMetrics, getCIFFields } from '../services/apis';
+import { getReportsData, getReportsMetrics, getCIFFields, getReportsQuery } from '../services/apis';
 import { LOOKER_FILTER_KEYS } from "../constants/AppConstants"
 import { withTracing } from '../utils/helpers';
 
@@ -183,3 +183,8 @@ export const useFetchUtmTags = (payload, filters) => {
     }
   );
 }
+
+export const useCreateReportQuery = () => {
+  return useMutation(getReportsQuery);
+}
+

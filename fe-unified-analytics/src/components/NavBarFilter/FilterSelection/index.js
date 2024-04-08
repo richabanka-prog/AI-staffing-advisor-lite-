@@ -1,0 +1,65 @@
+import React from 'react';
+import {
+  FilterSelectionContainer,
+  Title,
+  OptionsContainer,
+  OptionListContainer,
+  Option,
+  Label,
+  EmptyContainer
+} from './styles';
+
+import Icon from '../../common/Icon';
+import EmptyText from '../../common/EmptyText';
+
+const FilterSelection = ({
+  title,
+  count,
+  options,
+  displayKey = "value",
+  valueKey = "id",
+  currentLevel,
+  expandable = true,
+  selected,
+  onSelect
+}) => {
+  return (
+    <FilterSelectionContainer isCurrentLevel={currentLevel === title}>
+      <Title>{`${title} ${count !== 0 ? `(${count})` : ""}`}</Title>
+      {
+        !options?.length && (
+          <EmptyContainer>
+            <EmptyText />
+          </EmptyContainer>
+        )
+      }
+      {
+        !!options?.length && (
+          <OptionsContainer>
+            <OptionListContainer>
+              {
+                options.map((option) => (
+                  <Option
+                    key={JSON.stringify(option)}
+                    onClick={() => onSelect(option[valueKey])}
+                    isSelected={option[valueKey] === selected}
+                    isCurrentLevel={currentLevel === title}
+                  >
+                    <Label>{option[displayKey]}</Label>
+                    {
+                      expandable && (
+                        <Icon name="arrow-right" style={{ cursor: "pointer" }} />
+                      )
+                    }
+                  </Option>
+                ))
+              }
+            </OptionListContainer>
+          </OptionsContainer>
+        )
+      }
+    </FilterSelectionContainer>
+  );
+}
+
+export default FilterSelection;

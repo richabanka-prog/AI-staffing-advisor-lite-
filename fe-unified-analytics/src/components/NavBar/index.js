@@ -1,4 +1,5 @@
 import React from "react";
+import { useSearchParams, useNavigate } from "react-router-dom";
 
 import {
   NavBarContainer,
@@ -11,7 +12,10 @@ import {
 import ProfileLogo from "../ProfileLogo";
 import NavBarFilter from "../NavBarFilter";
 import Logo from "../common/Logo";
-import { Icon } from "../common";
+import Icon from "../common/Icon";
+
+import { useDeleteFilter, useEditFilter } from "../../api/filters";
+import { filterApiUtil } from "./helpers";
 
 const NavBar = ({
   hierarchyData,
@@ -24,8 +28,15 @@ const NavBar = ({
   exchangeVisibility,
   setIsHamburgerMenuOpen,
   isHamburgerMenuOpen,
-  isNavbarFilterVisible
+  isNavbarFilterVisible,
+  filters,
 }) => {
+  const [searchParams, setSearchParams] = useSearchParams()
+  let navigate = useNavigate()
+
+  const { mutateAsync: editFilter, isLoading: isEditLoading } = useEditFilter();
+  const { mutateAsync: deleteFilter, isLoading: isDeleteLoading } = useDeleteFilter();
+
   const handleHamburgerClick = (event) => {
     event.preventDefault();
     setIsHamburgerMenuOpen(true);
@@ -35,6 +46,23 @@ const NavBar = ({
     event.preventDefault();
     setIsHamburgerMenuOpen(false);
   };
+
+  const handleViewOptionChange = async (opt, payload) => {
+    try {
+      await filterApiUtil({
+        option: opt,
+        searchParams,
+        setSearchParams,
+        payload,
+        editFilter,
+        deleteFilter,
+        dashboards,
+        navigate,
+      })
+    } catch (e) {
+      console.log("error in filters", e)
+    }
+  }
 
   return (
     <NavBarContainer>
@@ -64,6 +92,12 @@ const NavBar = ({
           lookerFilter={lookerFilter}
           dashboards={dashboards}
           exchangeVisibility={exchangeVisibility}
+          views={filters}
+          loadingStates={{
+            edit: isEditLoading,
+            delete: isDeleteLoading
+          }}
+          onFilterChange={handleViewOptionChange}
         />
       ) : null}
       {!!username ? (
@@ -72,6 +106,7 @@ const NavBar = ({
             username={username}
             lookerFilter={lookerFilter}
             supportedCurrencies={supportedCurrencies}
+            exchangeVisibility={exchangeVisibility}
             primaryCurrency={primaryCurrency}
             timezone={timezone}
           />
