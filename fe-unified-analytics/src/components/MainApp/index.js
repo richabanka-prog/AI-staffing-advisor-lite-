@@ -520,6 +520,19 @@ function MainApp() {
           agencyOption.id === params[LOOKER_FILTER_KEYS.AGENCY_ID]
       );
 
+      localStorage.removeItem(
+        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME,
+      );
+      localStorage.removeItem(
+        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME,
+      );
+      localStorage.removeItem(
+        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME,
+      );
+      localStorage.removeItem(
+        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME,
+      );
+
     if (!!selectedAgencyOption) {
       localStorage.setItem(
         MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME,

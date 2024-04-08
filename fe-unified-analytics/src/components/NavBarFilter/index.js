@@ -82,33 +82,33 @@ const NavBarFilter = ({
         ...navFilters,
       }
       Mixpanel.trackEvent("Navigation Filter Action", {
-        ...(updatedSearchParams[
-          LOOKER_FILTER_KEYS.AGENCY_ID
-         ] && {
-          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: updatedSearchParams[
-            LOOKER_FILTER_KEYS.AGENCY_ID
-          ],
+        ...(localStorage.getItem(
+          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
+        ) && {
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: localStorage.getItem(
+            MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
+          ),
         }),
-        ...(updatedSearchParams[
-          LOOKER_FILTER_KEYS.CLIENT_ID
-        ] && {
-          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: updatedSearchParams[
-            LOOKER_FILTER_KEYS.CLIENT_ID
-          ],
+        ...(localStorage.getItem(
+          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
+        ) && {
+          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: localStorage.getItem(
+            MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
+          ),
         }),
-        ...(updatedSearchParams[
-          LOOKER_FILTER_KEYS.CAMPAIGN_ID
-        ] && {
-          [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: updatedSearchParams[
-            LOOKER_FILTER_KEYS.CAMPAIGN_ID
-          ],
+        ...(localStorage.getItem(
+          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
+        ) && {
+          [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: localStorage.getItem(
+            MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
+          ),
         }),
-        ...(updatedSearchParams[
-          LOOKER_FILTER_KEYS.JOB_GROUP_ID
-        ] && {
-          [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]: updatedSearchParams[
-            LOOKER_FILTER_KEYS.JOB_GROUP_ID
-          ],
+        ...(localStorage.getItem(
+          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
+        ) && {
+          [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]: localStorage.getItem(
+            MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
+          ),
         }),
       });
       setSearchParams(updatedSearchParams);
