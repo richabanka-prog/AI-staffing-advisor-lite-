@@ -712,6 +712,7 @@ function MainApp() {
               viewMode={viewMode}
               views={filters}
               exchangeVisibility={exchangeVisibility}
+              lookerFilter={lookerFilter}
             />} />
             <Route path="/error" element={
               <ErrorPage />

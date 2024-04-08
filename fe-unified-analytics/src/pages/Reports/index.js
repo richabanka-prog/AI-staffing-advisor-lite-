@@ -83,6 +83,8 @@ import {
   formatDate,
   DEVICE_SIZES_PX,
   LOOKER_USER_ID_KEY,
+  EXCHANGE_VISIBILITY,
+  MIXPANEL_ATTRIBUTES_KEY,
 } from '../../constants/AppConstants';
 import { parseFilterExpressions, searchHierarchyData } from "../../utils/helpers"
 import {
@@ -146,6 +148,7 @@ const Reports = ({
   viewMode,
   views,
   exchangeVisibility,
+  lookerFilter,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation()
@@ -307,13 +310,40 @@ const Reports = ({
   }
 
   useEffect(() => {
-    Mixpanel.trackEvent("Reports Page Opened", {
-    });
+    if (hierarchyData) {
+      if (
+        (hierarchyData?.length === 1 ||
+          exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
+        hierarchyData?.[0]?.clients?.length === 1 &&
+        lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
+        lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
+      ) {
+        Mixpanel.trackEvent("Analytics Screen Opened", {
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchyData?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: hierarchyData?.[0]?.clients?.[0]?.name,
+        });
+
+        return;
+      } else if (
+        (hierarchyData?.length === 1 ||
+          exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
+        lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === ""
+      ) {
+        Mixpanel.trackEvent("Analytics Screen Opened", {
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchyData?.[0]?.name,
+        });
+
+        return;
+      } else if (
+        hierarchyData.length > 1 ||
+        exchangeVisibility === EXCHANGE_VISIBILITY.NA
+      ) {
+        Mixpanel.trackEvent("Analytics Screen Opened", {});
+        return;
+      }
+    }
   }, [
-    params?.[LOOKER_FILTER_KEYS.AGENCY_ID],
-    params?.[LOOKER_FILTER_KEYS.CLIENT_ID],
-    params?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID],
-    params?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID],
+   hierarchyData
   ]);
 
   const UTMTags = useMemo(() => {
