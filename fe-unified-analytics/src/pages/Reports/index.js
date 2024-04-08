@@ -335,7 +335,7 @@ const Reports = ({
 
         return;
       } else if (
-        hierarchyData.length > 1 ||
+        hierarchyData.length > 1 &&
         exchangeVisibility === EXCHANGE_VISIBILITY.NA
       ) {
         Mixpanel.trackEvent("Analytics Screen Opened", {});
