@@ -59,7 +59,8 @@ function MainContent({
   dbDetails,
   isCurrentDashboardUADashboard,
   viewMode,
-  views
+  views,
+  exchangeVisibility,
 }) {
   let [searchParams] = useSearchParams();
   const [advancedFilters, setAdvancedFilters] = useState([]);
@@ -183,6 +184,7 @@ function MainContent({
               isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
               viewMode={viewMode}
               views={views}
+              exchangeVisibility={exchangeVisibility}
             />
           }
         />

@@ -511,24 +511,25 @@ function MainApp() {
 
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
+
+    localStorage.removeItem(
+      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME,
+    );
+    localStorage.removeItem(
+      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME,
+    );
+    localStorage.removeItem(
+      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME,
+    );
+    localStorage.removeItem(
+      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME,
+    );
+
     const selectedAgencyOption =
       hierarchyData &&
       hierarchyData.find(
         (agencyOption) =>
           agencyOption.id === params[LOOKER_FILTER_KEYS.AGENCY_ID]
-      );
-
-      localStorage.removeItem(
-        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME,
-      );
-      localStorage.removeItem(
-        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME,
-      );
-      localStorage.removeItem(
-        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME,
-      );
-      localStorage.removeItem(
-        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME,
       );
 
     if (!!selectedAgencyOption) {
@@ -710,6 +711,7 @@ function MainApp() {
               embedUrl={embedURL}
               viewMode={viewMode}
               views={filters}
+              exchangeVisibility={exchangeVisibility}
             />} />
             <Route path="/error" element={
               <ErrorPage />
@@ -731,6 +733,7 @@ function MainApp() {
               isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
               viewMode={viewMode}
               views={filters}
+              exchangeVisibility={exchangeVisibility}
             />} />
           </Routes>
           {

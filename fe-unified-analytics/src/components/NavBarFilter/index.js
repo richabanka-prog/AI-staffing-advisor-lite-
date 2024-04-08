@@ -110,28 +110,12 @@ const NavBarFilter = ({
             jobGroupOption.id === updatedSearchParams[LOOKER_FILTER_KEYS.JOB_GROUP_ID]
         );
 
-        console.log("Navigation Filter Action", {
-          ...(!!selectedAgencyOption && {
-            [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: selectedAgencyOption?.name,
-          }),
-          ...(!!selectedClientOption && {
-            [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: selectedClientOption?.name,
-          }),
-          ...(!!selectedCampaignOption && {
-            [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: selectedCampaignOption?.name,
-          }),
-          ...(!!selectedJobGroupOption && {
-            [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]:
-              selectedJobGroupOption?.name,
-          }),
-        })
-
       Mixpanel.trackEvent("Navigation Filter Action", {
         ...(!!selectedAgencyOption && {
           [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: selectedAgencyOption?.name,
         }),
         ...(!!selectedClientOption && {
-          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: selectedClientOption?.name,
+        [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: selectedClientOption?.name,
         }),
         ...(!!selectedCampaignOption && {
           [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: selectedCampaignOption?.name,

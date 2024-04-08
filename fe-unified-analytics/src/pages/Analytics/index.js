@@ -25,6 +25,8 @@ import {
   HOME_DASHBOARD_VIEW,
   LOOKER_FILTER_KEYS,
   formatDate,
+  MIXPANEL_ATTRIBUTES_KEY,
+  EXCHANGE_VISIBILITY,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions } from "../../utils/helpers";
 import Mixpanel from "../../services/MixPanel";
@@ -47,7 +49,8 @@ function Analytics({
   setAdvancedFilters,
   isCurrentDashboardUADashboard,
   viewMode,
-  views
+  views,
+  exchangeVisibility
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
   const [selectedDate, setSelectedDate] = useState(null);
@@ -168,9 +171,40 @@ function Analytics({
   }, [jobGroupDetails]);
 
   useEffect(() => {
-    Mixpanel.trackEvent("Analytics Screen Opened", {
-    });
+    if (hierarchyData) {
+      if (
+        (hierarchyData?.length === 1 ||
+          exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
+        hierarchyData?.[0]?.clients?.length === 1 &&
+        lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
+        lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
+      ) {
+        Mixpanel.trackEvent("Analytics Screen Opened", {
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchyData?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: hierarchyData?.[0]?.clients?.[0]?.name,
+        });
+
+        return;
+      } else if (
+        (hierarchyData?.length === 1 ||
+          exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
+        lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === ""
+      ) {
+        Mixpanel.trackEvent("Analytics Screen Opened", {
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchyData?.[0]?.name,
+        });
+
+        return;
+      } else if (
+        hierarchyData.length > 1 ||
+        exchangeVisibility === EXCHANGE_VISIBILITY.NA
+      ) {
+        Mixpanel.trackEvent("Analytics Screen Opened", {});
+        return;
+      }
+    }
   }, [
+    hierarchyData,
     lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID],
     lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID],
     lookerFilter?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID],

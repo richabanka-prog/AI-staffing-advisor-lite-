@@ -144,7 +144,8 @@ const Reports = ({
   hierarchyData,
   showPublisherFilter = true,
   viewMode,
-  views
+  views,
+  exchangeVisibility,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation()
