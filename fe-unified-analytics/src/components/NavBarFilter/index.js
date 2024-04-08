@@ -87,28 +87,28 @@ const NavBarFilter = ({
         hierarchyData &&
         hierarchyData.find(
           (agencyOption) =>
-            agencyOption.id === params[LOOKER_FILTER_KEYS.AGENCY_ID]
+            agencyOption.id === updatedSearchParams[LOOKER_FILTER_KEYS.AGENCY_ID]
         );
 
       const selectedClientOption =
         selectedAgencyOption &&
         selectedAgencyOption.clients.find(
           (clientOption) =>
-            clientOption.id === params[LOOKER_FILTER_KEYS.CLIENT_ID]
+            clientOption.id === updatedSearchParams[LOOKER_FILTER_KEYS.CLIENT_ID]
         );
 
       const selectedCampaignOption =
         selectedClientOption &&
         selectedClientOption.campaigns.find(
           (campaignOption) =>
-            campaignOption.id === params[LOOKER_FILTER_KEYS.CAMPAIGN_ID]
+            campaignOption.id === updatedSearchParams[LOOKER_FILTER_KEYS.CAMPAIGN_ID]
         );
 
       const selectedJobGroupOption =
         selectedCampaignOption &&
         selectedCampaignOption.jobGroups.find(
           (jobGroupOption) =>
-            jobGroupOption.id === params[LOOKER_FILTER_KEYS.JOB_GROUP_ID]
+            jobGroupOption.id === updatedSearchParams[LOOKER_FILTER_KEYS.JOB_GROUP_ID]
         );
 
       Mixpanel.trackEvent("Navigation Filter Action", {
