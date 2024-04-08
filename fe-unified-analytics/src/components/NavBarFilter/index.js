@@ -27,7 +27,7 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
   MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
 } from "../../constants/AppConstants";
-import { getUserAndOtherAttributes, searchHierarchyData } from "../../utils/helpers";
+import { searchHierarchyData } from "../../utils/helpers";
 import useDebounce from "../../utils/useDebounce";
 import Mixpanel from "../../services/MixPanel";
 
@@ -93,7 +93,7 @@ const NavBarFilter = ({
         localStorage.getItem(
           MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
         )
-      ),
+      );
         console.log({
           ...getUserAndOtherAttributes(),
           ...(localStorage.getItem(
