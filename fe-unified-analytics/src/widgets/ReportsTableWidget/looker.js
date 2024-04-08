@@ -5,7 +5,7 @@ import ReportsTableWidget from ".";
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
 // import { PERFORMANCE_REPORTS_TABLE_CONFIG } from "../../constants/AppConstants";
-import { onPinnedColumnsChangeInReports } from '../../Filters'
+import { onPinnedColumnsChangeInReports } from '../../helpers/eventHandler'
 
 looker.plugins.visualizations.add({
   id: "react_test",

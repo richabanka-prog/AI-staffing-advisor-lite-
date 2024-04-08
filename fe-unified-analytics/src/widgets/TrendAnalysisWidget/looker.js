@@ -5,7 +5,7 @@ import TrendAnalysisWidget from ".";
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { TREND_ANALYSIS_CONFIG } from "../../constants/AppConstants";
 import { getPixelConfig } from "../../utils/helpers";
-import { onTriggerLocalFilter } from "../../Filters";
+import { onTriggerLocalFilter } from "../../helpers/eventHandler";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting

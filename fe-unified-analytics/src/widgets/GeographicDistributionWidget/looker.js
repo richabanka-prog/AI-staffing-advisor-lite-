@@ -4,7 +4,7 @@ import GeographicDistributionWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { DEVICE_SIZES_PX, GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME, GEOGRAPHIC_DISTRIBUTION_OPTIONS } from "../../constants/AppConstants";
-import { onFilterChangeInViewMore, onViewMore, onViewMoreLink } from '../../Filters';
+import { onFilterChangeInViewMore, onViewMore, onViewMoreLink } from '../../helpers/eventHandler';
 import { getPixelConfig } from "../../utils/helpers";
 
 looker.plugins.visualizations.add({

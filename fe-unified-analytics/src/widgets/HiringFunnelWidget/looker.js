@@ -5,7 +5,7 @@ import HiringFunnelWidget from '.';
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
 import { DEVICE_SIZES_PX, HIRING_FUNNEL_CONFIG_HOME, HIRING_FUNNEL_CONFIG_VIEW_MORE } from '../../constants/AppConstants';
-import { onViewMore, onViewMoreLink } from '../../Filters';
+import { onViewMore, onViewMoreLink } from '../../helpers/eventHandler';
 import { getPixelConfig } from '../../utils/helpers';
 
 looker.plugins.visualizations.add({

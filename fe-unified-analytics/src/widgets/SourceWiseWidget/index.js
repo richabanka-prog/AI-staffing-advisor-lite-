@@ -24,7 +24,7 @@ import DetailedInsights from "../../components/common/DetailedInsights";
 import { parseMetrics, constructChartOptions, isNonJoveoNull } from "./helpers";
 import { getCurrencyKey } from "../../utils/helpers";
 import { DASHBOARD_MAP, DEVICE_SIZES_PX } from "../../constants/AppConstants";
-import { onTrackMixPanelEvent } from "../../Filters";
+import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 
 const CUSTOM_OPTION_STYLE = {
   minWidth: "10rem",
