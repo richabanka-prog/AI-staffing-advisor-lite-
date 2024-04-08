@@ -3,8 +3,7 @@ import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 
 import RadioButton from "../../components/common/RadioButton";
 import Checkbox from "../../components/common/Checkbox";
-
-import { Icon } from "../../components/common";
+import Icon from "../../components/common/Icon";
 
 import {
   DragAndDropIconContainer,

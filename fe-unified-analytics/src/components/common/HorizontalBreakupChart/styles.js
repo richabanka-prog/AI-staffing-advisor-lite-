@@ -1,0 +1,56 @@
+import styled from "styled-components";
+
+export const HorizontalBreakupChartContainer = styled.div`
+  padding-top: 6rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+`
+export const LabelContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 0;
+  border-left: ${props => `2px solid ${props.color}`};
+  left: ${props => props.left};
+  width: ${props => props.width};
+  padding: 1rem 0.5rem 1rem 1rem;
+`
+export const ProgressBarContainer = styled.div`
+  position: relative;
+`
+export const BaseBar = styled.div`
+  flex: 1;
+  height: 0.7rem;
+  border-radius: 0.3rem;
+`
+export const Progress = styled.div`
+  background-color: ${props => props.color};
+  height: 0.7rem;
+  position: absolute;
+  bottom: 0;
+  left: ${props => props.left};
+  width: ${props => props.width};
+  border-radius: 0.3rem;
+`
+export const ValueText = styled.h2`
+  color: #3D4759;
+  font-weight: 700;
+  font-size: 2rem;
+`
+export const Label = styled.p`
+  color: #3D4759;
+  font-weight: 400;
+  font-size: 0.9rem;
+`
+export const ScaleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+`
+export const ScaleText = styled.p`
+  color: #777777;
+  font-weight: 400;
+  font-size: 0.8rem;
+`

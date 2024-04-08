@@ -2,7 +2,8 @@ import React, { useEffect, useState } from "react";
 
 import { AuthenticatedRouteContainer } from "./styles";
 
-import { Loader } from "..";
+import Loader from "../Loader";
+
 import {
   logoutFromUAApp,
   setLocalStorageFromCookies,

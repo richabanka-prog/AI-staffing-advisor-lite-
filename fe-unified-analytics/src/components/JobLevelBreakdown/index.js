@@ -20,6 +20,9 @@ import SearchBox from '../common/SearchBox';
 import DataTable from '../common/DataTable';
 import Icon from '../common/Icon';
 import Title from '../common/Title';
+import Modal from '../common/Modal';
+import Pagination from '../common/Pagination';
+import BottomModal from '../common/BottomModal';
 
 import {
   DEVICE_SIZES_PX,
@@ -42,10 +45,7 @@ import {
   parseJobLookerFilters as parseLookerFiltersForMetric,
 } from './helpers';
 import { parseColumnSelected, parseMetrics } from '../../pages/Reports/helpers';
-import Modal from '../common/Modal';
 import ColumnSelection from '../ColumnSelection';
-import { Pagination } from '../common';
-import BottomModal from '../common/BottomModal';
 import ColumnSelectionMobileView from '../ColumnSelectionMobileView';
 
 const JOB_PERFORMANCE_PARSE_KEY = "job_performance.conversion_type"

@@ -11,15 +11,17 @@ const StatsCard = ({
   icon,
   title,
   value,
-  explanation,
+  description,
 }) => {
   return (
     <StatsCardContainer>
-      <Icon name={icon} alt={icon} height="16" width="24" />
+      {
+        !!icon && <Icon name={icon} alt={icon} height="16" width="24" />
+      }
       <StatsContainer>
         <Title>{title}</Title>
         <Value>{value}</Value>
-        <Explanation>{explanation}</Explanation>
+        <Explanation>{description}</Explanation>
       </StatsContainer>
     </StatsCardContainer>
   );

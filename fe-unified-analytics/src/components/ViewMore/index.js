@@ -12,7 +12,9 @@ import {
   DropdownButtonTitle,
 } from "./styles";
 
-import { Icon, Loader } from "../common";
+import Icon from "../common/Icon";
+import Loader from "../common/Loader";
+
 import FilterWidget from "../../widgets/FilterWidget";
 import JobCompare from "../JobCompare";
 

@@ -65,8 +65,9 @@ import mixpanel from "mixpanel-browser";
 import { getAdvancedFiltersFromFilters } from "../../pages/Analytics/helpers";
 import { toFilterExpression } from "../../utils/helpers"
 import { getUserAndOtherAttributes } from "../../utils/helpers";
-import { MARKET_INSIGHTS_ROUTE } from "../../constants/AppRoutes";
+import { CAREER_SITE_ROUTE, MARKET_INSIGHTS_ROUTE } from "../../constants/AppRoutes";
 import MarketInsights from "../../pages/MarketInsights";
+import CareerSite from "../../pages/CareerSite";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -792,6 +793,8 @@ function MainApp() {
               onAdvancedFilterChange={onAdvancedFilterChange}
             />} />
             <Route path={MARKET_INSIGHTS_ROUTE} element={<MarketInsights />}
+            />
+            <Route path={CAREER_SITE_ROUTE} element={<CareerSite />}
             />
             <Route path="/error" element={
               <ErrorPage />

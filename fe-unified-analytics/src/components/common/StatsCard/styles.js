@@ -4,6 +4,7 @@ export const StatsCardContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.8rem;
+  align-self: flex-start;
 `
 export const StatsContainer = styled.div`
   display: flex;
