@@ -82,78 +82,49 @@ const NavBarFilter = ({
         ...Object.fromEntries([...searchParams]),
         ...navFilters,
       };
-      console.log(
-        localStorage.getItem(
-          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
-        ),
-        localStorage.getItem(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME),
-        localStorage.getItem(
-          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
-        ),
-        localStorage.getItem(
-          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
-        )
-      );
-        console.log({
-          ...getUserAndOtherAttributes(),
-          ...(localStorage.getItem(
-            MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
-          ) && {
-            [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: localStorage.getItem(
-              MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
-            ),
-          }),
-          ...(localStorage.getItem(
-            MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
-          ) && {
-            [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: localStorage.getItem(
-              MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
-            ),
-          }),
-          ...(localStorage.getItem(
-            MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
-          ) && {
-            [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: localStorage.getItem(
-              MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
-            ),
-          }),
-          ...(localStorage.getItem(
-            MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
-          ) && {
-            [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]: localStorage.getItem(
-              MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
-            ),
-          }),
-        });
+
+      const selectedAgencyOption =
+        hierarchyData &&
+        hierarchyData.find(
+          (agencyOption) =>
+            agencyOption.id === params[LOOKER_FILTER_KEYS.AGENCY_ID]
+        );
+
+      const selectedClientOption =
+        selectedAgencyOption &&
+        selectedAgencyOption.clients.find(
+          (clientOption) =>
+            clientOption.id === params[LOOKER_FILTER_KEYS.CLIENT_ID]
+        );
+
+      const selectedCampaignOption =
+        selectedClientOption &&
+        selectedClientOption.campaigns.find(
+          (campaignOption) =>
+            campaignOption.id === params[LOOKER_FILTER_KEYS.CAMPAIGN_ID]
+        );
+
+      const selectedJobGroupOption =
+        selectedCampaignOption &&
+        selectedCampaignOption.jobGroups.find(
+          (jobGroupOption) =>
+            jobGroupOption.id === params[LOOKER_FILTER_KEYS.JOB_GROUP_ID]
+        );
+
       Mixpanel.trackEvent("Navigation Filter Action", {
         ...getUserAndOtherAttributes(),
-        ...(localStorage.getItem(
-          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
-        ) && {
-          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: localStorage.getItem(
-            MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
-          ),
+        ...(!!selectedAgencyOption && {
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: selectedAgencyOption?.name,
         }),
-        ...(localStorage.getItem(
-          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
-        ) && {
-          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: localStorage.getItem(
-            MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
-          ),
+        ...(!!selectedClientOption && {
+          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: selectedClientOption?.name,
         }),
-        ...(localStorage.getItem(
-          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
-        ) && {
-          [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: localStorage.getItem(
-            MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
-          ),
+        ...(!!selectedCampaignOption && {
+          [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: selectedCampaignOption?.name,
         }),
-        ...(localStorage.getItem(
-          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
-        ) && {
-          [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]: localStorage.getItem(
-            MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
-          ),
+        ...(!!selectedJobGroupOption && {
+          [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]:
+            selectedJobGroupOption?.name,
         }),
       });
       setSearchParams(updatedSearchParams);
