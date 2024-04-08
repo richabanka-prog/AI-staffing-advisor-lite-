@@ -1,7 +1,7 @@
 import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
-export const HiringDifficultyBreakdownWidgetContainer = styled.div`
+export const TableWidgetContainer = styled.div`
   background: #ffffff;
   display: flex;
   flex-direction: column;

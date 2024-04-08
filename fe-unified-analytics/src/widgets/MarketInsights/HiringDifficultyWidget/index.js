@@ -15,14 +15,13 @@ const HiringDifficultyWidget = ({ data, config, uiConfig }) => {
 
   const supplyDemandRatio =
     data?.[0]?.[config?.supplyDemandRatioTargetKey]?.[
-      config?.supplyDemandRatioValueKey
+    config?.supplyDemandRatioValueKey
     ];
 
-  const DESC = `There are approximately ${supplyDemandRatio} candidate(s) per opening in the ${
-    data?.[0]?.[config?.hiringDifficultyLocationLabelTargetKey]?.[
-      config?.hiringDifficultyLocationLabelValueKey
+  const DESC = `There are approximately ${supplyDemandRatio} candidate(s) per opening in the ${data?.[0]?.[config?.hiringDifficultyLocationLabelTargetKey]?.[
+    config?.hiringDifficultyLocationLabelValueKey
     ] || ""
-  } area`;
+    } area`;
 
   return (
     <HiringDifficultyWidgetContainer screenWidth={uiConfig?.width}>
