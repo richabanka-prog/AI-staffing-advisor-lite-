@@ -26,7 +26,7 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../constants/AppConstants";
 import { getUserAndOtherAttributes } from "../../utils/helpers";
-import { onTrackMixPanelEvent } from "../../Filters";
+import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 
 HC_rounded(Highcharts);
 
@@ -119,6 +119,10 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
 
   const onFilterChange = (option) => {
     setCompareOption(option);
+    console.log('Compare Option Selected', {
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+      "Selection Made": option?.display,
+    })
     onTrackMixPanelEvent("Compare Option Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Selection Made": option?.display,

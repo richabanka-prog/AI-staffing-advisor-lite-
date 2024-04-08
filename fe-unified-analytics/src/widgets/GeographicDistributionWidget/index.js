@@ -24,7 +24,7 @@ import EmptyText from "../../components/common/EmptyText";
 import TabFilter from "../../components/common/TabFilter";
 import DetailedInsights from "../../components/common/DetailedInsights";
 import { DEVICE_SIZES_PX, GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME } from "../../constants/AppConstants";
-import { onTrackMixPanelEvent } from "../../Filters";
+import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 
 const CUSTOM_OPTION_STYLE = {
   minWidth: "10rem",

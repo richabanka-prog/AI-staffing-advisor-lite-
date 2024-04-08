@@ -25,7 +25,7 @@ import Icon from "../../components/common/Icon";
 import { constructTimeChart } from "./helpers";
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../constants/AppConstants";
 import { getUserAndOtherAttributes } from "../../utils/helpers";
-import { onTrackMixPanelEvent } from "../../Filters";
+import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 
 const CUSTOM_OPTION_STYLE = {
   maxWidth: "10rem",

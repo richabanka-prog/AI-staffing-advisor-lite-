@@ -26,7 +26,7 @@ import {
   DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../constants/AppConstants";
-import { onTrackMixPanelEvent } from "../../Filters";
+import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",

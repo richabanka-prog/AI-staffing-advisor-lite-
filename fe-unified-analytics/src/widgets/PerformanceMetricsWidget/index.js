@@ -21,7 +21,7 @@ import PerformanceFilters from "./PerformanceFilters";
 import { COMMON_COLUMNS, parseMetricsData } from "./helper";
 import { DATE_OPTIONS, DEVICE_SIZES_PX } from "../../constants/AppConstants";
 import { getCurrencyKey } from "../../utils/helpers";
-import { onTrackMixPanelEvent } from "../../Filters";
+import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 
 const PerformanceMetrics = ({
   data,
