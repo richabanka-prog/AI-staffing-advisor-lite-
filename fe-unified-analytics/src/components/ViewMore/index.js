@@ -22,7 +22,7 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../constants/AppConstants";
 
-import { getUserAndOtherAttributes, parseFilterExpressions } from "../../utils/helpers";
+import { parseFilterExpressions } from "../../utils/helpers";
 import { fetchReportsMetrics as fetchFilterData } from "../../helpers/commonHelper";
 import {
   getLookFilters,
@@ -84,7 +84,6 @@ const ViewMore = ({
 
   useEffect(() => {
     Mixpanel.trackEvent("Detailed Insights Opened", {
-      ...getUserAndOtherAttributes(),
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: dbDetails?.title,
     });
   }, [lookerFilter]);

@@ -26,7 +26,7 @@ import {
   LOOKER_FILTER_KEYS,
   formatDate,
 } from "../../constants/AppConstants";
-import { getUserAndOtherAttributes, parseFilterExpressions } from "../../utils/helpers";
+import { parseFilterExpressions } from "../../utils/helpers";
 import Mixpanel from "../../services/MixPanel";
 
 function Analytics({
@@ -169,7 +169,6 @@ function Analytics({
 
   useEffect(() => {
     Mixpanel.trackEvent("Analytics Screen Opened", {
-      ...getUserAndOtherAttributes(),
     });
   }, [
     lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID],

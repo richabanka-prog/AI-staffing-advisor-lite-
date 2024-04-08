@@ -28,7 +28,7 @@ import {
 import { useCreateFilter, useEditFilter } from "../../api/filters";
 import BottomModal from "../common/BottomModal";
 import Mixpanel from "../../services/MixPanel";
-import { getUserAndOtherAttributes, searchHierarchyData } from "../../utils/helpers";
+import { searchHierarchyData } from "../../utils/helpers";
 import { useScheduleReport, useFetchSchedules } from "../../api/schedules";
 
 const SUBTITLE = "Track, manage and forecast your campaign performance";
@@ -222,7 +222,6 @@ const Subheader = ({
         <DatepickerContainer
           onClick={() => {
             Mixpanel.trackEvent("Date Selector Clicked", {
-              ...getUserAndOtherAttributes(),
               "Screen Name": window.location.pathname.includes("reports")
                 ? "Reports"
                 : "Analytics",

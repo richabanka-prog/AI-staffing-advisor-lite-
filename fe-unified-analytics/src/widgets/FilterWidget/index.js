@@ -27,7 +27,6 @@ import {
 import { parseGroupData, filterSourceWiseData } from "./helpers";
 import FilterGroup from "../FilterGroup";
 import Mixpanel from "../../services/MixPanel";
-import { getUserAndOtherAttributes } from "../../utils/helpers";
 
 const FilterWidget = ({
   data,
@@ -81,7 +80,6 @@ const FilterWidget = ({
       setIsOpen(false);
       onFilterChange(payload);
       Mixpanel.trackEvent("Detailed Insights Action", {
-        ...getUserAndOtherAttributes(),
         [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
         "Option Selected": Object.values(payload),
       });
@@ -137,7 +135,6 @@ const FilterWidget = ({
     const selectedOptionsCopy = [...selected];
     selectedOptionsCopy[groupIndex] = option?.displayValue;
     Mixpanel.trackEvent("Detailed Insights Action", {
-      ...getUserAndOtherAttributes(),
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Option Selected": selectedOptionsCopy.filter(value => !!value),
     });

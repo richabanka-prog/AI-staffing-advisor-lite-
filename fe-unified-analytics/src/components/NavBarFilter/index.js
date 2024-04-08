@@ -25,9 +25,8 @@ import {
   EXCHANGE_VISIBILITY,
   LOOKER_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
-  MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
 } from "../../constants/AppConstants";
-import { getUserAndOtherAttributes, searchHierarchyData } from "../../utils/helpers";
+import { searchHierarchyData } from "../../utils/helpers";
 import useDebounce from "../../utils/useDebounce";
 import Mixpanel from "../../services/MixPanel";
 
@@ -112,7 +111,6 @@ const NavBarFilter = ({
         );
 
       Mixpanel.trackEvent("Navigation Filter Action", {
-        ...getUserAndOtherAttributes(),
         ...(!!selectedAgencyOption && {
           [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: selectedAgencyOption?.name,
         }),

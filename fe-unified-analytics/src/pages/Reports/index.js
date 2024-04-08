@@ -84,7 +84,7 @@ import {
   DEVICE_SIZES_PX,
   LOOKER_USER_ID_KEY,
 } from '../../constants/AppConstants';
-import { getUserAndOtherAttributes, parseFilterExpressions, searchHierarchyData } from "../../utils/helpers"
+import { parseFilterExpressions, searchHierarchyData } from "../../utils/helpers"
 import {
   JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
   CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
@@ -307,7 +307,6 @@ const Reports = ({
 
   useEffect(() => {
     Mixpanel.trackEvent("Reports Page Opened", {
-      ...getUserAndOtherAttributes(),
     });
   }, [
     params?.[LOOKER_FILTER_KEYS.AGENCY_ID],
@@ -604,7 +603,6 @@ const Reports = ({
       downloadCSV(response.data, selectedTab);
       setIsDownloadingReport(false);
       Mixpanel.trackEvent("Detailed Report Downloaded", {
-        ...getUserAndOtherAttributes(),
         "Report Type": selectedTab,
         Filters: advancedFilters,
         Columns: getColumnNamesFromReport(colselections, selectedTab),

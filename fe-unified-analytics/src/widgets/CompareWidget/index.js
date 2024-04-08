@@ -25,7 +25,6 @@ import {
   DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../constants/AppConstants";
-import { getUserAndOtherAttributes } from "../../utils/helpers";
 import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 
 HC_rounded(Highcharts);
@@ -191,7 +190,6 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
                   onChange={(e) => {
                     toggleRatio(e.target.checked);
                     onTrackMixPanelEvent("Compare Widget Action", {
-                      ...getUserAndOtherAttributes(),
                       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
                       Action: "Plot Ratio",
                     });

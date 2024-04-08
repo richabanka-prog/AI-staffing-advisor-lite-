@@ -12,7 +12,6 @@ import Icon from '../common/Icon'
 import Button from '../common/Button'
 import MultiselectList from '../common/MultiselectList';
 import Tooltip from '../common/Tooltip';
-import { getUserAndOtherAttributes } from '../../utils/helpers';
 import Mixpanel from '../../services/MixPanel';
 
 const ColumnSelection = ({
@@ -31,7 +30,6 @@ const ColumnSelection = ({
       metrics: selectedMetrics,
     })
     Mixpanel.trackEvent("Columns Selected", {
-      ...getUserAndOtherAttributes(),
       Dimensions: selectedDimensions.map(dimension => ({
         [dimension.title]: dimension.options.map(option => option.name)
       })),
