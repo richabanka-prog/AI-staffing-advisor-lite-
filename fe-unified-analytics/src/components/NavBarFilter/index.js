@@ -81,8 +81,52 @@ const NavBarFilter = ({
       const updatedSearchParams = {
         ...Object.fromEntries([...searchParams]),
         ...navFilters,
-      }
+      };
+      console.log(
+        localStorage.getItem(
+          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
+        ),
+        localStorage.getItem(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME),
+        localStorage.getItem(
+          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
+        ),
+        localStorage.getItem(
+          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
+        )
+      ),
+        console.log({
+          ...getUserAndOtherAttributes(),
+          ...(localStorage.getItem(
+            MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
+          ) && {
+            [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: localStorage.getItem(
+              MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
+            ),
+          }),
+          ...(localStorage.getItem(
+            MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
+          ) && {
+            [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: localStorage.getItem(
+              MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
+            ),
+          }),
+          ...(localStorage.getItem(
+            MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
+          ) && {
+            [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: localStorage.getItem(
+              MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
+            ),
+          }),
+          ...(localStorage.getItem(
+            MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
+          ) && {
+            [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]: localStorage.getItem(
+              MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
+            ),
+          }),
+        });
       Mixpanel.trackEvent("Navigation Filter Action", {
+        ...getUserAndOtherAttributes(),
         ...(localStorage.getItem(
           MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
         ) && {
@@ -114,7 +158,7 @@ const NavBarFilter = ({
       });
       setSearchParams(updatedSearchParams);
     }
-  }
+  };
 
   const selectedAgencyOption = agencyOptions.find(
     (agencyOption) => agencyOption.id === navFilters[LOOKER_FILTER_KEYS.AGENCY_ID]
