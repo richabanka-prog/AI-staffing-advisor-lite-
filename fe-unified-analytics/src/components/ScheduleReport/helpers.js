@@ -19,10 +19,10 @@ export const DESTINATION_OPTIONS = [
 ]
 
 export const DB_FORMAT_OPTIONS = [
-  {
-    name: "PDF",
-    value: "wysiwyg_pdf"
-  },
+  // {
+  //   name: "PDF",
+  //   value: "wysiwyg_pdf"
+  // },
   {
     name: "CSV",
     value: "csv_zip"
