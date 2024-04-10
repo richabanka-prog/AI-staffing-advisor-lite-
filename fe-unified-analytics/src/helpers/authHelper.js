@@ -1,3 +1,4 @@
+import mixpanel from "mixpanel-browser";
 import { UA_PRODUCT_ID } from "../constants/AppConstants";
 import Mixpanel from "../services/MixPanel";
 import { LOOKER_ACCESS_TOKEN } from "./axiosClient";
@@ -69,6 +70,7 @@ export const cleanUp = () => {
   removeItemFromLocalStorage("refreshToken");
   removeItemFromLocalStorage(LOOKER_ACCESS_TOKEN);
   removeItemFromLocalStorage("identityProvider");
+  mixpanel.reset();
 };
 
 export const logoutFromUAApp = () => {
