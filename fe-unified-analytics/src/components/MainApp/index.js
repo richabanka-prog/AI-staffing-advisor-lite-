@@ -115,6 +115,7 @@ function MainApp() {
       cross_subdomain_cookie: true,
       cross_site_cookie: true,
       secure_cookie: true,
+      persistence: 'localStorage',
     });
     setIsMixPanelInitialized(true)
   }
