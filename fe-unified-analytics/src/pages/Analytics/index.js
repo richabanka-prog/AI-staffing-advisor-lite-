@@ -195,10 +195,7 @@ function Analytics({
         });
 
         return;
-      } else if (
-        hierarchyData.length > 1 &&
-        exchangeVisibility === EXCHANGE_VISIBILITY.NA
-      ) {
+      } else {
         Mixpanel.trackEvent("Analytics Screen Opened", {});
         return;
       }
