@@ -1,6 +1,17 @@
 import mixpanel from "mixpanel-browser";
 import { getUserAndOtherAttributes } from "../utils/helpers";
 
+
+if (window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN) {
+  // Initialize Mixpanel with your token
+  Mixpanel.init(window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN, {
+    cross_subdomain_cookie: true,
+    cross_site_cookie: true,
+    secure_cookie: true,
+    persistence: 'localStorage',
+  });
+}
+
 // Actions for interacting with Mixpanel
 const Mixpanel = {
   identifyUser: (userId) => {
