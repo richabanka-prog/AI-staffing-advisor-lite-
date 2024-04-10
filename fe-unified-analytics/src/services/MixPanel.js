@@ -1,9 +1,9 @@
 import mixpanel from "mixpanel-browser";
 import { getUserAndOtherAttributes } from "../utils/helpers";
 
-if (window.__RUNTIME_CONFIG__.MIXPANEL_TOKEN) {
+if (window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN) {
   // Initialize Mixpanel with your token
-  mixpanel.init(window.__RUNTIME_CONFIG__.MIXPANEL_TOKEN, {
+  mixpanel.init(window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN, {
     cross_subdomain_cookie: true,
     cross_site_cookie: true,
     secure_cookie: true,
@@ -14,7 +14,7 @@ if (window.__RUNTIME_CONFIG__.MIXPANEL_TOKEN) {
 const Mixpanel = {
   identifyUser: (userId) => {
     try {
-      if (window.__RUNTIME_CONFIG__.MIXPANEL_TOKEN) {
+      if (window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN) {
         mixpanel.identify(userId);
       }
     } catch (e) {
@@ -23,7 +23,7 @@ const Mixpanel = {
   },
   trackEvent: (eventName, eventProps = {}) => {
     try {
-      if (window.__RUNTIME_CONFIG__.MIXPANEL_TOKEN) {
+      if (window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN) {
         mixpanel.track(eventName, {
           ...getUserAndOtherAttributes(),
           ...eventProps,
