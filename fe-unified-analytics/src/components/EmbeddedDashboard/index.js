@@ -4,15 +4,7 @@ import * as Sentry from "@sentry/react";
 
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 
-const updateStatus = (selector, state) => {
-  console.log("Status .....", state);
-  const stateElement = document.querySelector(selector);
-  if (stateElement) {
-    stateElement.textContent = state;
-  }
-};
-
-const getLookerFilteWithoutDashboardId = (lookerFilter) => {
+const getLookerFilterWithoutDashboardId = (lookerFilter) => {
   const lookerFilterCopy = { ...lookerFilter };
   delete lookerFilterCopy[LOOKER_FILTER_KEYS.DASHBOARD_ID];
   return lookerFilterCopy;
@@ -60,9 +52,11 @@ const EmbeddedDashboard = ({
         .appendTo(document.getElementById(id))
         .withClassName("embeddedDashboard")
         // .withApiHost
+        .on("dashboard:loaded", () => {
+          console.log("Dashboard loaded")
+        })
         .on("dashboard:run:start", () => {
           console.log("Dashboard run started");
-          updateStatus("#dashboard-state", "Running");
           onDbLoad(true)
           toggleInInit(false)
           dbLoadSpan = Sentry.startInactiveSpan({
@@ -73,29 +67,21 @@ const EmbeddedDashboard = ({
         })
         .on("dashboard:run:complete", () => {
           console.log("Dashboard run complete");
-          updateStatus("#dashboard-state", "Done");
           onDbLoad(false)
           dbLoadSpan?.finish()
         })
         .on("dashboard:edit:start", () => {
           console.log("Dashboard edit started");
-          updateStatus("#dashboard-state", "Editing");
         })
-        .on("dashboard:edit:cancel", () =>
-          updateStatus("#dashboard-state", "Editing cancelled")
-        )
+        .on("dashboard:edit:cancel", () => {
+          console.log("Dashboard edit started");
+        })
         .on("dashboard:save:complete", () => {
           console.log("Dashboard save complete");
-          updateStatus("#dashboard-state", "Saved");
         })
-        .on("dashboard:delete:complete", () =>
-          updateStatus("#dashboard-state", "Deleted")
-        )
-        .withFilters(
-          {
-            theme: isDashboardUADashboard(lookerFilter?.dashboardId) ? 'Theme_2' : 'custom_dashboard_theme',
-          }
-        )
+        .on("dashboard:delete:complete", () => {
+          console.log("Dashboard delete complete");
+        })
         .build()
         .connect()
         .then((d) => {
@@ -130,9 +116,11 @@ const EmbeddedDashboard = ({
       LookerEmbedSDK.createDashboardWithId(lookerFilter.dashboardId)
         .appendTo(document.getElementById(id))
         .withClassName("embeddedDashboard")
+        .on("dashboard:loaded", () => {
+          console.log("Dashboard loaded")
+        })
         .on("dashboard:run:start", () => {
           console.log("Dashboard run started during update")
-          updateStatus("#dashboard-state", "Running")
           onDbLoad(true)
           dbUpdateSpan = Sentry.startInactiveSpan({
             name: "Dashboard query",
@@ -142,26 +130,24 @@ const EmbeddedDashboard = ({
         })
         .on("dashboard:run:complete", () => {
           console.log("Dashboard loaded during update");
-          updateStatus("#dashboard-state", "Done");
           onDbLoad(false)
           dbUpdateSpan?.finish()
         })
         .on("dashboard:edit:start", () =>
-          updateStatus("#dashboard-state", "Editing")
+          console.log("Dashboard edit started")
         )
         .on("dashboard:edit:cancel", () =>
-          updateStatus("#dashboard-state", "Editing cancelled")
+          console.log("Dashboard edit cancelled")
         )
         .on("dashboard:save:complete", () =>
-          updateStatus("#dashboard-state", "Saved")
+          console.log("Dashboard save complete")
         )
         .on("dashboard:delete:complete", () =>
-          updateStatus("#dashboard-state", "Deleted")
+          console.log("Dashboard delete complete")
         )
         .withFilters(
-          getLookerFilteWithoutDashboardId({
+          getLookerFilterWithoutDashboardId({
             ...lookerFilter,
-            theme: isDashboardUADashboard(lookerFilter?.dashboardId) ? 'Theme_2' : 'custom_dashboard_theme',
             pixelConfig: JSON.stringify({
               width: window.innerWidth,
             }),
@@ -178,7 +164,7 @@ const EmbeddedDashboard = ({
 
   useEffect(() => {
     if (!!dashboard && !inInit) {
-      let combined = getLookerFilteWithoutDashboardId(localWidgetFilters)
+      let combined = getLookerFilterWithoutDashboardId(localWidgetFilters)
       Object.keys(previousLocalFilters?.current || {})?.forEach(item => {
         if (!combined[item]) {
           combined[item] = ""
@@ -186,14 +172,12 @@ const EmbeddedDashboard = ({
       })
       console.log("Updating filters", {
         ...combined,
-        theme: isDashboardUADashboard(lookerFilter?.dashboardId) ? 'Theme_2' : 'custom_dashboard_theme',
         pixelConfig: JSON.stringify({
           width: window.innerWidth,
         }),
       });
       dashboard.updateFilters({
         ...combined,
-        theme: isDashboardUADashboard(lookerFilter?.dashboardId) ? 'Theme_2' : 'custom_dashboard_theme',
         pixelConfig: JSON.stringify({
           width: window.innerWidth,
         }),

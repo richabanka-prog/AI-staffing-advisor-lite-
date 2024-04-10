@@ -5,7 +5,7 @@ import FilterWidget from ".";
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
 import { HIRING_FUNNEL_FILTER_CONFIG } from "../../constants/AppConstants";
-import { onFilterChangeInViewMore } from "../../Filters";
+import { onFilterChangeInViewMore } from "../../helpers/eventHandler";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
