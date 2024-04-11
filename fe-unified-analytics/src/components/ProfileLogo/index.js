@@ -26,7 +26,6 @@ import {
 } from "./helpers";
 import { logoutAndInvalidate } from "../../helpers/authHelper";
 import useOnClickOutside from "../../utils/useOnClickOutside";
-import mixpanel from "mixpanel-browser";
 
 const ProfileLogo = ({
   username,
@@ -52,7 +51,6 @@ const ProfileLogo = ({
   const handleLogout = () => {
     setIsOpen(false);
     logoutAndInvalidate();
-    mixpanel.reset();
   };
 
   const handleUpdateCurrency = (currencyKey) => {
