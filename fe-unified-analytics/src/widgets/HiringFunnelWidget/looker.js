@@ -5,7 +5,7 @@ import HiringFunnelWidget from '.';
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
 import { DEVICE_SIZES_PX, HIRING_FUNNEL_CONFIG_HOME, HIRING_FUNNEL_CONFIG_VIEW_MORE } from '../../constants/AppConstants';
-import { onViewMore, onViewMoreLink } from '../../Filters';
+import { onViewMore, onViewMoreLink } from '../../helpers/eventHandler';
 import { getPixelConfig } from '../../utils/helpers';
 
 looker.plugins.visualizations.add({
@@ -38,8 +38,6 @@ looker.plugins.visualizations.add({
     // Create an element to contain the text.
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
-
-    console.log("Hiring funnel first load")
 
     // Render to the target element
     this.chart = ReactDOM.render(
@@ -94,9 +92,9 @@ looker.plugins.visualizations.add({
 
     console.log("sortOrder in hiring funnel", sortOrder);
 
-    const uiConfig = getPixelConfig(queryResponse); 
-  
-    console.log("uiConfig in hiring funnel", uiConfig);    
+    const uiConfig = getPixelConfig(queryResponse);
+
+    console.log("uiConfig in hiring funnel", uiConfig);
 
     const onViewMoreFunc =
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;

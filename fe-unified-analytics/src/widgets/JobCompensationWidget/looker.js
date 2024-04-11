@@ -2,7 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom";
 import JobCompensationWidget from ".";
 import { JOB_COMPENSATION_CONFIG_HOME } from "../../constants/AppConstants";
-import { onViewMoreLink } from "../../Filters";
+import { onViewMoreLink } from "../../helpers/eventHandler";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { getPixelConfig } from "../../utils/helpers";

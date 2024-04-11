@@ -135,9 +135,9 @@ export const constructChart = ({
           y:
             item[valueKey1].value && item[valueKey2].value
               ? item[valueKey1].value /
-                (valueKey2.includes("CTA")
-                  ? Number(item[valueKey2].rendered.split("%")[0])
-                  : item[valueKey2].value)
+              (valueKey2.includes("CTA")
+                ? Number(item[valueKey2].rendered.split("%")[0])
+                : item[valueKey2].value)
               : 0,
         })),
       },
@@ -153,12 +153,12 @@ export const constructChart = ({
         : !!uiConfig &&
           !!uiConfig.width &&
           uiConfig.width < DEVICE_SIZES_PX.MOBILE
-        ? 180
-        : !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.TABLET
-        ? 210
-        : 250,
+          ? 180
+          : !!uiConfig &&
+            !!uiConfig.width &&
+            uiConfig.width < DEVICE_SIZES_PX.TABLET
+            ? 210
+            : 250,
       panning: true,
       panKey: "shift",
       zoomType: "x",
@@ -196,7 +196,7 @@ export const constructChart = ({
               ? Date.parse(item[xAxisKey].value) === this.x
               : item[xAxisKey].value === this.key
           )[key][
-            key.includes("CTA") || key.includes("ATH") ? "rendered" : "value"
+          key.includes("CTA") || key.includes("ATH") ? "rendered" : "value"
           ] || 0;
         const seriesValue1 = key === valueKey2 ? value1 : value2;
         const seriesValue2 = key === valueKey1 ? value1 : value2;
@@ -265,20 +265,20 @@ export const constructChart = ({
       },
       ...(!!displayKey2
         ? [
-            {
-              min: 0,
-              title: {
-                text: getYAxisLabel(displayKey2, currencyKey),
-                enabled: !isRatio,
-              },
-              labels: {
-                style: {
-                  color: "#777777",
-                },
-              },
-              opposite: true,
+          {
+            min: 0,
+            title: {
+              text: getYAxisLabel(displayKey2, currencyKey),
+              enabled: !isRatio,
             },
-          ]
+            labels: {
+              style: {
+                color: "#777777",
+              },
+            },
+            opposite: true,
+          },
+        ]
         : []),
     ],
     legend: {

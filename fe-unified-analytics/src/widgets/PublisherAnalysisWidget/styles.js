@@ -87,6 +87,14 @@ export const ChartContainer = styled.div`
     css`
       height: auto;
     `}
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth <= DEVICE_SIZES_PX.MOBILE &&
+    props.isViewMore &&
+    css`
+      height: auto;
+    `}
 `;
 
 export const Circle = styled.div`

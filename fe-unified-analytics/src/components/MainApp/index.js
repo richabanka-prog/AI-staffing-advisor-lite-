@@ -33,7 +33,12 @@ import {
   getPageType,
   getTokenExpirationTime,
   JOB_OPTIONS,
-  getLookerFilteWithoutDashboardId
+  getLookerFilteWithoutDashboardId,
+  hasGlobalFiltersChanged,
+  doesFilterExistForParams,
+  processHierarchyData,
+  hasFilterBeenChangedOrApplied,
+  hasFilterLevelChanged,
 } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
@@ -44,12 +49,16 @@ import {
   DASHBOARD_MAP,
   LOOKER_USER_ID_KEY,
   USERNAME_LS_KEY,
+  MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
+  TIMEZONE_LS_KEY,
 } from "../../constants/AppConstants";
 import { saveLookerAccessToken, getLookerAccessToken } from "../../helpers/authHelper";
-import {
-  useFetchCIFFields
-} from "../../api/reports";
+import { useFetchCIFFields } from "../../api/reports";
 import HamburgerMenu from "../common/HamburgerMenu";
+import { useFetchFilters } from "../../api/filters";
+import { filterApiUtil } from "../NavBar/helpers";
+import Mixpanel from "../../services/MixPanel";
+import mixpanel from "mixpanel-browser";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -85,8 +94,14 @@ function MainApp() {
   const [dbDetails, setDbDetails] = useState(null);
   const [additionalDashboards, setAdditionalDashboards] = useState(null);
   const [currentDashboardId, setCurrentDashboardId] = useState(null);
+  const [viewMode, setViewMode] = useState("");
+  const [isMixPanelInitialized, setIsMixPanelInitialized] = useState(false);
 
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
+
+  const {
+    data: { data: filters } = {},
+  } = useFetchFilters()
 
   const {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
@@ -94,6 +109,17 @@ function MainApp() {
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
   } = lookerFilter || {};
+
+  if (!isMixPanelInitialized && window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN) {
+    // Initialize Mixpanel with your token
+    mixpanel.init(window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN, {
+      cross_subdomain_cookie: true,
+      cross_site_cookie: true,
+      secure_cookie: true,
+      persistence: 'localStorage',
+    });
+    setIsMixPanelInitialized(true)
+  }
 
   async function fetchAndSaveLookerAccessToken() {
     if (!getLookerAccessToken()) {
@@ -106,6 +132,7 @@ function MainApp() {
       }
       if (!!lookerAccessToken?.userName) {
         setKeyValueLocalStorage(USERNAME_LS_KEY, lookerAccessToken.userName)
+        setKeyValueLocalStorage(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.USER_NAME, lookerAccessToken.userName)
         setUsername(lookerAccessToken.userName)
       }
     } else if (getItemFromLocalStorage(USERNAME_LS_KEY)) {
@@ -115,7 +142,6 @@ function MainApp() {
 
   async function getEmbeddedURL(params) {
     try {
-
       const filters = getLookerFilteWithoutDashboardId(params)
       const paramsToPass = {
         ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
@@ -137,6 +163,7 @@ function MainApp() {
       setDashboards(lookerEmbedData.dashboards);
       setPrimaryCurrency(lookerEmbedData.primaryCurrency.toLowerCase());
       setTimezone(lookerEmbedData.timezone);
+      setKeyValueLocalStorage(TIMEZONE_LS_KEY, lookerEmbedData.timezone)
       setShowPublisherFilter(lookerEmbedData.showPublisherFilter);
       setExchangeVisibility(lookerEmbedData.exchangeVisibility);
       setAdditionalDashboards(lookerEmbedData.additionalDashboards);
@@ -148,7 +175,8 @@ function MainApp() {
 
   async function getHierarchyData() {
     const hierarchyData = await fetchHierarchyData();
-    setHierarchyData(hierarchyData);
+    const processedData = processHierarchyData(hierarchyData)
+    setHierarchyData(processedData);
   }
 
   async function getEntityCount({
@@ -234,6 +262,86 @@ function MainApp() {
     }
   }, []);
 
+  (() => {
+    if (hierarchyData) {
+      const params = Object.fromEntries([...searchParams]);
+
+      localStorage.removeItem(
+        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
+      );
+      localStorage.removeItem(
+        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
+      );
+      localStorage.removeItem(
+        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
+      );
+      localStorage.removeItem(
+        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
+      );
+
+      const selectedAgencyOption =
+        hierarchyData &&
+        hierarchyData.find(
+          (agencyOption) =>
+            agencyOption.id === params[LOOKER_FILTER_KEYS.AGENCY_ID]
+        );
+
+      if (!!selectedAgencyOption) {
+        localStorage.setItem(
+          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME,
+          selectedAgencyOption.name
+        );
+      }
+
+      const selectedClientOption =
+        selectedAgencyOption &&
+        selectedAgencyOption.clients.find(
+          (clientOption) =>
+            clientOption.id === params[LOOKER_FILTER_KEYS.CLIENT_ID]
+        );
+
+      if (!!selectedClientOption) {
+        localStorage.setItem(
+          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME,
+          selectedClientOption.name
+        );
+      }
+
+      const selectedCampaignOption =
+        selectedClientOption &&
+        selectedClientOption.campaigns.find(
+          (campaignOption) =>
+            campaignOption.id === params[LOOKER_FILTER_KEYS.CAMPAIGN_ID]
+        );
+
+      if (!!selectedCampaignOption) {
+        localStorage.setItem(
+          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME,
+          selectedCampaignOption.name
+        );
+      }
+
+      const selectedJobGroupOption =
+        selectedCampaignOption &&
+        selectedCampaignOption.jobGroups.find(
+          (jobGroupOption) =>
+            jobGroupOption.id === params[LOOKER_FILTER_KEYS.JOB_GROUP_ID]
+        );
+
+      if (!!selectedJobGroupOption) {
+        localStorage.setItem(
+          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME,
+          selectedJobGroupOption.name
+        );
+      }
+
+      localStorage.setItem(
+        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.TIMEFRAME,
+        params[LOOKER_FILTER_KEYS.DATE] || "this month"
+      );
+    }
+  })();
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -251,23 +359,23 @@ function MainApp() {
       setEmbedURL("")
       fetchData()
     }
-  }, [location, prevLocation])
+  }, [location, prevLocation, searchParams])
 
   useEffect(() => {
     if (!!hierarchyData) {
-      if (!!entityCountData) {
-        setEntityCountData(null);
-      }
       getEntityCount({ agencyId, clientId, campaignId, jobGroupId });
     }
   }, [agencyId, clientId, campaignId, jobGroupId, hierarchyData]);
 
   useEffect(() => {
-    if (!dashboards) return
+    if (!dashboards || !filters) return
+
     const params = Object.fromEntries([...searchParams]);
     console.log("Search params in main app", params)
-    if (!params[LOOKER_FILTER_KEYS.DASHBOARD_ID]) {
-      params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[DASHBOARD_MAP.client].id;
+    if (!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && !!dashboards) {
+      params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[DASHBOARD_MAP.client]?.id || "";
+      setSearchParams(params)
+      return
     }
     let dbs = Object.values(dashboards).map(item => item.id)
     if (!!additionalDashboards?.length) {
@@ -282,15 +390,66 @@ function MainApp() {
       return
     }
 
-    setLookerFilter({
-      ...LOOKER_FILTER_INITIAL_VALUES,
-      ...params
+    const defaultFilter = filters?.find(item => !!item.isDefault)
+    if (!!defaultFilter && (!params[LOOKER_FILTER_KEYS.FILTER_ID])) {
+      filterApiUtil({
+        option: "select",
+        payload: defaultFilter,
+        navigate,
+        searchParams
+      })
+      return
+    }
+
+    const filterWithIdInParams = filters?.find(item => item.filterId === params[LOOKER_FILTER_KEYS.FILTER_ID])
+    if (!!params[LOOKER_FILTER_KEYS.FILTER_ID] && !filterWithIdInParams) {
+      const paramsCopy = { ...params }
+      delete paramsCopy[LOOKER_FILTER_KEYS.FILTER_ID]
+      setSearchParams(paramsCopy)
+      return
+    }
+
+    const exisingFilter = doesFilterExistForParams(filters, params, location)
+    console.log("existing filter", exisingFilter)
+    if (!!exisingFilter) {
+      if (!params[LOOKER_FILTER_KEYS.FILTER_ID] || (!!params[LOOKER_FILTER_KEYS.FILTER_ID] && params[LOOKER_FILTER_KEYS.FILTER_ID] !== exisingFilter.filterId)) {
+        console.log("applying existing filter", exisingFilter)
+        filterApiUtil({
+          option: "select",
+          payload: exisingFilter,
+          navigate,
+          searchParams
+        })
+        return
+      }
+    }
+
+    setLookerFilter(lf => {
+      if (!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
+        setViewMode("new")
+      } else if (hasFilterBeenChangedOrApplied(lf, params)) {
+        setViewMode("")
+      } else if (hasFilterLevelChanged(lf, params)) {
+        if (!!exisingFilter) {
+          setViewMode("")
+        } else {
+          setViewMode("new")
+        }
+      } else if (hasGlobalFiltersChanged(lf, params)) {
+        setViewMode("update")
+      } else {
+        setViewMode("")
+      }
+      return {
+        ...LOOKER_FILTER_INITIAL_VALUES,
+        ...params
+      }
     });
     setLocalWidgetFilters({
       ...LOOKER_FILTER_INITIAL_VALUES,
       ...params
     });
-  }, [searchParams, dashboards, additionalDashboards]);
+  }, [searchParams, dashboards, filters, location, additionalDashboards]);
 
   useEffect(() => {
     window.onmessage = (event) => {
@@ -315,6 +474,13 @@ function MainApp() {
           search: urlSearchParams,
         });
       }
+      if (event.data?.type === "trackMixPanelEvent") {
+        console.log("MixPanel Event Data", event.data);
+        const { eventName, eventProps } = event.data;
+        Mixpanel.trackEvent(eventName, {
+          ...eventProps,
+        });
+      }
       if (event.data?.type === "viewMoreJQ") {
         console.log("View more link Job quality", event.data);
         const params = Object.fromEntries([...searchParams]);
@@ -337,12 +503,10 @@ function MainApp() {
           if (!!clientId) {
             for (let item of hierarchyData) {
               const clients = item.clients;
-              if (!!clientId) {
-                const client = clients.find((cl) => cl.id === clientId)
-                if (!!client) {
-                  agencyId = item.id;
-                  break
-                }
+              const client = clients.find((cl) => cl.id === clientId)
+              if (!!client) {
+                agencyId = item.id;
+                break
               }
             }
           }
@@ -557,6 +721,7 @@ function MainApp() {
         setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
         isHamburgerMenuOpen={isHamburgerMenuOpen}
         isNavbarFilterVisible={isNavbarFilterVisible}
+        filters={filters}
       />
       <Wrapper>
         <Sidebar dashboardList={getWebViewDashboardList()} updateDashboard={handleUpdateDashboard} />
@@ -566,6 +731,10 @@ function MainApp() {
               showPublisherFilter={showPublisherFilter}
               hierarchyData={hierarchyData}
               embedUrl={embedURL}
+              viewMode={viewMode}
+              views={filters}
+              exchangeVisibility={exchangeVisibility}
+              lookerFilter={lookerFilter}
             />} />
             <Route path="/error" element={
               <ErrorPage />
@@ -585,6 +754,9 @@ function MainApp() {
               setJobGroupDetails={setJobGroupDetails}
               dbDetails={dbDetails}
               isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
+              viewMode={viewMode}
+              views={filters}
+              exchangeVisibility={exchangeVisibility}
             />} />
           </Routes>
           {

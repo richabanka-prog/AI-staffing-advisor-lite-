@@ -23,7 +23,8 @@ import DetailedInsights from "../../components/common/DetailedInsights";
 import Icon from "../../components/common/Icon";
 
 import { constructTimeChart } from "./helpers";
-import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
+import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../constants/AppConstants";
+import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 
 const CUSTOM_OPTION_STYLE = {
   maxWidth: "10rem",
@@ -93,6 +94,10 @@ const TimeDistributionWidget = ({
 
   const onFilterChange = (option) => {
     setTimeFilter(option);
+    onTrackMixPanelEvent("Time Distribution on Option Selected", {
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+      "Selection Made": option?.display,
+    });
   };
 
   return (
@@ -128,22 +133,22 @@ const TimeDistributionWidget = ({
               onChange={onFilterChange}
               customOptionStyle={
                 !!uiConfig &&
-                !!uiConfig.width &&
-                uiConfig.width < DEVICE_SIZES_PX.MOBILE
+                  !!uiConfig.width &&
+                  uiConfig.width < DEVICE_SIZES_PX.MOBILE
                   ? CUSTOM_OPTION_STYLE
                   : { ...CUSTOM_OPTION_STYLE, minWidth: "10rem" }
               }
               dropdownButtonStyle={
                 !!uiConfig &&
-                !!uiConfig.width &&
-                uiConfig.width < DEVICE_SIZES_PX.MOBILE
+                  !!uiConfig.width &&
+                  uiConfig.width < DEVICE_SIZES_PX.MOBILE
                   ? DROPDOWN_BUTTON_STYLE
                   : {}
               }
               customOptionsContainerStyle={
                 !!uiConfig &&
-                !!uiConfig.width &&
-                uiConfig.width < DEVICE_SIZES_PX.MOBILE
+                  !!uiConfig.width &&
+                  uiConfig.width < DEVICE_SIZES_PX.MOBILE
                   ? CUSTOM_OPTIONS_CONTAINER_STYLE
                   : {}
               }

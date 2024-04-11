@@ -25,6 +25,8 @@ import {
   HOME_DASHBOARD_VIEW,
   LOOKER_FILTER_KEYS,
   formatDate,
+  MIXPANEL_ATTRIBUTES_KEY,
+  EXCHANGE_VISIBILITY,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions } from "../../utils/helpers";
 import Mixpanel from "../../services/MixPanel";
@@ -46,16 +48,45 @@ function Analytics({
   advancedFilterOptions,
   setAdvancedFilters,
   isCurrentDashboardUADashboard,
+  viewMode,
+  views,
+  exchangeVisibility
 }) {
   let [searchParams, setSearchParams] = useSearchParams();
-
   const [selectedDate, setSelectedDate] = useState(null);
   const [isDialogOpen, toggleDialog] = useState(false);
   const [isDbLoading, toggleDbLoad] = useState(false);
   const [isJobDialogOpen, toggleJobDialog] = useState(false);
-
   const prevFilters = useRef(null);
-  const AnalyticsContainerRef = useRef(null)
+
+  const localFilters = useMemo(() => {
+    if (!advancedFilters.length) return localWidgetFilters;
+    const combined = advancedFilters
+      .map((item) => ({
+        ...item,
+        ...advancedFilterOptions.find((i) => i.name === item.key),
+      }))
+      .reduce(
+        (acc, item) => ({
+          ...acc,
+          ...parseFilterExpressions(item, advancedFilterOptions),
+        }),
+        {}
+      );
+    console.log("localfilters", {
+      ...localWidgetFilters,
+      ...combined,
+    });
+    return {
+      ...localWidgetFilters,
+      ...combined,
+    };
+  }, [localWidgetFilters, advancedFilters, advancedFilterOptions]);
+
+  const handleFilterSelection = (filters) => {
+    console.log("filter selection", { filters });
+    setAdvancedFilters(filters);
+  };
 
   const onDateChange = (date, option) => {
     console.log("in date change", date);
@@ -83,35 +114,6 @@ function Analytics({
       dateProjectedSpend: toEndDate,
     });
   };
-
-  const handleFilterSelection = (filters) => {
-    console.log("filter selection", { filters });
-    setAdvancedFilters(filters);
-  };
-
-  const localFilters = useMemo(() => {
-    if (!advancedFilters.length) return localWidgetFilters;
-    const combined = advancedFilters
-      .map((item) => ({
-        ...item,
-        ...advancedFilterOptions.find((i) => i.name === item.key),
-      }))
-      .reduce(
-        (acc, item) => ({
-          ...acc,
-          ...parseFilterExpressions(item, advancedFilterOptions),
-        }),
-        {}
-      );
-    console.log("localfilters", {
-      ...localWidgetFilters,
-      ...combined,
-    });
-    return {
-      ...localWidgetFilters,
-      ...combined,
-    };
-  }, [localWidgetFilters, advancedFilters, advancedFilterOptions]);
 
   useEffect(() => {
     if (!!lookerFilter) {
@@ -169,13 +171,45 @@ function Analytics({
   }, [jobGroupDetails]);
 
   useEffect(() => {
-    Mixpanel.trackEvent("Analytics Screen Opened");
-  }, []);
+    if (hierarchyData) {
+      if (
+        (hierarchyData?.length === 1 ||
+          exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
+        hierarchyData?.[0]?.clients?.length === 1 &&
+        lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
+        lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
+      ) {
+        Mixpanel.trackEvent("Analytics Screen Opened", {
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchyData?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: hierarchyData?.[0]?.clients?.[0]?.name,
+        });
 
+        return;
+      } else if (
+        (hierarchyData?.length === 1 ||
+          exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
+        lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === ""
+      ) {
+        Mixpanel.trackEvent("Analytics Screen Opened", {
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchyData?.[0]?.name,
+        });
+
+        return;
+      } else {
+        Mixpanel.trackEvent("Analytics Screen Opened", {});
+        return;
+      }
+    }
+  }, [
+    hierarchyData,
+  ]);
   if (!embedURL) return null;
 
   return (
-    <AnalyticsContainer className="AnalyticsContainer" isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}>
+    <AnalyticsContainer
+      className="AnalyticsContainer"
+      isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
+    >
       {isCurrentDashboardUADashboard && (
         <SubheaderData
           lookerFilter={lookerFilter}
@@ -186,6 +220,10 @@ function Analytics({
         <Subheader
           name={username}
           selectedDate={selectedDate}
+          hierarchyData={hierarchyData}
+          dashboards={dashboards}
+          viewMode={viewMode}
+          views={views}
           onDateChange={onDateChange}
           datePickerDisabled={isDbLoading}
         />

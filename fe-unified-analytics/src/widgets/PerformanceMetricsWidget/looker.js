@@ -5,7 +5,7 @@ import PerformanceMetricsWidget from ".";
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
 import { PERFORMANCE_METRICS_CONFIG } from "../../constants/AppConstants";
-import { onGlobalFilterChange, onTriggerLocalFilter } from "../../Filters";
+import { onGlobalFilterChange, onTriggerLocalFilter } from "../../helpers/eventHandler";
 import { getPixelConfig } from "../../utils/helpers";
 
 looker.plugins.visualizations.add({

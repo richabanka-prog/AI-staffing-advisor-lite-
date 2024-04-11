@@ -1,5 +1,6 @@
 import {
   EXCHANGE_VISIBILITY,
+  LOOKER_FILTER_KEYS,
   STATUS_OPTIONS,
 } from "../../constants/AppConstants";
 
@@ -11,6 +12,13 @@ const CAMPAIGNS = [{ id: "", value: "All Campaigns" }];
 
 const JOB_GROUPS = [{ id: "", value: "All Job Groups" }];
 
+export const DROPDOWN_ENTITY = {
+  AGENCY: "Instances",
+  CLIENT: "Clients",
+  CAMPAIGN: "Campaigns",
+  JOB_GROUP: "Job Groups",
+};
+
 export const getAgencyOptions = (hierarchyData, exchangeVisibility) => {
   if (!hierarchyData || hierarchyData.length === 0) {
     return AGENCIES;
@@ -21,25 +29,12 @@ export const getAgencyOptions = (hierarchyData, exchangeVisibility) => {
       hierarchyDataObj.status === STATUS_OPTIONS.ACTIVE ||
       hierarchyDataObj.status === STATUS_OPTIONS.PAUSED
   );
-  const mappedAgencyOptions = activeAgencyOptions.map((hierarchyDataObj) => {
-    let value = hierarchyDataObj.name
-    if (!!hierarchyDataObj?.subAccount) {
-      value += ` - ${hierarchyDataObj.subAccount}`
-    }
-    if (!!hierarchyDataObj?.currency?.name && !!hierarchyDataObj?.currency?.unicode) {
-      value += ` - ${hierarchyDataObj.currency.unicode} ${hierarchyDataObj.currency.name}`
-    }
-    return {
-      ...hierarchyDataObj,
-      value,
-    }
-  });
 
   if (exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) {
-    return mappedAgencyOptions;
+    return activeAgencyOptions;
   }
 
-  return AGENCIES.concat(mappedAgencyOptions);
+  return AGENCIES.concat(activeAgencyOptions);
 };
 
 export const getClientOptions = (agencyFilter, agencyOptions) => {
@@ -139,3 +134,60 @@ export const getJobGroupOptions = (campaignFilter, campaignOptions) => {
 
   return JOB_GROUPS.concat(mappedJobGroupOptions);
 };
+
+export const searchHierarchyAndViews = ({ hierarchyData = [], views = [], searchValue = "" }) => {
+  let results = []
+  const viewResults = views?.filter(item => item.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))
+  if (!!viewResults?.length) {
+    results.push(...viewResults)
+  }
+  const agencies = hierarchyData.filter(item => item.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))
+  if (!!agencies?.length) {
+    results = [...results, ...agencies.map(item => ({
+      name: item.name, value: new URLSearchParams({ [LOOKER_FILTER_KEYS.AGENCY_ID]: item.id }).toString()
+    }))]
+  }
+
+  for (const agency of hierarchyData) {
+    const clients = agency.clients
+    if (!!clients?.length) {
+      for (const client of clients) {
+        if (client.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
+          const filters = {
+            [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
+            [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+          }
+          results.push({ name: client.name, value: new URLSearchParams(filters).toString() })
+        }
+        const campaigns = client.campaigns
+        if (!!campaigns?.length) {
+          for (const campaign of campaigns) {
+            if (campaign.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
+              const filters = {
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
+                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id
+              }
+              results.push({ name: campaign.name, value: new URLSearchParams(filters).toString() })
+            }
+            const jobgroups = campaign.jobGroups
+            if (!!jobgroups?.length) {
+              for (const jobgroup of jobgroups) {
+                if (jobgroup.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
+                  const filters = {
+                    [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
+                    [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+                    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id,
+                    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobgroup.id
+                  }
+                  results.push({ name: jobgroup.name, value: new URLSearchParams(filters).toString() })
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  return results
+}
