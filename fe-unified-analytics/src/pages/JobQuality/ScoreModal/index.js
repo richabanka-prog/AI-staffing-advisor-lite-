@@ -57,6 +57,7 @@ const ScoreModal = ({
 
   const {
     data: { data: jobScore = {} } = {},
+    error: jobScoreError,
     isLoading: isJobsScoreLoading,
     isError: isError
   } = useFetchJobScore(Object.fromEntries([...searchParams])?.[LOOKER_FILTER_KEYS.CLIENT_ID], job?.[JOBS_BREAKDOWN_JOB_ID_KEY]);
@@ -115,6 +116,14 @@ const ScoreModal = ({
     }
   }, [currentStage, isJobsScoreLoading])
 
+  const isDSError = (() => {
+    return isError && (jobScoreError?.response?.status === 422)
+  })()
+
+  const errorMessage = (() => {
+    return isDSError ? (jobScoreError?.response?.data?.[0]?.message) : ERROR_TEXT
+  })()
+
   return (
     <Modal className="ScoreModal" onClose={onClose}>
       <ScoreModalContainer>
@@ -126,7 +135,7 @@ const ScoreModal = ({
             <ErrorContainer>
               <Fade in assetName="jqerror" />
               <ErrorTitle>{ERROR_TITLE}</ErrorTitle>
-              <ErrorText>{ERROR_TEXT}</ErrorText>
+              <ErrorText>{errorMessage}</ErrorText>
             </ErrorContainer>
           )
         }
