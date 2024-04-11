@@ -180,8 +180,6 @@ const Reports = ({
   const { mutateAsync: createQuery, isLoading: isCreateQueryLoading } = useCreateReportQuery();
   const { mutateAsync: scheduleReport, isLoading: isScheduleLoading } = useScheduleReport();
 
-  const params = Object.fromEntries([...searchParams]);
-
   const {
     data: { data: schedules = [] } = {},
   } = useFetchSchedules({ user_id: localStorage.getItem(LOOKER_USER_ID_KEY) })

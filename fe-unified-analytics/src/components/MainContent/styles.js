@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
 
 export const MainContentContainer = styled.div`
   display: flex;

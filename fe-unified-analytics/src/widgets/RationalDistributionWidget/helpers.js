@@ -95,18 +95,6 @@ export const constructSourcesChart = (data, key) => {
   };
 };
 
-const parseDemographicData = (data) => {
-  const countryState = new Map();
-  data.forEach((item) => {
-    const country = item["loc_normalisation.joveo_country"].value;
-    const state = item["loc_normalisation.joveo_state"].value;
-    if (!countryState.has(country)) {
-      countryState.set(country, new Set());
-    }
-    countryState.set(country, countryState.get(country).add(state));
-  });
-};
-
 export const getCountries = (data) => {
   const countryList = new Set();
   if (!data?.length) {

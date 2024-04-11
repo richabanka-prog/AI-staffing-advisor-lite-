@@ -2,12 +2,10 @@ import axios from "axios";
 
 import {
   cleanupAllCookies,
-  logoutAndInvalidate,
   logoutFromUAApp,
   refreshAndRefetchAccessToken,
   saveLookerAccessToken,
 } from "./authHelper";
-import { getItemFromLocalStorage } from "./commonHelper";
 
 const REFRESH_TOKEN = "refreshToken";
 const ACCESS_TOKEN = "accessToken";

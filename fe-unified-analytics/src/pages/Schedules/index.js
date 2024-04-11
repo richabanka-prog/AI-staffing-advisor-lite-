@@ -5,7 +5,6 @@ import {
   Header,
   TitleContainer,
   Title,
-  Subtitle,
   Body,
   PaginationContainer,
   LoaderContainer
@@ -19,7 +18,7 @@ import ScheduleReport from '../../components/ScheduleReport';
 import { alert } from '../../components/common/Toast';
 import SearchBox from '../../components/common/SearchBox';
 
-import { SUBTITLE_TEXT, TITLE_TEXT, getColumns } from './helpers';
+import { TITLE_TEXT, getColumns } from './helpers';
 import { useDeleteScheduleReport, useEditScheduleReport, useFetchSchedules } from '../../api/schedules';
 import { LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
 
