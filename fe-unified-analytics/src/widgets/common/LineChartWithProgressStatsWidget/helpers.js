@@ -18,7 +18,7 @@ export const constructChart = (data, config) => {
 
   return {
     chart: {
-      height: 200
+      height: 100
     },
     credits: {
       enabled: false

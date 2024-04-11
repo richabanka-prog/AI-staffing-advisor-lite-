@@ -8,6 +8,7 @@ export const LineChartWithProgressStatsWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  flex: 1;
 `
 export const Header = styled.div`
   display: flex;

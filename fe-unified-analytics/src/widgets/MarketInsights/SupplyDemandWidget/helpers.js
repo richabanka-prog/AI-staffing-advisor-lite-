@@ -60,7 +60,7 @@ export const constructChartOptions = (data, config, isRatio = false) => {
 
   return {
     chart: {
-      height: 250,
+      height: 200,
       type: "column",
       panning: true,
       panKey: "shift",

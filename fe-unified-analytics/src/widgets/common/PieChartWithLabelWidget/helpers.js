@@ -21,7 +21,8 @@ export const constructChartData = (data) => {
   return {
     chart: {
       type: 'pie',
-      height: 300
+      height: 300,
+      width: 400
     },
     title: {
       text: ""

@@ -5,6 +5,8 @@ export const SupplyDemandWidgetContainer = styled.div`
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
   border-radius: 0.5rem;
+  flex: 1;
+  display: flex;
 `
 export const Header = styled.div`
 
@@ -12,11 +14,12 @@ export const Header = styled.div`
 export const ContentContainer = styled.div`
   display: flex;
   gap: 1.5rem;
+  flex: 1;
 `
 export const StatsContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.3rem;
   justify-content: center;
   flex: 1;
 `
@@ -30,7 +33,7 @@ export const ChartContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   justify-content: center;
-  flex: 4;
+  flex: 3;
   overflow-x: hidden;
 `
 export const Label = styled.label`

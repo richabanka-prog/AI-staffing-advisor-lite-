@@ -19,3 +19,5 @@ export const MARKET_INSIGHTS_ROUTE_IDENTIFIER = "market-insights"
 export const MARKET_INSIGHTS_ROUTE = `/${MARKET_INSIGHTS_ROUTE_IDENTIFIER}`
 export const CAREER_SITE_ROUTE_IDENTIFIER = "career-site"
 export const CAREER_SITE_ROUTE = `/${CAREER_SITE_ROUTE_IDENTIFIER}`
+export const CRM_ROUTE_IDENTIFIER = "crm"
+export const CRM_ROUTE = `/${CRM_ROUTE_IDENTIFIER}`

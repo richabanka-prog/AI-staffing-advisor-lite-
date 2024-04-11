@@ -7,12 +7,12 @@ import {
   CURRENCY_SIGNS,
   STRING_SEPARATOR,
   UNIFIED_ANALYTICS_ORIGIN,
-  UNITS_CONFIG,
   MIXPANEL_ATTRIBUTES_KEY,
   MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
   LOOKER_FILTER_KEYS
 } from "../constants/AppConstants";
 import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../constants/ReportsConstants";
+import { UNITS_CONFIG } from "../constants/Units";
 
 const COMMA_ESCAPE = "^,"
 const SPACE_ESCAPE = "^ ^ "

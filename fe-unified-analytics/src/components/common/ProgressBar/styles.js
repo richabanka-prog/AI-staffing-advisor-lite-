@@ -5,13 +5,13 @@ export const ProgressBarContainer = styled.div`
 `
 export const BaseBar = styled.div`
   flex: 1;
-  height: 0.7rem;
+  height: 0.3rem;
   border-radius: 0.3rem;
   background-color: #F1F1F1;
 `
 export const Progress = styled.div`
   background-color: ${props => props.color};
-  height: 0.7rem;
+  height: 0.3rem;
   position: absolute;
   bottom: 0;
   left: 0;

@@ -8,6 +8,7 @@ export const PieChartWithLegendsWidgetContainer = styled.div`
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
   border-radius: 0.5rem;
+  flex: 1;
 `
 export const Header = styled.div`
 
@@ -16,6 +17,7 @@ export const ContentContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 2rem;
+  justify-content: center;
 `
 export const ChartContainer = styled.div`
 
@@ -40,4 +42,5 @@ export const Label = styled.div`
   color: #6B7280;
   font-size: 0.9rem;
   font-weight: 400;
+  white-space: nowrap;
 `

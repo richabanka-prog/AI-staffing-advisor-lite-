@@ -24,7 +24,7 @@ import {
 import Icon from "../../components/common/Icon";
 import Title from "../../components/common/Title";
 import SearchBox from "../../components/common/SearchBox";
-import JobQualityWidget from "../../widgets/JobQualityWidget";
+import JobQualityWidget from "../../widgets/Programmatic/JobQualityWidget"
 import JobDetails from "./JobDetails";
 import ParameterVsScore from "./ParameterVsScore";
 import Modal from "../../components/common/Modal";
@@ -33,7 +33,7 @@ import JobOptimisation from "./JobOptimisation";
 import GroupDropdown from "./GroupDropdown";
 import ScoreModal from "./ScoreModal";
 
-import { JOB_QUALITY_CONFIG } from "../../constants/config/JobQuality";
+import { JOB_QUALITY_CONFIG } from "../../constants/configs/Programmatic/JobQuality";
 import {
   useFetchJobInsights,
   useFetchJobsAggregated,

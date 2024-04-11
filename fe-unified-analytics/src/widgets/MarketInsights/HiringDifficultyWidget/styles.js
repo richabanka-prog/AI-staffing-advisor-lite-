@@ -8,6 +8,7 @@ export const HiringDifficultyWidgetContainer = styled.div`
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
   border-radius: 0.5rem;
+  flex: 1;
 `
 export const Header = styled.div`
 

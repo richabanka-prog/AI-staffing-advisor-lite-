@@ -16,6 +16,22 @@ export const Title = styled.h4`
   font-size: 0.9rem;
   font-weight: 500;
 `
+export const ValueLabelContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`
+export const LabelContainer = styled.div`
+  display: flex;
+  background-color: #E8EAF6;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.8rem;
+`
+export const LabelText = styled.div`
+  color: #303F9F;
+  font-size: 0.7rem;
+  font-weight: 600;
+`
 export const Value = styled.h2`
   color: #252F3F;
   font-size: 1.1rem;

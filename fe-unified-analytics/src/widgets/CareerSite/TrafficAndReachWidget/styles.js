@@ -9,6 +9,7 @@ export const TrafficAndReachWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  flex:1;
 `
 export const Header = styled.div`
   display: flex;
@@ -18,6 +19,7 @@ export const Header = styled.div`
 export const ContentContainer = styled.div`
   display: flex;
   gap: 2rem;
+  align-items: center;
 `
 export const StatsContainer = styled.div`
   flex: 1;

@@ -65,9 +65,10 @@ import mixpanel from "mixpanel-browser";
 import { getAdvancedFiltersFromFilters } from "../../pages/Analytics/helpers";
 import { toFilterExpression } from "../../utils/helpers"
 import { getUserAndOtherAttributes } from "../../utils/helpers";
-import { CAREER_SITE_ROUTE, MARKET_INSIGHTS_ROUTE } from "../../constants/AppRoutes";
+import { CAREER_SITE_ROUTE, CRM_ROUTE_IDENTIFIER, MARKET_INSIGHTS_ROUTE } from "../../constants/AppRoutes";
 import MarketInsights from "../../pages/MarketInsights";
 import CareerSite from "../../pages/CareerSite";
+import CRM from "../../pages/CRM";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -794,7 +795,21 @@ function MainApp() {
             />} />
             <Route path={MARKET_INSIGHTS_ROUTE} element={<MarketInsights />}
             />
-            <Route path={CAREER_SITE_ROUTE} element={<CareerSite />}
+            <Route path={CAREER_SITE_ROUTE} element={<CareerSite
+              username={username}
+              hierarchyData={hierarchyData}
+              viewMode={viewMode}
+              views={filters}
+              dashboards={dashboards}
+            />}
+            />
+            <Route path={CRM_ROUTE_IDENTIFIER} element={<CRM
+              username={username}
+              hierarchyData={hierarchyData}
+              viewMode={viewMode}
+              views={filters}
+              dashboards={dashboards}
+            />}
             />
             <Route path="/error" element={
               <ErrorPage />

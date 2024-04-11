@@ -4,6 +4,6 @@ export const parseData = (data, config) => {
     title: item[config.titleTargetKey][config.titleValueKey],
     value: item[config.ratingTargetKey][config.ratingValueKey],
     description: item[config.descriptionTargetKey][config.descriptionValueKey],
-    icon: "report"
+    icon: config?.icon || ""
   }))
 }

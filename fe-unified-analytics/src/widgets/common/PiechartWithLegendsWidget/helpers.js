@@ -22,7 +22,8 @@ export const constructChartDataAndLegends = (data) => {
     options: {
       chart: {
         type: "pie",
-        height: 300,
+        height: 250,
+        width: 250
       },
       title: {
         text: ""

@@ -2,16 +2,19 @@ import React from 'react';
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import HC_rounded from "highcharts-rounded-corners";
+import Heat from "highcharts/modules/heatmap";
 
 HC_rounded(Highcharts);
+Heat(Highcharts);
 
 const Chart = ({
   options,
+  ...props
 }) => {
   if (!options) return null
 
   return (
-    <HighchartsReact highcharts={Highcharts} options={options} immutable />
+    <HighchartsReact highcharts={Highcharts} options={options} immutable {...props} />
   );
 }
 

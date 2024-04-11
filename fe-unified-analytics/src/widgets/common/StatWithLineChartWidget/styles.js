@@ -3,11 +3,12 @@ import styled from "styled-components";
 export const StatWithLineChartWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.3rem;
   padding: 1.5rem;
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
   border-radius: 0.5rem;
+  flex: 1;
 `
 export const Header = styled.div`
 
@@ -15,11 +16,11 @@ export const Header = styled.div`
 export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1rem;
 `
 export const StatsContainer = styled.div`
   display: flex;
-  gap: 1rem;
+  gap: 0.5rem;
   align-items: center;
 `
 export const StatText = styled.p`
