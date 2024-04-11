@@ -36,7 +36,7 @@ const UnifiedView = ({
         dashboards={dashboards}
         viewMode={viewMode}
         views={views}
-        onDateChange={() => {}}
+        onDateChange={() => { }}
         datePickerDisabled={isDbLoading}
       />
 
