@@ -318,6 +318,7 @@ const ViewMore = ({
             filters={filterWidgetFilters}
             onFilterChange={onFilterChange}
             dashboardKey={dbDetails?.dashboardKey}
+            widgetTitle={dbDetails?.title}
           />
         )}
         {isFilterDataLoading && isDbSetupDone && (

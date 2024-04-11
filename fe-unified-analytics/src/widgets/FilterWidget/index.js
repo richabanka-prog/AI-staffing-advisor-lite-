@@ -35,6 +35,7 @@ const FilterWidget = ({
   onFilterChange,
   dashboardKey,
   setIsOpen = () => { },
+  widgetTitle,
 }) => {
   const [selected, setSelected] = useState([]);
   const [previousSelected, setPreviousSelected] = useState([]);
@@ -80,7 +81,7 @@ const FilterWidget = ({
       setIsOpen(false);
       onFilterChange(payload);
       Mixpanel.trackEvent("Detailed Insights Action", {
-        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: widgetTitle,
         "Option Selected": Object.values(payload),
       });
     }
@@ -135,7 +136,7 @@ const FilterWidget = ({
     const selectedOptionsCopy = [...selected];
     selectedOptionsCopy[groupIndex] = option?.displayValue;
     Mixpanel.trackEvent("Detailed Insights Action", {
-      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: widgetTitle,
       "Option Selected": selectedOptionsCopy.filter(value => !!value),
     });
   };
