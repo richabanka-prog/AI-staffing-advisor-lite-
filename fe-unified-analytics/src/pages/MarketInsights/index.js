@@ -17,7 +17,7 @@ import EstimatedSalaryWidget from '../../widgets/MarketInsights/EstimatedSalaryW
 import StatListWithIconWidget from '../../widgets/common/StatListWithIconWidget';
 
 import { HIRING_DIFFICULTY_CONFIG } from '../../constants/configs/MarketInsights/HiringDifficulty';
-import { SUPPLY_DEMAND_DATA, SUPPY_DEMAND_CONFIG } from '../../constants/configs/MarketInsights/SuppyDemand';
+import { SUPPLY_DEMAND_DATA, SUPPY_DEMAND_CONFIG } from '../../constants/configs/MarketInsights/SupplyDemand';
 import { POSTING_DURATION_CONFIG, POSTING_DURATION_DATA } from '../../constants/configs/MarketInsights/PostingDuration';
 import { ESTIMATED_SALARY_CONFIG, ESTIMATED_SALARY_DATA } from '../../constants/configs/MarketInsights/EstimatedSalary';
 import { HIRING_DIFFICULTY_BREAKDOWN_CONFIG, HIRING_DIFFICULTY_BREAKDOWN_DATA } from '../../constants/configs/MarketInsights/HiringDifficultyBreakdown';

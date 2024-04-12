@@ -131,7 +131,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
         <NavButton
           img="report"
           activeImg="report-active-v1"
-          title="Market insights"
+          title="Career site"
           active={location.pathname.includes(CAREER_SITE_ROUTE_IDENTIFIER)}
           onClick={() => { }}
         />
