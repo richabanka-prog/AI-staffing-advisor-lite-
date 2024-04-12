@@ -6,10 +6,10 @@ import {
   OptionsContainer,
   ContentContainer,
   EditContainer,
-  TextContainer
+  TextContainer,
+  Title
 } from "./styles";
 
-import Title from '../../../common/Title';
 import Icon from '../../../common/Icon';
 import OptionsList from '../../../common/OptionsList';
 import TextInput from '../../../common/TextInput';
@@ -114,7 +114,7 @@ const View = ({
         </Selections>
         {
           !isEditing && (
-            <Title text={view?.name || ""} />
+            <Title>{view?.name || ""}</Title>
           )
         }
         {

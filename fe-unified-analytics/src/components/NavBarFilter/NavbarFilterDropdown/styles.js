@@ -3,25 +3,37 @@ import { devices } from "../../../constants/AppConstants";
 import { SearchBoxContainer } from "../../common/SearchBox/styles";
 
 export const NavbarFilterDropdownContainer = styled.div`
-  margin-top: 3.4rem;
   background-color: #FFFFFF;
   box-shadow: 0px 4px 6px 0px #0000000D;
   box-shadow: 0px 10px 15px 0px #0000001A;
-  border-radius: 0.5rem;
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
   display: flex;
   flex-direction: column;
-  min-width: 40vw;
+  width: 65vw;
   padding: 1.2rem;
   gap: 2rem;
   z-index: 2;
+  position: absolute;
+  left: 0;
+  top: 3.4rem;
 
   .Navbar__dropdown {
     display: flex;
-    justify-content: center;
   }
 
   .NavbarFilterDropdown__button {
-    padding: 0.4rem 0.6rem;
+    background-color: #FDFEFF;
+    padding: 0.4rem 1rem;
+  }
+
+  .NavbarFilterDropdown__button-active {
+    background-color: #E2E6F1;
+    padding: 0.4rem 1rem;
+  }
+
+  .NavbarFilterDropdown__search {
+    background-color: #FDFEFF;
   }
 
   @media screen and ${devices.mobile} {
@@ -38,7 +50,7 @@ export const Header = styled.div`
   gap: ${props => props.isSearching ? "1rem" : ""};
 
   ${SearchBoxContainer} {
-    width: ${props => props.isSearching ? "100%" : "30%"};
+    width: ${props => props.isSearching ? "100%" : "45%"};
     transition: width 0.3s ease-in;
   }
 `
@@ -79,6 +91,7 @@ export const ViewSelectionContainer = styled.div`
   flex-direction: column;
   min-width: 40vw;
   gap: 1rem;
+  flex: 1;
 `
 export const TabsContainer = styled.div`
   display: flex;

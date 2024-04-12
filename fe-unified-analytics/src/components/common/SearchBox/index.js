@@ -1,7 +1,6 @@
 import React from 'react';
 
 import {
-  ClearIconContainer,
   SearchBoxContainer,
   SearchInput
 } from './styles'
@@ -27,9 +26,7 @@ const SearchBox = ({
       />
       {
         (clearIcon && !!value) && (
-          <ClearIconContainer onClick={() => onChange("")}>
-            <Icon name="close" className="ClearImg" />
-          </ClearIconContainer>
+          <Icon name="close" className="ClearImg" width="12" height="12" style={{ cursor: "pointer" }} onClick={() => onChange("")} />
         )
       }
     </SearchBoxContainer>

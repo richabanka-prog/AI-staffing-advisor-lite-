@@ -35,7 +35,7 @@ const FilterSelection = ({
       }
       {
         !!options?.length && (
-          <OptionsContainer>
+          <OptionsContainer isLast={!expandable}>
             <OptionListContainer>
               {
                 options.map((option) => (
@@ -45,10 +45,15 @@ const FilterSelection = ({
                     isSelected={option[valueKey] === selected}
                     isCurrentLevel={currentLevel === title}
                   >
-                    <Label>{option[displayKey]}</Label>
+                    <Label
+                      isSelected={option[valueKey] === selected}
+                      isCurrentLevel={currentLevel === title}
+                    >
+                      {option[displayKey]}
+                    </Label>
                     {
                       expandable && (
-                        <Icon name="arrow-right" style={{ cursor: "pointer" }} />
+                        <Icon name="arrow-right" style={{ cursor: "pointer" }} width="14" height="14" />
                       )
                     }
                   </Option>

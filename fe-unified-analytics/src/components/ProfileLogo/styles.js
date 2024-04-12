@@ -174,6 +174,10 @@ export const JAXItemContainer = styled.div`
     background-color: #e3f2fd;
     color: #1565c0;
   }
+
+  .jax {
+    margin-left: -0.2rem;
+  }
 `
 export const JAXItemText = styled.span`
   color: #374151;

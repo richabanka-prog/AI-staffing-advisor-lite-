@@ -15,6 +15,7 @@ const Tab = ({
   linkKey = "redirect",
   badgeKey = "badge",
   selected,
+  link = true,
   onTabChange
 }) => {
   let [searchParams] = useSearchParams();
@@ -31,51 +32,91 @@ const Tab = ({
       {
         !!options.length && (
           options.map(item => (
-            <Link
-              to={{ pathname: item[linkKey], search: new URLSearchParams(Object.fromEntries([...searchParams])).toString() }}
-              key={JSON.stringify(item)}
-              onClick={(e) => {
-                if (item?.disabled) {
-                  e.preventDefault()
-                }
-              }}
-            >
-              <Option
-                key={JSON.stringify(item)}
-                active={active === item[displayKey]}
-                disabled={item.disabled}
-                onMouseEnter={() => {
-                  if (item?.disabled) {
-                    toggleHovering(true);
-                    setHoverId(JSON.stringify(item))
+            !!link
+              ? (
+
+                <Link
+                  to={{ pathname: item[linkKey], search: new URLSearchParams(Object.fromEntries([...searchParams])).toString() }}
+                  key={JSON.stringify(item)}
+                  onClick={(e) => {
+                    if (item?.disabled) {
+                      e.preventDefault()
+                    }
+                  }}
+                >
+                  <Option
+                    key={JSON.stringify(item)}
+                    active={active === item[displayKey]}
+                    disabled={item.disabled}
+                    onMouseEnter={() => {
+                      if (item?.disabled) {
+                        toggleHovering(true);
+                        setHoverId(JSON.stringify(item))
+                      }
+                    }}
+                    onMouseLeave={() => {
+                      if (item.disabled) {
+                        toggleHovering(false);
+                        setHoverId("")
+                      }
+                    }}
+                    onClick={() => {
+                      if (!item?.disabled) {
+                        onTabChange(item[displayKey])
+                      }
+                    }}
+                  >
+                    {item[displayKey]}
+                    {
+                      !!item?.[badgeKey] && <Badge>{item[badgeKey]}</Badge>
+                    }
+                    {
+                      (isHovering && (hoverId === JSON.stringify(item)) && item?.disabledText) && (
+                        <>
+                          <InfoContainer>{item?.disabledText}</InfoContainer>
+                          <Arrow />
+                        </>
+                      )
+                    }
+                  </Option>
+                </Link>
+              ) : (
+                <Option
+                  key={JSON.stringify(item)}
+                  active={active === item[displayKey]}
+                  disabled={item.disabled}
+                  onMouseEnter={() => {
+                    if (item?.disabled) {
+                      toggleHovering(true);
+                      setHoverId(JSON.stringify(item))
+                    }
+                  }}
+                  onMouseLeave={() => {
+                    if (item.disabled) {
+                      toggleHovering(false);
+                      setHoverId("")
+                    }
+                  }}
+                  onClick={() => {
+                    if (!item?.disabled) {
+                      onTabChange(item[displayKey])
+                    }
+                  }}
+                >
+                  {item[displayKey]}
+                  {
+                    !!item?.[badgeKey] && <Badge>{item[badgeKey]}</Badge>
                   }
-                }}
-                onMouseLeave={() => {
-                  if (item.disabled) {
-                    toggleHovering(false);
-                    setHoverId("")
+                  {
+                    (isHovering && (hoverId === JSON.stringify(item)) && item?.disabledText) && (
+                      <>
+                        <InfoContainer>{item?.disabledText}</InfoContainer>
+                        <Arrow />
+                      </>
+                    )
                   }
-                }}
-                onClick={() => {
-                  if (!item?.disabled) {
-                    onTabChange(item[displayKey])
-                  }
-                }}
-              >
-                {item[displayKey]}
-                {
-                  !!item?.[badgeKey] && <Badge>{item[badgeKey]}</Badge>
-                }
-                {
-                  (isHovering && (hoverId === JSON.stringify(item)) && item?.disabledText) && (
-                    <>
-                      <InfoContainer>{item?.disabledText}</InfoContainer>
-                      <Arrow />
-                    </>
-                  )
-                }
-              </Option>
-            </Link>
+                </Option>
+              )
           ))
         )
       }

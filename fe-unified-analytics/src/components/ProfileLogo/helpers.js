@@ -30,8 +30,8 @@ const getExchangeVisibility = (value, handleChange) => {
   return (
     <JAXItemContainer>
       <Icon
-        className="dropdown-menu-item-icon"
-        name="logout"
+        className="dropdown-menu-item-icon jax"
+        name="jax"
         alt="JAX visibility toggle"
       />
       <JAXItemText>Exchange visibility</JAXItemText>

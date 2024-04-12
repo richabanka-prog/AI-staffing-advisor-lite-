@@ -85,21 +85,21 @@ const NavBar = ({
         </HamburgerMenuContainer>
         <Logo name="ua" />
         <Title>Analytics</Title>
+        {!!isNavbarFilterVisible ? (
+          <NavBarFilter
+            hierarchyData={hierarchyData}
+            lookerFilter={lookerFilter}
+            dashboards={dashboards}
+            exchangeVisibility={exchangeVisibility}
+            views={filters}
+            loadingStates={{
+              edit: isEditLoading,
+              delete: isDeleteLoading
+            }}
+            onFilterChange={handleViewOptionChange}
+          />
+        ) : null}
       </LogoContainer>
-      {!!isNavbarFilterVisible ? (
-        <NavBarFilter
-          hierarchyData={hierarchyData}
-          lookerFilter={lookerFilter}
-          dashboards={dashboards}
-          exchangeVisibility={exchangeVisibility}
-          views={filters}
-          loadingStates={{
-            edit: isEditLoading,
-            delete: isDeleteLoading
-          }}
-          onFilterChange={handleViewOptionChange}
-        />
-      ) : null}
       {!!username ? (
         <ProfileContainer>
           <ProfileLogo

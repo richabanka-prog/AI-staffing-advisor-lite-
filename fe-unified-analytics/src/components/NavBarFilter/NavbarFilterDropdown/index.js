@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo, useRef } from 'react';
 
 import {
   NavbarFilterDropdownContainer,
@@ -14,7 +14,6 @@ import {
 } from "./styles";
 
 import Button from '../../common/Button';
-import Modal from '../../common/Modal';
 import ViewSelection from '../ViewSelection';
 import FilterSelection from '../FilterSelection';
 import SearchBox from '../../common/SearchBox';
@@ -24,6 +23,7 @@ import Title from '../../common/Title';
 
 import { REPORTS_TABS } from '../../../constants/ReportsConstants';
 import { DROPDOWN_ENTITY } from '../helper';
+import useOnClickOutside from '../../../utils/useOnClickOutside';
 
 const VIEW_TYPES = [
   { name: "All" },
@@ -52,6 +52,8 @@ const NavbarFilterDropdown = ({
   const [selectedTab, setSelectedTab] = useState("")
   const [isSearching, toggleSearching] = useState(false)
 
+  const navbarRef = useRef(null)
+
   const filteredViews = useMemo(() => {
     if (!views?.length) return []
     const reports = REPORTS_TABS.map(item => item.title)
@@ -73,108 +75,112 @@ const NavbarFilterDropdown = ({
     toggleSearching(searchValue?.length > 1)
   }, [searchValue])
 
+  useOnClickOutside(navbarRef, () => {
+    onClose()
+  });
+
   return (
-    <Modal position="center" transparent className="Navbar__dropdown" onClose={onClose}>
-      <NavbarFilterDropdownContainer>
-        <Header isSearching={isSearching}>
-          {
-            !isSearching && (
-              <HeaderFilterContainer>
+    <NavbarFilterDropdownContainer ref={navbarRef}>
+      <Header isSearching={isSearching}>
+        {
+          !isSearching && (
+            <HeaderFilterContainer>
+              {
+                VIEW_TYPES.map(type => (
+                  <Button
+                    key={type.name}
+                    text={type.name}
+                    type={selectedViewType === type.name ? "active" : ""}
+                    className={`NavbarFilterDropdown__button ${selectedViewType === type.name && " NavbarFilterDropdown__button-active"}`}
+                    onClick={() => {
+                      setSelectedViewType(type.name)
+                    }}
+                  />
+                ))
+              }
+            </HeaderFilterContainer>
+          )
+        }
+        {
+          isSearching && (
+            <SearchHeaderContainer>
+              <Icon
+                name="back"
+                className="Back__icon"
+                onClick={() => onSearchTextChange("")}
+              />
+              <Title text="Search" />
+            </SearchHeaderContainer>
+          )
+        }
+        <SearchBox
+          placeholder='Search'
+          clearIcon
+          className="NavbarFilterDropdown__search"
+          value={searchValue}
+          onChange={onSearchTextChange}
+        />
+      </Header>
+      <ContentContainer>
+        {
+          !!searchResults?.length && (
+            <ViewSelection
+              views={searchResults}
+              hierarchyData={hierarchyData}
+              loadingStates={loadingStates}
+              onOptionChange={onFilterChange}
+            />
+          )
+        }
+        {
+          (!searchResults?.length && selectedViewType === VIEW_TYPES[0].name) && (
+            <FilterContentContainer>
+              <FiltersContainer>
                 {
-                  VIEW_TYPES.map(type => (
-                    <Button
-                      key={type.name}
-                      text={type.name}
-                      type={selectedViewType === type.name ? "active" : ""}
-                      className="NavbarFilterDropdown__button"
-                      onClick={() => {
-                        setSelectedViewType(type.name)
-                      }}
+                  metadata?.map(item => (
+                    <FilterSelection
+                      key={item.title}
+                      title={item.title}
+                      count={item.count - 1}
+                      options={item.options}
+                      selected={item.selected}
+                      currentLevel={currentLevel}
+                      expandable={item.title !== DROPDOWN_ENTITY.JOB_GROUP}
+                      onSelect={item.onSelect}
                     />
                   ))
                 }
-              </HeaderFilterContainer>
-            )
-          }
-          {
-            isSearching && (
-              <SearchHeaderContainer>
-                <Icon
-                  name="arrow-left"
-                  className="Back__icon"
-                  onClick={() => onSearchTextChange("")}
+              </FiltersContainer>
+              <ButtonsContainer>
+                <Button text="Cancel" onClick={onClose} />
+                <Button text="Apply" type="submit" onClick={onSubmit} />
+              </ButtonsContainer>
+            </FilterContentContainer>
+          )
+        }
+        {
+          (!searchResults?.length && selectedViewType === VIEW_TYPES[1].name) && (
+            <ViewSelectionContainer>
+              <TabsContainer>
+                <Tab
+                  options={VIEW_TABS}
+                  displayKey="name"
+                  selected={selectedTab}
+                  link={false}
+                  onTabChange={setSelectedTab}
                 />
-                <Title text="Search" />
-              </SearchHeaderContainer>
-            )
-          }
-          <SearchBox
-            placeholder='Search'
-            clearIcon
-            value={searchValue}
-            onChange={onSearchTextChange}
-          />
-        </Header>
-        <ContentContainer>
-          {
-            !!searchResults?.length && (
+              </TabsContainer>
               <ViewSelection
-                views={searchResults}
+                views={filteredViews}
                 hierarchyData={hierarchyData}
                 loadingStates={loadingStates}
                 onOptionChange={onFilterChange}
               />
-            )
-          }
-          {
-            (!searchResults?.length && selectedViewType === VIEW_TYPES[0].name) && (
-              <FilterContentContainer>
-                <FiltersContainer>
-                  {
-                    metadata?.map(item => (
-                      <FilterSelection
-                        key={item.title}
-                        title={item.title}
-                        count={item.count - 1}
-                        options={item.options}
-                        selected={item.selected}
-                        currentLevel={currentLevel}
-                        expandable={item.title !== DROPDOWN_ENTITY.JOB_GROUP}
-                        onSelect={item.onSelect}
-                      />
-                    ))
-                  }
-                </FiltersContainer>
-                <ButtonsContainer>
-                  <Button text="Cancel" onClick={onClose} />
-                  <Button text="Apply" type="submit" onClick={onSubmit} />
-                </ButtonsContainer>
-              </FilterContentContainer>
-            )
-          }
-          {
-            (!searchResults?.length && selectedViewType === VIEW_TYPES[1].name) && (
-              <ViewSelectionContainer>
-                <TabsContainer>
-                  <Tab
-                    options={VIEW_TABS}
-                    displayKey="name"
-                    selected={selectedTab}
-                    onTabChange={setSelectedTab}
-                  />
-                </TabsContainer>
-                <ViewSelection
-                  views={filteredViews}
-                  hierarchyData={hierarchyData}
-                  loadingStates={loadingStates}
-                  onOptionChange={onFilterChange}
-                />
-              </ViewSelectionContainer>
-            )
-          }
-        </ContentContainer>
-      </NavbarFilterDropdownContainer>
-    </Modal>
+            </ViewSelectionContainer>
+          )
+        }
+      </ContentContainer>
+    </NavbarFilterDropdownContainer>
   );
 }
 

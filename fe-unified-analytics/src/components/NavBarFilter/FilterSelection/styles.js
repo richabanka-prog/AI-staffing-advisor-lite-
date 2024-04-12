@@ -3,15 +3,12 @@ import styled from "styled-components";
 export const FilterSelectionContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 1rem;
   width: ${props => props.isCurrentLevel ? "20vw" : "14vw"};
   min-width: 12vw;
   padding-bottom: 0;
   transition: width 0.2s linear;
-
-  &:last-child {
-    border-right: none;
-  }
+  border-bottom: 1px solid #E2E6F1;
 
   @media screen and (max-width: 1100px) {
     width: ${props => props.isCurrentLevel ? "30vw" : "15vw"};
@@ -23,13 +20,14 @@ export const Title = styled.span`
   color: #929AAF;
   text-transform: uppercase;
   padding-left: 0.5rem;
+  letter-spacing: 0.1rem;
 `
 export const OptionsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
   border-top: 1px solid #E2E6F1;
-  border-right: 1px solid #E2E6F1;
+  border-right: ${props => props.isLast ? "none" : "1px solid #E2E6F1"};
   padding: 1rem 0.8rem;
   height: 30vh;
 
@@ -49,7 +47,7 @@ export const Option = styled.div`
   justify-content: space-between;
   align-items: center;
   align-self: stretch;
-  padding: 0.25rem 0.75rem;
+  padding: 0.5rem 0.9rem;
   cursor: pointer;
   background-color: ${(props) => (props.isCurrentLevel &&
     props.isSelected) ? "rgba(170, 178, 232, 0.50);" : (!props.isCurrentLevel && props.isSelected) ? "rgba(170, 178, 232, 0.20);" : "initial"};
@@ -66,7 +64,8 @@ export const Option = styled.div`
   }
 `
 export const Label = styled.span`
-  color: #373F50;
+  color: ${(props) => (props.isCurrentLevel &&
+    props.isSelected) ? "#283593" : (!props.isCurrentLevel && props.isSelected) ? "#373F50" : "#252F3F"};
   font-weight: 500;
   font-size: 0.9rem;
 `;

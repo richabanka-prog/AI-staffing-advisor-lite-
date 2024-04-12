@@ -40,6 +40,11 @@ export const Selections = styled.div`
    width: 85vw;
   }
 `
+export const Title = styled.h2`
+  color: #475569;
+  font-size: 1rem;
+  font-weight: 500;
+`
 export const OptionsContainer = styled.div`
   position: relative;
   height: 1.4rem;
