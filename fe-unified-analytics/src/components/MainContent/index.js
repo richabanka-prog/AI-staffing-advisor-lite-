@@ -11,6 +11,8 @@ import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { JOB_DIMENSION_OPTIONS_HOME } from "../../constants/ReportsConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import JobLevelBreakdown from "../JobLevelBreakdown";
+import { DETAILED_INSIGHTS_ROUTE, JOBS_BREAKDOWN_ROUTE, JOB_QUALITY_ROUTE, SCHEDULES_ROUTE } from "../../constants/AppRoutes";
+import Schedules from "../../pages/Schedules";
 
 const getAdvancedFilterOptions = (showPublisherFilter) => [
   { id: 1, name: "Campaign name", enabled: true, field: "campaignName" },
@@ -56,6 +58,9 @@ function MainContent({
   setJobGroupDetails,
   dbDetails,
   isCurrentDashboardUADashboard,
+  viewMode,
+  views,
+  exchangeVisibility,
 }) {
   let [searchParams] = useSearchParams();
   const [advancedFilters, setAdvancedFilters] = useState([]);
@@ -113,7 +118,7 @@ function MainContent({
     <MainContentContainer>
       <Routes>
         <Route
-          path="/detailed-insights"
+          path={DETAILED_INSIGHTS_ROUTE}
           exact
           element={
             <ViewMoreFullPage
@@ -129,7 +134,7 @@ function MainContent({
           }
         />
         <Route
-          path="/job-quality"
+          path={JOB_QUALITY_ROUTE}
           element={
             <JobQuality
               advancedFilters={advancedFilters}
@@ -138,12 +143,21 @@ function MainContent({
           }
         />
         <Route
-          path="/jobs-breakdown"
+          path={JOBS_BREAKDOWN_ROUTE}
           element={
             <JobLevelBreakdown
               jobGroupDetails={jobGroupDetails}
               advancedFiltersFromParent={advancedFilters}
               showPublisherFilter={showPublisherFilter}
+            />
+          }
+        />
+        <Route
+          path={SCHEDULES_ROUTE}
+          element={
+            <Schedules
+              hierarchyData={hierarchyData}
+              dashboards={dashboards}
             />
           }
         />
@@ -168,6 +182,9 @@ function MainContent({
               advancedFilterOptions={advancedFilterOptions}
               setAdvancedFilters={setAdvancedFilters}
               isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
+              viewMode={viewMode}
+              views={views}
+              exchangeVisibility={exchangeVisibility}
             />
           }
         />

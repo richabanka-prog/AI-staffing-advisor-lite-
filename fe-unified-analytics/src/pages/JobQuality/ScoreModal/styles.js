@@ -105,3 +105,25 @@ export const IconContainer = styled.div`
   height: 1.5rem;
   width: 2rem;
 `
+export const ErrorContainer = styled.div`
+  display: grid;
+  grid-template-rows: 20vh auto auto;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+`
+export const ErrorTitle = styled.h3`
+  color: #000000;
+  font-weight: 600;
+  font-size: 1.5rem;
+  padding-top: 1rem;
+  text-align: center;
+`
+export const ErrorText = styled.h5`
+  color: #929AAF;
+  font-weight: 400;
+  font-size: 1.1rem;
+  padding: 0 4rem;
+  line-height: 1.5rem;
+  text-align: center;
+`

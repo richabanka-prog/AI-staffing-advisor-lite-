@@ -5,7 +5,7 @@ import PublisherAnalysisWidget from ".";
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 
 import { DEVICE_SIZES_PX, PUBLISHER_ANALYSIS_CONFIG_HOME } from "../../constants/AppConstants";
-import { onViewMore, onViewMoreLink } from "../../Filters";
+import { onViewMore, onViewMoreLink } from "../../helpers/eventHandler";
 import { getPixelConfig } from "../../utils/helpers";
 
 looker.plugins.visualizations.add({

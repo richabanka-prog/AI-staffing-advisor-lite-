@@ -4,7 +4,7 @@ import SourceWiseWidget from '.';
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { DEVICE_SIZES_PX, SOURCE_WISE_CONFIG_HOME } from '../../constants/AppConstants';
-import { onViewMore, onViewMoreLink } from '../../Filters';
+import { onViewMore, onViewMoreLink } from '../../helpers/eventHandler';
 import { getPixelConfig } from '../../utils/helpers';
 
 

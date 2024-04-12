@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 import { REPORTS_ROUTE } from "../../../constants/AppRoutes";

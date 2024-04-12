@@ -1,5 +1,13 @@
 import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants"
-import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants";
+import { REPORTS_TABS, UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants";
+import { getFiltersFromQueryString } from "../../utils/helpers";
+
+const GLOBAL_FILTERS = [
+  LOOKER_FILTER_KEYS.AGENCY_ID,
+  LOOKER_FILTER_KEYS.CLIENT_ID,
+  LOOKER_FILTER_KEYS.CAMPAIGN_ID,
+  LOOKER_FILTER_KEYS.JOB_GROUP_ID
+]
 
 const PAGE_TYPE = {
   AGENCY_SUMMARY: "AGENCY_SUMMARY",
@@ -70,9 +78,82 @@ export const getTokenExpirationTime = (token) => {
   return new Date(expirationTime);
 };
 
+export const processHierarchyData = (hierarchyData) => {
+  if (!hierarchyData || hierarchyData.length === 0) {
+    return [];
+  }
+
+  const processedData = hierarchyData.map((hierarchyDataObj) => {
+    let value = hierarchyDataObj.name
+    if (!!hierarchyDataObj?.subAccount) {
+      value += ` - ${hierarchyDataObj.subAccount}`
+    }
+    if (!!hierarchyDataObj?.currency?.name && !!hierarchyDataObj?.currency?.unicode) {
+      value += ` - ${hierarchyDataObj.currency.unicode} ${hierarchyDataObj.currency.name}`
+    }
+    return {
+      ...hierarchyDataObj,
+      value,
+    }
+  });
+
+  return processedData
+}
 
 export const getLookerFilteWithoutDashboardId = (filters) => {
   const filtersCopy = { ...filters };
   delete filtersCopy[LOOKER_FILTER_KEYS.DASHBOARD_ID];
   return filtersCopy;
 };
+
+export const doesFilterExistForParams = (filters, params, location) => {
+  const reports = REPORTS_TABS.map(item => item.title)
+  const analyticsViews = filters.filter(item => !reports.includes(item.dashboardId))
+  const reportsViews = filters.filter(item => reports.includes(item.dashboardId))
+  const viewsToSearch = location.pathname.includes("report") ? reportsViews : analyticsViews
+  return viewsToSearch.find(item => {
+    const filterMap = getFiltersFromQueryString(item.value)
+    return GLOBAL_FILTERS.every(gf => (!!filterMap[gf] && !!params[gf]) ? (filterMap[gf] === params[gf]) : ((!filterMap[gf] && !params[gf]) ? true : false))
+  })
+}
+
+export const hasFilterBeenChangedOrApplied = (prev, current) => {
+  return (!prev?.[LOOKER_FILTER_KEYS.FILTER_ID] && !!current?.[LOOKER_FILTER_KEYS.FILTER_ID]) ||
+    ((!!prev?.[LOOKER_FILTER_KEYS.FILTER_ID] && !!current?.[LOOKER_FILTER_KEYS.FILTER_ID]) &&
+      (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] !== current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+}
+
+export const hasGlobalFiltersChanged = (prev, current) => {
+  return !!current?.[LOOKER_FILTER_KEYS.AGENCY_ID] &&
+    ((prev?.[LOOKER_FILTER_KEYS.AGENCY_ID] !== current?.[LOOKER_FILTER_KEYS.AGENCY_ID]) ||
+      (prev?.[LOOKER_FILTER_KEYS.CLIENT_ID] !== current?.[LOOKER_FILTER_KEYS.CLIENT_ID]) ||
+      (prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] !== current?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) ||
+      (prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] !== current?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) &&
+      (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+}
+
+export const hasFilterLevelChanged = (prev, current) => {
+  const prevChangeCount = GLOBAL_FILTERS.findIndex(item => !prev[item])
+  const currentChangeCount = GLOBAL_FILTERS.findIndex(item => !current[item])
+  return prevChangeCount !== currentChangeCount
+}
+
+export const searchFiltersForParams = (filters, params, type = "dashboard") => {
+  const reportTitles = REPORTS_TABS.map(item => item.title)
+  const dbFilters = filters.filter(item => !reportTitles.includes(item.dashboardId))
+  const reportFilters = filters.filter(item => reportTitles.includes(item.dashboardId))
+  const filtersByType = type === "dashboard" ? dbFilters : reportFilters
+  return filtersByType?.find(item => {
+    const itemFilterMap = getFiltersFromQueryString(item?.value)
+    const filterKeys = [LOOKER_FILTER_KEYS.AGENCY_ID, LOOKER_FILTER_KEYS.CLIENT_ID, LOOKER_FILTER_KEYS.CAMPAIGN_ID, LOOKER_FILTER_KEYS.JOB_GROUP_ID]
+    return filterKeys.every(key => {
+      if ((!!itemFilterMap?.[key]) && (!!params?.[key])) {
+        return itemFilterMap[key] === params[key]
+      }
+      else if ((!itemFilterMap?.[key]) && !(params?.[key])) {
+        return true
+      }
+      return false
+    })
+  })
+}

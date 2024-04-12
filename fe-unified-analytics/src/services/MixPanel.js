@@ -1,22 +1,37 @@
 import mixpanel from "mixpanel-browser";
-
-const STAGING_MIXPANEL_TOKEN = "6764d1db07e0c65ec6e6cbe52ba4fcb1";
-
-// Initialize Mixpanel with your token
-// mixpanel.init(STAGING_MIXPANEL_TOKEN);
+import { getUserAndOtherAttributes } from "../utils/helpers";
 
 // Actions for interacting with Mixpanel
 const Mixpanel = {
   identifyUser: (userId) => {
-    // mixpanel.identify(userId);
+    try {
+      if (window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN) {
+        mixpanel.identify(userId);
+      }
+    } catch (e) {
+      console.error("Mixpanel identify error", e);
+    }
   },
   trackEvent: (eventName, eventProps = {}) => {
-    // mixpanel.track(eventName, eventProps);
+    try {
+      if (window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN) {
+        mixpanel.track(eventName, {
+          ...getUserAndOtherAttributes(),
+          ...eventProps,
+        });
+      }
+    } catch (e) {
+      console.error("Mixpanel track error", e);
+    }
   },
   people: {
-    // setProperties: (userProps) => {
-    //   mixpanel.people.set(userProps);
-    // },
+    setProperties: (userProps) => {
+      try {
+        mixpanel.people.set(userProps);
+      } catch (e) {
+        console.error("Mixpanel people error", e);
+      }
+    },
   },
 };
 

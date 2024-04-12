@@ -4,7 +4,7 @@ import GeographicDistributionWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { DEVICE_SIZES_PX, GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME, GEOGRAPHIC_DISTRIBUTION_OPTIONS } from "../../constants/AppConstants";
-import { onFilterChangeInViewMore, onViewMore, onViewMoreLink } from '../../Filters';
+import { onFilterChangeInViewMore, onViewMore, onViewMoreLink } from '../../helpers/eventHandler';
 import { getPixelConfig } from "../../utils/helpers";
 
 looker.plugins.visualizations.add({
@@ -28,8 +28,6 @@ looker.plugins.visualizations.add({
       <style>
       </style>
     `;
-
-    console.log("Geographic Distribution initial run")
 
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
@@ -85,7 +83,7 @@ looker.plugins.visualizations.add({
 
     console.log("filters in geographic distribution", filters)
 
-    const uiConfig = getPixelConfig(queryResponse); 
+    const uiConfig = getPixelConfig(queryResponse);
 
     console.log("uiConfig in geographic distribution", uiConfig);
 

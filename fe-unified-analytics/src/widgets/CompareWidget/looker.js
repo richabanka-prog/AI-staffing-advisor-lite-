@@ -4,8 +4,8 @@ import CompareWidget from '.';
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { COMPARE_CONFIG_HOME, DEVICE_SIZES_PX } from '../../constants/AppConstants';
-import { onViewMore, onViewMoreLink } from '../../Filters';
 import { getPixelConfig } from '../../utils/helpers';
+import { onViewMore, onViewMoreLink } from '../../helpers/eventHandler';
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -29,8 +29,6 @@ looker.plugins.visualizations.add({
       <style>
       </style>
     `;
-
-    console.log("Compare widget initial run")
 
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
@@ -86,7 +84,7 @@ looker.plugins.visualizations.add({
     }
     console.log("filters in compare widget", filters)
 
-    const uiConfig = getPixelConfig(queryResponse); 
+    const uiConfig = getPixelConfig(queryResponse);
 
     console.log("uiConfig in compare widget", uiConfig);
 

@@ -4,7 +4,7 @@ import TableWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { HIRING_FUNNEL_TABLE_CONFIG } from "../../constants/AppConstants";
-import { onClickJobCompareLink } from "../../Filters";
+import { onClickJobCompareLink } from "../../helpers/eventHandler";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting

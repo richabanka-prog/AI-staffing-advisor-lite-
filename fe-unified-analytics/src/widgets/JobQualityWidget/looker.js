@@ -4,7 +4,7 @@ import JobQualityWidget from '.';
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { JOB_QUALITY_CONFIG } from '../../constants/config/JobQuality';
-import { onViewMoreJobQuality } from '../../Filters';
+import { onViewMoreJobQuality } from '../../helpers/eventHandler';
 
 looker.plugins.visualizations.add({
   id: "react_test",
