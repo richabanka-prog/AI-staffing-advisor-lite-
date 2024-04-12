@@ -9,12 +9,60 @@ import {
   ValueText,
   StatsGroupContainer,
   StatsContainer,
-  LabelText2
+  LabelText2,
+  DescriptionText,
+  StatsWithIconContainer
 } from "./styles"
 
 import Dropdown from '../../../components/common/Dropdown';
 import ProgressBar from '../../../components/common/ProgressBar';
 import Title from '../../../components/common/Title';
+import Icon from '../../../components/common/Icon';
+
+const STATS_DATA = [
+  {
+    label: "Total sends",
+    value: 200,
+    progress: 80,
+    color: "#00AA77",
+    description: "28% from last month",
+    emailPercentage: "75%",
+    emailValue: 150,
+    phonePercetage: "25%",
+    phoneValue: 50
+  },
+  {
+    label: "Open rate",
+    value: "30%",
+    progress: 30,
+    color: "#0044AA",
+    description: "28% from last month",
+    emailPercentage: "75%",
+    emailValue: 150,
+  },
+  {
+    label: "Click rate",
+    value: "34%",
+    progress: 40,
+    color: "#6F4ECC",
+    description: "28% from last month",
+    emailPercentage: "75%",
+    emailValue: 150,
+    phonePercetage: "25%",
+    phoneValue: 50
+  },
+  {
+    label: "Unsubscribe rate",
+    value: "40%",
+    progress: 15,
+    color: "#E74B4B",
+    description: "28% from last month",
+    emailPercentage: "75%",
+    emailValue: 150,
+    phonePercetage: "25%",
+    phoneValue: 50
+  }
+]
 
 const OutreachToApplyDetailsWidget = ({
   data,
@@ -43,32 +91,36 @@ const OutreachToApplyDetailsWidget = ({
       </Header>
       <ContentContainer>
         <LabelWithValueContainer>
-          <LabelText>Engaged with:</LabelText>
-          <ValueText>1522</ValueText>
+          <LabelText>Campaigns</LabelText>
+          <ValueText>24</ValueText>
         </LabelWithValueContainer>
         <StatsGroupContainer>
-          <StatsContainer>
-            <LabelWithValueContainer vertical>
-              <LabelText>Delivery rate</LabelText>
-              <ValueText>96.39%</ValueText>
-            </LabelWithValueContainer>
-            <ProgressBar value={69} color="#00AA77" />
-            <LabelWithValueContainer vertical>
-              <LabelText2>Delivery</LabelText2>
-              <LabelText>5419</LabelText>
-            </LabelWithValueContainer>
-          </StatsContainer>
-          <StatsContainer>
-            <LabelWithValueContainer vertical>
-              <LabelText>Click rate</LabelText>
-              <ValueText>2.68%</ValueText>
-            </LabelWithValueContainer>
-            <ProgressBar value={20} color="#0044AA" />
-            <LabelWithValueContainer vertical>
-              <LabelText2>Clicks</LabelText2>
-              <LabelText>414</LabelText>
-            </LabelWithValueContainer>
-          </StatsContainer>
+          {
+            STATS_DATA.map(item => (
+              <StatsContainer>
+                <LabelWithValueContainer vertical>
+                  <LabelText>{item.label}</LabelText>
+                  <ValueText>{item.value}</ValueText>
+                </LabelWithValueContainer>
+                <DescriptionText>{item.description}</DescriptionText>
+                <ProgressBar value={item.progress} color={item.color} />
+                <StatsWithIconContainer>
+                  <Icon name="cpc" height="12" width="12" alt="email" />
+                  <LabelText2>{item.emailPercentage}</LabelText2>
+                  <LabelText2>{item.emailValue}</LabelText2>
+                </StatsWithIconContainer>
+                {
+                  !!item?.phonePercetage && (
+                    <StatsWithIconContainer>
+                      <Icon name="cpa" height="12" width="12" alt="email" />
+                      <LabelText2>{item.phonePercetage}</LabelText2>
+                      <LabelText2>{item.phoneValue}</LabelText2>
+                    </StatsWithIconContainer>
+                  )
+                }
+              </StatsContainer>
+            ))
+          }
         </StatsGroupContainer>
         <LabelWithValueContainer>
           <LabelText>Applied</LabelText>

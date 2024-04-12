@@ -14,11 +14,12 @@ import { parseData } from './helpers';
 const StatListWithIconWidget = ({
   config,
   data,
-  orientation = "horizontal"
 }) => {
   const breakdownData = useMemo(() => {
     return parseData(data, config)
   }, [data, config])
+
+  const orientation = config?.orientation || "horizontal"
 
   return (
     <StatListWithIconWidgetContainer>

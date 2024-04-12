@@ -1,6 +1,6 @@
 export const BREAKDOWN_BY_CONFIG = {
   showTitle: true,
-  title: "Total pool breakdown by",
+  title: "Breakdown by",
   labelTargetKey: "publisher_analysis.publisher",
   labelValueKey: "value",
   valueTargetKey: "publisher_analysis.value",

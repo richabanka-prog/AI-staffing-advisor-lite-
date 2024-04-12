@@ -18,6 +18,7 @@ export const ContentContainer = styled.div`
   align-items: center;
   gap: 2rem;
   justify-content: center;
+  flex: 1;
 `
 export const ChartContainer = styled.div`
 

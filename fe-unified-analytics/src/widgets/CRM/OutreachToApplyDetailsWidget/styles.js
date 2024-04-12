@@ -13,7 +13,7 @@ export const OutreachToApplyDetailsWidgetContainer = styled.div`
 export const Header = styled.div`
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 1rem;
 `
 export const ContentContainer = styled.div`
   display: flex;
@@ -28,24 +28,33 @@ export const LabelWithValueContainer = styled.div`
   align-items: ${props => props.vertical ? "flex-start" : "center"};
   gap: 0.2rem;
 `
-export const LabelText = styled.div`
+export const LabelText = styled.p`
   color: #1A202C;
   font-size: 0.9rem;
   font-weight: 400;
 `
-export const LabelText2 = styled.div`
+export const LabelText2 = styled.p`
   color: #374151;
   font-size: 0.9rem;
   font-weight: 600;
 `
-export const ValueText = styled.div`
+export const ValueText = styled.p`
   color: #2D3748;
   font-size: 1.2rem;
   font-weight: 600;
 `
-export const StatsGroupContainer = styled.div`
+export const StatsWithIconContainer = styled.div`
   display: flex;
   align-items: center;
+  gap: 0.6rem;
+`
+export const DescriptionText = styled.p`
+  color: #6B7280;
+  font-size: 0.8rem;
+  font-weight: 400;
+`
+export const StatsGroupContainer = styled.div`
+  display: flex;
   justify-content: space-between;
   gap: 3rem;
   padding: 1.5rem 0;
