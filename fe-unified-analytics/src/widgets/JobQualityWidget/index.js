@@ -81,7 +81,7 @@ const JobQualityWidget = ({
             {
               !uiConfig?.width && (
                 <>
-                  <GaugeChart value={getOriginalScore(data?.[0], config)} width={uiConfig?.width} />
+                  <GaugeChart value={getOriginalScore(data?.[0], config)} width={uiConfig?.width} height={140} />
                   <ScoreComparisonBanner>
                     <Icon name="scoreProgressBar" width="100%" alt="Score scale" />
                     <Labels>
@@ -105,7 +105,7 @@ const JobQualityWidget = ({
                       </IconContainer>
                       <BannerText>{`Scores are derived from ${getJobCount(data?.[0], config)} sample data points`}</BannerText>
                     </ScoreBanner>
-                    <GaugeChart value={getOriginalScore(data?.[0], config)} width={uiConfig?.width} />
+                    <GaugeChart value={getOriginalScore(data?.[0], config)} width={uiConfig?.width} height={140} />
                     <ScoreComparisonBanner>
                       <Icon name="scoreProgressBar" width="100%" alt="Score scale" />
                       <Labels>

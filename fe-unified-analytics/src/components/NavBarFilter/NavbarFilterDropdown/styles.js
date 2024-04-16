@@ -37,7 +37,6 @@ export const NavbarFilterDropdownContainer = styled.div`
   }
 
   @media screen and ${devices.mobile} {
-
     .Navbar__dropdown {
       display: none;
     }
