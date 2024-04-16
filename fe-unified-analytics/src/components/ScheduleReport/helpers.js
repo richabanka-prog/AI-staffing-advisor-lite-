@@ -23,10 +23,10 @@ export const DB_FORMAT_OPTIONS = [
   //   name: "PDF",
   //   value: "wysiwyg_pdf"
   // },
-  {
-    name: "CSV",
-    value: "csv_zip"
-  },
+  // {
+  //   name: "CSV",
+  //   value: "csv_zip"
+  // },
   {
     name: "PNG",
     value: "wysiwyg_png"
