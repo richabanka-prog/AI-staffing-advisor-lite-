@@ -95,6 +95,8 @@ export const ContentContainer = styled.div`
 
   @media screen and ${devices.mobile} {
     width: 100%;
+    height: calc(100vh - 11rem);
+    padding: 1.5rem 0;
   }
 `;
 export const ScoreContainer = styled.div`
@@ -107,6 +109,7 @@ export const ScoreContainer = styled.div`
 
   @media screen and ${devices.mobile} {
     width: 100%;
+    height: calc(-13rem + 100vh);
   }
 `;
 export const HeaderContainer = styled.div`

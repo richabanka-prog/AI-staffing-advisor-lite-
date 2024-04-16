@@ -155,7 +155,7 @@ const JobRow = ({
     <JobRowContainer ref={rowRef}>
       <RowContainer onClick={onRowExpand} isOpen={isExpanded}>
         <TitleContainer>
-          <TitleText>{title}</TitleText>
+          <TitleText isTitle={true}>{title}</TitleText>
           <LabelContainer>{label}</LabelContainer>
         </TitleContainer>
         <ScoreContainer>
