@@ -87,7 +87,7 @@ const NavbarFilterMobile = ({
         isOpen && (
           <BottomModal
             isOpen={isOpen}
-            onClose={onSubmitAndCancel}
+            onClose={() => onSubmitAndCancel("cancel")}
             style={{ height: "550px" }}
           >
             <ContentContainer>

@@ -22,6 +22,7 @@ import {
 } from "./helper";
 import {
   DASHBOARD_MAP,
+  DEVICE_SIZES_PX,
   EXCHANGE_VISIBILITY,
   LOOKER_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
@@ -40,7 +41,8 @@ const NavBarFilter = ({
   onFilterChange
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
-  const [isFilterOpen, toggleFilter] = useState(false);
+  const [isWebFilterOpen, toggleWebFilter] = useState(false);
+  const [isMobileFilterOpen, toggleMobileFilter] = useState(false);
   const [navFilters, setNavFilters] = useState({
     [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
     [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
@@ -73,7 +75,7 @@ const NavBarFilter = ({
     [navFilters, campaignOptions]
   );
 
-  const handleSubmitAndCancel = (type = "cancel") => {
+  const handleSubmitAndCancel = (toggleFilter, type = "cancel") => {
     toggleFilter(false);
     setSearchValue("");
     if (type === "submit") {
@@ -385,7 +387,7 @@ const NavBarFilter = ({
   }, [lookerFilter, hierarchyData, exchangeVisibility]);
 
   useEffect(() => {
-    if (isFilterOpen) {
+    if (isWebFilterOpen || isMobileFilterOpen) {
       const {
         [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
@@ -412,7 +414,7 @@ const NavBarFilter = ({
       }
 
     }
-  }, [isFilterOpen, lookerFilter])
+  }, [isWebFilterOpen, isMobileFilterOpen, lookerFilter])
 
   useEffect(() => {
     if (!debouncedInputValue || debouncedInputValue.length <= 1) {
@@ -456,10 +458,15 @@ const NavBarFilter = ({
         <SelectionText>{selectionText}</SelectionText>
         <LabelContainer
           onClick={() => {
-            toggleFilter(!isFilterOpen)
+            if(window.innerWidth <= DEVICE_SIZES_PX.MOBILE){
+              toggleMobileFilter(!isMobileFilterOpen)
+            }
+            else {
+              toggleWebFilter(!isMobileFilterOpen)
+            }
             setSearchValue("")
           }}
-          isOpen={isFilterOpen}
+          isOpen={isWebFilterOpen || isMobileFilterOpen}
         >
           <Icon name="navbar-filter" alt="saved reports" />
           {selectionBreadcrumb}
@@ -467,11 +474,11 @@ const NavBarFilter = ({
         </LabelContainer>
       </NavbarTextContainer>
       {
-        isFilterOpen && (
+        isWebFilterOpen && (
           <NavbarFilterDropdown
             metadata={Object.values(filtersMetadata || {})}
-            onSubmit={() => handleSubmitAndCancel("submit")}
-            onClose={() => toggleFilter(false)}
+            onSubmit={() => handleSubmitAndCancel(toggleWebFilter, "submit")}
+            onClose={() => toggleWebFilter(false)}
             hierarchyData={hierarchyData}
             searchValue={searchValue}
             onSearchTextChange={setSearchValue}
@@ -481,7 +488,7 @@ const NavBarFilter = ({
             loadingStates={{ ...loadingStates, get: isSearching }}
             onFilterChange={(opt, payload) => {
               if (opt === "select") {
-                toggleFilter(false)
+                toggleMobileFilter(false)
               }
               onFilterChange(opt, payload)
             }}
@@ -489,7 +496,7 @@ const NavBarFilter = ({
         )
       }
       <NavbarFilterMobile
-        isOpen={isFilterOpen}
+        isOpen={isMobileFilterOpen}
         currentEntity={currentEntity}
         filtersMetadata={filtersMetadata}
         navFilters={navFilters}
@@ -499,12 +506,12 @@ const NavBarFilter = ({
         searchValue={searchValue}
         onSearchTextChange={setSearchValue}
         searchResults={searchResults}
-        onSubmitAndCancel={handleSubmitAndCancel}
+        onSubmitAndCancel={(type) => handleSubmitAndCancel(toggleMobileFilter, type)}
         views={views}
         loadingStates={{ ...loadingStates, get: isSearching }}
         onFilterChange={(opt, payload) => {
           if (opt === "select") {
-            toggleFilter(false)
+            toggleMobileFilter(false)
           }
           onFilterChange(opt, payload)
         }}
