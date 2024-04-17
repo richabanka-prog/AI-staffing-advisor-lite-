@@ -58,6 +58,11 @@ export const InfoContainer = styled.div`
   z-index: 1;
   cursor: default;
   background-color: #ffffff;
+
+  @media screen and ${devices.mobile} {
+    top: 3.2rem;
+    left: -8rem;
+  }
 `;
 export const Arrow = styled.div`
   display: initial;
@@ -71,6 +76,12 @@ export const Arrow = styled.div`
   border-right: 10px solid transparent;
   border-top: 10px solid #e2e8f0;
   transform: rotateZ(90deg);
+
+  @media screen and ${devices.mobile} {
+    top: 1.2rem;
+    transform: rotateZ(0deg);
+    left: 1.8rem;
+  }
 `;
 export const Link = styled.a`
   color: #303f9f;
