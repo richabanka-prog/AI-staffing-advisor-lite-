@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { UNIFIED_ANALYTICS_CLOUDFRONT_URL } from "../../../constants/ApiRoutes";
+import { devices } from "../../../constants/AppConstants";
 
 export const ScoreModalContainer = styled.div`
   display: flex;
@@ -28,6 +29,11 @@ export const ScoreModalContainer = styled.div`
     background-repeat: no-repeat;
     background-position: 25% 0;
     background-size: cover;
+  }
+
+  @media only screen and ${devices.mobile} {
+    min-height: 60vh;
+    width: 80vw;
   }
 `
 export const Header = styled.div`

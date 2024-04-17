@@ -230,7 +230,7 @@ const JobQuality = () => {
       </HeaderContainerMobile>
       <MainContentContainer>
         {((window.innerWidth <= DEVICE_SIZES_PX.MOBILE &&
-          selectedTab === TAB_OPTIONS[0]?.title) ||
+          selectedTab === TAB_OPTIONS[1]?.title) ||
           window.innerWidth > DEVICE_SIZES_PX.MOBILE) && (
           <ContentContainer>
             <HeaderContainerWeb>
@@ -323,7 +323,7 @@ const JobQuality = () => {
           </ContentContainer>
         )}
         {((window.innerWidth <= DEVICE_SIZES_PX.MOBILE &&
-          selectedTab === TAB_OPTIONS[1]?.title) ||
+          selectedTab === TAB_OPTIONS[0]?.title) ||
           window.innerWidth > DEVICE_SIZES_PX.MOBILE) && (
           <ScoreContainer>
             <JobQualityWidget

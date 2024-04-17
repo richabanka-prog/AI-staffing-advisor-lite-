@@ -4,6 +4,7 @@ export const TableContainer = styled.div`
   min-height: 50vh;
   border-collapse: separate;
   border-spacing: 0;
+  overflow-x: scroll;
   
   table,
   .divTable {
