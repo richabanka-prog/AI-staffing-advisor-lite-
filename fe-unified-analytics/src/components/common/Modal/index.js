@@ -8,6 +8,7 @@ import useLockScroll from "../../../utils/useLockScroll";
 const Modal = ({
   className,
   position = "right",
+  transparent = false,
   children,
   onClose,
   modalDialogStyle = {},
@@ -15,10 +16,14 @@ const Modal = ({
 }) => {
   const modalRef = useRef(null);
   useLockScroll();
-  useOnClickOutside(modalRef, onClose);
+  useOnClickOutside(modalRef, () => {
+    if (modalRef.current.getBoundingClientRect().height > 0) {
+      onClose()
+    }
+  });
 
   return (
-    <ModalContainer className={className}>
+    <ModalContainer className={className} transparent={transparent}>
       <ModalDialog position={position} style={modalDialogStyle}>
         <ModalContent ref={modalRef} position={position} style={modalContentStyle}>
           {children}

@@ -12,7 +12,6 @@ const TITLE_TEXT = "Preparing your report preview..."
 const DETAILED_TEXT = "Retrieving the report data may require a moment. Meanwhile, you can initiate the report download by clicking the button below."
 
 const ReportsLoader = ({
-  isLoading,
   isDownloading,
   onDownload
 }) => {
@@ -29,7 +28,7 @@ const ReportsLoader = ({
     return (
       <span className="buttonTextContainer">
         <Icon name="download" />
-        <span className="buttonText">Download now</span>
+        <span className="buttonText">Download</span>
       </span>
     );
   };

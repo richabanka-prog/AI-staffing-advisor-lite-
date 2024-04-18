@@ -2,8 +2,6 @@ import styled from "styled-components";
 import { devices } from "../../../constants/AppConstants";
 
 export const AutocompleteContainer = styled.div`
-  box-shadow: 0px 5px 5px 0px #00000033;
-  box-shadow: 0px 3px 14px 0px #0000001f;
   box-shadow: 0px 8px 10px 0px #00000024;
   border-radius: 0.6rem;
   background-color: #ffffff;

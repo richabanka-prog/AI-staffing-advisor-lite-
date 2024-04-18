@@ -4,7 +4,6 @@ import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 export const SpendTrendsWidgetContainer = styled.div`
   padding: 0rem 1.5rem 0.4rem 0.4rem;
   background-color: white;
-  /* border: 1px solid rgb(226, 232, 240); */
   border-radius: 0.5rem;
 `;
 export const SpendTrendsHeaderTitle = styled.p`

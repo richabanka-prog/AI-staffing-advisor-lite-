@@ -26,19 +26,21 @@ import {
   Content,
   WidgetContainer,
   TabContainer,
-  DownloadReport,
   DownloadContainer,
-  LeftFilterDownloadContainer,
+  MobileFiltersContainer,
   TabDropdownContainer,
   TabDropdownButton,
   TabDropdownButtonText,
   TabListContainer,
-  TabList, 
+  TabList,
   TabListItem,
   InfoContainer,
   Arrow,
   TabListItemTitleContainer,
-  IconContainer
+  IconContainer,
+  ButtonContainer,
+  FiltersContainer,
+  ButtonsDropdownContainer,
 } from './styles'
 
 import CampaignPerformanceReport from './CampaignPerformance';
@@ -53,6 +55,12 @@ import JobSponsorshipReport from './JobSponsorship';
 import Expansions from './Expansions';
 import EventReport from './Event';
 import TotalStatsReport from './TotalStats';
+import BottomModal from '../../components/common/BottomModal';
+import ColumnSelectionMobileView from '../../components/ColumnSelectionMobileView';
+import Button from '../../components/common/Button';
+import SaveFilters from '../../components/SaveFilter';
+import ScheduleReport from '../../components/ScheduleReport';
+import { alert } from '../../components/common/Toast';
 
 import {
   JOB_PERFORMANCE_REPORT_TITLE,
@@ -74,8 +82,11 @@ import {
   DATE_OPTIONS,
   formatDate,
   DEVICE_SIZES_PX,
+  LOOKER_USER_ID_KEY,
+  EXCHANGE_VISIBILITY,
+  MIXPANEL_ATTRIBUTES_KEY,
 } from '../../constants/AppConstants';
-import { parseFilterExpressions } from "../../utils/helpers"
+import { parseFilterExpressions, searchHierarchyData } from "../../utils/helpers"
 import {
   JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
   CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
@@ -100,8 +111,10 @@ import {
   useFetchExpansionsMetrics,
   useFetchCIFFields,
   useFetchTotalStatsMetrics,
-  useFetchUtmTags
+  useFetchUtmTags,
+  useCreateReportQuery
 } from "../../api/reports"
+import { useScheduleReport, useFetchSchedules } from "../../api/schedules"
 import {
   buildMetricPayload,
   parseLookerFiltersForMetrics,
@@ -109,33 +122,33 @@ import {
   buildUTMPayload,
   parseUTMLookerFilters
 } from "./apiHelpers"
-import BottomModal from '../../components/common/BottomModal';
-import ColumnSelectionMobileView from '../../components/ColumnSelectionMobileView';
-import Mixpanel from '../../services/MixPanel';
 
-const getDownloadButtonText = (isDownloadingReport) => {
-  if (isDownloadingReport) {
-    return (
-      <span className="buttonTextContainer">
-        <Icon className="loading-svg" name="loading" />
-        <span className="buttonText">Downloading</span>
-      </span>
-    );
-  }
-  return (
-    <span className="buttonTextContainer">
-      <Icon name="download" />{" "}
-      <span className="buttonText">Download now</span>
-    </span>
-  );
-};
+import Mixpanel from '../../services/MixPanel';
+import { useCreateFilter, useEditFilter } from '../../api/filters';
 
 const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"]
+
+const SAVE_FILTER_TITLE = "Save as new"
+const UPDATE_FILTER_TITLE = "Save view"
+
+const SAVE_FILTER_OPTIONS = [
+  { name: "Update filter", title: UPDATE_FILTER_TITLE },
+  { name: "Save filter as new", title: SAVE_FILTER_TITLE }
+]
+
+const SCHEDULE_DOWNLOAD_OPTIONS = [
+  { name: "Schedule" },
+  { name: "Download now" }
+]
 
 const Reports = ({
   embedUrl,
   hierarchyData,
   showPublisherFilter = true,
+  viewMode,
+  views,
+  exchangeVisibility,
+  lookerFilter,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation()
@@ -149,14 +162,27 @@ const Reports = ({
   const [isLoading, toggleLoading] = useState(false);
   const [isDownloadingReport, setIsDownloadingReport] = useState(false)
   const [pinnedColumns, setPinnedColumns] = useState([])
-
   const [isTabDropdownOpen, setIsTabDropdownOpen] = useState(false);
   const [isColumnSelectionBottomModalOpen, setIsColumnSelectionBottomModalOpen] = useState(false);
-
   const [isInfoHovering, toggleHovering] = useState(false);
   const [hoverId, setHoverId] = useState("")
-
+  const [isSaveFiltersModalOpen, toggleSaveFiltersModal] = useState(false)
+  const [isScheduleModalOpen, toggleScheduleModal] = useState(false)
+  const [isSaveOptionsOpen, toggleSaveOptions] = useState(false)
+  const [saveFilterOption, setSaveFilterOption] = useState(SAVE_FILTER_OPTIONS[0])
+  const [isScheduleDownloadOptionsOpen, toggleScheduleDownloadOptions] = useState(false)
+  const [scheduleDownloadOption, setScheduleDownloadOption] = useState(SCHEDULE_DOWNLOAD_OPTIONS[0])
+  const [filterToEdit, setFilterToEdit] = useState(null)
   const prevFilters = useRef(null);
+
+  const { mutateAsync: createFilter, isLoading: isCreateFilterLoading } = useCreateFilter();
+  const { mutateAsync: updateFilter, isLoading: isUpdateFilterLoading } = useEditFilter();
+  const { mutateAsync: createQuery, isLoading: isCreateQueryLoading } = useCreateReportQuery();
+  const { mutateAsync: scheduleReport, isLoading: isScheduleLoading } = useScheduleReport();
+
+  const {
+    data: { data: schedules = [] } = {},
+  } = useFetchSchedules({ user_id: localStorage.getItem(LOOKER_USER_ID_KEY) })
 
   const {
     data: { data: campaignMetrics = [] } = {},
@@ -201,6 +227,37 @@ const Reports = ({
     data: { data: { fields: cifFields } = {} } = {},
   } = useFetchCIFFields(Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
+  const handleSaveFilter = async (payload) => {
+    try {
+      if (saveFilterOption.name === SAVE_FILTER_OPTIONS[0].name) {
+        await updateFilter({
+          payload: {
+            ...filterToEdit,
+            ...payload
+          },
+          filterId: filterToEdit?.filterId
+        });
+        alert("View updated successfully");
+        toggleSaveFiltersModal(false);
+      } else {
+        const { data } = await createFilter({
+          ...payload,
+          dashboardId: selectedTab
+        });
+        alert("View created successfully");
+        toggleSaveFiltersModal(false);
+        setSearchParams({
+          ...Object.fromEntries([...searchParams]),
+          [LOOKER_FILTER_KEYS.FILTER_ID]: data?.filterId,
+        });
+      }
+    } catch (error) {
+      const { message } = error;
+      console.error("Error when creating filter", message);
+      alert("Error in creating view", "error");
+    }
+  }
+
   const onDateChange = (date, option) => {
     console.log("In date change reports", date);
     let toEndDate = date;
@@ -229,7 +286,6 @@ const Reports = ({
   };
 
   const handleColumnSelection = (columns) => {
-    console.log({ columns })
     setColumnSelections(columns)
     toggleColumnSelection(false)
   }
@@ -252,8 +308,38 @@ const Reports = ({
   }
 
   useEffect(() => {
-    Mixpanel.trackEvent("Reports Page Opened");
-  }, []);
+    if (hierarchyData) {
+      if (
+        (hierarchyData?.length === 1 ||
+          exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
+        hierarchyData?.[0]?.clients?.length === 1 &&
+        lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
+        lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
+      ) {
+        Mixpanel.trackEvent("Analytics Screen Opened", {
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchyData?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: hierarchyData?.[0]?.clients?.[0]?.name,
+        });
+
+        return;
+      } else if (
+        (hierarchyData?.length === 1 ||
+          exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
+        lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === ""
+      ) {
+        Mixpanel.trackEvent("Analytics Screen Opened", {
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchyData?.[0]?.name,
+        });
+
+        return;
+      } else {
+        Mixpanel.trackEvent("Analytics Screen Opened", {});
+        return;
+      }
+    }
+  }, [
+   hierarchyData
+  ]);
 
   const UTMTags = useMemo(() => {
     if (!utms?.data?.length) return []
@@ -518,6 +604,19 @@ const Reports = ({
     }
   }, [location?.state, advancedFilterOptions])
 
+  const getColumnNamesList = (columns) => {
+    const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.name))
+    const metrics = [...columns.metrics].map(item => item.name)
+    const combined = [...dimensions, ...metrics]
+    return combined
+  }
+
+  const getColumnNamesFromReport = (colselections, selectedTab) => {
+    const config = REPORTS_CONFIG_MAP[selectedTab]
+    const columnNamesList = getColumnNamesList(colselections, [...config.ADDITIONAL_FIELDS_IN_API, ...config.ADDITIONAL_FIELDS_IN_DOWNLOAD])
+    return columnNamesList;
+  }
+
   const handleReportDownload = async () => {
     try {
       if (!selectedTab) {
@@ -528,12 +627,34 @@ const Reports = ({
       const response = await getReportsDownloadUsingRunInlineQuery(payload);
       downloadCSV(response.data, selectedTab);
       setIsDownloadingReport(false);
+      Mixpanel.trackEvent("Detailed Report Downloaded", {
+        "Report Type": selectedTab,
+        Filters: advancedFilters,
+        Columns: getColumnNamesFromReport(colselections, selectedTab),
+      });
     } catch (error) {
       setIsDownloadingReport(false);
     }
   };
 
-  if (!embedUrl) return null;
+  const handleSchedule = async (payload) => {
+    try {
+      if (!!payload) {
+        let { once, filters_string, ...body } = payload
+        const downloadPayload = buildPayloadForDownload(lookFilters, colselections, selectedTab, advancedFilterOptions)
+        const queryRes = await createQuery(downloadPayload)
+        if (!!queryRes?.data) {
+          body = { ...body, query_id: queryRes?.data?.id }
+          await scheduleReport({ payload: body, type: once ? "once" : "" })
+        }
+        alert("Report scheduled successfully")
+        toggleScheduleModal(false)
+      }
+    } catch (e) {
+      console.log("Error when scheduling", e)
+      alert("Report schedule failed", "error")
+    }
+  }
 
   const isClientReportsDisabled = (() => {
     const params = Object.fromEntries([...searchParams]);
@@ -547,8 +668,8 @@ const Reports = ({
   const columnSelectionEnabled = selectedTab !== JOB_SPONSORSHIP_REPORT_TITLE;
 
   const tabOptions = REPORTS_TABS
-  .filter(item => ((item.title === TOTAL_STATS_REPORT_TITLE) && (showPublisherFilter === false)) ? false : true)
-  .map(item => !!item.disabledText ? { ...item, disabled: isClientReportsDisabled } : item)
+    .filter(item => ((item.title === TOTAL_STATS_REPORT_TITLE) && (showPublisherFilter === false)) ? false : true)
+    .map(item => !!item.disabledText ? { ...item, disabled: isClientReportsDisabled } : item)
 
   const handleTabDropdownModalClose = () => {
     setIsTabDropdownOpen(false);
@@ -565,6 +686,20 @@ const Reports = ({
   const handleColumnSelectionBottomModalOpen = () => {
     setIsColumnSelectionBottomModalOpen(true);
   }
+
+  const checkFilterUniqueness = (name) => {
+    return views?.some(item => item.name === name)
+  }
+
+  const checkScheduleUniqueness = (name) => {
+    return schedules?.some(item => item.name === name)
+  }
+
+  const selection = searchHierarchyData(hierarchyData, Object.fromEntries([...searchParams]))
+
+  const isMobile = window.innerWidth <= DEVICE_SIZES_PX.MOBILE
+
+  if (!embedUrl) return null;
 
   return (
     <ReportsContainer>
@@ -594,20 +729,195 @@ const Reports = ({
               disabled={isLoading}
               className="AdvancedFilters_Reports"
             />
-            <LeftFilterDownloadContainer>
+            <MobileFiltersContainer viewMode={viewMode}>
               {
-                !isLoading && (
-                  <DownloadReport
-                    onClick={handleReportDownload}
-                    disabled={isLoading || isDownloadingReport}
-                    style={{width: '100%'}}
-                  >
-                    {getDownloadButtonText(isDownloadingReport)}
-                  </DownloadReport>)
+                !!viewMode && (
+                  <ButtonContainer>
+                    {
+                      viewMode === "new" && (
+                        <Button
+                          text={SAVE_FILTER_OPTIONS[1].name}
+                          className="Report__button"
+                          onClick={() => {
+                            setSaveFilterOption(SAVE_FILTER_OPTIONS[1])
+                            toggleSaveFiltersModal(true);
+                          }}
+                        />
+                      )
+                    }
+                    {
+                      viewMode === "update" && (
+                        <>
+                          <Button
+                            text="Save filter"
+                            className="Report__button"
+                            onClick={() => {
+                              toggleSaveFiltersModal(true);
+                              if (saveFilterOption?.title === SAVE_FILTER_OPTIONS[0].title) {
+                                const toEdit = views?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
+                                setFilterToEdit(toEdit)
+                              } else {
+                                setFilterToEdit(null)
+                              }
+                            }}
+                          />
+                          <Button
+                            icon="arrow-down-solid"
+                            className="Report__button"
+                            onClick={() => {
+                              toggleSaveOptions(!isSaveOptionsOpen);
+                            }}
+                          />
+                          {
+                            isSaveOptionsOpen && (
+                              <ButtonsDropdownContainer>
+                                {
+                                  SAVE_FILTER_OPTIONS.map(opt => (
+                                    <Button
+                                      text={opt.name}
+                                      className="Report__button"
+                                      onClick={() => {
+                                        setSaveFilterOption(opt)
+                                        toggleSaveOptions(false)
+                                        toggleSaveFiltersModal(true);
+                                        if (opt?.title === SAVE_FILTER_OPTIONS[0].title) {
+                                          const toEdit = views?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
+                                          setFilterToEdit(toEdit)
+                                        } else {
+                                          setFilterToEdit(null)
+                                        }
+                                      }}
+                                    />
+                                  ))
+                                }
+                              </ButtonsDropdownContainer>
+                            )
+                          }
+                        </>
+                      )
+                    }
+                  </ButtonContainer>
+                )
               }
-            </LeftFilterDownloadContainer>
+              <ButtonContainer>
+                <Button
+                  text="Download and schedule"
+                  icon={scheduleDownloadOption?.name === SCHEDULE_DOWNLOAD_OPTIONS[1].name ? (isDownloadingReport ? "loading" : "download") : ""}
+                  type="submit"
+                  className={`Report__button ${isDownloadingReport ? " loading-svg" : ""}`}
+                  onClick={() => {
+                    toggleScheduleDownloadOptions(!isScheduleDownloadOptionsOpen);
+                  }}
+                />
+                <Button
+                  icon="arrow-down-solid"
+                  className="Report__button Report__button_dropdown-arrow"
+                  type="submit"
+                  onClick={() => {
+                    toggleScheduleDownloadOptions(!isScheduleDownloadOptionsOpen);
+                  }}
+                />
+                {
+                  isScheduleDownloadOptionsOpen && (
+                    <ButtonsDropdownContainer>
+                      {
+                        SCHEDULE_DOWNLOAD_OPTIONS.map(opt => (
+                          <Button
+                            text={opt.name}
+                            type="submit"
+                            className="Report__button"
+                            onClick={() => {
+                              if (opt.name === SCHEDULE_DOWNLOAD_OPTIONS[0].name) {
+                                toggleScheduleModal(true)
+                              } else {
+                                handleReportDownload()
+                              }
+                              setScheduleDownloadOption(opt)
+                              toggleScheduleDownloadOptions(false)
+                            }}
+                          />
+                        ))
+                      }
+                    </ButtonsDropdownContainer>
+                  )
+                }
+              </ButtonContainer>
+            </MobileFiltersContainer>
           </LeftFilters>
           <RightFilters>
+            <FiltersContainer>
+              {
+                !!viewMode && (
+                  <ButtonContainer>
+                    {
+                      viewMode === "new" && (
+                        <Button
+                          text={SAVE_FILTER_OPTIONS[1].name}
+                          className="Report__button"
+                          onClick={() => {
+                            setSaveFilterOption(SAVE_FILTER_OPTIONS[1])
+                            toggleSaveFiltersModal(true);
+                          }}
+                        />
+                      )
+                    }
+                    {
+                      viewMode === "update" && (
+                        <>
+                          <Button
+                            text="Save filter"
+                            className="Report__button"
+                            onClick={() => {
+                              toggleSaveOptions(!isSaveOptionsOpen)
+                            }}
+                          />
+                          <Button
+                            icon="arrow-down-solid"
+                            className="Report__button Report__button_dropdown"
+                            onClick={() => {
+                              toggleSaveOptions(!isSaveOptionsOpen);
+                            }}
+                          />
+                          {
+                            isSaveOptionsOpen && (
+                              <ButtonsDropdownContainer>
+                                {
+                                  SAVE_FILTER_OPTIONS.map(opt => (
+                                    <Button
+                                      text={opt.name}
+                                      className="Report__button"
+                                      onClick={() => {
+                                        setSaveFilterOption(opt)
+                                        toggleSaveOptions(false)
+                                        toggleSaveFiltersModal(true);
+                                        if (opt?.title === SAVE_FILTER_OPTIONS[0].title) {
+                                          const toEdit = views?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
+                                          setFilterToEdit(toEdit)
+                                        } else {
+                                          setFilterToEdit(null)
+                                        }
+                                      }}
+                                    />
+                                  ))
+                                }
+                              </ButtonsDropdownContainer>
+                            )
+                          }
+                        </>
+                      )
+                    }
+                  </ButtonContainer>
+                )
+              }
+              <Button
+                text="Schedule"
+                type="submit"
+                className="Report__button"
+                onClick={() => {
+                  toggleScheduleModal(true)
+                }}
+              />
+            </FiltersContainer>
             <Datepicker
               selected={selectedDate}
               onChange={onDateChange}
@@ -616,7 +926,7 @@ const Reports = ({
             {
               columnSelectionEnabled &&
               <SelectColumnButton onClick={() => {
-               window.innerWidth <= DEVICE_SIZES_PX.MOBILE ? handleColumnSelectionBottomModalOpen() : toggleColumnSelection(!isColumnSelectionOpen)
+                window.innerWidth <= DEVICE_SIZES_PX.MOBILE ? handleColumnSelectionBottomModalOpen() : toggleColumnSelection(!isColumnSelectionOpen)
               }}
                 disabled={isLoading}
               >
@@ -731,12 +1041,13 @@ const Reports = ({
         {
           !isLoading && (
             <DownloadContainer>
-              <DownloadReport
+              <Button
+                text={`${isDownloadingReport ? "Downloading" : "Download now"}`}
+                icon={isDownloadingReport ? "loading" : "download"}
+                type="submit"
+                className={`Report__button ${isDownloadingReport ? "loading-svg" : ""}`}
                 onClick={handleReportDownload}
-                disabled={isLoading || isDownloadingReport}
-              >
-                {getDownloadButtonText(isDownloadingReport)}
-              </DownloadReport>
+              />
             </DownloadContainer>
           )
         }
@@ -783,7 +1094,7 @@ const Reports = ({
                     isSelected={selectedTab === tabOption.title}
                     isDisabled={!!tabOption.disabled}
                     onClick={() => {
-                      setSelectedTab(tabOption.title);  
+                      setSelectedTab(tabOption.title);
                       setIsTabDropdownOpen(false);
                     }}
                   >
@@ -838,6 +1149,58 @@ const Reports = ({
           />
         </BottomModal>
       )}
+      {
+        isSaveFiltersModalOpen && (
+          isMobile ? <BottomModal isOpen onClose={() => toggleSaveFiltersModal(false)} style={{ height: "auto" }}>
+            <SaveFilters
+              type="reports"
+              title={saveFilterOption?.title}
+              selection={selection}
+              filter={filterToEdit}
+              checkUniqueness={checkFilterUniqueness}
+              isLoading={isCreateFilterLoading || isUpdateFilterLoading}
+              onSubmit={handleSaveFilter}
+              onClose={() => toggleSaveFiltersModal(false)}
+            />
+          </BottomModal> :
+            <Modal position="center" className="SaveFilterModal" onClose={() => toggleSaveFiltersModal(false)}>
+              <SaveFilters
+                type="reports"
+                title={saveFilterOption?.title}
+                selection={selection}
+                filter={filterToEdit}
+                checkUniqueness={checkFilterUniqueness}
+                isLoading={isCreateFilterLoading || isUpdateFilterLoading}
+                onSubmit={handleSaveFilter}
+                onClose={() => toggleSaveFiltersModal(false)}
+              />
+            </Modal>
+        )
+      }
+      {
+        isScheduleModalOpen && (
+          isMobile ? <BottomModal isOpen onClose={() => toggleScheduleModal(false)} style={{ height: "auto" }}>
+            <ScheduleReport
+              type="report"
+              selection={selection}
+              checkUniqueness={checkScheduleUniqueness}
+              isLoading={isScheduleLoading || isCreateQueryLoading}
+              onClose={() => toggleScheduleModal(false)}
+              onSubmit={handleSchedule}
+            />
+          </BottomModal> :
+            <Modal position="center" className="SaveFilterModal" onClose={() => toggleScheduleModal(false)}>
+              <ScheduleReport
+                type="report"
+                selection={selection}
+                checkUniqueness={checkScheduleUniqueness}
+                isLoading={isScheduleLoading || isCreateQueryLoading}
+                onClose={() => toggleScheduleModal(false)}
+                onSubmit={handleSchedule}
+              />
+            </Modal>
+        )
+      }
     </ReportsContainer >
   );
 }

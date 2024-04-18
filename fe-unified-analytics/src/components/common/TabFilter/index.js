@@ -1,7 +1,6 @@
 import React from 'react';
 
 import { TabFilterContainer, Option, Text } from './styles'
-import Tooltip from '../Tooltip';
 
 const TabFilter = ({ options, selected, onChange, uiConfig }) => {
   return (

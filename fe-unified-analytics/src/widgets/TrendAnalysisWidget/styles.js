@@ -101,9 +101,9 @@ export const Legend = styled.span`
     background-color: #249e97;
 
     ${(props) =>
-      !!props.screenWidth &&
-      props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-      css`
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
         margin-left: 0;
         width: 0.8rem;
       `}

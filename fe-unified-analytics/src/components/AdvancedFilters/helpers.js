@@ -1,6 +1,5 @@
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { DEVICE_TYPES } from "../../constants/ReportsConstants";
-import { fetchSuggestions } from '../../helpers/commonHelper';
 
 const HIERARCHY_FIELDS = [
   "Campaign name",
