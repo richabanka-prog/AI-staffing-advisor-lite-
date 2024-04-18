@@ -18,7 +18,7 @@ export const Label = styled.span`
   position: absolute;
   bottom: -1.7rem;
   left: ${props => props.type === "low" ? "0" : "87%"};
-  word-break: auto-phrase;
+  word-break: keep-all;
 `
 export const IconContainer = styled.div`
   width: 1.8rem;
