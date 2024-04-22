@@ -117,7 +117,7 @@ const NavBarFilter = ({
           [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: selectedAgencyOption?.name,
         }),
         ...(!!selectedClientOption && {
-        [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: selectedClientOption?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: selectedClientOption?.name,
         }),
         ...(!!selectedCampaignOption && {
           [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: selectedCampaignOption?.name,
@@ -458,7 +458,7 @@ const NavBarFilter = ({
         <SelectionText>{selectionText}</SelectionText>
         <LabelContainer
           onClick={() => {
-            if(window.innerWidth <= DEVICE_SIZES_PX.MOBILE){
+            if (window.innerWidth <= DEVICE_SIZES_PX.MOBILE) {
               toggleMobileFilter(!isMobileFilterOpen)
             }
             else {
@@ -489,6 +489,7 @@ const NavBarFilter = ({
             onFilterChange={(opt, payload) => {
               if (opt === "select") {
                 toggleMobileFilter(false)
+                toggleWebFilter(false)
               }
               onFilterChange(opt, payload)
             }}
