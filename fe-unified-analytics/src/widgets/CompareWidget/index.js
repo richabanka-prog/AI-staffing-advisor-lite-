@@ -21,7 +21,11 @@ import Title from "../../components/common/Title";
 import Dropdown from "../../components/common/Dropdown";
 import EmptyText from "../../components/common/EmptyText";
 import DetailedInsights from "../../components/common/DetailedInsights";
-import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
+import {
+  DEVICE_SIZES_PX,
+  MIXPANEL_ATTRIBUTES_KEY,
+} from "../../constants/AppConstants";
+import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 
 HC_rounded(Highcharts);
 
@@ -114,6 +118,10 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
 
   const onFilterChange = (option) => {
     setCompareOption(option);
+    onTrackMixPanelEvent("Compare Option Selected", {
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+      "Selection Made": option?.display,
+    });
   };
 
   const ratioText = useMemo(() => {
@@ -155,8 +163,8 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
                     customOptionsContainerStyle={
                       uiConfig?.width < DEVICE_SIZES_PX.MOBILE
                         ? {
-                            right: 0,
-                          }
+                          right: 0,
+                        }
                         : { ...CUSTOM_OPTIONS_CONTAINER_STYLE }
                     }
                     dropdownButtonStyle={
@@ -175,7 +183,13 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
               >
                 <input
                   type="checkbox"
-                  onChange={(e) => toggleRatio(e.target.checked)}
+                  onChange={(e) => {
+                    toggleRatio(e.target.checked);
+                    onTrackMixPanelEvent("Compare Widget Action", {
+                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+                      Action: "Plot Ratio",
+                    });
+                  }}
                 />
                 {!!config?.optionSelection ? "Plot ratio" : ratioText}
               </Label>
@@ -198,7 +212,10 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
             </Link>
           )}
           {!!config?.legends && (
-            <LegendContainer screenWidth={uiConfig?.width} inViewMore={!config?.viewMore}>
+            <LegendContainer
+              screenWidth={uiConfig?.width}
+              inViewMore={!config?.viewMore}
+            >
               {getLegend(filters?.[0], filters?.[1])}
             </LegendContainer>
           )}

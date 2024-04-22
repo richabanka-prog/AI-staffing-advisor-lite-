@@ -26,6 +26,7 @@ export const UNIFIED_ANALYTICS_FEEDBACK_EMAIL = "feedback_ua@joveo.com"
 export const LOOKER_USER_ID_KEY = "lookerUserId"
 export const EMAIL_LS_KEY = "email"
 export const USERNAME_LS_KEY = "username"
+export const TIMEZONE_LS_KEY = "timezone"
 
 export const formatDate = (date, type) => {
   const month =
@@ -48,7 +49,7 @@ export const PERFORMANCE_METRICS_SORTS = [
   },
   {
     "key": "Under pacing",
-    "display": "Over Pacing"
+    "display": "Under Pacing"
   },
   {
     "key": "Less clicks",
@@ -439,6 +440,8 @@ export const LOOKER_FILTER_KEYS = {
   DATE: "Date",
   DATE_PROJECTED_SPEND: "dateProjectedSpend",
   CUSTOM_DASHBOARD: "isCustomDashboard",
+  FILTER_ID: "filterId",
+  EXCHANGE_VISIBILITY: "exchangeVisibility"
 };
 
 export const UNITS_CONFIG = [
@@ -1527,17 +1530,23 @@ export const DASHBOARD_MAP = {
   }
 };
 
+export const EXCHANGE_VISIBILITY = {
+  NA: "NA",
+  OPEN: "OPEN",
+};
+
+export const EXCHANGE_VISIBILITY_VALUES = {
+  OPEN: "OPEN",
+  CLOSE: "CLOSE"
+};
+
 export const LOOKER_FILTER_INITIAL_VALUES = {
   [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
   [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
   [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
   [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-  [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: MONTH_DATE_FILTER_STRING
-};
-
-export const EXCHANGE_VISIBILITY = {
-  NA: "NA",
-  OPEN: "OPEN",
+  [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: MONTH_DATE_FILTER_STRING,
+  [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: EXCHANGE_VISIBILITY_VALUES.CLOSE
 };
 
 export const GLOBAL_FILTERS_SUGGESTIONS_MAP = {
@@ -1590,3 +1599,27 @@ export const devices = {
   tablet: `(max-width: ${sizes.tablet})`,
   desktop: `(max-width: ${sizes.desktop})`,
 };
+
+export const MIXPANEL_ATTRIBUTES_KEY = {
+  USER_NAME: 'User Name',
+  USER_EMAIL: 'User Email',
+  TIMEFRAME: 'Timeframe',
+  INSTANCE_NAME: 'Instance Name',
+  CLIENT_NAME: 'Client Name',
+  CAMPAIGN_NAME: 'Campaign Name',
+  JOB_GROUP_NAME: 'Job Group Name',
+  WIDGET_NAME: 'Widget Name',
+  FILTERS: 'Filters'
+}
+
+export const MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY = {
+  USER_NAME: 'USER_NAME',
+  USER_EMAIL: 'email',
+  TIMEFRAME: 'TIMEFRAME',
+  INSTANCE_NAME: 'INSTANCE_NAME',
+  CLIENT_NAME: 'CLIENT_NAME',
+  CAMPAIGN_NAME: 'CAMPAIGN_NAME',
+  JOB_GROUP_NAME: 'JOB_GROUP_NAME',
+  WIDGET_NAME: 'WIDGET_NAME',
+  FILTERS: 'FILTERS'
+}

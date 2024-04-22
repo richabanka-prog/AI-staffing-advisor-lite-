@@ -23,6 +23,6 @@ export const Option = styled.div`
   white-space: nowrap;
 
   &:hover {
-    background-color: rgb(237, 242, 247);
+    background-color: #F6F6F6;
   }
 `

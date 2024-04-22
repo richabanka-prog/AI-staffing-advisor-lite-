@@ -91,7 +91,7 @@ export const useFetchJobScore = (clientId, jobId) => {
     ),
     {
       staleTime: Infinity,
-      retry: 1,
+      retry: 0,
       enabled: (!!clientId && !!jobId) && !!localStorage.getItem("accessToken")
     },
   );

@@ -10,6 +10,7 @@ import Icon from "../Icon"
 const SearchBox = ({
   placeholder,
   value,
+  clearIcon = false,
   className,
   onChange,
   searchBoxContainerStyle = {}
@@ -23,6 +24,11 @@ const SearchBox = ({
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />
+      {
+        (clearIcon && !!value) && (
+          <Icon name="close" className="ClearImg" width="12" height="12" style={{ cursor: "pointer" }} onClick={() => onChange("")} />
+        )
+      }
     </SearchBoxContainer>
   );
 }

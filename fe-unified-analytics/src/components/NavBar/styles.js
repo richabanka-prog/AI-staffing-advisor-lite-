@@ -31,7 +31,8 @@ export const Title = styled.span`
   }
 `;
 
-export const ProfileContainer = styled.div``;
+export const ProfileContainer = styled.div`
+`;
 
 export const HamburgerMenuContainer = styled.span`
   display: none;

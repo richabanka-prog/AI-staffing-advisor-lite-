@@ -1,0 +1,208 @@
+import React, { useState, useEffect, useMemo } from 'react'
+
+import {
+  NavbarFilterContainerMobile,
+  ApplyButton,
+  BreadCrumbContainer,
+  BreadCrumbText,
+  DropdownLabel,
+  DropdownOption,
+  DropdownOptionListContainer,
+  DropdownOptionsContainer,
+  EntityTextContainer,
+  Header,
+  ContentContainer,
+  FilterContainer,
+  HeaderFilterContainer,
+  ViewSelectionContainer,
+  TabsContainer,
+  SearchHeaderContainer
+} from './styles';
+
+import Icon from '../../common/Icon';
+import BottomModal from '../../common/BottomModal';
+import Button from '../../common/Button';
+import SearchBox from '../../common/SearchBox';
+import Title from '../../common/Title';
+import Tab from '../../common/Tab';
+import ViewSelection from '../ViewSelection';
+
+import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
+import { REPORTS_TABS } from '../../../constants/ReportsConstants';
+
+const VIEW_TYPES = [
+  { name: "All" },
+  { name: "Saved views" },
+]
+
+const VIEW_TABS = [
+  { name: "Analytics" },
+  { name: "Reports" }
+]
+
+const NavbarFilterMobile = ({
+  hierarchyData,
+  isOpen,
+  currentEntity,
+  filtersMetadata,
+  navFilters,
+  entityDropdownOptions,
+  breadCrumbText,
+  searchValue,
+  onSearchTextChange,
+  onSubmitAndCancel,
+  searchResults = [],
+  views = [],
+  loadingStates,
+  onFilterChange
+}) => {
+  const [selectedViewType, setSelectedViewType] = useState("")
+  const [selectedTab, setSelectedTab] = useState("")
+  const [isSearching, toggleSearching] = useState(false)
+
+  const filteredViews = useMemo(() => {
+    if (!views?.length) return []
+    const reports = REPORTS_TABS.map(item => item.title)
+    const analyticsViews = views.filter(item => !reports.includes(item.dashboardId))
+    const reportsViews = views.filter(item => reports.includes(item.dashboardId))
+    const viewsToReturn = selectedTab === VIEW_TABS[0].name ? analyticsViews : reportsViews
+    return viewsToReturn
+  }, [views, selectedTab])
+
+  useEffect(() => {
+    setSelectedViewType(view => !view ? VIEW_TYPES[0].name : view)
+  }, [])
+
+  useEffect(() => {
+    setSelectedTab(window.location.pathname?.includes("report") ? VIEW_TABS[1].name : VIEW_TABS[0].name)
+  }, [])
+
+  useEffect(() => {
+    toggleSearching(searchValue?.length > 1)
+  }, [searchValue])
+
+  return (
+    <NavbarFilterContainerMobile>
+      {
+        isOpen && (
+          <BottomModal
+            isOpen={isOpen}
+            onClose={() => onSubmitAndCancel("cancel")}
+            style={{ height: "550px" }}
+          >
+            <ContentContainer>
+              <Header isSearching={isSearching}>
+                {
+                  !isSearching && (
+                    <HeaderFilterContainer>
+                      {
+                        VIEW_TYPES.map(type => (
+                          <Button
+                            key={type.name}
+                            text={type.name}
+                            type={selectedViewType === type.name ? "active" : ""}
+                            className="NavbarFilterDropdown__button"
+                            onClick={() => {
+                              setSelectedViewType(type.name)
+                            }}
+                          />
+                        ))
+                      }
+                    </HeaderFilterContainer>
+                  )
+                }
+                {
+                  isSearching && (
+                    <SearchHeaderContainer>
+                      <Icon
+                        name="arrow-left"
+                        className="Back__icon"
+                        onClick={() => onSearchTextChange("")}
+                      />
+                      <Title text="Search" />
+                    </SearchHeaderContainer>
+                  )
+                }
+                <SearchBox
+                  placeholder='Search'
+                  clearIcon
+                  value={searchValue}
+                  onChange={onSearchTextChange}
+                />
+              </Header>
+              {
+                !!searchResults?.length && (
+                  <ViewSelection
+                    views={searchResults}
+                    hierarchyData={hierarchyData}
+                    loadingStates={loadingStates}
+                    onOptionChange={onFilterChange}
+                  />
+                )
+              }
+              {
+                (!searchResults?.length && selectedViewType === VIEW_TYPES[0].name) && (
+                  <FilterContainer>
+                    <DropdownOptionsContainer>
+                      <BreadCrumbContainer>
+                        {currentEntity !== LOOKER_FILTER_KEYS.AGENCY_ID && (
+                          <Icon
+                            name="arrow-left"
+                            onClick={filtersMetadata[currentEntity]?.onBack}
+                            style={{ cursor: "pointer" }}
+                          />
+                        )}{" "}
+                        <BreadCrumbText>{breadCrumbText}</BreadCrumbText>
+                      </BreadCrumbContainer>
+                      <EntityTextContainer>
+                        {filtersMetadata?.[currentEntity].title || ""} (
+                        {filtersMetadata?.[currentEntity].count || ""})
+                      </EntityTextContainer>
+                      <DropdownOptionListContainer>
+                        {entityDropdownOptions?.map((dropdownOption) => (
+                          <DropdownOption
+                            key={dropdownOption.id}
+                            onClick={() => filtersMetadata?.[currentEntity]?.onSelect(dropdownOption.id)}
+                            isSelected={dropdownOption?.id === navFilters[currentEntity]}
+                          >
+                            <DropdownLabel>{dropdownOption.value}</DropdownLabel>
+                            <span>
+                              <Icon name="arrow-right" style={{ cursor: "pointer" }} />
+                            </span>
+                          </DropdownOption>
+                        ))}
+                      </DropdownOptionListContainer>
+                    </DropdownOptionsContainer>
+                    <ApplyButton onClick={() => onSubmitAndCancel("submit")}>Apply</ApplyButton>
+                  </FilterContainer>
+                )
+              }
+              {
+                (!searchResults?.length && selectedViewType === VIEW_TYPES[1].name) && (
+                  <ViewSelectionContainer>
+                    <TabsContainer>
+                      <Tab
+                        options={VIEW_TABS}
+                        displayKey="name"
+                        selected={selectedTab}
+                        onTabChange={setSelectedTab}
+                      />
+                    </TabsContainer>
+                    <ViewSelection
+                      views={filteredViews}
+                      hierarchyData={hierarchyData}
+                      loadingStates={loadingStates}
+                      onOptionChange={onFilterChange}
+                    />
+                  </ViewSelectionContainer>
+                )
+              }
+            </ContentContainer>
+          </BottomModal>
+        )
+      }
+    </NavbarFilterContainerMobile>
+  );
+}
+
+export default NavbarFilterMobile;

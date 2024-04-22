@@ -1,6 +1,5 @@
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { EXCHANGE_VISIBILITY_VALUES, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { DEVICE_TYPES } from "../../constants/ReportsConstants";
-import { fetchSuggestions } from '../../helpers/commonHelper';
 
 const HIERARCHY_FIELDS = [
   "Campaign name",
@@ -69,6 +68,7 @@ export const buildParams = (searchParams) => {
   const params = Object.fromEntries([...searchParams]);
   if (!Object.entries(params || {})?.length) return null
 
+  const exchangeVisibility = params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]
   const payload = {
     ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
       agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
@@ -76,6 +76,7 @@ export const buildParams = (searchParams) => {
     ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
       clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
     }),
+    exchangeEnabled: !!(exchangeVisibility === EXCHANGE_VISIBILITY_VALUES.OPEN)
   }
   return payload
 }

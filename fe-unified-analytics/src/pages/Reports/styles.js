@@ -9,6 +9,12 @@ export const ReportsContainer = styled.div`
     justify-content: center;
     align-items: center;
   }
+
+  .SaveFilterModal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 `;
 export const FilterContainer = styled.div`
   display: flex;
@@ -29,11 +35,11 @@ export const LeftFilters = styled.div`
   }
 
   .SearchFilter {
-    top: 4rem !important;
+    top: 2.5rem !important;
   }
 
   .ExtendedFilter {
-    top: 4rem !important;
+    top: 2.5rem !important;
   }
 
   .Multiselect {
@@ -42,17 +48,61 @@ export const LeftFilters = styled.div`
 
   @media screen and ${devices.mobile} {
     display: block;
+
+    .SearchFilter {
+      top: 2.5rem !important;
+    }
+
+    .ExtendedFilter {
+      top: 2.5rem !important;
+    }
+
+    .Multiselect {
+      top: 2.5rem !important;
+    }
   }
 `;
+export const SaveFiltersContainer = styled.div`
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  justify-content: space-between;
+`
 export const RightFilters = styled.div`
   display: flex;
   gap: 0.5rem;
   flex-shrink: 0;
 
+
   @media screen and ${devices.mobile} {
     display: block;
+
+    .Report__button {
+      display: none;
+    }
+  }
+
+  .Report__button {
+    padding: 0.5rem 0.8rem;
   }
 `;
+export const FiltersContainer = styled.div`
+  display: flex;
+  gap: 0.5rem;
+
+  @media screen and ${devices.mobile} {
+    display: none;
+  }
+
+  .Report__button {
+    padding: 0.5rem 0.8rem;
+    align-self: center;
+  }
+
+  .Report__button_dropdown {
+    padding: 0.8rem 0.8rem !important;
+  }
+`
 export const MoreFilter = styled.span`
   font-size: 1rem;
   font-weight: 500;
@@ -151,29 +201,40 @@ export const DownloadContainer = styled.div`
   @media screen and ${devices.mobile} {
     display: none;
   }
-`;
-export const DownloadReport = styled.button`
-  background-color: #283593;
-  border: none;
-  border-radius: 0.25rem;
-  display: flex;
-  padding: 0.6rem 1.25rem;
-  justify-content: center;
-  align-items: center;
-  cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
-  transition: all 0.3s ease;
 
-  .buttonTextContainer {
-    display: flex;
-    align-items: center;
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
   }
 
-  .buttonText {
-    color: #ffffff;
-    margin-left: 0.5rem;
-    font-size: 0.9rem;
-    font-style: normal;
-    font-weight: 400;
+  .loading-svg {
+    img {
+      animation: rotate 3s linear infinite;
+    }
+  }
+`;
+
+export const MobileFiltersContainer = styled.div`
+  display: none;
+
+  button:nth-child(2) {
+    flex: 1;
+    width: auto;
+  }
+
+  .Report__button {
+    padding: 0.5rem 0.8rem;
+    justify-content: center;
+  }
+
+  .Report__button-img-filter {
+    img {
+      filter: invert(75%);
+    }
   }
 
   @keyframes rotate {
@@ -186,19 +247,79 @@ export const DownloadReport = styled.button`
   }
 
   .loading-svg {
-    animation: rotate 3s linear infinite;
+    img {
+      animation: rotate 3s linear infinite;
+    }
   }
-`;
 
-export const LeftFilterDownloadContainer = styled.div`
-  display: none;
+  .Report__button_dropdown {
+    padding: 0.8rem 0.8rem !important;
+  }
 
   @media screen and ${devices.mobile} {
-    display: block;
+    display: flex;
+    flex: 1;
+    gap: 0.5rem;
+    justify-content: ${props => !!props.viewMode ? "space-between" : "flex-end"};
     margin-top: 0.75rem;
     margin-bottom: 0.75rem;
   }
 `;
+
+export const ButtonContainer = styled.div`
+  display: flex;
+  gap: 0.05rem;
+  position: relative;
+
+  .Report__button {
+    padding: 0.5rem 0.8rem;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .Report__button-arrow {
+    padding: 0.5rem 0.8rem;
+
+    img {
+      filter: invert(100%);
+      transform: rotateX(180deg);
+    }
+  }
+
+  .Report__options {
+    position: absolute;
+    top: calc(100%);
+    left: 0;
+    width: 100%;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .Report__button_dropdown-arrow {
+    img {
+      filter: invert(1);
+    }
+  }
+`
+
+export const ButtonsDropdownContainer = styled.div`
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  justify-content: center;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+
+  .Report__button {
+    padding: 0.5rem 0.8rem;
+    justify-content: center;
+    white-space: nowrap;
+    width: 100%;
+  }
+`
 
 export const TabDropdownContainer = styled.div`
   display: none;
@@ -241,8 +362,8 @@ export const TabListItem = styled.div`
     props.isSelected
       ? "var(--Indigo-700, #303F9F)"
       : props.isDisabled
-      ? "var(--Neutral-500, #929AAF)"
-      : "#374151"};
+        ? "var(--Neutral-500, #929AAF)"
+        : "#374151"};
   cursor: ${(props) => (props.isDisabled ? "not-allowed" : "pointer")};
 `;
 

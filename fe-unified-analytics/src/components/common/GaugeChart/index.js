@@ -11,12 +11,12 @@ HSGauge(Highcharts)
 
 tickPrototype(Highcharts)
 
-const GaugeChart = ({ value, width }) => {
+const GaugeChart = ({ value, width, height }) => {
   const chartData = useMemo(() => {
     if (!value) return null
 
-    const options = constructChart(parseInt(value.split("%")[0]), width)
-    console.log("guage options", options, width)
+    const options = constructChart(parseInt(value.split("%")[0]), width, height)
+    console.log("guage options", options, width, height)
     return options
   }, [value])
 

@@ -2,12 +2,10 @@ import axios from "axios";
 
 import {
   cleanupAllCookies,
-  logoutAndInvalidate,
   logoutFromUAApp,
   refreshAndRefetchAccessToken,
   saveLookerAccessToken,
 } from "./authHelper";
-import { getItemFromLocalStorage } from "./commonHelper";
 
 const REFRESH_TOKEN = "refreshToken";
 const ACCESS_TOKEN = "accessToken";
@@ -73,18 +71,11 @@ export const jobLocationServiceClient = axios.create({
   },
 });
 
-export const viewsClient = axios.create({
-  baseURL: "/job-scoring-service/v1",
-  headers: {
-    accessToken: localStorage.getItem(ACCESS_TOKEN),
-  },
-});
-
 userClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status) {
-      logoutAndInvalidate();
+      // logoutAndInvalidate();
     }
     return Promise.reject(error);
   }
@@ -147,20 +138,6 @@ fnaDashboardClient.interceptors.response.use(
 );
 
 jobsClient.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    if (error.response && error.response.status === 401) {
-      refreshAndRefetchAccessToken();
-    }
-    if (error.response && error.response.status === 413) {
-      cleanupAllCookies()
-      logoutFromUAApp()
-    }
-    return Promise.reject(error);
-  }
-);
-
-viewsClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {

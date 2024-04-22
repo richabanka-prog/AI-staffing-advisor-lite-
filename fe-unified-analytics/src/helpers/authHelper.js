@@ -103,10 +103,9 @@ export const saveLookerAccessToken = (token) => {
 };
 
 export const setLocalStorageFromCookies = () => {
-  console.log("setting local storage from cookies");
-  const refreshToken = getCookie("refreshToken");
-  const email = getCookie("email");
-  const identityProvider = getCookie("identityProvider");
+  const refreshToken = getCookie("refreshToken")
+  const email = getCookie("email")
+  const identityProvider = getCookie("identityProvider")
   if (refreshToken) {
     localStorage.setItem("refreshToken", refreshToken);
   }

@@ -10,6 +10,7 @@ import CustomInput from "./CustomInput"
 import BottomModal from '../BottomModal';
 
 import { DATE_OPTIONS, DEVICE_SIZES_PX } from '../../../constants/AppConstants'
+import Mixpanel from '../../../services/MixPanel';
 
 const getFormattedDate = (range) => {
   return `${!!range[0] ? format(range[0], "dd MMM yyyy") : ""} - ${!!range[1] ? format(range[1], "dd MMM yyyy") : ""}`
@@ -42,6 +43,10 @@ const Datepicker = ({
     if (!!dateOption && isValid) {
       onChange(dateOption.getDateFilterString(dateRange), dateOption);
       ref.current.setOpen(false);
+      Mixpanel.trackEvent("Date Filter Applied", {
+        'Screen Name': window.location.pathname.includes("reports") ? 'Reports' : 'Analytics',
+        'Selected Time Frame': dateOption?.display
+      })
       if (isOpen) {
         togglePicker(false)
       }
@@ -129,6 +134,13 @@ const Datepicker = ({
               disabled={disabled}
               onClick={() => {
                 togglePicker(true)
+                if (!isOpen) {
+                  Mixpanel.trackEvent("Date Selector Clicked", {
+                    "Screen Name": window.location.pathname.includes("reports")
+                      ? "Reports"
+                      : "Analytics",
+                  });
+                }
               }}
             />
             <BottomModal isOpen={isOpen} onClose={() => togglePicker(false)}>
@@ -163,6 +175,13 @@ const Datepicker = ({
                     shouldCloseOnSelect={false}
                     openToDate={dateRange?.[0]}
                     disabled={disabled}
+                    onCalendarOpen={() => {
+                      Mixpanel.trackEvent("Date Selector Clicked", {
+                        "Screen Name": window.location.pathname.includes("reports")
+                          ? "Reports"
+                          : "Analytics",
+                      });
+                    }}
                     inline
                   >
                     <>

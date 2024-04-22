@@ -8,7 +8,6 @@ import {
   jobsClient,
   publisherManagementClient,
   jobLocationServiceClient,
-  viewsClient
 } from "../helpers/axiosClient";
 
 export const getAccessToken = (payload) => {
@@ -93,6 +92,14 @@ export const getReportsData = (payload) => {
   });
 };
 
+export const getReportsQuery = (payload) => {
+  return lookerApiClient.post("queries", payload, {
+    headers: {
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+    },
+  });
+};
+
 export const getCIFFields = (clientId) => {
   return campaignManagementClient.get(`/clients/${clientId}/cifs`, {
     headers: {
@@ -144,26 +151,76 @@ export const getJobScore = (clientId, jobId) => {
   });
 };
 
-export const getViews = () => {
-  return viewsClient.get(`views`, {
+export const getFilters = (params) => {
+  return unifiedAnalyticsClient.get("/filters", {
+    headers: {
+      accessToken: localStorage.getItem("accessToken"),
+    },
+    params
+  });
+};
+
+export const createFilter = (payload) => {
+  return unifiedAnalyticsClient.post("/filters", payload, {
+    headers: {
+      accessToken: localStorage.getItem("accessToken"),
+    }
+  });
+};
+
+export const editFilter = ({ filterId, payload }) => {
+  return unifiedAnalyticsClient.put(`/filter/${filterId}`, payload, {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
   });
 };
 
-export const editView = (payload) => {
-  return viewsClient.put(`views`, payload, {
+export const deleteFilter = ({ filterId, params }) => {
+  return unifiedAnalyticsClient.delete(`/filter/${filterId}`, {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
+    params
   });
 };
 
-export const deleteView = (viewId) => {
-  return viewsClient.delete(`views/${viewId}`, {
+export const getScheduledReports = (params) => {
+  return lookerApiClient.get("scheduled_plans", {
     headers: {
-      accessToken: localStorage.getItem("accessToken"),
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
     },
   });
-};
+}
+
+export const scheduleReport = (payload) => {
+  return lookerApiClient.post("scheduled_plans", payload, {
+    headers: {
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+    },
+  });
+}
+
+export const scheduleReportOnce = (payload) => {
+  return lookerApiClient.post("scheduled_plans/run_once", payload, {
+    headers: {
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+    },
+  });
+}
+
+export const editScheduledReport = ({ scheduleId, payload }) => {
+  return lookerApiClient.patch(`scheduled_plans/${scheduleId}`, payload, {
+    headers: {
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+    },
+  });
+}
+
+export const deleteScheduledReport = (scheduleId) => {
+  return lookerApiClient.delete(`scheduled_plans/${scheduleId}`, {
+    headers: {
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+    },
+  });
+}

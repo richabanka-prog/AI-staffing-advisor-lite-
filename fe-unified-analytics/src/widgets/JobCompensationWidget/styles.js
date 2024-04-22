@@ -1,5 +1,5 @@
 import styled, { css } from "styled-components";
-import { devices, DEVICE_SIZES_PX } from "../../constants/AppConstants";
+import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 export const JobCompensationContainer = styled.div`
   background: #ffffff;
