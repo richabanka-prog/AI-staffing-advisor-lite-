@@ -29,7 +29,7 @@ const Schedules = ({
   const [searchText, setSearchText] = useState("")
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
-  const [isScheduleModalOpen, toggleScheduleModal] = useState(false)
+  const [isEditing, toggleScheduleEditing] = useState(false)
   const [scheduleToEdit, setScheduleToEdit] = useState(null)
   const [scheduleToDelete, setScheduleToDelete] = useState(null)
 
@@ -50,7 +50,7 @@ const Schedules = ({
 
   const handleOptionSelect = async (opt, payload) => {
     if (opt.title === "Edit") {
-      toggleScheduleModal(true)
+      toggleScheduleEditing(true)
       setScheduleToEdit(payload)
     } else if (opt.title === "Delete") {
       try {
@@ -70,7 +70,7 @@ const Schedules = ({
         let { once, ...body } = payload;
         await editSchedule({ payload: body, scheduleId: scheduleToEdit.id });
         alert("Schedule updated successfully");
-        toggleScheduleModal(false);
+        toggleScheduleEditing(false);
       }
     } catch (e) {
       console.log("Error when scheduling", e);
@@ -92,6 +92,8 @@ const Schedules = ({
   const checkScheduleUniqueness = (name) => {
     return schedules?.some(item => item.name === name)
   }
+
+  console.log({ isEditing })
 
   return (
     <SchedulesContainer>
@@ -142,25 +144,21 @@ const Schedules = ({
         )
       }
       {
-        isScheduleModalOpen && (
-          <Modal
-            position="center"
-            className="Schedule_report"
-            onClose={() => toggleScheduleModal(false)}
-          >
-            <ScheduleReport
-              schedule={scheduleToEdit}
-              checkUniqueness={checkScheduleUniqueness}
-              type={!!scheduleToEdit?.lookml_dashboard_id ? "dashboard" : "reports"}
-              hierarchyData={hierarchyData}
-              isLoading={isEditScheduleLoading}
-              onClose={() => {
-                setScheduleToEdit(null)
-                toggleScheduleModal(false)
-              }}
-              onSubmit={handleSchedule}
-            />
-          </Modal>
+        isEditing && (
+          <ScheduleReport
+            mode="edit"
+            schedule={scheduleToEdit}
+            checkUniqueness={checkScheduleUniqueness}
+            type={!!scheduleToEdit?.lookml_dashboard_id ? "dashboard" : "reports"}
+            hierarchyData={hierarchyData}
+            isLoading={isEditScheduleLoading}
+            onClose={() => {
+              console.log("closing")
+              setScheduleToEdit(null)
+              toggleScheduleEditing(false)
+            }}
+            onSubmit={handleSchedule}
+          />
         )
       }
     </SchedulesContainer>

@@ -1,86 +1,100 @@
 import styled from "styled-components";
 import { devices } from "../../constants/AppConstants";
-import { TooltipContainer } from "../common/Tooltip/styles";
 
 export const SaveFiltersContainer = styled.div`
-  background-color: #FFFFFF;
-  box-shadow: 0px 4px 6px 0px #0000000D;
-  box-shadow: 0px 10px 15px 0px #0000001A;
-  border-radius: 0.5rem;
-  display: flex;
-  flex-direction: column;
-  max-width: 35vw;
-  padding: 1.2rem;
-  gap: 1rem;
-
-  @media screen and ${devices.mobile} {
-    max-width: 100%;
-  }
+ 
 `
-export const Header = styled.div`
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #252F3F;
+export const ButtonContainer = styled.div`
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  gap: 0.05rem;
+  position: relative;
 
-  @media screen and ${devices.mobile} {
+  .SaveFilter__button {
+    padding: 0.5rem 0.8rem;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .SaveFilter__button-arrow {
+    padding: 0.5rem 0.8rem;
+
     img {
-      display: none;
+      filter: invert(100%);
+      transform: rotateX(180deg);
+    }
+  }
+
+  .Report__options {
+    position: absolute;
+    top: calc(100%);
+    left: 0;
+    width: 100%;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .SaveFilter__button_dropdown-arrow {
+    img {
+      filter: invert(1);
     }
   }
 `
-export const Note = styled.p`
-  color: #6A7185;
-  font-weight: 400;
-  font-size: 0.9rem;
+export const MobileFiltersContainer = styled.div`
+  display: none;
+
+  button:nth-child(2) {
+    flex: 1;
+    width: auto;
+  }
+
+  .SaveFilter__button {
+    padding: 0.5rem 0.8rem;
+    justify-content: center;
+  }
+
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .loading-svg {
+    img {
+      animation: rotate 3s linear infinite;
+    }
+  }
+
+  .SaveFilter__button_dropdown {
+    padding: 0.8rem 0.8rem !important;
+  }
+
+  @media screen and ${devices.mobile} {
+    display: flex;
+    flex: 1;
+    gap: 0.5rem;
+    justify-content: ${props => !!props.viewMode ? "space-between" : "flex-end"};
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
 `
-export const Body = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-`
-export const InputContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  flex: 1;
-`
-export const Inputs = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  flex: 1;
-`
-export const Label = styled.div`
-  font-size: 0.9rem;
-  font-weight: 400;
-  color: #374151;
-`
-export const Selections = styled.div`
+export const ButtonsDropdownContainer = styled.div`
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  justify-content: center;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 0.1rem;
-`
-export const Footer = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  gap: 1rem;
 
-  ${TooltipContainer} {
-    width: auto;
+  .SaveFilter__button {
+    padding: 0.5rem 0.8rem;
+    justify-content: center;
+    white-space: nowrap;
+    width: 100%;
   }
-`
-export const TextBox = styled.div`
-  border: 1px solid #E2E8F0;
-  border-radius: 0.3rem;
-  color: #6A7185;
-  font-size: 0.9rem;
-  font-weight: 400;
-  cursor: not-allowed;
-  padding: 0.6rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 `

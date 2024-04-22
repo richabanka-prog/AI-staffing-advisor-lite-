@@ -9,12 +9,6 @@ export const ReportsContainer = styled.div`
     justify-content: center;
     align-items: center;
   }
-
-  .SaveFilterModal {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
 `;
 export const FilterContainer = styled.div`
   display: flex;
@@ -275,24 +269,6 @@ export const ButtonContainer = styled.div`
     padding: 0.5rem 0.8rem;
     justify-content: center;
     white-space: nowrap;
-  }
-
-  .Report__button-arrow {
-    padding: 0.5rem 0.8rem;
-
-    img {
-      filter: invert(100%);
-      transform: rotateX(180deg);
-    }
-  }
-
-  .Report__options {
-    position: absolute;
-    top: calc(100%);
-    left: 0;
-    width: 100%;
-    justify-content: center;
-    z-index: 2;
   }
 
   .Report__button_dropdown-arrow {
