@@ -117,5 +117,4 @@ export const setLocalStorageFromCookies = () => {
     localStorage.setItem("identityProvider", identityProvider);
   }
   cleanUpUACookies();
-  console.log("details from cookies", refreshToken, email, identityProvider);
 };
