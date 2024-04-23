@@ -191,6 +191,7 @@ const Subheader = ({
                                 className="Subheader__button"
                                 onClick={() => {
                                   toggleSaveFiltersModal(true);
+                                  setSaveFilterOption(opt)
                                   if (opt?.title === SAVE_FILTER_OPTIONS[0].title) {
                                     const toEdit = views?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
                                     setFilterToEdit(toEdit)
