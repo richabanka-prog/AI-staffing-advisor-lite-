@@ -311,13 +311,15 @@ const NavBarFilter = ({
   ]);
 
   useEffect(() => {
-    if (!!lookerFilter) {
+    if (!!lookerFilter && !!hierarchyData?.length) {
       const {
         [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
       } = lookerFilter;
+
+      console.log("setting nav filters", agencyId, clientId, campaignId, jobGroupId)
 
       setNavFilters(nf => ({
         ...nf,

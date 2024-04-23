@@ -338,7 +338,7 @@ const Reports = ({
       }
     }
   }, [
-   hierarchyData
+    hierarchyData
   ]);
 
   const UTMTags = useMemo(() => {
@@ -640,7 +640,7 @@ const Reports = ({
   const handleSchedule = async (payload) => {
     try {
       if (!!payload) {
-        let { once, filters_string, ...body } = payload
+        let { once, ...body } = payload
         const downloadPayload = buildPayloadForDownload(lookFilters, colselections, selectedTab, advancedFilterOptions)
         const queryRes = await createQuery(downloadPayload)
         if (!!queryRes?.data) {
