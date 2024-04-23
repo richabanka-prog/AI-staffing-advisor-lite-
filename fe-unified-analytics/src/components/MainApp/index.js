@@ -391,7 +391,9 @@ function MainApp() {
     }
 
     const defaultFilter = filters?.find(item => !!item.isDefault)
+    console.log("Default filter", defaultFilter)
     if (!!defaultFilter && (!params[LOOKER_FILTER_KEYS.FILTER_ID])) {
+      console.log("Applying default filter", defaultFilter)
       filterApiUtil({
         option: "select",
         payload: defaultFilter,
@@ -410,10 +412,10 @@ function MainApp() {
     }
 
     const exisingFilter = doesFilterExistForParams(filters, params, location)
-    console.log("existing filter", exisingFilter)
+    console.log("Existing filter", exisingFilter)
     if (!!exisingFilter) {
       if (!params[LOOKER_FILTER_KEYS.FILTER_ID] || (!!params[LOOKER_FILTER_KEYS.FILTER_ID] && params[LOOKER_FILTER_KEYS.FILTER_ID] !== exisingFilter.filterId)) {
-        console.log("applying existing filter", exisingFilter)
+        console.log("Applying existing filter", exisingFilter)
         filterApiUtil({
           option: "select",
           payload: exisingFilter,
