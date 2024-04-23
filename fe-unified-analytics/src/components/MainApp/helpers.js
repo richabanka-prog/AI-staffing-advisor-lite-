@@ -106,6 +106,14 @@ export const getLookerFilteWithoutDashboardId = (filters) => {
   return filtersCopy;
 };
 
+export const doesDefaultFilterExist = (filters, location) => {
+  const reports = REPORTS_TABS.map(item => item.title)
+  const analyticsViews = filters.filter(item => !reports.includes(item.dashboardId))
+  const reportsViews = filters.filter(item => reports.includes(item.dashboardId))
+  const viewsToSearch = location.pathname.includes("report") ? reportsViews : analyticsViews
+  return viewsToSearch.find(item => !!item.isDefault)
+}
+
 export const doesFilterExistForParams = (filters, params, location) => {
   const reports = REPORTS_TABS.map(item => item.title)
   const analyticsViews = filters.filter(item => !reports.includes(item.dashboardId))

@@ -39,6 +39,7 @@ import {
   processHierarchyData,
   hasFilterBeenChangedOrApplied,
   hasFilterLevelChanged,
+  doesDefaultFilterExist,
 } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
@@ -96,6 +97,7 @@ function MainApp() {
   const [currentDashboardId, setCurrentDashboardId] = useState(null);
   const [viewMode, setViewMode] = useState("");
   const [isMixPanelInitialized, setIsMixPanelInitialized] = useState(false);
+  const [isDefaultFilterApplied, toggleDefaultFilterApplied] = useState(false)
 
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
@@ -390,9 +392,9 @@ function MainApp() {
       return
     }
 
-    const defaultFilter = filters?.find(item => !!item.isDefault)
+    const defaultFilter = doesDefaultFilterExist(filters, location)
     console.log("Default filter", defaultFilter)
-    if (!!defaultFilter && (!params[LOOKER_FILTER_KEYS.FILTER_ID])) {
+    if (!!defaultFilter && !(!!params[LOOKER_FILTER_KEYS.FILTER_ID]) && !isDefaultFilterApplied) {
       console.log("Applying default filter", defaultFilter)
       filterApiUtil({
         option: "select",
@@ -400,6 +402,7 @@ function MainApp() {
         navigate,
         searchParams
       })
+      toggleDefaultFilterApplied(true)
       return
     }
 
@@ -451,7 +454,7 @@ function MainApp() {
       ...LOOKER_FILTER_INITIAL_VALUES,
       ...params
     });
-  }, [searchParams, dashboards, filters, location, additionalDashboards]);
+  }, [searchParams, dashboards, filters, location, additionalDashboards, isDefaultFilterApplied]);
 
   useEffect(() => {
     window.onmessage = (event) => {
