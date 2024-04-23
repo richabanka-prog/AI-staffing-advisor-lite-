@@ -21,6 +21,7 @@ import {
 import { getSuggestions, buildParams, isJobFilter, buildJobFilterPayload } from './helpers';
 import { useFetchPublishers } from '../../api/publishers';
 import { useFetchJobsSuggestions } from '../../api/jobs';
+import Mixpanel from '../../services/MixPanel';
 
 const EXTENDED_FILTERS = [
   { title: "is" },
@@ -65,7 +66,7 @@ const AdvancedFilters = ({
   const [clickedLabel, setClickedLabel] = useState(null)
   const [jobSearchText, setJobSearchText] = useState("")
 
-  const containerRef = useRef(null) 
+  const containerRef = useRef(null)
 
   const {
     data: { data: { data: publishers = [] } = {} } = {},
@@ -94,8 +95,16 @@ const AdvancedFilters = ({
       const index = selectedFilters.findIndex(item => item.key === payload.key)
       const filterValue = [...selectedFilters.slice(0, index), payload, ...selectedFilters.slice(index + 1)]
       onChange(filterValue)
+      Mixpanel.trackEvent("Filter Applied", {
+        Filters: filterValue,
+        'Screen Name': window.location.pathname.includes("reports") ? 'Reports' : 'Analytics'
+      });
     } else {
       onChange([...selectedFilters, payload])
+      Mixpanel.trackEvent("Filter Applied", {
+        Filters: [...selectedFilters, payload],
+        'Screen Name': window.location.pathname.includes("reports") ? 'Reports' : 'Analytics'
+      });
     }
     toggleExtendedFilters(false)
   }
@@ -234,7 +243,10 @@ const AdvancedFilters = ({
                 if (!disabled) {
                   toggleFilterSelection(true)
                   setClickedLabelIndex(selectedFilters.length)
-                  setClickedLabel(null)
+                  setClickedLabel(null);
+                  Mixpanel.trackEvent("More Filters Clicked", {
+                    'Screen Name': window.location.pathname.includes("reports") ? 'Reports' : 'Analytics'
+                  })
                 }
               }}>
               + More filters

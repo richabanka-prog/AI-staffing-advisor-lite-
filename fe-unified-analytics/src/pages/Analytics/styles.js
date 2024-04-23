@@ -29,18 +29,18 @@ export const AnalyticsContainer = styled.div`
   }
 
   .SearchFilter {
-    top: 4rem !important;
+    top: 2.5rem !important;
   }
 
   .ExtendedFilter {
-    top: 4rem !important;
+    top: 2.5rem !important;
   }
 
   .Multiselect {
     top: 4rem !important;
   }
 
-  @media screen and ${devices.mobile} {
+  @media screen and ${devices.tablet} {
     .embeddedDashboard {
       width: 100%;
       height: ${(props) =>

@@ -4,7 +4,7 @@ import TimeDistributionWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../styles/GlobalStyles";
 import { DEVICE_SIZES_PX, TIME_DISTRIBUTION_CONFIG_HOME } from "../../constants/AppConstants";
-import { onViewMore, onViewMoreLink } from '../../Filters';
+import { onViewMore, onViewMoreLink } from '../../helpers/eventHandler';
 import { getPixelConfig } from "../../utils/helpers";
 
 looker.plugins.visualizations.add({
@@ -28,8 +28,6 @@ looker.plugins.visualizations.add({
       <style>
       </style>
     `;
-
-    console.log("Time Distribution initial run")
 
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
@@ -79,7 +77,7 @@ looker.plugins.visualizations.add({
 
     console.log("filters in time distribution", filters)
 
-    const uiConfig = getPixelConfig(queryResponse); 
+    const uiConfig = getPixelConfig(queryResponse);
 
     console.log("uiConfig in time distribution", uiConfig);
 

@@ -1,8 +1,15 @@
 import styled from 'styled-components';
+import { devices } from '../../../constants/AppConstants';
 
 export const TooltipContainer = styled.div`
     position: relative;
     display: inline-flex;
+
+    @media screen and ${devices.mobile} {
+        width: 100%;
+        overflow: hidden;
+    }
+    
 
     .content-bottom{
         bottom: unset;

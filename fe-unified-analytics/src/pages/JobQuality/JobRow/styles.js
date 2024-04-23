@@ -1,10 +1,11 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
+import { devices } from "../../../constants/AppConstants";
 
 export const JobRowContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-`
+`;
 export const EmptyContainer = styled.div`
   min-height: 40vh;
   display: flex;
@@ -20,47 +21,74 @@ export const RowContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid #E2E6F1;
+  border-top: 1px solid #e2e6f1;
   cursor: pointer;
 
   .JobRow__arrow {
-    transform: ${props => props.isOpen ? "rotate(90deg)" : "rotate(270deg)"};
+    transform: ${(props) =>
+      props.isOpen ? "rotate(90deg)" : "rotate(270deg)"};
   }
-`
+
+  @media screen and ${devices.mobile} {
+    gap: 1.5rem;
+  }
+`;
 export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
-`
+`;
 export const TitleText = styled.h5`
   font-size: 1.2rem;
   font-weight: 700;
   color: #334155;
-`
+
+  ${(props) =>
+    !!props.isTitle &&
+    css`
+      @media screen and ${devices.mobile} {
+        font-size: 1rem;
+        font-weight: 600;
+        gap: 1.5rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        word-break: break-all;
+      }
+    `}
+`;
 export const LabelContainer = styled.div`
-  background: #64748B;
+  background: #64748b;
   padding: 0.3rem 0.4rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #FFFFFF;
+  color: #ffffff;
   border-radius: 0.2rem;
   font-size: 0.6rem;
-`
+`;
 export const ScoreContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 2.5rem;
-`
+
+  @media screen and ${devices.mobile} {
+    gap: 0.5rem;
+  }
+`;
 export const TableContainer = styled.div`
-  height: ${props => props.isOpen ? "100%" : "0"};
+  height: ${(props) => (props.isOpen ? "100%" : "0")};
   transition: height 0.2s linear;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   overflow: clip;
 
-  thead, tr, th {
+  thead,
+  tr,
+  th {
     position: static !important;
   }
 
@@ -73,11 +101,11 @@ export const TableContainer = styled.div`
     border-radius: 0.3rem;
   }
   .Table__title {
-    color: #6A7185;
+    color: #6a7185;
     font-size: 0.9rem;
     font-weight: 500;
     text-transform: uppercase;
-    background: #F7F8FA;
+    background: #f7f8fa;
     letter-spacing: 1px;
     text-align: left;
   }
@@ -87,7 +115,7 @@ export const TableContainer = styled.div`
     font-weight: 400;
   }
   .Table__score {
-    color: #373F50;
+    color: #373f50;
     font-size: 1rem;
     font-weight: 700;
   }
@@ -99,8 +127,9 @@ export const TableContainer = styled.div`
     height: 1rem;
     width: 1rem;
 
-    &:hover, &:active {
-      opacity: 1; 
+    &:hover,
+    &:active {
+      opacity: 1;
     }
   }
   .Table__link-disabled {
@@ -108,8 +137,9 @@ export const TableContainer = styled.div`
     opacity: 0.3;
     transition: none;
 
-    &:hover, &:active {
-      opacity: 0.3; 
+    &:hover,
+    &:active {
+      opacity: 0.3;
     }
   }
 
@@ -118,27 +148,27 @@ export const TableContainer = styled.div`
     padding-right: 0.8rem;
   }
   td {
-    background: #FBFDFF !important;
+    background: #fbfdff !important;
     padding: 1rem 1.4rem;
   }
   th {
     padding: 0;
     border-top-right-radius: 0.3rem;
   }
-`
+`;
 export const GetScoreButton = styled.button`
-  background: #FFFFFF;
-  border: 1px solid #727ED9;
+  background: #ffffff;
+  border: 1px solid #727ed9;
   border-radius: 0.3rem;
   padding: 1rem 0.8rem;
-  color: #3A4BC9;
+  color: #3a4bc9;
   font-weight: 700;
   font-size: 0.9rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 0.3rem;
-`
+`;
 export const PaginationContainer = styled.div`
   display: flex;
   align-items: center;

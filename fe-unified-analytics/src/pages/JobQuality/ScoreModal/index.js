@@ -12,7 +12,10 @@ import {
   ContentContainer,
   ScoreText,
   Button,
-  IconContainer
+  IconContainer,
+  ErrorTitle,
+  ErrorText,
+  ErrorContainer
 } from './styles';
 
 import Modal from "../../../components/common/Modal";
@@ -39,6 +42,9 @@ const STAGES = [
   { text: "Scoring your job description", assets: ["jqstage3.1", "jqstage3.2", "jqstage3.3"] }
 ]
 
+const ERROR_TITLE = "Unable to Determine Job Quality Score"
+const ERROR_TEXT = "We're sorry, but we are currently unable to calculate the Job Quality Score for this job. Please try again later or contact support for assistance."
+
 const ScoreModal = ({
   job,
   onExpand,
@@ -51,9 +57,10 @@ const ScoreModal = ({
 
   const {
     data: { data: jobScore = {} } = {},
+    error: jobScoreError,
     isLoading: isJobsScoreLoading,
+    isError: isError
   } = useFetchJobScore(Object.fromEntries([...searchParams])?.[LOOKER_FILTER_KEYS.CLIENT_ID], job?.[JOBS_BREAKDOWN_JOB_ID_KEY]);
-  // } = useFetchJobScore("d8efb4a2-1dd7-4146-ab88-d780e017b1a5", "2ba3c00169af27cfefcfe99ae1f10305");
 
   const getAssetName = () => {
     const stage = STAGES[currentStage - 1]
@@ -109,48 +116,69 @@ const ScoreModal = ({
     }
   }, [currentStage, isJobsScoreLoading])
 
+  const isDSError = (() => {
+    return isError && (jobScoreError?.response?.status === 422)
+  })()
+
+  const errorMessage = (() => {
+    return isDSError ? (jobScoreError?.response?.data?.[0]?.message) : ERROR_TEXT
+  })()
+
   return (
     <Modal className="ScoreModal" onClose={onClose}>
       <ScoreModalContainer>
         <Header>
           <Icon name="close" width="16" height="16" style={{ cursor: 'pointer' }} onClick={onClose} />
         </Header>
-        <ContentContainer done={currentStage > 3}>
-          {
-            currentStage <= 3
-              ? <Fade in={inProp} assetName={getAssetName()} />
-              : <ScoreText>{!!jobScore?.["originalJobOverallScore"] ? `${parseInt(jobScore["originalJobOverallScore"] * 100)}%` : "N/A"}</ScoreText>
-          }
-          {
-            currentStage <= 3 && <ScoreProgressBar stage={currentStage} value={progressValue} />
-          }
-          <Title done={currentStage > 3}>{currentStage <= 3 ? "Calculating your score..." : "Score calculated"}</Title>
-          <TextContainer done={currentStage > 3}>
-            {
-              STAGES.map((item, index) => (
-                <TextLine key={JSON.stringify(item)}>
-                  <IconContainer>
-                    {
-                      (currentStage === index + 1)
-                        ? <Loader size="small" height="32" width="32" />
-                        : (currentStage > index + 1)
-                          ? <Icon name="checked-green" alt="checked" />
-                          : <Bullet />
-                    }
-                  </IconContainer>
-                  <Text done={currentStage > index + 1}>{item.text}</Text>
-                </TextLine>
-              ))
-            }
-          </TextContainer>
-          {
-            currentStage > 3 && (
-              <Button onClick={handleJobExpand} disabled={!jobScore?.["originalJobOverallScore"]}>
-                View job details
-              </Button>
-            )
-          }
-        </ContentContainer>
+        {
+          isError && (
+            <ErrorContainer>
+              <Fade in assetName="jqerror" />
+              <ErrorTitle>{ERROR_TITLE}</ErrorTitle>
+              <ErrorText>{errorMessage}</ErrorText>
+            </ErrorContainer>
+          )
+        }
+        {
+          !isError && (
+            <ContentContainer done={currentStage > 3}>
+              {
+                currentStage <= 3
+                  ? <Fade in={inProp} assetName={getAssetName()} />
+                  : <ScoreText>{!!jobScore?.["originalJobOverallScore"] ? `${parseInt(jobScore["originalJobOverallScore"] * 100)}%` : "N/A"}</ScoreText>
+              }
+              {
+                currentStage <= 3 && <ScoreProgressBar stage={currentStage} value={progressValue} />
+              }
+              <Title done={currentStage > 3}>{currentStage <= 3 ? "Calculating your score..." : "Score calculated"}</Title>
+              <TextContainer done={currentStage > 3}>
+                {
+                  STAGES.map((item, index) => (
+                    <TextLine key={JSON.stringify(item)}>
+                      <IconContainer>
+                        {
+                          (currentStage === index + 1)
+                            ? <Loader size="small" height="32" width="32" />
+                            : (currentStage > index + 1)
+                              ? <Icon name="checked-green" alt="checked" />
+                              : <Bullet />
+                        }
+                      </IconContainer>
+                      <Text done={currentStage > index + 1}>{item.text}</Text>
+                    </TextLine>
+                  ))
+                }
+              </TextContainer>
+              {
+                currentStage > 3 && (
+                  <Button onClick={handleJobExpand} disabled={!jobScore?.["originalJobOverallScore"]}>
+                    View job details
+                  </Button>
+                )
+              }
+            </ContentContainer>
+          )
+        }
       </ScoreModalContainer>
     </Modal>
   );

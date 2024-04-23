@@ -1,4 +1,4 @@
-import { DASHBOARD_MAP } from "./constants/AppConstants"
+import { DASHBOARD_MAP } from "../constants/AppConstants"
 
 export const onLocalFilterChange = (payload) => {
   const eventData = {
@@ -78,3 +78,13 @@ export function onTriggerLocalFilter({ field, value }) {
     run: true,
   }]);
 }
+
+export const onTrackMixPanelEvent = (eventName, eventProps) => {
+  console.log('eventName, eventProps', eventName, eventProps)
+  const eventData = {
+    type: "trackMixPanelEvent",
+    eventName,
+    eventProps
+  };
+  window.parent.parent.postMessage(eventData, "*");
+};

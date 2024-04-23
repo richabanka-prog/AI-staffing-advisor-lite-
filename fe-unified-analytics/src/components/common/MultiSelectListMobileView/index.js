@@ -119,9 +119,8 @@ const MultiSelectListMobileView = ({
               >
                 <Icon
                   name="down"
-                  className={`Arrow ${
-                    !openSections.includes(option.title) ? " Arrow__rotate" : ""
-                  }`}
+                  className={`Arrow ${!openSections.includes(option.title) ? " Arrow__rotate" : ""
+                    }`}
                 />
                 {option.title}
               </SectionTitle>
