@@ -202,7 +202,8 @@ function Analytics({
     }
   }, [
     hierarchyData,
-  ]);
+  ])
+
   if (!embedURL) return null;
 
   return (
@@ -226,6 +227,8 @@ function Analytics({
           views={views}
           onDateChange={onDateChange}
           datePickerDisabled={isDbLoading}
+          advancedFilters={advancedFilters}
+          advancedFilterOptions={advancedFilterOptions}
         />
       )}
       {isCurrentDashboardUADashboard && (

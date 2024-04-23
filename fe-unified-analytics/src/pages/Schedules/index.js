@@ -13,7 +13,6 @@ import {
 import Pagination from '../../components/common/Pagination';
 import DataTable from '../../components/common/DataTable';
 import Loader from '../../components/common/Loader';
-import Modal from '../../components/common/Modal';
 import ScheduleReport from '../../components/ScheduleReport';
 import { alert } from '../../components/common/Toast';
 import SearchBox from '../../components/common/SearchBox';

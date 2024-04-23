@@ -25,6 +25,8 @@ const Subheader = ({
   views,
   datePickerDisabled = false,
   onDateChange,
+  advancedFilters,
+  advancedFiltersOptions
 }) => {
   if (!name) {
     return null;
@@ -47,6 +49,8 @@ const Subheader = ({
             views={views}
             dashboards={dashboards}
             hierarchyData={hierarchyData}
+            advancedFilters={advancedFilters}
+            advancedFiltersOptions={advancedFiltersOptions}
           />
           <ScheduleReport
             type="dashboard"

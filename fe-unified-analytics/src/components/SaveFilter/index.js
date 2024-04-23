@@ -31,7 +31,8 @@ const SaveFilters = ({
   views,
   dashboards,
   hierarchyData,
-  selectedTab
+  selectedTab,
+  advancedFilters
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
@@ -126,7 +127,6 @@ const SaveFilters = ({
   const selection = searchHierarchyData(hierarchyData, Object.fromEntries([...searchParams]))
 
   if (!viewMode) return null
-
 
   return (
     <SaveFiltersContainer>
