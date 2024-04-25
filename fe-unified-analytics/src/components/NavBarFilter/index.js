@@ -28,8 +28,10 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../constants/AppConstants";
 import { searchHierarchyData } from "../../utils/helpers";
+import { hasFilterLevelChanged } from "../MainApp/helpers"
 import useDebounce from "../../utils/useDebounce";
 import Mixpanel from "../../services/MixPanel";
+import FilterChangeModal from "./FilterChangeModal";
 
 const NavBarFilter = ({
   hierarchyData,
@@ -54,6 +56,7 @@ const NavBarFilter = ({
   const [searchResults, setSearchResults] = useState([])
   const [isSearching, toggleSearching] = useState(false)
   const [currentEntity, setCurrentEntity] = useState(LOOKER_FILTER_KEYS.AGENCY_ID)
+  const [isFilterChangeModalOpen, toggleFilterChangeModal] = useState(false)
 
   const agencyOptions = useMemo(
     () => getAgencyOptions(hierarchyData, exchangeVisibility),
@@ -75,56 +78,36 @@ const NavBarFilter = ({
     [navFilters, campaignOptions]
   );
 
-  const handleSubmitAndCancel = (toggleFilter, type = "cancel") => {
+  const handleSubmitAndCancel = (toggleFilter, type = "cancel", forceSubmit = false) => {
     toggleFilter(false);
     setSearchValue("");
     if (type === "submit") {
+      const params = Object.fromEntries([...searchParams])
       const updatedSearchParams = {
-        ...Object.fromEntries([...searchParams]),
+        ...params,
         ...navFilters,
       };
 
-      const selectedAgencyOption =
-        hierarchyData &&
-        hierarchyData.find(
-          (agencyOption) =>
-            agencyOption.id === updatedSearchParams[LOOKER_FILTER_KEYS.AGENCY_ID]
-        );
+      const hasLevelChanged = hasFilterLevelChanged(params, navFilters)
+      if (hasLevelChanged && !forceSubmit) {
+        toggleFilterChangeModal(true)
+        return
+      }
 
-      const selectedClientOption =
-        selectedAgencyOption &&
-        selectedAgencyOption.clients.find(
-          (clientOption) =>
-            clientOption.id === updatedSearchParams[LOOKER_FILTER_KEYS.CLIENT_ID]
-        );
-
-      const selectedCampaignOption =
-        selectedClientOption &&
-        selectedClientOption.campaigns.find(
-          (campaignOption) =>
-            campaignOption.id === updatedSearchParams[LOOKER_FILTER_KEYS.CAMPAIGN_ID]
-        );
-
-      const selectedJobGroupOption =
-        selectedCampaignOption &&
-        selectedCampaignOption.jobGroups.find(
-          (jobGroupOption) =>
-            jobGroupOption.id === updatedSearchParams[LOOKER_FILTER_KEYS.JOB_GROUP_ID]
-        );
+      const selections = searchHierarchyData(hierarchyData, updatedSearchParams)
 
       Mixpanel.trackEvent("Navigation Filter Action", {
-        ...(!!selectedAgencyOption && {
-          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: selectedAgencyOption?.name,
+        ...(!!selections?.name?.[LOOKER_FILTER_KEYS.AGENCY_ID] && {
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: selections.name[LOOKER_FILTER_KEYS.AGENCY_ID],
         }),
-        ...(!!selectedClientOption && {
-          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: selectedClientOption?.name,
+        ...(!!selections?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] && {
+          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: !!selections.name[LOOKER_FILTER_KEYS.CLIENT_ID],
         }),
-        ...(!!selectedCampaignOption && {
-          [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: selectedCampaignOption?.name,
+        ...(!!selections?.name?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] && {
+          [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: !!selections.name[LOOKER_FILTER_KEYS.CAMPAIGN_ID],
         }),
-        ...(!!selectedJobGroupOption && {
-          [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]:
-            selectedJobGroupOption?.name,
+        ...(!!selections?.name?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] && {
+          [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]: !!selections.name[LOOKER_FILTER_KEYS.JOB_GROUP_ID]
         }),
       });
       setSearchParams(updatedSearchParams);
@@ -523,6 +506,17 @@ const NavBarFilter = ({
           onFilterChange(opt, payload)
         }}
       />
+      {
+        isFilterChangeModalOpen && (
+          <FilterChangeModal
+            onClose={() => toggleFilterChangeModal(false)}
+            onSubmit={() => {
+              toggleFilterChangeModal(false)
+              handleSubmitAndCancel(toggleMobileFilter, "submit", true)
+            }}
+          />
+        )
+      }
     </NavbarFilterContainer>
   );
 };

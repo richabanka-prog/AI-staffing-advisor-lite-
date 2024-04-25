@@ -184,6 +184,7 @@ export const getMenuItems = ({
         !getCurrencySubmenuList(lookerFilter, primaryCurrency, supportedCurrencies, handleUpdateCurrency) || getCurrencySubmenuList(lookerFilter, primaryCurrency, supportedCurrencies, handleUpdateCurrency).length <= 1,
     },
     ...(exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) ? [{
+      text: "Exchange visibility",
       element: () => {
         return getExchangeVisibility(isJaxSet, handleJAXExchange)
       }
