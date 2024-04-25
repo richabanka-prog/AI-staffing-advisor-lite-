@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { Navigate, Route, Routes, useSearchParams } from "react-router-dom";
 
 import { MainContentContainer } from "./styles";
@@ -61,6 +61,7 @@ function MainContent({
   viewMode,
   views,
   exchangeVisibility,
+  onAdvancedFilterChange
 }) {
   let [searchParams] = useSearchParams();
   const [advancedFilters, setAdvancedFilters] = useState([]);
@@ -113,6 +114,10 @@ function MainContent({
     }
     return jobFilters;
   }, [showPublisherFilter, cifFields, searchParams]);
+
+  useEffect(() => {
+    onAdvancedFilterChange(advancedFilters, advancedFilterOptions)
+  }, [advancedFilters, advancedFilterOptions, onAdvancedFilterChange])
 
   return (
     <MainContentContainer>

@@ -325,8 +325,8 @@ const NavBarFilter = ({
         ...nf,
         [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: decodeURIComponent(campaignId),
+        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: decodeURIComponent(jobGroupId),
       }))
 
       const agencyOptions = getAgencyOptions(hierarchyData, exchangeVisibility)
@@ -364,7 +364,9 @@ const NavBarFilter = ({
       if (campaignId && campaignOptions.length > 1) {
         const selectedCampaignIdList = campaignId
           .split(",")
-          .filter(Boolean);
+          .filter(Boolean)
+          .map(item => decodeURIComponent(item))
+          ;
         const selectedCampaignsList = campaignOptions
           .filter(
             (item) => selectedCampaignIdList.includes(item.id) && !!item.id
@@ -376,7 +378,8 @@ const NavBarFilter = ({
       if (jobGroupId && jobGroupOptions.length > 1) {
         const selectedJobGroupIdList = jobGroupId
           .split(",")
-          .filter(Boolean);
+          .filter(Boolean)
+          .map(item => decodeURIComponent(item))
         const selectedJobGroupsList = jobGroupOptions
           .filter(
             (item) => selectedJobGroupIdList.includes(item.id) && !!item.id
@@ -401,8 +404,8 @@ const NavBarFilter = ({
         ...nf,
         [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: decodeURIComponent(campaignId),
+        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: decodeURIComponent(jobGroupId),
       }))
 
       if (!agencyId) {
@@ -419,7 +422,7 @@ const NavBarFilter = ({
   }, [isWebFilterOpen, isMobileFilterOpen, lookerFilter])
 
   useEffect(() => {
-    if (!debouncedInputValue || debouncedInputValue.length <= 1) {
+    if (!debouncedInputValue || debouncedInputValue.length < 1) {
       setSearchResults([])
       return
     }
@@ -435,6 +438,7 @@ const NavBarFilter = ({
   const selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.AGENCY_ID] || "All instances"
   const selectionLive = searchHierarchyData(hierarchyData, navFilters)
   const selectionBreadcrumbMobile = getBreadCrumbText(selectionLive?.name)
+
 
   const entityDropdownOptions = (() => {
     if (!!searchValue) {

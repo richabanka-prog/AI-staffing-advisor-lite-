@@ -26,8 +26,8 @@ const ScheduleReport = ({
   lookerFilters,
   columnSelections,
   selectedTab,
+  advancedFilters,
   advancedFilterOptions,
-  onClose
 }) => {
   let [searchParams] = useSearchParams()
 
@@ -107,10 +107,11 @@ const ScheduleReport = ({
               selection={selection}
               schedule={schedule}
               checkUniqueness={checkScheduleUniqueness}
+              advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
               isLoading={isScheduleLoading || isCreateQueryLoading}
               onClose={() => {
                 toggleScheduleModal(false)
-                onClose()
               }}
               onSubmit={handleSchedule}
             />
@@ -121,10 +122,11 @@ const ScheduleReport = ({
                 selection={selection}
                 schedule={schedule}
                 checkUniqueness={checkScheduleUniqueness}
+                advancedFilters={advancedFilters}
+                advancedFilterOptions={advancedFilterOptions}
                 isLoading={isScheduleLoading || isCreateQueryLoading}
                 onClose={() => {
                   toggleScheduleModal(false)
-                  onClose()
                 }}
                 onSubmit={handleSchedule}
               />
@@ -137,7 +139,7 @@ const ScheduleReport = ({
   return (
     <ScheduleReportContainer>
       <Button
-        text="Schedule"
+        text="Schedule report"
         type="submit"
         className="Schedule__button"
         onClick={() => {
@@ -151,10 +153,11 @@ const ScheduleReport = ({
               type={type}
               selection={selection}
               checkUniqueness={checkScheduleUniqueness}
+              advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
               isLoading={isScheduleLoading || isCreateQueryLoading}
               onClose={() => {
                 toggleScheduleModal(false)
-                onClose()
               }}
               onSubmit={handleSchedule}
             />
@@ -164,10 +167,11 @@ const ScheduleReport = ({
                 type={type}
                 selection={selection}
                 checkUniqueness={checkScheduleUniqueness}
+                advancedFilters={advancedFilters}
+                advancedFilterOptions={advancedFilterOptions}
                 isLoading={isScheduleLoading || isCreateQueryLoading}
                 onClose={() => {
                   toggleScheduleModal(false)
-                  onClose()
                 }}
                 onSubmit={handleSchedule}
               />

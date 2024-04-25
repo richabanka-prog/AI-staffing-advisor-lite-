@@ -32,7 +32,8 @@ const SaveFilters = ({
   dashboards,
   hierarchyData,
   selectedTab,
-  advancedFilters
+  advancedFilters,
+  advancedFilterOptions
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
@@ -203,6 +204,8 @@ const SaveFilters = ({
               filter={filterToEdit}
               checkUniqueness={checkFilterUniqueness}
               isLoading={isCreateFilterLoading || isUpdateFilterLoading}
+              advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
               onSubmit={handleSaveFilter}
               onClose={() => toggleSaveFiltersModal(false)}
             />
@@ -214,6 +217,8 @@ const SaveFilters = ({
                 selection={selection}
                 filter={filterToEdit}
                 checkUniqueness={checkFilterUniqueness}
+                advancedFilters={advancedFilters}
+                advancedFilterOptions={advancedFilterOptions}
                 isLoading={isCreateFilterLoading || isUpdateFilterLoading}
                 onSubmit={handleSaveFilter}
                 onClose={() => toggleSaveFiltersModal(false)}

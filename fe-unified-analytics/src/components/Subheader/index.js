@@ -26,7 +26,7 @@ const Subheader = ({
   datePickerDisabled = false,
   onDateChange,
   advancedFilters,
-  advancedFiltersOptions
+  advancedFilterOptions
 }) => {
   if (!name) {
     return null;
@@ -50,11 +50,13 @@ const Subheader = ({
             dashboards={dashboards}
             hierarchyData={hierarchyData}
             advancedFilters={advancedFilters}
-            advancedFiltersOptions={advancedFiltersOptions}
+            advancedFilterOptions={advancedFilterOptions}
           />
           <ScheduleReport
             type="dashboard"
             hierarchyData={hierarchyData}
+            advancedFilters={advancedFilters}
+            advancedFilterOptions={advancedFilterOptions}
           />
         </Buttons>
         <DatepickerContainer

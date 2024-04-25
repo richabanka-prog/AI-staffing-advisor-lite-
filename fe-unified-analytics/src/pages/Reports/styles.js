@@ -56,12 +56,6 @@ export const LeftFilters = styled.div`
     }
   }
 `;
-export const SaveFiltersContainer = styled.div`
-  display: flex;
-  gap: 1rem;
-  width: 100%;
-  justify-content: space-between;
-`
 export const RightFilters = styled.div`
   display: flex;
   gap: 0.5rem;
@@ -82,6 +76,7 @@ export const RightFilters = styled.div`
 `;
 export const FiltersContainer = styled.div`
   display: flex;
+  align-items: center;
   gap: 0.5rem;
 
   @media screen and ${devices.mobile} {

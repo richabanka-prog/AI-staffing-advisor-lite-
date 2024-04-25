@@ -46,6 +46,8 @@ const ScheduleReportForm = ({
   selection,
   hierarchyData,
   checkUniqueness,
+  advancedFilters,
+  advancedFilterOptions,
   isLoading,
   onClose,
   onSubmit
@@ -67,11 +69,26 @@ const ScheduleReportForm = ({
   const [isNameNotUnique, toggleNameUnique] = useState(false)
 
   const handleSubmit = () => {
+    const params = Object.fromEntries([...searchParams])
     const email = localStorage.getItem(EMAIL_LS_KEY)
     const lookerUserId = localStorage.getItem(LOOKER_USER_ID_KEY)
-    const currencyRate = Object.fromEntries([...searchParams])?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] || ""
+    const otherFilters = {
+      ...(!!params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: params[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
+      ...(!!params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] && { [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] }),
+    }
+    const advancedFiltersMap = advancedFilters?.reduce((acc, item) => {
+      const opt = advancedFilterOptions.find(adOpt => adOpt.name === item.key)
+      return {
+        ...acc,
+        [opt.filter]: item.value
+      }
+    }, {})
     const filtersToHideStr = FILTERS_TO_HIDE.reduce((acc, item) => `${acc}&hide_filter=${item}`, "")
-    const finalFilters = { ...selection?.id, currencyRate }
+    const finalFilters = {
+      ...selection?.id,
+      ...advancedFiltersMap,
+      ...otherFilters
+    }
     const filters_string = `?${new URLSearchParams(finalFilters).toString()}${filtersToHideStr}`
     const timezone = getItemFromLocalStorage(TIMEZONE_LS_KEY)
 
@@ -90,7 +107,6 @@ const ScheduleReportForm = ({
       once: formState.frequency.recurrence.name === FREQUENCY_OPTIONS[3],
       ...(formState.frequency.recurrence.name !== FREQUENCY_OPTIONS[3] && { crontab: getCronExpressionFromState(formState.frequency) })
     }
-
     onSubmit(payload)
   }
 

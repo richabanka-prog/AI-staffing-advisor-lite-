@@ -60,6 +60,7 @@ import { useFetchFilters } from "../../api/filters";
 import { filterApiUtil } from "../NavBar/helpers";
 import Mixpanel from "../../services/MixPanel";
 import mixpanel from "mixpanel-browser";
+import { getAdvancedFiltersFromFilters } from "../../pages/Analytics/helpers";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -712,6 +713,19 @@ function MainApp() {
     });
   };
 
+  const onAdvancedFilterChange = (advancedFilters, advancedFilterOptions) => {
+    if (!!advancedFilters?.length) {
+      const params = Object.fromEntries([...searchParams]);
+      const filterId = params[LOOKER_FILTER_KEYS.FILTER_ID]
+      const advFilterKeysInFilter = getAdvancedFiltersFromFilters(filterId, filters)?.map(item => Object.keys(item)[0])
+      const advFiltersAppliedKeys = advancedFilters.map(item => advancedFilterOptions.find(opt => opt.name === item.key).filter)
+      const isSame = (advFiltersAppliedKeys?.length === advFilterKeysInFilter?.length) && advFiltersAppliedKeys.every(item => advFilterKeysInFilter?.includes(item))
+      if (!isSame) {
+        setViewMode(vm => vm === "" ? "update" : vm)
+      }
+    }
+  }
+
   return (
     <MainAppContainer>
       <NavBar
@@ -740,6 +754,7 @@ function MainApp() {
               views={filters}
               exchangeVisibility={exchangeVisibility}
               lookerFilter={lookerFilter}
+              onAdvancedFilterChange={onAdvancedFilterChange}
             />} />
             <Route path="/error" element={
               <ErrorPage />
@@ -762,6 +777,7 @@ function MainApp() {
               viewMode={viewMode}
               views={filters}
               exchangeVisibility={exchangeVisibility}
+              onAdvancedFilterChange={onAdvancedFilterChange}
             />} />
           </Routes>
           {

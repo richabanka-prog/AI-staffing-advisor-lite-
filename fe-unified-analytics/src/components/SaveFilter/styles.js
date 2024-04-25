@@ -2,6 +2,12 @@ import styled from "styled-components";
 import { devices } from "../../constants/AppConstants";
 
 export const SaveFiltersContainer = styled.div`
+
+  .SaveFilterModal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
  
 `
 export const ButtonContainer = styled.div`

@@ -1,10 +1,14 @@
 import styled from "styled-components";
 
 export const ScheduleReportContainer = styled.div`
+  display: flex;
+  flex: 1;
+
   .Schedule__button {
     padding: 0.5rem 0.8rem;
     justify-content: center;
     white-space: nowrap;
+    flex: 1;
   }
 
   .Report__button-arrow {
