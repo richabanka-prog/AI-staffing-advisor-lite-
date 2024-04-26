@@ -25,9 +25,9 @@ export const filterApiUtil = async ({
         [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
-        ...(!!payload?.filterId && { [LOOKER_FILTER_KEYS.FILTER_ID]: payload?.filterId }),
-        ...(!!payload?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: payload[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
-        ...(!!payload?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] && { [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: payload[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] })
+        ...(!!filters?.filterId && { [LOOKER_FILTER_KEYS.FILTER_ID]: filters?.filterId }),
+        ...(!!filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
+        ...(!!filters?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] && { [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: filters[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] })
       }
       navigate({
         pathname,
