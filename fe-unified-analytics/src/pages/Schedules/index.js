@@ -92,14 +92,11 @@ const Schedules = ({
     return schedules?.some(item => item.name === name)
   }
 
-  console.log({ isEditing })
-
   return (
     <SchedulesContainer>
       <Header>
         <TitleContainer>
           <Title>{TITLE_TEXT}</Title>
-          {/* <Subtitle>{SUBTITLE_TEXT}</Subtitle> */}
         </TitleContainer>
       </Header>
       {
@@ -152,7 +149,6 @@ const Schedules = ({
             hierarchyData={hierarchyData}
             isLoading={isEditScheduleLoading}
             onClose={() => {
-              console.log("closing")
               setScheduleToEdit(null)
               toggleScheduleEditing(false)
             }}

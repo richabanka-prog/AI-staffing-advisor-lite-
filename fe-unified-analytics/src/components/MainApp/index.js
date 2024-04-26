@@ -104,6 +104,7 @@ function MainApp() {
 
   const {
     data: { data: filters } = {},
+    isLoading: isFiltersLoading,
   } = useFetchFilters()
 
   const {
@@ -371,7 +372,7 @@ function MainApp() {
   }, [agencyId, clientId, campaignId, jobGroupId, hierarchyData]);
 
   useEffect(() => {
-    if (!dashboards || !filters) return
+    if (!dashboards || !filters || isFiltersLoading) return
 
     const params = Object.fromEntries([...searchParams]);
     console.log("Search params in main app", params)
@@ -415,35 +416,40 @@ function MainApp() {
       return
     }
 
-    const exisingFilter = doesFilterExistForParams(filters, params, location)
-    console.log("Existing filter", exisingFilter)
-    if (!!exisingFilter) {
-      if (!params[LOOKER_FILTER_KEYS.FILTER_ID] || (!!params[LOOKER_FILTER_KEYS.FILTER_ID] && params[LOOKER_FILTER_KEYS.FILTER_ID] !== exisingFilter.filterId)) {
-        console.log("Applying existing filter", exisingFilter)
-        filterApiUtil({
-          option: "select",
-          payload: exisingFilter,
-          navigate,
-          searchParams
-        })
-        return
-      }
-    }
+    // const exisingFilter = doesFilterExistForParams(filters, params, location)
+    // console.log("Existing filter", exisingFilter)
+    // if (!!exisingFilter) {
+    //   if (!params[LOOKER_FILTER_KEYS.FILTER_ID] || (!!params[LOOKER_FILTER_KEYS.FILTER_ID] && params[LOOKER_FILTER_KEYS.FILTER_ID] !== exisingFilter.filterId)) {
+    //     console.log("Applying existing filter", exisingFilter)
+    //     filterApiUtil({
+    //       option: "select",
+    //       payload: exisingFilter,
+    //       navigate,
+    //       searchParams
+    //     })
+    //     return
+    //   }
+    // }
 
     setLookerFilter(lf => {
       if (!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
         setViewMode("new")
       } else if (hasFilterBeenChangedOrApplied(lf, params)) {
         setViewMode("")
-      } else if (hasFilterLevelChanged(lf, params)) {
-        if (!!exisingFilter) {
-          setViewMode("")
-        } else {
-          setViewMode("new")
-        }
       } else if (hasGlobalFiltersChanged(lf, params)) {
         setViewMode("update")
-      } else {
+      }
+      // else if (hasFilterLevelChanged(lf, params)) {
+      // if (!!exisingFilter) {
+      //   setViewMode("")
+      // } else {
+      //   setViewMode("new")
+      // }
+      // }
+      // else if (hasGlobalFiltersChanged(lf, params)) {
+      //   setViewMode("update")
+      // }
+      else {
         setViewMode("")
       }
       return {
@@ -455,7 +461,7 @@ function MainApp() {
       ...LOOKER_FILTER_INITIAL_VALUES,
       ...params
     });
-  }, [searchParams, dashboards, filters, location, additionalDashboards, isDefaultFilterApplied]);
+  }, [searchParams, dashboards, filters, location, additionalDashboards, isDefaultFilterApplied, isFiltersLoading]);
 
   useEffect(() => {
     window.onmessage = (event) => {

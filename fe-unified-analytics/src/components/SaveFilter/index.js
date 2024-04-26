@@ -169,6 +169,7 @@ const SaveFilters = ({
                         {
                           SAVE_FILTER_OPTIONS.map(opt => (
                             <Button
+                              key={opt.name}
                               text={opt.name}
                               className="SaveFilter__button"
                               onClick={() => {

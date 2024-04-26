@@ -83,13 +83,13 @@ const NavBarFilter = ({
     setSearchValue("");
     if (type === "submit") {
       const params = Object.fromEntries([...searchParams])
-      const updatedSearchParams = {
+      let updatedSearchParams = {
         ...params,
         ...navFilters,
       };
 
       const hasLevelChanged = hasFilterLevelChanged(params, navFilters)
-      if (hasLevelChanged && !forceSubmit) {
+      if (hasLevelChanged && !!params[LOOKER_FILTER_KEYS.FILTER_ID] && !forceSubmit) {
         toggleFilterChangeModal(true)
         return
       }
@@ -110,6 +110,9 @@ const NavBarFilter = ({
           [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]: !!selections.name[LOOKER_FILTER_KEYS.JOB_GROUP_ID]
         }),
       });
+      if (!!forceSubmit) {
+        delete updatedSearchParams[LOOKER_FILTER_KEYS.FILTER_ID]
+      }
       setSearchParams(updatedSearchParams);
     }
   };
@@ -301,8 +304,6 @@ const NavBarFilter = ({
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
       } = lookerFilter;
-
-      console.log("setting nav filters", agencyId, clientId, campaignId, jobGroupId)
 
       setNavFilters(nf => ({
         ...nf,

@@ -28,6 +28,7 @@ const ScheduleReport = ({
   selectedTab,
   advancedFilters,
   advancedFilterOptions,
+  onClose
 }) => {
   let [searchParams] = useSearchParams()
 
@@ -85,6 +86,11 @@ const ScheduleReport = ({
     }
   }
 
+  const handleClose = () => {
+    toggleScheduleModal(false)
+    onClose()
+  }
+
   const checkScheduleUniqueness = (name) => {
     return schedules?.some(item => item.name === name)
   }
@@ -101,7 +107,7 @@ const ScheduleReport = ({
     return <ScheduleReportContainer>
       {
         isScheduleModalOpen && (
-          isMobile ? <BottomModal isOpen onClose={() => toggleScheduleModal(false)} style={{ height: "auto" }}>
+          isMobile ? <BottomModal isOpen onClose={handleClose} style={{ height: "auto" }}>
             <ScheduleReportFrom
               type={type}
               selection={selection}
@@ -110,13 +116,11 @@ const ScheduleReport = ({
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
               isLoading={isScheduleLoading || isCreateQueryLoading}
-              onClose={() => {
-                toggleScheduleModal(false)
-              }}
+              onClose={handleClose}
               onSubmit={handleSchedule}
             />
           </BottomModal> :
-            <Modal position="center" className="SaveFilterModal" onClose={() => toggleScheduleModal(false)}>
+            <Modal position="center" className="SaveFilterModal" onClose={handleClose}>
               <ScheduleReportFrom
                 type={type}
                 selection={selection}
@@ -125,9 +129,7 @@ const ScheduleReport = ({
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
                 isLoading={isScheduleLoading || isCreateQueryLoading}
-                onClose={() => {
-                  toggleScheduleModal(false)
-                }}
+                onClose={handleClose}
                 onSubmit={handleSchedule}
               />
             </Modal>
