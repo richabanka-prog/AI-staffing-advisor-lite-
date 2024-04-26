@@ -45,7 +45,7 @@ const PerformanceMetrics = ({
     if (onTriggerLocalFilter) {
       onTriggerLocalFilter({
         field: config?.sortFilterKey,
-        value: option?.display,
+        value: option?.key,
       });
     }
   };

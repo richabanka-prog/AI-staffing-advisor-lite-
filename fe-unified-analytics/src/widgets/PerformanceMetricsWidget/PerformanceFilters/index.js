@@ -11,7 +11,7 @@ const PerformanceFilters = ({ onChange, options, selected }) => {
             active={selected === filter.key}
             key={filter.key}
             onClick={() => {
-              onChange(filter.key);
+              onChange(filter);
             }}
           >
             <Text>{filter.display}</Text>
