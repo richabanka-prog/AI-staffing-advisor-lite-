@@ -485,7 +485,7 @@ const Reports = ({
     if (!!filterId && !!views?.length) {
       const advancedFilters = getAdvancedFiltersFromFilters(filterId, views)
       if (!!advancedFilters?.length) {
-        const parsed = advancedFilters.map(item => toFilterExpression(item, advancedFilterOptions))
+        const parsed = advancedFilters.map(item => toFilterExpression(item, advancedFilterOptions)).filter(Boolean)
         setAdvancedFilters(parsed)
         const advancedFiltersMap = advancedFilters.reduce((acc, item) => {
           const [key, value] = Object.entries(item)[0]

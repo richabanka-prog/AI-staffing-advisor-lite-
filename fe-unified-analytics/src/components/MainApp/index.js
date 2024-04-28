@@ -708,11 +708,11 @@ function MainApp() {
   const handleUpdateDashboard = (dashboardId) => {
     const params = new URLSearchParams(searchParams);
     params.set(LOOKER_FILTER_KEYS.DASHBOARD_ID, dashboardId);
-
     const isAdditional = additionalDashboards?.find(item => item?.id === dashboardId)
-    console.log("setting is custom dashboard", !!isAdditional)
     params.set(LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD, !!isAdditional);
-
+    if (!!params.get(LOOKER_FILTER_KEYS.FILTER_ID)) {
+      params.delete(LOOKER_FILTER_KEYS.FILTER_ID)
+    }
     navigate({
       pathname: "/",
       search: params.toString(),
@@ -726,6 +726,7 @@ function MainApp() {
       const advFilterKeysInFilter = getAdvancedFiltersFromFilters(filterId, filters)?.map(item => Object.keys(item)[0])
       const advFiltersAppliedKeys = advancedFilters.map(item => advancedFilterOptions.find(opt => opt.name === item.key).filter)
       const isSame = (advFiltersAppliedKeys?.length === advFilterKeysInFilter?.length) && advFiltersAppliedKeys.every(item => advFilterKeysInFilter?.includes(item))
+      console.log({ isSame, advFilterKeysInFilter, advFiltersAppliedKeys })
       if (!isSame) {
         setViewMode(vm => vm === "" ? "update" : vm)
       }
