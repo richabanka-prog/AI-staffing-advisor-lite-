@@ -20,7 +20,7 @@ const FilterLabel = ({
   const [isHovering, toggleHovering] = useState(false)
 
   const labelText = useMemo(() => {
-    const split = text.split(STRING_SEPARATOR)
+    const split = text?.split(STRING_SEPARATOR)
     let finalString = ""
     for (let i = 0; i < split.length; i++) {
       if ((finalString.length + split[i].length) >= 10) {

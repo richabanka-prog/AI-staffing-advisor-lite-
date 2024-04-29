@@ -12,6 +12,12 @@ export const NavbarFilterContainer = styled.div`
       display: none;
     }
   }
+
+  .FilterChangeModal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 `;
 export const NavbarTextContainer = styled.div`
   display: flex;

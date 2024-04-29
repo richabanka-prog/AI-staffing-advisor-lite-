@@ -33,7 +33,8 @@ export const NavbarFilterDropdownContainer = styled.div`
   }
 
   .NavbarFilterDropdown__search {
-    background-color: #FDFEFF;
+    background-color: #F7FAFC;
+    border: 1px solid #E2E6F1;
   }
 
   @media screen and ${devices.mobile} {
