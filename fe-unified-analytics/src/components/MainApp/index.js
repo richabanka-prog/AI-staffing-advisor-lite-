@@ -39,6 +39,7 @@ import {
   processHierarchyData,
   hasFilterBeenChangedOrApplied,
   hasFilterLevelChanged,
+  doesFilterIdExist,
   doesDefaultFilterExist,
 } from "./helpers";
 import {
@@ -60,6 +61,7 @@ import { useFetchFilters } from "../../api/filters";
 import { filterApiUtil } from "../NavBar/helpers";
 import Mixpanel from "../../services/MixPanel";
 import mixpanel from "mixpanel-browser";
+import { getAdvancedFiltersFromFilters } from "../../pages/Analytics/helpers";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -103,6 +105,7 @@ function MainApp() {
 
   const {
     data: { data: filters } = {},
+    isLoading: isFiltersLoading,
   } = useFetchFilters()
 
   const {
@@ -370,7 +373,7 @@ function MainApp() {
   }, [agencyId, clientId, campaignId, jobGroupId, hierarchyData]);
 
   useEffect(() => {
-    if (!dashboards || !filters) return
+    if (!dashboards || !filters || isFiltersLoading) return
 
     const params = Object.fromEntries([...searchParams]);
     console.log("Search params in main app", params)
@@ -406,43 +409,49 @@ function MainApp() {
       return
     }
 
-    const filterWithIdInParams = filters?.find(item => item.filterId === params[LOOKER_FILTER_KEYS.FILTER_ID])
+    const filterWithIdInParams = doesFilterIdExist(filters, params[LOOKER_FILTER_KEYS.FILTER_ID], location)
     if (!!params[LOOKER_FILTER_KEYS.FILTER_ID] && !filterWithIdInParams) {
+      console.log("clearing filter id in main app")
       const paramsCopy = { ...params }
       delete paramsCopy[LOOKER_FILTER_KEYS.FILTER_ID]
       setSearchParams(paramsCopy)
       return
     }
 
-    const exisingFilter = doesFilterExistForParams(filters, params, location)
-    console.log("Existing filter", exisingFilter)
-    if (!!exisingFilter) {
-      if (!params[LOOKER_FILTER_KEYS.FILTER_ID] || (!!params[LOOKER_FILTER_KEYS.FILTER_ID] && params[LOOKER_FILTER_KEYS.FILTER_ID] !== exisingFilter.filterId)) {
-        console.log("Applying existing filter", exisingFilter)
-        filterApiUtil({
-          option: "select",
-          payload: exisingFilter,
-          navigate,
-          searchParams
-        })
-        return
-      }
-    }
+    // const exisingFilter = doesFilterExistForParams(filters, params, location)
+    // console.log("Existing filter", exisingFilter)
+    // if (!!exisingFilter) {
+    //   if (!params[LOOKER_FILTER_KEYS.FILTER_ID] || (!!params[LOOKER_FILTER_KEYS.FILTER_ID] && params[LOOKER_FILTER_KEYS.FILTER_ID] !== exisingFilter.filterId)) {
+    //     console.log("Applying existing filter", exisingFilter)
+    //     filterApiUtil({
+    //       option: "select",
+    //       payload: exisingFilter,
+    //       navigate,
+    //       searchParams
+    //     })
+    //     return
+    //   }
+    // }
 
     setLookerFilter(lf => {
       if (!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
         setViewMode("new")
       } else if (hasFilterBeenChangedOrApplied(lf, params)) {
         setViewMode("")
-      } else if (hasFilterLevelChanged(lf, params)) {
-        if (!!exisingFilter) {
-          setViewMode("")
-        } else {
-          setViewMode("new")
-        }
       } else if (hasGlobalFiltersChanged(lf, params)) {
         setViewMode("update")
-      } else {
+      }
+      // else if (hasFilterLevelChanged(lf, params)) {
+      // if (!!exisingFilter) {
+      //   setViewMode("")
+      // } else {
+      //   setViewMode("new")
+      // }
+      // }
+      // else if (hasGlobalFiltersChanged(lf, params)) {
+      //   setViewMode("update")
+      // }
+      else {
         setViewMode("")
       }
       return {
@@ -454,7 +463,7 @@ function MainApp() {
       ...LOOKER_FILTER_INITIAL_VALUES,
       ...params
     });
-  }, [searchParams, dashboards, filters, location, additionalDashboards, isDefaultFilterApplied]);
+  }, [searchParams, dashboards, filters, location, additionalDashboards, isDefaultFilterApplied, isFiltersLoading]);
 
   useEffect(() => {
     window.onmessage = (event) => {
@@ -701,16 +710,29 @@ function MainApp() {
   const handleUpdateDashboard = (dashboardId) => {
     const params = new URLSearchParams(searchParams);
     params.set(LOOKER_FILTER_KEYS.DASHBOARD_ID, dashboardId);
-
     const isAdditional = additionalDashboards?.find(item => item?.id === dashboardId)
-    console.log("setting is custom dashboard", !!isAdditional)
     params.set(LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD, !!isAdditional);
-
+    if (!!params.get(LOOKER_FILTER_KEYS.FILTER_ID)) {
+      params.delete(LOOKER_FILTER_KEYS.FILTER_ID)
+    }
     navigate({
       pathname: "/",
       search: params.toString(),
     });
   };
+
+  const onAdvancedFilterChange = (advancedFilters, advancedFilterOptions) => {
+    if (!!advancedFilters?.length && !!advancedFilterOptions?.length) {
+      const params = Object.fromEntries([...searchParams]);
+      const filterId = params[LOOKER_FILTER_KEYS.FILTER_ID]
+      const advFilterKeysInFilter = getAdvancedFiltersFromFilters(filterId, filters)?.map(item => Object.keys(item)[0])
+      const advFiltersAppliedKeys = advancedFilters.map(item => advancedFilterOptions.find(opt => opt.name === item.key)?.filter).filter(Boolean)
+      const isSame = (advFiltersAppliedKeys?.length === advFilterKeysInFilter?.length) && advFiltersAppliedKeys.every(item => advFilterKeysInFilter?.includes(item))
+      if (!isSame) {
+        setViewMode(vm => vm === "" ? "update" : vm)
+      }
+    }
+  }
 
   return (
     <MainAppContainer>
@@ -740,6 +762,7 @@ function MainApp() {
               views={filters}
               exchangeVisibility={exchangeVisibility}
               lookerFilter={lookerFilter}
+              onAdvancedFilterChange={onAdvancedFilterChange}
             />} />
             <Route path="/error" element={
               <ErrorPage />
@@ -762,6 +785,7 @@ function MainApp() {
               viewMode={viewMode}
               views={filters}
               exchangeVisibility={exchangeVisibility}
+              onAdvancedFilterChange={onAdvancedFilterChange}
             />} />
           </Routes>
           {
