@@ -456,7 +456,8 @@ function MainApp() {
       }
       return {
         ...LOOKER_FILTER_INITIAL_VALUES,
-        ...params
+        ...params,
+        theme: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] === "true" ? "custom_dashboard_theme" : ""
       }
     });
     setLocalWidgetFilters({
