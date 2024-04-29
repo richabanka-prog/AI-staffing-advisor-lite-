@@ -78,7 +78,7 @@ const NavbarFilterMobile = ({
   }, [])
 
   useEffect(() => {
-    toggleSearching(searchValue?.length > 1)
+    toggleSearching(searchValue?.length > 0)
   }, [searchValue])
 
   return (

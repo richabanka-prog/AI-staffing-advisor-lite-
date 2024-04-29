@@ -4,7 +4,7 @@ import { createFilter, deleteFilter, editFilter, getFilters } from '../services/
 
 export const useFetchFilters = (params) => {
   return useQuery(
-    ['filters', { ...params }],
+    "filters",
     () => (
       getFilters(params)
     ),
@@ -22,8 +22,11 @@ export const useCreateFilter = () => {
   return useMutation(
     createFilter,
     {
-      onSuccess: () => {
+      onSuccess: (response) => {
         queryClient.invalidateQueries('filters');
+        queryClient.setQueryData(["filters"], (old) => {
+          return !!old?.data ? [response.data, ...old?.data] : [response.data]
+        });
       },
     },
   );
