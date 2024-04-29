@@ -8,7 +8,7 @@ import {
 import Button from '../common/Button';
 import BottomModal from '../common/BottomModal';
 import Modal from '../common/Modal';
-import ScheduleReportFrom from "./ScheduleReportForm"
+import ScheduleReportForm from "./ScheduleReportForm"
 import { alert } from "../common/Toast"
 
 import { DEVICE_SIZES_PX, LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
@@ -108,7 +108,7 @@ const ScheduleReport = ({
       {
         isScheduleModalOpen && (
           isMobile ? <BottomModal isOpen onClose={handleClose} style={{ height: "auto" }}>
-            <ScheduleReportFrom
+            <ScheduleReportForm
               type={type}
               selection={selection}
               schedule={schedule}
@@ -121,7 +121,7 @@ const ScheduleReport = ({
             />
           </BottomModal> :
             <Modal position="center" className="SaveFilterModal" onClose={handleClose}>
-              <ScheduleReportFrom
+              <ScheduleReportForm
                 type={type}
                 selection={selection}
                 schedule={schedule}
@@ -151,7 +151,7 @@ const ScheduleReport = ({
       {
         isScheduleModalOpen && (
           isMobile ? <BottomModal isOpen onClose={() => toggleScheduleModal(false)} style={{ height: "auto" }}>
-            <ScheduleReportFrom
+            <ScheduleReportForm
               type={type}
               selection={selection}
               checkUniqueness={checkScheduleUniqueness}
@@ -165,7 +165,7 @@ const ScheduleReport = ({
             />
           </BottomModal> :
             <Modal position="center" className="SaveFilterModal" onClose={() => toggleScheduleModal(false)}>
-              <ScheduleReportFrom
+              <ScheduleReportForm
                 type={type}
                 selection={selection}
                 checkUniqueness={checkScheduleUniqueness}

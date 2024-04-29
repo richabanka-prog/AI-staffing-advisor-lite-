@@ -260,7 +260,7 @@ const Reports = ({
         lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
         lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
       ) {
-        Mixpanel.trackEvent("Analytics Screen Opened", {
+        Mixpanel.trackEvent("Reports Screen Opened", {
           [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchyData?.[0]?.name,
           [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: hierarchyData?.[0]?.clients?.[0]?.name,
         });
@@ -271,13 +271,13 @@ const Reports = ({
           exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
         lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === ""
       ) {
-        Mixpanel.trackEvent("Analytics Screen Opened", {
+        Mixpanel.trackEvent("Reports Screen Opened", {
           [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchyData?.[0]?.name,
         });
 
         return;
       } else {
-        Mixpanel.trackEvent("Analytics Screen Opened", {});
+        Mixpanel.trackEvent("Reports Screen Opened", {});
         return;
       }
     }
@@ -469,8 +469,10 @@ const Reports = ({
   }, [showPublisherFilter, dimensions, cifFields, selectedTab, UTMTags])
 
   useEffect(() => {
+    if (!selectedTab) return
     const params = Object.fromEntries([...searchParams]);
     console.log("Search params in reports", params)
+
     const filters = getLookerFiltersFromParams({ filters: params, type: selectedTab })
     const {
       [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
@@ -480,26 +482,8 @@ const Reports = ({
       [LOOKER_FILTER_KEYS.DATE]: date,
     } = params || {};
 
-    let doesFilterHaveAdvancedFilters = false
-    const filterId = params[LOOKER_FILTER_KEYS.FILTER_ID]
-    if (!!filterId && !!views?.length) {
-      const advancedFilters = getAdvancedFiltersFromFilters(filterId, views)
-      if (!!advancedFilters?.length) {
-        const parsed = advancedFilters.map(item => toFilterExpression(item, advancedFilterOptions)).filter(Boolean)
-        setAdvancedFilters(parsed)
-        const advancedFiltersMap = advancedFilters.reduce((acc, item) => {
-          const [key, value] = Object.entries(item)[0]
-          return {
-            ...acc,
-            [key]: value
-          }
-        }, {})
-        setLookFilters(lf => ({ ...lf, ...advancedFiltersMap }))
-        doesFilterHaveAdvancedFilters = true
-      }
-    }
     const prev = prevFilters.current;
-    const shouldClear = (doesFilterHaveAdvancedFilters) ? false : (
+    const shouldClear = (
       agencyId !== prev?.[LOOKER_FILTER_KEYS.AGENCY_ID] ||
       clientId !== prev?.[LOOKER_FILTER_KEYS.CLIENT_ID] ||
       campaignId !== prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
@@ -507,12 +491,10 @@ const Reports = ({
       selectedTab !== prev?.selectedTab
     )
     if (shouldClear) {
-      setAdvancedFilters([]);
       setLookFilters(filters)
     } else {
       setLookFilters(lf => ({ ...lf, ...filters }))
     }
-    prevFilters.current = { ...params, selectedTab };
     if (date) {
       if (selectedDate) return
       const [d1, d2] = date.split(" to ");
@@ -522,7 +504,7 @@ const Reports = ({
     } else {
       setSelectedDate(null)
     }
-  }, [searchParams, selectedTab, selectedDate, views]);
+  }, [searchParams, selectedTab, selectedDate]);
 
   useEffect(() => {
     const tab = REPORTS_TABS.find(item => item.route === location.pathname)
@@ -547,6 +529,50 @@ const Reports = ({
       }
     }
   }, [location.pathname, searchParams, navigate])
+
+  useEffect(() => {
+    if (!selectedTab) return
+    const params = Object.fromEntries([...searchParams]);
+    const hasSelectedTabBeenUpdated = (() => {
+      const tab = REPORTS_TABS.find(item => item.title === selectedTab)
+      if (!window.location.href.includes(tab.redirect)) return false
+      return true
+    })()
+    if (!hasSelectedTabBeenUpdated) {
+      return
+    }
+    const prev = prevFilters.current;
+    console.log({ selectedTab, prev, params })
+    if (!!prev?.selectedTab && (selectedTab !== prev?.selectedTab || !params[LOOKER_FILTER_KEYS.FILTER_ID])) {
+      console.log("clearing advanced filters")
+      setAdvancedFilters([])
+    }
+
+    if (!!views?.length) {
+      let doesFilterHaveAdvancedFilters = false
+      const filterId = params[LOOKER_FILTER_KEYS.FILTER_ID]
+      if (!!filterId && !!views?.length) {
+        const advancedFilters = getAdvancedFiltersFromFilters(filterId, views)
+        if (!!advancedFilters?.length) {
+          const parsed = advancedFilters.map(item => toFilterExpression(item, advancedFilterOptions)).filter(Boolean)
+          console.log("setting advanced filters", parsed, filterId)
+          setAdvancedFilters(parsed)
+          const advancedFiltersMap = advancedFilters.reduce((acc, item) => {
+            const [key, value] = Object.entries(item)[0]
+            return {
+              ...acc,
+              [key]: value
+            }
+          }, {})
+          setLookFilters(lf => ({ ...lf, ...advancedFiltersMap }))
+          doesFilterHaveAdvancedFilters = true
+        }
+      }
+    }
+    if (hasSelectedTabBeenUpdated) {
+      prevFilters.current = { ...params, selectedTab }
+    }
+  }, [selectedTab, views, searchParams])
 
   useEffect(() => {
     setColumnSelections(null)

@@ -39,6 +39,7 @@ import {
   processHierarchyData,
   hasFilterBeenChangedOrApplied,
   hasFilterLevelChanged,
+  doesFilterIdExist,
   doesDefaultFilterExist,
 } from "./helpers";
 import {
@@ -408,8 +409,9 @@ function MainApp() {
       return
     }
 
-    const filterWithIdInParams = filters?.find(item => item.filterId === params[LOOKER_FILTER_KEYS.FILTER_ID])
+    const filterWithIdInParams = doesFilterIdExist(filters, params[LOOKER_FILTER_KEYS.FILTER_ID], location)
     if (!!params[LOOKER_FILTER_KEYS.FILTER_ID] && !filterWithIdInParams) {
+      console.log("clearing filter id in main app")
       const paramsCopy = { ...params }
       delete paramsCopy[LOOKER_FILTER_KEYS.FILTER_ID]
       setSearchParams(paramsCopy)

@@ -114,6 +114,17 @@ export const doesDefaultFilterExist = (filters, location) => {
   return viewsToSearch.find(item => !!item.isDefault)
 }
 
+export const doesFilterIdExist = (filters, filterId, location) => {
+  const reports = REPORTS_TABS.map(item => item.title)
+  const analyticsViews = filters.filter(item => !reports.includes(item.dashboardId))
+  const reportsViews = filters.filter(item => reports.includes(item.dashboardId))
+  const isReport = location.pathname.includes("report")
+  if (!isReport) return !!analyticsViews?.find(item => item.filterId === filterId)
+  const reportTab = REPORTS_TABS.find(item => location.pathname.includes(item.redirect))
+  if (!reportTab) return false
+  return !!reportsViews?.find(item => item.filterId === filterId && item.dashboardId === reportTab.title)
+}
+
 export const doesFilterExistForParams = (filters, params, location) => {
   const reports = REPORTS_TABS.map(item => item.title)
   const analyticsViews = filters.filter(item => !reports.includes(item.dashboardId))
