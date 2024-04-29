@@ -542,9 +542,7 @@ const Reports = ({
       return
     }
     const prev = prevFilters.current;
-    console.log({ selectedTab, prev, params })
     if (!!prev?.selectedTab && (selectedTab !== prev?.selectedTab || !params[LOOKER_FILTER_KEYS.FILTER_ID])) {
-      console.log("clearing advanced filters")
       setAdvancedFilters([])
     }
 
@@ -555,7 +553,6 @@ const Reports = ({
         const advancedFilters = getAdvancedFiltersFromFilters(filterId, views)
         if (!!advancedFilters?.length) {
           const parsed = advancedFilters.map(item => toFilterExpression(item, advancedFilterOptions)).filter(Boolean)
-          console.log("setting advanced filters", parsed, filterId)
           setAdvancedFilters(parsed)
           const advancedFiltersMap = advancedFilters.reduce((acc, item) => {
             const [key, value] = Object.entries(item)[0]
@@ -572,7 +569,7 @@ const Reports = ({
     if (hasSelectedTabBeenUpdated) {
       prevFilters.current = { ...params, selectedTab }
     }
-  }, [selectedTab, views, searchParams])
+  }, [selectedTab, views, searchParams, advancedFilterOptions])
 
   useEffect(() => {
     setColumnSelections(null)

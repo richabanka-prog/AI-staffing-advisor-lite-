@@ -20,7 +20,9 @@ import Tooltip from '../../common/Tooltip';
 import TextInput from '../../common/TextInput';
 import Checkbox from '../../common/Checkbox';
 import ErrorMessage from '../../common/ErrorMessage';
+
 import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
+import { parseFilterExpressions } from "../../../utils/helpers"
 
 const MAIN_DBNOTE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard."
 const REPORTS_NOTE_TEXT = "This view will be saved with all the filters applied throughout reports."
@@ -53,10 +55,9 @@ const SaveFilterForm = ({
 
   const handleSubmit = () => {
     const advancedFiltersMap = advancedFilters?.reduce((acc, item) => {
-      const opt = advancedFilterOptions.find(adOpt => adOpt.name === item.key)
       return {
         ...acc,
-        [opt.filter]: item.value
+        ...parseFilterExpressions(item, advancedFilterOptions)
       }
     }, {})
     const params = Object.fromEntries([...searchParams])

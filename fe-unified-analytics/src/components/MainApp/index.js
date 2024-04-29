@@ -62,6 +62,7 @@ import { filterApiUtil } from "../NavBar/helpers";
 import Mixpanel from "../../services/MixPanel";
 import mixpanel from "mixpanel-browser";
 import { getAdvancedFiltersFromFilters } from "../../pages/Analytics/helpers";
+import { toFilterExpression } from "../../utils/helpers"
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -733,7 +734,8 @@ function MainApp() {
             const [key, value] = Object.entries(item)[0]
             const entry = advFiltersApplied.find(i => i.filter === key)
             if (!!entry) {
-              return entry.value === value
+              const expr = toFilterExpression(item, advancedFilterOptions)
+              return entry.value === expr.value
             }
             return false
           })
