@@ -1,320 +1,185 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import {
   ScheduleReportContainer,
-  Header,
-  Note,
-  Body,
-  Footer,
-  Inputs,
-  Label,
-  InputContainer,
-  TextBox,
-  Selections,
-  FrequencyContainer
 } from "./styles"
 
-import Icon from '../common/Icon';
 import Button from '../common/Button';
-import Tooltip from '../common/Tooltip';
-import TextInput from '../common/TextInput';
-import Dropdown from '../common/Dropdown';
-import ErrorMessage from '../common/ErrorMessage';
+import BottomModal from '../common/BottomModal';
+import Modal from '../common/Modal';
+import ScheduleReportFrom from "./ScheduleReportForm"
+import { alert } from "../common/Toast"
 
-import { EMAIL_LS_KEY, LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY, TIMEZONE_LS_KEY } from '../../constants/AppConstants';
-import {
-  DAYS,
-  FREQUENCY_OPTIONS,
-  TIMINGS,
-  DATES,
-  DESTINATION_OPTIONS,
-  DB_FORMAT_OPTIONS,
-  REPORT_FORMAT_OPTIONS,
-  getCronExpressionFromState,
-  getStateFromCronExpression,
-  MAIN_DB_NOTE_TEXT,
-  REPORTS_NOTE_TEXT,
-  FILTERS_TO_HIDE
-} from './helpers';
-import { getFiltersFromQueryString, searchHierarchyData } from '../../utils/helpers';
+import { DEVICE_SIZES_PX, LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
+import { searchHierarchyData } from '../../utils/helpers';
+import { useFetchSchedules, useScheduleReport } from '../../api/schedules';
 import { getItemFromLocalStorage } from '../../helpers/commonHelper';
+import { useCreateReportQuery } from '../../api/reports';
+import { buildPayloadForDownload } from '../../pages/Reports/apiHelpers';
 
 const ScheduleReport = ({
+  type,
+  mode,
   schedule,
-  type = "dashboard",
-  selection,
   hierarchyData,
-  checkUniqueness,
-  isLoading,
-  onClose,
-  onSubmit
+  lookerFilters,
+  columnSelections,
+  selectedTab,
+  advancedFilters,
+  advancedFilterOptions,
+  onClose
 }) => {
   let [searchParams] = useSearchParams()
 
-  const [formState, setFormState] = useState({
-    name: "",
-    selectionText: "",
-    frequency: {
-      day: { name: DAYS[0], id: DAYS[0] },
-      date: { name: DATES[0], id: DATES[0] },
-      time: { name: TIMINGS[0], id: TIMINGS[0] },
-      recurrence: { name: FREQUENCY_OPTIONS[0], id: FREQUENCY_OPTIONS[0] }
-    },
-    destination: DESTINATION_OPTIONS[0],
-    format: type === "dashboard" ? DB_FORMAT_OPTIONS[0] : REPORT_FORMAT_OPTIONS[0]
-  })
-  const [isNameNotUnique, toggleNameUnique] = useState(false)
+  const [isScheduleModalOpen, toggleScheduleModal] = useState(false)
 
-  const handleSubmit = () => {
-    const email = localStorage.getItem(EMAIL_LS_KEY)
-    const lookerUserId = localStorage.getItem(LOOKER_USER_ID_KEY)
-    const currencyRate = Object.fromEntries([...searchParams])?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] || ""
-    const filtersToHideStr = FILTERS_TO_HIDE.reduce((acc, item) => `${acc}&hide_filter=${item}`, "")
-    const finalFilters = { ...selection?.id, currencyRate }
-    const filters_string = `?${new URLSearchParams(finalFilters).toString()}${filtersToHideStr}`
-    const timezone = getItemFromLocalStorage(TIMEZONE_LS_KEY)
+  const { mutateAsync: createQuery, isLoading: isCreateQueryLoading } = useCreateReportQuery();
+  const { mutateAsync: scheduleReport, isLoading: isScheduleLoading } = useScheduleReport();
 
-    const payload = {
-      name: formState.name,
-      timezone,
-      ...((!schedule || !!selection) && { filters_string }),
-      scheduled_plan_destination: [
-        {
-          type: formState.destination.value,
-          address: email,
-          format: formState.format.value
+  const {
+    data: { data: schedules = [] } = {},
+  } = useFetchSchedules({ user_id: getItemFromLocalStorage(LOOKER_USER_ID_KEY) })
+
+  const handleScheduleForReports = async (payload) => {
+    try {
+      if (!!payload) {
+        let { once, filters_string, ...body } = payload
+        const downloadPayload = buildPayloadForDownload(lookerFilters, columnSelections, selectedTab, advancedFilterOptions)
+        const queryRes = await createQuery(downloadPayload)
+        if (!!queryRes?.data) {
+          body = { ...body, query_id: queryRes?.data?.id }
+          await scheduleReport({ payload: body, type: once ? "once" : "" })
         }
-      ],
-      ...(!schedule && { user_id: lookerUserId }),
-      once: formState.frequency.recurrence.name === FREQUENCY_OPTIONS[3],
-      ...(formState.frequency.recurrence.name !== FREQUENCY_OPTIONS[3] && { crontab: getCronExpressionFromState(formState.frequency) })
+        alert("Report scheduled successfully")
+        toggleScheduleModal(false)
+      }
+    } catch (e) {
+      console.log("Error when scheduling", e)
+      alert("Report schedule failed", "error")
     }
-
-    onSubmit(payload)
   }
 
-  useEffect(() => {
-    setFormState(fs => ({
-      ...fs,
-      format: type === "dashboard" ? DB_FORMAT_OPTIONS[0] : REPORT_FORMAT_OPTIONS[0]
-    }))
-  }, [type])
-
-  useEffect(() => {
-    if (!!schedule) {
-      const filters = getFiltersFromQueryString(schedule.filters_string)
-      const selection = searchHierarchyData(hierarchyData, filters);
-      setFormState({
-        name: schedule.name,
-        selectionText: Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || "All instances",
-        frequency: {
-          ...getStateFromCronExpression(schedule.crontab)
-        },
-        destination: DESTINATION_OPTIONS.find(item => item.value === schedule.scheduled_plan_destination[0].type),
-        format: [...DB_FORMAT_OPTIONS, ...REPORT_FORMAT_OPTIONS].find(item => item.value === schedule.scheduled_plan_destination[0].format)
-      })
-    } else if (!!selection) {
-      setFormState(fs => ({
-        ...fs,
-        selectionText: Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || "All instances"
-      }))
-    } else if (!selection) {
-      setFormState(fs => ({
-        ...fs,
-        selectionText: "All instances"
-      }))
-    }
-  }, [schedule, selection])
-
-  useEffect(() => {
-    if (!!formState.name && (schedule?.name !== formState.name)) {
-      if (checkUniqueness(formState.name)) {
-        toggleNameUnique(true)
-      } else {
-        toggleNameUnique(false)
+  const handleScheduleForDb = async (payload) => {
+    try {
+      if (!!payload) {
+        let { once, ...body } = payload;
+        const lookml_dashboard_id = Object.fromEntries([...searchParams])[
+          LOOKER_FILTER_KEYS.DASHBOARD_ID
+        ];
+        body = { ...body, lookml_dashboard_id };
+        await scheduleReport({ payload: body, type: once ? "once" : "" });
+        alert("Report scheduled successfully");
+        toggleScheduleModal(false);
       }
-    } else {
-      toggleNameUnique(false)
+    } catch (e) {
+      console.log("Error when scheduling", e);
+      alert("Report schedule failed", "error");
     }
-  }, [formState.name, checkUniqueness, schedule])
+  };
 
-  const FORMAT_OPTIONS = type === "dashboard" ? DB_FORMAT_OPTIONS : REPORT_FORMAT_OPTIONS
-  const disabled = !formState.name || isNameNotUnique
+  const handleSchedule = (payload) => {
+    if (type === "dashboard") {
+      handleScheduleForDb(payload)
+    } else if (type === "reports") {
+      handleScheduleForReports(payload)
+    }
+  }
+
+  const handleClose = () => {
+    toggleScheduleModal(false)
+    onClose()
+  }
+
+  const checkScheduleUniqueness = (name) => {
+    return schedules?.some(item => item.name === name)
+  }
+
+  const selection = searchHierarchyData(hierarchyData, Object.fromEntries([...searchParams]))
+
+  const isMobile = window.innerWidth <= DEVICE_SIZES_PX.MOBILE
+
+  useEffect(() => {
+    toggleScheduleModal(mode === "edit")
+  }, [mode])
+
+  if (mode === "edit") {
+    return <ScheduleReportContainer>
+      {
+        isScheduleModalOpen && (
+          isMobile ? <BottomModal isOpen onClose={handleClose} style={{ height: "auto" }}>
+            <ScheduleReportFrom
+              type={type}
+              selection={selection}
+              schedule={schedule}
+              checkUniqueness={checkScheduleUniqueness}
+              advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
+              isLoading={isScheduleLoading || isCreateQueryLoading}
+              onClose={handleClose}
+              onSubmit={handleSchedule}
+            />
+          </BottomModal> :
+            <Modal position="center" className="SaveFilterModal" onClose={handleClose}>
+              <ScheduleReportFrom
+                type={type}
+                selection={selection}
+                schedule={schedule}
+                checkUniqueness={checkScheduleUniqueness}
+                advancedFilters={advancedFilters}
+                advancedFilterOptions={advancedFilterOptions}
+                isLoading={isScheduleLoading || isCreateQueryLoading}
+                onClose={handleClose}
+                onSubmit={handleSchedule}
+              />
+            </Modal>
+        )
+      }
+    </ScheduleReportContainer>
+  }
 
   return (
     <ScheduleReportContainer>
-      <Header>
-        <span>Schedule Report</span>
-        <Icon name="close" width="14" height="14" style={{ cursor: 'pointer' }} onClick={onClose} />
-      </Header>
-      <Note>
-        {type === "dashboard" ? MAIN_DB_NOTE_TEXT : REPORTS_NOTE_TEXT}
-      </Note>
-      <Body>
-        <Inputs>
-          <InputContainer>
-            <Label>Schedule name <span style={{ color: "red" }}>&nbsp;*</span></Label>
-            <TextInput
-              value={formState.name}
-              onChange={(e) => setFormState(fs => ({ ...fs, name: e.target.value }))}
+      <Button
+        text="Schedule report"
+        type="submit"
+        className="Schedule__button"
+        onClick={() => {
+          toggleScheduleModal(true)
+        }}
+      />
+      {
+        isScheduleModalOpen && (
+          isMobile ? <BottomModal isOpen onClose={() => toggleScheduleModal(false)} style={{ height: "auto" }}>
+            <ScheduleReportFrom
+              type={type}
+              selection={selection}
+              checkUniqueness={checkScheduleUniqueness}
+              advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
+              isLoading={isScheduleLoading || isCreateQueryLoading}
+              onClose={() => {
+                toggleScheduleModal(false)
+              }}
+              onSubmit={handleSchedule}
             />
-            {
-              isNameNotUnique && (
-                <ErrorMessage text="Name already exists" />
-              )
-            }
-          </InputContainer>
-          <InputContainer>
-            <Label>Selection <span style={{ color: "red" }}>&nbsp;*</span></Label>
-            <TextBox title={formState.selectionText}>
-              {formState.selectionText}
-            </TextBox>
-          </InputContainer>
-        </Inputs>
-        <Selections>
-          <FrequencyContainer>
-            <InputContainer>
-              <Label>Frequency</Label>
-              <Dropdown
-                options={FREQUENCY_OPTIONS.map(item => ({ name: item, id: item }))}
-                selected={formState.frequency.recurrence}
-                valueKey="name"
-                className="DownloadSchedule__dropdown"
-                onChange={(opt) => {
-                  setFormState(form => ({
-                    ...form,
-                    frequency: {
-                      ...form.frequency,
-                      recurrence: opt
-                    }
-                  }))
+          </BottomModal> :
+            <Modal position="center" className="SaveFilterModal" onClose={() => toggleScheduleModal(false)}>
+              <ScheduleReportFrom
+                type={type}
+                selection={selection}
+                checkUniqueness={checkScheduleUniqueness}
+                advancedFilters={advancedFilters}
+                advancedFilterOptions={advancedFilterOptions}
+                isLoading={isScheduleLoading || isCreateQueryLoading}
+                onClose={() => {
+                  toggleScheduleModal(false)
                 }}
-                customOptionsContainerStyle={{ maxHeight: "15vh", width: "100%" }}
+                onSubmit={handleSchedule}
               />
-            </InputContainer>
-            {
-              (formState.frequency.recurrence.name === FREQUENCY_OPTIONS[2]) && (
-                <InputContainer>
-                  <Label>Date</Label>
-                  <Dropdown
-                    options={DATES.map(item => ({ name: item, id: item }))}
-                    selected={formState.frequency.date}
-                    valueKey="name"
-                    className="DownloadSchedule__dropdown"
-                    onChange={(opt) => {
-                      setFormState(form => ({
-                        ...form,
-                        frequency: {
-                          ...form.frequency,
-                          date: opt
-                        }
-                      }))
-                    }}
-                    customOptionsContainerStyle={{ maxHeight: "15vh", width: "100%" }}
-                  />
-                </InputContainer>
-              )
-            }
-            {
-              (formState.frequency.recurrence.name === FREQUENCY_OPTIONS[1]) && (
-                <InputContainer>
-                  <Label>Day</Label>
-                  <Dropdown
-                    options={DAYS.map(item => ({ name: item, id: JSON.stringify(item) }))}
-                    selected={formState.frequency.day}
-                    valueKey="name"
-                    className="DownloadSchedule__dropdown"
-                    onChange={(opt) => {
-                      setFormState(form => ({
-                        ...form,
-                        frequency: {
-                          ...form.frequency,
-                          day: opt
-                        }
-                      }))
-                    }}
-                    customOptionsContainerStyle={{ maxHeight: "15vh", width: "100%" }}
-                  />
-                </InputContainer>
-              )
-            }
-            {
-              formState.frequency.recurrence.name !== FREQUENCY_OPTIONS[3] && (
-                <InputContainer>
-                  <Label>Time</Label>
-                  <Dropdown
-                    options={TIMINGS.map(item => ({ name: item, id: item }))}
-                    selected={formState.frequency.time}
-                    valueKey="name"
-                    className="DownloadSchedule__dropdown"
-                    onChange={(opt) => {
-                      setFormState(form => ({
-                        ...form,
-                        frequency: {
-                          ...form.frequency,
-                          time: opt
-                        }
-                      }))
-                    }}
-                    customOptionsContainerStyle={{ maxHeight: "15vh", width: "100%" }}
-                  />
-                </InputContainer>
-              )
-            }
-          </FrequencyContainer>
-          <InputContainer>
-            <Label>Destination</Label>
-            <Dropdown
-              options={DESTINATION_OPTIONS.map(item => ({ ...item, id: JSON.stringify(item) }))}
-              selected={formState.destination}
-              valueKey="name"
-              className="DownloadSchedule__dropdown"
-              onChange={(opt) => {
-                setFormState(form => ({
-                  ...form,
-                  destination: opt
-                }))
-              }}
-              customOptionsContainerStyle={{ width: "100%" }}
-              dropdownButtonStyle={{ width: "100%", justifyContent: "space-between" }}
-            />
-          </InputContainer>
-          <InputContainer>
-            <Label>Format</Label>
-            <Dropdown
-              options={FORMAT_OPTIONS.map(item => ({ ...item, id: JSON.stringify(item) }))}
-              selected={formState.format}
-              valueKey="name"
-              className="DownloadSchedule__dropdown"
-              onChange={(opt) => {
-                setFormState(form => ({
-                  ...form,
-                  format: opt
-                }))
-              }}
-              customOptionsContainerStyle={{ maxHeight: "8vh", width: "100%" }}
-              dropdownButtonStyle={{ width: "100%", justifyContent: "space-between" }}
-            />
-          </InputContainer>
-        </Selections>
-      </Body>
-      <Footer>
-        <Button
-          text="Cancel"
-          onClick={onClose}
-        />
-        <Tooltip text={disabled ? `Enter ${isNameNotUnique ? "unique" : ""} schedule name` : ""}>
-          <Button
-            text="Schedule"
-            icon={isLoading && "loading"}
-            className="loading-svg"
-            type="submit"
-            disabled={disabled || isLoading}
-            onClick={handleSubmit}
-          />
-        </Tooltip>
-      </Footer>
+            </Modal>
+        )
+      }
     </ScheduleReportContainer>
   );
 }

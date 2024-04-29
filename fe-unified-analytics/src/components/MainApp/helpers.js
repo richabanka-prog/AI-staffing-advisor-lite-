@@ -131,12 +131,24 @@ export const hasFilterBeenChangedOrApplied = (prev, current) => {
       (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] !== current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
 }
 
-export const hasGlobalFiltersChanged = (prev, current) => {
+export const hasNavFiltersChanged = (prev, current) => {
   return !!current?.[LOOKER_FILTER_KEYS.AGENCY_ID] &&
     ((prev?.[LOOKER_FILTER_KEYS.AGENCY_ID] !== current?.[LOOKER_FILTER_KEYS.AGENCY_ID]) ||
       (prev?.[LOOKER_FILTER_KEYS.CLIENT_ID] !== current?.[LOOKER_FILTER_KEYS.CLIENT_ID]) ||
       (prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] !== current?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) ||
       (prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] !== current?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) &&
+      (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+}
+
+export const hasGlobalFiltersChanged = (prev, current) => {
+  return !!current?.[LOOKER_FILTER_KEYS.AGENCY_ID] &&
+    ((prev?.[LOOKER_FILTER_KEYS.AGENCY_ID] !== current?.[LOOKER_FILTER_KEYS.AGENCY_ID]) ||
+      (prev?.[LOOKER_FILTER_KEYS.CLIENT_ID] !== current?.[LOOKER_FILTER_KEYS.CLIENT_ID]) ||
+      (prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] !== current?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) ||
+      (prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] !== current?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) ||
+      (prev?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] !== current?.[LOOKER_FILTER_KEYS.CURRENCY_RATE]) ||
+      ((!!prev?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] && !!current?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]) &&
+        (prev?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] !== current?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY])) &&
       (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
 }
 

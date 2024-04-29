@@ -9,12 +9,6 @@ export const ReportsContainer = styled.div`
     justify-content: center;
     align-items: center;
   }
-
-  .SaveFilterModal {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
 `;
 export const FilterContainer = styled.div`
   display: flex;
@@ -62,12 +56,6 @@ export const LeftFilters = styled.div`
     }
   }
 `;
-export const SaveFiltersContainer = styled.div`
-  display: flex;
-  gap: 1rem;
-  width: 100%;
-  justify-content: space-between;
-`
 export const RightFilters = styled.div`
   display: flex;
   gap: 0.5rem;
@@ -88,6 +76,7 @@ export const RightFilters = styled.div`
 `;
 export const FiltersContainer = styled.div`
   display: flex;
+  align-items: center;
   gap: 0.5rem;
 
   @media screen and ${devices.mobile} {
@@ -275,24 +264,6 @@ export const ButtonContainer = styled.div`
     padding: 0.5rem 0.8rem;
     justify-content: center;
     white-space: nowrap;
-  }
-
-  .Report__button-arrow {
-    padding: 0.5rem 0.8rem;
-
-    img {
-      filter: invert(100%);
-      transform: rotateX(180deg);
-    }
-  }
-
-  .Report__options {
-    position: absolute;
-    top: calc(100%);
-    left: 0;
-    width: 100%;
-    justify-content: center;
-    z-index: 2;
   }
 
   .Report__button_dropdown-arrow {
