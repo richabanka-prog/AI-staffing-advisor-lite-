@@ -37,7 +37,7 @@ import {
   REPORTS_NOTE_TEXT,
   FILTERS_TO_HIDE
 } from './helpers';
-import { getFiltersFromQueryString, searchHierarchyData } from '../../../utils/helpers';
+import { getFiltersFromQueryString, parseFilterExpressions, searchHierarchyData } from '../../../utils/helpers';
 import { getItemFromLocalStorage } from '../../../helpers/commonHelper';
 
 const ScheduleReportForm = ({
@@ -76,13 +76,10 @@ const ScheduleReportForm = ({
       ...(!!params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: params[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
       ...(!!params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] && { [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] }),
     }
-    const advancedFiltersMap = advancedFilters?.reduce((acc, item) => {
-      const opt = advancedFilterOptions.find(adOpt => adOpt.name === item.key)
-      return {
-        ...acc,
-        [opt.filter]: item.value
-      }
-    }, {})
+    const advancedFiltersMap = advancedFilters?.reduce((acc, item) => ({
+      ...acc,
+      ...parseFilterExpressions(item, advancedFilterOptions)
+    }), {})
     const filtersToHideStr = FILTERS_TO_HIDE.reduce((acc, item) => `${acc}&hide_filter=${item}`, "")
     const finalFilters = {
       ...selection?.id,

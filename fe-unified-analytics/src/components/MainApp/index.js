@@ -720,13 +720,12 @@ function MainApp() {
   };
 
   const onAdvancedFilterChange = (advancedFilters, advancedFilterOptions) => {
-    if (!!advancedFilters?.length) {
+    if (!!advancedFilters?.length && !!advancedFilterOptions?.length) {
       const params = Object.fromEntries([...searchParams]);
       const filterId = params[LOOKER_FILTER_KEYS.FILTER_ID]
       const advFilterKeysInFilter = getAdvancedFiltersFromFilters(filterId, filters)?.map(item => Object.keys(item)[0])
-      const advFiltersAppliedKeys = advancedFilters.map(item => advancedFilterOptions.find(opt => opt.name === item.key).filter)
+      const advFiltersAppliedKeys = advancedFilters.map(item => advancedFilterOptions.find(opt => opt.name === item.key)?.filter).filter(Boolean)
       const isSame = (advFiltersAppliedKeys?.length === advFilterKeysInFilter?.length) && advFiltersAppliedKeys.every(item => advFilterKeysInFilter?.includes(item))
-      console.log({ isSame, advFilterKeysInFilter, advFiltersAppliedKeys })
       if (!isSame) {
         setViewMode(vm => vm === "" ? "update" : vm)
       }
