@@ -50,7 +50,6 @@ export const parseMetrics = (metrics, key, typeKey, type = CAMPAIGN_REPORT_TITLE
     return acc
   }, init)
 
-  console.log({ finalMetrics })
   return finalMetrics
 }
 
