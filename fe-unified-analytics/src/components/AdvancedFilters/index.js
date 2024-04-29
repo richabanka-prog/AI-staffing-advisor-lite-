@@ -83,8 +83,7 @@ const AdvancedFilters = ({
   );
 
   const jobSuggestions = useMemo(() => {
-    const sugs = [...activeSuggestions]
-    return [...sugs, ...inactiveSuggestions.filter(item => !sugs.includes(item))]
+    return Array.from(new Set([...activeSuggestions, ...inactiveSuggestions]))
   }, [activeSuggestions, inactiveSuggestions])
 
   const handleFilterSelection = (option) => {

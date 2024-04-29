@@ -722,14 +722,29 @@ function MainApp() {
   };
 
   const onAdvancedFilterChange = (advancedFilters, advancedFilterOptions) => {
-    if (!!advancedFilters?.length && !!advancedFilterOptions?.length) {
-      const params = Object.fromEntries([...searchParams]);
-      const filterId = params[LOOKER_FILTER_KEYS.FILTER_ID]
-      const advFilterKeysInFilter = getAdvancedFiltersFromFilters(filterId, filters)?.map(item => Object.keys(item)[0])
-      const advFiltersAppliedKeys = advancedFilters.map(item => advancedFilterOptions.find(opt => opt.name === item.key)?.filter).filter(Boolean)
-      const isSame = (advFiltersAppliedKeys?.length === advFilterKeysInFilter?.length) && advFiltersAppliedKeys.every(item => advFilterKeysInFilter?.includes(item))
-      if (!isSame) {
-        setViewMode(vm => vm === "" ? "update" : vm)
+    const filterId = Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID];
+    if (!!filterId) {
+      const advFiltersInFilter = getAdvancedFiltersFromFilters(filterId, filters)
+      if (!!advFiltersInFilter?.length) {
+        if (!!advancedFilters?.length && !!advancedFilterOptions?.length) {
+          const advFiltersApplied = advancedFilters.map(item => ({ ...advancedFilterOptions.find(opt => opt.name === item.key), value: item.value }))
+          const isSame = (advFiltersApplied?.length === advFiltersInFilter?.length) && advFiltersInFilter.every(item => {
+            const [key, value] = Object.entries(item)[0]
+            const entry = advFiltersApplied.find(i => i.filter === key)
+            if (!!entry) {
+              return entry.value === value
+            }
+            return false
+          })
+          setViewMode(isSame ? "" : "update")
+        } else {
+          setViewMode("update")
+        }
+      } else if (!!advancedFilters?.length) {
+        setViewMode("update")
+      }
+      else {
+        setViewMode("")
       }
     }
   }
