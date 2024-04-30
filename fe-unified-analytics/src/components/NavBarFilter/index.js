@@ -52,7 +52,7 @@ const NavBarFilter = ({
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
   })
   const [searchValue, setSearchValue] = useState("");
-  const debouncedInputValue = useDebounce(searchValue, 500);
+  const debouncedInputValue = useDebounce(searchValue, 0);
   const [searchResults, setSearchResults] = useState([])
   const [isSearching, toggleSearching] = useState(false)
   const [currentEntity, setCurrentEntity] = useState(LOOKER_FILTER_KEYS.AGENCY_ID)

@@ -10,7 +10,8 @@ import {
   HeaderFilterContainer,
   ViewSelectionContainer,
   TabsContainer,
-  SearchHeaderContainer
+  SearchHeaderContainer,
+  SearchBoxContainer
 } from "./styles";
 
 import Button from '../../common/Button';
@@ -51,8 +52,10 @@ const NavbarFilterDropdown = ({
   const [selectedViewType, setSelectedViewType] = useState("")
   const [selectedTab, setSelectedTab] = useState("")
   const [isSearching, toggleSearching] = useState(false)
+  const [isInTransiton, toggleInTransisiton] = useState(false)
 
   const navbarRef = useRef(null)
+  const searchBarRef = useRef(null)
 
   const filteredViews = useMemo(() => {
     if (!views?.length) return []
@@ -73,6 +76,10 @@ const NavbarFilterDropdown = ({
 
   useEffect(() => {
     toggleSearching(searchValue?.length > 0)
+    toggleInTransisiton(true)
+    setTimeout(() => {
+      toggleInTransisiton(false)
+    }, 0)
   }, [searchValue])
 
   useOnClickOutside(navbarRef, () => {
@@ -83,7 +90,7 @@ const NavbarFilterDropdown = ({
     <NavbarFilterDropdownContainer ref={navbarRef}>
       <Header isSearching={isSearching}>
         {
-          !isSearching && (
+          (!isSearching && !isInTransiton) && (
             <HeaderFilterContainer>
               {
                 VIEW_TYPES.map(type => (
@@ -113,13 +120,15 @@ const NavbarFilterDropdown = ({
             </SearchHeaderContainer>
           )
         }
-        <SearchBox
-          placeholder='Search'
-          clearIcon
-          className="NavbarFilterDropdown__search"
-          value={searchValue}
-          onChange={onSearchTextChange}
-        />
+        <SearchBoxContainer isSearching={isSearching} ref={searchBarRef}>
+          <SearchBox
+            placeholder='Search'
+            clearIcon
+            className="NavbarFilterDropdown__search"
+            value={searchValue}
+            onChange={onSearchTextChange}
+          />
+        </SearchBoxContainer>
       </Header>
       <ContentContainer>
         {

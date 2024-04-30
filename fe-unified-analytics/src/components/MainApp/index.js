@@ -398,7 +398,7 @@ function MainApp() {
 
     const defaultFilter = doesDefaultFilterExist(filters, location)
     console.log("Default filter", defaultFilter)
-    if (!!defaultFilter && !(!!params[LOOKER_FILTER_KEYS.FILTER_ID]) && !isDefaultFilterApplied) {
+    if (!!defaultFilter && (!params[LOOKER_FILTER_KEYS.AGENCY_ID]) && !isDefaultFilterApplied) {
       console.log("Applying default filter", defaultFilter)
       filterApiUtil({
         option: "select",
