@@ -1,50 +1,50 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from "react";
 
 import {
   LineChartWithProgressStatsWidgetContainer,
   Header,
   ContentContainer,
-  StatsContainer,
   ChartContainer,
-  StatContainer,
-  LabelContainer,
   ChartScoreContainer,
   LabelText,
-  ScoreText
-} from "./styles"
+  ScoreText,
+} from "./styles";
 
-import Title from '../../../components/common/Title';
-import Dropdown from '../../../components/common/Dropdown';
-import StatsCard from '../../../components/common/StatsCard';
-import Chart from '../../../components/common/Chart';
+import Title from "../../../components/common/Title";
+import Chart from "../../../components/common/Chart";
 
-import { constructChart } from './helpers';
-import ProgressBar from '../../../components/common/ProgressBar';
+import { constructChart } from "./helpers";
+import ProgressBarList from "../ProgressBarList";
 
 const LOCATIONS = [
   {
-    name: "Unique visitors"
+    name: "Unique visitors",
   },
   {
-    name: "Mumbai"
-  }
-]
+    name: "Mumbai",
+  },
+];
 
-const LineChartWithProgressStatsWidget = ({
-  data,
-  config
-}) => {
+export const PROGRESS_BAR_DATA = [
+  {
+    name: "Directly landing on career site",
+    value: 83,
+  },
+  {
+    name: "Directly landing on career site",
+    value: 83,
+  },
+];
 
+const LineChartWithProgressStatsWidget = ({ data, config }) => {
   const chartOptions = useMemo(() => {
-    return constructChart(data, config)
-  }, [data, config])
+    return constructChart(data, config);
+  }, [data, config]);
 
   return (
     <LineChartWithProgressStatsWidgetContainer>
       <Header>
-        {
-          config?.showTitle && <Title text={config?.title || ""} />
-        }
+        {config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
       <ContentContainer>
         <ChartContainer>
@@ -54,25 +54,10 @@ const LineChartWithProgressStatsWidget = ({
           </ChartScoreContainer>
           <Chart options={chartOptions} />
         </ChartContainer>
-        <StatsContainer>
-          <StatContainer>
-            <LabelContainer>
-              <LabelText>Directly landing on career site</LabelText>
-              <LabelText>83</LabelText>
-            </LabelContainer>
-            <ProgressBar value={82} color="#6E78D9" />
-          </StatContainer>
-          <StatContainer>
-            <LabelContainer>
-              <LabelText>Directly landing on career site</LabelText>
-              <LabelText>83</LabelText>
-            </LabelContainer>
-            <ProgressBar value={27} color="#6E78D9" />
-          </StatContainer>
-        </StatsContainer>
+        <ProgressBarList data={PROGRESS_BAR_DATA} />
       </ContentContainer>
     </LineChartWithProgressStatsWidgetContainer>
   );
-}
+};
 
 export default LineChartWithProgressStatsWidget;

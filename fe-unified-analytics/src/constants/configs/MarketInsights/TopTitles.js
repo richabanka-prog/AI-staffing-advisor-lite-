@@ -4,49 +4,89 @@ export const TOP_TITLES_CONFIG = {
   columns: [
     {
       title: "Title",
-      dataTargetKey: "hiring_funnel.metric",
+      dataTargetKey: "talent_neuron_title_ranking.title_label",
       dataValueKey: "value",
     },
     {
       title: "# of job postings",
-      dataTargetKey: "hiring_funnel.value",
-      dataValueKey: "value",
-      type: "number"
+      dataTargetKey: "talent_neuron_title_ranking.total_demand",
+      dataValueKey: "rendered",
+      // type: "number",
     },
   ],
-}
+};
 
 export const TOP_TITLES_DATA = [
   {
-    "hiring_funnel.metric": {
-      "value": "Customer Service Representative"
+    "talent_neuron_title_ranking.title_label": {
+      value: "Junior Accountant",
     },
-    "hiring_funnel.value": {
-      "value": 43411
-    }
+    "talent_neuron_title_ranking.total_demand": {
+      value: 5220,
+      rendered: "5,220",
+    },
   },
   {
-    "hiring_funnel.metric": {
-      "value": "Billingual Customer service"
+    "talent_neuron_title_ranking.title_label": {
+      value: "Staff Accountant",
     },
-    "hiring_funnel.value": {
-      "value": 43411
-    }
+    "talent_neuron_title_ranking.total_demand": {
+      value: 5220,
+      rendered: "5,220",
+    },
   },
   {
-    "hiring_funnel.metric": {
-      "value": "Call center Representative"
+    "talent_neuron_title_ranking.title_label": {
+      value: "Assistant Controller",
     },
-    "hiring_funnel.value": {
-      "value": 43411
-    }
+    "talent_neuron_title_ranking.total_demand": {
+      value: 5220,
+      rendered: "5,220",
+    },
   },
   {
-    "hiring_funnel.metric": {
-      "value": "Administrator"
+    "talent_neuron_title_ranking.title_label": {
+      value: "Senior Accountant",
     },
-    "hiring_funnel.value": {
-      "value": 43411
-    }
-  }
-]
+    "talent_neuron_title_ranking.total_demand": {
+      value: 5220,
+      rendered: "5,220",
+    },
+  },
+  {
+    "talent_neuron_title_ranking.title_label": {
+      value: "Individual Taxpayer Advisory Specialist Roster I",
+    },
+    "talent_neuron_title_ranking.total_demand": {
+      value: 5220,
+      rendered: "5,220",
+    },
+  },
+  {
+    "talent_neuron_title_ranking.title_label": {
+      value: "Accountant",
+    },
+    "talent_neuron_title_ranking.total_demand": {
+      value: 5220,
+      rendered: "5,220",
+    },
+  },
+  {
+    "talent_neuron_title_ranking.title_label": {
+      value: "Controller",
+    },
+    "talent_neuron_title_ranking.total_demand": {
+      value: 5220,
+      rendered: "5,220",
+    },
+  },
+  {
+    "talent_neuron_title_ranking.title_label": {
+      value: "Tax Professional",
+    },
+    "talent_neuron_title_ranking.total_demand": {
+      value: 5220,
+      rendered: "5,220",
+    },
+  },
+];

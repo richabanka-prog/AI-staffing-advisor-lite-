@@ -4,7 +4,7 @@ import {
   getActiveJobsSuggestions,
   getInactiveJobsSuggestions,
   getJobScore,
-  getReportsData
+  getLookerData
 } from '../services/apis';
 import { withTracing } from '../utils/helpers';
 
@@ -31,7 +31,7 @@ export const useFetchJobsAggregated = (payload, filters) => {
   return useQuery(
     ['jobsGrouped', { ...filters }],
     () => (
-      withTracing(getReportsData, payload)
+      withTracing(getLookerData, payload)
     ),
     {
       staleTime: Infinity,
@@ -45,7 +45,7 @@ export const useFetchJobs = (payload, filters) => {
   return useQuery(
     ['jobs', { ...filters }],
     () => (
-      withTracing(getReportsData, payload)
+      withTracing(getLookerData, payload)
     ),
     {
       staleTime: Infinity,
@@ -59,7 +59,7 @@ export const useFetchJobsOverview = (payload, filters) => {
   return useQuery(
     ['job', { ...filters }],
     () => (
-      withTracing(getReportsData, payload)
+      withTracing(getLookerData, payload)
     ),
     {
       staleTime: Infinity,
@@ -73,7 +73,7 @@ export const useFetchJobInsights = (payload, filters) => {
   return useQuery(
     ['jobInsights', { ...filters }],
     () => (
-      withTracing(getReportsData, payload)
+      withTracing(getLookerData, payload)
     ),
     {
       staleTime: Infinity,

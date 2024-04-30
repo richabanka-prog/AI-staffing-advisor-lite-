@@ -1,5 +1,5 @@
 import * as Sentry from "@sentry/react";
-import cronstrue from "cronstrue"
+import cronstrue from "cronstrue";
 
 import {
   CURRENCY_KEYS,
@@ -9,18 +9,18 @@ import {
   UNIFIED_ANALYTICS_ORIGIN,
   MIXPANEL_ATTRIBUTES_KEY,
   MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
-  LOOKER_FILTER_KEYS
+  LOOKER_FILTER_KEYS,
 } from "../constants/AppConstants";
 import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../constants/ReportsConstants";
 import { UNITS_CONFIG } from "../constants/Units";
 
-const COMMA_ESCAPE = "^,"
-const SPACE_ESCAPE = "^ ^ "
+const COMMA_ESCAPE = "^,";
+const SPACE_ESCAPE = "^ ^ ";
 
 export const getModel = () => {
   const model =
     UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
-    UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
+    UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.PRE_PROD];
   return model;
 };
 
@@ -57,7 +57,12 @@ export const formatNumberThousandSeparated = (
   return formattedNumber;
 };
 
-export const formatNumberThousandSeparatedWithoutCurrency = (num, type = "standard", minDecimal = 0, maxDecimal = 2) => {
+export const formatNumberThousandSeparatedWithoutCurrency = (
+  num,
+  type = "standard",
+  minDecimal = 0,
+  maxDecimal = 2
+) => {
   if (typeof num !== "number") return "N/A";
   const options = {
     notation: type,
@@ -152,86 +157,135 @@ export const getCurrencyKey = (data) => {
 };
 
 export const parseCurrency = (symbol) => {
-  if (!symbol) return CURRENCY_KEYS.DOLLAR
-  const sign = [...Object.entries(CURRENCY_SIGNS)].find(([key, value]) => value === symbol)
+  if (!symbol) return CURRENCY_KEYS.DOLLAR;
+  const sign = [...Object.entries(CURRENCY_SIGNS)].find(
+    ([key, value]) => value === symbol
+  );
   if (!sign) {
-    const currKey = [...Object.entries(CURRENCY_KEYS)].find(([key, value]) => value === symbol)
-    if (currKey) return symbol
+    const currKey = [...Object.entries(CURRENCY_KEYS)].find(
+      ([key, value]) => value === symbol
+    );
+    if (currKey) return symbol;
   }
-  const key = CURRENCY_KEYS[sign[0]]
-  return key
-}
+  const key = CURRENCY_KEYS[sign[0]];
+  return key;
+};
 
-export const formatUAData = ({ value, currency = "usd", column, placeholder = "N/A", type = "compact", minDecimalNo = 0, maxDecimal = 2 }) => {
-  if (!value && value !== 0) return placeholder
-  if (typeof value === "string") return value
+export const formatUAData = ({
+  value,
+  currency = "usd",
+  column,
+  placeholder = "N/A",
+  type = "compact",
+  minDecimalNo = 0,
+  maxDecimal = 2,
+}) => {
+  if (!value && value !== 0) return placeholder;
+  if (typeof value === "string") return value;
   if (!column) return value;
 
-  if (column === 'annualCompensation') {
-    return formatNumberThousandSeparated(value, parseCurrency(currency), type, minDecimalNo, maxDecimal)
+  if (column === "annualCompensation") {
+    return formatNumberThousandSeparated(
+      value,
+      parseCurrency(currency),
+      type,
+      minDecimalNo,
+      maxDecimal
+    );
   }
 
-  const unit = UNITS_CONFIG.find(item => column.toLocaleLowerCase().includes(item.name))?.type
+  const unit = UNITS_CONFIG.find((item) =>
+    column.toLocaleLowerCase().includes(item.name)
+  )?.type;
   switch (unit) {
     case "currency": {
-      const maxDec = column.toLocaleLowerCase().includes("spend") ? 0 : maxDecimal
-      const minDec = column.toLocaleLowerCase().includes("spend") ? 0 : minDecimalNo
-      return formatNumberThousandSeparated(value, parseCurrency(currency), type, minDec, maxDec)
+      const maxDec = column.toLocaleLowerCase().includes("spend")
+        ? 0
+        : maxDecimal;
+      const minDec = column.toLocaleLowerCase().includes("spend")
+        ? 0
+        : minDecimalNo;
+      return formatNumberThousandSeparated(
+        value,
+        parseCurrency(currency),
+        type,
+        minDec,
+        maxDec
+      );
     }
     case "percentage": {
-      return `${formatNumberThousandSeparatedWithoutCurrency(value, type, minDecimalNo)}%`
+      return `${formatNumberThousandSeparatedWithoutCurrency(
+        value,
+        type,
+        minDecimalNo
+      )}%`;
     }
     default: {
-      return formatNumberThousandSeparatedWithoutCurrency(value, type, minDecimalNo);
+      return formatNumberThousandSeparatedWithoutCurrency(
+        value,
+        type,
+        minDecimalNo
+      );
     }
   }
-}
+};
 
 const escapeSpecialChars = (value) => {
-  let escaped = value
+  let escaped = value;
   if (escaped.includes(",")) {
-    escaped = value.replaceAll(",", COMMA_ESCAPE)
+    escaped = value.replaceAll(",", COMMA_ESCAPE);
   }
   const spaceAtEnd = (() => {
-    let count = 0
+    let count = 0;
     for (let i = escaped.length - 1; i >= 0; i--) {
       if (escaped[i] === " ") {
-        count++
+        count++;
       } else {
-        break
+        break;
       }
     }
-    return count
-  })()
+    return count;
+  })();
   if (spaceAtEnd > 0) {
-    const trimmed = escaped.trimEnd()
-    escaped = `${trimmed.padEnd(trimmed.length + (4 * spaceAtEnd), SPACE_ESCAPE)}`
+    const trimmed = escaped.trimEnd();
+    escaped = `${trimmed.padEnd(
+      trimmed.length + 4 * spaceAtEnd,
+      SPACE_ESCAPE
+    )}`;
   }
-  return escaped
-}
+  return escaped;
+};
 
-export const parseFilterExpressions = ({ key, matcher, value }, filterKeyMap, parseKey = "key") => {
-  const filterKey = filterKeyMap.find(item => item[parseKey] === key)?.filter
-  if (!filterKey) return {}
-  const split = value.split(STRING_SEPARATOR).map(item => escapeSpecialChars(item))
-  const escapedValue = escapeSpecialChars(value)
+export const parseFilterExpressions = (
+  { key, matcher, value },
+  filterKeyMap,
+  parseKey = "key"
+) => {
+  const filterKey = filterKeyMap.find((item) => item[parseKey] === key)?.filter;
+  if (!filterKey) return {};
+  const split = value
+    .split(STRING_SEPARATOR)
+    .map((item) => escapeSpecialChars(item));
+  const escapedValue = escapeSpecialChars(value);
   switch (matcher) {
     case "is":
-      return { [filterKey]: escapedValue.replaceAll(STRING_SEPARATOR, ",") }
+      return { [filterKey]: escapedValue.replaceAll(STRING_SEPARATOR, ",") };
     case "is not":
-      return { [filterKey]: `-${escapedValue.replaceAll(STRING_SEPARATOR, ",")}` }
+      return {
+        [filterKey]: `-${escapedValue.replaceAll(STRING_SEPARATOR, ",")}`,
+      };
     case "contains":
-      return { [filterKey]: split.map(item => `%${item}%`).join(",") }
+      return { [filterKey]: split.map((item) => `%${item}%`).join(",") };
     case `doesn't contain`:
-      return { [filterKey]: split.map(item => `-%${item}%`).join(",") }
+      return { [filterKey]: split.map((item) => `-%${item}%`).join(",") };
     case "starts with":
-      return { [filterKey]: split.map(item => `${item}%`).join(",") }
+      return { [filterKey]: split.map((item) => `${item}%`).join(",") };
     case "ends with":
-      return { [filterKey]: split.map(item => `%${item}`).join(",") }
+      return { [filterKey]: split.map((item) => `%${item}`).join(",") };
     default:
-      return escapedValue
+      return escapedValue;
   }
-}
+};
 
 export const toFilterExpression = (filter, filterKeyMap, parseKey = "filter") => {
   if (!filter || !filterKeyMap?.length) return null
@@ -292,20 +346,20 @@ export const withTracing = (operation, payload) => {
   const apiCallSpan = Sentry.startInactiveSpan({
     name: "Looker API call",
     op: "http",
-    description: "API call to fetch data from Looker"
+    description: "API call to fetch data from Looker",
   });
   return new Promise((resolve, reject) => {
     operation(payload)
-      .then(res => {
-        apiCallSpan?.finish()
-        resolve(res)
+      .then((res) => {
+        apiCallSpan?.finish();
+        resolve(res);
       })
-      .catch(err => {
-        apiCallSpan?.finish()
-        reject(err)
-      })
-  })
-}
+      .catch((err) => {
+        apiCallSpan?.finish();
+        reject(err);
+      });
+  });
+};
 
 export const getPixelConfig = (queryResponse) => {
   const pixelConfigKey = Object.keys(queryResponse.applied_filters).find(
@@ -324,7 +378,7 @@ export const chunkArray = (array, size) => {
     chunkedArray.push(array.slice(i, i + size));
   }
   return chunkedArray;
-}
+};
 
 export const getUserAndOtherAttributes = () => {
   return {
@@ -334,9 +388,9 @@ export const getUserAndOtherAttributes = () => {
     [MIXPANEL_ATTRIBUTES_KEY.USER_EMAIL]: localStorage.getItem(
       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.USER_EMAIL
     ),
-    [MIXPANEL_ATTRIBUTES_KEY.TIMEFRAME]: JSON.stringify(localStorage.getItem(
-      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.TIMEFRAME
-    )),
+    [MIXPANEL_ATTRIBUTES_KEY.TIMEFRAME]: JSON.stringify(
+      localStorage.getItem(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.TIMEFRAME)
+    ),
     ...(localStorage.getItem(
       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
     ) && {
@@ -370,7 +424,7 @@ export const getUserAndOtherAttributes = () => {
 
 export const getReadableCronDescription = (expr) => {
   return cronstrue.toString(expr, { use24HourTimeFormat: true });
-}
+};
 
 export const searchHierarchyData = (hierarchy, filters) => {
   let {
@@ -381,30 +435,30 @@ export const searchHierarchyData = (hierarchy, filters) => {
   } = filters || {};
   if (!!agencyId && !!hierarchy) {
     for (const agency of hierarchy) {
-      if (!!agencyId && agency.id !== agencyId) continue
+      if (!!agencyId && agency.id !== agencyId) continue;
       if (!clientId) {
         return {
           id: {
-            [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id
+            [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
           },
           name: {
-            [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.value
-          }
-        }
+            [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.value,
+          },
+        };
       }
       for (const client of agency.clients) {
-        if (!!clientId && client.id !== clientId) continue
+        if (!!clientId && client.id !== clientId) continue;
         if (!campaignId) {
           return {
             id: {
               [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
-              [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id
+              [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
             },
             name: {
               [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.value,
-              [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name
-            }
-          }
+              [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
+            },
+          };
         }
         for (const campaign of client.campaigns) {
           campaignId = decodeURIComponent(campaignId)
@@ -431,31 +485,55 @@ export const searchHierarchyData = (hierarchy, filters) => {
                 [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
                 [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
                 [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id,
-                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroup.id
               },
               name: {
                 [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.value,
                 [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
                 [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.name,
-                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroup.name
-              }
-            }
+              },
+            };
+          }
+          for (const jobGroup of campaign.jobGroups) {
+            if (!!jobgroupId && jobGroup.id !== jobgroupId) continue;
+            return {
+              id: {
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
+                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id,
+                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroup.id,
+              },
+              name: {
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.value,
+                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
+                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.name,
+                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroup.name,
+              },
+            };
           }
         }
       }
     }
   }
-  return null
-}
+  return null;
+};
 
 export const getFiltersFromQueryString = (query) => {
-  if (!query) return null
-  let str = query?.startsWith("?") ? query.split("?")[1] : query
+  if (!query) return null;
+  let str = query?.startsWith("?") ? query.split("?")[1] : query;
   return str.split("&").reduce((acc, item) => {
-    const [key, value] = item.split("=")
+    const [key, value] = item.split("=");
     return {
       ...acc,
-      [key]: value
-    }
-  }, {})
-}
+      [key]: value,
+    };
+  }, {});
+};
+
+const getTwoDigitMonth = (num) => (num < 10 ? "0" : "") + num;
+
+export const getDateStringFromMonthAndYear = (month, year) => {
+  // Construct a date string in the format "YYYY-MM-DD" where day is set to 1
+  const dateString = `${year}-${getTwoDigitMonth(month)}-01`;
+  // Parse the date string and return the timestamp
+  return dateString;
+};

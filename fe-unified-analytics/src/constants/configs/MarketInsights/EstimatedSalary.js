@@ -1,51 +1,81 @@
 export const ESTIMATED_SALARY_CONFIG = {
-  title: "Posting duration",
-  statIcon: "report",
-  statTargetKey: "publisher_analysis.publisher",
+  title: "Estimated Salary",
+  icon: "demand",
+  currencyRequired: true,
+  additionalText: "Median Salary",
+  statTargetKey: "talent_neuron_compensation.salary_percentile50",
   statValueKey: "value",
-  plotTargetKey: "publisher_analysis.value",
-  plotValueKey: "value"
-}
+  dateMonthTargetKey: "talent_neuron_compensation.month",
+  dateMonthValueKey: "value",
+  dateYearTargetKey: "talent_neuron_compensation.year",
+  dateYearValueKey: "value",
+  currencyTargetKey: "talent_neuron_compensation.currency_symbol",
+  currencyValueKey: "value",
+};
 
 export const ESTIMATED_SALARY_DATA = [
   {
-    "publisher_analysis.publisher": {
-      "value": "59 days"
+    "talent_neuron_compensation.currency_symbol": {
+      value: "$",
     },
-    "publisher_analysis.value": {
-      "value": 34
+    "talent_neuron_compensation.salary_percentile50": {
+      value: 108900,
+      rendered: "108,900",
     },
-  },
-  {
-    "publisher_analysis.publisher": {
-      "value": "59 days"
+    "talent_neuron_compensation.month": {
+      value: 1,
     },
-    "publisher_analysis.value": {
-      "value": 12
-    },
-  },
-  {
-    "publisher_analysis.publisher": {
-      "value": "59 days"
-    },
-    "publisher_analysis.value": {
-      "value": 87
+    "talent_neuron_compensation.year": {
+      value: 2024,
+      rendered: "2024",
     },
   },
   {
-    "publisher_analysis.publisher": {
-      "value": "59 days"
+    "talent_neuron_compensation.currency_symbol": {
+      value: "$",
     },
-    "publisher_analysis.value": {
-      "value": 2
+    "talent_neuron_compensation.salary_percentile50": {
+      value: 56000,
+      rendered: "56,000",
+    },
+    "talent_neuron_compensation.month": {
+      value: 2,
+    },
+    "talent_neuron_compensation.year": {
+      value: 2024,
+      rendered: "2024",
     },
   },
   {
-    "publisher_analysis.publisher": {
-      "value": "59 days"
+    "talent_neuron_compensation.currency_symbol": {
+      value: "$",
     },
-    "publisher_analysis.value": {
-      "value": 65
+    "talent_neuron_compensation.salary_percentile50": {
+      value: 188900,
+      rendered: "188,900",
+    },
+    "talent_neuron_compensation.month": {
+      value: 3,
+    },
+    "talent_neuron_compensation.year": {
+      value: 2024,
+      rendered: "2024",
     },
   },
-]
+  {
+    "talent_neuron_compensation.currency_symbol": {
+      value: "$",
+    },
+    "talent_neuron_compensation.salary_percentile50": {
+      value: 80000,
+      rendered: "80,000",
+    },
+    "talent_neuron_compensation.month": {
+      value: 4,
+    },
+    "talent_neuron_compensation.year": {
+      value: 2024,
+      rendered: "2024",
+    },
+  },
+];

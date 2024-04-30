@@ -53,7 +53,7 @@ export const getPageType = ({ clientId, campaignId, jobGroupId }) => {
 export const getModel = () => {
   const model =
     UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
-    UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
+    UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.PRE_PROD];
   return model;
 };
 

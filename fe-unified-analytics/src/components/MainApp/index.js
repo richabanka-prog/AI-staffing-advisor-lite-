@@ -62,13 +62,14 @@ import { useFetchFilters } from "../../api/filters";
 import { filterApiUtil } from "../NavBar/helpers";
 import Mixpanel from "../../services/MixPanel";
 import mixpanel from "mixpanel-browser";
-import { getAdvancedFiltersFromFilters } from "../../pages/Analytics/helpers";
+import { getAdvancedFiltersFromFilters } from "../../pages/Programmatic/helpers";
 import { toFilterExpression } from "../../utils/helpers"
 import { getUserAndOtherAttributes } from "../../utils/helpers";
-import { CAREER_SITE_ROUTE, CRM_ROUTE_IDENTIFIER, MARKET_INSIGHTS_ROUTE } from "../../constants/AppRoutes";
+import { CAREER_SITE_ROUTE, CRM_ROUTE_IDENTIFIER, MARKET_INSIGHTS_ROUTE, UNIFIED_VIEW_ROUTE } from "../../constants/AppRoutes";
 import MarketInsights from "../../pages/MarketInsights";
 import CareerSite from "../../pages/CareerSite";
 import CRM from "../../pages/CRM";
+import UnifiedView from "../../pages/UnifiedView";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -783,7 +784,7 @@ function MainApp() {
         <Sidebar dashboardList={getWebViewDashboardList()} updateDashboard={handleUpdateDashboard} />
         <ContentContainer>
           <Routes>
-            <Route path="/reports/*" element={<Reports
+            {/* <Route path="/reports/*" element={<Reports
               showPublisherFilter={showPublisherFilter}
               hierarchyData={hierarchyData}
               embedUrl={embedURL}
@@ -791,11 +792,21 @@ function MainApp() {
               views={filters}
               exchangeVisibility={exchangeVisibility}
               lookerFilter={lookerFilter}
-              onAdvancedFilterChange={onAdvancedFilterChange}
-            />} />
-            <Route path={MARKET_INSIGHTS_ROUTE} element={<MarketInsights />}
+            />} /> */}
+            <Route
+              path={MARKET_INSIGHTS_ROUTE}
+              element={
+                <MarketInsights
+                  username={username}
+                  hierarchyData={hierarchyData}
+                  viewMode={viewMode}
+                  views={filters}
+                  dashboards={dashboards}
+                  lookerFilter={lookerFilter}
+                />
+              }
             />
-            <Route path={CAREER_SITE_ROUTE} element={<CareerSite
+            {/* <Route path={CAREER_SITE_ROUTE} element={<CareerSite
               username={username}
               hierarchyData={hierarchyData}
               viewMode={viewMode}
@@ -811,10 +822,31 @@ function MainApp() {
               dashboards={dashboards}
             />}
             />
+            <Route path={UNIFIED_VIEW_ROUTE} element={<UnifiedView
+              username={username}
+              hierarchyData={hierarchyData}
+              viewMode={viewMode}
+              views={filters}
+              dashboards={dashboards}
+            />}
+            /> */}
             <Route path="/error" element={
               <ErrorPage />
             } />
-            <Route path="/*" exact element={<MainContent
+            <Route
+              path="/*"
+              element={
+                <MarketInsights
+                  username={username}
+                  hierarchyData={hierarchyData}
+                  viewMode={viewMode}
+                  views={filters}
+                  dashboards={dashboards}
+                  lookerFilter={lookerFilter}
+                />
+              }
+            />
+            {/* <Route path="/*" exact element={<MainContent
               embedURL={embedURL}
               lookerFilter={lookerFilter}
               localWidgetFilters={localWidgetFilters}
@@ -832,8 +864,7 @@ function MainApp() {
               viewMode={viewMode}
               views={filters}
               exchangeVisibility={exchangeVisibility}
-              onAdvancedFilterChange={onAdvancedFilterChange}
-            />} />
+            />} /> */}
           </Routes>
           {
             !isDataLoaded && (

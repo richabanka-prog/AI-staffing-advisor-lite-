@@ -26,8 +26,8 @@ const HorizontalBreakupChart = ({
   return (
     <HorizontalBreakupChartContainer>
       {
-        !!data?.length && data.map(item => (
-          <LabelContainer color={item.color} left={item.left} width={item.width}>
+        !!data?.length && data.map((item, index) => (
+          <LabelContainer color={item.color} left={item.left} key={index} width={item.width}>
             <ValueText>{item.value}</ValueText>
             <Label>{item.label}</Label>
           </LabelContainer>

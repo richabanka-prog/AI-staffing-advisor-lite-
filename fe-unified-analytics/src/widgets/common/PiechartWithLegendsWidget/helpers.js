@@ -1,35 +1,37 @@
-import React from 'react';
+import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import ChartTooltip from '../../../components/common/ChartTooltip';
-import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
+import ChartTooltip from "../../../components/common/ChartTooltip";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
 export const parseData = (data, config) => {
-  if (!data?.length || !config) return null
+  if (!data?.length || !config) return null;
 
-  const colors = config.colors
-  return data.map((item, index) => ({
-    name: item[config.labelTargetKey][config.labelValueKey],
-    value: item[config.valueTargetKey][config.valueValueKey],
-    color: colors[index]
-  }))
-}
+  const dataToParse = data[0];
+
+  const colors = config.colors;
+  return config.dataMap.map((item, index) => ({
+    name: item.label,
+    value: dataToParse[item.dataTargetKey][item.dataValueKey],
+    color: colors[index],
+  }));
+};
 
 export const constructChartDataAndLegends = (data) => {
-  if (!data?.length) return null
+  if (!data?.length) return null;
 
   return {
     options: {
       chart: {
         type: "pie",
         height: 250,
-        width: 250
+        width: 250,
       },
       title: {
-        text: ""
+        text: null,
       },
       credits: {
-        enabled: false
+        enabled: false,
       },
       labels: {
         enabled: false,
@@ -48,26 +50,28 @@ export const constructChartDataAndLegends = (data) => {
       },
       plotOptions: {
         series: {
-          dataLabels: [{
-            enabled: false
-          }]
-        }
+          dataLabels: [
+            {
+              enabled: false,
+            },
+          ],
+        },
       },
       series: [
         {
-          name: 'Percentage',
+          name: "Percentage",
           colorByPoint: true,
-          data: data.map(item => ({
+          data: data.map((item) => ({
             name: item.name,
             y: item.value,
-            color: item.color
-          }))
-        }
-      ]
+            color: item.color,
+          })),
+        },
+      ],
     },
-    legends: data.map(item => ({
+    legends: data.map((item) => ({
       color: item.color,
-      label: item.name
-    }))
-  }
-}
+      label: item.name,
+    })),
+  };
+};

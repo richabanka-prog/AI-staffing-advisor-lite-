@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState } from "react";
 
 import {
   SupplyDemandWidgetContainer,
@@ -7,73 +7,99 @@ import {
   StatsContainer,
   ChartContainer,
   Label,
-} from "./styles"
+} from "./styles";
 
-import Chart from '../../../components/common/Chart';
-import Title from '../../../components/common/Title';
+import Chart from "../../../components/common/Chart";
+import Title from "../../../components/common/Title";
 
-import Stat from './Stat';
-import { constructChartOptions } from './helpers';
+import Stat from "./Stat";
+import { constructChartOptions } from "./helpers";
 
-const SupplyDemandWidget = ({
-  data,
-  config
-}) => {
+const SupplyDemandWidget = ({ data, config }) => {
   const [isRatioChecked, toggleRatio] = useState(false);
 
   const chartOptions = useMemo(() => {
-    return constructChartOptions(data, config, isRatioChecked)
-  }, [data, config, isRatioChecked])
+    return constructChartOptions(data, config, isRatioChecked);
+  }, [data, config, isRatioChecked]);
+
+  const currentMonthDemand =
+    data.length &&
+    Math.floor(data.at(-1)[config.demandTargetKey][config.demandValueKey]);
+  const currentMonthSupply =
+    data.length &&
+    Math.floor(data.at(-1)[config.supplyTargetKey][config.supplyValueKey]);
+
+  const previousMonthDemand =
+    data.length > 1 &&
+    Math.floor(data.at(-2)[config.demandTargetKey][config.demandValueKey]);
+  const previousMonthSupply =
+    data.length > 1 &&
+    Math.floor(data.at(-2)[config.supplyTargetKey][config.supplyValueKey]);
+
+  const getDescription = (previousMonthValue, currentMonthValue) => {
+    const percentage = Math.floor(
+      ((currentMonthValue - previousMonthValue) / previousMonthValue) * 100
+    );
+
+    if (percentage >= 0) {
+      return `${percentage}% up from last month`;
+    }
+
+    return `${percentage}% down from last month`;
+  };
 
   return (
     <SupplyDemandWidgetContainer>
       <Header>
-        {
-          config?.showTitle && <Title text={config?.title || ""} />
-        }
+        {config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
       <ContentContainer>
         <StatsContainer>
           <Stat
-            icon="cpc"
+            icon="demand"
             title="Supply"
-            count={513}
+            count={currentMonthSupply}
             label="Profiles"
-            diffIcon="greenUp"
-            description="2% from last month"
-          />
+            diffIcon={
+              currentMonthSupply >= previousMonthSupply ? "greenUp" : "redDown"
+            }
+            description={getDescription(
+              previousMonthSupply,
+              currentMonthSupply
+              )}
+              />
           <Stat
-            icon="cpa"
+            icon="peopleGroup"
             title="Demand"
-            count={243}
+            count={currentMonthDemand}
             label="Job postings"
-            diffIcon="greenUp"
-            description="2% from last month"
+            diffIcon={
+              currentMonthDemand >= previousMonthDemand ? "greenUp" : "redDown"
+            }
+            bgColor="#64B5F6"
+            description={getDescription(
+              previousMonthDemand,
+              currentMonthDemand
+            )}
           />
         </StatsContainer>
         <ChartContainer>
-          {
-            !!config?.plotRatio && !!chartOptions && !!data?.length && (
-              <Label>
-                <input
-                  type="checkbox"
-                  onChange={(e) => {
-                    toggleRatio(e.target.checked);
-                  }}
-                />
-                Plot Supply/Demand ratio
-              </Label>
-            )
-          }
-          {
-            !!chartOptions && (
-              <Chart options={chartOptions} />
-            )
-          }
+          {!!config?.plotRatio && !!chartOptions && !!data?.length && (
+            <Label>
+              <input
+                type="checkbox"
+                onChange={(e) => {
+                  toggleRatio(e.target.checked);
+                }}
+              />
+              Plot Supply/Demand ratio
+            </Label>
+          )}
+          {!!chartOptions && <Chart options={chartOptions} />}
         </ChartContainer>
       </ContentContainer>
     </SupplyDemandWidgetContainer>
   );
-}
+};
 
 export default SupplyDemandWidget;

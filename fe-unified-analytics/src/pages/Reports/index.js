@@ -121,7 +121,7 @@ import {
 } from "./apiHelpers"
 
 import Mixpanel from '../../services/MixPanel';
-import { getAdvancedFiltersFromFilters } from '../Analytics/helpers';
+import { getAdvancedFiltersFromFilters } from '../../pages/Programmatic/helpers';
 
 const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"]
 

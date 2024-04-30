@@ -1,43 +1,28 @@
-import React from 'react';
+import React from "react";
 
-import {
-  BreakupChartWidgetContainer,
-  Header,
-} from "./styles"
+import { BreakupChartWidgetContainer, Header } from "./styles";
 
-import Title from '../../../components/common/Title';
-import HorizontalBreakupChart from '../../../components/common/HorizontalBreakupChart';
+import Title from "../../../components/common/Title";
+import HorizontalBreakupChart from "../../../components/common/HorizontalBreakupChart";
+import { parseData } from "./helpers";
 
-const BreakupChartWidget = ({
-  data,
-  config
-}) => {
-  const breakup = [
-    {
-      label: "Female candidates",
-      value: "32"
-    },
-    {
-      label: "Male candidates",
-      value: "68"
-    },
-    // {
-    //   label: "Others",
-    //   value: "40"
-    // }
-  ]
-  const colors = ["#4DCFE1", "#5C6BC0", "#64B4F6"]
-  const legends = ["0%", "100%"]
+const LEGENDS = ["0%", "100%"];
+
+const BreakupChartWidget = ({ data, config }) => {
+  const breakupData = parseData(data, config);
+
   return (
     <BreakupChartWidgetContainer>
       <Header>
-        {
-          !!config?.showTitle && <Title text={config?.title || ""} />
-        }
+        {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      <HorizontalBreakupChart breakup={breakup} colors={colors} legends={legends} />
+      <HorizontalBreakupChart
+        breakup={breakupData}
+        colors={config.colors}
+        legends={LEGENDS}
+      />
     </BreakupChartWidgetContainer>
   );
-}
+};
 
 export default BreakupChartWidget;

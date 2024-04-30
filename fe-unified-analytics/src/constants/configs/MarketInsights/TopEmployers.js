@@ -4,49 +4,91 @@ export const TOP_EMPLOYERS_CONFIG = {
   columns: [
     {
       title: "Title",
-      dataTargetKey: "hiring_funnel.metric",
+      dataTargetKey: "talent_neuron_employer_ranking.employer_name",
       dataValueKey: "value",
     },
     {
       title: "# of job postings",
-      dataTargetKey: "hiring_funnel.value",
-      dataValueKey: "value",
-      type: "number"
+      dataTargetKey: "talent_neuron_employer_ranking.total_demand",
+      dataValueKey: "rendered",
+      // type: "number",
     },
   ],
-}
+};
 
 export const TOP_EMPLOYERS_DATA = [
   {
-    "hiring_funnel.metric": {
-      "value": "Customer Service Representative"
-    },
-    "hiring_funnel.value": {
-      "value": 43411
-    }
+      "talent_neuron_employer_ranking.employer_name": {
+          "value": "Internal Revenue Service"
+      },
+      "talent_neuron_employer_ranking.total_demand": {
+          "value": 5220,
+          "rendered": "5,220"
+      }
   },
   {
-    "hiring_funnel.metric": {
-      "value": "Billingual Customer service"
-    },
-    "hiring_funnel.value": {
-      "value": 43411
-    }
+      "talent_neuron_employer_ranking.employer_name": {
+          "value": "H&R Block",
+          "filterable_value": "\"H&R Block\""
+      },
+      "talent_neuron_employer_ranking.total_demand": {
+          "value": 5220,
+          "rendered": "5,220"
+      }
   },
   {
-    "hiring_funnel.metric": {
-      "value": "Call center Representative"
-    },
-    "hiring_funnel.value": {
-      "value": 43411
-    }
+      "talent_neuron_employer_ranking.employer_name": {
+          "value": "Armanino LLP"
+      },
+      "talent_neuron_employer_ranking.total_demand": {
+          "value": 5220,
+          "rendered": "5,220"
+      }
   },
   {
-    "hiring_funnel.metric": {
-      "value": "Administrator"
-    },
-    "hiring_funnel.value": {
-      "value": 43411
-    }
+      "talent_neuron_employer_ranking.employer_name": {
+          "value": "KPMG"
+      },
+      "talent_neuron_employer_ranking.total_demand": {
+          "value": 5220,
+          "rendered": "5,220"
+      }
+  },
+  {
+      "talent_neuron_employer_ranking.employer_name": {
+          "value": "Vaco"
+      },
+      "talent_neuron_employer_ranking.total_demand": {
+          "value": 5220,
+          "rendered": "5,220"
+      }
+  },
+  {
+      "talent_neuron_employer_ranking.employer_name": {
+          "value": "PricewaterhouseCoopers"
+      },
+      "talent_neuron_employer_ranking.total_demand": {
+          "value": 5220,
+          "rendered": "5,220"
+      }
+  },
+  {
+      "talent_neuron_employer_ranking.employer_name": {
+          "value": "Ernst & Young",
+          "filterable_value": "\"Ernst & Young\""
+      },
+      "talent_neuron_employer_ranking.total_demand": {
+          "value": 5220,
+          "rendered": "5,220"
+      }
+  },
+  {
+      "talent_neuron_employer_ranking.employer_name": {
+          "value": "EisnerAmper"
+      },
+      "talent_neuron_employer_ranking.total_demand": {
+          "value": 5220,
+          "rendered": "5,220"
+      }
   }
 ]

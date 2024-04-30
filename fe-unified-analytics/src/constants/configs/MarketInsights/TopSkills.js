@@ -4,50 +4,90 @@ export const TOP_SKILLS_CONFIG = {
   columns: [
     {
       title: "Title",
-      dataTargetKey: "hiring_funnel.metric",
+      dataTargetKey: "talent_neuron_skill_ranking.skill_label",
       dataValueKey: "value",
     },
     {
       title: "# of job postings",
-      dataTargetKey: "hiring_funnel.value",
-      dataValueKey: "value",
-      type: "number"
+      dataTargetKey: "talent_neuron_skill_ranking.total_demand",
+      dataValueKey: "rendered",
+      // type: "number",
     },
   ],
-}
-
+};
 
 export const TOP_SKILLS_DATA = [
   {
-    "hiring_funnel.metric": {
-      "value": "Customer Service Representative"
+    "talent_neuron_skill_ranking.skill_label": {
+      value: "Detail-oriented",
+      filterable_value: '"Detail-oriented"',
     },
-    "hiring_funnel.value": {
-      "value": 43411
-    }
+    "talent_neuron_skill_ranking.total_demand": {
+      value: 5460,
+      rendered: "5,460",
+    },
   },
   {
-    "hiring_funnel.metric": {
-      "value": "Billingual Customer service"
+    "talent_neuron_skill_ranking.skill_label": {
+      value: "Written communications",
     },
-    "hiring_funnel.value": {
-      "value": 43411
-    }
+    "talent_neuron_skill_ranking.total_demand": {
+      value: 5440,
+      rendered: "5,440",
+    },
   },
   {
-    "hiring_funnel.metric": {
-      "value": "Call center Representative"
+    "talent_neuron_skill_ranking.skill_label": {
+      value: "Problem solving",
     },
-    "hiring_funnel.value": {
-      "value": 43411
-    }
+    "talent_neuron_skill_ranking.total_demand": {
+      value: 5440,
+      rendered: "5,440",
+    },
   },
   {
-    "hiring_funnel.metric": {
-      "value": "Administrator"
+    "talent_neuron_skill_ranking.skill_label": {
+      value: "Microsoft Excel",
     },
-    "hiring_funnel.value": {
-      "value": 43411
-    }
-  }
-]
+    "talent_neuron_skill_ranking.total_demand": {
+      value: 5440,
+      rendered: "5,440",
+    },
+  },
+  {
+    "talent_neuron_skill_ranking.skill_label": {
+      value: "Verbal communications",
+    },
+    "talent_neuron_skill_ranking.total_demand": {
+      value: 5440,
+      rendered: "5,440",
+    },
+  },
+  {
+    "talent_neuron_skill_ranking.skill_label": {
+      value: "Communication",
+    },
+    "talent_neuron_skill_ranking.total_demand": {
+      value: 5440,
+      rendered: "5,440",
+    },
+  },
+  {
+    "talent_neuron_skill_ranking.skill_label": {
+      value: "Monitoring",
+    },
+    "talent_neuron_skill_ranking.total_demand": {
+      value: 5440,
+      rendered: "5,440",
+    },
+  },
+  {
+    "talent_neuron_skill_ranking.skill_label": {
+      value: "Analysis",
+    },
+    "talent_neuron_skill_ranking.total_demand": {
+      value: 5440,
+      rendered: "5,440",
+    },
+  },
+];

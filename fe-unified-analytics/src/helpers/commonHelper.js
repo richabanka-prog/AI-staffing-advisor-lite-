@@ -4,7 +4,7 @@ import {
   getLookerEmbeddedURL,
   getHierarchyData,
   getEntityCount,
-  getReportsMetrics,
+  getLookerData,
   getLookerAccessToken,
 } from "../services/apis";
 
@@ -83,7 +83,7 @@ export const fetchEntityCountData = async (payload, pageType) => {
 
 export const fetchReportsMetrics = async (payload) => {
   try {
-    const apiResponse = await getReportsMetrics(payload);
+    const apiResponse = await getLookerData(payload);
     return apiResponse?.data;
   } catch (error) {
     console.log("error", error);

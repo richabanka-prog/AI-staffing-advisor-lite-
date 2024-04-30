@@ -1,45 +1,62 @@
-import { renderToStaticMarkup } from "react-dom/server"
-import ChartTooltip from "../../../components/common/ChartTooltip"
-import { formatNumberThousandSeparatedWithoutCurrency, getFormattedDate } from "../../../utils/helpers"
+import { renderToStaticMarkup } from "react-dom/server";
+import Highcharts from "highcharts";
 
-export const SUPPLY_COLOR = "#485ABB"
-export const DEMAND_COLOR = "#64B5F6"
+import ChartTooltip from "../../../components/common/ChartTooltip";
+import {
+  formatNumberThousandSeparatedWithoutCurrency,
+  getDateStringFromMonthAndYear,
+} from "../../../utils/helpers";
+
+export const SUPPLY_COLOR = "#485ABB";
+export const DEMAND_COLOR = "#64B5F6";
 
 export const constructChartOptions = (data, config, isRatio = false) => {
-  if (!data?.length || !config) return null
+  if (!data?.length || !config) return null;
 
   const {
-    dateTargetKey,
-    dateValueKey,
+    dateMonthTargetKey,
+    dateMonthValueKey,
+    dateYearTargetKey,
+    dateYearValueKey,
     demandTargetKey,
     demandValueKey,
     supplyTargetKey,
-    supplyValueKey
-  } = config
+    supplyValueKey,
+  } = config;
 
-  let series
+  let series;
 
   if (!isRatio) {
     series = [
       {
-        name: 'Demand',
-        data: data.map(item => ({
-          x: Date.parse(item[dateTargetKey][dateValueKey]),
+        name: "Demand",
+        data: data.map((item) => ({
+          x: Date.parse(
+            getDateStringFromMonthAndYear(
+              item[dateMonthTargetKey][dateMonthValueKey],
+              item[dateYearTargetKey][dateYearValueKey]
+            )
+          ),
           y: item[demandTargetKey][demandValueKey] || 0,
           color: DEMAND_COLOR,
           name: "Demand",
         })),
       },
       {
-        name: 'Supply',
-        data: data.map(item => ({
-          x: Date.parse(item[dateTargetKey][dateValueKey]),
+        name: "Supply",
+        data: data.map((item) => ({
+          x: Date.parse(
+            getDateStringFromMonthAndYear(
+              item[dateMonthTargetKey][dateMonthValueKey],
+              item[dateYearTargetKey][dateYearValueKey]
+            )
+          ),
           y: item[supplyTargetKey][supplyValueKey] || 0,
           color: SUPPLY_COLOR,
           name: "Supply",
         })),
       },
-    ]
+    ];
   } else {
     series = [
       {
@@ -51,11 +68,16 @@ export const constructChartOptions = (data, config, isRatio = false) => {
         },
         fillColor: "rgba(198, 208, 255, 0.3)",
         data: data.map((item) => ({
-          x: Date.parse(item[dateTargetKey][dateValueKey]),
+          x: Date.parse(
+            getDateStringFromMonthAndYear(
+              item[dateMonthTargetKey][dateMonthValueKey],
+              item[dateYearTargetKey][dateYearValueKey]
+            )
+          ),
           y: item[supplyTargetKey][supplyValueKey] || 0,
         })),
       },
-    ]
+    ];
   }
 
   return {
@@ -76,20 +98,37 @@ export const constructChartOptions = (data, config, isRatio = false) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const formattedDate = getFormattedDate(this.x)
-        const entryFromData = data.find(item => Date.parse(item[dateTargetKey][dateValueKey]) === this.x)
-        console.log({ entryFromData })
-        const demandValue = entryFromData[demandTargetKey][demandValueKey]
-        const supplyValue = entryFromData[supplyTargetKey][supplyValueKey]
+        const formattedDate = Highcharts.dateFormat("%b %Y", this.x);
+        const entryFromData = data.find(
+          (item) =>
+            Date.parse(
+              getDateStringFromMonthAndYear(
+                item[dateMonthTargetKey][dateMonthValueKey],
+                item[dateYearTargetKey][dateYearValueKey]
+              )
+            ) === this.x
+        );
+        const demandValue = entryFromData[demandTargetKey][demandValueKey];
+        const supplyValue = entryFromData[supplyTargetKey][supplyValueKey];
 
         const multiSeriesList = [
           {
             label: "Demand",
-            value: formatNumberThousandSeparatedWithoutCurrency(demandValue, "standard", 0, 0),
+            value: formatNumberThousandSeparatedWithoutCurrency(
+              demandValue,
+              "standard",
+              0,
+              0
+            ),
           },
           {
             label: "Supply",
-            value: formatNumberThousandSeparatedWithoutCurrency(supplyValue, "standard", 0, 0),
+            value: formatNumberThousandSeparatedWithoutCurrency(
+              supplyValue,
+              "standard",
+              0,
+              0
+            ),
           },
         ];
 
@@ -107,12 +146,7 @@ export const constructChartOptions = (data, config, isRatio = false) => {
         tickLength: 0.8,
         labels: {
           formatter: function () {
-            const d = new Date(this.value);
-            const month = d.toLocaleDateString("en-US", {
-              month: "short",
-              timeZone: "UTC",
-            });
-            return `${d.getUTCDate()} ${month}`;
+            return Highcharts.dateFormat("%b %Y", this.value);
           },
         },
       },
@@ -145,4 +179,4 @@ export const constructChartOptions = (data, config, isRatio = false) => {
       },
     },
   };
-}
+};

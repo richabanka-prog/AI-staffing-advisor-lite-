@@ -21,3 +21,5 @@ export const CAREER_SITE_ROUTE_IDENTIFIER = "career-site"
 export const CAREER_SITE_ROUTE = `/${CAREER_SITE_ROUTE_IDENTIFIER}`
 export const CRM_ROUTE_IDENTIFIER = "crm"
 export const CRM_ROUTE = `/${CRM_ROUTE_IDENTIFIER}`
+export const UNIFIED_VIEW_ROUTE_IDENTIFIER = "unified-view"
+export const UNIFIED_VIEW_ROUTE = `/${UNIFIED_VIEW_ROUTE_IDENTIFIER}`

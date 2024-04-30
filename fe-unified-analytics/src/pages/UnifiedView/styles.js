@@ -1,9 +1,9 @@
 import styled from "styled-components";
 import { SubheaderContainer } from "../../components/Subheader/styles";
 
-export const CRMContainer = styled.div`
+export const UnifiedViewContainer = styled.div`
   width: 100%;
-  height: 100vh;
+  // height: 100vh;
   overflow-y: scroll;
   background-color: #f4f5fc;
   padding: 2rem;

@@ -30,12 +30,13 @@ const StatListWithIconWidget = ({
       </Header>
       <StatsContainer orientation={orientation}>
         {
-          !!breakdownData?.length && breakdownData.map(item => (
+          !!breakdownData?.length && breakdownData.map((item, index) => (
             <StatsCard
               icon={item.icon}
               title={item.title}
               value={item.value}
               description={item.description}
+              key={index}
             />
           ))
         }

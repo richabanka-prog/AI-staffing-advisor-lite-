@@ -22,6 +22,7 @@ export const StatsContainer = styled.div`
   display: flex;
   gap: 0.5rem;
   align-items: center;
+  margin-bottom: 1rem;
 `
 export const StatText = styled.p`
   color: #374151;

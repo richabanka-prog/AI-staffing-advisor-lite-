@@ -21,23 +21,6 @@ export const ContentContainer = styled.div`
   gap: 2rem;
   flex: 1;
 `
-export const StatsContainer = styled.div`
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-`
-export const StatContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  flex: 1;
-`
-export const LabelContainer = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-`
 export const LabelText = styled.p`
   color: #374151;
   font-size: 0.8rem;

@@ -1,44 +1,46 @@
 export const parseData = (data, scale, colors) => {
-  if (!data?.length) return []
+  if (!data?.length) return [];
 
-  const breakup = []
-  let prevLeft = 0
+  const breakup = [];
+  let prevLeft = 0;
   data.forEach((item, index) => {
     if (!!item) {
       const entry = {
         label: item.label,
-        value: `${Number(item.value)}%`,
+        value: item.removePercentage
+          ? `${Number(item.value)}`
+          : `${Number(item.value)}%`,
         color: colors[index],
         width: `${item.value}%`,
-        left: `${prevLeft}%`
-      }
-      breakup.push(entry)
-      prevLeft += Number(item.value)
+        left: `${prevLeft}%`,
+      };
+      breakup.push(entry);
+      prevLeft += Number(item.value);
     } else {
       const entry = {
         width: `${scale[index]}%`,
-        left: `${prevLeft}%`
-      }
-      breakup.push(entry)
-      prevLeft += scale[index]
+        left: `${prevLeft}%`,
+      };
+      breakup.push(entry);
+      prevLeft += scale[index];
     }
-  })
+  });
 
-  return breakup
-}
+  return breakup;
+};
 
 export const parseScale = (scale, colors) => {
-  const scales = []
-  let prevLeft = 0
+  const scales = [];
+  let prevLeft = 0;
   scale?.forEach((item, index) => {
     const entry = {
       color: colors[index],
       width: `${item}%`,
-      left: `${prevLeft}%`
-    }
-    scales.push(entry)
-    prevLeft += Number(item)
-  })
+      left: `${prevLeft}%`,
+    };
+    scales.push(entry);
+    prevLeft += Number(item);
+  });
 
-  return scales
-}
+  return scales;
+};

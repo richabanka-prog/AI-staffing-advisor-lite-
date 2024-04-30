@@ -1,80 +1,100 @@
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import Highcharts from "highcharts";
+
 import ChartTooltip from "../../../components/common/ChartTooltip";
-import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
+import {
+  formatNumberThousandSeparated,
+  formatNumberThousandSeparatedWithoutCurrency,
+  getDateStringFromMonthAndYear,
+} from "../../../utils/helpers";
+import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
   stops: [
-    [0, '#00ff00'],
-    [0.5, '#000000'],
-    [0.65, '#ffff00'],
-    [1, '#ff0000']
-  ]
-}
+    [0, "#F57850"],
+    [1, "#89CB8C"],
+  ],
+};
 
-export const constructChart = (data, config) => {
-  if (!data?.length || !config) return null
+export const constructChart = (data, config, currencySign) => {
+  if (!data?.length || !config) return null;
 
   return {
     chart: {
-      height: 40,
-      width: 150
+      height: 150,
     },
     credits: {
-      enabled: false
+      enabled: false,
     },
     title: {
-      text: '',
+      text: "",
     },
     yAxis: {
       title: {
-        enabled: false
+        enabled: false,
       },
       visible: false,
       labels: {
-        enabled: false
+        enabled: false,
       },
     },
     xAxis: {
-      visible: false,
+      type: "datetime",
       labels: {
-        enabled: false
+        format: "{value:%b}", // Short month name (e.g., Jan, Feb)
       },
     },
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
+        const formattedDate = Highcharts.dateFormat("%b %Y", this.x);
+
         return renderToStaticMarkup(
           <ChartTooltip
-            title={this.key}
-            label={formatNumberThousandSeparatedWithoutCurrency(this.y)}
+            title={formattedDate}
+            label={formatNumberThousandSeparated(
+              this.y,
+              CURRENCY_SIGN_TO_KEY_MAP[currencySign]
+            )}
           />
         );
       },
     },
     legend: {
-      enabled: false
+      enabled: false,
     },
 
     plotOptions: {
       line: {
         marker: {
-          enabled: false
-        }
+          enabled: false,
+        },
       },
       series: {
         label: {
-          enabled: false
-        }
-      }
+          enabled: false,
+        },
+      },
     },
 
-    series: [{
-      name: config?.title,
-      data: data.map(item => item[config.plotTargetKey][config.plotValueKey]),
-      color: gradient
-    }],
-  }
-}
+    series: [
+      {
+        name: config?.title,
+        data: data.map((item) => ({
+          x: Date.parse(
+            getDateStringFromMonthAndYear(
+              item[config.dateMonthTargetKey][config.dateMonthValueKey],
+              item[config.dateYearTargetKey][config.dateYearValueKey]
+            )
+          ),
+
+          y: item[config.statTargetKey][config.statValueKey],
+        })),
+        color: gradient,
+      },
+    ],
+  };
+};
