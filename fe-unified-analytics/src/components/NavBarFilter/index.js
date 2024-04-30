@@ -28,8 +28,10 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../constants/AppConstants";
 import { searchHierarchyData } from "../../utils/helpers";
+import { hasNavFiltersChanged } from "../MainApp/helpers"
 import useDebounce from "../../utils/useDebounce";
 import Mixpanel from "../../services/MixPanel";
+import FilterChangeModal from "./FilterChangeModal";
 
 const NavBarFilter = ({
   hierarchyData,
@@ -50,10 +52,11 @@ const NavBarFilter = ({
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
   })
   const [searchValue, setSearchValue] = useState("");
-  const debouncedInputValue = useDebounce(searchValue, 500);
+  const debouncedInputValue = useDebounce(searchValue, 0);
   const [searchResults, setSearchResults] = useState([])
   const [isSearching, toggleSearching] = useState(false)
   const [currentEntity, setCurrentEntity] = useState(LOOKER_FILTER_KEYS.AGENCY_ID)
+  const [isFilterChangeModalOpen, toggleFilterChangeModal] = useState(false)
 
   const agencyOptions = useMemo(
     () => getAgencyOptions(hierarchyData, exchangeVisibility),
@@ -75,58 +78,41 @@ const NavBarFilter = ({
     [navFilters, campaignOptions]
   );
 
-  const handleSubmitAndCancel = (toggleFilter, type = "cancel") => {
+  const handleSubmitAndCancel = (toggleFilter, type = "cancel", forceSubmit = false) => {
     toggleFilter(false);
     setSearchValue("");
     if (type === "submit") {
-      const updatedSearchParams = {
-        ...Object.fromEntries([...searchParams]),
+      const params = Object.fromEntries([...searchParams])
+      let updatedSearchParams = {
+        ...params,
         ...navFilters,
       };
 
-      const selectedAgencyOption =
-        hierarchyData &&
-        hierarchyData.find(
-          (agencyOption) =>
-            agencyOption.id === updatedSearchParams[LOOKER_FILTER_KEYS.AGENCY_ID]
-        );
+      const hasLevelChanged = hasNavFiltersChanged(params, navFilters)
+      if (hasLevelChanged && !!params[LOOKER_FILTER_KEYS.FILTER_ID] && !forceSubmit) {
+        toggleFilterChangeModal(true)
+        return
+      }
 
-      const selectedClientOption =
-        selectedAgencyOption &&
-        selectedAgencyOption.clients.find(
-          (clientOption) =>
-            clientOption.id === updatedSearchParams[LOOKER_FILTER_KEYS.CLIENT_ID]
-        );
-
-      const selectedCampaignOption =
-        selectedClientOption &&
-        selectedClientOption.campaigns.find(
-          (campaignOption) =>
-            campaignOption.id === updatedSearchParams[LOOKER_FILTER_KEYS.CAMPAIGN_ID]
-        );
-
-      const selectedJobGroupOption =
-        selectedCampaignOption &&
-        selectedCampaignOption.jobGroups.find(
-          (jobGroupOption) =>
-            jobGroupOption.id === updatedSearchParams[LOOKER_FILTER_KEYS.JOB_GROUP_ID]
-        );
+      const selections = searchHierarchyData(hierarchyData, updatedSearchParams)
 
       Mixpanel.trackEvent("Navigation Filter Action", {
-        ...(!!selectedAgencyOption && {
-          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: selectedAgencyOption?.name,
+        ...(!!selections?.name?.[LOOKER_FILTER_KEYS.AGENCY_ID] && {
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: selections.name[LOOKER_FILTER_KEYS.AGENCY_ID],
         }),
-        ...(!!selectedClientOption && {
-          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: selectedClientOption?.name,
+        ...(!!selections?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] && {
+          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: !!selections.name[LOOKER_FILTER_KEYS.CLIENT_ID],
         }),
-        ...(!!selectedCampaignOption && {
-          [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: selectedCampaignOption?.name,
+        ...(!!selections?.name?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] && {
+          [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: !!selections.name[LOOKER_FILTER_KEYS.CAMPAIGN_ID],
         }),
-        ...(!!selectedJobGroupOption && {
-          [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]:
-            selectedJobGroupOption?.name,
+        ...(!!selections?.name?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] && {
+          [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]: !!selections.name[LOOKER_FILTER_KEYS.JOB_GROUP_ID]
         }),
       });
+      if (!!forceSubmit) {
+        delete updatedSearchParams[LOOKER_FILTER_KEYS.FILTER_ID]
+      }
       setSearchParams(updatedSearchParams);
     }
   };
@@ -319,14 +305,12 @@ const NavBarFilter = ({
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
       } = lookerFilter;
 
-      console.log("setting nav filters", agencyId, clientId, campaignId, jobGroupId)
-
       setNavFilters(nf => ({
         ...nf,
         [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: decodeURIComponent(campaignId),
+        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: decodeURIComponent(jobGroupId),
       }))
 
       const agencyOptions = getAgencyOptions(hierarchyData, exchangeVisibility)
@@ -364,7 +348,9 @@ const NavBarFilter = ({
       if (campaignId && campaignOptions.length > 1) {
         const selectedCampaignIdList = campaignId
           .split(",")
-          .filter(Boolean);
+          .filter(Boolean)
+          .map(item => decodeURIComponent(item))
+          ;
         const selectedCampaignsList = campaignOptions
           .filter(
             (item) => selectedCampaignIdList.includes(item.id) && !!item.id
@@ -376,7 +362,8 @@ const NavBarFilter = ({
       if (jobGroupId && jobGroupOptions.length > 1) {
         const selectedJobGroupIdList = jobGroupId
           .split(",")
-          .filter(Boolean);
+          .filter(Boolean)
+          .map(item => decodeURIComponent(item))
         const selectedJobGroupsList = jobGroupOptions
           .filter(
             (item) => selectedJobGroupIdList.includes(item.id) && !!item.id
@@ -401,8 +388,8 @@ const NavBarFilter = ({
         ...nf,
         [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: decodeURIComponent(campaignId),
+        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: decodeURIComponent(jobGroupId),
       }))
 
       if (!agencyId) {
@@ -419,7 +406,7 @@ const NavBarFilter = ({
   }, [isWebFilterOpen, isMobileFilterOpen, lookerFilter])
 
   useEffect(() => {
-    if (!debouncedInputValue || debouncedInputValue.length <= 1) {
+    if (!debouncedInputValue || debouncedInputValue.length < 1) {
       setSearchResults([])
       return
     }
@@ -435,6 +422,7 @@ const NavBarFilter = ({
   const selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.AGENCY_ID] || "All instances"
   const selectionLive = searchHierarchyData(hierarchyData, navFilters)
   const selectionBreadcrumbMobile = getBreadCrumbText(selectionLive?.name)
+
 
   const entityDropdownOptions = (() => {
     if (!!searchValue) {
@@ -519,6 +507,17 @@ const NavBarFilter = ({
           onFilterChange(opt, payload)
         }}
       />
+      {
+        isFilterChangeModalOpen && (
+          <FilterChangeModal
+            onClose={() => toggleFilterChangeModal(false)}
+            onSubmit={() => {
+              toggleFilterChangeModal(false)
+              handleSubmitAndCancel(toggleMobileFilter, "submit", true)
+            }}
+          />
+        )
+      }
     </NavbarFilterContainer>
   );
 };

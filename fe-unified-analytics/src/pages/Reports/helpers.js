@@ -50,7 +50,6 @@ export const parseMetrics = (metrics, key, typeKey, type = CAMPAIGN_REPORT_TITLE
     return acc
   }, init)
 
-  console.log({ finalMetrics })
   return finalMetrics
 }
 
@@ -114,6 +113,7 @@ export const getLookerFiltersFromParams = ({
   type
 }) => {
   if (!type) return null
+
   const {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
     [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
@@ -129,9 +129,9 @@ export const getLookerFiltersFromParams = ({
     [globalFiltersMap.CLIENT_ID]: clientId,
     [globalFiltersMap.CAMPAIGN_ID]: campaignId,
     [globalFiltersMap.JOB_GROUP_ID]: jobGroupId,
-    [globalFiltersMap.CURRENCY_RATE]: currency,
+    ...(!!globalFiltersMap.CURRENCY_RATE && { [globalFiltersMap.CURRENCY_RATE]: currency }),
     [globalFiltersMap.DATE]: date,
-    [globalFiltersMap.EXCHANGE_VISIBILITY]: exchangeVisibility
+    ...(!!globalFiltersMap.EXCHANGE_VISIBILITY && { [globalFiltersMap.EXCHANGE_VISIBILITY]: exchangeVisibility }),
   }
 }
 

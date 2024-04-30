@@ -53,7 +53,12 @@ const FilterSelection = ({
                     </Label>
                     {
                       expandable && (
-                        <Icon name="arrow-right" style={{ cursor: "pointer" }} width="14" height="14" />
+                        <Icon
+                          name={((option[valueKey] === selected) && (currentLevel === title)) ? "tick" : "arrow-right"}
+                          style={{ cursor: "pointer" }}
+                          width="14"
+                          height="14"
+                        />
                       )
                     }
                   </Option>
