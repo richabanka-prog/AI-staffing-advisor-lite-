@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const FilterSelectionContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.5rem;
   width: ${props => props.isCurrentLevel ? "20vw" : "14vw"};
   min-width: 12vw;
   padding-bottom: 0;
@@ -50,7 +50,7 @@ export const Option = styled.div`
   padding: 0.5rem 0.9rem;
   cursor: pointer;
   background-color: ${(props) => (props.isCurrentLevel &&
-    props.isSelected) ? "rgba(170, 178, 232, 0.50);" : (!props.isCurrentLevel && props.isSelected) ? "rgba(170, 178, 232, 0.20);" : "initial"};
+    props.isSelected) ? "rgba(170, 178, 232, 0.50);" : (!props.isCurrentLevel && props.isSelected) ? "#EFF3F8" : "initial"};
   border-radius: ${(props) => (props.isSelected ? "0.25rem" : "0")};
   text-overflow: ellipsis;
   -webkit-line-clamp: 1;

@@ -82,6 +82,10 @@ const AdvancedFilters = ({
     buildJobFilterPayload(searchParams, currentFilter, jobSearchText)
   );
 
+  const jobSuggestions = useMemo(() => {
+    return Array.from(new Set([...activeSuggestions, ...inactiveSuggestions]))
+  }, [activeSuggestions, inactiveSuggestions])
+
   const handleFilterSelection = (option) => {
     setCurrentFilter(option)
     toggleFilterSelection(false)
@@ -272,7 +276,7 @@ const AdvancedFilters = ({
             !MULTISELECT_FILTERS.find(item => item.name === currentFilter?.name)
               ?
               <AutocompleteSearch
-                suggestions={isJobFilter(currentFilter) ? [...activeSuggestions, ...inactiveSuggestions] : suggestions}
+                suggestions={isJobFilter(currentFilter) ? jobSuggestions : suggestions}
                 title={currentFilter?.name}
                 style={{ left: getPosition() }}
                 filters={EXTENDED_FILTERS}
