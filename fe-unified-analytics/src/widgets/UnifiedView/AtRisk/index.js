@@ -39,7 +39,7 @@ const TITLE_STYLE = {
   lineHeight: "30px",
 };
 
-const AtRisk = ({ data, config }) => {
+const AtRisk = ({ data, config, uiConfig }) => {
   const [selection, setSelection] = useState(null);
 
   console.log("data", data, config);

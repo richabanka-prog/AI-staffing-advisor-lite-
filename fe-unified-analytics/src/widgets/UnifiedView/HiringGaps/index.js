@@ -18,7 +18,7 @@ const TITLE_STYLE = {
   marginBottom: "2rem",
 };
 
-const HiringGaps = ({ data, config }) => {
+const HiringGaps = ({ data, config, uiConfig }) => {
   const [selection, setSelection] = useState(null);
 
   return (

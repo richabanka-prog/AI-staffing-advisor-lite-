@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-export const TableWidgetContainer = styled.div`
+export const SimpleTableWidgetContainer = styled.div`
   background: #ffffff;
   display: flex;
   flex-direction: column;

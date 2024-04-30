@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
 import {
   OutreachToApplyDetailsWidgetContainer,
@@ -11,13 +11,13 @@ import {
   StatsContainer,
   LabelText2,
   DescriptionText,
-  StatsWithIconContainer
-} from "./styles"
+  StatsWithIconContainer,
+} from "./styles";
 
-import Dropdown from '../../../components/common/Dropdown';
-import ProgressBar from '../../../components/common/ProgressBar';
-import Title from '../../../components/common/Title';
-import Icon from '../../../components/common/Icon';
+import Dropdown from "../../../components/common/Dropdown";
+import ProgressBar from "../../../components/common/ProgressBar";
+import Title from "../../../components/common/Title";
+import Icon from "../../../components/common/Icon";
 
 const STATS_DATA = [
   {
@@ -29,7 +29,7 @@ const STATS_DATA = [
     emailPercentage: "75%",
     emailValue: 150,
     phonePercetage: "25%",
-    phoneValue: 50
+    phoneValue: 50,
   },
   {
     label: "Open rate",
@@ -49,7 +49,7 @@ const STATS_DATA = [
     emailPercentage: "75%",
     emailValue: 150,
     phonePercetage: "25%",
-    phoneValue: 50
+    phoneValue: 50,
   },
   {
     label: "Unsubscribe rate",
@@ -60,34 +60,27 @@ const STATS_DATA = [
     emailPercentage: "75%",
     emailValue: 150,
     phonePercetage: "25%",
-    phoneValue: 50
-  }
-]
+    phoneValue: 50,
+  },
+];
 
-const OutreachToApplyDetailsWidget = ({
-  data,
-  config
-}) => {
-  const [selection, setSelection] = useState(null)
+const OutreachToApplyDetailsWidget = ({ data, config, uiConfig }) => {
+  const [selection, setSelection] = useState(null);
 
   return (
     <OutreachToApplyDetailsWidgetContainer>
       <Header>
-        {
-          !!config?.showTitle && <Title text={config?.title || ""} />
-        }
-        {
-          !!config?.optionSelection && (
-            <Dropdown
-              options={config?.options || []}
-              idKey="name"
-              valueKey="name"
-              selected={selection}
-              onChange={setSelection}
-              customOptionsContainerStyle={{ width: "100%" }}
-            />
-          )
-        }
+        {!!config?.showTitle && <Title text={config?.title || ""} />}
+        {!!config?.optionSelection && (
+          <Dropdown
+            options={config?.options || []}
+            idKey="name"
+            valueKey="name"
+            selected={selection}
+            onChange={setSelection}
+            customOptionsContainerStyle={{ width: "100%" }}
+          />
+        )}
       </Header>
       <ContentContainer>
         <LabelWithValueContainer>
@@ -95,32 +88,28 @@ const OutreachToApplyDetailsWidget = ({
           <ValueText>24</ValueText>
         </LabelWithValueContainer>
         <StatsGroupContainer>
-          {
-            STATS_DATA.map(item => (
-              <StatsContainer>
-                <LabelWithValueContainer vertical>
-                  <LabelText>{item.label}</LabelText>
-                  <ValueText>{item.value}</ValueText>
-                </LabelWithValueContainer>
-                <DescriptionText>{item.description}</DescriptionText>
-                <ProgressBar value={item.progress} color={item.color} />
+          {STATS_DATA.map((item) => (
+            <StatsContainer>
+              <LabelWithValueContainer vertical>
+                <LabelText>{item.label}</LabelText>
+                <ValueText>{item.value}</ValueText>
+              </LabelWithValueContainer>
+              <DescriptionText>{item.description}</DescriptionText>
+              <ProgressBar value={item.progress} color={item.color} />
+              <StatsWithIconContainer>
+                <Icon name="cpc" height="12" width="12" alt="email" />
+                <LabelText2>{item.emailPercentage}</LabelText2>
+                <LabelText2>{item.emailValue}</LabelText2>
+              </StatsWithIconContainer>
+              {!!item?.phonePercetage && (
                 <StatsWithIconContainer>
-                  <Icon name="cpc" height="12" width="12" alt="email" />
-                  <LabelText2>{item.emailPercentage}</LabelText2>
-                  <LabelText2>{item.emailValue}</LabelText2>
+                  <Icon name="cpa" height="12" width="12" alt="email" />
+                  <LabelText2>{item.phonePercetage}</LabelText2>
+                  <LabelText2>{item.phoneValue}</LabelText2>
                 </StatsWithIconContainer>
-                {
-                  !!item?.phonePercetage && (
-                    <StatsWithIconContainer>
-                      <Icon name="cpa" height="12" width="12" alt="email" />
-                      <LabelText2>{item.phonePercetage}</LabelText2>
-                      <LabelText2>{item.phoneValue}</LabelText2>
-                    </StatsWithIconContainer>
-                  )
-                }
-              </StatsContainer>
-            ))
-          }
+              )}
+            </StatsContainer>
+          ))}
         </StatsGroupContainer>
         <LabelWithValueContainer>
           <LabelText>Applied</LabelText>
@@ -129,6 +118,6 @@ const OutreachToApplyDetailsWidget = ({
       </ContentContainer>
     </OutreachToApplyDetailsWidgetContainer>
   );
-}
+};
 
 export default OutreachToApplyDetailsWidget;

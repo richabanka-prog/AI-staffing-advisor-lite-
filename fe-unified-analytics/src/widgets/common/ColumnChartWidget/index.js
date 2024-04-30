@@ -24,6 +24,7 @@ const LOCATIONS = [
 const ColumnChartWidget = ({
   config,
   data,
+  uiConfig
 }) => {
   const [selection, setSelection] = useState(null)
 

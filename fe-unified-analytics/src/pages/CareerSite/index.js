@@ -34,8 +34,7 @@ import TrafficAndReachWidget from '../../widgets/CareerSite/TrafficAndReachWidge
 import PieChartWithLegendsWidget from '../../widgets/common/PiechartWithLegendsWidget';
 import ColumnChartWidget from '../../widgets/common/ColumnChartWidget';
 import LineChartWithProgressStatsWidget from '../../widgets/common/LineChartWithProgressStatsWidget';
-import TableWidget from '../../widgets/common/TableWidget';
-import BreakdownByCampaignWidget from '../../widgets/CareerSite/BreadownByCampaignWidget';
+import TableWidget from '../../widgets/common/SimpleTableWidget';
 import StatWithColumnChartWidget from '../../widgets/common/StatWithColumnChartWidget';
 import SpendAndImpactWidget from '../../widgets/CareerSite/SpendAndImpactWidget';
 import FunnelWidget from '../../widgets/common/FunnelWidget';

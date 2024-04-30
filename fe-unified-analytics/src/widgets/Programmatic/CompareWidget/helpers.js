@@ -6,8 +6,8 @@ import { formatUAData, getCurrencyKey } from "../../../utils/helpers";
 import {
   CURRENCY_KEY_TO_SIGN_MAP,
   DEVICE_SIZES_PX,
-  UNITS_CONFIG,
 } from "../../../constants/AppConstants";
+import { UNITS_CONFIG } from "../../../constants/Units";
 
 const COLORS = [
   "#7681E8",

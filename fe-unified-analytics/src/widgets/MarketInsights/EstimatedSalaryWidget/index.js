@@ -11,7 +11,7 @@ import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
 
 HCBellcurve(Highcharts);
 
-const EstimatedSalaryWidget = ({ data, config }) => {
+const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
   const dataToParse = data[0];
 
   const category = "Trucking";

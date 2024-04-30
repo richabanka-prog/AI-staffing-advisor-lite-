@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { MarketInsightsContainer, Title, FiltersContainer } from "./styles";
 
 import Dropdown from "../../components/common/Dropdown";
-import TableWidget from "../../widgets/common/TableWidget";
+import TableWidget from "../../widgets/common/SimpleTableWidget";
 import PieChartWithLegendsWidget from "../../widgets/common/PiechartWithLegendsWidget";
 import StatWithLineChartWidget from "../../widgets/common/StatWithLineChartWidget";
 import SupplyDemandWidget from "../../widgets/MarketInsights/SupplyDemandWidget";

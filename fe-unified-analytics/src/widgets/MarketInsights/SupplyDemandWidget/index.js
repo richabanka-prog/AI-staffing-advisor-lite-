@@ -15,7 +15,7 @@ import Title from "../../../components/common/Title";
 import Stat from "./Stat";
 import { constructChartOptions } from "./helpers";
 
-const SupplyDemandWidget = ({ data, config }) => {
+const SupplyDemandWidget = ({ data, config, uiConfig }) => {
   const [isRatioChecked, toggleRatio] = useState(false);
 
   const chartOptions = useMemo(() => {

@@ -78,7 +78,7 @@ const METRIC_STATS = [
   },
 ];
 
-const EmployerBranding = ({ data, config }) => {
+const EmployerBranding = ({ data, config, uiConfig }) => {
   const [selection, setSelection] = useState(null);
 
   const applicationDonutOptions = useMemo(() => {

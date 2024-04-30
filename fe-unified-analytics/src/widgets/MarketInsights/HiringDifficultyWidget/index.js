@@ -6,7 +6,7 @@ import Title from "../../../components/common/Title";
 import HorizontalBreakupChart from "../../../components/common/HorizontalBreakupChart";
 import { getHiringDifficultyScoreBreakup } from "./helpers";
 
-const HiringDifficultyWidget = ({ data, config }) => {
+const HiringDifficultyWidget = ({ data, config, uiConfig }) => {
   const hiringDifficultyScoreBreakup = getHiringDifficultyScoreBreakup(
     data,
     config

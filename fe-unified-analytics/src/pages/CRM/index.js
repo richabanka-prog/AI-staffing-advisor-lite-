@@ -5,7 +5,7 @@ import {
 } from "./styles"
 
 import Subheader from '../../components/Subheader';
-import TableWidget from '../../widgets/common/TableWidget';
+import TableWidget from '../../widgets/common/SimpleTableWidget';
 import { CAMPAIGN_BREAKDOWN_CONFIG, CAMPAIGN_BREAKDOWN_DATA } from '../../constants/configs/CRM/CampaignBreakdown';
 import FunnelWidget from '../../widgets/common/FunnelWidget';
 import { APPLY_TO_HIRE_FUNNEL_CONFIG, APPLY_TO_HIRE_FUNNEL_DATA } from '../../constants/configs/CRM/ApplytoHireFunnel';

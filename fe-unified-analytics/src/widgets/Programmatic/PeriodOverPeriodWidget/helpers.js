@@ -11,7 +11,8 @@ import {
   getCurrencyKey,
   formatUAData,
 } from "../../../utils/helpers";
-import { CURRENCY_KEY_TO_SIGN_MAP, DATE_OPTIONS, DEVICE_SIZES_PX, UNITS_CONFIG } from "../../../constants/AppConstants";
+import { CURRENCY_KEY_TO_SIGN_MAP, DATE_OPTIONS, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { UNITS_CONFIG } from "../../../constants/Units";
 
 const getDateRangeString = (label, dateFilterString) => {
   const [d1, d2] = dateFilterString.split(" to ");

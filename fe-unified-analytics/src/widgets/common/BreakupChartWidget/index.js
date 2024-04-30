@@ -8,7 +8,7 @@ import { parseData } from "./helpers";
 
 const LEGENDS = ["0%", "100%"];
 
-const BreakupChartWidget = ({ data, config }) => {
+const BreakupChartWidget = ({ data, config, uiConfig }) => {
   const breakupData = parseData(data, config);
 
   return (

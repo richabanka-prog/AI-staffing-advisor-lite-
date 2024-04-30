@@ -6,7 +6,8 @@ import {
   getFormattedDate
 } from "../../../utils/helpers";
 import ChartTooltip from "../../../components/common/ChartTooltip";
-import { CURRENCY_KEY_TO_SIGN_MAP, DEVICE_SIZES_PX, UNITS_CONFIG } from "../../../constants/AppConstants";
+import { CURRENCY_KEY_TO_SIGN_MAP, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { UNITS_CONFIG } from "../../../constants/Units";
 
 const colors = ["#5C6BC080", "#7FC48580", "#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
 

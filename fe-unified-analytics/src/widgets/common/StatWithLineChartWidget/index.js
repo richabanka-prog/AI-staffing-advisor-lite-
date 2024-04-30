@@ -15,7 +15,7 @@ import Title from "../../../components/common/Title";
 
 import { constructChart } from "./helpers";
 
-const StatWithLineChartWidget = ({ data, config }) => {
+const StatWithLineChartWidget = ({ data, config, uiConfig }) => {
   const getCurrencyKey = () => {
     if (!data || data.length == 0) {
       return "";
@@ -31,7 +31,6 @@ const StatWithLineChartWidget = ({ data, config }) => {
     if (!data?.length || !config) return "";
     return data.at(-1)[config.statTargetKey][[config.statValueKey]];
   })();
-
 
   return (
     <StatWithLineChartWidgetContainer>

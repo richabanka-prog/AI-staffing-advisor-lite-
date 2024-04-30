@@ -12,7 +12,8 @@ const INFO_TEXT = "These are lifetime metrics and will not be impact with date s
 
 const BreakdownByCampaignWidget = ({
   data,
-  config
+  config,
+  uiConfig
 }) => {
   const [selection, setSelection] = useState(null)
 

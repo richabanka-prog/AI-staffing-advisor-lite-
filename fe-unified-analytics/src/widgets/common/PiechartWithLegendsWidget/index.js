@@ -16,7 +16,7 @@ import Chart from "../../../components/common/Chart";
 
 import { constructChartDataAndLegends, parseData } from "./helpers";
 
-const PieChartWithLegendsWidget = ({ config, data }) => {
+const PieChartWithLegendsWidget = ({ config, data, uiConfig }) => {
   const chartOptions = useMemo(() => {
     const parsedData = parseData(data, config);
     return constructChartDataAndLegends(parsedData);

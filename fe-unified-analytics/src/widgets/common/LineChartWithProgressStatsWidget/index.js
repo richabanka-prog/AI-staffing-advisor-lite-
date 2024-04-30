@@ -36,7 +36,7 @@ export const PROGRESS_BAR_DATA = [
   },
 ];
 
-const LineChartWithProgressStatsWidget = ({ data, config }) => {
+const LineChartWithProgressStatsWidget = ({ data, config, uiConfig }) => {
   const chartOptions = useMemo(() => {
     return constructChart(data, config);
   }, [data, config]);
