@@ -545,7 +545,6 @@ const Reports = ({
     if (!!prev?.selectedTab && (selectedTab !== prev?.selectedTab || !params[LOOKER_FILTER_KEYS.FILTER_ID])) {
       setAdvancedFilters([])
       const globalFilters = getLookerFiltersFromParams({ filters: params, type: selectedTab })
-      console.log({ globalFilters })
       setLookFilters(globalFilters)
     }
     if (!!views?.length) {
@@ -730,7 +729,7 @@ const Reports = ({
                             type="submit"
                             className="Report__button"
                             onClick={() => {
-                              if (opt.name == SCHEDULE_DOWNLOAD_OPTIONS[0].name) {
+                              if (opt.name === SCHEDULE_DOWNLOAD_OPTIONS[0].name) {
                                 handleReportDownload()
                               }
                               setScheduleDownloadOption(opt)

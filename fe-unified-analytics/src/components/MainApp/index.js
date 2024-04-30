@@ -731,7 +731,7 @@ function MainApp() {
         if (!!advancedFilters?.length && !!advancedFilterOptions?.length) {
           const advFiltersApplied = advancedFilters.map(item => ({ ...advancedFilterOptions.find(opt => opt.name === item.key), value: item.value }))
           const isSame = (advFiltersApplied?.length === advFiltersInFilter?.length) && advFiltersInFilter.every(item => {
-            const [key, value] = Object.entries(item)[0]
+            const [key] = Object.entries(item)[0]
             const entry = advFiltersApplied.find(i => i.filter === key)
             if (!!entry) {
               const expr = toFilterExpression(item, advancedFilterOptions)
@@ -739,7 +739,7 @@ function MainApp() {
             }
             return false
           })
-          setViewMode(isSame ? "" : "update")
+          setViewMode(vm => isSame ? vm : "update")
         } else {
           setViewMode("update")
         }

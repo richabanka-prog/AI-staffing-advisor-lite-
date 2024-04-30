@@ -15,6 +15,10 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
+
+  img {
+    cursor: pointer;
+  }
 `
 export const Title = styled.h3`
   font-size: 1.2rem;

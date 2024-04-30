@@ -28,7 +28,7 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../constants/AppConstants";
 import { searchHierarchyData } from "../../utils/helpers";
-import { hasNavFiltersChanged } from "../MainApp/helpers"
+import { hasFilterLevelChanged } from "../MainApp/helpers"
 import useDebounce from "../../utils/useDebounce";
 import Mixpanel from "../../services/MixPanel";
 import FilterChangeModal from "./FilterChangeModal";
@@ -88,7 +88,7 @@ const NavBarFilter = ({
         ...navFilters,
       };
 
-      const hasLevelChanged = hasNavFiltersChanged(params, navFilters)
+      const hasLevelChanged = hasFilterLevelChanged(params, navFilters)
       if (hasLevelChanged && !!params[LOOKER_FILTER_KEYS.FILTER_ID] && !forceSubmit) {
         toggleFilterChangeModal(true)
         return
