@@ -56,10 +56,10 @@ export const getEntityCount = (payload, pageType) => {
   );
 };
 
-export const getReportsMetrics = (payload) => {
+export const getLookerData = (payload) => {
   return lookerApiClient.post("queries/run/json", payload, {
     headers: {
-      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+      Authorization: `Bearer BQQJ53QNy3T3fRkDDF9sJcpdKjPctTdbNv2Y9zzq`
     },
   });
 };
@@ -84,14 +84,6 @@ export const getSuggestions = (model, field, params) => {
   );
 };
 
-export const getReportsData = (payload) => {
-  return lookerApiClient.post("queries/run/json", payload, {
-    headers: {
-      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
-    },
-  });
-};
-
 export const getReportsQuery = (payload) => {
   return lookerApiClient.post("queries", payload, {
     headers: {
@@ -107,14 +99,6 @@ export const getCIFFields = (clientId) => {
     },
   });
 }
-
-export const getSuggestionsFromQuery = (payload) => {
-  return lookerApiClient.post("queries/run/json", payload, {
-    headers: {
-      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
-    },
-  });
-};
 
 export const getActiveJobsSuggestions = (params) => {
   return jobsClient.get("jobs/job-type-ahead", {
