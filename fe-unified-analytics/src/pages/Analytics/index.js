@@ -28,8 +28,9 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
   EXCHANGE_VISIBILITY,
 } from "../../constants/AppConstants";
-import { parseFilterExpressions } from "../../utils/helpers";
+import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
 import Mixpanel from "../../services/MixPanel";
+import { getAdvancedFiltersFromFilters } from "./helpers";
 
 function Analytics({
   embedURL,
@@ -84,7 +85,6 @@ function Analytics({
   }, [localWidgetFilters, advancedFilters, advancedFilterOptions]);
 
   const handleFilterSelection = (filters) => {
-    console.log("filter selection", { filters });
     setAdvancedFilters(filters);
   };
 
@@ -122,6 +122,7 @@ function Analytics({
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+        [LOOKER_FILTER_KEYS.FILTER_ID]: filterId,
         Date: date,
       } = lookerFilter;
       if (date) {
@@ -132,18 +133,26 @@ function Analytics({
       } else {
         setSelectedDate(null);
       }
+      let doesFilterHaveAdvancedFilters = false
+      if (!!filterId) {
+        const advancedFilters = getAdvancedFiltersFromFilters(filterId, views)
+        if (!!advancedFilters?.length) {
+          doesFilterHaveAdvancedFilters = true
+        }
+      }
       const prev = prevFilters.current;
-      const shouldClear =
+      const shouldClear = (doesFilterHaveAdvancedFilters) ? false : (
         agencyId !== prev?.agencyId ||
         clientId !== prev?.clientId ||
         campaignId !== prev?.campaignId ||
-        jobGroupId !== prev?.jobgroupId;
+        jobGroupId !== prev?.jobgroupId
+      )
       if (shouldClear) {
         setAdvancedFilters([]);
       }
       prevFilters.current = lookerFilter;
     }
-  }, [lookerFilter]);
+  }, [lookerFilter, views, setAdvancedFilters]);
 
   useEffect(() => {
     if (viewMoreDb) {
@@ -202,7 +211,20 @@ function Analytics({
     }
   }, [
     hierarchyData,
-  ]);
+  ])
+
+  useEffect(() => {
+    const params = Object.fromEntries([...searchParams])
+    const filterId = params[LOOKER_FILTER_KEYS.FILTER_ID]
+    if (!!filterId && !!views?.length) {
+      const advancedFilters = getAdvancedFiltersFromFilters(filterId, views)
+      if (!!advancedFilters?.length) {
+        const parsed = advancedFilters.map(item => toFilterExpression(item, advancedFilterOptions)).filter(Boolean)
+        setAdvancedFilters(parsed)
+      }
+    }
+  }, [searchParams, views, advancedFilterOptions])
+
   if (!embedURL) return null;
 
   return (
@@ -226,6 +248,8 @@ function Analytics({
           views={views}
           onDateChange={onDateChange}
           datePickerDisabled={isDbLoading}
+          advancedFilters={advancedFilters}
+          advancedFilterOptions={advancedFilterOptions}
         />
       )}
       {isCurrentDashboardUADashboard && (

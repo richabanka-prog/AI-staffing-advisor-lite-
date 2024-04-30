@@ -63,7 +63,7 @@ export const AnalyticsContainer = styled.div`
     }
 
     .AdvancedFilters_Main {
-      padding: 0.2rem 2.3rem;
+      padding: 0.2rem 1.3rem;
     }
   }
 `;

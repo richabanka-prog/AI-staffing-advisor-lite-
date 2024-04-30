@@ -15,6 +15,7 @@ export const Text = styled.span`
   font-size: 0.9rem;
   font-weight: ${props => props.bold ? "600" : "400"};
   color: #374151;
+  white-space: nowrap;
 `
 export const RemoveContainer = styled.div`
   position: absolute;
