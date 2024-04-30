@@ -41,6 +41,7 @@ import {
   hasFilterLevelChanged,
   doesFilterIdExist,
   doesDefaultFilterExist,
+  hasFiltersChangedInSavedFilter
 } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
@@ -724,13 +725,15 @@ function MainApp() {
   };
 
   const onAdvancedFilterChange = (advancedFilters, advancedFilterOptions) => {
-    const filterId = Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID];
+    const params = Object.fromEntries([...searchParams])
+    const filterId = params[LOOKER_FILTER_KEYS.FILTER_ID];
+    const hasGlobalFiltersChanged = hasFiltersChangedInSavedFilter(filterId, filters, params)
     if (!!filterId) {
       const advFiltersInFilter = getAdvancedFiltersFromFilters(filterId, filters)
       if (!!advFiltersInFilter?.length) {
         if (!!advancedFilters?.length && !!advancedFilterOptions?.length) {
           const advFiltersApplied = advancedFilters.map(item => ({ ...advancedFilterOptions.find(opt => opt.name === item.key), value: item.value }))
-          const isSame = (advFiltersApplied?.length === advFiltersInFilter?.length) && advFiltersInFilter.every(item => {
+          const isAdvancedFiltersSame = (advFiltersApplied?.length === advFiltersInFilter?.length) && advFiltersInFilter.every(item => {
             const [key] = Object.entries(item)[0]
             const entry = advFiltersApplied.find(i => i.filter === key)
             if (!!entry) {
@@ -739,18 +742,21 @@ function MainApp() {
             }
             return false
           })
-          setViewMode(vm => isSame ? vm : "update")
+          const isSame = isAdvancedFiltersSame && !hasGlobalFiltersChanged
+          setViewMode(isSame ? "" : "update")
         } else {
           setViewMode("update")
         }
       } else if (!!advancedFilters?.length) {
         setViewMode("update")
-      }
-      else {
+      } else if (hasGlobalFiltersChanged) {
+        setViewMode("update")
+      } else {
         setViewMode("")
       }
     }
   }
+  console.log({ viewMode })
 
   return (
     <MainAppContainer>

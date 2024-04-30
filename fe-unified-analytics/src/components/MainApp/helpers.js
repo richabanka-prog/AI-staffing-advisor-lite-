@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants"
+import { LOOKER_FILTER_INITIAL_VALUES, LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants"
 import { REPORTS_TABS, UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants";
 import { getFiltersFromQueryString } from "../../utils/helpers";
 
@@ -143,12 +143,16 @@ export const hasFilterBeenChangedOrApplied = (prev, current) => {
 }
 
 export const hasNavFiltersChanged = (prev, current) => {
-  return !!current?.[LOOKER_FILTER_KEYS.AGENCY_ID] &&
-    ((prev?.[LOOKER_FILTER_KEYS.AGENCY_ID] !== current?.[LOOKER_FILTER_KEYS.AGENCY_ID]) ||
-      (prev?.[LOOKER_FILTER_KEYS.CLIENT_ID] !== current?.[LOOKER_FILTER_KEYS.CLIENT_ID]) ||
-      (prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] !== current?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) ||
-      (prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] !== current?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) &&
-      (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+  const prevFull = { ...LOOKER_FILTER_INITIAL_VALUES, ...prev }
+  const currentFull = { ...LOOKER_FILTER_INITIAL_VALUES, ...current }
+  return !!currentFull?.[LOOKER_FILTER_KEYS.AGENCY_ID] &&
+    (
+      (prevFull?.[LOOKER_FILTER_KEYS.AGENCY_ID] !== currentFull?.[LOOKER_FILTER_KEYS.AGENCY_ID]) ||
+      (prevFull?.[LOOKER_FILTER_KEYS.CLIENT_ID] !== currentFull?.[LOOKER_FILTER_KEYS.CLIENT_ID]) ||
+      (prevFull?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] !== currentFull?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) ||
+      (prevFull?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] !== currentFull?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID])
+    )
+  // (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
 }
 
 export const hasGlobalFiltersChanged = (prev, current) => {
@@ -167,6 +171,16 @@ export const hasFilterLevelChanged = (prev, current) => {
   const prevChangeCount = GLOBAL_FILTERS.findIndex(item => !prev[item])
   const currentChangeCount = GLOBAL_FILTERS.findIndex(item => !current[item])
   return prevChangeCount !== currentChangeCount
+}
+
+export const hasFiltersChangedInSavedFilter = (filterId, filters, params) => {
+  const filter = filters?.find(item => item?.filterId === filterId)
+  const filterMap = getFiltersFromQueryString(filter?.value)
+  if (!!filterMap) {
+    const hasChanged = hasNavFiltersChanged(filterMap, params)
+    return hasChanged
+  }
+  return false
 }
 
 export const searchFiltersForParams = (filters, params, type = "dashboard") => {
