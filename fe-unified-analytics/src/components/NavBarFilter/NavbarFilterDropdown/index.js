@@ -72,7 +72,7 @@ const NavbarFilterDropdown = ({
   }, [])
 
   useEffect(() => {
-    toggleSearching(searchValue?.length > 1)
+    toggleSearching(searchValue?.length > 0)
   }, [searchValue])
 
   useOnClickOutside(navbarRef, () => {
