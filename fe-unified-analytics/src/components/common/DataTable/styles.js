@@ -9,7 +9,7 @@ export const TableContainer = styled.div`
   table,
   .divTable {
     min-width: 100%;
-    border-collapse: separate;
+    border-collapse: collapse;
     border-spacing: 0;
     background-color: #FFFFFF;
     border: 1px solid #E8E8E8;

@@ -1,0 +1,24 @@
+export const getHiringDifficultyScoreBreakup = (data, config) => {
+  const dataToParse = data[0];
+
+  const scoreBreakup = Array(4).fill("");
+
+  const hiringDifficultyScore =
+    dataToParse[config.hiringDifficultyScoreTargetKey][
+      config.hiringDifficultyScoreValueKey
+    ];
+  const hiringDifficultyIndex = config.hiringDifficultyScoreMap.findIndex(
+    (score) => score > hiringDifficultyScore
+  );
+
+  scoreBreakup[hiringDifficultyIndex] = {
+    label:
+      dataToParse[config.hiringDifficultyLabelTargetKey][
+        config.hiringDifficultyLabelValueKey
+      ],
+    value: hiringDifficultyScore,
+    removePercentage: true,
+  };
+
+  return scoreBreakup;
+};

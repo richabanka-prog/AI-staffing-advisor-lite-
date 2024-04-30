@@ -1,0 +1,105 @@
+import React, { useMemo, useState } from "react";
+
+import {
+  SupplyDemandWidgetContainer,
+  Header,
+  ContentContainer,
+  StatsContainer,
+  ChartContainer,
+  Label,
+} from "./styles";
+
+import Chart from "../../../components/common/Chart";
+import Title from "../../../components/common/Title";
+
+import Stat from "./Stat";
+import { constructChartOptions } from "./helpers";
+
+const SupplyDemandWidget = ({ data, config, uiConfig }) => {
+  const [isRatioChecked, toggleRatio] = useState(false);
+
+  const chartOptions = useMemo(() => {
+    return constructChartOptions(data, config, isRatioChecked);
+  }, [data, config, isRatioChecked]);
+
+  const currentMonthDemand =
+    data.length &&
+    Math.floor(data.at(-1)[config.demandTargetKey][config.demandValueKey]);
+  const currentMonthSupply =
+    data.length &&
+    Math.floor(data.at(-1)[config.supplyTargetKey][config.supplyValueKey]);
+
+  const previousMonthDemand =
+    data.length > 1 &&
+    Math.floor(data.at(-2)[config.demandTargetKey][config.demandValueKey]);
+  const previousMonthSupply =
+    data.length > 1 &&
+    Math.floor(data.at(-2)[config.supplyTargetKey][config.supplyValueKey]);
+
+  const getDescription = (previousMonthValue, currentMonthValue) => {
+    const percentage = Math.floor(
+      ((currentMonthValue - previousMonthValue) / previousMonthValue) * 100
+    );
+
+    if (percentage >= 0) {
+      return `${percentage}% up from last month`;
+    }
+
+    return `${percentage}% down from last month`;
+  };
+
+  return (
+    <SupplyDemandWidgetContainer>
+      <Header>
+        {config?.showTitle && <Title text={config?.title || ""} />}
+      </Header>
+      <ContentContainer>
+        <StatsContainer>
+          <Stat
+            icon="demand"
+            title="Supply"
+            count={currentMonthSupply}
+            label="Profiles"
+            diffIcon={
+              currentMonthSupply >= previousMonthSupply ? "greenUp" : "redDown"
+            }
+            description={getDescription(
+              previousMonthSupply,
+              currentMonthSupply
+              )}
+              />
+          <Stat
+            icon="peopleGroup"
+            title="Demand"
+            count={currentMonthDemand}
+            label="Job postings"
+            diffIcon={
+              currentMonthDemand >= previousMonthDemand ? "greenUp" : "redDown"
+            }
+            bgColor="#64B5F6"
+            description={getDescription(
+              previousMonthDemand,
+              currentMonthDemand
+            )}
+          />
+        </StatsContainer>
+        <ChartContainer>
+          {!!config?.plotRatio && !!chartOptions && !!data?.length && (
+            <Label>
+              <input
+                type="checkbox"
+                onChange={(e) => {
+                  toggleRatio(e.target.checked);
+                }}
+              />
+              Plot Supply/Demand ratio
+            </Label>
+          )}
+          {!!chartOptions && <Chart options={chartOptions} />}
+        </ChartContainer>
+      </ContentContainer>
+    </SupplyDemandWidgetContainer>
+  );
+};
+
+export default SupplyDemandWidget;

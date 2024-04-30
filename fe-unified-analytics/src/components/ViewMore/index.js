@@ -12,15 +12,17 @@ import {
   DropdownButtonTitle,
 } from "./styles";
 
-import { Icon, Loader } from "../common";
-import FilterWidget from "../../widgets/FilterWidget";
+import Icon from "../common/Icon";
+import Loader from "../common/Loader";
+
+import FilterWidget from "../../widgets/Programmatic/FilterWidget";
 import JobCompare from "../JobCompare";
 
 import {
   LOOKER_FILTER_KEYS,
-  HIRING_FUNNEL_CONFIG_HOME,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../constants/AppConstants";
+import { HIRING_FUNNEL_CONFIG_HOME } from "../../constants/configs/Programmatic/HiringFunnel";
 
 import { parseFilterExpressions } from "../../utils/helpers";
 import { fetchReportsMetrics as fetchFilterData } from "../../helpers/commonHelper";

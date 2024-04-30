@@ -3,7 +3,7 @@ import { Navigate, Route, Routes, useSearchParams } from "react-router-dom";
 
 import { MainContentContainer } from "./styles";
 
-import Analytics from "../../pages/Analytics";
+import Programmatic from "../../pages/Programmatic";
 import JobQuality from "../../pages/JobQuality"
 import ViewMoreFullPage from "../ViewMoreFullPage";
 
@@ -170,7 +170,7 @@ function MainContent({
           path="/"
           exact
           element={
-            <Analytics
+            <Programmatic
               embedURL={embedURL}
               lookerFilter={lookerFilter}
               localWidgetFilters={localWidgetFilters}

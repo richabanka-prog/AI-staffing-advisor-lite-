@@ -216,7 +216,7 @@ const AdvancedFilters = ({
   ) || [];
 
   const scrollToBottomAutoComplete = () => {
-    const analyticsContainerElem = document.getElementsByClassName('AnalyticsContainer')[0];
+    const analyticsContainerElem = document.getElementsByClassName('ProgrammaticContainer')[0];
     if (analyticsContainerElem) {
       analyticsContainerElem.scrollIntoView({ behavior: "smooth", block: "end", inline: "nearest" })
     }

@@ -62,8 +62,14 @@ import { useFetchFilters } from "../../api/filters";
 import { filterApiUtil } from "../NavBar/helpers";
 import Mixpanel from "../../services/MixPanel";
 import mixpanel from "mixpanel-browser";
-import { getAdvancedFiltersFromFilters } from "../../pages/Analytics/helpers";
+import { getAdvancedFiltersFromFilters } from "../../pages/Programmatic/helpers";
 import { toFilterExpression } from "../../utils/helpers"
+import { getUserAndOtherAttributes } from "../../utils/helpers";
+import { CAREER_SITE_ROUTE, CRM_ROUTE_IDENTIFIER, MARKET_INSIGHTS_ROUTE, UNIFIED_VIEW_ROUTE } from "../../constants/AppRoutes";
+import MarketInsights from "../../pages/MarketInsights";
+import CareerSite from "../../pages/CareerSite";
+import CRM from "../../pages/CRM";
+import UnifiedView from "../../pages/UnifiedView";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -788,6 +794,43 @@ function MainApp() {
               lookerFilter={lookerFilter}
               onAdvancedFilterChange={onAdvancedFilterChange}
             />} />
+            {/* <Route
+              path={MARKET_INSIGHTS_ROUTE}
+              element={
+                <MarketInsights
+                  username={username}
+                  hierarchyData={hierarchyData}
+                  viewMode={viewMode}
+                  views={filters}
+                  dashboards={dashboards}
+                  lookerFilter={lookerFilter}
+                />
+              }
+            /> */}
+            {/* <Route path={CAREER_SITE_ROUTE} element={<CareerSite
+              username={username}
+              hierarchyData={hierarchyData}
+              viewMode={viewMode}
+              views={filters}
+              dashboards={dashboards}
+            />}
+            />
+            <Route path={CRM_ROUTE_IDENTIFIER} element={<CRM
+              username={username}
+              hierarchyData={hierarchyData}
+              viewMode={viewMode}
+              views={filters}
+              dashboards={dashboards}
+            />}
+            />
+            <Route path={UNIFIED_VIEW_ROUTE} element={<UnifiedView
+              username={username}
+              hierarchyData={hierarchyData}
+              viewMode={viewMode}
+              views={filters}
+              dashboards={dashboards}
+            />}
+            /> */}
             <Route path="/error" element={
               <ErrorPage />
             } />

@@ -12,9 +12,9 @@ import {
 } from "./styles";
 
 import NavButton from "../common/NavButton";
+import Icon from "../common/Icon";
 
-import { REPORTS_ROUTE } from "../../constants/AppRoutes";
-import { Icon } from "../common";
+import { CAREER_SITE_ROUTE, CAREER_SITE_ROUTE_IDENTIFIER, CRM_ROUTE, CRM_ROUTE_IDENTIFIER, MARKET_INSIGHTS_ROUTE, MARKET_INSIGHTS_ROUTE_IDENTIFIER, REPORTS_ROUTE, UNIFIED_VIEW_ROUTE, UNIFIED_VIEW_ROUTE_IDENTIFIER } from "../../constants/AppRoutes";
 
 const Sidebar = ({ dashboardList, updateDashboard }) => {
   const location = useLocation();
@@ -112,6 +112,54 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
           onClick={() => { }}
         />
       </Link>
+      {/* <Link
+        to={{ pathname: MARKET_INSIGHTS_ROUTE, search: queryParams }}
+        style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}
+      >
+        <NavButton
+          img="report"
+          activeImg="report-active-v1"
+          title="Market insights"
+          active={location.pathname.includes(MARKET_INSIGHTS_ROUTE_IDENTIFIER)}
+          onClick={() => { }}
+        />
+      </Link>
+      <Link
+        to={{ pathname: CAREER_SITE_ROUTE, search: queryParams }}
+        style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}
+      >
+        <NavButton
+          img="report"
+          activeImg="report-active-v1"
+          title="Career site"
+          active={location.pathname.includes(CAREER_SITE_ROUTE_IDENTIFIER)}
+          onClick={() => { }}
+        />
+      </Link>
+      <Link
+        to={{ pathname: CRM_ROUTE, search: queryParams }}
+        style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}
+      >
+        <NavButton
+          img="report"
+          activeImg="report-active-v1"
+          title="CRM"
+          active={location.pathname.includes(CRM_ROUTE_IDENTIFIER)}
+          onClick={() => { }}
+        />
+      </Link>
+      <Link
+        to={{ pathname: UNIFIED_VIEW_ROUTE, search: queryParams }}
+        style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}
+      >
+        <NavButton
+          img="report"
+          activeImg="report-active-v1"
+          title="Unified View"
+          active={location.pathname.includes(UNIFIED_VIEW_ROUTE_IDENTIFIER)}
+          onClick={() => { }}
+        />
+      </Link> */}
     </SidebarContainer>
   );
 };
