@@ -532,7 +532,7 @@ const Reports = ({
 
   useEffect(() => {
     if (!selectedTab) return
-    const params = Object.fromEntries([...searchParams]);
+    const params = Object.fromEntries([...searchParams])
     const hasSelectedTabBeenUpdated = (() => {
       const tab = REPORTS_TABS.find(item => item.title === selectedTab)
       if (!window.location.href.includes(tab.redirect)) return false
@@ -544,8 +544,10 @@ const Reports = ({
     const prev = prevFilters.current;
     if (!!prev?.selectedTab && (selectedTab !== prev?.selectedTab || !params[LOOKER_FILTER_KEYS.FILTER_ID])) {
       setAdvancedFilters([])
+      const globalFilters = getLookerFiltersFromParams({ filters: params, type: selectedTab })
+      console.log({ globalFilters })
+      setLookFilters(globalFilters)
     }
-
     if (!!views?.length) {
       let doesFilterHaveAdvancedFilters = false
       const filterId = params[LOOKER_FILTER_KEYS.FILTER_ID]
