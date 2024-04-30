@@ -15,12 +15,6 @@ export const SubheaderContainer = styled.div`
     padding: 0.5rem 1rem 1rem;
   }
 
-  .SaveFilterModal {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
   .Schedule_button {
     padding: 0.8rem;
   }

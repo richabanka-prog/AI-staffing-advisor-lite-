@@ -58,7 +58,8 @@ export const JOB_PERFORMANCE_GLOBAL_FILTERS = {
   JOB_GROUP_ID: `${JOB_PERFORMANCE_VIEW}.job_group_id`,
   CURRENCY_RATE: `${JOB_PERFORMANCE_VIEW}.currency_rate`,
   DATE: `${JOB_PERFORMANCE_VIEW}.event_published_date`,
-  EXCHANGE_VISIBILITY: `${JOB_PERFORMANCE_VIEW}.exchange_visibility`
+  EXCHANGE_VISIBILITY: `${JOB_PERFORMANCE_VIEW}.exchange_visibility`,
+
 }
 
 export const JOB_SPONSORSHIP_GLOBAL_FILTERS = {
@@ -66,7 +67,7 @@ export const JOB_SPONSORSHIP_GLOBAL_FILTERS = {
   CLIENT_ID: `${JOB_SPONSORSHIP_VIEW}.client_id`,
   CAMPAIGN_ID: `${JOB_SPONSORSHIP_VIEW}.campaign_id`,
   JOB_GROUP_ID: `${JOB_SPONSORSHIP_VIEW}.job_group_id`,
-  DATE: `${JOB_SPONSORSHIP_VIEW}.date_filter`
+  DATE: `${JOB_SPONSORSHIP_VIEW}.date_filter`,
 }
 
 export const EVENT_GLOBAL_FILTERS = {

@@ -233,6 +233,61 @@ export const parseFilterExpressions = ({ key, matcher, value }, filterKeyMap, pa
   }
 }
 
+export const toFilterExpression = (filter, filterKeyMap, parseKey = "filter") => {
+  if (!filter || !filterKeyMap?.length) return null
+
+  const [key, value] = Object.entries(filter)[0]
+  const option = filterKeyMap.find(item => item[parseKey] === key)
+  if (!!option) {
+    // is not
+    if (value.startsWith("-") && !value.endsWith("-")) {
+      return {
+        key: option.name,
+        matcher: "is not",
+        value: value.slice(1)
+      }
+    }
+    // contains
+    if (value.startsWith("%") && value.endsWith("%")) {
+      return {
+        key: option.name,
+        matcher: "contains",
+        value: value.slice(1, value.length - 1)
+      }
+    }
+    // doesn't contain
+    if (value.startsWith("-%") && value.endsWith("%")) {
+      return {
+        key: option.name,
+        matcher: `doesn't contain`,
+        value: value.slice(2, value.length - 1)
+      }
+    }
+    // starts With
+    if (value.endsWith("%")) {
+      return {
+        key: option.name,
+        matcher: `starts with`,
+        value: value.slice(0, value.length - 1)
+      }
+    }
+    // ends With
+    if (value.startsWith("%")) {
+      return {
+        key: option.name,
+        matcher: `ends with`,
+        value: value.slice(1)
+      }
+    }
+    return {
+      key: option.name,
+      matcher: "is",
+      value: value
+    }
+  }
+  return null
+}
+
 export const withTracing = (operation, payload) => {
   const apiCallSpan = Sentry.startInactiveSpan({
     name: "Looker API call",
@@ -318,7 +373,7 @@ export const getReadableCronDescription = (expr) => {
 }
 
 export const searchHierarchyData = (hierarchy, filters) => {
-  const {
+  let {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
     [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
@@ -352,6 +407,7 @@ export const searchHierarchyData = (hierarchy, filters) => {
           }
         }
         for (const campaign of client.campaigns) {
+          campaignId = decodeURIComponent(campaignId)
           if (!!campaignId && campaign.id !== campaignId) continue
           if (!jobgroupId) {
             return {
@@ -368,6 +424,7 @@ export const searchHierarchyData = (hierarchy, filters) => {
             }
           }
           for (const jobGroup of campaign.jobGroups) {
+            jobgroupId = decodeURIComponent(jobgroupId)
             if (!!jobgroupId && jobGroup.id !== jobgroupId) continue
             return {
               id: {

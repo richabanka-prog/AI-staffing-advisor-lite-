@@ -69,7 +69,7 @@ const JobSponsorshipReport = ({
         sortingFn: "alphanumeric",
       })),
     ];
-  }, []);
+  }, [columnSelections]);
 
   useEffect(() => {
     window.dataLayer.push({

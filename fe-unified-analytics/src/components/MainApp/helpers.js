@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants"
+import { LOOKER_FILTER_INITIAL_VALUES, LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants"
 import { REPORTS_TABS, UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants";
 import { getFiltersFromQueryString } from "../../utils/helpers";
 
@@ -114,6 +114,17 @@ export const doesDefaultFilterExist = (filters, location) => {
   return viewsToSearch.find(item => !!item.isDefault)
 }
 
+export const doesFilterIdExist = (filters, filterId, location) => {
+  const reports = REPORTS_TABS.map(item => item.title)
+  const analyticsViews = filters.filter(item => !reports.includes(item.dashboardId))
+  const reportsViews = filters.filter(item => reports.includes(item.dashboardId))
+  const isReport = location.pathname.includes("report")
+  if (!isReport) return !!analyticsViews?.find(item => item.filterId === filterId)
+  const reportTab = REPORTS_TABS.find(item => location.pathname.includes(item.redirect))
+  if (!reportTab) return false
+  return !!reportsViews?.find(item => item.filterId === filterId && item.dashboardId === reportTab.title)
+}
+
 export const doesFilterExistForParams = (filters, params, location) => {
   const reports = REPORTS_TABS.map(item => item.title)
   const analyticsViews = filters.filter(item => !reports.includes(item.dashboardId))
@@ -131,12 +142,28 @@ export const hasFilterBeenChangedOrApplied = (prev, current) => {
       (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] !== current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
 }
 
+export const hasNavFiltersChanged = (prev, current) => {
+  const prevFull = { ...LOOKER_FILTER_INITIAL_VALUES, ...prev }
+  const currentFull = { ...LOOKER_FILTER_INITIAL_VALUES, ...current }
+  return !!currentFull?.[LOOKER_FILTER_KEYS.AGENCY_ID] &&
+    (
+      (prevFull?.[LOOKER_FILTER_KEYS.AGENCY_ID] !== currentFull?.[LOOKER_FILTER_KEYS.AGENCY_ID]) ||
+      (prevFull?.[LOOKER_FILTER_KEYS.CLIENT_ID] !== currentFull?.[LOOKER_FILTER_KEYS.CLIENT_ID]) ||
+      (prevFull?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] !== currentFull?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) ||
+      (prevFull?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] !== currentFull?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID])
+    )
+  // (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+}
+
 export const hasGlobalFiltersChanged = (prev, current) => {
   return !!current?.[LOOKER_FILTER_KEYS.AGENCY_ID] &&
     ((prev?.[LOOKER_FILTER_KEYS.AGENCY_ID] !== current?.[LOOKER_FILTER_KEYS.AGENCY_ID]) ||
       (prev?.[LOOKER_FILTER_KEYS.CLIENT_ID] !== current?.[LOOKER_FILTER_KEYS.CLIENT_ID]) ||
       (prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] !== current?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) ||
-      (prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] !== current?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) &&
+      (prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] !== current?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) ||
+      (prev?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] !== current?.[LOOKER_FILTER_KEYS.CURRENCY_RATE]) ||
+      ((!!prev?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] && !!current?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]) &&
+        (prev?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] !== current?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY])) &&
       (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
 }
 
@@ -144,6 +171,16 @@ export const hasFilterLevelChanged = (prev, current) => {
   const prevChangeCount = GLOBAL_FILTERS.findIndex(item => !prev[item])
   const currentChangeCount = GLOBAL_FILTERS.findIndex(item => !current[item])
   return prevChangeCount !== currentChangeCount
+}
+
+export const hasFiltersChangedInSavedFilter = (filterId, filters, params) => {
+  const filter = filters?.find(item => item?.filterId === filterId)
+  const filterMap = getFiltersFromQueryString(filter?.value)
+  if (!!filterMap) {
+    const hasChanged = hasNavFiltersChanged(filterMap, params)
+    return hasChanged
+  }
+  return false
 }
 
 export const searchFiltersForParams = (filters, params, type = "dashboard") => {
