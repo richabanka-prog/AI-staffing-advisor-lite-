@@ -85,6 +85,7 @@ import {
 } from '../../constants/AppConstants';
 import { parseFilterExpressions, toFilterExpression, searchHierarchyData } from "../../utils/helpers"
 import { formatDate } from "../../utils/dateHelpers"
+import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
 
 import {
   JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
@@ -548,8 +549,10 @@ const Reports = ({
       const globalFilters = getLookerFiltersFromParams({ filters: params, type: selectedTab })
       setLookFilters(globalFilters)
     }
-    if (!!views?.length) {
-      let doesFilterHaveAdvancedFilters = false
+    const hasGlobalFiltersChanged = hasFiltersChangedInSavedFilter(params[LOOKER_FILTER_KEYS.FILTER_ID], views, params)
+    if (hasGlobalFiltersChanged) {
+      setAdvancedFilters([])
+    } else if (!!views?.length) {
       const filterId = params[LOOKER_FILTER_KEYS.FILTER_ID]
       if (!!filterId && !!views?.length) {
         const advancedFilters = getAdvancedFiltersFromFilters(filterId, views)
@@ -564,7 +567,6 @@ const Reports = ({
             }
           }, {})
           setLookFilters(lf => ({ ...lf, ...advancedFiltersMap }))
-          doesFilterHaveAdvancedFilters = true
         }
       }
     }

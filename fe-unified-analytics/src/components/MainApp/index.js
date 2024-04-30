@@ -784,7 +784,7 @@ function MainApp() {
         <Sidebar dashboardList={getWebViewDashboardList()} updateDashboard={handleUpdateDashboard} />
         <ContentContainer>
           <Routes>
-            {/* <Route path="/reports/*" element={<Reports
+            <Route path="/reports/*" element={<Reports
               showPublisherFilter={showPublisherFilter}
               hierarchyData={hierarchyData}
               embedUrl={embedURL}
@@ -792,8 +792,9 @@ function MainApp() {
               views={filters}
               exchangeVisibility={exchangeVisibility}
               lookerFilter={lookerFilter}
-            />} /> */}
-            <Route
+              onAdvancedFilterChange={onAdvancedFilterChange}
+            />} />
+            {/* <Route
               path={MARKET_INSIGHTS_ROUTE}
               element={
                 <MarketInsights
@@ -805,7 +806,7 @@ function MainApp() {
                   lookerFilter={lookerFilter}
                 />
               }
-            />
+            /> */}
             {/* <Route path={CAREER_SITE_ROUTE} element={<CareerSite
               username={username}
               hierarchyData={hierarchyData}
@@ -833,20 +834,7 @@ function MainApp() {
             <Route path="/error" element={
               <ErrorPage />
             } />
-            <Route
-              path="/*"
-              element={
-                <MarketInsights
-                  username={username}
-                  hierarchyData={hierarchyData}
-                  viewMode={viewMode}
-                  views={filters}
-                  dashboards={dashboards}
-                  lookerFilter={lookerFilter}
-                />
-              }
-            />
-            {/* <Route path="/*" exact element={<MainContent
+            <Route path="/*" exact element={<MainContent
               embedURL={embedURL}
               lookerFilter={lookerFilter}
               localWidgetFilters={localWidgetFilters}
@@ -864,7 +852,8 @@ function MainApp() {
               viewMode={viewMode}
               views={filters}
               exchangeVisibility={exchangeVisibility}
-            />} /> */}
+              onAdvancedFilterChange={onAdvancedFilterChange}
+            />} />
           </Routes>
           {
             !isDataLoaded && (

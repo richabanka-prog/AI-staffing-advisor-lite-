@@ -28,6 +28,7 @@ import {
   EXCHANGE_VISIBILITY,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
+import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
 import { formatDate } from "../../utils/dateHelpers"
 import Mixpanel from "../../services/MixPanel";
 import { getAdvancedFiltersFromFilters } from "./helpers";
@@ -221,6 +222,10 @@ export const Programmatic = ({
       if (!!advancedFilters?.length) {
         const parsed = advancedFilters.map(item => toFilterExpression(item, advancedFilterOptions)).filter(Boolean)
         setAdvancedFilters(parsed)
+      }
+      const hasGlobalFiltersChanged = hasFiltersChangedInSavedFilter(params[LOOKER_FILTER_KEYS.FILTER_ID], views, params)
+      if (hasGlobalFiltersChanged) {
+        setAdvancedFilters([])
       }
     }
   }, [searchParams, views, advancedFilterOptions])

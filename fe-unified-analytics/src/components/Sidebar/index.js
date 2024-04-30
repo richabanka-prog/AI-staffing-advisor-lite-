@@ -112,7 +112,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
           onClick={() => { }}
         />
       </Link>
-      <Link
+      {/* <Link
         to={{ pathname: MARKET_INSIGHTS_ROUTE, search: queryParams }}
         style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}
       >
@@ -159,7 +159,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
           active={location.pathname.includes(UNIFIED_VIEW_ROUTE_IDENTIFIER)}
           onClick={() => { }}
         />
-      </Link>
+      </Link> */}
     </SidebarContainer>
   );
 };
