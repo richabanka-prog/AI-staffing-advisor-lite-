@@ -79,12 +79,13 @@ import {
 import {
   LOOKER_FILTER_KEYS,
   DATE_OPTIONS,
-  formatDate,
   DEVICE_SIZES_PX,
   EXCHANGE_VISIBILITY,
   MIXPANEL_ATTRIBUTES_KEY,
 } from '../../constants/AppConstants';
-import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers"
+import { parseFilterExpressions, toFilterExpression, searchHierarchyData } from "../../utils/helpers"
+import { formatDate } from "../../utils/dateHelpers"
+
 import {
   JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
   CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
@@ -120,7 +121,7 @@ import {
 } from "./apiHelpers"
 
 import Mixpanel from '../../services/MixPanel';
-import { getAdvancedFiltersFromFilters } from '../Analytics/helpers';
+import { getAdvancedFiltersFromFilters } from '../../pages/Programmatic/helpers';
 
 const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"]
 

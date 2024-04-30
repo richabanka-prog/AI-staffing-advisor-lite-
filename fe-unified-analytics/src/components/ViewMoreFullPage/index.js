@@ -1,4 +1,5 @@
 import React, { useCallback, useRef, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import {
   ViewMoreFullPageContainer,
@@ -13,9 +14,10 @@ import {
   Arrow,
 } from "./styles";
 
+import Icon from "../common/Icon";
+import Title from "../common/Title";
+
 import ViewMore from "../ViewMore";
-import { useNavigate, useSearchParams } from "react-router-dom";
-import { Icon, Title } from "../common";
 import { UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
 import useOnClickOutside from "../../utils/useOnClickOutside";
 

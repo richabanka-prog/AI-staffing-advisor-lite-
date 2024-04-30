@@ -1,0 +1,38 @@
+import React from "react";
+
+import { HiringDifficultyWidgetContainer, Header, Description } from "./styles";
+
+import Title from "../../../components/common/Title";
+import HorizontalBreakupChart from "../../../components/common/HorizontalBreakupChart";
+import { getHiringDifficultyScoreBreakup } from "./helpers";
+
+const HiringDifficultyWidget = ({ data, config, uiConfig }) => {
+  const hiringDifficultyScoreBreakup = getHiringDifficultyScoreBreakup(
+    data,
+    config
+  );
+
+  const supplyDemandRatio =
+    data?.[0]?.[config.supplyDemandRatioTargetKey][
+      config.supplyDemandRatioValueKey
+    ];
+
+  const DESC = `${supplyDemandRatio} Candidate per openings makes it hard to hire in the san Francisco location.`;
+
+  return (
+    <HiringDifficultyWidgetContainer>
+      <Header>
+        {!!config?.showTitle && <Title text={config?.title || ""} />}
+      </Header>
+      <HorizontalBreakupChart
+        breakup={hiringDifficultyScoreBreakup}
+        colors={config.colors}
+        legends={config.legends}
+        scale={config.scale}
+      />
+      <Description>{DESC}</Description>
+    </HiringDifficultyWidgetContainer>
+  );
+};
+
+export default HiringDifficultyWidget;
