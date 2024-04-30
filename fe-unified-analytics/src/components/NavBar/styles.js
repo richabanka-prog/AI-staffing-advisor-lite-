@@ -2,7 +2,7 @@ import styled from "styled-components";
 import { devices } from "../../constants/AppConstants";
 
 export const NavBarContainer = styled.div`
-  min-height: 3.5rem;
+  height: 3.5rem;
   background-color: #1c2536;
   display: flex;
   align-items: center;
