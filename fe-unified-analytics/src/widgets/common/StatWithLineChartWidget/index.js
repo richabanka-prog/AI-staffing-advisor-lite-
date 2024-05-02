@@ -14,9 +14,11 @@ import Chart from "../../../components/common/Chart";
 import Title from "../../../components/common/Title";
 
 import { constructChart } from "./helpers";
+import { formatNumberThousandSeparated } from "../../../utils/helpers";
+import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
 
 const StatWithLineChartWidget = ({ data, config, uiConfig }) => {
-  const getCurrencyKey = () => {
+  const getCurrencySign = () => {
     if (!data || data.length == 0) {
       return "";
     }
@@ -24,7 +26,7 @@ const StatWithLineChartWidget = ({ data, config, uiConfig }) => {
   };
 
   const chartOptions = useMemo(() => {
-    return constructChart(data, config, getCurrencyKey());
+    return constructChart(data, config, getCurrencySign());
   }, [data, config]);
 
   const stat = (() => {
@@ -39,12 +41,16 @@ const StatWithLineChartWidget = ({ data, config, uiConfig }) => {
       </Header>
       <ContentContainer>
         <StatsContainer>
-          <Icon name={config.icon} alt={config.icon} />
+          {config && <Icon name={config?.icon} alt={config?.icon} />}
           <StatText>
-            {config.currencyRequired ? getCurrencyKey() : ""}
-            {stat}
+            {config?.currencyRequired
+              ? formatNumberThousandSeparated(
+                  stat,
+                  CURRENCY_SIGN_TO_KEY_MAP[getCurrencySign()]
+                )
+              : stat}
             <br />
-            {config.additionalText ? config.additionalText : ""}
+            {config?.additionalText ? config.additionalText : ""}
           </StatText>
         </StatsContainer>
         <ChartContainer>

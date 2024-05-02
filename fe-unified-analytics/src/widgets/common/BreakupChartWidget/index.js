@@ -16,11 +16,13 @@ const BreakupChartWidget = ({ data, config, uiConfig }) => {
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      <HorizontalBreakupChart
-        breakup={breakupData}
-        colors={config.colors}
-        legends={LEGENDS}
-      />
+      {breakupData && (
+        <HorizontalBreakupChart
+          breakup={breakupData}
+          colors={config.colors}
+          legends={LEGENDS}
+        />
+      )}
     </BreakupChartWidgetContainer>
   );
 };

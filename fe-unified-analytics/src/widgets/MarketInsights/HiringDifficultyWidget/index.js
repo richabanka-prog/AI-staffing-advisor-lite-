@@ -13,7 +13,7 @@ const HiringDifficultyWidget = ({ data, config, uiConfig }) => {
   );
 
   const supplyDemandRatio =
-    data?.[0]?.[config.supplyDemandRatioTargetKey][
+    data?.[0]?.[config.supplyDemandRatioTargetKey]?.[
       config.supplyDemandRatioValueKey
     ];
 
@@ -24,13 +24,15 @@ const HiringDifficultyWidget = ({ data, config, uiConfig }) => {
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      <HorizontalBreakupChart
-        breakup={hiringDifficultyScoreBreakup}
-        colors={config.colors}
-        legends={config.legends}
-        scale={config.scale}
-      />
-      <Description>{DESC}</Description>
+      {hiringDifficultyScoreBreakup && (
+        <HorizontalBreakupChart
+          breakup={hiringDifficultyScoreBreakup}
+          colors={config.colors}
+          legends={config.legends}
+          scale={config.scale}
+        />
+      )}
+      {supplyDemandRatio && <Description>{DESC}</Description>}
     </HiringDifficultyWidgetContainer>
   );
 };

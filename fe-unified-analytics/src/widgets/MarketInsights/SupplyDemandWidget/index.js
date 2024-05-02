@@ -23,17 +23,17 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
   }, [data, config, isRatioChecked]);
 
   const currentMonthDemand =
-    data.length &&
+    data?.length &&
     Math.floor(data.at(-1)[config.demandTargetKey][config.demandValueKey]);
   const currentMonthSupply =
-    data.length &&
+    data?.length &&
     Math.floor(data.at(-1)[config.supplyTargetKey][config.supplyValueKey]);
 
   const previousMonthDemand =
-    data.length > 1 &&
+    data?.length > 1 &&
     Math.floor(data.at(-2)[config.demandTargetKey][config.demandValueKey]);
   const previousMonthSupply =
-    data.length > 1 &&
+    data?.length > 1 &&
     Math.floor(data.at(-2)[config.supplyTargetKey][config.supplyValueKey]);
 
   const getDescription = (previousMonthValue, currentMonthValue) => {

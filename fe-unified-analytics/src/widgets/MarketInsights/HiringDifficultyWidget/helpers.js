@@ -1,5 +1,9 @@
 export const getHiringDifficultyScoreBreakup = (data, config) => {
-  const dataToParse = data[0];
+  const dataToParse = data?.[0];
+
+  if (!dataToParse) {
+    return null;
+  }
 
   const scoreBreakup = Array(4).fill("");
 
@@ -8,7 +12,7 @@ export const getHiringDifficultyScoreBreakup = (data, config) => {
       config.hiringDifficultyScoreValueKey
     ];
   const hiringDifficultyIndex = config.hiringDifficultyScoreMap.findIndex(
-    (score) => score > hiringDifficultyScore
+    (score) => score >= hiringDifficultyScore
   );
 
   scoreBreakup[hiringDifficultyIndex] = {

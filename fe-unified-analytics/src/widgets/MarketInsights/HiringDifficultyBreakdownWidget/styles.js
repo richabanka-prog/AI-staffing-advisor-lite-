@@ -6,7 +6,6 @@ export const HiringDifficultyBreakdownWidgetContainer = styled.div`
   flex-direction: column;
   gap: 2rem;
   padding: 1.5rem;
-  border: 1px solid #E2E8F0;
   border-radius: 0.5rem;
   flex: 1;
 `

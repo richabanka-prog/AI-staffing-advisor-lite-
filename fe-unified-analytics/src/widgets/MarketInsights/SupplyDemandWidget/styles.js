@@ -3,7 +3,6 @@ import styled from "styled-components";
 export const SupplyDemandWidgetContainer = styled.div`
   padding: 1.5rem;
   background: #FFFFFF;
-  border: 1px solid #E2E8F0;
   border-radius: 0.5rem;
   flex: 1;
   display: flex;

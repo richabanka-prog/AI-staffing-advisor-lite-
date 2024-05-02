@@ -1,7 +1,11 @@
 export const parseData = (data, config) => {
   if (!data?.length || !config) return null;
 
-  const dataToParse = data[0];
+  const dataToParse = data?.[0];
+
+  if (!dataToParse) {
+    return null;
+  }
 
   return [
     {
@@ -69,7 +73,7 @@ export const parseData = (data, config) => {
         config.COMPETITION_CATEGORY_SUBTEXT_MAP[
           dataToParse[config.competitionCategoryTargetKey][
             config.competitionCategoryValueKey
-          ]
+          ].toLowerCase()
         ],
       icon: config?.icon || "",
     },

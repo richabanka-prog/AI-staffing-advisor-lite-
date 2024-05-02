@@ -7,7 +7,11 @@ import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/hel
 export const parseData = (data, config) => {
   if (!data?.length || !config) return null;
 
-  const dataToParse = data[0];
+  const dataToParse = data?.[0];
+
+  if (!dataToParse) {
+    return null;
+  }
 
   const colors = config.colors;
   return config.dataMap.map((item, index) => ({

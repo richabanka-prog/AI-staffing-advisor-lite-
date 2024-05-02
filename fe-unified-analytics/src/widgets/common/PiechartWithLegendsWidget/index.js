@@ -27,20 +27,22 @@ const PieChartWithLegendsWidget = ({ config, data, uiConfig }) => {
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      <ContentContainer>
-        <ChartContainer>
-          <Chart options={chartOptions?.options} />
-        </ChartContainer>
-        <LegendsContainer>
-          {chartOptions?.legends &&
-            chartOptions.legends.map((legend, index) => (
-              <Legend key={index}>
-                <Marker color={legend.color} />
-                <Label>{legend.label}</Label>
-              </Legend>
-            ))}
-        </LegendsContainer>
-      </ContentContainer>
+      {chartOptions && (
+        <ContentContainer>
+          <ChartContainer>
+            <Chart options={chartOptions?.options} />
+          </ChartContainer>
+          <LegendsContainer>
+            {chartOptions?.legends &&
+              chartOptions.legends.map((legend, index) => (
+                <Legend key={index}>
+                  <Marker color={legend.color} />
+                  <Label>{legend.label}</Label>
+                </Legend>
+              ))}
+          </LegendsContainer>
+        </ContentContainer>
+      )}
     </PieChartWithLegendsWidgetContainer>
   );
 };

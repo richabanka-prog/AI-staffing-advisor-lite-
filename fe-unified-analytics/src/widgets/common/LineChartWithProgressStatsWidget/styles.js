@@ -3,7 +3,6 @@ import styled from "styled-components";
 export const LineChartWithProgressStatsWidgetContainer = styled.div`
   padding: 1.5rem;
   background: #FFFFFF;
-  border: 1px solid #E2E8F0;
   border-radius: 0.5rem;
   display: flex;
   flex-direction: column;
@@ -27,7 +26,6 @@ export const LabelText = styled.p`
   font-weight: 400;
 `
 export const ChartContainer = styled.div`
-  border: 1px solid #E2E8F0;
   border-radius: 0.5rem;
 `
 export const ChartScoreContainer = styled.div`

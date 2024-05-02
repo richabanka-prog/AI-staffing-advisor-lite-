@@ -5,7 +5,6 @@ export const EmployerBrandingContainer = styled.div`
   flex-direction: column;
   padding: 1.5rem;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
   border-radius: 0.5rem;
   flex: 1;
 `;
