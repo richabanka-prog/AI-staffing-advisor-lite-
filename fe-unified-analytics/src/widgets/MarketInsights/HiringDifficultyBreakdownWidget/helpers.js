@@ -1,3 +1,8 @@
+const titleCase = (sentence) =>
+  sentence
+    .toLowerCase()
+    .replace(/(^|\s)\S/g, (firstLetter) => firstLetter.toUpperCase());
+
 export const parseData = (data, config) => {
   if (!data?.length || !config) return null;
 
@@ -28,8 +33,8 @@ export const parseData = (data, config) => {
           config.postingDurationLabelValueKey
         ],
       description: `${
-        dataToParse[config.postingDurationLabelTargetKey][
-          config.postingDurationLabelValueKey
+        dataToParse[config.postingDurationJobsLessThanTargetKey][
+          config.postingDurationJobsLessThanValueKey
         ]
       }% jobs are ${
         config.POSTING_DURATION_LABEL_TEXT_MAP[
@@ -71,9 +76,11 @@ export const parseData = (data, config) => {
         ],
       description:
         config.COMPETITION_CATEGORY_SUBTEXT_MAP[
-          dataToParse[config.competitionCategoryTargetKey][
-            config.competitionCategoryValueKey
-          ].toLowerCase()
+          titleCase(
+            dataToParse[config.competitionCategoryTargetKey][
+              config.competitionCategoryValueKey
+            ]
+          )
         ],
       icon: config?.icon || "",
     },

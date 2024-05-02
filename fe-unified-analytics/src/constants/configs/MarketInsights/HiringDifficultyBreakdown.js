@@ -1,10 +1,10 @@
 const COMPETITION_CATEGORY_SUBTEXT_MAP = {
-  "very dispersed": "Many equal employers",
-  dispersed: "More minor employers",
-  "slightly dispersed": "Mix of major and minor employers",
-  "slightly concentrated": "Mix of major and minor employers",
-  concentrated: "More major employers",
-  "very concentrated": "Few major employers",
+  "Very Dispersed": "Many equal employers",
+  Dispersed: "More minor employers",
+  "Slightly dispersed": "Mix of major and minor employers",
+  "Slightly Concentrated": "Mix of major and minor employers",
+  Concentrated: "More major employers",
+  "Very Concentrated": "Few major employers",
 };
 
 const POSTING_DURATION_LABEL_TEXT_MAP = {
