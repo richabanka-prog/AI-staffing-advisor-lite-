@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import { MarketInsightsContainer, Title, FiltersContainer } from "./styles";
 
@@ -54,6 +54,18 @@ const MarketInsights = ({
       isLoading: isLocationsListLoading,
     },
   ] = useFetchCategoriesAndLocationsData(lookerFilter);
+
+  useEffect(() => {
+    if (isCategoriesListLoading && categoriesList?.length) {
+      setCategory(categoriesList[0]);
+    }
+  }, [isCategoriesListLoading]);
+
+  useEffect(() => {
+    if (isLocationsListLoading && locationsList?.length) {
+      setLocation(locationsList[0]);
+    }
+  }, [isLocationsListLoading]);
 
   return (
     <MarketInsightsContainer>
