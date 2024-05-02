@@ -25,6 +25,7 @@ import {
   UNIFIED_VIEW_ROUTE,
   UNIFIED_VIEW_ROUTE_IDENTIFIER,
 } from "../../constants/AppRoutes";
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 
 const Sidebar = ({ dashboardList, updateDashboard, dashboards }) => {
   const location = useLocation();
@@ -34,6 +35,13 @@ const Sidebar = ({ dashboardList, updateDashboard, dashboards }) => {
   const wrapperRef = useRef(null);
 
   const queryParams = useMemo(() => {
+    const { filterId, ...params } = Object.fromEntries([...searchParams]);
+    return "?" + new URLSearchParams(params).toString();
+  }, [searchParams]);
+
+  const queryParamsWithoutDashboardId = useMemo(() => {
+    searchParams.delete(LOOKER_FILTER_KEYS.DASHBOARD_ID);
+    searchParams.delete(LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD);
     const { filterId, ...params } = Object.fromEntries([...searchParams]);
     return "?" + new URLSearchParams(params).toString();
   }, [searchParams]);
@@ -94,7 +102,7 @@ const Sidebar = ({ dashboardList, updateDashboard, dashboards }) => {
         </LinkContainer>
       ) : (
         <Link
-          to={{ pathname: "/", search: queryParams }}
+          to={{ pathname: "/", search: queryParamsWithoutDashboardId }}
           style={{
             paddingLeft: "0.8rem",
             paddingRight: "0.8rem",
