@@ -98,12 +98,12 @@ export const logout = () => {
   window.location.href = url;
 };
 
-export const getLookerAccessToken = () =>
-  localStorage.getItem(LOOKER_ACCESS_TOKEN);
+// export const getLookerAccessToken = () =>
+//   localStorage.getItem(LOOKER_ACCESS_TOKEN);
 
-export const saveLookerAccessToken = (token) => {
-  localStorage.setItem(LOOKER_ACCESS_TOKEN, token);
-};
+// export const saveLookerAccessToken = (token) => {
+//   localStorage.setItem(LOOKER_ACCESS_TOKEN, token);
+// };
 
 export const setLocalStorageFromCookies = () => {
   const refreshToken = getCookie("refreshToken")

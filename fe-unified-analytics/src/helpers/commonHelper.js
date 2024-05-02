@@ -12,7 +12,7 @@ export const removeItemFromLocalStorage = (key) => localStorage.removeItem(key);
 
 export const getItemFromLocalStorage = (key) => localStorage.getItem(key)
 
-export const setKeyValueLocalStorage = (key, value) =>
+export const setItemInLocalStorage = (key, value) =>
   localStorage.setItem(key, value);
 
 export const fetchAndSaveAccessToken = async () => {
@@ -35,27 +35,18 @@ export const fetchAndSaveAccessToken = async () => {
 
   const apiResponse = await getAccessToken(payload);
   const accessToken = apiResponse?.data?.accessToken;
-  setKeyValueLocalStorage("accessToken", accessToken);
+  setItemInLocalStorage("accessToken", accessToken);
   return accessToken;
 };
 
-export const fetchLookerEmbededURL = async (params) => {
-  try {
-    const apiResponse = await getLookerEmbeddedURL(params);
-    return apiResponse?.data;
-  } catch (error) {
-    console.log("error", error);
-  }
-};
-
-export const fetchLookerAccessToken = async () => {
-  try {
-    const apiResponse = await getLookerAccessToken();
-    return apiResponse?.data;
-  } catch (error) {
-    console.log("error", error);
-  }
-}
+// export const fetchLookerAccessToken = async () => {
+//   try {
+//     const apiResponse = await getLookerAccessToken();
+//     return apiResponse?.data;
+//   } catch (error) {
+//     console.log("error", error);
+//   }
+// }
 
 export const handleFetchAndSaveAccessToken = async () => {
   if (!localStorage.getItem("accessToken")) {
@@ -63,14 +54,14 @@ export const handleFetchAndSaveAccessToken = async () => {
   }
 };
 
-export const fetchHierarchyData = async () => {
-  try {
-    const apiResponse = await getHierarchyData();
-    return apiResponse?.data?.data;
-  } catch (error) {
-    console.log("error", error);
-  }
-};
+// export const fetchHierarchyData = async () => {
+//   try {
+//     const apiResponse = await getHierarchyData();
+//     return apiResponse?.data?.data;
+//   } catch (error) {
+//     console.log("error", error);
+//   }
+// };
 
 export const fetchEntityCountData = async (payload, pageType) => {
   try {

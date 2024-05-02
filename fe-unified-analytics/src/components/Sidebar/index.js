@@ -128,7 +128,7 @@ const Sidebar = ({
               !location.pathname.includes(CRM_ROUTE)
             }
             title="Analytics"
-            onClick={() => {}}
+            onClick={() => { }}
           />
         </Link>
       )}
@@ -141,7 +141,7 @@ const Sidebar = ({
           activeImg="report-active-v1"
           title="Reports"
           active={location.pathname.includes(REPORTS_ROUTE)}
-          onClick={() => {}}
+          onClick={() => { }}
         />
       </Link>
       {!!showMarketInsights && (

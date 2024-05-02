@@ -32,9 +32,13 @@ export const HOME_DASHBOARD_VIEW = "view_combined_event"
 export const UNIFIED_ANALYTICS_FEEDBACK_EMAIL = "feedback_ua@joveo.com"
 
 export const LOOKER_USER_ID_KEY = "lookerUserId"
+export const ACCESS_TOKEN_LS_KEY = "accessToken"
+export const LOOKER_ACCESS_TOKEN_LS_KEY = "lookerAccessToken"
 export const EMAIL_LS_KEY = "email"
+export const IDENTITY_PROVIDER_LS_KEY = "identityProvider"
 export const USERNAME_LS_KEY = "username"
 export const TIMEZONE_LS_KEY = "timezone"
+export const LOOKER_USER_ID_LS_KEY = "lookerUserId"
 
 export const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
 

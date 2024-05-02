@@ -37,7 +37,8 @@
     "react-transition-group": "^4.4.5",
     "styled-components": "^5.3.6",
     "web-vitals": "^1.0.1",
-    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.2/xlsx-0.20.2.tgz"
+    "xlsx": "^0.18.5",
+    "zustand": "^4.5.2"
   },
   "devDependencies": {
     "file-loader": "^6.2.0",

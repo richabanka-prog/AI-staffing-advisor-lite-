@@ -17,13 +17,12 @@ import ErrorPage from "../../pages/Error";
 
 import {
   handleFetchAndSaveAccessToken,
-  fetchHierarchyData,
+  // fetchHierarchyData,
   fetchEntityCountData,
-  fetchLookerEmbededURL,
-  fetchLookerAccessToken,
+  // fetchLookerAccessToken,
   removeItemFromLocalStorage,
   getItemFromLocalStorage,
-  setKeyValueLocalStorage,
+  setItemInLocalStorage,
 } from "../../helpers/commonHelper";
 
 import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
@@ -35,13 +34,16 @@ import {
   JOB_OPTIONS,
   getLookerFilterWithoutDashboardId,
   hasGlobalFiltersChanged,
-  doesFilterExistForParams,
   processHierarchyData,
   hasFilterBeenChangedOrApplied,
-  hasFilterLevelChanged,
   doesFilterIdExist,
   doesDefaultFilterExist,
-  hasFiltersChangedInSavedFilter
+  hasFiltersChangedInSavedFilter,
+  buildEmbedUrlParams,
+  buildEntityCountSummaryPayload,
+  buildAccessTokenPayload,
+  handleWindowEvents,
+  setMixPanelAttributes
 } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
@@ -70,7 +72,7 @@ import MarketInsights from "../../pages/MarketInsights";
 import CareerSite from "../../pages/CareerSite";
 import CRM from "../../pages/CRM";
 import UnifiedView from "../../pages/UnifiedView";
-import { getUserAndOtherAttributes } from "../../utils/helpers";
+import { useFetchAccessToken, useFetchEmbeddedUrl, useFetchEntityCountSummary, useFetchHierarchy, useFetchLookerAccessToken } from "../../api/common";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -113,38 +115,111 @@ function MainApp() {
   const marketInsightsDashboardId = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY.MARKET_INSIGHTS_DASHBOARD_ID) || "null");
   const crmDashboardId = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY.CRM_DASHBOARD_ID) || "null");
 
-  useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
+  const {
+    data: { data: accessToken } = {},
+    isLoading: isAccessTokenLoading,
+  } = useFetchAccessToken(buildAccessTokenPayload())
+
+  const {
+    data: { data: lookerAccessToken } = {},
+    isLoading: isLookerAccessTokenLoading,
+  } = useFetchLookerAccessToken()
+
+  const {
+    data: { data: embeddedUrl } = {},
+    isLoading: isEmbedUrlLoading,
+  } = useFetchEmbeddedUrl(buildEmbedUrlParams(Object.fromEntries([...searchParams])))
+
+  const {
+    data: { data: hierarchy } = {},
+    isLoading: isHierarchyLoading,
+  } = useFetchHierarchy()
+
+  const {
+    data: { data: entityCountSummary } = {},
+    isLoading: isEntityCountSummaryLoading,
+  } = useFetchEntityCountSummary(buildEntityCountSummaryPayload(Object.fromEntries([...searchParams])))
 
   const {
     data: { data: filters } = {},
     isLoading: isFiltersLoading,
   } = useFetchFilters()
 
-  const {
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
-    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
-    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
-  } = lookerFilter || {};
+  useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
-  async function fetchAndSaveLookerAccessToken() {
-    if (!getLookerAccessToken()) {
-      const lookerAccessToken = await fetchLookerAccessToken()
-      if (!!lookerAccessToken?.authToken) {
-        saveLookerAccessToken(lookerAccessToken.authToken)
-      }
-      if (!!lookerAccessToken?.userId) {
-        setKeyValueLocalStorage(LOOKER_USER_ID_KEY, lookerAccessToken.userId)
-      }
-      if (!!lookerAccessToken?.userName) {
-        setKeyValueLocalStorage(USERNAME_LS_KEY, lookerAccessToken.userName)
-        setKeyValueLocalStorage(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.USER_NAME, lookerAccessToken.userName)
-        setUsername(lookerAccessToken.userName)
-      }
+  useEffect(() => {
+    if (!!lookerAccessToken?.userName) {
+      setUsername(lookerAccessToken.userName);
     } else if (getItemFromLocalStorage(USERNAME_LS_KEY)) {
       setUsername(getItemFromLocalStorage(USERNAME_LS_KEY))
     }
+  }, [lookerAccessToken])
+
+  useEffect(() => {
+    if (!!embeddedUrl) {
+      setEmbedURL(embeddedUrl.embedUrl);
+      setDashboards(embeddedUrl.dashboards);
+      setPrimaryCurrency(embeddedUrl.primaryCurrency.toLowerCase());
+      setTimezone(embeddedUrl.timezone);
+      setItemInLocalStorage(TIMEZONE_LS_KEY, embeddedUrl.timezone)
+      setShowPublisherFilter(embeddedUrl.showPublisherFilter);
+      setExchangeVisibility(embeddedUrl.exchangeVisibility);
+      setAdditionalDashboards(embeddedUrl.additionalDashboards);
+    }
+  }, [embeddedUrl])
+
+  useEffect(() => {
+    if (!!hierarchy?.data?.length) {
+      const processedData = processHierarchyData(hierarchy.data)
+      setHierarchyData(processedData);
+      setMixPanelAttributes(Object.fromEntries([...searchParams]), processedData)
+    }
+  }, [hierarchy])
+
+  useEffect(() => {
+    if (!!entityCountSummary) {
+      setEntityCountData(entityCountSummary);
+    }
+  }, [entityCountSummary])
+
+
+  // const {
+  //   [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+  //   [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
+  //   [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
+  //   [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
+  // } = lookerFilter || {};
+
+  // Move to mixpanel file
+  if (!isMixPanelInitialized && window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN) {
+    // Initialize Mixpanel with your token
+    mixpanel.init(window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN, {
+      cross_subdomain_cookie: true,
+      cross_site_cookie: true,
+      secure_cookie: true,
+      persistence: 'localStorage',
+    });
+    setIsMixPanelInitialized(true)
   }
+
+  // async function fetchAndSaveLookerAccessToken() {
+  //   if (!getLookerAccessToken()) {
+  //     const lookerAccessToken = await fetchLookerAccessToken()
+  //     if (!!lookerAccessToken?.authToken) {
+  //       saveLookerAccessToken(lookerAccessToken.authToken)
+  //     }
+  //     if (!!lookerAccessToken?.userId) {
+  //       setKeyValueLocalStorage(LOOKER_USER_ID_KEY, lookerAccessToken.userId)
+  //     }
+  //     if (!!lookerAccessToken?.userName) {
+  //       setKeyValueLocalStorage(USERNAME_LS_KEY, lookerAccessToken.userName)
+  //       setKeyValueLocalStorage(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.USER_NAME, lookerAccessToken.userName)
+  //       setUsername(lookerAccessToken.userName)
+  //     }
+  //   } else if (getItemFromLocalStorage(USERNAME_LS_KEY)) {
+  //     setUsername(getItemFromLocalStorage(USERNAME_LS_KEY))
+  //   }
+  // }
 
   const getOtherEmbeddedURLParams = (params) => {
     if (location.pathname === "/") {
@@ -220,24 +295,15 @@ function MainApp() {
         ...getOtherEmbeddedURLParams(params)
       };
       console.log("Calling embed url api", paramsToPass)
-      const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
-      setEmbedURL(lookerEmbedData.embedUrl);
-      setDashboards(lookerEmbedData.dashboards);
-      setPrimaryCurrency(lookerEmbedData.primaryCurrency.toLowerCase());
-      setTimezone(lookerEmbedData.timezone);
-      setKeyValueLocalStorage(TIMEZONE_LS_KEY, lookerEmbedData.timezone)
-      setShowPublisherFilter(lookerEmbedData.showPublisherFilter);
-      setExchangeVisibility(lookerEmbedData.exchangeVisibility);
-      setAdditionalDashboards(lookerEmbedData.additionalDashboards);
-      if (lookerEmbedData?.showMarketInsights) {
-        localStorage.setItem(LOCAL_STORAGE_KEY.SHOW_MARKET_INSIGHTS, JSON.stringify(lookerEmbedData?.showMarketInsights))
-      }
-      if (lookerEmbedData?.dashboards?.marketInsights?.id) {
-        localStorage.setItem(LOCAL_STORAGE_KEY.MARKET_INSIGHTS_DASHBOARD_ID, JSON.stringify(lookerEmbedData?.dashboards?.marketInsights?.id));
-      }
-      if (lookerEmbedData?.dashboards?.crm?.id) {
-        localStorage.setItem(LOCAL_STORAGE_KEY.CRM_DASHBOARD_ID, JSON.stringify(lookerEmbedData?.dashboards?.crm?.id));
-      }
+      // const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
+      // setEmbedURL(lookerEmbedData.embedUrl);
+      // setDashboards(lookerEmbedData.dashboards);
+      // setPrimaryCurrency(lookerEmbedData.primaryCurrency.toLowerCase());
+      // setTimezone(lookerEmbedData.timezone);
+      // setKeyValueLocalStorage(TIMEZONE_LS_KEY, lookerEmbedData.timezone)
+      // setShowPublisherFilter(lookerEmbedData.showPublisherFilter);
+      // setExchangeVisibility(lookerEmbedData.exchangeVisibility);
+      // setAdditionalDashboards(lookerEmbedData.additionalDashboards);
     } catch (e) {
       console.log("Error in getting embedded url", e)
       throw new Error("Error in getting embedded url")
@@ -245,9 +311,9 @@ function MainApp() {
   }
 
   async function getHierarchyData() {
-    const hierarchyData = await fetchHierarchyData();
-    const processedData = processHierarchyData(hierarchyData)
-    setHierarchyData(processedData);
+    // const hierarchyData = await fetchHierarchyData();
+    // const processedData = processHierarchyData(hierarchyData)
+    // setHierarchyData(processedData);
   }
 
   async function getEntityCount({
@@ -267,61 +333,61 @@ function MainApp() {
       campaignId,
       jobGroupId,
     });
-    const entityCountData = await fetchEntityCountData(payload, pageType);
-    setEntityCountData(entityCountData);
+    // const entityCountData = await fetchEntityCountData(payload, pageType);
+    // setEntityCountData(entityCountData);
   }
 
-  useEffect(() => {
-    const THIRTY_MINUTES = 30 * 60 * 1000;
+  // useEffect(() => {
+  //   const THIRTY_MINUTES = 30 * 60 * 1000;
 
-    // Function to check token validity and refresh if needed
-    const checkTokenValidityAndRefresh = async () => {
-      const accessToken = localStorage.getItem("accessToken");
+  //   // Function to check token validity and refresh if needed
+  //   const checkTokenValidityAndRefresh = async () => {
+  //     const accessToken = localStorage.getItem("accessToken");
 
-      // Check if the access token exists
-      if (!accessToken) {
-        // Handle the case where there's no access token (e.g., user needs to log in)
-        await handleFetchAndSaveAccessToken();
-        return;
-      }
+  //     // Check if the access token exists
+  //     if (!accessToken) {
+  //       // Handle the case where there's no access token (e.g., user needs to log in)
+  //       await handleFetchAndSaveAccessToken();
+  //       return;
+  //     }
 
-      // Decode the access token to get the expiration time
-      const tokenExpirationTime = getTokenExpirationTime(accessToken);
+  //     // Decode the access token to get the expiration time
+  //     const tokenExpirationTime = getTokenExpirationTime(accessToken);
 
-      const timeDiff = tokenExpirationTime - Date.now();
+  //     const timeDiff = tokenExpirationTime - Date.now();
 
-      // Check if the token is expired or about to expire (within the next 10 minutes)
-      if (timeDiff <= THIRTY_MINUTES && timeDiff > 0) {
-        try {
-          removeItemFromLocalStorage("accessToken");
-          await handleFetchAndSaveAccessToken();
-        } catch (error) {
-          // Handle the error (e.g., user needs to reauthenticate)
-          console.error("Failed to refresh access token:", error);
-        }
-      }
-    };
+  //     // Check if the token is expired or about to expire (within the next 10 minutes)
+  //     if (timeDiff <= THIRTY_MINUTES && timeDiff > 0) {
+  //       try {
+  //         removeItemFromLocalStorage("accessToken");
+  //         await handleFetchAndSaveAccessToken();
+  //       } catch (error) {
+  //         // Handle the error (e.g., user needs to reauthenticate)
+  //         console.error("Failed to refresh access token:", error);
+  //       }
+  //     }
+  //   };
 
-    // Initialize the timer to check token validity every 10 minutes
-    const tokenRefreshInterval = setInterval(
-      checkTokenValidityAndRefresh,
-      THIRTY_MINUTES
-    );
+  //   // Initialize the timer to check token validity every 10 minutes
+  //   const tokenRefreshInterval = setInterval(
+  //     checkTokenValidityAndRefresh,
+  //     THIRTY_MINUTES
+  //   );
 
-    // Clear the interval when the component unmounts
-    return () => clearInterval(tokenRefreshInterval);
-  }, []);
+  //   // Clear the interval when the component unmounts
+  //   return () => clearInterval(tokenRefreshInterval);
+  // }, []);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         toggleDataLoaded(false);
         const params = Object.fromEntries([...searchParams]);
-        await handleFetchAndSaveAccessToken();
-        await fetchAndSaveLookerAccessToken()
-        await getEmbeddedURL(params);
+        // await handleFetchAndSaveAccessToken();
+        // await fetchAndSaveLookerAccessToken()
+        // await getEmbeddedURL(params);
         toggleDataLoaded(true);
-        await getHierarchyData();
+        // await getHierarchyData();
       } catch (error) {
         console.log(error);
         navigate("/error");
@@ -333,85 +399,86 @@ function MainApp() {
     }
   }, []);
 
-  (() => {
-    if (hierarchyData) {
-      const params = Object.fromEntries([...searchParams]);
+  // move this to helper
+  // (() => {
+  //   if (hierarchyData) {
+  //     const params = Object.fromEntries([...searchParams]);
 
-      localStorage.removeItem(
-        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
-      );
-      localStorage.removeItem(
-        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
-      );
-      localStorage.removeItem(
-        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
-      );
-      localStorage.removeItem(
-        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
-      );
+  //     localStorage.removeItem(
+  //       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
+  //     );
+  //     localStorage.removeItem(
+  //       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
+  //     );
+  //     localStorage.removeItem(
+  //       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
+  //     );
+  //     localStorage.removeItem(
+  //       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
+  //     );
 
-      const selectedAgencyOption =
-        hierarchyData &&
-        hierarchyData.find(
-          (agencyOption) =>
-            agencyOption.id === params[LOOKER_FILTER_KEYS.AGENCY_ID]
-        );
+  //     const selectedAgencyOption =
+  //       hierarchyData &&
+  //       hierarchyData.find(
+  //         (agencyOption) =>
+  //           agencyOption.id === params[LOOKER_FILTER_KEYS.AGENCY_ID]
+  //       );
 
-      if (!!selectedAgencyOption) {
-        localStorage.setItem(
-          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME,
-          selectedAgencyOption.name
-        );
-      }
+  //     if (!!selectedAgencyOption) {
+  //       localStorage.setItem(
+  //         MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME,
+  //         selectedAgencyOption.name
+  //       );
+  //     }
 
-      const selectedClientOption =
-        selectedAgencyOption &&
-        selectedAgencyOption.clients.find(
-          (clientOption) =>
-            clientOption.id === params[LOOKER_FILTER_KEYS.CLIENT_ID]
-        );
+  //     const selectedClientOption =
+  //       selectedAgencyOption &&
+  //       selectedAgencyOption.clients.find(
+  //         (clientOption) =>
+  //           clientOption.id === params[LOOKER_FILTER_KEYS.CLIENT_ID]
+  //       );
 
-      if (!!selectedClientOption) {
-        localStorage.setItem(
-          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME,
-          selectedClientOption.name
-        );
-      }
+  //     if (!!selectedClientOption) {
+  //       localStorage.setItem(
+  //         MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME,
+  //         selectedClientOption.name
+  //       );
+  //     }
 
-      const selectedCampaignOption =
-        selectedClientOption &&
-        selectedClientOption.campaigns.find(
-          (campaignOption) =>
-            campaignOption.id === params[LOOKER_FILTER_KEYS.CAMPAIGN_ID]
-        );
+  //     const selectedCampaignOption =
+  //       selectedClientOption &&
+  //       selectedClientOption.campaigns.find(
+  //         (campaignOption) =>
+  //           campaignOption.id === params[LOOKER_FILTER_KEYS.CAMPAIGN_ID]
+  //       );
 
-      if (!!selectedCampaignOption) {
-        localStorage.setItem(
-          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME,
-          selectedCampaignOption.name
-        );
-      }
+  //     if (!!selectedCampaignOption) {
+  //       localStorage.setItem(
+  //         MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME,
+  //         selectedCampaignOption.name
+  //       );
+  //     }
 
-      const selectedJobGroupOption =
-        selectedCampaignOption &&
-        selectedCampaignOption.jobGroups.find(
-          (jobGroupOption) =>
-            jobGroupOption.id === params[LOOKER_FILTER_KEYS.JOB_GROUP_ID]
-        );
+  //     const selectedJobGroupOption =
+  //       selectedCampaignOption &&
+  //       selectedCampaignOption.jobGroups.find(
+  //         (jobGroupOption) =>
+  //           jobGroupOption.id === params[LOOKER_FILTER_KEYS.JOB_GROUP_ID]
+  //       );
 
-      if (!!selectedJobGroupOption) {
-        localStorage.setItem(
-          MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME,
-          selectedJobGroupOption.name
-        );
-      }
+  //     if (!!selectedJobGroupOption) {
+  //       localStorage.setItem(
+  //         MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME,
+  //         selectedJobGroupOption.name
+  //       );
+  //     }
 
-      localStorage.setItem(
-        MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.TIMEFRAME,
-        params[LOOKER_FILTER_KEYS.DATE] || "this month"
-      );
-    }
-  })();
+  //     localStorage.setItem(
+  //       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.TIMEFRAME,
+  //       params[LOOKER_FILTER_KEYS.DATE] || "this month"
+  //     );
+  //   }
+  // })();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -432,11 +499,11 @@ function MainApp() {
     }
   }, [location, prevLocation, searchParams])
 
-  useEffect(() => {
-    if (!!hierarchyData) {
-      getEntityCount({ agencyId, clientId, campaignId, jobGroupId });
-    }
-  }, [agencyId, clientId, campaignId, jobGroupId, hierarchyData]);
+  // useEffect(() => {
+  //   if (!!hierarchyData) {
+  //     getEntityCount({ agencyId, clientId, campaignId, jobGroupId });
+  //   }
+  // }, [agencyId, clientId, campaignId, jobGroupId, hierarchyData]);
 
   useEffect(() => {
     if (!dashboards || !filters || isFiltersLoading) return
@@ -477,27 +544,12 @@ function MainApp() {
 
     const filterWithIdInParams = doesFilterIdExist(filters, params[LOOKER_FILTER_KEYS.FILTER_ID], location)
     if (!!params[LOOKER_FILTER_KEYS.FILTER_ID] && !filterWithIdInParams) {
-      console.log("clearing filter id in main app")
+      console.log("Clearing filter id in main app")
       const paramsCopy = { ...params }
       delete paramsCopy[LOOKER_FILTER_KEYS.FILTER_ID]
       setSearchParams(paramsCopy)
       return
     }
-
-    // const exisingFilter = doesFilterExistForParams(filters, params, location)
-    // console.log("Existing filter", exisingFilter)
-    // if (!!exisingFilter) {
-    //   if (!params[LOOKER_FILTER_KEYS.FILTER_ID] || (!!params[LOOKER_FILTER_KEYS.FILTER_ID] && params[LOOKER_FILTER_KEYS.FILTER_ID] !== exisingFilter.filterId)) {
-    //     console.log("Applying existing filter", exisingFilter)
-    //     filterApiUtil({
-    //       option: "select",
-    //       payload: exisingFilter,
-    //       navigate,
-    //       searchParams
-    //     })
-    //     return
-    //   }
-    // }
 
     setLookerFilter(lf => {
       if (!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
@@ -506,18 +558,7 @@ function MainApp() {
         setViewMode("")
       } else if (hasGlobalFiltersChanged(lf, params)) {
         setViewMode("update")
-      }
-      // else if (hasFilterLevelChanged(lf, params)) {
-      // if (!!exisingFilter) {
-      //   setViewMode("")
-      // } else {
-      //   setViewMode("new")
-      // }
-      // }
-      // else if (hasGlobalFiltersChanged(lf, params)) {
-      //   setViewMode("update")
-      // }
-      else {
+      } else {
         setViewMode("")
       }
       return {
@@ -534,146 +575,18 @@ function MainApp() {
 
   useEffect(() => {
     window.onmessage = (event) => {
-      console.log("window message", event.data)
-      if (event.data?.type === "localFilter") {
-        console.log("Parent received successfully in main content.", event);
-        console.log("Updating dashboard local filters", event.data.payload);
-        setLocalWidgetFilters(lwf => ({ ...lwf, ...event.data.payload }));
-      }
-      if (event.data?.type === "viewMore") {
-        console.log("View more", event.data);
-        setViewMoreDb(event.data?.widget);
-        // toggleDialog(true);
-      }
-      if (event.data?.type === "viewMoreLink") {
-        console.log("View more link", event.data);
-        const params = Object.fromEntries([...searchParams]);
-        const urlSearchParams = "?" + new URLSearchParams(params).toString();
-        setDbDetails(event.data?.widget);
-        navigate({
-          pathname: '/detailed-insights',
-          search: urlSearchParams,
-        });
-      }
-      if (event.data?.type === "trackMixPanelEvent") {
-        console.log("MixPanel Event Data", event.data);
-        const { eventName, eventProps } = event.data;
-        Mixpanel.trackEvent(eventName, {
-          ...eventProps,
-        });
-      }
-      if (event.data?.type === "viewMoreJQ") {
-        console.log("View more link Job quality", event.data);
-        const params = Object.fromEntries([...searchParams]);
-        const urlSearchParams = "?" + new URLSearchParams(params).toString();
-        navigate({
-          pathname: '/job-quality',
-          search: urlSearchParams,
-        });
-      }
-      if (event.data?.type === "filter") {
-        let agencyId, clientId, campaignId, jobGroupId, jobGroupName;
-        console.log("event data ", event.data)
-        if (
-          !!event.data.payload[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
-          !!event.data.payload[LOOKER_FILTER_KEYS.CLIENT_ID]
-        ) {
-          campaignId = event.data.payload[LOOKER_FILTER_KEYS.CAMPAIGN_ID];
-          clientId = event.data.payload[LOOKER_FILTER_KEYS.CLIENT_ID];
-          console.log("client", clientId, "campaign", campaignId)
-          if (!!clientId) {
-            for (let item of hierarchyData) {
-              const clients = item.clients;
-              const client = clients.find((cl) => cl.id === clientId)
-              if (!!client) {
-                agencyId = item.id;
-                break
-              }
-            }
-          }
-          if (!!campaignId) {
-            for (let item of hierarchyData) {
-              const clients = item.clients;
-              const client = clients.find((cl) => {
-                const campaigns = cl.campaigns;
-                return !!campaigns.find((c) => c.id === campaignId);
-              });
-              if (!!client) {
-                clientId = client.id;
-                agencyId = item.id;
-                break;
-              }
-            }
-          }
-          console.log({ clientId, agencyId, campaignId });
-          console.log("Updating global filters", event.data);
-          const params = Object.fromEntries([...searchParams]);
-          console.log("Existing filter params", params);
-          if ((!!agencyId && !!clientId) || !!campaignId) {
-            setSearchParams({
-              ...params,
-              [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
-              [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-              ...(!!campaignId && { [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId }),
-            });
-          }
-        } else if (!!event.data.payload[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
-          console.log("event data", event.data)
-          jobGroupId = event.data.payload[LOOKER_FILTER_KEYS.JOB_GROUP_ID];
-          for (const agency of hierarchyData) {
-            for (const client of agency.clients) {
-              for (const campaign of client.campaigns) {
-                const jobGroup = campaign.jobGroups.find(
-                  (group) => group.id === jobGroupId
-                );
-                if (jobGroup) {
-                  agencyId = agency.id;
-                  clientId = client.id;
-                  campaignId = campaign.id;
-                  jobGroupName = jobGroup.name
-                  break;
-                }
-              }
-            }
-          }
-          const params = Object.fromEntries([...searchParams]);
-          console.log("Existing filter params", params);
-          console.log("params", { clientId, agencyId, campaignId, jobGroupId, jobGroupName })
-          if (!!clientId && !!agencyId && !!campaignId && !!jobGroupId) {
-            if (event.data.payload?.type === JOB_OPTIONS[0].title) {
-              const params = Object.fromEntries([...searchParams]);
-              const urlSearchParams = "?" + new URLSearchParams(params).toString();
-              const jgDetails = {
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
-                [LOOKER_FILTER_KEYS.DATE]: params[LOOKER_FILTER_KEYS.DATE] || "this month",
-                [LOOKER_FILTER_KEYS.CURRENCY_RATE]: params[LOOKER_FILTER_KEYS.CURRENCY_RATE] || "",
-                jobGroupName
-              }
-              setJobGroupDetails({ ...jgDetails })
-              if (window.innerWidth < DEVICE_SIZES_PX.MOBILE) {
-                navigate({
-                  pathname: "jobs-breakdown",
-                  search: urlSearchParams,
-                  state: jgDetails
-                });
-              }
-            } else if (event.data.payload?.type === JOB_OPTIONS[1].title) {
-              setSearchParams({
-                ...params,
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
-              });
-            }
-
-          }
-        }
-      }
-    };
+      handleWindowEvents({
+        event,
+        setLocalWidgetFilters,
+        setViewMoreDb,
+        setDbDetails,
+        navigate,
+        searchParams,
+        hierarchyData,
+        setSearchParams,
+        setJobGroupDetails
+      })
+    }
     return () => {
       window.onmessage = null;
     };
@@ -687,6 +600,7 @@ function MainApp() {
     return dashboards?.[DASHBOARD_MAP.client]?.id;
   }
 
+  // move to helpers
   const getWebViewDashboardList = useCallback(() => {
     const UA_DASHBOARD = {
       name: "Programmatic Analytics",
@@ -710,6 +624,7 @@ function MainApp() {
     return [UA_DASHBOARD].concat(additionalDashboardsWebView);
   }, [additionalDashboards, currentDashboardId, getCurrentUADashboardId]);
 
+  // move to helpers
   const getMobileViewDashboardList = useCallback(() => {
     const UA_DASHBOARD = {
       name: "Programmatic Analytics",
@@ -922,19 +837,27 @@ function MainApp() {
             />} />
           </Routes>
           {
-            !isDataLoaded && (
+            isEmbedUrlLoading && (
               <EmptyContainer>
                 <Loader size="medium" />
               </EmptyContainer>
             )
           }
           {
-            (!!isDataLoaded && !!embedURL) && (
+            (!isEmbedUrlLoading && !!embedURL) && (
               <Outlet />
             )
           }
         </ContentContainer>
-        {isHamburgerMenuOpen && <HamburgerMenu setIsHamburgerMenuOpen={setIsHamburgerMenuOpen} updateDashboard={handleUpdateDashboard} dashboardList={getMobileViewDashboardList()} />}
+        {
+          isHamburgerMenuOpen && (
+            <HamburgerMenu
+              setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
+              updateDashboard={handleUpdateDashboard}
+              dashboardList={getMobileViewDashboardList()}
+            />
+          )
+        }
       </Wrapper>
     </MainAppContainer>
   );

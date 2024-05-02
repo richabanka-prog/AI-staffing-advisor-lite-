@@ -4,8 +4,9 @@ import {
   cleanupAllCookies,
   logoutFromUAApp,
   refreshAndRefetchAccessToken,
-  saveLookerAccessToken,
 } from "./authHelper";
+import { setItemInLocalStorage } from "./commonHelper";
+import { LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
 
 const REFRESH_TOKEN = "refreshToken";
 const ACCESS_TOKEN = "accessToken";
@@ -161,7 +162,7 @@ lookerApiClient.interceptors.response.use(
           headers: { accessToken: localStorage.getItem("accessToken") },
         })
         .then((tokenRes) => {
-          saveLookerAccessToken(tokenRes?.data?.authToken);
+          setItemInLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY, tokenRes?.data?.authToken)
           config.headers["Authorization"] = tokenRes?.data?.authToken;
           return lookerApiClient(config);
         })
