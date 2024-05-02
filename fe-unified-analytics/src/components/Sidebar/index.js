@@ -124,8 +124,8 @@ const Sidebar = ({ dashboardList, updateDashboard, dashboards }) => {
       </Link>
       <NavButton
         style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}
-        img="report"
-        activeImg="report-active-v1"
+        img="marketingInsights"
+        activeImg="marketingInsights"
         title="Market insights"
         active={location.pathname.includes(MARKET_INSIGHTS_ROUTE_IDENTIFIER)}
         onClick={() =>
