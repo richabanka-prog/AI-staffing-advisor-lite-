@@ -27,13 +27,15 @@ const SimpleTableWidget = ({ config, data, uiConfig }) => {
           />
         )}
       </Header>
-      <TableContainer>
-        <DataTable
-          data={data}
-          columns={columns}
-          tableContainerStyle={{ maxHeight: "467px" }}
-        />
-      </TableContainer>
+      {data?.length && (
+        <TableContainer>
+          <DataTable
+            data={data}
+            columns={columns}
+            tableContainerStyle={{ maxHeight: "467px" }}
+          />
+        </TableContainer>
+      )}
     </SimpleTableWidgetContainer>
   );
 };

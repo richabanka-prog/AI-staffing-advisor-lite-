@@ -123,7 +123,11 @@ const Sidebar = ({ dashboardList, updateDashboard, dashboards }) => {
         />
       </Link>
       <NavButton
-        style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}
+        style={{
+          marginLeft: "0.8rem",
+          marginRight: "0.8rem",
+          cursor: "pointer",
+        }}
         img="marketingInsights"
         activeImg="marketingInsights"
         title="Market insights"
@@ -135,7 +139,7 @@ const Sidebar = ({ dashboardList, updateDashboard, dashboards }) => {
           )
         }
       />
-      <Link
+      {/* <Link
         to={{ pathname: CAREER_SITE_ROUTE, search: queryParams }}
         style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}
       >
@@ -170,7 +174,7 @@ const Sidebar = ({ dashboardList, updateDashboard, dashboards }) => {
           active={location.pathname.includes(UNIFIED_VIEW_ROUTE_IDENTIFIER)}
           onClick={() => {}}
         />
-      </Link>
+      </Link> */}
     </SidebarContainer>
   );
 };
