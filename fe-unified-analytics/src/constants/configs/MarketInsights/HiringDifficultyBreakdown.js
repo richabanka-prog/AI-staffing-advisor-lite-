@@ -1,6 +1,6 @@
 const COMPETITION_CATEGORY_SUBTEXT_MAP = {
   "very dispersed": "Many equal employers",
-  dispersed: " More minor employers",
+  dispersed: "More minor employers",
   "slightly dispersed": "Mix of major and minor employers",
   "slightly concentrated": "Mix of major and minor employers",
   concentrated: "More major employers",
