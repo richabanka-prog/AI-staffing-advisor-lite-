@@ -22,17 +22,7 @@ const dropdownFormatter = (key, value) => (
   </>
 );
 
-const MarketInsights = ({
-  username,
-  hierarchyData,
-  viewMode,
-  views,
-  dashboards,
-  lookerFilter,
-  embedURL,
-  localWidgetFilters,
-  advancedFilters,
-}) => {
+const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
   const [category, setCategory] = useState(null);
   const [location, setLocation] = useState(null);
 
@@ -90,13 +80,14 @@ const MarketInsights = ({
           customOptionsContainerStyle={{ width: "100%" }}
         />
       </FiltersContainer>
-
-      <EmbeddedDashboard
-        dashboardId={dashboards?.marketInsights?.id}
-        embedURL={embedURL}
-        lookerFilter={lookerFilter}
-        localWidgetFilters={combinedFilters}
-      />
+      {embedURL && (
+        <EmbeddedDashboard
+          dashboardId={dashboards?.marketInsights?.id}
+          embedURL={embedURL}
+          lookerFilter={lookerFilter}
+          localWidgetFilters={combinedFilters}
+        />
+      )}
     </MarketInsightsContainer>
   );
 };

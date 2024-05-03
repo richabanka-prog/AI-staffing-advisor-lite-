@@ -368,7 +368,7 @@ function MainApp() {
       } finally {
       }
     }
-    if ((location.pathname !== prevLocation?.pathname) && (location.pathname === "/")) {
+    if ((location.pathname !== prevLocation?.pathname) && (location.pathname === "/" || location.pathname === MARKET_INSIGHTS_ROUTE)) {
       setEmbedURL("")
       fetchData()
     }
@@ -762,7 +762,7 @@ function MainApp() {
       }
     }
   }
-  console.log({ viewMode })
+  console.log('EmbeddedDashboard isEmbedURLUsed',embedURL )
 
   return (
     <MainAppContainer>
