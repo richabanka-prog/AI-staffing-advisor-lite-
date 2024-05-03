@@ -56,13 +56,13 @@ const MarketInsights = ({
   ] = useFetchCategoriesAndLocationsData(lookerFilter);
 
   useEffect(() => {
-    if (isCategoriesListLoading && categoriesList?.length) {
+    if (!isCategoriesListLoading && categoriesList?.length) {
       setCategory(categoriesList[0]);
     }
   }, [isCategoriesListLoading]);
 
   useEffect(() => {
-    if (isLocationsListLoading && locationsList?.length) {
+    if (!isLocationsListLoading && locationsList?.length) {
       setLocation(locationsList[0]);
     }
   }, [isLocationsListLoading]);
