@@ -25,7 +25,7 @@ const HiringDifficultyWidget = ({ data, config, uiConfig }) => {
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      {!hiringDifficultyScoreBreakup ? (
+      {!!data?.length ? (
         <HorizontalBreakupChart
           breakup={hiringDifficultyScoreBreakup}
           colors={config.colors}
@@ -46,7 +46,7 @@ const HiringDifficultyWidget = ({ data, config, uiConfig }) => {
           }}
         />
       )}
-      {supplyDemandRatio && <Description>{DESC}</Description>}
+      {!!data?.length && supplyDemandRatio && <Description>{DESC}</Description>}
     </HiringDifficultyWidgetContainer>
   );
 };

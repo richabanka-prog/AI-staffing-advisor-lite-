@@ -28,7 +28,7 @@ const SimpleTableWidget = ({ config, data, uiConfig }) => {
           />
         )}
       </Header>
-      {data?.length ? (
+      {!!data?.length ? (
         <TableContainer>
           <DataTable
             data={data}

@@ -54,7 +54,7 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
       <Header>
         {config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      {data?.length ? (
+      {!!data?.length ? (
         <ContentContainer>
           <StatsContainer>
             <Stat

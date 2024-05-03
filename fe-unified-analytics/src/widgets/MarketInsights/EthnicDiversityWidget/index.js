@@ -20,7 +20,7 @@ const EthnicDiversityWidget = ({ data, config, uiConfig }) => {
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      {dataToParse && chartDataOptions ? (
+      {!!data?.length && !!chartDataOptions ? (
         <HighchartsReact highcharts={Highcharts} options={chartDataOptions} />
       ) : (
         <EmptyText

@@ -39,7 +39,7 @@ const StatWithLineChartWidget = ({ data, config, uiConfig }) => {
       <Header>
         <Title text={config?.title || ""} />
       </Header>
-      {data?.length ? (
+      {!!data?.length ? (
         <ContentContainer>
           <StatsContainer>
             {config && <Icon name={config?.icon} alt={config?.icon} />}

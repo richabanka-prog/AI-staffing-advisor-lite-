@@ -28,7 +28,7 @@ const PieChartWithLegendsWidget = ({ config, data, uiConfig }) => {
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      {chartOptions ? (
+      {!!chartOptions && !!data.length ? (
         <ContentContainer>
           <ChartContainer>
             <Chart options={chartOptions?.options} />
