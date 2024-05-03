@@ -11,7 +11,7 @@ export const parseData = (data, scale, colors) => {
           ? `${Number(item.value)}`
           : `${Number(item.value)}%`,
         color: colors[index],
-        width: `${item.value}%`,
+        width: `${scale[index]}%`,
         left: `${prevLeft}%`,
       };
       breakup.push(entry);

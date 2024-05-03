@@ -14,6 +14,7 @@ import Title from "../../../components/common/Title";
 
 import Stat from "./Stat";
 import { constructChartOptions } from "./helpers";
+import EmptyText from "../../../components/common/EmptyText";
 
 const SupplyDemandWidget = ({ data, config, uiConfig }) => {
   const [isRatioChecked, toggleRatio] = useState(false);
@@ -53,51 +54,70 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
       <Header>
         {config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      <ContentContainer>
-        <StatsContainer>
-          <Stat
-            icon="demand"
-            title="Supply"
-            count={currentMonthSupply}
-            label="Profiles"
-            diffIcon={
-              currentMonthSupply >= previousMonthSupply ? "greenUp" : "redDown"
-            }
-            description={getDescription(
-              previousMonthSupply,
-              currentMonthSupply
+      {data?.length ? (
+        <ContentContainer>
+          <StatsContainer>
+            <Stat
+              icon="demand"
+              title="Supply"
+              count={currentMonthSupply}
+              label="Profiles"
+              diffIcon={
+                currentMonthSupply >= previousMonthSupply
+                  ? "greenUp"
+                  : "redDown"
+              }
+              description={getDescription(
+                previousMonthSupply,
+                currentMonthSupply
               )}
-              />
-          <Stat
-            icon="peopleGroup"
-            title="Demand"
-            count={currentMonthDemand}
-            label="Job postings"
-            diffIcon={
-              currentMonthDemand >= previousMonthDemand ? "greenUp" : "redDown"
-            }
-            bgColor="#64B5F6"
-            description={getDescription(
-              previousMonthDemand,
-              currentMonthDemand
+            />
+            <Stat
+              icon="peopleGroup"
+              title="Demand"
+              count={currentMonthDemand}
+              label="Job postings"
+              diffIcon={
+                currentMonthDemand >= previousMonthDemand
+                  ? "greenUp"
+                  : "redDown"
+              }
+              bgColor="#64B5F6"
+              description={getDescription(
+                previousMonthDemand,
+                currentMonthDemand
+              )}
+            />
+          </StatsContainer>
+          <ChartContainer>
+            {!!config?.plotRatio && !!chartOptions && !!data?.length && (
+              <Label>
+                <input
+                  type="checkbox"
+                  onChange={(e) => {
+                    toggleRatio(e.target.checked);
+                  }}
+                />
+                Plot Supply/Demand ratio
+              </Label>
             )}
-          />
-        </StatsContainer>
-        <ChartContainer>
-          {!!config?.plotRatio && !!chartOptions && !!data?.length && (
-            <Label>
-              <input
-                type="checkbox"
-                onChange={(e) => {
-                  toggleRatio(e.target.checked);
-                }}
-              />
-              Plot Supply/Demand ratio
-            </Label>
-          )}
-          {!!chartOptions && <Chart options={chartOptions} />}
-        </ChartContainer>
-      </ContentContainer>
+            {!!chartOptions && <Chart options={chartOptions} />}
+          </ChartContainer>
+        </ContentContainer>
+      ) : (
+        <EmptyText
+          text="No data available"
+          style={{
+            color: "var(--Plain-Gray-400, #9FA6B2)",
+            textAlign: "center",
+            fontSize: "0.9rem",
+            fontWeight: 500,
+            position: "absolute",
+            top: "50%",
+            width: "-webkit-fill-available",
+          }}
+        />
+      )}
     </SupplyDemandWidgetContainer>
   );
 };

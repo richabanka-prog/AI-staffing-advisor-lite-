@@ -23,18 +23,33 @@ const HiringDifficultyBreakdownWidget = ({ data, config, uiConfig }) => {
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      <StatsContainer orientation={orientation}>
-        {!!breakdownData?.length &&
-          breakdownData.map((item, index) => (
-            <StatsCard
-              icon={item.icon}
-              title={item.title}
-              value={item.value}
-              description={item.description}
-              key={index}
-            />
-          ))}
-      </StatsContainer>
+      {!!data?.length ? (
+        <StatsContainer orientation={orientation}>
+          {!!breakdownData?.length &&
+            breakdownData.map((item, index) => (
+              <StatsCard
+                icon={item.icon}
+                title={item.title}
+                value={item.value}
+                description={item.description}
+                key={index}
+              />
+            ))}
+        </StatsContainer>
+      ) : (
+        <EmptyText
+          text="No data available"
+          style={{
+            color: "var(--Plain-Gray-400, #9FA6B2)",
+            textAlign: "center",
+            fontSize: "0.9rem",
+            fontWeight: 500,
+            position: "absolute",
+            top: "50%",
+            width: "-webkit-fill-available",
+          }}
+        />
+      )}
     </HiringDifficultyBreakdownWidgetContainer>
   );
 };

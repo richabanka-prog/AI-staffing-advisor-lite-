@@ -15,6 +15,7 @@ import Title from "../../../components/common/Title";
 import Chart from "../../../components/common/Chart";
 
 import { constructChartDataAndLegends, parseData } from "./helpers";
+import EmptyText from "../../../components/common/EmptyText";
 
 const PieChartWithLegendsWidget = ({ config, data, uiConfig }) => {
   const chartOptions = useMemo(() => {
@@ -27,7 +28,7 @@ const PieChartWithLegendsWidget = ({ config, data, uiConfig }) => {
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      {chartOptions && (
+      {chartOptions ? (
         <ContentContainer>
           <ChartContainer>
             <Chart options={chartOptions?.options} />
@@ -42,6 +43,19 @@ const PieChartWithLegendsWidget = ({ config, data, uiConfig }) => {
               ))}
           </LegendsContainer>
         </ContentContainer>
+      ) : (
+        <EmptyText
+          text="No data available"
+          style={{
+            color: "var(--Plain-Gray-400, #9FA6B2)",
+            textAlign: "center",
+            fontSize: "0.9rem",
+            fontWeight: 500,
+            position: "absolute",
+            top: "50%",
+            width: "-webkit-fill-available",
+          }}
+        />
       )}
     </PieChartWithLegendsWidgetContainer>
   );

@@ -3,6 +3,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
 export const getChartDataOptions = ({ dataToParse, config }) => {
+  if (!dataToParse || !config) {
+    return null;
+  }
+
   const categories = config?.dataMap.map((dataObj) => dataObj?.label);
 
   const data = config?.dataMap.map((dataObj) => ({
@@ -14,6 +18,7 @@ export const getChartDataOptions = ({ dataToParse, config }) => {
     chart: {
       type: "bar",
       zoomType: "y",
+      height: 200,
     },
     title: null,
     credits: {
@@ -24,17 +29,30 @@ export const getChartDataOptions = ({ dataToParse, config }) => {
       title: {
         text: null,
       },
+      labels: {
+        style: {
+          color: "var(--Plain-Gray-700, #374151)",
+          textAlign: "right",
+          fontSize: "0.8rem",
+          fontWeight: 400,
+        },
+      },
     },
     yAxis: {
       min: 0,
-      max: 30,
-      tickInterval: 10,
+      max: Math.max(...data.map(obj => obj.y)),
+      tickInterval: 5,
       title: {
         text: null,
       },
       labels: {
         overflow: "justify",
-        format: "{value}%",
+        format: "{value}",
+        style: {
+          color: "var(--Plain-Gray-500, #6B7280)",
+          fontSize: "0.8rem",
+          fontWeight: "500",
+        },
       },
       opposite: true,
     },
@@ -43,7 +61,14 @@ export const getChartDataOptions = ({ dataToParse, config }) => {
         dataLabels: {
           enabled: true,
           format: "{y}%",
+          style: {
+            color: "#1A202C",
+            fontSize: "0.8rem",
+            fontWeight: "500",
+          },
         },
+        pointWidth: 15,
+        borderRadius: 5,
       },
     },
     tooltip: {

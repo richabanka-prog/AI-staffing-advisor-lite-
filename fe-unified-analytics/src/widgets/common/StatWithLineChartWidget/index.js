@@ -39,24 +39,39 @@ const StatWithLineChartWidget = ({ data, config, uiConfig }) => {
       <Header>
         <Title text={config?.title || ""} />
       </Header>
-      <ContentContainer>
-        <StatsContainer>
-          {config && <Icon name={config?.icon} alt={config?.icon} />}
-          <StatText>
-            {config?.currencyRequired
-              ? formatNumberThousandSeparated(
-                  stat,
-                  CURRENCY_SIGN_TO_KEY_MAP[getCurrencySign()]
-                )
-              : stat}
-            <br />
-            {config?.additionalText ? config.additionalText : ""}
-          </StatText>
-        </StatsContainer>
-        <ChartContainer>
-          {!!chartOptions && <Chart options={chartOptions} />}
-        </ChartContainer>
-      </ContentContainer>
+      {data?.length ? (
+        <ContentContainer>
+          <StatsContainer>
+            {config && <Icon name={config?.icon} alt={config?.icon} />}
+            <StatText>
+              {config?.currencyRequired
+                ? formatNumberThousandSeparated(
+                    stat,
+                    CURRENCY_SIGN_TO_KEY_MAP[getCurrencySign()]
+                  )
+                : stat}
+              <br />
+              {config?.additionalText ? config.additionalText : ""}
+            </StatText>
+          </StatsContainer>
+          <ChartContainer>
+            {!!chartOptions && <Chart options={chartOptions} />}
+          </ChartContainer>
+        </ContentContainer>
+      ) : (
+        <EmptyText
+          text="No data available"
+          style={{
+            color: "var(--Plain-Gray-400, #9FA6B2)",
+            textAlign: "center",
+            fontSize: "0.9rem",
+            fontWeight: 500,
+            position: "absolute",
+            top: "50%",
+            width: "-webkit-fill-available",
+          }}
+        />
+      )}
     </StatWithLineChartWidgetContainer>
   );
 };

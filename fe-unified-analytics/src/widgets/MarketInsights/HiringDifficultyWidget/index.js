@@ -5,6 +5,7 @@ import { HiringDifficultyWidgetContainer, Header, Description } from "./styles";
 import Title from "../../../components/common/Title";
 import HorizontalBreakupChart from "../../../components/common/HorizontalBreakupChart";
 import { getHiringDifficultyScoreBreakup } from "./helpers";
+import EmptyText from "../../../components/common/EmptyText";
 
 const HiringDifficultyWidget = ({ data, config, uiConfig }) => {
   const hiringDifficultyScoreBreakup = getHiringDifficultyScoreBreakup(
@@ -24,12 +25,25 @@ const HiringDifficultyWidget = ({ data, config, uiConfig }) => {
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      {hiringDifficultyScoreBreakup && (
+      {!hiringDifficultyScoreBreakup ? (
         <HorizontalBreakupChart
           breakup={hiringDifficultyScoreBreakup}
           colors={config.colors}
           legends={config.legends}
           scale={config.scale}
+        />
+      ) : (
+        <EmptyText
+          text="No data available"
+          style={{
+            color: "var(--Plain-Gray-400, #9FA6B2)",
+            textAlign: "center",
+            fontSize: "0.9rem",
+            fontWeight: 500,
+            position: "absolute",
+            top: "50%",
+            width: "-webkit-fill-available",
+          }}
         />
       )}
       {supplyDemandRatio && <Description>{DESC}</Description>}

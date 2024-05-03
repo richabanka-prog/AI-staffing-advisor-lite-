@@ -61,19 +61,19 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.log("data estimated salary widget >>>>>>", data);
+    console.log("data ethnic diversity widget >>>>>>", data);
 
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log("configs estimated salary widget", configs);
+    console.log("configs ethnic diversity widget", configs);
 
-    console.log("queryResponse estimated salary widget", queryResponse);
+    console.log("queryResponse ethnic diversity widget", queryResponse);
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in estimated salary widget", uiConfig);
+    console.log("uiConfig in ethnic diversity widget", uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

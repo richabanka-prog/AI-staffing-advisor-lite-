@@ -7,6 +7,7 @@ import DataTable from "../../../components/common/DataTable";
 
 import { getColumns } from "./helpers";
 import PerformanceFilters from "./PerformanceFilters";
+import EmptyText from "../../../components/common/EmptyText";
 
 const SimpleTableWidget = ({ config, data, uiConfig }) => {
   const [sortSelection, setSortSelection] = useState(null);
@@ -19,7 +20,7 @@ const SimpleTableWidget = ({ config, data, uiConfig }) => {
     <SimpleTableWidgetContainer>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {!!config?.sortSelection && (
+        {!!config?.sortSelection && data?.length && (
           <PerformanceFilters
             options={config?.sortOptions}
             selected={sortSelection}
@@ -27,7 +28,7 @@ const SimpleTableWidget = ({ config, data, uiConfig }) => {
           />
         )}
       </Header>
-      {data?.length && (
+      {data?.length ? (
         <TableContainer>
           <DataTable
             data={data}
@@ -35,6 +36,19 @@ const SimpleTableWidget = ({ config, data, uiConfig }) => {
             tableContainerStyle={{ maxHeight: "467px" }}
           />
         </TableContainer>
+      ) : (
+        <EmptyText
+          text="No data available"
+          style={{
+            color: "var(--Plain-Gray-400, #9FA6B2)",
+            textAlign: "center",
+            fontSize: "0.9rem",
+            fontWeight: 500,
+            position: "absolute",
+            top: "50%",
+            width: "-webkit-fill-available",
+          }}
+        />
       )}
     </SimpleTableWidgetContainer>
   );

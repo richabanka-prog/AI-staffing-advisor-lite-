@@ -14,8 +14,3 @@ export const Header = styled.div`
   flex-direction: column;
   gap: 0.5rem;
 `
-export const Subtitle = styled.p`
-  color: #6B7280;
-  font-size: 0.9rem;
-  font-weight: 400;
-`
