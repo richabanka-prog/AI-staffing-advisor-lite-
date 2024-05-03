@@ -44,7 +44,6 @@ const EmbeddedDashboard = ({
       LookerEmbedSDK.createDashboardWithUrl(embedURL)
         .appendTo(document.getElementById(id))
         .withClassName("embeddedDashboard")
-        // .withApiHost
         .on("dashboard:loaded", () => {
           console.log("Dashboard loaded")
         })

@@ -5,6 +5,7 @@ import { BreakupChartWidgetContainer, Header } from "./styles";
 import Title from "../../../components/common/Title";
 import HorizontalBreakupChart from "../../../components/common/HorizontalBreakupChart";
 import { parseData } from "./helpers";
+import EmptyText from "../../../components/common/EmptyText";
 
 const LEGENDS = ["0%", "100%"];
 

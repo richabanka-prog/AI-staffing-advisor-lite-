@@ -14,7 +14,12 @@ import {
 
 import { parseData, parseScale } from "./helpers";
 
-const HorizontalBreakupChart = ({ breakup = [], colors, legends, scale }) => {
+const HorizontalBreakupChart = ({
+  breakup = [],
+  colors,
+  legends,
+  scale = [],
+}) => {
   const data = parseData(breakup, scale, colors);
   const scales = parseScale(scale, colors);
 
