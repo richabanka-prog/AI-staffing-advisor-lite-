@@ -16,6 +16,7 @@ import Title from "../../../components/common/Title";
 import { constructChart } from "./helpers";
 import { formatNumberThousandSeparated } from "../../../utils/helpers";
 import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
+import EmptyText from "../../../components/common/EmptyText";
 
 const StatWithLineChartWidget = ({ data, config, uiConfig }) => {
   const getCurrencySign = () => {
