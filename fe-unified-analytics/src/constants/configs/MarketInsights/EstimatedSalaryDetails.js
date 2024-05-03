@@ -9,6 +9,8 @@ export const ESTIMATED_SALARY_DETAILS_CONFIG = {
   medianSalaryValueKey: "value",
   highSalaryTargetKey: "talent_neuron_compensation.salary_percentile50",
   highSalaryValueKey: "value",
+  locationTargetKey: "talent_neuron_compensation.talent_profile_label",
+  locationValueKey: "value",
 };
 
 export const ESTIMATED_SALARY_DETAILS_DATA = [

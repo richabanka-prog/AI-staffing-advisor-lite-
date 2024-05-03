@@ -14,7 +14,8 @@ HCBellcurve(Highcharts);
 const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
   const dataToParse = data?.[0];
 
-  const category = "Trucking";
+  const category =
+    dataToParse?.[config.locationTargetKey]?.[config.locationValueKey] || "";
   const currency =
     dataToParse?.[config.currencyTargetKey]?.[config.currencyValueKey];
   const lowMarketCompensation =

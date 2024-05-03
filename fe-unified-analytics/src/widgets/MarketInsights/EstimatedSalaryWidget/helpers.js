@@ -93,7 +93,6 @@ export const getChartDataOptions = ({
       enabled: false,
     },
     xAxis: {
-      min: 0,
       alignTicks: false,
       startOnTick: true, // Start the axis on a tick
       plotLines: [
