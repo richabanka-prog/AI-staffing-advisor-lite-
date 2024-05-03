@@ -10,6 +10,7 @@ import Title from "../../../components/common/Title";
 import StatsCard from "../../../components/common/StatsCard";
 
 import { parseData } from "./helpers";
+import EmptyText from "../../../components/common/EmptyText";
 
 const HiringDifficultyBreakdownWidget = ({ data, config, uiConfig }) => {
   const breakdownData = useMemo(() => {
