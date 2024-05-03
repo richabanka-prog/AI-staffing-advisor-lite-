@@ -16,11 +16,24 @@ const BreakupChartWidget = ({ data, config, uiConfig }) => {
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      {breakupData && (
+      {data?.length ? (
         <HorizontalBreakupChart
           breakup={breakupData}
           colors={config.colors}
           legends={LEGENDS}
+        />
+      ) : (
+        <EmptyText
+          text="No data available"
+          style={{
+            color: "var(--Plain-Gray-400, #9FA6B2)",
+            textAlign: "center",
+            fontSize: "0.9rem",
+            fontWeight: 500,
+            position: "absolute",
+            top: "50%",
+            width: "-webkit-fill-available",
+          }}
         />
       )}
     </BreakupChartWidgetContainer>
