@@ -1,14 +1,13 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import Highcharts from "highcharts";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
 export const getChartDataOptions = ({ dataToParse, config }) => {
-  const categories = config?.dataMap.map((dataObj) => dataObj.label);
+  const categories = config?.dataMap.map((dataObj) => dataObj?.label);
 
   const data = config?.dataMap.map((dataObj) => ({
-    y: dataToParse[dataObj.dataTargetKey][dataObj.dataValueKey],
-    color: dataObj.color,
+    y: dataToParse?.[dataObj?.dataTargetKey]?.[dataObj?.dataValueKey],
+    color: dataObj?.color,
   }));
 
   return {
