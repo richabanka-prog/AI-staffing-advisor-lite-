@@ -37,7 +37,7 @@ import {
   REPORTS_NOTE_TEXT,
   FILTERS_TO_HIDE
 } from './helpers';
-import { getFiltersFromQueryString, parseFilterExpressions, searchHierarchyData } from '../../../utils/helpers';
+import { generateScheduledEmailMessage, getFiltersFromQueryString, parseFilterExpressions, searchHierarchyData } from '../../../utils/helpers';
 import { getItemFromLocalStorage } from '../../../helpers/commonHelper';
 
 const ScheduleReportForm = ({
@@ -88,6 +88,7 @@ const ScheduleReportForm = ({
     }
     const filters_string = `?${new URLSearchParams(finalFilters).toString()}${filtersToHideStr}`
     const timezone = getItemFromLocalStorage(TIMEZONE_LS_KEY)
+    const username = getItemFromLocalStorage("username")
 
     const payload = {
       name: formState.name,
@@ -97,7 +98,11 @@ const ScheduleReportForm = ({
         {
           type: formState.destination.value,
           address: email,
-          format: formState.format.value
+          format: formState.format.value,
+          looker_recipient: true,
+          message: generateScheduledEmailMessage({ name: username, title: formState.name }),
+          apply_vis: true,
+          apply_formatting: true
         }
       ],
       ...(!schedule && { user_id: lookerUserId }),
