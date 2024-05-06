@@ -40,10 +40,10 @@ const MULTISELECT_DROPDOWN_BUTTON_STYLE = {
   cursor: "pointer",
 };
 
-const dropdownFormatter = (key, selectedOption, valueKey) => (
+const dropdownFormatter = (key, selectedOptionLabel) => (
   <>
     <strong>{`${key}`} :&nbsp;</strong>
-    <span>{selectedOption[valueKey]}</span>
+    <span>{selectedOptionLabel}</span>
   </>
 );
 
@@ -95,7 +95,7 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
             onChange={setCategory}
             title="Category"
             displayFormatterHtml={(selectedOption) =>
-              dropdownFormatter("Category", selectedOption, CATEGORY_LABEL)
+              dropdownFormatter("Category", selectedOption[CATEGORY_LABEL])
             }
             dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
             dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
@@ -111,7 +111,7 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
             onChange={setLocation}
             title="Location"
             displayFormatterHtml={(selectedOption) =>
-              dropdownFormatter("Location", selectedOption, CATEGORY_LABEL)
+              dropdownFormatter("Location", selectedOption[LOCATION_LABEL])
             }
             dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
             dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
