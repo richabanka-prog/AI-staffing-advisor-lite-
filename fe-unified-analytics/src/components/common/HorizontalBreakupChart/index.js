@@ -10,6 +10,7 @@ import {
   LabelContainer,
   ValueText,
   Label,
+  CardContainer,
 } from "./styles";
 
 import { parseData, parseScale } from "./helpers";
@@ -45,11 +46,17 @@ const HorizontalBreakupChart = ({
             </Label>
           </LabelContainer>
         ))}
-      {!!showCard &&
-        !!data?.length &&
-        data
-          .filter((item) => !!item.label)
-          .map((item) => <CardWithDownArrow data={item} />)}
+      {!!showCard && !!data?.length && (
+        <CardContainer>
+          {data.map((item) =>
+            item.label ? (
+              <CardWithDownArrow data={item} />
+            ) : (
+              <div style={{ width: item.width }} />
+            )
+          )}
+        </CardContainer>
+      )}
       <ProgressBarContainer>
         <BaseBar />
         {!!scales?.length &&

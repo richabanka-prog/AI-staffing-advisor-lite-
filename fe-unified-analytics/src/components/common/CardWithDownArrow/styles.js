@@ -9,8 +9,7 @@ export const CardWithDownArrowContainer = styled.div`
   border: 1px solid #e2e8f0;
   border-radius: 0.25rem;
   margin-bottom: 1rem;
-  width: ${(props) => props.width};
-  left: ${(props) => props.left};
+  width: max-content;
 `;
 
 export const TooltipArrow = styled.div`
