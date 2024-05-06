@@ -105,7 +105,7 @@ export const getChartDataOptions = ({
               return `<div style="z-index: 200;color: var(--plain-gray-500, #6B7280);font-size: 1rem;font-style: normal;font-weight: 400;max-width: 250px"><div style="color: var(--gray-text-05, #1A202C);font-size: 14px;font-weight: 500;line-height: 20px;">Market payer</div><br/ ><span style="color: #434FB7;font-size: 14px;font-weight: 500;line-height: 20px;">${formatNumberThousandSeparated(
                 medianMarketCompensation,
                 CURRENCY_SIGN_TO_KEY_MAP[currency]
-              )} Median Salary</span></div>`;
+              )} Median salary</span></div>`;
             },
             useHTML: false,
             align: "left",
