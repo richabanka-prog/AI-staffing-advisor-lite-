@@ -54,8 +54,8 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
   const combinedFilters = useMemo(() => {
     return {
       ...lookerFilter,
-      ...(category?.[CATEGORY_ID] && { category: category[CATEGORY_ID] }),
-      ...(location?.[LOCATION_ID] && { location: location[LOCATION_ID] }),
+      ...(category && { category }),
+      ...(location && { location }),
     };
   }, [lookerFilter, category, location]);
 
@@ -72,13 +72,13 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
 
   useEffect(() => {
     if (!isCategoriesListLoading && categoriesList?.length) {
-      setCategory(categoriesList[0]);
+      setCategory(categoriesList?.[0]?.[CATEGORY_ID]);
     }
   }, [isCategoriesListLoading]);
 
   useEffect(() => {
     if (!isLocationsListLoading && locationsList?.length) {
-      setLocation(locationsList[0]);
+      setLocation(locationsList?.[0]?.[LOCATION_ID]);
     }
   }, [isLocationsListLoading]);
 
@@ -86,7 +86,7 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
     <MarketInsightsContainer>
       <Title>{PAGE_TITLE}</Title>
       <FiltersContainer>
-        {categoriesList.length && category && (
+        {!!categoriesList?.length && !!category && (
           <MultiSelectDropdown
             options={categoriesList}
             selected={category}
@@ -102,7 +102,7 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
             customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
           />
         )}
-        {locationsList.length && location && (
+        {!!locationsList.length && !!location && (
           <MultiSelectDropdown
             options={locationsList}
             idKey={LOCATION_ID}
