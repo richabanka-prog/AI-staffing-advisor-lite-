@@ -22,12 +22,15 @@ const HorizontalBreakupChart = ({
   legends,
   scale = [],
   showCard = false,
+  horizontalBreakupChartContainerStyle = {},
 }) => {
   const data = parseData(breakup, scale, colors);
   const scales = parseScale(scale, colors);
 
   return (
-    <HorizontalBreakupChartContainer>
+    <HorizontalBreakupChartContainer
+      style={horizontalBreakupChartContainerStyle}
+    >
       {!showCard &&
         !!data?.length &&
         data.map((item, index) => (

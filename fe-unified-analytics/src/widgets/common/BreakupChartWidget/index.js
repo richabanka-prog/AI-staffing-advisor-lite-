@@ -22,6 +22,7 @@ const BreakupChartWidget = ({ data, config, uiConfig }) => {
           breakup={breakupData}
           colors={config.colors}
           legends={LEGENDS}
+          horizontalBreakupChartContainerStyle={{ paddingTop: "6rem" }}
         />
       ) : (
         <EmptyText
