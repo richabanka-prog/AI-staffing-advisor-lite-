@@ -16,6 +16,7 @@ import {
   endOfMonth,
   endOfWeek,
 } from "date-fns";
+import { useShallow } from 'zustand/react/shallow';
 
 import {
   ReportsContainer,
@@ -123,6 +124,7 @@ import {
 
 import Mixpanel from '../../services/MixPanel';
 import { getAdvancedFiltersFromFilters } from '../../pages/Programmatic/helpers';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 
 const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"]
 
@@ -132,18 +134,32 @@ const SCHEDULE_DOWNLOAD_OPTIONS = [
 ]
 
 const Reports = ({
-  embedUrl,
-  hierarchyData,
-  showPublisherFilter = true,
+  // embedUrl,
+  // hierarchyData,
+  // showPublisherFilter = true,
   viewMode,
   views,
-  exchangeVisibility,
-  lookerFilter,
+  // exchangeVisibility,
+  // lookerFilter,
   onAdvancedFilterChange
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation()
   const navigate = useNavigate();
+
+  const {
+    embedUrl,
+    hierarchy,
+    publisherFilter,
+    exchangeVisibility
+  } = useGlobalDataStore(useShallow((state) => ({
+    embedUrl: state.embedUrl,
+    hierarchy: state.hierarchy,
+    publisherFilter: state.publisherFilter,
+    exchangeVisibility: state.exchangeVisibility,
+  })))
+  const { globalFilters } = useGlobalFiltersStore()
+
   const [selectedTab, setSelectedTab] = useState("")
   const [selectedDate, setSelectedDate] = useState(null);
   const [isColumnSelectionOpen, toggleColumnSelection] = useState(false)
@@ -254,27 +270,27 @@ const Reports = ({
   }
 
   useEffect(() => {
-    if (hierarchyData) {
+    if (hierarchy) {
       if (
-        (hierarchyData?.length === 1 ||
+        (hierarchy?.length === 1 ||
           exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
-        hierarchyData?.[0]?.clients?.length === 1 &&
-        lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
-        lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
+        hierarchy?.[0]?.clients?.length === 1 &&
+        globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
+        globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
       ) {
         Mixpanel.trackEvent("Reports Screen Opened", {
-          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchyData?.[0]?.name,
-          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: hierarchyData?.[0]?.clients?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchy?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: hierarchy?.[0]?.clients?.[0]?.name,
         });
 
         return;
       } else if (
-        (hierarchyData?.length === 1 ||
+        (hierarchy?.length === 1 ||
           exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
-        lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === ""
+        globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === ""
       ) {
         Mixpanel.trackEvent("Reports Screen Opened", {
-          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchyData?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchy?.[0]?.name,
         });
 
         return;
@@ -284,7 +300,7 @@ const Reports = ({
       }
     }
   }, [
-    hierarchyData
+    hierarchy, globalFilters
   ]);
 
   const UTMTags = useMemo(() => {
@@ -365,11 +381,11 @@ const Reports = ({
       }
       dimensions = [...dimensions.slice(0, config.UTM_TAGS_LOCATION), utms, ...dimensions.slice(config.UTM_TAGS_LOCATION)]
     }
-    if (showPublisherFilter) {
+    if (publisherFilter) {
       return dimensions
     }
     return dimensions.filter(dimensionOption => dimensionOption.title.toLowerCase() !== 'publisher')
-  }, [selectedTab, showPublisherFilter, cifFields, UTMTags])
+  }, [selectedTab, publisherFilter, cifFields, UTMTags])
 
   const columnsSelected = useMemo(() => {
     const metricKeys = getColumnMetrics()
@@ -388,7 +404,7 @@ const Reports = ({
         }
       })
       const defaultDimensions = REPORTS_CONFIG_MAP[selectedTab].DEFAULT_COLUMNS.dimensions
-        .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? showPublisherFilter : true)
+        .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? publisherFilter : true)
 
       return {
         dimensions: defaultDimensions,
@@ -401,7 +417,7 @@ const Reports = ({
       dimensions: selectedDimensions,
       metrics: selectedMetrics
     }
-  }, [columnSelections, selectedTab, dimensions, getColumnMetrics, showPublisherFilter])
+  }, [columnSelections, selectedTab, dimensions, getColumnMetrics, publisherFilter])
 
   const colselections = useMemo(() => {
     if (!columnsSelected) return null
@@ -418,7 +434,7 @@ const Reports = ({
 
     const cifs = Object.entries(cifFields || {})
     let jobFilters = [
-      ...getBaseAdvancedFilterOptions(showPublisherFilter, selectedTab).map(item => ({ ...item, key: item.name, filter: item.field, parseKey: item.name }))
+      ...getBaseAdvancedFilterOptions(publisherFilter, selectedTab).map(item => ({ ...item, key: item.name, filter: item.field, parseKey: item.name }))
     ]
     const config = REPORTS_CONFIG_MAP[selectedTab]
     if (!config.ADDITIONAL_ADVANCED_FILTERS || !dimensions?.length) {
@@ -441,7 +457,7 @@ const Reports = ({
     if (config.DIMENSIONS) {
       jobFilters = [
         ...jobFilters,
-        ...getDimensionFilters(config.DIMENSIONS, selectedTab === EVENT_REPORT_TITLE ? 0 : 3, showPublisherFilter).filter(item => item.field !== 'ip_report.expanded_job_ref_number').map(item => ({
+        ...getDimensionFilters(config.DIMENSIONS, selectedTab === EVENT_REPORT_TITLE ? 0 : 3, publisherFilter).filter(item => item.field !== 'ip_report.expanded_job_ref_number').map(item => ({
           ...item,
           key: item.name,
           filter: item.field,
@@ -468,7 +484,7 @@ const Reports = ({
     }
 
     return jobFilters
-  }, [showPublisherFilter, dimensions, cifFields, selectedTab, UTMTags])
+  }, [publisherFilter, dimensions, cifFields, selectedTab, UTMTags])
 
   useEffect(() => {
     if (!selectedTab) return
@@ -640,7 +656,7 @@ const Reports = ({
   const columnSelectionEnabled = selectedTab !== JOB_SPONSORSHIP_REPORT_TITLE;
 
   const tabOptions = REPORTS_TABS
-    .filter(item => ((item.title === TOTAL_STATS_REPORT_TITLE) && (showPublisherFilter === false)) ? false : true)
+    .filter(item => ((item.title === TOTAL_STATS_REPORT_TITLE) && (publisherFilter === false)) ? false : true)
     .map(item => !!item.disabledText ? { ...item, disabled: isClientReportsDisabled } : item)
 
   const handleTabDropdownModalClose = () => {
@@ -686,9 +702,9 @@ const Reports = ({
           <LeftFilters>
             <AdvancedFilters
               filters={advancedFilterOptions}
-              hierarchyData={hierarchyData}
+              // hierarchyData={hierarchyData}
               onChange={handleFilterSelection}
-              showPublisherFilter={showPublisherFilter}
+              // showPublisherFilter={showPublisherFilter}
               value={advancedFilters}
               disabled={isLoading}
               className="AdvancedFilters_Reports"
@@ -699,7 +715,7 @@ const Reports = ({
                 viewMode={viewMode}
                 selectedTab={selectedTab}
                 views={views}
-                hierarchyData={hierarchyData}
+                // hierarchyData={hierarchyData}
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
               />
@@ -742,9 +758,9 @@ const Reports = ({
                         ))
                       }
                       <ScheduleReport
-                        hierarchyData={hierarchyData}
+                        // hierarchyData={hierarchyData}
                         type="reports"
-                        lookerFilters={lookFilters}
+                        // lookerFilters={lookFilters}
                         columnSelections={colselections}
                         selectedTab={selectedTab}
                         advancedFilterOptions={advancedFilterOptions}
@@ -762,14 +778,14 @@ const Reports = ({
                 viewMode={viewMode}
                 selectedTab={selectedTab}
                 views={views}
-                hierarchyData={hierarchyData}
+                // hierarchyData={hierarchyData}
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
               />
               <ScheduleReport
-                hierarchyData={hierarchyData}
+                // hierarchyData={hierarchyData}
                 type="reports"
-                lookerFilters={lookFilters}
+                // lookerFilters={lookFilters}
                 columnSelections={colselections}
                 selectedTab={selectedTab}
                 advancedFilterOptions={advancedFilterOptions}

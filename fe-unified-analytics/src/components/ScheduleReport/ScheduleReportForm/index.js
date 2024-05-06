@@ -70,8 +70,8 @@ const ScheduleReportForm = ({
 
   const handleSubmit = () => {
     const params = Object.fromEntries([...searchParams])
-    const email = localStorage.getItem(EMAIL_LS_KEY)
-    const lookerUserId = localStorage.getItem(LOOKER_USER_ID_KEY)
+    const email = getItemFromLocalStorage(EMAIL_LS_KEY)
+    const lookerUserId = getItemFromLocalStorage(LOOKER_USER_ID_KEY)
     const otherFilters = {
       ...(!!params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: params[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
       ...(!!params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] && { [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] }),

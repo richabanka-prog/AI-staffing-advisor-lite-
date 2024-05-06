@@ -1,7 +1,45 @@
-import { LOCAL_STORAGE_KEY, UA_PRODUCT_ID } from "../constants/AppConstants";
+import {
+  ACCESS_TOKEN_LS_KEY,
+  EMAIL_LS_KEY,
+  IDENTITY_PROVIDER_LS_KEY,
+  LOOKER_ACCESS_TOKEN_LS_KEY,
+  REFRESH_TOKEN_LS_KEY,
+  SHOW_MARKET_INSIGHTS_LS_KEY,
+  UA_PRODUCT_ID
+} from "../constants/AppConstants";
 import Mixpanel from "../services/MixPanel";
-import { LOOKER_ACCESS_TOKEN } from "./axiosClient";
-import { removeItemFromLocalStorage } from "./commonHelper";
+import { getAccessToken } from "../services/apis";
+import { getItemFromLocalStorage, removeItemFromLocalStorage, setItemInLocalStorage } from "./commonHelper";
+
+export const fetchAndSaveAccessToken = async () => {
+  if (getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)) {
+    return getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY);
+  }
+
+  const payload = {
+    email: getItemFromLocalStorage("email"),
+    productId: UA_PRODUCT_ID,
+  };
+
+  const identityProvider = getItemFromLocalStorage(IDENTITY_PROVIDER_LS_KEY);
+  if (
+    identityProvider
+    && identityProvider !== 'undefined'
+    && identityProvider !== 'null') {
+    payload['identityProvider'] = identityProvider
+  }
+
+  const apiResponse = await getAccessToken(payload);
+  const accessToken = apiResponse?.data?.accessToken;
+  setItemInLocalStorage(ACCESS_TOKEN_LS_KEY, accessToken);
+  return accessToken;
+};
+
+export const handleFetchAndSaveAccessToken = async () => {
+  if (!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)) {
+    await fetchAndSaveAccessToken();
+  }
+};
 
 const getAccountAppUrl = () => {
   if (window.location.origin.includes("localhost")) {
@@ -64,14 +102,12 @@ export const redirectToAccountApp = () => {
 
 export const cleanUp = () => {
   cleanUpUACookies();
-  removeItemFromLocalStorage("accessToken");
-  removeItemFromLocalStorage("email");
-  removeItemFromLocalStorage("refreshToken");
-  removeItemFromLocalStorage(LOOKER_ACCESS_TOKEN);
-  removeItemFromLocalStorage("identityProvider");
-  removeItemFromLocalStorage(LOCAL_STORAGE_KEY.SHOW_MARKET_INSIGHTS);
-  removeItemFromLocalStorage(LOCAL_STORAGE_KEY.MARKET_INSIGHTS_DASHBOARD_ID);
-  removeItemFromLocalStorage(LOCAL_STORAGE_KEY.CRM_DASHBOARD_ID);
+  removeItemFromLocalStorage(ACCESS_TOKEN_LS_KEY);
+  removeItemFromLocalStorage(EMAIL_LS_KEY);
+  removeItemFromLocalStorage(REFRESH_TOKEN_LS_KEY);
+  removeItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
+  removeItemFromLocalStorage(IDENTITY_PROVIDER_LS_KEY);
+  removeItemFromLocalStorage(SHOW_MARKET_INSIGHTS_LS_KEY)
 };
 
 export const logoutFromUAApp = () => {
@@ -88,7 +124,7 @@ export const logoutAndInvalidate = () => {
 
 export const refreshAndRefetchAccessToken = () => {
   removeItemFromLocalStorage("accessToken");
-  removeItemFromLocalStorage(LOOKER_ACCESS_TOKEN);
+  removeItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
   window.location.reload();
 };
 
@@ -98,26 +134,19 @@ export const logout = () => {
   window.location.href = url;
 };
 
-// export const getLookerAccessToken = () =>
-//   localStorage.getItem(LOOKER_ACCESS_TOKEN);
-
-// export const saveLookerAccessToken = (token) => {
-//   localStorage.setItem(LOOKER_ACCESS_TOKEN, token);
-// };
-
 export const setLocalStorageFromCookies = () => {
   const refreshToken = getCookie("refreshToken")
   const email = getCookie("email")
   const identityProvider = getCookie("identityProvider")
   if (refreshToken) {
-    localStorage.setItem("refreshToken", refreshToken);
+    setItemInLocalStorage(REFRESH_TOKEN_LS_KEY, refreshToken);
   }
   if (email) {
-    localStorage.setItem("email", email);
+    setItemInLocalStorage(EMAIL_LS_KEY, email);
     Mixpanel.identifyUser(email);
   }
   if (identityProvider) {
-    localStorage.setItem("identityProvider", identityProvider);
+    setItemInLocalStorage(IDENTITY_PROVIDER_LS_KEY, identityProvider);
   }
   cleanUpUACookies();
 };

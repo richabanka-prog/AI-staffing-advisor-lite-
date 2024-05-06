@@ -5,12 +5,8 @@ import {
   logoutFromUAApp,
   refreshAndRefetchAccessToken,
 } from "./authHelper";
-import { setItemInLocalStorage } from "./commonHelper";
-import { LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
-
-const REFRESH_TOKEN = "refreshToken";
-const ACCESS_TOKEN = "accessToken";
-export const LOOKER_ACCESS_TOKEN = "lookerAccessToken";
+import { getItemFromLocalStorage, setItemInLocalStorage } from "./commonHelper";
+import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY, REFRESH_TOKEN_LS_KEY } from "../constants/AppConstants";
 
 let LOOKER_URL = window.__RUNTIME_CONFIG__
   ? window.__RUNTIME_CONFIG__.LOOKER_URL
@@ -22,28 +18,28 @@ LOOKER_URL = LOOKER_URL.startsWith("https")
 export const userClient = axios.create({
   baseURL: "/user/v1",
   headers: {
-    refreshToken: localStorage.getItem(REFRESH_TOKEN),
+    refreshToken: getItemFromLocalStorage(REFRESH_TOKEN_LS_KEY),
   },
 });
 
 export const unifiedAnalyticsClient = axios.create({
   baseURL: "/unified-analytics/v1",
   headers: {
-    accessToken: localStorage.getItem(ACCESS_TOKEN),
+    accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
   },
 });
 
 export const campaignManagementClient = axios.create({
   baseURL: "/campaign-management/v1",
   headers: {
-    accessToken: localStorage.getItem(ACCESS_TOKEN),
+    accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
   },
 });
 
 export const fnaDashboardClient = axios.create({
   baseURL: "/fna-dashboard/v1",
   headers: {
-    accessToken: localStorage.getItem(ACCESS_TOKEN),
+    accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
   },
 });
 
@@ -54,21 +50,21 @@ export const lookerApiClient = axios.create({
 export const jobsClient = axios.create({
   baseURL: `/jobs-api/api/v1`,
   headers: {
-    AccessToken: localStorage.getItem(ACCESS_TOKEN),
+    AccessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
   },
 });
 
 export const publisherManagementClient = axios.create({
   baseURL: "/publisher-management/v1",
   headers: {
-    accessToken: localStorage.getItem(ACCESS_TOKEN),
+    accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
   },
 });
 
 export const jobLocationServiceClient = axios.create({
   baseURL: "/job-scoring-service/v1",
   headers: {
-    accessToken: localStorage.getItem(ACCESS_TOKEN),
+    accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
   },
 });
 
@@ -159,7 +155,7 @@ lookerApiClient.interceptors.response.use(
     if (response.status === 401) {
       return axios
         .get("/unified-analytics/v1/user", {
-          headers: { accessToken: localStorage.getItem("accessToken") },
+          headers: { accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) },
         })
         .then((tokenRes) => {
           setItemInLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY, tokenRes?.data?.authToken)

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { useShallow } from "zustand/react/shallow";
 
 import {
   NavbarFilterContainer,
@@ -11,6 +12,7 @@ import {
 import Icon from "../common/Icon";
 import NavbarFilterDropdown from "./NavbarFilterDropdown";
 import NavbarFilterMobile from "./Mobile";
+import FilterChangeModal from "./FilterChangeModal";
 
 import {
   getAgencyOptions,
@@ -33,17 +35,33 @@ import useDebounce from "../../utils/useDebounce";
 import Mixpanel from "../../services/MixPanel";
 import FilterChangeModal from "./FilterChangeModal";
 import { CRM_ROUTE, MARKET_INSIGHTS_ROUTE } from "../../constants/AppRoutes";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 
 const NavBarFilter = ({
-  hierarchyData,
-  lookerFilter,
-  dashboards,
-  exchangeVisibility,
+  // hierarchyData,
+  // lookerFilter,
+  // dashboards,
+  // exchangeVisibility,
   views = [],
   loadingStates,
   onFilterChange
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
+
+  const {
+    dashboards,
+    hierarchy,
+    exchangeVisibility
+  } = useGlobalDataStore(useShallow((state) => ({
+    dashboards: state.dashboards,
+    hierarchy: state.hierarchy,
+    exchangeVisibility: state.exchangeVisibility
+  })))
+
+  const {
+    globalFilters
+  } = useGlobalFiltersStore()
+
   const [isWebFilterOpen, toggleWebFilter] = useState(false);
   const [isMobileFilterOpen, toggleMobileFilter] = useState(false);
   const [navFilters, setNavFilters] = useState({
@@ -60,8 +78,8 @@ const NavBarFilter = ({
   const [isFilterChangeModalOpen, toggleFilterChangeModal] = useState(false)
 
   const agencyOptions = useMemo(
-    () => getAgencyOptions(hierarchyData, exchangeVisibility),
-    [hierarchyData, exchangeVisibility]
+    () => getAgencyOptions(hierarchy, exchangeVisibility),
+    [hierarchy, exchangeVisibility]
   );
 
   const clientOptions = useMemo(
@@ -95,7 +113,7 @@ const NavBarFilter = ({
         return
       }
 
-      const selections = searchHierarchyData(hierarchyData, updatedSearchParams)
+      const selections = searchHierarchyData(hierarchy, updatedSearchParams)
 
       Mixpanel.trackEvent("Navigation Filter Action", {
         ...(!!selections?.name?.[LOOKER_FILTER_KEYS.AGENCY_ID] && {
@@ -248,25 +266,25 @@ const NavBarFilter = ({
 
   useEffect(() => {
     if (
-      (hierarchyData?.length === 1 ||
+      (hierarchy?.length === 1 ||
         exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
-      hierarchyData?.[0]?.clients?.length === 1 &&
-      lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
-      lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
+      hierarchy?.[0]?.clients?.length === 1 &&
+      globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
+      globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
     ) {
       const clientOptions = getClientOptions(
-        hierarchyData?.[0]?.id,
+        hierarchy?.[0]?.id,
         agencyOptions
       );
       const params = Object.fromEntries([...searchParams]);
       setSearchParams({
         ...Object.fromEntries([...searchParams]),
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: hierarchyData?.[0]?.id,
+        [LOOKER_FILTER_KEYS.AGENCY_ID]: hierarchy?.[0]?.id,
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientOptions?.[1]?.id,
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]:
-          (window.location.pathname === MARKET_INSIGHTS_ROUTE || window.location.pathname === CRM_ROUTE )
+          (window.location.pathname === MARKET_INSIGHTS_ROUTE || window.location.pathname === CRM_ROUTE)
             ? params[LOOKER_FILTER_KEYS.DASHBOARD_ID] || ""
             : dashboards?.[DASHBOARD_MAP.client]?.id,
       });
@@ -274,19 +292,19 @@ const NavBarFilter = ({
     }
 
     if (
-      (hierarchyData?.length === 1 ||
+      (hierarchy?.length === 1 ||
         exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
-      lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === ""
+      globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === ""
     ) {
       const params = Object.fromEntries([...searchParams]);
       setSearchParams({
         ...Object.fromEntries([...searchParams]),
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: hierarchyData?.[0]?.id,
+        [LOOKER_FILTER_KEYS.AGENCY_ID]: hierarchy?.[0]?.id,
         [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]:
-          (window.location.pathname === MARKET_INSIGHTS_ROUTE || window.location.pathname === CRM_ROUTE )
+          (window.location.pathname === MARKET_INSIGHTS_ROUTE || window.location.pathname === CRM_ROUTE)
             ? params[LOOKER_FILTER_KEYS.DASHBOARD_ID] || ""
             : dashboards?.[DASHBOARD_MAP.client]?.id,
       });
@@ -296,30 +314,30 @@ const NavBarFilter = ({
     agencyOptions,
     dashboards,
     exchangeVisibility,
-    hierarchyData,
-    lookerFilter,
+    hierarchy,
+    globalFilters,
     searchParams,
     setSearchParams,
   ]);
 
   useEffect(() => {
-    if (!!lookerFilter && !!hierarchyData?.length) {
+    if (!!globalFilters && !!hierarchy?.length) {
       const {
         [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
-      } = lookerFilter;
+      } = globalFilters;
 
       setNavFilters(nf => ({
         ...nf,
         [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: decodeURIComponent(campaignId),
-        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: decodeURIComponent(jobGroupId),
+        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
       }))
 
-      const agencyOptions = getAgencyOptions(hierarchyData, exchangeVisibility)
+      const agencyOptions = getAgencyOptions(hierarchy, exchangeVisibility)
       const clientOptions = getClientOptions(agencyId, agencyOptions)
       const campaignOptions = getCampaignOptions(clientId, clientOptions)
       const jobGroupOptions = getJobGroupOptions(campaignId, campaignOptions)
@@ -355,8 +373,6 @@ const NavBarFilter = ({
         const selectedCampaignIdList = campaignId
           .split(",")
           .filter(Boolean)
-          .map(item => decodeURIComponent(item))
-          ;
         const selectedCampaignsList = campaignOptions
           .filter(
             (item) => selectedCampaignIdList.includes(item.id) && !!item.id
@@ -369,7 +385,6 @@ const NavBarFilter = ({
         const selectedJobGroupIdList = jobGroupId
           .split(",")
           .filter(Boolean)
-          .map(item => decodeURIComponent(item))
         const selectedJobGroupsList = jobGroupOptions
           .filter(
             (item) => selectedJobGroupIdList.includes(item.id) && !!item.id
@@ -379,7 +394,7 @@ const NavBarFilter = ({
         }
       }
     }
-  }, [lookerFilter, hierarchyData, exchangeVisibility]);
+  }, [globalFilters, hierarchy, exchangeVisibility]);
 
   useEffect(() => {
     if (isWebFilterOpen || isMobileFilterOpen) {
@@ -388,14 +403,14 @@ const NavBarFilter = ({
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
-      } = lookerFilter;
+      } = globalFilters;
 
       setNavFilters(nf => ({
         ...nf,
         [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: decodeURIComponent(campaignId),
-        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: decodeURIComponent(jobGroupId),
+        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
       }))
 
       if (!agencyId) {
@@ -409,7 +424,7 @@ const NavBarFilter = ({
       }
 
     }
-  }, [isWebFilterOpen, isMobileFilterOpen, lookerFilter])
+  }, [isWebFilterOpen, isMobileFilterOpen, globalFilters])
 
   useEffect(() => {
     const search = () => {
@@ -418,18 +433,18 @@ const NavBarFilter = ({
         return
       }
       toggleSearching(true)
-      const results = searchHierarchyAndViews({ hierarchyData, views, searchValue: debouncedInputValue })
+      const results = searchHierarchyAndViews({ hierarchyData: hierarchy, views, searchValue: debouncedInputValue })
       setSearchResults(results)
       toggleSearching(false)
     }
     search()
-  }, [debouncedInputValue, views, hierarchyData])
+  }, [debouncedInputValue, views, hierarchy])
 
 
-  const selection = searchHierarchyData(hierarchyData, Object.fromEntries([...searchParams]))
+  const selection = searchHierarchyData(hierarchy, Object.fromEntries([...searchParams]))
   const selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
   const selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.AGENCY_ID] || "All instances"
-  const selectionLive = searchHierarchyData(hierarchyData, navFilters)
+  const selectionLive = searchHierarchyData(hierarchy, navFilters)
   const selectionBreadcrumbMobile = getBreadCrumbText(selectionLive?.name)
 
 
@@ -447,7 +462,7 @@ const NavBarFilter = ({
     return DROPDOWN_ENTITY.AGENCY
   })()
 
-  if (!hierarchyData) {
+  if (!hierarchy) {
     return null;
   }
 
@@ -478,7 +493,7 @@ const NavBarFilter = ({
             metadata={Object.values(filtersMetadata || {})}
             onSubmit={() => handleSubmitAndCancel(toggleWebFilter, "submit")}
             onClose={() => toggleWebFilter(false)}
-            hierarchyData={hierarchyData}
+            // hierarchyData={hierarchy}
             searchValue={searchValue}
             onSearchTextChange={(val) => {
               setSearchValue(val)
@@ -505,7 +520,7 @@ const NavBarFilter = ({
         currentEntity={currentEntity}
         filtersMetadata={filtersMetadata}
         navFilters={navFilters}
-        hierarchyData={hierarchyData}
+        // hierarchyData={hierarchy}
         entityDropdownOptions={entityDropdownOptions}
         breadCrumbText={selectionBreadcrumbMobile}
         searchValue={searchValue}

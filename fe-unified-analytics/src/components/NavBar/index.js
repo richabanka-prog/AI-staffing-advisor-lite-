@@ -1,5 +1,6 @@
 import React from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
+import { useShallow } from "zustand/react/shallow";
 
 import {
   NavBarContainer,
@@ -18,16 +19,17 @@ import { useDeleteFilter, useEditFilter } from "../../api/filters";
 import { filterApiUtil } from "./helpers";
 import Mixpanel from "../../services/MixPanel";
 import { getScreenName } from "../../utils/helpers";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 
 const NavBar = ({
-  hierarchyData,
-  lookerFilter,
-  username,
-  dashboards,
-  supportedCurrencies,
-  primaryCurrency,
-  timezone,
-  exchangeVisibility,
+  // hierarchyData,
+  // lookerFilter,
+  // username,
+  // dashboards,
+  // supportedCurrencies,
+  // primaryCurrency,
+  // timezone,
+  // exchangeVisibility,
   setIsHamburgerMenuOpen,
   isHamburgerMenuOpen,
   isNavbarFilterVisible,
@@ -35,6 +37,10 @@ const NavBar = ({
 }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   let navigate = useNavigate();
+
+  const { dashboards } = useGlobalDataStore(useShallow((state) => ({
+    dashboards: state.dashboards,
+  })))
 
   const { mutateAsync: editFilter, isLoading: isEditLoading } = useEditFilter();
   const { mutateAsync: deleteFilter, isLoading: isDeleteLoading } =
@@ -93,10 +99,10 @@ const NavBar = ({
         <Title>Analytics</Title>
         {!!isNavbarFilterVisible ? (
           <NavBarFilter
-            hierarchyData={hierarchyData}
-            lookerFilter={lookerFilter}
-            dashboards={dashboards}
-            exchangeVisibility={exchangeVisibility}
+            // hierarchyData={hierarchyData}
+            // lookerFilter={lookerFilter}
+            // dashboards={dashboards}
+            // exchangeVisibility={exchangeVisibility}
             views={filters}
             loadingStates={{
               edit: isEditLoading,
@@ -106,18 +112,16 @@ const NavBar = ({
           />
         ) : null}
       </LogoContainer>
-      {!!username ? (
-        <ProfileContainer>
-          <ProfileLogo
-            username={username}
-            lookerFilter={lookerFilter}
-            supportedCurrencies={supportedCurrencies}
-            exchangeVisibility={exchangeVisibility}
-            primaryCurrency={primaryCurrency}
-            timezone={timezone}
-          />
-        </ProfileContainer>
-      ) : null}
+      <ProfileContainer>
+        <ProfileLogo
+        // username={username}
+        // lookerFilter={lookerFilter}
+        // supportedCurrencies={supportedCurrencies}
+        // exchangeVisibility={exchangeVisibility}
+        // primaryCurrency={primaryCurrency}
+        // timezone={timezone}
+        />
+      </ProfileContainer>
     </NavBarContainer>
   );
 };

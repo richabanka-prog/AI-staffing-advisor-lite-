@@ -11,7 +11,7 @@ import {
 import {
   REPORTS_TABS
 } from "../../constants/ReportsConstants";
-import { getItemFromLocalStorage, setItemInLocalStorage } from "../../helpers/commonHelper";
+import { getItemFromLocalStorage, removeItemFromLocalStorage, setItemInLocalStorage } from "../../helpers/commonHelper";
 import { getFiltersFromQueryString, searchHierarchyData } from "../../utils/helpers";
 import Mixpanel from "../../services/MixPanel";
 
@@ -22,46 +22,10 @@ const GLOBAL_FILTERS = [
   LOOKER_FILTER_KEYS.JOB_GROUP_ID
 ]
 
-const PAGE_TYPE = {
-  AGENCY_SUMMARY: "AGENCY_SUMMARY",
-  CLIENT_SUMMARY: "CLIENT_SUMMARY",
-  CAMPAIGN_SUMMARY: "CAMPAIGN_SUMMARY",
-  JOB_GROUP_SUMMARY: "JOB_GROUP_SUMMARY",
-};
-
 export const JOB_OPTIONS = [
   { id: 1, title: "View jobs", icon: "link" },
   { id: 2, title: "View job group insights", icon: "link" }
 ]
-
-export const getEntityCountPayload = (entityDataObj) => {
-  const nonEmptyEntities = Object.keys(entityDataObj).filter(
-    (entityKey) => entityDataObj[entityKey] !== ""
-  );
-
-  const entityPayload = {
-    filters: nonEmptyEntities.map((entityKey) => ({
-      operator: "IN",
-      field: entityKey,
-      values: entityDataObj[entityKey].split(","),
-    })),
-    projectionFields: [],
-  };
-  return entityPayload;
-};
-
-export const getPageType = ({ clientId, campaignId, jobGroupId }) => {
-  if (!!jobGroupId) {
-    return PAGE_TYPE.JOB_GROUP_SUMMARY;
-  }
-  if (!!campaignId) {
-    return PAGE_TYPE.CAMPAIGN_SUMMARY;
-  }
-  if (!!clientId) {
-    return PAGE_TYPE.CLIENT_SUMMARY;
-  }
-  return PAGE_TYPE.AGENCY_SUMMARY;
-};
 
 export const processHierarchyData = (hierarchyData) => {
   if (!hierarchyData || hierarchyData.length === 0) {
@@ -110,14 +74,6 @@ export const buildEmbedUrlParams = (params) => {
     isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false
   };
   return paramsToPass
-}
-
-export const buildEntityCountSummaryPayload = (params) => {
-  if (!params) return null
-  const { agencyId, clientId, campaignId, jobgroupId } = params
-  const payload = getEntityCountPayload({ agencyId, clientId, campaignId, jobgroupId });
-  const pageType = getPageType(params);
-  return { payload, pageType }
 }
 
 export const buildAccessTokenPayload = () => {
@@ -387,21 +343,22 @@ export const handleWindowEvents = ({
 
 export const setMixPanelAttributes = (params, hierarchyData) => {
   if (hierarchyData) {
-    localStorage.removeItem(
+    removeItemFromLocalStorage(
       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
     );
-    localStorage.removeItem(
+    removeItemFromLocalStorage(
       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
     );
-    localStorage.removeItem(
+    removeItemFromLocalStorage(
       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
     );
-    localStorage.removeItem(
+    removeItemFromLocalStorage(
       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
     );
 
-    const { name } = searchHierarchyData(hierarchyData, params)
-    if (!!name) {
+    const searchRes = searchHierarchyData(hierarchyData, params)
+    if (!!searchRes?.name) {
+      const { name } = searchRes
       if (!!name[LOOKER_FILTER_KEYS.AGENCY_ID]) {
         setItemInLocalStorage(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME, !!name[LOOKER_FILTER_KEYS.AGENCY_ID])
       }
@@ -420,4 +377,79 @@ export const setMixPanelAttributes = (params, hierarchyData) => {
       params[LOOKER_FILTER_KEYS.DATE] || "this month"
     );
   }
+}
+
+
+export const getWebViewDashboardList = ({
+  currentUADashboardId,
+  currentDashboardId,
+  additionalDashboards,
+}) => {
+  const UA_DASHBOARD = {
+    name: "Programmatic Analytics",
+    id: currentUADashboardId,
+    iconName: currentDashboardId === currentUADashboardId ? "main-dashboard-active" : 'main-dashboard-inactive',
+    isActive: currentDashboardId === currentUADashboardId,
+  };
+  if (!additionalDashboards) {
+    return [UA_DASHBOARD];
+  }
+  const additionalDashboardsWebView = additionalDashboards.map(
+    (dashboardObj) => ({
+      ...dashboardObj,
+      isActive: currentDashboardId === dashboardObj?.id,
+      iconName:
+        currentUADashboardId === dashboardObj?.id
+          ? "custom-dashboard-active"
+          : "custom-dashboard-inactive",
+    })
+  );
+  return [UA_DASHBOARD].concat(additionalDashboardsWebView);
+}
+
+export const getMobileViewDashboardList = ({
+  currentUADashboardId,
+  currentDashboardId,
+  additionalDashboards,
+}) => {
+  const UA_DASHBOARD = {
+    name: "Programmatic Analytics",
+    id: currentUADashboardId,
+    iconName:
+      currentDashboardId === currentUADashboardId &&
+        !window.location.pathname.includes("reports")
+        ? "main-dashboard-hamburger-active"
+        : "main-dashboard-hamburger-inactive",
+    isActive:
+      currentDashboardId === currentUADashboardId &&
+      !window.location.pathname.includes("reports"),
+    iconStyle: {
+      width: "19px",
+      height: "19px",
+      marginRight: "0.5rem",
+      cursor: "pointer",
+    },
+  };
+  if (!additionalDashboards) {
+    return [UA_DASHBOARD];
+  }
+  const additionalDashboardsMobileView = additionalDashboards.map(
+    (dashboardObj) => ({
+      ...dashboardObj,
+      isActive:
+        currentDashboardId === dashboardObj?.id &&
+        !window.location.pathname.includes("reports"),
+      iconName:
+        currentDashboardId === dashboardObj?.id &&
+          !window.location.pathname.includes("reports")
+          ? "custom-dashboard-hamburger-active"
+          : "custom-dashboard-hamburger-inactive",
+      iconStyle: {
+        width: "19px",
+        height: "19px",
+        marginRight: "0.5rem",
+      },
+    })
+  );
+  return [UA_DASHBOARD].concat(additionalDashboardsMobileView);
 }

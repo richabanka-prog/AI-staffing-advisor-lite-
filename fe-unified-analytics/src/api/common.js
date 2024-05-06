@@ -5,7 +5,8 @@ import {
   getLookerAccessToken,
   getLookerEmbeddedURL,
   getHierarchyData,
-  getEntityCount
+  getEntityCount,
+  getLookerData
 } from '../services/apis';
 import { getItemFromLocalStorage, setItemInLocalStorage } from '../helpers/commonHelper';
 import {
@@ -54,25 +55,8 @@ export const useFetchLookerAccessToken = () => {
           if (!!response.data?.userName) {
             setItemInLocalStorage(USERNAME_LS_KEY, response.data.userName)
             setItemInLocalStorage(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.USER_NAME, response.data.userName)
-            // setUsername(lookerAccessToken.userName)
           }
         }
-
-        //     const lookerAccessToken = await fetchLookerAccessToken()
-        //     if (!!lookerAccessToken?.authToken) {
-        //       saveLookerAccessToken(lookerAccessToken.authToken)
-        //     }
-        //     if (!!lookerAccessToken?.userId) {
-        //       setKeyValueLocalStorage(LOOKER_USER_ID_KEY, lookerAccessToken.userId)
-        //     }
-        //     if (!!lookerAccessToken?.userName) {
-        //       setKeyValueLocalStorage(USERNAME_LS_KEY, lookerAccessToken.userName)
-        //       setKeyValueLocalStorage(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.USER_NAME, lookerAccessToken.userName)
-        //       setUsername(lookerAccessToken.userName)
-        //     }
-        //   } else if (getItemFromLocalStorage(USERNAME_LS_KEY)) {
-        //     setUsername(getItemFromLocalStorage(USERNAME_LS_KEY))
-        //   }
       }
     },
   );
@@ -114,6 +98,18 @@ export const useFetchEntityCountSummary = ({ payload, pageType }) => {
       staleTime: Infinity,
       retry: 1,
       enabled: !!payload && !!pageType && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY))
+    },
+  );
+}
+
+export const useFetchFilterDataViewMore = (payload, filters) => {
+  return useQuery(
+    ["hierarchy", { ...filters }],
+    () => getLookerData(payload),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
     },
   );
 }

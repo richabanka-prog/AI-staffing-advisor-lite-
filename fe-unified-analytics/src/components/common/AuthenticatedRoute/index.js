@@ -9,8 +9,8 @@ import {
   setLocalStorageFromCookies,
 } from "../../../helpers/authHelper";
 import { getItemFromLocalStorage, removeItemFromLocalStorage } from "../../../helpers/commonHelper";
-import { ACCESS_TOKEN_LS_KEY } from "../../../constants/AppConstants";
-import { handleFetchAndSaveAccessToken } from "../../../helpers/commonHelper";
+import { ACCESS_TOKEN_LS_KEY, REFRESH_TOKEN_LS_KEY } from "../../../constants/AppConstants";
+import { handleFetchAndSaveAccessToken } from "../../../helpers/authHelper";
 import { getTokenExpirationTime } from "./helpers"
 
 const THIRTY_MINUTES = 30 * 60 * 1000;
@@ -21,7 +21,7 @@ const AuthenticatedRoute = ({ children }) => {
   useEffect(() => {
     setLocalStorageFromCookies();
 
-    if (!localStorage.getItem("refreshToken")) {
+    if (!getItemFromLocalStorage(REFRESH_TOKEN_LS_KEY)) {
       console.log('RefreshToken not available')
       logoutFromUAApp();
       return;

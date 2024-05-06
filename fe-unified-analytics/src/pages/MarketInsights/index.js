@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import {
   MarketInsightsContainer,
@@ -27,6 +28,9 @@ import Loader from "../../components/common/Loader";
 import PremiumFeature from "../../components/common/PremiumFeature";
 import { useSearchParams } from "react-router-dom";
 import Mixpanel from "../../services/MixPanel";
+
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+
 const PAGE_TITLE = "Market Insights";
 
 const NEW_YORK_LOCATION_ID = "268";
@@ -63,24 +67,23 @@ const dropdownFormatter = (key, selectedOptionLabel) => (
   </>
 );
 
-const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
+const MarketInsights = () => {
+  const { dashboards, embedUrl } = useGlobalDataStore(useShallow((state) => ({
+    dashboards: state.dashboards,
+    embedUrl: state.embedUrl,
+  })))
+  const { globalFilters } = useGlobalFiltersStore()
+
   const [category, setCategory] = useState("");
   const [location, setLocation] = useState("");
 
-  let [searchParams, setSearchParams] = useSearchParams();
-
-  const {
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-  } = lookerFilter || {};
-
   const combinedFilters = useMemo(() => {
     return {
-      ...lookerFilter,
+      ...globalFilters,
       ...(category && { category }),
       ...(location && { location }),
     };
-  }, [lookerFilter, category, location]);
+  }, [globalFilters, category, location]);
 
   const [
     {
@@ -230,10 +233,10 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
               ? MULTISELECT_DROPDOWN_BUTTON_STYLE
               : {
-                  ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
-                  maxWidth: "100%",
-                  width: "100%",
-                }
+                ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
+                maxWidth: "100%",
+                width: "100%",
+              }
           }
           dropdownMenuStyle={
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
@@ -264,10 +267,10 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
               ? MULTISELECT_DROPDOWN_BUTTON_STYLE
               : {
-                  ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
-                  maxWidth: "100%",
-                  width: "100%",
-                }
+                ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
+                maxWidth: "100%",
+                width: "100%",
+              }
           }
           dropdownMenuStyle={
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
@@ -280,21 +283,24 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
           }
         />
       </FiltersContainer>
-
-      {!!embedURL && (
-        <EmbeddedDashboard
-          dashboardId={dashboards?.marketInsights?.id}
-          embedURL={embedURL}
-          lookerFilter={lookerFilter}
-          localWidgetFilters={combinedFilters}
-        />
-      )}
-      {(isCategoriesListLoading || isLocationsListLoading || !embedURL) && (
-        <EmptyContainer>
-          <Loader size="medium" />
-        </EmptyContainer>
-      )}
-    </MarketInsightsContainer>
+      {
+        !!embedUrl && !!categoriesList?.length && !!locationsList?.length && (
+          <EmbeddedDashboard
+            dashboardId={dashboards?.marketInsights?.id}
+            embedURL={embedUrl}
+            lookerFilter={globalFilters}
+            localWidgetFilters={combinedFilters}
+          />
+        )
+      }
+      {
+        (isCategoriesListLoading || isLocationsListLoading || !embedURL) && (
+          <EmptyContainer>
+            <Loader size="medium" />
+          </EmptyContainer>
+        )
+      }
+    </MarketInsightsContainer >
   );
 };
 

@@ -14,6 +14,7 @@ import {
 import { CAREER_SITE_ROUTE, CRM_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE } from "../constants/AppRoutes";
 import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../constants/ReportsConstants";
 import { UNITS_CONFIG } from "../constants/Units";
+import { getItemFromLocalStorage } from "../helpers/commonHelper";
 
 const COMMA_ESCAPE = "^,";
 const SPACE_ESCAPE = "^ ^ ";
@@ -396,40 +397,40 @@ export const chunkArray = (array, size) => {
 
 export const getUserAndOtherAttributes = () => {
   return {
-    [MIXPANEL_ATTRIBUTES_KEY.USER_NAME]: localStorage.getItem(
+    [MIXPANEL_ATTRIBUTES_KEY.USER_NAME]: getItemFromLocalStorage(
       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.USER_NAME
     ),
-    [MIXPANEL_ATTRIBUTES_KEY.USER_EMAIL]: localStorage.getItem(
+    [MIXPANEL_ATTRIBUTES_KEY.USER_EMAIL]: getItemFromLocalStorage(
       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.USER_EMAIL
     ),
     [MIXPANEL_ATTRIBUTES_KEY.TIMEFRAME]: JSON.stringify(
-      localStorage.getItem(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.TIMEFRAME)
+      getItemFromLocalStorage(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.TIMEFRAME)
     ),
-    ...(localStorage.getItem(
+    ...(getItemFromLocalStorage(
       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
     ) && {
-      [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: localStorage.getItem(
+      [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: getItemFromLocalStorage(
         MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
       ),
     }),
-    ...(localStorage.getItem(
+    ...(getItemFromLocalStorage(
       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
     ) && {
-      [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: localStorage.getItem(
+      [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: getItemFromLocalStorage(
         MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
       ),
     }),
-    ...(localStorage.getItem(
+    ...(getItemFromLocalStorage(
       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
     ) && {
-      [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: localStorage.getItem(
+      [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: getItemFromLocalStorage(
         MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
       ),
     }),
-    ...(localStorage.getItem(
+    ...(getItemFromLocalStorage(
       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
     ) && {
-      [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]: localStorage.getItem(
+      [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]: getItemFromLocalStorage(
         MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
       ),
     }),
