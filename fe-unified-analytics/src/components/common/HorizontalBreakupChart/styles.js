@@ -1,7 +1,6 @@
 import styled from "styled-components";
 
 export const HorizontalBreakupChartContainer = styled.div`
-  padding-top: 6rem;
   position: relative;
   display: flex;
   flex-direction: column;
