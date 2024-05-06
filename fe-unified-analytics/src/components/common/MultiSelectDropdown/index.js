@@ -21,7 +21,7 @@ import {
   OptionText,
   Footer,
   Submit,
-  DropdownControlText
+  DropdownControlText,
 } from "./styles";
 import Icon from "../Icon";
 
@@ -44,7 +44,8 @@ const MultiSelectDropdown = ({
   isDisabled = false,
   dropdownButtonStyle = {},
   dropdownMenuStyle = {},
-  activeDropdown = false
+  activeDropdown = false,
+  displayFormatterHtml = (value) => value[valueKey],
 }) => {
   const initialSelectedOptionIdList = selected.split(",");
   const [isDropdownActive, toggleDropdown] = useState(false);
@@ -151,9 +152,14 @@ const MultiSelectDropdown = ({
     setSearchValue(event.target.value);
   };
 
-  const filteredOptions = options.filter((option) =>
-    option[valueKey].toLowerCase().includes(searchValue.toLowerCase())
-  );
+  const filteredOptions = !!searchValue?.length
+    ? options.filter((option) => {
+        console.log("filteredOptions", option);
+        return option[valueKey]
+          .toLowerCase()
+          .includes(searchValue.toLowerCase());
+      })
+    : options;
 
   const closeDropdown = () => {
     toggleDropdown(false);
@@ -184,14 +190,18 @@ const MultiSelectDropdown = ({
       (option) => option[idKey] === selectedIdList[0]
     );
     if (!firstSelectedDropdownItem) {
-      return '';
+      return "";
     }
-    return firstSelectedDropdownItem.value.length > 25
+    if (!!displayFormatterHtml) {
+      return displayFormatterHtml(firstSelectedDropdownItem);
+    }
+    return firstSelectedDropdownItem[valueKey].length > 25
       ? `${displayFormatter(firstSelectedDropdownItem).substring(0, 25)}...`
-      : `${displayFormatter(firstSelectedDropdownItem)} ${selectedIdList.length > 1 && isDropdownSubTextVisible()
-        ? `+${selectedIdList.length - 1}`
-        : ""
-      }`;
+      : `${displayFormatter(firstSelectedDropdownItem)} ${
+          selectedIdList.length > 1 && isDropdownSubTextVisible()
+            ? `+${selectedIdList.length - 1}`
+            : ""
+        }`;
   };
 
   const handleDropdownControlClick = () => {
@@ -213,7 +223,9 @@ const MultiSelectDropdown = ({
         style={dropdownButtonStyle}
         activeDropdown={activeDropdown}
       >
-        <DropdownControlText className={isLastChangedFilter ? "last-changed-filter" : ""}>
+        <DropdownControlText
+          className={isLastChangedFilter ? "last-changed-filter" : ""}
+        >
           {getDropdownControlText()}
         </DropdownControlText>
         {!isDisabled && <Icon name="arrow-down-solid" />}

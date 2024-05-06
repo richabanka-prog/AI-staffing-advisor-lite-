@@ -110,7 +110,7 @@ export const getChartDataOptions = ({
             useHTML: false,
             align: "left",
             rotation: 0,
-            y: 20,
+            y: -10,
             x: 10,
             verticalAlign: "top",
             style: {

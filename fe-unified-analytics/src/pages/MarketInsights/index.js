@@ -12,13 +12,38 @@ import {
   LOCATION_LABEL,
 } from "./constants";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
+import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
 
 const PAGE_TITLE = "Market Insights";
 
-const dropdownFormatter = (key, value) => (
+const MULTISELECT_DROPDOWN_MENU_STYLE = {
+  marginTop: "0",
+  zIndex: "3",
+};
+
+const MULTISELECT_OPTIONS_CONTAINER_STYLE = {
+  maxHeight: "10rem",
+};
+
+const MULTISELECT_DROPDOWN_BUTTON_STYLE = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: "1rem",
+  backgroundColor: "#ffffff",
+  padding: "0.5rem 1rem",
+  border: "1px solid rgba(0, 0, 0, 0.12)",
+  borderRadius: "0.3rem",
+  color: "#374151",
+  fontSize: "0.9rem",
+  fontWeight: "500",
+  cursor: "pointer",
+};
+
+const dropdownFormatter = (key, selectedOption, valueKey) => (
   <>
     <strong>{`${key}`} :&nbsp;</strong>
-    <span>{value}</span>
+    <span>{selectedOption[valueKey]}</span>
   </>
 );
 
@@ -61,24 +86,38 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
     <MarketInsightsContainer>
       <Title>{PAGE_TITLE}</Title>
       <FiltersContainer>
-        <Dropdown
-          options={categoriesList}
-          idKey={CATEGORY_ID}
-          valueKey={CATEGORY_LABEL}
-          selected={category}
-          onChange={setCategory}
-          displayFormatter={(value) => dropdownFormatter("Category", value)}
-          customOptionsContainerStyle={{ width: "100%" }}
-        />
-        <Dropdown
-          options={locationsList}
-          idKey={LOCATION_ID}
-          valueKey={LOCATION_LABEL}
-          selected={location}
-          onChange={setLocation}
-          displayFormatter={(value) => dropdownFormatter("Location", value)}
-          customOptionsContainerStyle={{ width: "100%" }}
-        />
+        {categoriesList.length && category && (
+          <MultiSelectDropdown
+            options={categoriesList}
+            selected={category}
+            idKey={CATEGORY_ID}
+            valueKey={CATEGORY_LABEL}
+            onChange={setCategory}
+            title="Category"
+            displayFormatterHtml={(selectedOption) =>
+              dropdownFormatter("Category", selectedOption, CATEGORY_LABEL)
+            }
+            dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
+            dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
+            customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
+          />
+        )}
+        {locationsList.length && location && (
+          <MultiSelectDropdown
+            options={locationsList}
+            idKey={LOCATION_ID}
+            valueKey={LOCATION_LABEL}
+            selected={location}
+            onChange={setLocation}
+            title="Location"
+            displayFormatterHtml={(selectedOption) =>
+              dropdownFormatter("Location", selectedOption, CATEGORY_LABEL)
+            }
+            dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
+            dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
+            customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
+          />
+        )}
       </FiltersContainer>
       {!!embedURL && !!categoriesList?.length && !!locationsList?.length && (
         <EmbeddedDashboard
