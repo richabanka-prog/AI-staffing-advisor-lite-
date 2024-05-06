@@ -10,6 +10,9 @@ export const HIRING_DIFFICULTY_CONFIG = {
   supplyDemandRatioTargetKey:
     "talent_neuron_supply_demand_ratio.supply_demand_ratio",
   supplyDemandRatioValueKey: "value",
+  hiringDifficultyLocationLabelTargetKey:
+    "talent_neuron_hiring_difficulty.location_label",
+  hiringDifficultyLocationLabelValueKey: "value",
   colors: ["#4FAD53", "#D3D57C", "#FFCC69", "#ED8C8C", "#E74B4B"],
   legends: ["Less difficult", "Very difficult"],
   scale: [30, 20, 20, 20],

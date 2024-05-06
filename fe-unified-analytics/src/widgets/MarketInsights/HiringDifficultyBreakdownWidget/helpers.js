@@ -1,7 +1,11 @@
-const titleCase = (sentence) =>
-  sentence
+const titleCase = (text) => {
+  if (!text) {
+    return "";
+  }
+  return text
     .toLowerCase()
     .replace(/(^|\s)\S/g, (firstLetter) => firstLetter.toUpperCase());
+};
 
 export const parseData = (data, config) => {
   if (!data?.length || !config) return null;
@@ -16,51 +20,51 @@ export const parseData = (data, config) => {
     {
       title: "Relative supply",
       value:
-        dataToParse[config.relativeSupplyDemandLabelTargetKey][
+        dataToParse?.[config.relativeSupplyDemandLabelTargetKey]?.[
           config.relativeSupplyDemandLabelValueKey
-        ],
+        ] || "",
       description: `${
-        dataToParse[config.relativeSupplyDemandRatioTargetKey][
+        dataToParse?.[config.relativeSupplyDemandRatioTargetKey]?.[
           config.relativeSupplyDemandRatioValueKey
-        ]
+        ] || ""
       } candidate per opening`,
       icon: config?.icon || "",
     },
     {
       title: "Typical posting duration",
       value:
-        dataToParse[config.postingDurationLabelTargetKey][
+        dataToParse?.[config.postingDurationLabelTargetKey]?.[
           config.postingDurationLabelValueKey
-        ],
+        ] || "",
       description: `${
-        dataToParse[config.postingDurationJobsLessThanTargetKey][
+        dataToParse?.[config.postingDurationJobsLessThanTargetKey]?.[
           config.postingDurationJobsLessThanValueKey
-        ]
+        ] || ""
       }% jobs are ${
-        config.POSTING_DURATION_LABEL_TEXT_MAP[
-          dataToParse[config.postingPositionLabelTargetKey][
+        config.POSTING_DURATION_LABEL_TEXT_MAP?.[
+          dataToParse?.[config.postingPositionLabelTargetKey]?.[
             config.postingPositionLabelValueKey
           ]
-        ]
+        ] || ""
       }`,
       icon: config?.icon || "",
     },
     {
       title: "Your competition",
       value:
-        dataToParse[config.supplyDemandCompetitionLabelTargetKey][
+        dataToParse?.[config.supplyDemandCompetitionLabelTargetKey]?.[
           config.supplyDemandCompetitionLabelValueKey
-        ],
+        ] || "",
       description:
         !!dataToParse?.[config.demandDifferenceTargetKey]?.[
           config.demandDifferenceValueKey
         ] &&
         `${Math.abs(
-          dataToParse[config.demandDifferenceTargetKey][
+          dataToParse?.[config.demandDifferenceTargetKey]?.[
             config.demandDifferenceValueKey
           ]
         )} ${
-          dataToParse[config.demandDifferenceTargetKey][
+          dataToParse?.[config.demandDifferenceTargetKey]?.[
             config.demandDifferenceValueKey
           ] > 0
             ? "higher"
@@ -71,17 +75,17 @@ export const parseData = (data, config) => {
     {
       title: "Competitive concentration",
       value:
-        dataToParse[config.competitionCategoryTargetKey][
+        dataToParse?.[config.competitionCategoryTargetKey]?.[
           config.competitionCategoryValueKey
-        ],
+        ] || "",
       description:
-        config.COMPETITION_CATEGORY_SUBTEXT_MAP[
+        config.COMPETITION_CATEGORY_SUBTEXT_MAP?.[
           titleCase(
-            dataToParse[config.competitionCategoryTargetKey][
+            dataToParse?.[config.competitionCategoryTargetKey]?.[
               config.competitionCategoryValueKey
             ]
           )
-        ],
+        ] || "",
       icon: config?.icon || "",
     },
   ];

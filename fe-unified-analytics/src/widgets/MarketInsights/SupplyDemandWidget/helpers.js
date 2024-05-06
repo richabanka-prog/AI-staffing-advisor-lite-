@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Highcharts from "highcharts";
 
@@ -34,11 +34,11 @@ export const constructChartOptions = (data, config, isRatio = false) => {
         data: data.map((item) => ({
           x: Date.parse(
             getDateStringFromMonthAndYear(
-              item[dateMonthTargetKey][dateMonthValueKey],
-              item[dateYearTargetKey][dateYearValueKey]
+              item[dateMonthTargetKey]?.[dateMonthValueKey],
+              item[dateYearTargetKey]?.[dateYearValueKey]
             )
           ),
-          y: item[demandTargetKey][demandValueKey] || 0,
+          y: item[demandTargetKey]?.[demandValueKey] || 0,
           color: DEMAND_COLOR,
           name: "Demand",
         })),
@@ -48,11 +48,11 @@ export const constructChartOptions = (data, config, isRatio = false) => {
         data: data.map((item) => ({
           x: Date.parse(
             getDateStringFromMonthAndYear(
-              item[dateMonthTargetKey][dateMonthValueKey],
-              item[dateYearTargetKey][dateYearValueKey]
+              item[dateMonthTargetKey]?.[dateMonthValueKey],
+              item[dateYearTargetKey]?.[dateYearValueKey]
             )
           ),
-          y: item[supplyTargetKey][supplyValueKey] || 0,
+          y: item[supplyTargetKey]?.[supplyValueKey] || 0,
           color: SUPPLY_COLOR,
           name: "Supply",
         })),
@@ -71,11 +71,11 @@ export const constructChartOptions = (data, config, isRatio = false) => {
         data: data.map((item) => ({
           x: Date.parse(
             getDateStringFromMonthAndYear(
-              item[dateMonthTargetKey][dateMonthValueKey],
-              item[dateYearTargetKey][dateYearValueKey]
+              item[dateMonthTargetKey]?.[dateMonthValueKey],
+              item[dateYearTargetKey]?.[dateYearValueKey]
             )
           ),
-          y: item[supplyTargetKey][supplyValueKey] || 0,
+          y: item[supplyTargetKey]?.[supplyValueKey] || 0,
         })),
       },
     ];
@@ -104,13 +104,13 @@ export const constructChartOptions = (data, config, isRatio = false) => {
           (item) =>
             Date.parse(
               getDateStringFromMonthAndYear(
-                item[dateMonthTargetKey][dateMonthValueKey],
-                item[dateYearTargetKey][dateYearValueKey]
+                item[dateMonthTargetKey]?.[dateMonthValueKey],
+                item[dateYearTargetKey]?.[dateYearValueKey]
               )
             ) === this.x
         );
-        const demandValue = entryFromData[demandTargetKey][demandValueKey];
-        const supplyValue = entryFromData[supplyTargetKey][supplyValueKey];
+        const demandValue = entryFromData[demandTargetKey]?.[demandValueKey];
+        const supplyValue = entryFromData[supplyTargetKey]?.[supplyValueKey];
 
         const multiSeriesList = [
           {

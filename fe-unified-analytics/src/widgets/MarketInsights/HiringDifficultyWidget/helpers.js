@@ -7,17 +7,19 @@ export const getHiringDifficultyScoreBreakup = (data, config) => {
 
   const scoreBreakup = Array(4).fill("");
 
-  const hiringDifficultyScore =
-    dataToParse[config.hiringDifficultyScoreTargetKey][
+  const hiringDifficultyScore = Number(
+    dataToParse?.[config.hiringDifficultyScoreTargetKey]?.[
       config.hiringDifficultyScoreValueKey
-    ];
+    ]
+  );
+  
   const hiringDifficultyIndex = config.hiringDifficultyScoreMap.findIndex(
     (score) => score >= hiringDifficultyScore
   );
 
   scoreBreakup[hiringDifficultyIndex] = {
     label:
-      dataToParse[config.hiringDifficultyLabelTargetKey][
+      dataToParse?.[config.hiringDifficultyLabelTargetKey]?.[
         config.hiringDifficultyLabelValueKey
       ],
     value: hiringDifficultyScore,
