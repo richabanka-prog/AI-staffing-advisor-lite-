@@ -13,19 +13,22 @@ import {
 } from "./styles";
 
 import { parseData, parseScale } from "./helpers";
+import CardWithDownArrow from "../CardWithDownArrow";
 
 const HorizontalBreakupChart = ({
   breakup = [],
   colors,
   legends,
   scale = [],
+  showCard = false,
 }) => {
   const data = parseData(breakup, scale, colors);
   const scales = parseScale(scale, colors);
 
   return (
     <HorizontalBreakupChartContainer>
-      {!!data?.length &&
+      {!showCard &&
+        !!data?.length &&
         data.map((item, index) => (
           <LabelContainer
             color={item.color}
@@ -42,6 +45,11 @@ const HorizontalBreakupChart = ({
             </Label>
           </LabelContainer>
         ))}
+      {!!showCard &&
+        !!data?.length &&
+        data
+          .filter((item) => !!item.label)
+          .map((item) => <CardWithDownArrow data={item} />)}
       <ProgressBarContainer>
         <BaseBar />
         {!!scales?.length &&

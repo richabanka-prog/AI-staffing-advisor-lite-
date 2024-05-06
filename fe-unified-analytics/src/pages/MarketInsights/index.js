@@ -80,7 +80,7 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
           customOptionsContainerStyle={{ width: "100%" }}
         />
       </FiltersContainer>
-      {embedURL && (
+      {!!embedURL && !!categoriesList?.length && !!locationsList?.length && (
         <EmbeddedDashboard
           dashboardId={dashboards?.marketInsights?.id}
           embedURL={embedURL}
