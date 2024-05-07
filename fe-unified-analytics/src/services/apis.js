@@ -34,7 +34,7 @@ export const getLookerAccessToken = () => {
       accessToken: localStorage.getItem("accessToken"),
     },
   });
-}
+};
 
 export const getHierarchyData = () => {
   return campaignManagementClient.get("/hierarchy", {
@@ -106,14 +106,14 @@ export const getCIFFields = (clientId) => {
       accessToken: localStorage.getItem("accessToken"),
     },
   });
-}
+};
 
 export const getActiveJobsSuggestions = (params) => {
   return jobsClient.get("jobs/job-type-ahead", {
     headers: {
       AccessToken: localStorage.getItem("accessToken"),
     },
-    params
+    params,
   });
 };
 
@@ -122,7 +122,7 @@ export const getInactiveJobsSuggestions = (params) => {
     headers: {
       AccessToken: localStorage.getItem("accessToken"),
     },
-    params
+    params,
   });
 };
 
@@ -131,7 +131,7 @@ export const getPublisherSuggestions = (params) => {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
-    params
+    params,
   });
 };
 
@@ -148,7 +148,7 @@ export const getFilters = (params) => {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
-    params
+    params,
   });
 };
 
@@ -156,7 +156,7 @@ export const createFilter = (payload) => {
   return unifiedAnalyticsClient.post("/filters", payload, {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
-    }
+    },
   });
 };
 
@@ -173,7 +173,7 @@ export const deleteFilter = ({ filterId, params }) => {
     headers: {
       accessToken: localStorage.getItem("accessToken"),
     },
-    params
+    params,
   });
 };
 
@@ -183,7 +183,7 @@ export const getScheduledReports = (params) => {
       Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
     },
   });
-}
+};
 
 export const scheduleReport = (payload) => {
   return lookerApiClient.post("scheduled_plans", payload, {
@@ -191,7 +191,7 @@ export const scheduleReport = (payload) => {
       Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
     },
   });
-}
+};
 
 export const scheduleReportOnce = (payload) => {
   return lookerApiClient.post("scheduled_plans/run_once", payload, {
@@ -199,7 +199,7 @@ export const scheduleReportOnce = (payload) => {
       Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
     },
   });
-}
+};
 
 export const editScheduledReport = ({ scheduleId, payload }) => {
   return lookerApiClient.patch(`scheduled_plans/${scheduleId}`, payload, {
@@ -207,7 +207,7 @@ export const editScheduledReport = ({ scheduleId, payload }) => {
       Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
     },
   });
-}
+};
 
 export const deleteScheduledReport = (scheduleId) => {
   return lookerApiClient.delete(`scheduled_plans/${scheduleId}`, {
@@ -215,4 +215,4 @@ export const deleteScheduledReport = (scheduleId) => {
       Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
     },
   });
-}
+};
