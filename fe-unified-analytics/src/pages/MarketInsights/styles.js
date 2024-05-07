@@ -17,11 +17,11 @@ export const MarketInsightsContainer = styled.div`
     margin: 0px 1.5rem 0px -3.5rem;
   }
 
-  @media screen and ${devices.tablet} {
+  @media screen and ${devices.mobile} {
     .embeddedDashboard {
-      height: calc(-3.5rem + 100vh);
-      width: calc(100% + 7rem);
-      margin: 0px 1.5rem 0px -3.5rem;
+      height: calc(-11.5rem + 100vh);
+      width: calc(100% + 4rem);
+      margin: 0px 1.5rem 0px -2rem;
     }
   }
 `;

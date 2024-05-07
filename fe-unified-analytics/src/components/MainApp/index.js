@@ -762,8 +762,7 @@ function MainApp() {
       }
     }
   }
-  console.log('EmbeddedDashboard isEmbedURLUsed',embedURL )
-
+  
   return (
     <MainAppContainer>
       <NavBar

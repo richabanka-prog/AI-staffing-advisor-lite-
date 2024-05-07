@@ -1,19 +1,28 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const HiringDifficultyWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
   padding: 1.5rem;
-  background: #FFFFFF;
+  background: #ffffff;
   border-radius: 0.5rem;
   flex: 1;
-`
-export const Header = styled.div`
+  padding-top: 0;
 
-`
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      .card-with-down-arrow-container {
+        height: 135px;
+      }
+    `}
+`;
+export const Header = styled.div``;
 export const Description = styled.p`
   color: #718096;
   font-weight: 400;
   font-size: 0.8rem;
-`
+`;

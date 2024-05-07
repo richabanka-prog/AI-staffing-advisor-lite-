@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 
 export const HorizontalBreakupChartContainer = styled.div`
   position: relative;
@@ -18,6 +18,13 @@ export const LabelContainer = styled.div`
   left: ${(props) => props.left};
   width: ${(props) => props.width};
   padding: 1rem 0.5rem 1rem 1rem;
+
+  ${(props) =>
+    !!props.lastItem &&
+    css`
+      overflow: visible;
+      direction: rtl;
+    `}
 `;
 export const ProgressBarContainer = styled.div`
   position: relative;
@@ -47,6 +54,12 @@ export const Label = styled.p`
   font-weight: 400;
   font-size: 0.9rem;
   text-align: ${(props) => (props.lastItem ? "right" : "left")};
+
+  ${(props) =>
+    !!props.lastItem &&
+    css`
+      width: max-content;
+    `}
 `;
 export const ScaleContainer = styled.div`
   display: flex;

@@ -36,7 +36,7 @@ const StatWithLineChartWidget = ({ data, config, uiConfig }) => {
   })();
 
   return (
-    <StatWithLineChartWidgetContainer>
+    <StatWithLineChartWidgetContainer screenWidth={uiConfig?.width}>
       <Header>
         <Title text={config?.title || ""} />
       </Header>

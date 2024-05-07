@@ -25,7 +25,7 @@ const HiringDifficultyWidget = ({ data, config, uiConfig }) => {
   } area`;
 
   return (
-    <HiringDifficultyWidgetContainer>
+    <HiringDifficultyWidgetContainer screenWidth={uiConfig?.width}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>

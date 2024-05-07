@@ -3,11 +3,12 @@ import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import HCBellcurve from "highcharts/modules/histogram-bellcurve";
 
-import { EstimatedSalaryWidgetContainer, Header, Subtitle } from "./styles";
+import { EstimatedSalaryWidgetContainer, Header } from "./styles";
 import Title from "../../../components/common/Title";
 import { formatNumberThousandSeparated } from "../../../utils/helpers";
 import { getChartDataOptions } from "./helpers";
 import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
+import EmptyText from "../../../components/common/EmptyText";
 
 HCBellcurve(Highcharts);
 
@@ -55,15 +56,26 @@ const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
   });
 
   return (
-    <EstimatedSalaryWidgetContainer>
-      {dataToParse && chartDataOptions && (
-        <>
-          <Header>
-            {!!config?.showTitle && <Title text={config?.title || ""} />}
-            {SUBTITLE}
-          </Header>
-          <HighchartsReact highcharts={Highcharts} options={chartDataOptions} />
-        </>
+    <EstimatedSalaryWidgetContainer screenWidth={uiConfig?.width}>
+      <Header>
+        {!!config?.showTitle && <Title text={config?.title || ""} />}
+        {!!dataToParse && SUBTITLE}
+      </Header>
+      {!!dataToParse && !!chartDataOptions ? (
+        <HighchartsReact highcharts={Highcharts} options={chartDataOptions} />
+      ) : (
+        <EmptyText
+          text="No data available"
+          style={{
+            color: "var(--Plain-Gray-400, #9FA6B2)",
+            textAlign: "center",
+            fontSize: "0.9rem",
+            fontWeight: 500,
+            position: "absolute",
+            top: "50%",
+            width: "-webkit-fill-available",
+          }}
+        />
       )}
     </EstimatedSalaryWidgetContainer>
   );
