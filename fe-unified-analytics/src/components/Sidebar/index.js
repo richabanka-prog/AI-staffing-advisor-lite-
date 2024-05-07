@@ -139,6 +139,7 @@ const Sidebar = ({ dashboardList, updateDashboard, dashboards }) => {
         img="marketingInsights"
         activeImg="marketingInsights"
         title="Market insights"
+        className="marketing-insights"
         active={location.pathname.includes(MARKET_INSIGHTS_ROUTE_IDENTIFIER)}
         onClick={() =>
           handleDashboardUpdate(
