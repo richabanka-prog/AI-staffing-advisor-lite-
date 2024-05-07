@@ -69,7 +69,10 @@ const Sidebar = ({ dashboardList, updateDashboard, dashboards }) => {
           <NavButton
             img="dashboard"
             activeImg="dashboard-active"
-            active={!location.pathname.includes(REPORTS_ROUTE)}
+            active={
+              !location.pathname.includes(REPORTS_ROUTE) &&
+              !location.pathname.includes(MARKET_INSIGHTS_ROUTE)
+            }
             title="Dashboard"
           />
           <Icon
@@ -112,7 +115,10 @@ const Sidebar = ({ dashboardList, updateDashboard, dashboards }) => {
           <NavButton
             img="dashboard"
             activeImg="dashboard-active"
-            active={!location.pathname.includes(REPORTS_ROUTE)}
+            active={
+              !location.pathname.includes(REPORTS_ROUTE) &&
+              !location.pathname.includes(MARKET_INSIGHTS_ROUTE)
+            }
             title="Analytics"
             onClick={() => {}}
           />
