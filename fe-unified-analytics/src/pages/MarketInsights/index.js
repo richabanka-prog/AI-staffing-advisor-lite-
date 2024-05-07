@@ -54,7 +54,7 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
   const {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
     [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-  } = lookerFilter;
+  } = lookerFilter || {};
 
   const combinedFilters = useMemo(() => {
     return {
@@ -74,8 +74,8 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
       isLoading: isLocationsListLoading,
     },
   ] = useFetchCategoriesAndLocationsData({
-    agencyId,
-    clientId,
+    agencyId: agencyId || "",
+    clientId: clientId || "",
   });
 
   useEffect(() => {
@@ -137,7 +137,7 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
             />
           )}
       </FiltersContainer>
-      
+
       {!!embedURL && !!categoriesList?.length && !!locationsList?.length && (
         <EmbeddedDashboard
           dashboardId={dashboards?.marketInsights?.id}
