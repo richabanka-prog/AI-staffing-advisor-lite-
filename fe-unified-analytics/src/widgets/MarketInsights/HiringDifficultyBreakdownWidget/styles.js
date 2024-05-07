@@ -8,18 +8,18 @@ export const HiringDifficultyBreakdownWidgetContainer = styled.div`
   padding: 1.5rem;
   border-radius: 0.5rem;
   flex: 1;
-`
-export const Header = styled.div`
-
-`
+  padding-top: 0;
+`;
+export const Header = styled.div``;
 export const StatsContainer = styled.div`
   display: flex;
-  flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};
+  flex-direction: ${(props) =>
+    props.orientation === "horizontal" ? "row" : "column"};
   gap: 2rem;
   align-items: center;
   justify-content: space-between;
-`
+`;
 export const RightAlign = styled.div`
   text-align: right;
   flex: 1;
-`
+`;
