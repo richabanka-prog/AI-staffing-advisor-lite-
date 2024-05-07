@@ -5,7 +5,8 @@ import {
   scheduleReport,
   scheduleReportOnce,
   editScheduledReport as editSchedule,
-  deleteScheduledReport as deleteSchedule
+  deleteScheduledReport as deleteSchedule,
+  getQueryDetails
 } from "../services/apis";
 import { LOOKER_ACCESS_TOKEN } from "../helpers/axiosClient";
 
@@ -58,6 +59,21 @@ export const useDeleteScheduleReport = () => {
       onSuccess: () => {
         queryClient.invalidateQueries(['schedules']);
       },
+    },
+  );
+}
+
+
+export const useFetchQuery = (queryId) => {
+  return useQuery(
+    ['query', queryId],
+    () => (
+      getQueryDetails(queryId)
+    ),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!queryId && !!localStorage.getItem(LOOKER_ACCESS_TOKEN)
     },
   );
 }

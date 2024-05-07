@@ -539,5 +539,5 @@ export const getDateStringFromMonthAndYear = (month, year) => {
 };
 
 export const generateScheduledEmailMessage = ({ name, title }) => {
-  return `Dear ${name},\n\nPlease find attached the scheduled \"${title}\".\nNote: Please don't reply on this mail. In case you have any query, please reach out to your respective customer success manager.`
+  return `Dear ${name},\n\nPlease find attached the scheduled \"${title}\" report.\n\n Please don't reply on this mail. In case you have any query, reach out to your respective customer success manager.`
 }
