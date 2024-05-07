@@ -75,7 +75,12 @@ export const constructChartOptions = (data, config, isRatio = false) => {
               item[dateYearTargetKey]?.[dateYearValueKey]
             )
           ),
-          y: item[supplyTargetKey]?.[supplyValueKey] || 0,
+          y:
+            item[supplyTargetKey]?.[supplyValueKey] &&
+            item[demandTargetKey]?.[demandValueKey]
+              ? item[supplyTargetKey][supplyValueKey] /
+                item[demandTargetKey][demandValueKey]
+              : 0,
         })),
       },
     ];

@@ -189,9 +189,6 @@ const MultiSelectDropdown = ({
     const firstSelectedDropdownItem = options.find(
       (option) => option[idKey] === selectedIdList[0]
     );
-    if (!firstSelectedDropdownItem) {
-      return "";
-    }
     if (!!displayFormatterHtml) {
       return displayFormatterHtml(firstSelectedDropdownItem);
     }

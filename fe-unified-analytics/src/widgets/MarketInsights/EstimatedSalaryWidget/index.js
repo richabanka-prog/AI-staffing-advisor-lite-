@@ -62,7 +62,11 @@ const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
         {!!dataToParse && SUBTITLE}
       </Header>
       {!!dataToParse && !!chartDataOptions ? (
-        <HighchartsReact highcharts={Highcharts} options={chartDataOptions} />
+        <HighchartsReact
+          highcharts={Highcharts}
+          immutable
+          options={chartDataOptions}
+        />
       ) : (
         <EmptyText
           text="No data available"
