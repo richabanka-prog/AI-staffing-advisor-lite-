@@ -23,6 +23,7 @@ const HorizontalBreakupChart = ({
   scale = [],
   showCard = false,
   horizontalBreakupChartContainerStyle = {},
+  textColors = null,
 }) => {
   const data = parseData(breakup, scale, colors);
   const scales = parseScale(scale, colors);
@@ -51,9 +52,9 @@ const HorizontalBreakupChart = ({
         ))}
       {!!showCard && !!data?.length && (
         <CardContainer>
-          {data.map((item) =>
+          {data.map((item, index) =>
             item.label ? (
-              <CardWithDownArrow data={item} />
+              <CardWithDownArrow data={item} textColor={textColors[index]} />
             ) : (
               <div style={{ width: item.width }} />
             )

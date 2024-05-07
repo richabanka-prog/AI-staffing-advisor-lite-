@@ -14,6 +14,7 @@ export const HIRING_DIFFICULTY_CONFIG = {
     "talent_neuron_hiring_difficulty.location_label",
   hiringDifficultyLocationLabelValueKey: "value",
   colors: ["#4FAD53", "#D3D57C", "#FFCC69", "#ED8C8C", "#E74B4B"],
+  textColors: ["#4EAA52", "#B6B837", "#E2A736", "#E55757", "#D55555"],
   legends: ["Less difficult", "Very difficult"],
   scale: [30, 20, 20, 20],
   hiringDifficultyScoreMap: [4, 6, 8, 10],

@@ -36,6 +36,7 @@ const HiringDifficultyWidget = ({ data, config, uiConfig }) => {
           legends={config.legends}
           scale={config.scale}
           showCard={true}
+          textColors={config.textColors}
         />
       ) : (
         <EmptyText

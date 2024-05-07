@@ -11,6 +11,7 @@ import {
 } from "./constants";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 
 const PAGE_TITLE = "Market Insights";
 
@@ -50,6 +51,11 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
   const [category, setCategory] = useState(null);
   const [location, setLocation] = useState(null);
 
+  const {
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+  } = lookerFilter;
+
   const combinedFilters = useMemo(() => {
     return {
       ...lookerFilter,
@@ -67,7 +73,10 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
       data: { data: locationsList = [] } = {},
       isLoading: isLocationsListLoading,
     },
-  ] = useFetchCategoriesAndLocationsData(lookerFilter);
+  ] = useFetchCategoriesAndLocationsData({
+    agencyId,
+    clientId,
+  });
 
   useEffect(() => {
     if (!isCategoriesListLoading && categoriesList?.length) {
@@ -128,6 +137,7 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
             />
           )}
       </FiltersContainer>
+      
       {!!embedURL && !!categoriesList?.length && !!locationsList?.length && (
         <EmbeddedDashboard
           dashboardId={dashboards?.marketInsights?.id}
