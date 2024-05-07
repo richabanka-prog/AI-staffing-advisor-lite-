@@ -246,10 +246,10 @@ const MultiSelectDropdown = ({
             />
           </DropdownSearch>
           <DropdownOptions style={customOptionsContainerStyle}>
-            {filteredOptions.length > 0 ? (
-              filteredOptions.map((option) => (
+            {!!filteredOptions?.length > 0 ? (
+              filteredOptions.map((option, index) => (
                 <Option
-                  key={option[idKey]}
+                  key={index}
                   style={customOptionStyle}
                   onClick={() => handleOptionClick(option)}
                 >

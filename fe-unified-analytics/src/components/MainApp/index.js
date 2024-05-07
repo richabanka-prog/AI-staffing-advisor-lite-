@@ -368,7 +368,11 @@ function MainApp() {
       } finally {
       }
     }
-    if ((location.pathname !== prevLocation?.pathname) && (location.pathname === "/" || location.pathname === MARKET_INSIGHTS_ROUTE)) {
+    if ((location.pathname !== prevLocation?.pathname) && (location.pathname === "/")) {
+      setEmbedURL("")
+      fetchData()
+    }
+    if (location.pathname === MARKET_INSIGHTS_ROUTE) {
       setEmbedURL("")
       fetchData()
     }

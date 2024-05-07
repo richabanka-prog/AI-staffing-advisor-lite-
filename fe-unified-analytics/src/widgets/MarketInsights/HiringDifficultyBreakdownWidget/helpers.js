@@ -27,7 +27,7 @@ export const parseData = (data, config) => {
         dataToParse?.[config.relativeSupplyDemandRatioTargetKey]?.[
           config.relativeSupplyDemandRatioValueKey
         ] || ""
-      } candidate per opening`,
+      } candidate(s) per opening`,
       icon: config?.icon || "",
     },
     {

@@ -25,14 +25,26 @@ export const MarketInsightsContainer = styled.div`
     }
   }
 `;
+
 export const Title = styled.h3`
   color: #161e2e;
   font-size: 1.2rem;
   font-weight: 600;
 `;
+
 export const FiltersContainer = styled.div`
   display: flex;
   gap: 1rem;
   align-items: center;
 `;
-export const DashboardContainer = styled.div``;
+
+export const EmptyContainer = styled.div`
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    color: #9fa6b2;
+  }
+`;

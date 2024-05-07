@@ -1,6 +1,11 @@
 import React, { useEffect, useMemo, useState } from "react";
 
-import { MarketInsightsContainer, Title, FiltersContainer } from "./styles";
+import {
+  MarketInsightsContainer,
+  Title,
+  FiltersContainer,
+  EmptyContainer,
+} from "./styles";
 
 import { useFetchCategoriesAndLocationsData } from "../../api/marketingInsights";
 import {
@@ -12,6 +17,7 @@ import {
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import Loader from "../../components/common/Loader";
 
 const PAGE_TITLE = "Market Insights";
 
@@ -135,6 +141,11 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
           lookerFilter={lookerFilter}
           localWidgetFilters={combinedFilters}
         />
+      )}
+      {(isCategoriesListLoading || isLocationsListLoading || !embedURL) && (
+        <EmptyContainer>
+          <Loader />
+        </EmptyContainer>
       )}
     </MarketInsightsContainer>
   );
