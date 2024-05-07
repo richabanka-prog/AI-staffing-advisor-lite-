@@ -106,7 +106,7 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
         </ContentContainer>
       ) : (
         <EmptyText
-          text="No data available"
+          text="No supply & demand data available"
           style={{
             color: "var(--Plain-Gray-400, #9FA6B2)",
             textAlign: "center",

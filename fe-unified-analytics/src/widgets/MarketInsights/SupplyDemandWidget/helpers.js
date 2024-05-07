@@ -117,33 +117,41 @@ export const constructChartOptions = (data, config, isRatio = false) => {
         const demandValue = entryFromData[demandTargetKey]?.[demandValueKey];
         const supplyValue = entryFromData[supplyTargetKey]?.[supplyValueKey];
 
-        const multiSeriesList = [
-          {
-            label: "Demand",
-            value: formatNumberThousandSeparatedWithoutCurrency(
-              demandValue,
-              "standard",
-              0,
-              0
-            ),
-          },
-          {
-            label: "Supply",
-            value: formatNumberThousandSeparatedWithoutCurrency(
-              supplyValue,
-              "standard",
-              0,
-              0
-            ),
-          },
-        ];
+        if (!isRatio) {
+          const multiSeriesList = [
+            {
+              label: "Demand",
+              value: formatNumberThousandSeparatedWithoutCurrency(
+                demandValue,
+                "standard",
+                0,
+                0
+              ),
+            },
+            {
+              label: "Supply",
+              value: formatNumberThousandSeparatedWithoutCurrency(
+                supplyValue,
+                "standard",
+                0,
+                0
+              ),
+            },
+          ];
 
-        return renderToStaticMarkup(
-          <ChartTooltip
-            title={formattedDate}
-            multiSeriesList={multiSeriesList}
-          />
-        );
+          return renderToStaticMarkup(
+            <ChartTooltip
+              title={formattedDate}
+              multiSeriesList={multiSeriesList}
+            />
+          );
+        }
+
+        const title = `Supply/demand ratio ${(
+          supplyValue / demandValue
+        ).toFixed(2)}`;
+
+        return renderToStaticMarkup(<ChartTooltip title={title} />);
       },
     },
     xAxis: [
