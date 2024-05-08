@@ -38,9 +38,9 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
     Math.floor(data.at(-2)[config?.supplyTargetKey]?.[config?.supplyValueKey]);
 
   const getDescription = (previousMonthValue, currentMonthValue) => {
-    const percentage = Math.floor(
+    const percentage = (
       ((currentMonthValue - previousMonthValue) / previousMonthValue) * 100
-    );
+    ).toFixed(2);
 
     if (percentage >= 0) {
       return `${percentage}% up from last month`;
