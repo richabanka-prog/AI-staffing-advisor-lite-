@@ -25,7 +25,7 @@ export const Description = styled.p`
   color: #718096;
   font-weight: 400;
   font-size: 0.8rem;
-  word-break: break-all;
+  word-break: break-word;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   overflow: scroll;

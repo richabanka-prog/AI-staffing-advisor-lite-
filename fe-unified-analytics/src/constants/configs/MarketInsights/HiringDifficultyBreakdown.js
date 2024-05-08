@@ -15,7 +15,7 @@ const POSTING_DURATION_LABEL_TEXT_MAP = {
 
 export const HIRING_DIFFICULTY_BREAKDOWN_CONFIG = {
   showTitle: true,
-  title: "Hiring difficulty: deep dive",
+  title: "Hiring difficulty breakdown",
   relativeSupplyIcon: "demand",
   postingDurationIcon: "postingDuration",
   competitionIcon: "competition",

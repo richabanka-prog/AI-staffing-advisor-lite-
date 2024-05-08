@@ -10,19 +10,7 @@ export const getChartDataOptions = ({
   medianMarketCompensation,
   highMarketCompensation,
 }) => {
-  const POINTS_IN_INTERVAL = 5;
-
-  const LABELS = [
-    "Low <br/>(25% below median)",
-    "Median",
-    "High <br/>(25% above median)",
-  ];
-
-  const data = [
-    lowMarketCompensation,
-    medianMarketCompensation,
-    highMarketCompensation,
-  ];
+  const data = [lowMarketCompensation, highMarketCompensation];
 
   return {
     chart: {
@@ -33,48 +21,6 @@ export const getChartDataOptions = ({
           : null,
       events: {
         load: function () {
-          const seriesData = this.series[0].data;
-          let currentLabelIndex = 0; // Start with the first label
-          let labelAssigned = false;
-
-          for (let i = 0; i < seriesData.length; i++) {
-            const point = seriesData[i];
-            if (i % POINTS_IN_INTERVAL === 0) {
-              const xValue = point.x;
-
-              if (!labelAssigned && xValue >= data[currentLabelIndex]) {
-                point.update({
-                  color: "black",
-                  dataLabels: {
-                    enabled: true,
-                    format: LABELS[currentLabelIndex],
-                    overflow: "none",
-                    crop: false,
-                    y: -2,
-                    style: {
-                      fontSize: "13px",
-                    },
-                  },
-                });
-                labelAssigned = true;
-              } else {
-                point.update({
-                  dataLabels: {
-                    enabled: false,
-                  },
-                });
-              }
-
-              if (
-                xValue >= data[currentLabelIndex] &&
-                currentLabelIndex < data.length - 1
-              ) {
-                currentLabelIndex++;
-                labelAssigned = false; // Reset the labelAssigned flag
-              }
-            }
-          }
-
           const extremeValuesObj = this.xAxis[0].getExtremes();
           const maxValue =
             medianMarketCompensation > data[2]
@@ -153,21 +99,42 @@ export const getChartDataOptions = ({
     legend: {
       enabled: false,
     },
+    colorAxis: {
+      tickAmount: 3,
+      min: 0,
+      visible: true,
+    },
     series: [
       {
         type: "bellcurve",
         color: "#525DC2",
-        pointsInInterval: POINTS_IN_INTERVAL,
-        intervals: 4,
+        pointsInInterval: 1,
         baseSeries: 1,
         zIndex: -1,
         marker: {
           enabled: false,
         },
+        zoneAxis: "x",
+        zones: [
+          {
+            value: lowMarketCompensation,
+            color: "#B8BDEB",
+          },
+          {
+            value: highMarketCompensation,
+            color: "#6E78D9",
+          },
+          {
+            color: "#414ED1",
+          },
+        ],
       },
       {
         data,
         visible: false,
+        marker: {
+          enabled: false,
+        },
       },
     ],
     plotOptions: {

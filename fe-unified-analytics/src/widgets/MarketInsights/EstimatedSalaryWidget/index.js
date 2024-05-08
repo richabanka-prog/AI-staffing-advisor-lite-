@@ -3,7 +3,15 @@ import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import HCBellcurve from "highcharts/modules/histogram-bellcurve";
 
-import { EstimatedSalaryWidgetContainer, Header } from "./styles";
+import {
+  ColorAxisContainer,
+  ColorAxisItem,
+  EstimatedSalaryWidgetContainer,
+  Header,
+  Label,
+  ColorAxisMainContainer,
+  ColorAxisLabelContainer,
+} from "./styles";
 import Title from "../../../components/common/Title";
 import { formatNumberThousandSeparated } from "../../../utils/helpers";
 import { getChartDataOptions } from "./helpers";
@@ -22,7 +30,9 @@ const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
   const lowMarketCompensation =
     dataToParse?.[config?.lowSalaryTargetKey]?.[config?.lowSalaryValueKey];
   const medianMarketCompensation =
-    dataToParse?.[config?.medianSalaryTargetKey]?.[config?.medianSalaryValueKey];
+    dataToParse?.[config?.medianSalaryTargetKey]?.[
+      config?.medianSalaryValueKey
+    ];
   const highMarketCompensation =
     dataToParse?.[config?.highSalaryTargetKey]?.[config?.highSalaryValueKey];
   const SUBTITLE = (
@@ -80,6 +90,22 @@ const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
             width: "-webkit-fill-available",
           }}
         />
+      )}
+      {!!config.colorAxis && (
+        <ColorAxisMainContainer>
+          <ColorAxisLabelContainer>
+            {config.colorAxis.map((item, index) => (
+              <Label key={index} align={item.align}>
+                {item.label}
+              </Label>
+            ))}
+          </ColorAxisLabelContainer>
+          <ColorAxisContainer>
+            {config.colorAxis.map((item, index) => (
+              <ColorAxisItem key={index} bgColor={item.bgColor} />
+            ))}
+          </ColorAxisContainer>
+        </ColorAxisMainContainer>
       )}
     </EstimatedSalaryWidgetContainer>
   );

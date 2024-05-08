@@ -12,6 +12,11 @@ export const TOP_EMPLOYERS_CONFIG = {
       dataTargetKey: "talent_neuron_employer_ranking.total_demand",
       dataValueKey: "rendered",
     },
+    {
+      title: "Market share",
+      dataTargetKey: "talent_neuron_employer_ranking.employer_share",
+      dataValueKey: "rendered",
+    },
   ],
 };
 
