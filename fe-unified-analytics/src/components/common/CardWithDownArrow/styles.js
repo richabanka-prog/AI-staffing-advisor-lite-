@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const CardWithDownArrowContainer = styled.div`
-  height: 130px;
+  height: 110px;
   position: relative;
   background: white;
   box-shadow: 0px 5px 15px 0px rgba(0, 0, 0, 0.3);

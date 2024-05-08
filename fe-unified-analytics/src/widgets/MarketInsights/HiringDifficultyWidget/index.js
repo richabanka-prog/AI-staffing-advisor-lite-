@@ -14,13 +14,13 @@ const HiringDifficultyWidget = ({ data, config, uiConfig }) => {
   );
 
   const supplyDemandRatio =
-    data?.[0]?.[config.supplyDemandRatioTargetKey]?.[
-      config.supplyDemandRatioValueKey
+    data?.[0]?.[config?.supplyDemandRatioTargetKey]?.[
+      config?.supplyDemandRatioValueKey
     ];
 
   const DESC = `${supplyDemandRatio} candidate per openings makes it hard to hire in the ${
-    data?.[0]?.[config.hiringDifficultyLocationLabelTargetKey]?.[
-      config.hiringDifficultyLocationLabelValueKey
+    data?.[0]?.[config?.hiringDifficultyLocationLabelTargetKey]?.[
+      config?.hiringDifficultyLocationLabelValueKey
     ] || ""
   } area`;
 
@@ -32,11 +32,11 @@ const HiringDifficultyWidget = ({ data, config, uiConfig }) => {
       {!!data?.length ? (
         <HorizontalBreakupChart
           breakup={hiringDifficultyScoreBreakup}
-          colors={config.colors}
-          legends={config.legends}
-          scale={config.scale}
+          colors={config?.colors}
+          legends={config?.legends}
+          scale={config?.scale}
           showCard={true}
-          textColors={config.textColors}
+          textColors={config?.textColors}
         />
       ) : (
         <EmptyText

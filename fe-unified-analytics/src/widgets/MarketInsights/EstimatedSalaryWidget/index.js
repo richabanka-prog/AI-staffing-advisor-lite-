@@ -16,15 +16,15 @@ const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
   const dataToParse = data?.[0];
 
   const category =
-    dataToParse?.[config.locationTargetKey]?.[config.locationValueKey] || "";
+    dataToParse?.[config?.locationTargetKey]?.[config?.locationValueKey] || "";
   const currency =
-    dataToParse?.[config.currencyTargetKey]?.[config.currencyValueKey];
+    dataToParse?.[config?.currencyTargetKey]?.[config?.currencyValueKey];
   const lowMarketCompensation =
-    dataToParse?.[config.lowSalaryTargetKey]?.[config.lowSalaryValueKey];
+    dataToParse?.[config?.lowSalaryTargetKey]?.[config?.lowSalaryValueKey];
   const medianMarketCompensation =
-    dataToParse?.[config.medianSalaryTargetKey]?.[config.medianSalaryValueKey];
+    dataToParse?.[config?.medianSalaryTargetKey]?.[config?.medianSalaryValueKey];
   const highMarketCompensation =
-    dataToParse?.[config.highSalaryTargetKey]?.[config.highSalaryValueKey];
+    dataToParse?.[config?.highSalaryTargetKey]?.[config?.highSalaryValueKey];
   const SUBTITLE = (
     <p
       style={{

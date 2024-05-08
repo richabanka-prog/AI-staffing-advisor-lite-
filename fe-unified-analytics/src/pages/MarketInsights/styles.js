@@ -39,7 +39,7 @@ export const FiltersContainer = styled.div`
 `;
 
 export const EmptyContainer = styled.div`
-  min-height: 40vh;
+  min-height: 70vh;
   display: flex;
   align-items: center;
   justify-content: center;
