@@ -1,8 +1,8 @@
 const COMPETITION_CATEGORY_SUBTEXT_MAP = {
   "Very Dispersed": "Many equal employers",
   Dispersed: "More minor employers",
-  "Slightly dispersed": "Mix of major and minor employers",
-  "Slightly Concentrated": "Mix of major and minor employers",
+  "Slightly Dispersed": "More minor employers than major",
+  "Slightly Concentrated": "More major employers than minor",
   Concentrated: "More major employers",
   "Very Concentrated": "Few major employers",
 };
@@ -15,8 +15,11 @@ const POSTING_DURATION_LABEL_TEXT_MAP = {
 
 export const HIRING_DIFFICULTY_BREAKDOWN_CONFIG = {
   showTitle: true,
-  title: "Hiring difficulty breakdown",
-  icon: "demand",
+  title: "Hiring difficulty: deep dive",
+  relativeSupplyIcon: "demand",
+  postingDurationIcon: "postingDuration",
+  competitionIcon: "competition",
+  competitiveConcentrationIcon: "competitiveConcentration",
   relativeSupplyDemandLabelTargetKey:
     "talent_neuron_supply_demand_ratio.supply_demand_label",
   relativeSupplyDemandLabelValueKey: "value",

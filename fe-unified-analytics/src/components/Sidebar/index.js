@@ -142,8 +142,8 @@ const Sidebar = ({ dashboardList, updateDashboard, dashboards }) => {
           marginRight: "0.8rem",
           cursor: "pointer",
         }}
-        img="marketingInsights"
-        activeImg="marketingInsights"
+        img="market-insights-inactive"
+        activeImg="market-insights-active"
         title="Market insights"
         className="marketing-insights"
         active={location.pathname.includes(MARKET_INSIGHTS_ROUTE_IDENTIFIER)}

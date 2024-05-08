@@ -28,7 +28,7 @@ export const parseData = (data, config) => {
           config.relativeSupplyDemandRatioValueKey
         ] || ""
       } candidate(s) per opening`,
-      icon: config?.icon || "",
+      icon: config?.relativeSupplyIcon || "",
     },
     {
       title: "Typical posting duration",
@@ -47,7 +47,7 @@ export const parseData = (data, config) => {
           ]
         ] || ""
       }`,
-      icon: config?.icon || "",
+      icon: config?.postingDurationIcon || "",
     },
     {
       title: "Your competition",
@@ -70,7 +70,7 @@ export const parseData = (data, config) => {
             ? "higher"
             : "lower"
         }`,
-      icon: config?.icon || "",
+      icon: config?.competitionIcon || "",
     },
     {
       title: "Competitive concentration",
@@ -86,7 +86,7 @@ export const parseData = (data, config) => {
             ]
           )
         ] || "",
-      icon: config?.icon || "",
+      icon: config?.competitiveConcentrationIcon || "",
     },
   ];
 };
