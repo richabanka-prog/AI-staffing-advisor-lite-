@@ -36,7 +36,7 @@ var webpackConfig = {
     outreach_to_apply_details_widget: './src/widgets/CRM/OutreachToApplyDetailsWidget/looker.js',
     estimated_salary_widget: './src/widgets/MarketInsights/EstimatedSalaryWidget/looker.js',
     hiring_difficulty_breakdown_widget: './src/widgets/MarketInsights/HiringDifficultyBreakdownWidget/looker.js',
-    hiring_difficulty_widget: './src/widgets/MarketInsights/HiringDifficultyWidget/looker.js',
+    horizontal_breakup_widget: './src/widgets/common/HorizontalBreakupWidget/looker.js',
     supply_demand_widget: './src/widgets/MarketInsights/SupplyDemandWidget/looker.js',
     at_risk_widget: './src/widgets/UnifiedView/AtRisk/looker.js',
     employer_branding_widget: './src/widgets/UnifiedView/EmployerBranding/looker.js',

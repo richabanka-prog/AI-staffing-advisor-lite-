@@ -181,6 +181,8 @@ const getJobGroupStats = (entityCountData) => [
 ];
 
 export const getStats = ({ lookerFilter, entityCountData }) => {
+  if (!entityCountData) return []
+
   if (lookerFilter[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
     return getJobGroupStats(entityCountData);
   }

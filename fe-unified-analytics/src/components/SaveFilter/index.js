@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { useShallow } from 'zustand/react/shallow';
 
 import {
   ButtonContainer,
@@ -17,6 +18,7 @@ import { DASHBOARD_MAP, DEVICE_SIZES_PX, LOOKER_FILTER_KEYS } from '../../consta
 import { getScreenName, searchHierarchyData } from '../../utils/helpers';
 import { useCreateFilter, useEditFilter } from '../../api/filters';
 import Mixpanel from '../../services/MixPanel';
+import { useGlobalDataStore } from '../../stores/global';
 
 const SAVE_FILTER_TITLE = "Save as new"
 const UPDATE_FILTER_TITLE = "Save view"
@@ -30,13 +32,18 @@ const SaveFilters = ({
   type = "dashboard",
   viewMode,
   views,
-  dashboards,
-  hierarchyData,
+  // dashboards,
+  // hierarchyData,
   selectedTab,
   advancedFilters,
   advancedFilterOptions
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
+
+  const { dashboards, hierarchy } = useGlobalDataStore(useShallow((state) => ({
+    dashboards: state.dashboards,
+    hierarchy: state.hierarchy,
+  })))
 
   const [saveFilterOption, setSaveFilterOption] = useState(SAVE_FILTER_OPTIONS[0])
   const [isSaveFiltersModalOpen, toggleSaveFiltersModal] = useState(false)
@@ -59,8 +66,8 @@ const SaveFilters = ({
         alert("View updated successfully");
         toggleSaveFiltersModal(false);
         Mixpanel.trackEvent("Filter Saved", {
-          'Default view' : payload.isDefault ? 'Yes' : 'No'
-        });            
+          'Default view': payload.isDefault ? 'Yes' : 'No'
+        });
       } else {
         const { data } = await createFilter({
           ...payload,
@@ -74,8 +81,8 @@ const SaveFilters = ({
           [LOOKER_FILTER_KEYS.FILTER_ID]: data?.filterId,
         });
         Mixpanel.trackEvent("Filter Saved", {
-          'Default view' : payload.isDefault ? 'Yes' : 'No'
-        });            
+          'Default view': payload.isDefault ? 'Yes' : 'No'
+        });
       }
     } catch (error) {
       const { message } = error;
@@ -97,8 +104,8 @@ const SaveFilters = ({
         alert("View updated successfully");
         toggleSaveFiltersModal(false);
         Mixpanel.trackEvent("Filter Saved", {
-          'Default view' : payload.isDefault ? 'Yes' : 'No'
-        });            
+          'Default view': payload.isDefault ? 'Yes' : 'No'
+        });
       } else {
         const { data } = await createFilter({
           ...payload,
@@ -114,8 +121,8 @@ const SaveFilters = ({
           [LOOKER_FILTER_KEYS.FILTER_ID]: data?.filterId,
         });
         Mixpanel.trackEvent("Filter Saved", {
-          'Default view' : payload.isDefault ? 'Yes' : 'No'
-        });            
+          'Default view': payload.isDefault ? 'Yes' : 'No'
+        });
       }
     } catch (error) {
       const { message } = error;
@@ -138,7 +145,7 @@ const SaveFilters = ({
 
   const isMobile = window.innerWidth <= DEVICE_SIZES_PX.MOBILE
 
-  const selection = searchHierarchyData(hierarchyData, Object.fromEntries([...searchParams]))
+  const selection = searchHierarchyData(hierarchy, Object.fromEntries([...searchParams]))
 
   if (!viewMode) return null
 
@@ -157,7 +164,7 @@ const SaveFilters = ({
                     toggleSaveFiltersModal(true);
                     Mixpanel.trackEvent("Save Filter Option Clicked", {
                       "Screen name": getScreenName()
-                    });            
+                    });
                   }}
                 />
               )

@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import EmployerBranding from ".";
-import { EMPLOYER_BRANDING_CONFIG } from "../../../constants/configs/UnifiedView/EmployerBranding";
+import { EMPLOYER_BRANDING_CONFIG } from "../../../constants/configs/UnifiedView/EmployedBranding";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";

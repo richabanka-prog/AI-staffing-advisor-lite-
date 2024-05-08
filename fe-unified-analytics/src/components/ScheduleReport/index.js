@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { useShallow } from 'zustand/react/shallow';
 
 import {
   ScheduleReportContainer,
@@ -19,12 +20,13 @@ import { useCreateReportQuery } from '../../api/reports';
 import { buildPayloadForDownload } from '../../pages/Reports/apiHelpers';
 import { getStateFromCronExpression } from './ScheduleReportForm/helpers';
 import Mixpanel from '../../services/MixPanel';
+import { useGlobalDataStore } from '../../stores/global';
 
 const ScheduleReport = ({
   type,
   mode,
   schedule,
-  hierarchyData,
+  // hierarchyData,
   lookerFilters,
   columnSelections,
   selectedTab,
@@ -33,6 +35,10 @@ const ScheduleReport = ({
   onClose
 }) => {
   let [searchParams] = useSearchParams()
+
+  const { hierarchy } = useGlobalDataStore(useShallow((state) => ({
+    hierarchy: state.hierarchy,
+  })))
 
   const [isScheduleModalOpen, toggleScheduleModal] = useState(false)
 
@@ -103,7 +109,7 @@ const ScheduleReport = ({
     return schedules?.some(item => item.name === name)
   }
 
-  const selection = searchHierarchyData(hierarchyData, Object.fromEntries([...searchParams]))
+  const selection = searchHierarchyData(hierarchy, Object.fromEntries([...searchParams]))
 
   const isMobile = window.innerWidth <= DEVICE_SIZES_PX.MOBILE
 

@@ -1,33 +1,16 @@
-const getDiffIcon = (currentmonthValue) => {
-  if (!currentmonthValue) {
-    return null;
-  }
-
-  if (currentmonthValue > 0) {
-    return "greenUp";
-  }
-
-  if (currentmonthValue < 0) {
-    return "redDown";
-  }
-};
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers"
 
 export const parseData = (data, config) => {
-  if (!data?.length || !config) return null;
-  const dataToParse = data.at(-1);
-  return config.labelIconMap.map((item) => ({
-    title: item.title,
-    value: dataToParse[item.countTargetKey][item.countValueKey],
-    description: !!dataToParse[item.descriptionTargetKey][config.valueKey]
-      ? `${dataToParse[item.descriptionTargetKey][item.descriptionValueKey]}${
-          config.descriptionSuffix
-        }`
-      : "No change from last month",
-    icon: item?.icon || "",
-    diffIcon: getDiffIcon(
-      dataToParse[item.descriptionTargetKey][config.valueKey]
-    ),
-    iconHeight: config.iconHeight,
-    iconWidth: config.iconWidth,
-  }));
-};
+  if (!data?.length || !config) return null
+  const dataObj = data?.[0]
+  if (!dataObj) {
+    return null;
+  }
+  const parsedData = config?.dataConfig.map(item => ({
+    title: item?.title || "",
+    value: item?.type === "number" ? formatNumberThousandSeparatedWithoutCurrency(dataObj[item?.targetKey]?.[item?.valueKey]) : dataObj[item?.targetKey]?.[item?.valueKey],
+    description: dataObj?.[item.descriptionTargetKey]?.[item.descriptionValueKey] || "",
+    icon: item?.icon || ""
+  }))
+  return parsedData
+}

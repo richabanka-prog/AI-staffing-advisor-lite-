@@ -12,7 +12,7 @@ import { useShallow } from "zustand/react/shallow";
 import { ProgrammaticContainer } from "./styles";
 
 import Subheader from "../../components/Subheader";
-import SubheaderData from "../../components/SubheaderData";
+import EntityCountSummaryData from "../../components/EntityCountSummaryData";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import AdvancedFilters from "../../components/AdvancedFilters";
 import Modal from "../../components/common/Modal";
@@ -79,7 +79,7 @@ export const Programmatic = ({
 
   const {
     data: { data: entityCountSummary } = {},
-  } = useFetchEntityCountSummary(buildEntityCountSummaryPayload(Object.fromEntries([...searchParams])))
+  } = useFetchEntityCountSummary(buildEntityCountSummaryPayload(globalFilters))
 
   const localFilters = useMemo(() => {
     if (!advancedFilters.length) return globalFilters;
@@ -258,8 +258,8 @@ export const Programmatic = ({
       isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
     >
       {isCurrentDashboardUADashboard && (
-        <SubheaderData
-          lookerFilter={globalFilters}
+        <EntityCountSummaryData
+          // lookerFilter={globalFilters}
           entityCountData={entityCountSummary}
         />
       )}

@@ -179,24 +179,24 @@ function MainApp() {
   //   }
   // })();
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const params = Object.fromEntries([...searchParams]);
-        toggleDataLoaded(false)
-        await getEmbeddedURL(params);
-        toggleDataLoaded(true);
-      } catch (error) {
-        console.log(error);
-        navigate("/error");
-      } finally {
-      }
-    }
-    if ((location.pathname !== prevLocation?.pathname) && (location.pathname === "/" || location.pathname === MARKET_INSIGHTS_ROUTE || location.pathname === CRM_ROUTE)) {
-      setEmbedURL("")
-      fetchData()
-    }
-  }, [location, prevLocation, searchParams])
+  // useEffect(() => {
+  //   const fetchData = async () => {
+  //     try {
+  //       const params = Object.fromEntries([...searchParams]);
+  //       toggleDataLoaded(false)
+  //       await getEmbeddedURL(params);
+  //       toggleDataLoaded(true);
+  //     } catch (error) {
+  //       console.log(error);
+  //       navigate("/error");
+  //     } finally {
+  //     }
+  //   }
+  //   if ((location.pathname !== prevLocation?.pathname) && (location.pathname === "/" || location.pathname === MARKET_INSIGHTS_ROUTE)) {
+  //     setEmbedURL("")
+  //     fetchData()
+  //   }
+  // }, [location, prevLocation, searchParams])
 
   // useEffect(() => {
   //   if (!!hierarchyData) {
@@ -406,36 +406,21 @@ function MainApp() {
               element={<MarketInsights />}
             />
             <Route path={CAREER_SITE_ROUTE} element={<CareerSite
-              username={username}
-              hierarchyData={hierarchyData}
               viewMode={viewMode}
-              views={filters}
-              dashboards={dashboards}
             />}
             />
             <Route path={CRM_ROUTE} element={<CRM
-              username={username}
-              hierarchyData={hierarchyData}
               viewMode={viewMode}
-              views={filters}
-              dashboards={dashboards}
-              lookerFilter={lookerFilter}
-              embedURL={embedURL}
-              localWidgetFilters={localWidgetFilters}
             />}
             />
-            {/* <Route path={UNIFIED_VIEW_ROUTE} element={<UnifiedView
-              username={username}
-              hierarchyData={hierarchyData}
+            <Route path={UNIFIED_VIEW_ROUTE} element={<UnifiedView
               viewMode={viewMode}
-              views={filters}
-              dashboards={dashboards}
             />}
             />
-            <Route path="/error" element={
+            <Route path={ERROR_ROUTE} element={
               <ErrorPage />
             } />
-            <Route path="/*" exact element={<MainContent
+            <Route path={`${PROGRAMMATIC_ROUTE}/*`} element={<MainContent
               viewMoreDb={viewMoreDb}
               setViewMoreDb={setViewMoreDb}
               jobGroupDetails={jobGroupDetails}
@@ -443,9 +428,10 @@ function MainApp() {
               dbDetails={dbDetails}
               isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
               viewMode={viewMode}
-              views={filters}
               onAdvancedFilterChange={onAdvancedFilterChange}
-            />} />
+            />}
+            />
+            <Route path="/" element={<Navigate to={PROGRAMMATIC_ROUTE} />} />
           </Routes>
           {
             isEmbedUrlLoading && (

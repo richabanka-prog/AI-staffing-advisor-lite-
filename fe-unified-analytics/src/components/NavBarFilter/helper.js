@@ -4,6 +4,13 @@ import {
   STATUS_OPTIONS,
 } from "../../constants/AppConstants";
 
+export const DASHBOARD_SELECTION_OPTIONS = [
+  { name: "Programmatic", key: "programmatic" },
+  { name: "Career site", key: "careerSite" },
+  { name: "CRM", key: "crm" },
+  { name: "Unified view", key: "unifiedView" },
+]
+
 const AGENCIES = [{ id: "", value: "All Instances" }];
 
 const CLIENTS = [{ id: "", value: "All Clients" }];

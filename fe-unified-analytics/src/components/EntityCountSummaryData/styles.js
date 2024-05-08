@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import { devices } from "../../constants/AppConstants";
 
-export const SubheaderDataContainer = styled.div`
+export const EntityCountSummaryContainer = styled.div`
   display: flex;
   align-items: center;
   background-color: #f7fafc;
@@ -35,7 +35,7 @@ export const TextContainer = styled.div`
   }
 `;
 
-export const SubheaderDataDiv = styled.div`
+export const EntityCountSummaryDiv = styled.div`
   height: 2rem;
   text-align: center;
   display: flex;
@@ -69,7 +69,7 @@ export const SubheaderDataDiv = styled.div`
   }
 `;
 
-export const SubheaderDataLabel = styled.span`
+export const EntityCountSummaryLabel = styled.span`
   font-weight: 400;
   font-size: 0.9rem;
   line-height: 1.25rem;
@@ -80,7 +80,7 @@ export const SubheaderDataLabel = styled.span`
   }
 `;
 
-export const SubheaderDataValue = styled.span`
+export const EntityCountSummaryValue = styled.span`
   margin-left: 0.7rem;
   font-weight: 600;
   font-size: 0.9rem;
@@ -88,6 +88,6 @@ export const SubheaderDataValue = styled.span`
   color: #161e2e;
 `;
 
-export const SubheaderDataContainerDiv = styled.div`
+export const EntityCountSummaryContainerDiv = styled.div`
   display: contents;
 `;

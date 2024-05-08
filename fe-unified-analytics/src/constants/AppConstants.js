@@ -19,6 +19,7 @@ import { TIME_DISTRIBUTION_METRICS_FILTER_CONFIG } from "./configs/Programmatic/
 import { GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG } from "./configs/Programmatic/GeographicDistribution";
 import { JOB_COMPENSATION_FILTER_CONFIG } from "./configs/Programmatic/JobCompensation";
 import { SOURCE_WISE_FILTER_CONFIG } from "./configs/Programmatic/SourceWise";
+import { CAREER_SITE_ROUTE, CRM_ROUTE, UNIFIED_VIEW_ROUTE } from "./AppRoutes";
 
 export const UA_PRODUCT_ID = "UNIFIED_ANALYTICS"
 
@@ -327,6 +328,22 @@ export const DASHBOARD_MAP = {
     dashboardKey: "sourceWise",
     filterConfigKey: "source^_wise",
     filtersConfig: SOURCE_WISE_FILTER_CONFIG
+  },
+  programmatic: {
+    dashboardKey: "client",
+    route: "/"
+  },
+  careerSite: {
+    dashboardKey: "careerSite",
+    route: CAREER_SITE_ROUTE
+  },
+  crm: {
+    dashboardKey: "crm",
+    route: CRM_ROUTE
+  },
+  unifedView: {
+    dashboardKey: "unifiedView",
+    route: UNIFIED_VIEW_ROUTE
   }
 };
 

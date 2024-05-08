@@ -13,10 +13,11 @@ import {
 
 import Title from "../../../components/common/Title";
 import Chart from "../../../components/common/Chart";
-
-import { constructChartDataAndLegends, parseData } from "./helpers";
+import EmptyText from "../../../components/common/EmptyText";
 import EmptyText from "../../../components/common/EmptyText";
 import Dropdown from "../../../components/common/Dropdown";
+
+import { constructChartDataAndLegends, parseData } from "./helpers";
 
 const PieChartWithLegendsWidget = ({
   config,

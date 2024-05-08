@@ -8,7 +8,7 @@ export const SubheaderContainer = styled.div`
   flex: 1;
   flex-basis: 100%;
   padding: 1rem 2.2rem 0.5rem 2.5rem;
-  background-color: #f5f5f5;
+  background-color: inherit;
 
   @media screen and ${devices.mobile} {
     display: block;

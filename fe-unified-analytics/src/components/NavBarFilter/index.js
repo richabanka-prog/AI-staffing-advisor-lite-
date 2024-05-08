@@ -13,6 +13,7 @@ import Icon from "../common/Icon";
 import NavbarFilterDropdown from "./NavbarFilterDropdown";
 import NavbarFilterMobile from "./Mobile";
 import FilterChangeModal from "./FilterChangeModal";
+import DashboardSelection from "./DashboardSelection";
 
 import {
   getAgencyOptions,
@@ -468,6 +469,7 @@ const NavBarFilter = ({
 
   return (
     <NavbarFilterContainer>
+      <DashboardSelection />
       <NavbarTextContainer>
         <SelectionText>{selectionText}</SelectionText>
         <LabelContainer

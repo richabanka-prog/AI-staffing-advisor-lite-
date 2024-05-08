@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom";
-import HiringDifficultyWidget from ".";
+import HorizontalBreakupWidget from ".";
 import { HIRING_DIFFICULTY_CONFIG } from "../../../constants/configs/MarketInsights/HiringDifficulty";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
@@ -38,7 +38,7 @@ looker.plugins.visualizations.add({
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <HiringDifficultyWidget config={HIRING_DIFFICULTY_CONFIG} />,
+      <HorizontalBreakupWidget config={HIRING_DIFFICULTY_CONFIG} />,
       this._textElement
     );
   },
@@ -61,26 +61,26 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.log("data hiring difficulty widget >>>>>>", data);
+    console.log("data horizontal breakup widget >>>>>>", data);
 
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log("configs hiring difficulty widget", configs);
+    console.log("configs horizontal breakup widget", configs);
 
-    console.log("queryResponse hiring difficulty widget", queryResponse);
+    console.log("queryResponse horizontal breakup widget", queryResponse);
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in hiring difficulty widget", uiConfig);
+    console.log("uiConfig in horizontal breakup widget", uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <HiringDifficultyWidget
+        <HorizontalBreakupWidget
           data={data}
           config={configs}
           uiConfig={uiConfig}

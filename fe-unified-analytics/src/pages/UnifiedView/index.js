@@ -17,7 +17,7 @@ import EmployerBranding from "../../widgets/UnifiedView/EmployerBranding";
 import {
   EMPLOYER_BRANDING_CONFIG,
   EMPLOYER_BRANDING_DATA,
-} from "../../constants/configs/UnifiedView/EmployerBranding";
+} from "../../constants/configs/UnifiedView/EmployedBranding";
 
 const UnifiedView = ({
   username,
