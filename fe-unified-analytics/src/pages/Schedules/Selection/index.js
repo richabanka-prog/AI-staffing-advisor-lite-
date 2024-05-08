@@ -3,19 +3,21 @@ import React from 'react';
 import { SelectionText } from "./styles"
 
 import { useFetchQuery } from '../../../api/schedules';
+import { getSelectionText } from './helpers';
 
 const Selection = ({
-  schedule
+  schedule,
+  hierarchyData
 }) => {
-  console.log({ schedule })
   const {
-    data: { data: schedules = [] } = {},
-    isLoading: isSchedulesLoading
+    data: { data: query = {} } = {},
   } = useFetchQuery(schedule?.query_id)
+
+  const selectionText = getSelectionText(schedule, query, hierarchyData)
 
   return (
     <SelectionText>
-      Hello
+      {selectionText}
     </SelectionText>
   );
 }

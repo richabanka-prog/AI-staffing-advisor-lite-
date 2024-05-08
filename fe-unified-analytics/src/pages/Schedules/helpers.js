@@ -5,10 +5,10 @@ import { ReportName, ReportType, TableText } from './styles';
 import Badge from './Badge';
 import Action from './Action';
 import Loader from '../../components/common/Loader';
-
-import { getFiltersFromQueryString, getReadableCronDescription, searchHierarchyData } from '../../utils/helpers';
-import { getStateFromCronExpression } from '../../components/ScheduleReport/ScheduleReportForm/helpers';
 import Selection from './Selection';
+
+import { getReadableCronDescription } from '../../utils/helpers';
+import { getStateFromCronExpression } from '../../components/ScheduleReport/ScheduleReportForm/helpers';
 
 export const TITLE_TEXT = "Scheduled Reports"
 export const SUBTITLE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard"
@@ -38,13 +38,7 @@ export const getColumns = ({
       name: "Selection",
       accessorFn: (row) => row,
       cellProcessor: (cell) => {
-        // const filters = getFiltersFromQueryString(cell.getValue())
-        // const selection = searchHierarchyData(
-        //   hierarchyData,
-        //   filters
-        // );
-        // const selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
-        return <Selection schedule={cell.getValue()} />
+        return <Selection schedule={cell.getValue()} hierarchyData={hierarchyData} />
       }
     },
     {
