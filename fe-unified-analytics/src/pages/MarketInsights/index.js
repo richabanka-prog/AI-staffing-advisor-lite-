@@ -144,7 +144,7 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
       )}
       {(isCategoriesListLoading || isLocationsListLoading || !embedURL) && (
         <EmptyContainer>
-          <Loader />
+          <Loader size="medium" />
         </EmptyContainer>
       )}
     </MarketInsightsContainer>
