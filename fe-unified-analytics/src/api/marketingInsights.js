@@ -14,6 +14,7 @@ export const useFetchCategoriesAndLocationsData = (filters) => {
       queryFn: () =>
         withTracing(getLookerData, buildCategoriesPayload(filters)),
       staleTime: Infinity,
+      keepPreviousData: true,
       retry: 1,
       enabled:
         !!localStorage.getItem("accessToken") &&
@@ -23,6 +24,7 @@ export const useFetchCategoriesAndLocationsData = (filters) => {
       queryKey: ["locations", { ...filters }],
       queryFn: () => withTracing(getLookerData, buildLocationsPayload(filters)),
       staleTime: Infinity,
+      keepPreviousData: true,
       retry: 1,
       enabled:
         !!localStorage.getItem("accessToken") &&
