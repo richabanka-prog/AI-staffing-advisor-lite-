@@ -88,13 +88,13 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
     if (!isCategoriesListLoading && categoriesList?.length) {
       setCategory(categoriesList?.[0]?.[CATEGORY_ID]);
     }
-  }, [isCategoriesListLoading]);
+  }, [isCategoriesListLoading, categoriesList]);
 
   useEffect(() => {
     if (!isLocationsListLoading && locationsList?.length) {
       setLocation(locationsList?.[0]?.[LOCATION_ID]);
     }
-  }, [isLocationsListLoading]);
+  }, [isLocationsListLoading, locationsList]);
 
   return (
     <MarketInsightsContainer>
