@@ -298,7 +298,7 @@ export const toFilterExpression = (filter, filterKeyMap, parseKey = "filter") =>
       return {
         key: option.name,
         matcher: "is not",
-        value: value.slice(1)
+        value: value.slice(1).replaceAll(",", `${STRING_SEPARATOR}$$`)
       }
     }
     // contains
@@ -336,7 +336,7 @@ export const toFilterExpression = (filter, filterKeyMap, parseKey = "filter") =>
     return {
       key: option.name,
       matcher: "is",
-      value: value
+      value: value.replaceAll(",", `${STRING_SEPARATOR}$$`)
     }
   }
   return null
@@ -537,3 +537,7 @@ export const getDateStringFromMonthAndYear = (month, year) => {
   // Parse the date string and return the timestamp
   return dateString;
 };
+
+export const generateScheduledEmailMessage = ({ name, title }) => {
+  return `Dear ${name},\n\nPlease find attached the scheduled \"${title}\" report.\n\n Please don't reply on this mail. In case you have any query, reach out to your respective customer success manager.`
+}

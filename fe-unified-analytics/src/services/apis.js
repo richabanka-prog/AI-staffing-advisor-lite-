@@ -56,10 +56,18 @@ export const getEntityCount = (payload, pageType) => {
   );
 };
 
+export const getQueryDetails = (queryId) => {
+  return lookerApiClient.get(`queries/${queryId}`, {
+    headers: {
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+    },
+  });
+};
+
 export const getLookerData = (payload) => {
   return lookerApiClient.post("queries/run/json", payload, {
     headers: {
-      Authorization: `Bearer BQQJ53QNy3T3fRkDDF9sJcpdKjPctTdbNv2Y9zzq`
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
     },
   });
 };
