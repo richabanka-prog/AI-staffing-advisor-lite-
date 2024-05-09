@@ -74,7 +74,7 @@ export const useFetchQuery = (queryId) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!queryId && !!localStorage.getItem(LOOKER_ACCESS_TOKEN)
+      enabled: !!queryId && !!localStorage.getItem(LOOKER_ACCESS_TOKEN_LS_KEY)
     },
   );
 }

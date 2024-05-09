@@ -60,7 +60,7 @@ export const getEntityCount = (payload, pageType) => {
 export const getQueryDetails = (queryId) => {
   return lookerApiClient.get(`queries/${queryId}`, {
     headers: {
-      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN_LS_KEY),
     },
   });
 };
