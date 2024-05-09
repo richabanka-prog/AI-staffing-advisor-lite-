@@ -48,6 +48,7 @@ const MultiSelectDropdown = ({
   displayFormatterHtml = (value) => value[valueKey],
 }) => {
   const initialSelectedOptionIdList = selected.split(",");
+
   const [isDropdownActive, toggleDropdown] = useState(false);
   const [selectedOptions, setSelectedOptions] = useState(
     initialSelectedOptionIdList
@@ -240,6 +241,7 @@ const MultiSelectDropdown = ({
             <Icon name="search" height="14" width="14" />
             <SearchInput
               type="text"
+              autoFocus={true}
               placeholder={placeholder}
               value={searchValue}
               onChange={handleInputChange}
