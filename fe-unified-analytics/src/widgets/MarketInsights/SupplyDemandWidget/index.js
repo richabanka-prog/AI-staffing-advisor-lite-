@@ -38,15 +38,34 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
     Math.floor(data.at(-2)[config?.supplyTargetKey]?.[config?.supplyValueKey]);
 
   const getDescription = (previousMonthValue, currentMonthValue) => {
-    const percentage = (
-      ((currentMonthValue - previousMonthValue) / previousMonthValue) * 100
-    ).toFixed(2);
+    const change =
+      ((currentMonthValue - previousMonthValue) / previousMonthValue) * 100;
 
-    if (percentage >= 0) {
+    const percentage = change.toFixed(2);
+
+    if (change === 0) {
+      return `No change from last month`;
+    }
+
+    if (change > 0) {
       return `${percentage}% up from last month`;
     }
 
     return `${percentage}% down from last month`;
+  };
+
+  const getDiffIcon = (previousMonthValue, currentmonthValue) => {
+    if (currentmonthValue === previousMonthValue) {
+      return null;
+    }
+
+    if (currentmonthValue > previousMonthValue) {
+      return "greenUp";
+    }
+
+    if (currentmonthValue < previousMonthValue) {
+      return "redDown";
+    }
   };
 
   return (
@@ -62,11 +81,7 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
               title="Supply"
               count={currentMonthSupply}
               label="Profiles"
-              diffIcon={
-                currentMonthSupply >= previousMonthSupply
-                  ? "greenUp"
-                  : "redDown"
-              }
+              diffIcon={getDiffIcon(previousMonthSupply, currentMonthSupply)}
               description={getDescription(
                 previousMonthSupply,
                 currentMonthSupply
@@ -77,11 +92,7 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
               title="Demand"
               count={currentMonthDemand}
               label="Job postings"
-              diffIcon={
-                currentMonthDemand >= previousMonthDemand
-                  ? "greenUp"
-                  : "redDown"
-              }
+              diffIcon={getDiffIcon(previousMonthDemand, currentMonthDemand)}
               bgColor="#64B5F6"
               description={getDescription(
                 previousMonthDemand,

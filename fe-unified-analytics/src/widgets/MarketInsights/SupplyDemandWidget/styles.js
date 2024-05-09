@@ -7,6 +7,7 @@ export const SupplyDemandWidgetContainer = styled.div`
   border-radius: 0.5rem;
   flex: 1;
   display: flex;
+  padding-top: 2rem;
 `;
 export const Header = styled.div``;
 export const ContentContainer = styled.div`

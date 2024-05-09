@@ -18,7 +18,7 @@ const HiringDifficultyWidget = ({ data, config, uiConfig }) => {
       config?.supplyDemandRatioValueKey
     ];
 
-  const DESC = `${supplyDemandRatio} candidate(s) per openings makes it hard to hire in the ${
+  const DESC = `There is approximately ${supplyDemandRatio} candidate(s) per openings in the ${
     data?.[0]?.[config?.hiringDifficultyLocationLabelTargetKey]?.[
       config?.hiringDifficultyLocationLabelValueKey
     ] || ""
