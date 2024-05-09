@@ -294,7 +294,7 @@ export const toFilterExpression = (filter, filterKeyMap, parseKey = "filter") =>
   const option = filterKeyMap.find(item => item[parseKey] === key)
   if (!!option) {
     // is not
-    if (value.startsWith("-") && !value.endsWith("-")) {
+    if (value.startsWith("-") && !value.includes("%")) {
       return {
         key: option.name,
         matcher: "is not",
@@ -306,7 +306,7 @@ export const toFilterExpression = (filter, filterKeyMap, parseKey = "filter") =>
       return {
         key: option.name,
         matcher: "contains",
-        value: value.slice(1, value.length - 1)
+        value: value.replaceAll("%", "").replaceAll(",", `${STRING_SEPARATOR}$$`)
       }
     }
     // doesn't contain
@@ -314,7 +314,7 @@ export const toFilterExpression = (filter, filterKeyMap, parseKey = "filter") =>
       return {
         key: option.name,
         matcher: `doesn't contain`,
-        value: value.slice(2, value.length - 1)
+        value: value.replaceAll("-%", "").replaceAll("%", "").replaceAll(",", `${STRING_SEPARATOR}$$`)
       }
     }
     // starts With
@@ -322,7 +322,7 @@ export const toFilterExpression = (filter, filterKeyMap, parseKey = "filter") =>
       return {
         key: option.name,
         matcher: `starts with`,
-        value: value.slice(0, value.length - 1)
+        value: value.replaceAll("%", "").replaceAll(",", `${STRING_SEPARATOR}$$`)
       }
     }
     // ends With
@@ -330,7 +330,7 @@ export const toFilterExpression = (filter, filterKeyMap, parseKey = "filter") =>
       return {
         key: option.name,
         matcher: `ends with`,
-        value: value.slice(1)
+        value: value.replaceAll("%", "").replaceAll(",", `${STRING_SEPARATOR}$$`)
       }
     }
     return {
