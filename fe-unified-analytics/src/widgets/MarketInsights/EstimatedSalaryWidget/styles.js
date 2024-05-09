@@ -8,7 +8,6 @@ export const EstimatedSalaryWidgetContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   flex: 1;
-  padding-top: 0;
 
   ${(props) =>
     !!props.screenWidth && props.screenWidth < DEVICE_SIZES_PX.MOBILE && css``}

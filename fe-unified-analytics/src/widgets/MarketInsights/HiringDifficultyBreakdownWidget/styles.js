@@ -8,7 +8,6 @@ export const HiringDifficultyBreakdownWidgetContainer = styled.div`
   padding: 1.5rem;
   border-radius: 0.5rem;
   flex: 1;
-  padding-top: 0;
 `;
 export const Header = styled.div``;
 export const StatsContainer = styled.div`

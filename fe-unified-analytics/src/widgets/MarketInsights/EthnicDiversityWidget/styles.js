@@ -8,7 +8,6 @@ export const EthnicDiversityWidgetContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   flex: 1;
-  padding-top: 0;
 `;
 export const Header = styled.div`
   display: flex;
