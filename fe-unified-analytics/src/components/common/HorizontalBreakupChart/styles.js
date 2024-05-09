@@ -41,7 +41,22 @@ export const Progress = styled.div`
   bottom: 0;
   left: ${(props) => props.left};
   width: ${(props) => props.width};
-  border-radius: 0.3rem;
+  margin-left: ${(props) => `${props.marginLeft}px`};
+
+  ${(props) =>
+    !!props.firstItem &&
+    css`
+      border-top-left-radius: 0.3rem;
+      border-bottom-left-radius: 0.3rem;
+      margin-left: 0;
+    `}
+
+  ${(props) =>
+    !!props.lastItem &&
+    css`
+      border-top-right-radius: 0.3rem;
+      border-bottom-right-radius: 0.3rem;
+    `}
 `;
 export const ValueText = styled.h2`
   color: #3d4759;

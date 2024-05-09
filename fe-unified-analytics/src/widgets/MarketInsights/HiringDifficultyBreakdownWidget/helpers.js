@@ -40,11 +40,9 @@ export const parseData = (data, config) => {
         dataToParse?.[config?.postingDurationJobsLessThanTargetKey]?.[
           config?.postingDurationJobsLessThanValueKey
         ] || ""
-      }% jobs are ${
-        config?.POSTING_DURATION_LABEL_TEXT_MAP?.[
-          dataToParse?.[config?.postingPositionLabelTargetKey]?.[
-            config?.postingPositionLabelValueKey
-          ]
+      }% of the jobs are filled in ${
+        dataToParse?.[config?.postingPositionLabelTargetKey]?.[
+          config?.postingPositionLabelValueKey
         ] || ""
       }`,
       icon: config?.postingDurationIcon || "",

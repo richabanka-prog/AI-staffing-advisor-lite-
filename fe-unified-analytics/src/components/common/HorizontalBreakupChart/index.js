@@ -67,13 +67,27 @@ const HorizontalBreakupChart = ({
       <ProgressBarContainer>
         <BaseBar />
         {!!scales?.length &&
-          scales.map((item) => (
-            <Progress left={item.left} width={item.width} color={item.color} />
+          scales.map((item, index) => (
+            <Progress
+              firstItem={index === 0}
+              left={item.left}
+              width={item.width}
+              color={item.color}
+              marginLeft={index}
+              lastItem={index === scales.length - 1}
+            />
           ))}
         {!scales?.length &&
           !!data?.length &&
-          data.map((item) => (
-            <Progress left={item.left} width={item.width} color={item.color} />
+          data.map((item, index) => (
+            <Progress
+              firstItem={index === 0}
+              left={item.left}
+              width={item.width}
+              color={item.color}
+              marginLeft={index}
+              lastItem={index === data.length - 1}
+            />
           ))}
       </ProgressBarContainer>
       <ScaleContainer>

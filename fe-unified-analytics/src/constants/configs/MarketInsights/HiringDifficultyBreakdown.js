@@ -7,12 +7,6 @@ const COMPETITION_CATEGORY_SUBTEXT_MAP = {
   "Very Concentrated": "Few major employers",
 };
 
-const POSTING_DURATION_LABEL_TEXT_MAP = {
-  "30 days or less": "less than 30 days",
-  "90 days or less": "less than 90 days",
-  "180 days or less": "less than 180 days",
-};
-
 export const HIRING_DIFFICULTY_BREAKDOWN_CONFIG = {
   showTitle: true,
   title: "Hiring difficulty breakdown",
@@ -45,7 +39,6 @@ export const HIRING_DIFFICULTY_BREAKDOWN_CONFIG = {
     "talent_neuron_competitive_concentration.competition_category",
   competitionCategoryValueKey: "value",
   COMPETITION_CATEGORY_SUBTEXT_MAP,
-  POSTING_DURATION_LABEL_TEXT_MAP,
 };
 
 export const HIRING_DIFFICULTY_BREAKDOWN_DATA = [
