@@ -4,7 +4,7 @@ export const BreakupChartWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  padding: 1.5rem;
+  padding: 0.75rem 1.5rem;
   background: #ffffff;
   border-radius: 0.5rem;
   flex: 1;

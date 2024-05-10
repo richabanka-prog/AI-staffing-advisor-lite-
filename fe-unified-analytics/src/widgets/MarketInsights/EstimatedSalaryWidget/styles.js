@@ -4,7 +4,7 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 export const EstimatedSalaryWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  padding: 1.5rem;
+  padding: 0.75rem 1.5rem;
   background: #ffffff;
   border-radius: 0.5rem;
   flex: 1;
