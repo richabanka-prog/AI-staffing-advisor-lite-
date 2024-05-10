@@ -56,8 +56,8 @@ const PremiumFeature = ({ value, color }) => {
           />
         </ArrowBoxTextHeading>
         <ArrowBoxText>
-          Market Insights will be offered as a Paid Premium Feature, while this
-          is available as Free Access for a limited time period.
+          Market Insights is a Paid Premium Feature which is available for free
+          access for a limited time period.
         </ArrowBoxText>
       </ArrowBoxTextContainer>
     );
