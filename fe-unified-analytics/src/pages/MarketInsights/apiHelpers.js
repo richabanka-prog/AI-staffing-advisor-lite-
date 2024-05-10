@@ -22,7 +22,7 @@ export const buildCategoriesPayload = (lookerFilter) => {
         [`category_mapping.client_id`]: clientId,
       }),
     },
-    sorts: ["category_mapping.talent_profile_id"],
+    sorts: ["category_mapping.talent_profile_label"],
     limit: -1,
     cache: true,
   };
