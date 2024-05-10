@@ -27,6 +27,4 @@ export const Description = styled.p`
   word-break: break-word;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  overflow: scroll;
-  -webkit-line-clamp: 2;
 `;
