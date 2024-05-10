@@ -4,8 +4,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from '../../../components/common/ChartTooltip';
 import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
 
-export const constructChartOptions = (data, config) => {
-  if (!data?.length) return null
+export const constructChartOptions = ({ data, config, filter }) => {
+  if (!data?.length || !config) return null
 
   const {
     xAxisTargetKey,
@@ -36,8 +36,8 @@ export const constructChartOptions = (data, config) => {
 
         return renderToStaticMarkup(
           <ChartTooltip
-            title="Session"
-            label="Session duration"
+            title={filter?.display}
+            label={filter?.display}
             value={value}
           />
         );

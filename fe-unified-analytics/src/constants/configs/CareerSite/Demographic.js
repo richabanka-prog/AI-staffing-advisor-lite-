@@ -1,2481 +1,8596 @@
 export const GEOGRAPHIC_DISTRIBUTION_CONFIG = {
-  "showTitle": true,
-  "title": "Demographic",
-  "optionSelection": true,
-  "countrySelection": true,
-  "countryTargetKey": "view_normalised_tracking_event.joveo_country",
-  "stateTargetKey": "view_normalised_tracking_event.joveo_state",
-  "hcTargetKey": "view_normalised_tracking_event.hc_key",
-  "hcValueKey": "value",
-  "viewMore": false,
-  "options": [
+  showTitle: true,
+  title: "Demographic",
+  optionSelection: true,
+  countrySelection: true,
+  countryTargetKey: "career_site_events.event_country",
+  countryValueKey: "value",
+  stateTargetKey: "career_site_events.event_state",
+  stateValueKey: "value",
+  hcTargetKey: "view_normalised_tracking_event.hc_key",
+  hcValueKey: "value",
+  viewMore: false,
+  options: [
     {
-      "targetKey": "view_normalised_tracking_event.spend_converted",
+      "targetKey": "career_site_events.unique_user",
       "valueKey": "value",
-      "display": "Spend"
+      "display": "Unique visitors"
     },
     {
-      "targetKey": "view_normalised_tracking_event.clicks",
+      "targetKey": "career_site_events.session_count",
       "valueKey": "value",
-      "display": "Clicks"
+      "display": "Total visitors"
     },
-    {
-      "targetKey": "view_normalised_tracking_event.applies",
-      "valueKey": "value",
-      "display": "Applies"
-    },
-    {
-      "targetKey": "view_normalised_tracking_event.hires",
-      "valueKey": "value",
-      "display": "Hires"
-    }
+    // {
+    //   "targetKey": "view_normalised_tracking_event.applies",
+    //   "valueKey": "value",
+    //   "display": "New visitors"
+    // },
+    // {
+    //   "targetKey": "view_normalised_tracking_event.hires",
+    //   "valueKey": "value",
+    //   "display": "Returning visitors"
+    // }
   ]
 }
 
 export const GEOGRAPHIC_DISTRIBUTION_DATA = [
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Toronto"
+    },
+    "career_site_events.unique_user": {
+      "value": 1371,
+      "rendered": "1,371"
+    },
+    "career_site_events.session_count": {
+      "value": 4644,
+      "rendered": "4,644"
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Calgary"
+    },
+    "career_site_events.unique_user": {
+      "value": 1066,
+      "rendered": "1,066"
+    },
+    "career_site_events.session_count": {
+      "value": 3789,
+      "rendered": "3,789"
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Brampton"
+    },
+    "career_site_events.unique_user": {
+      "value": 763
+    },
+    "career_site_events.session_count": {
+      "value": 2829,
+      "rendered": "2,829"
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Edmonton"
+    },
+    "career_site_events.unique_user": {
+      "value": 732
+    },
+    "career_site_events.session_count": {
+      "value": 2814,
+      "rendered": "2,814"
+    }
+  },
+  {
+    "career_site_events.event_country": {
       "value": "United States"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "California"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-ca",
-      "filterable_value": "\"us-ca\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 11284,
-      "rendered": "11,284"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 308
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 15343.51,
-      "rendered": "15,343.51"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United Kingdom"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "England"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "gb-eng",
-      "filterable_value": "\"gb-eng\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 7569,
-      "rendered": "7,569"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 116
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 2559.64,
-      "rendered": "2,559.64"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "New York"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-ny",
-      "filterable_value": "\"us-ny\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 5113,
-      "rendered": "5,113"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 87
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 6843.89,
-      "rendered": "6,843.89"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "New Jersey"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-nj",
-      "filterable_value": "\"us-nj\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 4579,
-      "rendered": "4,579"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 79
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 5018.23,
-      "rendered": "5,018.23"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Argentina"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Misiones"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "ar-mn",
-      "filterable_value": "\"ar-mn\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 3849,
-      "rendered": "3,849"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 4
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 80,
-      "filterable_value": "80.0"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Ohio"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-oh",
-      "filterable_value": "\"us-oh\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 3404,
-      "rendered": "3,404"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 73
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 3648.49,
-      "rendered": "3,648.49"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-mx",
-      "filterable_value": "\"mx-mx\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 3265,
-      "rendered": "3,265"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 46
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 1265.03,
-      "rendered": "1,265.03"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Argentina"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Santa Fe"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "ar-sf",
-      "filterable_value": "\"ar-sf\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 3027,
-      "rendered": "3,027"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 7
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 140,
-      "filterable_value": "140.0"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Illinois"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-il",
-      "filterable_value": "\"us-il\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 2911,
-      "rendered": "2,911"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 64
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 3520.39,
-      "rendered": "3,520.39"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Tlaxcala"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-tl",
-      "filterable_value": "\"mx-tl\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 2723,
-      "rendered": "2,723"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 14
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 370.25
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Argentina"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Cordoba"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "ar-cb",
-      "filterable_value": "\"ar-cb\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 2283,
-      "rendered": "2,283"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 6
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 120,
-      "filterable_value": "120.0"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Argentina"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Entre Rios"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "ar-er",
-      "filterable_value": "\"ar-er\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 2264,
-      "rendered": "2,264"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 4
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 80,
-      "filterable_value": "80.0"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Florida"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-fl",
-      "filterable_value": "\"us-fl\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 2170,
-      "rendered": "2,170"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 54
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 2780.4,
-      "rendered": "2,780.4"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Argentina"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Tucuman"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "ar-tm",
-      "filterable_value": "\"ar-tm\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 2108,
-      "rendered": "2,108"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 2
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 40,
-      "filterable_value": "40.0"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Texas"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-tx",
-      "filterable_value": "\"us-tx\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 2034,
-      "rendered": "2,034"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 69
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 2985.01,
-      "rendered": "2,985.01"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Argentina"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Chaco"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "ar-cc",
-      "filterable_value": "\"ar-cc\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 1874,
-      "rendered": "1,874"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 3
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 60,
-      "filterable_value": "60.0"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Argentina"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Salta"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "ar-sa",
-      "filterable_value": "\"ar-sa\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 1826,
-      "rendered": "1,826"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 1
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 20,
-      "filterable_value": "20.0"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Michoacan"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-mi",
-      "filterable_value": "\"mx-mi\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 1776,
-      "rendered": "1,776"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 53
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 1093.95,
-      "rendered": "1,093.95"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Puebla"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-pu",
-      "filterable_value": "\"mx-pu\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 1728,
-      "rendered": "1,728"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 29
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 772.69
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "South Carolina"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-sc",
-      "filterable_value": "\"us-sc\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 1564,
-      "rendered": "1,564"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 45
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 1413.73,
-      "rendered": "1,413.73"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "North Carolina"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-nc",
-      "filterable_value": "\"us-nc\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 1549,
-      "rendered": "1,549"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 29
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 1817.03,
-      "rendered": "1,817.03"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Nevada"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-nv",
-      "filterable_value": "\"us-nv\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 1547,
-      "rendered": "1,547"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 22
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 1578.54,
-      "rendered": "1,578.54"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Georgia"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-ga",
-      "filterable_value": "\"us-ga\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 1496,
-      "rendered": "1,496"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 42
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 2111.46,
-      "rendered": "2,111.46"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Maryland"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-md",
-      "filterable_value": "\"us-md\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 1410,
-      "rendered": "1,410"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 29
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 2443.78,
-      "rendered": "2,443.78"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Arizona"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-az",
-      "filterable_value": "\"us-az\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 1357,
-      "rendered": "1,357"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 37
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 2341.15,
-      "rendered": "2,341.15"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Morelos"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-mo",
-      "filterable_value": "\"mx-mo\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 1242,
-      "rendered": "1,242"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 17
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 604.44
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Massachusetts"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-ma",
-      "filterable_value": "\"us-ma\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 1146,
-      "rendered": "1,146"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 23
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 1368.41,
-      "rendered": "1,368.41"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Tennessee"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-tn",
-      "filterable_value": "\"us-tn\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 1081,
-      "rendered": "1,081"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 23
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 2983.88,
-      "rendered": "2,983.88"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Coahuila"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-co",
-      "filterable_value": "\"mx-co\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 1075,
-      "rendered": "1,075"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 8
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 320.48
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Michigan"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-mi",
-      "filterable_value": "\"us-mi\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 1037,
-      "rendered": "1,037"
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 29
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 1466.81,
-      "rendered": "1,466.81"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
+    "career_site_events.event_state": {
       "value": "Virginia"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-va",
-      "filterable_value": "\"us-va\""
+    "career_site_events.event_city": {
+      "value": "Ashburn"
     },
-    "view_normalised_tracking_event.clicks": {
-      "value": 996
+    "career_site_events.unique_user": {
+      "value": 553
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 24
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 1429.94,
-      "rendered": "1,429.94"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 573
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Vancouver"
+    },
+    "career_site_events.unique_user": {
+      "value": 471
+    },
+    "career_site_events.session_count": {
+      "value": 1303,
+      "rendered": "1,303"
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Surrey"
+    },
+    "career_site_events.unique_user": {
+      "value": 469
+    },
+    "career_site_events.session_count": {
+      "value": 1497,
+      "rendered": "1,497"
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Montreal"
+    },
+    "career_site_events.unique_user": {
+      "value": 444
+    },
+    "career_site_events.session_count": {
+      "value": 1281,
+      "rendered": "1,281"
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Manitoba"
+    },
+    "career_site_events.event_city": {
+      "value": "Winnipeg"
+    },
+    "career_site_events.unique_user": {
+      "value": 355
+    },
+    "career_site_events.session_count": {
+      "value": 1629,
+      "rendered": "1,629"
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Ottawa"
+    },
+    "career_site_events.unique_user": {
+      "value": 308
+    },
+    "career_site_events.session_count": {
+      "value": 1515,
+      "rendered": "1,515"
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "London"
+    },
+    "career_site_events.unique_user": {
+      "value": 304
+    },
+    "career_site_events.session_count": {
+      "value": 1285,
+      "rendered": "1,285"
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Mississauga"
+    },
+    "career_site_events.unique_user": {
+      "value": 260
+    },
+    "career_site_events.session_count": {
+      "value": 1032,
+      "rendered": "1,032"
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Kitchener"
+    },
+    "career_site_events.unique_user": {
+      "value": 237
+    },
+    "career_site_events.session_count": {
+      "value": 906
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Scarborough"
+    },
+    "career_site_events.unique_user": {
+      "value": 217
+    },
+    "career_site_events.session_count": {
+      "value": 969
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Oshawa"
+    },
+    "career_site_events.unique_user": {
+      "value": 186
+    },
+    "career_site_events.session_count": {
+      "value": 653
+    }
+  },
+  {
+    "career_site_events.event_country": {
       "value": "United States"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Washington"
+    "career_site_events.event_state": {
+      "value": "Michigan"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-wa",
-      "filterable_value": "\"us-wa\""
+    "career_site_events.event_city": {
+      "value": "Waverly"
     },
-    "view_normalised_tracking_event.clicks": {
-      "value": 985
+    "career_site_events.unique_user": {
+      "value": 171
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 36
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 2138.25,
-      "rendered": "2,138.25"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 171
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
+    "career_site_events.event_state": {
+      "value": "Nova Scotia"
+    },
+    "career_site_events.event_city": {
+      "value": "Halifax"
+    },
+    "career_site_events.unique_user": {
+      "value": 164
+    },
+    "career_site_events.session_count": {
+      "value": 677
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Barrie"
+    },
+    "career_site_events.unique_user": {
+      "value": 159
+    },
+    "career_site_events.session_count": {
+      "value": 547
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Saskatchewan"
+    },
+    "career_site_events.event_city": {
+      "value": "Saskatoon"
+    },
+    "career_site_events.unique_user": {
+      "value": 157
+    },
+    "career_site_events.session_count": {
+      "value": 613
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Greater Sudbury"
+    },
+    "career_site_events.unique_user": {
+      "value": 149
+    },
+    "career_site_events.session_count": {
+      "value": 665
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Waterloo"
+    },
+    "career_site_events.unique_user": {
+      "value": 146
+    },
+    "career_site_events.session_count": {
+      "value": 343
+    }
+  },
+  {
+    "career_site_events.event_country": {
       "value": "United States"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Pennsylvania"
+    "career_site_events.event_state": {
+      "value": "Oregon"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-pa",
-      "filterable_value": "\"us-pa\""
+    "career_site_events.event_city": {
+      "value": "Boardman"
     },
-    "view_normalised_tracking_event.clicks": {
-      "value": 978
+    "career_site_events.unique_user": {
+      "value": 141
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 24
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 2402.43,
-      "rendered": "2,402.43"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 288
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
+    "career_site_events.event_state": {
+      "value": "Saskatchewan"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Sonora"
+    "career_site_events.event_city": {
+      "value": "Regina"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-so",
-      "filterable_value": "\"mx-so\""
+    "career_site_events.unique_user": {
+      "value": 141
     },
-    "view_normalised_tracking_event.clicks": {
-      "value": 949
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 24
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 495.56
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 550
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Argentina"
+    "career_site_events.event_state": {
+      "value": "Ontario"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Buenos Aires F.D."
+    "career_site_events.event_city": {
+      "value": "Hamilton"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "ar-df",
-      "filterable_value": "\"ar-df\""
+    "career_site_events.unique_user": {
+      "value": 137
     },
-    "view_normalised_tracking_event.clicks": {
-      "value": 884
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 6
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 100,
-      "filterable_value": "100.0"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 558
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Oakville"
+    },
+    "career_site_events.unique_user": {
+      "value": 135
+    },
+    "career_site_events.session_count": {
+      "value": 435
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Etobicoke"
+    },
+    "career_site_events.unique_user": {
+      "value": 131
+    },
+    "career_site_events.session_count": {
+      "value": 627
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Milton"
+    },
+    "career_site_events.unique_user": {
+      "value": 121
+    },
+    "career_site_events.session_count": {
+      "value": 397
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Peterborough"
+    },
+    "career_site_events.unique_user": {
+      "value": 121
+    },
+    "career_site_events.session_count": {
+      "value": 454
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Burlington"
+    },
+    "career_site_events.unique_user": {
+      "value": 111
+    },
+    "career_site_events.session_count": {
+      "value": 365
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Victoria"
+    },
+    "career_site_events.unique_user": {
+      "value": 105
+    },
+    "career_site_events.session_count": {
+      "value": 360
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Ajax"
+    },
+    "career_site_events.unique_user": {
+      "value": 97
+    },
+    "career_site_events.session_count": {
+      "value": 332
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "North York"
+    },
+    "career_site_events.unique_user": {
+      "value": 96
+    },
+    "career_site_events.session_count": {
+      "value": 282
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Thunder Bay"
+    },
+    "career_site_events.unique_user": {
+      "value": 90
+    },
+    "career_site_events.session_count": {
+      "value": 333
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Prince Edward Island"
+    },
+    "career_site_events.event_city": {
+      "value": "Charlottetown"
+    },
+    "career_site_events.unique_user": {
+      "value": 89
+    },
+    "career_site_events.session_count": {
+      "value": 375
+    }
+  },
+  {
+    "career_site_events.event_country": {
       "value": "United States"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Colorado"
+    "career_site_events.event_state": {
+      "value": "Ohio"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-co",
-      "filterable_value": "\"us-co\""
+    "career_site_events.event_city": {
+      "value": "Columbus"
     },
-    "view_normalised_tracking_event.clicks": {
-      "value": 859
+    "career_site_events.unique_user": {
+      "value": 82
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 18
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 1678.33,
-      "rendered": "1,678.33"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 181
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
+    "career_site_events.event_state": {
+      "value": "Ontario"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Tabasco"
+    "career_site_events.event_city": {
+      "value": "Whitby"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-tb",
-      "filterable_value": "\"mx-tb\""
+    "career_site_events.unique_user": {
+      "value": 82
     },
-    "view_normalised_tracking_event.clicks": {
-      "value": 777
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 7
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 246.25
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 282
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
+    "career_site_events.event_state": {
+      "value": "Ontario"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Jalisco"
+    "career_site_events.event_city": {
+      "value": "Nepean"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-ja",
-      "filterable_value": "\"mx-ja\""
+    "career_site_events.unique_user": {
+      "value": 81
     },
-    "view_normalised_tracking_event.clicks": {
-      "value": 758
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 4
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 207.26
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 297
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "India"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
+    "career_site_events.event_state": {
+      "value": "Karnataka"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Mexico City"
+    "career_site_events.event_city": {
+      "value": "Bengaluru"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-df",
-      "filterable_value": "\"mx-df\""
+    "career_site_events.unique_user": {
+      "value": 79
     },
-    "view_normalised_tracking_event.clicks": {
-      "value": 737
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 7
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 371.48
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 564
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Singapore"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
+    "career_site_events.event_state": {
+      "value": "",
+      "filterable_value": "EMPTY"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Nuevo Leon"
+    "career_site_events.event_city": {
+      "value": "Singapore"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-nl",
-      "filterable_value": "\"mx-nl\""
+    "career_site_events.unique_user": {
+      "value": 77
     },
-    "view_normalised_tracking_event.clicks": {
-      "value": 680
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 3
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 266.81
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 87
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Argentina"
+    "career_site_events.event_state": {
+      "value": "British Columbia"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Chubut"
+    "career_site_events.event_city": {
+      "value": "Burnaby"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "ar-ch",
-      "filterable_value": "\"ar-ch\""
+    "career_site_events.unique_user": {
+      "value": 74
     },
-    "view_normalised_tracking_event.clicks": {
-      "value": 612
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 1
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 20,
-      "filterable_value": "20.0"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 232
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
+    "career_site_events.event_state": {
+      "value": "Alberta"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Baja California"
+    "career_site_events.event_city": {
+      "value": "Spruce Grove"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-bc",
-      "filterable_value": "\"mx-bc\""
+    "career_site_events.unique_user": {
+      "value": 70
     },
-    "view_normalised_tracking_event.clicks": {
-      "value": 602
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 4
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 235.76
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 198
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
+    "career_site_events.event_state": {
+      "value": "",
+      "filterable_value": "EMPTY"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Tamaulipas"
+    "career_site_events.event_city": {
+      "value": "",
+      "filterable_value": "EMPTY"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-tm",
-      "filterable_value": "\"mx-tm\""
+    "career_site_events.unique_user": {
+      "value": 70
     },
-    "view_normalised_tracking_event.clicks": {
-      "value": 554
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 5
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 174.7
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 199
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Kingston"
+    },
+    "career_site_events.unique_user": {
+      "value": 68
+    },
+    "career_site_events.session_count": {
+      "value": 255
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Markham"
+    },
+    "career_site_events.unique_user": {
+      "value": 68
+    },
+    "career_site_events.session_count": {
+      "value": 258
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Newmarket"
+    },
+    "career_site_events.unique_user": {
+      "value": 68
+    },
+    "career_site_events.session_count": {
+      "value": 210
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.unique_user": {
+      "value": 66
+    },
+    "career_site_events.session_count": {
+      "value": 204
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.unique_user": {
+      "value": 66
+    },
+    "career_site_events.session_count": {
+      "value": 243
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.event_state": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.event_city": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.unique_user": {
+      "value": 65
+    },
+    "career_site_events.session_count": {
+      "value": 148
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Richmond Hill"
+    },
+    "career_site_events.unique_user": {
+      "value": 61
+    },
+    "career_site_events.session_count": {
+      "value": 257
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Guelph"
+    },
+    "career_site_events.unique_user": {
+      "value": 57
+    },
+    "career_site_events.session_count": {
+      "value": 168
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Abbotsford"
+    },
+    "career_site_events.unique_user": {
+      "value": 57
+    },
+    "career_site_events.session_count": {
+      "value": 188
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Fort McMurray"
+    },
+    "career_site_events.unique_user": {
+      "value": 56
+    },
+    "career_site_events.session_count": {
+      "value": 217
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Nova Scotia"
+    },
+    "career_site_events.event_city": {
+      "value": "Dartmouth"
+    },
+    "career_site_events.unique_user": {
+      "value": 53
+    },
+    "career_site_events.session_count": {
+      "value": 181
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Windsor"
+    },
+    "career_site_events.unique_user": {
+      "value": 51
+    },
+    "career_site_events.session_count": {
+      "value": 153
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "St. Catharines"
+    },
+    "career_site_events.unique_user": {
+      "value": 50
+    },
+    "career_site_events.session_count": {
+      "value": 146
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Nanaimo"
+    },
+    "career_site_events.unique_user": {
+      "value": 50
+    },
+    "career_site_events.session_count": {
+      "value": 127
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Kelowna"
+    },
+    "career_site_events.unique_user": {
+      "value": 50
+    },
+    "career_site_events.session_count": {
+      "value": 144
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Thornhill"
+    },
+    "career_site_events.unique_user": {
+      "value": 50
+    },
+    "career_site_events.session_count": {
+      "value": 175
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Newfoundland and Labrador"
+    },
+    "career_site_events.event_city": {
+      "value": "St. John's",
+      "filterable_value": "\"St. John's\""
+    },
+    "career_site_events.unique_user": {
+      "value": 49
+    },
+    "career_site_events.session_count": {
+      "value": 214
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "New Brunswick"
+    },
+    "career_site_events.event_city": {
+      "value": "Fredericton"
+    },
+    "career_site_events.unique_user": {
+      "value": 45
+    },
+    "career_site_events.session_count": {
+      "value": 162
+    }
+  },
+  {
+    "career_site_events.event_country": {
       "value": "United States"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Wisconsin"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-wi",
-      "filterable_value": "\"us-wi\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 518
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 19
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 822.29
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Argentina"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Buenos Aires"
-    },
-    "view_normalised_tracking_event.hc_key": {
+    "career_site_events.event_state": {
       "value": null,
       "filterable_value": "NULL"
     },
-    "view_normalised_tracking_event.clicks": {
-      "value": 499
+    "career_site_events.event_city": {
+      "value": null,
+      "filterable_value": "NULL"
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 4
+    "career_site_events.unique_user": {
+      "value": 45
     },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 90,
-      "filterable_value": "90.0"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Queretaro"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-qt",
-      "filterable_value": "\"mx-qt\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 362
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 8
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 231,
-      "filterable_value": "231.0"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Zacatecas"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-za",
-      "filterable_value": "\"mx-za\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 344
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 0
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 54.51
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Kentucky"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-ky",
-      "filterable_value": "\"us-ky\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 333
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 6
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 259.57
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Chihuahua"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-ch",
-      "filterable_value": "\"mx-ch\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 303
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 4
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 136.89
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Guanajuato"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-gj",
-      "filterable_value": "\"mx-gj\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 301
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 2
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 107.45
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Hidalgo"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-hg",
-      "filterable_value": "\"mx-hg\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 254
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 2
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 58.74
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Durango"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-dg",
-      "filterable_value": "\"mx-dg\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 212
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 2
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 196.48
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Oregon"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-or",
-      "filterable_value": "\"us-or\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 208
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 3
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 320.95
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Veracruz"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-ve",
-      "filterable_value": "\"mx-ve\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 201
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 8
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 109.33
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Washington, D.C.",
-      "filterable_value": "\"Washington, D.C.\""
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-dc",
-      "filterable_value": "\"us-dc\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 200
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 3
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 274.2
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Louisiana"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-la",
-      "filterable_value": "\"us-la\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 183
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 8
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 370.59
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Argentina"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Mendoza"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "ar-mz",
-      "filterable_value": "\"ar-mz\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 169
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 1
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 20,
-      "filterable_value": "20.0"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Oaxaca"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-oa",
-      "filterable_value": "\"mx-oa\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 168
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 3
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 62.65
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Sinaloa"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-si",
-      "filterable_value": "\"mx-si\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 160
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 1
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 80.16
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Campeche"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-cm",
-      "filterable_value": "\"mx-cm\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 144
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 2
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 65.48
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Aguascalientes"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-ag",
-      "filterable_value": "\"mx-ag\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 138
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 4
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 100.07
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Chiapas"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-cs",
-      "filterable_value": "\"mx-cs\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 108
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 2
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 48.77
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Nayarit"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-na",
-      "filterable_value": "\"mx-na\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 102
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 1
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 14.89
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Oklahoma"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-ok",
-      "filterable_value": "\"us-ok\""
-    },
-    "view_normalised_tracking_event.clicks": {
+    "career_site_events.session_count": {
       "value": 71
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 10
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 251.38
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
+    "career_site_events.event_state": {
+      "value": "British Columbia"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Baja California Sur"
+    "career_site_events.event_city": {
+      "value": "Prince George"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-bs",
-      "filterable_value": "\"mx-bs\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 62
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 0
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 23.67
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Guerrero"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-gr",
-      "filterable_value": "\"mx-gr\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 61
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 1
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 10.38
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Yucatan"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-yu",
-      "filterable_value": "\"mx-yu\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 59
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 0
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 14.31
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Indiana"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-in",
-      "filterable_value": "\"us-in\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 56
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 2
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 62.56
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Alabama"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-al",
-      "filterable_value": "\"us-al\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 54
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 9
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 234.43
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "San Luis Potosi"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-sl",
-      "filterable_value": "\"mx-sl\""
-    },
-    "view_normalised_tracking_event.clicks": {
-      "value": 52
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 0
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 15.22
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
-    }
-  },
-  {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
-    },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
-    },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Utah"
-    },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-ut",
-      "filterable_value": "\"us-ut\""
-    },
-    "view_normalised_tracking_event.clicks": {
+    "career_site_events.unique_user": {
       "value": 43
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 5
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 69.9
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 121
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
+    "career_site_events.event_state": {
+      "value": "British Columbia"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Quintana Roo"
+    "career_site_events.event_city": {
+      "value": "Langley"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-qr",
-      "filterable_value": "\"mx-qr\""
+    "career_site_events.unique_user": {
+      "value": 42
     },
-    "view_normalised_tracking_event.clicks": {
+    "career_site_events.session_count": {
+      "value": 151
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Kamloops"
+    },
+    "career_site_events.unique_user": {
+      "value": 40
+    },
+    "career_site_events.session_count": {
+      "value": 107
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Lethbridge"
+    },
+    "career_site_events.unique_user": {
+      "value": 40
+    },
+    "career_site_events.session_count": {
+      "value": 126
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Cambridge"
+    },
+    "career_site_events.unique_user": {
+      "value": 40
+    },
+    "career_site_events.session_count": {
+      "value": 126
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Red Deer"
+    },
+    "career_site_events.unique_user": {
+      "value": 39
+    },
+    "career_site_events.session_count": {
+      "value": 90
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Manitoba"
+    },
+    "career_site_events.event_city": {
+      "value": "Brandon"
+    },
+    "career_site_events.unique_user": {
+      "value": 39
+    },
+    "career_site_events.session_count": {
+      "value": 156
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Pickering"
+    },
+    "career_site_events.unique_user": {
+      "value": 39
+    },
+    "career_site_events.session_count": {
+      "value": 154
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Richmond"
+    },
+    "career_site_events.unique_user": {
+      "value": 38
+    },
+    "career_site_events.session_count": {
+      "value": 149
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Nova Scotia"
+    },
+    "career_site_events.event_city": {
+      "value": "Bedford"
+    },
+    "career_site_events.unique_user": {
+      "value": 38
+    },
+    "career_site_events.session_count": {
+      "value": 92
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Timmins"
+    },
+    "career_site_events.unique_user": {
+      "value": 36
+    },
+    "career_site_events.session_count": {
+      "value": 121
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Sherwood Park"
+    },
+    "career_site_events.unique_user": {
+      "value": 36
+    },
+    "career_site_events.session_count": {
+      "value": 104
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Medicine Hat"
+    },
+    "career_site_events.unique_user": {
+      "value": 36
+    },
+    "career_site_events.session_count": {
+      "value": 92
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Stoney Creek"
+    },
+    "career_site_events.unique_user": {
+      "value": 35
+    },
+    "career_site_events.session_count": {
+      "value": 102
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Kanata"
+    },
+    "career_site_events.unique_user": {
+      "value": 35
+    },
+    "career_site_events.session_count": {
+      "value": 124
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "New Brunswick"
+    },
+    "career_site_events.event_city": {
+      "value": "Dieppe"
+    },
+    "career_site_events.unique_user": {
       "value": 34
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 0
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 7.72
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 134
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
+    "career_site_events.event_state": {
+      "value": "Ontario"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Arkansas"
+    "career_site_events.event_city": {
+      "value": "Woodbridge"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-ar",
-      "filterable_value": "\"us-ar\""
+    "career_site_events.unique_user": {
+      "value": 34
     },
-    "view_normalised_tracking_event.clicks": {
+    "career_site_events.session_count": {
+      "value": 108
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Lloydminster"
+    },
+    "career_site_events.unique_user": {
+      "value": 33
+    },
+    "career_site_events.session_count": {
+      "value": 99
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "New Brunswick"
+    },
+    "career_site_events.event_city": {
+      "value": "Moncton"
+    },
+    "career_site_events.unique_user": {
+      "value": 33
+    },
+    "career_site_events.session_count": {
+      "value": 99
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Telangana"
+    },
+    "career_site_events.event_city": {
+      "value": "Hyderabad"
+    },
+    "career_site_events.unique_user": {
+      "value": 33
+    },
+    "career_site_events.session_count": {
+      "value": 232
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Sault Ste. Marie"
+    },
+    "career_site_events.unique_user": {
+      "value": 33
+    },
+    "career_site_events.session_count": {
+      "value": 115
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Woodstock"
+    },
+    "career_site_events.unique_user": {
+      "value": 32
+    },
+    "career_site_events.session_count": {
+      "value": 65
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Sarnia"
+    },
+    "career_site_events.unique_user": {
+      "value": 31
+    },
+    "career_site_events.session_count": {
+      "value": 95
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "North Bay"
+    },
+    "career_site_events.unique_user": {
+      "value": 31
+    },
+    "career_site_events.session_count": {
+      "value": 108
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Port Coquitlam"
+    },
+    "career_site_events.unique_user": {
+      "value": 31
+    },
+    "career_site_events.session_count": {
+      "value": 104
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Coquitlam"
+    },
+    "career_site_events.unique_user": {
+      "value": 30
+    },
+    "career_site_events.session_count": {
+      "value": 68
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "North Vancouver"
+    },
+    "career_site_events.unique_user": {
+      "value": 29
+    },
+    "career_site_events.session_count": {
+      "value": 89
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Vernon"
+    },
+    "career_site_events.unique_user": {
+      "value": 28
+    },
+    "career_site_events.session_count": {
+      "value": 117
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "New Brunswick"
+    },
+    "career_site_events.event_city": {
+      "value": "Saint John"
+    },
+    "career_site_events.unique_user": {
+      "value": 28
+    },
+    "career_site_events.session_count": {
+      "value": 112
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Nova Scotia"
+    },
+    "career_site_events.event_city": {
+      "value": "Sydney"
+    },
+    "career_site_events.unique_user": {
+      "value": 26
+    },
+    "career_site_events.session_count": {
+      "value": 102
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Bowmanville"
+    },
+    "career_site_events.unique_user": {
+      "value": 26
+    },
+    "career_site_events.session_count": {
+      "value": 83
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Stouffville"
+    },
+    "career_site_events.unique_user": {
+      "value": 25
+    },
+    "career_site_events.session_count": {
+      "value": 98
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Chatham"
+    },
+    "career_site_events.unique_user": {
+      "value": 24
+    },
+    "career_site_events.session_count": {
+      "value": 71
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Gatineau"
+    },
+    "career_site_events.unique_user": {
+      "value": 24
+    },
+    "career_site_events.session_count": {
+      "value": 81
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.unique_user": {
       "value": 23
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 5
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 27.39
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 56
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
+    "career_site_events.event_state": {
+      "value": "Ontario"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Connecticut"
+    "career_site_events.event_city": {
+      "value": "Collingwood"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-ct",
-      "filterable_value": "\"us-ct\""
+    "career_site_events.unique_user": {
+      "value": 23
     },
-    "view_normalised_tracking_event.clicks": {
+    "career_site_events.session_count": {
+      "value": 66
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Saskatchewan"
+    },
+    "career_site_events.event_city": {
+      "value": "Moose Jaw"
+    },
+    "career_site_events.unique_user": {
+      "value": 23
+    },
+    "career_site_events.session_count": {
+      "value": 67
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Caledon"
+    },
+    "career_site_events.unique_user": {
       "value": 22
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 1
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 41.6
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 83
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "Mexico"
+    "career_site_events.event_state": {
+      "value": "New Brunswick"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Colima"
+    "career_site_events.event_city": {
+      "value": "Quispamsis"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "mx-cl",
-      "filterable_value": "\"mx-cl\""
+    "career_site_events.unique_user": {
+      "value": 22
     },
-    "view_normalised_tracking_event.clicks": {
-      "value": 19
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 0
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 3.68
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 40
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
+    "career_site_events.event_state": {
+      "value": "Ontario"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Rhode Island"
+    "career_site_events.event_city": {
+      "value": "Rexdale"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-ri",
-      "filterable_value": "\"us-ri\""
+    "career_site_events.unique_user": {
+      "value": 22
     },
-    "view_normalised_tracking_event.clicks": {
+    "career_site_events.session_count": {
+      "value": 84
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Orangeville"
+    },
+    "career_site_events.unique_user": {
+      "value": 22
+    },
+    "career_site_events.session_count": {
+      "value": 54
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Belleville"
+    },
+    "career_site_events.unique_user": {
+      "value": 22
+    },
+    "career_site_events.session_count": {
+      "value": 68
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Québec"
+    },
+    "career_site_events.unique_user": {
+      "value": 21
+    },
+    "career_site_events.session_count": {
+      "value": 47
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Beaumont"
+    },
+    "career_site_events.unique_user": {
+      "value": 21
+    },
+    "career_site_events.session_count": {
+      "value": 83
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Georgetown"
+    },
+    "career_site_events.unique_user": {
+      "value": 20
+    },
+    "career_site_events.session_count": {
+      "value": 61
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Delta"
+    },
+    "career_site_events.unique_user": {
+      "value": 20
+    },
+    "career_site_events.session_count": {
+      "value": 118
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Leduc"
+    },
+    "career_site_events.unique_user": {
       "value": 18
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 3
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 129.23
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 60
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "United States"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United Kingdom"
+    "career_site_events.event_state": {
+      "value": "New York"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Scotland"
+    "career_site_events.event_city": {
+      "value": "New York"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "gb-sct",
-      "filterable_value": "\"gb-sct\""
+    "career_site_events.unique_user": {
+      "value": 17
     },
-    "view_normalised_tracking_event.clicks": {
+    "career_site_events.session_count": {
+      "value": 59
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Smiths Falls"
+    },
+    "career_site_events.unique_user": {
+      "value": 17
+    },
+    "career_site_events.session_count": {
+      "value": 65
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "St. Albert"
+    },
+    "career_site_events.unique_user": {
+      "value": 17
+    },
+    "career_site_events.session_count": {
+      "value": 38
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Brantford"
+    },
+    "career_site_events.unique_user": {
+      "value": 17
+    },
+    "career_site_events.session_count": {
+      "value": 52
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "St. Thomas"
+    },
+    "career_site_events.unique_user": {
+      "value": 17
+    },
+    "career_site_events.session_count": {
+      "value": 34
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "New Westminster"
+    },
+    "career_site_events.unique_user": {
+      "value": 17
+    },
+    "career_site_events.session_count": {
+      "value": 62
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Yukon"
+    },
+    "career_site_events.event_city": {
+      "value": "Whitehorse"
+    },
+    "career_site_events.unique_user": {
+      "value": 17
+    },
+    "career_site_events.session_count": {
+      "value": 54
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Aurora"
+    },
+    "career_site_events.unique_user": {
       "value": 16
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 0
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 2.96
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 42
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
+    "career_site_events.event_state": {
+      "value": "Ontario"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Missouri"
+    "career_site_events.event_city": {
+      "value": "Bolton"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-mo",
-      "filterable_value": "\"us-mo\""
+    "career_site_events.unique_user": {
+      "value": 16
     },
-    "view_normalised_tracking_event.clicks": {
+    "career_site_events.session_count": {
+      "value": 44
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Ancaster"
+    },
+    "career_site_events.unique_user": {
+      "value": 16
+    },
+    "career_site_events.session_count": {
+      "value": 35
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Cranbrook"
+    },
+    "career_site_events.unique_user": {
+      "value": 16
+    },
+    "career_site_events.session_count": {
+      "value": 68
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Maple"
+    },
+    "career_site_events.unique_user": {
+      "value": 16
+    },
+    "career_site_events.session_count": {
+      "value": 50
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Airdrie"
+    },
+    "career_site_events.unique_user": {
       "value": 15
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 0
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 32.82
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 42
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
+    "career_site_events.event_state": {
+      "value": "Quebec"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Montana"
+    "career_site_events.event_city": {
+      "value": "Drummondville"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-mt",
-      "filterable_value": "\"us-mt\""
+    "career_site_events.unique_user": {
+      "value": 15
     },
-    "view_normalised_tracking_event.clicks": {
+    "career_site_events.session_count": {
+      "value": 55
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Niagara Falls"
+    },
+    "career_site_events.unique_user": {
+      "value": 14
+    },
+    "career_site_events.session_count": {
+      "value": 32
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Bradford"
+    },
+    "career_site_events.unique_user": {
+      "value": 14
+    },
+    "career_site_events.session_count": {
+      "value": 58
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Pembroke"
+    },
+    "career_site_events.unique_user": {
+      "value": 14
+    },
+    "career_site_events.session_count": {
+      "value": 50
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Orillia"
+    },
+    "career_site_events.unique_user": {
+      "value": 14
+    },
+    "career_site_events.session_count": {
+      "value": 34
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Manitoba"
+    },
+    "career_site_events.event_city": {
+      "value": "Selkirk"
+    },
+    "career_site_events.unique_user": {
+      "value": 14
+    },
+    "career_site_events.session_count": {
+      "value": 50
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Chilliwack"
+    },
+    "career_site_events.unique_user": {
+      "value": 14
+    },
+    "career_site_events.session_count": {
+      "value": 34
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Newfoundland and Labrador"
+    },
+    "career_site_events.event_city": {
+      "value": "Paradise"
+    },
+    "career_site_events.unique_user": {
+      "value": 14
+    },
+    "career_site_events.session_count": {
+      "value": 27
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Maple Ridge"
+    },
+    "career_site_events.unique_user": {
       "value": 13
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 1
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 31.7
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 33
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Alliston"
+    },
+    "career_site_events.unique_user": {
+      "value": 13
+    },
+    "career_site_events.session_count": {
+      "value": 34
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Welland"
+    },
+    "career_site_events.unique_user": {
+      "value": 13
+    },
+    "career_site_events.session_count": {
+      "value": 39
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Wasaga Beach"
+    },
+    "career_site_events.unique_user": {
+      "value": 13
+    },
+    "career_site_events.session_count": {
+      "value": 32
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Prince Edward Island"
+    },
+    "career_site_events.event_city": {
+      "value": "Summerside"
+    },
+    "career_site_events.unique_user": {
+      "value": 12
+    },
+    "career_site_events.session_count": {
+      "value": 47
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Grimsby"
+    },
+    "career_site_events.unique_user": {
+      "value": 12
+    },
+    "career_site_events.session_count": {
+      "value": 40
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Okotoks"
+    },
+    "career_site_events.unique_user": {
+      "value": 12
+    },
+    "career_site_events.session_count": {
+      "value": 14
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Orléans"
+    },
+    "career_site_events.unique_user": {
+      "value": 11
+    },
+    "career_site_events.session_count": {
+      "value": 35
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Wetaskiwin"
+    },
+    "career_site_events.unique_user": {
+      "value": 11
+    },
+    "career_site_events.session_count": {
+      "value": 25
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Newfoundland and Labrador"
+    },
+    "career_site_events.event_city": {
+      "value": "Corner Brook"
+    },
+    "career_site_events.unique_user": {
+      "value": 11
+    },
+    "career_site_events.session_count": {
+      "value": 33
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Grande Prairie"
+    },
+    "career_site_events.unique_user": {
+      "value": 11
+    },
+    "career_site_events.session_count": {
+      "value": 25
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "West Bengal"
+    },
+    "career_site_events.event_city": {
+      "value": "Kolkata"
+    },
+    "career_site_events.unique_user": {
+      "value": 10
+    },
+    "career_site_events.session_count": {
+      "value": 345
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Weston"
+    },
+    "career_site_events.unique_user": {
+      "value": 10
+    },
+    "career_site_events.session_count": {
+      "value": 59
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Port Moody"
+    },
+    "career_site_events.unique_user": {
+      "value": 10
+    },
+    "career_site_events.session_count": {
+      "value": 22
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.unique_user": {
+      "value": 10
+    },
+    "career_site_events.session_count": {
+      "value": 31
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Uxbridge"
+    },
+    "career_site_events.unique_user": {
+      "value": 10
+    },
+    "career_site_events.session_count": {
+      "value": 23
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.event_city": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.unique_user": {
+      "value": 10
+    },
+    "career_site_events.session_count": {
+      "value": 62
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Northwest Territories"
+    },
+    "career_site_events.event_city": {
+      "value": "Yellowknife"
+    },
+    "career_site_events.unique_user": {
+      "value": 10
+    },
+    "career_site_events.session_count": {
+      "value": 22
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Drayton Valley"
+    },
+    "career_site_events.unique_user": {
+      "value": 10
+    },
+    "career_site_events.session_count": {
+      "value": 30
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Nova Scotia"
+    },
+    "career_site_events.event_city": {
+      "value": "Bridgewater"
+    },
+    "career_site_events.unique_user": {
+      "value": 10
+    },
+    "career_site_events.session_count": {
+      "value": 24
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Nova Scotia"
+    },
+    "career_site_events.event_city": {
+      "value": "Middle Sackville"
+    },
+    "career_site_events.unique_user": {
+      "value": 10
+    },
+    "career_site_events.session_count": {
+      "value": 21
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Maharashtra"
+    },
+    "career_site_events.event_city": {
+      "value": "Mumbai"
+    },
+    "career_site_events.unique_user": {
+      "value": 10
+    },
+    "career_site_events.session_count": {
+      "value": 33
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Saskatchewan"
+    },
+    "career_site_events.event_city": {
+      "value": "Yorkton"
+    },
+    "career_site_events.unique_user": {
+      "value": 10
+    },
+    "career_site_events.session_count": {
+      "value": 29
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Downsview"
+    },
+    "career_site_events.unique_user": {
+      "value": 10
+    },
+    "career_site_events.session_count": {
+      "value": 35
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Manitoba"
+    },
+    "career_site_events.event_city": {
+      "value": "Steinbach"
+    },
+    "career_site_events.unique_user": {
+      "value": 10
+    },
+    "career_site_events.session_count": {
+      "value": 31
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Tamil Nadu"
+    },
+    "career_site_events.event_city": {
+      "value": "Chennai"
+    },
+    "career_site_events.unique_user": {
+      "value": 10
+    },
+    "career_site_events.session_count": {
+      "value": 51
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Thorold"
+    },
+    "career_site_events.unique_user": {
+      "value": 9
+    },
+    "career_site_events.session_count": {
+      "value": 26
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Laval"
+    },
+    "career_site_events.unique_user": {
+      "value": 9
+    },
+    "career_site_events.session_count": {
+      "value": 23
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Penticton"
+    },
+    "career_site_events.unique_user": {
+      "value": 9
+    },
+    "career_site_events.session_count": {
+      "value": 30
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Williams Lake"
+    },
+    "career_site_events.unique_user": {
+      "value": 9
+    },
+    "career_site_events.session_count": {
+      "value": 22
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "National Capital Territory of Delhi"
+    },
+    "career_site_events.event_city": {
+      "value": "Delhi"
+    },
+    "career_site_events.unique_user": {
+      "value": 9
+    },
+    "career_site_events.session_count": {
+      "value": 54
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Keswick"
+    },
+    "career_site_events.unique_user": {
+      "value": 9
+    },
+    "career_site_events.session_count": {
+      "value": 19
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Dundas"
+    },
+    "career_site_events.unique_user": {
+      "value": 9
+    },
+    "career_site_events.session_count": {
+      "value": 38
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Nova Scotia"
+    },
+    "career_site_events.event_city": {
+      "value": "Truro"
+    },
+    "career_site_events.unique_user": {
+      "value": 9
+    },
+    "career_site_events.session_count": {
+      "value": 26
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Stittsville"
+    },
+    "career_site_events.unique_user": {
+      "value": 9
+    },
+    "career_site_events.session_count": {
+      "value": 21
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Concord"
+    },
+    "career_site_events.unique_user": {
+      "value": 9
+    },
+    "career_site_events.session_count": {
+      "value": 25
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Cornwall"
+    },
+    "career_site_events.unique_user": {
+      "value": 8
+    },
+    "career_site_events.session_count": {
+      "value": 29
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Maharashtra"
+    },
+    "career_site_events.event_city": {
+      "value": "Pune"
+    },
+    "career_site_events.unique_user": {
+      "value": 8
+    },
+    "career_site_events.session_count": {
+      "value": 44
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Vaughan"
+    },
+    "career_site_events.unique_user": {
+      "value": 8
+    },
+    "career_site_events.session_count": {
+      "value": 19
+    }
+  },
+  {
+    "career_site_events.event_country": {
       "value": "United States"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Nebraska"
+    "career_site_events.event_state": {
+      "value": "Washington"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-ne",
-      "filterable_value": "\"us-ne\""
+    "career_site_events.event_city": {
+      "value": "Bainbridge Island"
     },
-    "view_normalised_tracking_event.clicks": {
+    "career_site_events.unique_user": {
+      "value": 8
+    },
+    "career_site_events.session_count": {
+      "value": 15
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Powell River"
+    },
+    "career_site_events.unique_user": {
+      "value": 8
+    },
+    "career_site_events.session_count": {
+      "value": 15
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Chestermere"
+    },
+    "career_site_events.unique_user": {
+      "value": 8
+    },
+    "career_site_events.session_count": {
+      "value": 20
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Camrose"
+    },
+    "career_site_events.unique_user": {
+      "value": 7
+    },
+    "career_site_events.session_count": {
+      "value": 15
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Longueuil"
+    },
+    "career_site_events.unique_user": {
+      "value": 7
+    },
+    "career_site_events.session_count": {
+      "value": 32
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Cochrane"
+    },
+    "career_site_events.unique_user": {
+      "value": 7
+    },
+    "career_site_events.session_count": {
+      "value": 16
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Rajasthan"
+    },
+    "career_site_events.event_city": {
+      "value": "Jaipur"
+    },
+    "career_site_events.unique_user": {
+      "value": 7
+    },
+    "career_site_events.session_count": {
+      "value": 55
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Salmon Arm"
+    },
+    "career_site_events.unique_user": {
+      "value": 7
+    },
+    "career_site_events.session_count": {
+      "value": 17
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Prince Edward Island"
+    },
+    "career_site_events.event_city": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.unique_user": {
+      "value": 7
+    },
+    "career_site_events.session_count": {
+      "value": 25
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Virginia"
+    },
+    "career_site_events.event_city": {
+      "value": "Washington"
+    },
+    "career_site_events.unique_user": {
+      "value": 7
+    },
+    "career_site_events.session_count": {
+      "value": 22
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Nova Scotia"
+    },
+    "career_site_events.event_city": {
+      "value": "Antigonish"
+    },
+    "career_site_events.unique_user": {
+      "value": 7
+    },
+    "career_site_events.session_count": {
+      "value": 15
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Nova Scotia"
+    },
+    "career_site_events.event_city": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.unique_user": {
       "value": 6
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 0
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 6.4
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 15
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "The Netherlands"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
+    "career_site_events.event_state": {
+      "value": "",
+      "filterable_value": "EMPTY"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Delaware"
+    "career_site_events.event_city": {
+      "value": "",
+      "filterable_value": "EMPTY"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-de",
-      "filterable_value": "\"us-de\""
-    },
-    "view_normalised_tracking_event.clicks": {
+    "career_site_events.unique_user": {
       "value": 6
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 0
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 46.32
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 15
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Petawawa"
+    },
+    "career_site_events.unique_user": {
+      "value": 6
+    },
+    "career_site_events.session_count": {
+      "value": 9
+    }
+  },
+  {
+    "career_site_events.event_country": {
       "value": "United States"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Idaho"
+    "career_site_events.event_state": {
+      "value": "North Carolina"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-id",
-      "filterable_value": "\"us-id\""
+    "career_site_events.event_city": {
+      "value": "Charlotte"
     },
-    "view_normalised_tracking_event.clicks": {
+    "career_site_events.unique_user": {
+      "value": 6
+    },
+    "career_site_events.session_count": {
+      "value": 23
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Nova Scotia"
+    },
+    "career_site_events.event_city": {
+      "value": "Lower Sackville"
+    },
+    "career_site_events.unique_user": {
+      "value": 6
+    },
+    "career_site_events.session_count": {
+      "value": 22
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Saskatchewan"
+    },
+    "career_site_events.event_city": {
+      "value": "Prince Albert"
+    },
+    "career_site_events.unique_user": {
+      "value": 6
+    },
+    "career_site_events.session_count": {
+      "value": 29
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Cold Lake"
+    },
+    "career_site_events.unique_user": {
+      "value": 6
+    },
+    "career_site_events.session_count": {
+      "value": 14
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "China"
+    },
+    "career_site_events.event_state": {
+      "value": "Shanghai"
+    },
+    "career_site_events.event_city": {
+      "value": "Shanghai"
+    },
+    "career_site_events.unique_user": {
+      "value": 6
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Malton"
+    },
+    "career_site_events.unique_user": {
+      "value": 6
+    },
+    "career_site_events.session_count": {
+      "value": 124
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Nova Scotia"
+    },
+    "career_site_events.event_city": {
+      "value": "Glace Bay"
+    },
+    "career_site_events.unique_user": {
       "value": 5
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 0
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 7.02
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 13
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "The Netherlands"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
+    "career_site_events.event_state": {
+      "value": "North Holland"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Kansas"
+    "career_site_events.event_city": {
+      "value": "Amsterdam"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-ks",
-      "filterable_value": "\"us-ks\""
-    },
-    "view_normalised_tracking_event.clicks": {
+    "career_site_events.unique_user": {
       "value": 5
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 1
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 8.39
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 11
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Cobourg"
+    },
+    "career_site_events.unique_user": {
+      "value": 5
+    },
+    "career_site_events.session_count": {
+      "value": 8
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Russell"
+    },
+    "career_site_events.unique_user": {
+      "value": 5
+    },
+    "career_site_events.session_count": {
+      "value": 39
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Sherbrooke"
+    },
+    "career_site_events.unique_user": {
+      "value": 5
+    },
+    "career_site_events.session_count": {
+      "value": 9
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Huntsville"
+    },
+    "career_site_events.unique_user": {
+      "value": 5
+    },
+    "career_site_events.session_count": {
+      "value": 20
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Courtenay"
+    },
+    "career_site_events.unique_user": {
+      "value": 5
+    },
+    "career_site_events.session_count": {
+      "value": 8
+    }
+  },
+  {
+    "career_site_events.event_country": {
       "value": "United States"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Hawaii"
+    "career_site_events.event_state": {
+      "value": "Florida"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-hi",
-      "filterable_value": "\"us-hi\""
+    "career_site_events.event_city": {
+      "value": "Orlando"
     },
-    "view_normalised_tracking_event.clicks": {
-      "value": 2
+    "career_site_events.unique_user": {
+      "value": 5
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 0
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 7.99
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 15
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "India"
     },
-    "view_normalised_tracking_event.joveo_country": {
+    "career_site_events.event_state": {
+      "value": "National Capital Territory of Delhi"
+    },
+    "career_site_events.event_city": {
+      "value": "New Delhi"
+    },
+    "career_site_events.unique_user": {
+      "value": 5
+    },
+    "career_site_events.session_count": {
+      "value": 27
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Castlegar"
+    },
+    "career_site_events.unique_user": {
+      "value": 5
+    },
+    "career_site_events.session_count": {
+      "value": 12
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Nevada"
+    },
+    "career_site_events.event_city": {
+      "value": "Las Vegas"
+    },
+    "career_site_events.unique_user": {
+      "value": 5
+    },
+    "career_site_events.session_count": {
+      "value": 25
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Canmore"
+    },
+    "career_site_events.unique_user": {
+      "value": 5
+    },
+    "career_site_events.session_count": {
+      "value": 19
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Illinois"
+    },
+    "career_site_events.event_city": {
+      "value": "Chicago"
+    },
+    "career_site_events.unique_user": {
+      "value": 5
+    },
+    "career_site_events.session_count": {
+      "value": 9
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Texas"
+    },
+    "career_site_events.event_city": {
+      "value": "Houston"
+    },
+    "career_site_events.unique_user": {
+      "value": 5
+    },
+    "career_site_events.session_count": {
+      "value": 29
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Uttar Pradesh"
+    },
+    "career_site_events.event_city": {
+      "value": "Fīrozābād"
+    },
+    "career_site_events.unique_user": {
+      "value": 5
+    },
+    "career_site_events.session_count": {
+      "value": 20
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Baden"
+    },
+    "career_site_events.unique_user": {
+      "value": 5
+    },
+    "career_site_events.session_count": {
+      "value": 16
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Fonthill"
+    },
+    "career_site_events.unique_user": {
+      "value": 5
+    },
+    "career_site_events.session_count": {
+      "value": 11
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Terrace"
+    },
+    "career_site_events.unique_user": {
+      "value": 5
+    },
+    "career_site_events.session_count": {
+      "value": 13
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Saskatchewan"
+    },
+    "career_site_events.event_city": {
+      "value": "Estevan"
+    },
+    "career_site_events.unique_user": {
+      "value": 5
+    },
+    "career_site_events.session_count": {
+      "value": 50
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Lacombe"
+    },
+    "career_site_events.unique_user": {
+      "value": 5
+    },
+    "career_site_events.session_count": {
+      "value": 11
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Greely"
+    },
+    "career_site_events.unique_user": {
+      "value": 5
+    },
+    "career_site_events.session_count": {
+      "value": 9
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Mount Brydges"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 11
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Tottenham"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 12
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Chandigarh"
+    },
+    "career_site_events.event_city": {
+      "value": "Chandigarh"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 13
+    }
+  },
+  {
+    "career_site_events.event_country": {
       "value": "United Kingdom"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Wales"
+    "career_site_events.event_state": {
+      "value": "England"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "gb-wls",
-      "filterable_value": "\"gb-wls\""
+    "career_site_events.event_city": {
+      "value": "Ashton-under-Lyne",
+      "filterable_value": "\"Ashton-under-Lyne\""
     },
-    "view_normalised_tracking_event.clicks": {
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Port Perry"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 7
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "West Kelowna"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Granby"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 17
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Manitoba"
+    },
+    "career_site_events.event_city": {
+      "value": "Portage la Prairie"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 35
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Owen Sound"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Prince Rupert"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Langdon"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "East Gwillimbury"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 9
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Jasper"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 8
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Renfrew"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "California"
+    },
+    "career_site_events.event_city": {
+      "value": "Los Angeles"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Midland"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 23
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Fort Saskatchewan"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 14
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Georgia"
+    },
+    "career_site_events.event_city": {
+      "value": "Atlanta"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 25
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Manitoba"
+    },
+    "career_site_events.event_city": {
+      "value": "Winkler"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Waterdown"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 10
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Trois-Rivières",
+      "filterable_value": "\"Trois-Rivières\""
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 10
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Nova Scotia"
+    },
+    "career_site_events.event_city": {
+      "value": "Timberlea"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 10
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Colorado"
+    },
+    "career_site_events.event_city": {
+      "value": "Del Norte"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Gujarat"
+    },
+    "career_site_events.event_city": {
+      "value": "Ahmedabad"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 10
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Taber"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Nova Scotia"
+    },
+    "career_site_events.event_city": {
+      "value": "New Glasgow"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Duncan"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 10
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Saskatchewan"
+    },
+    "career_site_events.event_city": {
+      "value": "Swift Current"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 16
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "California"
+    },
+    "career_site_events.event_city": {
+      "value": "San Jose"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "King City"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 16
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Saskatchewan"
+    },
+    "career_site_events.event_city": {
+      "value": "La Ronge"
+    },
+    "career_site_events.unique_user": {
+      "value": 4
+    },
+    "career_site_events.session_count": {
+      "value": 14
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Sidney"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Fort Erie"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 9
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "New Brunswick"
+    },
+    "career_site_events.event_city": {
+      "value": "Woodstock"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Brazil"
+    },
+    "career_site_events.event_state": {
+      "value": "São Paulo"
+    },
+    "career_site_events.event_city": {
+      "value": "São Paulo"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Lakefield"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 16
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Brooks"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "France"
+    },
+    "career_site_events.event_state": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.event_city": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Temiskaming Shores"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Florida"
+    },
+    "career_site_events.event_city": {
+      "value": "Miami"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 10
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Lévis"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 13
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Bracebridge"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Lindsay"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "La Prairie"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Saskatchewan"
+    },
+    "career_site_events.event_city": {
+      "value": "Shields"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Perth"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 15
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Fort St. John"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 8
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Saint-Constant",
+      "filterable_value": "\"Saint-Constant\""
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 12
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Nova Scotia"
+    },
+    "career_site_events.event_city": {
+      "value": "Weymouth"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 8
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Utah"
+    },
+    "career_site_events.event_city": {
+      "value": "Salt Lake City"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Innisfil"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 12
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Terrebonne"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 8
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Schomberg"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 8
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Odisha"
+    },
+    "career_site_events.event_city": {
+      "value": "Bhubaneswar"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 7
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Stony Plain"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Saskatchewan"
+    },
+    "career_site_events.event_city": {
+      "value": "Weyburn"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Clarkson"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 25
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Simcoe"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 19
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Blenheim"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 8
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Texas"
+    },
+    "career_site_events.event_city": {
+      "value": "Austin"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 21
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Virginia"
+    },
+    "career_site_events.event_city": {
+      "value": "Boydton"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Sturgeon Falls"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 8
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Squamish"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 14
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Punjab"
+    },
+    "career_site_events.event_city": {
+      "value": "Ludhiana"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Stratford"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 9
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Coronation"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 24
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Hinton"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Nova Scotia"
+    },
+    "career_site_events.event_city": {
+      "value": "Stellarton"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Ponoka"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 7
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Goderich"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Montpellier"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 15
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Kleinburg Station"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 9
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.event_city": {
+      "value": "Waverly"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Victoria"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 7
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Saskatchewan"
+    },
+    "career_site_events.event_city": {
+      "value": "North Battleford"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 11
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Newfoundland and Labrador"
+    },
+    "career_site_events.event_city": {
+      "value": "Mount Pearl"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 12
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Tecumseh"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 8
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Campbell River"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 10
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Uttar Pradesh"
+    },
+    "career_site_events.event_city": {
+      "value": "Lucknow"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 24
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Mexico"
+    },
+    "career_site_events.event_state": {
+      "value": "Hidalgo"
+    },
+    "career_site_events.event_city": {
+      "value": "Tizayuca"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 7
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "California"
+    },
+    "career_site_events.event_city": {
+      "value": "Union City"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Pierrefonds"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 8
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "New Brunswick"
+    },
+    "career_site_events.event_city": {
+      "value": "Bathurst"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 7
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Comox"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Newfoundland and Labrador"
+    },
+    "career_site_events.event_city": {
+      "value": "Labrador City"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Florida"
+    },
+    "career_site_events.event_city": {
+      "value": "Apopka"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "New Brunswick"
+    },
+    "career_site_events.event_city": {
+      "value": "Tracadie–Sheila"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Kaleden"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Oliver"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Illinois"
+    },
+    "career_site_events.event_city": {
+      "value": "Oak Lawn"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Dollard-des-Ormeaux",
+      "filterable_value": "\"Dollard-des-Ormeaux\""
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 7
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Tillsonburg"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "New Hamburg"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Devon"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 7
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Newfoundland and Labrador"
+    },
+    "career_site_events.event_city": {
+      "value": "Gander"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Rockwood"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "St. George"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 8
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Dorval"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Port Alberni"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Camlachie"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Lac La Biche"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 17
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Kincardine"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Richmond"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Brooklin"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "The Netherlands"
+    },
+    "career_site_events.event_state": {
+      "value": "South Holland"
+    },
+    "career_site_events.event_city": {
+      "value": "Naaldwijk"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 11
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Morinville"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Carleton Place"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "British Virgin Islands"
+    },
+    "career_site_events.event_state": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.event_city": {
+      "value": "Road Town"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 8
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Caledon East"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Verdun"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Drumheller"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Vaudreuil-Dorion",
+      "filterable_value": "\"Vaudreuil-Dorion\""
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Port Hope"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Saint-Eustache",
+      "filterable_value": "\"Saint-Eustache\""
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 10
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "St. Paul"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 23
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Puslinch"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "New York"
+    },
+    "career_site_events.event_city": {
+      "value": "Buffalo"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "California"
+    },
+    "career_site_events.event_city": {
+      "value": "San Diego"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 19
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Portugal"
+    },
+    "career_site_events.event_state": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.event_city": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "California"
+    },
+    "career_site_events.event_city": {
+      "value": "San Francisco"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 7
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Beloeil"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Nova Scotia"
+    },
+    "career_site_events.event_city": {
+      "value": "Hatchet Lake"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 9
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Curve Lake"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Odessa"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Bridgenorth"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Nigeria"
+    },
+    "career_site_events.event_state": {
+      "value": "Lagos"
+    },
+    "career_site_events.event_city": {
+      "value": "Lagos"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Mascouche"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 7
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Olds"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Magog"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 8
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "South Carolina"
+    },
+    "career_site_events.event_city": {
+      "value": "North Charleston"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Pennsylvania"
+    },
+    "career_site_events.event_city": {
+      "value": "Pittsburgh"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Shelburne"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 9
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Jharkhand"
+    },
+    "career_site_events.event_city": {
+      "value": "Jamshedpur"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 12
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Beaconsfield"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Elmvale"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Fergus"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Merritt"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Haryana"
+    },
+    "career_site_events.event_city": {
+      "value": "Gurugram"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Ohio"
+    },
+    "career_site_events.event_city": {
+      "value": "Cleveland"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 16
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Manitoba"
+    },
+    "career_site_events.event_city": {
+      "value": "Gimli"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 11
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Halton Hills"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Madhya Pradesh"
+    },
+    "career_site_events.event_city": {
+      "value": "Indore"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 21
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Washington"
+    },
+    "career_site_events.event_city": {
+      "value": "Everett"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Hawkesbury"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Newcastle"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 16
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Trenton"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Lorraine"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 16
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Caledonia"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Rimouski"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 9
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Ennismore"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Mission"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Bihar"
+    },
+    "career_site_events.event_city": {
+      "value": "Patna"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Vanderhoof"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 8
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Pakistan"
+    },
+    "career_site_events.event_state": {
+      "value": "Islamabad"
+    },
+    "career_site_events.event_city": {
+      "value": "Islamabad"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Campbellville"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Saint-Georges",
+      "filterable_value": "\"Saint-Georges\""
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 7
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Belgium"
+    },
+    "career_site_events.event_state": {
+      "value": "Brussels Capital"
+    },
+    "career_site_events.event_city": {
+      "value": "Brussels"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 10
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Port Dover"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 7
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Cayman Islands"
+    },
+    "career_site_events.event_state": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.event_city": {
+      "value": "George Town"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Dawson Creek"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Nigeria"
+    },
+    "career_site_events.event_state": {
+      "value": "Katsina State"
+    },
+    "career_site_events.event_city": {
+      "value": "Katsina"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Port Elgin"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 13
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Nova Scotia"
+    },
+    "career_site_events.event_city": {
+      "value": "Pictou"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 22
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Millbrook"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 11
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Mexico"
+    },
+    "career_site_events.event_state": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.event_city": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 16
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Elora"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United Kingdom"
+    },
+    "career_site_events.event_state": {
+      "value": "England"
+    },
+    "career_site_events.event_city": {
+      "value": "London"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United Arab Emirates"
+    },
+    "career_site_events.event_state": {
+      "value": "Dubai"
+    },
+    "career_site_events.event_city": {
+      "value": "Dubai"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "New Brunswick"
+    },
+    "career_site_events.event_city": {
+      "value": "Campbellton"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Andhra Pradesh"
+    },
+    "career_site_events.event_city": {
+      "value": "Nellore"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 12
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Manitoba"
+    },
+    "career_site_events.event_city": {
+      "value": "Thompson"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 14
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Chelmsford"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Ilderton"
+    },
+    "career_site_events.unique_user": {
+      "value": 2
+    },
+    "career_site_events.session_count": {
+      "value": 9
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Hudson"
+    },
+    "career_site_events.unique_user": {
       "value": 1
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 0
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 4
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Dominican Republic"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
+    "career_site_events.event_state": {
+      "value": "Nacional"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Mississippi"
+    "career_site_events.event_city": {
+      "value": "Santo Domingo"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-ms",
-      "filterable_value": "\"us-ms\""
-    },
-    "view_normalised_tracking_event.clicks": {
+    "career_site_events.unique_user": {
       "value": 1
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 0
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 3.4
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 1
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
-      "value": "United States"
+    "career_site_events.event_state": {
+      "value": "British Columbia"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Iowa"
+    "career_site_events.event_city": {
+      "value": "Sooke"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-ia",
-      "filterable_value": "\"us-ia\""
+    "career_site_events.unique_user": {
+      "value": 1
     },
-    "view_normalised_tracking_event.clicks": {
-      "value": 0
-    },
-    "view_normalised_tracking_event.applies": {
-      "value": 0
-    },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 2
     }
   },
   {
-    "view_normalised_tracking_event.currency": {
-      "value": "$"
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.joveo_country": {
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "LaSalle"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "New Brunswick"
+    },
+    "career_site_events.event_city": {
+      "value": "Sussex"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
       "value": "United States"
     },
-    "view_normalised_tracking_event.joveo_state": {
-      "value": "Minnesota"
+    "career_site_events.event_state": {
+      "value": "Washington"
     },
-    "view_normalised_tracking_event.hc_key": {
-      "value": "us-mn",
-      "filterable_value": "\"us-mn\""
+    "career_site_events.event_city": {
+      "value": "Shaw"
     },
-    "view_normalised_tracking_event.clicks": {
-      "value": 0
+    "career_site_events.unique_user": {
+      "value": 1
     },
-    "view_normalised_tracking_event.applies": {
-      "value": 0
+    "career_site_events.session_count": {
+      "value": 7
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
     },
-    "view_normalised_tracking_event.spend_converted": {
-      "value": 0,
-      "filterable_value": "0.0"
+    "career_site_events.event_state": {
+      "value": "Ontario"
     },
-    "view_normalised_tracking_event.hires": {
-      "value": 0
+    "career_site_events.event_city": {
+      "value": "North Park"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Wyoming"
+    },
+    "career_site_events.event_city": {
+      "value": "Cheyenne"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Hull"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "LaSalle"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Pincher Creek"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Listowel"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Tunisia"
+    },
+    "career_site_events.event_state": {
+      "value": "Sfax Governorate"
+    },
+    "career_site_events.event_city": {
+      "value": "Sfax"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Ariss"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Sydenham"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "District of Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Washington"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "California"
+    },
+    "career_site_events.event_city": {
+      "value": "Van Nuys"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Himachal Pradesh"
+    },
+    "career_site_events.event_city": {
+      "value": "Shimla"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Midhurst"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Austria"
+    },
+    "career_site_events.event_state": {
+      "value": "Vienna"
+    },
+    "career_site_events.event_city": {
+      "value": "Vienna"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Kentucky"
+    },
+    "career_site_events.event_city": {
+      "value": "Louisville"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Newfoundland and Labrador"
+    },
+    "career_site_events.event_city": {
+      "value": "Springdale"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Gujarat"
+    },
+    "career_site_events.event_city": {
+      "value": "Surat"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Manitoba"
+    },
+    "career_site_events.event_city": {
+      "value": "Oak Bluff"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Bihar"
+    },
+    "career_site_events.event_city": {
+      "value": "Bānka"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Nova Scotia"
+    },
+    "career_site_events.event_city": {
+      "value": "Chester Basin"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Tilbury"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Texas"
+    },
+    "career_site_events.event_city": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 9
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Texas"
+    },
+    "career_site_events.event_city": {
+      "value": "Richmond"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Lachine"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Pennsylvania"
+    },
+    "career_site_events.event_city": {
+      "value": "Norristown"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Sri Lanka"
+    },
+    "career_site_events.event_state": {
+      "value": "Western Province"
+    },
+    "career_site_events.event_city": {
+      "value": "Kalutara"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Nova Scotia"
+    },
+    "career_site_events.event_city": {
+      "value": "Pugwash"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "California"
+    },
+    "career_site_events.event_city": {
+      "value": "Lafayette"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Kingsville"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Lac-Sainte-Marie",
+      "filterable_value": "\"Lac-Sainte-Marie\""
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 12
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Nelson"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Saskatchewan"
+    },
+    "career_site_events.event_city": {
+      "value": "Pambrun"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Milverton"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Newburgh"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Rhode Island"
+    },
+    "career_site_events.event_city": {
+      "value": "Newport"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Illinois"
+    },
+    "career_site_events.event_city": {
+      "value": "Crystal Lake"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Sri Lanka"
+    },
+    "career_site_events.event_state": {
+      "value": "Western Province"
+    },
+    "career_site_events.event_city": {
+      "value": "Nugegoda"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Saint-Jean-sur-Richelieu",
+      "filterable_value": "\"Saint-Jean-sur-Richelieu\""
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Fairview"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Peace River"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Florida"
+    },
+    "career_site_events.event_city": {
+      "value": "Cocoa Beach"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Florida"
+    },
+    "career_site_events.event_city": {
+      "value": "Oviedo"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Clearview"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Lakeshore"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Gujarat"
+    },
+    "career_site_events.event_city": {
+      "value": "Gujarat"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "South Carolina"
+    },
+    "career_site_events.event_city": {
+      "value": "Murrells Inlet"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Missouri"
+    },
+    "career_site_events.event_city": {
+      "value": "Kansas City"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Massachusetts"
+    },
+    "career_site_events.event_city": {
+      "value": "Jamaica Plain"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Texas"
+    },
+    "career_site_events.event_city": {
+      "value": "San Antonio"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Didsbury"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Delaware"
+    },
+    "career_site_events.event_city": {
+      "value": "New Castle"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Newfoundland and Labrador"
+    },
+    "career_site_events.event_city": {
+      "value": "Torbay"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "New Jersey"
+    },
+    "career_site_events.event_city": {
+      "value": "Irvington"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Wisconsin"
+    },
+    "career_site_events.event_city": {
+      "value": "Mequon"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Lillooet"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "L'Orignal",
+      "filterable_value": "\"L'Orignal\""
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Melancthon"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Brazil"
+    },
+    "career_site_events.event_state": {
+      "value": "Rio de Janeiro"
+    },
+    "career_site_events.event_city": {
+      "value": "Rio de Janeiro"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Chicoutimi"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Michigan"
+    },
+    "career_site_events.event_city": {
+      "value": "Rochester Hills"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 18
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "New Brunswick"
+    },
+    "career_site_events.event_city": {
+      "value": "Miramichi"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Smithers"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Kenora"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Lake Louise"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Texas"
+    },
+    "career_site_events.event_city": {
+      "value": "New Caney"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Kansas"
+    },
+    "career_site_events.event_city": {
+      "value": "Wichita"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Nigeria"
+    },
+    "career_site_events.event_state": {
+      "value": "Rivers State"
+    },
+    "career_site_events.event_city": {
+      "value": "Port Harcourt"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "High Level"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Hawaii"
+    },
+    "career_site_events.event_city": {
+      "value": "Kalāheo"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Georgia"
+    },
+    "career_site_events.event_city": {
+      "value": "Lawrenceville"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Saint-Calixte",
+      "filterable_value": "\"Saint-Calixte\""
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Stayner"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "L'Islet",
+      "filterable_value": "\"L'Islet\""
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Ohsweken"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Pakistan"
+    },
+    "career_site_events.event_state": {
+      "value": "Sindh"
+    },
+    "career_site_events.event_city": {
+      "value": "Karachi"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "California"
+    },
+    "career_site_events.event_city": {
+      "value": "Truckee"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Taiwan"
+    },
+    "career_site_events.event_state": {
+      "value": "Taoyuan"
+    },
+    "career_site_events.event_city": {
+      "value": "Taoyuan District"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Illinois"
+    },
+    "career_site_events.event_city": {
+      "value": "Naperville"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "New Jersey"
+    },
+    "career_site_events.event_city": {
+      "value": "Caldwell"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 8
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Massachusetts"
+    },
+    "career_site_events.event_city": {
+      "value": "Pittsfield"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United Arab Emirates"
+    },
+    "career_site_events.event_state": {
+      "value": "Sharjah"
+    },
+    "career_site_events.event_city": {
+      "value": "Sharjah"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Ghana"
+    },
+    "career_site_events.event_state": {
+      "value": "Greater Accra Region"
+    },
+    "career_site_events.event_city": {
+      "value": "Accra"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Tennessee"
+    },
+    "career_site_events.event_city": {
+      "value": "Nashville"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Ingersoll"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Madhya Pradesh"
+    },
+    "career_site_events.event_city": {
+      "value": "Itārsi"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 15
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Tamil Nadu"
+    },
+    "career_site_events.event_city": {
+      "value": "Tirupur"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Manitoba"
+    },
+    "career_site_events.event_city": {
+      "value": "New Bothwell"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Fernie"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Pointe-Claire",
+      "filterable_value": "\"Pointe-Claire\""
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Australia"
+    },
+    "career_site_events.event_state": {
+      "value": "Australian Capital Territory"
+    },
+    "career_site_events.event_city": {
+      "value": "Canberra"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 39
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Hawaii"
+    },
+    "career_site_events.event_city": {
+      "value": "Honolulu"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Repentigny"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Revelstoke"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Massachusetts"
+    },
+    "career_site_events.event_city": {
+      "value": "Sudbury"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "India"
+    },
+    "career_site_events.event_state": {
+      "value": "Uttarakhand"
+    },
+    "career_site_events.event_city": {
+      "value": "Dehradun"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 6
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Rodney"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Israel"
+    },
+    "career_site_events.event_state": {
+      "value": "Haifa"
+    },
+    "career_site_events.event_city": {
+      "value": "Haifa"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Westport"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 8
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "St. Marys"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Saskatchewan"
+    },
+    "career_site_events.event_city": {
+      "value": "Air Ronge"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Nova Scotia"
+    },
+    "career_site_events.event_city": {
+      "value": "Westville"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Edson"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "British Columbia"
+    },
+    "career_site_events.event_city": {
+      "value": "Sechelt"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Newfoundland and Labrador"
+    },
+    "career_site_events.event_city": {
+      "value": "Clarenville"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 3
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Deux-Montagnes",
+      "filterable_value": "\"Deux-Montagnes\""
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Spain"
+    },
+    "career_site_events.event_state": {
+      "value": "Catalonia"
+    },
+    "career_site_events.event_city": {
+      "value": "",
+      "filterable_value": "EMPTY"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "United States"
+    },
+    "career_site_events.event_state": {
+      "value": "Florida"
+    },
+    "career_site_events.event_city": {
+      "value": "Sarasota"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 5
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Prince Edward Island"
+    },
+    "career_site_events.event_city": {
+      "value": "Miscouche"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 7
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Manitoba"
+    },
+    "career_site_events.event_city": {
+      "value": "Kleefeld"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 7
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Alberta"
+    },
+    "career_site_events.event_city": {
+      "value": "Strathmore"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 4
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Quebec"
+    },
+    "career_site_events.event_city": {
+      "value": "Chambly"
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 2
+    }
+  },
+  {
+    "career_site_events.event_country": {
+      "value": "Canada"
+    },
+    "career_site_events.event_state": {
+      "value": "Ontario"
+    },
+    "career_site_events.event_city": {
+      "value": "Niagara-on-the-Lake",
+      "filterable_value": "\"Niagara-on-the-Lake\""
+    },
+    "career_site_events.unique_user": {
+      "value": 1
+    },
+    "career_site_events.session_count": {
+      "value": 1
     }
   }
 ]

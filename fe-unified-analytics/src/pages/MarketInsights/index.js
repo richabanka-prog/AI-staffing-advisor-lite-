@@ -85,6 +85,8 @@ const MarketInsights = () => {
     };
   }, [globalFilters, category, location]);
 
+  const { clientId, agencyId } = combinedFilters || {};
+
   const [
     {
       data: { data: categoriesList = [] } = {},
@@ -294,7 +296,7 @@ const MarketInsights = () => {
         )
       }
       {
-        (isCategoriesListLoading || isLocationsListLoading || !embedURL) && (
+        (isCategoriesListLoading || isLocationsListLoading || !embedUrl) && (
           <EmptyContainer>
             <Loader size="medium" />
           </EmptyContainer>

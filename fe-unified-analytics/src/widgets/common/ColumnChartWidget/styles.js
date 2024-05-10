@@ -3,6 +3,7 @@ import styled from "styled-components";
 export const ColumnChartWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 2rem;
   padding: 1.5rem;
   background: #FFFFFF;

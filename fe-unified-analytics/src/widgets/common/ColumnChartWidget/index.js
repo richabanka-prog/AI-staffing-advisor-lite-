@@ -11,15 +11,7 @@ import Chart from '../../../components/common/Chart';
 
 import { constructChartOptions } from './helpers';
 import Dropdown from '../../../components/common/Dropdown';
-
-const LOCATIONS = [
-  {
-    name: "Unique visitors"
-  },
-  {
-    name: "Mumbai"
-  }
-]
+import { useEffect } from 'react';
 
 const ColumnChartWidget = ({
   config,
@@ -29,8 +21,14 @@ const ColumnChartWidget = ({
   const [selection, setSelection] = useState(null)
 
   const chartOptions = useMemo(() => {
-    return constructChartOptions(data, config)
-  }, [data, config])
+    return constructChartOptions({ data, config, filter: selection })
+  }, [data, config, selection])
+
+  useEffect(() => {
+    if (!!config?.options?.length) {
+      setSelection(sel => sel || config?.options[0])
+    }
+  }, [config])
 
   return (
     <ColumnChartWidgetContainer>
@@ -41,9 +39,9 @@ const ColumnChartWidget = ({
         {
           !!config?.optionSelection && (
             <Dropdown
-              options={LOCATIONS}
-              idKey="name"
-              valueKey="name"
+              options={config?.options}
+              idKey="display"
+              valueKey="display"
               selected={selection}
               onChange={setSelection}
               customOptionsContainerStyle={{ width: "100%" }}

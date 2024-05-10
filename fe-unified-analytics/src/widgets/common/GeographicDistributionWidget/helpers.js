@@ -1,14 +1,11 @@
 import React from "react";
-import Highcharts from "highcharts";
-import HSMap from "highcharts/modules/map";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { isColorAxisRequired, formatUAData } from "../../../utils/helpers";
 import ChartTooltip from "../../../components/common/ChartTooltip";
-import JOVEO_COUNTRIES_LIST from "../../../constants/countriesList";
-import { CURRENCY_KEYS, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
-HSMap(Highcharts);
+import { isColorAxisRequired, formatUAData, getCurrencyKey } from "../../../utils/helpers";
+import JOVEO_COUNTRIES_LIST from "../../../constants/countriesList";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 const MIN_COLOR = "#E8E8E8";
 
@@ -120,53 +117,7 @@ export const constructDemographicChart = async (
 
   const colorAxisRequired = isColorAxisRequired(demographicData);
 
-  const currencyKey = (() => {
-    if (!data || data.length === 0) {
-      return CURRENCY_KEYS.DOLLAR;
-    }
-
-    const firstDataObj = data[0];
-
-    for (const key in firstDataObj) {
-      if (key.endsWith("currency") && firstDataObj[key].value) {
-        return firstDataObj[key].value;
-      }
-    }
-    return CURRENCY_KEYS.DOLLAR;
-  })();
-
-  const getColorAxisConfig = () => {
-    if (isNormalWidget) {
-      return {
-        align:
-          !config?.viewMore &&
-            !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.MOBILE
-            ? "center"
-            : !!uiConfig &&
-              !!uiConfig.width &&
-              uiConfig.width < DEVICE_SIZES_PX.MOBILE
-              ? "center"
-              : "left",
-        x: -22,
-      };
-    }
-    return {
-      align:
-        !config?.viewMore &&
-          !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? "center"
-          : !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.MOBILE &&
-            !!config?.viewMore
-            ? "center"
-            : "left",
-    };
-  };
+  const currencyKey = getCurrencyKey(data)
 
   return {
     chart: {
@@ -208,10 +159,6 @@ export const constructDemographicChart = async (
       text: "",
     },
 
-    accessibility: {
-      description: "Demo showing a spends per state",
-    },
-
     legend: {
       layout: "horizontal",
       borderWidth: 0,
@@ -219,7 +166,8 @@ export const constructDemographicChart = async (
       floating: true,
       verticalAlign: "bottom",
       y: 0,
-      ...getColorAxisConfig(),
+      align: "center",
+      x: -22,
     },
 
     tooltip: {

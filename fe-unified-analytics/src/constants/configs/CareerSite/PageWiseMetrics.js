@@ -6,35 +6,35 @@ export const PAGE_WISE_METRICS_CONFIG = {
   columns: [
     {
       title: "Page",
-      dataTargetKey: "hiring_funnel.metric",
+      dataTargetKey: "career_site_events.page_title",
       dataValueKey: "value",
     },
-    {
-      title: "CTR%",
-      dataTargetKey: "hiring_funnel.ctr",
-      dataValueKey: "value",
-      type: "percentage"
-    },
-    {
-      title: "Bounce rate",
-      dataTargetKey: "hiring_funnel.bounce",
-      dataValueKey: "value",
-      type: "percentage"
-    },
+    // {
+    //   title: "CTR%",
+    //   dataTargetKey: "hiring_funnel.ctr",
+    //   dataValueKey: "value",
+    //   type: "percentage"
+    // },
+    // {
+    //   title: "Bounce rate",
+    //   dataTargetKey: "hiring_funnel.bounce",
+    //   dataValueKey: "value",
+    //   type: "percentage"
+    // },
     {
       title: "Average time spent",
-      dataTargetKey: "hiring_funnel.avg_time",
-      dataValueKey: "value",
+      dataTargetKey: "career_site_events.session_duration",
+      dataValueKey: "rendered",
     },
     {
       title: "Unique vistors",
-      dataTargetKey: "hiring_funnel.unique",
+      dataTargetKey: "career_site_events.unique_user",
       dataValueKey: "value",
       type: "number"
     },
     {
       title: "Total vistors",
-      dataTargetKey: "hiring_funnel.total",
+      dataTargetKey: "career_site_events.total_event_count",
       dataValueKey: "value",
       type: "number"
     },
@@ -69,83 +69,95 @@ export const PAGE_WISE_METRICS_CONFIG = {
 
 export const PAGE_WISE_METRICS_DATA = [
   {
-    "hiring_funnel.metric": {
-      "value": "Customer Service Representative"
+    "career_site_events.event_month": {
+      "value": "2024-04",
     },
-    "hiring_funnel.ctr": {
-      "value": 23
+    "career_site_events.page_title": {
+      "value": "Sales Associate job in Charlottetown at SportChek"
     },
-    "hiring_funnel.bounce": {
-      "value": 4
+    "career_site_events.session_duration": {
+      "value": 0.000574411169,
+      "rendered": "0:00:50"
     },
-    "hiring_funnel.avg_time": {
-      "value": "3m : 24sec"
+    "career_site_events.unique_user": {
+      "value": 45
     },
-    "hiring_funnel.unique": {
-      "value": 34411
-    },
-    "hiring_funnel.total": {
-      "value": 43411
+    "career_site_events.total_event_count": {
+      "value": 88
     }
   },
   {
-    "hiring_funnel.metric": {
-      "value": "Job listing"
+    "career_site_events.event_month": {
+      "value": "2024-04",
     },
-    "hiring_funnel.ctr": {
-      "value": 23
+    "career_site_events.page_title": {
+      "value": "Mindfield Careers"
     },
-    "hiring_funnel.bounce": {
-      "value": 4
+    "career_site_events.session_duration": {
+      "value": 17.060506009845,
+      "rendered": "1:27:08"
     },
-    "hiring_funnel.avg_time": {
-      "value": "3m : 24sec"
+    "career_site_events.unique_user": {
+      "value": 706
     },
-    "hiring_funnel.unique": {
-      "value": 34411
-    },
-    "hiring_funnel.total": {
-      "value": 43411
+    "career_site_events.total_event_count": {
+      "value": 3488,
+      "rendered": "3,488"
     }
   },
   {
-    "hiring_funnel.metric": {
-      "value": "Job 4"
+    "career_site_events.event_month": {
+      "value": "2024-04",
     },
-    "hiring_funnel.ctr": {
+    "career_site_events.page_title": {
+      "value": "Automotive Parts Advisor job in Winnipeg at PartSource"
+    },
+    "career_site_events.session_duration": {
+      "value": 0.000780093483,
+      "rendered": "0:01:07"
+    },
+    "career_site_events.unique_user": {
       "value": 23
     },
-    "hiring_funnel.bounce": {
-      "value": 4
-    },
-    "hiring_funnel.avg_time": {
-      "value": "3m : 24sec"
-    },
-    "hiring_funnel.unique": {
-      "value": 34411
-    },
-    "hiring_funnel.total": {
-      "value": 43411
+    "career_site_events.total_event_count": {
+      "value": 52
     }
   },
   {
-    "hiring_funnel.metric": {
-      "value": "Job 5"
+    "career_site_events.event_month": {
+      "value": "2024-04",
     },
-    "hiring_funnel.ctr": {
-      "value": 23
+    "career_site_events.page_title": {
+      "value": "Sales Associate (Hard Goods - General) job in Saint John at SportChek | Mindfield Careers",
+      "filterable_value": "\"Sales Associate (Hard Goods - General) job in Saint John at SportChek | Mindfield Careers\""
     },
-    "hiring_funnel.bounce": {
-      "value": 4
+    "career_site_events.session_duration": {
+      "value": 0.000924652778,
+      "rendered": "0:01:20"
     },
-    "hiring_funnel.avg_time": {
-      "value": "3m : 24sec"
+    "career_site_events.unique_user": {
+      "value": 1
     },
-    "hiring_funnel.unique": {
-      "value": 34411
-    },
-    "hiring_funnel.total": {
-      "value": 43411
+    "career_site_events.total_event_count": {
+      "value": 1
     }
   },
+  {
+    "career_site_events.event_month": {
+      "value": "2024-04",
+    },
+    "career_site_events.page_title": {
+      "value": "Retail Associate job in Smiths Falls at Mindfield | Mindfield Careers"
+    },
+    "career_site_events.session_duration": {
+      "value": 0.003808287037,
+      "rendered": "0:05:29"
+    },
+    "career_site_events.unique_user": {
+      "value": 3
+    },
+    "career_site_events.total_event_count": {
+      "value": 5
+    }
+  }
 ]
