@@ -27,7 +27,12 @@ import {
 } from "../../constants/AppRoutes";
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 
-const Sidebar = ({ dashboardList, updateDashboard, dashboards }) => {
+const Sidebar = ({
+  dashboardList,
+  updateDashboard,
+  dashboards,
+  showMarketInsights,
+}) => {
   const location = useLocation();
   let [searchParams] = useSearchParams();
 
@@ -136,24 +141,26 @@ const Sidebar = ({ dashboardList, updateDashboard, dashboards }) => {
           onClick={() => {}}
         />
       </Link>
-      <NavButton
-        style={{
-          marginLeft: "0.8rem",
-          marginRight: "0.8rem",
-          cursor: "pointer",
-        }}
-        img="market-insights-inactive"
-        activeImg="market-insights-active"
-        title="Market insights"
-        className="marketing-insights"
-        active={location.pathname.includes(MARKET_INSIGHTS_ROUTE_IDENTIFIER)}
-        onClick={() =>
-          handleDashboardUpdate(
-            dashboards?.marketInsights?.id,
-            MARKET_INSIGHTS_ROUTE
-          )
-        }
-      />
+      {!!showMarketInsights && (
+        <NavButton
+          style={{
+            marginLeft: "0.8rem",
+            marginRight: "0.8rem",
+            cursor: "pointer",
+          }}
+          img="market-insights-inactive"
+          activeImg="market-insights-active"
+          title="Market insights"
+          className="marketing-insights"
+          active={location.pathname.includes(MARKET_INSIGHTS_ROUTE_IDENTIFIER)}
+          onClick={() =>
+            handleDashboardUpdate(
+              dashboards?.marketInsights?.id,
+              MARKET_INSIGHTS_ROUTE
+            )
+          }
+        />
+      )}
       {/* <Link
         to={{ pathname: CAREER_SITE_ROUTE, search: queryParams }}
         style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}

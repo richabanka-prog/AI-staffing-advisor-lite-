@@ -782,7 +782,7 @@ function MainApp() {
         filters={filters}
       />
       <Wrapper>
-        <Sidebar dashboardList={getWebViewDashboardList()} updateDashboard={handleUpdateDashboard} dashboards={dashboards} />
+        <Sidebar dashboardList={getWebViewDashboardList()} showMarketInsights={showMarketInsights} updateDashboard={handleUpdateDashboard} dashboards={dashboards} />
         <ContentContainer>
           <Routes>
             <Route path="/reports/*" element={<Reports
