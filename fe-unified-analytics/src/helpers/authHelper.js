@@ -69,6 +69,7 @@ export const cleanUp = () => {
   removeItemFromLocalStorage("refreshToken");
   removeItemFromLocalStorage(LOOKER_ACCESS_TOKEN);
   removeItemFromLocalStorage("identityProvider");
+  removeItemFromLocalStorage("showMarketInsights");
 };
 
 export const logoutFromUAApp = () => {

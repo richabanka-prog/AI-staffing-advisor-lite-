@@ -109,7 +109,7 @@ function MainApp() {
   const [isMixPanelInitialized, setIsMixPanelInitialized] = useState(false);
   const [isDefaultFilterApplied, toggleDefaultFilterApplied] = useState(false);
 
-  const showMarketInsights = localStorage.getItem('showMarketInsights')
+  const showMarketInsights = JSON.parse(localStorage.getItem('showMarketInsights') || "false")
 
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
@@ -796,7 +796,7 @@ function MainApp() {
               lookerFilter={lookerFilter}
               onAdvancedFilterChange={onAdvancedFilterChange}
             />} />
-           {showMarketInsights && <Route
+           {!!showMarketInsights && <Route
               path={MARKET_INSIGHTS_ROUTE}
               element={
                 <MarketInsights
