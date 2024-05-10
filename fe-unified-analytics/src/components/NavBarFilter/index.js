@@ -503,7 +503,12 @@ const NavBarFilter = ({
         entityDropdownOptions={entityDropdownOptions}
         breadCrumbText={selectionBreadcrumbMobile}
         searchValue={searchValue}
-        onSearchTextChange={setSearchValue}
+        onSearchTextChange={(val) => {
+          setSearchValue(val)
+          if (!!val) {
+            toggleSearching(true)
+          }
+        }}
         searchResults={searchResults}
         onSubmitAndCancel={(type) => handleSubmitAndCancel(toggleMobileFilter, type)}
         views={views}
