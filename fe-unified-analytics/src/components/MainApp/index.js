@@ -99,6 +99,7 @@ function MainApp() {
   const [entityCountData, setEntityCountData] = useState(null);
   const [timezone, setTimezone] = useState(null);
   const [showPublisherFilter, setShowPublisherFilter] = useState(true);
+  const [showMarketInsights, setShowMarketInsights] = useState(false);
   const [exchangeVisibility, setExchangeVisibility] = useState(EXCHANGE_VISIBILITY.NA);
   const [jobGroupDetails, setJobGroupDetails] = useState(null);
   const [isHamburgerMenuOpen, setIsHamburgerMenuOpen] = useState(false);
@@ -180,6 +181,7 @@ function MainApp() {
       setShowPublisherFilter(lookerEmbedData.showPublisherFilter);
       setExchangeVisibility(lookerEmbedData.exchangeVisibility);
       setAdditionalDashboards(lookerEmbedData.additionalDashboards);
+      setShowMarketInsights(lookerEmbedData.showMarketInsights);
     } catch (e) {
       console.log("Error in getting embedded url", e)
       throw new Error("Error in getting embedded url")
@@ -793,7 +795,7 @@ function MainApp() {
               lookerFilter={lookerFilter}
               onAdvancedFilterChange={onAdvancedFilterChange}
             />} />
-            <Route
+           {showMarketInsights && <Route
               path={MARKET_INSIGHTS_ROUTE}
               element={
                 <MarketInsights
@@ -806,7 +808,7 @@ function MainApp() {
                   embedURL={embedURL}
                 />
               }
-            />
+            />}
             {/* <Route path={CAREER_SITE_ROUTE} element={<CareerSite
               username={username}
               hierarchyData={hierarchyData}
