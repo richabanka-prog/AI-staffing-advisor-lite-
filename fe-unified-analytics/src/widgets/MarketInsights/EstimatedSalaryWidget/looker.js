@@ -38,7 +38,7 @@ looker.plugins.visualizations.add({
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <JobCompensationWidget config={ESTIMATED_SALARY_CONFIG} />,
+      <EstimatedSalaryWidget config={ESTIMATED_SALARY_CONFIG} />,
       this._textElement
     );
   },

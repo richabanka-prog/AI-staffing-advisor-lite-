@@ -3,26 +3,37 @@ import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import HCBellcurve from "highcharts/modules/histogram-bellcurve";
 
-import { EstimatedSalaryWidgetContainer, Header, Subtitle } from "./styles";
+import {
+  EstimatedSalaryWidgetContainer,
+  Header,
+  Label,
+  LegendContainer,
+  LegendItem,
+  Marker,
+} from "./styles";
 import Title from "../../../components/common/Title";
 import { formatNumberThousandSeparated } from "../../../utils/helpers";
 import { getChartDataOptions } from "./helpers";
 import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
+import EmptyText from "../../../components/common/EmptyText";
 
 HCBellcurve(Highcharts);
 
 const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
-  const dataToParse = data[0];
+  const dataToParse = data?.[0];
 
-  const category = "Trucking";
+  const category =
+    dataToParse?.[config?.locationTargetKey]?.[config?.locationValueKey] || "";
   const currency =
-    dataToParse[config.currencyTargetKey][config.currencyValueKey];
+    dataToParse?.[config?.currencyTargetKey]?.[config?.currencyValueKey];
   const lowMarketCompensation =
-    dataToParse[config.lowSalaryTargetKey][config.lowSalaryValueKey];
+    dataToParse?.[config?.lowSalaryTargetKey]?.[config?.lowSalaryValueKey];
   const medianMarketCompensation =
-    dataToParse[config.medianSalaryTargetKey][config.medianSalaryValueKey];
+    dataToParse?.[config?.medianSalaryTargetKey]?.[
+      config?.medianSalaryValueKey
+    ];
   const highMarketCompensation =
-    dataToParse[config.highSalaryTargetKey][config.highSalaryValueKey];
+    dataToParse?.[config?.highSalaryTargetKey]?.[config?.highSalaryValueKey];
   const SUBTITLE = (
     <p
       style={{
@@ -42,7 +53,7 @@ const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
         highMarketCompensation,
         CURRENCY_SIGN_TO_KEY_MAP[currency]
       )}{" "}
-      for <span style={{ fontWeight: 600 }}>{category}</span> job
+      for <span style={{ fontWeight: 600 }}>{category}</span> category
     </p>
   );
 
@@ -54,12 +65,41 @@ const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
   });
 
   return (
-    <EstimatedSalaryWidgetContainer>
+    <EstimatedSalaryWidgetContainer screenWidth={uiConfig?.width}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {SUBTITLE}
+        {!!dataToParse && SUBTITLE}
       </Header>
-      <HighchartsReact highcharts={Highcharts} options={chartDataOptions} />
+      {!!dataToParse && !!chartDataOptions ? (
+        <HighchartsReact
+          highcharts={Highcharts}
+          immutable
+          options={chartDataOptions}
+        />
+      ) : (
+        <EmptyText
+          text="No data available"
+          style={{
+            color: "var(--Plain-Gray-400, #9FA6B2)",
+            textAlign: "center",
+            fontSize: "0.9rem",
+            fontWeight: 500,
+            position: "absolute",
+            top: "50%",
+            width: "-webkit-fill-available",
+          }}
+        />
+      )}
+      {!!config.legends && !!dataToParse && (
+        <LegendContainer>
+          {config.legends.map((item, index) => (
+            <LegendItem key={index}>
+              <Marker color={item.color} />
+              <Label>{item.label}</Label>
+            </LegendItem>
+          ))}
+        </LegendContainer>
+      )}
     </EstimatedSalaryWidgetContainer>
   );
 };

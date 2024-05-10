@@ -6,7 +6,6 @@ export const SpendAndImpactWidgetContainer = styled.div`
   gap: 1.5rem;
   padding: 1.5rem;
   background: #FFFFFF;
-  border: 1px solid #E2E8F0;
   border-radius: 0.5rem;
   flex: 1;
 `

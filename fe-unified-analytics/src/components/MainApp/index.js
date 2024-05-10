@@ -107,7 +107,9 @@ function MainApp() {
   const [currentDashboardId, setCurrentDashboardId] = useState(null);
   const [viewMode, setViewMode] = useState("");
   const [isMixPanelInitialized, setIsMixPanelInitialized] = useState(false);
-  const [isDefaultFilterApplied, toggleDefaultFilterApplied] = useState(false)
+  const [isDefaultFilterApplied, toggleDefaultFilterApplied] = useState(false);
+
+  const showMarketInsights = JSON.parse(localStorage.getItem('showMarketInsights') || "false")
 
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
@@ -180,6 +182,7 @@ function MainApp() {
       setShowPublisherFilter(lookerEmbedData.showPublisherFilter);
       setExchangeVisibility(lookerEmbedData.exchangeVisibility);
       setAdditionalDashboards(lookerEmbedData.additionalDashboards);
+      localStorage.setItem('showMarketInsights', JSON.stringify(lookerEmbedData.showMarketInsights))
     } catch (e) {
       console.log("Error in getting embedded url", e)
       throw new Error("Error in getting embedded url")
@@ -368,7 +371,7 @@ function MainApp() {
       } finally {
       }
     }
-    if ((location.pathname !== prevLocation?.pathname) && (location.pathname === "/")) {
+    if ((location.pathname !== prevLocation?.pathname) && (location.pathname === "/" || location.pathname === MARKET_INSIGHTS_ROUTE)) {
       setEmbedURL("")
       fetchData()
     }
@@ -716,7 +719,7 @@ function MainApp() {
     return false;
   }, [dashboards, hierarchyData, isCurrentDashboardUADashboard, embedURL]);
 
-  const handleUpdateDashboard = (dashboardId) => {
+  const handleUpdateDashboard = (dashboardId, route) => {
     const params = new URLSearchParams(searchParams);
     params.set(LOOKER_FILTER_KEYS.DASHBOARD_ID, dashboardId);
     const isAdditional = additionalDashboards?.find(item => item?.id === dashboardId)
@@ -725,7 +728,7 @@ function MainApp() {
       params.delete(LOOKER_FILTER_KEYS.FILTER_ID)
     }
     navigate({
-      pathname: "/",
+      pathname: route,
       search: params.toString(),
     });
   };
@@ -762,8 +765,7 @@ function MainApp() {
       }
     }
   }
-  console.log({ viewMode })
-
+  
   return (
     <MainAppContainer>
       <NavBar
@@ -781,7 +783,7 @@ function MainApp() {
         filters={filters}
       />
       <Wrapper>
-        <Sidebar dashboardList={getWebViewDashboardList()} updateDashboard={handleUpdateDashboard} />
+        <Sidebar dashboardList={getWebViewDashboardList()} updateDashboard={handleUpdateDashboard} dashboards={dashboards} />
         <ContentContainer>
           <Routes>
             <Route path="/reports/*" element={<Reports
@@ -794,7 +796,7 @@ function MainApp() {
               lookerFilter={lookerFilter}
               onAdvancedFilterChange={onAdvancedFilterChange}
             />} />
-            {/* <Route
+           {!!showMarketInsights && <Route
               path={MARKET_INSIGHTS_ROUTE}
               element={
                 <MarketInsights
@@ -804,9 +806,10 @@ function MainApp() {
                   views={filters}
                   dashboards={dashboards}
                   lookerFilter={lookerFilter}
+                  embedURL={embedURL}
                 />
               }
-            /> */}
+            />}
             {/* <Route path={CAREER_SITE_ROUTE} element={<CareerSite
               username={username}
               hierarchyData={hierarchyData}

@@ -63,7 +63,6 @@ export const constructChart = (data) => {
         lineHeight: "24px",
       },
       labelFormatter: function () {
-        console.log(this);
         return `${this.name} (${this.y}%)`;
       },
       align: "center",

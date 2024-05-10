@@ -5,10 +5,26 @@ export const ESTIMATED_SALARY_DETAILS_CONFIG = {
   currencyValueKey: "value",
   lowSalaryTargetKey: "talent_neuron_compensation.salary_percentile25",
   lowSalaryValueKey: "value",
-  medianSalaryTargetKey: "talent_neuron_compensation.salary_percentile75",
+  medianSalaryTargetKey: "talent_neuron_compensation.salary_percentile50",
   medianSalaryValueKey: "value",
-  highSalaryTargetKey: "talent_neuron_compensation.salary_percentile50",
+  highSalaryTargetKey: "talent_neuron_compensation.salary_percentile75",
   highSalaryValueKey: "value",
+  locationTargetKey: "talent_neuron_compensation.talent_profile_label",
+  locationValueKey: "value",
+  legends: [
+    {
+      label: "Low",
+      color: "#CACDF0",
+    },
+    {
+      label: "Medium",
+      color: "#929AE3",
+    },
+    {
+      label: "High",
+      color: "#717BDD",
+    },
+  ],
 };
 
 export const ESTIMATED_SALARY_DETAILS_DATA = [

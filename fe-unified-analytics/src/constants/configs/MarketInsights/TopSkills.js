@@ -11,7 +11,6 @@ export const TOP_SKILLS_CONFIG = {
       title: "# of job postings",
       dataTargetKey: "talent_neuron_skill_ranking.total_demand",
       dataValueKey: "rendered",
-      // type: "number",
     },
   ],
 };
