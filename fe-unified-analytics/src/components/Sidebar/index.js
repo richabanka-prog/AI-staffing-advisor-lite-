@@ -31,13 +31,14 @@ const Sidebar = ({
   dashboardList,
   updateDashboard,
   dashboards,
-  showMarketInsights,
 }) => {
   const location = useLocation();
   let [searchParams] = useSearchParams();
 
   const [isHovered, setIsHovered] = useState(false);
   const wrapperRef = useRef(null);
+
+  const showMarketInsights = JSON.parse(localStorage.getItem('showMarketInsights')|| 'false')
 
   const queryParams = useMemo(() => {
     const { filterId, ...params } = Object.fromEntries([...searchParams]);

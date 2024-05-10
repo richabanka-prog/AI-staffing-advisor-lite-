@@ -99,7 +99,6 @@ function MainApp() {
   const [entityCountData, setEntityCountData] = useState(null);
   const [timezone, setTimezone] = useState(null);
   const [showPublisherFilter, setShowPublisherFilter] = useState(true);
-  const [showMarketInsights, setShowMarketInsights] = useState(false);
   const [exchangeVisibility, setExchangeVisibility] = useState(EXCHANGE_VISIBILITY.NA);
   const [jobGroupDetails, setJobGroupDetails] = useState(null);
   const [isHamburgerMenuOpen, setIsHamburgerMenuOpen] = useState(false);
@@ -108,7 +107,9 @@ function MainApp() {
   const [currentDashboardId, setCurrentDashboardId] = useState(null);
   const [viewMode, setViewMode] = useState("");
   const [isMixPanelInitialized, setIsMixPanelInitialized] = useState(false);
-  const [isDefaultFilterApplied, toggleDefaultFilterApplied] = useState(false)
+  const [isDefaultFilterApplied, toggleDefaultFilterApplied] = useState(false);
+
+  const showMarketInsights = localStorage.getItem('showMarketInsights')
 
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
@@ -181,7 +182,7 @@ function MainApp() {
       setShowPublisherFilter(lookerEmbedData.showPublisherFilter);
       setExchangeVisibility(lookerEmbedData.exchangeVisibility);
       setAdditionalDashboards(lookerEmbedData.additionalDashboards);
-      setShowMarketInsights(lookerEmbedData.showMarketInsights);
+      localStorage.setItem('showMarketInsights', JSON.stringify(lookerEmbedData.showMarketInsights))
     } catch (e) {
       console.log("Error in getting embedded url", e)
       throw new Error("Error in getting embedded url")
@@ -782,7 +783,7 @@ function MainApp() {
         filters={filters}
       />
       <Wrapper>
-        <Sidebar dashboardList={getWebViewDashboardList()} showMarketInsights={showMarketInsights} updateDashboard={handleUpdateDashboard} dashboards={dashboards} />
+        <Sidebar dashboardList={getWebViewDashboardList()} updateDashboard={handleUpdateDashboard} dashboards={dashboards} />
         <ContentContainer>
           <Routes>
             <Route path="/reports/*" element={<Reports
