@@ -10,7 +10,11 @@ export const getChartDataOptions = ({
   medianMarketCompensation,
   highMarketCompensation,
 }) => {
-  const data = [lowMarketCompensation, highMarketCompensation];
+  const data = [
+    lowMarketCompensation,
+    medianMarketCompensation,
+    highMarketCompensation,
+  ];
 
   return {
     chart: {

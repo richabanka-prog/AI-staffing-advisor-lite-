@@ -22,8 +22,6 @@ HCBellcurve(Highcharts);
 const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
   const dataToParse = data?.[0];
 
-  console.log("config.legends", config.legends);
-
   const category =
     dataToParse?.[config?.locationTargetKey]?.[config?.locationValueKey] || "";
   const currency =
@@ -92,7 +90,7 @@ const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
           }}
         />
       )}
-      {!!config.legends && (
+      {!!config.legends && !!dataToParse && (
         <LegendContainer>
           {config.legends.map((item, index) => (
             <LegendItem key={index}>
