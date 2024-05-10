@@ -11,21 +11,18 @@ export const ESTIMATED_SALARY_DETAILS_CONFIG = {
   highSalaryValueKey: "value",
   locationTargetKey: "talent_neuron_compensation.talent_profile_label",
   locationValueKey: "value",
-  colorAxis: [
+  legends: [
     {
       label: "Low",
-      align: "left",
-      bgColor: "#B8BDEB",
+      color: "#CACDF0",
     },
     {
       label: "Medium",
-      align: "center",
-      bgColor: "#6E78D9",
+      color: "#929AE3",
     },
     {
       label: "High",
-      align: "right",
-      bgColor: "#414ED1",
+      color: "#717BDD",
     },
   ],
 };

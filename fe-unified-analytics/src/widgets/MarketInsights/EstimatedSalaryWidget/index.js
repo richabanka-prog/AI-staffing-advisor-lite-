@@ -4,13 +4,12 @@ import HighchartsReact from "highcharts-react-official";
 import HCBellcurve from "highcharts/modules/histogram-bellcurve";
 
 import {
-  ColorAxisContainer,
-  ColorAxisItem,
   EstimatedSalaryWidgetContainer,
   Header,
   Label,
-  ColorAxisMainContainer,
-  ColorAxisLabelContainer,
+  LegendContainer,
+  LegendItem,
+  Marker,
 } from "./styles";
 import Title from "../../../components/common/Title";
 import { formatNumberThousandSeparated } from "../../../utils/helpers";
@@ -22,6 +21,8 @@ HCBellcurve(Highcharts);
 
 const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
   const dataToParse = data?.[0];
+
+  console.log("config.legends", config.legends);
 
   const category =
     dataToParse?.[config?.locationTargetKey]?.[config?.locationValueKey] || "";
@@ -91,21 +92,15 @@ const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
           }}
         />
       )}
-      {!!config.colorAxis && (
-        <ColorAxisMainContainer>
-          <ColorAxisLabelContainer>
-            {config.colorAxis.map((item, index) => (
-              <Label key={index} align={item.align}>
-                {item.label}
-              </Label>
-            ))}
-          </ColorAxisLabelContainer>
-          <ColorAxisContainer>
-            {config.colorAxis.map((item, index) => (
-              <ColorAxisItem key={index} bgColor={item.bgColor} />
-            ))}
-          </ColorAxisContainer>
-        </ColorAxisMainContainer>
+      {!!config.legends && (
+        <LegendContainer>
+          {config.legends.map((item, index) => (
+            <LegendItem key={index}>
+              <Marker color={item.color} />
+              <Label>{item.label}</Label>
+            </LegendItem>
+          ))}
+        </LegendContainer>
       )}
     </EstimatedSalaryWidgetContainer>
   );

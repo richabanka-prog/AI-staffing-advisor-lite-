@@ -18,32 +18,28 @@ export const Header = styled.div`
   gap: 0.5rem;
 `;
 
-export const ColorAxisContainer = styled.div`
+export const LegendItem = styled.div`
   display: flex;
-  justify-content: space-between;
-  gap: 0.1rem;
+  align-items: center;
+  gap: 0.75rem;
 `;
 
-export const ColorAxisItem = styled.div`
-  height: 1rem;
-  background-color: ${(props) => props.bgColor};
-  flex: 1;
+export const LegendContainer = styled.div`
+  display: flex;
+  gap: 1.25rem;
 `;
 
+export const Marker = styled.div`
+  background-color: ${(props) => props.color || "red"};
+  width: 0.9rem;
+  height: 0.5rem;
+  border-radius: 0.3rem;
+`;
 export const Label = styled.div`
-  text-align: ${(props) => props.align};
-  color: #4f4f4f;
-  font-size: 11px;
-  font-weight: 400;
+  color: var(--Plain-Gray-500, #6b7280);
   line-height: 20px;
-`;
-
-export const ColorAxisMainContainer = styled.div`
-  width: 12rem;
-  margin-left: 3rem;
-`;
-
-export const ColorAxisLabelContainer = styled.div`
-  display: flex;
-  justify-content: space-between;
+  color: #6b7280;
+  font-size: 0.9rem;
+  font-weight: 400;
+  white-space: nowrap;
 `;

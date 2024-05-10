@@ -55,13 +55,13 @@ export const parseData = (data, config) => {
         ] || "",
       description:
         !!dataToParse?.[config?.demandDifferenceTargetKey]?.[
-          config?.demandDifferenceValueKey
+          config?.demandDifferenceRenderedKey
         ] &&
-        `${Math.abs(
+        `${
           dataToParse?.[config?.demandDifferenceTargetKey]?.[
-            config?.demandDifferenceValueKey
+            config?.demandDifferenceRenderedKey
           ]
-        )} ${
+        } ${
           dataToParse?.[config?.demandDifferenceTargetKey]?.[
             config?.demandDifferenceValueKey
           ] > 0

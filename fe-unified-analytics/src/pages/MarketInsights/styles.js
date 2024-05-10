@@ -48,3 +48,10 @@ export const EmptyContainer = styled.div`
     color: #9fa6b2;
   }
 `;
+
+export const HeaderContainer = styled.div`
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  width: fit-content;
+`;

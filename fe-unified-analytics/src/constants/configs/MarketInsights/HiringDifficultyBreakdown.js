@@ -15,28 +15,29 @@ export const HIRING_DIFFICULTY_BREAKDOWN_CONFIG = {
   competitionIcon: "competition",
   competitiveConcentrationIcon: "competitiveConcentration",
   relativeSupplyDemandLabelTargetKey:
-    "talent_neuron_supply_demand_ratio.supply_demand_label",
+    "hiring_difficulty_breakdown.supply_demand_label",
   relativeSupplyDemandLabelValueKey: "value",
   relativeSupplyDemandRatioTargetKey:
-    "talent_neuron_supply_demand_ratio.supply_demand_ratio",
+    "hiring_difficulty_breakdown.supply_demand_ratio",
   relativeSupplyDemandRatioValueKey: "value",
   postingDurationLabelTargetKey:
-    "talent_neuron_posting_duration.posting_duration_label",
+    "hiring_difficulty_breakdown.posting_duration_label",
   postingDurationLabelValueKey: "value",
   postingDurationJobsLessThanTargetKey:
-    "talent_neuron_posting_duration.selected_position_ratio",
+    "hiring_difficulty_breakdown.selected_position_ratio",
   postingDurationJobsLessThanValueKey: "value",
   postingPositionLabelTargetKey:
-    "talent_neuron_posting_duration.selected_position_label",
+    "hiring_difficulty_breakdown.selected_position_label",
   postingPositionLabelValueKey: "value",
   supplyDemandCompetitionLabelTargetKey:
-    "talent_neuron_supply_demand_ratio.competition_label",
+    "hiring_difficulty_breakdown.competition_label",
   supplyDemandCompetitionLabelValueKey: "value",
   demandDifferenceTargetKey:
-    "talent_neuron_supply_demand_ratio.demand_difference",
+    "hiring_difficulty_breakdown.demand_difference",
   demandDifferenceValueKey: "value",
+  demandDifferenceRenderedKey: "rendered",
   competitionCategoryTargetKey:
-    "talent_neuron_competitive_concentration.competition_category",
+    "hiring_difficulty_breakdown.competition_category",
   competitionCategoryValueKey: "value",
   COMPETITION_CATEGORY_SUBTEXT_MAP,
 };

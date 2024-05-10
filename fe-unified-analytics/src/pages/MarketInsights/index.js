@@ -5,6 +5,7 @@ import {
   Title,
   FiltersContainer,
   EmptyContainer,
+  HeaderContainer,
 } from "./styles";
 
 import { useFetchCategoriesAndLocationsData } from "../../api/marketingInsights";
@@ -18,6 +19,7 @@ import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import Loader from "../../components/common/Loader";
+import PremiumFeature from "../../components/common/PremiumFeature";
 
 const PAGE_TITLE = "Market Insights";
 
@@ -79,31 +81,40 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
       data: { data: locationsList = [] } = {},
       isLoading: isLocationsListLoading,
     },
-  ] = useFetchCategoriesAndLocationsData({
-    agencyId: agencyId || "",
-    clientId: clientId || "",
-  });
+  ] = useFetchCategoriesAndLocationsData(
+    {
+      agencyId: agencyId || "",
+      clientId: clientId || "",
+    },
+    category
+  );
 
   useEffect(() => {
     if (!isCategoriesListLoading && categoriesList?.length) {
-      setCategory(categoriesList?.[0]?.[CATEGORY_ID]);
+      setCategory(`${categoriesList?.[0]?.[CATEGORY_ID]}`);
     }
   }, [isCategoriesListLoading, categoriesList]);
 
   useEffect(() => {
     if (!isLocationsListLoading && locationsList?.length) {
-      setLocation(locationsList?.[0]?.[LOCATION_ID]);
+      setLocation(`${locationsList?.[0]?.[LOCATION_ID]}`);
     }
   }, [isLocationsListLoading, locationsList]);
 
   return (
     <MarketInsightsContainer>
-      <Title>{PAGE_TITLE}</Title>
+      <HeaderContainer>
+        <Title>{PAGE_TITLE}</Title>
+        <PremiumFeature />
+      </HeaderContainer>
       <FiltersContainer>
         <MultiSelectDropdown
-          options={categoriesList?.filter(
-            (item) => !!item[CATEGORY_ID] && !!item[CATEGORY_LABEL]
-          )}
+          options={categoriesList
+            ?.map((item) => ({
+              [CATEGORY_ID]: `${item[CATEGORY_ID]}`,
+              [CATEGORY_LABEL]: `${item[CATEGORY_LABEL]}`,
+            }))
+            .filter((item) => !!item[CATEGORY_ID] && !!item[CATEGORY_LABEL])}
           selected={category}
           idKey={CATEGORY_ID}
           valueKey={CATEGORY_LABEL}
@@ -117,9 +128,12 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
           customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
         />
         <MultiSelectDropdown
-          options={locationsList.filter(
-            (item) => !!item[LOCATION_ID] && !!item[LOCATION_LABEL]
-          )}
+          options={locationsList
+            ?.map((item) => ({
+              [LOCATION_ID]: `${item[LOCATION_ID]}`,
+              [LOCATION_LABEL]: `${item[LOCATION_LABEL]}`,
+            }))
+            .filter((item) => !!item[LOCATION_ID] && !!item[LOCATION_LABEL])}
           idKey={LOCATION_ID}
           valueKey={LOCATION_LABEL}
           selected={location}
