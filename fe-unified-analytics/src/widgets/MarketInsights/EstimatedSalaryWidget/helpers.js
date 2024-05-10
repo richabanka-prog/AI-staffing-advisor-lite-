@@ -87,7 +87,9 @@ export const getChartDataOptions = ({
             suffix = "K";
           }
 
-          return currency + Math.trunc(value) + suffix;
+          const formattedValue = value.toFixed(2);
+
+          return currency + formattedValue + suffix;
         },
       },
     },

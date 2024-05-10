@@ -53,7 +53,7 @@ const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
         highMarketCompensation,
         CURRENCY_SIGN_TO_KEY_MAP[currency]
       )}{" "}
-      for <span style={{ fontWeight: 600 }}>{category}</span> job
+      for <span style={{ fontWeight: 600 }}>{category}</span> category
     </p>
   );
 

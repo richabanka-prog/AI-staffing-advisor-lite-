@@ -17,7 +17,7 @@ export const LabelContainer = styled.div`
     props.lastItem ? `2px solid ${props.color}` : "none"};
   left: ${(props) => props.left};
   width: ${(props) => props.width};
-  padding: 1rem 0.5rem 1rem 1rem;
+  padding: 1rem;
 
   ${(props) =>
     !!props.lastItem &&

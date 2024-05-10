@@ -34,6 +34,7 @@ const SimpleTableWidget = ({ config, data, uiConfig }) => {
             data={data}
             columns={columns}
             tableContainerStyle={{ maxHeight: "467px" }}
+            headerOptionsEnabled={false}
           />
         </TableContainer>
       ) : (
