@@ -23,7 +23,8 @@ const DataTable = ({
   className,
   headerOptionsEnabled = true,
   onPageCountChange,
-  onPinnedColumnsChange
+  onPinnedColumnsChange,
+  tableContainerStyle = {}
 }) => {
   const [columns, setColumns] = useState([])
   const [sorting, setSorting] = useState([])
@@ -130,7 +131,7 @@ const DataTable = ({
   }, [table.getPageCount()])
 
   return (
-    <TableContainer className={className || ""}>
+    <TableContainer className={className || ""} style={tableContainerStyle}>
       <table
         {...{
           style: {

@@ -42,8 +42,6 @@ const TITLE_STYLE = {
 const AtRisk = ({ data, config, uiConfig }) => {
   const [selection, setSelection] = useState(null);
 
-  console.log("data", data, config);
-
   return (
     <AtRiskContainer>
       <HeaderContainer>

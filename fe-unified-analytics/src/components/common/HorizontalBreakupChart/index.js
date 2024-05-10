@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 import {
   HorizontalBreakupChartContainer,
@@ -9,42 +9,86 @@ import {
   ProgressBarContainer,
   LabelContainer,
   ValueText,
-  Label
-} from "./styles"
+  Label,
+  CardContainer,
+} from "./styles";
 
-import { parseData, parseScale } from './helpers';
+import { parseData, parseScale } from "./helpers";
+import CardWithDownArrow from "../CardWithDownArrow";
 
 const HorizontalBreakupChart = ({
   breakup = [],
   colors,
   legends,
-  scale
+  scale = [],
+  showCard = false,
+  horizontalBreakupChartContainerStyle = {},
+  textColors = null,
 }) => {
-  const data = parseData(breakup, scale, colors)
-  const scales = parseScale(scale, colors)
+  const data = parseData(breakup, scale, colors);
+  const scales = parseScale(scale, colors);
 
   return (
-    <HorizontalBreakupChartContainer>
-      {
-        !!data?.length && data.map((item, index) => (
-          <LabelContainer color={item.color} left={item.left} key={index} width={item.width}>
-            <ValueText>{item.value}</ValueText>
-            <Label>{item.label}</Label>
+    <HorizontalBreakupChartContainer
+      style={horizontalBreakupChartContainerStyle}
+    >
+      {!showCard &&
+        !!data?.length &&
+        data.map((item, index) => (
+          <LabelContainer
+            color={item.color}
+            left={item.left}
+            lastItem={data.length > 1 && index === data.length - 1}
+            key={index}
+            width={item.width}
+          >
+            <ValueText lastItem={data.length > 1 && index === data.length - 1}>
+              {item.value}
+            </ValueText>
+            <Label lastItem={data.length > 1 && index === data.length - 1}>
+              {item.label}
+            </Label>
           </LabelContainer>
-        ))
-      }
+        ))}
+      {!!showCard && !!data?.length && (
+        <CardContainer>
+          {data.map((item, index) =>
+            item.label ? (
+              <CardWithDownArrow
+                data={item}
+                textColor={!!textColors?.length && textColors[index]}
+              />
+            ) : (
+              <div style={{ width: item.width }} />
+            )
+          )}
+        </CardContainer>
+      )}
       <ProgressBarContainer>
         <BaseBar />
-        {
-          !!scales?.length && scales.map(item => (
-            <Progress left={item.left} width={item.width} color={item.color} />
-          ))
-        }
-        {
-          (!scales?.length && !!data?.length) && data.map(item => (
-            <Progress left={item.left} width={item.width} color={item.color} />
-          ))
-        }
+        {!!scales?.length &&
+          scales.map((item, index) => (
+            <Progress
+              firstItem={index === 0}
+              left={item.left}
+              width={item.width}
+              color={item.color}
+              marginLeft={index}
+              lastItem={index === scales.length - 1}
+            />
+          ))}
+        {!scales?.length &&
+          !!data?.length &&
+          data.map((item, index) => (
+            <Progress
+              firstItem={index === 0}
+              left={item.left}
+              width={item.width}
+              color={item.color}
+              marginLeft={index}
+              lastItem={index === data.length - 1}
+            />
+          ))}
       </ProgressBarContainer>
       <ScaleContainer>
         <ScaleText>{legends?.[0] || ""}</ScaleText>
@@ -52,6 +96,6 @@ const HorizontalBreakupChart = ({
       </ScaleContainer>
     </HorizontalBreakupChartContainer>
   );
-}
+};
 
 export default HorizontalBreakupChart;

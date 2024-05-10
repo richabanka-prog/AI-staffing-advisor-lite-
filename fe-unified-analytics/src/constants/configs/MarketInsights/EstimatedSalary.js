@@ -1,6 +1,6 @@
 export const ESTIMATED_SALARY_CONFIG = {
   title: "Estimated Salary",
-  icon: "demand",
+  icon: "estimatedSalary",
   currencyRequired: true,
   additionalText: "Median Salary",
   statTargetKey: "talent_neuron_compensation.salary_percentile50",

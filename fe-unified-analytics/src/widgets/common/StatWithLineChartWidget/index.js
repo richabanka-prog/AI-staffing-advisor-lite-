@@ -14,9 +14,12 @@ import Chart from "../../../components/common/Chart";
 import Title from "../../../components/common/Title";
 
 import { constructChart } from "./helpers";
+import { formatNumberThousandSeparated } from "../../../utils/helpers";
+import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
+import EmptyText from "../../../components/common/EmptyText";
 
 const StatWithLineChartWidget = ({ data, config, uiConfig }) => {
-  const getCurrencyKey = () => {
+  const getCurrencySign = () => {
     if (!data || data.length == 0) {
       return "";
     }
@@ -24,7 +27,7 @@ const StatWithLineChartWidget = ({ data, config, uiConfig }) => {
   };
 
   const chartOptions = useMemo(() => {
-    return constructChart(data, config, getCurrencyKey());
+    return constructChart(data, config, getCurrencySign());
   }, [data, config]);
 
   const stat = (() => {
@@ -33,24 +36,43 @@ const StatWithLineChartWidget = ({ data, config, uiConfig }) => {
   })();
 
   return (
-    <StatWithLineChartWidgetContainer>
+    <StatWithLineChartWidgetContainer screenWidth={uiConfig?.width}>
       <Header>
         <Title text={config?.title || ""} />
       </Header>
-      <ContentContainer>
-        <StatsContainer>
-          <Icon name={config.icon} alt={config.icon} />
-          <StatText>
-            {config.currencyRequired ? getCurrencyKey() : ""}
-            {stat}
-            <br />
-            {config.additionalText ? config.additionalText : ""}
-          </StatText>
-        </StatsContainer>
-        <ChartContainer>
-          {!!chartOptions && <Chart options={chartOptions} />}
-        </ChartContainer>
-      </ContentContainer>
+      {!!data?.length ? (
+        <ContentContainer>
+          <StatsContainer>
+            {config && <Icon name={config?.icon} alt={config?.icon} />}
+            <StatText>
+              {config?.currencyRequired
+                ? formatNumberThousandSeparated(
+                    stat,
+                    CURRENCY_SIGN_TO_KEY_MAP[getCurrencySign()]
+                  )
+                : stat}
+              <br />
+              {config?.additionalText ? config.additionalText : ""}
+            </StatText>
+          </StatsContainer>
+          <ChartContainer>
+            {!!chartOptions && <Chart options={chartOptions} />}
+          </ChartContainer>
+        </ContentContainer>
+      ) : (
+        <EmptyText
+          text="No data available"
+          style={{
+            color: "var(--Plain-Gray-400, #9FA6B2)",
+            textAlign: "center",
+            fontSize: "0.9rem",
+            fontWeight: 500,
+            position: "absolute",
+            top: "50%",
+            width: "-webkit-fill-available",
+          }}
+        />
+      )}
     </StatWithLineChartWidgetContainer>
   );
 };

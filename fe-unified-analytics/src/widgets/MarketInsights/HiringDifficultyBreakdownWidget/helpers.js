@@ -1,77 +1,90 @@
+const titleCase = (text) => {
+  if (!text) {
+    return "";
+  }
+  return text
+    .toLowerCase()
+    .replace(/(^|\s)\S/g, (firstLetter) => firstLetter.toUpperCase());
+};
+
 export const parseData = (data, config) => {
   if (!data?.length || !config) return null;
 
-  const dataToParse = data[0];
+  const dataToParse = data?.[0];
+
+  if (!dataToParse) {
+    return null;
+  }
 
   return [
     {
       title: "Relative supply",
       value:
-        dataToParse[config.relativeSupplyDemandLabelTargetKey][
-          config.relativeSupplyDemandLabelValueKey
-        ],
+        dataToParse?.[config?.relativeSupplyDemandLabelTargetKey]?.[
+          config?.relativeSupplyDemandLabelValueKey
+        ] || "",
       description: `${
-        dataToParse[config.relativeSupplyDemandRatioTargetKey][
-          config.relativeSupplyDemandRatioValueKey
-        ]
-      } candidate per opening`,
-      icon: config?.icon || "",
+        dataToParse?.[config?.relativeSupplyDemandRatioTargetKey]?.[
+          config?.relativeSupplyDemandRatioValueKey
+        ] || ""
+      } candidate(s) per opening`,
+      icon: config?.relativeSupplyIcon || "",
     },
     {
       title: "Typical posting duration",
       value:
-        dataToParse[config.postingDurationLabelTargetKey][
-          config.postingDurationLabelValueKey
-        ],
+        dataToParse?.[config?.postingDurationLabelTargetKey]?.[
+          config?.postingDurationLabelValueKey
+        ] || "",
       description: `${
-        dataToParse[config.postingDurationLabelTargetKey][
-          config.postingDurationLabelValueKey
-        ]
-      }% jobs are ${
-        config.POSTING_DURATION_LABEL_TEXT_MAP[
-          dataToParse[config.postingPositionLabelTargetKey][
-            config.postingPositionLabelValueKey
-          ]
-        ]
+        dataToParse?.[config?.postingDurationJobsLessThanTargetKey]?.[
+          config?.postingDurationJobsLessThanValueKey
+        ] || ""
+      }% of the jobs are filled in ${
+        dataToParse?.[config?.postingPositionLabelTargetKey]?.[
+          config?.postingPositionLabelValueKey
+        ] || ""
       }`,
-      icon: config?.icon || "",
+      icon: config?.postingDurationIcon || "",
     },
     {
       title: "Your competition",
       value:
-        dataToParse[config.supplyDemandCompetitionLabelTargetKey][
-          config.supplyDemandCompetitionLabelValueKey
-        ],
+        dataToParse?.[config?.supplyDemandCompetitionLabelTargetKey]?.[
+          config?.supplyDemandCompetitionLabelValueKey
+        ] || "",
       description:
-        !!dataToParse?.[config.demandDifferenceTargetKey]?.[
-          config.demandDifferenceValueKey
+        !!dataToParse?.[config?.demandDifferenceTargetKey]?.[
+          config?.demandDifferenceRenderedKey
         ] &&
-        `${Math.abs(
-          dataToParse[config.demandDifferenceTargetKey][
-            config.demandDifferenceValueKey
+        `${
+          dataToParse?.[config?.demandDifferenceTargetKey]?.[
+            config?.demandDifferenceRenderedKey
           ]
-        )} ${
-          dataToParse[config.demandDifferenceTargetKey][
-            config.demandDifferenceValueKey
+        } ${
+          dataToParse?.[config?.demandDifferenceTargetKey]?.[
+            config?.demandDifferenceValueKey
           ] > 0
             ? "higher"
             : "lower"
         }`,
-      icon: config?.icon || "",
+      icon: config?.competitionIcon || "",
     },
     {
       title: "Competitive concentration",
       value:
-        dataToParse[config.competitionCategoryTargetKey][
-          config.competitionCategoryValueKey
-        ],
+        dataToParse?.[config?.competitionCategoryTargetKey]?.[
+          config?.competitionCategoryValueKey
+        ] || "",
       description:
-        config.COMPETITION_CATEGORY_SUBTEXT_MAP[
-          dataToParse[config.competitionCategoryTargetKey][
-            config.competitionCategoryValueKey
-          ]
-        ],
-      icon: config?.icon || "",
+        config?.COMPETITION_CATEGORY_SUBTEXT_MAP?.[
+          titleCase(
+            dataToParse?.[config?.competitionCategoryTargetKey]?.[
+              config?.competitionCategoryValueKey
+            ]
+          )
+        ] || "",
+      icon: config?.competitiveConcentrationIcon || "",
     },
   ];
 };

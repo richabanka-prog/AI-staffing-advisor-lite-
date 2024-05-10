@@ -1,188 +1,166 @@
-import React, { useState } from "react";
-
-import { MarketInsightsContainer, Title, FiltersContainer } from "./styles";
-
-import Dropdown from "../../components/common/Dropdown";
-import TableWidget from "../../widgets/common/SimpleTableWidget";
-import PieChartWithLegendsWidget from "../../widgets/common/PiechartWithLegendsWidget";
-import StatWithLineChartWidget from "../../widgets/common/StatWithLineChartWidget";
-import SupplyDemandWidget from "../../widgets/MarketInsights/SupplyDemandWidget";
-import BreakupChartWidget from "../../widgets/common/BreakupChartWidget";
-import HiringDifficultyWidget from "../../widgets/MarketInsights/HiringDifficultyWidget";
-import EstimatedSalaryWidget from "../../widgets/MarketInsights/EstimatedSalaryWidget";
-import StatListWithIconWidget from "../../widgets/common/StatListWithIconWidget";
+import React, { useEffect, useMemo, useState } from "react";
 
 import {
-  HIRING_DIFFICULTY_CONFIG,
-  HIRING_DIFFICULTY_DATA,
-} from "../../constants/configs/MarketInsights/HiringDifficulty";
+  MarketInsightsContainer,
+  Title,
+  FiltersContainer,
+  EmptyContainer,
+  HeaderContainer,
+} from "./styles";
+
+import { useFetchCategoriesAndLocationsData } from "../../api/marketingInsights";
 import {
-  SUPPLY_DEMAND_DATA,
-  SUPPY_DEMAND_CONFIG,
-} from "../../constants/configs/MarketInsights/SupplyDemand";
-import {
-  ESTIMATED_SALARY_CONFIG,
-  ESTIMATED_SALARY_DATA,
-} from "../../constants/configs/MarketInsights/EstimatedSalary";
-import {
-  HIRING_DIFFICULTY_BREAKDOWN_CONFIG,
-  HIRING_DIFFICULTY_BREAKDOWN_DATA,
-} from "../../constants/configs/MarketInsights/HiringDifficultyBreakdown";
-import {
-  POSTING_DURATION_BREAKDOWN_CONFIG,
-  POSTING_DURATION_BREAKDOWN_DATA,
-} from "../../constants/configs/MarketInsights/PostingDurationBreakdown";
-import {
-  ESTIMATED_SALARY_DETAILS_CONFIG,
-  ESTIMATED_SALARY_DETAILS_DATA,
-} from "../../constants/configs/MarketInsights/EstimatedSalaryDetails";
-import {
-  GENDER_DIVERSITY_CONFIG,
-  GENDER_DIVERSITY_DATA,
-} from "../../constants/configs/MarketInsights/GenderDiversity";
-import {
-  ETHNIC_DIVERSITY_CONFIG,
-  ETHNIC_DIVERSITY_DATA,
-} from "../../constants/configs/MarketInsights/EthnicDiversity";
-import {
-  TOP_EMPLOYERS_CONFIG,
-  TOP_EMPLOYERS_DATA,
-} from "../../constants/configs/MarketInsights/TopEmployers";
-import {
-  TOP_TITLES_CONFIG,
-  TOP_TITLES_DATA,
-} from "../../constants/configs/MarketInsights/TopTitles";
-import {
-  TOP_SKILLS_CONFIG,
-  TOP_SKILLS_DATA,
-} from "../../constants/configs/MarketInsights/TopSkills";
-import HiringDifficultyBreakdownWidget from "../../widgets/MarketInsights/HiringDifficultyBreakdownWidget";
-import {
-  useFetchCategoriesAndLocationsData,
-} from "../../api/marketingInsights";
-import { buildMetricPayload } from "./apiHelpers";
-import { CATEGORY_ID, CATEGORY_LABEL, LOCATION_ID, LOCATION_LABEL } from "./constants";
+  CATEGORY_ID,
+  CATEGORY_LABEL,
+  LOCATION_ID,
+  LOCATION_LABEL,
+} from "./constants";
+import EmbeddedDashboard from "../../components/EmbeddedDashboard";
+import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import Loader from "../../components/common/Loader";
+import PremiumFeature from "../../components/common/PremiumFeature";
 
 const PAGE_TITLE = "Market Insights";
 
-const CATEGORIES = [
-  {
-    name: "Tracking",
-  },
-  {
-    name: "Driving",
-  },
-];
+const MULTISELECT_DROPDOWN_MENU_STYLE = {
+  marginTop: "0",
+  zIndex: "3",
+};
 
-const LOCATIONS = [
-  {
-    name: "San Francisco",
-  },
-  {
-    name: "Mumbai",
-  },
-];
+const MULTISELECT_OPTIONS_CONTAINER_STYLE = {
+  maxHeight: "10rem",
+};
 
-const dropdownFormatter = (key, value) => (
+const MULTISELECT_DROPDOWN_BUTTON_STYLE = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: "1rem",
+  backgroundColor: "#ffffff",
+  padding: "0.5rem 1rem",
+  border: "1px solid rgba(0, 0, 0, 0.12)",
+  borderRadius: "0.3rem",
+  color: "#374151",
+  fontSize: "0.9rem",
+  fontWeight: "500",
+  cursor: "pointer",
+  maxWidth: "20rem",
+};
+
+const dropdownFormatter = (key, selectedOptionLabel) => (
   <>
     <strong>{`${key}`} :&nbsp;</strong>
-    <span>{value}</span>
+    <span>{selectedOptionLabel || ""}</span>
   </>
 );
 
-const MarketInsights = ({
-  username,
-  hierarchyData,
-  viewMode,
-  views,
-  dashboards,
-  lookerFilter,
-}) => {
-  const [category, setCategory] = useState(null);
-  const [location, setLocation] = useState(null);
+const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
+  const [category, setCategory] = useState("");
+  const [location, setLocation] = useState("");
 
-  const [{
-    data: { data: categoriesList = [] } = {},
-    isLoading: isCategoriesListLoading,
-  },{
-    data: { data: locationsList = [] } = {},
-    isLoading: isLocationsListLoading,
-  } ] = useFetchCategoriesAndLocationsData(lookerFilter);
+  const {
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+  } = lookerFilter || {};
+
+  const combinedFilters = useMemo(() => {
+    return {
+      ...lookerFilter,
+      ...(category && { category }),
+      ...(location && { location }),
+    };
+  }, [lookerFilter, category, location]);
+
+  const [
+    {
+      data: { data: categoriesList = [] } = {},
+      isLoading: isCategoriesListLoading,
+    },
+    {
+      data: { data: locationsList = [] } = {},
+      isLoading: isLocationsListLoading,
+    },
+  ] = useFetchCategoriesAndLocationsData(
+    {
+      agencyId: agencyId || "",
+      clientId: clientId || "",
+    },
+    category
+  );
+
+  useEffect(() => {
+    if (!isCategoriesListLoading && categoriesList?.length) {
+      setCategory(`${categoriesList?.[0]?.[CATEGORY_ID]}`);
+    }
+  }, [isCategoriesListLoading, categoriesList]);
+
+  useEffect(() => {
+    if (!isLocationsListLoading && locationsList?.length) {
+      setLocation(`${locationsList?.[0]?.[LOCATION_ID]}`);
+    }
+  }, [isLocationsListLoading, locationsList]);
 
   return (
     <MarketInsightsContainer>
-      <Title>{PAGE_TITLE}</Title>
+      <HeaderContainer>
+        <Title>{PAGE_TITLE}</Title>
+        <PremiumFeature />
+      </HeaderContainer>
       <FiltersContainer>
-        <Dropdown
-          options={categoriesList}
+        <MultiSelectDropdown
+          options={categoriesList
+            ?.map((item) => ({
+              [CATEGORY_ID]: `${item[CATEGORY_ID]}`,
+              [CATEGORY_LABEL]: `${item[CATEGORY_LABEL]}`,
+            }))
+            .filter((item) => !!item[CATEGORY_ID] && !!item[CATEGORY_LABEL])}
+          selected={category}
           idKey={CATEGORY_ID}
           valueKey={CATEGORY_LABEL}
-          selected={category}
           onChange={setCategory}
-          displayFormatter={(value) => dropdownFormatter("Category", value)}
-          customOptionsContainerStyle={{ width: "100%" }}
+          title="Category"
+          displayFormatterHtml={(selectedOption) =>
+            dropdownFormatter("Category", selectedOption?.[CATEGORY_LABEL])
+          }
+          dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
+          dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
+          customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
         />
-        <Dropdown
-          options={locationsList}
+        <MultiSelectDropdown
+          options={locationsList
+            ?.map((item) => ({
+              [LOCATION_ID]: `${item[LOCATION_ID]}`,
+              [LOCATION_LABEL]: `${item[LOCATION_LABEL]}`,
+            }))
+            .filter((item) => !!item[LOCATION_ID] && !!item[LOCATION_LABEL])}
           idKey={LOCATION_ID}
           valueKey={LOCATION_LABEL}
           selected={location}
           onChange={setLocation}
-          displayFormatter={(value) => dropdownFormatter("Location", value)}
-          customOptionsContainerStyle={{ width: "100%" }}
+          title="Location"
+          displayFormatterHtml={(selectedOption) =>
+            dropdownFormatter("Location", selectedOption?.[LOCATION_LABEL])
+          }
+          dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
+          dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
+          customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
         />
       </FiltersContainer>
-      <div style={{ display: "flex", gap: "1rem" }}>
-        <div style={{ flex: 1, display: "flex" }}>
-          <HiringDifficultyWidget
-            data={HIRING_DIFFICULTY_DATA}
-            config={HIRING_DIFFICULTY_CONFIG}
-          />
-        </div>
-        <div style={{ flex: 3.5, display: "flex" }}>
-          <SupplyDemandWidget
-            data={SUPPLY_DEMAND_DATA}
-            config={SUPPY_DEMAND_CONFIG}
-          />
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-          <StatWithLineChartWidget
-            data={ESTIMATED_SALARY_DATA}
-            config={ESTIMATED_SALARY_CONFIG}
-          />
-        </div>
-      </div>
-      <div style={{ display: "flex", gap: "1rem" }}>
-        <HiringDifficultyBreakdownWidget
-          data={HIRING_DIFFICULTY_BREAKDOWN_DATA}
-          config={HIRING_DIFFICULTY_BREAKDOWN_CONFIG}
+
+      {!!embedURL && !!categoriesList?.length && !!locationsList?.length && (
+        <EmbeddedDashboard
+          dashboardId={dashboards?.marketInsights?.id}
+          embedURL={embedURL}
+          lookerFilter={lookerFilter}
+          localWidgetFilters={combinedFilters}
         />
-      </div>
-      <div style={{ display: "flex", gap: "1rem" }}>
-        <PieChartWithLegendsWidget
-          data={POSTING_DURATION_BREAKDOWN_DATA}
-          config={POSTING_DURATION_BREAKDOWN_CONFIG}
-        />
-        <EstimatedSalaryWidget
-          data={ESTIMATED_SALARY_DETAILS_DATA}
-          config={ESTIMATED_SALARY_DETAILS_CONFIG}
-        />
-      </div>
-      <div style={{ display: "flex", gap: "1rem" }}>
-        <BreakupChartWidget
-          data={GENDER_DIVERSITY_DATA}
-          config={GENDER_DIVERSITY_CONFIG}
-        />
-        <BreakupChartWidget
-          data={ETHNIC_DIVERSITY_DATA}
-          config={ETHNIC_DIVERSITY_CONFIG}
-        />
-      </div>
-      <div style={{ display: "flex", gap: "1rem" }}>
-        <TableWidget data={TOP_EMPLOYERS_DATA} config={TOP_EMPLOYERS_CONFIG} />
-        <TableWidget data={TOP_TITLES_DATA} config={TOP_TITLES_CONFIG} />
-        <TableWidget data={TOP_SKILLS_DATA} config={TOP_SKILLS_CONFIG} />
-      </div>
+      )}
+      {(isCategoriesListLoading || isLocationsListLoading || !embedURL) && (
+        <EmptyContainer>
+          <Loader size="medium" />
+        </EmptyContainer>
+      )}
     </MarketInsightsContainer>
   );
 };

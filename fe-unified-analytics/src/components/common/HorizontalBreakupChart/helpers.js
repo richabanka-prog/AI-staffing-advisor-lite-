@@ -11,7 +11,7 @@ export const parseData = (data, scale, colors) => {
           ? `${Number(item.value)}`
           : `${Number(item.value)}%`,
         color: colors[index],
-        width: `${item.value}%`,
+        width: `${!!scale?.[index] ? scale[index] : item.value}%`,
         left: `${prevLeft}%`,
       };
       breakup.push(entry);
@@ -30,6 +30,10 @@ export const parseData = (data, scale, colors) => {
 };
 
 export const parseScale = (scale, colors) => {
+  if (!scale) {
+    return null;
+  }
+
   const scales = [];
   let prevLeft = 0;
   scale?.forEach((item, index) => {

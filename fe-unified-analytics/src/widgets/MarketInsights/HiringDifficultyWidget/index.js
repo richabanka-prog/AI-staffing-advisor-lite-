@@ -5,6 +5,7 @@ import { HiringDifficultyWidgetContainer, Header, Description } from "./styles";
 import Title from "../../../components/common/Title";
 import HorizontalBreakupChart from "../../../components/common/HorizontalBreakupChart";
 import { getHiringDifficultyScoreBreakup } from "./helpers";
+import EmptyText from "../../../components/common/EmptyText";
 
 const HiringDifficultyWidget = ({ data, config, uiConfig }) => {
   const hiringDifficultyScoreBreakup = getHiringDifficultyScoreBreakup(
@@ -13,24 +14,45 @@ const HiringDifficultyWidget = ({ data, config, uiConfig }) => {
   );
 
   const supplyDemandRatio =
-    data?.[0]?.[config.supplyDemandRatioTargetKey][
-      config.supplyDemandRatioValueKey
+    data?.[0]?.[config?.supplyDemandRatioTargetKey]?.[
+      config?.supplyDemandRatioValueKey
     ];
 
-  const DESC = `${supplyDemandRatio} Candidate per openings makes it hard to hire in the san Francisco location.`;
+  const DESC = `There are approximately ${supplyDemandRatio} candidate(s) per opening in the ${
+    data?.[0]?.[config?.hiringDifficultyLocationLabelTargetKey]?.[
+      config?.hiringDifficultyLocationLabelValueKey
+    ] || ""
+  } area`;
 
   return (
-    <HiringDifficultyWidgetContainer>
+    <HiringDifficultyWidgetContainer screenWidth={uiConfig?.width}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      <HorizontalBreakupChart
-        breakup={hiringDifficultyScoreBreakup}
-        colors={config.colors}
-        legends={config.legends}
-        scale={config.scale}
-      />
-      <Description>{DESC}</Description>
+      {!!data?.length ? (
+        <HorizontalBreakupChart
+          breakup={hiringDifficultyScoreBreakup}
+          colors={config?.colors}
+          legends={config?.legends}
+          scale={config?.scale}
+          showCard={true}
+          textColors={config?.textColors}
+        />
+      ) : (
+        <EmptyText
+          text="No data available"
+          style={{
+            color: "var(--Plain-Gray-400, #9FA6B2)",
+            textAlign: "center",
+            fontSize: "0.9rem",
+            fontWeight: 500,
+            position: "absolute",
+            top: "50%",
+            width: "-webkit-fill-available",
+          }}
+        />
+      )}
+      {!!data?.length && supplyDemandRatio && <Description>{DESC}</Description>}
     </HiringDifficultyWidgetContainer>
   );
 };

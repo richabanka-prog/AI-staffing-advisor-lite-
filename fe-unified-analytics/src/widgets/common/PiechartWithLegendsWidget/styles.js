@@ -4,44 +4,40 @@ export const PieChartWithLegendsWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  padding: 1.5rem;
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
+  padding: 0.75rem 1.5rem;
+  background: #ffffff;
   border-radius: 0.5rem;
   flex: 1;
-`
-export const Header = styled.div`
-
-`
+  height: 100vh;
+`;
+export const Header = styled.div``;
 export const ContentContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 2rem;
   justify-content: center;
   flex: 1;
-`
-export const ChartContainer = styled.div`
-
-`
+`;
+export const ChartContainer = styled.div``;
 export const LegendsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-`
+`;
 export const Legend = styled.div`
   display: flex;
   align-items: center;
   gap: 0.8rem;
-`
+`;
 export const Marker = styled.div`
-  background: ${props => props.color || "red"};
+  background: ${(props) => props.color || "red"};
   width: 0.9rem;
   height: 0.5rem;
   border-radius: 0.3rem;
-`
+`;
 export const Label = styled.div`
-  color: #6B7280;
+  color: #6b7280;
   font-size: 0.9rem;
   font-weight: 400;
   white-space: nowrap;
-`
+`;

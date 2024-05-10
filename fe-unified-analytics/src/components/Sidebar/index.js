@@ -14,16 +14,40 @@ import {
 import NavButton from "../common/NavButton";
 import Icon from "../common/Icon";
 
-import { CAREER_SITE_ROUTE, CAREER_SITE_ROUTE_IDENTIFIER, CRM_ROUTE, CRM_ROUTE_IDENTIFIER, MARKET_INSIGHTS_ROUTE, MARKET_INSIGHTS_ROUTE_IDENTIFIER, REPORTS_ROUTE, UNIFIED_VIEW_ROUTE, UNIFIED_VIEW_ROUTE_IDENTIFIER } from "../../constants/AppRoutes";
+import {
+  CAREER_SITE_ROUTE,
+  CAREER_SITE_ROUTE_IDENTIFIER,
+  CRM_ROUTE,
+  CRM_ROUTE_IDENTIFIER,
+  MARKET_INSIGHTS_ROUTE,
+  MARKET_INSIGHTS_ROUTE_IDENTIFIER,
+  REPORTS_ROUTE,
+  UNIFIED_VIEW_ROUTE,
+  UNIFIED_VIEW_ROUTE_IDENTIFIER,
+} from "../../constants/AppRoutes";
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 
-const Sidebar = ({ dashboardList, updateDashboard }) => {
+const Sidebar = ({
+  dashboardList,
+  updateDashboard,
+  dashboards,
+}) => {
   const location = useLocation();
   let [searchParams] = useSearchParams();
 
   const [isHovered, setIsHovered] = useState(false);
   const wrapperRef = useRef(null);
 
+  const showMarketInsights = JSON.parse(localStorage.getItem('showMarketInsights')|| 'false')
+
   const queryParams = useMemo(() => {
+    const { filterId, ...params } = Object.fromEntries([...searchParams]);
+    return "?" + new URLSearchParams(params).toString();
+  }, [searchParams]);
+
+  const queryParamsWithoutDashboardId = useMemo(() => {
+    searchParams.delete(LOOKER_FILTER_KEYS.DASHBOARD_ID);
+    searchParams.delete(LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD);
     const { filterId, ...params } = Object.fromEntries([...searchParams]);
     return "?" + new URLSearchParams(params).toString();
   }, [searchParams]);
@@ -36,8 +60,8 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
     setIsHovered(false);
   };
 
-  const handleDashboardUpdate = (dashboardId) => {
-    updateDashboard(dashboardId);
+  const handleDashboardUpdate = (dashboardId, route = "/") => {
+    updateDashboard(dashboardId, route);
     handleMouseLeave();
   };
 
@@ -51,7 +75,10 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
           <NavButton
             img="dashboard"
             activeImg="dashboard-active"
-            active={!location.pathname.includes(REPORTS_ROUTE)}
+            active={
+              !location.pathname.includes(REPORTS_ROUTE) &&
+              !location.pathname.includes(MARKET_INSIGHTS_ROUTE)
+            }
             title="Dashboard"
           />
           <Icon
@@ -84,7 +111,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
         </LinkContainer>
       ) : (
         <Link
-          to={{ pathname: "/", search: queryParams }}
+          to={{ pathname: "/", search: queryParamsWithoutDashboardId }}
           style={{
             paddingLeft: "0.8rem",
             paddingRight: "0.8rem",
@@ -94,9 +121,12 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
           <NavButton
             img="dashboard"
             activeImg="dashboard-active"
-            active={!location.pathname.includes(REPORTS_ROUTE)}
+            active={
+              !location.pathname.includes(REPORTS_ROUTE) &&
+              !location.pathname.includes(MARKET_INSIGHTS_ROUTE)
+            }
             title="Analytics"
-            onClick={() => { }}
+            onClick={() => {}}
           />
         </Link>
       )}
@@ -109,22 +139,30 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
           activeImg="report-active-v1"
           title="Reports"
           active={location.pathname.includes(REPORTS_ROUTE)}
-          onClick={() => { }}
+          onClick={() => {}}
         />
       </Link>
-      {/* <Link
-        to={{ pathname: MARKET_INSIGHTS_ROUTE, search: queryParams }}
-        style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}
-      >
+      {!!showMarketInsights && (
         <NavButton
-          img="report"
-          activeImg="report-active-v1"
+          style={{
+            marginLeft: "0.8rem",
+            marginRight: "0.8rem",
+            cursor: "pointer",
+          }}
+          img="market-insights-inactive"
+          activeImg="market-insights-active"
           title="Market insights"
+          className="marketing-insights"
           active={location.pathname.includes(MARKET_INSIGHTS_ROUTE_IDENTIFIER)}
-          onClick={() => { }}
+          onClick={() =>
+            handleDashboardUpdate(
+              dashboards?.marketInsights?.id,
+              MARKET_INSIGHTS_ROUTE
+            )
+          }
         />
-      </Link>
-      <Link
+      )}
+      {/* <Link
         to={{ pathname: CAREER_SITE_ROUTE, search: queryParams }}
         style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}
       >
@@ -133,7 +171,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
           activeImg="report-active-v1"
           title="Career site"
           active={location.pathname.includes(CAREER_SITE_ROUTE_IDENTIFIER)}
-          onClick={() => { }}
+          onClick={() => {}}
         />
       </Link>
       <Link
@@ -145,7 +183,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
           activeImg="report-active-v1"
           title="CRM"
           active={location.pathname.includes(CRM_ROUTE_IDENTIFIER)}
-          onClick={() => { }}
+          onClick={() => {}}
         />
       </Link>
       <Link
@@ -157,7 +195,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
           activeImg="report-active-v1"
           title="Unified View"
           active={location.pathname.includes(UNIFIED_VIEW_ROUTE_IDENTIFIER)}
-          onClick={() => { }}
+          onClick={() => {}}
         />
       </Link> */}
     </SidebarContainer>

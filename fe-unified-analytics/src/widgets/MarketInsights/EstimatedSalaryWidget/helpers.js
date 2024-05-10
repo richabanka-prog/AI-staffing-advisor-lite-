@@ -1,4 +1,8 @@
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import {
+  CURRENCY_SIGN_TO_KEY_MAP,
+  DEVICE_SIZES_PX,
+} from "../../../constants/AppConstants";
+import { formatNumberThousandSeparated } from "../../../utils/helpers";
 
 export const getChartDataOptions = ({
   currency,
@@ -6,14 +10,6 @@ export const getChartDataOptions = ({
   medianMarketCompensation,
   highMarketCompensation,
 }) => {
-  const POINTS_IN_INTERVAL = 5;
-
-  const LABELS = [
-    "Low <br/>(25% below median)",
-    "Median",
-    "High <br/>(25% above median)",
-  ];
-
   const data = [
     lowMarketCompensation,
     medianMarketCompensation,
@@ -29,48 +25,6 @@ export const getChartDataOptions = ({
           : null,
       events: {
         load: function () {
-          const seriesData = this.series[0].data;
-          let currentLabelIndex = 0; // Start with the first label
-          let labelAssigned = false;
-
-          for (let i = 0; i < seriesData.length; i++) {
-            const point = seriesData[i];
-            if (i % POINTS_IN_INTERVAL === 0) {
-              const xValue = point.x;
-
-              if (!labelAssigned && xValue >= data[currentLabelIndex]) {
-                point.update({
-                  color: "black",
-                  dataLabels: {
-                    enabled: true,
-                    format: LABELS[currentLabelIndex],
-                    overflow: "none",
-                    crop: false,
-                    y: -2,
-                    style: {
-                      fontSize: "13px",
-                    },
-                  },
-                });
-                labelAssigned = true;
-              } else {
-                point.update({
-                  dataLabels: {
-                    enabled: false,
-                  },
-                });
-              }
-
-              if (
-                xValue >= data[currentLabelIndex] &&
-                currentLabelIndex < data.length - 1
-              ) {
-                currentLabelIndex++;
-                labelAssigned = false; // Reset the labelAssigned flag
-              }
-            }
-          }
-
           const extremeValuesObj = this.xAxis[0].getExtremes();
           const maxValue =
             medianMarketCompensation > data[2]
@@ -89,7 +43,6 @@ export const getChartDataOptions = ({
       enabled: false,
     },
     xAxis: {
-      min: 0,
       alignTicks: false,
       startOnTick: true, // Start the axis on a tick
       plotLines: [
@@ -99,12 +52,15 @@ export const getChartDataOptions = ({
           value: medianMarketCompensation,
           label: {
             formatter: function () {
-              return `<div style="z-index: 200;color: var(--plain-gray-500, #6B7280);font-size: 1rem;font-style: normal;font-weight: 400;max-width: 250px"><div style="color: var(--gray-text-05, #1A202C);font-size: 14px;font-weight: 500;line-height: 20px;">Market payer</div><br/ ><span style="color: #434FB7;font-size: 14px;font-weight: 500;line-height: 20px;">${currency}${medianMarketCompensation} Median Salary</span></div>`;
+              return `<div style="z-index: 200;color: var(--plain-gray-500, #6B7280);font-size: 1rem;font-style: normal;font-weight: 400;max-width: 250px"><div style="color: var(--gray-text-05, #1A202C);font-size: 14px;font-weight: 500;line-height: 20px;">Market payer</div><br/ ><span style="color: #434FB7;font-size: 14px;font-weight: 500;line-height: 20px;">${formatNumberThousandSeparated(
+                medianMarketCompensation,
+                CURRENCY_SIGN_TO_KEY_MAP[currency]
+              )} Median salary</span></div>`;
             },
             useHTML: false,
             align: "left",
             rotation: 0,
-            y: 20,
+            y: -10,
             x: 10,
             verticalAlign: "top",
             style: {
@@ -131,7 +87,9 @@ export const getChartDataOptions = ({
             suffix = "K";
           }
 
-          return currency + Math.trunc(value) + suffix;
+          const formattedValue = value.toFixed(2);
+
+          return currency + formattedValue + suffix;
         },
       },
     },
@@ -147,21 +105,42 @@ export const getChartDataOptions = ({
     legend: {
       enabled: false,
     },
+    colorAxis: {
+      tickAmount: 3,
+      min: 0,
+      visible: true,
+    },
     series: [
       {
         type: "bellcurve",
         color: "#525DC2",
-        pointsInInterval: POINTS_IN_INTERVAL,
-        intervals: 4,
+        pointsInInterval: 1,
         baseSeries: 1,
         zIndex: -1,
         marker: {
           enabled: false,
         },
+        zoneAxis: "x",
+        zones: [
+          {
+            value: lowMarketCompensation,
+            color: "#B8BDEB",
+          },
+          {
+            value: highMarketCompensation,
+            color: "#6E78D9",
+          },
+          {
+            color: "#414ED1",
+          },
+        ],
       },
       {
         data,
         visible: false,
+        marker: {
+          enabled: false,
+        },
       },
     ],
     plotOptions: {
