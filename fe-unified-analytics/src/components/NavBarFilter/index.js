@@ -52,7 +52,7 @@ const NavBarFilter = ({
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
   })
   const [searchValue, setSearchValue] = useState("");
-  const debouncedInputValue = useDebounce(searchValue, 0);
+  const debouncedInputValue = useDebounce(searchValue, 500);
   const [searchResults, setSearchResults] = useState([])
   const [isSearching, toggleSearching] = useState(false)
   const [currentEntity, setCurrentEntity] = useState(LOOKER_FILTER_KEYS.AGENCY_ID)
@@ -406,14 +406,17 @@ const NavBarFilter = ({
   }, [isWebFilterOpen, isMobileFilterOpen, lookerFilter])
 
   useEffect(() => {
-    if (!debouncedInputValue || debouncedInputValue.length < 1) {
-      setSearchResults([])
-      return
+    const search = () => {
+      if (!debouncedInputValue || debouncedInputValue.length < 1) {
+        setSearchResults([])
+        return
+      }
+      toggleSearching(true)
+      const results = searchHierarchyAndViews({ hierarchyData, views, searchValue: debouncedInputValue })
+      setSearchResults(results)
+      toggleSearching(false)
     }
-    toggleSearching(true)
-    const results = searchHierarchyAndViews({ hierarchyData, views, searchValue: debouncedInputValue })
-    setSearchResults(results)
-    toggleSearching(false)
+    search()
   }, [debouncedInputValue, views, hierarchyData])
 
 
@@ -471,7 +474,12 @@ const NavBarFilter = ({
             onClose={() => toggleWebFilter(false)}
             hierarchyData={hierarchyData}
             searchValue={searchValue}
-            onSearchTextChange={setSearchValue}
+            onSearchTextChange={(val) => {
+              setSearchValue(val)
+              if (!!val) {
+                toggleSearching(true)
+              }
+            }}
             searchResults={searchResults}
             currentLevel={currentLevel}
             views={views}

@@ -1,6 +1,5 @@
 import styled from "styled-components";
 import { devices } from "../../../constants/AppConstants";
-import { TabContainer } from "../../common/Tab/styles";
 
 export const ViewSelectionContainer = styled.div`
   display: flex;
@@ -8,12 +7,6 @@ export const ViewSelectionContainer = styled.div`
   /* min-width: 40vw; */
   flex: 1;
   gap: 1rem;
-`
-export const EmptyContainer = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 20rem;
 `
 export const Header = styled.div`
   display: flex;
