@@ -91,7 +91,7 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
         />
       )}
       {!!data?.length ? (
-        <ContentContainer style={{ marginBottom: "1rem" }}>
+        <ContentContainer style={{ marginTop: "1rem" }}>
           {!tabViewRequired ||
             (selectedTab === TAB_OPTIONS?.[0].name && (
               <StatsContainer>
