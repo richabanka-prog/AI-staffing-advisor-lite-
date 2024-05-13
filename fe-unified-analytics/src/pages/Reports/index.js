@@ -84,7 +84,7 @@ import {
   EXCHANGE_VISIBILITY,
   MIXPANEL_ATTRIBUTES_KEY,
 } from '../../constants/AppConstants';
-import { parseFilterExpressions, toFilterExpression, searchHierarchyData } from "../../utils/helpers"
+import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers"
 import { formatDate } from "../../utils/dateHelpers"
 import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
 

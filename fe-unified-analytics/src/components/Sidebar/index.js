@@ -38,7 +38,7 @@ const Sidebar = ({
   const [isHovered, setIsHovered] = useState(false);
   const wrapperRef = useRef(null);
 
-  const showMarketInsights = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY.SHOW_MARKET_INSIGHTS)|| 'false')
+  const showMarketInsights = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY.SHOW_MARKET_INSIGHTS) || 'false')
 
   const queryParams = useMemo(() => {
     const { filterId, ...params } = Object.fromEntries([...searchParams]);
@@ -173,10 +173,10 @@ const Sidebar = ({
           activeImg="report-active-v1"
           title="Career site"
           active={location.pathname.includes(CAREER_SITE_ROUTE_IDENTIFIER)}
-          onClick={() => {}}
+          onClick={() => { }}
         />
       </Link> */}
-      <Link
+      {/* <Link
         to={{ pathname: CRM_ROUTE, search: queryParams }}
         style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}
       >

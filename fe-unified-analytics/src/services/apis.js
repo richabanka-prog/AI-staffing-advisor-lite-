@@ -217,3 +217,11 @@ export const deleteScheduledReport = (scheduleId) => {
     },
   });
 };
+
+export const getProductsForUser = () => {
+  return unifiedAnalyticsClient.get("products", {
+    headers: {
+      Authorization: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};

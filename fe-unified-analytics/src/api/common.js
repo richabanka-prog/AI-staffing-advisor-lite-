@@ -6,7 +6,8 @@ import {
   getLookerEmbeddedURL,
   getHierarchyData,
   getEntityCount,
-  getLookerData
+  getLookerData,
+  getProductsForUser
 } from '../services/apis';
 import { getItemFromLocalStorage, setItemInLocalStorage } from '../helpers/commonHelper';
 import {
@@ -110,6 +111,18 @@ export const useFetchFilterDataViewMore = (payload, filters) => {
       staleTime: Infinity,
       retry: 1,
       enabled: !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
+    },
+  );
+}
+
+export const useFetchProducts = () => {
+  return useQuery(
+    ["products"],
+    getProductsForUser,
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
   );
 }

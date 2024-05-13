@@ -7,6 +7,7 @@ import {
 } from '../constants/AppConstants'
 
 export const useGlobalDataStore = create((set) => ({
+  products: [],
   embedUrl: "",
   dashboards: null,
   additionalDashboards: [],
@@ -17,6 +18,7 @@ export const useGlobalDataStore = create((set) => ({
   primaryCurrency: "usd",
   exchangeVisibility: EXCHANGE_VISIBILITY.NA,
 
+  setProducts: (products) => set({ products }),
   setEmbedUrl: (embedUrl) => set({ embedUrl }),
   setDashboards: (dashboards) => set({ dashboards }),
   setAdditionalDashboards: (additionalDashboards) => set({ additionalDashboards }),

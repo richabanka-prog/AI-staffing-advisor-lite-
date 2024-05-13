@@ -53,7 +53,7 @@ import MarketInsights from "../../pages/MarketInsights";
 import CareerSite from "../../pages/CareerSite";
 import CRM from "../../pages/CRM";
 import UnifiedView from "../../pages/UnifiedView";
-import { useFetchAccessToken, useFetchEmbeddedUrl, useFetchHierarchy, useFetchLookerAccessToken } from "../../api/common";
+import { useFetchAccessToken, useFetchEmbeddedUrl, useFetchHierarchy, useFetchLookerAccessToken, useFetchProducts } from "../../api/common";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import Schedules from "../../pages/Schedules";
 
@@ -72,6 +72,7 @@ function MainApp() {
   let navigate = useNavigate();
 
   const {
+    setProducts,
     embedUrl, setEmbedUrl,
     dashboards, setDashboards,
     additionalDashboards, setAdditionalDashboards,
@@ -118,6 +119,10 @@ function MainApp() {
   } = useFetchEmbeddedUrl(buildEmbedUrlParams(Object.fromEntries([...searchParams])))
 
   const {
+    data: { data: products } = {},
+  } = useFetchProducts()
+
+  const {
     data: { data: hierarchyData } = {},
   } = useFetchHierarchy()
 
@@ -152,6 +157,12 @@ function MainApp() {
   }, [embeddedUrl, isEmbedUrlError])
 
   useEffect(() => {
+    if (!!products?.data?.length) {
+      setProducts(products)
+    }
+  }, [products])
+
+  useEffect(() => {
     if (!!hierarchyData?.data?.length) {
       const processedData = processHierarchyData(hierarchyData.data)
       setHierarchy(processedData);
@@ -162,22 +173,6 @@ function MainApp() {
   useEffect(() => {
     setGlobalFilters(searchParams)
   }, [searchParams])
-
-
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     try {
-  //       const params = Object.fromEntries([...searchParams]);
-  //       toggleDataLoaded(false)
-  //       await getEmbeddedURL(params);
-  //       toggleDataLoaded(true);
-  //     } catch (error) {
-  //       console.log(error);
-  //       navigate("/error");
-  //     } finally {
-  //     }
-  //   }
-  // })();
 
   // useEffect(() => {
   //   const fetchData = async () => {
@@ -193,15 +188,6 @@ function MainApp() {
   //     }
   //   }
   //   if ((location.pathname !== prevLocation?.pathname) && (location.pathname === "/" || location.pathname === MARKET_INSIGHTS_ROUTE)) {
-  //     setEmbedURL("")
-  //     fetchData()
-  //   }
-  // }, [location, prevLocation, searchParams])
-
-  // useEffect(() => {
-  //   if (!!hierarchyData) {
-  //     getEntityCount({ agencyId, clientId, campaignId, jobGroupId });
-  //   if ((location.pathname !== prevLocation?.pathname) && (location.pathname === "/")) {
   //     setEmbedURL("")
   //     fetchData()
   //   }
