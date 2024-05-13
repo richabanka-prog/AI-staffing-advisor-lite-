@@ -2,14 +2,12 @@ import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const SupplyDemandWidgetContainer = styled.div`
-  padding: 1.5rem;
+  padding: 0.75rem 1.5rem;
   background: #ffffff;
-  border-radius: 0.5rem;
-  flex: 1;
-  display: flex;
-  padding-top: 2rem;
+  border-radius: 0.5rem;   
 `;
 export const Header = styled.div``;
+
 export const ContentContainer = styled.div`
   display: flex;
   gap: 1.5rem;

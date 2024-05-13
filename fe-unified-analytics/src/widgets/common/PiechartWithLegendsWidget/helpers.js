@@ -2,6 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
 export const parseData = (data, config) => {
@@ -21,15 +22,15 @@ export const parseData = (data, config) => {
   }));
 };
 
-export const constructChartDataAndLegends = (data) => {
+export const constructChartDataAndLegends = (data, uiConfig) => {
   if (!data?.length) return null;
 
   return {
     options: {
       chart: {
         type: "pie",
-        height: 250,
-        width: 250,
+        height: uiConfig?.width > DEVICE_SIZES_PX.MOBILE ? 250 : 180,
+        width: uiConfig?.width > DEVICE_SIZES_PX.MOBILE ? 250 : 180,
       },
       title: {
         text: null,

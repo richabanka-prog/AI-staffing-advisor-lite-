@@ -11,6 +11,7 @@ const Tab = ({
   selected,
   link = true,
   onTabChange,
+  tabOptionStyle,
 }) => {
   let [searchParams] = useSearchParams();
   const [active, setActive] = useState("");
@@ -61,6 +62,7 @@ const Tab = ({
                     onTabChange(item[displayKey]);
                   }
                 }}
+                tabOptionStyle={tabOptionStyle}
               >
                 {item[displayKey]}
                 {!!item?.[badgeKey] && <Badge>{item[badgeKey]}</Badge>}

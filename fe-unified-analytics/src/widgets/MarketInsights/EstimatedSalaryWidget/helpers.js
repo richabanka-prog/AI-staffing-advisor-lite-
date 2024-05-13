@@ -9,6 +9,7 @@ export const getChartDataOptions = ({
   lowMarketCompensation,
   medianMarketCompensation,
   highMarketCompensation,
+  screenWidth,
 }) => {
   const data = [
     lowMarketCompensation,
@@ -19,10 +20,7 @@ export const getChartDataOptions = ({
   return {
     chart: {
       margin: [50, 0, 50, 50],
-      width:
-        window.innerWidth < DEVICE_SIZES_PX.MOBILE
-          ? window.innerWidth * 0.9
-          : null,
+      width: screenWidth < DEVICE_SIZES_PX.MOBILE ? 350 * 0.85 : null,
       events: {
         load: function () {
           const extremeValuesObj = this.xAxis[0].getExtremes();

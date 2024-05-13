@@ -15,9 +15,16 @@ import Title from "../../../components/common/Title";
 import Stat from "./Stat";
 import { constructChartOptions } from "./helpers";
 import EmptyText from "../../../components/common/EmptyText";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import Tab from "../../../components/common/Tab";
+
+const TAB_OPTIONS = [{ name: "Supply & Demand" }, { name: "Chart" }];
 
 const SupplyDemandWidget = ({ data, config, uiConfig }) => {
   const [isRatioChecked, toggleRatio] = useState(false);
+  const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS?.[0]?.name);
+
+  const tabViewRequired = uiConfig?.width < DEVICE_SIZES_PX.MOBILE;
 
   const chartOptions = useMemo(() => {
     return constructChartOptions(data, config, isRatioChecked);
@@ -73,47 +80,69 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
       <Header>
         {config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
+      {tabViewRequired && !!data?.length && (
+        <Tab
+          options={TAB_OPTIONS}
+          displayKey="name"
+          selected={selectedTab}
+          onTabChange={setSelectedTab}
+          link={false}
+          tabOptionStyle={{ padding: "0 1.2rem" }}
+        />
+      )}
       {!!data?.length ? (
-        <ContentContainer>
-          <StatsContainer>
-            <Stat
-              icon="demand"
-              title="Supply"
-              count={currentMonthSupply}
-              label="Profiles"
-              diffIcon={getDiffIcon(previousMonthSupply, currentMonthSupply)}
-              description={getDescription(
-                previousMonthSupply,
-                currentMonthSupply
-              )}
-            />
-            <Stat
-              icon="peopleGroup"
-              title="Demand"
-              count={currentMonthDemand}
-              label="Job postings"
-              diffIcon={getDiffIcon(previousMonthDemand, currentMonthDemand)}
-              bgColor="#64B5F6"
-              description={getDescription(
-                previousMonthDemand,
-                currentMonthDemand
-              )}
-            />
-          </StatsContainer>
-          <ChartContainer>
-            {!!config?.plotRatio && !!chartOptions && !!data?.length && (
-              <Label>
-                <input
-                  type="checkbox"
-                  onChange={(e) => {
-                    toggleRatio(e.target.checked);
-                  }}
+        <ContentContainer style={{ marginBottom: "1rem" }}>
+          {!tabViewRequired ||
+            (selectedTab === TAB_OPTIONS?.[0].name && (
+              <StatsContainer>
+                <Stat
+                  icon="demand"
+                  title="Supply"
+                  count={currentMonthSupply}
+                  label="Profiles"
+                  diffIcon={getDiffIcon(
+                    previousMonthSupply,
+                    currentMonthSupply
+                  )}
+                  description={getDescription(
+                    previousMonthSupply,
+                    currentMonthSupply
+                  )}
                 />
-                Plot Supply/Demand ratio
-              </Label>
-            )}
-            {!!chartOptions && <Chart options={chartOptions} />}
-          </ChartContainer>
+                <Stat
+                  icon="peopleGroup"
+                  title="Demand"
+                  count={currentMonthDemand}
+                  label="Job postings"
+                  diffIcon={getDiffIcon(
+                    previousMonthDemand,
+                    currentMonthDemand
+                  )}
+                  bgColor="#64B5F6"
+                  description={getDescription(
+                    previousMonthDemand,
+                    currentMonthDemand
+                  )}
+                />
+              </StatsContainer>
+            ))}
+          {!tabViewRequired ||
+            (selectedTab === TAB_OPTIONS?.[1].name && (
+              <ChartContainer>
+                {!!config?.plotRatio && !!chartOptions && !!data?.length && (
+                  <Label>
+                    <input
+                      type="checkbox"
+                      onChange={(e) => {
+                        toggleRatio(e.target.checked);
+                      }}
+                    />
+                    Plot Supply/Demand ratio
+                  </Label>
+                )}
+                {!!chartOptions && <Chart options={chartOptions} />}
+              </ChartContainer>
+            ))}
         </ContentContainer>
       ) : (
         <EmptyText

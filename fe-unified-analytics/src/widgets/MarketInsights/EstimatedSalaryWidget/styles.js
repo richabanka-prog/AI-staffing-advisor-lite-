@@ -8,9 +8,6 @@ export const EstimatedSalaryWidgetContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   flex: 1;
-
-  ${(props) =>
-    !!props.screenWidth && props.screenWidth < DEVICE_SIZES_PX.MOBILE && css``}
 `;
 export const Header = styled.div`
   display: flex;
@@ -27,6 +24,8 @@ export const LegendItem = styled.div`
 export const LegendContainer = styled.div`
   display: flex;
   gap: 1.25rem;
+  width: 100%;
+  overflow-x: scroll;
 `;
 
 export const Marker = styled.div`

@@ -36,6 +36,10 @@ export const FiltersContainer = styled.div`
   display: flex;
   gap: 1rem;
   align-items: center;
+
+  @media screen and ${devices.mobile} {
+    flex-direction: column;
+  }
 `;
 
 export const EmptyContainer = styled.div`

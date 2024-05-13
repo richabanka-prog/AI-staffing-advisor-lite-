@@ -9,14 +9,9 @@ import {
 import Title from "../../../components/common/Title";
 import StatsCard from "../../../components/common/StatsCard";
 
-import { parseData } from "./helpers";
 import EmptyText from "../../../components/common/EmptyText";
 
 const HiringDifficultyBreakdownWidget = ({ data, config, uiConfig }) => {
-  const breakdownData = useMemo(() => {
-    return parseData(data, config);
-  }, [data, config]);
-
   const orientation = config?.orientation || "horizontal";
 
   return (
@@ -26,13 +21,30 @@ const HiringDifficultyBreakdownWidget = ({ data, config, uiConfig }) => {
       </Header>
       {!!data?.length ? (
         <StatsContainer orientation={orientation}>
-          {!!breakdownData?.length &&
-            breakdownData.map((item, index) => (
+          {!!data?.length &&
+            data.map((item, index) => (
               <StatsCard
-                icon={item.icon}
-                title={item.title}
-                value={item.value}
-                description={item.description}
+                screenWidth={uiConfig?.width}
+                icon={
+                  item[config.hiringDifficultyBreakdownIconTargetKey][
+                    config.valueKey
+                  ]
+                }
+                title={
+                  item[config.hiringDifficultyBreakdownTitleTargetKey][
+                    config.valueKey
+                  ]
+                }
+                value={
+                  item[config.hiringDifficultyBreakdownValueTargetKey][
+                    config.valueKey
+                  ]
+                }
+                description={
+                  item[config.hiringDifficultyBreakdownDescriptionTargetKey][
+                    config.valueKey
+                  ]
+                }
                 key={index}
               />
             ))}

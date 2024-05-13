@@ -62,6 +62,7 @@ const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
     lowMarketCompensation,
     medianMarketCompensation,
     highMarketCompensation,
+    screenWidth: uiConfig?.width,
   });
 
   return (

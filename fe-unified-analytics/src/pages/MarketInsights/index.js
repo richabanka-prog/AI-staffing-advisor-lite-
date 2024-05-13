@@ -148,7 +148,7 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
         />
       </FiltersContainer>
 
-      {!!embedURL && !!categoriesList?.length && !!locationsList?.length && (
+      {!!embedURL && (
         <EmbeddedDashboard
           dashboardId={dashboards?.marketInsights?.id}
           embedURL={embedURL}
