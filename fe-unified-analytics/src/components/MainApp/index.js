@@ -111,7 +111,7 @@ function MainApp() {
   const [isDefaultFilterApplied, toggleDefaultFilterApplied] = useState(false);
 
   const showMarketInsights = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY.SHOW_MARKET_INSIGHTS) || "false");
-  const marketInsightsDashboardId = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY.MARKET_INSIGHTS_DASHBOARD_ID) || "");
+  const marketInsightsDashboardId = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY.MARKET_INSIGHTS_DASHBOARD_ID) || "null");
 
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
