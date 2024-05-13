@@ -1,4 +1,5 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const HiringDifficultyBreakdownWidgetContainer = styled.div`
   background: #ffffff;
@@ -20,6 +21,13 @@ export const StatsContainer = styled.div`
   align-items: center;
   justify-content: space-between;
   overflow-x: scroll;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      padding-bottom: 1rem;
+    `}
 `;
 
 export const RightAlign = styled.div`

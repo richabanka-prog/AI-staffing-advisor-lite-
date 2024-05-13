@@ -20,7 +20,7 @@ const HiringDifficultyBreakdownWidget = ({ data, config, uiConfig }) => {
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
       {!!data?.length ? (
-        <StatsContainer orientation={orientation}>
+        <StatsContainer screenWidth={uiConfig?.width} orientation={orientation}>
           {!!data?.length &&
             data.map((item, index) => (
               <StatsCard
