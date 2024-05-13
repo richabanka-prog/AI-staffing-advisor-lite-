@@ -156,7 +156,6 @@ const MultiSelectDropdown = ({
 
   const filteredOptions = !!searchValue?.length
     ? options.filter((option) => {
-        console.log("filteredOptions", option);
         return option[valueKey]
           .toLowerCase()
           .includes(searchValue.toLowerCase());

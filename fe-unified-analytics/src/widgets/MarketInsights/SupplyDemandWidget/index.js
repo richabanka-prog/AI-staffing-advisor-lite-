@@ -92,57 +92,49 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
       )}
       {!!data?.length ? (
         <ContentContainer style={{ marginTop: "1rem" }}>
-          {!tabViewRequired ||
-            (selectedTab === TAB_OPTIONS?.[0].name && (
-              <StatsContainer>
-                <Stat
-                  icon="demand"
-                  title="Supply"
-                  count={currentMonthSupply}
-                  label="Profiles"
-                  diffIcon={getDiffIcon(
-                    previousMonthSupply,
-                    currentMonthSupply
-                  )}
-                  description={getDescription(
-                    previousMonthSupply,
-                    currentMonthSupply
-                  )}
-                />
-                <Stat
-                  icon="peopleGroup"
-                  title="Demand"
-                  count={currentMonthDemand}
-                  label="Job postings"
-                  diffIcon={getDiffIcon(
-                    previousMonthDemand,
-                    currentMonthDemand
-                  )}
-                  bgColor="#64B5F6"
-                  description={getDescription(
-                    previousMonthDemand,
-                    currentMonthDemand
-                  )}
-                />
-              </StatsContainer>
-            ))}
-          {!tabViewRequired ||
-            (selectedTab === TAB_OPTIONS?.[1].name && (
-              <ChartContainer>
-                {!!config?.plotRatio && !!chartOptions && !!data?.length && (
-                  <Label>
-                    <input
-                      type="checkbox"
-                      onChange={(e) => {
-                        toggleRatio(e.target.checked);
-                      }}
-                    />
-                    Plot Supply/Demand ratio
-                  </Label>
+          {(!tabViewRequired || selectedTab === TAB_OPTIONS?.[0].name) && (
+            <StatsContainer>
+              <Stat
+                icon="demand"
+                title="Supply"
+                count={currentMonthSupply}
+                label="Profiles"
+                diffIcon={getDiffIcon(previousMonthSupply, currentMonthSupply)}
+                description={getDescription(
+                  previousMonthSupply,
+                  currentMonthSupply
                 )}
-                {!!chartOptions && <Chart options={chartOptions} />}
-              </ChartContainer>
-            ))}
+              />
+              <Stat
+                icon="peopleGroup"
+                title="Demand"
+                count={currentMonthDemand}
+                label="Job postings"
+                diffIcon={getDiffIcon(previousMonthDemand, currentMonthDemand)}
+                bgColor="#64B5F6"
+                description={getDescription(
+                  previousMonthDemand,
+                  currentMonthDemand
+                )}
+              />
+            </StatsContainer>
+          )}
+          {(!tabViewRequired || selectedTab === TAB_OPTIONS?.[1].name) && (
+            <ChartContainer>
+              {!!config?.plotRatio && !!chartOptions && !!data?.length && (
+                <Label>
+                  <input
+                    type="checkbox"
+                    onChange={(e) => {
+                      toggleRatio(e.target.checked);
+                    }}
+                  />
+                  Plot Supply/Demand ratio
+                </Label>
+              )}
+              {!!chartOptions && <Chart options={chartOptions} />}
+            </ChartContainer>
+          )}
         </ContentContainer>
       ) : (
         <EmptyText
