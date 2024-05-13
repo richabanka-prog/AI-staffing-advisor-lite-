@@ -128,12 +128,18 @@ export const isColorAxisRequired = (data) => {
   return true;
 };
 
-export const getCurrencySign = (data) => {
+export const getCurrencySign = (data, currencyKey = "") => {
   if (!data || data.length === 0) {
     return CURRENCY_SIGNS.DOLLAR;
   }
 
   const firstDataObj = data[0];
+
+  if (!!currencyKey) {
+    if (!!firstDataObj[currencyKey]) {
+      return firstDataObj[currencyKey]
+    }
+  }
 
   for (const key in firstDataObj) {
     if (key.endsWith("currency") && firstDataObj[key].value) {

@@ -117,7 +117,6 @@ const GeographicDistributionWidget = ({
               config.stateTargetKey,
               config.hcTargetKey,
               config.hcValueKey,
-              config?.viewMore,
               uiConfig,
               config
             );

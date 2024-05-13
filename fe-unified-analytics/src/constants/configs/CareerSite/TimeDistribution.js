@@ -1,710 +1,508 @@
 export const TIME_DISTRIBUTION_CONFIG = {
-  "showTitle": true,
-  "title": "Time distribution",
-  "optionSelection": true,
-  "viewMore": false,
-  "options": [
+  showTitle: true,
+  title: "Time distribution",
+  optionSelection: true,
+  viewMore: false,
+  timeSlotTargetKey: "career_site_events.time_split",
+  timeSlotValueKey: "value",
+  options: [
     {
-      "targetKey": "combined_view.spend_converted",
-      "valueKey": "value",
-      "display": "Spend"
+      targetKey: "career_site_events.unique_user",
+      valueKey: "value",
+      display: "Unique visitors"
     },
     {
-      "targetKey": "combined_view.clicks",
-      "valueKey": "value",
-      "display": "Clicks"
+      targetKey: "career_site_events.session_count",
+      valueKey: "value",
+      display: "Total visitors"
     },
-    {
-      "targetKey": "combined_view.applies",
-      "valueKey": "value",
-      "display": "Applies"
-    }
-  ],
-  "timeSlotTargetKey": "combined_view.time_split",
-  "timeSlotValueKey": "value"
+  ]
 }
 
 export const TIME_DISTRIBUTION_DATA = [
   {
-    "combined_view.time_split": {
+    "career_site_events.time_split": {
       "value": "00:00 - 03:00",
       "filterable_value": "\"00:00 - 03:00\""
     },
-    "combined_view.currency": {
-      "value": "$"
-    },
-    "combined_view.clicks": {
+    "career_site_events.unique_user": {
       "Monday|FIELD|0": {
-        "value": 8128,
-        "rendered": "8,128"
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Tuesday|FIELD|1": {
-        "value": 4021,
-        "rendered": "4,021"
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Wednesday|FIELD|2": {
-        "value": 8213,
-        "rendered": "8,213"
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Thursday|FIELD|3": {
-        "value": 5884,
-        "rendered": "5,884"
+        "value": 1
       },
       "Friday|FIELD|4": {
-        "value": 4580,
-        "rendered": "4,580"
+        "value": 3
       },
       "Saturday|FIELD|5": {
-        "value": 3856,
-        "rendered": "3,856"
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Sunday|FIELD|6": {
-        "value": 4554,
-        "rendered": "4,554"
+        "value": null,
+        "filterable_value": "NULL"
       }
     },
-    "combined_view.applies": {
+    "career_site_events.session_count": {
       "Monday|FIELD|0": {
-        "value": 57
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Tuesday|FIELD|1": {
-        "value": 30
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Wednesday|FIELD|2": {
-        "value": 40
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Thursday|FIELD|3": {
-        "value": 33
+        "value": 1
       },
       "Friday|FIELD|4": {
-        "value": 25
+        "value": 7
       },
       "Saturday|FIELD|5": {
-        "value": 23
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Sunday|FIELD|6": {
-        "value": 32
-      }
-    },
-    "combined_view.spend_converted": {
-      "Monday|FIELD|0": {
-        "value": 6639.09,
-        "rendered": "6,639.09"
-      },
-      "Tuesday|FIELD|1": {
-        "value": 3386.09,
-        "rendered": "3,386.09"
-      },
-      "Wednesday|FIELD|2": {
-        "value": 3575.67,
-        "rendered": "3,575.67"
-      },
-      "Thursday|FIELD|3": {
-        "value": 2919.87,
-        "rendered": "2,919.87"
-      },
-      "Friday|FIELD|4": {
-        "value": 2378.35,
-        "rendered": "2,378.35"
-      },
-      "Saturday|FIELD|5": {
-        "value": 2348.94,
-        "rendered": "2,348.94"
-      },
-      "Sunday|FIELD|6": {
-        "value": 2834.02,
-        "rendered": "2,834.02"
+        "value": null,
+        "filterable_value": "NULL"
       }
     }
   },
   {
-    "combined_view.time_split": {
+    "career_site_events.time_split": {
       "value": "03:00 - 06:00",
       "filterable_value": "\"03:00 - 06:00\""
     },
-    "combined_view.currency": {
-      "value": "$"
-    },
-    "combined_view.clicks": {
+    "career_site_events.unique_user": {
       "Monday|FIELD|0": {
-        "value": 1555,
-        "rendered": "1,555"
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Tuesday|FIELD|1": {
-        "value": 2368,
-        "rendered": "2,368"
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Wednesday|FIELD|2": {
-        "value": 1540,
-        "rendered": "1,540"
+        "value": 1
       },
       "Thursday|FIELD|3": {
-        "value": 1251,
-        "rendered": "1,251"
+        "value": 10
       },
       "Friday|FIELD|4": {
-        "value": 961
+        "value": 5
       },
       "Saturday|FIELD|5": {
-        "value": 506
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Sunday|FIELD|6": {
-        "value": 514
+        "value": null,
+        "filterable_value": "NULL"
       }
     },
-    "combined_view.applies": {
+    "career_site_events.session_count": {
       "Monday|FIELD|0": {
-        "value": 54
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Tuesday|FIELD|1": {
-        "value": 52
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Wednesday|FIELD|2": {
-        "value": 36
+        "value": 2
       },
       "Thursday|FIELD|3": {
-        "value": 34
+        "value": 109
       },
       "Friday|FIELD|4": {
-        "value": 18
+        "value": 14
       },
       "Saturday|FIELD|5": {
-        "value": 19
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Sunday|FIELD|6": {
-        "value": 17
-      }
-    },
-    "combined_view.spend_converted": {
-      "Monday|FIELD|0": {
-        "value": 2288.14,
-        "rendered": "2,288.14"
-      },
-      "Tuesday|FIELD|1": {
-        "value": 2709.41,
-        "rendered": "2,709.41"
-      },
-      "Wednesday|FIELD|2": {
-        "value": 1401.89,
-        "rendered": "1,401.89"
-      },
-      "Thursday|FIELD|3": {
-        "value": 1180.89,
-        "rendered": "1,180.89"
-      },
-      "Friday|FIELD|4": {
-        "value": 1153.53,
-        "rendered": "1,153.53"
-      },
-      "Saturday|FIELD|5": {
-        "value": 531.01
-      },
-      "Sunday|FIELD|6": {
-        "value": 625.13
+        "value": null,
+        "filterable_value": "NULL"
       }
     }
   },
   {
-    "combined_view.time_split": {
+    "career_site_events.time_split": {
       "value": "06:00 - 09:00",
       "filterable_value": "\"06:00 - 09:00\""
     },
-    "combined_view.currency": {
-      "value": "$"
-    },
-    "combined_view.clicks": {
+    "career_site_events.unique_user": {
       "Monday|FIELD|0": {
-        "value": 608
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Tuesday|FIELD|1": {
-        "value": 951
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Wednesday|FIELD|2": {
-        "value": 691
+        "value": 6
       },
       "Thursday|FIELD|3": {
-        "value": 596
+        "value": 12
       },
       "Friday|FIELD|4": {
-        "value": 523
+        "value": 11
       },
       "Saturday|FIELD|5": {
-        "value": 268
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Sunday|FIELD|6": {
-        "value": 280
+        "value": null,
+        "filterable_value": "NULL"
       }
     },
-    "combined_view.applies": {
+    "career_site_events.session_count": {
       "Monday|FIELD|0": {
-        "value": 28
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Tuesday|FIELD|1": {
-        "value": 27
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Wednesday|FIELD|2": {
-        "value": 19
+        "value": 88
       },
       "Thursday|FIELD|3": {
-        "value": 14
+        "value": 78
       },
       "Friday|FIELD|4": {
-        "value": 17
+        "value": 33
       },
       "Saturday|FIELD|5": {
-        "value": 10
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Sunday|FIELD|6": {
-        "value": 8
-      }
-    },
-    "combined_view.spend_converted": {
-      "Monday|FIELD|0": {
-        "value": 906.73
-      },
-      "Tuesday|FIELD|1": {
-        "value": 1046.09,
-        "rendered": "1,046.09"
-      },
-      "Wednesday|FIELD|2": {
-        "value": 645.1
-      },
-      "Thursday|FIELD|3": {
-        "value": 789.23
-      },
-      "Friday|FIELD|4": {
-        "value": 923.51
-      },
-      "Saturday|FIELD|5": {
-        "value": 506.3
-      },
-      "Sunday|FIELD|6": {
-        "value": 310.42
+        "value": null,
+        "filterable_value": "NULL"
       }
     }
   },
   {
-    "combined_view.time_split": {
+    "career_site_events.time_split": {
       "value": "09:00 - 12:00",
       "filterable_value": "\"09:00 - 12:00\""
     },
-    "combined_view.currency": {
-      "value": "$"
-    },
-    "combined_view.clicks": {
+    "career_site_events.unique_user": {
       "Monday|FIELD|0": {
-        "value": 758
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Tuesday|FIELD|1": {
-        "value": 842
-      },
-      "Wednesday|FIELD|2": {
-        "value": 1058,
-        "rendered": "1,058"
-      },
-      "Thursday|FIELD|3": {
-        "value": 814
-      },
-      "Friday|FIELD|4": {
-        "value": 534
-      },
-      "Saturday|FIELD|5": {
-        "value": 212
-      },
-      "Sunday|FIELD|6": {
-        "value": 189
-      }
-    },
-    "combined_view.applies": {
-      "Monday|FIELD|0": {
-        "value": 15
-      },
-      "Tuesday|FIELD|1": {
-        "value": 11
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Wednesday|FIELD|2": {
         "value": 16
       },
       "Thursday|FIELD|3": {
-        "value": 11
-      },
-      "Friday|FIELD|4": {
         "value": 12
       },
+      "Friday|FIELD|4": {
+        "value": 6
+      },
       "Saturday|FIELD|5": {
-        "value": 5
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Sunday|FIELD|6": {
-        "value": 8
+        "value": null,
+        "filterable_value": "NULL"
       }
     },
-    "combined_view.spend_converted": {
+    "career_site_events.session_count": {
       "Monday|FIELD|0": {
-        "value": 637.48
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Tuesday|FIELD|1": {
-        "value": 778.72
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Wednesday|FIELD|2": {
-        "value": 691.01
+        "value": 167
       },
       "Thursday|FIELD|3": {
-        "value": 489.35
+        "value": 70
       },
       "Friday|FIELD|4": {
-        "value": 776.43
+        "value": 40
       },
       "Saturday|FIELD|5": {
-        "value": 214.73
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Sunday|FIELD|6": {
-        "value": 417.72
+        "value": null,
+        "filterable_value": "NULL"
       }
     }
   },
   {
-    "combined_view.time_split": {
+    "career_site_events.time_split": {
       "value": "12:00 - 15:00",
       "filterable_value": "\"12:00 - 15:00\""
     },
-    "combined_view.currency": {
-      "value": "$"
-    },
-    "combined_view.clicks": {
+    "career_site_events.unique_user": {
       "Monday|FIELD|0": {
-        "value": 2436,
-        "rendered": "2,436"
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Tuesday|FIELD|1": {
-        "value": 2233,
-        "rendered": "2,233"
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Wednesday|FIELD|2": {
-        "value": 3331,
-        "rendered": "3,331"
+        "value": 4
       },
       "Thursday|FIELD|3": {
-        "value": 2816,
-        "rendered": "2,816"
+        "value": 11
       },
       "Friday|FIELD|4": {
-        "value": 367
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Saturday|FIELD|5": {
-        "value": 397
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Sunday|FIELD|6": {
-        "value": 280
+        "value": null,
+        "filterable_value": "NULL"
       }
     },
-    "combined_view.applies": {
+    "career_site_events.session_count": {
       "Monday|FIELD|0": {
-        "value": 44
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Tuesday|FIELD|1": {
-        "value": 22
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Wednesday|FIELD|2": {
-        "value": 34
+        "value": 36
       },
       "Thursday|FIELD|3": {
-        "value": 35
+        "value": 67
       },
       "Friday|FIELD|4": {
-        "value": 21
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Saturday|FIELD|5": {
-        "value": 16
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Sunday|FIELD|6": {
-        "value": 8
-      }
-    },
-    "combined_view.spend_converted": {
-      "Monday|FIELD|0": {
-        "value": 2045.13,
-        "rendered": "2,045.13"
-      },
-      "Tuesday|FIELD|1": {
-        "value": 1092.88,
-        "rendered": "1,092.88"
-      },
-      "Wednesday|FIELD|2": {
-        "value": 1048.73,
-        "rendered": "1,048.73"
-      },
-      "Thursday|FIELD|3": {
-        "value": 1231.48,
-        "rendered": "1,231.48"
-      },
-      "Friday|FIELD|4": {
-        "value": 653.38
-      },
-      "Saturday|FIELD|5": {
-        "value": 623.3
-      },
-      "Sunday|FIELD|6": {
-        "value": 310.67
+        "value": null,
+        "filterable_value": "NULL"
       }
     }
   },
   {
-    "combined_view.time_split": {
+    "career_site_events.time_split": {
       "value": "15:00 - 18:00",
       "filterable_value": "\"15:00 - 18:00\""
     },
-    "combined_view.currency": {
-      "value": "$"
-    },
-    "combined_view.clicks": {
+    "career_site_events.unique_user": {
       "Monday|FIELD|0": {
-        "value": 3697,
-        "rendered": "3,697"
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Tuesday|FIELD|1": {
-        "value": 2117,
-        "rendered": "2,117"
+        "value": 2
       },
       "Wednesday|FIELD|2": {
-        "value": 1743,
-        "rendered": "1,743"
+        "value": 18
       },
       "Thursday|FIELD|3": {
-        "value": 3682,
-        "rendered": "3,682"
+        "value": 8
       },
       "Friday|FIELD|4": {
-        "value": 680
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Saturday|FIELD|5": {
-        "value": 529
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Sunday|FIELD|6": {
-        "value": 395
+        "value": null,
+        "filterable_value": "NULL"
       }
     },
-    "combined_view.applies": {
+    "career_site_events.session_count": {
       "Monday|FIELD|0": {
-        "value": 78
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Tuesday|FIELD|1": {
-        "value": 28
+        "value": 38
       },
       "Wednesday|FIELD|2": {
-        "value": 43
+        "value": 213
       },
       "Thursday|FIELD|3": {
-        "value": 48
+        "value": 25
       },
       "Friday|FIELD|4": {
-        "value": 30
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Saturday|FIELD|5": {
-        "value": 36
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Sunday|FIELD|6": {
-        "value": 26
-      }
-    },
-    "combined_view.spend_converted": {
-      "Monday|FIELD|0": {
-        "value": 3632.35,
-        "rendered": "3,632.35"
-      },
-      "Tuesday|FIELD|1": {
-        "value": 1034.1,
-        "rendered": "1,034.1"
-      },
-      "Wednesday|FIELD|2": {
-        "value": 956.4
-      },
-      "Thursday|FIELD|3": {
-        "value": 2051.03,
-        "rendered": "2,051.03"
-      },
-      "Friday|FIELD|4": {
-        "value": 1334.63,
-        "rendered": "1,334.63"
-      },
-      "Saturday|FIELD|5": {
-        "value": 913.24
-      },
-      "Sunday|FIELD|6": {
-        "value": 725.73
+        "value": null,
+        "filterable_value": "NULL"
       }
     }
   },
   {
-    "combined_view.time_split": {
+    "career_site_events.time_split": {
       "value": "18:00 - 21:00",
       "filterable_value": "\"18:00 - 21:00\""
     },
-    "combined_view.currency": {
-      "value": "$"
-    },
-    "combined_view.clicks": {
+    "career_site_events.unique_user": {
       "Monday|FIELD|0": {
-        "value": 2926,
-        "rendered": "2,926"
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Tuesday|FIELD|1": {
-        "value": 1584,
-        "rendered": "1,584"
+        "value": 2
       },
       "Wednesday|FIELD|2": {
-        "value": 697
+        "value": 6
       },
       "Thursday|FIELD|3": {
-        "value": 1126,
-        "rendered": "1,126"
+        "value": 1
       },
       "Friday|FIELD|4": {
-        "value": 784
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Saturday|FIELD|5": {
-        "value": 580
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Sunday|FIELD|6": {
-        "value": 510
+        "value": null,
+        "filterable_value": "NULL"
       }
     },
-    "combined_view.applies": {
+    "career_site_events.session_count": {
       "Monday|FIELD|0": {
-        "value": 62
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Tuesday|FIELD|1": {
-        "value": 22
+        "value": 18
       },
       "Wednesday|FIELD|2": {
-        "value": 37
+        "value": 71
       },
       "Thursday|FIELD|3": {
-        "value": 33
+        "value": 4
       },
       "Friday|FIELD|4": {
-        "value": 31
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Saturday|FIELD|5": {
-        "value": 23
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Sunday|FIELD|6": {
-        "value": 28
-      }
-    },
-    "combined_view.spend_converted": {
-      "Monday|FIELD|0": {
-        "value": 2585.94,
-        "rendered": "2,585.94"
-      },
-      "Tuesday|FIELD|1": {
-        "value": 1053,
-        "rendered": "1,053",
-        "filterable_value": "1053.0"
-      },
-      "Wednesday|FIELD|2": {
-        "value": 1165.09,
-        "rendered": "1,165.09"
-      },
-      "Thursday|FIELD|3": {
-        "value": 1499.93,
-        "rendered": "1,499.93"
-      },
-      "Friday|FIELD|4": {
-        "value": 1218.79,
-        "rendered": "1,218.79"
-      },
-      "Saturday|FIELD|5": {
-        "value": 957.88
-      },
-      "Sunday|FIELD|6": {
-        "value": 876.58
+        "value": null,
+        "filterable_value": "NULL"
       }
     }
   },
   {
-    "combined_view.time_split": {
+    "career_site_events.time_split": {
       "value": "21:00 - 24:00",
       "filterable_value": "\"21:00 - 24:00\""
     },
-    "combined_view.currency": {
-      "value": "$"
-    },
-    "combined_view.clicks": {
+    "career_site_events.unique_user": {
       "Monday|FIELD|0": {
-        "value": 1911,
-        "rendered": "1,911"
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Tuesday|FIELD|1": {
-        "value": 961
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Wednesday|FIELD|2": {
-        "value": 1095,
-        "rendered": "1,095"
+        "value": 13
       },
       "Thursday|FIELD|3": {
-        "value": 1001,
-        "rendered": "1,001"
+        "value": 5
       },
       "Friday|FIELD|4": {
-        "value": 859
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Saturday|FIELD|5": {
-        "value": 716
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Sunday|FIELD|6": {
-        "value": 652
+        "value": null,
+        "filterable_value": "NULL"
       }
     },
-    "combined_view.applies": {
+    "career_site_events.session_count": {
       "Monday|FIELD|0": {
-        "value": 55
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Tuesday|FIELD|1": {
-        "value": 28
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Wednesday|FIELD|2": {
-        "value": 35
+        "value": 102
       },
       "Thursday|FIELD|3": {
-        "value": 33
+        "value": 13
       },
       "Friday|FIELD|4": {
-        "value": 34
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Saturday|FIELD|5": {
-        "value": 25
+        "value": null,
+        "filterable_value": "NULL"
       },
       "Sunday|FIELD|6": {
-        "value": 25
-      }
-    },
-    "combined_view.spend_converted": {
-      "Monday|FIELD|0": {
-        "value": 2076.38,
-        "rendered": "2,076.38"
-      },
-      "Tuesday|FIELD|1": {
-        "value": 1397,
-        "rendered": "1,397",
-        "filterable_value": "1397.0"
-      },
-      "Wednesday|FIELD|2": {
-        "value": 1112.43,
-        "rendered": "1,112.43"
-      },
-      "Thursday|FIELD|3": {
-        "value": 1400.84,
-        "rendered": "1,400.84"
-      },
-      "Friday|FIELD|4": {
-        "value": 1513.13,
-        "rendered": "1,513.13"
-      },
-      "Saturday|FIELD|5": {
-        "value": 921.31
-      },
-      "Sunday|FIELD|6": {
-        "value": 992.48
+        "value": null,
+        "filterable_value": "NULL"
       }
     }
   }

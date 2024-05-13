@@ -221,7 +221,6 @@ const Reports = ({
   } = useFetchCIFFields(Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
   const onDateChange = (date, option) => {
-    console.log("In date change reports", date);
     let toEndDate = date;
     if (option.key === "this week" || option.key === "this month") {
       const start =
@@ -253,7 +252,6 @@ const Reports = ({
   }
 
   const handleFilterSelection = (filters) => {
-    console.log("filter selection", { filters, advancedFilterOptions })
     setAdvancedFilters(filters)
     let filterKeyMap = advancedFilterOptions
     const combined = filters?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, filterKeyMap, "parseKey") }), {})
@@ -340,7 +338,7 @@ const Reports = ({
     return parseMetrics(totalStatsMetrics, parseKey, typeKey, TOTAL_STATS_REPORT_TITLE)
   }, [totalStatsMetrics])
 
-  const getColumnMetrics = useCallback(() => {
+  const getColumnMetrics = () => {
     if (selectedTab === CAMPAIGN_REPORT_TITLE) return campaignMetricKeys;
     if (selectedTab === JOB_PERFORMANCE_REPORT_TITLE) return jobPerformanceMetricKeys;
     if (selectedTab === JOB_SPONSORSHIP_REPORT_TITLE) return jobSponsorshipMetricKeys;
@@ -348,7 +346,7 @@ const Reports = ({
     if (selectedTab === EVENT_REPORT_TITLE) return eventMetricKeys;
     if (selectedTab === TOTAL_STATS_REPORT_TITLE) return totalStatsMetricKeys
     return campaignMetricKeys;
-  }, [selectedTab, campaignMetricKeys, jobPerformanceMetricKeys, jobSponsorshipMetricKeys, expansionsMetricKeys, eventMetricKeys, totalStatsMetricKeys])
+  }
 
   const dimensions = useMemo(() => {
     if (!selectedTab) return null
@@ -392,23 +390,16 @@ const Reports = ({
 
     if (!metricKeys?.length) return columnSelections
     if (!dimensions?.length) return columnSelections
-    const metrics = []
-    const defaultMetrics = REPORTS_CONFIG_MAP[selectedTab].DEFAULT_COLUMNS.metrics
 
     if (!columnSelections) {
-      metricKeys.forEach(item => {
-        const section = defaultMetrics.some(metric => item.options.some(opt => opt.name === metric.name))
-        if (section) {
-          const options = item.options.filter(option => defaultMetrics.some(t => t.name === option.name))
-          metrics.push({ ...item, options })
-        }
-      })
-      const defaultDimensions = REPORTS_CONFIG_MAP[selectedTab].DEFAULT_COLUMNS.dimensions
+      const config = REPORTS_CONFIG_MAP[selectedTab]
+      const defaultDimensions = config.DEFAULT_COLUMNS.dimensions
         .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? publisherFilter : true)
+      const defaultMetrics = config.DEFAULT_COLUMNS.metrics
 
       return {
         dimensions: defaultDimensions,
-        metrics
+        metrics: defaultMetrics
       }
     }
     const selectedDimensions = parseColumnSelected(dimensions, columnSelections, "dimensions")
@@ -418,16 +409,6 @@ const Reports = ({
       metrics: selectedMetrics
     }
   }, [columnSelections, selectedTab, dimensions, getColumnMetrics, publisherFilter])
-
-  const colselections = useMemo(() => {
-    if (!columnsSelected) return null
-    const selectedDimensions = columnsSelected?.dimensions
-    const selectedMetrics = columnsSelected.metrics.flatMap(item => item.options.map(i => ({ ...i })))
-    return {
-      dimensions: selectedDimensions,
-      metrics: selectedMetrics
-    }
-  }, [columnsSelected])
 
   const advancedFilterOptions = useMemo(() => {
     if (!selectedTab) return []
@@ -618,9 +599,9 @@ const Reports = ({
     return combined
   }
 
-  const getColumnNamesFromReport = (colselections, selectedTab) => {
+  const getColumnNamesFromReport = (columns, selectedTab) => {
     const config = REPORTS_CONFIG_MAP[selectedTab]
-    const columnNamesList = getColumnNamesList(colselections, [...config.ADDITIONAL_FIELDS_IN_API, ...config.ADDITIONAL_FIELDS_IN_DOWNLOAD])
+    const columnNamesList = getColumnNamesList(columns, [...config.ADDITIONAL_FIELDS_IN_API, ...config.ADDITIONAL_FIELDS_IN_DOWNLOAD])
     return columnNamesList;
   }
 
@@ -630,14 +611,14 @@ const Reports = ({
         return;
       }
       setIsDownloadingReport(true);
-      const payload = buildPayloadForDownload(lookFilters, colselections, selectedTab, advancedFilterOptions)
+      const payload = buildPayloadForDownload(lookFilters, columnsSelected, selectedTab, advancedFilterOptions)
       const response = await getReportsDownloadUsingRunInlineQuery(payload);
       downloadCSV(response.data, selectedTab);
       setIsDownloadingReport(false);
       Mixpanel.trackEvent("Detailed Report Downloaded", {
         "Report Type": selectedTab,
         Filters: advancedFilters,
-        Columns: getColumnNamesFromReport(colselections, selectedTab),
+        Columns: getColumnNamesFromReport(columnsSelected, selectedTab),
       });
     } catch (error) {
       setIsDownloadingReport(false);
@@ -761,7 +742,7 @@ const Reports = ({
                         // hierarchyData={hierarchyData}
                         type="reports"
                         // lookerFilters={lookFilters}
-                        columnSelections={colselections}
+                        columnSelections={columnsSelected}
                         selectedTab={selectedTab}
                         advancedFilterOptions={advancedFilterOptions}
                       />
@@ -786,7 +767,7 @@ const Reports = ({
                 // hierarchyData={hierarchyData}
                 type="reports"
                 // lookerFilters={lookFilters}
-                columnSelections={colselections}
+                columnSelections={columnsSelected}
                 selectedTab={selectedTab}
                 advancedFilterOptions={advancedFilterOptions}
               />
@@ -815,7 +796,7 @@ const Reports = ({
               <CampaignPerformanceReport
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
-                columnSelections={colselections}
+                columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
@@ -827,7 +808,7 @@ const Reports = ({
               <JobPerformanceReport
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
-                columnSelections={colselections}
+                columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
@@ -839,7 +820,7 @@ const Reports = ({
               <JobSponsorshipReport
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
-                columnSelections={colselections}
+                columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
@@ -851,7 +832,7 @@ const Reports = ({
               <Expansions
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
-                columnSelections={colselections}
+                columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
@@ -863,7 +844,7 @@ const Reports = ({
               <EventReport
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
-                columnSelections={colselections}
+                columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
@@ -875,7 +856,7 @@ const Reports = ({
               <TotalStatsReport
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
-                columnSelections={colselections}
+                columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}

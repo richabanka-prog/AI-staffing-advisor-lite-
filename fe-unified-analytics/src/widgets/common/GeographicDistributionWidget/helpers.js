@@ -82,7 +82,6 @@ export const constructDemographicChart = async (
   stateKey,
   hcTargetKey,
   hcValueKey,
-  isNormalWidget,
   uiConfig,
   config
 ) => {

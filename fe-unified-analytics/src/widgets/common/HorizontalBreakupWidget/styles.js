@@ -4,6 +4,7 @@ export const HorizontalBreakupWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  justify-content: space-between;
   padding: 0.8rem 1rem;
   background: #ffffff;
   border-radius: 0.5rem;
