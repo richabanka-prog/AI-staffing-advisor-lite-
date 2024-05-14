@@ -75,6 +75,21 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
     }
   };
 
+  console.log(
+    "data",
+    data,
+    "config",
+    config,
+    "uiConfig",
+    uiConfig,
+    "tabViewRequired",
+    tabViewRequired,
+    "selectedTab",
+    selectedTab,
+    "chartOptions",
+    chartOptions
+  );
+
   return (
     <SupplyDemandWidgetContainer>
       <Header>
