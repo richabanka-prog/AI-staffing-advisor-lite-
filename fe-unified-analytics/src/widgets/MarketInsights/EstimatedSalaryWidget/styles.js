@@ -1,4 +1,5 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const EstimatedSalaryWidgetContainer = styled.div`
   display: flex;
@@ -9,6 +10,13 @@ export const EstimatedSalaryWidgetContainer = styled.div`
   flex: 1;
   height: calc(100vh - 20px);
   justify-content: space-between;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      padding-bottom: 0;
+    `}
 `;
 export const Header = styled.div`
   display: flex;
@@ -27,6 +35,7 @@ export const LegendContainer = styled.div`
   gap: 1.25rem;
   width: 100%;
   overflow-x: scroll;
+  margin-top: 1rem;
 `;
 
 export const Marker = styled.div`
