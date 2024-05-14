@@ -21,6 +21,7 @@ export const getChartDataOptions = ({
     chart: {
       margin: [50, 0, 50, 0],
       width: screenWidth < DEVICE_SIZES_PX.MOBILE ? screenWidth * 0.85 : null,
+      height: 300,
       events: {
         load: function () {
           const extremeValuesObj = this.xAxis[0].getExtremes();
