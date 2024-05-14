@@ -6,11 +6,15 @@ export const SupplyDemandWidgetContainer = styled.div`
   padding: 0.75rem 1.5rem;
   background: #ffffff;
   border-radius: 0.5rem;
+  padding-top: 0.75rem;
 
-  padding-top: ${(props) =>
-    !!props?.screenWidth && props.screenWidth < DEVICE_SIZES_PX.MOBILE
-      ? "0"
-      : "0.75rem"};
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      padding-top: 0;
+      height: calc(-50px + 100vh);
+    `}
 `;
 export const Header = styled.div``;
 
