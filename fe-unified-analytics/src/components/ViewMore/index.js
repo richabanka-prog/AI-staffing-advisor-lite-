@@ -15,7 +15,7 @@ import {
 
 import Icon from "../common/Icon";
 import Loader from "../common/Loader";
-
+import BottomModal from "../common/BottomModal";
 import FilterWidget from "../../widgets/Programmatic/FilterWidget";
 import JobCompare from "../JobCompare";
 
@@ -23,17 +23,12 @@ import {
   LOOKER_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../constants/AppConstants";
-import { HIRING_FUNNEL_CONFIG_HOME } from "../../constants/configs/Programmatic/HiringFunnel";
 
 import { parseFilterExpressions } from "../../utils/helpers";
-import { fetchReportsMetrics as fetchFilterData } from "../../helpers/commonHelper";
 import {
   buildFilterDataPayload,
-  getLookFilters,
-  getLookerFilterWithoutDashboardId,
-  getModel,
+  getLookerFilteWithoutDashboardId,
 } from "./helpers";
-import BottomModal from "../common/BottomModal";
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { useFetchFilterDataViewMore } from "../../api/common";
@@ -69,7 +64,10 @@ const ViewMore = ({
 
   const {
     data: { data: filterDataRes = [] } = {},
-  } = useFetchFilterDataViewMore(buildFilterDataPayload({ dbDetails, globalFilters }), buildFilterDataPayload({ dbDetails, globalFilters })?.filters)
+  } = useFetchFilterDataViewMore(
+    ({ dbDetails, globalFilters }),
+    buildFilterDataPayload({ dbDetails, globalFilters })?.filters
+  )
 
   useEffect(() => {
     if (!!filterDataRes && Array.isArray(filterDataRes)) {
@@ -100,14 +98,6 @@ const ViewMore = ({
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: dbDetails?.title,
     });
   }, [dbDetails]);
-
-  useEffect(() => {
-
-
-    // if (!!globalFilters && !filterData) {
-    //   fetchAndSaveFilterData();
-    // }
-  }, [dbDetails?.filterConfigKey, globalFilters]);
 
   useEffect(() => {
     console.log(
@@ -232,7 +222,6 @@ const ViewMore = ({
     };
   }, []);
 
-  if (!viewMoreDbId) return null;
 
   const onFilterChange = (filters) => {
     setLookerFilters((lf) => ({
@@ -259,6 +248,8 @@ const ViewMore = ({
   const handleBottomModalClose = () => {
     setIsDropdownModalOpen(false);
   };
+
+  if (!viewMoreDbId) return null;
 
   return (
     <ViewMoreContainer isFullPage={isFullPage}>

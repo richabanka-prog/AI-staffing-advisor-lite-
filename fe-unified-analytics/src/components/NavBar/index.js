@@ -33,7 +33,7 @@ const NavBar = ({
   setIsHamburgerMenuOpen,
   isHamburgerMenuOpen,
   isNavbarFilterVisible,
-  filters,
+  // filters,
 }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   let navigate = useNavigate();
@@ -103,7 +103,7 @@ const NavBar = ({
             // lookerFilter={lookerFilter}
             // dashboards={dashboards}
             // exchangeVisibility={exchangeVisibility}
-            views={filters}
+            // views={filters}
             loadingStates={{
               edit: isEditLoading,
               delete: isDeleteLoading,

@@ -26,6 +26,7 @@ import {
   UNIFIED_VIEW_ROUTE_IDENTIFIER,
 } from "../../constants/AppRoutes";
 import { LOCAL_STORAGE_KEY, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { getItemFromLocalStorage } from "../../helpers/commonHelper";
 
 const Sidebar = ({
   dashboardList,
@@ -38,7 +39,7 @@ const Sidebar = ({
   const [isHovered, setIsHovered] = useState(false);
   const wrapperRef = useRef(null);
 
-  const showMarketInsights = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY.SHOW_MARKET_INSIGHTS) || 'false')
+  const showMarketInsights = JSON.parse(getItemFromLocalStorage(LOCAL_STORAGE_KEY.SHOW_MARKET_INSIGHTS) || 'false')
 
   const queryParams = useMemo(() => {
     const { filterId, ...params } = Object.fromEntries([...searchParams]);

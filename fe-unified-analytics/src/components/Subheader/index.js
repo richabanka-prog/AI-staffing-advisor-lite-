@@ -14,6 +14,7 @@ import Datepicker from "../common/Datepicker";
 import Icon from "../common/Icon";
 import ScheduleReport from "../ScheduleReport";
 import SaveFilters from "../SaveFilter";
+
 import Mixpanel from "../../services/MixPanel";
 import { getScreenName } from "../../utils/helpers";
 import { useGlobalDataStore } from "../../stores/global";
@@ -26,7 +27,7 @@ const Subheader = ({
   // hierarchyData,
   // dashboards,
   viewMode,
-  views,
+  // views,
   datePickerDisabled = false,
   onDateChange,
   advancedFilters,
@@ -34,10 +35,8 @@ const Subheader = ({
   showSaveFilters = true,
   showScheduleReport = true,
 }) => {
-  const { dashboards, username, hierarchy } = useGlobalDataStore(useShallow((state) => ({
-    dashboards: state.dashboards,
+  const { username } = useGlobalDataStore(useShallow((state) => ({
     username: state.username,
-    hierarchy: state.hierarchy,
   })))
 
   if (!username) {
@@ -58,7 +57,7 @@ const Subheader = ({
           <SaveFilters
             type="dashboard"
             viewMode={viewMode}
-            views={views}
+            // views={views}
             // dashboards={dashboards}
             // hierarchyData={hierarchyData}
             advancedFilters={advancedFilters}

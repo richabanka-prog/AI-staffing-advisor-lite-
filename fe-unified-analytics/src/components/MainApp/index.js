@@ -77,6 +77,7 @@ function MainApp() {
     dashboards, setDashboards,
     additionalDashboards, setAdditionalDashboards,
     setHierarchy,
+    views, setViews,
     setTimezone,
     username, setUsername,
     setPublisherFilter,
@@ -118,16 +119,16 @@ function MainApp() {
     isError: isEmbedUrlError,
   } = useFetchEmbeddedUrl(buildEmbedUrlParams(Object.fromEntries([...searchParams])))
 
-  const {
-    data: { data: products } = {},
-  } = useFetchProducts()
+  // const {
+  //   data: { data: products } = {},
+  // } = useFetchProducts()
 
   const {
     data: { data: hierarchyData } = {},
   } = useFetchHierarchy()
 
   const {
-    data: { data: filters } = {},
+    data: { data: filtersData = [] } = {},
     isLoading: isFiltersLoading,
   } = useFetchFilters()
 
@@ -156,11 +157,11 @@ function MainApp() {
     }
   }, [embeddedUrl, isEmbedUrlError])
 
-  useEffect(() => {
-    if (!!products?.data?.length) {
-      setProducts(products)
-    }
-  }, [products])
+  // useEffect(() => {
+  //   if (!!products?.data?.length) {
+  //     setProducts(products)
+  //   }
+  // }, [products])
 
   useEffect(() => {
     if (!!hierarchyData?.data?.length) {
@@ -169,6 +170,12 @@ function MainApp() {
       setMixPanelAttributes(Object.fromEntries([...searchParams]), processedData)
     }
   }, [hierarchyData])
+
+  useEffect(() => {
+    if (!!filtersData?.length) {
+      setViews(filtersData);
+    }
+  }, [filtersData])
 
   useEffect(() => {
     setGlobalFilters(searchParams)
@@ -194,7 +201,7 @@ function MainApp() {
   // }, [location, prevLocation, searchParams])
 
   useEffect(() => {
-    if (!dashboards || !filters || isFiltersLoading) return
+    if (!dashboards || !views || isFiltersLoading) return
 
     const params = Object.fromEntries([...searchParams]);
     console.log("Search params in main app", params)
@@ -217,7 +224,7 @@ function MainApp() {
       return
     }
 
-    const defaultFilter = doesDefaultFilterExist(filters, location)
+    const defaultFilter = doesDefaultFilterExist(views, location)
     console.log("Default filter", defaultFilter)
     if (!!defaultFilter && (!params[LOOKER_FILTER_KEYS.AGENCY_ID]) && !isDefaultFilterApplied) {
       console.log("Applying default filter", defaultFilter)
@@ -231,7 +238,7 @@ function MainApp() {
       return
     }
 
-    const filterWithIdInParams = doesFilterIdExist(filters, params[LOOKER_FILTER_KEYS.FILTER_ID], location)
+    const filterWithIdInParams = doesFilterIdExist(views, params[LOOKER_FILTER_KEYS.FILTER_ID], location)
     if (!!params[LOOKER_FILTER_KEYS.FILTER_ID] && !filterWithIdInParams) {
       console.log("Clearing filter id in main app")
       const paramsCopy = { ...params }
@@ -260,7 +267,7 @@ function MainApp() {
       ...LOOKER_FILTER_INITIAL_VALUES,
       ...params
     });
-  }, [searchParams, dashboards, filters, location, additionalDashboards, isDefaultFilterApplied, isFiltersLoading]);
+  }, [searchParams, dashboards, views, location, additionalDashboards, isDefaultFilterApplied, isFiltersLoading]);
 
   useEffect(() => {
     window.onmessage = (event) => {
@@ -328,9 +335,9 @@ function MainApp() {
   const onAdvancedFilterChange = (advancedFilters, advancedFilterOptions) => {
     const params = Object.fromEntries([...searchParams])
     const filterId = params[LOOKER_FILTER_KEYS.FILTER_ID];
-    const hasGlobalFiltersChanged = hasFiltersChangedInSavedFilter(filterId, filters, params)
+    const hasGlobalFiltersChanged = hasFiltersChangedInSavedFilter(filterId, views, params)
     if (!!filterId) {
-      const advFiltersInFilter = getAdvancedFiltersFromFilters(filterId, filters)
+      const advFiltersInFilter = getAdvancedFiltersFromFilters(filterId, views)
       if (!!advFiltersInFilter?.length) {
         if (!!advancedFilters?.length && !!advancedFilterOptions?.length) {
           const advFiltersApplied = advancedFilters.map(item => ({ ...advancedFilterOptions.find(opt => opt.name === item.key), value: item.value }))
@@ -364,7 +371,7 @@ function MainApp() {
         setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
         isHamburgerMenuOpen={isHamburgerMenuOpen}
         isNavbarFilterVisible={isNavbarFilterVisible}
-        filters={filters}
+      // filters={filters}
       />
       <Wrapper>
         <Sidebar
@@ -380,7 +387,7 @@ function MainApp() {
           <Routes>
             <Route path="/reports/*" element={<Reports
               viewMode={viewMode}
-              views={filters}
+              // views={filters}
               onAdvancedFilterChange={onAdvancedFilterChange}
             />} />
             <Route
@@ -393,14 +400,24 @@ function MainApp() {
             />
             <Route path={CAREER_SITE_ROUTE} element={<CareerSite
               viewMode={viewMode}
+            // views={filters}
+            // dashboards={dashboards}
             />}
             />
             <Route path={CRM_ROUTE} element={<CRM
+              // username={username}
+              // hierarchyData={hierarchyData}
               viewMode={viewMode}
+            // views={filters}
+            // dashboards={dashboards}
             />}
             />
             <Route path={UNIFIED_VIEW_ROUTE} element={<UnifiedView
+              // username={username}
+              // hierarchyData={hierarchyData}
               viewMode={viewMode}
+            // views={filters}
+            // dashboards={dashboards}
             />}
             />
             <Route path={ERROR_ROUTE} element={
@@ -414,6 +431,7 @@ function MainApp() {
               dbDetails={dbDetails}
               isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
               viewMode={viewMode}
+              // views={filters}
               onAdvancedFilterChange={onAdvancedFilterChange}
             />}
             />

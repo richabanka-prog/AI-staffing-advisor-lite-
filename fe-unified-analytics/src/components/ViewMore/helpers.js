@@ -1,6 +1,5 @@
-import { DATE_OPTIONS, LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants";
-import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants";
-import { HIRING_FUNNEL_CONFIG_HOME } from "../../constants/configs/Programmatic/HiringFunnel";
+import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { HIRING_FUNNEL_CONFIG_HOME } from "../../configs/Programmatic/HiringFunnel";
 import { getModel } from "../../utils/helpers";
 
 export const getLookerFilterWithoutDashboardId = (lookerFilter) => {

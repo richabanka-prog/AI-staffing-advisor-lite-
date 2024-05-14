@@ -43,7 +43,7 @@ const NavBarFilter = ({
   // lookerFilter,
   // dashboards,
   // exchangeVisibility,
-  views = [],
+  // views = [],
   loadingStates,
   onFilterChange
 }) => {
@@ -52,10 +52,12 @@ const NavBarFilter = ({
   const {
     dashboards,
     hierarchy,
+    views,
     exchangeVisibility
   } = useGlobalDataStore(useShallow((state) => ({
     dashboards: state.dashboards,
     hierarchy: state.hierarchy,
+    views: state.views,
     exchangeVisibility: state.exchangeVisibility
   })))
 
@@ -505,7 +507,7 @@ const NavBarFilter = ({
             }}
             searchResults={searchResults}
             currentLevel={currentLevel}
-            views={views}
+            // views={views}
             loadingStates={{ ...loadingStates, get: isSearching }}
             onFilterChange={(opt, payload) => {
               if (opt === "select") {
@@ -534,7 +536,7 @@ const NavBarFilter = ({
         }}
         searchResults={searchResults}
         onSubmitAndCancel={(type) => handleSubmitAndCancel(toggleMobileFilter, type)}
-        views={views}
+        // views={views}
         loadingStates={{ ...loadingStates, get: isSearching }}
         onFilterChange={(opt, payload) => {
           if (opt === "select") {

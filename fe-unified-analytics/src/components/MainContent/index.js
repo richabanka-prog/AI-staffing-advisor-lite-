@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { Navigate, Route, Routes, useSearchParams } from "react-router-dom";
+import { useShallow } from "zustand/react/shallow";
 
 import { MainContentContainer } from "./styles";
 
@@ -59,20 +60,17 @@ function MainContent({
   dbDetails,
   isCurrentDashboardUADashboard,
   viewMode,
-  views,
+  // views,
   // exchangeVisibility,
   onAdvancedFilterChange
 }) {
   let [searchParams] = useSearchParams();
 
   const {
-    embedUrl,
-    dashboards,
-    hierarchy,
-    username,
     publisherFilter,
-    exchangeVisibility
-  } = useGlobalDataStore()
+  } = useGlobalDataStore(useShallow((state) => ({
+    dashboards: state.dashboards,
+  })))
 
   const { globalFilters } = useGlobalFiltersStore()
 
@@ -191,7 +189,7 @@ function MainContent({
               setAdvancedFilters={setAdvancedFilters}
               isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
               viewMode={viewMode}
-              views={views}
+            // views={views}
             // exchangeVisibility={exchangeVisibility}
             />
           }

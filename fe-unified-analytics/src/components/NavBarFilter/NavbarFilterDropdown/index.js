@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo, useRef } from 'react';
+import { useShallow } from "zustand/react/shallow"
 
 import {
   NavbarFilterDropdownContainer,
@@ -28,6 +29,7 @@ import EmptyText from '../../common/EmptyText';
 import { REPORTS_TABS } from '../../../constants/ReportsConstants';
 import { DROPDOWN_ENTITY } from '../helper';
 import useOnClickOutside from '../../../utils/useOnClickOutside';
+import { useGlobalDataStore } from '../../../stores/global';
 
 const VIEW_TYPES = [
   { name: "All" },
@@ -41,9 +43,9 @@ const VIEW_TABS = [
 
 const NavbarFilterDropdown = ({
   metadata,
-  views = [],
+  // views = [],
   searchResults = [],
-  hierarchyData,
+  // hierarchyData,
   loadingStates,
   searchValue,
   onSearchTextChange,
@@ -52,6 +54,10 @@ const NavbarFilterDropdown = ({
   onClose,
   onSubmit
 }) => {
+  const { views } = useGlobalDataStore(useShallow((state) => ({
+    views: state.views,
+  })))
+
   const [selectedViewType, setSelectedViewType] = useState("")
   const [selectedTab, setSelectedTab] = useState("")
   const [isSearching, toggleSearching] = useState(false)
@@ -138,7 +144,7 @@ const NavbarFilterDropdown = ({
           (!!searchResults?.length && !!searchValue && !loadingStates?.get) && (
             <ViewSelection
               views={searchResults}
-              hierarchyData={hierarchyData}
+              // hierarchyData={hierarchyData}
               loadingStates={loadingStates}
               onOptionChange={onFilterChange}
             />
@@ -184,7 +190,7 @@ const NavbarFilterDropdown = ({
               </TabsContainer>
               <ViewSelection
                 views={filteredViews}
-                hierarchyData={hierarchyData}
+                // hierarchyData={hierarchyData}
                 loadingStates={loadingStates}
                 onOptionChange={onFilterChange}
               />

@@ -31,7 +31,7 @@ const SAVE_FILTER_OPTIONS = [
 const SaveFilters = ({
   type = "dashboard",
   viewMode,
-  views,
+  // views,
   // dashboards,
   // hierarchyData,
   selectedTab,
@@ -40,9 +40,10 @@ const SaveFilters = ({
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
-  const { dashboards, hierarchy } = useGlobalDataStore(useShallow((state) => ({
+  const { dashboards, hierarchy, views } = useGlobalDataStore(useShallow((state) => ({
     dashboards: state.dashboards,
     hierarchy: state.hierarchy,
+    views: state.views,
   })))
 
   const [saveFilterOption, setSaveFilterOption] = useState(SAVE_FILTER_OPTIONS[0])
