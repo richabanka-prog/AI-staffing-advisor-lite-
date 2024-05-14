@@ -24,23 +24,6 @@ const TabWithoutLink = ({
     setActive(selected || "");
   }, [selected]);
 
-  console.log(
-    "options",
-    options,
-    "displayKey",
-    displayKey,
-    "badgeKey",
-    badgeKey,
-    "selected",
-    selected,
-    "active",
-    active,
-    "isHovering",
-    isHovering,
-    "hoverId",
-    hoverId
-  );
-
   return (
     <TabWithoutLinkContainer>
       {!!options?.length &&

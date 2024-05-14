@@ -75,23 +75,8 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
     }
   };
 
-  console.log(
-    "data",
-    data,
-    "config",
-    config,
-    "uiConfig",
-    uiConfig,
-    "tabViewRequired",
-    tabViewRequired,
-    "selectedTab",
-    selectedTab,
-    "chartOptions",
-    chartOptions
-  );
-
   return (
-    <SupplyDemandWidgetContainer>
+    <SupplyDemandWidgetContainer screenWidth={uiConfig?.width}>
       <Header>
         {config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
@@ -105,7 +90,7 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
         />
       )}
       {!!data?.length ? (
-        <ContentContainer style={{ marginTop: "1rem" }}>
+        <ContentContainer style={{ height: "100%" }}>
           {(!tabViewRequired || selectedTab === TAB_OPTIONS?.[0].name) && (
             <StatsContainer>
               <Stat

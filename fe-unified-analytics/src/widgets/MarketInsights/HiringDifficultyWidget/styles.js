@@ -9,6 +9,10 @@ export const HiringDifficultyWidgetContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   flex: 1;
+  height: calc(100vh - 20px);
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: space-between;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -27,4 +31,5 @@ export const Description = styled.p`
   word-break: break-word;
   display: -webkit-box;
   -webkit-box-orient: vertical;
+  line-height: 1.25rem;
 `;

@@ -21,6 +21,7 @@ export const StatsContainer = styled.div`
   align-items: center;
   justify-content: space-between;
   overflow-x: scroll;
+  padding: 0 2rem;
 
   ${(props) =>
     !!props.screenWidth &&
