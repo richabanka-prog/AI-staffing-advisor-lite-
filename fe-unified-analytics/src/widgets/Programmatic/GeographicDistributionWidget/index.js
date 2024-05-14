@@ -74,15 +74,15 @@ const GeographicDistributionWidget = ({
     maxHeight: "50vh",
     ...(uiConfig &&
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-        width: "100%",
-      }),
+      width: "100%",
+    }),
   };
 
   const noLocationCount = useMemo(() => {
     const noLocationCountObj = data.find(
       (dataObj) => dataObj[config?.stateTargetKey][config?.hcValueKey] === null
     );
-    if(!noLocationCountObj) {
+    if (!noLocationCountObj) {
       return 0;
     }
     return noLocationCountObj[config?.metricTargetKey][config?.hcValueKey];
@@ -230,7 +230,7 @@ const GeographicDistributionWidget = ({
             config
           );
         }
-        else if(!!config?.metric) {
+        else if (!!config?.metric) {
           res = await constructDemographicChart(
             data,
             selectedCountry.display,

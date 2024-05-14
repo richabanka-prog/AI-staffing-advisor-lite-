@@ -7,17 +7,17 @@ import HiringGaps from "../../widgets/UnifiedView/HiringGaps";
 import {
   HIRING_GAP_CONFIG,
   HIRING_GAP_DATA,
-} from "../../constants/configs/UnifiedView/HiringGaps";
+} from "../../configs/UnifiedView/HiringGaps";
 import AtRisk from "../../widgets/UnifiedView/AtRisk";
 import {
   AT_RISK_CONFIG,
   AT_RISK_DATA,
-} from "../../constants/configs/UnifiedView/AtRisk";
+} from "../../configs/UnifiedView/AtRisk";
 import EmployerBranding from "../../widgets/UnifiedView/EmployerBranding";
 import {
   EMPLOYER_BRANDING_CONFIG,
   EMPLOYER_BRANDING_DATA,
-} from "../../constants/configs/UnifiedView/EmployedBranding";
+} from "../../configs/UnifiedView/EmployedBranding";
 
 const UnifiedView = ({
   username,

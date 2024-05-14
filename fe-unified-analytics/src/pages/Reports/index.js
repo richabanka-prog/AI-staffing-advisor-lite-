@@ -138,7 +138,7 @@ const Reports = ({
   // hierarchyData,
   // showPublisherFilter = true,
   viewMode,
-  views,
+  // views,
   // exchangeVisibility,
   // lookerFilter,
   onAdvancedFilterChange
@@ -150,11 +150,13 @@ const Reports = ({
   const {
     embedUrl,
     hierarchy,
+    views,
     publisherFilter,
     exchangeVisibility
   } = useGlobalDataStore(useShallow((state) => ({
     embedUrl: state.embedUrl,
     hierarchy: state.hierarchy,
+    views: state.views,
     publisherFilter: state.publisherFilter,
     exchangeVisibility: state.exchangeVisibility,
   })))
@@ -298,7 +300,7 @@ const Reports = ({
       }
     }
   }, [
-    hierarchy, globalFilters
+    hierarchy, globalFilters, exchangeVisibility
   ]);
 
   const UTMTags = useMemo(() => {
@@ -338,7 +340,7 @@ const Reports = ({
     return parseMetrics(totalStatsMetrics, parseKey, typeKey, TOTAL_STATS_REPORT_TITLE)
   }, [totalStatsMetrics])
 
-  const getColumnMetrics = () => {
+  const getColumnMetrics = useCallback(() => {
     if (selectedTab === CAMPAIGN_REPORT_TITLE) return campaignMetricKeys;
     if (selectedTab === JOB_PERFORMANCE_REPORT_TITLE) return jobPerformanceMetricKeys;
     if (selectedTab === JOB_SPONSORSHIP_REPORT_TITLE) return jobSponsorshipMetricKeys;
@@ -346,7 +348,7 @@ const Reports = ({
     if (selectedTab === EVENT_REPORT_TITLE) return eventMetricKeys;
     if (selectedTab === TOTAL_STATS_REPORT_TITLE) return totalStatsMetricKeys
     return campaignMetricKeys;
-  }
+  }, [selectedTab, campaignMetricKeys, jobPerformanceMetricKeys, jobSponsorshipMetricKeys, expansionsMetricKeys, eventMetricKeys, totalStatsMetricKeys])
 
   const dimensions = useMemo(() => {
     if (!selectedTab) return null
@@ -695,7 +697,7 @@ const Reports = ({
                 type="reports"
                 viewMode={viewMode}
                 selectedTab={selectedTab}
-                views={views}
+                // views={views}
                 // hierarchyData={hierarchyData}
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
@@ -758,7 +760,7 @@ const Reports = ({
                 type="reports"
                 viewMode={viewMode}
                 selectedTab={selectedTab}
-                views={views}
+                // views={views}
                 // hierarchyData={hierarchyData}
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}

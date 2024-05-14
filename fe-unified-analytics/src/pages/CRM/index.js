@@ -31,7 +31,7 @@ const CRM = ({
         dashboards={dashboards}
         viewMode={viewMode}
         views={views}
-        onDateChange={() => {}}
+        onDateChange={() => { }}
         datePickerDisabled={isDbLoading}
         showSaveFilters={true}
         showScheduleReport={true}

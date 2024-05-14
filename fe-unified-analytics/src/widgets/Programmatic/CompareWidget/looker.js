@@ -6,7 +6,7 @@ import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
 import { getPixelConfig } from '../../../utils/helpers';
 import { onViewMore, onViewMoreLink } from '../../../helpers/eventHandler';
-import { COMPARE_CONFIG_HOME } from '../../../constants/configs/Programmatic/Compare';
+import { COMPARE_CONFIG_HOME } from '../../../configs/Programmatic/Compare';
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting

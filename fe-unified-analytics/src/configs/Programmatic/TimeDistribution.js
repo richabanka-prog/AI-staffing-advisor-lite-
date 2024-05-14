@@ -1,4 +1,4 @@
-import { UNITS_CONFIG } from "../../../Units";
+import { UNITS_CONFIG } from "../../constants/Units";
 
 export const TIME_DISTRIBUTION_OPTIONS = [
   { targetKey: "combined_view.spend_converted", valueKey: "value", display: "Spend" },

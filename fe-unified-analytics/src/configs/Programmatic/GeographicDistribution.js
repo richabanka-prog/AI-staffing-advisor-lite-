@@ -1,4 +1,4 @@
-import { UNITS_CONFIG } from "../../../Units";
+import { UNITS_CONFIG } from "../../constants/Units";
 
 export const GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG = {
   title: "Performance metrics",

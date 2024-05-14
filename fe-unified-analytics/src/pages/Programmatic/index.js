@@ -54,18 +54,20 @@ export const Programmatic = ({
   setAdvancedFilters,
   isCurrentDashboardUADashboard,
   viewMode,
-  views,
+  // views,
   // exchangeVisibility
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
   const {
-    dashboards, embedUrl, username, hierarchy, publisherFilter, exchangeVisibility
+    dashboards, embedUrl,
+    hierarchy, publisherFilter,
+    exchangeVisibility, views
   } = useGlobalDataStore(useShallow((state) => ({
     dashboards: state.dashboards,
     embedUrl: state.embedUrl,
-    username: state.username,
     hierarchy: state.hierarchy,
+    views: state.views,
     publisherFilter: state.publisherFilter,
     exchangeVisibility: state.exchangeVisibility
   })))
@@ -265,12 +267,12 @@ export const Programmatic = ({
       )}
       {isCurrentDashboardUADashboard && (
         <Subheader
-          name={username}
+          // name={username}
           selectedDate={selectedDate}
-          hierarchyData={hierarchy}
-          dashboards={dashboards}
+          // hierarchyData={hierarchy}
+          // dashboards={dashboards}
           viewMode={viewMode}
-          views={views}
+          // views={views}
           onDateChange={onDateChange}
           datePickerDisabled={isDbLoading}
           advancedFilters={advancedFilters}
@@ -283,7 +285,7 @@ export const Programmatic = ({
           view={HOME_DASHBOARD_VIEW}
           onChange={handleFilterSelection}
           value={advancedFilters}
-          hierarchyData={hierarchy}
+          // hierarchyData={hierarchy}
           showPublisherFilter={publisherFilter}
           className="AdvancedFilters_Main"
           disabled={isDbLoading}
@@ -301,8 +303,8 @@ export const Programmatic = ({
           <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
             <ViewMore
               dbDetails={viewMoreDb}
-              dashboards={dashboards}
-              lookerFilter={globalFilters}
+              // dashboards={dashboards}
+              // lookerFilter={globalFilters}
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
             />

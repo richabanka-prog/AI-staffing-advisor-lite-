@@ -80,7 +80,7 @@ const EventReport = ({
         sortingFn: "alphanumeric",
       })),
     ];
-  }, [columnSelections]);
+  }, [columnSelections, data]);
 
   useEffect(() => {
     // Push a page view event to the data layer

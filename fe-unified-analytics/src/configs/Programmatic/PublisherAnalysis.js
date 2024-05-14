@@ -1,4 +1,4 @@
-import { UNITS_CONFIG } from "../../../Units";
+import { UNITS_CONFIG } from "../../constants/Units";
 
 export const PUBLISHER_ANALYSIS_OPTIONS = [
   {

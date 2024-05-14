@@ -12,13 +12,13 @@ import {
   sub,
 } from "date-fns";
 import { formatDate } from "../utils/dateHelpers";
-import { HIRING_FUNNEL_FILTER_CONFIG } from "./configs/Programmatic/HiringFunnel";
-import { PUBLISHER_ANALYSIS_FILTER_CONFIG } from "./configs/Programmatic/PublisherAnalysis";
-import { COMPARE_FILTER_CONFIG } from "./configs/Programmatic/Compare";
-import { TIME_DISTRIBUTION_METRICS_FILTER_CONFIG } from "./configs/Programmatic/TimeDistribution";
-import { GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG } from "./configs/Programmatic/GeographicDistribution";
-import { JOB_COMPENSATION_FILTER_CONFIG } from "./configs/Programmatic/JobCompensation";
-import { SOURCE_WISE_FILTER_CONFIG } from "./configs/Programmatic/SourceWise";
+import { HIRING_FUNNEL_FILTER_CONFIG } from "../configs/Programmatic/HiringFunnel";
+import { PUBLISHER_ANALYSIS_FILTER_CONFIG } from "../configs/Programmatic/PublisherAnalysis";
+import { COMPARE_FILTER_CONFIG } from "../configs/Programmatic/Compare";
+import { TIME_DISTRIBUTION_METRICS_FILTER_CONFIG } from "../configs/Programmatic/TimeDistribution";
+import { GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG } from "../configs/Programmatic/GeographicDistribution";
+import { JOB_COMPENSATION_FILTER_CONFIG } from "../configs/Programmatic/JobCompensation";
+import { SOURCE_WISE_FILTER_CONFIG } from "../configs/Programmatic/SourceWise";
 import { CAREER_SITE_ROUTE, CRM_ROUTE, UNIFIED_VIEW_ROUTE } from "./AppRoutes";
 
 export const UA_PRODUCT_ID = "UNIFIED_ANALYTICS"
