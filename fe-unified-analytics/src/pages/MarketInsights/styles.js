@@ -21,7 +21,7 @@ export const MarketInsightsContainer = styled.div`
     .embeddedDashboard {
       height: calc(-15.5rem + 100vh);
       width: calc(100% + 4rem);
-      margin: 0px 1.5rem 0px -2rem;
+      margin: 0px 0rem 0px -2rem;
     }
   }
 `;
