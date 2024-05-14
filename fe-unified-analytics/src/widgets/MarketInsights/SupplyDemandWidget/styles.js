@@ -1,10 +1,9 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import styled from "styled-components";
 
 export const SupplyDemandWidgetContainer = styled.div`
   padding: 0.75rem 1.5rem;
   background: #ffffff;
-  border-radius: 0.5rem;   
+  border-radius: 0.5rem;
 `;
 export const Header = styled.div``;
 

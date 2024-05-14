@@ -76,7 +76,7 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
   };
 
   return (
-    <SupplyDemandWidgetContainer screenWidth={uiConfig?.width}>
+    <SupplyDemandWidgetContainer>
       <Header>
         {config?.showTitle && <Title text={config?.title || ""} />}
       </Header>

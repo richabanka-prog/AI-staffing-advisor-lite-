@@ -1,20 +1,12 @@
-const COMPETITION_CATEGORY_SUBTEXT_MAP = {
-  "Very Dispersed": "Many equal employers",
-  Dispersed: "More minor employers",
-  "Slightly Dispersed": "More minor employers than major",
-  "Slightly Concentrated": "More major employers than minor",
-  Concentrated: "More major employers",
-  "Very Concentrated": "Few major employers",
-};
-
 export const HIRING_DIFFICULTY_BREAKDOWN_CONFIG = {
   showTitle: true,
   title: "Hiring difficulty breakdown",
   hiringDifficultyBreakdownTitleTargetKey: "hiring_difficulty_breakdown.title",
   hiringDifficultyBreakdownValueTargetKey: "hiring_difficulty_breakdown.value",
-  hiringDifficultyBreakdownDescriptionTargetKey: "hiring_difficulty_breakdown.description",
+  hiringDifficultyBreakdownDescriptionTargetKey:
+    "hiring_difficulty_breakdown.description",
   hiringDifficultyBreakdownIconTargetKey: "hiring_difficulty_breakdown.icon",
-  valueKey: "value"
+  valueKey: "value",
 };
 
 export const HIRING_DIFFICULTY_BREAKDOWN_DATA = [
