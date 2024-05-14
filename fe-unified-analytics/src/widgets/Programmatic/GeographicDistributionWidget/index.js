@@ -195,7 +195,6 @@ const GeographicDistributionWidget = ({
   useEffect(() => {
     let res = null;
     const get = async () => {
-      console.timeEnd("Geographic Distribution update run");
       try {
         setIsLoading(true);
         if (config.optionSelection) {

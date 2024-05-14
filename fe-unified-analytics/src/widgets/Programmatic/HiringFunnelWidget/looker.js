@@ -67,8 +67,6 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.time("Hiring funnel update run")
-
     console.log("data hiring funnel >>>>>>", data);
 
     console.log("query response hiring funnel", queryResponse);

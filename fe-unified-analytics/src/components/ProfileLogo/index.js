@@ -34,13 +34,7 @@ import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
 
 const SUPPORTED_CURRENCIES = Object.keys(CURRENCY_LIST_OBJ)
 
-const ProfileLogo = ({
-  // username,
-  // lookerFilter,
-  // supportedCurrencies,
-  // primaryCurrency,
-  // exchangeVisibility
-}) => {
+const ProfileLogo = () => {
   let [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate()
 
@@ -148,7 +142,7 @@ const ProfileLogo = ({
         <Separator />
         <DropdownMenuItemList>
           {MENU_ITEMS.map((menuItem) => (
-            <span key={menuItem.text}>
+            <span key={menuItem.text} onClick={menuItem.onClick}>
               {
                 !!menuItem?.element
                   ? menuItem.element()
@@ -156,7 +150,6 @@ const ProfileLogo = ({
                     <DropdownMenuItem
                       key={menuItem.text}
                       menuItem={menuItem}
-                      onClick={menuItem.onClick}
                     />
                   )
               }

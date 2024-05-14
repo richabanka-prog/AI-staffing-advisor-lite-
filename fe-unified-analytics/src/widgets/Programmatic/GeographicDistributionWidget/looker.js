@@ -64,8 +64,6 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.time("Geographic Distribution update run")
-
     console.log("data geographic distribution >>>>>>", data);
     let configs = null;
     if (config.filtersConfig) {

@@ -21,7 +21,6 @@ import {
   getLegends,
   parseData,
   generateCircles,
-  getCurrencyKey,
 } from "./helpers";
 
 import Title from "../../../components/common/Title";
@@ -34,6 +33,7 @@ import { DASHBOARD_MAP, DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../.
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 import { JOB_COMPENSATION_CONFIG_HOME } from "../../../constants/configs/Programmatic/JobCompensation";
+import { getCurrencyKey } from "../../../utils/helpers";
 
 variablePie(Highcharts);
 

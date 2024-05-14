@@ -61,8 +61,6 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.time("Time Distribution update run")
-
     console.log("data time distribution >>>>>>", data);
     let configs = null;
     if (config.filtersConfig) {
