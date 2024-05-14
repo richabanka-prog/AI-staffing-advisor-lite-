@@ -19,8 +19,8 @@ export const getChartDataOptions = ({
 
   return {
     chart: {
-      margin: [50, 0, 50, 50],
-      width: screenWidth < DEVICE_SIZES_PX.MOBILE ? 350 * 0.85 : null,
+      margin: [50, 0, 50, 0],
+      width: screenWidth < DEVICE_SIZES_PX.MOBILE ? screenWidth * 0.85 : null,
       events: {
         load: function () {
           const extremeValuesObj = this.xAxis[0].getExtremes();
@@ -42,7 +42,6 @@ export const getChartDataOptions = ({
     },
     xAxis: {
       alignTicks: false,
-      startOnTick: true, // Start the axis on a tick
       plotLines: [
         {
           color: "#4350A5",

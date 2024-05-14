@@ -22,28 +22,6 @@ const Tab = ({
     setActive(selected || "");
   }, [selected]);
 
-  console.log(
-    "options",
-    options,
-    options,
-    "displayKey",
-    displayKey,
-    "linkKey",
-    linkKey,
-    "badgeKey",
-    badgeKey,
-    "selected",
-    selected,
-    "link",
-    link,
-    "active",
-    active,
-    "isHovering",
-    isHovering,
-    "hoverId",
-    hoverId
-  );
-
   return (
     <TabContainer>
       {!!options?.length &&
