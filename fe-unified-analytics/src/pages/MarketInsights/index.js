@@ -23,6 +23,7 @@ import {
 } from "../../constants/AppConstants";
 import Loader from "../../components/common/Loader";
 import PremiumFeature from "../../components/common/PremiumFeature";
+import SupplyDemandWidget from "../../widgets/MarketInsights/SupplyDemandWidget";
 const PAGE_TITLE = "Market Insights";
 
 const MULTISELECT_DROPDOWN_MENU_STYLE = {
@@ -179,6 +180,106 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
           }
         />
       </FiltersContainer>
+
+      <SupplyDemandWidget
+        data={[
+          {
+              "supply_demand.month": {
+                  "value": 1
+              },
+              "supply_demand.year": {
+                  "value": 2024,
+                  "rendered": "2024"
+              },
+              "supply_demand.supply_count": {
+                  "value": 1202,
+                  "rendered": "1,202",
+                  "filterable_value": "1202.0"
+              },
+              "supply_demand.demand_count": {
+                  "value": 301,
+                  "filterable_value": "301.0"
+              },
+              "supply_difference": {
+                  "rendered": "",
+                  "value": null
+              },
+              "demand_difference": {
+                  "rendered": "",
+                  "value": null
+              }
+          },
+          {
+              "supply_demand.month": {
+                  "value": 2
+              },
+              "supply_demand.year": {
+                  "value": 2024,
+                  "rendered": "2024"
+              },
+              "supply_demand.supply_count": {
+                  "value": 1195,
+                  "rendered": "1,195",
+                  "filterable_value": "1195.0"
+              },
+              "supply_demand.demand_count": {
+                  "value": 299,
+                  "filterable_value": "299.0"
+              },
+              "supply_difference": {
+                  "rendered": "0.58%",
+                  "value": 0.005823627287853577
+              },
+              "demand_difference": {
+                  "rendered": "0.66%",
+                  "value": 0.006644518272425249
+              }
+          },
+          {
+              "supply_demand.month": {
+                  "value": 3
+              },
+              "supply_demand.year": {
+                  "value": 2024,
+                  "rendered": "2024"
+              },
+              "supply_demand.supply_count": {
+                  "value": 1185,
+                  "rendered": "1,185",
+                  "filterable_value": "1185.0"
+              },
+              "supply_demand.demand_count": {
+                  "value": 311,
+                  "filterable_value": "311.0"
+              },
+              "supply_difference": {
+                  "rendered": "0.84%",
+                  "value": 0.008368200836820083
+              },
+              "demand_difference": {
+                  "rendered": "-4.01%",
+                  "value": -0.04013377926421405
+              }
+          }
+      ]}
+        uiConfig={{
+          width: 411,
+        }}
+        config={{
+          showTitle: false,
+          plotRatio: true,
+          dateMonthTargetKey: "supply_demand.month",
+          dateMonthValueKey: "value",
+          dateYearTargetKey: "supply_demand.year",
+          dateYearValueKey: "value",
+          supplyTargetKey: "supply_demand.supply_count",
+          supplyValueKey: "value",
+          supplyRenderedKey: "rendered",
+          demandTargetKey: "supply_demand.demand_count",
+          demandValueKey: "value",
+          demandRenderedKey: "rendered",
+        }}
+      />
 
       {!!embedURL && (
         <EmbeddedDashboard

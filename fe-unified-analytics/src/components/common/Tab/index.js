@@ -19,12 +19,34 @@ const Tab = ({
   const [hoverId, setHoverId] = useState("");
 
   useEffect(() => {
-    setActive(selected);
+    setActive(selected || "");
   }, [selected]);
+
+  console.log(
+    "options",
+    options,
+    options,
+    "displayKey",
+    displayKey,
+    "linkKey",
+    linkKey,
+    "badgeKey",
+    badgeKey,
+    "selected",
+    selected,
+    "link",
+    link,
+    "active",
+    active,
+    "isHovering",
+    isHovering,
+    "hoverId",
+    hoverId
+  );
 
   return (
     <TabContainer>
-      {!!options.length &&
+      {!!options?.length &&
         options.map((item) =>
           !!link ? (
             <Link
@@ -88,7 +110,7 @@ const Tab = ({
                 }
               }}
               onMouseLeave={() => {
-                if (item.disabled) {
+                if (item?.disabled) {
                   toggleHovering(false);
                   setHoverId("");
                 }
@@ -99,7 +121,9 @@ const Tab = ({
                 }
               }}
             >
-              {item.renderTitleText ? item.renderTitleText() : item[displayKey]}
+              {!!item?.renderTitleText
+                ? item.renderTitleText()
+                : item[displayKey]}
               {!!item?.[badgeKey] && <Badge>{item[badgeKey]}</Badge>}
               {isHovering &&
                 hoverId === JSON.stringify(item) &&
