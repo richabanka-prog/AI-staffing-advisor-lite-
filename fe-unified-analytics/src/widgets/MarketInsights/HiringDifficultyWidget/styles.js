@@ -13,15 +13,6 @@ export const HiringDifficultyWidgetContainer = styled.div`
   box-sizing: border-box;
   flex-direction: column;
   justify-content: space-between;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      .card-with-down-arrow-container {
-        height: 135px;
-      }
-    `}
 `;
 export const Header = styled.div``;
 export const Description = styled.p`
