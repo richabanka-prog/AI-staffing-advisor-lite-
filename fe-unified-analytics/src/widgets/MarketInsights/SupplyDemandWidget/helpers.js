@@ -147,11 +147,19 @@ export const constructChartOptions = (data, config, isRatio = false) => {
           );
         }
 
-        const title = `Supply/demand ratio ${(
-          supplyValue / demandValue
-        ).toFixed(2)}`;
+        const multiSeriesList = [
+          {
+            label: "Supply/demand ratio",
+            value: (supplyValue / demandValue).toFixed(2),
+          },
+        ];
 
-        return renderToStaticMarkup(<ChartTooltip title={title} />);
+        return renderToStaticMarkup(
+          <ChartTooltip
+            title={formattedDate}
+            multiSeriesList={multiSeriesList}
+          />
+        );
       },
     },
     xAxis: [
@@ -189,7 +197,9 @@ export const constructChartOptions = (data, config, isRatio = false) => {
         },
       },
       column: {
-        maxPointWidth: 40,
+        maxPointWidth: 9,
+        pointPadding: 0,
+        groupPadding: 0.35,
       },
     },
   };

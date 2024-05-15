@@ -153,3 +153,10 @@ export const TabsContainer = styled.div`
     text-decoration: none;
   }
 `;
+export const EmptyContainer = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 40vh;
+  flex: 1;
+`

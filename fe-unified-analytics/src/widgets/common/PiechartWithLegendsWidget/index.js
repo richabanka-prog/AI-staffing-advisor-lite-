@@ -20,7 +20,7 @@ import EmptyText from "../../../components/common/EmptyText";
 const PieChartWithLegendsWidget = ({ config, data, uiConfig }) => {
   const chartOptions = useMemo(() => {
     const parsedData = parseData(data, config);
-    return constructChartDataAndLegends(parsedData);
+    return constructChartDataAndLegends(parsedData, uiConfig);
   }, [data, config]);
 
   return (
@@ -29,7 +29,7 @@ const PieChartWithLegendsWidget = ({ config, data, uiConfig }) => {
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
       {!!chartOptions && !!data.length ? (
-        <ContentContainer>
+        <ContentContainer screenWidth={uiConfig?.width}>
           <ChartContainer>
             <Chart options={chartOptions?.options} />
           </ChartContainer>

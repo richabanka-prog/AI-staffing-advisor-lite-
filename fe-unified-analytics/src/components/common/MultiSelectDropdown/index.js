@@ -12,7 +12,7 @@ import {
   DropdownOptions,
   DropdownSearch,
   DropdownTitle,
-  DropdownWrapper,
+  MultiSelectDropdownContainer,
   Option,
   SearchInput,
   TitleText,
@@ -46,6 +46,7 @@ const MultiSelectDropdown = ({
   dropdownMenuStyle = {},
   activeDropdown = false,
   displayFormatterHtml = (value) => value[valueKey],
+  style = {}
 }) => {
   const initialSelectedOptionIdList = selected.split(",");
 
@@ -155,7 +156,6 @@ const MultiSelectDropdown = ({
 
   const filteredOptions = !!searchValue?.length
     ? options.filter((option) => {
-        console.log("filteredOptions", option);
         return option[valueKey]
           .toLowerCase()
           .includes(searchValue.toLowerCase());
@@ -210,7 +210,7 @@ const MultiSelectDropdown = ({
   };
 
   return (
-    <DropdownWrapper className={className ? className : ""} ref={wrapperRef}>
+    <MultiSelectDropdownContainer className={className ? className : ""} ref={wrapperRef} style={style}>
       {dropdownSubtextVisible ? (
         <DropdownSubText>{title}</DropdownSubText>
       ) : null}
@@ -299,7 +299,7 @@ const MultiSelectDropdown = ({
           <Submit onClick={handleApply}>DONE</Submit>
         </Footer>
       )}
-    </DropdownWrapper>
+    </MultiSelectDropdownContainer>
   );
 };
 

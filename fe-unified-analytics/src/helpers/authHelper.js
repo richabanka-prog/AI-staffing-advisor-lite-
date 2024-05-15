@@ -1,4 +1,4 @@
-import { UA_PRODUCT_ID } from "../constants/AppConstants";
+import { LOCAL_STORAGE_KEY, UA_PRODUCT_ID } from "../constants/AppConstants";
 import Mixpanel from "../services/MixPanel";
 import { LOOKER_ACCESS_TOKEN } from "./axiosClient";
 import { removeItemFromLocalStorage } from "./commonHelper";
@@ -69,7 +69,8 @@ export const cleanUp = () => {
   removeItemFromLocalStorage("refreshToken");
   removeItemFromLocalStorage(LOOKER_ACCESS_TOKEN);
   removeItemFromLocalStorage("identityProvider");
-  removeItemFromLocalStorage("showMarketInsights");
+  removeItemFromLocalStorage(LOCAL_STORAGE_KEY.SHOW_MARKET_INSIGHTS);
+  removeItemFromLocalStorage(LOCAL_STORAGE_KEY.MARKET_INSIGHTS_DASHBOARD_ID);
 };
 
 export const logoutFromUAApp = () => {

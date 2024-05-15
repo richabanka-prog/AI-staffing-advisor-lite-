@@ -1,8 +1,14 @@
 import React, { useCallback, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import {
+  LOCAL_STORAGE_KEY,
+  LOOKER_FILTER_KEYS,
+} from "../../../constants/AppConstants";
 
-import { REPORTS_ROUTE } from "../../../constants/AppRoutes";
+import {
+  MARKET_INSIGHTS_ROUTE,
+  REPORTS_ROUTE,
+} from "../../../constants/AppRoutes";
 import Icon from "../Icon";
 import {
   HamburgerMenuContainer,
@@ -11,7 +17,7 @@ import {
   HamburgerMenuItem,
   DashboardItem,
   DashboardName,
-  DisabledLink,
+  CustomLink,
 } from "./styles";
 
 const HamburgerMenu = ({
@@ -20,6 +26,10 @@ const HamburgerMenu = ({
   updateDashboard,
 }) => {
   let [searchParams] = useSearchParams();
+
+  const marketInsightsDashboardId = JSON.parse(
+    localStorage.getItem(LOCAL_STORAGE_KEY.MARKET_INSIGHTS_DASHBOARD_ID) || ""
+  );
 
   const queryParams = useMemo(() => {
     const params = Object.fromEntries([...searchParams]);
@@ -64,6 +74,7 @@ const HamburgerMenu = ({
         ? "report-hamburger-active"
         : "report-hamburger-inactive",
       isActive: window.location.pathname.includes("reports"),
+      isLink: true,
       iconStyle: {
         height: "19px",
         width: "19px",
@@ -71,13 +82,29 @@ const HamburgerMenu = ({
         cursor: "pointer",
       },
     },
+    {
+      name: "Market Insights",
+      route: MARKET_INSIGHTS_ROUTE,
+      iconName: window.location.pathname.includes("market-insights")
+        ? "market-insights-hamburger-active"
+        : "market-insights-hamburger-inactive",
+      isActive: window.location.pathname.includes("market-insights"),
+      iconStyle: {
+        height: "19px",
+        width: "19px",
+        marginRight: "0.5rem",
+        cursor: "pointer",
+      },
+      isLink: false,
+      dashboardId: marketInsightsDashboardId,
+    },
   ];
 
-  const handleUpdateDashboard = (dashboard) => {
+  const handleUpdateDashboard = (dashboard, route = "/") => {
     if (dashboard.disabled) {
       return;
     }
-    updateDashboard(dashboard.id);
+    updateDashboard(dashboard.id, route);
     setIsHamburgerMenuOpen(false);
   };
 
@@ -95,16 +122,18 @@ const HamburgerMenu = ({
               dashboardList,
               disabled,
               linkStyle,
+              isLink = false,
+              dashboardId = "",
             }) => (
               <HamburgerMenuItem isActive={isActive} isDisabled={disabled}>
                 {disabled ? (
-                  <DisabledLink>
+                  <CustomLink>
                     <Icon name={iconName} style={iconStyle} />
                     <RouteName isActive={isActive} isDisabled={disabled}>
                       {name}
                     </RouteName>
-                  </DisabledLink>
-                ) : (
+                  </CustomLink>
+                ) : isLink ? (
                   <Link
                     to={{ pathname: route, search: queryParams }}
                     style={{
@@ -120,6 +149,13 @@ const HamburgerMenu = ({
                       {name}
                     </RouteName>
                   </Link>
+                ) : (
+                  <CustomLink
+                    onClick={() => handleUpdateDashboard(dashboardId, route)}
+                  >
+                    <Icon name={iconName} style={iconStyle} />
+                    <RouteName isActive={isActive}>{name}</RouteName>
+                  </CustomLink>
                 )}
                 {dashboardList &&
                   dashboardList.map((dashboardObj) => (

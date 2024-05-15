@@ -11,7 +11,8 @@ import {
   ViewSelectionContainer,
   TabsContainer,
   SearchHeaderContainer,
-  SearchBoxContainer
+  SearchBoxContainer,
+  EmptyContainer
 } from "./styles";
 
 import Button from '../../common/Button';
@@ -21,6 +22,8 @@ import SearchBox from '../../common/SearchBox';
 import Icon from '../../common/Icon';
 import Tab from '../../common/Tab';
 import Title from '../../common/Title';
+import Loader from '../../common/Loader';
+import EmptyText from '../../common/EmptyText';
 
 import { REPORTS_TABS } from '../../../constants/ReportsConstants';
 import { DROPDOWN_ENTITY } from '../helper';
@@ -132,7 +135,7 @@ const NavbarFilterDropdown = ({
       </Header>
       <ContentContainer>
         {
-          !!searchResults?.length && (
+          (!!searchResults?.length && !!searchValue && !loadingStates?.get) && (
             <ViewSelection
               views={searchResults}
               hierarchyData={hierarchyData}
@@ -142,7 +145,7 @@ const NavbarFilterDropdown = ({
           )
         }
         {
-          (!searchResults?.length && selectedViewType === VIEW_TYPES[0].name) && (
+          (!searchResults?.length && !searchValue && selectedViewType === VIEW_TYPES[0].name) && (
             <FilterContentContainer>
               <FiltersContainer>
                 {
@@ -168,7 +171,7 @@ const NavbarFilterDropdown = ({
           )
         }
         {
-          (!searchResults?.length && selectedViewType === VIEW_TYPES[1].name) && (
+          (!searchResults?.length && !searchValue && selectedViewType === VIEW_TYPES[1].name) && (
             <ViewSelectionContainer>
               <TabsContainer>
                 <Tab
@@ -186,6 +189,20 @@ const NavbarFilterDropdown = ({
                 onOptionChange={onFilterChange}
               />
             </ViewSelectionContainer>
+          )
+        }
+        {
+          (!!loadingStates?.get && !!searchValue) && (
+            <EmptyContainer>
+              <Loader />
+            </EmptyContainer>
+          )
+        }
+        {
+          (!!searchValue && !searchResults?.length && !loadingStates?.get) && (
+            <EmptyContainer>
+              <EmptyText text="No results found" />
+            </EmptyContainer>
           )
         }
       </ContentContainer>
