@@ -15,7 +15,7 @@ import {
   ArrowBoxTextHeadingText,
 } from "./styles";
 
-const PremiumFeature = ({ value, color }) => {
+const PremiumFeature = () => {
   const [tooltipVisible, setTooltipVisible] = useState(false);
 
   const wrapperRef = useRef(null);

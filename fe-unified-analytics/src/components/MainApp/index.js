@@ -54,6 +54,7 @@ import {
   USERNAME_LS_KEY,
   MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
   TIMEZONE_LS_KEY,
+  LOCAL_STORAGE_KEY,
 } from "../../constants/AppConstants";
 import { saveLookerAccessToken, getLookerAccessToken } from "../../helpers/authHelper";
 import { useFetchCIFFields } from "../../api/reports";
@@ -109,7 +110,8 @@ function MainApp() {
   const [isMixPanelInitialized, setIsMixPanelInitialized] = useState(false);
   const [isDefaultFilterApplied, toggleDefaultFilterApplied] = useState(false);
 
-  const showMarketInsights = JSON.parse(localStorage.getItem('showMarketInsights') || "false")
+  const showMarketInsights = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY.SHOW_MARKET_INSIGHTS) || "false");
+  const marketInsightsDashboardId = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY.MARKET_INSIGHTS_DASHBOARD_ID) || "null");
 
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
@@ -155,6 +157,51 @@ function MainApp() {
     }
   }
 
+  const getOtherEmbeddedURLParams = (params) => {
+    if (location.pathname === "/") {
+      const dashboardId =
+        params[LOOKER_FILTER_KEYS.DASHBOARD_ID] !== marketInsightsDashboardId
+          ? params[LOOKER_FILTER_KEYS.DASHBOARD_ID]
+          : "";
+      setSearchParams({
+        ...params,
+        ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId }),
+        isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false,
+      });
+
+      return {
+        ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId }),
+        isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false,
+      };
+    }
+    if (location.pathname === MARKET_INSIGHTS_ROUTE) {
+      setSearchParams({
+        ...params,
+        dashboardId: marketInsightsDashboardId,
+        isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false,
+      });
+
+      return {
+        dashboardId: marketInsightsDashboardId,
+        isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false,
+      };
+    }
+    setSearchParams({
+      ...params,
+      ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && {
+        dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID],
+      }),
+      isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false,
+    });
+
+    return {
+      ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && {
+        dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID],
+      }),
+      isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false,
+    };
+  };
+
   async function getEmbeddedURL(params) {
     try {
       const filters = getLookerFilteWithoutDashboardId(params)
@@ -169,8 +216,7 @@ function MainApp() {
           currencyRate: params[LOOKER_FILTER_KEYS.CURRENCY_RATE],
         }),
         ...(!!Object.entries(filters || {})?.length && { filters: new URLSearchParams(filters).toString() }),
-        ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] }),
-        isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false
+        ...getOtherEmbeddedURLParams(params)
       };
       console.log("Calling embed url api", paramsToPass)
       const lookerEmbedData = await fetchLookerEmbededURL(paramsToPass);
@@ -182,7 +228,12 @@ function MainApp() {
       setShowPublisherFilter(lookerEmbedData.showPublisherFilter);
       setExchangeVisibility(lookerEmbedData.exchangeVisibility);
       setAdditionalDashboards(lookerEmbedData.additionalDashboards);
-      localStorage.setItem('showMarketInsights', JSON.stringify(lookerEmbedData.showMarketInsights))
+      if (lookerEmbedData?.showMarketInsights){
+        localStorage.setItem(LOCAL_STORAGE_KEY.SHOW_MARKET_INSIGHTS, JSON.stringify(lookerEmbedData?.showMarketInsights))
+      }
+      if (lookerEmbedData?.dashboards?.marketInsights?.id){
+        localStorage.setItem(LOCAL_STORAGE_KEY.MARKET_INSIGHTS_DASHBOARD_ID, JSON.stringify(lookerEmbedData?.dashboards?.marketInsights?.id));
+      }
     } catch (e) {
       console.log("Error in getting embedded url", e)
       throw new Error("Error in getting embedded url")
@@ -661,12 +712,12 @@ function MainApp() {
       id: getCurrentUADashboardId(),
       iconName:
         currentDashboardId === getCurrentUADashboardId() &&
-          !window.location.pathname.includes("reports")
+          !window.location.pathname.includes("reports") &&  !window.location.pathname.includes("market-insights")
           ? "main-dashboard-hamburger-active"
           : "main-dashboard-hamburger-inactive",
       isActive:
         currentDashboardId === getCurrentUADashboardId() &&
-        !window.location.pathname.includes("reports"),
+        !window.location.pathname.includes("reports") &&  !window.location.pathname.includes("market-insights"),
       iconStyle: {
         width: "19px",
         height: "19px",

@@ -9,6 +9,7 @@ export const getChartDataOptions = ({
   lowMarketCompensation,
   medianMarketCompensation,
   highMarketCompensation,
+  screenWidth,
 }) => {
   const data = [
     lowMarketCompensation,
@@ -18,11 +19,9 @@ export const getChartDataOptions = ({
 
   return {
     chart: {
-      margin: [50, 0, 50, 50],
-      width:
-        window.innerWidth < DEVICE_SIZES_PX.MOBILE
-          ? window.innerWidth * 0.9
-          : null,
+      margin: [50, 0, 50, 0],
+      width: screenWidth < DEVICE_SIZES_PX.MOBILE ? 400 : null,
+      height: screenWidth < DEVICE_SIZES_PX.MOBILE ? 250 : 300,
       events: {
         load: function () {
           const extremeValuesObj = this.xAxis[0].getExtremes();
@@ -44,7 +43,6 @@ export const getChartDataOptions = ({
     },
     xAxis: {
       alignTicks: false,
-      startOnTick: true, // Start the axis on a tick
       plotLines: [
         {
           color: "#4350A5",

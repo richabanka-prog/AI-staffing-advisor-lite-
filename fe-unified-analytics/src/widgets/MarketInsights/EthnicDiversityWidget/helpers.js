@@ -40,7 +40,7 @@ export const getChartDataOptions = ({ dataToParse, config }) => {
     },
     yAxis: {
       min: 0,
-      max: Math.max(...data.map(obj => obj.y)),
+      max: Math.max(...data.map((obj) => obj.y)),
       tickInterval: 5,
       title: {
         text: null,
@@ -68,7 +68,10 @@ export const getChartDataOptions = ({ dataToParse, config }) => {
           },
         },
         pointWidth: 15,
-        borderRadius: 5,
+        borderRadiusTopRight: 5,
+        borderRadiusBottomRight: 0,
+        borderRadiusTopLeft: 5,
+        borderRadiusBottomLeft: 0,
       },
     },
     tooltip: {
