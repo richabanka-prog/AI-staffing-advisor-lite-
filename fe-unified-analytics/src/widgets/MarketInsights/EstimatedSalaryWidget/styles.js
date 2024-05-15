@@ -60,3 +60,18 @@ export const ChartAndLegendContainer = styled.div`
     overflow: scroll !important;
   }
 `;
+
+export const SubtitleText = styled.p`
+  color: rgb(107, 114, 128);
+  font-size: 0.9rem;
+  font-style: normal;
+  font-weight: 400;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      overflow-x: auto;
+      white-space: nowrap;
+    `}
+`;

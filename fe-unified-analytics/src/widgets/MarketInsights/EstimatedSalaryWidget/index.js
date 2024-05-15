@@ -11,6 +11,7 @@ import {
   LegendItem,
   Marker,
   ChartAndLegendContainer,
+  SubtitleText,
 } from "./styles";
 import Title from "../../../components/common/Title";
 import { formatNumberThousandSeparated } from "../../../utils/helpers";
@@ -35,28 +36,6 @@ const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
     ];
   const highMarketCompensation =
     dataToParse?.[config?.highSalaryTargetKey]?.[config?.highSalaryValueKey];
-  const SUBTITLE = (
-    <p
-      style={{
-        color: "#6B7280",
-        fontSize: "0.9rem",
-        fontStyle: "normal",
-        fontWeight: 400,
-      }}
-    >
-      Typical salary ranges from{" "}
-      {formatNumberThousandSeparated(
-        lowMarketCompensation,
-        CURRENCY_SIGN_TO_KEY_MAP[currency]
-      )}{" "}
-      to{" "}
-      {formatNumberThousandSeparated(
-        highMarketCompensation,
-        CURRENCY_SIGN_TO_KEY_MAP[currency]
-      )}{" "}
-      for <span style={{ fontWeight: 600 }}>{category}</span> category
-    </p>
-  );
 
   const chartDataOptions = getChartDataOptions({
     currency,
@@ -70,7 +49,22 @@ const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
     <EstimatedSalaryWidgetContainer screenWidth={uiConfig?.width}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {!!dataToParse && SUBTITLE}
+        {!!dataToParse && (
+          <SubtitleText screenWidth={uiConfig?.width}>
+            {" "}
+            Typical salary ranges from{" "}
+            {formatNumberThousandSeparated(
+              lowMarketCompensation,
+              CURRENCY_SIGN_TO_KEY_MAP[currency]
+            )}{" "}
+            to{" "}
+            {formatNumberThousandSeparated(
+              highMarketCompensation,
+              CURRENCY_SIGN_TO_KEY_MAP[currency]
+            )}{" "}
+            for <span style={{ fontWeight: 600 }}>{category}</span> category
+          </SubtitleText>
+        )}
       </Header>
       {!!dataToParse && (
         <ChartAndLegendContainer>
@@ -79,7 +73,8 @@ const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
               highcharts={Highcharts}
               immutable
               options={chartDataOptions}
-              containerProps={{ className: "highchart-container" }}            />
+              containerProps={{ className: "highchart-container" }}
+            />
           ) : (
             <EmptyText
               text="No data available"
