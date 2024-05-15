@@ -32,7 +32,7 @@ const StatsCard = ({
       )}
       <StatsContainer>
         <Title screenWidth={screenWidth}>{title}</Title>
-        {!!value && !!description ? (
+        {!!value || !!description ? (
           <>
             <ValueLabelContainer>
               <Value screenWidth={screenWidth}>{value}</Value>

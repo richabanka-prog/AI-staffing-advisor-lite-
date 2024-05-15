@@ -1,52 +1,62 @@
 export const VISITORS_COMING_FROM_CONFIG = {
   showTitle: true,
   title: "Visitors coming from",
-  labelTargetKey: "publisher_analysis.publisher",
+  labelTargetKey: "career_site_events.event_source",
   labelValueKey: "value",
-  valueTargetKey: "publisher_analysis.value",
+  valueTargetKey: "career_site_events.percent_total_visitors",
   valueValueKey: "value",
   colors: ["#525DC2", "#649EF5", "#59CEE0", "#ED8C8C", "#A7A7A7"]
 }
 
 export const VISITORS_COMING_FROM_DATA = [
   {
-    "publisher_analysis.publisher": {
-      "value": "Programmatic, 56%"
+    "career_site_events.event_source": {
+      "value": "CRM"
     },
-    "publisher_analysis.value": {
-      "value": 43
+    "career_site_events.percent_total_visitors": {
+      "value": 0.07661661048115231,
+      "rendered": "0%"
+    },
+    "career_site_events.total_users": {
+      "value": 5
     }
   },
   {
-    "publisher_analysis.publisher": {
-      "value": "CRM, 10%"
+    "career_site_events.event_source": {
+      "value": "ORGANIC"
     },
-    "publisher_analysis.value": {
-      "value": 4
+    "career_site_events.percent_total_visitors": {
+      "value": 35.902543671467974,
+      "rendered": "36%"
+    },
+    "career_site_events.total_users": {
+      "value": 2343,
+      "rendered": "2,343"
     }
   },
   {
-    "publisher_analysis.publisher": {
-      "value": "Organic, 14%"
+    "career_site_events.event_source": {
+      "value": "Others"
     },
-    "publisher_analysis.value": {
-      "value": 62
+    "career_site_events.percent_total_visitors": {
+      "value": 63.8369598528961,
+      "rendered": "64%"
+    },
+    "career_site_events.total_users": {
+      "value": 4166,
+      "rendered": "4,166"
     }
   },
   {
-    "publisher_analysis.publisher": {
-      "value": "Career site, 8%"
+    "career_site_events.event_source": {
+      "value": "PROGRAMMATIC"
     },
-    "publisher_analysis.value": {
-      "value": 8
-    }
-  },
-  {
-    "publisher_analysis.publisher": {
-      "value": "Others, 10%"
+    "career_site_events.percent_total_visitors": {
+      "value": 0.18387986515476554,
+      "rendered": "0%"
     },
-    "publisher_analysis.value": {
-      "value": 87
+    "career_site_events.total_users": {
+      "value": 12
     }
   }
 ]

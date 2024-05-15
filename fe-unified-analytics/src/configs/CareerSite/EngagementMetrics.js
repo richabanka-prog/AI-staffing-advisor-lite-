@@ -4,26 +4,24 @@ export const ENGAGEMENT_METRICS_CONFIG = {
   optionSelection: true,
   xAxisTargetKey: "career_site_events.event_date",
   xAxisalueKey: "value",
-  yAxisTargetKey: "career_site_events.session_duration",
-  yAxisValueKey: "value",
   options: [
     {
-      targetKey: "view_normalised_tracking_event.spend_converted",
+      targetKey: "career_site_events.average_session_duration",
       valueKey: "value",
       display: "Average session duration"
     },
     {
-      targetKey: "view_normalised_tracking_event.spend_converted",
+      targetKey: "career_site_events.session_per_user",
       valueKey: "value",
       display: "Average engaged sessions per user"
     },
     {
-      targetKey: "view_normalised_tracking_event.spend_converted",
+      targetKey: "career_site_events.session_duration_per_user",
       valueKey: "value",
       display: "Average engagement time"
     },
     {
-      targetKey: "view_normalised_tracking_event.spend_converted",
+      targetKey: "bounce_rate.bounce_rate",
       valueKey: "value",
       display: "Average bounce rate"
     },
@@ -33,272 +31,653 @@ export const ENGAGEMENT_METRICS_CONFIG = {
 export const ENGAGEMENT_METRICS_DATA = [
   {
     "career_site_events.event_date": {
-      "value": "2024-04-01"
+      "value": "2024-05-01"
     },
-    "career_site_events.session_duration": {
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
       "value": null,
       "filterable_value": "NULL"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-02"
+      "value": "2024-05-02"
     },
-    "career_site_events.session_duration": {
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
       "value": null,
       "filterable_value": "NULL"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-03"
+      "value": "2024-05-03"
     },
-    "career_site_events.session_duration": {
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
       "value": null,
       "filterable_value": "NULL"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-04"
+      "value": "2024-05-04"
     },
-    "career_site_events.session_duration": {
-      "value": 2487.582979930071,
-      "rendered": "13:59:29"
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-05"
+      "value": "2024-05-05"
     },
-    "career_site_events.session_duration": {
-      "value": 2705.615418412416,
-      "rendered": "14:46:12"
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-06"
+      "value": "2024-05-06"
     },
-    "career_site_events.session_duration": {
-      "value": 5582.987795811652,
-      "rendered": "23:42:26"
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-07"
+      "value": "2024-05-07"
     },
-    "career_site_events.session_duration": {
-      "value": 3571.283453219157,
-      "rendered": "6:48:10"
+    "career_site_events.average_session_duration": {
+      "value": 0.000174076761,
+      "rendered": "0:00:15"
+    },
+    "career_site_events.session_per_user": {
+      "value": 18.666667,
+      "rendered": "18.67"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": 0.00324943287,
+      "rendered": "0:04:41"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": 0.142857,
+      "rendered": "14.29%"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-08"
+      "value": "2024-05-08"
     },
-    "career_site_events.session_duration": {
-      "value": 2947.451830333583,
-      "rendered": "10:50:38"
+    "career_site_events.average_session_duration": {
+      "value": 0.000433690118,
+      "rendered": "0:00:37"
+    },
+    "career_site_events.session_per_user": {
+      "value": 10.951613,
+      "rendered": "10.95"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": 0.004749606295,
+      "rendered": "0:06:50"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": 0.22963,
+      "rendered": "22.96%"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-09"
+      "value": "2024-05-09"
     },
-    "career_site_events.session_duration": {
-      "value": 3571.645407745662,
-      "rendered": "15:29:23"
+    "career_site_events.average_session_duration": {
+      "value": 0.001926814827,
+      "rendered": "0:02:46"
+    },
+    "career_site_events.session_per_user": {
+      "value": 6.672727,
+      "rendered": "6.67"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": 0.012857109848,
+      "rendered": "0:18:31"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": 0.432624,
+      "rendered": "43.26%"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-10"
+      "value": "2024-05-10"
     },
-    "career_site_events.session_duration": {
-      "value": 3272.493953940256,
-      "rendered": "11:51:18"
+    "career_site_events.average_session_duration": {
+      "value": 0.000865935485,
+      "rendered": "0:01:15"
+    },
+    "career_site_events.session_per_user": {
+      "value": 3.589286,
+      "rendered": "3.59"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": 0.003108089864,
+      "rendered": "0:04:29"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": 0.632,
+      "rendered": "63.20%"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-11"
+      "value": "2024-05-11"
     },
-    "career_site_events.session_duration": {
-      "value": 1347.583668761189,
-      "rendered": "14:00:29"
+    "career_site_events.average_session_duration": {
+      "value": 0.000216929896,
+      "rendered": "0:00:19"
+    },
+    "career_site_events.session_per_user": {
+      "value": 3.653061,
+      "rendered": "3.65"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": 0.000792458192,
+      "rendered": "0:01:08"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": 0.621359,
+      "rendered": "62.14%"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-12"
+      "value": "2024-05-12"
     },
-    "career_site_events.session_duration": {
-      "value": 473.778469595865,
-      "rendered": "18:41:00"
+    "career_site_events.average_session_duration": {
+      "value": 0.012087455797,
+      "rendered": "0:17:24"
+    },
+    "career_site_events.session_per_user": {
+      "value": 2.9375,
+      "rendered": "2.94"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": 0.035506901403,
+      "rendered": "0:51:08"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": 0.757576,
+      "rendered": "75.76%"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-13"
+      "value": "2024-05-13"
     },
-    "career_site_events.session_duration": {
-      "value": 1089.380083519841,
-      "rendered": "9:07:19"
+    "career_site_events.average_session_duration": {
+      "value": 0.001181741647,
+      "rendered": "0:01:42"
+    },
+    "career_site_events.session_per_user": {
+      "value": 3.286804,
+      "rendered": "3.29"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": 0.003884153133,
+      "rendered": "0:05:36"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": 0.659906,
+      "rendered": "65.99%"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-14"
+      "value": "2024-05-14"
     },
-    "career_site_events.session_duration": {
-      "value": 1565.351205326587,
-      "rendered": "8:25:44"
+    "career_site_events.average_session_duration": {
+      "value": 6.674022803331,
+      "rendered": "16:10:36"
+    },
+    "career_site_events.session_per_user": {
+      "value": 3.209164,
+      "rendered": "3.21"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": 21.418036521956,
+      "rendered": "10:01:58"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": 0.671006,
+      "rendered": "67.10%"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-15"
+      "value": "2024-05-15"
     },
-    "career_site_events.session_duration": {
-      "value": 320.019657200964,
-      "rendered": "0:28:18"
+    "career_site_events.average_session_duration": {
+      "value": 0.004026908607,
+      "rendered": "0:05:48"
+    },
+    "career_site_events.session_per_user": {
+      "value": 2.925297,
+      "rendered": "2.93"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": 0.011779904126,
+      "rendered": "0:16:58"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": 0.682303,
+      "rendered": "68.23%"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-16"
+      "value": "2024-05-16"
     },
-    "career_site_events.session_duration": {
-      "value": 168.378186671769,
-      "rendered": "9:04:35"
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-17"
+      "value": "2024-05-17"
     },
-    "career_site_events.session_duration": {
-      "value": 132.830994778421,
-      "rendered": "19:56:38"
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-18"
+      "value": "2024-05-18"
     },
-    "career_site_events.session_duration": {
-      "value": 172.280365069156,
-      "rendered": "6:43:44"
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-19"
+      "value": "2024-05-19"
     },
-    "career_site_events.session_duration": {
-      "value": 176.012731920918,
-      "rendered": "0:18:20"
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-20"
+      "value": "2024-05-20"
     },
-    "career_site_events.session_duration": {
-      "value": 150.596458603404,
-      "rendered": "14:18:54"
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-21"
+      "value": "2024-05-21"
     },
-    "career_site_events.session_duration": {
-      "value": 150.313934562176,
-      "rendered": "7:32:04"
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-22"
+      "value": "2024-05-22"
     },
-    "career_site_events.session_duration": {
-      "value": 97.314877444666,
-      "rendered": "7:33:25"
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-23"
+      "value": "2024-05-23"
     },
-    "career_site_events.session_duration": {
-      "value": 92.192835780436,
-      "rendered": "4:37:41"
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-24"
+      "value": "2024-05-24"
     },
-    "career_site_events.session_duration": {
-      "value": 89.697006303531,
-      "rendered": "16:43:41"
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-25"
+      "value": "2024-05-25"
     },
-    "career_site_events.session_duration": {
-      "value": 95.297208070788,
-      "rendered": "7:07:59"
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-26"
+      "value": "2024-05-26"
     },
-    "career_site_events.session_duration": {
-      "value": 109.554474035572,
-      "rendered": "13:18:27"
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-27"
+      "value": "2024-05-27"
     },
-    "career_site_events.session_duration": {
-      "value": 129.813891586338,
-      "rendered": "19:32:00"
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-28"
+      "value": "2024-05-28"
     },
-    "career_site_events.session_duration": {
-      "value": 197.043468908325,
-      "rendered": "1:02:36"
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-29"
+      "value": "2024-05-29"
     },
-    "career_site_events.session_duration": {
-      "value": 109.068395476927,
-      "rendered": "1:38:29"
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-04-30"
+      "value": "2024-05-30"
     },
-    "career_site_events.session_duration": {
-      "value": 111.645349720647,
-      "rendered": "15:29:18"
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": null,
+      "filterable_value": "NULL"
+    }
+  },
+  {
+    "career_site_events.event_date": {
+      "value": "2024-05-31"
+    },
+    "career_site_events.average_session_duration": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   }
 ]
