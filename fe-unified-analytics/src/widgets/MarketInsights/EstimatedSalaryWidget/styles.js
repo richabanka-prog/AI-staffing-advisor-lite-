@@ -52,3 +52,11 @@ export const Label = styled.div`
   font-weight: 400;
   white-space: nowrap;
 `;
+
+export const ChartAndLegendContainer = styled.div`
+  width: 100%;
+
+  .highchart-container {
+    overflow: scroll !important;
+  }
+`;

@@ -10,6 +10,7 @@ import {
   LegendContainer,
   LegendItem,
   Marker,
+  ChartAndLegendContainer,
 } from "./styles";
 import Title from "../../../components/common/Title";
 import { formatNumberThousandSeparated } from "../../../utils/helpers";
@@ -71,35 +72,39 @@ const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {!!dataToParse && SUBTITLE}
       </Header>
-      {!!dataToParse && !!chartDataOptions ? (
-        <HighchartsReact
-          highcharts={Highcharts}
-          immutable
-          options={chartDataOptions}
-        />
-      ) : (
-        <EmptyText
-          text="No data available"
-          style={{
-            color: "var(--Plain-Gray-400, #9FA6B2)",
-            textAlign: "center",
-            fontSize: "0.9rem",
-            fontWeight: 500,
-            position: "absolute",
-            top: "50%",
-            width: "-webkit-fill-available",
-          }}
-        />
-      )}
-      {!!config.legends && !!dataToParse && (
-        <LegendContainer>
-          {config.legends.map((item, index) => (
-            <LegendItem key={index}>
-              <Marker color={item.color} />
-              <Label>{item.label}</Label>
-            </LegendItem>
-          ))}
-        </LegendContainer>
+      {!!dataToParse && (
+        <ChartAndLegendContainer>
+          {!!chartDataOptions ? (
+            <HighchartsReact
+              highcharts={Highcharts}
+              immutable
+              options={chartDataOptions}
+              containerProps={{ className: "highchart-container" }}            />
+          ) : (
+            <EmptyText
+              text="No data available"
+              style={{
+                color: "var(--Plain-Gray-400, #9FA6B2)",
+                textAlign: "center",
+                fontSize: "0.9rem",
+                fontWeight: 500,
+                position: "absolute",
+                top: "50%",
+                width: "-webkit-fill-available",
+              }}
+            />
+          )}
+          {!!config.legends && (
+            <LegendContainer>
+              {config.legends.map((item, index) => (
+                <LegendItem key={index}>
+                  <Marker color={item.color} />
+                  <Label>{item.label}</Label>
+                </LegendItem>
+              ))}
+            </LegendContainer>
+          )}
+        </ChartAndLegendContainer>
       )}
     </EstimatedSalaryWidgetContainer>
   );

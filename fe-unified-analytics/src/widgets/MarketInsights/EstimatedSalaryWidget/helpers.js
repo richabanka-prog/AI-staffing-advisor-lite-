@@ -20,7 +20,7 @@ export const getChartDataOptions = ({
   return {
     chart: {
       margin: [50, 0, 50, 0],
-      width: screenWidth < DEVICE_SIZES_PX.MOBILE ? screenWidth * 0.85 : null,
+      width: screenWidth < DEVICE_SIZES_PX.MOBILE ? 400 : null,
       height: screenWidth < DEVICE_SIZES_PX.MOBILE ? 250 : 300,
       events: {
         load: function () {
