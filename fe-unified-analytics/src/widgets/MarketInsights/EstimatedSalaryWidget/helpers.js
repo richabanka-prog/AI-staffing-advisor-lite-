@@ -19,9 +19,9 @@ export const getChartDataOptions = ({
 
   return {
     chart: {
-      margin: [50, 0, 0, 0],
+      margin: [50, 0, 50, 0],
       width: screenWidth < DEVICE_SIZES_PX.MOBILE ? 400 : null,
-      height: screenWidth < DEVICE_SIZES_PX.MOBILE ? 250 : 300,
+      height: screenWidth < DEVICE_SIZES_PX.MOBILE ? 200 : 250,
       events: {
         load: function () {
           const extremeValuesObj = this.xAxis[0].getExtremes();
