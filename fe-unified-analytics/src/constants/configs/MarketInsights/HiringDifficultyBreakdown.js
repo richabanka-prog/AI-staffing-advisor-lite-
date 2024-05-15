@@ -1,45 +1,12 @@
-const COMPETITION_CATEGORY_SUBTEXT_MAP = {
-  "Very Dispersed": "Many equal employers",
-  Dispersed: "More minor employers",
-  "Slightly Dispersed": "More minor employers than major",
-  "Slightly Concentrated": "More major employers than minor",
-  Concentrated: "More major employers",
-  "Very Concentrated": "Few major employers",
-};
-
 export const HIRING_DIFFICULTY_BREAKDOWN_CONFIG = {
   showTitle: true,
   title: "Hiring difficulty breakdown",
-  relativeSupplyIcon: "demand",
-  postingDurationIcon: "postingDuration",
-  competitionIcon: "competition",
-  competitiveConcentrationIcon: "competitiveConcentration",
-  relativeSupplyDemandLabelTargetKey:
-    "hiring_difficulty_breakdown.supply_demand_label",
-  relativeSupplyDemandLabelValueKey: "value",
-  relativeSupplyDemandRatioTargetKey:
-    "hiring_difficulty_breakdown.supply_demand_ratio",
-  relativeSupplyDemandRatioValueKey: "value",
-  postingDurationLabelTargetKey:
-    "hiring_difficulty_breakdown.posting_duration_label",
-  postingDurationLabelValueKey: "value",
-  postingDurationJobsLessThanTargetKey:
-    "hiring_difficulty_breakdown.selected_position_ratio",
-  postingDurationJobsLessThanValueKey: "value",
-  postingPositionLabelTargetKey:
-    "hiring_difficulty_breakdown.selected_position_label",
-  postingPositionLabelValueKey: "value",
-  supplyDemandCompetitionLabelTargetKey:
-    "hiring_difficulty_breakdown.competition_label",
-  supplyDemandCompetitionLabelValueKey: "value",
-  demandDifferenceTargetKey:
-    "hiring_difficulty_breakdown.demand_difference",
-  demandDifferenceValueKey: "value",
-  demandDifferenceRenderedKey: "rendered",
-  competitionCategoryTargetKey:
-    "hiring_difficulty_breakdown.competition_category",
-  competitionCategoryValueKey: "value",
-  COMPETITION_CATEGORY_SUBTEXT_MAP,
+  hiringDifficultyBreakdownTitleTargetKey: "hiring_difficulty_breakdown.title",
+  hiringDifficultyBreakdownValueTargetKey: "hiring_difficulty_breakdown.value",
+  hiringDifficultyBreakdownDescriptionTargetKey:
+    "hiring_difficulty_breakdown.description",
+  hiringDifficultyBreakdownIconTargetKey: "hiring_difficulty_breakdown.icon",
+  valueKey: "value",
 };
 
 export const HIRING_DIFFICULTY_BREAKDOWN_DATA = [

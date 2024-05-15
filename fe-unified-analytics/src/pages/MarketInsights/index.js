@@ -17,10 +17,12 @@ import {
 } from "./constants";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import {
+  DEVICE_SIZES_PX,
+  LOOKER_FILTER_KEYS,
+} from "../../constants/AppConstants";
 import Loader from "../../components/common/Loader";
 import PremiumFeature from "../../components/common/PremiumFeature";
-
 const PAGE_TITLE = "Market Insights";
 
 const MULTISELECT_DROPDOWN_MENU_STYLE = {
@@ -123,9 +125,24 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
           displayFormatterHtml={(selectedOption) =>
             dropdownFormatter("Category", selectedOption?.[CATEGORY_LABEL])
           }
-          dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
-          dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
+          dropdownButtonStyle={
+            window.innerWidth > DEVICE_SIZES_PX.MOBILE
+              ? MULTISELECT_DROPDOWN_BUTTON_STYLE
+              : {
+                  ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
+                  maxWidth: "100%",
+                  width: "100%",
+                }
+          }
+          dropdownMenuStyle={
+            window.innerWidth > DEVICE_SIZES_PX.MOBILE
+              ? MULTISELECT_DROPDOWN_MENU_STYLE
+              : { ...MULTISELECT_DROPDOWN_MENU_STYLE, width: "100%" }
+          }
           customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
+          style={
+            window.innerWidth > DEVICE_SIZES_PX.MOBILE ? {} : { width: "100%" }
+          }
         />
         <MultiSelectDropdown
           options={locationsList
@@ -142,13 +159,28 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
           displayFormatterHtml={(selectedOption) =>
             dropdownFormatter("Location", selectedOption?.[LOCATION_LABEL])
           }
-          dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
-          dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
+          dropdownButtonStyle={
+            window.innerWidth > DEVICE_SIZES_PX.MOBILE
+              ? MULTISELECT_DROPDOWN_BUTTON_STYLE
+              : {
+                  ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
+                  maxWidth: "100%",
+                  width: "100%",
+                }
+          }
+          dropdownMenuStyle={
+            window.innerWidth > DEVICE_SIZES_PX.MOBILE
+              ? MULTISELECT_DROPDOWN_MENU_STYLE
+              : { ...MULTISELECT_DROPDOWN_MENU_STYLE, width: "100%" }
+          }
           customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
+          style={
+            window.innerWidth > DEVICE_SIZES_PX.MOBILE ? {} : { width: "100%" }
+          }
         />
       </FiltersContainer>
 
-      {!!embedURL && !!categoriesList?.length && !!locationsList?.length && (
+      {!!embedURL && (
         <EmbeddedDashboard
           dashboardId={dashboards?.marketInsights?.id}
           embedURL={embedURL}

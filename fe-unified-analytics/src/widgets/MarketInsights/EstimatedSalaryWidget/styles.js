@@ -8,9 +8,15 @@ export const EstimatedSalaryWidgetContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   flex: 1;
+  height: calc(100vh - 20px);
+  justify-content: space-between;
 
   ${(props) =>
-    !!props.screenWidth && props.screenWidth < DEVICE_SIZES_PX.MOBILE && css``}
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      padding-bottom: 0;
+    `}
 `;
 export const Header = styled.div`
   display: flex;
@@ -27,6 +33,9 @@ export const LegendItem = styled.div`
 export const LegendContainer = styled.div`
   display: flex;
   gap: 1.25rem;
+  width: 100%;
+  overflow-x: scroll;
+  margin-top: 1rem;
 `;
 
 export const Marker = styled.div`
@@ -42,4 +51,27 @@ export const Label = styled.div`
   font-size: 0.9rem;
   font-weight: 400;
   white-space: nowrap;
+`;
+
+export const ChartAndLegendContainer = styled.div`
+  width: 100%;
+
+  .highchart-container {
+    overflow: scroll !important;
+  }
+`;
+
+export const SubtitleText = styled.p`
+  color: rgb(107, 114, 128);
+  font-size: 0.9rem;
+  font-style: normal;
+  font-weight: 400;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      overflow-x: auto;
+      white-space: nowrap;
+    `}
 `;

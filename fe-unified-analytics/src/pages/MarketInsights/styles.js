@@ -5,7 +5,7 @@ export const MarketInsightsContainer = styled.div`
   width: 100%;
   height: 100vh;
   overflow-y: scroll;
-  background-color: #f4f5fc;
+  background-color: #f5f5f5;
   padding: 2rem;
   display: flex;
   flex-direction: column;
@@ -19,9 +19,9 @@ export const MarketInsightsContainer = styled.div`
 
   @media screen and ${devices.mobile} {
     .embeddedDashboard {
-      height: calc(-11.5rem + 100vh);
+      height: calc(-15.5rem + 100vh);
       width: calc(100% + 4rem);
-      margin: 0px 1.5rem 0px -2rem;
+      margin: 0px 0rem 0px -2rem;
     }
   }
 `;
@@ -36,6 +36,10 @@ export const FiltersContainer = styled.div`
   display: flex;
   gap: 1rem;
   align-items: center;
+
+  @media screen and ${devices.mobile} {
+    flex-direction: column;
+  }
 `;
 
 export const EmptyContainer = styled.div`

@@ -393,3 +393,8 @@ export const MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY = {
   WIDGET_NAME: 'WIDGET_NAME',
   FILTERS: 'FILTERS'
 }
+
+export const LOCAL_STORAGE_KEY = {
+  SHOW_MARKET_INSIGHTS: "showMarketInsights",
+  MARKET_INSIGHTS_DASHBOARD_ID: "marketInsightsDashboardId",
+};

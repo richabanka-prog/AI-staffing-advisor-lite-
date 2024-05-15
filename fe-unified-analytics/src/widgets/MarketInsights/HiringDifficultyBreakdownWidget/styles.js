@@ -1,4 +1,5 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const HiringDifficultyBreakdownWidgetContainer = styled.div`
   background: #ffffff;
@@ -9,7 +10,9 @@ export const HiringDifficultyBreakdownWidgetContainer = styled.div`
   border-radius: 0.5rem;
   flex: 1;
 `;
+
 export const Header = styled.div``;
+
 export const StatsContainer = styled.div`
   display: flex;
   flex-direction: ${(props) =>
@@ -17,7 +20,17 @@ export const StatsContainer = styled.div`
   gap: 2rem;
   align-items: center;
   justify-content: space-between;
+  overflow-x: scroll;
+  padding: 0 2rem;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      padding-bottom: 1rem;
+    `}
 `;
+
 export const RightAlign = styled.div`
   text-align: right;
   flex: 1;

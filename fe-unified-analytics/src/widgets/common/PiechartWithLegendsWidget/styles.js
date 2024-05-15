@@ -1,4 +1,5 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const PieChartWithLegendsWidgetContainer = styled.div`
   display: flex;
@@ -17,6 +18,13 @@ export const ContentContainer = styled.div`
   gap: 2rem;
   justify-content: center;
   flex: 1;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      gap: 0;
+    `}
 `;
 export const ChartContainer = styled.div``;
 export const LegendsContainer = styled.div`

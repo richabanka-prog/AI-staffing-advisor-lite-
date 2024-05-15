@@ -13,7 +13,8 @@ export const PremiumFeatureText = styled.div`
   width: fit-content;
   border-radius: 1rem;
   cursor: pointer;
-  position: relative d;
+  position: relative;
+  align-items: center;
 
   .pro-text {
     color: #e0a10c;

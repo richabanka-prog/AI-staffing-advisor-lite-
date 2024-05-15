@@ -60,7 +60,7 @@ export const DashboardItem = styled.div`
   background: ${(props) => props.isActive && "rgba(174, 185, 255, 0.1)"};
 `;
 
-export const DisabledLink = styled.div`
+export const CustomLink = styled.div`
   display: flex;
   margin: 0.5rem 0;
   -webkit-box-align: center;

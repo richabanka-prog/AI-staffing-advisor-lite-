@@ -11,6 +11,7 @@ const Tab = ({
   selected,
   link = true,
   onTabChange,
+  tabOptionStyle,
 }) => {
   let [searchParams] = useSearchParams();
   const [active, setActive] = useState("");
@@ -18,12 +19,12 @@ const Tab = ({
   const [hoverId, setHoverId] = useState("");
 
   useEffect(() => {
-    setActive(selected);
+    setActive(selected || "");
   }, [selected]);
 
   return (
     <TabContainer>
-      {!!options.length &&
+      {!!options?.length &&
         options.map((item) =>
           !!link ? (
             <Link
@@ -61,6 +62,7 @@ const Tab = ({
                     onTabChange(item[displayKey]);
                   }
                 }}
+                tabOptionStyle={tabOptionStyle}
               >
                 {item[displayKey]}
                 {!!item?.[badgeKey] && <Badge>{item[badgeKey]}</Badge>}
@@ -86,7 +88,7 @@ const Tab = ({
                 }
               }}
               onMouseLeave={() => {
-                if (item.disabled) {
+                if (item?.disabled) {
                   toggleHovering(false);
                   setHoverId("");
                 }
@@ -97,7 +99,9 @@ const Tab = ({
                 }
               }}
             >
-              {item.renderTitleText ? item.renderTitleText() : item[displayKey]}
+              {!!item?.renderTitleText
+                ? item.renderTitleText()
+                : item[displayKey]}
               {!!item?.[badgeKey] && <Badge>{item[badgeKey]}</Badge>}
               {isHovering &&
                 hoverId === JSON.stringify(item) &&

@@ -10,6 +10,8 @@ import {
   LegendContainer,
   LegendItem,
   Marker,
+  ChartAndLegendContainer,
+  SubtitleText,
 } from "./styles";
 import Title from "../../../components/common/Title";
 import { formatNumberThousandSeparated } from "../../../utils/helpers";
@@ -34,71 +36,70 @@ const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
     ];
   const highMarketCompensation =
     dataToParse?.[config?.highSalaryTargetKey]?.[config?.highSalaryValueKey];
-  const SUBTITLE = (
-    <p
-      style={{
-        color: "#6B7280",
-        fontSize: "0.9rem",
-        fontStyle: "normal",
-        fontWeight: 400,
-      }}
-    >
-      Typical salary ranges from{" "}
-      {formatNumberThousandSeparated(
-        lowMarketCompensation,
-        CURRENCY_SIGN_TO_KEY_MAP[currency]
-      )}{" "}
-      to{" "}
-      {formatNumberThousandSeparated(
-        highMarketCompensation,
-        CURRENCY_SIGN_TO_KEY_MAP[currency]
-      )}{" "}
-      for <span style={{ fontWeight: 600 }}>{category}</span> category
-    </p>
-  );
 
   const chartDataOptions = getChartDataOptions({
     currency,
     lowMarketCompensation,
     medianMarketCompensation,
     highMarketCompensation,
+    screenWidth: uiConfig?.width,
   });
 
   return (
     <EstimatedSalaryWidgetContainer screenWidth={uiConfig?.width}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {!!dataToParse && SUBTITLE}
+        {!!dataToParse && (
+          <SubtitleText screenWidth={uiConfig?.width}>
+            {" "}
+            Typical salary ranges from{" "}
+            {formatNumberThousandSeparated(
+              lowMarketCompensation,
+              CURRENCY_SIGN_TO_KEY_MAP[currency]
+            )}{" "}
+            to{" "}
+            {formatNumberThousandSeparated(
+              highMarketCompensation,
+              CURRENCY_SIGN_TO_KEY_MAP[currency]
+            )}{" "}
+            for <span style={{ fontWeight: 600 }}>{category}</span> category
+          </SubtitleText>
+        )}
       </Header>
-      {!!dataToParse && !!chartDataOptions ? (
-        <HighchartsReact
-          highcharts={Highcharts}
-          immutable
-          options={chartDataOptions}
-        />
-      ) : (
-        <EmptyText
-          text="No data available"
-          style={{
-            color: "var(--Plain-Gray-400, #9FA6B2)",
-            textAlign: "center",
-            fontSize: "0.9rem",
-            fontWeight: 500,
-            position: "absolute",
-            top: "50%",
-            width: "-webkit-fill-available",
-          }}
-        />
-      )}
-      {!!config.legends && !!dataToParse && (
-        <LegendContainer>
-          {config.legends.map((item, index) => (
-            <LegendItem key={index}>
-              <Marker color={item.color} />
-              <Label>{item.label}</Label>
-            </LegendItem>
-          ))}
-        </LegendContainer>
+      {!!dataToParse && (
+        <ChartAndLegendContainer>
+          {!!chartDataOptions ? (
+            <HighchartsReact
+              highcharts={Highcharts}
+              immutable
+              options={chartDataOptions}
+              containerProps={{ className: "highchart-container" }}
+            />
+          ) : (
+            <EmptyText
+              text="No data available"
+              style={{
+                color: "var(--Plain-Gray-400, #9FA6B2)",
+                textAlign: "center",
+                fontSize: "0.9rem",
+                fontWeight: 500,
+                position: "absolute",
+                top: "50%",
+                width: "-webkit-fill-available",
+              }}
+            />
+          )}
+          {!!config.legends && (
+            <LegendContainer>
+              {config.legends.map((item, index) => (
+                <LegendItem key={index}>
+                  <Marker color={item.color} />
+                  <Label>{item.label}</Label>
+                </LegendItem>
+              ))}
+            </LegendContainer>
+          )}
+        </ChartAndLegendContainer>
       )}
     </EstimatedSalaryWidgetContainer>
   );

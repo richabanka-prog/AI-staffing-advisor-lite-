@@ -362,11 +362,11 @@ export const withTracing = (operation, payload) => {
 };
 
 export const getPixelConfig = (queryResponse) => {
-  const pixelConfigKey = Object.keys(queryResponse.applied_filters).find(
+  const pixelConfigKey = Object.keys(queryResponse?.applied_filters)?.find(
     (key) => key.includes("pixel_config")
   );
-  if (!!queryResponse.applied_filters[pixelConfigKey]?.value) {
-    return JSON.parse(queryResponse.applied_filters[pixelConfigKey].value);
+  if (!!queryResponse?.applied_filters?.[pixelConfigKey]?.value) {
+    return JSON.parse(queryResponse.applied_filters?.[pixelConfigKey]?.value);
   } else {
     return null;
   }
