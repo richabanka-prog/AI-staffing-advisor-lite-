@@ -107,7 +107,6 @@ function MainApp() {
   const [additionalDashboards, setAdditionalDashboards] = useState(null);
   const [currentDashboardId, setCurrentDashboardId] = useState(null);
   const [viewMode, setViewMode] = useState("");
-  const [isMixPanelInitialized, setIsMixPanelInitialized] = useState(false);
   const [isDefaultFilterApplied, toggleDefaultFilterApplied] = useState(false);
 
   const showMarketInsights = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY.SHOW_MARKET_INSIGHTS) || "false");
@@ -126,17 +125,6 @@ function MainApp() {
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
   } = lookerFilter || {};
-
-  if (!isMixPanelInitialized && window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN) {
-    // Initialize Mixpanel with your token
-    mixpanel.init(window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN, {
-      cross_subdomain_cookie: true,
-      cross_site_cookie: true,
-      secure_cookie: true,
-      persistence: 'localStorage',
-    });
-    setIsMixPanelInitialized(true)
-  }
 
   async function fetchAndSaveLookerAccessToken() {
     if (!getLookerAccessToken()) {

@@ -6,7 +6,15 @@ const Mixpanel = {
   identifyUser: (userId) => {
     try {
       if (window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN) {
-        mixpanel.identify(userId);
+        mixpanel.init(window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN, {
+          cross_subdomain_cookie: true,
+          cross_site_cookie: true,
+          secure_cookie: true,
+          persistence: "localStorage",
+        });
+        setTimeout(() => {
+          mixpanel.identify(userId);
+        }, 500);
       }
     } catch (e) {
       console.error("Mixpanel identify error", e);
