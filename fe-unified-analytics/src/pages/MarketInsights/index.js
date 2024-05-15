@@ -25,6 +25,8 @@ import Loader from "../../components/common/Loader";
 import PremiumFeature from "../../components/common/PremiumFeature";
 const PAGE_TITLE = "Market Insights";
 
+const NEW_YORK_LOCATION_ID = "268";
+
 const MULTISELECT_DROPDOWN_MENU_STYLE = {
   marginTop: "0",
   zIndex: "3",
@@ -93,13 +95,20 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
 
   useEffect(() => {
     if (!isCategoriesListLoading && categoriesList?.length) {
-      setCategory(`${categoriesList?.[0]?.[CATEGORY_ID]}`);
+      setCategory(categoriesList?.[0]?.[CATEGORY_ID]);
     }
   }, [isCategoriesListLoading, categoriesList]);
 
   useEffect(() => {
     if (!isLocationsListLoading && locationsList?.length) {
-      setLocation(`${locationsList?.[0]?.[LOCATION_ID]}`);
+      const newYorkLocationObj = locationsList.find(
+        (obj) => obj[LOCATION_ID] === NEW_YORK_LOCATION_ID
+      );
+      if (!!newYorkLocationObj) {
+        setLocation(newYorkLocationObj?.[LOCATION_ID]);
+      } else {
+        setLocation(locationsList?.[0]?.[LOCATION_ID]);
+      }
     }
   }, [isLocationsListLoading, locationsList]);
 
