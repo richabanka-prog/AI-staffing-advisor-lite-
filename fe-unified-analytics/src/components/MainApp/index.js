@@ -804,7 +804,7 @@ function MainApp() {
       }
     }
   }
-  
+
   return (
     <MainAppContainer>
       <NavBar
@@ -835,7 +835,7 @@ function MainApp() {
               lookerFilter={lookerFilter}
               onAdvancedFilterChange={onAdvancedFilterChange}
             />} />
-           {!!showMarketInsights && <Route
+            {!!showMarketInsights && <Route
               path={MARKET_INSIGHTS_ROUTE}
               element={
                 <MarketInsights

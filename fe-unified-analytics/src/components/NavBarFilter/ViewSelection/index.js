@@ -4,12 +4,9 @@ import { useSearchParams } from 'react-router-dom';
 import {
   ViewSelectionContainer,
   ViewsContainer,
-  EmptyContainer,
 } from "./styles"
 
 import View from './View';
-import EmptyText from '../../common/EmptyText';
-import Loader from '../../common/Loader';
 
 import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
 
@@ -41,20 +38,6 @@ const ViewSelection = ({
                 onOptionChange={onOptionChange}
               />
             ))
-          )
-        }
-        {
-          (!loadingStates?.get && !views?.length) && (
-            <EmptyContainer>
-              <EmptyText />
-            </EmptyContainer>
-          )
-        }
-        {
-          !!loadingStates?.get && (
-            <EmptyContainer>
-              <Loader size="small" />
-            </EmptyContainer>
           )
         }
       </ViewsContainer>
