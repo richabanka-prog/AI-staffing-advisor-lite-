@@ -45,6 +45,37 @@ export const SHOW_MARKET_INSIGHTS_LS_KEY = "showMarketInsights"
 
 export const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
 
+export const PROGRAMMATIC_PRODUCT_KEY = "PROGRAMMATIC"
+export const CAREER_SITE_PRODUCT_KEY = "CS"
+export const CRM_PRODUCT_KEY = "CRM"
+export const UNIFIED_VIEW_PRODUCT_KEY = "UNIFIEDVIEW"
+
+export const PRODUCTS_MAP = {
+  PROGRAMMATIC_PRODUCT_KEY: {
+    id: PROGRAMMATIC_PRODUCT_KEY,
+    apiIdentifierKey: "programmatic",
+    display: "Programmatic",
+  },
+  CAREER_SITE_PRODUCT_KEY: {
+    id: CAREER_SITE_PRODUCT_KEY,
+    apiIdentifierKey: "career-site",
+    display: "Career site",
+    route: CAREER_SITE_ROUTE
+  },
+  CRM_PRODUCT_KEY: {
+    id: CRM_PRODUCT_KEY,
+    apiIdentifierKey: "crm",
+    display: "CRM",
+    route: CRM_ROUTE
+  },
+  UNIFIED_VIEW_PRODUCT_KEY: {
+    id: UNIFIED_VIEW_PRODUCT_KEY,
+    apiIdentifierKey: "unified-view",
+    display: "Unified view",
+    route: UNIFIED_VIEW_ROUTE
+  },
+}
+
 const MONTH_DATE_FILTER_STRING = `${formatDate(
   startOfMonth(new Date()),
   "start"
@@ -184,6 +215,9 @@ export const STATUS_OPTIONS = {
 };
 
 export const LOOKER_FILTER_KEYS = {
+  ACCOUNT_ID: "accountId",
+  SUB_ACCOUNT_ID: "subAccountId",
+  SITE_ID: "siteId",
   AGENCY_ID: "agencyId",
   CLIENT_ID: "clientId",
   CAMPAIGN_ID: "campaignId",

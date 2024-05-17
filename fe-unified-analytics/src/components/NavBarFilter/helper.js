@@ -4,12 +4,11 @@ import {
   STATUS_OPTIONS,
 } from "../../constants/AppConstants";
 
-export const DASHBOARD_SELECTION_OPTIONS = [
-  { name: "Programmatic", key: "programmatic" },
-  { name: "Career site", key: "careerSite" },
-  { name: "CRM", key: "crm" },
-  { name: "Unified view", key: "unifiedView" },
-]
+const ACCOUNTS = [{ id: "", value: "All Accounts" }]
+
+const SUB_ACCOUNTS = [{ id: "", value: "All Subaccounts" }];
+
+const SITES = [{ id: "", value: "All Sites" }];
 
 const AGENCIES = [{ id: "", value: "All Instances" }];
 
@@ -20,11 +19,45 @@ const CAMPAIGNS = [{ id: "", value: "All Campaigns" }];
 const JOB_GROUPS = [{ id: "", value: "All Job Groups" }];
 
 export const DROPDOWN_ENTITY = {
+  ACCOUNTS: "Accounts",
+  SUB_ACCOUNTS: "Subaccounts",
+  SITES: "Sites",
   AGENCY: "Instances",
   CLIENT: "Clients",
   CAMPAIGN: "Campaigns",
   JOB_GROUP: "Job Groups",
 };
+
+export const getAccounts = (hierarchyData = []) => {
+  return ACCOUNTS.concat(hierarchyData);
+}
+
+export const getSubAccounts = (accountId, accounts) => {
+  if (!accountId || !accounts?.length) {
+    return SUB_ACCOUNTS;
+  }
+
+  const account = accounts.filter(acc => acc.accountId === accountId)
+
+  if (!!account?.subAccounts?.length) {
+    return SUB_ACCOUNTS.concat(account.subAccounts)
+  }
+
+  return SUB_ACCOUNTS
+};
+
+export const getSites = (subAccountId, subAccounts) => {
+  if (!subAccountId || !subAccounts?.length) {
+    return SITES;
+  }
+
+  const subAccount = subAccounts.filter(acc => acc.subAccountId === subAccountId)
+  if (!!subAccount?.sites?.length) {
+    return SITES.concat(subAccount.sites)
+  }
+
+  return SITES
+}
 
 export const getAgencyOptions = (hierarchyData, exchangeVisibility) => {
   if (!hierarchyData || hierarchyData.length === 0) {

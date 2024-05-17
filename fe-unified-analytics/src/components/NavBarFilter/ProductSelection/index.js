@@ -4,7 +4,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { useNavigate, useSearchParams } from "react-router-dom";
 
 import {
-  DashboardSelectionContainer,
+  ProductSelectionContainer,
   Button,
   OptionsContainer,
   Option
@@ -13,20 +13,21 @@ import {
 import Icon from '../../common/Icon';
 
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
-import { DASHBOARD_SELECTION_OPTIONS } from '../helper';
 import useOnClickOutside from '../../../utils/useOnClickOutside';
 import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
 import { CAREER_SITE_ROUTE } from '../../../constants/AppRoutes';
 
-const DashboardSelection = ({
+const ProductSelection = ({
   selected
 }) => {
-  const { dashboards } = useGlobalDataStore(useShallow((state) => ({
+  const { dashboards, products } = useGlobalDataStore(useShallow((state) => ({
     dashboards: state.dashboards,
+    products: state.products,
   })))
 
   const {
-    globalFilters
+    globalFilters,
+    currentProduct, setCurrentProduct
   } = useGlobalFiltersStore()
 
   let [searchParams, setSearchParams] = useSearchParams();
@@ -34,7 +35,7 @@ const DashboardSelection = ({
   const [isDropdownOpen, toggleDropdown] = useState(false)
   const dropdownRef = useRef(null)
 
-  const handleDashboardSelect = (opt) => {
+  const handleProductSelect = (opt) => {
     console.log({ opt })
     const { route, dashboardKey } = DASHBOARD_MAP[opt.key]
     const dashboardId = dashboards?.[dashboardKey]?.id
@@ -45,6 +46,7 @@ const DashboardSelection = ({
       // [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId
     }
     console.log({ params })
+    setCurrentProduct(opt)
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
     navigate({
       pathname: CAREER_SITE_ROUTE,
@@ -52,14 +54,19 @@ const DashboardSelection = ({
     });
     // }
     toggleDropdown(false)
+
   }
 
   useOnClickOutside(dropdownRef, () => {
     toggleDropdown(false)
   });
 
+  console.log({ products })
+
+  if (!products?.length) return null
+
   return (
-    <DashboardSelectionContainer>
+    <ProductSelectionContainer>
       <Button
         active={isDropdownOpen}
         onClick={() => {
@@ -74,11 +81,11 @@ const DashboardSelection = ({
         isDropdownOpen && (
           <OptionsContainer ref={dropdownRef}>
             {
-              DASHBOARD_SELECTION_OPTIONS.map((option) => (
+              products.map((option) => (
                 <Option
                   key={JSON.stringify(option)}
                   // style={customOptionStyle}
-                  onClick={() => handleDashboardSelect(option)}
+                  onClick={() => handleProductSelect(option)}
                 >
                   {option?.name || ""}
                 </Option>
@@ -87,8 +94,8 @@ const DashboardSelection = ({
           </OptionsContainer>
         )
       }
-    </DashboardSelectionContainer>
+    </ProductSelectionContainer>
   );
 }
 
-export default DashboardSelection;
+export default ProductSelection;

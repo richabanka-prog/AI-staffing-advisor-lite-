@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-export const DashboardSelectionContainer = styled.div`
+export const ProductSelectionContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;

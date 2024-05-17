@@ -2,6 +2,7 @@ import axios from "axios";
 
 import {
   cleanupAllCookies,
+  logoutAndInvalidate,
   logoutFromUAApp,
   refreshAndRefetchAccessToken,
 } from "./authHelper";
@@ -19,6 +20,13 @@ export const userClient = axios.create({
   baseURL: "/user/v1",
   headers: {
     refreshToken: getItemFromLocalStorage(REFRESH_TOKEN_LS_KEY),
+  },
+});
+
+export const unifiedServiceClient = axios.create({
+  baseURL: "/unified-service/v1",
+  headers: {
+    accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
   },
 });
 
@@ -72,13 +80,27 @@ userClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status) {
-      // logoutAndInvalidate();
+      logoutAndInvalidate();
     }
     return Promise.reject(error);
   }
 );
 
 unifiedAnalyticsClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response && error.response.status === 401) {
+      refreshAndRefetchAccessToken();
+    }
+    if (error.response && error.response.status === 413) {
+      cleanupAllCookies()
+      logoutFromUAApp()
+    }
+    return Promise.reject(error);
+  }
+);
+
+unifiedServiceClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {

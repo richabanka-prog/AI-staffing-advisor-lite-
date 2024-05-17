@@ -13,7 +13,7 @@ import Icon from "../common/Icon";
 import NavbarFilterDropdown from "./NavbarFilterDropdown";
 import NavbarFilterMobile from "./Mobile";
 import FilterChangeModal from "./FilterChangeModal";
-import DashboardSelection from "./DashboardSelection";
+import ProductSelection from "./ProductSelection";
 
 import {
   getAgencyOptions,
@@ -22,6 +22,9 @@ import {
   getJobGroupOptions,
   searchHierarchyAndViews,
   DROPDOWN_ENTITY,
+  getAccounts,
+  getSubAccounts,
+  getSites,
 } from "./helper";
 import {
   DASHBOARD_MAP,
@@ -68,6 +71,8 @@ const NavBarFilter = ({
   const [isWebFilterOpen, toggleWebFilter] = useState(false);
   const [isMobileFilterOpen, toggleMobileFilter] = useState(false);
   const [navFilters, setNavFilters] = useState({
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: "",
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
     [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
     [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
@@ -79,6 +84,18 @@ const NavBarFilter = ({
   const [isSearching, toggleSearching] = useState(false)
   const [currentEntity, setCurrentEntity] = useState(LOOKER_FILTER_KEYS.AGENCY_ID)
   const [isFilterChangeModalOpen, toggleFilterChangeModal] = useState(false)
+
+  const accountOptions = useMemo(() => {
+    return getAccounts(hierarchy)
+  }, [hierarchy])
+
+  const subAccountOptions = useMemo(() => {
+    return getSubAccounts(navFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID], accountOptions)
+  }, [accountOptions, navFilters])
+
+  const siteOptions = useMemo(() => {
+    return getSites(navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID], subAccountOptions)
+  }, [subAccountOptions, navFilters])
 
   const agencyOptions = useMemo(
     () => getAgencyOptions(hierarchy, exchangeVisibility),
@@ -143,6 +160,10 @@ const NavBarFilter = ({
     (agencyOption) => agencyOption.id === navFilters[LOOKER_FILTER_KEYS.AGENCY_ID]
   );
 
+  const selectedAccountOption = accountOptions.find(
+    (accountOption) => accountOption.id === navFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+  );
+
   const getBreadCrumbText = (selection) => {
     if (!selection) return ""
 
@@ -167,6 +188,105 @@ const NavBarFilter = ({
 
     return crumbs.filter(Boolean).join(" / ")
   };
+
+  const careerSiteFiltersMetadata = {
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: {
+      title: DROPDOWN_ENTITY.ACCOUNTS,
+      count: accountOptions?.length || 0,
+      options: accountOptions,
+      selected: navFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      onSelect: (opt) => {
+        setNavFilters({
+          [LOOKER_FILTER_KEYS.ACCOUNT_ID]: opt,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+          [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
+          [LOOKER_FILTER_KEYS.SITE_ID]: ""
+        })
+        setSearchValue("")
+        if (!!opt) {
+          setCurrentEntity(LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID)
+        }
+      }
+    },
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: {
+      title: DROPDOWN_ENTITY.SUB_ACCOUNTS,
+      count: subAccountOptions?.length || 0,
+      options: subAccountOptions,
+      selected: navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+      back: LOOKER_FILTER_KEYS.ACCOUNT_ID,
+      onSelect: (opt) => {
+        setNavFilters(nf => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: opt,
+          [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
+          [LOOKER_FILTER_KEYS.SITE_ID]: ""
+        }))
+        setSearchValue("")
+        if (!!opt) {
+          setCurrentEntity(LOOKER_FILTER_KEYS.CLIENT_ID)
+        }
+      },
+      onBack: () => {
+        setSearchValue("")
+        setCurrentEntity(ce => filtersMetadata[ce].back)
+        setNavFilters(nf => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+          [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
+          [LOOKER_FILTER_KEYS.SITE_ID]: ""
+        }))
+      }
+    },
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: {
+      title: DROPDOWN_ENTITY.CLIENT,
+      count: clientOptions?.length || 0,
+      options: clientOptions,
+      selected: navFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
+      back: LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+      onSelect: (opt) => {
+        setNavFilters(nf => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.CLIENT_ID]: opt,
+          [LOOKER_FILTER_KEYS.SITE_ID]: ""
+        }))
+        setSearchValue("")
+        if (!!opt) {
+          setCurrentEntity(LOOKER_FILTER_KEYS.SITE_ID)
+        }
+      },
+      onBack: () => {
+        setSearchValue("")
+        setCurrentEntity(ce => filtersMetadata[ce].back)
+        setNavFilters(nf => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
+          [LOOKER_FILTER_KEYS.SITE_ID]: ""
+        }))
+      }
+    },
+    [LOOKER_FILTER_KEYS.SITE_ID]: {
+      title: DROPDOWN_ENTITY.SITES,
+      count: siteOptions?.length || 0,
+      options: siteOptions,
+      selected: navFilters[LOOKER_FILTER_KEYS.SITE_ID],
+      back: LOOKER_FILTER_KEYS.CLIENT_ID,
+      onSelect: (opt) => {
+        setNavFilters(nf => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.SITE_ID]: opt
+        }))
+        setSearchValue("")
+      },
+      onBack: () => {
+        setSearchValue("")
+        setCurrentEntity(ce => filtersMetadata[ce].back)
+        setNavFilters(nf => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.SITE_ID]: ""
+        }))
+      }
+    }
+  }
 
   const filtersMetadata = {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: {
@@ -471,7 +591,7 @@ const NavBarFilter = ({
 
   return (
     <NavbarFilterContainer>
-      <DashboardSelection />
+      <ProductSelection />
       <NavbarTextContainer>
         <SelectionText>{selectionText}</SelectionText>
         <LabelContainer

@@ -37,6 +37,7 @@ export const useGlobalFiltersStore = create((set) => ({
   globalFilters: {
     ...LOOKER_FILTER_INITIAL_VALUES
   },
+  currentProduct: null,
 
   setGlobalFilters: (searchParams) => {
     const filters = Object.fromEntries([...searchParams])
@@ -45,5 +46,6 @@ export const useGlobalFiltersStore = create((set) => ({
     }
     filters["theme"] = filters[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] === "true" ? "custom_dashboard_theme" : ""
     set((state) => ({ globalFilters: { ...state.globalFilters, ...filters } }))
-  }
+  },
+  setCurrentProduct: (currentProduct) => set({ currentProduct })
 }))

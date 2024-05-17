@@ -1,4 +1,4 @@
-import { REFRESH_TOKEN_LS_KEY, ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
+import { REFRESH_TOKEN_LS_KEY, ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY, PROGRAMMATIC_PRODUCT_KEY } from "../constants/AppConstants";
 import {
   userClient,
   unifiedAnalyticsClient,
@@ -8,6 +8,7 @@ import {
   jobsClient,
   publisherManagementClient,
   jobLocationServiceClient,
+  unifiedServiceClient,
 } from "../helpers/axiosClient";
 import { getItemFromLocalStorage } from "../helpers/commonHelper";
 
@@ -19,8 +20,24 @@ export const getAccessToken = (payload) => {
   });
 };
 
-export const getLookerEmbeddedURL = (params) => {
-  return unifiedAnalyticsClient.get("/sso/embed-url", {
+export const getProductsForUser = () => {
+  // return unifiedServiceClient.get("/product", {
+  //   headers: {
+  //     Authorization: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+  //   },
+  // });
+  return Promise.resolve({
+    data: {
+      data: [
+        "PROGRAMMATIC",
+        "CS"
+      ]
+    }
+  })
+};
+
+export const getLookerEmbeddedURL = (productId, params) => {
+  return unifiedServiceClient.get(`/${productId}/sso/embed-url`, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
       embedDomain: window.location.origin,
@@ -37,8 +54,15 @@ export const getLookerAccessToken = () => {
   });
 };
 
-export const getHierarchyData = () => {
-  return campaignManagementClient.get("/hierarchy", {
+export const getHierarchyData = (productId) => {
+  if (productId === PROGRAMMATIC_PRODUCT_KEY) {
+    return campaignManagementClient.get("/hierarchy", {
+      headers: {
+        accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+      },
+    });
+  }
+  return unifiedServiceClient.get(`/${productId}/hierarchy`, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
@@ -214,14 +238,6 @@ export const deleteScheduledReport = (scheduleId) => {
   return lookerApiClient.delete(`scheduled_plans/${scheduleId}`, {
     headers: {
       Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
-    },
-  });
-};
-
-export const getProductsForUser = () => {
-  return unifiedAnalyticsClient.get("products", {
-    headers: {
-      Authorization: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
 };

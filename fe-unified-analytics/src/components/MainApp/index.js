@@ -41,6 +41,7 @@ import {
   USERNAME_LS_KEY,
   TIMEZONE_LS_KEY,
   LOCAL_STORAGE_KEY,
+  PRODUCTS_MAP,
 } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import HamburgerMenu from "../common/HamburgerMenu";
@@ -79,14 +80,15 @@ function MainApp() {
     setHierarchy,
     views, setViews,
     setTimezone,
-    username, setUsername,
+    setUsername,
     setPublisherFilter,
     setPrimaryCurrency,
     setExchangeVisibility
   } = useGlobalDataStore()
 
   const {
-    globalFilters, setGlobalFilters
+    globalFilters, setGlobalFilters,
+    currentProduct
   } = useGlobalFiltersStore()
 
   const prevLocation = usePrevLocation(location)
@@ -100,32 +102,25 @@ function MainApp() {
   const [viewMode, setViewMode] = useState("");
   const [isDefaultFilterApplied, toggleDefaultFilterApplied] = useState(false);
 
-  const showMarketInsights = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY.SHOW_MARKET_INSIGHTS) || "false");
-  const marketInsightsDashboardId = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY.MARKET_INSIGHTS_DASHBOARD_ID) || "null");
-  const crmDashboardId = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY.CRM_DASHBOARD_ID) || "null");
-
-  const {
-    // data: { data: accessToken } = {},
-    isLoading: isAccessTokenLoading,
-  } = useFetchAccessToken(buildAccessTokenPayload())
+  useFetchAccessToken(buildAccessTokenPayload())
 
   const {
     data: { data: lookerAccessToken } = {},
   } = useFetchLookerAccessToken()
 
   const {
+    data: { data: products } = {},
+  } = useFetchProducts()
+
+  const {
     data: { data: embeddedUrl } = {},
     isLoading: isEmbedUrlLoading,
     isError: isEmbedUrlError,
-  } = useFetchEmbeddedUrl(buildEmbedUrlParams(Object.fromEntries([...searchParams])))
-
-  // const {
-  //   data: { data: products } = {},
-  // } = useFetchProducts()
+  } = useFetchEmbeddedUrl(currentProduct?.apiIdentifierKey, buildEmbedUrlParams(Object.fromEntries([...searchParams])))
 
   const {
     data: { data: hierarchyData } = {},
-  } = useFetchHierarchy()
+  } = useFetchHierarchy("career-site")
 
   const {
     data: { data: filtersData = [] } = {},
@@ -157,11 +152,11 @@ function MainApp() {
     }
   }, [embeddedUrl, isEmbedUrlError])
 
-  // useEffect(() => {
-  //   if (!!products?.data?.length) {
-  //     setProducts(products)
-  //   }
-  // }, [products])
+  useEffect(() => {
+    if (!!products?.data?.length) {
+      setProducts(products.data.map((item) => (PRODUCTS_MAP[item])))
+    }
+  }, [products])
 
   useEffect(() => {
     if (!!hierarchyData?.data?.length) {
@@ -371,7 +366,6 @@ function MainApp() {
         setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
         isHamburgerMenuOpen={isHamburgerMenuOpen}
         isNavbarFilterVisible={isNavbarFilterVisible}
-      // filters={filters}
       />
       <Wrapper>
         <Sidebar

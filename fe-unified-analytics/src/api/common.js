@@ -63,28 +63,28 @@ export const useFetchLookerAccessToken = () => {
   );
 }
 
-export const useFetchEmbeddedUrl = (params) => {
+export const useFetchEmbeddedUrl = (productId, params) => {
   return useQuery(
-    ['embedUrl', { ...params }],
+    ['embedUrl', { productId, ...params }],
     () => (
-      getLookerEmbeddedURL(params)
+      getLookerEmbeddedURL(productId, params)
     ),
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!params && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY))
+      enabled: !!params && !!productId && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY))
     },
   );
 }
 
-export const useFetchHierarchy = () => {
+export const useFetchHierarchy = (productId) => {
   return useQuery(
     "hierarchy",
-    getHierarchyData,
+    () => getHierarchyData(productId),
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+      enabled: !!productId && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
   );
 }
