@@ -14,6 +14,7 @@ import {
   CATEGORY_LABEL,
   LOCATION_ID,
   LOCATION_LABEL,
+  SEARCH_PARAMS_KEYS,
 } from "./constants";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
@@ -23,6 +24,7 @@ import {
 } from "../../constants/AppConstants";
 import Loader from "../../components/common/Loader";
 import PremiumFeature from "../../components/common/PremiumFeature";
+import { useSearchParams } from "react-router-dom";
 const PAGE_TITLE = "Market Insights";
 
 const NEW_YORK_LOCATION_ID = "268";
@@ -63,6 +65,8 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
   const [category, setCategory] = useState("");
   const [location, setLocation] = useState("");
 
+  let [searchParams, setSearchParams] = useSearchParams();
+
   const {
     [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
     [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
@@ -94,23 +98,101 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
   );
 
   useEffect(() => {
+    const params = Object.fromEntries([...searchParams]);
+    setSearchParams({
+      ...params,
+      [SEARCH_PARAMS_KEYS.CATEGORY_ID]:
+        params[SEARCH_PARAMS_KEYS.CATEGORY_ID] || "",
+      [SEARCH_PARAMS_KEYS.LOCATION_ID]:
+        params[SEARCH_PARAMS_KEYS.LOCATION_ID] || "",
+    });
+  }, []);
+
+  useEffect(() => {
     if (!isCategoriesListLoading && categoriesList?.length) {
-      setCategory(categoriesList?.[0]?.[CATEGORY_ID]);
+      const params = Object.fromEntries([...searchParams]);
+      const categoryId = params[SEARCH_PARAMS_KEYS.CATEGORY_ID];
+      const categoryObj = categoriesList.find(
+        (obj) => obj[CATEGORY_ID] === categoryId
+      );
+
+      if (!!categoryObj) {
+        setCategory(categoryId);
+        setSearchParams({
+          ...params,
+          [SEARCH_PARAMS_KEYS.CATEGORY_ID]: categoryId,
+        });
+      } else {
+        setCategory(categoriesList?.[0]?.[CATEGORY_ID]);
+        setSearchParams({
+          ...params,
+          [SEARCH_PARAMS_KEYS.CATEGORY_ID]: categoriesList?.[0]?.[CATEGORY_ID],
+        });
+      }
     }
   }, [isCategoriesListLoading, categoriesList]);
 
   useEffect(() => {
     if (!isLocationsListLoading && locationsList?.length) {
+      const params = Object.fromEntries([...searchParams]);
+      const locationId = params[SEARCH_PARAMS_KEYS.LOCATION_ID];
+
+      const paramLocationObj = locationsList.find(
+        (obj) => obj[LOCATION_ID] === locationId
+      );
+
       const newYorkLocationObj = locationsList.find(
         (obj) => obj[LOCATION_ID] === NEW_YORK_LOCATION_ID
       );
-      if (!!newYorkLocationObj) {
+      if (!!paramLocationObj) {
+        setLocation(locationId);
+        setSearchParams({
+          ...params,
+          [SEARCH_PARAMS_KEYS.LOCATION_ID]: locationId,
+        });
+      } else if (!!newYorkLocationObj) {
         setLocation(newYorkLocationObj?.[LOCATION_ID]);
+        setSearchParams({
+          ...params,
+          [SEARCH_PARAMS_KEYS.LOCATION_ID]: newYorkLocationObj?.[LOCATION_ID],
+        });
       } else {
         setLocation(locationsList?.[0]?.[LOCATION_ID]);
+        setSearchParams({
+          ...params,
+          [SEARCH_PARAMS_KEYS.LOCATION_ID]: locationsList?.[0]?.[LOCATION_ID],
+        });
       }
     }
   }, [isLocationsListLoading, locationsList]);
+
+  useEffect(() => {
+    return () => {
+      const updatedSearchParams = new URLSearchParams(searchParams);
+      updatedSearchParams.delete(SEARCH_PARAMS_KEYS.CATEGORY_ID);
+      updatedSearchParams.delete(SEARCH_PARAMS_KEYS.LOCATION_ID);
+      console.log('updatedSearchParams',updatedSearchParams,Object.fromEntries([...searchParams]))
+      setSearchParams(updatedSearchParams);
+    };
+  }, []);
+
+  const handleUpdateCategory = (updatedValue) => {
+    const params = Object.fromEntries([...searchParams]);
+    setCategory(updatedValue);
+    setSearchParams({
+      ...params,
+      [SEARCH_PARAMS_KEYS.CATEGORY_ID]: updatedValue,
+    });
+  };
+
+  const handleUpdateLocation = (updatedValue) => {
+    const params = Object.fromEntries([...searchParams]);
+    setLocation(updatedValue);
+    setSearchParams({
+      ...params,
+      [SEARCH_PARAMS_KEYS.LOCATION_ID]: updatedValue,
+    });
+  };
 
   return (
     <MarketInsightsContainer>
@@ -129,7 +211,7 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
           selected={category}
           idKey={CATEGORY_ID}
           valueKey={CATEGORY_LABEL}
-          onChange={setCategory}
+          onChange={handleUpdateCategory}
           title="Category"
           displayFormatterHtml={(selectedOption) =>
             dropdownFormatter("Category", selectedOption?.[CATEGORY_LABEL])
@@ -163,7 +245,7 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
           idKey={LOCATION_ID}
           valueKey={LOCATION_LABEL}
           selected={location}
-          onChange={setLocation}
+          onChange={handleUpdateLocation}
           title="Location"
           displayFormatterHtml={(selectedOption) =>
             dropdownFormatter("Location", selectedOption?.[LOCATION_LABEL])

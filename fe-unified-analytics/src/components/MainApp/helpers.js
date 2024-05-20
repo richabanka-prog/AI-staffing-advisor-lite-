@@ -100,7 +100,7 @@ export const processHierarchyData = (hierarchyData) => {
   return processedData
 }
 
-export const getLookerFilteWithoutDashboardId = (filters) => {
+export const getLookerFilterWithoutDashboardId = (filters) => {
   const filtersCopy = { ...filters };
   delete filtersCopy[LOOKER_FILTER_KEYS.DASHBOARD_ID];
   return filtersCopy;
