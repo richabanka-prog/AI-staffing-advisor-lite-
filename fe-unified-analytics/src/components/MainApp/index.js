@@ -33,7 +33,7 @@ import {
   getPageType,
   getTokenExpirationTime,
   JOB_OPTIONS,
-  getLookerFilteWithoutDashboardId,
+  getLookerFilterWithoutDashboardId,
   hasGlobalFiltersChanged,
   doesFilterExistForParams,
   processHierarchyData,
@@ -192,7 +192,7 @@ function MainApp() {
 
   async function getEmbeddedURL(params) {
     try {
-      const filters = getLookerFilteWithoutDashboardId(params)
+      const filters = getLookerFilterWithoutDashboardId(params)
       const paramsToPass = {
         ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
           clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
@@ -428,7 +428,8 @@ function MainApp() {
     const params = Object.fromEntries([...searchParams]);
     console.log("Search params in main app", params)
     if (!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && !!dashboards) {
-      params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[DASHBOARD_MAP.client]?.id || "";
+      params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = window.location.pathname === MARKET_INSIGHTS_ROUTE
+      ? "" : dashboards?.[DASHBOARD_MAP.client]?.id || "";
       setSearchParams(params)
       return
     }

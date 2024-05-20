@@ -28,7 +28,7 @@ import { parseFilterExpressions } from "../../utils/helpers";
 import { fetchReportsMetrics as fetchFilterData } from "../../helpers/commonHelper";
 import {
   getLookFilters,
-  getLookerFilteWithoutDashboardId,
+  getLookerFilterWithoutDashboardId,
   getModel,
 } from "./helpers";
 import BottomModal from "../common/BottomModal";
@@ -152,7 +152,7 @@ const ViewMore = ({
         {}
       );
       const initFilters = {
-        ...getLookerFilteWithoutDashboardId(lookerFilter),
+        ...getLookerFilterWithoutDashboardId(lookerFilter),
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: viewMoreDbId,
         ...combined,
         pixelConfig: JSON.stringify({
@@ -175,7 +175,7 @@ const ViewMore = ({
       LookerEmbedSDK.createDashboardWithId(viewMoreDbId)
         .appendTo(document.getElementById("view-more-db"))
         .withClassName("view-more-db-iframe")
-        .withFilters(getLookerFilteWithoutDashboardId(initFilters))
+        .withFilters(getLookerFilterWithoutDashboardId(initFilters))
         .on("dashboard:run:start", () => {
           console.log("Dashboard run started");
         })
