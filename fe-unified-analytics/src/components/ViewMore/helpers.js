@@ -8,7 +8,7 @@ export const getModel = () => {
   return model;
 };
 
-export const getLookerFilteWithoutDashboardId = (lookerFilter) => {
+export const getLookerFilterWithoutDashboardId = (lookerFilter) => {
   if (!lookerFilter) return {};
   const lookerFilterCopy = { ...lookerFilter };
   delete lookerFilterCopy[LOOKER_FILTER_KEYS.DASHBOARD_ID];
