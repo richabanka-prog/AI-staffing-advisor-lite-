@@ -11,7 +11,7 @@ import {
   MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
   LOOKER_FILTER_KEYS,
 } from "../constants/AppConstants";
-import { MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE } from "../constants/AppRoutes";
+import { CAREER_SITE_ROUTE, CRM_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE } from "../constants/AppRoutes";
 import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../constants/ReportsConstants";
 import { UNITS_CONFIG } from "../constants/Units";
 
@@ -570,6 +570,12 @@ export const getScreenName = () => {
   }
   if (window.location.pathname === MARKET_INSIGHTS_ROUTE) {
     return "Market Insights";
+  }
+  if (window.location.pathname === CRM_ROUTE) {
+    return "CRM Analytics";
+  }
+  if (window.location.pathname === CAREER_SITE_ROUTE) {
+    return "Career Analytics";
   }
   return "Programmatic Analytics";
 };
