@@ -155,6 +155,10 @@ const JobQuality = () => {
     setExpandedJob(job);
     toggleGetScore(false);
     toggleJobExpansion(true);
+    Mixpanel.trackEvent('Job Details Page Opened', {
+        Job:
+          cell?.row?.original?.[JOBS_BREAKDOWN_JOB_TITLE_KEY] || "",
+      });
   };
 
   const handleGetScore = (job) => {

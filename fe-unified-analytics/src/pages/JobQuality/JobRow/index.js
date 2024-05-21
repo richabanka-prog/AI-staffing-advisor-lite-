@@ -102,10 +102,6 @@ const COLUMNS = [
             onClick={() => {
               if (!!cell.getValue()) {
                 onExpand({ ...cell.row.original })
-                Mixpanel.trackEvent("Job Details Page Opened", {
-                  Job:
-                    cell?.row?.original?.[JOBS_BREAKDOWN_JOB_TITLE_KEY] || "",
-                });
               }
             }}
           />
