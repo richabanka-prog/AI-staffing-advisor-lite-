@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
+import { devices, SIZES } from "../../constants/AppConstants";
 
 export const ProgrammaticContainer = styled.div`
   display: flex;
