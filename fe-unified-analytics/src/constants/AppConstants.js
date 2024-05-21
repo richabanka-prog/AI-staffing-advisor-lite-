@@ -352,22 +352,24 @@ export const GLOBAL_FILTERS_SUGGESTIONS_MAP = {
 }
 
 export const DEVICE_SIZES_PX = {
+  MOBILE_SMALL: 320,
   MOBILE: 736,
   TABLET: 1024,
   DESKTOP: 2560,
 }
 
-const sizes = {
-  mobile: '736px',
-  tablet: '1024px',
-  desktop: '2560px',
+export const SIZES = {
+  MOBILE_SMALL: '320px',
+  MOBILE: '736px',
+  TABLET: '1024px',
+  DESKTOP: '2560px',
 };
 
 export const devices = {
-  mobileSmall: `(max-width: ${sizes.mobileSmall})`,
-  mobile: `(max-width: ${sizes.mobile})`,
-  tablet: `(max-width: ${sizes.tablet})`,
-  desktop: `(max-width: ${sizes.desktop})`,
+  mobileSmall: `(max-width: ${SIZES.MOBILE_SMALL})`,
+  mobile: `(max-width: ${SIZES.MOBILE})`,
+  tablet: `(max-width: ${SIZES.TABLET})`,
+  desktop: `(max-width: ${SIZES.DESKTOP})`,
 };
 
 export const MIXPANEL_ATTRIBUTES_KEY = {
