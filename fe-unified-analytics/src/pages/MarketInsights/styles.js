@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
+import { devices, SIZES } from "../../constants/AppConstants";
 
 export const MarketInsightsContainer = styled.div`
   width: 100%;
@@ -18,16 +18,16 @@ export const MarketInsightsContainer = styled.div`
 
   @media screen and ${devices.tablet} {
     .embeddedDashboard {
-      height: calc(-15.5rem + 100vh);
+      height: calc(-11.5rem + 100vh);
       width: calc(100% + 4rem);
       margin: 0px 0rem 0px -2rem;
     }
   }
 
-  @media only screen and ${devices.tablet} and (max-width: 1215px) {
+  @media only screen and (min-width: ${SIZES.TABLET}) and (max-width: 1215px) {
     .embeddedDashboard {
       width: 100%;
-      height: calc(-13rem + 100vh);
+      height: calc(-11.5rem + 100vh);
       margin: 0px 0.75rem 0px 0px;
     }
   }

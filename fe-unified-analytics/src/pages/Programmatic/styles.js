@@ -67,7 +67,7 @@ export const ProgrammaticContainer = styled.div`
     }
   }
 
-  @media only screen and ${devices.tablet} and (max-width: 1215px) {
+  @media only screen and (min-width: ${SIZES.TABLET}) and (max-width: 1215px) {
     .embeddedDashboard {
       width: 100%;
       height: calc(-13rem + 100vh);
