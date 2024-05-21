@@ -126,6 +126,10 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
                     type="checkbox"
                     onChange={(e) => {
                       toggleRatio(e.target.checked);
+                      Mixpanel.trackEvent("Market Insights Widget Action", {
+                        Action: e.target.checked ? "Selected" : "Unselected",
+                        
+                      });
                     }}
                   />
                   Plot Supply/Demand ratio

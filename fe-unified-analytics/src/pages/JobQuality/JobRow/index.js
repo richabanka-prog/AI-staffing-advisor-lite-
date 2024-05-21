@@ -32,6 +32,8 @@ import {
 import Tooltip from '../../../components/common/Tooltip';
 import DataTable from '../../../components/common/DataTable';
 import Pagination from '../../../components/common/Pagination';
+import { onTrackMixPanelEvent } from '../../../helpers/eventHandler';
+import Mixpanel from '../../../services/MixPanel';
 
 const COLUMNS = [
   {
@@ -68,7 +70,15 @@ const COLUMNS = [
           !!cell.getValue()
             ? `${parseInt(cell.getValue() * 100)}%`
             : (
-              <GetScoreButton onClick={() => onGetScore({ ...cell.row.original })}>
+              <GetScoreButton
+                onClick={() => {
+                  onGetScore({ ...cell.row.original });
+                  Mixpanel.trackEvent("Get Score Clicked", {
+                    Job:
+                      cell?.row?.original?.[JOBS_BREAKDOWN_JOB_TITLE_KEY] || "",
+                  });
+                }}
+              >
                 <Icon name="getScore" alt="get score" />
                 Get your score
               </GetScoreButton>
@@ -92,6 +102,10 @@ const COLUMNS = [
             onClick={() => {
               if (!!cell.getValue()) {
                 onExpand({ ...cell.row.original })
+                Mixpanel.trackEvent("Job Details Page Opened", {
+                  Job:
+                    cell?.row?.original?.[JOBS_BREAKDOWN_JOB_TITLE_KEY] || "",
+                });
               }
             }}
           />

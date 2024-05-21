@@ -11,6 +11,7 @@ import {
   MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
   LOOKER_FILTER_KEYS,
 } from "../constants/AppConstants";
+import { MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE } from "../constants/AppRoutes";
 import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../constants/ReportsConstants";
 import { UNITS_CONFIG } from "../constants/Units";
 
@@ -287,60 +288,73 @@ export const parseFilterExpressions = (
   }
 };
 
-export const toFilterExpression = (filter, filterKeyMap, parseKey = "filter") => {
-  if (!filter || !filterKeyMap?.length) return null
+export const toFilterExpression = (
+  filter,
+  filterKeyMap,
+  parseKey = "filter"
+) => {
+  if (!filter || !filterKeyMap?.length) return null;
 
-  const [key, value] = Object.entries(filter)[0]
-  const option = filterKeyMap.find(item => item[parseKey] === key)
+  const [key, value] = Object.entries(filter)[0];
+  const option = filterKeyMap.find((item) => item[parseKey] === key);
   if (!!option) {
     // is not
     if (value.startsWith("-") && !value.includes("%")) {
       return {
         key: option.name,
         matcher: "is not",
-        value: value.slice(1).replaceAll(",", `${STRING_SEPARATOR}$$`)
-      }
+        value: value.slice(1).replaceAll(",", `${STRING_SEPARATOR}$$`),
+      };
     }
     // contains
     if (value.startsWith("%") && value.endsWith("%")) {
       return {
         key: option.name,
         matcher: "contains",
-        value: value.replaceAll("%", "").replaceAll(",", `${STRING_SEPARATOR}$$`)
-      }
+        value: value
+          .replaceAll("%", "")
+          .replaceAll(",", `${STRING_SEPARATOR}$$`),
+      };
     }
     // doesn't contain
     if (value.startsWith("-%") && value.endsWith("%")) {
       return {
         key: option.name,
         matcher: `doesn't contain`,
-        value: value.replaceAll("-%", "").replaceAll("%", "").replaceAll(",", `${STRING_SEPARATOR}$$`)
-      }
+        value: value
+          .replaceAll("-%", "")
+          .replaceAll("%", "")
+          .replaceAll(",", `${STRING_SEPARATOR}$$`),
+      };
     }
     // starts With
     if (value.endsWith("%")) {
       return {
         key: option.name,
         matcher: `starts with`,
-        value: value.replaceAll("%", "").replaceAll(",", `${STRING_SEPARATOR}$$`)
-      }
+        value: value
+          .replaceAll("%", "")
+          .replaceAll(",", `${STRING_SEPARATOR}$$`),
+      };
     }
     // ends With
     if (value.startsWith("%")) {
       return {
         key: option.name,
         matcher: `ends with`,
-        value: value.replaceAll("%", "").replaceAll(",", `${STRING_SEPARATOR}$$`)
-      }
+        value: value
+          .replaceAll("%", "")
+          .replaceAll(",", `${STRING_SEPARATOR}$$`),
+      };
     }
     return {
       key: option.name,
       matcher: "is",
-      value: value.replaceAll(",", `${STRING_SEPARATOR}$$`)
-    }
+      value: value.replaceAll(",", `${STRING_SEPARATOR}$$`),
+    };
   }
-  return null
-}
+  return null;
+};
 
 export const withTracing = (operation, payload) => {
   const apiCallSpan = Sentry.startInactiveSpan({
@@ -419,6 +433,7 @@ export const getUserAndOtherAttributes = () => {
         MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
       ),
     }),
+    "Device Type": detectDeviceType(),
   };
 };
 
@@ -461,25 +476,25 @@ export const searchHierarchyData = (hierarchy, filters) => {
           };
         }
         for (const campaign of client.campaigns) {
-          campaignId = decodeURIComponent(campaignId)
-          if (!!campaignId && campaign.id !== campaignId) continue
+          campaignId = decodeURIComponent(campaignId);
+          if (!!campaignId && campaign.id !== campaignId) continue;
           if (!jobgroupId) {
             return {
               id: {
                 [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
                 [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id
+                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id,
               },
               name: {
                 [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.value,
                 [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.name
-              }
-            }
+                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.name,
+              },
+            };
           }
           for (const jobGroup of campaign.jobGroups) {
-            jobgroupId = decodeURIComponent(jobgroupId)
-            if (!!jobgroupId && jobGroup.id !== jobgroupId) continue
+            jobgroupId = decodeURIComponent(jobgroupId);
+            if (!!jobgroupId && jobGroup.id !== jobgroupId) continue;
             return {
               id: {
                 [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
@@ -539,5 +554,22 @@ export const getDateStringFromMonthAndYear = (month, year) => {
 };
 
 export const generateScheduledEmailMessage = ({ name, title }) => {
-  return `Dear ${name},\n\nPlease find attached the scheduled \"${title}\" report.\n\n Please don't reply on this mail. In case you have any query, reach out to your respective customer success manager.`
-}
+  return `Dear ${name},\n\nPlease find attached the scheduled \"${title}\" report.\n\n Please don't reply on this mail. In case you have any query, reach out to your respective customer success manager.`;
+};
+
+export const detectDeviceType = () =>
+  /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+    navigator.userAgent
+  )
+    ? "Mobile"
+    : "Desktop";
+
+export const getScreenName = () => {
+  if (window.location.pathname === REPORTS_ROUTE) {
+    return "Reports";
+  }
+  if (window.location.pathname === MARKET_INSIGHTS_ROUTE) {
+    return "Market Insights";
+  }
+  return "Programmatic Analytics";
+};

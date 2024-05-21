@@ -59,10 +59,12 @@ import {
   DEVICE_SIZES_PX,
   LOOKER_FILTER_INITIAL_VALUES,
   LOOKER_FILTER_KEYS,
+  MIXPANEL_ATTRIBUTES_KEY,
   UNIFIED_ANALYTICS_FEEDBACK_EMAIL,
 } from "../../constants/AppConstants";
 import useOnClickOutside from "../../utils/useOnClickOutside";
 import Tab from "../../components/common/Tab";
+import Mixpanel from "../../services/MixPanel";
 
 const ICON_STYLE = { cursor: "pointer" };
 
@@ -176,6 +178,12 @@ const JobQuality = () => {
       handleNavigateToHome();
     }
   }, [searchParams]);
+
+  useEffect(() => {
+    Mixpanel.trackEvent("Detailed Insights Opened", {
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: 'Quality of jobs',
+    });
+  }, [])
 
   useOnClickOutside(popupRef, () => {
     toggleBetaPopup(false);

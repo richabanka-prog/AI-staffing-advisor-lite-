@@ -762,10 +762,15 @@ function MainApp() {
   const handleUpdateDashboard = (dashboardId, route) => {
     const params = new URLSearchParams(searchParams);
     params.set(LOOKER_FILTER_KEYS.DASHBOARD_ID, dashboardId);
-    const isAdditional = additionalDashboards?.find(item => item?.id === dashboardId)
+    const isAdditional = additionalDashboards?.find(
+      (item) => item?.id === dashboardId
+    );
     params.set(LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD, !!isAdditional);
     if (!!params.get(LOOKER_FILTER_KEYS.FILTER_ID)) {
-      params.delete(LOOKER_FILTER_KEYS.FILTER_ID)
+      params.delete(LOOKER_FILTER_KEYS.FILTER_ID);
+    }
+    if (!!isAdditional) {
+      Mixpanel.trackEvent("Custom Dashboard Opened", {});
     }
     navigate({
       pathname: route,
