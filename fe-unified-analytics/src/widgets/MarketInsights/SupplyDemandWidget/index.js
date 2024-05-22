@@ -11,12 +11,12 @@ import {
 
 import Chart from "../../../components/common/Chart";
 import Title from "../../../components/common/Title";
-
-import Stat from "./Stat";
-import { constructChartOptions } from "./helpers";
+import Tab from "../../../components/common/Tab";
 import EmptyText from "../../../components/common/EmptyText";
+import Stat from "./Stat";
+
+import { constructChartOptions } from "./helpers";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
-import TabWithoutLink from "../../../components/common/TabWithoutLink";
 
 const TAB_OPTIONS = [{ name: "Supply & Demand" }, { name: "Chart" }];
 
@@ -81,7 +81,7 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
         {config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
       {tabViewRequired && !!data?.length && (
-        <TabWithoutLink
+        <Tab
           options={TAB_OPTIONS}
           displayKey="name"
           selected={selectedTab}

@@ -21,7 +21,6 @@ import { formatDate } from '../../utils/dateHelpers';
 
 import HorizontalBreakupWidget from '../../widgets/common/HorizontalBreakupWidget';
 import StatListWithIconWidget from '../../widgets/common/StatListWithIconWidget';
-import PieChartWithLabelWidget from '../../widgets/common/PieChartWithLabelWidget';
 import TrafficAndReachWidget from '../../widgets/CareerSite/TrafficAndReachWidget';
 import PieChartWithLegendsWidget from '../../widgets/common/PiechartWithLegendsWidget';
 import ColumnChartWidget from '../../widgets/common/ColumnChartWidget';
@@ -107,7 +106,7 @@ const CareerSite = ({
         // hierarchyData={hierarchyData}
         // dashboards={dashboards}
         viewMode={viewMode}
-        views={views}
+        // views={views}
         onDateChange={onDateChange}
         datePickerDisabled={isDbLoading}
       />
@@ -121,7 +120,7 @@ const CareerSite = ({
             data={TRAFFIC_DATA}
             config={TRAFFIC_CONFIG}
           />
-          <PieChartWithLabelWidget
+          <PieChartWithLegendsWidget
             data={VISITORS_COMING_FROM_DATA}
             config={VISITORS_COMING_FROM_CONFIG}
           />

@@ -32,6 +32,7 @@ import Dialog from "../../components/common/Dialog";
 import JobOptimisation from "./JobOptimisation";
 import GroupDropdown from "./GroupDropdown";
 import ScoreModal from "./ScoreModal";
+import Tab from "../../components/common/RouterTab";
 
 import { JOB_QUALITY_CONFIG } from "../../configs/Programmatic/JobQuality";
 import {
@@ -157,9 +158,9 @@ const JobQuality = () => {
     toggleGetScore(false);
     toggleJobExpansion(true);
     Mixpanel.trackEvent('Job Details Page Opened', {
-        Job:
+      Job:
         job?.[JOBS_BREAKDOWN_JOB_TITLE_KEY] || "",
-      });
+    });
   };
 
   const handleGetScore = (job) => {

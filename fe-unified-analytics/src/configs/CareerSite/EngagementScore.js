@@ -1,49 +1,420 @@
 export const ENGAGEMENT_SCORE_CONFIG = {
   showTitle: true,
   title: "Engagement score",
-  plotTargetKey: "publisher_analysis.value",
-  plotValueKey: "value"
+  scoreTargetKey: "career_site_events_grouped.avg_engagement_score",
+  scoreValueKey: "value",
+  xAxisTargetKey: "career_site_events_grouped.event_date",
+  xAxisValueKey: "value",
+  scoreLabel: "Score",
+  statsConfig: [
+    {
+      label: "Directly landing on career site",
+      targetKey: "career_site_events_grouped.es_organic",
+      valueKey: "value",
+    },
+    {
+      label: "Through programmatic",
+      targetKey: "career_site_events_grouped.es_programmatic",
+      valueKey: "value",
+    },
+    {
+      label: "Through CRM",
+      targetKey: "career_site_events_grouped.es_crm",
+      valueKey: "value",
+    },
+    {
+      label: "Others",
+      targetKey: "career_site_events_grouped.es_others",
+      valueKey: "value",
+    }
+  ]
 }
 
 export const ENGAGEMENT_SCORE_DATA = [
   {
-    "publisher_analysis.publisher": {
-      "value": "59 days"
+    "career_site_events_grouped.event_date": {
+      "value": "2024-05-21"
     },
-    "publisher_analysis.value": {
-      "value": 34
+    "career_site_events_grouped.es_programmatic": {
+      "value": 12,
+      "filterable_value": "NULL"
     },
+    "career_site_events_grouped.es_crm": {
+      "value": 2,
+      "rendered": "0.00",
+      "filterable_value": "0.0"
+    },
+    "career_site_events_grouped.es_organic": {
+      "value": 68.33849557522124,
+      "rendered": "68.34"
+    },
+    "career_site_events_grouped.es_others": {
+      "value": 50,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_engagement_score": {
+      "value": 68.03744493392071,
+      "rendered": "68.04"
+    }
   },
   {
-    "publisher_analysis.publisher": {
-      "value": "59 days"
+    "career_site_events_grouped.event_date": {
+      "value": "2024-05-20"
     },
-    "publisher_analysis.value": {
-      "value": 12
+    "career_site_events_grouped.es_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
     },
+    "career_site_events_grouped.es_crm": {
+      "value": 0,
+      "rendered": "0.00",
+      "filterable_value": "0.0"
+    },
+    "career_site_events_grouped.es_organic": {
+      "value": 77.97829716193657,
+      "rendered": "77.98"
+    },
+    "career_site_events_grouped.es_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_engagement_score": {
+      "value": 77.58970099667773,
+      "rendered": "77.59"
+    }
   },
   {
-    "publisher_analysis.publisher": {
-      "value": "59 days"
+    "career_site_events_grouped.event_date": {
+      "value": "2024-05-19"
     },
-    "publisher_analysis.value": {
-      "value": 87
+    "career_site_events_grouped.es_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
     },
+    "career_site_events_grouped.es_crm": {
+      "value": 4,
+      "rendered": "4.00",
+      "filterable_value": "4.0"
+    },
+    "career_site_events_grouped.es_organic": {
+      "value": 69.444,
+      "rendered": "69.44"
+    },
+    "career_site_events_grouped.es_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_engagement_score": {
+      "value": 69.18326693227091,
+      "rendered": "69.18"
+    }
   },
   {
-    "publisher_analysis.publisher": {
-      "value": "59 days"
+    "career_site_events_grouped.event_date": {
+      "value": "2024-05-18"
     },
-    "publisher_analysis.value": {
-      "value": 2
+    "career_site_events_grouped.es_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
     },
+    "career_site_events_grouped.es_crm": {
+      "value": 5,
+      "rendered": "5.00",
+      "filterable_value": "5.0"
+    },
+    "career_site_events_grouped.es_organic": {
+      "value": 70.00735294117646,
+      "rendered": "70.01"
+    },
+    "career_site_events_grouped.es_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_engagement_score": {
+      "value": 69.88807339449541,
+      "rendered": "69.89"
+    }
   },
   {
-    "publisher_analysis.publisher": {
-      "value": "59 days"
+    "career_site_events_grouped.event_date": {
+      "value": "2024-05-17"
     },
-    "publisher_analysis.value": {
-      "value": 65
+    "career_site_events_grouped.es_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
     },
+    "career_site_events_grouped.es_crm": {
+      "value": 0,
+      "rendered": "0.00",
+      "filterable_value": "0.0"
+    },
+    "career_site_events_grouped.es_organic": {
+      "value": 75.92079207920793,
+      "rendered": "75.92"
+    },
+    "career_site_events_grouped.es_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_engagement_score": {
+      "value": 75.70662905500706,
+      "rendered": "75.71"
+    }
   },
+  {
+    "career_site_events_grouped.event_date": {
+      "value": "2024-05-16"
+    },
+    "career_site_events_grouped.es_programmatic": {
+      "value": 0,
+      "rendered": "0.00",
+      "filterable_value": "0.0"
+    },
+    "career_site_events_grouped.es_crm": {
+      "value": 4,
+      "rendered": "4.00",
+      "filterable_value": "4.0"
+    },
+    "career_site_events_grouped.es_organic": {
+      "value": 72.44728915662651,
+      "rendered": "72.45"
+    },
+    "career_site_events_grouped.es_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_engagement_score": {
+      "value": 71.59672619047619,
+      "rendered": "71.60"
+    }
+  },
+  {
+    "career_site_events_grouped.event_date": {
+      "value": "2024-05-15"
+    },
+    "career_site_events_grouped.es_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_crm": {
+      "value": 0,
+      "rendered": "0.00",
+      "filterable_value": "0.0"
+    },
+    "career_site_events_grouped.es_organic": {
+      "value": 81.39044943820225,
+      "rendered": "81.39"
+    },
+    "career_site_events_grouped.es_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_engagement_score": {
+      "value": 81.1624649859944,
+      "rendered": "81.16"
+    }
+  },
+  {
+    "career_site_events_grouped.event_date": {
+      "value": "2024-05-14"
+    },
+    "career_site_events_grouped.es_programmatic": {
+      "value": 0,
+      "rendered": "0.00",
+      "filterable_value": "0.0"
+    },
+    "career_site_events_grouped.es_crm": {
+      "value": 54,
+      "rendered": "54.00",
+      "filterable_value": "54.0"
+    },
+    "career_site_events_grouped.es_organic": {
+      "value": 63.53719008264463,
+      "rendered": "63.54"
+    },
+    "career_site_events_grouped.es_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_engagement_score": {
+      "value": 72.91403699673558,
+      "rendered": "72.91"
+    }
+  },
+  {
+    "career_site_events_grouped.event_date": {
+      "value": "2024-05-13"
+    },
+    "career_site_events_grouped.es_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_crm": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_organic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_engagement_score": {
+      "value": 75.0344481862107,
+      "rendered": "75.03"
+    }
+  },
+  {
+    "career_site_events_grouped.event_date": {
+      "value": "2024-05-12"
+    },
+    "career_site_events_grouped.es_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_crm": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_organic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_engagement_score": {
+      "value": 176.38888888888889,
+      "rendered": "176.39"
+    }
+  },
+  {
+    "career_site_events_grouped.event_date": {
+      "value": "2024-05-11"
+    },
+    "career_site_events_grouped.es_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_crm": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_organic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_engagement_score": {
+      "value": 167.125,
+      "rendered": "167.13"
+    }
+  },
+  {
+    "career_site_events_grouped.event_date": {
+      "value": "2024-05-10"
+    },
+    "career_site_events_grouped.es_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_crm": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_organic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_engagement_score": {
+      "value": 131.1,
+      "rendered": "131.10"
+    }
+  },
+  {
+    "career_site_events_grouped.event_date": {
+      "value": "2024-05-09"
+    },
+    "career_site_events_grouped.es_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_crm": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_organic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_engagement_score": {
+      "value": 157.09677419354838,
+      "rendered": "157.10"
+    }
+  },
+  {
+    "career_site_events_grouped.event_date": {
+      "value": "2024-05-08"
+    },
+    "career_site_events_grouped.es_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_crm": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_organic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_engagement_score": {
+      "value": 324.9056603773585,
+      "rendered": "324.91"
+    }
+  },
+  {
+    "career_site_events_grouped.event_date": {
+      "value": "2024-05-07"
+    },
+    "career_site_events_grouped.es_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_crm": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_organic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.es_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_engagement_score": {
+      "value": 445,
+      "rendered": "445.00",
+      "filterable_value": "445.0"
+    }
+  }
 ]

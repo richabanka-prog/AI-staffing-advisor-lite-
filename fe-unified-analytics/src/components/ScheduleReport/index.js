@@ -20,7 +20,7 @@ import { useCreateReportQuery } from '../../api/reports';
 import { buildPayloadForDownload } from '../../pages/Reports/apiHelpers';
 import { getStateFromCronExpression } from './ScheduleReportForm/helpers';
 import Mixpanel from '../../services/MixPanel';
-import { useGlobalDataStore } from '../../stores/global';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 
 const ScheduleReport = ({
   type,
@@ -38,6 +38,11 @@ const ScheduleReport = ({
 
   const { hierarchy } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
+  })))
+
+  const { globalFilters, currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters,
+    currentProduct: state.currentProduct,
   })))
 
   const [isScheduleModalOpen, toggleScheduleModal] = useState(false)
@@ -109,7 +114,7 @@ const ScheduleReport = ({
     return schedules?.some(item => item.name === name)
   }
 
-  const selection = searchHierarchyData(hierarchy, Object.fromEntries([...searchParams]))
+  const selection = searchHierarchyData(hierarchy, globalFilters, currentProduct)
 
   const isMobile = window.innerWidth <= DEVICE_SIZES_PX.MOBILE
 

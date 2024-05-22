@@ -22,18 +22,19 @@ import { TITLE_TEXT, getColumns } from './helpers';
 import { useDeleteScheduleReport, useEditScheduleReport, useFetchSchedules } from '../../api/schedules';
 import { LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
 import { getItemFromLocalStorage } from '../../helpers/commonHelper';
-import { useGlobalDataStore } from '../../stores/global';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 
-const Schedules = ({
-  // hierarchyData,
-  // dashboards
-}) => {
+const Schedules = () => {
   const {
     hierarchy,
     dashboards
   } = useGlobalDataStore(useShallow((state) => ({
     dashboards: state.dashboards,
     hierarchy: state.hierarchy,
+  })))
+
+  const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
+    currentProduct: state.currentProduct,
   })))
 
   const [searchText, setSearchText] = useState("")
@@ -89,7 +90,7 @@ const Schedules = ({
   }
 
   const columns = [
-    ...getColumns({ handleOptionSelect, hierarchyData: hierarchy, dashboards, isDeleting: isDeleteScheduleLoading, scheduleToDelete }).map((item) => ({
+    ...getColumns({ handleOptionSelect, hierarchyData: hierarchy, dashboards, isDeleting: isDeleteScheduleLoading, scheduleToDelete, currentProduct }).map((item) => ({
       header: item.name,
       accessorFn: item.accessorFn,
       id: `${JSON.stringify(item)}`,

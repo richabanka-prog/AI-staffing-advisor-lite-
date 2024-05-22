@@ -3,7 +3,7 @@ export const VISITORS_COMING_FROM_CONFIG = {
   title: "Visitors coming from",
   labelTargetKey: "career_site_events.event_source",
   labelValueKey: "value",
-  valueTargetKey: "career_site_events.percent_total_visitors",
+  valueTargetKey: "career_site_events.total_users",
   valueValueKey: "value",
   colors: ["#525DC2", "#649EF5", "#59CEE0", "#ED8C8C", "#A7A7A7"]
 }

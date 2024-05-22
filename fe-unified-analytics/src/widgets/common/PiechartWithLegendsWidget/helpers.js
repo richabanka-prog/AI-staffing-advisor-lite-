@@ -8,20 +8,22 @@ import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/hel
 export const parseData = (data, config) => {
   if (!data?.length || !config) return null;
 
-  const dataToParse = data?.[0];
-
-  if (!dataToParse) {
-    return null;
-  }
-
   const colors = config.colors;
-  if (!!config.dataMap) {
+
+  if (!!config.dataMap?.length) {
+    const dataToParse = data?.[0];
+
+    if (!dataToParse) {
+      return null;
+    }
+
     return config.dataMap.map((item, index) => ({
       name: item.label,
       value: dataToParse[item.dataTargetKey][item.dataValueKey],
       color: colors[index],
     }));
   }
+
   return data.map((item, index) => ({
     name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
     value: item?.[config?.dataTargetKey]?.[config?.dataValueKey],

@@ -19,7 +19,7 @@ import { TIME_DISTRIBUTION_METRICS_FILTER_CONFIG } from "../configs/Programmatic
 import { GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG } from "../configs/Programmatic/GeographicDistribution";
 import { JOB_COMPENSATION_FILTER_CONFIG } from "../configs/Programmatic/JobCompensation";
 import { SOURCE_WISE_FILTER_CONFIG } from "../configs/Programmatic/SourceWise";
-import { CAREER_SITE_ROUTE, CRM_ROUTE, UNIFIED_VIEW_ROUTE } from "./AppRoutes";
+import { CAREER_SITE_ROUTE, CRM_ROUTE, PROGRAMMATIC_ROUTE, UNIFIED_VIEW_ROUTE } from "./AppRoutes";
 
 export const UA_PRODUCT_ID = "UNIFIED_ANALYTICS"
 
@@ -45,34 +45,101 @@ export const SHOW_MARKET_INSIGHTS_LS_KEY = "showMarketInsights"
 
 export const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
 
-export const PROGRAMMATIC_PRODUCT_KEY = "PROGRAMMATIC"
-export const CAREER_SITE_PRODUCT_KEY = "CS"
-export const CRM_PRODUCT_KEY = "CRM"
-export const UNIFIED_VIEW_PRODUCT_KEY = "UNIFIEDVIEW"
+export const LOOKER_FILTER_KEYS = {
+  ACCOUNT_ID: "accountId",
+  SUB_ACCOUNT_ID: "subAccountId",
+  SITE_ID: "siteId",
+  AGENCY_ID: "agencyId",
+  CLIENT_ID: "clientId",
+  CAMPAIGN_ID: "campaignId",
+  JOB_GROUP_ID: "jobgroupId",
+  DASHBOARD_ID: "dashboardId",
+  CURRENCY_RATE: "currencyRate",
+  DATE: "Date",
+  DATE_PROJECTED_SPEND: "dateProjectedSpend",
+  CUSTOM_DASHBOARD: "isCustomDashboard",
+  FILTER_ID: "filterId",
+  EXCHANGE_VISIBILITY: "exchangeVisibility"
+};
+
+export const COMMON_GLOBAL_FILTERS = [
+  LOOKER_FILTER_KEYS.CURRENCY_RATE,
+  LOOKER_FILTER_KEYS.DASHBOARD_ID,
+  LOOKER_FILTER_KEYS.DATE,
+  LOOKER_FILTER_KEYS.FILTER_ID,
+]
+
+export const PROGRAMMATIC_IDENTIFIERS = {
+  productKey: "PROGRAMMATIC",
+  apiIdentifierKey: "programmatic",
+  display: "Programmatic",
+  dashboardMapIdentifierKey: "programmatic",
+  route: PROGRAMMATIC_ROUTE,
+  globalFilters: [
+    LOOKER_FILTER_KEYS.AGENCY_ID,
+    LOOKER_FILTER_KEYS.CLIENT_ID,
+    LOOKER_FILTER_KEYS.CAMPAIGN_ID,
+    LOOKER_FILTER_KEYS.JOB_GROUP_ID,
+    LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY,
+    LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND,
+    LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD
+  ]
+}
+
+export const CAREER_SITE_IDENTIFIERS = {
+  productKey: "CS",
+  apiIdentifierKey: "career-site",
+  display: "Career site",
+  dashboardMapIdentifierKey: "careerSite",
+  route: CAREER_SITE_ROUTE,
+  globalFilters: [
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SITE_ID,
+  ]
+}
+
+export const CRM_IDENTIFIERS = {
+  productKey: "CRM",
+  apiIdentifierKey: "crm",
+  display: "CRM",
+  dashboardMapIdentifierKey: "crm",
+  route: CRM_ROUTE,
+  globalFilters: [
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+  ]
+}
+
+export const UNIFIED_VIEW_IDENTIFIERS = {
+  productKey: "UNIFIEDVIEW",
+  apiIdentifierKey: "unified-view",
+  display: "Unified view",
+  dashboardMapIdentifierKey: "unifiedView",
+  route: UNIFIED_VIEW_ROUTE,
+  globalFilters: [
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.CLIENT_ID,
+  ]
+}
 
 export const PRODUCTS_MAP = {
-  PROGRAMMATIC_PRODUCT_KEY: {
-    id: PROGRAMMATIC_PRODUCT_KEY,
-    apiIdentifierKey: "programmatic",
-    display: "Programmatic",
+  [PROGRAMMATIC_IDENTIFIERS.productKey]: {
+    id: PROGRAMMATIC_IDENTIFIERS.productKey,
+    ...PROGRAMMATIC_IDENTIFIERS
   },
-  CAREER_SITE_PRODUCT_KEY: {
-    id: CAREER_SITE_PRODUCT_KEY,
-    apiIdentifierKey: "career-site",
-    display: "Career site",
-    route: CAREER_SITE_ROUTE
+  [CAREER_SITE_IDENTIFIERS.productKey]: {
+    id: CAREER_SITE_IDENTIFIERS.productKey,
+    ...CAREER_SITE_IDENTIFIERS
   },
-  CRM_PRODUCT_KEY: {
-    id: CRM_PRODUCT_KEY,
-    apiIdentifierKey: "crm",
-    display: "CRM",
-    route: CRM_ROUTE
+  [CRM_IDENTIFIERS.productKey]: {
+    id: CRM_IDENTIFIERS.productKey,
+    ...CRM_IDENTIFIERS
   },
-  UNIFIED_VIEW_PRODUCT_KEY: {
-    id: UNIFIED_VIEW_PRODUCT_KEY,
-    apiIdentifierKey: "unified-view",
-    display: "Unified view",
-    route: UNIFIED_VIEW_ROUTE
+  [UNIFIED_VIEW_IDENTIFIERS.productKey]: {
+    id: UNIFIED_VIEW_IDENTIFIERS.productKey,
+    ...UNIFIED_VIEW_IDENTIFIERS
   },
 }
 
@@ -212,23 +279,6 @@ export const STATUS_OPTIONS = {
   ACTIVE: "ACTIVE",
   INACTIVE: "INACTIVE",
   PAUSED: "PAUSED",
-};
-
-export const LOOKER_FILTER_KEYS = {
-  ACCOUNT_ID: "accountId",
-  SUB_ACCOUNT_ID: "subAccountId",
-  SITE_ID: "siteId",
-  AGENCY_ID: "agencyId",
-  CLIENT_ID: "clientId",
-  CAMPAIGN_ID: "campaignId",
-  JOB_GROUP_ID: "jobgroupId",
-  DASHBOARD_ID: "dashboardId",
-  CURRENCY_RATE: "currencyRate",
-  DATE: "Date",
-  DATE_PROJECTED_SPEND: "dateProjectedSpend",
-  CUSTOM_DASHBOARD: "isCustomDashboard",
-  FILTER_ID: "filterId",
-  EXCHANGE_VISIBILITY: "exchangeVisibility"
 };
 
 export const CURRENCY_KEYS = {
@@ -396,8 +446,8 @@ export const LOOKER_FILTER_INITIAL_VALUES = {
   [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
   [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
   [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-  [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: MONTH_DATE_FILTER_STRING,
-  [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: EXCHANGE_VISIBILITY_VALUES.CLOSE
+  [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: "",
+  [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: ""
 };
 
 export const GLOBAL_FILTERS_SUGGESTIONS_MAP = {

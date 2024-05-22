@@ -1,4 +1,4 @@
-import { useQuery } from 'react-query';
+import { useQuery, useQueries } from 'react-query';
 
 import {
   getAccessToken,
@@ -75,6 +75,19 @@ export const useFetchEmbeddedUrl = (productId, params) => {
       enabled: !!params && !!productId && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY))
     },
   );
+}
+
+export const useFetchHierarchies = (products = []) => {
+  const enabled = !!products?.length && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+  const apis = products.map(product => ({
+    queryKey: ["hierarchy", { ...product?.productKey }],
+    queryFn: () => getHierarchyData(product?.apiIdentifierKey),
+    staleTime: Infinity,
+    retry: 1,
+    enabled
+  }))
+
+  return useQueries(apis)
 }
 
 export const useFetchHierarchy = (productId) => {

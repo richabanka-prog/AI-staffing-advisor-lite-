@@ -1,9 +1,9 @@
 export const OVERALL_SCORE_CONFIG = {
   "showTitle": true,
   "title": "Overall score",
-  "labelTargetKey": "talent_neuron_hiring_difficulty.hiring_difficulty_label",
+  "labelTargetKey": "career_site_events_grouped.overall_score_label",
   "labelValueKey": "value",
-  "scoreTargetKey": "talent_neuron_hiring_difficulty.hiring_difficulty_score",
+  "scoreTargetKey": "career_site_events_grouped.avg_overall_score",
   "scoreValueKey": "value",
   description: "$$1 Candidate per openings makes it hard to hire in the $$2 area",
   descriptionKeys: [
@@ -17,11 +17,11 @@ export const OVERALL_SCORE_CONFIG = {
     }
   ],
   "colors": [
-    "#4FAD53",
-    "#D3D57C",
-    "#FFCC69",
+    "#E74B4B",
     "#ED8C8C",
-    "#E74B4B"
+    "#FFCC69",
+    "#D3D57C",
+    "#4FAD53"
   ],
   "textColors": [
     "#4EAA52",
@@ -31,44 +31,33 @@ export const OVERALL_SCORE_CONFIG = {
     "#D55555"
   ],
   "legends": [
-    "Less difficult",
-    "Very difficult"
+    "0",
+    "100"
   ],
   "scale": [
-    30,
-    20,
-    20,
-    30
+    15,
+    15,
+    40,
+    15,
+    15
   ],
   "scoreMap": [
-    4,
-    6,
-    8,
-    10
+    15,
+    30,
+    70,
+    85,
+    100
   ]
 }
 
 export const OVERALL_SCORE_DATA = [
   {
-    "talent_neuron_hiring_difficulty.hiring_difficulty_label": {
-      "value": "Moderately Difficult"
+    "career_site_events_grouped.avg_overall_score": {
+      "value": 20,
+      "rendered": "-32,791,043,570,920,900,000,000,000%"
     },
-    "talent_neuron_hiring_difficulty.location_label": {
-      "value": "Atlanta-Sandy Springs-Alpharetta MSA, GA",
-      "filterable_value": "\"Atlanta-Sandy Springs-Alpharetta MSA, GA\""
-    },
-    "talent_neuron_hiring_difficulty.hiring_difficulty_score": {
-      "value": "5"
-    },
-    "talent_neuron_supply_demand_ratio.supply_demand_ratio": {
-      "value": 2.5
-    },
-    "talent_neuron_hiring_difficulty.date": {
-      "value": "2024-03-01"
-    },
-    "talent_neuron_hiring_difficulty.avg_difficulty_score": {
-      "value": 5,
-      "filterable_value": "5.0"
+    "career_site_events_grouped.overall_score_label": {
+      "value": "Moderate"
     }
   }
 ]

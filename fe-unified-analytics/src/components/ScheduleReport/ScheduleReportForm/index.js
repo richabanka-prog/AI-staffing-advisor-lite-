@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { useShallow } from "zustand/react/shallow";
 
 import {
   ScheduleReportFormContainer,
@@ -37,8 +38,10 @@ import {
   REPORTS_NOTE_TEXT,
   FILTERS_TO_HIDE
 } from './helpers';
-import { generateScheduledEmailMessage, getFiltersFromQueryString, parseFilterExpressions, searchHierarchyData } from '../../../utils/helpers';
+import { generateScheduledEmailMessage, getFiltersFromQueryString, parseFilterExpressions } from '../../../utils/helpers';
 import { getItemFromLocalStorage } from '../../../helpers/commonHelper';
+import { searchHierarchyData } from '../../../utils/searchHelpers';
+import { useGlobalFiltersStore } from '../../../stores/global';
 
 const ScheduleReportForm = ({
   schedule,
@@ -53,6 +56,10 @@ const ScheduleReportForm = ({
   onSubmit
 }) => {
   let [searchParams] = useSearchParams()
+
+  const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
+    currentProduct: state.currentProduct,
+  })))
 
   const [formState, setFormState] = useState({
     name: "",
@@ -122,7 +129,7 @@ const ScheduleReportForm = ({
   useEffect(() => {
     if (!!schedule) {
       const filters = getFiltersFromQueryString(schedule.filters_string)
-      const selection = searchHierarchyData(hierarchyData, filters);
+      const selection = searchHierarchyData(hierarchyData, filters, currentProduct);
       setFormState({
         name: schedule.name,
         selectionText: Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || "All instances",

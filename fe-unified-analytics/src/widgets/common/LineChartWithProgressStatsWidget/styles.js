@@ -27,8 +27,8 @@ export const LabelText = styled.p`
 `;
 export const ChartContainer = styled.div`
   border-radius: 0.5rem;
-  border: 1px solid #edf2f7;
-`;
+  border: 1px solid #EDF2F7;
+`
 export const ChartScoreContainer = styled.div`
   display: flex;
   flex-direction: column;

@@ -7,12 +7,13 @@ import { MainContentContainer } from "./styles";
 import Programmatic from "../../pages/Programmatic";
 import JobQuality from "../../pages/JobQuality"
 import ViewMoreFullPage from "../ViewMoreFullPage";
+import Reports from "../../pages/Reports";
 
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { JOB_DIMENSION_OPTIONS_HOME } from "../../constants/ReportsConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import JobLevelBreakdown from "../JobLevelBreakdown";
-import { DETAILED_INSIGHTS_ROUTE, JOBS_BREAKDOWN_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
+import { DETAILED_INSIGHTS_ROUTE, JOBS_BREAKDOWN_ROUTE, JOB_QUALITY_ROUTE, PROGRAMMATIC_ROUTE, REPORTS_ROUTE, REPORTS_ROUTE_IDENTIFIER } from "../../constants/AppRoutes";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 
 const getAdvancedFilterOptions = (showPublisherFilter) => [
@@ -132,13 +133,15 @@ function MainContent({
   return (
     <MainContentContainer>
       <Routes>
+        <Route path="reports/*" element={<Reports
+          viewMode={viewMode}
+          onAdvancedFilterChange={onAdvancedFilterChange}
+        />} />
         <Route
           path={DETAILED_INSIGHTS_ROUTE}
           exact
           element={
             <ViewMoreFullPage
-              // lookerFilter={lookerFilter}
-              // dashboards={dashboards}
               dbDetails={dbDetails}
               uiConfig={{
                 width: window.innerWidth,
@@ -163,25 +166,16 @@ function MainContent({
             <JobLevelBreakdown
               jobGroupDetails={jobGroupDetails}
               advancedFiltersFromParent={advancedFilters}
-            // showPublisherFilter={showPublisherFilter}
             />
           }
         />
         <Route
-          path="/"
+          path=""
           exact
           element={
             <Programmatic
-              // embedURL={embedURL}
-              // lookerFilter={lookerFilter}
-              // localWidgetFilters={localWidgetFilters}
-              // username={username}
-              // entityCountData={entityCountData}
-              // hierarchyData={hierarchyData}
-              // showPublisherFilter={showPublisherFilter}
               viewMoreDb={viewMoreDb}
               setViewMoreDb={setViewMoreDb}
-              // dashboards={dashboards}
               jobGroupDetails={jobGroupDetails}
               setJobGroupDetails={setJobGroupDetails}
               advancedFilters={advancedFilters}
@@ -189,12 +183,10 @@ function MainContent({
               setAdvancedFilters={setAdvancedFilters}
               isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
               viewMode={viewMode}
-            // views={views}
-            // exchangeVisibility={exchangeVisibility}
             />
           }
         />
-        <Route path="*" element={<Navigate to="404" />} />
+        {/* <Route path="*" element={<Navigate to="404" />} /> */}
       </Routes>
     </MainContentContainer>
   );

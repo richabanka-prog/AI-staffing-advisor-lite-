@@ -20,33 +20,33 @@ import {
   getClientOptions,
   getCampaignOptions,
   getJobGroupOptions,
-  searchHierarchyAndViews,
-  DROPDOWN_ENTITY,
   getAccounts,
   getSubAccounts,
   getSites,
-} from "./helper";
+  getCurrentLevel,
+  getCurrentEntity,
+  getInitialNavFilters,
+} from "./helpers";
 import {
   DASHBOARD_MAP,
   DEVICE_SIZES_PX,
   EXCHANGE_VISIBILITY,
   LOOKER_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
+  PROGRAMMATIC_IDENTIFIERS,
 } from "../../constants/AppConstants";
-import { searchHierarchyData } from "../../utils/helpers";
 import { hasFilterLevelChanged } from "../MainApp/helpers"
 import useDebounce from "../../utils/useDebounce";
 import Mixpanel from "../../services/MixPanel";
 import FilterChangeModal from "./FilterChangeModal";
 import { CRM_ROUTE, MARKET_INSIGHTS_ROUTE } from "../../constants/AppRoutes";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import { searchHierarchyAndViews } from "./searchHelpers";
+import { searchHierarchyData } from "../../utils/searchHelpers";
+import { getProductMetadata } from "./metadataHelpers";
+import { getSelectionTextBreadcrumbMobile, getSelectionTextBreadcrumbWeb } from "./breadcrumbHelpers";
 
 const NavBarFilter = ({
-  // hierarchyData,
-  // lookerFilter,
-  // dashboards,
-  // exchangeVisibility,
-  // views = [],
   loadingStates,
   onFilterChange
 }) => {
@@ -65,7 +65,7 @@ const NavBarFilter = ({
   })))
 
   const {
-    globalFilters
+    globalFilters, currentProduct
   } = useGlobalFiltersStore()
 
   const [isWebFilterOpen, toggleWebFilter] = useState(false);
@@ -86,8 +86,10 @@ const NavBarFilter = ({
   const [isFilterChangeModalOpen, toggleFilterChangeModal] = useState(false)
 
   const accountOptions = useMemo(() => {
-    return getAccounts(hierarchy)
-  }, [hierarchy])
+    if (!!currentProduct && !!hierarchy) {
+      return getAccounts(hierarchy[currentProduct?.productKey])
+    }
+  }, [hierarchy, currentProduct])
 
   const subAccountOptions = useMemo(() => {
     return getSubAccounts(navFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID], accountOptions)
@@ -97,10 +99,11 @@ const NavBarFilter = ({
     return getSites(navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID], subAccountOptions)
   }, [subAccountOptions, navFilters])
 
-  const agencyOptions = useMemo(
-    () => getAgencyOptions(hierarchy, exchangeVisibility),
-    [hierarchy, exchangeVisibility]
-  );
+  const agencyOptions = useMemo(() => {
+    if (!!currentProduct?.productKey && !!hierarchy) {
+      return getAgencyOptions(hierarchy[currentProduct?.productKey], exchangeVisibility)
+    }
+  }, [hierarchy, exchangeVisibility, currentProduct])
 
   const clientOptions = useMemo(
     () => getClientOptions(navFilters[LOOKER_FILTER_KEYS.AGENCY_ID], agencyOptions),
@@ -133,7 +136,7 @@ const NavBarFilter = ({
         return
       }
 
-      const selections = searchHierarchyData(hierarchy, updatedSearchParams)
+      const selections = searchHierarchyData(hierarchy, updatedSearchParams, currentProduct)
 
       Mixpanel.trackEvent("Navigation Filter Action", {
         ...(!!selections?.name?.[LOOKER_FILTER_KEYS.AGENCY_ID] && {
@@ -156,282 +159,63 @@ const NavBarFilter = ({
     }
   };
 
-  const selectedAgencyOption = agencyOptions.find(
+  const selectedAgencyOption = agencyOptions?.find(
     (agencyOption) => agencyOption.id === navFilters[LOOKER_FILTER_KEYS.AGENCY_ID]
   );
 
-  const selectedAccountOption = accountOptions.find(
+  const selectedAccountOption = accountOptions?.find(
     (accountOption) => accountOption.id === navFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]
   );
 
-  const getBreadCrumbText = (selection) => {
-    if (!selection) return ""
-
-    const crumbs = [selectedAgencyOption?.value || ""]
-    if (selection[LOOKER_FILTER_KEYS.CLIENT_ID]) {
-      crumbs.push(selection[LOOKER_FILTER_KEYS.CLIENT_ID])
-    } else if (currentEntity === LOOKER_FILTER_KEYS.CLIENT_ID) {
-      crumbs.push(clientOptions?.find(item => item.id === navFilters[LOOKER_FILTER_KEYS.CLIENT_ID])?.value || "")
-    }
-
-    if (selection[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) {
-      crumbs.push(selection[LOOKER_FILTER_KEYS.CAMPAIGN_ID])
-    } else if (currentEntity === LOOKER_FILTER_KEYS.CAMPAIGN_ID) {
-      crumbs.push(campaignOptions?.find(item => item.id === navFilters[LOOKER_FILTER_KEYS.CAMPAIGN_ID])?.value || "")
-    }
-
-    if (selection[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
-      crumbs.push(selection[LOOKER_FILTER_KEYS.JOB_GROUP_ID])
-    } else if (currentEntity === LOOKER_FILTER_KEYS.JOB_GROUP_ID) {
-      crumbs.push(jobGroupOptions?.find(item => item.id === navFilters[LOOKER_FILTER_KEYS.JOB_GROUP_ID])?.value || "")
-    }
-
-    return crumbs.filter(Boolean).join(" / ")
-  };
-
-  const careerSiteFiltersMetadata = {
-    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: {
-      title: DROPDOWN_ENTITY.ACCOUNTS,
-      count: accountOptions?.length || 0,
-      options: accountOptions,
-      selected: navFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-      onSelect: (opt) => {
-        setNavFilters({
-          [LOOKER_FILTER_KEYS.ACCOUNT_ID]: opt,
-          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-          [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-          [LOOKER_FILTER_KEYS.SITE_ID]: ""
-        })
-        setSearchValue("")
-        if (!!opt) {
-          setCurrentEntity(LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID)
-        }
-      }
-    },
-    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: {
-      title: DROPDOWN_ENTITY.SUB_ACCOUNTS,
-      count: subAccountOptions?.length || 0,
-      options: subAccountOptions,
-      selected: navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-      back: LOOKER_FILTER_KEYS.ACCOUNT_ID,
-      onSelect: (opt) => {
-        setNavFilters(nf => ({
-          ...nf,
-          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: opt,
-          [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-          [LOOKER_FILTER_KEYS.SITE_ID]: ""
-        }))
-        setSearchValue("")
-        if (!!opt) {
-          setCurrentEntity(LOOKER_FILTER_KEYS.CLIENT_ID)
-        }
-      },
-      onBack: () => {
-        setSearchValue("")
-        setCurrentEntity(ce => filtersMetadata[ce].back)
-        setNavFilters(nf => ({
-          ...nf,
-          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-          [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-          [LOOKER_FILTER_KEYS.SITE_ID]: ""
-        }))
-      }
-    },
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: {
-      title: DROPDOWN_ENTITY.CLIENT,
-      count: clientOptions?.length || 0,
-      options: clientOptions,
-      selected: navFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
-      back: LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-      onSelect: (opt) => {
-        setNavFilters(nf => ({
-          ...nf,
-          [LOOKER_FILTER_KEYS.CLIENT_ID]: opt,
-          [LOOKER_FILTER_KEYS.SITE_ID]: ""
-        }))
-        setSearchValue("")
-        if (!!opt) {
-          setCurrentEntity(LOOKER_FILTER_KEYS.SITE_ID)
-        }
-      },
-      onBack: () => {
-        setSearchValue("")
-        setCurrentEntity(ce => filtersMetadata[ce].back)
-        setNavFilters(nf => ({
-          ...nf,
-          [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-          [LOOKER_FILTER_KEYS.SITE_ID]: ""
-        }))
-      }
-    },
-    [LOOKER_FILTER_KEYS.SITE_ID]: {
-      title: DROPDOWN_ENTITY.SITES,
-      count: siteOptions?.length || 0,
-      options: siteOptions,
-      selected: navFilters[LOOKER_FILTER_KEYS.SITE_ID],
-      back: LOOKER_FILTER_KEYS.CLIENT_ID,
-      onSelect: (opt) => {
-        setNavFilters(nf => ({
-          ...nf,
-          [LOOKER_FILTER_KEYS.SITE_ID]: opt
-        }))
-        setSearchValue("")
-      },
-      onBack: () => {
-        setSearchValue("")
-        setCurrentEntity(ce => filtersMetadata[ce].back)
-        setNavFilters(nf => ({
-          ...nf,
-          [LOOKER_FILTER_KEYS.SITE_ID]: ""
-        }))
-      }
-    }
-  }
-
-  const filtersMetadata = {
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: {
-      title: DROPDOWN_ENTITY.AGENCY,
-      count: agencyOptions?.length || 0,
-      options: agencyOptions,
-      selected: navFilters[LOOKER_FILTER_KEYS.AGENCY_ID],
-      onSelect: (opt) => {
-        setNavFilters({
-          [LOOKER_FILTER_KEYS.AGENCY_ID]: opt,
-          [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-          [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
-        })
-        setSearchValue("")
-        if (!!opt) {
-          setCurrentEntity(LOOKER_FILTER_KEYS.CLIENT_ID)
-        }
-      }
-    },
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: {
-      title: DROPDOWN_ENTITY.CLIENT,
-      count: clientOptions?.length || 0,
-      options: clientOptions,
-      selected: navFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
-      back: LOOKER_FILTER_KEYS.AGENCY_ID,
-      onSelect: (opt) => {
-        setNavFilters(nf => ({
-          ...nf,
-          [LOOKER_FILTER_KEYS.CLIENT_ID]: opt,
-          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-          [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
-        }))
-        setSearchValue("")
-        if (!!opt) {
-          setCurrentEntity(LOOKER_FILTER_KEYS.CAMPAIGN_ID)
-        }
-      },
-      onBack: () => {
-        setSearchValue("")
-        setCurrentEntity(ce => filtersMetadata[ce].back)
-        setNavFilters(nf => ({
-          ...nf,
-          [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-          [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
-        }))
-      }
-    },
-    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: {
-      title: DROPDOWN_ENTITY.CAMPAIGN,
-      count: campaignOptions?.length || 0,
-      options: campaignOptions,
-      selected: navFilters[LOOKER_FILTER_KEYS.CAMPAIGN_ID],
-      back: LOOKER_FILTER_KEYS.CLIENT_ID,
-      onSelect: (opt) => {
-        setNavFilters(nf => ({
-          ...nf,
-          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: opt,
-          [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
-        }))
-        setSearchValue("")
-        if (!!opt) {
-          setCurrentEntity(LOOKER_FILTER_KEYS.JOB_GROUP_ID)
-        }
-      },
-      onBack: () => {
-        setSearchValue("")
-        setCurrentEntity(ce => filtersMetadata[ce].back)
-        setNavFilters(nf => ({
-          ...nf,
-          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-          [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
-        }))
-      }
-    },
-    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: {
-      title: DROPDOWN_ENTITY.JOB_GROUP,
-      count: jobGroupOptions?.length || 0,
-      options: jobGroupOptions,
-      selected: navFilters[LOOKER_FILTER_KEYS.JOB_GROUP_ID],
-      back: LOOKER_FILTER_KEYS.CAMPAIGN_ID,
-      onSelect: (opt) => {
-        setNavFilters(nf => ({
-          ...nf,
-          [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: opt
-        }))
-        setSearchValue("")
-      },
-      onBack: () => {
-        setSearchValue("")
-        setCurrentEntity(ce => filtersMetadata[ce].back)
-        setNavFilters(nf => ({
-          ...nf,
-          [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
-        }))
-      }
-    }
-  }
+  const filtersMetadata = getProductMetadata({
+    product: currentProduct,
+    agencyOptions,
+    clientOptions,
+    campaignOptions,
+    jobGroupOptions,
+    accountOptions,
+    subAccountOptions,
+    siteOptions,
+    setNavFilters,
+    setSearchValue,
+    setCurrentEntity,
+    navFilters
+  })
 
   useEffect(() => {
     if (
-      (hierarchy?.length === 1 ||
-        exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
-      hierarchy?.[0]?.clients?.length === 1 &&
-      globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
-      globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
+      (hierarchy?.length === 1 || exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
+      currentProduct.productKey === PROGRAMMATIC_IDENTIFIERS.productKey
     ) {
-      const clientOptions = getClientOptions(
-        hierarchy?.[0]?.id,
-        agencyOptions
-      );
-      const params = Object.fromEntries([...searchParams]);
-      setSearchParams({
+      const params = {
         ...Object.fromEntries([...searchParams]),
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: hierarchy?.[0]?.id,
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: clientOptions?.[1]?.id,
-        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]:
-          (window.location.pathname === MARKET_INSIGHTS_ROUTE || window.location.pathname === CRM_ROUTE)
-            ? params[LOOKER_FILTER_KEYS.DASHBOARD_ID] || ""
-            : dashboards?.[DASHBOARD_MAP.client]?.id,
-      });
-      return;
-    }
-
-    if (
-      (hierarchy?.length === 1 ||
-        exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
-      globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === ""
-    ) {
-      const params = Object.fromEntries([...searchParams]);
-      setSearchParams({
-        ...Object.fromEntries([...searchParams]),
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: hierarchy?.[0]?.id,
+        [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
         [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]:
-          (window.location.pathname === MARKET_INSIGHTS_ROUTE || window.location.pathname === CRM_ROUTE)
-            ? params[LOOKER_FILTER_KEYS.DASHBOARD_ID] || ""
-            : dashboards?.[DASHBOARD_MAP.client]?.id,
-      });
-      return;
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.client]?.id,
+      }
+
+      if (
+        hierarchy?.[0]?.clients?.length === 1 &&
+        globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
+        globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
+      ) {
+        const clientOptions = getClientOptions(
+          hierarchy?.[0]?.id,
+          agencyOptions
+        );
+        params[LOOKER_FILTER_KEYS.AGENCY_ID] = hierarchy?.[0]?.id
+        params[LOOKER_FILTER_KEYS.CLIENT_ID] = clientOptions?.[1]?.id
+        setSearchParams(params)
+        return
+      }
+      if (globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "") {
+        params[LOOKER_FILTER_KEYS.AGENCY_ID] = hierarchy?.[0]?.id
+        setSearchParams(params)
+        return
+      }
+
     }
   }, [
     agencyOptions,
@@ -521,33 +305,10 @@ const NavBarFilter = ({
 
   useEffect(() => {
     if (isWebFilterOpen || isMobileFilterOpen) {
-      const {
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
-        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
-        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
-      } = globalFilters;
-
-      setNavFilters(nf => ({
-        ...nf,
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
-      }))
-
-      if (!agencyId) {
-        setCurrentEntity(LOOKER_FILTER_KEYS.AGENCY_ID)
-      } else if (!clientId) {
-        setCurrentEntity(LOOKER_FILTER_KEYS.CLIENT_ID)
-      } else if (!campaignId) {
-        setCurrentEntity(LOOKER_FILTER_KEYS.CAMPAIGN_ID)
-      } else {
-        setCurrentEntity(LOOKER_FILTER_KEYS.JOB_GROUP_ID)
-      }
-
+      setNavFilters(nf => getInitialNavFilters(globalFilters, nf, currentProduct))
+      setCurrentEntity(getCurrentEntity(globalFilters, currentProduct))
     }
-  }, [isWebFilterOpen, isMobileFilterOpen, globalFilters])
+  }, [isWebFilterOpen, isMobileFilterOpen, globalFilters, currentProduct])
 
   useEffect(() => {
     const search = () => {
@@ -556,34 +317,40 @@ const NavBarFilter = ({
         return
       }
       toggleSearching(true)
-      const results = searchHierarchyAndViews({ hierarchyData: hierarchy, views, searchValue: debouncedInputValue })
+      const results = searchHierarchyAndViews({ hierarchyData: hierarchy, views, searchValue: debouncedInputValue, product: currentProduct })
       setSearchResults(results)
       toggleSearching(false)
     }
     search()
-  }, [debouncedInputValue, views, hierarchy])
+  }, [debouncedInputValue, views, hierarchy, currentProduct])
 
 
-  const selection = searchHierarchyData(hierarchy, Object.fromEntries([...searchParams]))
-  const selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
-  const selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.AGENCY_ID] || "All instances"
-  const selectionLive = searchHierarchyData(hierarchy, navFilters)
-  const selectionBreadcrumbMobile = getBreadCrumbText(selectionLive?.name)
+  const { selectionText, selectionBreadcrumb } = getSelectionTextBreadcrumbWeb(hierarchy, globalFilters, currentProduct)
+  const breadCrumbTextMobile = getSelectionTextBreadcrumbMobile({
+    hierarchyData: hierarchy,
+    filters: navFilters,
+    product: currentProduct,
+    selectedAgencyOption,
+    selectedAccountOption,
+    currentEntity,
+    clientOptions,
+    campaignOptions,
+    jobGroupOptions,
+    accountOptions,
+    subAccountOptions,
+    siteOptions
+  })
+
 
 
   const entityDropdownOptions = (() => {
     if (!!searchValue) {
       return filtersMetadata[currentEntity]?.options?.filter(item => item?.value?.toLocaleLowerCase().includes(searchValue?.toLocaleLowerCase())) || []
     }
-    return filtersMetadata[currentEntity]?.options || []
+    return filtersMetadata?.[currentEntity]?.options || []
   })()
 
-  const currentLevel = (() => {
-    if (!!navFilters[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) return DROPDOWN_ENTITY.JOB_GROUP
-    if (!!navFilters[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) return DROPDOWN_ENTITY.CAMPAIGN
-    if (!!navFilters[LOOKER_FILTER_KEYS.CLIENT_ID]) return DROPDOWN_ENTITY.CLIENT
-    return DROPDOWN_ENTITY.AGENCY
-  })()
+  const currentLevel = getCurrentLevel(navFilters, currentProduct)
 
   if (!hierarchy) {
     return null;
@@ -646,7 +413,7 @@ const NavBarFilter = ({
         navFilters={navFilters}
         // hierarchyData={hierarchy}
         entityDropdownOptions={entityDropdownOptions}
-        breadCrumbText={selectionBreadcrumbMobile}
+        breadCrumbText={breadCrumbTextMobile}
         searchValue={searchValue}
         onSearchTextChange={(val) => {
           setSearchValue(val)

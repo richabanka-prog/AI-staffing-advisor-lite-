@@ -20,8 +20,9 @@ import Loader from '../../../common/Loader';
 import ErrorMessage from '../../../common/ErrorMessage';
 
 import useOnClickOutside from '../../../../utils/useOnClickOutside';
-import { getFiltersFromQueryString, searchHierarchyData } from '../../../../utils/helpers';
-import { useGlobalDataStore } from '../../../../stores/global';
+import { getFiltersFromQueryString } from '../../../../utils/helpers';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../stores/global';
+import { searchHierarchyData } from '../../../../utils/searchHelpers';
 
 const OPTIONS = [
   { title: "Edit", icon: "edit" },
@@ -32,12 +33,15 @@ const View = ({
   view = null,
   isSeleted = false,
   loadingStates,
-  // hierarchyData,
   checkUniqueness,
   onOptionChange,
 }) => {
   const { hierarchy } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
+  })))
+
+  const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
+    currentProduct: state.currentProduct,
   })))
 
   const [isOptionsDropdownOpen, toggleOptionsDropdown] = useState(false)
@@ -97,11 +101,11 @@ const View = ({
   const selectionText = useMemo(() => {
     if (!!view?.value) {
       const filterMap = getFiltersFromQueryString(view.value)
-      const selection = searchHierarchyData(hierarchy, filterMap)
+      const selection = searchHierarchyData(hierarchy, filterMap, currentProduct)
       return Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
     }
     return ""
-  }, [view?.value, hierarchy])
+  }, [view?.value, hierarchy, currentProduct])
 
   const disabled = !textInput || isNameNotUnique
 

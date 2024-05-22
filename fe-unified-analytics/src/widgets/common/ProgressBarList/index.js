@@ -11,7 +11,7 @@ const ProgressBarList = ({ data }) => {
   return (
     <ProgressBarListContainer>
       {data.map((dataObj) => (
-        <StatContainer>
+        <StatContainer key={dataObj.name}>
           <LabelContainer>
             <LabelText>{dataObj.name}</LabelText>
             <LabelText>{dataObj.value}</LabelText>

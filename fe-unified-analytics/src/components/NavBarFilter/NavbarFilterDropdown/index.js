@@ -21,15 +21,16 @@ import ViewSelection from '../ViewSelection';
 import FilterSelection from '../FilterSelection';
 import SearchBox from '../../common/SearchBox';
 import Icon from '../../common/Icon';
-import Tab from '../../common/Tab';
+import Tab from '../../common/RouterTab';
 import Title from '../../common/Title';
 import Loader from '../../common/Loader';
 import EmptyText from '../../common/EmptyText';
 
 import { REPORTS_TABS } from '../../../constants/ReportsConstants';
-import { DROPDOWN_ENTITY } from '../helper';
+import { DROPDOWN_ENTITY } from '../helpers';
 import useOnClickOutside from '../../../utils/useOnClickOutside';
-import { useGlobalDataStore } from '../../../stores/global';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
+import { PRODUCTS_MAP, PROGRAMMATIC_IDENTIFIERS } from '../../../constants/AppConstants';
 
 const VIEW_TYPES = [
   { name: "All" },
@@ -56,6 +57,10 @@ const NavbarFilterDropdown = ({
 }) => {
   const { views } = useGlobalDataStore(useShallow((state) => ({
     views: state.views,
+  })))
+
+  const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
+    currentProduct: state.currentProduct,
   })))
 
   const [selectedViewType, setSelectedViewType] = useState("")
@@ -95,8 +100,10 @@ const NavbarFilterDropdown = ({
     onClose()
   });
 
+  const dropdownType = currentProduct?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey ? "large" : "small"
+
   return (
-    <NavbarFilterDropdownContainer ref={navbarRef}>
+    <NavbarFilterDropdownContainer ref={navbarRef} type={dropdownType}>
       <Header isSearching={isSearching}>
         {
           (!isSearching && !isInTransiton) && (
@@ -144,7 +151,6 @@ const NavbarFilterDropdown = ({
           (!!searchResults?.length && !!searchValue && !loadingStates?.get) && (
             <ViewSelection
               views={searchResults}
-              // hierarchyData={hierarchyData}
               loadingStates={loadingStates}
               onOptionChange={onFilterChange}
             />
@@ -179,18 +185,21 @@ const NavbarFilterDropdown = ({
         {
           (!searchResults?.length && !searchValue && selectedViewType === VIEW_TYPES[1].name) && (
             <ViewSelectionContainer>
-              <TabsContainer>
-                <Tab
-                  options={VIEW_TABS}
-                  displayKey="name"
-                  selected={selectedTab}
-                  link={false}
-                  onTabChange={setSelectedTab}
-                />
-              </TabsContainer>
+              {
+                currentProduct?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey && (
+                  <TabsContainer>
+                    <Tab
+                      options={VIEW_TABS}
+                      displayKey="name"
+                      selected={selectedTab}
+                      link={false}
+                      onTabChange={setSelectedTab}
+                    />
+                  </TabsContainer>
+                )
+              }
               <ViewSelection
                 views={filteredViews}
-                // hierarchyData={hierarchyData}
                 loadingStates={loadingStates}
                 onOptionChange={onFilterChange}
               />

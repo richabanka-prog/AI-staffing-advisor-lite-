@@ -6,14 +6,20 @@ import {
   ACCESS_TOKEN_LS_KEY,
   UA_PRODUCT_ID,
   DEVICE_SIZES_PX,
-  MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY
+  MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
+  PROGRAMMATIC_IDENTIFIERS,
+  CAREER_SITE_IDENTIFIERS,
+  CRM_IDENTIFIERS,
+  UNIFIED_VIEW_IDENTIFIERS
 } from "../../constants/AppConstants"
 import {
   REPORTS_TABS
 } from "../../constants/ReportsConstants";
 import { getItemFromLocalStorage, removeItemFromLocalStorage, setItemInLocalStorage } from "../../helpers/commonHelper";
-import { getFiltersFromQueryString, searchHierarchyData } from "../../utils/helpers";
+import { getFiltersFromQueryString } from "../../utils/helpers";
 import Mixpanel from "../../services/MixPanel";
+import { searchHierarchyData } from "../../utils/searchHelpers";
+import { UNIFIED_VIEW_ROUTE_IDENTIFIER } from "../../constants/AppRoutes";
 
 const GLOBAL_FILTERS = [
   LOOKER_FILTER_KEYS.AGENCY_ID,
@@ -27,26 +33,42 @@ export const JOB_OPTIONS = [
   { id: 2, title: "View job group insights", icon: "link" }
 ]
 
-export const processHierarchyData = (hierarchyData) => {
-  if (!hierarchyData || hierarchyData.length === 0) {
-    return [];
+export const processHierarchyData = (hierarchyData, products) => {
+  if (!hierarchyData || !hierarchyData?.length || !products?.length) {
+    return null;
   }
 
-  const processedData = hierarchyData.map((hierarchyDataObj) => {
-    let value = hierarchyDataObj.name
-    if (!!hierarchyDataObj?.subAccount) {
-      value += ` - ${hierarchyDataObj.subAccount}`
-    }
-    if (!!hierarchyDataObj?.currency?.name && !!hierarchyDataObj?.currency?.unicode) {
-      value += ` - ${hierarchyDataObj.currency.unicode} ${hierarchyDataObj.currency.name}`
-    }
-    return {
-      ...hierarchyDataObj,
-      value,
-    }
-  });
+  const processed = {
+    [PROGRAMMATIC_IDENTIFIERS.productKey]: [],
+    [CAREER_SITE_IDENTIFIERS.productKey]: [],
+    [CRM_IDENTIFIERS.productKey]: [],
+    [UNIFIED_VIEW_IDENTIFIERS.productKey]: [],
+  }
 
-  return processedData
+  const [programmatic = {}, careerSite = {}] = hierarchyData
+
+  if (programmatic?.data?.data?.length) {
+    const processedData = programmatic.data.data.map((hierarchyDataObj) => {
+      let value = hierarchyDataObj.name
+      if (!!hierarchyDataObj?.subAccount) {
+        value += ` - ${hierarchyDataObj.subAccount}`
+      }
+      if (!!hierarchyDataObj?.currency?.name && !!hierarchyDataObj?.currency?.unicode) {
+        value += ` - ${hierarchyDataObj.currency.unicode} ${hierarchyDataObj.currency.name}`
+      }
+      return {
+        ...hierarchyDataObj,
+        value,
+      }
+    });
+    processed[PROGRAMMATIC_IDENTIFIERS.productKey] = processedData
+  }
+
+  if (careerSite?.data?.data?.length) {
+    processed[CAREER_SITE_IDENTIFIERS.productKey] = careerSite.data.data
+  }
+
+  return processed
 }
 
 export const getLookerFilterWithoutDashboardId = (filters) => {

@@ -11,7 +11,7 @@ export const useGlobalDataStore = create((set) => ({
   embedUrl: "",
   dashboards: null,
   additionalDashboards: [],
-  hierarchy: [],
+  hierarchy: null,
   views: [],
   timezone: "",
   username: "",

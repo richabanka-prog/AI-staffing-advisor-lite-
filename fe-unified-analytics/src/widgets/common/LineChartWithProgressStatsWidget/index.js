@@ -17,9 +17,9 @@ import ProgressBarList from "../ProgressBarList";
 import { constructChart, getScore, getProgressBarStats } from "./helpers";
 
 const LineChartWithProgressStatsWidget = ({ data, config, uiConfig }) => {
-  const score = getScore(data, config);
+  const score = getScore(data, config)
 
-  const progressBarStats = getProgressBarStats(data, config);
+  const progressBarStats = getProgressBarStats(data, config)
 
   const chartOptions = useMemo(() => {
     return constructChart(data, config);
@@ -33,7 +33,7 @@ const LineChartWithProgressStatsWidget = ({ data, config, uiConfig }) => {
       <ContentContainer>
         <ChartContainer>
           <ChartScoreContainer>
-            <ScoreText>{Math.floor(score.value)}</ScoreText>
+            <ScoreText>{score.value}</ScoreText>
             <LabelText>{score.label}</LabelText>
           </ChartScoreContainer>
           <Chart options={chartOptions} />

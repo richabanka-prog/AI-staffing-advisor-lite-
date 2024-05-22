@@ -45,7 +45,7 @@ import {
 } from './styles'
 
 import CampaignPerformanceReport from './CampaignPerformance';
-import Tab from '../../components/common/Tab'
+import Tab from '../../components/common/RouterTab'
 import Datepicker from "../../components/common/Datepicker";
 import Modal from '../../components/common/Modal';
 import Icon from '../../components/common/Icon';
@@ -94,7 +94,7 @@ import {
   JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER,
   EXPANSIONS_REPORT_ROUTE_IDENTIFIER,
   EVENT_REPORT_ROUTE_IDENTIFIER,
-  TOTAL_STATS_REPORT_ROUTE_IDENTIFIER
+  TOTAL_STATS_REPORT_ROUTE_IDENTIFIER,
 } from '../../constants/AppRoutes';
 import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
 import {
@@ -867,8 +867,7 @@ const Reports = ({
               />
             } />
             <Route
-              path="/"
-              exact
+              path=""
               element={
                 <Navigate
                   to={{

@@ -17,9 +17,7 @@ import useOnClickOutside from '../../../utils/useOnClickOutside';
 import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
 import { CAREER_SITE_ROUTE } from '../../../constants/AppRoutes';
 
-const ProductSelection = ({
-  selected
-}) => {
+const ProductSelection = () => {
   const { dashboards, products } = useGlobalDataStore(useShallow((state) => ({
     dashboards: state.dashboards,
     products: state.products,
@@ -36,32 +34,26 @@ const ProductSelection = ({
   const dropdownRef = useRef(null)
 
   const handleProductSelect = (opt) => {
-    console.log({ opt })
-    const { route, dashboardKey } = DASHBOARD_MAP[opt.key]
+    const { route, dashboardKey } = DASHBOARD_MAP[opt.dashboardMapIdentifierKey]
     const dashboardId = dashboards?.[dashboardKey]?.id
-    console.log({ route, dashboardId })
-    // if (!!route && !!dashboardId) {
-    const params = {
-      ...Object.fromEntries([...searchParams]),
-      // [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId
+    if (!!route) {
+      const params = {
+        ...Object.fromEntries([...searchParams]),
+        // [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId
+      }
+      setCurrentProduct(opt)
+      const urlSearchParams = "?" + new URLSearchParams(params).toString();
+      navigate({
+        pathname: route,
+        search: urlSearchParams,
+      });
+      toggleDropdown(false)
     }
-    console.log({ params })
-    setCurrentProduct(opt)
-    const urlSearchParams = "?" + new URLSearchParams(params).toString();
-    navigate({
-      pathname: CAREER_SITE_ROUTE,
-      search: urlSearchParams,
-    });
-    // }
-    toggleDropdown(false)
-
   }
 
   useOnClickOutside(dropdownRef, () => {
     toggleDropdown(false)
   });
-
-  console.log({ products })
 
   if (!products?.length) return null
 
@@ -74,7 +66,7 @@ const ProductSelection = ({
         }}
       // style={dropdownButtonStyle}
       >
-        Career site
+        {currentProduct?.display || ""}
         <Icon name="arrow-down-solid" alt="arrow" />
       </Button>
       {
@@ -87,7 +79,7 @@ const ProductSelection = ({
                   // style={customOptionStyle}
                   onClick={() => handleProductSelect(option)}
                 >
-                  {option?.name || ""}
+                  {option?.display || ""}
                 </Option>
               ))
             }

@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef, useMemo } from "react";
-import { useSearchParams, Route, Routes, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { useSearchParams, Route, Routes, Outlet, useLocation, useNavigate, Navigate } from "react-router-dom";
 
 import {
   Wrapper,
@@ -42,6 +42,7 @@ import {
   TIMEZONE_LS_KEY,
   LOCAL_STORAGE_KEY,
   PRODUCTS_MAP,
+  COMMON_GLOBAL_FILTERS,
 } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import HamburgerMenu from "../common/HamburgerMenu";
@@ -49,12 +50,12 @@ import { useFetchFilters } from "../../api/filters";
 import { filterApiUtil } from "../NavBar/helpers";
 import { getAdvancedFiltersFromFilters } from "../../pages/Programmatic/helpers";
 import { toFilterExpression } from "../../utils/helpers"
-import { CAREER_SITE_ROUTE, CRM_ROUTE, MARKET_INSIGHTS_ROUTE, SCHEDULES_ROUTE, UNIFIED_VIEW_ROUTE } from "../../constants/AppRoutes";
+import { CAREER_SITE_ROUTE, CRM_ROUTE, ERROR_ROUTE, MARKET_INSIGHTS_ROUTE, PROGRAMMATIC_ROUTE, SCHEDULES_ROUTE, UNIFIED_VIEW_ROUTE } from "../../constants/AppRoutes";
 import MarketInsights from "../../pages/MarketInsights";
 import CareerSite from "../../pages/CareerSite";
 import CRM from "../../pages/CRM";
 import UnifiedView from "../../pages/UnifiedView";
-import { useFetchAccessToken, useFetchEmbeddedUrl, useFetchHierarchy, useFetchLookerAccessToken, useFetchProducts } from "../../api/common";
+import { useFetchAccessToken, useFetchEmbeddedUrl, useFetchHierarchies, useFetchHierarchy, useFetchLookerAccessToken, useFetchProducts } from "../../api/common";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import Schedules from "../../pages/Schedules";
 
@@ -73,11 +74,11 @@ function MainApp() {
   let navigate = useNavigate();
 
   const {
-    setProducts,
+    products, setProducts,
     embedUrl, setEmbedUrl,
     dashboards, setDashboards,
     additionalDashboards, setAdditionalDashboards,
-    setHierarchy,
+    hierarchy, setHierarchy,
     views, setViews,
     setTimezone,
     setUsername,
@@ -88,7 +89,7 @@ function MainApp() {
 
   const {
     globalFilters, setGlobalFilters,
-    currentProduct
+    currentProduct, setCurrentProduct
   } = useGlobalFiltersStore()
 
   const prevLocation = usePrevLocation(location)
@@ -109,7 +110,7 @@ function MainApp() {
   } = useFetchLookerAccessToken()
 
   const {
-    data: { data: products } = {},
+    data: { data: productsRes = [] } = {},
   } = useFetchProducts()
 
   const {
@@ -118,9 +119,7 @@ function MainApp() {
     isError: isEmbedUrlError,
   } = useFetchEmbeddedUrl(currentProduct?.apiIdentifierKey, buildEmbedUrlParams(Object.fromEntries([...searchParams])))
 
-  const {
-    data: { data: hierarchyData } = {},
-  } = useFetchHierarchy("career-site")
+  const hierarchyRes = useFetchHierarchies(products)
 
   const {
     data: { data: filtersData = [] } = {},
@@ -130,12 +129,35 @@ function MainApp() {
   useFetchCIFFields(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
   useEffect(() => {
+    if (!!products?.length && location.pathname !== prevLocation?.pathname) {
+      const currentRoute = products.find(item => item.route === location.pathname)
+      if (!!currentRoute) {
+        setCurrentProduct(currentRoute)
+        const params = Object.keys(globalFilters)
+          .filter(item => [
+            ...COMMON_GLOBAL_FILTERS,
+            ...currentRoute.globalFilters
+          ].includes(item) && !!globalFilters[item])
+          .reduce((acc, item) => ({ ...acc, [item]: globalFilters[item] }), {})
+        params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[DASHBOARD_MAP.client]?.id || ""
+        setSearchParams(params)
+      }
+    }
+  }, [location, products, globalFilters, dashboards, prevLocation])
+
+  useEffect(() => {
     if (!!lookerAccessToken?.userName) {
       setUsername(lookerAccessToken.userName);
     } else if (getItemFromLocalStorage(USERNAME_LS_KEY)) {
       setUsername(getItemFromLocalStorage(USERNAME_LS_KEY))
     }
   }, [lookerAccessToken])
+
+  useEffect(() => {
+    if (!!productsRes?.length) {
+      setProducts(productsRes.map((item) => (PRODUCTS_MAP[item])))
+    }
+  }, [productsRes])
 
   useEffect(() => {
     if (!!isEmbedUrlError) {
@@ -153,18 +175,12 @@ function MainApp() {
   }, [embeddedUrl, isEmbedUrlError])
 
   useEffect(() => {
-    if (!!products?.data?.length) {
-      setProducts(products.data.map((item) => (PRODUCTS_MAP[item])))
+    const isValid = !!hierarchyRes?.length && hierarchyRes.every(item => !!item?.data?.data?.length) && !hierarchy
+    if (isValid) {
+      const processedData = processHierarchyData(hierarchyRes, products)
+      setHierarchy(processedData)
     }
-  }, [products])
-
-  useEffect(() => {
-    if (!!hierarchyData?.data?.length) {
-      const processedData = processHierarchyData(hierarchyData.data)
-      setHierarchy(processedData);
-      setMixPanelAttributes(Object.fromEntries([...searchParams]), processedData)
-    }
-  }, [hierarchyData])
+  }, [hierarchyRes, products, hierarchy])
 
   useEffect(() => {
     if (!!filtersData?.length) {
@@ -200,12 +216,11 @@ function MainApp() {
 
     const params = Object.fromEntries([...searchParams]);
     console.log("Search params in main app", params)
-    if (!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && !!dashboards) {
-      params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = window.location.pathname === MARKET_INSIGHTS_ROUTE
-        ? "" : dashboards?.[DASHBOARD_MAP.client]?.id || "";
-      setSearchParams(params)
-      return
-    }
+    // if (!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && !!dashboards) {
+    //   params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[DASHBOARD_MAP.client]?.id || "";
+    //   setSearchParams(params)
+    //   return
+    // }
     let dbs = Object.values(dashboards).map(item => item.id)
     if (!!additionalDashboards?.length) {
       dbs.push(...additionalDashboards.map(item => item.id))
@@ -273,7 +288,7 @@ function MainApp() {
         setDbDetails,
         navigate,
         searchParams,
-        hierarchyData,
+        hierarchyData: hierarchy,
         setSearchParams,
         setJobGroupDetails
       })
@@ -281,7 +296,7 @@ function MainApp() {
     return () => {
       window.onmessage = null;
     };
-  }, [dashboards, hierarchyData, navigate, searchParams]);
+  }, [dashboards, hierarchy, navigate, searchParams]);
 
   useEffect(() => {
     setCurrentDashboardId(globalFilters?.[LOOKER_FILTER_KEYS.DASHBOARD_ID]);
@@ -299,14 +314,14 @@ function MainApp() {
   }, [currentDashboardId, dashboards]);
 
   const isNavbarFilterVisible = useMemo(() => {
-    if (!dashboards || !hierarchyData || !embedUrl) {
+    if (!dashboards || !hierarchy || !embedUrl) {
       return false;
     }
-    if (!!hierarchyData && isCurrentDashboardUADashboard) {
+    if (!!hierarchy && isCurrentDashboardUADashboard) {
       return true;
     }
     return false;
-  }, [dashboards, hierarchyData, isCurrentDashboardUADashboard, embedUrl]);
+  }, [dashboards, hierarchy, isCurrentDashboardUADashboard, embedUrl]);
 
   const handleUpdateDashboard = (dashboardId, route) => {
     const params = new URLSearchParams(searchParams);
@@ -365,7 +380,7 @@ function MainApp() {
       <NavBar
         setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
         isHamburgerMenuOpen={isHamburgerMenuOpen}
-        isNavbarFilterVisible={isNavbarFilterVisible}
+        isNavbarFilterVisible={true}
       />
       <Wrapper>
         <Sidebar
@@ -379,11 +394,6 @@ function MainApp() {
         />
         <ContentContainer>
           <Routes>
-            <Route path="/reports/*" element={<Reports
-              viewMode={viewMode}
-              // views={filters}
-              onAdvancedFilterChange={onAdvancedFilterChange}
-            />} />
             <Route
               path={SCHEDULES_ROUTE}
               element={<Schedules />}
@@ -394,24 +404,14 @@ function MainApp() {
             />
             <Route path={CAREER_SITE_ROUTE} element={<CareerSite
               viewMode={viewMode}
-            // views={filters}
-            // dashboards={dashboards}
             />}
             />
             <Route path={CRM_ROUTE} element={<CRM
-              // username={username}
-              // hierarchyData={hierarchyData}
               viewMode={viewMode}
-            // views={filters}
-            // dashboards={dashboards}
             />}
             />
             <Route path={UNIFIED_VIEW_ROUTE} element={<UnifiedView
-              // username={username}
-              // hierarchyData={hierarchyData}
               viewMode={viewMode}
-            // views={filters}
-            // dashboards={dashboards}
             />}
             />
             <Route path={ERROR_ROUTE} element={
@@ -425,7 +425,6 @@ function MainApp() {
               dbDetails={dbDetails}
               isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
               viewMode={viewMode}
-              // views={filters}
               onAdvancedFilterChange={onAdvancedFilterChange}
             />}
             />

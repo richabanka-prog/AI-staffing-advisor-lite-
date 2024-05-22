@@ -10,8 +10,8 @@ const gradient = {
   stops: [
     [0, "#F57850"],
     [1, "#89CB8C"],
-  ],
-};
+  ]
+}
 
 const formatDate = (timestamp) => {
   const date = new Date(timestamp);
@@ -25,32 +25,27 @@ const formatDate = (timestamp) => {
 };
 
 export const getScore = (data, config) => {
-  if (!data?.length || !config) return null;
+  if (!data?.length || !config) return null
 
-  const lastObj = data.at(-1);
+  const lastObj = data.at(-1)
   return {
     value: lastObj[config.scoreTargetKey][config.scoreValueKey],
-    label: config.scoreLabel,
-  };
-};
+    label: config.scoreLabel
+  }
+}
 
 export const getProgressBarStats = (data, config) => {
-  if (!data?.length || !config) return [];
+  if (!data?.length || !config) return []
 
-  if (!config?.statsConfig?.length) return [];
+  if (!config?.statsConfig?.length) return []
 
-  const lastObj = data.at(0);
+  const lastObj = data.at(0)
 
-  return config.statsConfig.map((item) => ({
+  return config.statsConfig.map(item => ({
     name: item.label,
-    value: Math.floor(lastObj[item.targetKey][item.valueKey]),
-    color:
-      !!lastObj[item.targetKey][item.valueKey] &&
-      Math.floor(lastObj[item.targetKey][item.valueKey]) <= 30
-        ? "#EC2B2B"
-        : "#6E78D9",
-  }));
-};
+    value: formatNumberThousandSeparatedWithoutCurrency(lastObj[item.targetKey][item.valueKey]),
+  }))
+}
 
 export const constructChart = (data, config) => {
   if (!data?.length || !config) return null;
@@ -119,15 +114,13 @@ export const constructChart = (data, config) => {
       },
     },
 
-    series: [
-      {
-        name: config?.title,
-        data: data.map((item) => ({
-          y: item[config.scoreTargetKey][config.scoreValueKey],
-          x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
-        })),
-        color: gradient,
-      },
-    ],
-  };
-};
+    series: [{
+      name: config?.title,
+      data: data.map(item => ({
+        y: item[config.scoreTargetKey][config.scoreValueKey],
+        x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
+      })),
+      color: gradient
+    }],
+  }
+}

@@ -26,7 +26,7 @@ import BottomModal from '../../common/BottomModal';
 import Button from '../../common/Button';
 import SearchBox from '../../common/SearchBox';
 import Title from '../../common/Title';
-import Tab from '../../common/Tab';
+import Tab from '../../common/RouterTab';
 import ViewSelection from '../ViewSelection';
 import Loader from '../../common/Loader';
 import EmptyText from '../../common/EmptyText';
