@@ -4,6 +4,7 @@ import { CRMContainer } from "./styles";
 
 import Subheader from "../../components/Subheader";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
+import Mixpanel from '../../services/MixPanel';
 
 const CRM = ({
   username,

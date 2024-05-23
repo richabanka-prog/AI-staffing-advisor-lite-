@@ -45,6 +45,7 @@ import {
   INSIGHTS_TYPE,
   JOBGROUP_GROUP,
   JOBS_API_CONFIG,
+  JOBS_BREAKDOWN_JOB_TITLE_KEY,
   JOB_AGGREGATED_CAMPAIGN_FIELD,
   JOB_AGGREGATED_JOBGROUP_FIELD,
   SCORE_TYPE,
@@ -157,7 +158,7 @@ const JobQuality = () => {
     toggleJobExpansion(true);
     Mixpanel.trackEvent('Job Details Page Opened', {
         Job:
-          cell?.row?.original?.[JOBS_BREAKDOWN_JOB_TITLE_KEY] || "",
+        job?.[JOBS_BREAKDOWN_JOB_TITLE_KEY] || "",
       });
   };
 
