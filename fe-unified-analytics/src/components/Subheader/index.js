@@ -13,6 +13,7 @@ import Icon from "../common/Icon";
 import ScheduleReport from "../ScheduleReport";
 import SaveFilters from "../SaveFilter";
 import Mixpanel from "../../services/MixPanel";
+import { getScreenName } from "../../utils/helpers";
 
 const SUBTITLE = "Track, manage and forecast your campaign performance";
 
@@ -62,9 +63,7 @@ const Subheader = ({
         <DatepickerContainer
           onClick={() => {
             Mixpanel.trackEvent("Date Selector Clicked", {
-              "Screen Name": window.location.pathname.includes("reports")
-                ? "Reports"
-                : "Analytics",
+              "Screen name": getScreenName(),
             });
           }}
         >

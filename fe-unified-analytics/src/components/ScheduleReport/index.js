@@ -12,11 +12,13 @@ import ScheduleReportForm from "./ScheduleReportForm"
 import { alert } from "../common/Toast"
 
 import { DEVICE_SIZES_PX, LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
-import { searchHierarchyData } from '../../utils/helpers';
+import { getScreenName, searchHierarchyData } from '../../utils/helpers';
 import { useFetchSchedules, useScheduleReport } from '../../api/schedules';
 import { getItemFromLocalStorage } from '../../helpers/commonHelper';
 import { useCreateReportQuery } from '../../api/reports';
 import { buildPayloadForDownload } from '../../pages/Reports/apiHelpers';
+import { getStateFromCronExpression } from './ScheduleReportForm/helpers';
+import Mixpanel from '../../services/MixPanel';
 
 const ScheduleReport = ({
   type,
@@ -53,6 +55,9 @@ const ScheduleReport = ({
         }
         alert("Report scheduled successfully")
         toggleScheduleModal(false)
+        Mixpanel.trackEvent("Report Scheduled", {
+          Frequency: getStateFromCronExpression(body.cron)?.recurrence?.name,
+        });
       }
     } catch (e) {
       console.log("Error when scheduling", e)
@@ -71,6 +76,9 @@ const ScheduleReport = ({
         await scheduleReport({ payload: body, type: once ? "once" : "" });
         alert("Report scheduled successfully");
         toggleScheduleModal(false);
+        Mixpanel.trackEvent("Report Scheduled", {
+          Frequency: getStateFromCronExpression(body.cron)?.recurrence?.name,
+        });
       }
     } catch (e) {
       console.log("Error when scheduling", e);
@@ -145,7 +153,10 @@ const ScheduleReport = ({
         type="submit"
         className="Schedule__button"
         onClick={() => {
-          toggleScheduleModal(true)
+          toggleScheduleModal(true);
+          Mixpanel.trackEvent("Schedule Report Option Clicked", {
+            "Screen name": getScreenName()
+          });
         }}
       />
       {

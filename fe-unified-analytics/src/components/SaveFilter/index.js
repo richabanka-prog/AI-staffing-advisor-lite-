@@ -14,8 +14,9 @@ import Modal from '../common/Modal';
 import { alert } from "../common/Toast"
 
 import { DASHBOARD_MAP, DEVICE_SIZES_PX, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
-import { searchHierarchyData } from '../../utils/helpers';
+import { getScreenName, searchHierarchyData } from '../../utils/helpers';
 import { useCreateFilter, useEditFilter } from '../../api/filters';
+import Mixpanel from '../../services/MixPanel';
 
 const SAVE_FILTER_TITLE = "Save as new"
 const UPDATE_FILTER_TITLE = "Save view"
@@ -57,6 +58,9 @@ const SaveFilters = ({
         });
         alert("View updated successfully");
         toggleSaveFiltersModal(false);
+        Mixpanel.trackEvent("Filter Saved", {
+          'Default view' : payload.isDefault ? 'Yes' : 'No'
+        });            
       } else {
         const { data } = await createFilter({
           ...payload,
@@ -69,6 +73,9 @@ const SaveFilters = ({
           ...Object.fromEntries([...searchParams]),
           [LOOKER_FILTER_KEYS.FILTER_ID]: data?.filterId,
         });
+        Mixpanel.trackEvent("Filter Saved", {
+          'Default view' : payload.isDefault ? 'Yes' : 'No'
+        });            
       }
     } catch (error) {
       const { message } = error;
@@ -89,6 +96,9 @@ const SaveFilters = ({
         });
         alert("View updated successfully");
         toggleSaveFiltersModal(false);
+        Mixpanel.trackEvent("Filter Saved", {
+          'Default view' : payload.isDefault ? 'Yes' : 'No'
+        });            
       } else {
         const { data } = await createFilter({
           ...payload,
@@ -103,6 +113,9 @@ const SaveFilters = ({
           ...Object.fromEntries([...searchParams]),
           [LOOKER_FILTER_KEYS.FILTER_ID]: data?.filterId,
         });
+        Mixpanel.trackEvent("Filter Saved", {
+          'Default view' : payload.isDefault ? 'Yes' : 'No'
+        });            
       }
     } catch (error) {
       const { message } = error;
@@ -142,6 +155,9 @@ const SaveFilters = ({
                   onClick={() => {
                     setSaveFilterOption(SAVE_FILTER_OPTIONS[1])
                     toggleSaveFiltersModal(true);
+                    Mixpanel.trackEvent("Save Filter Option Clicked", {
+                      "Screen name": getScreenName()
+                    });            
                   }}
                 />
               )

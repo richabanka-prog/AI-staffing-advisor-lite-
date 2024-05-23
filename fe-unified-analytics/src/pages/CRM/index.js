@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 import {
   CRMContainer,
@@ -19,6 +19,7 @@ import OutreachToApplyDetailsWidget from '../../widgets/CRM/OutreachToApplyDetai
 import { OUTREACH_TO_APPLY_DETAILS_CONFIG } from '../../constants/configs/CRM/OutreachToApplyDetails';
 import StatListWithIconWidget from '../../widgets/common/StatListWithIconWidget';
 import { TALENT_POOL_CONFIG, TALENT_POOL_DATA } from '../../constants/configs/CRM/TalentPool';
+import Mixpanel from '../../services/MixPanel';
 
 const CRM = ({
   username,
@@ -28,6 +29,11 @@ const CRM = ({
   dashboards,
   isDbLoading = false
 }) => {
+
+  useEffect(() => {
+    Mixpanel.trackEvent("CRM Analytics Opened", {});
+  }, []);
+
   return (
     <CRMContainer>
       <Subheader
