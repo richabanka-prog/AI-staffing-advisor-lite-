@@ -32,7 +32,7 @@ import { hasFilterLevelChanged } from "../MainApp/helpers"
 import useDebounce from "../../utils/useDebounce";
 import Mixpanel from "../../services/MixPanel";
 import FilterChangeModal from "./FilterChangeModal";
-import { MARKET_INSIGHTS_ROUTE } from "../../constants/AppRoutes";
+import { CRM_ROUTE, MARKET_INSIGHTS_ROUTE } from "../../constants/AppRoutes";
 
 const NavBarFilter = ({
   hierarchyData,
@@ -266,7 +266,7 @@ const NavBarFilter = ({
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]:
-          window.location.pathname === MARKET_INSIGHTS_ROUTE
+          (window.location.pathname === MARKET_INSIGHTS_ROUTE || window.location.pathname === CRM_ROUTE )
             ? params[LOOKER_FILTER_KEYS.DASHBOARD_ID] || ""
             : dashboards?.[DASHBOARD_MAP.client]?.id,
       });
@@ -286,7 +286,7 @@ const NavBarFilter = ({
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]:
-          window.location.pathname === MARKET_INSIGHTS_ROUTE
+          (window.location.pathname === MARKET_INSIGHTS_ROUTE || window.location.pathname === CRM_ROUTE )
             ? params[LOOKER_FILTER_KEYS.DASHBOARD_ID] || ""
             : dashboards?.[DASHBOARD_MAP.client]?.id,
       });

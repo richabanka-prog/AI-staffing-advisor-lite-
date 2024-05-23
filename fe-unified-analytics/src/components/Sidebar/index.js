@@ -77,7 +77,8 @@ const Sidebar = ({
             activeImg="dashboard-active"
             active={
               !location.pathname.includes(REPORTS_ROUTE) &&
-              !location.pathname.includes(MARKET_INSIGHTS_ROUTE)
+              !location.pathname.includes(MARKET_INSIGHTS_ROUTE) &&
+              !location.pathname.includes(CRM_ROUTE)
             }
             title="Dashboard"
           />
@@ -123,7 +124,8 @@ const Sidebar = ({
             activeImg="dashboard-active"
             active={
               !location.pathname.includes(REPORTS_ROUTE) &&
-              !location.pathname.includes(MARKET_INSIGHTS_ROUTE)
+              !location.pathname.includes(MARKET_INSIGHTS_ROUTE) &&
+              !location.pathname.includes(CRM_ROUTE)
             }
             title="Analytics"
             onClick={() => {}}
@@ -173,7 +175,7 @@ const Sidebar = ({
           active={location.pathname.includes(CAREER_SITE_ROUTE_IDENTIFIER)}
           onClick={() => {}}
         />
-      </Link>
+      </Link> */}
       <Link
         to={{ pathname: CRM_ROUTE, search: queryParams }}
         style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}
@@ -186,7 +188,7 @@ const Sidebar = ({
           onClick={() => {}}
         />
       </Link>
-      <Link
+      {/* <Link
         to={{ pathname: UNIFIED_VIEW_ROUTE, search: queryParams }}
         style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}
       >

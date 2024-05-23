@@ -399,4 +399,5 @@ export const MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY = {
 export const LOCAL_STORAGE_KEY = {
   SHOW_MARKET_INSIGHTS: "showMarketInsights",
   MARKET_INSIGHTS_DASHBOARD_ID: "marketInsightsDashboardId",
+  CRM_DASHBOARD_ID: "crmDashboardId",
 };

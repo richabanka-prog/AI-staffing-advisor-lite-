@@ -122,3 +122,7 @@ export const DatepickerContainer = styled.div`
     margin-top: 1.25rem;
   }
 `;
+
+export const DownloadReport = styled.button`
+
+`

@@ -6,6 +6,7 @@ import {
   DatepickerContainer,
   OptionsContainer,
   Buttons,
+  DownloadReport,
 } from "./styles";
 
 import Datepicker from "../common/Datepicker";
@@ -27,7 +28,9 @@ const Subheader = ({
   datePickerDisabled = false,
   onDateChange,
   advancedFilters,
-  advancedFilterOptions
+  advancedFilterOptions,
+  showSaveFilters = true,
+  showScheduleReport = true,
 }) => {
   if (!name) {
     return null;
@@ -44,21 +47,25 @@ const Subheader = ({
       </TextContainer>
       <OptionsContainer>
         <Buttons>
-          <SaveFilters
-            type="dashboard"
-            viewMode={viewMode}
-            views={views}
-            dashboards={dashboards}
-            hierarchyData={hierarchyData}
-            advancedFilters={advancedFilters}
-            advancedFilterOptions={advancedFilterOptions}
-          />
-          <ScheduleReport
-            type="dashboard"
-            hierarchyData={hierarchyData}
-            advancedFilters={advancedFilters}
-            advancedFilterOptions={advancedFilterOptions}
-          />
+          {!!showSaveFilters && (
+            <SaveFilters
+              type="dashboard"
+              viewMode={viewMode}
+              views={views}
+              dashboards={dashboards}
+              hierarchyData={hierarchyData}
+              advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
+            />
+          )}
+          {!!showScheduleReport && (
+            <ScheduleReport
+              type="dashboard"
+              hierarchyData={hierarchyData}
+              advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
+            />
+          )}
         </Buttons>
         <DatepickerContainer
           onClick={() => {

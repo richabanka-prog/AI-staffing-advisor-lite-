@@ -10,6 +10,8 @@ import {
   Link,
   HeaderRight,
   CountryFilterContainer,
+  CheckNoLocationTextContainer,
+  CheckNoLocationText,
 } from "./styles";
 import {
   constructDemographicChart,
@@ -26,6 +28,8 @@ import DetailedInsights from "../../../components/common/DetailedInsights";
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 import { GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME } from "../../../constants/configs/Programmatic/GeographicDistribution";
+import Icon from "../../../components/common/Icon";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
 const CUSTOM_OPTION_STYLE = {
   minWidth: "10rem",
@@ -56,6 +60,7 @@ const GeographicDistributionWidget = ({
   const [filter, setFilter] = useState(null);
   const [chartOptions, setChartOptions] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+
   const countriesList = useMemo(
     () => getCountriesList(data, config?.countryTargetKey),
     [data, config?.countryTargetKey]
@@ -69,9 +74,19 @@ const GeographicDistributionWidget = ({
     maxHeight: "50vh",
     ...(uiConfig &&
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-      width: "100%",
-    }),
+        width: "100%",
+      }),
   };
+
+  const noLocationCount = useMemo(() => {
+    const noLocationCountObj = data.find(
+      (dataObj) => dataObj[config?.stateTargetKey][config?.hcValueKey] === null
+    );
+    if(!noLocationCountObj) {
+      return 0;
+    }
+    return noLocationCountObj[config?.metricTargetKey][config?.hcValueKey];
+  }, [data]);
 
   const onFilterChange = (option) => {
     setFilter(option);
@@ -216,6 +231,22 @@ const GeographicDistributionWidget = ({
             config
           );
         }
+        else if(!!config?.metric) {
+          res = await constructDemographicChart(
+            data,
+            selectedCountry.display,
+            config.metricTargetKey,
+            config.metricValueKey,
+            config?.metric,
+            config.countryTargetKey,
+            config.stateTargetKey,
+            config.hcTargetKey,
+            config.hcValueKey,
+            config?.viewMore,
+            uiConfig,
+            config
+          );
+        }
         setIsLoading(false);
         setChartOptions(res);
       } catch (e) {
@@ -345,6 +376,20 @@ const GeographicDistributionWidget = ({
             )}
         </HeaderRight>
       </HeaderContainer>
+      {config?.checkNoLocation && noLocationCount > 0 && (
+        <CheckNoLocationTextContainer>
+          <Icon
+            name="CRM__errorInfo"
+            alt="CRM__errorInfo"
+            height="16px"
+            width="16px"
+          />
+          <CheckNoLocationText>
+            {formatNumberThousandSeparatedWithoutCurrency(noLocationCount)}
+            {config?.checkNoLocationSuffixText}
+          </CheckNoLocationText>
+        </CheckNoLocationTextContainer>
+      )}
       {isLoading && (
         <EmptyContainer>
           <Loader />

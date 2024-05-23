@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 
 import {
   PieChartWithLegendsWidgetContainer,
@@ -16,17 +16,46 @@ import Chart from "../../../components/common/Chart";
 
 import { constructChartDataAndLegends, parseData } from "./helpers";
 import EmptyText from "../../../components/common/EmptyText";
+import Dropdown from "../../../components/common/Dropdown";
 
-const PieChartWithLegendsWidget = ({ config, data, uiConfig }) => {
+const PieChartWithLegendsWidget = ({
+  config,
+  data,
+  uiConfig,
+  filters,
+  onTriggerLocalFilter,
+}) => {
+  const [selectedDropdownValue, setSelectedDropdownValue] = useState(null);
+
   const chartOptions = useMemo(() => {
     const parsedData = parseData(data, config);
     return constructChartDataAndLegends(parsedData, uiConfig);
   }, [data, config]);
 
+  const handleDropdownUpdate = (updatedDropdownValue) => {
+    setSelectedDropdownValue(updatedDropdownValue);
+    if (!!onTriggerLocalFilter) {
+      onTriggerLocalFilter({
+        field: config?.campaignUpdateFilter,
+        value: updatedDropdownValue?.["name"],
+      });
+    }
+  };
+
   return (
     <PieChartWithLegendsWidgetContainer>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
+        {!!config?.optionSelection && (
+          <Dropdown
+            options={config?.options || []}
+            idKey="name"
+            valueKey="name"
+            selected={selectedDropdownValue}
+            onChange={handleDropdownUpdate}
+            customOptionsContainerStyle={{ width: "100%" }}
+          />
+        )}
       </Header>
       {!!chartOptions && !!data.length ? (
         <ContentContainer screenWidth={uiConfig?.width}>

@@ -9,9 +9,15 @@ export const PieChartWithLegendsWidgetContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   flex: 1;
-  height: 100vh;
 `;
-export const Header = styled.div``;
+export const Header = styled.div`
+  width: 100%;
+  display: flex;
+  padding: 0.4rem 1rem 1rem 0px;
+  -webkit-box-pack: justify;
+  gap: 1rem;
+  align-items: center;
+`;
 export const ContentContainer = styled.div`
   display: flex;
   align-items: center;

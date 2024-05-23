@@ -4,7 +4,7 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 export const StatsCardContainer = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 1rem;
   align-self: flex-start;
 `;
 export const StatsContainer = styled.div`
@@ -46,10 +46,12 @@ export const Value = styled.h2`
       ? "max-content"
       : "auto"};
 `;
-export const Explanation = styled.h4`
+export const Description = styled.h4`
   color: #6b7280;
   font-size: 0.8rem;
   font-weight: 400;
+  display: flex;
+  align-items: center;
   width: ${(props) =>
     !!props.screenWidth && props.screenWidth < DEVICE_SIZES_PX.MOBILE
       ? "max-content"

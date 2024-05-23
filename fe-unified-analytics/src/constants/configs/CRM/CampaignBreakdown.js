@@ -2,150 +2,146 @@
 export const CAMPAIGN_BREAKDOWN_CONFIG = {
   showTitle: true,
   title: "Campaign breakdown",
-  sortSelection: true,
   columns: [
     {
-      title: "Page",
-      dataTargetKey: "hiring_funnel.metric",
+      title: "Campaign",
+      dataTargetKey: "crm_engagement_rate.campaign",
       dataValueKey: "value",
     },
     {
-      title: "CTR%",
-      dataTargetKey: "hiring_funnel.ctr",
-      dataValueKey: "value",
-      type: "percentage"
-    },
-    {
-      title: "Bounce rate",
-      dataTargetKey: "hiring_funnel.bounce",
-      dataValueKey: "value",
-      type: "percentage"
-    },
-    {
-      title: "Average time spent",
-      dataTargetKey: "hiring_funnel.avg_time",
+      title: "Campaign type",
+      dataTargetKey: "crm_engagement_rate.delivery_channel",
       dataValueKey: "value",
     },
     {
-      title: "Unique vistors",
-      dataTargetKey: "hiring_funnel.unique",
+      title: "Delivery rate",
+      dataTargetKey: "crm_engagement_rate.delivery_rate",
+      dataValueKey: "rendered",
+    },
+    {
+      title: "Open rate",
+      dataTargetKey: "crm_engagement_rate.open_rate",
+      dataValueKey: "rendered",
+    },
+    {
+      title: "Click rate",
+      dataTargetKey: "crm_engagement_rate.click_rate",
+      dataValueKey: "rendered",
+    },
+    {
+      title: "Audience",
+      dataTargetKey: "crm_engagement_rate.audience",
       dataValueKey: "value",
       type: "number"
     },
     {
-      title: "Total vistors",
-      dataTargetKey: "hiring_funnel.total",
+      title: "Delivery",
+      dataTargetKey: "crm_engagement_rate.delivered",
+      dataValueKey: "value",
+      type: "number"
+    },
+    {
+      title: "Unique opens",
+      dataTargetKey: "crm_engagement_rate.unique_opens",
       dataValueKey: "value",
       type: "number"
     },
   ],
-  sortOptions: [
-    {
-      "key": "All",
-      "display": "All"
-    },
-    {
-      "key": "Low CTR%",
-      "display": "Low CTR%"
-    },
-    {
-      "key": "High CTR%",
-      "display": "High CTR%"
-    },
-    {
-      "key": "High bounce rate",
-      "display": "High bounce rate"
-    },
-    {
-      "key": "Low bounce rate",
-      "display": "Low bounce rate"
-    },
-    {
-      "key": "Low visitors",
-      "display": "Low visitors"
-    },
-  ]
 }
 
 export const CAMPAIGN_BREAKDOWN_DATA = [
   {
-    "hiring_funnel.metric": {
-      "value": "Customer Service Representative"
-    },
-    "hiring_funnel.ctr": {
-      "value": 23
-    },
-    "hiring_funnel.bounce": {
-      "value": 4
-    },
-    "hiring_funnel.avg_time": {
-      "value": "3m : 24sec"
-    },
-    "hiring_funnel.unique": {
-      "value": 34411
-    },
-    "hiring_funnel.total": {
-      "value": 43411
-    }
+      "crm_engagement_rate.campaign": {
+          "value": null,
+          "filterable_value": "NULL"
+      },
+      "crm_engagement_rate.delivery_channel": {
+          "value": "SMS"
+      },
+      "crm_engagement_rate.delivery_rate": {
+          "value": 1.32923,
+          "rendered": "132.92%"
+      },
+      "crm_engagement_rate.open_rate": {
+          "value": 0,
+          "rendered": "0.00%"
+      },
+      "crm_engagement_rate.click_rate": {
+          "value": 0.086508,
+          "rendered": "8.65%"
+      },
+      "crm_engagement_rate.audience": {
+          "value": 7879,
+          "rendered": "7,879"
+      },
+      "crm_engagement_rate.delivered": {
+          "value": 10473,
+          "rendered": "10,473"
+      },
+      "crm_engagement_rate.unique_opens": {
+          "value": 0
+      }
   },
   {
-    "hiring_funnel.metric": {
-      "value": "Job listing"
-    },
-    "hiring_funnel.ctr": {
-      "value": 23
-    },
-    "hiring_funnel.bounce": {
-      "value": 4
-    },
-    "hiring_funnel.avg_time": {
-      "value": "3m : 24sec"
-    },
-    "hiring_funnel.unique": {
-      "value": 34411
-    },
-    "hiring_funnel.total": {
-      "value": 43411
-    }
+      "crm_engagement_rate.campaign": {
+          "value": "8bacfce0-af51-47fe-a929-2f187e255ac5",
+          "filterable_value": "\"8bacfce0-af51-47fe-a929-2f187e255ac5\""
+      },
+      "crm_engagement_rate.delivery_channel": {
+          "value": "EMAIL"
+      },
+      "crm_engagement_rate.delivery_rate": {
+          "value": 0.5,
+          "rendered": "50.00%"
+      },
+      "crm_engagement_rate.open_rate": {
+          "value": 1,
+          "rendered": "100.00%",
+          "filterable_value": "1.0"
+      },
+      "crm_engagement_rate.click_rate": {
+          "value": 0,
+          "rendered": "0.00%"
+      },
+      "crm_engagement_rate.audience": {
+          "value": 2
+      },
+      "crm_engagement_rate.delivered": {
+          "value": 1
+      },
+      "crm_engagement_rate.unique_opens": {
+          "value": 1
+      }
   },
   {
-    "hiring_funnel.metric": {
-      "value": "Job 4"
-    },
-    "hiring_funnel.ctr": {
-      "value": 23
-    },
-    "hiring_funnel.bounce": {
-      "value": 4
-    },
-    "hiring_funnel.avg_time": {
-      "value": "3m : 24sec"
-    },
-    "hiring_funnel.unique": {
-      "value": 34411
-    },
-    "hiring_funnel.total": {
-      "value": 43411
-    }
-  },
-  {
-    "hiring_funnel.metric": {
-      "value": "Job 5"
-    },
-    "hiring_funnel.ctr": {
-      "value": 23
-    },
-    "hiring_funnel.bounce": {
-      "value": 4
-    },
-    "hiring_funnel.avg_time": {
-      "value": "3m : 24sec"
-    },
-    "hiring_funnel.unique": {
-      "value": 34411
-    },
-    "hiring_funnel.total": {
-      "value": 43411
-    }
-  },
+      "crm_engagement_rate.campaign": {
+          "value": "bc974d24-b52f-4899-9a47-85142162e743",
+          "filterable_value": "\"bc974d24-b52f-4899-9a47-85142162e743\""
+      },
+      "crm_engagement_rate.delivery_channel": {
+          "value": "EMAIL"
+      },
+      "crm_engagement_rate.delivery_rate": {
+          "value": 0.5,
+          "rendered": "50.00%"
+      },
+      "crm_engagement_rate.open_rate": {
+          "value": 2,
+          "rendered": "200.00%",
+          "filterable_value": "2.0"
+      },
+      "crm_engagement_rate.click_rate": {
+          "value": 0,
+          "rendered": "0.00%"
+      },
+      "crm_engagement_rate.audience": {
+          "value": 2
+      },
+      "crm_engagement_rate.delivered": {
+          "value": 1
+      },
+      "crm_engagement_rate.unique_opens": {
+          "value": 2
+      }
+  }
 ]
