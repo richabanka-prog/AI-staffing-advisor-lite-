@@ -66,7 +66,7 @@ import mixpanel from "mixpanel-browser";
 import { getAdvancedFiltersFromFilters } from "../../pages/Programmatic/helpers";
 import { toFilterExpression } from "../../utils/helpers"
 import { getUserAndOtherAttributes } from "../../utils/helpers";
-import { CAREER_SITE_ROUTE, CRM_ROUTE_IDENTIFIER, MARKET_INSIGHTS_ROUTE, UNIFIED_VIEW_ROUTE } from "../../constants/AppRoutes";
+import { CAREER_SITE_ROUTE, CRM_ROUTE, CRM_ROUTE_IDENTIFIER, MARKET_INSIGHTS_ROUTE, UNIFIED_VIEW_ROUTE } from "../../constants/AppRoutes";
 import MarketInsights from "../../pages/MarketInsights";
 import CareerSite from "../../pages/CareerSite";
 import CRM from "../../pages/CRM";
@@ -111,6 +111,7 @@ function MainApp() {
 
   const showMarketInsights = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY.SHOW_MARKET_INSIGHTS) || "false");
   const marketInsightsDashboardId = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY.MARKET_INSIGHTS_DASHBOARD_ID) || "null");
+  const crmDashboardId = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY.CRM_DASHBOARD_ID) || "null");
 
   useFetchCIFFields(lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
@@ -174,6 +175,18 @@ function MainApp() {
         isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false,
       };
     }
+    if (location.pathname === CRM_ROUTE) {
+      setSearchParams({
+        ...params,
+        dashboardId: crmDashboardId,
+        isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false,
+      });
+
+      return {
+        dashboardId: crmDashboardId,
+        isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false,
+      };
+    }
     setSearchParams({
       ...params,
       ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && {
@@ -221,6 +234,9 @@ function MainApp() {
       }
       if (lookerEmbedData?.dashboards?.marketInsights?.id){
         localStorage.setItem(LOCAL_STORAGE_KEY.MARKET_INSIGHTS_DASHBOARD_ID, JSON.stringify(lookerEmbedData?.dashboards?.marketInsights?.id));
+      }
+      if (lookerEmbedData?.dashboards?.crm?.id){
+        localStorage.setItem(LOCAL_STORAGE_KEY.CRM_DASHBOARD_ID, JSON.stringify(lookerEmbedData?.dashboards?.crm?.id));
       }
     } catch (e) {
       console.log("Error in getting embedded url", e)
@@ -410,7 +426,7 @@ function MainApp() {
       } finally {
       }
     }
-    if ((location.pathname !== prevLocation?.pathname) && (location.pathname === "/" || location.pathname === MARKET_INSIGHTS_ROUTE)) {
+    if ((location.pathname !== prevLocation?.pathname) && (location.pathname === "/" || location.pathname === MARKET_INSIGHTS_ROUTE || location.pathname === CRM_ROUTE)) {
       setEmbedURL("")
       fetchData()
     }
@@ -428,8 +444,7 @@ function MainApp() {
     const params = Object.fromEntries([...searchParams]);
     console.log("Search params in main app", params)
     if (!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && !!dashboards) {
-      params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = window.location.pathname === MARKET_INSIGHTS_ROUTE
-      ? "" : dashboards?.[DASHBOARD_MAP.client]?.id || "";
+      params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = (window.location.pathname === MARKET_INSIGHTS_ROUTE || window.location.pathname === CRM_ROUTE ) ?  "" :  dashboards?.[DASHBOARD_MAP.client]?.id;
       setSearchParams(params)
       return
     }
@@ -855,7 +870,7 @@ function MainApp() {
                 />
               }
             />}
-            {/* <Route path={CAREER_SITE_ROUTE} element={<CareerSite
+            <Route path={CAREER_SITE_ROUTE} element={<CareerSite
               username={username}
               hierarchyData={hierarchyData}
               viewMode={viewMode}
@@ -869,9 +884,12 @@ function MainApp() {
               viewMode={viewMode}
               views={filters}
               dashboards={dashboards}
+              lookerFilter={lookerFilter}
+              embedURL={embedURL}
+              localWidgetFilters={localWidgetFilters}
             />}
             />
-            <Route path={UNIFIED_VIEW_ROUTE} element={<UnifiedView
+            {/* <Route path={UNIFIED_VIEW_ROUTE} element={<UnifiedView
               username={username}
               hierarchyData={hierarchyData}
               viewMode={viewMode}

@@ -5,48 +5,54 @@ export const BREAKDOWN_BY_CONFIG = {
   labelValueKey: "value",
   valueTargetKey: "publisher_analysis.value",
   valueValueKey: "value",
-  colors: ["#7681E8", "#649EF5", "#59CEE0", "#C5E08C", "#9FA6B2"]
-}
+  colors: ["#4FAD53", "#C7E473", "#FFCC69", "#ED8C8C", "#E74B4B"],
+  optionSelection: true,
+  breakdownUpdateFilter: "breakdown_candidates",
+  options: [
+    {
+      name: "Total candidates",
+    },
+    {
+      name: "Active candidates",
+    },
+    {
+      name: "Relevant candidates",
+    },
+    {
+      name: "Outreached candidates",
+    },
+  ],
+  labelTargetKey: "crm_talent_pool_data.source",
+  labelValueKey: "value",
+  dataTargetKey: "crm_talent_pool_data.candidates",
+  dataValueKey: "value",
+};
 
 export const BREAKDOWN_BY_DATA = [
   {
-    "publisher_analysis.publisher": {
-      "value": "180 and above"
+    "crm_talent_pool_data.source": {
+      value: "Organic Apply",
     },
-    "publisher_analysis.value": {
-      "value": 43
-    }
+    "crm_talent_pool_data.candidates": {
+      value: 5098,
+      rendered: "5,098",
+    },
   },
   {
-    "publisher_analysis.publisher": {
-      "value": "120 to 180 days"
+    "crm_talent_pool_data.source": {
+      value: "Programmatic Apply",
     },
-    "publisher_analysis.value": {
-      "value": 4
-    }
+    "crm_talent_pool_data.candidates": {
+      value: 2631,
+      rendered: "2,631",
+    },
   },
   {
-    "publisher_analysis.publisher": {
-      "value": "90 to 120 days"
+    "crm_talent_pool_data.source": {
+      value: "Organic Talent",
     },
-    "publisher_analysis.value": {
-      "value": 62
-    }
+    "crm_talent_pool_data.candidates": {
+      value: 101,
+    },
   },
-  {
-    "publisher_analysis.publisher": {
-      "value": "30 to 90 days"
-    },
-    "publisher_analysis.value": {
-      "value": 8
-    }
-  },
-  {
-    "publisher_analysis.publisher": {
-      "value": "< 30 days"
-    },
-    "publisher_analysis.value": {
-      "value": 87
-    }
-  }
-]
+];

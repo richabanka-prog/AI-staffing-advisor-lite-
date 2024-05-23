@@ -3,11 +3,11 @@ export const APPLY_TO_HIRE_FUNNEL_CONFIG = {
   "title": "Apply to hire",
   "viewMore": false,
   "dataConfig": {
-    "titleTargetKey": "hiring_funnel.metric",
+    "titleTargetKey": "crm_funnel_data.application_stage",
     "titleValueKey": "value",
-    "statTargetKey": "hiring_funnel.value",
+    "statTargetKey": "crm_funnel_data.count",
     "statValueKey": "value",
-    "dropTargetKey": "drop_from_prev_state",
+    "dropTargetKey": "conversion_from_previous_stage",
     "dropValueKey": "rendered"
   },
   "viewMoreDisabled": false
@@ -15,101 +15,65 @@ export const APPLY_TO_HIRE_FUNNEL_CONFIG = {
 
 export const APPLY_TO_HIRE_FUNNEL_DATA = [
   {
-    "hiring_funnel.metric": {
-      "value": "Clicks"
-    },
-    "hiring_funnel.sortBy": {
-      "value": 0
-    },
-    "hiring_funnel.value": {
-      "value": 96360,
-      "rendered": "96,360",
-      "filterable_value": "96360.0"
-    },
-    "drop_from_prev_state": {
-      "rendered": "null",
-      "value": null
-    },
-    "conversion_from_previous_state": {
-      "rendered": "",
-      "value": null
-    },
-    "drop_from_previous_state": {
-      "rendered": "null",
-      "value": null
-    }
+      "crm_funnel_data.application_stage": {
+          "value": "Application"
+      },
+      "crm_funnel_data.sort_by": {
+          "value": 1
+      },
+      "crm_funnel_data.count": {
+          "value": 16393,
+          "rendered": "16,393"
+      },
+      "conversion_from_previous_stage": {
+          "value": null,
+          "rendered": "null"
+      }
   },
   {
-    "hiring_funnel.metric": {
-      "value": "Apply Starts"
-    },
-    "hiring_funnel.sortBy": {
-      "value": 1
-    },
-    "hiring_funnel.value": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "drop_from_prev_state": {
-      "rendered": "100%",
-      "value": "100%"
-    },
-    "conversion_from_previous_state": {
-      "rendered": "0.00%",
-      "value": 0
-    },
-    "drop_from_previous_state": {
-      "rendered": "100%",
-      "value": "100%"
-    }
+      "crm_funnel_data.application_stage": {
+          "value": "Shortlisted"
+      },
+      "crm_funnel_data.sort_by": {
+          "value": 2
+      },
+      "crm_funnel_data.count": {
+          "value": 2627,
+          "rendered": "2,627"
+      },
+      "conversion_from_previous_stage": {
+          "value": 0.8397486732141768,
+          "rendered": "83.97%"
+      }
   },
   {
-    "hiring_funnel.metric": {
-      "value": "Applies"
-    },
-    "hiring_funnel.sortBy": {
-      "value": 2
-    },
-    "hiring_funnel.value": {
-      "value": 1611,
-      "rendered": "1,611",
-      "filterable_value": "1611.0"
-    },
-    "drop_from_prev_state": {
-      "rendered": "No",
-      "value": "No"
-    },
-    "conversion_from_previous_state": {
-      "rendered": "",
-      "value": null
-    },
-    "drop_from_previous_state": {
-      "rendered": "No Drop",
-      "value": "No Drop"
-    }
+      "crm_funnel_data.application_stage": {
+          "value": "Call screened"
+      },
+      "crm_funnel_data.sort_by": {
+          "value": 3
+      },
+      "crm_funnel_data.count": {
+          "value": 487
+      },
+      "conversion_from_previous_stage": {
+          "value": 0.8146174343357442,
+          "rendered": "81.46%"
+      }
   },
   {
-    "hiring_funnel.metric": {
-      "value": "Hires"
-    },
-    "hiring_funnel.sortBy": {
-      "value": 3
-    },
-    "hiring_funnel.value": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "drop_from_prev_state": {
-      "rendered": "100%",
-      "value": "100%"
-    },
-    "conversion_from_previous_state": {
-      "rendered": "0.00%",
-      "value": 0
-    },
-    "drop_from_previous_state": {
-      "rendered": "100%",
-      "value": "100%"
-    }
+      "crm_funnel_data.application_stage": {
+          "value": "Hires"
+      },
+      "crm_funnel_data.sort_by": {
+          "value": 4
+      },
+      "crm_funnel_data.count": {
+          "value": 301
+      },
+      "conversion_from_previous_stage": {
+          "value": 0.38193018480492813,
+          "rendered": "38.19%"
+      }
   }
 ]

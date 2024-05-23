@@ -59,20 +59,21 @@ looker.plugins.visualizations.add({
     } else {
       this._textElement.className = "hello-world-text-large";
     }
-
-    console.log("data line chart with progress stats widget >>>>>>", data);
-
+   
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log("configs line chart with progress stats widget", configs);
 
-    console.log("queryResponse line chart with progress stats widget", queryResponse);
+    console.log(`data ${configs?.title || ""} widget >>>>>>`, data);
+
+    console.log(`configs ${configs?.title || ""} widget`, configs);
+
+    console.log(`queryResponse ${configs?.title || ""} widget`, queryResponse);
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in line chart with progress stats widget", uiConfig);
+    console.log(`uiConfig in ${configs?.title || ""} widget`, uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

@@ -71,6 +71,7 @@ export const cleanUp = () => {
   removeItemFromLocalStorage("identityProvider");
   removeItemFromLocalStorage(LOCAL_STORAGE_KEY.SHOW_MARKET_INSIGHTS);
   removeItemFromLocalStorage(LOCAL_STORAGE_KEY.MARKET_INSIGHTS_DASHBOARD_ID);
+  removeItemFromLocalStorage(LOCAL_STORAGE_KEY.CRM_DASHBOARD_ID);
 };
 
 export const logoutFromUAApp = () => {

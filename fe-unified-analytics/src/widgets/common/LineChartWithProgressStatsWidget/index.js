@@ -12,31 +12,15 @@ import {
 
 import Title from "../../../components/common/Title";
 import Chart from "../../../components/common/Chart";
-
-import { constructChart } from "./helpers";
 import ProgressBarList from "../ProgressBarList";
 
-const LOCATIONS = [
-  {
-    name: "Unique visitors",
-  },
-  {
-    name: "Mumbai",
-  },
-];
-
-export const PROGRESS_BAR_DATA = [
-  {
-    name: "Directly landing on career site",
-    value: 83,
-  },
-  {
-    name: "Directly landing on career site",
-    value: 83,
-  },
-];
+import { constructChart, getScore, getProgressBarStats } from "./helpers";
 
 const LineChartWithProgressStatsWidget = ({ data, config, uiConfig }) => {
+  const score = getScore(data, config);
+
+  const progressBarStats = getProgressBarStats(data, config);
+
   const chartOptions = useMemo(() => {
     return constructChart(data, config);
   }, [data, config]);
@@ -49,12 +33,12 @@ const LineChartWithProgressStatsWidget = ({ data, config, uiConfig }) => {
       <ContentContainer>
         <ChartContainer>
           <ChartScoreContainer>
-            <ScoreText>18%</ScoreText>
-            <LabelText>Conversion</LabelText>
+            <ScoreText>{Math.floor(score.value)}</ScoreText>
+            <LabelText>{score.label}</LabelText>
           </ChartScoreContainer>
           <Chart options={chartOptions} />
         </ChartContainer>
-        <ProgressBarList data={PROGRESS_BAR_DATA} />
+        <ProgressBarList data={progressBarStats} />
       </ContentContainer>
     </LineChartWithProgressStatsWidgetContainer>
   );

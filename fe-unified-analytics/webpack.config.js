@@ -42,6 +42,7 @@ var webpackConfig = {
     employer_branding_widget: './src/widgets/UnifiedView/EmployerBranding/looker.js',
     hiring_gaps_widget: './src/widgets/UnifiedView/HiringGaps/looker.js',
     ethnic_diversity_widget: './src/widgets/MarketInsights/EthnicDiversityWidget/looker.js',
+    talent_pool_trend_widget: './src/widgets/CRM/TalentPoolTrendWidget/looker.js',
   },
   output: {
     filename: "[name].js",

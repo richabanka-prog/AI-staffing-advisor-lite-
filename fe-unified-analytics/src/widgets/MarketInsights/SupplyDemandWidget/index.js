@@ -48,7 +48,7 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
     const change =
       ((currentMonthValue - previousMonthValue) / previousMonthValue) * 100;
 
-    const percentage = change.toFixed(2);
+    const percentage = Math.abs(change).toFixed(2);
 
     if (change === 0) {
       return `No change from last month`;

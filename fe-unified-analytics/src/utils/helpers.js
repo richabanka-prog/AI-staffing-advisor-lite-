@@ -554,8 +554,8 @@ export const getDateStringFromMonthAndYear = (month, year) => {
 };
 
 export const generateScheduledEmailMessage = ({ name, title }) => {
-  return `Dear ${name},\n\nPlease find attached the scheduled \"${title}\" report.\n\n Please don't reply on this mail. In case you have any query, reach out to your respective customer success manager.`;
-};
+  return `Dear ${name},\n\nPlease find attached the scheduled \"${title}\" report.\n\n Please don't reply on this mail. In case you have any query, reach out to your respective customer success manager.`
+}
 
 export const detectDeviceType = () =>
   /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
@@ -579,3 +579,6 @@ export const getScreenName = () => {
   }
   return "Programmatic Analytics";
 };
+
+export const convertNegativePercentageToPositive = (percentage) =>
+  percentage.replace("-", "");

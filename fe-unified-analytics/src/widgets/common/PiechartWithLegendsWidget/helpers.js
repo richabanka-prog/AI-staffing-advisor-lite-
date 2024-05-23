@@ -15,10 +15,17 @@ export const parseData = (data, config) => {
   }
 
   const colors = config.colors;
-  return config.dataMap.map((item, index) => ({
-    name: item.label,
-    value: dataToParse[item.dataTargetKey][item.dataValueKey],
-    color: colors[index],
+  if (!!config.dataMap) {
+    return config.dataMap.map((item, index) => ({
+      name: item.label,
+      value: dataToParse[item.dataTargetKey][item.dataValueKey],
+      color: colors[index],
+    }));
+  }
+  return data.map((item, index) => ({
+    name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
+    value: item?.[config?.dataTargetKey]?.[config?.dataValueKey],
+    color: config?.colors?.[index],
   }));
 };
 
