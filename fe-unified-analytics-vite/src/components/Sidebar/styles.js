@@ -1,0 +1,85 @@
+import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
+
+export const SidebarContainer = styled.div`
+  width: 4rem;
+  background: #fff;
+  color: #e2e8f0;
+  border-width: 0px, 1px, 0px, 0px;
+  border-style: solid;
+  border-color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  z-index: 2;
+  position: absolute;
+  height: 100%;
+
+  @media screen and ${devices.mobile} {
+    display: none;
+  }
+`;
+
+export const LinkContainer = styled.div`
+  position: relative;
+  cursor: pointer;
+  padding-top: 0.8rem;
+  padding-left: 0.8rem;
+  padding-right: 0.8rem;
+`;
+
+export const DropdownDiv = styled.div`
+  position: absolute;
+  left: 100%;
+  top: 25%;
+  border-radius: 6px;
+  border: var(--State, 1px) solid var(--Neutral-300, #e2e6f1);
+  opacity: var(--State, 1);
+  background: var(--White, #fff);
+  box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.12);
+  width: max-content;
+`;
+
+export const DropdownTitle = styled.p`
+  color: var(--Neutral-600, #6a7185);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  padding: 0.75rem 1rem;
+  cursor: auto;
+`;
+
+export const Separator = styled.div`
+  height: 1px;
+  background-color: #f4f5f7;
+`;
+
+export const DashboardDiv = styled.div`
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  margin: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  background-color: ${(props) => (props.selected ? "#DFE4FF" : "#FFFFFF")};
+  padding: 0.5rem 0.75rem;
+  margin: 0.5rem;
+  border-radius: 0.25rem;
+
+  &:hover {
+    background-color: ${(props) => (props.selected ? "#DFE4FF" : "#EDF2F7")};
+  }
+`;
+
+export const DashboardName = styled.span`
+  color: ${(props) =>
+    props.selected
+      ? "var(--Neutral-800, #373F50)"
+      : "var(--Neutral-600, #6A7185)"};
+  font-size: 0.9rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.25rem;
+  margin-left: 0.5rem;
+`;

@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import TrafficAndReachWidget from ".";
-import { TRAFFIC_AND_REACH_CONFIG } from "../../../constants/configs/CareerSite/TrafficAndReach";
+import { TRAFFIC_AND_REACH_CONFIG } from "../../../configs/CareerSite/TrafficAndReach";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
