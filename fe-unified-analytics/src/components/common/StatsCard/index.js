@@ -1,7 +1,7 @@
 import React from "react";
 
 import {
-  Explanation,
+  Description,
   StatsCardContainer,
   StatsContainer,
   Title,
@@ -14,13 +14,25 @@ import {
 import Icon from "../Icon";
 import EmptyText from "../EmptyText";
 
-const StatsCard = ({ icon, title, value, label, description, screenWidth }) => {
+const StatsCard = ({
+  icon,
+  title,
+  value,
+  label,
+  description,
+  screenWidth,
+  diffIcon = null,
+  iconHeight = 16,
+  iconWidth = 16,
+}) => {
   return (
     <StatsCardContainer>
-      {!!icon && <Icon name={icon} alt={icon} height="16" width="24" />}
+      {!!icon && (
+        <Icon name={icon} alt={icon} height={iconHeight} width={iconWidth} />
+      )}
       <StatsContainer>
         <Title screenWidth={screenWidth}>{title}</Title>
-        {!!value && !!description ? (
+        {!!value || !!description ? (
           <>
             <ValueLabelContainer>
               <Value screenWidth={screenWidth}>{value}</Value>
@@ -30,7 +42,19 @@ const StatsCard = ({ icon, title, value, label, description, screenWidth }) => {
                 </LabelContainer>
               )}
             </ValueLabelContainer>
-            <Explanation screenWidth={screenWidth}>{description}</Explanation>
+            <Description screenWidth={screenWidth}>
+              {diffIcon && (
+                <Icon
+                  name={diffIcon}
+                  alt={diffIcon}
+                  style={{
+                    marginRight: "0.25rem",
+                  }}
+                />
+              )}
+              {"  "}
+              {description}
+            </Description>
           </>
         ) : (
           <EmptyText

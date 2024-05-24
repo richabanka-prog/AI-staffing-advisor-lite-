@@ -7,11 +7,12 @@ import {
   endOfMonth,
   endOfWeek,
 } from "date-fns";
+import { useShallow } from "zustand/react/shallow";
 
 import { ProgrammaticContainer } from "./styles";
 
 import Subheader from "../../components/Subheader";
-import SubheaderData from "../../components/SubheaderData";
+import EntityCountSummaryData from "../../components/EntityCountSummaryData";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import AdvancedFilters from "../../components/AdvancedFilters";
 import Modal from "../../components/common/Modal";
@@ -31,18 +32,20 @@ import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers"
 import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
 import { formatDate } from "../../utils/dateHelpers"
 import Mixpanel from "../../services/MixPanel";
-import { getAdvancedFiltersFromFilters } from "./helpers";
+import { buildEntityCountSummaryPayload, getAdvancedFiltersFromFilters } from "./helpers";
+import { useFetchEntityCountSummary } from "../../api/common";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 
 export const Programmatic = ({
-  embedURL,
-  lookerFilter,
-  localWidgetFilters,
-  username,
-  entityCountData,
-  hierarchyData,
-  showPublisherFilter,
+  // embedURL,
+  // lookerFilter,
+  // localWidgetFilters,
+  // username,
+  // entityCountData,
+  // hierarchyData,
+  // showPublisherFilter,
   viewMoreDb,
-  dashboards,
+  // dashboards,
   jobGroupDetails,
   setViewMoreDb,
   setJobGroupDetails,
@@ -51,18 +54,37 @@ export const Programmatic = ({
   setAdvancedFilters,
   isCurrentDashboardUADashboard,
   viewMode,
-  views,
-  exchangeVisibility
+  // views,
+  // exchangeVisibility
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
+
+  const {
+    dashboards, embedUrl,
+    hierarchy, publisherFilter,
+    exchangeVisibility, views
+  } = useGlobalDataStore(useShallow((state) => ({
+    dashboards: state.dashboards,
+    embedUrl: state.embedUrl,
+    hierarchy: state.hierarchy,
+    views: state.views,
+    publisherFilter: state.publisherFilter,
+    exchangeVisibility: state.exchangeVisibility
+  })))
+  const globalFilters = useGlobalFiltersStore(state => state.globalFilters)
+
   const [selectedDate, setSelectedDate] = useState(null);
   const [isDialogOpen, toggleDialog] = useState(false);
   const [isDbLoading, toggleDbLoad] = useState(false);
   const [isJobDialogOpen, toggleJobDialog] = useState(false);
   const prevFilters = useRef(null);
 
+  const {
+    data: { data: entityCountSummary } = {},
+  } = useFetchEntityCountSummary(buildEntityCountSummaryPayload(globalFilters))
+
   const localFilters = useMemo(() => {
-    if (!advancedFilters.length) return localWidgetFilters;
+    if (!advancedFilters.length) return globalFilters;
     const combined = advancedFilters
       .map((item) => ({
         ...item,
@@ -76,14 +98,14 @@ export const Programmatic = ({
         {}
       );
     console.log("localfilters", {
-      ...localWidgetFilters,
+      ...globalFilters,
       ...combined,
     });
     return {
-      ...localWidgetFilters,
+      ...globalFilters,
       ...combined,
     };
-  }, [localWidgetFilters, advancedFilters, advancedFilterOptions]);
+  }, [globalFilters, advancedFilters, advancedFilterOptions]);
 
   const handleFilterSelection = (filters) => {
     setAdvancedFilters(filters);
@@ -117,7 +139,7 @@ export const Programmatic = ({
   };
 
   useEffect(() => {
-    if (!!lookerFilter) {
+    if (!!globalFilters) {
       const {
         [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
@@ -125,7 +147,7 @@ export const Programmatic = ({
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
         [LOOKER_FILTER_KEYS.FILTER_ID]: filterId,
         Date: date,
-      } = lookerFilter;
+      } = globalFilters;
       if (date) {
         const [d1, d2] = date.split(" to ");
         const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
@@ -151,9 +173,9 @@ export const Programmatic = ({
       if (shouldClear) {
         setAdvancedFilters([]);
       }
-      prevFilters.current = lookerFilter;
+      prevFilters.current = globalFilters;
     }
-  }, [lookerFilter, views, setAdvancedFilters]);
+  }, [globalFilters, views, setAdvancedFilters]);
 
   useEffect(() => {
     if (viewMoreDb) {
@@ -181,27 +203,27 @@ export const Programmatic = ({
   }, [jobGroupDetails]);
 
   useEffect(() => {
-    if (hierarchyData) {
+    if (hierarchy) {
       if (
-        (hierarchyData?.length === 1 ||
+        (hierarchy?.length === 1 ||
           exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
-        hierarchyData?.[0]?.clients?.length === 1 &&
-        lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
-        lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
+        hierarchy?.[0]?.clients?.length === 1 &&
+        globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
+        globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
       ) {
         Mixpanel.trackEvent("Analytics Screen Opened", {
-          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchyData?.[0]?.name,
-          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: hierarchyData?.[0]?.clients?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchy?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: hierarchy?.[0]?.clients?.[0]?.name,
         });
 
         return;
       } else if (
-        (hierarchyData?.length === 1 ||
+        (hierarchy?.length === 1 ||
           exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
-        lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === ""
+        globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === ""
       ) {
         Mixpanel.trackEvent("Analytics Screen Opened", {
-          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchyData?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchy?.[0]?.name,
         });
 
         return;
@@ -211,7 +233,7 @@ export const Programmatic = ({
       }
     }
   }, [
-    hierarchyData,
+    hierarchy,
   ])
 
   useEffect(() => {
@@ -230,7 +252,7 @@ export const Programmatic = ({
     }
   }, [searchParams, views, advancedFilterOptions])
 
-  if (!embedURL) return null;
+  if (!embedUrl) return null;
 
   return (
     <ProgrammaticContainer
@@ -238,19 +260,19 @@ export const Programmatic = ({
       isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
     >
       {isCurrentDashboardUADashboard && (
-        <SubheaderData
-          lookerFilter={lookerFilter}
-          entityCountData={entityCountData}
+        <EntityCountSummaryData
+          // lookerFilter={globalFilters}
+          entityCountData={entityCountSummary}
         />
       )}
       {isCurrentDashboardUADashboard && (
         <Subheader
-          name={username}
+          // name={username}
           selectedDate={selectedDate}
-          hierarchyData={hierarchyData}
-          dashboards={dashboards}
+          // hierarchyData={hierarchy}
+          // dashboards={dashboards}
           viewMode={viewMode}
-          views={views}
+          // views={views}
           onDateChange={onDateChange}
           datePickerDisabled={isDbLoading}
           advancedFilters={advancedFilters}
@@ -263,15 +285,15 @@ export const Programmatic = ({
           view={HOME_DASHBOARD_VIEW}
           onChange={handleFilterSelection}
           value={advancedFilters}
-          hierarchyData={hierarchyData}
-          showPublisherFilter={showPublisherFilter}
+          // hierarchyData={hierarchy}
+          showPublisherFilter={publisherFilter}
           className="AdvancedFilters_Main"
           disabled={isDbLoading}
         />
       )}
       <EmbeddedDashboard
-        embedURL={embedURL}
-        lookerFilter={lookerFilter}
+        embedURL={embedUrl}
+        lookerFilter={globalFilters}
         localWidgetFilters={localFilters}
         onDbLoad={toggleDbLoad}
         dashboards={dashboards}
@@ -281,8 +303,8 @@ export const Programmatic = ({
           <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
             <ViewMore
               dbDetails={viewMoreDb}
-              dashboards={dashboards}
-              lookerFilter={lookerFilter}
+              // dashboards={dashboards}
+              // lookerFilter={globalFilters}
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
             />
@@ -299,7 +321,7 @@ export const Programmatic = ({
             <JobLevelBreakdown
               jobGroupDetails={jobGroupDetails}
               advancedFiltersFromParent={advancedFilters}
-              showPublisherFilter={showPublisherFilter}
+              showPublisherFilter={publisherFilter}
             />
           </Dialog>
         </Modal>

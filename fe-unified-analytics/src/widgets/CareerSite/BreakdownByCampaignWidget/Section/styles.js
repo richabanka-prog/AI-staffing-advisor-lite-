@@ -1,0 +1,43 @@
+import styled from "styled-components";
+import { Button } from "../../../../components/common/Dropdown/styles";
+
+export const SectionContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  flex: 1;
+`
+export const Header = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #FCFDFE;
+  border-bottom: 1px solid #E5E7EB;
+  min-height: 2.5em;
+`
+export const Title = styled.h3`
+  color: #6B7280;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0.4rem 0.8rem;
+`
+export const DropdownContainer = styled.div`
+  border-left: 1px solid #E2E8F0;
+  background-color: #FFFFFF;
+  height: 100%;
+  display: flex;
+  align-items: center;
+
+  ${Button}  {
+    border: none;
+    background-color: inherit;
+    min-width: fit-content;
+  }
+`
+export const Body = styled.div`
+  /* display: flex;
+  flex: 1; */
+`
