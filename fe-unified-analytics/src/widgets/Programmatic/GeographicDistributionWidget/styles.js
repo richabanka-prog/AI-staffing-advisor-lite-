@@ -5,6 +5,7 @@ export const GeographicDistributionContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   position: relative;
+  padding: 0px 1rem;
 `;
 export const EmptyContainer = styled.div`
   width: 100%;
@@ -42,9 +43,9 @@ export const HeaderContainer = styled.div`
     border-radius: 4px;
 
     ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
+      !!props.screenWidth &&
+      props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+      css`
         width: 100%;
         display: block;
         text-align: center;
@@ -108,4 +109,21 @@ export const CountryFilterContainer = styled.div`
   padding: 1rem;
   margin-right: 1rem;
   border-bottom: 1px solid #e2e8f0;
+`;
+
+export const CheckNoLocationTextContainer = styled.div`
+  border-radius: 0.5rem;
+  background: #f4f5fb;
+  padding-left: 0.5rem;
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+`;
+
+export const CheckNoLocationText = styled.div`
+  color: var(--Plain-Gray-500, #6b7280);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.875rem;
 `;
