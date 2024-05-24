@@ -76,6 +76,9 @@ looker.plugins.visualizations.add({
 
     console.log("uiConfig in outreact to apply details widget", uiConfig);
 
+    const targetKeys = configs?.filterTargets || []
+    console.log("filter targets in performance metrics", targetKeys)
+
     const filters = {}
     targetKeys.forEach((item) => {
       filters[item.name] = queryResponse.applied_filters[item.target]?.[item.value]

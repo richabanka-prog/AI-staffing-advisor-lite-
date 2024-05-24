@@ -21,13 +21,6 @@ export const OUTREACH_TO_APPLY_DETAILS_CONFIG = {
       name: "SMS",
     },
   ],
-  filterTargets: [
-    {
-      name: "date",
-      target: "crm_engagement_rate.date_date",
-      value: "value",
-    },
-  ],
   labelMap: [
     {
       name: "Total sends",

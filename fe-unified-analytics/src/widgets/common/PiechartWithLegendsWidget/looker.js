@@ -75,8 +75,11 @@ looker.plugins.visualizations.add({
 
     console.log(`uiConfig in ${configs?.title || ""} widget`, uiConfig);
 
+    const targetKeys = configs?.filterTargets || []
+    console.log("filter targets in performance metrics", targetKeys)
+
     const filters = {};
-    targetKeys.forEach((item) => {
+    targetKeys?.forEach((item) => {
       filters[item.name] =
         queryResponse.applied_filters[item.target]?.[item.value];
     });
