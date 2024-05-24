@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 
 import {
   SchedulesContainer,
@@ -20,11 +21,22 @@ import SearchBox from '../../components/common/SearchBox';
 import { TITLE_TEXT, getColumns } from './helpers';
 import { useDeleteScheduleReport, useEditScheduleReport, useFetchSchedules } from '../../api/schedules';
 import { LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
+import { getItemFromLocalStorage } from '../../helpers/commonHelper';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 
-const Schedules = ({
-  hierarchyData,
-  dashboards
-}) => {
+const Schedules = () => {
+  const {
+    hierarchy,
+    dashboards
+  } = useGlobalDataStore(useShallow((state) => ({
+    dashboards: state.dashboards,
+    hierarchy: state.hierarchy,
+  })))
+
+  const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
+    currentProduct: state.currentProduct,
+  })))
+
   const [searchText, setSearchText] = useState("")
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
@@ -35,7 +47,7 @@ const Schedules = ({
   const {
     data: { data: schedules = [] } = {},
     isLoading: isSchedulesLoading
-  } = useFetchSchedules({ user_id: localStorage.getItem(LOOKER_USER_ID_KEY) })
+  } = useFetchSchedules({ user_id: getItemFromLocalStorage(LOOKER_USER_ID_KEY) })
 
   const { mutateAsync: editSchedule, isLoading: isEditScheduleLoading } =
     useEditScheduleReport();
@@ -78,7 +90,7 @@ const Schedules = ({
   }
 
   const columns = [
-    ...getColumns({ handleOptionSelect, hierarchyData, dashboards, isDeleting: isDeleteScheduleLoading, scheduleToDelete }).map((item) => ({
+    ...getColumns({ handleOptionSelect, hierarchyData: hierarchy, dashboards, isDeleting: isDeleteScheduleLoading, scheduleToDelete, currentProduct }).map((item) => ({
       header: item.name,
       accessorFn: item.accessorFn,
       id: `${JSON.stringify(item)}`,
@@ -146,7 +158,7 @@ const Schedules = ({
             schedule={scheduleToEdit}
             checkUniqueness={checkScheduleUniqueness}
             type={!!scheduleToEdit?.lookml_dashboard_id ? "dashboard" : "reports"}
-            hierarchyData={hierarchyData}
+            hierarchyData={hierarchy}
             isLoading={isEditScheduleLoading}
             onClose={() => {
               setScheduleToEdit(null)

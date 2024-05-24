@@ -1,0 +1,160 @@
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
+
+import {
+  SaveFiltersContainer,
+  Header,
+  Note,
+  Body,
+  Footer,
+  Inputs,
+  Label,
+  InputContainer,
+  Selections,
+  TextBox
+} from "./styles"
+
+import Icon from '../../common/Icon';
+import Button from '../../common/Button';
+import Tooltip from '../../common/Tooltip';
+import TextInput from '../../common/TextInput';
+import Checkbox from '../../common/Checkbox';
+import ErrorMessage from '../../common/ErrorMessage';
+
+import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
+import { parseFilterExpressions } from "../../../utils/helpers"
+
+const MAIN_DBNOTE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard."
+const REPORTS_NOTE_TEXT = "This view will be saved with all the filters applied throughout reports."
+
+const CHECKBOX_OPTIONS = [
+  {
+    name: "Make it my default view"
+  },
+]
+
+const SaveFilterForm = ({
+  type = "dashboard",
+  title,
+  selection,
+  filter,
+  isLoading,
+  checkUniqueness,
+  advancedFilters,
+  advancedFilterOptions,
+  onClose,
+  onSubmit
+}) => {
+  let [searchParams] = useSearchParams()
+
+  const [name, setName] = useState("")
+  const [isDefault, toggleDefault] = useState(false)
+  const [isNameNotUnique, toggleNameUnique] = useState(false)
+
+  const selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || "All instances"
+
+  const handleSubmit = () => {
+    const advancedFiltersMap = advancedFilters?.reduce((acc, item) => {
+      return {
+        ...acc,
+        ...parseFilterExpressions(item, advancedFilterOptions)
+      }
+    }, {})
+    const params = Object.fromEntries([...searchParams])
+    const otherFilters = {
+      ...(!!params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: params[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
+      ...(!!params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] && { [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] }),
+    }
+    const filtersSelected = {
+      ...selection.id,
+      ...advancedFiltersMap,
+      ...otherFilters
+    }
+    onSubmit({
+      name,
+      value: new URLSearchParams(filtersSelected).toString(),
+      isDefault,
+    })
+  }
+
+  useEffect(() => {
+    if (!!filter) {
+      setName(filter.name)
+      toggleDefault(filter.isDefault)
+    }
+  }, [filter])
+
+  useEffect(() => {
+    if (!!name && (filter?.name !== name)) {
+      if (checkUniqueness(name)) {
+        toggleNameUnique(true)
+      } else {
+        toggleNameUnique(false)
+      }
+    } else {
+      toggleNameUnique(false)
+    }
+  }, [name, checkUniqueness, filter])
+
+  const disabled = !name || isNameNotUnique
+
+  return (
+    <SaveFiltersContainer>
+      <Header>
+        <span>{title}</span>
+        <Icon name="close" width="14" height="14" style={{ cursor: 'pointer' }} onClick={onClose} />
+      </Header>
+      <Note>
+        {type === "dashboard" ? MAIN_DBNOTE_TEXT : REPORTS_NOTE_TEXT}
+      </Note>
+      <Body>
+        <Inputs>
+          <InputContainer>
+            <Label>View name <span style={{ color: "red" }}>&nbsp;*</span></Label>
+            <TextInput
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+            {
+              isNameNotUnique && (
+                <ErrorMessage text="Name already exists" />
+              )
+            }
+          </InputContainer>
+          <InputContainer>
+            <Label>Selection <span style={{ color: "red" }}>&nbsp;*</span></Label>
+            <TextBox title={selectionText}>
+              {selectionText}
+            </TextBox>
+          </InputContainer>
+        </Inputs>
+        <Selections>
+          <Checkbox
+            key={CHECKBOX_OPTIONS[0].name}
+            id={CHECKBOX_OPTIONS[0].name}
+            label={CHECKBOX_OPTIONS[0].name}
+            checked={isDefault}
+            onChange={() => toggleDefault(val => !val)}
+          />
+        </Selections>
+      </Body>
+      <Footer>
+        <Button
+          text="Cancel"
+          onClick={onClose}
+        />
+        <Tooltip text={disabled ? `Enter ${isNameNotUnique ? "unique" : ""} view name` : ""}>
+          <Button
+            text="Save view"
+            type="submit"
+            icon={isLoading && "loading"}
+            disabled={disabled || isLoading}
+            onClick={handleSubmit}
+          />
+        </Tooltip>
+      </Footer>
+    </SaveFiltersContainer>
+  );
+}
+
+export default SaveFilterForm;

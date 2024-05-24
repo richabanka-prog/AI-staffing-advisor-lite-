@@ -4,15 +4,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from '../../../components/common/ChartTooltip';
 import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
 
-export const constructChartOptions = (data, config) => {
-  if (!data?.length) return null
+export const constructChartOptions = ({ data, config, filter }) => {
+  if (!data?.length || !config || !filter) return null
 
-  const {
-    xAxisTargetKey,
-    xAxisValueKey,
-    yAxisTargetKey,
-    yAxisValueKey,
-  } = config
+  const { targetKey: yAxisTargetKey, valueKey: yAxisValueKey } = filter
 
   return {
     chart: {
@@ -36,8 +31,8 @@ export const constructChartOptions = (data, config) => {
 
         return renderToStaticMarkup(
           <ChartTooltip
-            title="Session"
-            label="Session duration"
+            title={filter?.display}
+            label={filter?.display}
             value={value}
           />
         );
@@ -75,7 +70,7 @@ export const constructChartOptions = (data, config) => {
         name: 'Demand',
         data: data.map(item => ({
           // x: Date.parse(item[dateTargetKey][dateValueKey]),
-          y: item[yAxisTargetKey][yAxisValueKey] || 0,
+          y: item?.[yAxisTargetKey]?.[yAxisValueKey] || 0,
           color: "#6E78D9",
           name: "Session",
         })),
