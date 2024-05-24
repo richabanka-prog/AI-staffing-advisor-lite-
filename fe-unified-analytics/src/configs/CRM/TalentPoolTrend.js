@@ -5,7 +5,7 @@ export const TALENT_POOL_TREND_CONFIG = {
   optionSelection: true,
   dateTargetKey: "crm_talent_pool_data.created_date",
   dateValueKey: "value",
-  candidateCountTargetKey: 'crm_talent_pool_data.candidates',
+  candidateCountTargetKey: "crm_talent_pool_data.candidates",
   candidateCountValueKey: "value",
   optionSelection: true,
   options: [

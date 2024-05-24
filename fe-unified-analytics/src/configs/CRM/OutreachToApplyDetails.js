@@ -5,8 +5,8 @@ export const OUTREACH_TO_APPLY_DETAILS_CONFIG = {
   mobileIcon: "CRM__mobile",
   emailIcon: "CRM__email",
   optionSelection: true,
-  valueKey: 'value',
-  renderedKey: 'rendered',
+  valueKey: "value",
+  renderedKey: "rendered",
   campaignsCountTargetKey: "crm_engagement_rate.campaigns_count",
   campaignsCountValueKey: "value",
   campaignUpdateFilter: "outreach_campaign",
@@ -21,40 +21,34 @@ export const OUTREACH_TO_APPLY_DETAILS_CONFIG = {
       name: "SMS",
     },
   ],
-  filterTargets: [
-    {
-      name: "date",
-      target: "crm_engagement_rate.date_date",
-      value: "value",
-    },
-  ],
   labelMap: [
     {
       name: "Total sends",
       descriptionTargetKey: "crm_engagement_rate.total_sends",
       descriptionValueKey: "value",
-      diffFromLastMonthTargetKey:
-        "total_sends_diff_from_last_month",
+      diffFromLastMonthTargetKey: "total_sends_diff_from_last_month",
       diffFromLastMonthValueKey: "rendered",
       emailCountTargetKey: "crm_engagement_rate.total_sends_by_email",
       emailCountValueKey: "value",
-      emailPercentageTargetKey: "crm_engagement_rate.total_sends_by_email_percentage",
+      emailPercentageTargetKey:
+        "crm_engagement_rate.total_sends_by_email_percentage",
       emailPercentageValueKey: "rendered",
       smsCountTargetKey: "crm_engagement_rate.total_sends_by_sms",
       smsCountValueKey: "value",
-      smsPercentageTargetKey: "crm_engagement_rate.total_sends_by_sms_percentage",
+      smsPercentageTargetKey:
+        "crm_engagement_rate.total_sends_by_sms_percentage",
       smsPercentageValueKey: "rendered",
     },
     {
       name: "Open rate",
       descriptionTargetKey: "crm_engagement_rate.open_rate",
       descriptionValueKey: "rendered",
-      diffFromLastMonthTargetKey:
-        "open_rate_diff_from_last_month",
+      diffFromLastMonthTargetKey: "open_rate_diff_from_last_month",
       diffFromLastMonthValueKey: "rendered",
       emailCountTargetKey: "crm_engagement_rate.opened_by_email",
       emailCountValueKey: "value",
-      emailPercentageTargetKey: "crm_engagement_rate.opened_by_email_percentage",
+      emailPercentageTargetKey:
+        "crm_engagement_rate.opened_by_email_percentage",
       emailPercentageValueKey: "rendered",
       smsCountTargetKey: "crm_engagement_rate.opened_by_sms",
       smsCountValueKey: "value",
@@ -65,12 +59,12 @@ export const OUTREACH_TO_APPLY_DETAILS_CONFIG = {
       name: "Click rate",
       descriptionTargetKey: "crm_engagement_rate.click_rate",
       descriptionValueKey: "rendered",
-      diffFromLastMonthTargetKey:
-        "click_rate_diff_from_last_month",
+      diffFromLastMonthTargetKey: "click_rate_diff_from_last_month",
       diffFromLastMonthValueKey: "rendered",
       emailCountTargetKey: "crm_engagement_rate.clicked_by_email",
       emailCountValueKey: "value",
-      emailPercentageTargetKey: "crm_engagement_rate.clicked_by_email_percentage",
+      emailPercentageTargetKey:
+        "crm_engagement_rate.clicked_by_email_percentage",
       emailPercentageValueKey: "rendered",
       smsCountTargetKey: "crm_engagement_rate.clicked_by_sms",
       smsCountValueKey: "value",
@@ -81,16 +75,17 @@ export const OUTREACH_TO_APPLY_DETAILS_CONFIG = {
       name: "Unsubscribe rate",
       descriptionTargetKey: "crm_engagement_rate.unsubscribe_rate",
       descriptionValueKey: "rendered",
-      diffFromLastMonthTargetKey:
-        "unsubscribe_rate_diff_from_last_month",
+      diffFromLastMonthTargetKey: "unsubscribe_rate_diff_from_last_month",
       diffFromLastMonthValueKey: "rendered",
       emailCountTargetKey: "crm_engagement_rate.unsubscribed_by_email",
       emailCountValueKey: "value",
-      emailPercentageTargetKey: "crm_engagement_rate.unsubscribed_by_email_percentage",
+      emailPercentageTargetKey:
+        "crm_engagement_rate.unsubscribed_by_email_percentage",
       emailPercentageValueKey: "rendered",
       smsCountTargetKey: "crm_engagement_rate.unsubscribed_by_sms",
       smsCountValueKey: "value",
-      smsPercentageTargetKey: "crm_engagement_rate.unsubscribed_by_sms_percentage",
+      smsPercentageTargetKey:
+        "crm_engagement_rate.unsubscribed_by_sms_percentage",
       smsPercentageValueKey: "rendered",
     },
   ],
