@@ -6,18 +6,22 @@ export const CareerSiteContainer = styled.div`
   height: 100vh;
   overflow-y: scroll;
   background-color: #f4f5fc;
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  padding: 1rem 0;
 
   ${SubheaderContainer} & {
     padding: 1rem 0 1.5rem 0 !important;
     background-color: red;
   }
 `
-export const Title = styled.h3`
-  color: #161E2E;
-  font-size: 1.2rem;
-  font-weight: 600;
+export const ContentContainer = styled.div`
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 `
+export const EmptyContainer = styled.div`
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;

@@ -3,10 +3,10 @@ import styled from "styled-components";
 export const ColumnChartWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 2rem;
   padding: 1.5rem;
   background: #FFFFFF;
-  border-radius: 0.5rem;
   flex: 1;
 `
 export const Header = styled.div`
@@ -15,5 +15,13 @@ export const Header = styled.div`
   gap: 1rem;
 `
 export const ChartContainer = styled.div`
-
 `
+export const EmptyContainer = styled.div`
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+

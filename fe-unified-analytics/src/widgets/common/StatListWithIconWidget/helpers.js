@@ -1,9 +1,16 @@
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers"
+
 export const parseData = (data, config) => {
   if (!data?.length || !config) return null
-  return data.map(item => ({
-    title: item[config.titleTargetKey][config.titleValueKey],
-    value: item[config.ratingTargetKey][config.ratingValueKey],
-    description: item[config.descriptionTargetKey][config.descriptionValueKey],
-    icon: config?.icon || ""
+  const dataObj = data?.[0]
+  if (!dataObj) {
+    return null;
+  }
+  const parsedData = config?.dataConfig.map(item => ({
+    title: item?.title || "",
+    value: item?.type === "number" ? formatNumberThousandSeparatedWithoutCurrency(dataObj[item?.targetKey]?.[item?.valueKey]) : dataObj[item?.targetKey]?.[item?.valueKey],
+    description: dataObj?.[item.descriptionTargetKey]?.[item.descriptionValueKey] || "",
+    icon: item?.icon || ""
   }))
+  return parsedData
 }

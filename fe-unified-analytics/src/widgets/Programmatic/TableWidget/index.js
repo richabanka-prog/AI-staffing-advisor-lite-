@@ -17,7 +17,7 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-import { JOB_COMPENSATION_CONFIG_HOME } from "../../../constants/configs/Programmatic/JobCompensation";
+import { JOB_COMPENSATION_CONFIG_HOME } from "../../../configs/Programmatic/JobCompensation";
 
 const RIGHT_ALIGN_TYPES = ["number", "percentage", "currency"];
 

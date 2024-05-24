@@ -60,19 +60,19 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.log("data simple table widget >>>>>>", data);
-
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log("configs simple table widget", configs);
+    console.log(`configs ${configs?.title || ""} widget`, configs);
 
-    console.log("queryResponse simple table widget", queryResponse);
+    console.log(`data ${configs?.title || ""} widget >>>>>>`, data);
+
+    console.log(`queryResponse ${configs?.title || ""} widget`, queryResponse);
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in simple table widget", uiConfig);
+    console.log(`uiConfig in ${configs?.title || ""} widget`, uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

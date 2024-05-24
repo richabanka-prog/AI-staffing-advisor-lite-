@@ -40,6 +40,9 @@ server {
     
     set ${DOLLAR}fna_heimdall_endpoint http://${FNA_HEIMDALL_API_SERVICE_URL}:${FNA_HEIMDALL_API_SERVICE_PORT};
     set ${DOLLAR}fna_heimdall_endpoint_host ${FNA_HEIMDALL_API_SERVICE_URL};
+
+    set ${DOLLAR}unified_service_api_endpoint http://${UNIFIED_SERVICE_URL}:${UNIFIED_SERVICE_PORT};
+    set ${DOLLAR}unified_service_api_endpoint_host ${UNIFIED_SERVICE_URL};
     
     set ${DOLLAR}ua_api_endpoint http://${FNA_LOCATION_SERVICE_URL}:${FNA_LOCATION_SERVICE_PORT};
     set ${DOLLAR}ua_api_endpoint_host ${FNA_LOCATION_SERVICE_URL};
@@ -96,6 +99,21 @@ server {
         proxy_pass        ${DOLLAR}ua_api_endpoint;
 
         proxy_set_header   Host             ${DOLLAR}ua_api_endpoint_host;
+        proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
+        proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
+        add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
+        add_header X-Content-Type-Options "nosniff";
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        add_header Pragma "no-cache";
+    }
+
+    location /unified-service/v1 {
+        add_header "Access-Control-Allow-Credentials" "true";
+
+        resolver ${RESOLVER};
+        proxy_pass        ${DOLLAR}unified_service_api_endpoint;
+
+        proxy_set_header   Host             ${DOLLAR}unified_service_api_endpoint_host;
         proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
         proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
         add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
