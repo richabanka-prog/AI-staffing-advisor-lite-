@@ -21,7 +21,7 @@ export const getAccessToken = (payload) => {
 };
 
 export const getProductsForUser = () => {
-  return unifiedServiceClient.get("/product", {
+  return unifiedServiceClient.get("/products", {
     headers: {
       Authorization: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
