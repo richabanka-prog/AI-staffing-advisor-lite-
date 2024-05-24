@@ -129,21 +129,27 @@ function MainApp() {
   useFetchCIFFields(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
   useEffect(() => {
-    if (!!products?.length && location.pathname !== prevLocation?.pathname) {
-      const currentRoute = products.find(item => item.route === location.pathname)
+    if (!!products?.length) {
+      const currentRoute = products.find(item => location.pathname.startsWith(item.route))
       if (!!currentRoute) {
-        setCurrentProduct(currentRoute)
-        const params = Object.keys(globalFilters)
-          .filter(item => [
-            ...COMMON_GLOBAL_FILTERS,
-            ...currentRoute.globalFilters
-          ].includes(item) && !!globalFilters[item])
-          .reduce((acc, item) => ({ ...acc, [item]: globalFilters[item] }), {})
-        params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[DASHBOARD_MAP.client]?.id || ""
-        setSearchParams(params)
+        if (!currentProduct) {
+          setCurrentProduct(currentRoute)
+          return
+        }
+        if (location.pathname !== prevLocation?.pathname) {
+          setCurrentProduct(currentRoute)
+          const params = Object.keys(globalFilters)
+            .filter(item => [
+              ...COMMON_GLOBAL_FILTERS,
+              ...currentRoute.globalFilters
+            ].includes(item) && !!globalFilters[item])
+            .reduce((acc, item) => ({ ...acc, [item]: globalFilters[item] }), {})
+          params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[currentRoute.dashboardMapIdentifierKey]?.id || ""
+          setSearchParams(params)
+        }
       }
     }
-  }, [location, products, globalFilters, dashboards, prevLocation])
+  }, [location, products, globalFilters, dashboards, prevLocation, currentProduct])
 
   useEffect(() => {
     if (!!lookerAccessToken?.userName) {

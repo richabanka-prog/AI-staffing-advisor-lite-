@@ -10654,15 +10654,17 @@ export const HIERARCHY_CS = {
 export const HIERARCHY_CRM = {
   "data": [
     {
-
-      "accountId": "a983e5e5-401f-418a-ba74-d01adf0b4a4b",
-      "accountName": "Mindfield",
+      "accountId": "uber",
+      "accountName": "Uber",
       "subAccounts": [
         {
-          "subAccountId": "360d8171-5bfb-4c67-b4e2-43eb7c256587",
-          "subAccountName": "Mindfield Group",
+          "subAccountId": "18457b0e-361a-4ad5-88e3-9be503cfcc2b",
+          "subAccountName": "Uber"
         }
       ]
     }
   ],
+  "summary": {
+    "count": 1
+  }
 }

@@ -45,7 +45,7 @@ export const processHierarchyData = (hierarchyData, products) => {
     [UNIFIED_VIEW_IDENTIFIERS.productKey]: [],
   }
 
-  const [programmatic = {}, careerSite = {}] = hierarchyData
+  const [programmatic = {}, careerSite = {}, crm = {}, unifiedView = {}] = hierarchyData
 
   if (programmatic?.data?.data?.length) {
     const processedData = programmatic.data.data.map((hierarchyDataObj) => {
@@ -68,6 +68,14 @@ export const processHierarchyData = (hierarchyData, products) => {
     processed[CAREER_SITE_IDENTIFIERS.productKey] = careerSite.data.data
   }
 
+  if (crm?.data?.data?.length) {
+    processed[CRM_IDENTIFIERS.productKey] = crm.data.data
+  }
+
+  if (unifiedView?.data?.data?.length) {
+    processed[UNIFIED_VIEW_IDENTIFIERS.productKey] = unifiedView.data.data
+  }
+
   return processed
 }
 
@@ -80,7 +88,7 @@ export const getLookerFilterWithoutDashboardId = (filters) => {
 export const buildEmbedUrlParams = (params) => {
   if (!params) return null
 
-  const filters = getLookerFilteWithoutDashboardId(params)
+  const filters = getLookerFilterWithoutDashboardId(params)
   const paramsToPass = {
     ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
       clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],

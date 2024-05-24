@@ -1,25 +1,20 @@
 export const VISITORS_BY_CONFIG = {
   showTitle: true,
   title: "Visitors by",
-  colors: [
-    "#4FAD53",
-    "#C7E473",
-    "#FFCC69",
-    "#ED8C8C",
-    "#E74B4B"
-  ],
+  optionSelection: true,
+  colors: ["#7681E8", "#649EF5", "#59CEE0", "#C5E08C", "#9FA6B2"],
   labelTargetKey: "career_site_events.utm_source",
   labelValueKey: "value",
-  valueTargetKey: "career_site_events.percent_total_visitors",
+  valueTargetKey: "career_site_events.total_users",
   valueValueKey: "value",
   options: [
     {
-      "targetKey": "career_site_events.unique_user",
+      "targetKey": "career_site_events.unique_users",
       "valueKey": "value",
       "display": "Unique visitors"
     },
     {
-      "targetKey": "career_site_events.session_count",
+      "targetKey": "career_site_events.total_users",
       "valueKey": "value",
       "display": "Total visitors"
     },
@@ -42,61 +37,62 @@ export const VISITORS_BY_DATA = [
       "value": "google_jobs_apply",
       "filterable_value": "\"google_jobs_apply\""
     },
-    "career_site_events.unique_user": {
-      "value": 226
+    "career_site_events.unique_users": {
+      "value": 841
     },
     "career_site_events.total_users": {
-      "value": 309
+      "value": 1096,
+      "rendered": "1,096"
     },
     "career_site_events.new_users": {
-      "value": 226
+      "value": 760
     },
     "career_site_events.returning_users": {
-      "value": 0
+      "value": 81
     }
   },
   {
     "career_site_events.utm_source": {
       "value": "Others"
     },
-    "career_site_events.unique_user": {
-      "value": 3412,
-      "rendered": "3,412"
+    "career_site_events.unique_users": {
+      "value": 11018,
+      "rendered": "11,018"
     },
     "career_site_events.total_users": {
-      "value": 5947,
-      "rendered": "5,947"
+      "value": 19851,
+      "rendered": "19,851"
     },
     "career_site_events.new_users": {
-      "value": 3419,
-      "rendered": "3,419"
+      "value": 10925,
+      "rendered": "10,925"
     },
     "career_site_events.returning_users": {
-      "value": -7
+      "value": 93
     }
   },
   {
     "career_site_events.utm_source": {
       "value": "QR"
     },
-    "career_site_events.unique_user": {
-      "value": 100
+    "career_site_events.unique_users": {
+      "value": 356
     },
     "career_site_events.total_users": {
-      "value": 218
+      "value": 751
     },
     "career_site_events.new_users": {
-      "value": 100
+      "value": 320
     },
     "career_site_events.returning_users": {
-      "value": 0
+      "value": 36
     }
   },
   {
     "career_site_events.utm_source": {
       "value": "test"
     },
-    "career_site_events.unique_user": {
+    "career_site_events.unique_users": {
       "value": 5
     },
     "career_site_events.total_users": {

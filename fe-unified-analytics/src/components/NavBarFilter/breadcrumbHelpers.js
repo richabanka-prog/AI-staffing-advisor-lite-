@@ -92,31 +92,24 @@ const getCareerSiteBreadcrumbText = ({
 const getCRMBreadcrumbText = ({
   selection,
   filters,
-  selectedAgencyOption,
+  selectedAccountOption,
   currentEntity,
-  clientOptions,
-  campaignOptions,
-  jobGroupOptions,
+  subAccountOptions,
+  siteOptions,
 }) => {
   if (!selection) return ""
 
-  const crumbs = [selectedAgencyOption?.value || ""]
-  if (selection[LOOKER_FILTER_KEYS.CLIENT_ID]) {
-    crumbs.push(selection[LOOKER_FILTER_KEYS.CLIENT_ID])
-  } else if (currentEntity === LOOKER_FILTER_KEYS.CLIENT_ID) {
-    crumbs.push(clientOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.CLIENT_ID])?.value || "")
+  const crumbs = [selectedAccountOption?.value || ""]
+  if (selection[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) {
+    crumbs.push(selection[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID])
+  } else if (currentEntity === LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID) {
+    crumbs.push(subAccountOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID])?.value || "")
   }
 
-  if (selection[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) {
-    crumbs.push(selection[LOOKER_FILTER_KEYS.CAMPAIGN_ID])
-  } else if (currentEntity === LOOKER_FILTER_KEYS.CAMPAIGN_ID) {
-    crumbs.push(campaignOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.CAMPAIGN_ID])?.value || "")
-  }
-
-  if (selection[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
-    crumbs.push(selection[LOOKER_FILTER_KEYS.JOB_GROUP_ID])
-  } else if (currentEntity === LOOKER_FILTER_KEYS.JOB_GROUP_ID) {
-    crumbs.push(jobGroupOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.JOB_GROUP_ID])?.value || "")
+  if (selection[LOOKER_FILTER_KEYS.SITE_ID]) {
+    crumbs.push(selection[LOOKER_FILTER_KEYS.SITE_ID])
+  } else if (currentEntity === LOOKER_FILTER_KEYS.SITE_ID) {
+    crumbs.push(siteOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.SITE_ID])?.value || "")
   }
 
   return crumbs.filter(Boolean).join(" / ")
@@ -125,31 +118,24 @@ const getCRMBreadcrumbText = ({
 const getUnifiedViewBreadcrumbText = ({
   selection,
   filters,
-  selectedAgencyOption,
+  selectedAccountOption,
   currentEntity,
-  clientOptions,
-  campaignOptions,
-  jobGroupOptions,
+  subAccountOptions,
+  siteOptions,
 }) => {
   if (!selection) return ""
 
-  const crumbs = [selectedAgencyOption?.value || ""]
-  if (selection[LOOKER_FILTER_KEYS.CLIENT_ID]) {
-    crumbs.push(selection[LOOKER_FILTER_KEYS.CLIENT_ID])
-  } else if (currentEntity === LOOKER_FILTER_KEYS.CLIENT_ID) {
-    crumbs.push(clientOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.CLIENT_ID])?.value || "")
+  const crumbs = [selectedAccountOption?.value || ""]
+  if (selection[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) {
+    crumbs.push(selection[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID])
+  } else if (currentEntity === LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID) {
+    crumbs.push(subAccountOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID])?.value || "")
   }
 
-  if (selection[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) {
-    crumbs.push(selection[LOOKER_FILTER_KEYS.CAMPAIGN_ID])
-  } else if (currentEntity === LOOKER_FILTER_KEYS.CAMPAIGN_ID) {
-    crumbs.push(campaignOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.CAMPAIGN_ID])?.value || "")
-  }
-
-  if (selection[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
-    crumbs.push(selection[LOOKER_FILTER_KEYS.JOB_GROUP_ID])
-  } else if (currentEntity === LOOKER_FILTER_KEYS.JOB_GROUP_ID) {
-    crumbs.push(jobGroupOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.JOB_GROUP_ID])?.value || "")
+  if (selection[LOOKER_FILTER_KEYS.SITE_ID]) {
+    crumbs.push(selection[LOOKER_FILTER_KEYS.SITE_ID])
+  } else if (currentEntity === LOOKER_FILTER_KEYS.SITE_ID) {
+    crumbs.push(siteOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.SITE_ID])?.value || "")
   }
 
   return crumbs.filter(Boolean).join(" / ")
@@ -196,7 +182,7 @@ const getBreadCrumbText = ({
       return getCRMBreadcrumbText({
         selection,
         filters,
-        selectedAgencyOption,
+        selectedAccountOption,
         currentEntity,
         accountOptions,
         subAccountOptions,

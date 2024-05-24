@@ -15,11 +15,9 @@ import Icon from '../../../components/common/Icon';
 import Section from './Section';
 import StatWithColumnChartWidget from '../../common/StatWithColumnChartWidget';
 import SpendAndImpactWidget from '../SpendAndImpactWidget';
-
-import { BREAKDOWN_TRAFFIC_CONFIG, BREAKDOWN_TRAFFIC_DATA } from '../../../configs/CareerSite/BreakdownTraffic';
-import { BREAKDOWN_SPEND_AND_IMPACT_CONFIG } from '../../../configs/CareerSite/BreakdownSpendAndImpact';
 import PieChartWithLegendsWidget from '../../common/PiechartWithLegendsWidget';
-import { BREAKDOWN_TOP_SOURCES_CONFIG, BREAKDOWN_TOP_SOURCES_DATA } from '../../../configs/CareerSite/BreakdownTopSources';
+
+import { parseTrafficData, parseSpendAndImpactData, parseTopSourcesData } from './helpers';
 
 const INFO_TEXT = "These are lifetime metrics and will not be impact with date selected in the page"
 
@@ -29,6 +27,10 @@ const BreakdownByCampaignWidget = ({
   uiConfig
 }) => {
   const [selection, setSelection] = useState(null)
+
+  const trafficData = parseTrafficData(data, config)
+  const spendAndImpactData = parseSpendAndImpactData(data, config)
+  const topSourcesData = parseTopSourcesData(data, config)
 
   useEffect(() => {
     if (config?.options?.length) {
@@ -64,19 +66,20 @@ const BreakdownByCampaignWidget = ({
       <ContentContainer>
         <Section title="traffic" options={[{ display: "Total unique visitors" }]}>
           <StatWithColumnChartWidget
-            config={{ ...BREAKDOWN_TRAFFIC_CONFIG, showTitle: false, optionSelection: false }}
-            data={BREAKDOWN_TRAFFIC_DATA}
+            data={trafficData}
+            config={config.widgetConfigs.traffic}
           />
         </Section>
         <Section title="Spend & impact">
           <SpendAndImpactWidget
-            config={{ ...BREAKDOWN_SPEND_AND_IMPACT_CONFIG, showTitle: false, optionSelection: false }}
+            data={spendAndImpactData}
+            config={config.widgetConfigs.spendAndImpact}
           />
         </Section>
         <Section title="Top source(By conversion)">
           <PieChartWithLegendsWidget
-            data={BREAKDOWN_TOP_SOURCES_DATA}
-            config={{ ...BREAKDOWN_TOP_SOURCES_CONFIG, showTitle: false, optionSelection: false }}
+            data={topSourcesData}
+            config={config.widgetConfigs.topSources}
           />
         </Section>
       </ContentContainer>

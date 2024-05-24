@@ -27,7 +27,7 @@ import {
 import { parseFilterExpressions } from "../../utils/helpers";
 import {
   buildFilterDataPayload,
-  getLookerFilteWithoutDashboardId,
+  getLookerFilterWithoutDashboardId,
 } from "./helpers";
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
@@ -122,7 +122,7 @@ const ViewMore = ({
         {}
       );
       const initFilters = {
-        ...getLookerFilteWithoutDashboardId(globalFilters),
+        ...getLookerFilterWithoutDashboardId(globalFilters),
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: viewMoreDbId,
         ...combined,
         pixelConfig: JSON.stringify({

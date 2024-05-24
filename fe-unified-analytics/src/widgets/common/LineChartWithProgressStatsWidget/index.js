@@ -8,11 +8,13 @@ import {
   ChartScoreContainer,
   LabelText,
   ScoreText,
+  EmptyContainer
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import Chart from "../../../components/common/Chart";
-import ProgressBarList from "../ProgressBarList";
+import ProgressBarList from "../../../components/common/ProgressBarList";
+import EmptyText from "../../../components/common/EmptyText";
 
 import { constructChart, getScore, getProgressBarStats } from "./helpers";
 
@@ -30,16 +32,27 @@ const LineChartWithProgressStatsWidget = ({ data, config, uiConfig }) => {
       <Header>
         {config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      <ContentContainer>
-        <ChartContainer>
-          <ChartScoreContainer>
-            <ScoreText>{score.value}</ScoreText>
-            <LabelText>{score.label}</LabelText>
-          </ChartScoreContainer>
-          <Chart options={chartOptions} />
-        </ChartContainer>
-        <ProgressBarList data={progressBarStats} />
-      </ContentContainer>
+      {
+        (!!chartOptions || !!progressBarStats?.length || !!score) && (
+          <ContentContainer>
+            <ChartContainer>
+              <ChartScoreContainer>
+                <ScoreText>{score.value}</ScoreText>
+                <LabelText>{score.label}</LabelText>
+              </ChartScoreContainer>
+              <Chart options={chartOptions} />
+            </ChartContainer>
+            <ProgressBarList data={progressBarStats} />
+          </ContentContainer>
+        )
+      }
+      {
+        (!chartOptions && !progressBarStats?.length && !score) && (
+          <EmptyContainer>
+            <EmptyText text="No data available" />
+          </EmptyContainer>
+        )
+      }
     </LineChartWithProgressStatsWidgetContainer>
   );
 };

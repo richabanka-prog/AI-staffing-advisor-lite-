@@ -2,8 +2,7 @@ import styled from "styled-components";
 
 export const LineChartWithProgressStatsWidgetContainer = styled.div`
   padding: 1.5rem;
-  background: #ffffff;
-  border-radius: 0.5rem;
+  background: #FFFFFF;
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -38,4 +37,12 @@ export const ScoreText = styled.h3`
   color: #374151;
   font-weight: 700;
   font-size: 1.5rem;
+`
+export const EmptyContainer = styled.div`
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `;

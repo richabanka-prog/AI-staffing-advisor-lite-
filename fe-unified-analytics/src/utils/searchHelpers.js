@@ -146,11 +146,111 @@ const searchCareerSites = (hierarchy, filters) => {
 }
 
 const searchCRM = (hierarchy, filters) => {
-  return []
+  let {
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+    [LOOKER_FILTER_KEYS.SITE_ID]: siteId = "",
+  } = filters || {};
+  if (!!accountId && !!hierarchy) {
+    for (const account of hierarchy) {
+      if (!!accountId && account.accountId !== accountId) continue;
+      if (!subAccountId) {
+        return {
+          id: {
+            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.accountId,
+          },
+          name: {
+            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.accountName,
+          },
+        };
+      }
+      for (const subAccount of account.subAccounts) {
+        if (!!subAccountId && subAccount.subAccountId !== subAccountId) continue;
+        if (!siteId) {
+          return {
+            id: {
+              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.accountId,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.subAccountId,
+            },
+            name: {
+              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.accountName,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.subAccountName,
+            },
+          };
+        }
+        for (const site of subAccount.sites) {
+          if (!!siteId && site.id !== siteId) continue
+          return {
+            id: {
+              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.accountId,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.subAccountId,
+              [LOOKER_FILTER_KEYS.SITE_ID]: site.id,
+            },
+            name: {
+              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.accountName,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.subAccountName,
+              [LOOKER_FILTER_KEYS.SITE_ID]: site.name,
+            },
+          };
+        }
+      }
+    }
+  }
+  return null;
 }
 
 const searchUnifiedView = (hierarchy, filters) => {
-  return []
+  let {
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+    [LOOKER_FILTER_KEYS.SITE_ID]: siteId = "",
+  } = filters || {};
+  if (!!accountId && !!hierarchy) {
+    for (const account of hierarchy) {
+      if (!!accountId && account.accountId !== accountId) continue;
+      if (!subAccountId) {
+        return {
+          id: {
+            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.accountId,
+          },
+          name: {
+            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.accountName,
+          },
+        };
+      }
+      for (const subAccount of account.subAccounts) {
+        if (!!subAccountId && subAccount.subAccountId !== subAccountId) continue;
+        if (!siteId) {
+          return {
+            id: {
+              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.accountId,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.subAccountId,
+            },
+            name: {
+              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.accountName,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.subAccountName,
+            },
+          };
+        }
+        for (const site of subAccount.sites) {
+          if (!!siteId && site.id !== siteId) continue
+          return {
+            id: {
+              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.accountId,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.subAccountId,
+              [LOOKER_FILTER_KEYS.SITE_ID]: site.id,
+            },
+            name: {
+              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.accountName,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.subAccountName,
+              [LOOKER_FILTER_KEYS.SITE_ID]: site.name,
+            },
+          };
+        }
+      }
+    }
+  }
+  return null;
 }
 
 export const searchHierarchyData = (hierarchy, filters, product = PROGRAMMATIC_IDENTIFIERS) => {

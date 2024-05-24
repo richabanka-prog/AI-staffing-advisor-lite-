@@ -49,7 +49,7 @@ import { BREAKDOWN_SPEND_AND_IMPACT_CONFIG } from '../../configs/CareerSite/Brea
 import { BREAKDOWN_TOP_SOURCES_CONFIG, BREAKDOWN_TOP_SOURCES_DATA } from '../../configs/CareerSite/BreakdownTopSources';
 import { useGlobalDataStore } from '../../stores/global';
 import BreakdownByCampaignWidget from '../../widgets/CareerSite/BreakdownByCampaignWidget';
-import { BREAKDOWN_BY_CAMPAIGN_CONFIG } from '../../configs/CareerSite/BreakdownByCampaign';
+import { BREAKDOWN_BY_CAMPAIGN_CONFIG, BREAKDOWN_BY_CAMPAIGN_DATA } from '../../configs/CareerSite/BreakdownByCampaign';
 
 
 const CareerSite = ({
@@ -101,12 +101,8 @@ const CareerSite = ({
   return (
     <CareerSiteContainer>
       <Subheader
-        // name={username}
         selectedDate={selectedDate}
-        // hierarchyData={hierarchyData}
-        // dashboards={dashboards}
         viewMode={viewMode}
-        // views={views}
         onDateChange={onDateChange}
         datePickerDisabled={isDbLoading}
       />
@@ -136,10 +132,10 @@ const CareerSite = ({
           />
         </div>
         <div style={{ display: "flex", gap: "1rem" }}>
-          {/* <PieChartWithLegendsWidget
+          <PieChartWithLegendsWidget
             data={VISITORS_BY_DATA}
             config={VISITORS_BY_CONFIG}
-          /> */}
+          />
           <TimeDistributionWidget
             data={TIME_DISTRIBUTION_DATA}
             config={TIME_DISTRIBUTION_CONFIG}
@@ -198,6 +194,7 @@ const CareerSite = ({
         </div> */}
           <BreakdownByCampaignWidget
             config={BREAKDOWN_BY_CAMPAIGN_CONFIG}
+            data={BREAKDOWN_BY_CAMPAIGN_DATA}
           />
         </div>
         <TableWidget

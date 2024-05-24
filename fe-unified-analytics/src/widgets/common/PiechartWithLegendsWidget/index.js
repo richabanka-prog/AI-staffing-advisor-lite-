@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import {
   PieChartWithLegendsWidgetContainer,
@@ -9,11 +9,11 @@ import {
   Legend,
   Marker,
   Label,
+  EmptyContainer
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import Chart from "../../../components/common/Chart";
-import EmptyText from "../../../components/common/EmptyText";
 import EmptyText from "../../../components/common/EmptyText";
 import Dropdown from "../../../components/common/Dropdown";
 
@@ -26,7 +26,7 @@ const PieChartWithLegendsWidget = ({
   filters,
   onTriggerLocalFilter,
 }) => {
-  const [selectedDropdownValue, setSelectedDropdownValue] = useState(null);
+  const [selection, setSelection] = useState(null);
 
   const chartOptions = useMemo(() => {
     const parsedData = parseData(data, config);
@@ -42,51 +42,56 @@ const PieChartWithLegendsWidget = ({
       });
     }
   };
+  useEffect(() => {
+    if (!!config?.options?.length) {
+      setSelection(sel => sel || config.options[0]);
+    }
+  }, [config?.options]);
 
   return (
     <PieChartWithLegendsWidgetContainer>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {!!config?.optionSelection && (
-          <Dropdown
-            options={config?.options || []}
-            idKey="name"
-            valueKey="name"
-            selected={selectedDropdownValue}
-            onChange={handleDropdownUpdate}
-            customOptionsContainerStyle={{ width: "100%" }}
-          />
-        )}
+        {
+          (!!config?.optionSelection && !!config?.options?.length) && (
+            <Dropdown
+              options={config?.options}
+              idKey="display"
+              valueKey="display"
+              selected={selection}
+              onChange={handleDropdownUpdate}
+              customOptionsContainerStyle={{ width: "100%" }}
+            />
+          )
+        }
       </Header>
-      {!!chartOptions && !!data.length ? (
-        <ContentContainer screenWidth={uiConfig?.width}>
-          <ChartContainer>
-            <Chart options={chartOptions?.options} />
-          </ChartContainer>
-          <LegendsContainer>
-            {chartOptions?.legends &&
-              chartOptions.legends.map((legend, index) => (
-                <Legend key={index}>
-                  <Marker color={legend.color} />
-                  <Label>{legend.label}</Label>
-                </Legend>
-              ))}
-          </LegendsContainer>
-        </ContentContainer>
-      ) : (
-        <EmptyText
-          text="No data available"
-          style={{
-            color: "var(--Plain-Gray-400, #9FA6B2)",
-            textAlign: "center",
-            fontSize: "0.9rem",
-            fontWeight: 500,
-            position: "absolute",
-            top: "50%",
-            width: "-webkit-fill-available",
-          }}
-        />
-      )}
+      {
+        (!!chartOptions && !!data.length) && (
+          <ContentContainer screenWidth={uiConfig?.width}>
+            <ChartContainer>
+              <Chart options={chartOptions?.options} />
+            </ChartContainer>
+            <LegendsContainer>
+              {
+                chartOptions?.legends &&
+                chartOptions.legends.map((legend) => (
+                  <Legend key={legend.label}>
+                    <Marker color={legend.color} />
+                    <Label>{legend.label}</Label>
+                  </Legend>
+                ))
+              }
+            </LegendsContainer>
+          </ContentContainer>
+        )
+      }
+      {
+        !data.length && (
+          <EmptyContainer>
+            <EmptyText text="No data available" />
+          </EmptyContainer>
+        )
+      }
     </PieChartWithLegendsWidgetContainer>
   );
 };

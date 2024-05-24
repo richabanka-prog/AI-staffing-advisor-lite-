@@ -14,8 +14,6 @@ import Icon from '../../common/Icon';
 
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
 import useOnClickOutside from '../../../utils/useOnClickOutside';
-import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
-import { CAREER_SITE_ROUTE } from '../../../constants/AppRoutes';
 
 const ProductSelection = () => {
   const { dashboards, products } = useGlobalDataStore(useShallow((state) => ({
@@ -24,7 +22,6 @@ const ProductSelection = () => {
   })))
 
   const {
-    globalFilters,
     currentProduct, setCurrentProduct
   } = useGlobalFiltersStore()
 
@@ -34,17 +31,12 @@ const ProductSelection = () => {
   const dropdownRef = useRef(null)
 
   const handleProductSelect = (opt) => {
-    const { route, dashboardKey } = DASHBOARD_MAP[opt.dashboardMapIdentifierKey]
-    const dashboardId = dashboards?.[dashboardKey]?.id
-    if (!!route) {
-      const params = {
-        ...Object.fromEntries([...searchParams]),
-        // [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId
-      }
+    if (!!opt?.route) {
+      const params = Object.fromEntries([...searchParams])
       setCurrentProduct(opt)
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       navigate({
-        pathname: route,
+        pathname: opt.route,
         search: urlSearchParams,
       });
       toggleDropdown(false)

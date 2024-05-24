@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -68,6 +69,8 @@ const dropdownFormatter = (key, selectedOptionLabel) => (
 );
 
 const MarketInsights = () => {
+  let [searchParams, setSearchParams] = useSearchParams();
+
   const { dashboards, embedUrl } = useGlobalDataStore(useShallow((state) => ({
     dashboards: state.dashboards,
     embedUrl: state.embedUrl,

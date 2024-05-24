@@ -22,31 +22,23 @@ const HorizontalBreakupWidget = ({ data, config, uiConfig }) => {
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
       {
-        !!data?.length ? (
-          <HorizontalBreakupChart
-            breakup={hiringDifficultyScoreBreakup}
-            colors={config.colors}
-            legends={config.legends}
-            scale={config.scale}
-            showCard={true}
-          />
-        ) : (
-          <EmptyText
-            text="No data available"
-            style={{
-              color: "var(--Plain-Gray-400, #9FA6B2)",
-              textAlign: "center",
-              fontSize: "0.9rem",
-              fontWeight: 500,
-              position: "absolute",
-              top: "50%",
-              width: "-webkit-fill-available",
-            }}
-          />
+        !!data?.length && (
+          <>
+            <HorizontalBreakupChart
+              breakup={hiringDifficultyScoreBreakup}
+              colors={config.colors}
+              legends={config.legends}
+              scale={config.scale}
+              showCard={true}
+            />
+            {
+              !!description && <Description>{description}</Description>
+            }
+          </>
         )
       }
       {
-        (!!data?.length && !!description) && <Description>{description}</Description>
+        !data?.length && <EmptyText text="No data available" />
       }
     </HorizontalBreakupWidgetContainer>
   );

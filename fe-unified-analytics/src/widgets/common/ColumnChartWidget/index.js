@@ -4,10 +4,12 @@ import {
   ColumnChartWidgetContainer,
   Header,
   ChartContainer,
+  EmptyContainer
 } from './styles';
 
 import Title from '../../../components/common/Title';
 import Chart from '../../../components/common/Chart';
+import EmptyText from '../../../components/common/EmptyText';
 
 import { constructChartOptions } from './helpers';
 import Dropdown from '../../../components/common/Dropdown';
@@ -49,9 +51,20 @@ const ColumnChartWidget = ({
           )
         }
       </Header>
-      <ChartContainer>
-        <Chart options={chartOptions} />
-      </ChartContainer>
+      {
+        !!chartOptions && (
+          <ChartContainer>
+            <Chart options={chartOptions} />
+          </ChartContainer>
+        )
+      }
+      {
+        !chartOptions && (
+          <EmptyContainer>
+            <EmptyText text="No data available" />
+          </EmptyContainer>
+        )
+      }
     </ColumnChartWidgetContainer>
   );
 }

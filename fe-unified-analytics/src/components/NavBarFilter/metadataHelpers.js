@@ -190,8 +190,83 @@ const getCareerSiteMetadata = ({
   }
 }
 
-const getCRMMetadata = () => {
-
+const getCRMMetadata = ({
+  accountOptions,
+  subAccountOptions,
+  siteOptions,
+  setNavFilters,
+  setSearchValue,
+  setCurrentEntity,
+  navFilters
+}) => {
+  return {
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: {
+      title: DROPDOWN_ENTITY.ACCOUNTS,
+      count: accountOptions?.length || 0,
+      options: accountOptions,
+      selected: navFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      onSelect: (opt) => {
+        setNavFilters({
+          [LOOKER_FILTER_KEYS.ACCOUNT_ID]: opt,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+          [LOOKER_FILTER_KEYS.SITE_ID]: ""
+        })
+        setSearchValue("")
+        if (!!opt) {
+          setCurrentEntity(LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID)
+        }
+      }
+    },
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: {
+      title: DROPDOWN_ENTITY.SUB_ACCOUNTS,
+      count: subAccountOptions?.length || 0,
+      options: subAccountOptions,
+      selected: navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+      back: LOOKER_FILTER_KEYS.ACCOUNT_ID,
+      onSelect: (opt) => {
+        setNavFilters(nf => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: opt,
+          [LOOKER_FILTER_KEYS.SITE_ID]: ""
+        }))
+        setSearchValue("")
+        if (!!opt) {
+          setCurrentEntity(LOOKER_FILTER_KEYS.SITE_ID)
+        }
+      },
+      onBack: () => {
+        setSearchValue("")
+        setCurrentEntity(ce => this[ce].back)
+        setNavFilters(nf => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+          [LOOKER_FILTER_KEYS.SITE_ID]: ""
+        }))
+      }
+    },
+    [LOOKER_FILTER_KEYS.SITE_ID]: {
+      title: DROPDOWN_ENTITY.SITES,
+      count: siteOptions?.length || 0,
+      options: siteOptions,
+      selected: navFilters[LOOKER_FILTER_KEYS.SITE_ID],
+      back: LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+      onSelect: (opt) => {
+        setNavFilters(nf => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.SITE_ID]: opt
+        }))
+        setSearchValue("")
+      },
+      onBack: () => {
+        setSearchValue("")
+        setCurrentEntity(ce => this[ce].back)
+        setNavFilters(nf => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.SITE_ID]: ""
+        }))
+      }
+    }
+  }
 }
 
 const getUnifiedViewMetadata = () => {
@@ -237,7 +312,15 @@ export const getProductMetadata = ({
         navFilters
       })
     case CRM_IDENTIFIERS.productKey:
-      return getCRMMetadata()
+      return getCRMMetadata({
+        accountOptions,
+        subAccountOptions,
+        siteOptions,
+        setNavFilters,
+        setSearchValue,
+        setCurrentEntity,
+        navFilters
+      })
     case UNIFIED_VIEW_IDENTIFIERS.productKey:
       return getUnifiedViewMetadata()
     default:

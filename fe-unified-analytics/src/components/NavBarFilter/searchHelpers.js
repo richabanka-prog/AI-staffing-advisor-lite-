@@ -101,7 +101,42 @@ const searchCareerSites = (hierarchyData, searchValue) => {
 }
 
 const searchCRM = (hierarchyData, searchValue) => {
-  return []
+  let results = []
+  const accounts = hierarchyData?.filter(item => item.accountName.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))
+  if (!!accounts?.length) {
+    results = [...results, ...accounts.map(item => ({
+      name: item.accountName, value: new URLSearchParams({ [LOOKER_FILTER_KEYS.ACCOUNT_ID]: item.accountId }).toString()
+    }))]
+  }
+
+  for (const account of hierarchyData) {
+    const subAccounts = account.subAccounts
+    if (!!subAccounts?.length) {
+      for (const subAccount of subAccounts) {
+        if (subAccount.subAccountName.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
+          const filters = {
+            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.accountId,
+            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.subAccountId,
+          }
+          results.push({ name: subAccount.subAccountName, value: new URLSearchParams(filters).toString() })
+        }
+        const sites = subAccount.sites
+        if (!!sites?.length) {
+          for (const site of sites) {
+            if (site.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
+              const filters = {
+                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.accountId,
+                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.subAccountId,
+                [LOOKER_FILTER_KEYS.SITE_ID]: site.id
+              }
+              results.push({ name: site.name, value: new URLSearchParams(filters).toString() })
+            }
+          }
+        }
+      }
+    }
+  }
+  return results
 }
 
 const searchUnifiedView = (hierarchyData, searchValue) => {

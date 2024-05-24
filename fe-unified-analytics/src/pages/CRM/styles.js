@@ -11,6 +11,5 @@ export const CRMContainer = styled.div`
 
   ${SubheaderContainer} & {
     padding: 1rem 0 1.5rem 0 !important;
-    background-color: red;
   }
 `;

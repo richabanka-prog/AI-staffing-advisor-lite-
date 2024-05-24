@@ -29,7 +29,7 @@ export const getScore = (data, config) => {
 
   const lastObj = data.at(-1)
   return {
-    value: lastObj[config.scoreTargetKey][config.scoreValueKey],
+    value: formatNumberThousandSeparatedWithoutCurrency(lastObj[config.scoreTargetKey][config.scoreValueKey]),
     label: config.scoreLabel
   }
 }
@@ -39,7 +39,7 @@ export const getProgressBarStats = (data, config) => {
 
   if (!config?.statsConfig?.length) return []
 
-  const lastObj = data.at(0)
+  const lastObj = data.at(-1)
 
   return config.statsConfig.map(item => ({
     name: item.label,

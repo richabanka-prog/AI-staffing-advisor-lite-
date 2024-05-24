@@ -48,7 +48,7 @@ export const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
 export const LOOKER_FILTER_KEYS = {
   ACCOUNT_ID: "accountId",
   SUB_ACCOUNT_ID: "subAccountId",
-  SITE_ID: "siteId",
+  SITE_ID: "websiteId",
   AGENCY_ID: "agencyId",
   CLIENT_ID: "clientId",
   CAMPAIGN_ID: "campaignId",
@@ -425,7 +425,7 @@ export const DASHBOARD_MAP = {
     dashboardKey: "crm",
     route: CRM_ROUTE
   },
-  unifedView: {
+  unifiedView: {
     dashboardKey: "unifiedView",
     route: UNIFIED_VIEW_ROUTE
   }

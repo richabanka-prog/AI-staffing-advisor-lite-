@@ -1,4 +1,4 @@
-import { REFRESH_TOKEN_LS_KEY, ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY, PROGRAMMATIC_IDENTIFIERS } from "../constants/AppConstants";
+import { REFRESH_TOKEN_LS_KEY, ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY, PROGRAMMATIC_IDENTIFIERS, CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS } from "../constants/AppConstants";
 import {
   userClient,
   unifiedAnalyticsClient,
@@ -12,7 +12,7 @@ import {
 } from "../helpers/axiosClient";
 import { getItemFromLocalStorage } from "../helpers/commonHelper";
 
-import { HIERARCHY_CS, HIERARCHY_PROGRAMMATIC } from "./sample"
+import { HIERARCHY_CRM, HIERARCHY_CS, HIERARCHY_PROGRAMMATIC } from "./sample"
 
 export const getAccessToken = (payload) => {
   return userClient.post("/account/token", payload, {
@@ -31,7 +31,9 @@ export const getProductsForUser = () => {
   return Promise.resolve({
     data: [
       "PROGRAMMATIC",
-      "CS"
+      "CS",
+      "CRM",
+      "UNIFIEDVIEW"
     ]
   })
 };
@@ -64,6 +66,14 @@ export const getLookerEmbeddedURL = (productId, params) => {
       "showMarketInsights": true,
       "exchangeVisibility": "N/A",
       "dashboards": {
+        "careerSite": {
+          "name": "careerSite",
+          "id": "career-site::career_site"
+        },
+        "crm": {
+          "name": "crm",
+          "id": "crm::crm"
+        },
         "publisherAnalysis": {
           "name": "publisherAnalysis",
           "id": "ui_client_dashboard_pre_prod::view_more_publisher_analysis"
@@ -135,6 +145,12 @@ export const getHierarchyData = (productId) => {
     //   },
     // });
     return Promise.resolve(HIERARCHY_PROGRAMMATIC)
+  }
+  if (productId === CAREER_SITE_IDENTIFIERS.apiIdentifierKey) {
+    return Promise.resolve(HIERARCHY_CS)
+  }
+  if (productId === CRM_IDENTIFIERS.apiIdentifierKey) {
+    return Promise.resolve(HIERARCHY_CRM)
   }
   return Promise.resolve(HIERARCHY_CS)
   // return unifiedServiceClient.get(`/${productId}/hierarchy`, {
