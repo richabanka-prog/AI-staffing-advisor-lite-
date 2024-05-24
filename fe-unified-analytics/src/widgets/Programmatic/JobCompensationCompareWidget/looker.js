@@ -4,7 +4,7 @@ import JobCompensationCompareWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
-import { JOB_COMPENSATION_VIEW_MORE_CONFIG } from "../../../constants/configs/Programmatic/JobCompensation";
+import { JOB_COMPENSATION_VIEW_MORE_CONFIG } from "../../../configs/Programmatic/JobCompensation";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting

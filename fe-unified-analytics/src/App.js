@@ -9,12 +9,14 @@ import MainApp from "./components/MainApp";
 import AuthenticatedRoute from "./components/common/AuthenticatedRoute";
 import PageNotFound from "./pages/PageNotFound";
 
+import { getItemFromLocalStorage } from "./helpers/commonHelper";
+import { ACCESS_TOKEN_LS_KEY } from "./constants/AppConstants";
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       enabled:
-        !!localStorage.getItem("accessToken") &&
-        !!localStorage.getItem("lookerAccessToken"),
+        !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
   },
 });

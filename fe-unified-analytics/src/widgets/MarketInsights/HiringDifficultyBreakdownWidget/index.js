@@ -27,22 +27,22 @@ const HiringDifficultyBreakdownWidget = ({ data, config, uiConfig }) => {
                 screenWidth={uiConfig?.width}
                 icon={
                   item[config.hiringDifficultyBreakdownIconTargetKey][
-                    config.valueKey
+                  config.valueKey
                   ]
                 }
                 title={
                   item[config.hiringDifficultyBreakdownTitleTargetKey][
-                    config.valueKey
+                  config.valueKey
                   ]
                 }
                 value={
                   item[config.hiringDifficultyBreakdownValueTargetKey][
-                    config.valueKey
+                  config.valueKey
                   ]
                 }
                 description={
                   item[config.hiringDifficultyBreakdownDescriptionTargetKey][
-                    config.valueKey
+                  config.valueKey
                   ]
                 }
                 key={index}
