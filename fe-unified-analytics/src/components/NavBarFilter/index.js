@@ -384,7 +384,6 @@ const NavBarFilter = ({
             metadata={Object.values(filtersMetadata || {})}
             onSubmit={() => handleSubmitAndCancel(toggleWebFilter, "submit")}
             onClose={() => toggleWebFilter(false)}
-            // hierarchyData={hierarchy}
             searchValue={searchValue}
             onSearchTextChange={(val) => {
               setSearchValue(val)
@@ -394,7 +393,6 @@ const NavBarFilter = ({
             }}
             searchResults={searchResults}
             currentLevel={currentLevel}
-            // views={views}
             loadingStates={{ ...loadingStates, get: isSearching }}
             onFilterChange={(opt, payload) => {
               if (opt === "select") {

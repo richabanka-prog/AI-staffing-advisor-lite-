@@ -19,8 +19,9 @@ export const ContentContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
 `
-export const Title = styled.h3`
-  color: #161E2E;
-  font-size: 1.2rem;
-  font-weight: 600;
-`
+export const EmptyContainer = styled.div`
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;

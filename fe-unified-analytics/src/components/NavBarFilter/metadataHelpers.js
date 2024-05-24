@@ -209,7 +209,6 @@ const getCRMMetadata = ({
         setNavFilters({
           [LOOKER_FILTER_KEYS.ACCOUNT_ID]: opt,
           [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-          [LOOKER_FILTER_KEYS.SITE_ID]: ""
         })
         setSearchValue("")
         if (!!opt) {
@@ -227,11 +226,10 @@ const getCRMMetadata = ({
         setNavFilters(nf => ({
           ...nf,
           [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: opt,
-          [LOOKER_FILTER_KEYS.SITE_ID]: ""
         }))
         setSearchValue("")
         if (!!opt) {
-          setCurrentEntity(LOOKER_FILTER_KEYS.SITE_ID)
+          setCurrentEntity(LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID)
         }
       },
       onBack: () => {
@@ -240,32 +238,9 @@ const getCRMMetadata = ({
         setNavFilters(nf => ({
           ...nf,
           [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-          [LOOKER_FILTER_KEYS.SITE_ID]: ""
         }))
       }
     },
-    [LOOKER_FILTER_KEYS.SITE_ID]: {
-      title: DROPDOWN_ENTITY.SITES,
-      count: siteOptions?.length || 0,
-      options: siteOptions,
-      selected: navFilters[LOOKER_FILTER_KEYS.SITE_ID],
-      back: LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-      onSelect: (opt) => {
-        setNavFilters(nf => ({
-          ...nf,
-          [LOOKER_FILTER_KEYS.SITE_ID]: opt
-        }))
-        setSearchValue("")
-      },
-      onBack: () => {
-        setSearchValue("")
-        setCurrentEntity(ce => this[ce].back)
-        setNavFilters(nf => ({
-          ...nf,
-          [LOOKER_FILTER_KEYS.SITE_ID]: ""
-        }))
-      }
-    }
   }
 }
 

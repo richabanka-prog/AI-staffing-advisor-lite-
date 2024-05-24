@@ -30,7 +30,7 @@ import { REPORTS_TABS } from '../../../constants/ReportsConstants';
 import { DROPDOWN_ENTITY } from '../helpers';
 import useOnClickOutside from '../../../utils/useOnClickOutside';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
-import { PRODUCTS_MAP, PROGRAMMATIC_IDENTIFIERS } from '../../../constants/AppConstants';
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, PRODUCTS_MAP, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from '../../../constants/AppConstants';
 
 const VIEW_TYPES = [
   { name: "All" },
@@ -44,9 +44,7 @@ const VIEW_TABS = [
 
 const NavbarFilterDropdown = ({
   metadata,
-  // views = [],
   searchResults = [],
-  // hierarchyData,
   loadingStates,
   searchValue,
   onSearchTextChange,
@@ -100,7 +98,15 @@ const NavbarFilterDropdown = ({
     onClose()
   });
 
-  const dropdownType = currentProduct?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey ? "large" : "small"
+  const dropdownType = (() => {
+    switch (currentProduct?.productKey) {
+      case PROGRAMMATIC_IDENTIFIERS.productKey: return "large"
+      case CAREER_SITE_IDENTIFIERS.productKey: return "medium"
+      case CRM_IDENTIFIERS.productKey: return "small"
+      case UNIFIED_VIEW_IDENTIFIERS.productKey: return "medium"
+      default: return "large"
+    }
+  })()
 
   return (
     <NavbarFilterDropdownContainer ref={navbarRef} type={dropdownType}>

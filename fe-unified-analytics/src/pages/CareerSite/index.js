@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
+  parse,
   startOfWeek,
   startOfMonth,
   endOfMonth,
@@ -10,13 +11,15 @@ import { useShallow } from 'zustand/react/shallow';
 
 import {
   CareerSiteContainer,
-  Title,
-  ContentContainer
+  ContentContainer,
+  EmptyContainer
 } from "./styles"
 
 import Subheader from '../../components/Subheader';
+import EmbeddedDashboard from '../../components/EmbeddedDashboard';
+import Loader from '../../components/common/Loader';
 
-import { DATE_OPTIONS } from '../../constants/AppConstants';
+import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
 import { formatDate } from '../../utils/dateHelpers';
 
 import HorizontalBreakupWidget from '../../widgets/common/HorizontalBreakupWidget';
@@ -47,27 +50,24 @@ import { CONVERSION_FUNNEL_CONFIG, CONVERSION_FUNNEL_DATA } from '../../configs/
 import { BREAKDOWN_TRAFFIC_DATA } from '../../configs/CareerSite/BreakdownTraffic';
 import { BREAKDOWN_SPEND_AND_IMPACT_CONFIG } from '../../configs/CareerSite/BreakdownSpendAndImpact';
 import { BREAKDOWN_TOP_SOURCES_CONFIG, BREAKDOWN_TOP_SOURCES_DATA } from '../../configs/CareerSite/BreakdownTopSources';
-import { useGlobalDataStore } from '../../stores/global';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 import BreakdownByCampaignWidget from '../../widgets/CareerSite/BreakdownByCampaignWidget';
 import { BREAKDOWN_BY_CAMPAIGN_CONFIG, BREAKDOWN_BY_CAMPAIGN_DATA } from '../../configs/CareerSite/BreakdownByCampaign';
 
 
 const CareerSite = ({
-  // username,
-  // hierarchyData,
+  localWidgetFilters,
   viewMode,
-  views,
-  // dashboards,
   isDbLoading = false
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
-  const {
-    hierarchy,
-    dashboards
-  } = useGlobalDataStore(useShallow((state) => ({
-    dashboards: state.dashboards,
-    hierarchy: state.hierarchy,
+  const { embedUrl } = useGlobalDataStore(useShallow((state) => ({
+    embedUrl: state.embedUrl,
+  })))
+
+  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters,
   })))
 
   const [selectedDate, setSelectedDate] = useState(null);
@@ -98,6 +98,23 @@ const CareerSite = ({
       dateProjectedSpend: toEndDate,
     });
   };
+
+  useEffect(() => {
+    if (!!globalFilters) {
+      const {
+        [LOOKER_FILTER_KEYS.DATE]: date,
+      } = globalFilters;
+      if (date) {
+        const [d1, d2] = date.split(" to ");
+        const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
+        const end = parse(d2?.split(" ")[0], "yyyy-MM-dd", new Date());
+        setSelectedDate([start, end]);
+      } else {
+        setSelectedDate(null);
+      }
+    }
+  }, [globalFilters]);
+
   return (
     <CareerSiteContainer>
       <Subheader
@@ -201,6 +218,22 @@ const CareerSite = ({
           data={PAGE_WISE_METRICS_DATA}
           config={PAGE_WISE_METRICS_CONFIG}
         />
+        {
+          !!embedUrl && (
+            <EmbeddedDashboard
+              embedURL={embedUrl}
+              lookerFilter={globalFilters}
+              localWidgetFilters={localWidgetFilters}
+            />
+          )
+        }
+        {
+          !embedUrl && (
+            <EmptyContainer>
+              <Loader size="medium" />
+            </EmptyContainer>
+          )
+        }
       </ContentContainer>
     </CareerSiteContainer>
   );
