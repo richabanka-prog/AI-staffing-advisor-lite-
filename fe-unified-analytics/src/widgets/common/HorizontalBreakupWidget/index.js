@@ -1,6 +1,12 @@
 import React from "react";
 
-import { HorizontalBreakupWidgetContainer, Header, Description } from "./styles";
+import {
+  HorizontalBreakupWidgetContainer,
+  Header,
+  Description,
+  ContentContainer,
+  EmptyContainer,
+} from "./styles";
 
 import Title from "../../../components/common/Title";
 import HorizontalBreakupChart from "../../../components/common/HorizontalBreakupChart";
@@ -21,24 +27,30 @@ const HorizontalBreakupWidget = ({ data, config, uiConfig }) => {
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
+      <ContentContainer>
+        {
+          !!data?.length && (
+            <>
+              <HorizontalBreakupChart
+                breakup={hiringDifficultyScoreBreakup}
+                colors={config.colors}
+                legends={config.legends}
+                scale={config.scale}
+                showCard={true}
+              />
+              {
+                !!description && <Description>{description}</Description>
+              }
+            </>
+          )
+        }
+      </ContentContainer>
       {
-        !!data?.length && (
-          <>
-            <HorizontalBreakupChart
-              breakup={hiringDifficultyScoreBreakup}
-              colors={config.colors}
-              legends={config.legends}
-              scale={config.scale}
-              showCard={true}
-            />
-            {
-              !!description && <Description>{description}</Description>
-            }
-          </>
+        !data?.length && (
+          <EmptyContainer>
+            <EmptyText text="No data available" />
+          </EmptyContainer>
         )
-      }
-      {
-        !data?.length && <EmptyText text="No data available" />
       }
     </HorizontalBreakupWidgetContainer>
   );

@@ -41,8 +41,8 @@ server {
     set ${DOLLAR}fna_heimdall_endpoint http://${FNA_HEIMDALL_API_SERVICE_URL}:${FNA_HEIMDALL_API_SERVICE_PORT};
     set ${DOLLAR}fna_heimdall_endpoint_host ${FNA_HEIMDALL_API_SERVICE_URL};
 
-    set ${DOLLAR}unified_service_api_endpoint http://${FNA_LOCATION_SERVICE_URL}:${FNA_LOCATION_SERVICE_PORT};
-    set ${DOLLAR}unified_service_api_endpoint_host ${FNA_LOCATION_SERVICE_URL};
+    set ${DOLLAR}unified_service_api_endpoint http://${UNIFIED_SERVICE_URL}:${UNIFIED_SERVICE_PORT};
+    set ${DOLLAR}unified_service_api_endpoint_host ${UNIFIED_SERVICE_URL};
     
     set ${DOLLAR}ua_api_endpoint http://${FNA_LOCATION_SERVICE_URL}:${FNA_LOCATION_SERVICE_PORT};
     set ${DOLLAR}ua_api_endpoint_host ${FNA_LOCATION_SERVICE_URL};

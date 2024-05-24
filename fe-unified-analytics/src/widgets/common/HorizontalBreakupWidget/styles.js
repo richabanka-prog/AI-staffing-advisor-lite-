@@ -8,11 +8,15 @@ export const HorizontalBreakupWidgetContainer = styled.div`
   padding: 0.8rem 1rem;
   background: #ffffff;
   flex: 1;
-  box-sizing: border-box;
-  flex-direction: column;
-  justify-content: space-between;
 `;
 export const Header = styled.div``;
+export const ContentContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  justify-content: center;
+  flex: 1;
+`
 export const Description = styled.p`
   color: #718096;
   font-weight: 400;
@@ -21,4 +25,12 @@ export const Description = styled.p`
   display: -webkit-box;
   -webkit-box-orient: vertical;
   line-height: 1.25rem;
+`;
+export const EmptyContainer = styled.div`
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `;

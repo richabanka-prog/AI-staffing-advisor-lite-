@@ -5,17 +5,6 @@ export const OVERALL_SCORE_CONFIG = {
   "labelValueKey": "value",
   "scoreTargetKey": "career_site_events_grouped.avg_overall_score",
   "scoreValueKey": "value",
-  description: "$$1 Candidate per openings makes it hard to hire in the $$2 area",
-  descriptionKeys: [
-    {
-      target: "talent_neuron_supply_demand_ratio.supply_demand_ratio",
-      value: "value"
-    },
-    {
-      target: "talent_neuron_hiring_difficulty.location_label",
-      value: "value"
-    }
-  ],
   "colors": [
     "#E74B4B",
     "#ED8C8C",

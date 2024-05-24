@@ -18,16 +18,6 @@ export const VISITORS_BY_CONFIG = {
       "valueKey": "value",
       "display": "Total visitors"
     },
-    // {
-    //   "targetKey": "view_normalised_tracking_event.applies",
-    //   "valueKey": "value",
-    //   "display": "New visitors"
-    // },
-    // {
-    //   "targetKey": "view_normalised_tracking_event.hires",
-    //   "valueKey": "value",
-    //   "display": "Returning visitors"
-    // }
   ]
 }
 

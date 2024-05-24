@@ -37,7 +37,7 @@ export const getDescripton = (data, config) => {
     return null;
   }
 
-  if (!!config?.description && !config?.descriptionKeys?.length) return config.description
+  if (!config?.description && !config?.descriptionKeys?.length) return config?.description || ""
 
   let description = config.description
   config.descriptionKeys.forEach((item, index) => {

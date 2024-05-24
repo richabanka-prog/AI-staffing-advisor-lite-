@@ -9,12 +9,7 @@ export const PAGE_WISE_METRICS_CONFIG = {
       dataTargetKey: "career_site_events.page_title",
       dataValueKey: "value",
     },
-    // {
-    //   title: "CTR%",
-    //   dataTargetKey: "hiring_funnel.ctr",
-    //   dataValueKey: "value",
-    //   type: "percentage"
-    // },
+
     {
       title: "Bounce rate",
       dataTargetKey: "bounce_rate.bounce_rate",
@@ -44,14 +39,6 @@ export const PAGE_WISE_METRICS_CONFIG = {
       "key": "All",
       "display": "All"
     },
-    // {
-    //   "key": "Low CTR%",
-    //   "display": "Low CTR%"
-    // },
-    // {
-    //   "key": "High CTR%",
-    //   "display": "High CTR%"
-    // },
     {
       "key": "High bounce rate",
       "display": "High bounce rate"
