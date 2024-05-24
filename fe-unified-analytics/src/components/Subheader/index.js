@@ -22,12 +22,8 @@ import { useGlobalDataStore } from "../../stores/global";
 const SUBTITLE = "Track, manage and forecast your campaign performance";
 
 const Subheader = ({
-  // name,
   selectedDate,
-  // hierarchyData,
-  // dashboards,
   viewMode,
-  // views,
   datePickerDisabled = false,
   onDateChange,
   advancedFilters,
@@ -57,15 +53,11 @@ const Subheader = ({
           <SaveFilters
             type="dashboard"
             viewMode={viewMode}
-            // views={views}
-            // dashboards={dashboards}
-            // hierarchyData={hierarchyData}
             advancedFilters={advancedFilters}
             advancedFilterOptions={advancedFilterOptions}
           />
           <ScheduleReport
             type="dashboard"
-            // hierarchyData={hierarchyData}
             advancedFilters={advancedFilters}
             advancedFilterOptions={advancedFilterOptions}
           />

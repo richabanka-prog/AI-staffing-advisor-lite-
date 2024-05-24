@@ -15,7 +15,7 @@ import Modal from '../common/Modal';
 import { alert } from "../common/Toast"
 
 import { DASHBOARD_MAP, DEVICE_SIZES_PX, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
-import { getScreenName, searchHierarchyData } from '../../utils/helpers';
+import { getScreenName } from '../../utils/helpers';
 import { useCreateFilter, useEditFilter } from '../../api/filters';
 import Mixpanel from '../../services/MixPanel';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';

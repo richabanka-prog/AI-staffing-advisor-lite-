@@ -34,7 +34,7 @@ const PieChartWithLegendsWidget = ({
   }, [data, config]);
 
   const handleDropdownUpdate = (updatedDropdownValue) => {
-    setSelectedDropdownValue(updatedDropdownValue);
+    setSelection(updatedDropdownValue);
     if (!!onTriggerLocalFilter) {
       onTriggerLocalFilter({
         field: config?.campaignUpdateFilter,

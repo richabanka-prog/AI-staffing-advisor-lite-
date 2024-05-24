@@ -66,7 +66,7 @@ const GeographicDistributionWidget = ({
     onTrackMixPanelEvent(
       "Geographic Distribution Option Selected",
       {
-        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME?.title,
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
         "Screen name": "Detailed Insights Page",
         "Country Selected": option?.display
       }
@@ -77,7 +77,7 @@ const GeographicDistributionWidget = ({
     setSelectedCountry(option);
     onTrackMixPanelEvent("Geographic Distribution Option Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Option Selected": filter?.display,
+      "Option Selected": metricFilter?.display,
       "Country Selected": option?.display,
     });
     setChartOptions(null);

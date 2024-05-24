@@ -32,7 +32,7 @@ import Dialog from "../../components/common/Dialog";
 import JobOptimisation from "./JobOptimisation";
 import GroupDropdown from "./GroupDropdown";
 import ScoreModal from "./ScoreModal";
-import Tab from "../../components/common/RouterTab";
+import Tab from "../../components/common/Tab";
 
 import { JOB_QUALITY_CONFIG } from "../../configs/Programmatic/JobQuality";
 import {
@@ -65,7 +65,6 @@ import {
   UNIFIED_ANALYTICS_FEEDBACK_EMAIL,
 } from "../../constants/AppConstants";
 import useOnClickOutside from "../../utils/useOnClickOutside";
-import Tab from "../../components/common/Tab";
 import Mixpanel from "../../services/MixPanel";
 
 const ICON_STYLE = { cursor: "pointer" };

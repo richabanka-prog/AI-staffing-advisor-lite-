@@ -26,7 +26,7 @@ export const parseData = (data, config) => {
 
   return data.map((item, index) => ({
     name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
-    value: item?.[config?.dataTargetKey]?.[config?.dataValueKey],
+    value: item?.[config?.valueTargetKey]?.[config?.valueValueKey],
     color: config?.colors?.[index],
   }));
 };

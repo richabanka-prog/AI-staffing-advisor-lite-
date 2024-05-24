@@ -38,8 +38,6 @@ import {
 import { hasFilterLevelChanged } from "../MainApp/helpers"
 import useDebounce from "../../utils/useDebounce";
 import Mixpanel from "../../services/MixPanel";
-import FilterChangeModal from "./FilterChangeModal";
-import { CRM_ROUTE, MARKET_INSIGHTS_ROUTE } from "../../constants/AppRoutes";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { searchHierarchyAndViews } from "./searchHelpers";
 import { searchHierarchyData } from "../../utils/searchHelpers";
@@ -353,6 +351,7 @@ const NavBarFilter = ({
   const currentLevel = getCurrentLevel(navFilters, currentProduct)
 
   if (!hierarchy) {
+    console.log({ hierarchy })
     return null;
   }
 

@@ -58,6 +58,7 @@ import UnifiedView from "../../pages/UnifiedView";
 import { useFetchAccessToken, useFetchEmbeddedUrl, useFetchHierarchies, useFetchHierarchy, useFetchLookerAccessToken, useFetchProducts } from "../../api/common";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import Schedules from "../../pages/Schedules";
+import Mixpanel from "../../services/MixPanel";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -84,7 +85,8 @@ function MainApp() {
     setUsername,
     setPublisherFilter,
     setPrimaryCurrency,
-    setExchangeVisibility
+    setExchangeVisibility,
+    setShowMarketInsights
   } = useGlobalDataStore()
 
   const {
@@ -177,6 +179,7 @@ function MainApp() {
       setPublisherFilter(embeddedUrl.showPublisherFilter);
       setExchangeVisibility(embeddedUrl.exchangeVisibility);
       setAdditionalDashboards(embeddedUrl.additionalDashboards);
+      setShowMarketInsights(embeddedUrl?.showMarketInsights)
     }
   }, [embeddedUrl, isEmbedUrlError])
 

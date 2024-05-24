@@ -5,7 +5,7 @@ import TalentPoolTrendWidget from ".";
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
 import { onTriggerLocalFilter } from "../../../helpers/eventHandler";
-import { TALENT_POOL_CONFIG } from "../../../constants/configs/CRM/TalentPool";
+import { TALENT_POOL_CONFIG } from "../../../configs/CRM/TalentPool";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -56,7 +56,7 @@ looker.plugins.visualizations.add({
     }
 
     console.log("data talent pool trend widget >>>>>>", data);
-    
+
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);

@@ -18,6 +18,7 @@ export const useGlobalDataStore = create((set) => ({
   publisherFilter: false,
   primaryCurrency: "usd",
   exchangeVisibility: EXCHANGE_VISIBILITY.NA,
+  showMarketInsights: false,
 
   setProducts: (products) => set({ products }),
   setEmbedUrl: (embedUrl) => set({ embedUrl }),
@@ -30,6 +31,7 @@ export const useGlobalDataStore = create((set) => ({
   setPublisherFilter: (publisherFilter) => set({ publisherFilter }),
   setPrimaryCurrency: (primaryCurrency) => set({ primaryCurrency }),
   setExchangeVisibility: (exchangeVisibility) => set({ exchangeVisibility }),
+  setShowMarketInsights: (showMarketInsights) => set({ showMarketInsights }),
 }))
 
 

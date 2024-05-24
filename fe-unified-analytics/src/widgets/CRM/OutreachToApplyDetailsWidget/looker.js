@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import OutreachToApplyDetailsWidget from ".";
-import { OUTREACH_TO_APPLY_DETAILS_CONFIG } from "../../../constants/configs/CRM/OutreachToApplyDetails";
+import { OUTREACH_TO_APPLY_DETAILS_CONFIG } from "../../../configs/CRM/OutreachToApplyDetails";
 import { onTriggerLocalFilter } from "../../../helpers/eventHandler";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";

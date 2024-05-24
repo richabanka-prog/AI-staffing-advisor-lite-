@@ -43,6 +43,10 @@ var webpackConfig = {
     hiring_gaps_widget: './src/widgets/UnifiedView/HiringGaps/looker.js',
     ethnic_diversity_widget: './src/widgets/MarketInsights/EthnicDiversityWidget/looker.js',
     talent_pool_trend_widget: './src/widgets/CRM/TalentPoolTrendWidget/looker.js',
+    time_distribution_common_widget: './src/widgets/common/TimeDistributionWidget/looker.js',
+    geographic_distribution_common_widget: './src/widgets/common/GeographicDistributionWidget/looker.js',
+    funnel_widget: './src/widgets/common/FunnelWidget/looker.js',
+    breakdown_by_campaign_widget: './src/widgets/CareerSite/BreakdownByCampaignWidget/looker.js',
   },
   output: {
     filename: "[name].js",

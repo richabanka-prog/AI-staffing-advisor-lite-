@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 
 import { CRMContainer } from "./styles";
 
@@ -6,17 +7,20 @@ import Subheader from "../../components/Subheader";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import Mixpanel from '../../services/MixPanel';
 
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
+
 const CRM = ({
-  username,
-  hierarchyData,
   viewMode,
-  views,
-  dashboards,
-  embedURL,
-  lookerFilter,
   isDbLoading = false,
   localWidgetFilters
 }) => {
+  const { embedUrl } = useGlobalDataStore(useShallow((state) => ({
+    embedUrl: state.embedUrl,
+  })))
+
+  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters,
+  })))
 
   useEffect(() => {
     Mixpanel.trackEvent("CRM Analytics Opened", {});
@@ -25,22 +29,15 @@ const CRM = ({
   return (
     <CRMContainer>
       <Subheader
-        name={username}
         selectedDate={null}
-        hierarchyData={hierarchyData}
-        dashboards={dashboards}
         viewMode={viewMode}
-        views={views}
         onDateChange={() => { }}
         datePickerDisabled={isDbLoading}
-        showSaveFilters={true}
-        showScheduleReport={true}
       />
-      {!!embedURL && (
+      {!!embedUrl && (
         <EmbeddedDashboard
-          dashboardId={dashboards?.crm?.id}
-          embedURL={embedURL}
-          lookerFilter={lookerFilter}
+          embedUrl={embedUrl}
+          lookerFilter={globalFilters}
           localWidgetFilters={localWidgetFilters}
         />
       )}

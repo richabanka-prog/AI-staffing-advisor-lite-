@@ -27,7 +27,6 @@ import {
 } from "../../constants/AppConstants";
 import Loader from "../../components/common/Loader";
 import PremiumFeature from "../../components/common/PremiumFeature";
-import { useSearchParams } from "react-router-dom";
 import Mixpanel from "../../services/MixPanel";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";

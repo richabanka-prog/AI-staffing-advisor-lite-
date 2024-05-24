@@ -13,7 +13,7 @@ import ScheduleReportForm from "./ScheduleReportForm"
 import { alert } from "../common/Toast"
 
 import { DEVICE_SIZES_PX, LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
-import { getScreenName, searchHierarchyData } from '../../utils/helpers';
+import { getScreenName } from '../../utils/helpers';
 import { useFetchSchedules, useScheduleReport } from '../../api/schedules';
 import { getItemFromLocalStorage } from '../../helpers/commonHelper';
 import { useCreateReportQuery } from '../../api/reports';
@@ -21,6 +21,7 @@ import { buildPayloadForDownload } from '../../pages/Reports/apiHelpers';
 import { getStateFromCronExpression } from './ScheduleReportForm/helpers';
 import Mixpanel from '../../services/MixPanel';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
+import { searchHierarchyData } from '../../utils/searchHelpers';
 
 const ScheduleReport = ({
   type,

@@ -27,7 +27,7 @@ import TabFilter from "../../../components/common/TabFilter";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-import { GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME } from "../../../constants/configs/Programmatic/GeographicDistribution";
+import { GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME } from "../../../configs/Programmatic/GeographicDistribution";
 import Icon from "../../../components/common/Icon";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
