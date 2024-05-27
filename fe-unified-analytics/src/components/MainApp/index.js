@@ -113,13 +113,15 @@ function MainApp() {
 
   const {
     data: { data: productsRes = [] } = {},
-    isError: productsError
+    isError: productsError,
+    status: productsStatus
   } = useFetchProducts()
 
   const {
     data: { data: embeddedUrl } = {},
     isLoading: isEmbedUrlLoading,
     isError: isEmbedUrlError,
+    refetch: refetchEmbedUrl
   } = useFetchEmbeddedUrl(currentProduct?.apiIdentifierKey, buildEmbedUrlParams(Object.fromEntries([...searchParams])))
 
   const hierarchyRes = useFetchHierarchies(products)
@@ -149,10 +151,17 @@ function MainApp() {
             .reduce((acc, item) => ({ ...acc, [item]: globalFilters[item] }), {})
           params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[currentRoute.dashboardMapIdentifierKey]?.id || ""
           setSearchParams(params)
+          setEmbedUrl("")
         }
       }
     }
   }, [location, products, globalFilters, dashboards, prevLocation, currentProduct])
+
+  useEffect(() => {
+    if (!embedUrl) {
+      refetchEmbedUrl()
+    }
+  }, [embedUrl, refetchEmbedUrl])
 
   useEffect(() => {
     if (!!lookerAccessToken?.userName) {
@@ -163,16 +172,16 @@ function MainApp() {
   }, [lookerAccessToken])
 
   useEffect(() => {
-    if (!!productsError) {
-      // navigate("/404")
+    if (productsStatus === "success") {
+      if (!!productsError) {
+        navigate("/404")
+      } else if (!!productsRes?.length) {
+        setProducts(productsRes.map((item) => (PRODUCTS_MAP[item])))
+      } else if (!productsRes?.length) {
+        navigate("/404")
+      }
     }
-    // else if (!productsRes?.length) {
-    //   navigate("/404")
-    // }
-    else if (!!productsRes?.length) {
-      setProducts(productsRes.map((item) => (PRODUCTS_MAP[item])))
-    }
-  }, [productsRes, productsError])
+  }, [productsRes, productsError, productsStatus])
 
   useEffect(() => {
     if (!!isEmbedUrlError) {
@@ -191,7 +200,7 @@ function MainApp() {
   }, [embeddedUrl, isEmbedUrlError])
 
   useEffect(() => {
-    const isValid = !!hierarchyRes?.length && hierarchyRes.every(item => !!item?.data?.data?.length) && !hierarchy
+    const isValid = !!hierarchyRes?.length && hierarchyRes.every(item => item.status === "success" && !!item?.data?.data?.data?.length) && !hierarchy
     if (isValid) {
       const processedData = processHierarchyData(hierarchyRes, products)
       setHierarchy(processedData)
