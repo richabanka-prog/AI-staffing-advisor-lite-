@@ -56,8 +56,8 @@ const PieChartWithLegendsWidget = ({
           (!!config?.optionSelection && !!config?.options?.length) && (
             <Dropdown
               options={config?.options}
-              idKey="display"
-              valueKey="display"
+              idKey="name"
+              valueKey="name"
               selected={selection}
               onChange={handleDropdownUpdate}
               customOptionsContainerStyle={{ width: "100%" }}

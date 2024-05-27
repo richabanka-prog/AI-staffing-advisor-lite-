@@ -36,9 +36,7 @@ export const useFetchCountryListData = (payload) => {
   return useQuery(["countryList"], () => withTracing(getLookerData, payload), {
     staleTime: Infinity,
     retry: 1,
-    enabled:
-      !!localStorage.getItem("accessToken") &&
-      !!localStorage.getItem("lookerAccessToken"),
+    enabled: true,
   });
 };
 

@@ -61,6 +61,16 @@ looker.plugins.visualizations.add({
     }
     console.log("configs geographic distribution widget", configs);
 
+    let filters = null
+    if (queryResponse?.applied_filters) {
+      filters = configs?.lookerFilters?.reduce((acc, item) => ({ ...acc, [item.key]: queryResponse.applied_filters?.[item.filterTargetKey]?.[item.filterValueKey] }), {})
+      if (!!queryResponse?.fields?.measures) {
+        filters = { ...filters, metric: queryResponse.fields.measures[0].label }
+      }
+    }
+
+    console.log("filters in geographic distribution", filters)
+
     console.log("queryResponse geographic distribution widget", queryResponse);
 
     const uiConfig = getPixelConfig(queryResponse);
@@ -76,6 +86,7 @@ looker.plugins.visualizations.add({
           data={data}
           config={configs}
           uiConfig={uiConfig}
+          filters={filters}
         />
       </div>,
       this._textElement

@@ -39,6 +39,7 @@ const GeographicDistributionWidget = ({
   config,
   onViewMore,
   uiConfig,
+  filters = null
 }) => {
   const [metricFilter, setMetricFilter] = useState(null);
   const [chartOptions, setChartOptions] = useState(null);
@@ -107,6 +108,7 @@ const GeographicDistributionWidget = ({
         setIsLoading(true);
         if (config.optionSelection) {
           if (!!metricFilter) {
+            console.log("hi1");
             res = await constructDemographicChart(
               data,
               selectedCountry.display,
@@ -121,6 +123,22 @@ const GeographicDistributionWidget = ({
               config
             );
           }
+        } else if (!!config.countrySelection && !!config?.metric) {
+          console.log("hi2");
+          res = await constructDemographicChart(
+            data,
+            selectedCountry.display,
+            config.metricTargetKey,
+            config.metricValueKey,
+            config?.metric,
+            config.countryTargetKey,
+            config.stateTargetKey,
+            config.hcTargetKey,
+            config.hcValueKey,
+            config?.viewMore,
+            uiConfig,
+            config
+          );
         }
         setIsLoading(false);
         setChartOptions(res);
@@ -138,7 +156,15 @@ const GeographicDistributionWidget = ({
     ) {
       get();
     }
-  }, [data, metricFilter, config, selectedCountry, chartOptions, uiConfig]);
+  }, [
+    data,
+    metricFilter,
+    config,
+    selectedCountry,
+    filters,
+    chartOptions,
+    uiConfig,
+  ]);
 
   return (
     <GeographicDistributionContainer>

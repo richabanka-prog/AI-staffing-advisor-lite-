@@ -6,7 +6,7 @@ export const TALENT_GEOGRAPHIC_DISTRIBUTION_CONFIG = {
   countryTargetKey: "ua_candidates.country",
   stateTargetKey: "ua_candidates.state",
   hcTargetKey: "ua_candidates.hc_key",
-  metricTargetKey: "ua_candidates.count",
+  metricTargetKey: "ua_candidates.candidates",
   metricValueKey: "value",
   hcValueKey: "value",
   viewMore: false,
