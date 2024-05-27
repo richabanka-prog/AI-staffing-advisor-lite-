@@ -8,35 +8,21 @@ import {
   ChartScoreContainer,
   LabelText,
   ScoreText,
+  EmptyContainer
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import Chart from "../../../components/common/Chart";
+import ProgressBarList from "../../../components/common/ProgressBarList";
+import EmptyText from "../../../components/common/EmptyText";
 
-import { constructChart } from "./helpers";
-import ProgressBarList from "../ProgressBarList";
-
-const LOCATIONS = [
-  {
-    name: "Unique visitors",
-  },
-  {
-    name: "Mumbai",
-  },
-];
-
-export const PROGRESS_BAR_DATA = [
-  {
-    name: "Directly landing on career site",
-    value: 83,
-  },
-  {
-    name: "Directly landing on career site",
-    value: 83,
-  },
-];
+import { constructChart, getScore, getProgressBarStats } from "./helpers";
 
 const LineChartWithProgressStatsWidget = ({ data, config, uiConfig }) => {
+  const score = getScore(data, config)
+
+  const progressBarStats = getProgressBarStats(data, config)
+
   const chartOptions = useMemo(() => {
     return constructChart(data, config);
   }, [data, config]);
@@ -46,16 +32,27 @@ const LineChartWithProgressStatsWidget = ({ data, config, uiConfig }) => {
       <Header>
         {config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      <ContentContainer>
-        <ChartContainer>
-          <ChartScoreContainer>
-            <ScoreText>18%</ScoreText>
-            <LabelText>Conversion</LabelText>
-          </ChartScoreContainer>
-          <Chart options={chartOptions} />
-        </ChartContainer>
-        <ProgressBarList data={PROGRESS_BAR_DATA} />
-      </ContentContainer>
+      {
+        (!!chartOptions || !!progressBarStats?.length || !!score) && (
+          <ContentContainer>
+            <ChartContainer>
+              <ChartScoreContainer>
+                <ScoreText>{score.value}</ScoreText>
+                <LabelText>{score.label}</LabelText>
+              </ChartScoreContainer>
+              <Chart options={chartOptions} />
+            </ChartContainer>
+            <ProgressBarList data={progressBarStats} />
+          </ContentContainer>
+        )
+      }
+      {
+        (!chartOptions && !progressBarStats?.length && !score) && (
+          <EmptyContainer>
+            <EmptyText text="No data available" />
+          </EmptyContainer>
+        )
+      }
     </LineChartWithProgressStatsWidgetContainer>
   );
 };

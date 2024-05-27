@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import BreakdownByCampaignWidget from ".";
-import { BREAKDOWN_BY_CAMPAIGN_CONFIG } from "../../../pages/CareerSite/samples";
+import { BREAKDOWN_BY_CAMPAIGN_CONFIG } from "../../../configs/CareerSite/BreakdownByCampaign";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
