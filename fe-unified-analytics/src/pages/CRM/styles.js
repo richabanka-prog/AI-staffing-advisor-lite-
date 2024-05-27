@@ -35,3 +35,14 @@ export const CRMContainer = styled.div`
     }
   }
 `;
+
+export const EmptyContainer = styled.div`
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    color: #9fa6b2;
+  }
+`;

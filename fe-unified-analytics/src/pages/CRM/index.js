@@ -1,13 +1,14 @@
 import React, { useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { CRMContainer } from "./styles";
+import { CRMContainer, EmptyContainer } from "./styles";
 
 import Subheader from "../../components/Subheader";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import Mixpanel from "../../services/MixPanel";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import Loader from "../../components/common/Loader";
 
 const CRM = ({ viewMode, isDbLoading = false, localWidgetFilters }) => {
   const { embedUrl } = useGlobalDataStore(
@@ -41,7 +42,7 @@ const CRM = ({ viewMode, isDbLoading = false, localWidgetFilters }) => {
           localWidgetFilters={localWidgetFilters}
         />
       )}
-      {!embedURL && (
+      {!embedUrl && (
         <EmptyContainer>
           <Loader size="medium" />
         </EmptyContainer>
