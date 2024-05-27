@@ -15,6 +15,7 @@ export const SUBTITLE_TEXT = "This view will be saved with all the filters appli
 
 export const getColumns = ({
   hierarchyData,
+  currentProduct,
   dashboards,
   handleOptionSelect,
   isDeleting,
@@ -38,7 +39,7 @@ export const getColumns = ({
       name: "Selection",
       accessorFn: (row) => row,
       cellProcessor: (cell) => {
-        return <Selection schedule={cell.getValue()} hierarchyData={hierarchyData} />
+        return <Selection schedule={cell.getValue()} hierarchyData={hierarchyData} currentProduct={currentProduct} />
       }
     },
     {

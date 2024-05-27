@@ -16,7 +16,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(StatListWithIconWidget),
+      default: "",
     },
   },
   // Set up the initial state of the visualization
@@ -37,7 +37,7 @@ looker.plugins.visualizations.add({
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <StatListWithIconWidget config={StatListWithIconWidget} />,
+      <StatListWithIconWidget />,
       this._textElement
     );
   },
@@ -46,13 +46,6 @@ looker.plugins.visualizations.add({
     // Clear any errors from previous updates
     this.clearErrors();
 
-    // Throw some errors and exit if the shape of the data isn't what this chart needs
-    if (queryResponse.fields.dimensions.length == 0) {
-      // this.addError({ title: "No Dimensions", message: "This chart requires dimensions." });
-      // return;
-      console.log("dimension error");
-    }
-
     // Set the size to the user-selected size
     if (config.font_size == "small") {
       this._textElement.className = "hello-world-text-small";
@@ -60,19 +53,20 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.log("data stat list with icon widget >>>>>>", data);
-
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log("configs stat list with icon widget", configs);
 
-    console.log("queryResponse stat list with icon widget", queryResponse);
+    console.log(`data ${configs?.title || ""} stat list with icon widget >>>>>>`, data);
+
+    console.log(`configs ${configs?.title || ""} stat list with icon widget`, configs);
+
+    console.log(`queryResponse ${configs?.title || ""} stat list with icon widget`, queryResponse);
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in stat list with icon widget", uiConfig);
+    console.log(`uiConfig in ${configs?.title || ""} stat list with icon widget`, uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
