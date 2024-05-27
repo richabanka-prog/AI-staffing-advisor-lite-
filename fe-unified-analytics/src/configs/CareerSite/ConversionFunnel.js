@@ -9,8 +9,7 @@ export const CONVERSION_FUNNEL_CONFIG = {
     "statValueKey": "value",
     "dropTargetKey": "conversion_funnel.drop_from_prev_state",
     "dropValueKey": "rendered"
-  },
-  "viewMoreDisabled": false
+  }
 }
 
 export const CONVERSION_FUNNEL_DATA = [

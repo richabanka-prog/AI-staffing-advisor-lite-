@@ -5,7 +5,7 @@ export const ColumnChartWidgetContainer = styled.div`
   flex-direction: column;
   justify-content: space-between;
   gap: 2rem;
-  padding: 1.5rem;
+  padding: 0.8rem 1rem;
   background: #FFFFFF;
   flex: 1;
 `

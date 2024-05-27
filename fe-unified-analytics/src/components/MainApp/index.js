@@ -164,8 +164,10 @@ function MainApp() {
 
   useEffect(() => {
     if (!!productsError) {
-      // navigate("/404")
-    } else if (!!productsRes?.length) {
+      navigate("/404")
+    } else if (!productsRes?.length) {
+      navigate("/404")
+    } else {
       setProducts(productsRes.map((item) => (PRODUCTS_MAP[item])))
     }
   }, [productsRes, productsError])

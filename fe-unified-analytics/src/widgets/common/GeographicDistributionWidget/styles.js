@@ -4,7 +4,7 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 export const GeographicDistributionContainer = styled.div`
   background: #ffffff;
   position: relative;
-  padding: 1rem;
+  padding: 0.8rem 1rem;
   flex: 1;
 `;
 export const EmptyContainer = styled.div`

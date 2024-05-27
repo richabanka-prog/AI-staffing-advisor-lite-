@@ -3,7 +3,7 @@ export const ENGAGEMENT_METRICS_CONFIG = {
   "title": "Engagement metrics",
   "optionSelection": true,
   "xAxisTargetKey": "career_site_events.event_date",
-  "xAxisalueKey": "value",
+  "xAxisValueKey": "value",
   "options": [
     {
       "targetKey": "career_site_events.average_session_duration",

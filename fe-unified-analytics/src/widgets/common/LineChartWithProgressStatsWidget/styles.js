@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const LineChartWithProgressStatsWidgetContainer = styled.div`
-  padding: 1.5rem;
+  padding: 0.8rem 1rem;
   background: #FFFFFF;
   display: flex;
   flex-direction: column;

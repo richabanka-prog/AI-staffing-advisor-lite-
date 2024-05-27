@@ -24,17 +24,16 @@ export const parseData = (data, config) => {
     value:
       item?.type === "number"
         ? formatNumberThousandSeparatedWithoutCurrency(
-            dataObj[item?.countTargetKey]?.[item?.countValueKey]
-          )
+          dataObj[item?.countTargetKey]?.[item?.countValueKey]
+        )
         : dataObj[item?.countTargetKey]?.[item?.countValueKey],
     description: !!dataObj?.[item.descriptionTargetKey]?.[
       item.descriptionValueKey
     ]
-      ? `${
-          convertNegativePercentageToPositive(
-            dataObj?.[item.descriptionTargetKey]?.[item.descriptionValueKey]
-          ) || ""
-        }${!!config?.descriptionSuffix ? config?.descriptionSuffix : ""}`
+      ? `${convertNegativePercentageToPositive(
+        dataObj?.[item.descriptionTargetKey]?.[item.descriptionValueKey]
+      ) || ""
+      }${!!config?.descriptionSuffix ? config?.descriptionSuffix : ""}`
       : `${config?.descriptionDefaultText || ""}`,
     icon: item?.icon || "",
     diffIcon:

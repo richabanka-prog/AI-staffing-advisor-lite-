@@ -41,8 +41,8 @@ export const getStats = (data, config) => {
   }
 }
 
-export const constructChart = (data, config) => {
-  if (!data?.length || !config) return null
+export const constructChart = (data, config, filter) => {
+  if (!data?.length || !config || !filter) return null
 
   return {
     chart: {
@@ -86,7 +86,8 @@ export const constructChart = (data, config) => {
         return renderToStaticMarkup(
           <ChartTooltip
             title={formatDate(this.x)}
-            label={formatNumberThousandSeparatedWithoutCurrency(this.y)}
+            label={filter.display}
+            value={formatNumberThousandSeparatedWithoutCurrency(this.y)}
           />
         );
       },
@@ -111,7 +112,7 @@ export const constructChart = (data, config) => {
     series: [{
       name: config?.title,
       data: data.map(item => ({
-        y: item[config.plotTargetKey][config.plotValueKey],
+        y: item[filter.targetKey][filter.valueKey],
         x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
       })),
       color: config?.lineChartColor

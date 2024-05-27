@@ -25,8 +25,8 @@ const TrafficAndReachWidget = ({ data, config, uiConfig }) => {
   const stats = getStats(data, config)
 
   const chartOptions = useMemo(() => {
-    return constructChart(data, config);
-  }, [data, config]);
+    return constructChart(data, config, selection);
+  }, [data, config, selection]);
 
   useEffect(() => {
     if (!!config?.options?.length) {

@@ -1,11 +1,11 @@
 import styled from "styled-components";
 
 export const TrafficAndReachWidgetContainer = styled.div`
-  padding: 1.5rem;
   background: #FFFFFF;
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  padding: 0.8rem 1rem;
   flex:1;
 `
 export const Header = styled.div`

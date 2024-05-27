@@ -3,7 +3,7 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const FunnelWidgetContainer = styled.div`
   background: #ffffff;
-  padding: 0rem;
+  padding: 0.8rem 1rem;
   position: relative;
   padding: 1rem;
   background: #FFFFFF;

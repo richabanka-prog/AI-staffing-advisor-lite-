@@ -1,4 +1,4 @@
-import { REFRESH_TOKEN_LS_KEY, ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY, PROGRAMMATIC_IDENTIFIERS, CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS } from "../constants/AppConstants";
+import { REFRESH_TOKEN_LS_KEY, ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
 import {
   userClient,
   unifiedAnalyticsClient,
@@ -29,15 +29,6 @@ export const getProductsForUser = () => {
 };
 
 export const getLookerEmbeddedURL = (productId, params) => {
-  if (productId === PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey) {
-    return campaignManagementClient.get("/sso/embed-url", {
-      headers: {
-        accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-        embedDomain: window.location.origin,
-      },
-      params: { ...params },
-    });
-  }
   return unifiedServiceClient.get(`/${productId}/sso/embed-url`, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
@@ -56,13 +47,6 @@ export const getLookerAccessToken = () => {
 };
 
 export const getHierarchyData = (productId) => {
-  if (productId === PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey) {
-    return campaignManagementClient.get("/hierarchy", {
-      headers: {
-        accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-      },
-    });
-  }
   return unifiedServiceClient.get(`/${productId}/hierarchy`, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
