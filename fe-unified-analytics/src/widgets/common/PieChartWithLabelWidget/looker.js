@@ -65,15 +65,15 @@ looker.plugins.visualizations.add({
       configs = JSON.parse(config.filtersConfig);
     }
 
-    console.log(`data ${configs?.title || ""} label widget >>>>>>`, data);
+    console.log(`data ${configs?.title || ""} pie chart with label widget >>>>>>`, data);
 
-    console.log(`configs ${configs?.title || ""} label widget`, configs);
+    console.log(`configs ${configs?.title || ""} pie chart with label widget`, configs);
 
-    console.log(`queryResponse ${configs?.title || ""} label widget`, queryResponse);
+    console.log(`queryResponse ${configs?.title || ""} pie chart with label widget`, queryResponse);
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log(`uiConfig in ${configs?.title || ""} label widget`, uiConfig);
+    console.log(`uiConfig in ${configs?.title || ""} pie chart with label widget`, uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

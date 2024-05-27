@@ -65,15 +65,15 @@ looker.plugins.visualizations.add({
       configs = JSON.parse(config.filtersConfig);
     }
 
-    console.log(`data ${configs?.title || ""} widget >>>>>>`, data);
+    console.log(`data ${configs?.title || ""} pie chart with legends widget >>>>>>`, data);
 
-    console.log(`configs ${configs?.title || ""} widget`, configs);
+    console.log(`configs ${configs?.title || ""} pie chart with legends widget`, configs);
 
-    console.log(`queryResponse ${configs?.title || ""} widget`, queryResponse);
+    console.log(`queryResponse ${configs?.title || ""} pie chart with legends widget`, queryResponse);
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log(`uiConfig in ${configs?.title || ""} widget`, uiConfig);
+    console.log(`uiConfig in ${configs?.title || ""} pie chart with legends widget`, uiConfig);
 
     const targetKeys = configs?.filterTargets || []
     console.log("filter targets in performance metrics", targetKeys)
@@ -84,7 +84,7 @@ looker.plugins.visualizations.add({
         queryResponse.applied_filters[item.target]?.[item.value];
     });
 
-    console.log(`filters in ${configs?.title || ""} widget`, filters);
+    console.log(`filters in ${configs?.title || ""} pie chart with legends widget`, filters);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

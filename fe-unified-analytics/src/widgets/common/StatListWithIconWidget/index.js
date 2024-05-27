@@ -18,6 +18,8 @@ const StatListWithIconWidget = ({ data, config, uiConfig }) => {
     return parseData(data, config);
   }, [data, config]);
 
+  console.log('breakdownData',breakdownData)
+
   const orientation = config?.orientation || "horizontal";
 
   return (

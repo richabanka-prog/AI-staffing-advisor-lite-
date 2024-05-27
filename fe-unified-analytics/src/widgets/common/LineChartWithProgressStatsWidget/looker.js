@@ -65,15 +65,15 @@ looker.plugins.visualizations.add({
       configs = JSON.parse(config.filtersConfig);
     }
 
-    console.log(`data ${configs?.title || ""} widget >>>>>>`, data);
+    console.log(`data ${configs?.title || ""} line chart with progress widget >>>>>>`, data);
 
-    console.log(`configs ${configs?.title || ""} widget`, configs);
+    console.log(`configs ${configs?.title || ""} line chart with progress widget`, configs);
 
-    console.log(`queryResponse ${configs?.title || ""} widget`, queryResponse);
+    console.log(`queryResponse ${configs?.title || ""} line chart with progress widget`, queryResponse);
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log(`uiConfig in ${configs?.title || ""} widget`, uiConfig);
+    console.log(`uiConfig in ${configs?.title || ""} line chart with progress widget`, uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

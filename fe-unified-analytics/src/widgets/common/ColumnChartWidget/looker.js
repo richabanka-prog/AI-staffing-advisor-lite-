@@ -64,15 +64,15 @@ looker.plugins.visualizations.add({
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log(`configs ${configs?.title || ""} widget`, configs);
+    console.log(`configs ${configs?.title || ""} column chart widget`, configs);
     
-    console.log(`data ${configs?.title || ""} widget >>>>>>`, data);
+    console.log(`data ${configs?.title || ""} column chart widget >>>>>>`, data);
 
-    console.log(`queryResponse ${configs?.title || ""} widget`, queryResponse);
+    console.log(`queryResponse ${configs?.title || ""} column chart widget`, queryResponse);
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log(`uiConfig in ${configs?.title || ""} widget`, uiConfig);
+    console.log(`uiConfig in ${configs?.title || ""} column chart widget`, uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
