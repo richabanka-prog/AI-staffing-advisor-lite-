@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo, useRef } from 'react';
+import { useShallow } from "zustand/react/shallow"
 
 import {
   NavbarFilterDropdownContainer,
@@ -20,14 +21,16 @@ import ViewSelection from '../ViewSelection';
 import FilterSelection from '../FilterSelection';
 import SearchBox from '../../common/SearchBox';
 import Icon from '../../common/Icon';
-import Tab from '../../common/Tab';
+import Tab from '../../common/RouterTab';
 import Title from '../../common/Title';
 import Loader from '../../common/Loader';
 import EmptyText from '../../common/EmptyText';
 
 import { REPORTS_TABS } from '../../../constants/ReportsConstants';
-import { DROPDOWN_ENTITY } from '../helper';
+import { DROPDOWN_ENTITY } from '../helpers';
 import useOnClickOutside from '../../../utils/useOnClickOutside';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, PRODUCTS_MAP, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from '../../../constants/AppConstants';
 
 const VIEW_TYPES = [
   { name: "All" },
@@ -41,9 +44,7 @@ const VIEW_TABS = [
 
 const NavbarFilterDropdown = ({
   metadata,
-  views = [],
   searchResults = [],
-  hierarchyData,
   loadingStates,
   searchValue,
   onSearchTextChange,
@@ -52,6 +53,14 @@ const NavbarFilterDropdown = ({
   onClose,
   onSubmit
 }) => {
+  const { views } = useGlobalDataStore(useShallow((state) => ({
+    views: state.views,
+  })))
+
+  const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
+    currentProduct: state.currentProduct,
+  })))
+
   const [selectedViewType, setSelectedViewType] = useState("")
   const [selectedTab, setSelectedTab] = useState("")
   const [isSearching, toggleSearching] = useState(false)
@@ -89,8 +98,18 @@ const NavbarFilterDropdown = ({
     onClose()
   });
 
+  const dropdownType = (() => {
+    switch (currentProduct?.productKey) {
+      case PROGRAMMATIC_IDENTIFIERS.productKey: return "large"
+      case CAREER_SITE_IDENTIFIERS.productKey: return "medium"
+      case CRM_IDENTIFIERS.productKey: return "small"
+      case UNIFIED_VIEW_IDENTIFIERS.productKey: return "medium"
+      default: return "large"
+    }
+  })()
+
   return (
-    <NavbarFilterDropdownContainer ref={navbarRef}>
+    <NavbarFilterDropdownContainer ref={navbarRef} type={dropdownType}>
       <Header isSearching={isSearching}>
         {
           (!isSearching && !isInTransiton) && (
@@ -138,7 +157,6 @@ const NavbarFilterDropdown = ({
           (!!searchResults?.length && !!searchValue && !loadingStates?.get) && (
             <ViewSelection
               views={searchResults}
-              hierarchyData={hierarchyData}
               loadingStates={loadingStates}
               onOptionChange={onFilterChange}
             />
@@ -173,18 +191,21 @@ const NavbarFilterDropdown = ({
         {
           (!searchResults?.length && !searchValue && selectedViewType === VIEW_TYPES[1].name) && (
             <ViewSelectionContainer>
-              <TabsContainer>
-                <Tab
-                  options={VIEW_TABS}
-                  displayKey="name"
-                  selected={selectedTab}
-                  link={false}
-                  onTabChange={setSelectedTab}
-                />
-              </TabsContainer>
+              {
+                currentProduct?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey && (
+                  <TabsContainer>
+                    <Tab
+                      options={VIEW_TABS}
+                      displayKey="name"
+                      selected={selectedTab}
+                      link={false}
+                      onTabChange={setSelectedTab}
+                    />
+                  </TabsContainer>
+                )
+              }
               <ViewSelection
                 views={filteredViews}
-                hierarchyData={hierarchyData}
                 loadingStates={loadingStates}
                 onOptionChange={onFilterChange}
               />

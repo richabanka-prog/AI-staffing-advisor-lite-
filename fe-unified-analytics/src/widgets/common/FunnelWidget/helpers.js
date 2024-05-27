@@ -29,6 +29,8 @@ export const getDrop = (value) => {
 };
 
 export const parseFunnelData = (data, config) => {
+  if (!data?.length || !config) return null
+
   return {
     stats: data.map((item) => ({
       title: item[config.titleTargetKey][config.titleValueKey],
@@ -108,6 +110,8 @@ const getSeriesData = (data) => {
 };
 
 export const constructFunnelChart = (data) => {
+  if (!data?.length) return null
+
   const seriesMaxValue = Math.max(...data.map((dataObj) => dataObj.value));
 
   return {
