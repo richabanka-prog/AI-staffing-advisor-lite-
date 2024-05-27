@@ -22,9 +22,9 @@ export const CONVERSION_FUNNEL_DATA = [
       "value": 0
     },
     "hiring_funnel.value": {
-      "value": 96360,
-      "rendered": "96,360",
-      "filterable_value": "96360.0"
+      "value": 1753882,
+      "rendered": "1,753,882",
+      "filterable_value": "1753882.0"
     },
     "drop_from_prev_state": {
       "rendered": "null",
@@ -47,20 +47,21 @@ export const CONVERSION_FUNNEL_DATA = [
       "value": 1
     },
     "hiring_funnel.value": {
-      "value": 0,
-      "filterable_value": "0.0"
+      "value": 46611,
+      "rendered": "46,611",
+      "filterable_value": "46611.0"
     },
     "drop_from_prev_state": {
-      "rendered": "100%",
-      "value": "100%"
+      "rendered": "97.34%",
+      "value": "97.34%"
     },
     "conversion_from_previous_state": {
-      "rendered": "0.00%",
-      "value": 0
+      "rendered": "2.66%",
+      "value": 0.026575904194238838
     },
     "drop_from_previous_state": {
-      "rendered": "100%",
-      "value": "100%"
+      "rendered": "97.34%",
+      "value": "97.34%"
     }
   },
   {
@@ -71,17 +72,17 @@ export const CONVERSION_FUNNEL_DATA = [
       "value": 2
     },
     "hiring_funnel.value": {
-      "value": 1611,
-      "rendered": "1,611",
-      "filterable_value": "1611.0"
+      "value": 272280,
+      "rendered": "272,280",
+      "filterable_value": "272280.0"
     },
     "drop_from_prev_state": {
       "rendered": "No",
       "value": "No"
     },
     "conversion_from_previous_state": {
-      "rendered": "",
-      "value": null
+      "rendered": "584.15%",
+      "value": 5.841539550749823
     },
     "drop_from_previous_state": {
       "rendered": "No Drop",
@@ -96,20 +97,20 @@ export const CONVERSION_FUNNEL_DATA = [
       "value": 3
     },
     "hiring_funnel.value": {
-      "value": 0,
-      "filterable_value": "0.0"
+      "value": 17,
+      "filterable_value": "17.0"
     },
     "drop_from_prev_state": {
-      "rendered": "100%",
-      "value": "100%"
+      "rendered": "99.99%",
+      "value": "99.99%"
     },
     "conversion_from_previous_state": {
-      "rendered": "0.00%",
-      "value": 0
+      "rendered": "0.01%",
+      "value": 0.00006243572792713383
     },
     "drop_from_previous_state": {
-      "rendered": "100%",
-      "value": "100%"
+      "rendered": "99.99%",
+      "value": "99.99%"
     }
   }
 ]

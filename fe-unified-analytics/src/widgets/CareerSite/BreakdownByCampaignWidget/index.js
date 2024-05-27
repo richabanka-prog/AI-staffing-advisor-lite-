@@ -18,15 +18,18 @@ import SpendAndImpactWidget from '../SpendAndImpactWidget';
 import PieChartWithLegendsWidget from '../../common/PiechartWithLegendsWidget';
 
 import { parseTrafficData, parseSpendAndImpactData, parseTopSourcesData } from './helpers';
+import { fetchCampaigns } from './apiHelpers';
 
 const INFO_TEXT = "These are lifetime metrics and will not be impact with date selected in the page"
 
 const BreakdownByCampaignWidget = ({
   data,
   config,
+  filters = {},
   uiConfig
 }) => {
   const [selection, setSelection] = useState(null)
+  const [campaigns, setCampaigns] = useState([])
 
   const trafficData = parseTrafficData(data, config)
   const spendAndImpactData = parseSpendAndImpactData(data, config)
@@ -38,6 +41,18 @@ const BreakdownByCampaignWidget = ({
     }
   }, [config?.options]);
 
+  useEffect(() => {
+    const fetchCampaignsData = async () => {
+      console.log("in fetch ca")
+      const campaigns = await fetchCampaigns(filters, config)
+      console.log({ campaigns })
+      // setCampaigns(campaigns)
+    }
+    if (!campaigns?.length && !!Object.keys(filters)?.length) {
+      fetchCampaignsData(filters)
+    }
+  }, [campaigns, filters, config])
+
   return (
     <BreakdownByCampaignWidgetContainer>
       <Header>
@@ -48,7 +63,7 @@ const BreakdownByCampaignWidget = ({
           {
             !!config?.optionSelection && (
               <Dropdown
-                options={config?.options || []}
+                options={campaigns}
                 idKey="display"
                 valueKey="display"
                 selected={selection}

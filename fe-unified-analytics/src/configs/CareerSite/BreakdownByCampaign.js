@@ -10,6 +10,7 @@ export const BREAKDOWN_BY_CAMPAIGN_CONFIG = {
   sourceCountValueKey: "value",
   userCountTargetKey: "career_site_events.users",
   userCountValueKey: "value",
+  lookerUrl: "https://looker.analytics.joveo.com",
   options: [
     {
       targetKey: "view_normalised_tracking_event.spend_converted",

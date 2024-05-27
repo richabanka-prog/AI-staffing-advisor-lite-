@@ -113,6 +113,7 @@ function MainApp() {
 
   const {
     data: { data: productsRes = [] } = {},
+    isError: productsError
   } = useFetchProducts()
 
   const {
@@ -162,10 +163,12 @@ function MainApp() {
   }, [lookerAccessToken])
 
   useEffect(() => {
-    if (!!productsRes?.length) {
+    if (!!productsError) {
+      // navigate("/404")
+    } else if (!!productsRes?.length) {
       setProducts(productsRes.map((item) => (PRODUCTS_MAP[item])))
     }
-  }, [productsRes])
+  }, [productsRes, productsError])
 
   useEffect(() => {
     if (!!isEmbedUrlError) {
