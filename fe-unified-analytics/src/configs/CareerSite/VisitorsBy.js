@@ -1,13 +1,19 @@
 export const VISITORS_BY_CONFIG = {
-  showTitle: true,
-  title: "Visitors by",
-  optionSelection: true,
-  colors: ["#7681E8", "#649EF5", "#59CEE0", "#C5E08C", "#9FA6B2"],
-  labelTargetKey: "career_site_events.utm_source",
-  labelValueKey: "value",
-  valueTargetKey: "career_site_events.total_users",
-  valueValueKey: "value",
-  options: [
+  "showTitle": true,
+  "title": "Visitors by",
+  "optionSelection": true,
+  "colors": [
+    "#7681E8",
+    "#649EF5",
+    "#59CEE0",
+    "#C5E08C",
+    "#9FA6B2"
+  ],
+  "labelTargetKey": "career_site_events.utm_source",
+  "labelValueKey": "value",
+  "valueTargetKey": "career_site_events.total_users",
+  "valueValueKey": "value",
+  "options": [
     {
       "targetKey": "career_site_events.unique_users",
       "valueKey": "value",
@@ -17,7 +23,7 @@ export const VISITORS_BY_CONFIG = {
       "targetKey": "career_site_events.total_users",
       "valueKey": "value",
       "display": "Total visitors"
-    },
+    }
   ]
 }
 

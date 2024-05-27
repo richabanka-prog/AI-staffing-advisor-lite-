@@ -1,31 +1,31 @@
 export const CONVERSION_PERCENTAGE_CONFIG = {
-  showTitle: true,
-  title: "Conversion percentage",
-  scoreTargetKey: "career_site_events_grouped.avg_conversion_rate",
-  scoreValueKey: "value",
-  xAxisTargetKey: "career_site_events_grouped.event_date",
-  xAxisValueKey: "value",
-  scoreLabel: "conversion",
-  statsConfig: [
+  "showTitle": true,
+  "title": "Conversion percentage",
+  "scoreTargetKey": "career_site_events_grouped.avg_conversion_rate",
+  "scoreValueKey": "value",
+  "xAxisTargetKey": "career_site_events_grouped.event_date",
+  "xAxisValueKey": "value",
+  "scoreLabel": "conversion",
+  "statsConfig": [
     {
-      label: "Organic",
-      targetKey: "career_site_events_grouped.cr_organic",
-      valueKey: "value",
+      "label": "Organic",
+      "targetKey": "career_site_events_grouped.cr_organic",
+      "valueKey": "value"
     },
     {
-      label: "Programmatic",
-      targetKey: "career_site_events_grouped.cr_programmatic",
-      valueKey: "value",
+      "label": "Programmatic",
+      "targetKey": "career_site_events_grouped.cr_programmatic",
+      "valueKey": "value"
     },
     {
-      label: "CRM",
-      targetKey: "career_site_events_grouped.cr_crm",
-      valueKey: "value",
+      "label": "CRM",
+      "targetKey": "career_site_events_grouped.cr_crm",
+      "valueKey": "value"
     },
     {
-      label: "Others",
-      targetKey: "career_site_events_grouped.cr_others",
-      valueKey: "value",
+      "label": "Others",
+      "targetKey": "career_site_events_grouped.cr_others",
+      "valueKey": "value"
     }
   ]
 }
@@ -78,7 +78,7 @@ export const CONVERSION_PERCENTAGE_DATA = [
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.avg_conversion_rate": {
-      "value": 25,
+      "value": 20,
       "rendered": "20.00",
       "filterable_value": "20.0"
     }
@@ -104,7 +104,7 @@ export const CONVERSION_PERCENTAGE_DATA = [
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.avg_conversion_rate": {
-      "value": 30,
+      "value": 20,
       "rendered": "20.00",
       "filterable_value": "20.0"
     }
@@ -130,7 +130,7 @@ export const CONVERSION_PERCENTAGE_DATA = [
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.avg_conversion_rate": {
-      "value": 10,
+      "value": 20,
       "rendered": "20.00",
       "filterable_value": "20.0"
     }
@@ -156,7 +156,7 @@ export const CONVERSION_PERCENTAGE_DATA = [
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.avg_conversion_rate": {
-      "value": 90,
+      "value": 20,
       "rendered": "20.00",
       "filterable_value": "20.0"
     }
@@ -182,7 +182,7 @@ export const CONVERSION_PERCENTAGE_DATA = [
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.avg_conversion_rate": {
-      "value": 87,
+      "value": 20,
       "rendered": "20.00",
       "filterable_value": "20.0"
     }
@@ -237,7 +237,7 @@ export const CONVERSION_PERCENTAGE_DATA = [
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.avg_conversion_rate": {
-      "value": 40,
+      "value": 20,
       "rendered": "20.00",
       "filterable_value": "20.0"
     }
@@ -265,7 +265,7 @@ export const CONVERSION_PERCENTAGE_DATA = [
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.avg_conversion_rate": {
-      "value": 53,
+      "value": 20,
       "rendered": "20.00",
       "filterable_value": "20.0"
     }
@@ -294,7 +294,7 @@ export const CONVERSION_PERCENTAGE_DATA = [
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.avg_conversion_rate": {
-      "value": 87,
+      "value": 20,
       "rendered": "20.00",
       "filterable_value": "20.0"
     }
@@ -322,7 +322,7 @@ export const CONVERSION_PERCENTAGE_DATA = [
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.avg_conversion_rate": {
-      "value": 45,
+      "value": 20,
       "rendered": "20.00",
       "filterable_value": "20.0"
     }
@@ -350,7 +350,7 @@ export const CONVERSION_PERCENTAGE_DATA = [
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.avg_conversion_rate": {
-      "value": 54,
+      "value": 20,
       "rendered": "20.00",
       "filterable_value": "20.0"
     }
@@ -378,7 +378,7 @@ export const CONVERSION_PERCENTAGE_DATA = [
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.avg_conversion_rate": {
-      "value": 98,
+      "value": 20,
       "rendered": "20.00",
       "filterable_value": "20.0"
     }
@@ -406,7 +406,7 @@ export const CONVERSION_PERCENTAGE_DATA = [
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.avg_conversion_rate": {
-      "value": 12,
+      "value": 20,
       "rendered": "20.00",
       "filterable_value": "20.0"
     }
@@ -434,7 +434,7 @@ export const CONVERSION_PERCENTAGE_DATA = [
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.avg_conversion_rate": {
-      "value": 23,
+      "value": 20,
       "rendered": "20.00",
       "filterable_value": "20.0"
     }
@@ -462,7 +462,7 @@ export const CONVERSION_PERCENTAGE_DATA = [
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.avg_conversion_rate": {
-      "value": 68,
+      "value": 20,
       "rendered": "20.00",
       "filterable_value": "20.0"
     }

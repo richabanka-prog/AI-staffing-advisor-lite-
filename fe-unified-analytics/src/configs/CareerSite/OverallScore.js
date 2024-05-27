@@ -42,11 +42,11 @@ export const OVERALL_SCORE_CONFIG = {
 export const OVERALL_SCORE_DATA = [
   {
     "career_site_events_grouped.avg_overall_score": {
-      "value": 20,
-      "rendered": "-32,791,043,570,920,900,000,000,000%"
+      "value": 59.804680729165064,
+      "rendered": "60"
     },
     "career_site_events_grouped.overall_score_label": {
-      "value": "Moderate"
+      "value": "Good"
     }
   }
 ]

@@ -1,31 +1,31 @@
 export const ENGAGEMENT_SCORE_CONFIG = {
-  showTitle: true,
-  title: "Engagement score",
-  scoreTargetKey: "career_site_events_grouped.avg_engagement_score",
-  scoreValueKey: "value",
-  xAxisTargetKey: "career_site_events_grouped.event_date",
-  xAxisValueKey: "value",
-  scoreLabel: "Score",
-  statsConfig: [
+  "showTitle": true,
+  "title": "Engagement score",
+  "scoreTargetKey": "career_site_events_grouped.avg_engagement_score",
+  "scoreValueKey": "value",
+  "xAxisTargetKey": "career_site_events_grouped.event_date",
+  "xAxisValueKey": "value",
+  "scoreLabel": "Score",
+  "statsConfig": [
     {
-      label: "Directly landing on career site",
-      targetKey: "career_site_events_grouped.es_organic",
-      valueKey: "value",
+      "label": "Directly landing on career site",
+      "targetKey": "career_site_events_grouped.es_organic",
+      "valueKey": "value"
     },
     {
-      label: "Through programmatic",
-      targetKey: "career_site_events_grouped.es_programmatic",
-      valueKey: "value",
+      "label": "Through programmatic",
+      "targetKey": "career_site_events_grouped.es_programmatic",
+      "valueKey": "value"
     },
     {
-      label: "Through CRM",
-      targetKey: "career_site_events_grouped.es_crm",
-      valueKey: "value",
+      "label": "Through CRM",
+      "targetKey": "career_site_events_grouped.es_crm",
+      "valueKey": "value"
     },
     {
-      label: "Others",
-      targetKey: "career_site_events_grouped.es_others",
-      valueKey: "value",
+      "label": "Others",
+      "targetKey": "career_site_events_grouped.es_others",
+      "valueKey": "value"
     }
   ]
 }
@@ -422,11 +422,11 @@ export const ENGAGEMENT_SCORE_DATA = [
       "value": "2024-05-22"
     },
     "career_site_events_grouped.es_programmatic": {
-      "value": 40,
+      "value": null,
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.es_crm": {
-      "value": 10,
+      "value": 0,
       "rendered": "0.00",
       "filterable_value": "0.0"
     },
@@ -435,7 +435,7 @@ export const ENGAGEMENT_SCORE_DATA = [
       "rendered": "48.73"
     },
     "career_site_events_grouped.es_others": {
-      "value": 90,
+      "value": null,
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.avg_engagement_score": {

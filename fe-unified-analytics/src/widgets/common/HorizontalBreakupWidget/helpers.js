@@ -11,7 +11,7 @@ export const getScoreBreakup = (data, config) => {
     dataToParse?.[config.scoreTargetKey]?.[
     config.scoreValueKey
     ]
-  );
+  ).toPrecision(2);
 
   const scoreIndex = config.scoreMap.findIndex(
     (s) => s >= score

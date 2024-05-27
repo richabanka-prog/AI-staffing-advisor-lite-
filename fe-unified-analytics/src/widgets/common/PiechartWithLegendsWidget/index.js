@@ -66,7 +66,7 @@ const PieChartWithLegendsWidget = ({
         }
       </Header>
       {
-        (!!chartOptions && !!data.length) && (
+        (!!chartOptions && !!data?.length) && (
           <ContentContainer screenWidth={uiConfig?.width}>
             <ChartContainer>
               <Chart options={chartOptions?.options} />
@@ -86,7 +86,7 @@ const PieChartWithLegendsWidget = ({
         )
       }
       {
-        !data.length && (
+        !data?.length && (
           <EmptyContainer>
             <EmptyText text="No data available" />
           </EmptyContainer>

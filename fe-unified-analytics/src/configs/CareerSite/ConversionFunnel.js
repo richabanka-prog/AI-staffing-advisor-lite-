@@ -3,11 +3,11 @@ export const CONVERSION_FUNNEL_CONFIG = {
   "title": "Conversion funnel",
   "viewMore": false,
   "dataConfig": {
-    "titleTargetKey": "hiring_funnel.metric",
+    "titleTargetKey": "conversion_funnel.metric",
     "titleValueKey": "value",
-    "statTargetKey": "hiring_funnel.value",
+    "statTargetKey": "conversion_funnel.value",
     "statValueKey": "value",
-    "dropTargetKey": "drop_from_prev_state",
+    "dropTargetKey": "conversion_funnel.drop_from_prev_state",
     "dropValueKey": "rendered"
   },
   "viewMoreDisabled": false
@@ -15,102 +15,108 @@ export const CONVERSION_FUNNEL_CONFIG = {
 
 export const CONVERSION_FUNNEL_DATA = [
   {
-    "hiring_funnel.metric": {
-      "value": "Clicks"
-    },
-    "hiring_funnel.sortBy": {
+    "conversion_funnel.sortBy": {
       "value": 0
     },
-    "hiring_funnel.value": {
-      "value": 1753882,
-      "rendered": "1,753,882",
-      "filterable_value": "1753882.0"
+    "conversion_funnel.metric": {
+      "value": "CS Visit"
     },
-    "drop_from_prev_state": {
-      "rendered": "null",
-      "value": null
+    "conversion_funnel.value": {
+      "value": 1965060241,
+      "rendered": "1,965,060,241",
+      "filterable_value": "1965060241.0"
     },
-    "conversion_from_previous_state": {
-      "rendered": "",
-      "value": null
+    "conversion_funnel.conversion_from_previous_state": {
+      "value": null,
+      "filterable_value": "NULL"
     },
-    "drop_from_previous_state": {
-      "rendered": "null",
-      "value": null
+    "conversion_funnel.drop_from_prev_state": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
-    "hiring_funnel.metric": {
-      "value": "Apply Starts"
-    },
-    "hiring_funnel.sortBy": {
+    "conversion_funnel.sortBy": {
       "value": 1
     },
-    "hiring_funnel.value": {
-      "value": 46611,
-      "rendered": "46,611",
-      "filterable_value": "46611.0"
+    "conversion_funnel.metric": {
+      "value": "Job Page Visit"
     },
-    "drop_from_prev_state": {
-      "rendered": "97.34%",
-      "value": "97.34%"
+    "conversion_funnel.value": {
+      "value": 1300790176,
+      "rendered": "1,300,790,176",
+      "filterable_value": "1300790176.0"
     },
-    "conversion_from_previous_state": {
-      "rendered": "2.66%",
-      "value": 0.026575904194238838
+    "conversion_funnel.conversion_from_previous_state": {
+      "value": 0.6619594396444766,
+      "rendered": "66.20%"
     },
-    "drop_from_previous_state": {
-      "rendered": "97.34%",
-      "value": "97.34%"
+    "conversion_funnel.drop_from_prev_state": {
+      "value": "33.8%",
+      "filterable_value": "\"33.8%\""
     }
   },
   {
-    "hiring_funnel.metric": {
-      "value": "Applies"
-    },
-    "hiring_funnel.sortBy": {
+    "conversion_funnel.sortBy": {
       "value": 2
     },
-    "hiring_funnel.value": {
-      "value": 272280,
-      "rendered": "272,280",
-      "filterable_value": "272280.0"
+    "conversion_funnel.metric": {
+      "value": "Apply started"
     },
-    "drop_from_prev_state": {
-      "rendered": "No",
-      "value": "No"
+    "conversion_funnel.value": {
+      "value": 56829778,
+      "rendered": "56,829,778",
+      "filterable_value": "56829778.0"
     },
-    "conversion_from_previous_state": {
-      "rendered": "584.15%",
-      "value": 5.841539550749823
+    "conversion_funnel.conversion_from_previous_state": {
+      "value": 0.0436886586695747,
+      "rendered": "4.37%"
     },
-    "drop_from_previous_state": {
-      "rendered": "No Drop",
-      "value": "No Drop"
+    "conversion_funnel.drop_from_prev_state": {
+      "value": "95.63%",
+      "filterable_value": "\"95.63%\""
     }
   },
   {
-    "hiring_funnel.metric": {
-      "value": "Hires"
-    },
-    "hiring_funnel.sortBy": {
+    "conversion_funnel.sortBy": {
       "value": 3
     },
-    "hiring_funnel.value": {
-      "value": 17,
-      "filterable_value": "17.0"
+    "conversion_funnel.metric": {
+      "value": "Apply Finish"
     },
-    "drop_from_prev_state": {
-      "rendered": "99.99%",
-      "value": "99.99%"
+    "conversion_funnel.value": {
+      "value": 44329,
+      "rendered": "44,329",
+      "filterable_value": "44329.0"
     },
-    "conversion_from_previous_state": {
-      "rendered": "0.01%",
-      "value": 0.00006243572792713383
+    "conversion_funnel.conversion_from_previous_state": {
+      "value": 0.00078003120124805,
+      "rendered": "0.08%"
     },
-    "drop_from_previous_state": {
-      "rendered": "99.99%",
-      "value": "99.99%"
+    "conversion_funnel.drop_from_prev_state": {
+      "value": "99.92%",
+      "filterable_value": "\"99.92%\""
+    }
+  },
+  {
+    "conversion_funnel.sortBy": {
+      "value": 4
+    },
+    "conversion_funnel.metric": {
+      "value": "Hired"
+    },
+    "conversion_funnel.value": {
+      "value": 44329,
+      "rendered": "44,329",
+      "filterable_value": "44329.0"
+    },
+    "conversion_funnel.conversion_from_previous_state": {
+      "value": 1,
+      "rendered": "100.00%",
+      "filterable_value": "1.0"
+    },
+    "conversion_funnel.drop_from_prev_state": {
+      "value": "No Drop"
     }
   }
 ]

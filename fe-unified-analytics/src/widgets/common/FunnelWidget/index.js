@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 
 import {
   FunnelWidgetContainer,
@@ -35,8 +35,6 @@ const FunnelWidget = ({
   onViewMore,
   uiConfig,
 }) => {
-  const [isInfoOpen, toggleInfo] = useState(false);
-
   const chartData = useMemo(() => {
     if (!!data?.length && !!config) {
       const nullData = isNullData(data, config);

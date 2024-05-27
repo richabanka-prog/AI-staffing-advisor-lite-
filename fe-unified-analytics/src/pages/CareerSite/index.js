@@ -191,24 +191,6 @@ const CareerSite = ({
           </div>
         </div>
         <div style={{ display: "flex", gap: "1rem" }}>
-          {/* <div style={{ flex: 1, }}>
-            
-            <StatWithColumnChartWidget
-              config={BREAKDOWN_TRAFFIC_CONFIG}
-              data={BREAKDOWN_TRAFFIC_DATA}
-            />
-          </div>
-          <div style={{ flex: 1, display: "flex" }}>
-            <SpendAndImpactWidget
-              config={BREAKDOWN_SPEND_AND_IMPACT_CONFIG}
-            />
-          </div> */}
-          {/* <div style={{ flex: 1, display: "flex" }}>
-          <PieChartWithLegendsWidget
-            data={BREAKDOWN_TOP_SOURCES_DATA}
-            config={BREAKDOWN_TOP_SOURCES_CONFIG}
-          />
-        </div> */}
           <BreakdownByCampaignWidget
             config={BREAKDOWN_BY_CAMPAIGN_CONFIG}
             data={BREAKDOWN_BY_CAMPAIGN_DATA}
