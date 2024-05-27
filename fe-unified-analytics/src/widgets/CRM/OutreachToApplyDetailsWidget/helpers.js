@@ -82,9 +82,7 @@ export const useFetchCampaignListData = (payload) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled:
-        !!localStorage.getItem("accessToken") &&
-        !!localStorage.getItem("lookerAccessToken"),
+      enabled: true,
     }
   );
 };

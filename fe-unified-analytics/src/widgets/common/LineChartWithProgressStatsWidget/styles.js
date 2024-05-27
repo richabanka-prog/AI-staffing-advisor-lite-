@@ -5,7 +5,7 @@ export const LineChartWithProgressStatsWidgetContainer = styled.div`
   background: #FFFFFF;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1rem;
   flex: 1;
 `;
 export const Header = styled.div`
@@ -16,7 +16,7 @@ export const Header = styled.div`
 export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1rem;
   flex: 1;
 `;
 export const LabelText = styled.p`

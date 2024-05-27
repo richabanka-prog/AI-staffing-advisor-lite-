@@ -4,20 +4,19 @@ export const StatListWithIconWidgetContainer = styled.div`
   background: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1rem;
   padding: 0.8rem 1rem;
   flex: 1;
-`
-export const Header = styled.div`
-
-`
+`;
+export const Header = styled.div``;
 export const StatsContainer = styled.div`
   display: flex;
-  flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};
-  gap: 2rem;
+  flex-direction: ${(props) =>
+    props.orientation === "horizontal" ? "row" : "column"};
+  gap: 1rem;
   align-items: center;
   justify-content: space-between;
-`
+`;
 export const EmptyContainer = styled.div`
   width: 100%;
   height: 100%;
