@@ -6,7 +6,7 @@ import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
 import { getPixelConfig } from '../../../utils/helpers';
 import { onViewMore, onViewMoreLink } from '../../../helpers/eventHandler';
-import { COMPARE_CONFIG_HOME } from '../../../constants/configs/Programmatic/Compare';
+import { COMPARE_CONFIG_HOME } from '../../../configs/Programmatic/Compare';
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -50,8 +50,6 @@ looker.plugins.visualizations.add({
   updateAsync: function (data, element, config, queryResponse, details, done) {
     // Clear any errors from previous updates
     this.clearErrors();
-
-    console.time("Compare widget update run")
 
     console.log('filters', config)
     // Throw some errors and exit if the shape of the data isn't what this chart needs

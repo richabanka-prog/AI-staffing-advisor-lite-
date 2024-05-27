@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { useShallow } from "zustand/react/shallow";
 
 import {
   DropdownButton,
@@ -15,6 +16,7 @@ import DropdownMenuItem from "../common/DropdownMenuItem";
 
 import {
   CURRENCY_KEYS,
+  EMAIL_LS_KEY,
   EXCHANGE_VISIBILITY,
   EXCHANGE_VISIBILITY_VALUES,
   LOOKER_FILTER_KEYS,
@@ -26,23 +28,36 @@ import {
 } from "./helpers";
 import { logoutAndInvalidate } from "../../helpers/authHelper";
 import useOnClickOutside from "../../utils/useOnClickOutside";
+import { getItemFromLocalStorage } from "../../helpers/commonHelper";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
 
-const ProfileLogo = ({
-  username,
-  lookerFilter,
-  supportedCurrencies,
-  primaryCurrency,
-  exchangeVisibility
-}) => {
+const SUPPORTED_CURRENCIES = Object.keys(CURRENCY_LIST_OBJ)
+
+const ProfileLogo = () => {
   let [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate()
+
+  const {
+    username,
+    primaryCurrency,
+    exchangeVisibility
+  } = useGlobalDataStore(useShallow((state) => ({
+    username: state.username,
+    primaryCurrency: state.primaryCurrency,
+    exchangeVisibility: state.exchangeVisibility
+  })))
+
+  const {
+    globalFilters
+  } = useGlobalFiltersStore()
 
   const [isOpen, setIsOpen] = useState(false);
   const [isInitCurrencySet, toggleInitCurrencySet] = useState(false);
   const [isExchangeSet, toggleExchange] = useState(false)
   const dropdownRef = useRef(null);
 
-  const email = localStorage.getItem("email");
+  const email = getItemFromLocalStorage(EMAIL_LS_KEY)
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
@@ -82,7 +97,17 @@ const ProfileLogo = ({
   }, [searchParams, exchangeVisibility])
 
   const MENU_ITEMS = getMenuItems({
-    lookerFilter, primaryCurrency, supportedCurrencies, handleLogout, handleUpdateCurrency, exchangeVisibility, isJaxSet: isExchangeSet, handleJAXExchange, searchParams, navigate, setIsOpen
+    lookerFilter: globalFilters,
+    primaryCurrency,
+    supportedCurrencies: SUPPORTED_CURRENCIES,
+    handleLogout,
+    handleUpdateCurrency,
+    exchangeVisibility,
+    isJaxSet: isExchangeSet,
+    handleJAXExchange,
+    searchParams,
+    navigate,
+    setIsOpen
   })
 
   useEffect(() => {
@@ -104,6 +129,8 @@ const ProfileLogo = ({
     setIsOpen(false)
   });
 
+  if (!username) return null
+
   return (
     <ProfileLogoContainer ref={dropdownRef}>
       <DropdownButton onClick={toggleDropdown}>
@@ -115,7 +142,7 @@ const ProfileLogo = ({
         <Separator />
         <DropdownMenuItemList>
           {MENU_ITEMS.map((menuItem) => (
-            <span key={menuItem.text}>
+            <span key={menuItem.text} onClick={menuItem.onClick}>
               {
                 !!menuItem?.element
                   ? menuItem.element()
@@ -123,7 +150,6 @@ const ProfileLogo = ({
                     <DropdownMenuItem
                       key={menuItem.text}
                       menuItem={menuItem}
-                      onClick={menuItem.onClick}
                     />
                   )
               }
