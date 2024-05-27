@@ -20,6 +20,8 @@ import {
   CustomLink,
 } from "./styles";
 
+import { getItemFromLocalStorage } from "../../../helpers/commonHelper";
+
 const HamburgerMenu = ({
   setIsHamburgerMenuOpen,
   dashboardList,
@@ -28,7 +30,7 @@ const HamburgerMenu = ({
   let [searchParams] = useSearchParams();
 
   const marketInsightsDashboardId = JSON.parse(
-    localStorage.getItem(LOCAL_STORAGE_KEY.MARKET_INSIGHTS_DASHBOARD_ID) || ""
+    getItemFromLocalStorage(LOCAL_STORAGE_KEY.MARKET_INSIGHTS_DASHBOARD_ID) || ""
   );
 
   const queryParams = useMemo(() => {

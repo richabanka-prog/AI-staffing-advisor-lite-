@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { useShallow } from "zustand/react/shallow";
 
 import {
   ScheduleReportFormContainer,
@@ -37,8 +38,10 @@ import {
   REPORTS_NOTE_TEXT,
   FILTERS_TO_HIDE
 } from './helpers';
-import { generateScheduledEmailMessage, getFiltersFromQueryString, parseFilterExpressions, searchHierarchyData } from '../../../utils/helpers';
+import { generateScheduledEmailMessage, getFiltersFromQueryString, parseFilterExpressions } from '../../../utils/helpers';
 import { getItemFromLocalStorage } from '../../../helpers/commonHelper';
+import { searchHierarchyData } from '../../../utils/searchHelpers';
+import { useGlobalFiltersStore } from '../../../stores/global';
 
 const ScheduleReportForm = ({
   schedule,
@@ -53,6 +56,10 @@ const ScheduleReportForm = ({
   onSubmit
 }) => {
   let [searchParams] = useSearchParams()
+
+  const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
+    currentProduct: state.currentProduct,
+  })))
 
   const [formState, setFormState] = useState({
     name: "",
@@ -70,8 +77,8 @@ const ScheduleReportForm = ({
 
   const handleSubmit = () => {
     const params = Object.fromEntries([...searchParams])
-    const email = localStorage.getItem(EMAIL_LS_KEY)
-    const lookerUserId = localStorage.getItem(LOOKER_USER_ID_KEY)
+    const email = getItemFromLocalStorage(EMAIL_LS_KEY)
+    const lookerUserId = getItemFromLocalStorage(LOOKER_USER_ID_KEY)
     const otherFilters = {
       ...(!!params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: params[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
       ...(!!params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] && { [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] }),
@@ -122,7 +129,7 @@ const ScheduleReportForm = ({
   useEffect(() => {
     if (!!schedule) {
       const filters = getFiltersFromQueryString(schedule.filters_string)
-      const selection = searchHierarchyData(hierarchyData, filters);
+      const selection = searchHierarchyData(hierarchyData, filters, currentProduct);
       setFormState({
         name: schedule.name,
         selectionText: Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || "All instances",

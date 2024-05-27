@@ -59,20 +59,21 @@ looker.plugins.visualizations.add({
     } else {
       this._textElement.className = "hello-world-text-large";
     }
-
-    console.log("data pie chart with label widget >>>>>>", data);
-
+    
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log("configs pie chart with label widget", configs);
 
-    console.log("queryResponse pie chart with label widget", queryResponse);
+    console.log(`data ${configs?.title || ""} pie chart with label widget >>>>>>`, data);
+
+    console.log(`configs ${configs?.title || ""} pie chart with label widget`, configs);
+
+    console.log(`queryResponse ${configs?.title || ""} pie chart with label widget`, queryResponse);
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in pie chart with label widget", uiConfig);
+    console.log(`uiConfig in ${configs?.title || ""} pie chart with label widget`, uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
