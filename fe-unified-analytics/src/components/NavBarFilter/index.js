@@ -181,39 +181,40 @@ const NavBarFilter = ({
   })
 
   useEffect(() => {
-    if (
-      (hierarchy?.length === 1 || exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
-      currentProduct.productKey === PROGRAMMATIC_IDENTIFIERS.productKey
-    ) {
-      const params = {
-        ...Object.fromEntries([...searchParams]),
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.client]?.id,
-      }
-
+    if (!!hierarchy && currentProduct?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) {
+      const progHierarchy = hierarchy[currentProduct?.productKey]
       if (
-        hierarchy?.[0]?.clients?.length === 1 &&
-        globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
-        globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
+        (!!progHierarchy?.length && exchangeVisibility === EXCHANGE_VISIBILITY.OPEN)
       ) {
-        const clientOptions = getClientOptions(
-          hierarchy?.[0]?.id,
-          agencyOptions
-        );
-        params[LOOKER_FILTER_KEYS.AGENCY_ID] = hierarchy?.[0]?.id
-        params[LOOKER_FILTER_KEYS.CLIENT_ID] = clientOptions?.[1]?.id
-        setSearchParams(params)
-        return
-      }
-      if (globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "") {
-        params[LOOKER_FILTER_KEYS.AGENCY_ID] = hierarchy?.[0]?.id
-        setSearchParams(params)
-        return
-      }
+        const params = {
+          ...Object.fromEntries([...searchParams]),
+          [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
+          [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
+          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
+          [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
+          [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.client]?.id,
+        }
 
+        if (
+          progHierarchy?.[0]?.clients?.length === 1 &&
+          globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
+          globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
+        ) {
+          const clientOptions = getClientOptions(
+            progHierarchy?.[0]?.id,
+            agencyOptions
+          );
+          params[LOOKER_FILTER_KEYS.AGENCY_ID] = progHierarchy?.[0]?.id
+          params[LOOKER_FILTER_KEYS.CLIENT_ID] = clientOptions?.[1]?.id
+          setSearchParams(params)
+          return
+        }
+        if (globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "") {
+          params[LOOKER_FILTER_KEYS.AGENCY_ID] = progHierarchy?.[0]?.id
+          setSearchParams(params)
+          return
+        }
+      }
     }
   }, [
     agencyOptions,
@@ -351,7 +352,6 @@ const NavBarFilter = ({
   const currentLevel = getCurrentLevel(navFilters, currentProduct)
 
   if (!hierarchy) {
-    console.log({ hierarchy })
     return null;
   }
 

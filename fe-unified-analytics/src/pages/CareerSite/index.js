@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   parse,
@@ -72,6 +72,13 @@ const CareerSite = ({
 
   const [selectedDate, setSelectedDate] = useState(null);
 
+  const combinedFilters = useMemo(() => {
+    return {
+      ...globalFilters,
+      ...localWidgetFilters
+    }
+  }, [globalFilters, localWidgetFilters])
+
   const onDateChange = (date, option) => {
     console.log("in date change", date);
     let toEndDate = date;
@@ -124,7 +131,7 @@ const CareerSite = ({
         datePickerDisabled={isDbLoading}
       />
       <ContentContainer>
-        <div style={{ display: "flex", gap: "1rem" }}>
+        {/* <div style={{ display: "flex", gap: "1rem" }}>
           <HorizontalBreakupWidget
             data={OVERALL_SCORE_DATA}
             config={OVERALL_SCORE_CONFIG}
@@ -202,13 +209,13 @@ const CareerSite = ({
         <TableWidget
           data={PAGE_WISE_METRICS_DATA}
           config={PAGE_WISE_METRICS_CONFIG}
-        />
+        /> */}
         {
           !!embedUrl && (
             <EmbeddedDashboard
               embedURL={embedUrl}
               lookerFilter={globalFilters}
-              localWidgetFilters={localWidgetFilters}
+              localWidgetFilters={combinedFilters}
             />
           )
         }

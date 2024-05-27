@@ -65,7 +65,7 @@ looker.plugins.visualizations.add({
       configs = JSON.parse(config.filtersConfig);
     }
     console.log(`configs ${configs?.title || ""} column chart widget`, configs);
-    
+
     console.log(`data ${configs?.title || ""} column chart widget >>>>>>`, data);
 
     console.log(`queryResponse ${configs?.title || ""} column chart widget`, queryResponse);

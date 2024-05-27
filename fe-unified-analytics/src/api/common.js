@@ -70,7 +70,7 @@ export const useFetchEmbeddedUrl = (productId, params) => {
       getLookerEmbeddedURL(productId, params)
     ),
     {
-      staleTime: Infinity,
+      staleTime: 0,
       retry: 1,
       enabled: !!params && !!productId && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY))
     },

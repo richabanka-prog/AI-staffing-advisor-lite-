@@ -47,8 +47,8 @@ export const processHierarchyData = (hierarchyData, products) => {
 
   const [programmatic = {}, careerSite = {}, crm = {}, unifiedView = {}] = hierarchyData
 
-  if (programmatic?.data?.data?.length) {
-    const processedData = programmatic.data.data.map((hierarchyDataObj) => {
+  if (programmatic?.data?.data?.data?.length) {
+    const processedData = programmatic.data.data?.data.map((hierarchyDataObj) => {
       let value = hierarchyDataObj.name
       if (!!hierarchyDataObj?.subAccount) {
         value += ` - ${hierarchyDataObj.subAccount}`
@@ -64,15 +64,15 @@ export const processHierarchyData = (hierarchyData, products) => {
     processed[PROGRAMMATIC_IDENTIFIERS.productKey] = processedData
   }
 
-  if (careerSite?.data?.data?.length) {
-    processed[CAREER_SITE_IDENTIFIERS.productKey] = careerSite.data.data
+  if (careerSite?.data?.data?.data?.length) {
+    processed[CAREER_SITE_IDENTIFIERS.productKey] = careerSite.data.data.data
   }
 
-  if (crm?.data?.data?.length) {
-    processed[CRM_IDENTIFIERS.productKey] = crm.data.data
+  if (crm?.data?.data?.data?.length) {
+    processed[CRM_IDENTIFIERS.productKey] = crm.data.data.data
   }
 
-  if (unifiedView?.data?.data?.length) {
+  if (unifiedView?.data?.data?.data?.length) {
     processed[UNIFIED_VIEW_IDENTIFIERS.productKey] = unifiedView.data.data
   }
 
