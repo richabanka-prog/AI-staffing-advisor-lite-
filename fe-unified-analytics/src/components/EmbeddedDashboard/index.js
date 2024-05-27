@@ -19,8 +19,7 @@ const EmbeddedDashboard = ({
   embedURL,
   lookerFilter,
   localWidgetFilters,
-  onDbLoad = () => {},
-  dashboards
+  onDbLoad = () => { },
 }) => {
   const [dashboard, setDashboard] = useState(null);
   const [inInit, toggleInInit] = useState(false)

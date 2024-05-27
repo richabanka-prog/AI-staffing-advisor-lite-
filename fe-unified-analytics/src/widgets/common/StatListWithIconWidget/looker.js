@@ -60,19 +60,20 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.log("data stat list with icon widget >>>>>>", data);
-
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log("configs stat list with icon widget", configs);
 
-    console.log("queryResponse stat list with icon widget", queryResponse);
+    console.log(`data ${configs?.title || ""} stat list with icon widget >>>>>>`, data);
+
+    console.log(`configs ${configs?.title || ""} stat list with icon widget`, configs);
+
+    console.log(`queryResponse ${configs?.title || ""} stat list with icon widget`, queryResponse);
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in stat list with icon widget", uiConfig);
+    console.log(`uiConfig in ${configs?.title || ""} stat list with icon widget`, uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

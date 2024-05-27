@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { PieChartWithLegendsWidgetContainer } from "../../common/PiechartWithLegendsWidget/styles";
 
 export const BreakdownByCampaignWidgetContainer = styled.div`
   display: flex;
@@ -6,7 +7,7 @@ export const BreakdownByCampaignWidgetContainer = styled.div`
   gap: 1.5rem;
   padding: 1.5rem;
   background: #FFFFFF;
-  border-radius: 0.5rem;
+  flex: 1;
 `
 export const Header = styled.div`
   display: flex;
@@ -27,4 +28,11 @@ export const InfoText = styled.p`
   color: #6B7280;
   font-size: 0.9rem;
   font-weight: 500;
+`
+export const ContentContainer = styled.div`
+  display: flex;
+
+  ${PieChartWithLegendsWidgetContainer} {
+    height: auto;
+  }
 `

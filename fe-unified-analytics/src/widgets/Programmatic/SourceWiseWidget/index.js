@@ -23,7 +23,7 @@ import DetailedInsights from "../../../components/common/DetailedInsights";
 
 import { parseMetrics, constructChartOptions, isNonJoveoNull } from "./helpers";
 import { getCurrencyKey } from "../../../utils/helpers";
-import { DASHBOARD_MAP, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { DASHBOARD_MAP, DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
 const CUSTOM_OPTION_STYLE = {
@@ -94,7 +94,7 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
   const onFilterChange = (option) => {
     setFilter(option);
     onTrackMixPanelEvent("Source Wise Distribution Option Selected", {
-      "Widget Name": config.title,
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Selection Made": option?.display,
     });
   };
