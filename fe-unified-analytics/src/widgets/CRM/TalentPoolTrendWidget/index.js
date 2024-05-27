@@ -66,7 +66,6 @@ const TalentPoolTrendWidget = ({
   };
 
   const onCountryChange = (option) => {
-    console.log('option',option)
     setSelectedCountry(option);
     onTrackMixPanelEvent("Period Over Period Comparison Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
