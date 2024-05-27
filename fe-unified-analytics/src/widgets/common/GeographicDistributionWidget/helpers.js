@@ -42,32 +42,32 @@ const parseDataForCountry = (
 ) => {
   const geometries = mapData.objects.default.geometries;
   return data
-    .filter((item) => item[countryKey].value === country)
+    .filter((item) => item?.[countryKey]?.value === country)
     .map((item) => {
       const stateObj = geometries.find(
         (i) =>
-          i.properties["woe-name"] === item[stateKey].value ||
-          i.properties["woe-label"] === item[stateKey].value ||
-          i.properties["alt-name"] === item[stateKey].value ||
-          i.properties["name"] === item[stateKey].value ||
-          i.properties["hc-key"] === item[hcTargetKey][hcValueKey]
+          i.properties["woe-name"] === item?.[stateKey]?.value ||
+          i.properties["woe-label"] === item?.[stateKey]?.value ||
+          i.properties["alt-name"] === item?.[stateKey]?.value ||
+          i.properties["name"] === item?.[stateKey]?.value ||
+          i.properties["hc-key"] === item?.[hcTargetKey]?.[hcValueKey]
       );
       if (stateObj) {
         return {
-          name: item[stateKey].value,
+          name: item?.[stateKey]?.value,
           code: geometries.find(
             (i) =>
-              i.properties["woe-name"] === item[stateKey].value ||
-              i.properties["woe-label"] === item[stateKey].value ||
-              i.properties["alt-name"] === item[stateKey].value ||
-              i.properties["name"] === item[stateKey].value ||
-              i.properties["hc-key"] === item[hcTargetKey][hcValueKey]
+              i.properties["woe-name"] === item?.[stateKey]?.value ||
+              i.properties["woe-label"] === item?.[stateKey]?.value ||
+              i.properties["alt-name"] === item?.[stateKey]?.value ||
+              i.properties["name"] === item?.[stateKey]?.value ||
+              i.properties["hc-key"] === item?.[hcTargetKey]?.[hcValueKey]
           ).properties["hc-key"],
-          value: item[targetKey][valueKey],
-          color: item[targetKey][valueKey] === 0 ? MIN_COLOR : "",
+          value: item?.[targetKey]?.[valueKey],
+          color: item?.[targetKey]?.[valueKey] === 0 ? MIN_COLOR : "",
         };
       }
-      console.log("state error", item[stateKey].value);
+      console.log("state error", item?.[stateKey]?.value);
       return {};
     });
 };
@@ -258,7 +258,7 @@ export const getCountriesList = (data, countryKey) => {
 
   const countriesList = data
     .reduce((acc, curr) => {
-      const countryValue = curr[countryKey].value;
+      const countryValue = curr[countryKey]?.value;
       if (!!countryValue && !acc.includes(countryValue)) {
         acc.push(countryValue);
       }

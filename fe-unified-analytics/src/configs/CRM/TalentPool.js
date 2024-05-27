@@ -11,7 +11,7 @@ export const TALENT_POOL_CONFIG = {
   descriptionDefaultText: "No change from previous perid",
   dataConfig: [
     {
-      countValueKey: "crm_talent_pool_data.total_size",
+      countTargetKey: "crm_talent_pool_data.total_size",
       countValueKey: "rendered",
       descriptionTargetKey: "total_size_diff_from_previous_month",
       descriptionValueKey: "rendered",
@@ -19,7 +19,7 @@ export const TALENT_POOL_CONFIG = {
       icon: "CRM__totalSize",
     },
     {
-      countValueKey: "crm_talent_pool_data.total_active",
+      countTargetKey: "crm_talent_pool_data.total_active",
       countValueKey: "rendered",
       descriptionTargetKey: "active_diff_from_previous_month",
       descriptionValueKey: "rendered",
@@ -27,7 +27,7 @@ export const TALENT_POOL_CONFIG = {
       icon: "CRM__active",
     },
     {
-      countValueKey: "crm_talent_pool_data.total_relevant",
+      countTargetKey: "crm_talent_pool_data.total_relevant",
       countValueKey: "rendered",
       descriptionTargetKey: "relevant_diff_from_previous_month",
       descriptionValueKey: "rendered",
@@ -35,7 +35,7 @@ export const TALENT_POOL_CONFIG = {
       icon: "CRM__relevant",
     },
     {
-      countValueKey: "crm_talent_pool_data.total_outreach",
+      countTargetKey: "crm_talent_pool_data.total_outreach",
       countValueKey: "rendered",
       descriptionTargetKey: "outreach_diff_from_previous_month",
       descriptionValueKey: "rendered",
