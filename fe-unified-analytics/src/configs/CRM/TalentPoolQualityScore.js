@@ -6,6 +6,7 @@ export const TALENT_POOL_QUALITY_SCORE_CONFIG = {
   xAxisTargetKey: "crm_talent_quality_score.created_date",
   xAxisValueKey: "value",
   scoreLabel: "Score",
+  progressBarColorRequired: true,
   statsConfig: [
     {
       label: "Data completeness",

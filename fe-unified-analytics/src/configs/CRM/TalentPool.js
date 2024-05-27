@@ -7,9 +7,11 @@ export const TALENT_POOL_CONFIG = {
   descriptionSuffix: " from previous period",
   iconHeight: 24,
   iconWidth: 24,
-  labelIconMap: [
+  isDiffIconRequired: true,
+  descriptionDefaultText: "No change from previous perid",
+  dataConfig: [
     {
-      countTargetKey: "crm_talent_pool_data.total_size",
+      countValueKey: "crm_talent_pool_data.total_size",
       countValueKey: "rendered",
       descriptionTargetKey: "total_size_diff_from_previous_month",
       descriptionValueKey: "rendered",
@@ -17,7 +19,7 @@ export const TALENT_POOL_CONFIG = {
       icon: "CRM__totalSize",
     },
     {
-      countTargetKey: "crm_talent_pool_data.total_active",
+      countValueKey: "crm_talent_pool_data.total_active",
       countValueKey: "rendered",
       descriptionTargetKey: "active_diff_from_previous_month",
       descriptionValueKey: "rendered",
@@ -25,7 +27,7 @@ export const TALENT_POOL_CONFIG = {
       icon: "CRM__active",
     },
     {
-      countTargetKey: "crm_talent_pool_data.total_relevant",
+      countValueKey: "crm_talent_pool_data.total_relevant",
       countValueKey: "rendered",
       descriptionTargetKey: "relevant_diff_from_previous_month",
       descriptionValueKey: "rendered",
@@ -33,7 +35,7 @@ export const TALENT_POOL_CONFIG = {
       icon: "CRM__relevant",
     },
     {
-      countTargetKey: "crm_talent_pool_data.total_outreach",
+      countValueKey: "crm_talent_pool_data.total_outreach",
       countValueKey: "rendered",
       descriptionTargetKey: "outreach_diff_from_previous_month",
       descriptionValueKey: "rendered",

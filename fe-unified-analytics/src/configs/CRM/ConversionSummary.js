@@ -7,7 +7,9 @@ export const CONVERSION_SUMMARY_CONFIG = {
   descriptionSuffix: " from previous period",
   iconHeight: 24,
   iconWidth: 24,
-  labelIconMap: [
+  isDiffIconRequired: true,
+  descriptionDefaultText: "No change from previous perid",
+  dataConfig: [
     {
       countTargetKey: "crm_funnel_grouped.outreach_to_apply",
       countValueKey: "rendered",

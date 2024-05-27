@@ -35,17 +35,24 @@ export const getScore = (data, config) => {
 }
 
 export const getProgressBarStats = (data, config) => {
-  if (!data?.length || !config) return []
+  if (!data?.length || !config) return [];
 
-  if (!config?.statsConfig?.length) return []
+  if (!config?.statsConfig?.length) return [];
 
-  const lastObj = data.at(-1)
+  const lastObj = data.at(-1);
 
-  return config.statsConfig.map(item => ({
+  return config.statsConfig.map((item) => ({
     name: item.label,
-    value: formatNumberThousandSeparatedWithoutCurrency(lastObj[item.targetKey][item.valueKey]),
-  }))
-}
+    value: formatNumberThousandSeparatedWithoutCurrency(
+      lastObj[item.targetKey][item.valueKey]
+    ),
+    color: !!config.progressBarColorRequired
+      ? lastObj[item.targetKey][item.valueKey] > 30
+        ? "#6E78D9"
+        : "#EC2B2B"
+      : null,
+  }));
+};
 
 export const constructChart = (data, config) => {
   if (!data?.length || !config) return null;

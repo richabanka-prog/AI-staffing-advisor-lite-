@@ -16,7 +16,10 @@ const ProgressBarList = ({ data }) => {
             <LabelText>{dataObj.name}</LabelText>
             <LabelText>{dataObj.value}</LabelText>
           </LabelContainer>
-          <ProgressBar value={dataObj.value} color="#6E78D9" />
+          <ProgressBar
+            value={dataObj.value}
+            color={!!dataObj?.color ? dataObj.color : "#6E78D9"}
+          />
         </StatContainer>
       ))}
     </ProgressBarListContainer>
