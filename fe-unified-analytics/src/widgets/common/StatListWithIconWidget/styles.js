@@ -5,8 +5,7 @@ export const StatListWithIconWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 2rem;
-  padding: 1.5rem;
-  border-radius: 0.5rem;
+  padding: 0.8rem 1rem;
   flex: 1;
 `
 export const Header = styled.div`
@@ -19,7 +18,11 @@ export const StatsContainer = styled.div`
   align-items: center;
   justify-content: space-between;
 `
-export const RightAlign = styled.div`
-  text-align: right;
+export const EmptyContainer = styled.div`
+  width: 100%;
+  height: 100%;
   flex: 1;
-`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
