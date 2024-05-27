@@ -4,9 +4,7 @@ import { devices, SIZES } from "../../constants/AppConstants";
 
 export const CRMContainer = styled.div`
   width: 100%;
-  height: 100vh;
   overflow-y: scroll;
-  padding: 2rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
