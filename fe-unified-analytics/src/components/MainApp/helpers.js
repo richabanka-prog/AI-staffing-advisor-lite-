@@ -515,24 +515,22 @@ const buildUnifiedViewEmbedUrlParams = (params) => {
 
   return paramsToPass
 }
-export const buildEmbedUrlParams = (productId, params) => {
-  console.log({ params, productId })
-  if (!params || !productId) return null
-  switch (productId) {
-    case PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey: {
+export const buildEmbedUrlParams = (currentProduct, params) => {
+  if (!params || !currentProduct) return null
+  switch (currentProduct.productKey) {
+    case PROGRAMMATIC_IDENTIFIERS.productKey: {
       return buildProgrammaticEmbedUrlParams(params)
     }
-    case CAREER_SITE_IDENTIFIERS.apiIdentifierKey: {
+    case CAREER_SITE_IDENTIFIERS.productKey: {
       return buildCareerSiteEmbedUrlParams(params)
     }
-    case CRM_IDENTIFIERS.apiIdentifierKey: {
+    case CRM_IDENTIFIERS.productKey: {
       return buildCRMEmbedUrlParams(params)
     }
-    case UNIFIED_VIEW_IDENTIFIERS.apiIdentifierKey: {
+    case UNIFIED_VIEW_IDENTIFIERS.productKey: {
       return buildUnifiedViewEmbedUrlParams(params)
     }
     default:
       return buildProgrammaticEmbedUrlParams(params)
   }
-
 }

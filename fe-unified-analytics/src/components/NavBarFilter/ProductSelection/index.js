@@ -16,9 +16,9 @@ import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/globa
 import useOnClickOutside from '../../../utils/useOnClickOutside';
 
 const ProductSelection = () => {
-  const { dashboards, products } = useGlobalDataStore(useShallow((state) => ({
-    dashboards: state.dashboards,
+  const { products, setEmbedUrl } = useGlobalDataStore(useShallow((state) => ({
     products: state.products,
+    setEmbedUrl: state.setEmbedUrl
   })))
 
   const {
@@ -35,6 +35,7 @@ const ProductSelection = () => {
       const params = Object.fromEntries([...searchParams])
       setCurrentProduct(opt)
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
+      setEmbedUrl("")
       navigate({
         pathname: opt.route,
         search: urlSearchParams,

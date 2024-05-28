@@ -15,7 +15,8 @@ import {
   LOOKER_ACCESS_TOKEN_LS_KEY,
   MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
   USERNAME_LS_KEY,
-  LOOKER_USER_ID_LS_KEY
+  LOOKER_USER_ID_LS_KEY,
+  LOOKER_FILTER_KEYS
 } from '../constants/AppConstants';
 
 export const useFetchAccessToken = (params) => {
@@ -64,16 +65,16 @@ export const useFetchLookerAccessToken = () => {
 }
 
 export const useFetchEmbeddedUrl = (productId, params) => {
-  const enabled = !!params && !!productId && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY))
   return useQuery(
-    ['embedUrl', { productId, ...params }],
+    ['embedUrl', { productId, productId, dashboardId: params?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] || "" }],
     () => (
       getLookerEmbeddedURL(productId, params)
     ),
     {
       staleTime: 0,
+      cacheTime: 0,
       retry: 1,
-      enabled
+      enabled: false
     },
   );
 }

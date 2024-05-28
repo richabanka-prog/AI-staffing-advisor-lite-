@@ -22,18 +22,9 @@ import { getScreenName } from "../../utils/helpers";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 
 const NavBar = ({
-  // hierarchyData,
-  // lookerFilter,
-  // username,
-  // dashboards,
-  // supportedCurrencies,
-  // primaryCurrency,
-  // timezone,
-  // exchangeVisibility,
   setIsHamburgerMenuOpen,
   isHamburgerMenuOpen,
   isNavbarFilterVisible,
-  // filters,
 }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   let navigate = useNavigate();

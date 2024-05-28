@@ -73,7 +73,7 @@ export const PROGRAMMATIC_IDENTIFIERS = {
   productKey: "PROGRAMMATIC",
   apiIdentifierKey: "programmatic",
   display: "Programmatic",
-  dashboardMapIdentifierKey: "programmatic",
+  dashboardMapIdentifierKey: "client",
   route: PROGRAMMATIC_ROUTE,
   globalFilters: [
     LOOKER_FILTER_KEYS.AGENCY_ID,

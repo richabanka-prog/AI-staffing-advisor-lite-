@@ -119,10 +119,17 @@ function MainApp() {
 
   const {
     data: { data: embeddedUrl } = {},
-    isLoading: isEmbedUrlLoading,
+    isFetching: isEmbedUrlLoading,
     isError: isEmbedUrlError,
-    refetch: refetchEmbedUrl
-  } = useFetchEmbeddedUrl(currentProduct?.apiIdentifierKey, buildEmbedUrlParams(currentProduct?.apiIdentifierKey, globalFilters))
+    refetch: refetchEmbedUrl,
+    status
+  } = useFetchEmbeddedUrl(
+    currentProduct?.apiIdentifierKey,
+    buildEmbedUrlParams(
+      currentProduct,
+      Object.fromEntries([...searchParams])
+    )
+  )
 
   const hierarchyRes = useFetchHierarchies(products)
 
@@ -151,7 +158,6 @@ function MainApp() {
             .reduce((acc, item) => ({ ...acc, [item]: globalFilters[item] }), {})
           params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[currentRoute.dashboardMapIdentifierKey]?.id || ""
           setSearchParams(params)
-          setEmbedUrl("")
         }
       }
     }
@@ -159,13 +165,20 @@ function MainApp() {
 
   useEffect(() => {
     if (!embedUrl) {
-      console.log("refetching", embedUrl, location.pathname)
-      if (location.pathname !== prevLocation?.pathname && EMBED_URL_REFRETCH_ROUTES.includes(location.pathname)) {
-        console.log("refetching 2")
-        refetchEmbedUrl({ throwOnError: true, cancelRefetch: true })
+      if (!!currentProduct) {
+        if (!!Object.keys(dashboards || {})?.length) {
+          if (EMBED_URL_REFRETCH_ROUTES.includes(location.pathname)) {
+            const dashboardId = searchParams.get(LOOKER_FILTER_KEYS.DASHBOARD_ID)
+            if (dashboards?.[currentProduct.dashboardMapIdentifierKey]?.id === dashboardId) {
+              refetchEmbedUrl({ throwOnError: true, cancelRefetch: true })
+            }
+          }
+        } else {
+          refetchEmbedUrl({ throwOnError: true, cancelRefetch: true })
+        }
       }
     }
-  }, [embedUrl, location, prevLocation])
+  }, [location.pathname, currentProduct, searchParams, dashboards, embedUrl])
 
   useEffect(() => {
     if (!!lookerAccessToken?.userName) {
@@ -189,7 +202,6 @@ function MainApp() {
 
   useEffect(() => {
     if (!!isEmbedUrlError) {
-      console.log("refetching 5")
       navigate("/error")
     } else if (!!embeddedUrl) {
       setEmbedUrl(embeddedUrl.embedUrl);
@@ -391,7 +403,7 @@ function MainApp() {
       <NavBar
         setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
         isHamburgerMenuOpen={isHamburgerMenuOpen}
-        isNavbarFilterVisible={true}
+        isNavbarFilterVisible={isNavbarFilterVisible}
       />
       <Wrapper>
         <Sidebar
@@ -449,7 +461,7 @@ function MainApp() {
             )
           }
           {
-            (!isEmbedUrlLoading && !!embedUrl) && (
+            (!isEmbedUrlLoading && !!embedUrl && status === "success") && (
               <Outlet />
             )
           }
