@@ -5,7 +5,7 @@ import TalentPoolTrendWidget from ".";
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
 import { onTriggerLocalFilter } from "../../../helpers/eventHandler";
-import { TALENT_POOL_CONFIG } from "../../../configs/CRM/TalentPool";
+import { TALENT_POOL_TREND_CONFIG } from "../../../configs/CRM/TalentPoolTrend";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -18,7 +18,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(TREND_ANALYSIS_CONFIG),
+      default: JSON.stringify(TALENT_POOL_TREND_CONFIG),
     },
   },
   // Set up the initial state of the visualization

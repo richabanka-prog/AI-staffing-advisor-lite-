@@ -1,5 +1,5 @@
-import { useQuery } from "react-query";
-import { getLookerData } from "../../../services/apis";
+// import { useQuery } from "react-query";
+// import { getLookerData } from "../../../services/apis";
 import {
   convertNegativePercentageToPositive,
   withTracing,

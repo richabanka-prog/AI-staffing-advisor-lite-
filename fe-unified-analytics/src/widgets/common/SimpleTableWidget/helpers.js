@@ -17,6 +17,12 @@ export const getColumns = (data, config) => {
     id: `${JSON.stringify(col)}`,
     backgroundColor: "#F9FAFB",
     cell: (cell) => {
+      if (!cell.getValue() && cell.getValue() !== 0) {
+        if (NUMBER_TYPES.includes(col?.type)) {
+          return <RightAlign>-</RightAlign>;
+        }
+        return "-";
+      }
       if (!NUMBER_TYPES.includes(col?.type)) return cell.getValue();
       let formatted = `${formatNumberThousandSeparatedWithoutCurrency(
         cell.getValue()
