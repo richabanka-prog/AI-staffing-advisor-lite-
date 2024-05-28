@@ -30,10 +30,12 @@ looker.plugins.visualizations.add({
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";
+    container.style.height = "100%"
 
     // Create an element to contain the text.
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
+    this._textElement.style.height = "100%"
 
     // Render to the target element
     this.chart = ReactDOM.render(
@@ -60,29 +62,45 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.log("data pie chart with legends widget >>>>>>", data);
-
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log("configs pie chart with legends widget", configs);
 
-    console.log("queryResponse pie chart with legends widget", queryResponse);
+    console.log(`data ${configs?.title || ""} pie chart with legends widget >>>>>>`, data);
+
+    console.log(`configs ${configs?.title || ""} pie chart with legends widget`, configs);
+
+    console.log(`queryResponse ${configs?.title || ""} pie chart with legends widget`, queryResponse);
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in pie chart with legends widget", uiConfig);
+    console.log(`uiConfig in ${configs?.title || ""} pie chart with legends widget`, uiConfig);
+
+    const targetKeys = configs?.filterTargets || []
+    console.log("filter targets in performance metrics", targetKeys)
+
+    const filters = {};
+    targetKeys?.forEach((item) => {
+      filters[item.name] =
+        queryResponse.applied_filters[item.target]?.[item.value];
+    });
+
+    console.log(`filters in ${configs?.title || ""} pie chart with legends widget`, filters);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: "100%" }}>
+      <div style={{ width: "100%", height: "100%" }}>
         <FontStyles />
         <GlobalStyle />
         <PiechartWithLegendsWidget
           data={data}
           config={configs}
           uiConfig={uiConfig}
+          filters={filters}
+          onTriggerLocalFilter={(option) => {
+            onTriggerLocalFilter.call(this, option);
+          }}
         />
       </div>,
       this._textElement

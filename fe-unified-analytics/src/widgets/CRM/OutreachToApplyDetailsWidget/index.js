@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import {
   OutreachToApplyDetailsWidgetContainer,
@@ -9,63 +9,62 @@ import {
   ValueText,
   StatsGroupContainer,
   StatsContainer,
-  LabelText2,
+  LabelTextPercentage,
+  LabelTextValue,
   DescriptionText,
   StatsWithIconContainer,
+  ContentTitleText,
+  ContentValueText,
 } from "./styles";
 
 import Dropdown from "../../../components/common/Dropdown";
 import ProgressBar from "../../../components/common/ProgressBar";
 import Title from "../../../components/common/Title";
 import Icon from "../../../components/common/Icon";
+import {
+  buildPayload,
+  CAMPAIGN_ID,
+  CAMPAIGN_NAME,
+  useFetchCampaignListData,
+  parseData,
+} from "./helpers";
 
-const STATS_DATA = [
-  {
-    label: "Total sends",
-    value: 200,
-    progress: 80,
-    color: "#00AA77",
-    description: "28% from last month",
-    emailPercentage: "75%",
-    emailValue: 150,
-    phonePercetage: "25%",
-    phoneValue: 50,
-  },
-  {
-    label: "Open rate",
-    value: "30%",
-    progress: 30,
-    color: "#0044AA",
-    description: "28% from last month",
-    emailPercentage: "75%",
-    emailValue: 150,
-  },
-  {
-    label: "Click rate",
-    value: "34%",
-    progress: 40,
-    color: "#6F4ECC",
-    description: "28% from last month",
-    emailPercentage: "75%",
-    emailValue: 150,
-    phonePercetage: "25%",
-    phoneValue: 50,
-  },
-  {
-    label: "Unsubscribe rate",
-    value: "40%",
-    progress: 15,
-    color: "#E74B4B",
-    description: "28% from last month",
-    emailPercentage: "75%",
-    emailValue: 150,
-    phonePercetage: "25%",
-    phoneValue: 50,
-  },
-];
+const OutreachToApplyDetailsWidget = ({
+  data,
+  config,
+  uiConfig,
+  filters,
+  onTriggerLocalFilter,
+}) => {
+  const [selectedCampaign, setSelectedCampaign] = useState(null);
 
-const OutreachToApplyDetailsWidget = ({ data, config, uiConfig }) => {
-  const [selection, setSelection] = useState(null);
+  // const { data: { campaignList = [] } = {}, isCampaignListLoading } =
+  //   useFetchCampaignListData(buildPayload(filters));
+
+  const campaignList = [];
+
+  const parsedData = useMemo(() => {
+    return parseData(data, config);
+  }, [data, config]);
+
+  useEffect(() => {
+    if (!!onTriggerLocalFilter) {
+      onTriggerLocalFilter({
+        field: config?.campaignUpdateFilter,
+        value: "",
+      });
+    }
+  }, []);
+
+  const handleCampaignUpdate = (updatedCampaignId) => {
+    setSelectedCampaign(updatedCampaignId);
+    if (!!onTriggerLocalFilter) {
+      onTriggerLocalFilter({
+        field: config?.campaignUpdateFilter,
+        value: updatedCampaignId,
+      });
+    }
+  };
 
   return (
     <OutreachToApplyDetailsWidgetContainer>
@@ -73,48 +72,67 @@ const OutreachToApplyDetailsWidget = ({ data, config, uiConfig }) => {
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {!!config?.optionSelection && (
           <Dropdown
-            options={config?.options || []}
-            idKey="name"
-            valueKey="name"
-            selected={selection}
-            onChange={setSelection}
+            options={campaignList}
+            idKey={CAMPAIGN_ID}
+            valueKey={CAMPAIGN_NAME}
+            selected={selectedCampaign}
+            onChange={handleCampaignUpdate}
             customOptionsContainerStyle={{ width: "100%" }}
           />
         )}
       </Header>
       <ContentContainer>
         <LabelWithValueContainer>
-          <LabelText>Campaigns</LabelText>
-          <ValueText>24</ValueText>
+          <ContentTitleText>Campaigns :</ContentTitleText>
+          <ContentValueText>24</ContentValueText>
         </LabelWithValueContainer>
         <StatsGroupContainer>
-          {STATS_DATA.map((item) => (
+          {parsedData.map((item) => (
             <StatsContainer>
               <LabelWithValueContainer vertical>
                 <LabelText>{item.label}</LabelText>
                 <ValueText>{item.value}</ValueText>
               </LabelWithValueContainer>
               <DescriptionText>{item.description}</DescriptionText>
-              <ProgressBar value={item.progress} color={item.color} />
+              <ProgressBar
+                value={item.progress}
+                color={item.color}
+                baseBarStyle={{ height: "0.75rem" }}
+                progressBarStyle={{
+                  height: "0.75rem",
+                  borderTopRightRadius: "0",
+                  borderBottomRightRadius: "0",
+                }}
+              />
               <StatsWithIconContainer>
-                <Icon name="cpc" height="12" width="12" alt="email" />
-                <LabelText2>{item.emailPercentage}</LabelText2>
-                <LabelText2>{item.emailValue}</LabelText2>
+                <Icon
+                  name={config?.emailIcon}
+                  height="16"
+                  width="16"
+                  alt="email"
+                />
+                <LabelTextPercentage>
+                  {item.emailPercentage}
+                </LabelTextPercentage>
+                <LabelTextValue>{item.emailValue}</LabelTextValue>
               </StatsWithIconContainer>
               {!!item?.phonePercetage && (
                 <StatsWithIconContainer>
-                  <Icon name="cpa" height="12" width="12" alt="email" />
-                  <LabelText2>{item.phonePercetage}</LabelText2>
-                  <LabelText2>{item.phoneValue}</LabelText2>
+                  <Icon
+                    name={config?.mobileIcon}
+                    height="16"
+                    width="16"
+                    alt="email"
+                  />
+                  <LabelTextPercentage>
+                    {item.phonePercetage}
+                  </LabelTextPercentage>
+                  <LabelTextValue>{item.phoneValue}</LabelTextValue>
                 </StatsWithIconContainer>
               )}
             </StatsContainer>
           ))}
         </StatsGroupContainer>
-        <LabelWithValueContainer>
-          <LabelText>Applied</LabelText>
-          <ValueText>414</ValueText>
-        </LabelWithValueContainer>
       </ContentContainer>
     </OutreachToApplyDetailsWidgetContainer>
   );
