@@ -6,39 +6,39 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import { getFormattedDate, withTracing } from "../../../utils/helpers";
 import {
-  CURRENCY_KEY_TO_SIGN_MAP,
+  // CURRENCY_KEY_TO_SIGN_MAP,
   DATE_OPTIONS,
   DEVICE_SIZES_PX,
 } from "../../../constants/AppConstants";
-import { UNITS_CONFIG } from "../../../constants/Units";
-import { getLookerData } from "../../../services/apis";
-import { useQuery } from "react-query";
+// import { UNITS_CONFIG } from "../../../constants/Units";
+// import { getLookerData } from "../../../services/apis";
+// import { useQuery } from "react-query";
 
 export const COUNTRY_ID = "crm_talent_pool_data.country";
 export const METRIC_ID = "name";
 
-export const buildPayload = () => {
-  const payload = {
-    model: "crm",
-    view: "crm_engagement_rate",
-    fields: ["crm_engagement_rate.campaign"],
-    filters: {
-      "crm_engagement_rate.date_date": "this month",
-    },
-    sorts: ["crm_engagement_rate.campaign"],
-    limit: -1,
-    cache: true,
-  };
-  return payload;
-};
+// export const buildPayload = () => {
+//   const payload = {
+//     model: "crm",
+//     view: "crm_engagement_rate",
+//     fields: ["crm_engagement_rate.campaign"],
+//     filters: {
+//       "crm_engagement_rate.date_date": "this month",
+//     },
+//     sorts: ["crm_engagement_rate.campaign"],
+//     limit: -1,
+//     cache: true,
+//   };
+//   return payload;
+// };
 
-export const useFetchCountryListData = (payload) => {
-  return useQuery(["countryList"], () => withTracing(getLookerData, payload), {
-    staleTime: Infinity,
-    retry: 1,
-    enabled: true,
-  });
-};
+// export const useFetchCountryListData = (payload) => {
+//   return useQuery(["countryList"], () => withTracing(getLookerData, payload), {
+//     staleTime: Infinity,
+//     retry: 1,
+//     enabled: true,
+//   });
+// };
 
 export const getDayDifference = (dateFilter) => {
   let dateFilterStr = "";

@@ -5,15 +5,14 @@ import HighchartsReact from "highcharts-react-official";
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import EmptyText from "../../../components/common/EmptyText";
-import { Text } from "../../../components/common/Title/styles";
 
 import {
-  buildPayload,
+  // buildPayload,
   constructChart,
   COUNTRY_ID,
-  getDayDifference,
+  // getDayDifference,
   METRIC_ID,
-  useFetchCountryListData,
+  // useFetchCountryListData,
 } from "./helpers";
 import {
   TalentPoolTrendWidgetContainer,
