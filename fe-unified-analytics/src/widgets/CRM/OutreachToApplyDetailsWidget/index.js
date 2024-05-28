@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import {
   OutreachToApplyDetailsWidgetContainer,
@@ -38,12 +38,23 @@ const OutreachToApplyDetailsWidget = ({
 }) => {
   const [selectedCampaign, setSelectedCampaign] = useState(null);
 
-  const { data: { campaignList = [] } = {}, isCampaignListLoading } =
-    useFetchCampaignListData(buildPayload());
+  // const { data: { campaignList = [] } = {}, isCampaignListLoading } =
+  //   useFetchCampaignListData(buildPayload(filters));
+
+  const campaignList = [];
 
   const parsedData = useMemo(() => {
     return parseData(data, config);
   }, [data, config]);
+
+  useEffect(() => {
+    if (!!onTriggerLocalFilter) {
+      onTriggerLocalFilter({
+        field: config?.campaignUpdateFilter,
+        value: updatedCampaignId,
+      });
+    }
+  }, []);
 
   const handleCampaignUpdate = (updatedCampaignId) => {
     setSelectedCampaign(updatedCampaignId);

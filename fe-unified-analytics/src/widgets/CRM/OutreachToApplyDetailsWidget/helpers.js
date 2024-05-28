@@ -60,13 +60,13 @@ export const parseData = (data, config) => {
   }));
 };
 
-export const buildPayload = () => {
+export const buildPayload = (filters) => {
   const payload = {
     model: "crm",
     view: "crm_engagement_rate",
     fields: ["crm_engagement_rate.campaign"],
     filters: {
-      "crm_engagement_rate.date_date": "this month",
+      "crm_engagement_rate.date_date": filters['date'] || "this month",
     },
     sorts: ["crm_engagement_rate.campaign"],
     limit: -1,
@@ -75,14 +75,23 @@ export const buildPayload = () => {
   return payload;
 };
 
-export const useFetchCampaignListData = (payload) => {
-  return useQuery(
-    ["CRM__campaignList"],
-    () => withTracing(getLookerData, payload),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: true,
+export const fetchCampaigns = (filters, config) => {
+  if (!config) return []
+  if (!!filters?.["lookerAccessToken"]) {
+    const payload = buildPayload(filters)
+    const url = `${config.lookerUrl}/api/4.0/queries/run/json`
+    const campaigns = fetch(url, {
+      method: "POST",
+      headers: {
+        Authorization: filters["lookerAccessToken"],
+      },
+      body: JSON.stringify(payload)
+    }).then((response) => {
+      response.json().then(res => {
+        return res?.map(item => ({ display: item["career_site_events.utm_campaign"] }))
+      })
     }
-  );
-};
+    );
+    return campaigns
+  }
+}

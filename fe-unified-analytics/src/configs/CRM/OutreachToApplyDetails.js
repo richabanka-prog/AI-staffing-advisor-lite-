@@ -10,6 +10,13 @@ export const OUTREACH_TO_APPLY_DETAILS_CONFIG = {
   campaignsCountTargetKey: "crm_engagement_rate.campaigns_count",
   campaignsCountValueKey: "value",
   campaignUpdateFilter: "outreach_campaign",
+  filterTargets:  [
+    {
+      name: "lookerAccessToken",
+      target: "crm_engagement_rate.sort_by",
+      value: "value"
+    },
+  ],
   options: [
     {
       name: "All channels",

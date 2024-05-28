@@ -1,16 +1,25 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { CRMContainer, EmptyContainer } from "./styles";
 
 import Subheader from "../../components/Subheader";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
-import Mixpanel from "../../services/MixPanel";
-
-import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import Loader from "../../components/common/Loader";
 
+import Mixpanel from "../../services/MixPanel";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import { getItemFromLocalStorage } from "../../helpers/commonHelper";
+import { LOOKER_ACCESS_TOKEN_LS_KEY } from "../../constants/AppConstants";
+
 const CRM = ({ viewMode, isDbLoading = false, localWidgetFilters }) => {
+  const combinedFilters = useMemo(() => {
+    return {
+      ...localWidgetFilters,
+      lookerAccessToken: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+    };
+  }, [localWidgetFilters]);
+
   const { embedUrl } = useGlobalDataStore(
     useShallow((state) => ({
       embedUrl: state.embedUrl,
@@ -39,7 +48,7 @@ const CRM = ({ viewMode, isDbLoading = false, localWidgetFilters }) => {
         <EmbeddedDashboard
           embedURL={embedUrl}
           lookerFilter={globalFilters}
-          localWidgetFilters={localWidgetFilters}
+          localWidgetFilters={combinedFilters}
         />
       )}
       {!embedUrl && (

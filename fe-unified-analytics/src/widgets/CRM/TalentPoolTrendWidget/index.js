@@ -80,8 +80,10 @@ const TalentPoolTrendWidget = ({
     }
   };
 
-  const { data: { countryList = [] } = {}, isCountryListLoading } =
-    useFetchCountryListData(buildPayload());
+  // const { data: { countryList = [] } = {}, isCountryListLoading } =
+  //   useFetchCountryListData(buildPayload());
+
+  const countryList = [];
 
   const chartOptions = useMemo(() => {
     if (data?.length && !!config) {
@@ -112,6 +114,15 @@ const TalentPoolTrendWidget = ({
       setSelectedCountry(option);
     }
   }, [config?.options?.period, filters]);
+
+  useEffect( () => {
+    if (!!onTriggerLocalFilter) {
+      onTriggerLocalFilter({
+        field: config?.countryUpdateFilter,
+        value: "",
+      });
+    }
+  },[] )
 
   return (
     <TalentPoolTrendWidgetContainer>
