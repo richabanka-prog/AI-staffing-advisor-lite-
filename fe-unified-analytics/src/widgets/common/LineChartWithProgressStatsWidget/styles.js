@@ -6,7 +6,8 @@ export const LineChartWithProgressStatsWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  flex: 1;
+  height: 100%;
+  overflow: hidden;
 `;
 export const Header = styled.div`
   display: flex;
@@ -37,6 +38,10 @@ export const ScoreText = styled.h3`
   color: #374151;
   font-weight: 700;
   font-size: 1.5rem;
+`
+export const ProgressBarContainer = styled.div`
+  height: 10rem;
+  overflow-y: scroll;
 `
 export const EmptyContainer = styled.div`
   width: 100%;

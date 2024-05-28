@@ -38,12 +38,12 @@ export const ENGAGEMENT_METRICS_DATA = [
       "rendered": "00:00:15"
     },
     "career_site_events.session_per_user": {
-      "value": 298.666667,
-      "rendered": "298.67"
+      "value": 317.333333,
+      "rendered": "317.33"
     },
     "career_site_events.session_duration_per_user": {
-      "value": 0.051990925926,
-      "rendered": "01:14:52"
+      "value": 0.055240358796,
+      "rendered": "01:19:33"
     },
     "bounce_rate.bounce_rate": {
       "value": 0.142857,
@@ -59,12 +59,12 @@ export const ENGAGEMENT_METRICS_DATA = [
       "rendered": "00:00:37"
     },
     "career_site_events.session_per_user": {
-      "value": 175.225806,
-      "rendered": "175.23"
+      "value": 186.177419,
+      "rendered": "186.18"
     },
     "career_site_events.session_duration_per_user": {
-      "value": 0.075993700717,
-      "rendered": "01:49:26"
+      "value": 0.080743307012,
+      "rendered": "01:56:16"
     },
     "bounce_rate.bounce_rate": {
       "value": 0.22963,
@@ -80,12 +80,12 @@ export const ENGAGEMENT_METRICS_DATA = [
       "rendered": "00:02:49"
     },
     "career_site_events.session_per_user": {
-      "value": 108.981132,
-      "rendered": "108.98"
+      "value": 115.792453,
+      "rendered": "115.79"
     },
     "career_site_events.session_duration_per_user": {
-      "value": 0.213476537386,
-      "rendered": "05:07:24"
+      "value": 0.226818820973,
+      "rendered": "05:26:37"
     },
     "bounce_rate.bounce_rate": {
       "value": 0.427536,
@@ -101,12 +101,12 @@ export const ENGAGEMENT_METRICS_DATA = [
       "rendered": "00:01:15"
     },
     "career_site_events.session_per_user": {
-      "value": 57.428571,
-      "rendered": "57.43"
+      "value": 61.017857,
+      "rendered": "61.02"
     },
     "career_site_events.session_duration_per_user": {
-      "value": 0.049729437831,
-      "rendered": "01:11:37"
+      "value": 0.052837527695,
+      "rendered": "01:16:05"
     },
     "bounce_rate.bounce_rate": {
       "value": 0.632,
@@ -122,12 +122,12 @@ export const ENGAGEMENT_METRICS_DATA = [
       "rendered": "00:00:19"
     },
     "career_site_events.session_per_user": {
-      "value": 58.44898,
-      "rendered": "58.45"
+      "value": 62.102041,
+      "rendered": "62.10"
     },
     "career_site_events.session_duration_per_user": {
-      "value": 0.012679331066,
-      "rendered": "00:18:15"
+      "value": 0.013471789257,
+      "rendered": "00:19:24"
     },
     "bounce_rate.bounce_rate": {
       "value": 0.621359,
@@ -143,13 +143,12 @@ export const ENGAGEMENT_METRICS_DATA = [
       "rendered": "00:17:24"
     },
     "career_site_events.session_per_user": {
-      "value": 47,
-      "rendered": "47.00",
-      "filterable_value": "47.0"
+      "value": 49.9375,
+      "rendered": "49.94"
     },
     "career_site_events.session_duration_per_user": {
-      "value": 0.568110422454,
-      "rendered": "13:38:05"
+      "value": 0.603617323857,
+      "rendered": "14:29:13"
     },
     "bounce_rate.bounce_rate": {
       "value": 0.757576,
@@ -165,12 +164,12 @@ export const ENGAGEMENT_METRICS_DATA = [
       "rendered": "00:01:43"
     },
     "career_site_events.session_per_user": {
-      "value": 52.793822,
-      "rendered": "52.79"
+      "value": 56.093436,
+      "rendered": "56.09"
     },
     "career_site_events.session_duration_per_user": {
-      "value": 0.062914243529,
-      "rendered": "01:30:36"
+      "value": 0.06684638375,
+      "rendered": "01:36:16"
     },
     "bounce_rate.bounce_rate": {
       "value": 0.661122,
@@ -186,12 +185,12 @@ export const ENGAGEMENT_METRICS_DATA = [
       "rendered": "160:59:16"
     },
     "career_site_events.session_per_user": {
-      "value": 51.532355,
-      "rendered": "51.53"
+      "value": 54.753127,
+      "rendered": "54.75"
     },
     "career_site_events.session_duration_per_user": {
-      "value": 345.669827225545,
-      "rendered": "8296:04:33"
+      "value": 367.274191427142,
+      "rendered": "8814:34:50"
     },
     "bounce_rate.bounce_rate": {
       "value": 0.670704,
@@ -207,12 +206,12 @@ export const ENGAGEMENT_METRICS_DATA = [
       "rendered": "00:05:08"
     },
     "career_site_events.session_per_user": {
-      "value": 49.870251,
-      "rendered": "49.87"
+      "value": 52.987142,
+      "rendered": "52.99"
     },
     "career_site_events.session_duration_per_user": {
-      "value": 0.177780024244,
-      "rendered": "04:16:00"
+      "value": 0.188891275759,
+      "rendered": "04:32:00"
     },
     "bounce_rate.bounce_rate": {
       "value": 0.680706,
@@ -228,12 +227,12 @@ export const ENGAGEMENT_METRICS_DATA = [
       "rendered": "107:30:19"
     },
     "career_site_events.session_per_user": {
-      "value": 46.931923,
-      "rendered": "46.93"
+      "value": 49.865169,
+      "rendered": "49.87"
     },
     "career_site_events.session_duration_per_user": {
-      "value": 210.22623128014,
-      "rendered": "5045:25:46"
+      "value": 223.365370735149,
+      "rendered": "5360:46:08"
     },
     "bounce_rate.bounce_rate": {
       "value": 0.708635,
@@ -249,12 +248,12 @@ export const ENGAGEMENT_METRICS_DATA = [
       "rendered": "00:04:11"
     },
     "career_site_events.session_per_user": {
-      "value": 49.50903,
-      "rendered": "49.51"
+      "value": 52.603344,
+      "rendered": "52.60"
     },
     "career_site_events.session_duration_per_user": {
-      "value": 0.143937589372,
-      "rendered": "03:27:16"
+      "value": 0.152933688708,
+      "rendered": "03:40:13"
     },
     "bounce_rate.bounce_rate": {
       "value": 0.708936,
@@ -270,12 +269,12 @@ export const ENGAGEMENT_METRICS_DATA = [
       "rendered": "00:04:20"
     },
     "career_site_events.session_per_user": {
-      "value": 45.485132,
-      "rendered": "45.49"
+      "value": 48.327952,
+      "rendered": "48.33"
     },
     "career_site_events.session_duration_per_user": {
-      "value": 0.136704130558,
-      "rendered": "03:16:51"
+      "value": 0.145248138718,
+      "rendered": "03:29:09"
     },
     "bounce_rate.bounce_rate": {
       "value": 0.689794,
@@ -291,12 +290,12 @@ export const ENGAGEMENT_METRICS_DATA = [
       "rendered": "00:06:58"
     },
     "career_site_events.session_per_user": {
-      "value": 46.708934,
-      "rendered": "46.71"
+      "value": 49.628242,
+      "rendered": "49.63"
     },
     "career_site_events.session_duration_per_user": {
-      "value": 0.225939633365,
-      "rendered": "05:25:21"
+      "value": 0.240060860451,
+      "rendered": "05:45:41"
     },
     "bounce_rate.bounce_rate": {
       "value": 0.699257,
@@ -312,12 +311,12 @@ export const ENGAGEMENT_METRICS_DATA = [
       "rendered": "00:03:37"
     },
     "career_site_events.session_per_user": {
-      "value": 49.831691,
-      "rendered": "49.83"
+      "value": 52.946171,
+      "rendered": "52.95"
     },
     "career_site_events.session_duration_per_user": {
-      "value": 0.125355269845,
-      "rendered": "03:00:31"
+      "value": 0.133189974211,
+      "rendered": "03:11:48"
     },
     "bounce_rate.bounce_rate": {
       "value": 0.680976,
@@ -333,12 +332,12 @@ export const ENGAGEMENT_METRICS_DATA = [
       "rendered": "00:03:44"
     },
     "career_site_events.session_per_user": {
-      "value": 53.514894,
-      "rendered": "53.51"
+      "value": 56.859574,
+      "rendered": "56.86"
     },
     "career_site_events.session_duration_per_user": {
-      "value": 0.138442253518,
-      "rendered": "03:19:21"
+      "value": 0.147094894363,
+      "rendered": "03:31:49"
     },
     "bounce_rate.bounce_rate": {
       "value": 0.686208,
@@ -354,16 +353,37 @@ export const ENGAGEMENT_METRICS_DATA = [
       "rendered": "00:10:15"
     },
     "career_site_events.session_per_user": {
-      "value": 41.178022,
-      "rendered": "41.18"
+      "value": 43.751648,
+      "rendered": "43.75"
     },
     "career_site_events.session_duration_per_user": {
-      "value": 0.293141636956,
-      "rendered": "07:02:07"
+      "value": 0.311462989265,
+      "rendered": "07:28:30"
     },
     "bounce_rate.bounce_rate": {
       "value": 0.725758,
       "rendered": "72.58%"
+    }
+  },
+  {
+    "career_site_events.event_date": {
+      "value": "2024-05-27"
+    },
+    "career_site_events.average_session_duration": {
+      "value": 0.008779894152,
+      "rendered": "00:12:39"
+    },
+    "career_site_events.session_per_user": {
+      "value": 47.357143,
+      "rendered": "47.36"
+    },
+    "career_site_events.session_duration_per_user": {
+      "value": 0.415790701609,
+      "rendered": "09:58:44"
+    },
+    "bounce_rate.bounce_rate": {
+      "value": 0.714286,
+      "rendered": "71.43%"
     }
   }
 ]

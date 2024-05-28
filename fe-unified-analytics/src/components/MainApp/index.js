@@ -50,7 +50,7 @@ import { useFetchFilters } from "../../api/filters";
 import { filterApiUtil } from "../NavBar/helpers";
 import { getAdvancedFiltersFromFilters } from "../../pages/Programmatic/helpers";
 import { toFilterExpression } from "../../utils/helpers"
-import { CAREER_SITE_ROUTE, CRM_ROUTE, ERROR_ROUTE, MARKET_INSIGHTS_ROUTE, PROGRAMMATIC_ROUTE, SCHEDULES_ROUTE, UNIFIED_VIEW_ROUTE } from "../../constants/AppRoutes";
+import { CAREER_SITE_ROUTE, CRM_ROUTE, EMBED_URL_REFRETCH_ROUTES, ERROR_ROUTE, MARKET_INSIGHTS_ROUTE, NOT_FOUND_ROUTE, PROGRAMMATIC_ROUTE, SCHEDULES_ROUTE, UNIFIED_VIEW_ROUTE } from "../../constants/AppRoutes";
 import MarketInsights from "../../pages/MarketInsights";
 import CareerSite from "../../pages/CareerSite";
 import CRM from "../../pages/CRM";
@@ -122,7 +122,7 @@ function MainApp() {
     isLoading: isEmbedUrlLoading,
     isError: isEmbedUrlError,
     refetch: refetchEmbedUrl
-  } = useFetchEmbeddedUrl(currentProduct?.apiIdentifierKey, buildEmbedUrlParams(Object.fromEntries([...searchParams])))
+  } = useFetchEmbeddedUrl(currentProduct?.apiIdentifierKey, buildEmbedUrlParams(currentProduct?.apiIdentifierKey, globalFilters))
 
   const hierarchyRes = useFetchHierarchies(products)
 
@@ -159,9 +159,13 @@ function MainApp() {
 
   useEffect(() => {
     if (!embedUrl) {
-      refetchEmbedUrl()
+      console.log("refetching", embedUrl, location.pathname)
+      if (location.pathname !== prevLocation?.pathname && EMBED_URL_REFRETCH_ROUTES.includes(location.pathname)) {
+        console.log("refetching 2")
+        refetchEmbedUrl({ throwOnError: true, cancelRefetch: true })
+      }
     }
-  }, [embedUrl, refetchEmbedUrl])
+  }, [embedUrl, location, prevLocation])
 
   useEffect(() => {
     if (!!lookerAccessToken?.userName) {
@@ -174,17 +178,18 @@ function MainApp() {
   useEffect(() => {
     if (productsStatus === "success") {
       if (!!productsError) {
-        navigate("/404")
+        navigate(NOT_FOUND_ROUTE)
       } else if (!!productsRes?.length) {
         setProducts(productsRes.map((item) => (PRODUCTS_MAP[item])))
       } else if (!productsRes?.length) {
-        navigate("/404")
+        navigate(NOT_FOUND_ROUTE)
       }
     }
   }, [productsRes, productsError, productsStatus])
 
   useEffect(() => {
     if (!!isEmbedUrlError) {
+      console.log("refetching 5")
       navigate("/error")
     } else if (!!embeddedUrl) {
       setEmbedUrl(embeddedUrl.embedUrl);
@@ -216,25 +221,6 @@ function MainApp() {
   useEffect(() => {
     setGlobalFilters(searchParams)
   }, [searchParams])
-
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     try {
-  //       const params = Object.fromEntries([...searchParams]);
-  //       toggleDataLoaded(false)
-  //       await getEmbeddedURL(params);
-  //       toggleDataLoaded(true);
-  //     } catch (error) {
-  //       console.log(error);
-  //       navigate("/error");
-  //     } finally {
-  //     }
-  //   }
-  //   if ((location.pathname !== prevLocation?.pathname) && (location.pathname === "/" || location.pathname === MARKET_INSIGHTS_ROUTE)) {
-  //     setEmbedURL("")
-  //     fetchData()
-  //   }
-  // }, [location, prevLocation, searchParams])
 
   useEffect(() => {
     if (!dashboards || !views || isFiltersLoading) return

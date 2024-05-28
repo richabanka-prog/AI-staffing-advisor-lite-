@@ -64,6 +64,7 @@ export const useFetchLookerAccessToken = () => {
 }
 
 export const useFetchEmbeddedUrl = (productId, params) => {
+  const enabled = !!params && !!productId && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY))
   return useQuery(
     ['embedUrl', { productId, ...params }],
     () => (
@@ -72,7 +73,7 @@ export const useFetchEmbeddedUrl = (productId, params) => {
     {
       staleTime: 0,
       retry: 1,
-      enabled: !!params && !!productId && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY))
+      enabled
     },
   );
 }

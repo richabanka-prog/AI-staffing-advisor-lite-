@@ -134,13 +134,7 @@ const SCHEDULE_DOWNLOAD_OPTIONS = [
 ]
 
 const Reports = ({
-  // embedUrl,
-  // hierarchyData,
-  // showPublisherFilter = true,
   viewMode,
-  // views,
-  // exchangeVisibility,
-  // lookerFilter,
   onAdvancedFilterChange
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -148,7 +142,6 @@ const Reports = ({
   const navigate = useNavigate();
 
   const {
-    embedUrl,
     hierarchy,
     views,
     publisherFilter,
@@ -661,8 +654,6 @@ const Reports = ({
   useEffect(() => {
     onAdvancedFilterChange(advancedFilters, advancedFilterOptions)
   }, [advancedFilters, advancedFilterOptions, onAdvancedFilterChange])
-
-  if (!embedUrl) return null;
 
   return (
     <ReportsContainer>

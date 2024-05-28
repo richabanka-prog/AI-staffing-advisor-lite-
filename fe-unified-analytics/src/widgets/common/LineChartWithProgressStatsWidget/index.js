@@ -8,7 +8,8 @@ import {
   ChartScoreContainer,
   LabelText,
   ScoreText,
-  EmptyContainer
+  EmptyContainer,
+  ProgressBarContainer
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -42,7 +43,9 @@ const LineChartWithProgressStatsWidget = ({ data, config, uiConfig }) => {
               </ChartScoreContainer>
               <Chart options={chartOptions} />
             </ChartContainer>
-            <ProgressBarList data={progressBarStats} />
+            <ProgressBarContainer>
+              <ProgressBarList data={progressBarStats} />
+            </ProgressBarContainer>
           </ContentContainer>
         )
       }

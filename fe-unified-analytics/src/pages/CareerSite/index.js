@@ -19,7 +19,7 @@ import Subheader from '../../components/Subheader';
 import EmbeddedDashboard from '../../components/EmbeddedDashboard';
 import Loader from '../../components/common/Loader';
 
-import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
+import { DATE_OPTIONS, LOOKER_ACCESS_TOKEN_LS_KEY, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
 import { formatDate } from '../../utils/dateHelpers';
 
 import HorizontalBreakupWidget from '../../widgets/common/HorizontalBreakupWidget';
@@ -53,6 +53,7 @@ import { BREAKDOWN_TOP_SOURCES_CONFIG, BREAKDOWN_TOP_SOURCES_DATA } from '../../
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 import BreakdownByCampaignWidget from '../../widgets/CareerSite/BreakdownByCampaignWidget';
 import { BREAKDOWN_BY_CAMPAIGN_CONFIG, BREAKDOWN_BY_CAMPAIGN_DATA } from '../../configs/CareerSite/BreakdownByCampaign';
+import { getItemFromLocalStorage } from '../../helpers/commonHelper';
 
 
 const CareerSite = ({
@@ -74,8 +75,9 @@ const CareerSite = ({
 
   const combinedFilters = useMemo(() => {
     return {
-      ...globalFilters,
-      ...localWidgetFilters
+      // ...globalFilters,
+      ...localWidgetFilters,
+      lookerAccessToken: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
     }
   }, [globalFilters, localWidgetFilters])
 
@@ -122,6 +124,8 @@ const CareerSite = ({
     }
   }, [globalFilters]);
 
+  console.log({ selectedDate })
+
   return (
     <CareerSiteContainer>
       <Subheader
@@ -131,7 +135,8 @@ const CareerSite = ({
         datePickerDisabled={isDbLoading}
       />
       <ContentContainer>
-        {/* <div style={{ display: "flex", gap: "1rem" }}>
+        {/*
+        <div style={{ display: "flex", gap: "1rem" }}>
           <HorizontalBreakupWidget
             data={OVERALL_SCORE_DATA}
             config={OVERALL_SCORE_CONFIG}
@@ -169,7 +174,7 @@ const CareerSite = ({
             config={GEOGRAPHIC_DISTRIBUTION_CONFIG}
           />
         </div>
-        <div style={{ display: "flex", gap: "1rem" }}>
+        <div style={{ display: "flex", gap: "1rem", height: "40vh" }}>
           <div style={{ flex: 2, display: "flex" }}>
             <LineChartWithProgressStatsWidget
               data={ENGAGEMENT_SCORE_DATA}
@@ -227,7 +232,7 @@ const CareerSite = ({
           )
         }
       </ContentContainer>
-    </CareerSiteContainer>
+    </CareerSiteContainer >
   );
 }
 

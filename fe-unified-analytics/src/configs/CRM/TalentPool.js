@@ -5,9 +5,6 @@ export const TALENT_POOL_CONFIG = {
   renderedKey: "rendered",
   orientation: "vertical",
   descriptionSuffix: " from previous period",
-  iconHeight: 24,
-  iconWidth: 24,
-  isDiffIconRequired: true,
   descriptionDefaultText: "No change from previous perid",
   dataConfig: [
     {

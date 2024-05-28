@@ -10,7 +10,8 @@ import {
   PROGRAMMATIC_IDENTIFIERS,
   CAREER_SITE_IDENTIFIERS,
   CRM_IDENTIFIERS,
-  UNIFIED_VIEW_IDENTIFIERS
+  UNIFIED_VIEW_IDENTIFIERS,
+  COMMON_GLOBAL_FILTERS
 } from "../../constants/AppConstants"
 import {
   REPORTS_TABS
@@ -84,27 +85,6 @@ export const getLookerFilterWithoutDashboardId = (filters) => {
   delete filtersCopy[LOOKER_FILTER_KEYS.DASHBOARD_ID];
   return filtersCopy;
 };
-
-export const buildEmbedUrlParams = (params) => {
-  if (!params) return null
-
-  const filters = getLookerFilterWithoutDashboardId(params)
-  const paramsToPass = {
-    ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
-      clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
-    }),
-    ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
-      agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
-    }),
-    ...(params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && {
-      currencyRate: params[LOOKER_FILTER_KEYS.CURRENCY_RATE],
-    }),
-    ...(!!Object.entries(filters || {})?.length && { filters: new URLSearchParams(filters).toString() }),
-    ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] }),
-    isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false
-  };
-  return paramsToPass
-}
 
 export const buildAccessTokenPayload = () => {
   if (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)) return null
@@ -482,4 +462,77 @@ export const getMobileViewDashboardList = ({
     })
   );
   return [UA_DASHBOARD].concat(additionalDashboardsMobileView);
+}
+
+const buildProgrammaticEmbedUrlParams = (params) => {
+  const filters = getLookerFilterWithoutDashboardId(params)
+  const paramsToPass = {
+    ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
+      clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
+    }),
+    ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
+      agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
+    }),
+    ...(params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && {
+      currencyRate: params[LOOKER_FILTER_KEYS.CURRENCY_RATE],
+    }),
+    ...(!!Object.entries(filters || {})?.length && { filters: new URLSearchParams(filters).toString() }),
+    ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] }),
+    isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false
+  };
+  return paramsToPass
+}
+
+const buildCareerSiteEmbedUrlParams = (params) => {
+  const paramsToPass = [
+    ...CAREER_SITE_IDENTIFIERS.globalFilters,
+    ...COMMON_GLOBAL_FILTERS.slice(0, 3)
+  ]
+    .filter(item => !!params[item])
+    .reduce((acc, item) => ({ ...acc, [item]: params[item] }), {})
+
+  return paramsToPass
+}
+
+const buildCRMEmbedUrlParams = (params) => {
+  const paramsToPass = [
+    ...CRM_IDENTIFIERS.globalFilters,
+    ...COMMON_GLOBAL_FILTERS.slice(0, 3)
+  ]
+    .filter(item => !!params[item])
+    .reduce((acc, item) => ({ ...acc, [item]: params[item] }), {})
+
+  return paramsToPass
+}
+
+const buildUnifiedViewEmbedUrlParams = (params) => {
+  const paramsToPass = [
+    ...UNIFIED_VIEW_IDENTIFIERS.globalFilters,
+    ...COMMON_GLOBAL_FILTERS.slice(0, 3)
+  ]
+    .filter(item => !!params[item])
+    .reduce((acc, item) => ({ ...acc, [item]: params[item] }), {})
+
+  return paramsToPass
+}
+export const buildEmbedUrlParams = (productId, params) => {
+  console.log({ params, productId })
+  if (!params || !productId) return null
+  switch (productId) {
+    case PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey: {
+      return buildProgrammaticEmbedUrlParams(params)
+    }
+    case CAREER_SITE_IDENTIFIERS.apiIdentifierKey: {
+      return buildCareerSiteEmbedUrlParams(params)
+    }
+    case CRM_IDENTIFIERS.apiIdentifierKey: {
+      return buildCRMEmbedUrlParams(params)
+    }
+    case UNIFIED_VIEW_IDENTIFIERS.apiIdentifierKey: {
+      return buildUnifiedViewEmbedUrlParams(params)
+    }
+    default:
+      return buildProgrammaticEmbedUrlParams(params)
+  }
+
 }

@@ -8,7 +8,6 @@ const buildPayload = (filters) => {
     "filters": {
       "career_site_events.event_month": filters["career_site_events.event_month"] || "this month",
       "career_site_events.website_id": filters["career_site_events.website_id"],
-      "career_site_events.users_param": filters["career_site_events.users_param"],
     },
     "sorts": [],
     "limit": "-1",

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
 import {
@@ -8,7 +8,8 @@ import {
   Title,
   Body,
   PaginationContainer,
-  LoaderContainer
+  LoaderContainer,
+  FilterContainer
 } from './styles';
 
 import Pagination from '../../components/common/Pagination';
@@ -17,8 +18,9 @@ import Loader from '../../components/common/Loader';
 import ScheduleReport from '../../components/ScheduleReport';
 import { alert } from '../../components/common/Toast';
 import SearchBox from '../../components/common/SearchBox';
+import TabFilter from '../../components/common/TabFilter';
 
-import { TITLE_TEXT, getColumns } from './helpers';
+import { ALL_PRODUCTS, TITLE_TEXT, getColumns } from './helpers';
 import { useDeleteScheduleReport, useEditScheduleReport, useFetchSchedules } from '../../api/schedules';
 import { LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
 import { getItemFromLocalStorage } from '../../helpers/commonHelper';
@@ -27,10 +29,12 @@ import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 const Schedules = () => {
   const {
     hierarchy,
-    dashboards
+    dashboards,
+    products
   } = useGlobalDataStore(useShallow((state) => ({
     dashboards: state.dashboards,
     hierarchy: state.hierarchy,
+    products: state.products,
   })))
 
   const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
@@ -43,6 +47,7 @@ const Schedules = () => {
   const [isEditing, toggleScheduleEditing] = useState(false)
   const [scheduleToEdit, setScheduleToEdit] = useState(null)
   const [scheduleToDelete, setScheduleToDelete] = useState(null)
+  const [productFilter, setProductFilter] = useState()
 
   const {
     data: { data: schedules = [] } = {},
@@ -75,6 +80,16 @@ const Schedules = () => {
     }
   }
 
+  const productFilters = useMemo(() => {
+    if (!products) return []
+    return [
+      ALL_PRODUCTS,
+      ...products?.map(product => ({
+        key: product.id,
+        display: product.display
+      }))] || []
+  }, [products])
+
   const handleSchedule = async (payload) => {
     try {
       if (!!payload) {
@@ -104,6 +119,10 @@ const Schedules = () => {
     return schedules?.some(item => item.name === name)
   }
 
+  useEffect(() => {
+    setProductFilter(pf => pf || ALL_PRODUCTS)
+  }, [productFilters])
+
   return (
     <SchedulesContainer>
       <Header>
@@ -121,11 +140,17 @@ const Schedules = () => {
       {
         !isSchedulesLoading && (
           <Body>
-            <SearchBox
-              placeholder="Search scheduled reports"
-              value={searchText}
-              onChange={setSearchText}
-            />
+            <FilterContainer>
+              <SearchBox
+                placeholder="Search scheduled reports"
+                value={searchText}
+                onChange={setSearchText}
+              />
+              <TabFilter
+                options={productFilters}
+                selected={productFilter}
+              />
+            </FilterContainer>
             <DataTable
               data={filteredSchedules}
               columns={columns}

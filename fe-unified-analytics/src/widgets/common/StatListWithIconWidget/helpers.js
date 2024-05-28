@@ -13,9 +13,25 @@ const getDiffIcon = (value) => {
   return null;
 };
 
+const getDescription = (data, config) => {
+  if (!!config.descriptionTargetKey) {
+    if (!!data?.[config.descriptionTargetKey]?.[config.descriptionValueKey]) {
+      return `${convertNegativePercentageToPositive(
+        data?.[config.descriptionTargetKey]?.[config.descriptionValueKey]
+      ) || ""
+        }${config?.descriptionSuffix || ""}`
+    }
+    return `${config?.descriptionDefaultText || ""}`
+  }
+  return ""
+}
+
 export const parseData = (data, config) => {
   if (!data?.length || !config) return null;
-  const dataObj = data?.at(-1);
+  let dataObj = null
+  if (!!config?.singleRecord) {
+    dataObj = config.recordPosition === "first" ? data?.[0] : data?.at(-1);
+  }
   if (!dataObj) {
     return null;
   }
@@ -27,14 +43,7 @@ export const parseData = (data, config) => {
           dataObj[item?.countTargetKey]?.[item?.countValueKey]
         )
         : dataObj[item?.countTargetKey]?.[item?.countValueKey],
-    description: !!dataObj?.[item.descriptionTargetKey]?.[
-      item.descriptionValueKey
-    ]
-      ? `${convertNegativePercentageToPositive(
-        dataObj?.[item.descriptionTargetKey]?.[item.descriptionValueKey]
-      ) || ""
-      }${!!config?.descriptionSuffix ? config?.descriptionSuffix : ""}`
-      : `${config?.descriptionDefaultText || ""}`,
+    description: getDescription(dataObj, { ...item, descriptionDefaultText: config.descriptionDefaultText }),
     icon: item?.icon || "",
     diffIcon:
       !!config.isDiffIconRequired &&
