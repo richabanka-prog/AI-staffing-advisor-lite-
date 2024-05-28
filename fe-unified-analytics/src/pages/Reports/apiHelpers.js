@@ -48,14 +48,15 @@ const parseAdvancedFilters = (filters, advancedFilters) => {
 
 const parseColumnsForFields = (columns, additionalFields) => {
   const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.key))
-  const metrics = [...columns.metrics].map(item => item.key)
+  const metrics = [...columns.metrics].flatMap(item => item.options.map(opt => opt.key))
   const combined = [...dimensions, ...metrics, ...additionalFields]
   return combined
 }
 
 const parseColumnsForFilters = (columns) => {
   const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => ({ key: opt.name, filterKey: opt.columnFilterKey }))).filter(item => !!item.filterKey)
-  const metrics = [...columns.metrics].filter(item => !!item.filterKey).reduce((acc, item) => ({ ...acc, [item.filterKey]: item.name }), {})
+  const metrics = [...columns.metrics].flatMap(item => item.options).filter(item => !!item.filterKey).reduce((acc, item) => ({ ...acc, [item.filterKey]: item.name }), {})
+
   const filters = {
     ...metrics,
     ...dimensions.reduce((acc, item) => ({ ...acc, [item.filterKey]: item.key }), {})
@@ -268,4 +269,12 @@ export const parseUTMLookerFilters = (filters, type) => {
     // ...parseColumnsForFilters(columns)
   }
   return payload
+}
+
+export const parseColumnsForTable = (columns) => {
+  if (!columns?.dimensions?.length || !columns?.metrics?.length) return []
+  return {
+    dimensions: columns.dimensions.flatMap(item => item.options.map(opt => ({ label: opt.name, dataTargetKey: opt.key }))),
+    metrics: columns.metrics.flatMap(item => item.options.map(opt => ({ label: opt.name, dataTargetKey: opt.key })))
+  }
 }

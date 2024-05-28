@@ -1,7 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import OutreachToApplyDetailsWidget from ".";
-import { OUTREACH_TO_APPLY_DETAILS_CONFIG } from "../../../constants/configs/CRM/OutreachToApplyDetails";
+import { OUTREACH_TO_APPLY_DETAILS_CONFIG } from "../../../configs/CRM/OutreachToApplyDetails";
+import { onTriggerLocalFilter } from "../../../helpers/eventHandler";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
@@ -75,6 +76,16 @@ looker.plugins.visualizations.add({
 
     console.log("uiConfig in outreact to apply details widget", uiConfig);
 
+    const targetKeys = configs?.filterTargets || []
+    console.log("filter targets in performance metrics", targetKeys)
+
+    const filters = {}
+    targetKeys.forEach((item) => {
+      filters[item.name] = queryResponse.applied_filters[item.target]?.[item.value]
+    })
+
+    console.log("filters in outreact to apply details widget", filters)
+
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>
@@ -84,6 +95,10 @@ looker.plugins.visualizations.add({
           data={data}
           config={configs}
           uiConfig={uiConfig}
+          filters={filters}
+          onTriggerLocalFilter={(option) => {
+            onTriggerLocalFilter.call(this, option)
+          }}
         />
       </div>,
       this._textElement
