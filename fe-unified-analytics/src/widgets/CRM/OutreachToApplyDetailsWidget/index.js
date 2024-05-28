@@ -51,7 +51,7 @@ const OutreachToApplyDetailsWidget = ({
     if (!!onTriggerLocalFilter) {
       onTriggerLocalFilter({
         field: config?.campaignUpdateFilter,
-        value: updatedCampaignId,
+        value: "",
       });
     }
   }, []);
@@ -70,7 +70,7 @@ const OutreachToApplyDetailsWidget = ({
     <OutreachToApplyDetailsWidgetContainer>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {!!config?.optionSelection && !isCampaignListLoading && (
+        {!!config?.optionSelection && (
           <Dropdown
             options={campaignList}
             idKey={CAMPAIGN_ID}
