@@ -1,10 +1,6 @@
 export const BREAKDOWN_BY_CONFIG = {
   showTitle: true,
   title: "Breakdown by",
-  labelTargetKey: "publisher_analysis.publisher",
-  labelValueKey: "value",
-  valueTargetKey: "publisher_analysis.value",
-  valueValueKey: "value",
   colors: ["#4FAD53", "#C7E473", "#FFCC69", "#ED8C8C", "#E74B4B"],
   optionSelection: true,
   breakdownUpdateFilter: "breakdown_candidates",
@@ -24,8 +20,8 @@ export const BREAKDOWN_BY_CONFIG = {
   ],
   labelTargetKey: "crm_talent_pool_data.source",
   labelValueKey: "value",
-  dataTargetKey: "crm_talent_pool_data.candidates",
-  dataValueKey: "value",
+  valueTargetKey: "crm_talent_pool_data.candidates",
+  valueValueKey: "value",
 };
 
 export const BREAKDOWN_BY_DATA = [
