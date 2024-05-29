@@ -3,11 +3,8 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const GeographicDistributionContainer = styled.div`
   background: #ffffff;
-  border-radius: 0.5rem;
   position: relative;
-  padding: 1rem;
-  border: 1px solid #E2E8F0;
-  border-radius: 0.5rem;
+  padding: 0.8rem 1rem;
   flex: 1;
 `;
 export const EmptyContainer = styled.div`

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 
 import {
   TrafficAndReachWidgetContainer,
@@ -6,52 +6,63 @@ import {
   ContentContainer,
   StatsContainer,
   ChartContainer,
+  StatValue,
+  StatLabel,
+  StatDescriptionText,
+  StatDescriptionContainer
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
-import StatsCard from "../../../components/common/StatsCard";
-import { constructChart } from "./helpers";
 import Chart from "../../../components/common/Chart";
+import Icon from "../../../components/common/Icon";
 
-const LOCATIONS = [
-  {
-    name: "Unique visitors",
-  },
-  {
-    name: "Mumbai",
-  },
-];
+import { constructChart, getStats } from "./helpers";
 
-const TrafficAndReachWidget = ({ data, config, SpendAndImpactWidget }) => {
+const TrafficAndReachWidget = ({ data, config, uiConfig }) => {
   const [selection, setSelection] = useState(null);
 
+  const stats = getStats(data, config)
+
   const chartOptions = useMemo(() => {
-    return constructChart(data, config);
-  }, [data, config]);
+    return constructChart(data, config, selection);
+  }, [data, config, selection]);
+
+  useEffect(() => {
+    if (!!config?.options?.length) {
+      setSelection(sel => sel || config.options[0]);
+    }
+  }, [config?.options]);
 
   return (
     <TrafficAndReachWidgetContainer>
       <Header>
         {config?.showTitle && <Title text={config?.title || ""} />}
-        {!!config?.optionSelection && (
-          <Dropdown
-            options={LOCATIONS}
-            idKey="name"
-            valueKey="name"
-            selected={selection}
-            onChange={setSelection}
-            customOptionsContainerStyle={{ width: "100%" }}
-          />
-        )}
+        {
+          !!config?.optionSelection && (
+            <Dropdown
+              options={config?.options}
+              idKey="display"
+              valueKey="display"
+              selected={selection}
+              onChange={setSelection}
+              customOptionsContainerStyle={{ width: "100%" }}
+            />
+          )
+        }
       </Header>
       <ContentContainer>
         <StatsContainer>
-          <StatsCard
-            title="Total unique visitors"
-            value="8654"
-            description="5.4% from last month"
-          />
+          <StatValue>{stats?.value}</StatValue>
+          <StatLabel>{stats?.title}</StatLabel>
+          <StatDescriptionContainer>
+            {
+              stats?.description?.icon && (
+                <Icon name={stats?.description?.icon} />
+              )
+            }
+            <StatDescriptionText>{stats?.description?.text}</StatDescriptionText>
+          </StatDescriptionContainer>
         </StatsContainer>
         <ChartContainer>
           <Chart options={chartOptions} />
