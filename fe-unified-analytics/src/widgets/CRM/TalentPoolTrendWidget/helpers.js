@@ -1,44 +1,13 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { differenceInDays, format, subDays } from "date-fns";
+import { differenceInDays } from "date-fns";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { getFormattedDate, withTracing } from "../../../utils/helpers";
-import {
-  // CURRENCY_KEY_TO_SIGN_MAP,
-  DATE_OPTIONS,
-  DEVICE_SIZES_PX,
-} from "../../../constants/AppConstants";
-// import { UNITS_CONFIG } from "../../../constants/Units";
-// import { getLookerData } from "../../../services/apis";
-// import { useQuery } from "react-query";
+import { getFormattedDate } from "../../../utils/helpers";
+import { DATE_OPTIONS, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
-export const COUNTRY_ID = "crm_talent_pool_data.country";
 export const METRIC_ID = "name";
-
-// export const buildPayload = () => {
-//   const payload = {
-//     model: "crm",
-//     view: "crm_engagement_rate",
-//     fields: ["crm_engagement_rate.campaign"],
-//     filters: {
-//       "crm_engagement_rate.date_date": "this month",
-//     },
-//     sorts: ["crm_engagement_rate.campaign"],
-//     limit: -1,
-//     cache: true,
-//   };
-//   return payload;
-// };
-
-// export const useFetchCountryListData = (payload) => {
-//   return useQuery(["countryList"], () => withTracing(getLookerData, payload), {
-//     staleTime: Infinity,
-//     retry: 1,
-//     enabled: true,
-//   });
-// };
 
 export const getDayDifference = (dateFilter) => {
   let dateFilterStr = "";
@@ -53,14 +22,6 @@ export const getDayDifference = (dateFilter) => {
   const date2 = new Date(d2.split(" ")[0]);
   const diff = differenceInDays(date2, date1) + 1;
   return diff;
-};
-
-const formatNumber = (num) => {
-  if (Number.isInteger(num)) {
-    return num;
-  } else {
-    return parseFloat(num.toFixed(2));
-  }
 };
 
 const getDateList = (data, dateKey) =>
