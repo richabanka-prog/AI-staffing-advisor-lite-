@@ -5,6 +5,7 @@ import { TRAFFIC_AND_REACH_CONFIG } from "../../../configs/CareerSite/TrafficAnd
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
+import { onTriggerLocalFilter } from "../../../helpers/eventHandler";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -64,6 +65,16 @@ looker.plugins.visualizations.add({
 
     console.log("queryResponse traffic and reach widget", queryResponse);
 
+    const targetKeys = configs?.filterTargets || []
+
+    const filters = {};
+    targetKeys?.forEach((item) => {
+      filters[item.name] =
+        queryResponse.applied_filters[item.target]?.[item.value];
+    });
+
+    console.log(`filters in traffic and reach widget`, filters);
+
     const uiConfig = getPixelConfig(queryResponse);
 
     console.log("uiConfig in traffic and reach widget", uiConfig);
@@ -76,7 +87,11 @@ looker.plugins.visualizations.add({
         <TrafficAndReachWidget
           data={data}
           config={configs}
+          filters={filters}
           uiConfig={uiConfig}
+          onTriggerLocalFilter={(option) => {
+            onTriggerLocalFilter.call(this, option)
+          }}
         />
       </div>,
       this._textElement

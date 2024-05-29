@@ -14,13 +14,14 @@ const Section = ({
   title,
   options,
   selected,
+  onOptionChange,
   children
 }) => {
   const [selection, setSelection] = useState(null)
 
   useEffect(() => {
-    if (!!options?.length) {
-      setSelection(selected || options[0]);
+    if (!!options?.length && !!selected) {
+      setSelection(selected);
     }
   }, [options, selected]);
 
@@ -36,7 +37,7 @@ const Section = ({
                 valueKey="display"
                 options={options}
                 selected={selection}
-                onChange={setSelection}
+                onChange={onOptionChange}
                 // customOptionStyle={CUSTOM_OPTION_STYLE}
                 // customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
                 // dropdownButtonStyle={

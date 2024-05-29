@@ -35,12 +35,12 @@ const SpendAndImpactWidget = ({ data, config, uiConfig }) => {
         </SpendContainer>
         <ImpactContainer>
           <Impact>
-            <ProgressBar color="#8089DE" value={60} />
+            <ProgressBar color="#8089DE" value={stats?.application || 0} />
             <ImpactValue>{stats?.application}</ImpactValue>
             <DescText>Applications impacted</DescText>
           </Impact>
           <Impact>
-            <ProgressBar color="#8089DE" value={30} />
+            <ProgressBar color="#8089DE" value={stats?.hires || 0} />
             <ImpactValue>{stats?.hires}</ImpactValue>
             <DescText>Hires impacted</DescText>
           </Impact>

@@ -25,15 +25,35 @@ const INFO_TEXT = "These are lifetime metrics and will not be impact with date s
 const BreakdownByCampaignWidget = ({
   data,
   config,
-  filters = {},
-  uiConfig
+  filters,
+  uiConfig,
+  onTriggerLocalFilter
 }) => {
-  const [selection, setSelection] = useState(null)
+  const [campaignFilter, setCampaignFilter] = useState(null)
+  const [trafficFilter, setTrafficFilter] = useState(null)
   const [campaigns, setCampaigns] = useState([])
 
   const trafficData = parseTrafficData(data, config)
   const spendAndImpactData = parseSpendAndImpactData(data, config)
   const topSourcesData = parseTopSourcesData(data, config)
+
+  const handleCampaignChange = (option) => {
+    if (onTriggerLocalFilter) {
+      onTriggerLocalFilter({
+        field: config?.campaignUpdateFilterKey,
+        value: option.key,
+      });
+    }
+  }
+
+  const handleTrafficVistorsChange = (option) => {
+    if (onTriggerLocalFilter) {
+      onTriggerLocalFilter({
+        field: config?.visitorsUpdateFilterKey,
+        value: option.key,
+      });
+    }
+  }
 
   useEffect(() => {
     const fetchCampaignsData = async () => {
@@ -46,10 +66,16 @@ const BreakdownByCampaignWidget = ({
   }, [campaigns, filters, config])
 
   useEffect(() => {
-    if (!!campaigns?.length) {
-      setSelection(sel => sel || campaigns[0]);
+    if (!!filters?.campaign && !!campaigns?.length) {
+      setCampaignFilter(campaigns.find((item) => item.key === filters.campaign));
     }
-  }, [campaigns]);
+  }, [campaigns, filters]);
+
+  useEffect(() => {
+    if (!!filters?.visitors && !!config?.trafficOptions?.length) {
+      setTrafficFilter(config.trafficOptions.find((item) => item.key === filters.visitors));
+    }
+  }, [config?.trafficOptions, filters]);
 
   return (
     <BreakdownByCampaignWidgetContainer>
@@ -64,8 +90,8 @@ const BreakdownByCampaignWidget = ({
                 options={campaigns}
                 idKey="display"
                 valueKey="display"
-                selected={selection}
-                onChange={setSelection}
+                selected={campaignFilter}
+                onChange={handleCampaignChange}
                 customOptionsContainerStyle={{ width: "100%" }}
               />
             )
@@ -77,7 +103,12 @@ const BreakdownByCampaignWidget = ({
         </InfoContainer>
       </Header>
       <ContentContainer>
-        <Section title="traffic" options={[{ display: "Total unique visitors" }]}>
+        <Section
+          title="traffic"
+          options={config?.trafficOptions || []}
+          selected={trafficFilter}
+          onOptionChange={handleTrafficVistorsChange}
+        >
           <StatWithColumnChartWidget
             data={trafficData}
             config={config.widgetConfigs.traffic}

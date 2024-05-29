@@ -11,8 +11,6 @@ export const VISITORS_BY_CONFIG = {
   ],
   "labelTargetKey": "career_site_events.utm_source",
   "labelValueKey": "value",
-  "valueTargetKey": "career_site_events.total_users",
-  "valueValueKey": "value",
   "options": [
     {
       "targetKey": "career_site_events.unique_users",
@@ -23,6 +21,16 @@ export const VISITORS_BY_CONFIG = {
       "targetKey": "career_site_events.total_users",
       "valueKey": "value",
       "display": "Total visitors"
+    },
+    {
+      "targetKey": "career_site_events.new_users",
+      "valueKey": "value",
+      "display": "New visitors"
+    },
+    {
+      "targetKey": "career_site_events.returning_users",
+      "valueKey": "value",
+      "display": "Returning visitors"
     }
   ]
 }
@@ -34,17 +42,17 @@ export const VISITORS_BY_DATA = [
       "filterable_value": "\"google_jobs_apply\""
     },
     "career_site_events.unique_users": {
-      "value": 841
+      "value": 901
     },
     "career_site_events.total_users": {
-      "value": 1096,
-      "rendered": "1,096"
+      "value": 1170,
+      "rendered": "1,170"
     },
     "career_site_events.new_users": {
-      "value": 760
+      "value": 811
     },
     "career_site_events.returning_users": {
-      "value": 81
+      "value": 90
     }
   },
   {
@@ -52,19 +60,19 @@ export const VISITORS_BY_DATA = [
       "value": "Others"
     },
     "career_site_events.unique_users": {
-      "value": 11018,
-      "rendered": "11,018"
+      "value": 12484,
+      "rendered": "12,484"
     },
     "career_site_events.total_users": {
-      "value": 19851,
-      "rendered": "19,851"
+      "value": 22425,
+      "rendered": "22,425"
     },
     "career_site_events.new_users": {
-      "value": 10925,
-      "rendered": "10,925"
+      "value": 12381,
+      "rendered": "12,381"
     },
     "career_site_events.returning_users": {
-      "value": 93
+      "value": 103
     }
   },
   {
@@ -72,16 +80,16 @@ export const VISITORS_BY_DATA = [
       "value": "QR"
     },
     "career_site_events.unique_users": {
-      "value": 356
+      "value": 410
     },
     "career_site_events.total_users": {
-      "value": 751
+      "value": 850
     },
     "career_site_events.new_users": {
-      "value": 320
+      "value": 372
     },
     "career_site_events.returning_users": {
-      "value": 36
+      "value": 38
     }
   },
   {

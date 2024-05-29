@@ -5,7 +5,7 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
-export const parseData = (data, config) => {
+export const parseData = (data, config, filter) => {
   if (!data?.length || !config) return null;
 
   const colors = config.colors;
@@ -24,9 +24,17 @@ export const parseData = (data, config) => {
     }));
   }
 
+  if (!filter) {
+    return data.map((item, index) => ({
+      name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
+      value: item?.[config?.valueTargetKey]?.[config?.valueValueKey],
+      color: config?.colors?.[index],
+    }));
+  }
+
   return data.map((item, index) => ({
     name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
-    value: item?.[config?.valueTargetKey]?.[config?.valueValueKey],
+    value: item?.[filter?.targetKey]?.[filter?.valueKey],
     color: config?.colors?.[index],
   }));
 };

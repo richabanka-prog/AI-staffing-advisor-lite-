@@ -29,9 +29,9 @@ const PieChartWithLegendsWidget = ({
   const [selection, setSelection] = useState(null);
 
   const chartOptions = useMemo(() => {
-    const parsedData = parseData(data, config);
+    const parsedData = parseData(data, config, selection);
     return constructChartDataAndLegends(parsedData, uiConfig);
-  }, [data, config]);
+  }, [data, config, selection]);
 
   const handleDropdownUpdate = (updatedDropdownValue) => {
     setSelection(updatedDropdownValue);

@@ -19,7 +19,13 @@ import Icon from "../../../components/common/Icon";
 
 import { constructChart, getStats } from "./helpers";
 
-const TrafficAndReachWidget = ({ data, config, uiConfig }) => {
+const TrafficAndReachWidget = ({
+  data,
+  config,
+  filters,
+  uiConfig,
+  onTriggerLocalFilter
+}) => {
   const [selection, setSelection] = useState(null);
 
   const stats = getStats(data, config)
@@ -28,11 +34,20 @@ const TrafficAndReachWidget = ({ data, config, uiConfig }) => {
     return constructChart(data, config, selection);
   }, [data, config, selection]);
 
-  useEffect(() => {
-    if (!!config?.options?.length) {
-      setSelection(sel => sel || config.options[0]);
+  const handleVistorsFilterChange = (option) => {
+    if (onTriggerLocalFilter) {
+      onTriggerLocalFilter({
+        field: config?.visitorsUpdateFilterKey,
+        value: option.key,
+      });
     }
-  }, [config?.options]);
+  };
+
+  useEffect(() => {
+    if (!!filters?.visitors && !!config?.options?.length) {
+      setSelection(config.options.find((item) => item.key === filters.visitors));
+    }
+  }, [config?.options, filters]);
 
   return (
     <TrafficAndReachWidgetContainer>
@@ -45,7 +60,7 @@ const TrafficAndReachWidget = ({ data, config, uiConfig }) => {
               idKey="display"
               valueKey="display"
               selected={selection}
-              onChange={setSelection}
+              onChange={handleVistorsFilterChange}
               customOptionsContainerStyle={{ width: "100%" }}
             />
           )

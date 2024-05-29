@@ -112,7 +112,7 @@ export const constructChart = (data, config, filter) => {
     series: [{
       name: config?.title,
       data: data.map(item => ({
-        y: item[filter.targetKey][filter.valueKey],
+        y: item[config.plotTargetKey][config.plotValueKey],
         x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
       })),
       color: config?.lineChartColor

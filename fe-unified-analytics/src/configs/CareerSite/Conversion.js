@@ -12,19 +12,19 @@ export const CONVERSION_CONFIG = {
     {
       title: "Visited jobs page",
       countTargetKey: "visited_job_page",
-      countValueKey: "value",
+      countValueKey: "rendered",
     },
     {
       title: "Visitors apply for job",
       countTargetKey: "visitors_apply_for_job",
-      countValueKey: "value",
+      countValueKey: "rendered",
       descriptionTargetKey: "job_apply_diff",
       descriptionValueKey: "rendered"
     },
     {
       title: "Complete the application",
       countTargetKey: "completed_the_application",
-      countValueKey: "value",
+      countValueKey: "rendered",
       descriptionTargetKey: "apply_completed_diff",
       descriptionValueKey: "rendered"
     }

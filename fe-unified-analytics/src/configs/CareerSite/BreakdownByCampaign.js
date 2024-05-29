@@ -11,27 +11,37 @@ export const BREAKDOWN_BY_CAMPAIGN_CONFIG = {
   "userCountTargetKey": "career_site_events.users",
   "userCountValueKey": "value",
   "lookerUrl": "https://looker.analytics.joveo.com",
-  "options": [
+  campaignUpdateFilterKey: "utmCampaign",
+  visitorsUpdateFilterKey: "usersParam",
+  filterTargets: [
     {
-      "targetKey": "view_normalised_tracking_event.spend_converted",
-      "valueKey": "value",
-      "display": "All campaigns"
+      name: "campaign",
+      target: "career_site_events.users_param",
+      value: "value"
     },
     {
-      "targetKey": "view_normalised_tracking_event.spend_converted",
-      "valueKey": "value",
-      "display": "Average engaged sessions per user"
+      name: "visitors",
+      target: "career_site_events.users_param",
+      value: "value"
+    },
+  ],
+  trafficOptions: [
+    {
+      key: "unique^_users",
+      display: "Unique visitors"
     },
     {
-      "targetKey": "view_normalised_tracking_event.spend_converted",
-      "valueKey": "value",
-      "display": "Average engagement time"
+      key: "total^_users",
+      display: "Total visitors"
     },
     {
-      "targetKey": "view_normalised_tracking_event.spend_converted",
-      "valueKey": "value",
-      "display": "Average bounce rate"
-    }
+      key: "new^_users",
+      display: "New visitors"
+    },
+    {
+      key: "returning^_users",
+      display: "Returning visitors"
+    },
   ],
   "widgetConfigs": {
     "traffic": {

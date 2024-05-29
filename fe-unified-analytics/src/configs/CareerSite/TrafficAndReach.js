@@ -14,26 +14,30 @@ export const TRAFFIC_AND_REACH_CONFIG = {
   "lineChartColor": "#5C6BC0",
   "options": [
     {
-      "targetKey": "career_site_events.users",
-      "valueKey": "value",
-      "display": "Unique visitors"
+      key: "unique^_users",
+      display: "Unique visitors"
     },
     {
-      "targetKey": "career_site_events.total_users",
-      "valueKey": "value",
-      "display": "Total visitors"
+      key: "total^_users",
+      display: "Total visitors"
     },
     {
-      "targetKey": "career_site_events.new_users",
-      "valueKey": "value",
-      "display": "New visitors"
+      key: "new^_users",
+      display: "New visitors"
     },
     {
-      "targetKey": "career_site_events.returning_users",
-      "valueKey": "value",
-      "display": "Returning visitors"
-    }
-  ]
+      key: "returning^_users",
+      display: "Returning visitors"
+    },
+  ],
+  filterTargets: [
+    {
+      name: "visitors",
+      target: "career_site_events.users_param",
+      value: "value"
+    },
+  ],
+  visitorsUpdateFilterKey: "usersParam"
 }
 
 export const TRAFFIC_AND_REACH_DATA = [
@@ -43,28 +47,6 @@ export const TRAFFIC_AND_REACH_DATA = [
     },
     "all_users_info.event_month": {
       "value": "2024-05",
-      "links": [
-        {
-          "label": "by Event Week",
-          "label_prefix": "by",
-          "label_value": "Event Week",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_week,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        },
-        {
-          "label": "by Event Date",
-          "label_prefix": "by",
-          "label_value": "Event Date",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_date,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        }
-      ]
     },
     "career_site_events.users": {
       "value": 455
@@ -75,7 +57,7 @@ export const TRAFFIC_AND_REACH_DATA = [
       "filterable_value": "13745.0"
     },
     "all_users_info.users_diff": {
-      "value": 0,
+      "value": -54,
       "filterable_value": "0.0"
     }
   },
@@ -85,28 +67,6 @@ export const TRAFFIC_AND_REACH_DATA = [
     },
     "all_users_info.event_month": {
       "value": "2024-05",
-      "links": [
-        {
-          "label": "by Event Week",
-          "label_prefix": "by",
-          "label_value": "Event Week",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_week,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        },
-        {
-          "label": "by Event Date",
-          "label_prefix": "by",
-          "label_value": "Event Date",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_date,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        }
-      ]
     },
     "career_site_events.users": {
       "value": 1645,
@@ -128,28 +88,6 @@ export const TRAFFIC_AND_REACH_DATA = [
     },
     "all_users_info.event_month": {
       "value": "2024-05",
-      "links": [
-        {
-          "label": "by Event Week",
-          "label_prefix": "by",
-          "label_value": "Event Week",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_week,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        },
-        {
-          "label": "by Event Date",
-          "label_prefix": "by",
-          "label_value": "Event Date",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_date,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        }
-      ]
     },
     "career_site_events.users": {
       "value": 1319,
@@ -171,28 +109,6 @@ export const TRAFFIC_AND_REACH_DATA = [
     },
     "all_users_info.event_month": {
       "value": "2024-05",
-      "links": [
-        {
-          "label": "by Event Week",
-          "label_prefix": "by",
-          "label_value": "Event Week",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_week,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        },
-        {
-          "label": "by Event Date",
-          "label_prefix": "by",
-          "label_value": "Event Date",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_date,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        }
-      ]
     },
     "career_site_events.users": {
       "value": 1041,
@@ -214,28 +130,6 @@ export const TRAFFIC_AND_REACH_DATA = [
     },
     "all_users_info.event_month": {
       "value": "2024-05",
-      "links": [
-        {
-          "label": "by Event Week",
-          "label_prefix": "by",
-          "label_value": "Event Week",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_week,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        },
-        {
-          "label": "by Event Date",
-          "label_prefix": "by",
-          "label_value": "Event Date",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_date,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        }
-      ]
     },
     "career_site_events.users": {
       "value": 1177,
@@ -257,28 +151,6 @@ export const TRAFFIC_AND_REACH_DATA = [
     },
     "all_users_info.event_month": {
       "value": "2024-05",
-      "links": [
-        {
-          "label": "by Event Week",
-          "label_prefix": "by",
-          "label_value": "Event Week",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_week,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        },
-        {
-          "label": "by Event Date",
-          "label_prefix": "by",
-          "label_value": "Event Date",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_date,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        }
-      ]
     },
     "career_site_events.users": {
       "value": 1495,
@@ -300,28 +172,6 @@ export const TRAFFIC_AND_REACH_DATA = [
     },
     "all_users_info.event_month": {
       "value": "2024-05",
-      "links": [
-        {
-          "label": "by Event Week",
-          "label_prefix": "by",
-          "label_value": "Event Week",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_week,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        },
-        {
-          "label": "by Event Date",
-          "label_prefix": "by",
-          "label_value": "Event Date",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_date,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        }
-      ]
     },
     "career_site_events.users": {
       "value": 1513,
@@ -343,28 +193,6 @@ export const TRAFFIC_AND_REACH_DATA = [
     },
     "all_users_info.event_month": {
       "value": "2024-05",
-      "links": [
-        {
-          "label": "by Event Week",
-          "label_prefix": "by",
-          "label_value": "Event Week",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_week,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        },
-        {
-          "label": "by Event Date",
-          "label_prefix": "by",
-          "label_value": "Event Date",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_date,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        }
-      ]
     },
     "career_site_events.users": {
       "value": 1711,
@@ -386,28 +214,6 @@ export const TRAFFIC_AND_REACH_DATA = [
     },
     "all_users_info.event_month": {
       "value": "2024-05",
-      "links": [
-        {
-          "label": "by Event Week",
-          "label_prefix": "by",
-          "label_value": "Event Week",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_week,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        },
-        {
-          "label": "by Event Date",
-          "label_prefix": "by",
-          "label_value": "Event Date",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_date,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        }
-      ]
     },
     "career_site_events.users": {
       "value": 1839,
@@ -429,28 +235,6 @@ export const TRAFFIC_AND_REACH_DATA = [
     },
     "all_users_info.event_month": {
       "value": "2024-05",
-      "links": [
-        {
-          "label": "by Event Week",
-          "label_prefix": "by",
-          "label_value": "Event Week",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_week,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        },
-        {
-          "label": "by Event Date",
-          "label_prefix": "by",
-          "label_value": "Event Date",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_date,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        }
-      ]
     },
     "career_site_events.users": {
       "value": 1295,
@@ -472,28 +256,6 @@ export const TRAFFIC_AND_REACH_DATA = [
     },
     "all_users_info.event_month": {
       "value": "2024-05",
-      "links": [
-        {
-          "label": "by Event Week",
-          "label_prefix": "by",
-          "label_value": "Event Week",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_week,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        },
-        {
-          "label": "by Event Date",
-          "label_prefix": "by",
-          "label_value": "Event Date",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_date,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        }
-      ]
     },
     "career_site_events.users": {
       "value": 32
@@ -514,28 +276,6 @@ export const TRAFFIC_AND_REACH_DATA = [
     },
     "all_users_info.event_month": {
       "value": "2024-05",
-      "links": [
-        {
-          "label": "by Event Week",
-          "label_prefix": "by",
-          "label_value": "Event Week",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_week,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        },
-        {
-          "label": "by Event Date",
-          "label_prefix": "by",
-          "label_value": "Event Date",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_date,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        }
-      ]
     },
     "career_site_events.users": {
       "value": 49
@@ -556,28 +296,6 @@ export const TRAFFIC_AND_REACH_DATA = [
     },
     "all_users_info.event_month": {
       "value": "2024-05",
-      "links": [
-        {
-          "label": "by Event Week",
-          "label_prefix": "by",
-          "label_value": "Event Week",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_week,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        },
-        {
-          "label": "by Event Date",
-          "label_prefix": "by",
-          "label_value": "Event Date",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_date,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        }
-      ]
     },
     "career_site_events.users": {
       "value": 56
@@ -598,28 +316,6 @@ export const TRAFFIC_AND_REACH_DATA = [
     },
     "all_users_info.event_month": {
       "value": "2024-05",
-      "links": [
-        {
-          "label": "by Event Week",
-          "label_prefix": "by",
-          "label_value": "Event Week",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_week,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        },
-        {
-          "label": "by Event Date",
-          "label_prefix": "by",
-          "label_value": "Event Date",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_date,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        }
-      ]
     },
     "career_site_events.users": {
       "value": 53
@@ -640,28 +336,6 @@ export const TRAFFIC_AND_REACH_DATA = [
     },
     "all_users_info.event_month": {
       "value": "2024-05",
-      "links": [
-        {
-          "label": "by Event Week",
-          "label_prefix": "by",
-          "label_value": "Event Week",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_week,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        },
-        {
-          "label": "by Event Date",
-          "label_prefix": "by",
-          "label_value": "Event Date",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_date,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        }
-      ]
     },
     "career_site_events.users": {
       "value": 62
@@ -682,28 +356,6 @@ export const TRAFFIC_AND_REACH_DATA = [
     },
     "all_users_info.event_month": {
       "value": "2024-05",
-      "links": [
-        {
-          "label": "by Event Week",
-          "label_prefix": "by",
-          "label_value": "Event Week",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_week,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        },
-        {
-          "label": "by Event Date",
-          "label_prefix": "by",
-          "label_value": "Event Date",
-          "url": "/explore/career-site/career_site_events?fields=career_site_events.event_date,all_users_info.event_date,career_site_events.users,all_users_info.all_users,all_users_info.users_diff&f[career_site_events.event_month]=this+month&f[career_site_events.website_id]=&f[all_users_info.all_users_param]=unique%5E_users&f[career_site_events.users_param]=unique%5E_users&f[career_site_events.utm_campaign]=&f[all_users_info.event_month]=2024-05&sorts=career_site_events.event_date desc&limit=5000&column_limit=50&dashboard_id=career-site%3A%3Acareer_site",
-          "type": "drill",
-          "type_label": "Drill into 2024-05",
-          "type_label_prefix": "Drill into",
-          "type_label_value": "2024-05"
-        }
-      ]
     },
     "career_site_events.users": {
       "value": 3
