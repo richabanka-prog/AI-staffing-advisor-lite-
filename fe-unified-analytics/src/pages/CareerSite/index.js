@@ -135,8 +135,7 @@ const CareerSite = ({
         datePickerDisabled={isDbLoading}
       />
       <ContentContainer>
-        {/*
-        <div style={{ display: "flex", gap: "1rem" }}>
+        {/* <div style={{ display: "flex", gap: "1rem" }}>
           <HorizontalBreakupWidget
             data={OVERALL_SCORE_DATA}
             config={OVERALL_SCORE_CONFIG}
@@ -207,14 +206,16 @@ const CareerSite = ({
             config={BREAKDOWN_BY_CAMPAIGN_CONFIG}
             data={BREAKDOWN_BY_CAMPAIGN_DATA}
             filters={{
-              lookerAccessToken: "Bearer Rw4mPXjCdZQZxgrvtdzf8cbxY8fjPg885PKJzTZc"
+              lookerAccessToken: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
             }}
           />
         </div>
-        <TableWidget
-          data={PAGE_WISE_METRICS_DATA}
-          config={PAGE_WISE_METRICS_CONFIG}
-        /> */}
+        <div style={{ paddingBottom: "3rem" }}>
+          <TableWidget
+            data={[]}
+            config={PAGE_WISE_METRICS_CONFIG}
+          />
+        </div> */}
         {
           !!embedUrl && (
             <EmbeddedDashboard

@@ -1,3 +1,7 @@
+const ALL_CAMPAIGNS = {
+  display: "All Campaigns"
+}
+
 const buildPayload = (filters) => {
   const payload = {
     "model": "career-site",
@@ -18,24 +22,24 @@ const buildPayload = (filters) => {
   return payload
 }
 
-export const fetchCampaigns = (filters, config) => {
-  if (!config) return []
+export const fetchCampaigns = async (filters, config) => {
+  if (!config) return [ALL_CAMPAIGNS]
 
   if (!!filters?.["lookerAccessToken"]) {
     const payload = buildPayload(filters)
     const url = `${config.lookerUrl}/api/4.0/queries/run/json`
-    const campaigns = fetch(url, {
+    const response = await fetch(url, {
       method: "POST",
       headers: {
         Authorization: filters["lookerAccessToken"],
       },
       body: JSON.stringify(payload)
-    }).then((response) => {
-      response.json().then(res => {
-        return res?.map(item => ({ display: item["career_site_events.utm_campaign"] }))
-      })
-    }
-    );
+    })
+    const resJson = await response.json()
+    const campaigns = [
+      ALL_CAMPAIGNS,
+      ...resJson?.map(item => ({ display: item["career_site_events.utm_campaign"] }))
+    ]
     return campaigns
   }
 }

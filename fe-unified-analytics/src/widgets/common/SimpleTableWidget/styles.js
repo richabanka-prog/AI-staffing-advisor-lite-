@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../../constants/AppConstants";
 
 export const SimpleTableWidgetContainer = styled.div`
   background: #ffffff;
@@ -18,3 +19,14 @@ export const RightAlign = styled.div`
   text-align: right;
   flex: 1;
 `;
+export const PaginationContainer = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 0.6rem;
+  justify-self: flex-end;
+
+  @media only screen and ${devices.mobile} {
+    flex: 0 0 auto;
+  }
+`

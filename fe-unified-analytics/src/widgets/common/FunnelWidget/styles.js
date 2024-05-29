@@ -5,7 +5,7 @@ export const FunnelWidgetContainer = styled.div`
   background: #ffffff;
   padding: 0.8rem 1rem;
   position: relative;
-  padding: 1rem;
+  padding: 0.8rem 1rem;
   background: #FFFFFF;
   flex: 1;
 `;
@@ -26,7 +26,6 @@ export const HeaderContainer = styled.div`
   position: relative;
   display: flex;
   justify-content: space-between;
-  padding: 0.8rem 1rem 0.8rem;
 
   ${(props) =>
     !!props.screenWidth &&

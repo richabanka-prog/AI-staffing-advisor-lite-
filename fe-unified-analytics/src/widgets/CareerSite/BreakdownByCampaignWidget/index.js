@@ -36,22 +36,20 @@ const BreakdownByCampaignWidget = ({
   const topSourcesData = parseTopSourcesData(data, config)
 
   useEffect(() => {
-    if (config?.options?.length) {
-      setSelection(sel => sel || config?.options[0]);
-    }
-  }, [config?.options]);
-
-  useEffect(() => {
     const fetchCampaignsData = async () => {
-      console.log("in fetch ca")
       const campaigns = await fetchCampaigns(filters, config)
-      console.log({ campaigns })
-      // setCampaigns(campaigns)
+      setCampaigns(campaigns)
     }
     if (!campaigns?.length && !!Object.keys(filters)?.length) {
       fetchCampaignsData(filters)
     }
   }, [campaigns, filters, config])
+
+  useEffect(() => {
+    if (!!campaigns?.length) {
+      setSelection(sel => sel || campaigns[0]);
+    }
+  }, [campaigns]);
 
   return (
     <BreakdownByCampaignWidgetContainer>

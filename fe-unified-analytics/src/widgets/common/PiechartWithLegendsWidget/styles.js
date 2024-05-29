@@ -12,7 +12,6 @@ export const PieChartWithLegendsWidgetContainer = styled.div`
 export const Header = styled.div`
   width: 100%;
   display: flex;
-  padding: 0.4rem 1rem 1rem 0px;
   -webkit-box-pack: justify;
   gap: 1rem;
   align-items: center;

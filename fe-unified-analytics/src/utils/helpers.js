@@ -497,4 +497,5 @@ export const getScreenName = () => {
 };
 
 export const convertNegativePercentageToPositive = (percentage) =>
-  percentage.replace("-", "");
+  typeof percentage === "string" ?
+    percentage.replace("-", "") : percentage;

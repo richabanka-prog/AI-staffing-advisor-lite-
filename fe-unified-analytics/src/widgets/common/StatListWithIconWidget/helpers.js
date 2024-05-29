@@ -43,11 +43,11 @@ export const parseData = (data, config) => {
           dataObj[item?.countTargetKey]?.[item?.countValueKey]
         )
         : dataObj[item?.countTargetKey]?.[item?.countValueKey],
-    description: getDescription(dataObj, { ...item, descriptionDefaultText: config.descriptionDefaultText }),
+    description: getDescription(dataObj, { ...item, descriptionDefaultText: config.descriptionDefaultText, descriptionSuffix: config.descriptionSuffix }),
     icon: item?.icon || "",
     diffIcon:
       !!config.isDiffIconRequired &&
-      getDiffIcon(dataObj?.[item.descriptionTargetKey]?.[config?.valueKey]),
+      getDiffIcon(dataObj?.[item.descriptionTargetKey]?.[item.descriptionValueKey]),
   }));
   return parsedData;
 };

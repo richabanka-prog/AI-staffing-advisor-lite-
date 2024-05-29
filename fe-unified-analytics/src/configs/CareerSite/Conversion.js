@@ -12,21 +12,21 @@ export const CONVERSION_CONFIG = {
     {
       title: "Visited jobs page",
       countTargetKey: "visited_job_page",
-      countValueKey: "rendered",
+      countValueKey: "value",
     },
     {
       title: "Visitors apply for job",
       countTargetKey: "visitors_apply_for_job",
-      countValueKey: "rendered",
+      countValueKey: "value",
       descriptionTargetKey: "job_apply_diff",
-      descriptionValueKey: "value"
+      descriptionValueKey: "rendered"
     },
     {
       title: "Complete the application",
       countTargetKey: "completed_the_application",
-      countValueKey: "rendered",
+      countValueKey: "value",
       descriptionTargetKey: "apply_completed_diff",
-      descriptionValueKey: "value"
+      descriptionValueKey: "rendered"
     }
   ],
   orientation: "vertical"
@@ -35,7 +35,7 @@ export const CONVERSION_CONFIG = {
 export const CONVERSION_DATA = [
   {
     "engagement_conversion_events.event_month": {
-      "value": "2024-04",
+      "value": "2024-04"
     },
     "engagement_conversion_events.cs_visits": {
       "value": null,
@@ -54,72 +54,73 @@ export const CONVERSION_DATA = [
       "filterable_value": "NULL"
     },
     "visited_job_page": {
-      "value": null,
-      "rendered": "null"
+      "rendered": "",
+      "value": null
     },
     "visitors_apply_for_job": {
-      "value": null,
-      "rendered": "null"
+      "rendered": "",
+      "value": null
     },
     "completed_the_application": {
-      "value": null,
-      "rendered": "null"
+      "rendered": "",
+      "value": null
     },
     "jobsite_visit_diff": {
-      "value": null,
-      "rendered": "null"
+      "rendered": "",
+      "value": null
     },
     "job_apply_diff": {
-      "value": null,
-      "rendered": "null"
+      "rendered": "",
+      "value": null
     },
     "apply_completed_diff": {
-      "value": null,
-      "rendered": "null"
+      "rendered": "",
+      "value": null
     }
   },
   {
     "engagement_conversion_events.event_month": {
-      "value": "2024-05",
+      "value": "2024-05"
     },
     "engagement_conversion_events.cs_visits": {
-      "value": 44446,
-      "rendered": "44,446"
+      "value": null,
+      "filterable_value": "NULL"
     },
     "engagement_conversion_events.visited_jobsite": {
-      "value": 29412,
-      "rendered": "29,412"
+      "value": null,
+      "filterable_value": "NULL"
     },
     "engagement_conversion_events.applied_for_job": {
-      "value": 1282,
-      "rendered": "1,282"
+      "value": null,
+      "filterable_value": "NULL"
     },
     "engagement_conversion_events.completed_applications": {
-      "value": 1
+      "value": null,
+      "filterable_value": "NULL"
     },
     "visited_job_page": {
-      "value": 0.6617468388606399,
-      "rendered": "66.17%"
+      "rendered": "",
+      "value": 10
     },
     "visitors_apply_for_job": {
-      "value": 0.04358765129878961,
-      "rendered": "4.36%"
+      "rendered": "",
+      "value": 89
     },
     "completed_the_application": {
-      "value": 0.00078003120124805,
-      "rendered": "0.08%"
+      "rendered": "",
+      "value": 23
     },
     "jobsite_visit_diff": {
-      "value": null,
-      "rendered": "null"
+      "rendered": "",
+      "value": +12
     },
     "job_apply_diff": {
-      "value": null,
-      "rendered": "null"
+      "rendered": "+22%",
+      "value": +45
     },
     "apply_completed_diff": {
-      "value": null,
-      "rendered": "null"
+      "rendered": "-44%",
+      "value": -44
     }
   }
 ]

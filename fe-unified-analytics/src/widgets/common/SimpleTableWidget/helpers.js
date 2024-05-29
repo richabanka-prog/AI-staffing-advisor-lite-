@@ -4,8 +4,8 @@ import { RightAlign } from "./styles";
 
 const NUMBER_TYPES = ["number", "percentage"];
 
-export const getColumns = (data, config) => {
-  if (!data?.length || !config || !config?.columns) return [];
+export const getColumns = (config) => {
+  if (!config || !config?.columns) return [];
 
   return config.columns.map((col) => ({
     header: NUMBER_TYPES.includes(col.type) ? (
