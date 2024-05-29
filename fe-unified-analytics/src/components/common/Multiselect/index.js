@@ -17,6 +17,7 @@ import {
 import Icon from '../Icon'
 import Checkbox from '../Checkbox'
 import Tooltip from "../Tooltip";
+
 import { PUBLISHER_FILTERS } from "../../../constants/AppConstants";
 
 const MultiSelect = ({

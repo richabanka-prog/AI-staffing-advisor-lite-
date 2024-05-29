@@ -1,0 +1,176 @@
+map ${DOLLAR}http_upgrade ${DOLLAR}connection_upgrade {
+    default upgrade;
+    '' close;
+}
+
+server {
+    # the port your site will be served on
+    listen      80;
+    server_name _;
+    charset     utf-8;
+
+    # max upload size
+    client_max_body_size 200M;   # adjust to taste
+    large_client_header_buffers 4 128K;
+
+
+    gzip on;
+    gzip_disable "msie6";
+
+    gzip_comp_level 6;
+    gzip_min_length 1100;
+    gzip_buffers 16 8k;
+    gzip_proxied any;
+    gzip_types
+        text/plain
+        text/css
+        text/js
+        text/xml
+        text/javascript
+        application/javascript
+        application/json
+        application/xml
+        application/rss+xml
+        image/svg+xml;
+
+    # comment this block if your application doesn't need HTTPS
+    if (${DOLLAR}http_x_forwarded_proto = 'http') {
+        return 301 https://${DOLLAR}host${DOLLAR}request_uri;
+    }
+    
+    set ${DOLLAR}fna_heimdall_endpoint http://${FNA_HEIMDALL_API_SERVICE_URL}:${FNA_HEIMDALL_API_SERVICE_PORT};
+    set ${DOLLAR}fna_heimdall_endpoint_host ${FNA_HEIMDALL_API_SERVICE_URL};
+    
+    set ${DOLLAR}ua_api_endpoint http://${FNA_LOCATION_SERVICE_URL}:${FNA_LOCATION_SERVICE_PORT};
+    set ${DOLLAR}ua_api_endpoint_host ${FNA_LOCATION_SERVICE_URL};
+
+    set ${DOLLAR}campaign_management_endpoint http://${FNA_CAMPAIGN_MANAGEMENT_API_SERVICE_URL}:${FNA_CAMPAIGN_MANAGEMENT_API_SERVICE_PORT};
+    set ${DOLLAR}campaign_management_endpoint_host ${FNA_CAMPAIGN_MANAGEMENT_API_SERVICE_URL};
+
+    set ${DOLLAR}publisher_management_endpoint http://${FNA_PUBLISHER_MANAGEMENT_SERVICE_URL}:${FNA_PUBLISHER_MANAGEMENT_SERVICE_PORT};
+    set ${DOLLAR}publisher_management_endpoint_host ${FNA_PUBLISHER_MANAGEMENT_SERVICE_URL};
+    
+    set ${DOLLAR}fna_dashboard_endpoint http://${FNA_DASHBOARD_SERVICE_URL}:${FNA_DASHBOARD_SERVICE_PORT};
+    set ${DOLLAR}fna_dashboard_endpoint_host ${FNA_DASHBOARD_SERVICE_URL};
+
+    set ${DOLLAR}jobs_api_endpoint http://${SERVICES_API_SERVICE_URL};
+    set ${DOLLAR}jobs_api_endpoint_host ${SERVICES_API_SERVICE_URL};
+
+    set ${DOLLAR}fna_location_service_endpoint http://${FNA_LOCATION_SERVICE_URL}:${FNA_LOCATION_SERVICE_PORT};
+    set ${DOLLAR}fna_location_service_endpoint_host ${FNA_LOCATION_SERVICE_URL};
+
+    location ~* \.(?:ico|css|js|gif|jpe?g|png|svg|mp4|woff2|woff|eot|ttf)${DOLLAR} {
+        root /usr/share/nginx/html;
+        expires 1y;
+        access_log off;
+        add_header Pragma public;
+        add_header Cache-Control "public";
+    }
+
+    # static compiled content
+    location / {
+        root /usr/share/nginx/html;
+        index index.html index.htm;
+        try_files ${DOLLAR}uri /index.html;
+    }
+    
+    location /user/v1 {
+        add_header "Access-Control-Allow-Credentials" "true";
+
+        resolver ${RESOLVER};
+        proxy_pass        ${DOLLAR}fna_heimdall_endpoint;
+
+        proxy_set_header   Host             ${DOLLAR}fna_heimdall_endpoint_host;
+        proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
+        proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
+        add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
+        add_header X-Content-Type-Options "nosniff";
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        add_header Pragma "no-cache";
+    }
+    
+    location /unified-analytics/v1 {
+        add_header "Access-Control-Allow-Credentials" "true";
+
+        resolver ${RESOLVER};
+        proxy_pass        ${DOLLAR}ua_api_endpoint;
+
+        proxy_set_header   Host             ${DOLLAR}ua_api_endpoint_host;
+        proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
+        proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
+        add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
+        add_header X-Content-Type-Options "nosniff";
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        add_header Pragma "no-cache";
+    } 
+
+    location /campaign-management/v1 {
+        add_header "Access-Control-Allow-Credentials" "true";
+
+        resolver ${RESOLVER};
+        proxy_pass        ${DOLLAR}campaign_management_endpoint;
+
+        proxy_set_header   Host             ${DOLLAR}campaign_management_endpoint_host;
+        proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
+        proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
+        add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
+        add_header X-Content-Type-Options "nosniff";
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        add_header Pragma "no-cache";
+    }
+
+    location /publisher-management/v1 {
+        add_header "Access-Control-Allow-Origin" ${DOLLAR}http_origin;
+        add_header "Access-Control-Allow-Credentials" "true";
+
+        resolver ${RESOLVER};
+        proxy_pass        ${DOLLAR}publisher_management_endpoint;
+
+        proxy_set_header   Host             ${DOLLAR}publisher_management_endpoint_host;
+        proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
+        proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
+        add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
+        add_header X-Content-Type-Options "nosniff";
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        add_header Pragma "no-cache";
+    }
+    
+    location /fna-dashboard/v1 {
+        add_header "Access-Control-Allow-Origin" ${DOLLAR}http_origin;
+        add_header "Access-Control-Allow-Credentials" "true";
+
+        resolver ${RESOLVER};
+        proxy_pass        ${DOLLAR}fna_dashboard_endpoint;
+        proxy_set_header   Host             ${DOLLAR}fna_dashboard_endpoint_host;
+        proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
+        proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
+        add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
+        add_header X-Content-Type-Options "nosniff";
+    }
+   
+   location /jobs-api {
+        add_header "Access-Control-Allow-Origin" ${DOLLAR}http_origin;
+        add_header "Access-Control-Allow-Credentials" "true";
+        resolver ${RESOLVER};
+        rewrite ^/jobs-api(.*) ${DOLLAR}1 break;
+        proxy_pass        ${DOLLAR}jobs_api_endpoint;
+        proxy_set_header   Host             ${DOLLAR}jobs_api_endpoint_host;
+        proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
+        proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
+        add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
+        add_header X-Content-Type-Options "nosniff";
+    }
+
+    location /job-scoring-service/v1 {
+        add_header "Access-Control-Allow-Origin" ${DOLLAR}http_origin;
+        add_header "Access-Control-Allow-Credentials" "true";
+
+        resolver ${RESOLVER};
+        proxy_pass        ${DOLLAR}fna_location_service_endpoint;
+        proxy_set_header   Host             ${DOLLAR}fna_location_service_endpoint_host;
+        proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
+        proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
+        add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
+        add_header X-Content-Type-Options "nosniff";
+    }
+}

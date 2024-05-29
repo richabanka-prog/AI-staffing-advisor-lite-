@@ -6,7 +6,6 @@ import {
   SpendTrendsWidgetContainer,
   SpendTrendsHeaderTitle,
   SpendTrendsHeaderContainer,
-  Icon,
   SpendTrendsHeaderLegend,
   EmptyContainer,
   LegendsContainer,
@@ -119,7 +118,7 @@ const SpendTrends = ({ data, config, uiConfig }) => {
             <div key={legend.title}>
               <SpendTrendsHeaderLegend>
                 &nbsp;&nbsp;&nbsp;&nbsp;
-                <Icon>{legend.imageSrc}</Icon>
+                {legend.element}
                 &nbsp;&nbsp; <span>{legend.title}</span>
               </SpendTrendsHeaderLegend>
             </div>
