@@ -7,6 +7,8 @@ export const TALENT_POOL_TREND_CONFIG = {
   dateValueKey: "value",
   candidateCountTargetKey: "crm_talent_pool_data.candidates",
   candidateCountValueKey: "value",
+  locationUpdateFilter: 'talent_pool_location',
+  metricUpdateFilter: 'talent_pool_candidates',
   optionSelection: true,
   options: [
     {

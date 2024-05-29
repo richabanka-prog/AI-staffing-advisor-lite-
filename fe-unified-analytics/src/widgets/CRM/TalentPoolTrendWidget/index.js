@@ -64,9 +64,9 @@ const TalentPoolTrendWidget = ({
 
   const onMetricChange = (option) => {
     setSelectedMetric(option);
-    onTrackMixPanelEvent("Period Over Period Comparison Selected", {
+    onTrackMixPanelEvent("Talent pool trend metric  Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Option Selected": option?.display,
+      "Option Selected": option[METRIC_ID],
     });
 
     if (!!onTriggerLocalFilter) {
@@ -79,14 +79,14 @@ const TalentPoolTrendWidget = ({
 
   const onCountryChange = (option) => {
     setSelectedCountry(option);
-    onTrackMixPanelEvent("Period Over Period Comparison Selected", {
+    onTrackMixPanelEvent("Talent pool trend country  Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Option Selected": option[COUNTRY_ID],
     });
 
     if (!!onTriggerLocalFilter) {
       onTriggerLocalFilter({
-        field: config?.countryUpdateFilter,
+        field: config?.locationUpdateFilter,
         value: option[COUNTRY_ID],
       });
     }
