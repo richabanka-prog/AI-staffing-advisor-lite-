@@ -22,10 +22,8 @@ import ProgressBar from "../../../components/common/ProgressBar";
 import Title from "../../../components/common/Title";
 import Icon from "../../../components/common/Icon";
 import {
-  buildPayload,
   CAMPAIGN_ID,
   CAMPAIGN_NAME,
-  useFetchCampaignListData,
   parseData,
 } from "./helpers";
 
@@ -38,10 +36,23 @@ const OutreachToApplyDetailsWidget = ({
 }) => {
   const [selectedCampaign, setSelectedCampaign] = useState(null);
 
-  // const { data: { campaignList = [] } = {}, isCampaignListLoading } =
-  //   useFetchCampaignListData(buildPayload(filters));
+  const [campaignList, setCampaignList] = useState([]);
 
-  const campaignList = [];
+  useEffect(() => {
+    const fetchCampaignsData = async () => {
+      const campaigns = await fetchCampaigns(filters, config);
+      setCampaignList(campaigns);
+    };
+    if (!campaignList?.length && !!Object.keys(filters)?.length) {
+      fetchCampaignsData(filters);
+    }
+  }, [campaignList, filters, config]);
+
+  useEffect(() => {
+    if (!!campaignList?.length) {
+      setSelectedCampaign((sel) => sel || campaignList[0]);
+    }
+  }, [campaignList]);
 
   const parsedData = useMemo(() => {
     return parseData(data, config);

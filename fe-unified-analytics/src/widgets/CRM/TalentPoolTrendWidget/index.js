@@ -6,14 +6,7 @@ import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import EmptyText from "../../../components/common/EmptyText";
 
-import {
-  // buildPayload,
-  constructChart,
-  COUNTRY_ID,
-  // getDayDifference,
-  METRIC_ID,
-  // useFetchCountryListData,
-} from "./helpers";
+import { constructChart, METRIC_ID } from "./helpers";
 import {
   TalentPoolTrendWidgetContainer,
   EmptyContainer,
@@ -26,6 +19,7 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import { COUNTRY_ID, fetchCountries } from "./apiHelpers";
 
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
@@ -40,7 +34,26 @@ const TalentPoolTrendWidget = ({
   onTriggerLocalFilter,
 }) => {
   const [selectedMetric, setSelectedMetric] = useState(null);
+
   const [selectedCountry, setSelectedCountry] = useState(null);
+
+  const [countryList, setCountryList] = useState([]);
+
+  useEffect(() => {
+    const fetchCountriesData = async () => {
+      const countries = await fetchCountries(filters, config, selectedCountry);
+      setCountryList(countries);
+    };
+    if (!countryList?.length && !!Object.keys(filters)?.length) {
+      fetchCountriesData(filters);
+    }
+  }, [countryList, filters, config]);
+
+  useEffect(() => {
+    if (!!countryList?.length) {
+      setSelectedCountry((sel) => sel || countryList[0]);
+    }
+  }, [countryList]);
 
   const CUSTOM_OPTIONS_CONTAINER_STYLE = {
     ...(uiConfig &&
@@ -51,9 +64,9 @@ const TalentPoolTrendWidget = ({
 
   const onMetricChange = (option) => {
     setSelectedMetric(option);
-    onTrackMixPanelEvent("Period Over Period Comparison Selected", {
+    onTrackMixPanelEvent("Talent pool trend metric  Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Option Selected": option?.display,
+      "Option Selected": option[METRIC_ID],
     });
 
     if (!!onTriggerLocalFilter) {
@@ -66,23 +79,18 @@ const TalentPoolTrendWidget = ({
 
   const onCountryChange = (option) => {
     setSelectedCountry(option);
-    onTrackMixPanelEvent("Period Over Period Comparison Selected", {
+    onTrackMixPanelEvent("Talent pool trend country  Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Option Selected": option?.display,
+      "Option Selected": option[COUNTRY_ID],
     });
 
     if (!!onTriggerLocalFilter) {
       onTriggerLocalFilter({
-        field: config?.countryUpdateFilter,
+        field: config?.locationUpdateFilter,
         value: option[COUNTRY_ID],
       });
     }
   };
-
-  // const { data: { countryList = [] } = {}, isCountryListLoading } =
-  //   useFetchCountryListData(buildPayload());
-
-  const countryList = [];
 
   const chartOptions = useMemo(() => {
     if (data?.length && !!config) {
@@ -90,7 +98,7 @@ const TalentPoolTrendWidget = ({
         data,
         config,
         uiConfig,
-        selectedMetricLabel: selectedMetric?.[METRIC_ID] || 'All',
+        selectedMetricLabel: selectedMetric?.[METRIC_ID] || "All",
         selectedCountryLabel: selectedCountry?.[COUNTRY_ID] || "All",
       });
       return options;
@@ -114,14 +122,14 @@ const TalentPoolTrendWidget = ({
     }
   }, [config?.options?.period, filters]);
 
-  useEffect( () => {
+  useEffect(() => {
     if (!!onTriggerLocalFilter) {
       onTriggerLocalFilter({
         field: config?.countryUpdateFilter,
         value: "",
       });
     }
-  },[] )
+  }, []);
 
   return (
     <TalentPoolTrendWidgetContainer>

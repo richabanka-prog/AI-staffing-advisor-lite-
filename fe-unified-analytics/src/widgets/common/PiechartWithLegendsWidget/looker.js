@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import PiechartWithLegendsWidget from ".";
+import { onTriggerLocalFilter } from "../../../helpers/eventHandler";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
