@@ -1,6 +1,7 @@
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 import { REPORTS_CONFIG_MAP } from "../../../constants/ReportsConstants";
-import { getFiltersFromQueryString, searchHierarchyData } from "../../../utils/helpers";
+import { getFiltersFromQueryString } from "../../../utils/helpers";
+import { searchHierarchyData } from "../../../utils/searchHelpers";
 
 export const getSelectionText = (schedule, query, hierarchyData) => {
   if (!schedule) return ""
