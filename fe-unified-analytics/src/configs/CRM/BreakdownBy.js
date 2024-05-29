@@ -4,6 +4,8 @@ export const BREAKDOWN_BY_CONFIG = {
   colors: ["#4FAD53", "#C7E473", "#FFCC69", "#ED8C8C", "#E74B4B"],
   optionSelection: true,
   breakdownUpdateFilter: "breakdown_candidates",
+  optionValueKey: "name",
+  optionIdKey: "name",
   options: [
     {
       name: "Total candidates",

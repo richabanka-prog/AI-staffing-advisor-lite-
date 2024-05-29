@@ -23,7 +23,7 @@ export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
   align-items: center;
-  padding: 0.4rem 1rem 0rem;
+  padding: 0rem 1rem 0rem;
 
   ${(props) =>
     !!props.screenWidth &&
