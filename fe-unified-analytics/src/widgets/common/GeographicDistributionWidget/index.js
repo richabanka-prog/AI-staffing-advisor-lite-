@@ -108,7 +108,6 @@ const GeographicDistributionWidget = ({
         setIsLoading(true);
         if (config.optionSelection) {
           if (!!metricFilter) {
-            console.log("hi1");
             res = await constructDemographicChart(
               data,
               selectedCountry.display,
@@ -124,7 +123,6 @@ const GeographicDistributionWidget = ({
             );
           }
         } else if (!!config.countrySelection && !!config?.metric) {
-          console.log("hi2");
           res = await constructDemographicChart(
             data,
             selectedCountry.display,

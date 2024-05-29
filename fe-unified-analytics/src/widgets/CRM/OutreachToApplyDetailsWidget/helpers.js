@@ -39,6 +39,9 @@ const getDiffIcon = (item, dataToParse, config) => {
 };
 
 export const parseData = (data, config) => {
+  if (!data || data?.length === 0) {
+    return null;
+  }
   const dataToParse = data.at(-1);
   return config.labelMap.map((item) => ({
     label: item.name,
@@ -59,39 +62,3 @@ export const parseData = (data, config) => {
       dataToParse?.[item.smsCountTargetKey]?.[item.smsCountValueKey] || 0,
   }));
 };
-
-export const buildPayload = (filters) => {
-  const payload = {
-    model: "crm",
-    view: "crm_engagement_rate",
-    fields: ["crm_engagement_rate.campaign"],
-    filters: {
-      "crm_engagement_rate.date_date": filters['date'] || "this month",
-    },
-    sorts: ["crm_engagement_rate.campaign"],
-    limit: -1,
-    cache: true,
-  };
-  return payload;
-};
-
-export const fetchCampaigns = (filters, config) => {
-  if (!config) return []
-  if (!!filters?.["lookerAccessToken"]) {
-    const payload = buildPayload(filters)
-    const url = `${config.lookerUrl}/api/4.0/queries/run/json`
-    const campaigns = fetch(url, {
-      method: "POST",
-      headers: {
-        Authorization: filters["lookerAccessToken"],
-      },
-      body: JSON.stringify(payload)
-    }).then((response) => {
-      response.json().then(res => {
-        return res?.map(item => ({ display: item["career_site_events.utm_campaign"] }))
-      })
-    }
-    );
-    return campaigns
-  }
-}
