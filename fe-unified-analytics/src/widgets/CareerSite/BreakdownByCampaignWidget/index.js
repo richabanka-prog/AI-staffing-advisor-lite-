@@ -60,7 +60,7 @@ const BreakdownByCampaignWidget = ({
       const campaigns = await fetchCampaigns(filters, config)
       setCampaigns(campaigns)
     }
-    if (!campaigns?.length && !!Object.keys(filters)?.length) {
+    if (!campaigns?.length && !!filters?.lookerAccessToken) {
       fetchCampaignsData(filters)
     }
   }, [campaigns, filters, config])

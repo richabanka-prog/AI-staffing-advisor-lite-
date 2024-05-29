@@ -14,7 +14,13 @@ import PerformanceFilters from "./PerformanceFilters";
 
 import { getColumns } from "./helpers";
 
-const SimpleTableWidget = ({ config, data, uiConfig }) => {
+const SimpleTableWidget = ({
+  config,
+  data,
+  filters,
+  uiConfig,
+  onTriggerLocalFilter,
+}) => {
   const [sortSelection, setSortSelection] = useState(null);
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
@@ -22,6 +28,20 @@ const SimpleTableWidget = ({ config, data, uiConfig }) => {
   const columns = useMemo(() => {
     return getColumns(config);
   }, [config]);
+
+  const onSortFilterChange = (option) => {
+    if (onTriggerLocalFilter) {
+      onTriggerLocalFilter({
+        field: config?.sortFilterKey,
+        value: option?.key,
+      });
+    }
+  };
+
+  useEffect(() => {
+    if (!!filters?.sort && !!config?.sortOptions?.length)
+      setSortSelection(config.sortOptions.find((item) => item.key === filters.sort));
+  }, [filters, config?.sortOptions]);
 
   return (
     <SimpleTableWidgetContainer>
@@ -31,7 +51,7 @@ const SimpleTableWidget = ({ config, data, uiConfig }) => {
           <PerformanceFilters
             options={config?.sortOptions}
             selected={sortSelection}
-            onChange={setSortSelection}
+            onChange={onSortFilterChange}
           />
         )}
       </Header>

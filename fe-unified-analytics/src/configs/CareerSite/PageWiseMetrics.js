@@ -3,6 +3,7 @@ export const PAGE_WISE_METRICS_CONFIG = {
   "showTitle": true,
   "title": "Page wise metrics",
   "sortSelection": true,
+  sortFilterKey: "entity_performance.entity_parameter",
   "columns": [
     {
       "title": "Page",
@@ -50,6 +51,13 @@ export const PAGE_WISE_METRICS_CONFIG = {
       "key": "Low visitors",
       "display": "Low visitors"
     }
+  ],
+  filterTargets: [
+    {
+      name: "sort",
+      target: "career_site_events.sort_by",
+      value: "value"
+    },
   ]
 }
 

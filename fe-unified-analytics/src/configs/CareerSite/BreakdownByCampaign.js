@@ -24,6 +24,11 @@ export const BREAKDOWN_BY_CAMPAIGN_CONFIG = {
       target: "career_site_events.users_param",
       value: "value"
     },
+    {
+      name: "lookerAccessToken",
+      target: "employer_branding_budget.access_token",
+      value: "value"
+    },
   ],
   trafficOptions: [
     {

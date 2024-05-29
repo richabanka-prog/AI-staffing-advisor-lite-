@@ -4,6 +4,7 @@ import SimpleTableWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
+import { onTriggerLocalFilter } from "../../../helpers/eventHandler";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -66,9 +67,18 @@ looker.plugins.visualizations.add({
     }
     console.log(`configs ${configs?.title || ""} simple table widget`, configs);
 
-    console.log(`data ${configs?.title || ""} simple table widget >>>>>>`, data);
+    console.log(`data ${configs?.title || ""} simple table widget`, data);
 
     console.log(`queryResponse ${configs?.title || ""} simple table widget`, queryResponse);
+
+    const targetKeys = configs?.filterTargets || []
+
+    const filters = {}
+    targetKeys.forEach((item) => {
+      filters[item.name] = queryResponse.applied_filters[item.target]?.[item.value]
+    })
+
+    console.log(`filters ${configs?.title || ""} simple table widget`, filters)
 
     const uiConfig = getPixelConfig(queryResponse);
 
@@ -82,7 +92,11 @@ looker.plugins.visualizations.add({
         <SimpleTableWidget
           data={data}
           config={configs}
+          filters={filters}
           uiConfig={uiConfig}
+          onTriggerLocalFilter={(option) => {
+            onTriggerLocalFilter.call(this, option)
+          }}
         />
       </div>,
       this._textElement
