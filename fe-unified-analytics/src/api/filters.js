@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 
 import { createFilter, deleteFilter, editFilter, getFilters } from '../services/apis';
+import { getItemFromLocalStorage } from '../helpers/commonHelper';
+import { ACCESS_TOKEN_LS_KEY, EMAIL_LS_KEY } from '../constants/AppConstants';
 
 export const useFetchFilters = (params) => {
   return useQuery(
@@ -11,7 +13,7 @@ export const useFetchFilters = (params) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!localStorage.getItem("accessToken") && !!localStorage.getItem("email")
+      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(EMAIL_LS_KEY)
     },
   );
 }
