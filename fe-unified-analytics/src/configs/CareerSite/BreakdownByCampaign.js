@@ -11,12 +11,12 @@ export const BREAKDOWN_BY_CAMPAIGN_CONFIG = {
   "userCountTargetKey": "career_site_events.users",
   "userCountValueKey": "value",
   "lookerUrl": "https://looker.analytics.joveo.com",
-  campaignUpdateFilterKey: "utmCampaign",
-  visitorsUpdateFilterKey: "usersParam",
+  campaignUpdateFilterKey: "career_site_events.utm_campaign",
+  visitorsUpdateFilterKey: "career_site_events.users_para",
   filterTargets: [
     {
       name: "campaign",
-      target: "career_site_events.users_param",
+      target: "career_site_events.utm_campaign",
       value: "value"
     },
     {

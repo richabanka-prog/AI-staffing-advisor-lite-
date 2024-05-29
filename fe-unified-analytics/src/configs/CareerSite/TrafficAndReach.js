@@ -37,7 +37,7 @@ export const TRAFFIC_AND_REACH_CONFIG = {
       value: "value"
     },
   ],
-  visitorsUpdateFilterKey: "usersParam"
+  visitorsUpdateFilterKey: "career_site_events.users_param"
 }
 
 export const TRAFFIC_AND_REACH_DATA = [
