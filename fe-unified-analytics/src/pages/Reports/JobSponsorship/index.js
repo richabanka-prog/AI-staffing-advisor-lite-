@@ -8,7 +8,7 @@ import ReportsLoader from "../../../components/common/ReportsLoader";
 import { JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppRoutes";
 import { useFetchJobSponsorshipData } from "../../../api/reports";
 import { formatUAData } from "../../../utils/helpers";
-import { buildPayload, parseLookerFilters } from '../apiHelpers';
+import { buildPayload, parseColumnsForTable, parseLookerFilters } from '../apiHelpers';
 import { JOB_SPONSORSHIP_REPORT_TITLE } from "../../../constants/ReportsConstants";
 
 const JobSponsorshipReport = ({
@@ -27,8 +27,9 @@ const JobSponsorshipReport = ({
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return []
 
-    const dimensions = columnSelections.dimensions.flatMap(item => item.options.map(opt => ({ label: opt.name, dataTargetKey: opt.key })))
-    const metrics = columnSelections.metrics.map(item => ({ label: item.name, dataTargetKey: item.key }))
+    const { dimensions, metrics } = parseColumnsForTable(columnSelections)
+
+    if (!dimensions?.length || !metrics?.length) return []
 
     return [
       ...dimensions.map((item) => ({
@@ -51,7 +52,7 @@ const JobSponsorshipReport = ({
         },
         sortingFn: "alphanumeric",
       })),
-      ...metrics.map((item, index) => ({
+      ...metrics.map((item) => ({
         header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
         accessorFn: (row) => row[item.dataTargetKey] || "",
         id: `${JSON.stringify(item)}`,

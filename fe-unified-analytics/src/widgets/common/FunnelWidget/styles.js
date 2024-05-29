@@ -3,13 +3,10 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const FunnelWidgetContainer = styled.div`
   background: #ffffff;
-  border-radius: 0.5rem;
-  padding: 0rem;
+  padding: 0.8rem 1rem;
   position: relative;
-  padding: 1rem;
+  padding: 0.8rem 1rem;
   background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 0.5rem;
   flex: 1;
 `;
 export const EmptyContainer = styled.div`
@@ -29,7 +26,6 @@ export const HeaderContainer = styled.div`
   position: relative;
   display: flex;
   justify-content: space-between;
-  padding: 0.8rem 1rem 0.8rem;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -43,27 +39,6 @@ export const HeaderContainer = styled.div`
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       padding-bottom: 0;
-    `}
-`;
-export const Link = styled.a`
-  color: #283593;
-  font-weight: 500;
-  font-size: 0.9rem;
-  cursor: pointer;
-  position: fixed;
-  z-index: 2;
-  bottom: 0.8rem;
-  right: 1rem;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      left: 50%;
-      transform: translate(-50%, -50%);
-      right: 50%;
-      width: max-content;
-      bottom: 0.3rem;
     `}
 `;
 export const StatsContainer = styled.div`
@@ -110,38 +85,4 @@ export const Stat = styled.span`
   color: #7f7f7f;
   word-break: break-all;
   width: max-content;
-`;
-export const InfoContainer = styled.div`
-  border: 1px solid #e2e8f0;
-  border-radius: 0.5rem;
-  color: #252f3f;
-  font-weight: 400;
-  font-size: 0.8rem;
-  line-height: 1.5rem;
-  position: absolute;
-  bottom: 1.5rem;
-  right: 1rem;
-  width: 20rem;
-  padding: 1rem 1.2rem;
-  z-index: 1;
-  background-color: #ffffff;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      width: 14rem;
-      left: -2rem;
-      right: auto;
-    `}
-`;
-export const Arrow = styled.div`
-  position: absolute;
-  bottom: 1rem;
-  right: 2rem;
-  width: 0;
-  height: 0;
-  border-left: 10px solid transparent;
-  border-right: 10px solid transparent;
-  border-top: 10px solid #e2e8f0;
 `;

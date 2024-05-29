@@ -2,10 +2,47 @@ import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
+
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
-export const constructChart = (data, config) => {
+const formatDate = (timestamp) => {
+  const date = new Date(timestamp);
+  const day = date.getUTCDate();
+  const month = date.toLocaleString("default", {
+    month: "short",
+    timeZone: "UTC",
+  });
+  const year = date.getUTCFullYear();
+  return `${day} ${month}, ${year}`;
+};
+
+const getDesciptionFields = (data, config) => {
+  const diffValue = data?.[config?.diffTargetKey]?.[config?.diffValueKey]
+  if (diffValue === 0) {
+    return {
+      text: "No change from previous period"
+    }
+  } else if (!!diffValue) {
+    const img = diffValue >= 0 ? "greenUp" : "redDown"
+    return {
+      icon: img,
+      text: `${Math.abs(diffValue)}% from previous period`
+    }
+  }
+}
+
+export const getStats = (data, config) => {
   if (!data?.length || !config) return null
+
+  return {
+    title: config?.label || "",
+    value: formatNumberThousandSeparatedWithoutCurrency(data[0]?.[config.statTargetKey]?.[config.statValueKey] || 0),
+    description: getDesciptionFields(data[0], config)
+  }
+}
+
+export const constructChart = (data, config, filter) => {
+  if (!data?.length || !config || !filter) return null
 
   return {
     chart: {
@@ -26,20 +63,31 @@ export const constructChart = (data, config) => {
         // enabled: false
       },
     },
-    xAxis: {
-      // visible: false,
-      labels: {
-        // enabled: false
+    xAxis: [
+      {
+        type: "datetime",
+        tickLength: 0.8,
+        labels: {
+          formatter: function () {
+            const d = new Date(this.value);
+            const month = d.toLocaleDateString("en-US", {
+              month: "short",
+              timeZone: "UTC",
+            });
+            return `${d.getUTCDate()} ${month}`;
+          },
+        },
       },
-    },
+    ],
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         return renderToStaticMarkup(
           <ChartTooltip
-            title={this.key}
-            label={formatNumberThousandSeparatedWithoutCurrency(this.y)}
+            title={formatDate(this.x)}
+            label={filter.display}
+            value={formatNumberThousandSeparatedWithoutCurrency(this.y)}
           />
         );
       },
@@ -63,8 +111,11 @@ export const constructChart = (data, config) => {
 
     series: [{
       name: config?.title,
-      data: data.map(item => item[config.plotTargetKey][config.plotValueKey]),
-      color: "#5C6BC0"
+      data: data.map(item => ({
+        y: item[filter.targetKey][filter.valueKey],
+        x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
+      })),
+      color: config?.lineChartColor
     }],
   }
 }
