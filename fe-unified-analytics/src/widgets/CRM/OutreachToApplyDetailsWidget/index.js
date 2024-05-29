@@ -21,11 +21,8 @@ import Dropdown from "../../../components/common/Dropdown";
 import ProgressBar from "../../../components/common/ProgressBar";
 import Title from "../../../components/common/Title";
 import Icon from "../../../components/common/Icon";
-import {
-  CAMPAIGN_ID,
-  CAMPAIGN_NAME,
-  parseData,
-} from "./helpers";
+import { CAMPAIGN_ID, CAMPAIGN_NAME, parseData } from "./helpers";
+import { fetchCampaigns } from "./apiHelpers";
 
 const OutreachToApplyDetailsWidget = ({
   data,
@@ -77,6 +74,13 @@ const OutreachToApplyDetailsWidget = ({
     }
   };
 
+  const getCampaignCount = () => {
+    const dataToParse = data?.at(-1);
+    const campaignCount =
+      dataToParse?.[config?.campaignsCountTargetKey]?.[config?.valueKey] || 0;
+    return campaignCount;
+  };
+
   return (
     <OutreachToApplyDetailsWidgetContainer>
       <Header>
@@ -95,54 +99,55 @@ const OutreachToApplyDetailsWidget = ({
       <ContentContainer>
         <LabelWithValueContainer>
           <ContentTitleText>Campaigns :</ContentTitleText>
-          <ContentValueText>24</ContentValueText>
+          <ContentValueText>{getCampaignCount()}</ContentValueText>
         </LabelWithValueContainer>
         <StatsGroupContainer>
-          {parsedData.map((item) => (
-            <StatsContainer>
-              <LabelWithValueContainer vertical>
-                <LabelText>{item.label}</LabelText>
-                <ValueText>{item.value}</ValueText>
-              </LabelWithValueContainer>
-              <DescriptionText>{item.description}</DescriptionText>
-              <ProgressBar
-                value={item.progress}
-                color={item.color}
-                baseBarStyle={{ height: "0.75rem" }}
-                progressBarStyle={{
-                  height: "0.75rem",
-                  borderTopRightRadius: "0",
-                  borderBottomRightRadius: "0",
-                }}
-              />
-              <StatsWithIconContainer>
-                <Icon
-                  name={config?.emailIcon}
-                  height="16"
-                  width="16"
-                  alt="email"
+          {!!parsedData &&
+            parsedData.map((item) => (
+              <StatsContainer>
+                <LabelWithValueContainer vertical>
+                  <LabelText>{item.label}</LabelText>
+                  <ValueText>{item.value}</ValueText>
+                </LabelWithValueContainer>
+                <DescriptionText>{item.description}</DescriptionText>
+                <ProgressBar
+                  value={item.progress}
+                  color={item.color}
+                  baseBarStyle={{ height: "0.75rem" }}
+                  progressBarStyle={{
+                    height: "0.75rem",
+                    borderTopRightRadius: "0",
+                    borderBottomRightRadius: "0",
+                  }}
                 />
-                <LabelTextPercentage>
-                  {item.emailPercentage}
-                </LabelTextPercentage>
-                <LabelTextValue>{item.emailValue}</LabelTextValue>
-              </StatsWithIconContainer>
-              {!!item?.phonePercetage && (
                 <StatsWithIconContainer>
                   <Icon
-                    name={config?.mobileIcon}
+                    name={config?.emailIcon}
                     height="16"
                     width="16"
                     alt="email"
                   />
                   <LabelTextPercentage>
-                    {item.phonePercetage}
+                    {item.emailPercentage}
                   </LabelTextPercentage>
-                  <LabelTextValue>{item.phoneValue}</LabelTextValue>
+                  <LabelTextValue>{item.emailValue}</LabelTextValue>
                 </StatsWithIconContainer>
-              )}
-            </StatsContainer>
-          ))}
+                {!!item?.phonePercetage && (
+                  <StatsWithIconContainer>
+                    <Icon
+                      name={config?.mobileIcon}
+                      height="16"
+                      width="16"
+                      alt="email"
+                    />
+                    <LabelTextPercentage>
+                      {item.phonePercetage}
+                    </LabelTextPercentage>
+                    <LabelTextValue>{item.phoneValue}</LabelTextValue>
+                  </StatsWithIconContainer>
+                )}
+              </StatsContainer>
+            ))}
         </StatsGroupContainer>
       </ContentContainer>
     </OutreachToApplyDetailsWidgetContainer>

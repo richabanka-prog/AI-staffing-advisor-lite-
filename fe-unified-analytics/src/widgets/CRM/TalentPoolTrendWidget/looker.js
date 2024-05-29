@@ -38,7 +38,7 @@ looker.plugins.visualizations.add({
     this._textElement.setAttribute("id", "chart");
 
     // Render to the target element
-    this.chart = ReactDOM.render(<TalentPoolTrendWidget config={TALENT_POOL_CONFIG} />, this._textElement);
+    this.chart = ReactDOM.render(<TalentPoolTrendWidget config={TALENT_POOL_TREND_CONFIG} />, this._textElement);
   },
   // Render in response to the data or settings changing
   updateAsync: function (data, element, config, queryResponse, details, done) {
