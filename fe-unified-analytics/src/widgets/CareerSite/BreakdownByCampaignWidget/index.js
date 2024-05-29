@@ -68,6 +68,8 @@ const BreakdownByCampaignWidget = ({
   useEffect(() => {
     if (!!filters?.campaign && !!campaigns?.length) {
       setCampaignFilter(campaigns.find((item) => item.key === filters.campaign));
+    } else if (!filters?.campaign && !!campaigns?.length) {
+      setCampaignFilter(campaigns[0])
     }
   }, [campaigns, filters]);
 
@@ -93,6 +95,7 @@ const BreakdownByCampaignWidget = ({
                 selected={campaignFilter}
                 onChange={handleCampaignChange}
                 customOptionsContainerStyle={{ width: "100%" }}
+                style={{ zIndex: 2 }}
               />
             )
           }

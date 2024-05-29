@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { Button } from "../../../../components/common/Dropdown/styles";
+import { Button, DropdownContainer } from "../../../../components/common/Dropdown/styles";
 
 export const SectionContainer = styled.div`
   display: flex;
@@ -24,7 +24,7 @@ export const Title = styled.h3`
   letter-spacing: 1px;
   padding: 0.4rem 0.8rem;
 `
-export const DropdownContainer = styled.div`
+export const DropdownWrapper = styled.div`
   border-left: 1px solid #E2E8F0;
   background-color: #FFFFFF;
   height: 100%;
@@ -35,6 +35,10 @@ export const DropdownContainer = styled.div`
     border: none;
     background-color: inherit;
     min-width: fit-content;
+  }
+
+  ${DropdownContainer} {
+    z-index: 1;
   }
 `
 export const Body = styled.div`

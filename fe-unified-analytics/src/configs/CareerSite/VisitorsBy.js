@@ -11,6 +11,8 @@ export const VISITORS_BY_CONFIG = {
   ],
   "labelTargetKey": "career_site_events.utm_source",
   "labelValueKey": "value",
+  optionIdKey: "display",
+  optionValueKey: "display",
   "options": [
     {
       "targetKey": "career_site_events.unique_users",
