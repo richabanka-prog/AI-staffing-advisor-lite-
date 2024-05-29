@@ -55,18 +55,9 @@ const OutreachToApplyDetailsWidget = ({
     return parseData(data, config);
   }, [data, config]);
 
-  useEffect(() => {
-    if (!!onTriggerLocalFilter) {
-      onTriggerLocalFilter({
-        field: config?.campaignUpdateFilter,
-        value: "",
-      });
-    }
-  }, []);
-
   const handleCampaignUpdate = (updatedCampaignId) => {
     setSelectedCampaign(updatedCampaignId);
-    if (!!onTriggerLocalFilter) {
+    if (!!onTriggerLocalFilter && !!config?.isTriggerLocalFilterRequired) {
       onTriggerLocalFilter({
         field: config?.campaignUpdateFilter,
         value: updatedCampaignId,
@@ -81,11 +72,34 @@ const OutreachToApplyDetailsWidget = ({
     return campaignCount;
   };
 
+  useEffect(() => {
+    if (!!campaignList?.length && !config?.isTriggerLocalFilterRequired) {
+      setSelectedCampaign((sel) => sel || campaignList?.[0]);
+    }
+  }, [campaignList, config?.isTriggerLocalFilterRequired]);
+
+  useEffect(() => {
+    if (
+      !!filters?.[config?.filterTargetKey1] &&
+      !!config?.isTriggerLocalFilterRequired &&
+      !!campaignList
+    ) {
+      const selectedFilterTarget = campaignList?.find(
+        (obj) => obj?.[CAMPAIGN_ID] === filters?.[config?.filterTargetKey1]
+      );
+      setSelectedCampaign(selectedFilterTarget);
+    }
+  }, [
+    filters?.[config?.filterTargetKey1],
+    campaignList,
+    config?.isTriggerLocalFilterRequired,
+  ]);
+
   return (
     <OutreachToApplyDetailsWidgetContainer>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {!!config?.optionSelection && (
+        {!!config?.dynamicOptionSelection && (
           <Dropdown
             options={campaignList}
             idKey={CAMPAIGN_ID}

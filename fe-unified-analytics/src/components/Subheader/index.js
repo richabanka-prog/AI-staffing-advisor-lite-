@@ -7,7 +7,6 @@ import {
   DatepickerContainer,
   OptionsContainer,
   Buttons,
-  DownloadReport,
 } from "./styles";
 
 import Datepicker from "../common/Datepicker";
@@ -17,9 +16,7 @@ import SaveFilters from "../SaveFilter";
 
 import Mixpanel from "../../services/MixPanel";
 import { getScreenName } from "../../utils/helpers";
-import { useGlobalDataStore } from "../../stores/global";
-
-const SUBTITLE = "Track, manage and forecast your campaign performance";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 
 const Subheader = ({
   selectedDate,
@@ -35,6 +32,10 @@ const Subheader = ({
     username: state.username,
   })))
 
+  const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
+    currentProduct: state.currentProduct,
+  })))
+
   if (!username) {
     return null;
   }
@@ -46,7 +47,7 @@ const Subheader = ({
           <strong>Welcome,</strong>&nbsp;{username}&nbsp;
           <Icon name="wave" height="24" width="24" />
         </span>
-        <p>{SUBTITLE}</p>
+        <p>{currentProduct?.subtitle || ""}</p>
       </TextContainer>
       <OptionsContainer>
         <Buttons>

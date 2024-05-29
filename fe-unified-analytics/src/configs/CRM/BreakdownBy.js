@@ -3,21 +3,34 @@ export const BREAKDOWN_BY_CONFIG = {
   title: "Breakdown by",
   colors: ["#4FAD53", "#C7E473", "#FFCC69", "#ED8C8C", "#E74B4B"],
   optionSelection: true,
-  breakdownUpdateFilter: "breakdown_candidates",
-  optionValueKey: "name",
-  optionIdKey: "name",
+  pieChartUpdateFilter: "breakdown_candidates",
+  optionValueKey: "label",
+  optionIdKey: "key",
+  isTriggerLocalFilterRequired: true,
+  filterTargetKey1: "breakdownBy",
+  filterTargets: [
+    {
+      name: "breakdownBy",
+      target: "crm_talent_pool_data.candidates_param",
+      value: "value",
+    },
+  ],
   options: [
     {
-      name: "Total candidates",
+      key: "total^_candidates",
+      label: "Total candidates",
     },
     {
-      name: "Active candidates",
+      key: "active^_candidates",
+      label: "Active candidates",
     },
     {
-      name: "Relevant candidates",
+      key: "relevant^_candidates",
+      label: "Relevant candidates",
     },
     {
-      name: "Outreached candidates",
+      key: "outreached^_candidates",
+      label: "Outreached candidates",
     },
   ],
   labelTargetKey: "crm_talent_pool_data.source",

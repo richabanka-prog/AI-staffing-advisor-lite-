@@ -35,19 +35,37 @@ const PieChartWithLegendsWidget = ({
 
   const handleDropdownUpdate = (updatedDropdownValue) => {
     setSelection(updatedDropdownValue);
-    if (!!onTriggerLocalFilter) {
+    if (!!onTriggerLocalFilter && config?.isTriggerLocalFilterRequired) {
       onTriggerLocalFilter({
-        field: config?.breakdownUpdateFilter,
+        field: config?.pieChartUpdateFilter,
         value: updatedDropdownValue?.[config.optionIdKey || "name"],
       });
     }
   };
 
   useEffect(() => {
-    if (!!config?.options?.length) {
+    if (!!config?.options?.length && !config?.isTriggerLocalFilterRequired) {
       setSelection((sel) => sel || config.options[0]);
     }
-  }, [config?.options]);
+  }, [config?.options, config?.isTriggerLocalFilterRequired]);
+
+  useEffect(() => {
+    if (
+      !!filters?.[config?.filterTargetKey1] &&
+      !!config?.isTriggerLocalFilterRequired &&
+      !!config?.options
+    ) {
+      const selectedFilterTarget = config?.options?.find(
+        (obj) =>
+          obj?.[config?.optionIdKey] === filters?.[config?.filterTargetKey1]
+      );
+      setSelection(selectedFilterTarget);
+    }
+  }, [
+    filters?.[config?.filterTargetKey1],
+    config?.options,
+    config?.isTriggerLocalFilterRequired,
+  ]);
 
   return (
     <PieChartWithLegendsWidgetContainer>

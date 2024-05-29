@@ -55,7 +55,6 @@ import BreakdownByCampaignWidget from '../../widgets/CareerSite/BreakdownByCampa
 import { BREAKDOWN_BY_CAMPAIGN_CONFIG, BREAKDOWN_BY_CAMPAIGN_DATA } from '../../configs/CareerSite/BreakdownByCampaign';
 import { getItemFromLocalStorage } from '../../helpers/commonHelper';
 
-
 const CareerSite = ({
   localWidgetFilters,
   viewMode,

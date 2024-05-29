@@ -7,7 +7,6 @@ export const CareerSiteContainer = styled.div`
   height: 100vh;
   overflow-y: scroll;
   background-color: #f4f5fc;
-  padding: 1rem 0;
 
   ${SubheaderContainer} & {
     padding: 1rem 0 1.5rem 0 !important;

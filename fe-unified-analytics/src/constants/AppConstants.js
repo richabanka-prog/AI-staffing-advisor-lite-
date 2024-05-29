@@ -83,7 +83,8 @@ export const PROGRAMMATIC_IDENTIFIERS = {
     LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY,
     LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND,
     LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD
-  ]
+  ],
+  subtitle: "Track, manage and forecast your campaign performance",
 }
 
 export const CAREER_SITE_IDENTIFIERS = {
@@ -96,7 +97,8 @@ export const CAREER_SITE_IDENTIFIERS = {
     LOOKER_FILTER_KEYS.ACCOUNT_ID,
     LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
     LOOKER_FILTER_KEYS.SITE_ID,
-  ]
+  ],
+  subtitle: "Track, manage, and forecast your career site performance, etc",
 }
 
 export const CRM_IDENTIFIERS = {
@@ -108,7 +110,8 @@ export const CRM_IDENTIFIERS = {
   globalFilters: [
     LOOKER_FILTER_KEYS.ACCOUNT_ID,
     LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-  ]
+  ],
+  subtitle: "Track, manage and forecast your jobs performance etc",
 }
 
 export const UNIFIED_VIEW_IDENTIFIERS = {

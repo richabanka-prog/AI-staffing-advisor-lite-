@@ -6,7 +6,7 @@ import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import EmptyText from "../../../components/common/EmptyText";
 
-import { constructChart, METRIC_ID } from "./helpers";
+import { constructChart } from "./helpers";
 import {
   TalentPoolTrendWidgetContainer,
   EmptyContainer,
@@ -49,12 +49,6 @@ const TalentPoolTrendWidget = ({
     }
   }, [countryList, filters, config]);
 
-  useEffect(() => {
-    if (!!countryList?.length) {
-      setSelectedCountry((sel) => sel || countryList[0]);
-    }
-  }, [countryList]);
-
   const CUSTOM_OPTIONS_CONTAINER_STYLE = {
     ...(uiConfig &&
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
@@ -66,13 +60,13 @@ const TalentPoolTrendWidget = ({
     setSelectedMetric(option);
     onTrackMixPanelEvent("Talent pool trend metric  Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Option Selected": option[METRIC_ID],
+      "Option Selected": option[config?.optionIdKey],
     });
 
-    if (!!onTriggerLocalFilter) {
+    if (!!onTriggerLocalFilter && !!config?.isTriggerLocalFilterRequired) {
       onTriggerLocalFilter({
         field: config?.metricUpdateFilter,
-        value: option[METRIC_ID],
+        value: option[config?.optionIdKey],
       });
     }
   };
@@ -84,7 +78,7 @@ const TalentPoolTrendWidget = ({
       "Option Selected": option[COUNTRY_ID],
     });
 
-    if (!!onTriggerLocalFilter) {
+    if (!!onTriggerLocalFilter && !!config?.isTriggerLocalFilterRequired) {
       onTriggerLocalFilter({
         field: config?.locationUpdateFilter,
         value: option[COUNTRY_ID],
@@ -98,7 +92,7 @@ const TalentPoolTrendWidget = ({
         data,
         config,
         uiConfig,
-        selectedMetricLabel: selectedMetric?.[METRIC_ID] || "All",
+        selectedMetricLabel: selectedMetric?.[config?.optionValueKey] || "All",
         selectedCountryLabel: selectedCountry?.[COUNTRY_ID] || "All",
       });
       return options;
@@ -108,28 +102,51 @@ const TalentPoolTrendWidget = ({
   }, [data, config, uiConfig, selectedMetric, selectedCountry]);
 
   useEffect(() => {
-    if (config?.options?.metrics?.length && !selectedMetric) {
-      setSelectedMetric(config?.options.metrics[0]);
+    if (!!config?.options?.length && !config?.isTriggerLocalFilterRequired) {
+      setSelectedMetric((sel) => sel || config?.options?.[0]);
     }
-  }, [config?.options?.metrics, selectedMetric]);
+  }, [config?.options, config?.isTriggerLocalFilterRequired]);
 
   useEffect(() => {
-    if (config?.options?.period?.length && filters?.period) {
-      const option = config.options.period?.find(
-        (item) => item.value === filters.period
+    if (!!countryList?.length && !config?.isTriggerLocalFilterRequired) {
+      setSelectedCountry((sel) => sel || countryList?.[0]);
+    }
+  }, [countryList, config?.isTriggerLocalFilterRequired]);
+
+  useEffect(() => {
+    if (
+      !!filters?.[config?.filterTargetKey1] &&
+      !!config?.options &&
+      !!config?.isTriggerLocalFilterRequired
+    ) {
+      const selectedFilterTarget = config?.options?.find(
+        (obj) =>
+          obj?.[config?.optionIdKey] === filters?.[config?.filterTargetKey1]
       );
-      setSelectedCountry(option);
+      setSelectedMetric(selectedFilterTarget);
     }
-  }, [config?.options?.period, filters]);
+  }, [
+    filters?.[config?.filterTargetKey1],
+    config?.options,
+    config?.isTriggerLocalFilterRequired,
+  ]);
 
   useEffect(() => {
-    if (!!onTriggerLocalFilter) {
-      onTriggerLocalFilter({
-        field: config?.countryUpdateFilter,
-        value: "",
-      });
+    if (
+      !!filters?.[config?.filterTargetKey2] &&
+      !!config?.isTriggerLocalFilterRequired &&
+      !!countryList
+    ) {
+      const selectedFilterTarget = countryList?.find(
+        (obj) => obj?.[COUNTRY_ID] === filters?.[config?.filterTargetKey2]
+      );
+      setSelectedCountry(selectedFilterTarget);
     }
-  }, []);
+  }, [
+    filters?.[config?.filterTargetKey2],
+    countryList,
+    config?.isTriggerLocalFilterRequired,
+  ]);
 
   return (
     <TalentPoolTrendWidgetContainer>
@@ -140,8 +157,8 @@ const TalentPoolTrendWidget = ({
             {config?.optionSelection && (
               <Dropdown
                 options={config?.options}
-                idKey="name"
-                valueKey="name"
+                idKey={config?.optionIdKey}
+                valueKey={config?.optionValueKey}
                 selected={selectedMetric}
                 onChange={onMetricChange}
                 placeholder="Please select metric"

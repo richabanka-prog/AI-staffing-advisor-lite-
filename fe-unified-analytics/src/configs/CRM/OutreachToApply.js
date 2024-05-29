@@ -10,22 +10,24 @@ export const OUTREACH_TO_APPLY_DETAILS_CONFIG = {
   campaignsCountTargetKey: "crm_engagement_rate.campaigns_count",
   campaignsCountValueKey: "value",
   campaignUpdateFilter: "outreach_campaign",
-  filterTargets:  [
+  dynamicOptionSelection: true,
+  isTriggerLocalFilterRequired: true,
+  filterTargetKey1: "campaign",
+  filterTargets: [
+    {
+      name: "date",
+      target: "crm_engagement_rate.trend_period_filter",
+      value: "value",
+    },
     {
       name: "lookerAccessToken",
       target: "crm_engagement_rate.sort_by",
-      value: "value"
-    },
-  ],
-  options: [
-    {
-      name: "All channels",
+      value: "value",
     },
     {
-      name: "Email",
-    },
-    {
-      name: "SMS",
+      name: "campaign",
+      target: "crm_engagement_rate.campaign",
+      value: "value",
     },
   ],
   labelMap: [

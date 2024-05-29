@@ -7,8 +7,6 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 import { getFormattedDate } from "../../../utils/helpers";
 import { DATE_OPTIONS, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
-export const METRIC_ID = "name";
-
 export const getDayDifference = (dateFilter) => {
   let dateFilterStr = "";
   if (dateFilter.includes("this month")) {
