@@ -65,7 +65,6 @@ const TimeDistributionWidget = ({
 
   const timeChartOptions = useMemo(() => {
     if (!!data?.length && !!config) {
-      console.timeEnd("Time Distribution update run");
       if (config.optionSelection && !!timeFilter) {
         return constructTimeChart(
           data,
