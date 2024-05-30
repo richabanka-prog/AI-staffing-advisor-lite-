@@ -45,17 +45,8 @@ export const BREAKDOWN_BY_DATA = [
       value: "Organic Apply",
     },
     "crm_talent_pool_data.candidates": {
-      value: 5098,
-      rendered: "5,098",
-    },
-  },
-  {
-    "crm_talent_pool_data.source": {
-      value: "Programmatic Apply",
-    },
-    "crm_talent_pool_data.candidates": {
-      value: 2631,
-      rendered: "2,631",
+      value: 6513,
+      rendered: "6,513",
     },
   },
   {
@@ -63,7 +54,25 @@ export const BREAKDOWN_BY_DATA = [
       value: "Organic Talent",
     },
     "crm_talent_pool_data.candidates": {
-      value: 101,
+      value: 3353,
+      rendered: "3,353",
+    },
+  },
+  {
+    "crm_talent_pool_data.source": {
+      value: "Programmatic Apply",
+    },
+    "crm_talent_pool_data.candidates": {
+      value: 3025,
+      rendered: "3,025",
+    },
+  },
+  {
+    "crm_talent_pool_data.source": {
+      value: "CRM Apply",
+    },
+    "crm_talent_pool_data.candidates": {
+      value: 6,
     },
   },
 ];

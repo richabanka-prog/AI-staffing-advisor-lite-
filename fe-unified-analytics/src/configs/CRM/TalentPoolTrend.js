@@ -22,7 +22,7 @@ export const TALENT_POOL_TREND_CONFIG = {
     },
     {
       name: "lookerAccessToken",
-      target: "crm_engagement_rate.sort_by",
+      target: "crm_talent_pool_data.access_token",
       value: "value",
     },
     {

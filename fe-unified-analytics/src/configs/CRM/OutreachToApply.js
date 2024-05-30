@@ -21,7 +21,7 @@ export const OUTREACH_TO_APPLY_CONFIG = {
     },
     {
       name: "lookerAccessToken",
-      target: "crm_engagement_rate.sort_by",
+      target: "crm_engagement_rate.access_token",
       value: "value",
     },
     {
