@@ -71,7 +71,7 @@ const PieChartWithLegendsWidget = ({
     <PieChartWithLegendsWidgetContainer>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {!!config?.optionSelection && !!config?.options?.length && (
+        {!!config?.optionSelection && !!config?.options?.length && !!chartOptions && (
           <Dropdown
             options={config?.options}
             idKey={config?.optionIdKey || "name"}

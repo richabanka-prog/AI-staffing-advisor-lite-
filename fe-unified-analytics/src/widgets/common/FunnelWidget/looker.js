@@ -69,14 +69,10 @@ looker.plugins.visualizations.add({
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: "100%" }}>
+      <div style={{ width: "100%", height: "100vh" }}>
         <FontStyles />
         <GlobalStyle />
-        <FunnelWidget
-          data={data}
-          config={configs}
-          uiConfig={uiConfig}
-        />
+        <FunnelWidget data={data} config={configs} uiConfig={uiConfig} />
       </div>,
       this._textElement
     );

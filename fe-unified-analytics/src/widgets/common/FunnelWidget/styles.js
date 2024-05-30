@@ -5,13 +5,14 @@ export const FunnelWidgetContainer = styled.div`
   background: #ffffff;
   padding: 0.8rem 1rem;
   position: relative;
-  padding: 0.8rem 1rem;
-  background: #FFFFFF;
+  background: #ffffff;
   flex: 1;
+  height: 100%;
 `;
 export const EmptyContainer = styled.div`
   width: 100%;
-  min-height: 50vh;
+  height: 100%;
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -20,6 +21,7 @@ export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  height: 100%;
 `;
 export const HeaderContainer = styled.div`
   width: 100%;

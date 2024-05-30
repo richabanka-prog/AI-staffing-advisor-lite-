@@ -9,15 +9,11 @@ export const GeographicDistributionContainer = styled.div`
 `;
 export const EmptyContainer = styled.div`
   width: 100%;
-  height: 22rem;
+  height: 100%;
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  span {
-    color: #9fa6b2;
-    font-size: 1rem;
-  }
 `;
 export const HeaderContainer = styled.div`
   width: 100%;
@@ -42,9 +38,9 @@ export const HeaderContainer = styled.div`
     border-radius: 4px;
 
     ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
+      !!props.screenWidth &&
+      props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+      css`
         width: 100%;
         display: block;
         text-align: center;

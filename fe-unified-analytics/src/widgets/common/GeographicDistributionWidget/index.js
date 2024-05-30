@@ -236,13 +236,11 @@ const GeographicDistributionWidget = ({
           </EmptyContainer>
         )
       }
-      {
-        !data?.length || (!isLoading && !chartOptions) && (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
-        )
-      }
+      {(!data?.length || (!isLoading && !chartOptions)) && (
+        <EmptyContainer>
+          <EmptyText />
+        </EmptyContainer>
+      )}
       {
         !!chartOptions && !isLoading && !!data?.length && (
           <Chart

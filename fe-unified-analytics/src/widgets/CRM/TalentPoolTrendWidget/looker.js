@@ -64,14 +64,14 @@ looker.plugins.visualizations.add({
     console.log("config in talent pool trend widget", configs);
 
     const targetKeys = configs?.filterTargets || []
-    console.log("filter targets in performance metrics", targetKeys)
+    console.log("filter targets in talent pool trend widget", targetKeys)
 
     const filters = {}
     targetKeys.forEach((item) => {
       filters[item.name] = queryResponse.applied_filters[item.target]?.[item.value]
     })
 
-    console.log("filters in outreact to apply details widget", filters)
+    console.log("filters in talent pool trend widget", filters)
 
     const uiConfig = getPixelConfig(queryResponse);
 
@@ -88,7 +88,7 @@ looker.plugins.visualizations.add({
           data={data}
           config={configs}
           uiConfig={uiConfig}
-          filters={trendAnalysisFilters}
+          filters={filters}
           onTriggerLocalFilter={(option) => {
             onTriggerLocalFilter.call(this, option)
           }}
