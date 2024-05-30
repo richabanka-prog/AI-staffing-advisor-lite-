@@ -259,11 +259,6 @@ function MainApp() {
 
     const params = Object.fromEntries([...searchParams]);
     console.log("Search params in main app", params)
-    // if (!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && !!dashboards) {
-    //   params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[DASHBOARD_MAP.client]?.id || "";
-    //   setSearchParams(params)
-    //   return
-    // }
     let dbs = Object.values(dashboards).map(item => item.id)
     if (!!additionalDashboards?.length) {
       dbs.push(...additionalDashboards.map(item => item.id))
