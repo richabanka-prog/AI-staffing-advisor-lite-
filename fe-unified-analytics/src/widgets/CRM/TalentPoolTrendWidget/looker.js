@@ -63,14 +63,15 @@ looker.plugins.visualizations.add({
     }
     console.log("config in talent pool trend widget", configs);
 
-    const dateFilter =
-      queryResponse.applied_filters[configs?.dateFilterTargetKey]?.[configs?.dateFilterValueKey];
-    const periodFilter = queryResponse.applied_filters[configs?.periodFilterTargetKey]?.[configs?.periodFilterValueKey]
-    const trendAnalysisFilters = {
-      date: dateFilter,
-      period: periodFilter
-    }
-    console.log("filters in talent pool trend widget", trendAnalysisFilters);
+    const targetKeys = configs?.filterTargets || []
+    console.log("filter targets in performance metrics", targetKeys)
+
+    const filters = {}
+    targetKeys.forEach((item) => {
+      filters[item.name] = queryResponse.applied_filters[item.target]?.[item.value]
+    })
+
+    console.log("filters in outreact to apply details widget", filters)
 
     const uiConfig = getPixelConfig(queryResponse);
 
