@@ -7,7 +7,7 @@ import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { onViewMore, onViewMoreLink } from "../../../helpers/eventHandler";
 import { getPixelConfig } from "../../../utils/helpers";
-import { PUBLISHER_ANALYSIS_CONFIG_HOME } from "../../../constants/configs/Programmatic/PublisherAnalysis";
+import { PUBLISHER_ANALYSIS_CONFIG_HOME } from "../../../configs/Programmatic/PublisherAnalysis";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
