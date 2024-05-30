@@ -46,7 +46,11 @@ export const processHierarchyData = (hierarchyData, products) => {
     [UNIFIED_VIEW_IDENTIFIERS.productKey]: [],
   }
 
-  const [programmatic = {}, careerSite = {}, crm = {}, unifiedView = {}] = hierarchyData
+  const programmatic = hierarchyData.find(item => item.data.config.url.includes(PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey))
+  const careerSite = hierarchyData.find(item => item.data.config.url.includes(CAREER_SITE_IDENTIFIERS.apiIdentifierKey))
+  const crm = hierarchyData.find(item => item.data.config.url.includes(CRM_IDENTIFIERS.apiIdentifierKey))
+  const unifiedView = hierarchyData.find(item => item.data.config.url.includes(UNIFIED_VIEW_IDENTIFIERS.apiIdentifierKey))
+
 
   if (programmatic?.data?.data?.data?.length) {
     const processedData = programmatic.data.data?.data.map((hierarchyDataObj) => {

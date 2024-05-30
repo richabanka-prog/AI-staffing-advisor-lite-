@@ -8,6 +8,7 @@ export const BreakdownByCampaignWidgetContainer = styled.div`
   padding: 0.8rem 1rem;
   background: #FFFFFF;
   flex: 1;
+  height: 100%;
 `
 export const Header = styled.div`
   display: flex;
