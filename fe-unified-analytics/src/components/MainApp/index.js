@@ -163,8 +163,17 @@ function MainApp() {
             .reduce((acc, item) => ({ ...acc, [item]: globalFilters[item] }), {})
           if (location.pathname !== MARKET_INSIGHTS_ROUTE) {
             params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[currentRoute.dashboardMapIdentifierKey]?.id || ""
+          } else {
+            const dbId = location.search
+              .slice(1)
+              .split("&")
+              .map(item => {
+                const [key, value] = item.split("=")
+                return { [key]: value }
+              })
+              .reduce((acc, item) => ({ ...acc, [Object.keys(item)[0]]: Object.values(item)[0] }), {})[LOOKER_FILTER_KEYS.DASHBOARD_ID]
+            params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dbId
           }
-          console.log("db update 3", params, location.pathname)
           setSearchParams(params)
         }
       }
@@ -245,10 +254,6 @@ function MainApp() {
     }
   }, [filtersData])
 
-  // useEffect(() => {
-  //   setGlobalFilters(searchParams)
-  // }, [searchParams])
-
   useEffect(() => {
     if (!dashboards || !views || isFiltersLoading) return
 
@@ -263,9 +268,8 @@ function MainApp() {
     if (!!additionalDashboards?.length) {
       dbs.push(...additionalDashboards.map(item => item.id))
     }
-    const isCorrectDbInParams = dbs.includes(params[LOOKER_FILTER_KEYS.DASHBOARD_ID])
+    const isCorrectDbInParams = dbs.includes(decodeURIComponent(params[LOOKER_FILTER_KEYS.DASHBOARD_ID]))
     if (!isCorrectDbInParams) {
-      console.log("db update 2")
       setSearchParams({
         ...params,
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.client].id
