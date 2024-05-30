@@ -25,7 +25,7 @@ export const OUTREACH_TO_APPLY_CONFIG = {
       value: "value",
     },
     {
-      name: "campaign",
+      name: "crm_engagement_rate.campaign",
       target: "crm_engagement_rate.campaign",
       value: "value",
     },

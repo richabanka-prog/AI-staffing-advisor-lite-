@@ -10,7 +10,7 @@ export const BREAKDOWN_BY_CONFIG = {
   filterTargetKey1: "crm_talent_pool_data.source",
   filterTargets: [
     {
-      name: "breakdownBy",
+      name: "crm_talent_pool_data.source",
       target: "crm_talent_pool_data.candidates_param",
       value: "value",
     },
