@@ -217,7 +217,7 @@ function MainApp() {
   }, [embeddedUrl, isEmbedUrlError])
 
   useEffect(() => {
-    const isValid = !!hierarchyRes?.length && hierarchyRes.every(item => item.status === "success" && !!item?.data?.data?.data?.length) && !hierarchy
+    const isValid = !!hierarchyRes?.length && hierarchyRes.some(item => item.status === "success" && !!item?.data?.data?.data?.length) && !hierarchy
     if (isValid) {
       const processedData = processHierarchyData(hierarchyRes, products)
       setHierarchy(processedData)

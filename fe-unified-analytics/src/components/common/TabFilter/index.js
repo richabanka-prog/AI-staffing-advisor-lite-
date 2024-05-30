@@ -8,13 +8,13 @@ const TabFilter = ({ options, selected, onChange }) => {
       {
         !!options && options.map((option) => (
           <Option
-            active={selected.key === option.key}
+            active={selected?.key === option.key}
             key={option.key}
             onClick={() => {
               onChange(option);
             }}
           >
-            <Text active={selected.key === option.key}>{option.display}</Text>
+            <Text active={selected?.key === option.key}>{option.display}</Text>
           </Option>
         ))
       }
