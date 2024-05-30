@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 
 import {
   FunnelWidgetContainer,
-  TextContainer,
+  ContentContainer,
   HeaderContainer,
   EmptyContainer,
   Stat,
@@ -57,48 +57,60 @@ const FunnelWidget = ({
 
   return (
     <FunnelWidgetContainer>
-      <TextContainer>
-        <HeaderContainer screenWidth={uiConfig?.width}>
-          {
-            !!config?.showTitle && <Title text={config.title} />
-          }
-        </HeaderContainer>
+      <HeaderContainer screenWidth={uiConfig?.width}>
         {
-          !chartData && (
-            <EmptyContainer>
-              <EmptyText />
-            </EmptyContainer>
-          )
+          !!config?.showTitle && <Title text={config.title} />
         }
-        <StatsContainer
-          screenWidth={uiConfig?.width}
-          isNormalWidget={!!config?.viewMore}
-        >
-          {
-            !!chartData?.stats &&
-            chartData.stats.map((stat, index) => (
-              <Stats key={stat.title}>
-                <Title
-                  title={stat.title}
-                  text={stat.title}
-                  styles={STATS_TITLE_STYLE}
-                />
-                {
-                  stat.value !== 0 ? (
-                    <>
-                      <Value>{stat.value.toLocaleString("en-US")}</Value>
-                      {index !== 0 ? <Stat>{getDrop(stat.drop)}</Stat> : null}
-                    </>
-                  ) : (
-                    <EmptyText text="No data" style={{ width: "max-content" }} />
-                  )
-                }
-              </Stats>
-            ))
-          }
-        </StatsContainer>
-      </TextContainer>
-      <Chart options={chartData?.options} />
+      </HeaderContainer>
+      {
+        !!data?.length && (
+          <ContentContainer>
+            {
+              !!chartData?.stats?.length && (
+                <StatsContainer
+                  screenWidth={uiConfig?.width}
+                  isNormalWidget={!!config?.viewMore}
+                >
+                  {
+                    !!chartData?.stats &&
+                    chartData.stats.map((stat, index) => (
+                      <Stats key={stat.title}>
+                        <Title
+                          title={stat.title}
+                          text={stat.title}
+                          styles={STATS_TITLE_STYLE}
+                        />
+                        {
+                          stat.value !== 0 ? (
+                            <>
+                              <Value>{stat.value.toLocaleString("en-US")}</Value>
+                              {index !== 0 ? <Stat>{getDrop(stat.drop)}</Stat> : null}
+                            </>
+                          ) : (
+                            <EmptyText text="No data" style={{ width: "max-content" }} />
+                          )
+                        }
+                      </Stats>
+                    ))
+                  }
+                </StatsContainer>
+              )
+            }
+            {
+              !!chartData?.options && (
+                <Chart options={chartData?.options} />
+              )
+            }
+          </ContentContainer>
+        )
+      }
+      {
+        (!data?.length || !chartData) && (
+          <EmptyContainer>
+            <EmptyText />
+          </EmptyContainer>
+        )
+      }
     </FunnelWidgetContainer>
   );
 };

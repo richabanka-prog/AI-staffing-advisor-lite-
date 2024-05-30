@@ -9,13 +9,15 @@ import {
   StatValue,
   StatLabel,
   StatDescriptionText,
-  StatDescriptionContainer
+  StatDescriptionContainer,
+  EmptyContainer
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import Chart from "../../../components/common/Chart";
 import Icon from "../../../components/common/Icon";
+import EmptyText from "../../../components/common/EmptyText";
 
 import { constructChart, getStats } from "./helpers";
 
@@ -50,7 +52,7 @@ const TrafficAndReachWidget = ({
   }, [config?.options, filters]);
 
   return (
-    <TrafficAndReachWidgetContainer>
+    <TrafficAndReachWidgetContainer isEmpty={!(data?.length || 0)}>
       <Header>
         {config?.showTitle && <Title text={config?.title || ""} />}
         {
@@ -66,23 +68,42 @@ const TrafficAndReachWidget = ({
           )
         }
       </Header>
-      <ContentContainer>
-        <StatsContainer>
-          <StatValue>{stats?.value}</StatValue>
-          <StatLabel>{stats?.title}</StatLabel>
-          <StatDescriptionContainer>
+      {
+        !!data?.length && (
+          <ContentContainer>
             {
-              stats?.description?.icon && (
-                <Icon name={stats?.description?.icon} />
+              !!stats && (
+                <StatsContainer>
+                  <StatValue>{stats?.value}</StatValue>
+                  <StatLabel>{stats?.title}</StatLabel>
+                  <StatDescriptionContainer>
+                    {
+                      stats?.description?.icon && (
+                        <Icon name={stats?.description?.icon} />
+                      )
+                    }
+                    <StatDescriptionText>{stats?.description?.text}</StatDescriptionText>
+                  </StatDescriptionContainer>
+                </StatsContainer>
               )
             }
-            <StatDescriptionText>{stats?.description?.text}</StatDescriptionText>
-          </StatDescriptionContainer>
-        </StatsContainer>
-        <ChartContainer>
-          <Chart options={chartOptions} />
-        </ChartContainer>
-      </ContentContainer>
+            {
+              !!chartOptions && (
+                <ChartContainer>
+                  <Chart options={chartOptions} />
+                </ChartContainer>
+              )
+            }
+          </ContentContainer>
+        )
+      }
+      {
+        !data?.length && (
+          <EmptyContainer>
+            <EmptyText text="No data available" />
+          </EmptyContainer>
+        )
+      }
     </TrafficAndReachWidgetContainer>
   );
 };

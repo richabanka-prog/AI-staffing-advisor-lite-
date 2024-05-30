@@ -27,9 +27,9 @@ const HorizontalBreakupWidget = ({ data, config, uiConfig }) => {
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      <ContentContainer>
-        {
-          !!data?.length && (
+      {
+        !!data?.length && (
+          <ContentContainer>
             <>
               <HorizontalBreakupChart
                 breakup={hiringDifficultyScoreBreakup}
@@ -42,9 +42,9 @@ const HorizontalBreakupWidget = ({ data, config, uiConfig }) => {
                 !!description && <Description>{description}</Description>
               }
             </>
-          )
-        }
-      </ContentContainer>
+          </ContentContainer>
+        )
+      }
       {
         !data?.length && (
           <EmptyContainer>

@@ -8,6 +8,7 @@ export const PieChartWithLegendsWidgetContainer = styled.div`
   padding: 0.8rem 1rem;
   background: #ffffff;
   height: 100%;
+  flex: 1;
 `;
 export const Header = styled.div`
   width: 100%;

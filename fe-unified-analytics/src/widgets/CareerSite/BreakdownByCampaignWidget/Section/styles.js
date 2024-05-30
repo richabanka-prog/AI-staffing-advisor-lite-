@@ -42,6 +42,5 @@ export const DropdownWrapper = styled.div`
   }
 `
 export const Body = styled.div`
-  /* display: flex;
-  flex: 1; */
+  flex: 1;
 `

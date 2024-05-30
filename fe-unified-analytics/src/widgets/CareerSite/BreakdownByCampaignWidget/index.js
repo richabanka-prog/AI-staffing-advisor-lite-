@@ -6,7 +6,8 @@ import {
   InfoContainer,
   InfoText,
   TitleContainer,
-  ContentContainer
+  ContentContainer,
+  EmptyContainer
 } from "./styles"
 
 import Title from '../../../components/common/Title';
@@ -16,6 +17,7 @@ import Section from './Section';
 import StatWithColumnChartWidget from '../../common/StatWithColumnChartWidget';
 import SpendAndImpactWidget from '../SpendAndImpactWidget';
 import PieChartWithLegendsWidget from '../../common/PiechartWithLegendsWidget';
+import EmptyText from '../../../components/common/EmptyText';
 
 import { parseTrafficData, parseSpendAndImpactData, parseTopSourcesData } from './helpers';
 import { fetchCampaigns } from './apiHelpers';
@@ -105,31 +107,42 @@ const BreakdownByCampaignWidget = ({
           <InfoText>{INFO_TEXT}</InfoText>
         </InfoContainer>
       </Header>
-      <ContentContainer>
-        <Section
-          title="traffic"
-          options={config?.trafficOptions || []}
-          selected={trafficFilter}
-          onOptionChange={handleTrafficVistorsChange}
-        >
-          <StatWithColumnChartWidget
-            data={trafficData}
-            config={config.widgetConfigs.traffic}
-          />
-        </Section>
-        <Section title="Spend & impact">
-          <SpendAndImpactWidget
-            data={spendAndImpactData}
-            config={config.widgetConfigs.spendAndImpact}
-          />
-        </Section>
-        <Section title="Top source(By conversion)">
-          <PieChartWithLegendsWidget
-            data={topSourcesData}
-            config={config.widgetConfigs.topSources}
-          />
-        </Section>
-      </ContentContainer>
+      {
+        !!data?.length && (
+          <ContentContainer>
+            <Section
+              title="traffic"
+              options={config?.trafficOptions || []}
+              selected={trafficFilter}
+              onOptionChange={handleTrafficVistorsChange}
+            >
+              <StatWithColumnChartWidget
+                data={trafficData}
+                config={config.widgetConfigs.traffic}
+              />
+            </Section>
+            <Section title="Spend & impact">
+              <SpendAndImpactWidget
+                data={spendAndImpactData}
+                config={config.widgetConfigs.spendAndImpact}
+              />
+            </Section>
+            <Section title="Top source(By conversion)">
+              <PieChartWithLegendsWidget
+                data={topSourcesData}
+                config={config.widgetConfigs.topSources}
+              />
+            </Section>
+          </ContentContainer>
+        )
+      }
+      {
+        !data?.length && (
+          <EmptyContainer>
+            <EmptyText />
+          </EmptyContainer>
+        )
+      }
     </BreakdownByCampaignWidgetContainer>
   );
 }
