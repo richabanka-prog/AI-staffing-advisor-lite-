@@ -88,3 +88,16 @@ export const ContentValueText = styled.p`
   font-weight: 600;
   line-height: 30px;
 `;
+
+export const EmptyContainer = styled.div`
+  width: 100%;
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    color: #9fa6b2;
+    font-size: 1rem;
+  }
+`;

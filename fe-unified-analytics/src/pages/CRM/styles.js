@@ -11,8 +11,8 @@ export const CRMContainer = styled.div`
 
   .embeddedDashboard {
     height: calc(-3.5rem + 100vh);
-    width: calc(100% + 7rem);
-    margin: 0px 1.5rem 0px -3.5rem;
+    width: calc(100% + 3rem);
+    margin: 0px 1.5rem 0px -1.5rem;
   }
 
   ${SubheaderContainer} & {
@@ -22,16 +22,16 @@ export const CRMContainer = styled.div`
   @media screen and ${devices.tablet} {
     .embeddedDashboard {
       height: calc(-11.5rem + 100vh);
-      width: calc(100% + 4rem);
-      margin: 0px 0rem 0px -2rem;
+        width: calc(100% + 0rem);
+        margin: 0px 0rem 0px 0rem;
     }
   }
 
   @media only screen and (min-width: ${SIZES.TABLET}) and (max-width: 1215px) {
     .embeddedDashboard {
-      width: calc(100% + 4rem);
+      width: calc(100% - 0.5rem);
       height: calc(-11.5rem + 100vh);
-      margin: 0px 0.5rem 0px -2rem;
+      margin: 0px 0.5rem 0px 0rem;
     }
   }
 `;
