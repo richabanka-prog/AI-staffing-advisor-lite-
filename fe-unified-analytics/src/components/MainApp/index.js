@@ -164,14 +164,14 @@ function MainApp() {
           if (location.pathname !== MARKET_INSIGHTS_ROUTE) {
             params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[currentRoute.dashboardMapIdentifierKey]?.id || ""
           } else {
-            const dbId = location.search
+            const dbId = decodeURIComponent(location.search
               .slice(1)
               .split("&")
               .map(item => {
                 const [key, value] = item.split("=")
                 return { [key]: value }
               })
-              .reduce((acc, item) => ({ ...acc, [Object.keys(item)[0]]: Object.values(item)[0] }), {})[LOOKER_FILTER_KEYS.DASHBOARD_ID]
+              .reduce((acc, item) => ({ ...acc, [Object.keys(item)[0]]: Object.values(item)[0] }), {})[LOOKER_FILTER_KEYS.DASHBOARD_ID])
             params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dbId
           }
           setSearchParams(params)
