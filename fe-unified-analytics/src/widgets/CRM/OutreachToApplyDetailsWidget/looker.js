@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import OutreachToApplyDetailsWidget from ".";
-import { OUTREACH_TO_APPLY_DETAILS_CONFIG } from "../../../configs/CRM/OutreachToApplyDetails";
+import { OUTREACH_TO_APPLY_CONFIG } from "../../../configs/CRM/OutreachToApply";
 import { onTriggerLocalFilter } from "../../../helpers/eventHandler";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
@@ -18,7 +18,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(OUTREACH_TO_APPLY_DETAILS_CONFIG),
+      default: JSON.stringify(OUTREACH_TO_APPLY_CONFIG),
     },
   },
   // Set up the initial state of the visualization
@@ -39,7 +39,7 @@ looker.plugins.visualizations.add({
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <OutreachToApplyDetailsWidget config={OUTREACH_TO_APPLY_DETAILS_CONFIG} />,
+      <OutreachToApplyDetailsWidget config={OUTREACH_TO_APPLY_CONFIG} />,
       this._textElement
     );
   },

@@ -1,4 +1,4 @@
-export const OUTREACH_TO_APPLY_DETAILS_CONFIG = {
+export const OUTREACH_TO_APPLY_CONFIG = {
   showTitle: true,
   title: "Outreach to apply",
   optionSelection: true,
@@ -100,7 +100,7 @@ export const OUTREACH_TO_APPLY_DETAILS_CONFIG = {
   ],
 };
 
-export const OUTREACH_TO_APPLY_DETAILS_DATA = [
+export const OUTREACH_TO_APPLY_DATA = [
   {
     "crm_engagement_rate.prev_current": {
       value: "Previous",
