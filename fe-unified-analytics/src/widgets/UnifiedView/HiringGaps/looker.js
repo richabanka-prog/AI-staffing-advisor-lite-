@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import HiringGaps from ".";
-import { HIRING_GAP_CONFIG } from "../../../constants/configs/UnifiedView/HiringGaps";
+import { HIRING_GAP_CONFIG } from "../../../configs/UnifiedView/HiringGaps";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";

@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import HiringDifficultyBreakdownWidget from ".";
-import { HIRING_DIFFICULTY_BREAKDOWN_CONFIG } from "../../../constants/configs/MarketInsights/HiringDifficultyBreakdown";
+import { HIRING_DIFFICULTY_BREAKDOWN_CONFIG } from "../../../configs/MarketInsights/HiringDifficultyBreakdown";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";

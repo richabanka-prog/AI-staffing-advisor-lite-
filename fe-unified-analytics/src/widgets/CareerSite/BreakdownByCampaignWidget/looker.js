@@ -1,10 +1,11 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import BreakdownByCampaignWidget from ".";
-import { BREAKDOWN_BY_CAMPAIGN_CONFIG } from "../../../pages/CareerSite/samples";
+import { BREAKDOWN_BY_CAMPAIGN_CONFIG } from "../../../configs/CareerSite/BreakdownByCampaign";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
+import { onTriggerLocalFilter } from "../../../helpers/eventHandler";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -71,6 +72,16 @@ looker.plugins.visualizations.add({
 
     console.log("queryResponse breakdown by campaign widget", queryResponse);
 
+    const targetKeys = configs?.filterTargets || []
+
+    const filters = {};
+    targetKeys?.forEach((item) => {
+      filters[item.name] =
+        queryResponse.applied_filters[item.target]?.[item.value];
+    });
+
+    console.log(`filters in breakdown by campaign widget`, filters);
+
     const uiConfig = getPixelConfig(queryResponse);
 
     console.log("uiConfig in breakdown by campaign widget", uiConfig);
@@ -83,7 +94,11 @@ looker.plugins.visualizations.add({
         <BreakdownByCampaignWidget
           data={data}
           config={configs}
+          filters={filters}
           uiConfig={uiConfig}
+          onTriggerLocalFilter={(option) => {
+            onTriggerLocalFilter.call(this, option)
+          }}
         />
       </div>,
       this._textElement
