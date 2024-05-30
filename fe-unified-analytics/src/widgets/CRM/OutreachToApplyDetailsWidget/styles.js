@@ -4,65 +4,100 @@ export const OutreachToApplyDetailsWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  padding: 1.5rem;
-  background: #FFFFFF;
+  padding: 0.8rem 1rem;
+  background: #ffffff;
   border-radius: 0.5rem;
   flex: 1;
-`
+`;
 export const Header = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-`
+`;
 export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
   flex: 1;
   justify-content: center;
-`
+`;
 export const LabelWithValueContainer = styled.div`
   display: flex;
-  flex-direction: ${props => props.vertical ? "column" : "row"};
-  align-items: ${props => props.vertical ? "flex-start" : "center"};
+  flex-direction: ${(props) => (props.vertical ? "column" : "row")};
+  align-items: ${(props) => (props.vertical ? "flex-start" : "center")};
   gap: 0.2rem;
-`
+`;
 export const LabelText = styled.p`
-  color: #1A202C;
   font-size: 0.9rem;
   font-weight: 400;
-`
-export const LabelText2 = styled.p`
-  color: #374151;
+  color: var(--Plain-Gray-700, #374151);
+  line-height: 20px; /* 142.857% */
+`;
+export const LabelTextPercentage = styled.p`
   font-size: 0.9rem;
+  color: var(--Plain-Gray-700, #374151);
   font-weight: 600;
-`
+  line-height: 20px;
+`;
+export const LabelTextValue = styled.p`
+  font-size: 0.9rem;
+  color: var(--Plain-Gray-700, #374151);
+  font-weight: 400;
+  line-height: 20px; /* 142.857% */
+`;
 export const ValueText = styled.p`
-  color: #2D3748;
   font-size: 1.2rem;
+  color: var(--Cool-Gray-800, #2d3748);
   font-weight: 600;
-`
+  line-height: 30px;
+`;
 export const StatsWithIconContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.6rem;
-`
+`;
 export const DescriptionText = styled.p`
-  color: #6B7280;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
+  color: var(--Plain-Gray-500, #6b7280);
   font-weight: 400;
-`
+  line-height: normal;
+`;
 export const StatsGroupContainer = styled.div`
   display: flex;
   justify-content: space-between;
   gap: 3rem;
   padding: 1.5rem 0;
-  border-top: 1px solid #E2E8F0;
-  border-bottom: 1px solid #E2E8F0;
-`
+  border-top: 1px solid #e2e8f0;
+`;
 export const StatsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
   flex: 1;
-`
+`;
+
+export const ContentTitleText = styled.p`
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--Cool-Gray-900, #1a202c);
+  line-height: 20px; /* 142.857% */
+`;
+export const ContentValueText = styled.p`
+  font-size: 1.2rem;
+  color: var(--Cool-Gray-800, #2d3748);
+  font-weight: 600;
+  line-height: 30px;
+`;
+
+export const EmptyContainer = styled.div`
+  width: 100%;
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    color: #9fa6b2;
+    font-size: 1rem;
+  }
+`;

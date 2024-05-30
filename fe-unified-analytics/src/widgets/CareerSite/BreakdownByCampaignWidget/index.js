@@ -1,21 +1,83 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 import {
-  BreakdownByCampaignWidgetContainer, Header, InfoContainer, InfoText, TitleContainer
+  BreakdownByCampaignWidgetContainer,
+  Header,
+  InfoContainer,
+  InfoText,
+  TitleContainer,
+  ContentContainer
 } from "./styles"
 
 import Title from '../../../components/common/Title';
 import Dropdown from '../../../components/common/Dropdown';
 import Icon from '../../../components/common/Icon';
+import Section from './Section';
+import StatWithColumnChartWidget from '../../common/StatWithColumnChartWidget';
+import SpendAndImpactWidget from '../SpendAndImpactWidget';
+import PieChartWithLegendsWidget from '../../common/PiechartWithLegendsWidget';
+
+import { parseTrafficData, parseSpendAndImpactData, parseTopSourcesData } from './helpers';
+import { fetchCampaigns } from './apiHelpers';
 
 const INFO_TEXT = "These are lifetime metrics and will not be impact with date selected in the page"
 
 const BreakdownByCampaignWidget = ({
   data,
   config,
-  uiConfig
+  filters,
+  uiConfig,
+  onTriggerLocalFilter
 }) => {
-  const [selection, setSelection] = useState(null)
+  const [campaignFilter, setCampaignFilter] = useState(null)
+  const [trafficFilter, setTrafficFilter] = useState(null)
+  const [campaigns, setCampaigns] = useState([])
+
+  const trafficData = parseTrafficData(data, config)
+  const spendAndImpactData = parseSpendAndImpactData(data, config)
+  const topSourcesData = parseTopSourcesData(data, config)
+
+  const handleCampaignChange = (option) => {
+    if (onTriggerLocalFilter) {
+      onTriggerLocalFilter({
+        field: config?.campaignUpdateFilterKey,
+        value: option.key,
+      });
+    }
+  }
+
+  const handleTrafficVistorsChange = (option) => {
+    if (onTriggerLocalFilter) {
+      onTriggerLocalFilter({
+        field: config?.visitorsUpdateFilterKey,
+        value: option.key,
+      });
+    }
+  }
+
+  useEffect(() => {
+    const fetchCampaignsData = async () => {
+      const campaigns = await fetchCampaigns(filters, config)
+      setCampaigns(campaigns)
+    }
+    if (!campaigns?.length && !!filters?.lookerAccessToken) {
+      fetchCampaignsData(filters)
+    }
+  }, [campaigns, filters, config])
+
+  useEffect(() => {
+    if (!!filters?.campaign && !!campaigns?.length) {
+      setCampaignFilter(campaigns.find((item) => item.key === filters.campaign));
+    } else if (!filters?.campaign && !!campaigns?.length) {
+      setCampaignFilter(campaigns[0])
+    }
+  }, [campaigns, filters]);
+
+  useEffect(() => {
+    if (!!filters?.visitors && !!config?.trafficOptions?.length) {
+      setTrafficFilter(config.trafficOptions.find((item) => item.key === filters.visitors));
+    }
+  }, [config?.trafficOptions, filters]);
 
   return (
     <BreakdownByCampaignWidgetContainer>
@@ -27,12 +89,13 @@ const BreakdownByCampaignWidget = ({
           {
             !!config?.optionSelection && (
               <Dropdown
-                options={config?.options || []}
-                idKey="name"
-                valueKey="name"
-                selected={selection}
-                onChange={setSelection}
+                options={campaigns}
+                idKey="display"
+                valueKey="display"
+                selected={campaignFilter}
+                onChange={handleCampaignChange}
                 customOptionsContainerStyle={{ width: "100%" }}
+                style={{ zIndex: 2 }}
               />
             )
           }
@@ -42,6 +105,31 @@ const BreakdownByCampaignWidget = ({
           <InfoText>{INFO_TEXT}</InfoText>
         </InfoContainer>
       </Header>
+      <ContentContainer>
+        <Section
+          title="traffic"
+          options={config?.trafficOptions || []}
+          selected={trafficFilter}
+          onOptionChange={handleTrafficVistorsChange}
+        >
+          <StatWithColumnChartWidget
+            data={trafficData}
+            config={config.widgetConfigs.traffic}
+          />
+        </Section>
+        <Section title="Spend & impact">
+          <SpendAndImpactWidget
+            data={spendAndImpactData}
+            config={config.widgetConfigs.spendAndImpact}
+          />
+        </Section>
+        <Section title="Top source(By conversion)">
+          <PieChartWithLegendsWidget
+            data={topSourcesData}
+            config={config.widgetConfigs.topSources}
+          />
+        </Section>
+      </ContentContainer>
     </BreakdownByCampaignWidgetContainer>
   );
 }

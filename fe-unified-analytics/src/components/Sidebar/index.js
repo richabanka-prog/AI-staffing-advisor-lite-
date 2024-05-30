@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
+import { useShallow } from "zustand/react/shallow";
 
 import {
   SidebarContainer,
@@ -25,20 +26,24 @@ import {
   UNIFIED_VIEW_ROUTE,
   UNIFIED_VIEW_ROUTE_IDENTIFIER,
 } from "../../constants/AppRoutes";
-import { LOCAL_STORAGE_KEY, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import {
+  LOCAL_STORAGE_KEY,
+  LOOKER_FILTER_KEYS,
+} from "../../constants/AppConstants";
+import { useGlobalDataStore } from "../../stores/global";
 
-const Sidebar = ({
-  dashboardList,
-  updateDashboard,
-  dashboards,
-}) => {
+const Sidebar = ({ dashboardList, updateDashboard, dashboards }) => {
   const location = useLocation();
   let [searchParams] = useSearchParams();
 
+  const { showMarketInsights } = useGlobalDataStore(
+    useShallow((state) => ({
+      showMarketInsights: state.showMarketInsights,
+    }))
+  );
+
   const [isHovered, setIsHovered] = useState(false);
   const wrapperRef = useRef(null);
-
-  const showMarketInsights = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY.SHOW_MARKET_INSIGHTS)|| 'false')
 
   const queryParams = useMemo(() => {
     const { filterId, ...params } = Object.fromEntries([...searchParams]);
@@ -77,7 +82,8 @@ const Sidebar = ({
             activeImg="dashboard-active"
             active={
               !location.pathname.includes(REPORTS_ROUTE) &&
-              !location.pathname.includes(MARKET_INSIGHTS_ROUTE)
+              !location.pathname.includes(MARKET_INSIGHTS_ROUTE) &&
+              !location.pathname.includes(CRM_ROUTE)
             }
             title="Dashboard"
           />
@@ -123,7 +129,8 @@ const Sidebar = ({
             activeImg="dashboard-active"
             active={
               !location.pathname.includes(REPORTS_ROUTE) &&
-              !location.pathname.includes(MARKET_INSIGHTS_ROUTE)
+              !location.pathname.includes(MARKET_INSIGHTS_ROUTE) &&
+              !location.pathname.includes(CRM_ROUTE)
             }
             title="Analytics"
             onClick={() => {}}
@@ -142,62 +149,29 @@ const Sidebar = ({
           onClick={() => {}}
         />
       </Link>
-      {!!showMarketInsights && (
-        <NavButton
-          style={{
-            marginLeft: "0.8rem",
-            marginRight: "0.8rem",
-            cursor: "pointer",
-          }}
-          img="market-insights-inactive"
-          activeImg="market-insights-active"
-          title="Market insights"
-          className="marketing-insights"
-          active={location.pathname.includes(MARKET_INSIGHTS_ROUTE_IDENTIFIER)}
-          onClick={() =>
-            handleDashboardUpdate(
-              dashboards?.marketInsights?.id,
-              MARKET_INSIGHTS_ROUTE
-            )
-          }
-        />
-      )}
-      {/* <Link
-        to={{ pathname: CAREER_SITE_ROUTE, search: queryParams }}
-        style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}
-      >
-        <NavButton
-          img="report"
-          activeImg="report-active-v1"
-          title="Career site"
-          active={location.pathname.includes(CAREER_SITE_ROUTE_IDENTIFIER)}
-          onClick={() => {}}
-        />
-      </Link>
-      <Link
-        to={{ pathname: CRM_ROUTE, search: queryParams }}
-        style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}
-      >
-        <NavButton
-          img="report"
-          activeImg="report-active-v1"
-          title="CRM"
-          active={location.pathname.includes(CRM_ROUTE_IDENTIFIER)}
-          onClick={() => {}}
-        />
-      </Link>
-      <Link
-        to={{ pathname: UNIFIED_VIEW_ROUTE, search: queryParams }}
-        style={{ paddingLeft: "0.8rem", paddingRight: "0.8rem" }}
-      >
-        <NavButton
-          img="report"
-          activeImg="report-active-v1"
-          title="Unified View"
-          active={location.pathname.includes(UNIFIED_VIEW_ROUTE_IDENTIFIER)}
-          onClick={() => {}}
-        />
-      </Link> */}
+      {!!showMarketInsights &&
+        window.location.pathname.includes("programmatic") && (
+          <NavButton
+            style={{
+              marginLeft: "0.8rem",
+              marginRight: "0.8rem",
+              cursor: "pointer",
+            }}
+            img="market-insights-inactive"
+            activeImg="market-insights-active"
+            title="Market insights"
+            className="marketing-insights"
+            active={location.pathname.includes(
+              MARKET_INSIGHTS_ROUTE_IDENTIFIER
+            )}
+            onClick={() =>
+              handleDashboardUpdate(
+                dashboards?.marketInsights?.id,
+                MARKET_INSIGHTS_ROUTE
+              )
+            }
+          />
+        )}
     </SidebarContainer>
   );
 };

@@ -1,79 +1,132 @@
-import React from 'react';
+import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
+
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
   stops: [
-    [0, '#00ff00'],
-    [0.5, '#000000'],
-    [0.65, '#ffff00'],
-    [1, '#ff0000']
+    [0, "#F57850"],
+    [1, "#89CB8C"],
   ]
 }
 
-export const constructChart = (data, config) => {
+const formatDate = (timestamp) => {
+  const date = new Date(timestamp);
+  const day = date.getUTCDate();
+  const month = date.toLocaleString("default", {
+    month: "short",
+    timeZone: "UTC",
+  });
+  const year = date.getUTCFullYear();
+  return `${day} ${month}, ${year}`;
+};
+
+export const getScore = (data, config) => {
   if (!data?.length || !config) return null
+
+  const lastObj = data.at(-1)
+  return {
+    value: formatNumberThousandSeparatedWithoutCurrency(lastObj[config.scoreTargetKey][config.scoreValueKey]),
+    label: config.scoreLabel
+  }
+}
+
+export const getProgressBarStats = (data, config) => {
+  if (!data?.length || !config) return [];
+
+  if (!config?.statsConfig?.length) return [];
+
+  const lastObj = data.at(-1);
+
+  return config.statsConfig.map((item) => ({
+    name: item.label,
+    value: formatNumberThousandSeparatedWithoutCurrency(
+      lastObj[item.targetKey][item.valueKey]
+    ),
+    color: !!config.progressBarColorRequired
+      ? lastObj[item.targetKey][item.valueKey] > 30
+        ? "#6E78D9"
+        : "#EC2B2B"
+      : null,
+  }));
+};
+
+export const constructChart = (data, config) => {
+  if (!data?.length || !config) return null;
 
   return {
     chart: {
-      height: 100
+      height: 100,
     },
     credits: {
-      enabled: false
+      enabled: false,
     },
     title: {
-      text: '',
+      text: "",
     },
     yAxis: {
       title: {
-        enabled: false
+        enabled: false,
       },
       visible: false,
       labels: {
-        enabled: false
+        enabled: false,
       },
     },
-    xAxis: {
-      // visible: false,
-      labels: {
-        // enabled: false
+    xAxis: [
+      {
+        type: "datetime",
+        tickLength: 0.8,
+        labels: {
+          formatter: function () {
+            const d = new Date(this.value);
+            const month = d.toLocaleDateString("en-US", {
+              month: "short",
+              timeZone: "UTC",
+            });
+            return `${d.getUTCDate()} ${month}`;
+          },
+        },
       },
-    },
+    ],
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         return renderToStaticMarkup(
           <ChartTooltip
-            title={this.key}
+            title={formatDate(this.x)}
             label={formatNumberThousandSeparatedWithoutCurrency(this.y)}
           />
         );
       },
     },
     legend: {
-      enabled: false
+      enabled: false,
     },
 
     plotOptions: {
       line: {
         marker: {
-          enabled: false
-        }
+          enabled: false,
+        },
       },
       series: {
         label: {
-          enabled: false
-        }
-      }
+          enabled: false,
+        },
+      },
     },
 
     series: [{
       name: config?.title,
-      data: data.map(item => item[config.plotTargetKey][config.plotValueKey]),
+      data: data.map(item => ({
+        y: item[config.scoreTargetKey][config.scoreValueKey],
+        x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
+      })),
       color: gradient
     }],
   }
