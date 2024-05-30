@@ -5,20 +5,37 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
-export const parseData = (data, config) => {
+export const parseData = (data, config, filter) => {
   if (!data?.length || !config) return null;
 
-  const dataToParse = data?.[0];
+  const colors = config.colors;
 
-  if (!dataToParse) {
-    return null;
+  if (!!config.dataMap?.length) {
+    const dataToParse = data?.[0];
+
+    if (!dataToParse) {
+      return null;
+    }
+
+    return config.dataMap.map((item, index) => ({
+      name: item.label,
+      value: dataToParse[item.dataTargetKey][item.dataValueKey],
+      color: colors[index],
+    }));
   }
 
-  const colors = config.colors;
-  return config.dataMap.map((item, index) => ({
-    name: item.label,
-    value: dataToParse[item.dataTargetKey][item.dataValueKey],
-    color: colors[index],
+  if (!filter) {
+    return data.map((item, index) => ({
+      name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
+      value: item?.[config?.valueTargetKey]?.[config?.valueValueKey],
+      color: config?.colors?.[index],
+    }));
+  }
+
+  return data.map((item, index) => ({
+    name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
+    value: item?.[filter?.targetKey]?.[filter?.valueKey],
+    color: config?.colors?.[index],
   }));
 };
 
