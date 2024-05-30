@@ -43,6 +43,7 @@ import {
   LOCAL_STORAGE_KEY,
   PRODUCTS_MAP,
   COMMON_GLOBAL_FILTERS,
+  PROGRAMMATIC_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import HamburgerMenu from "../common/HamburgerMenu";
@@ -141,6 +142,10 @@ function MainApp() {
   useFetchCIFFields(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
   useEffect(() => {
+    setGlobalFilters(searchParams)
+  }, [searchParams])
+
+  useEffect(() => {
     if (!!products?.length) {
       const currentRoute = products.find(item => location.pathname.startsWith(item.route))
       if (!!currentRoute) {
@@ -156,7 +161,10 @@ function MainApp() {
               ...currentRoute.globalFilters
             ].includes(item) && !!globalFilters[item])
             .reduce((acc, item) => ({ ...acc, [item]: globalFilters[item] }), {})
-          params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[currentRoute.dashboardMapIdentifierKey]?.id || ""
+          if (location.pathname !== MARKET_INSIGHTS_ROUTE) {
+            params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[currentRoute.dashboardMapIdentifierKey]?.id || ""
+          }
+          console.log("db update 3", params, location.pathname)
           setSearchParams(params)
         }
       }
@@ -169,7 +177,11 @@ function MainApp() {
         if (!!Object.keys(dashboards || {})?.length) {
           if (EMBED_URL_REFRETCH_ROUTES.includes(location.pathname)) {
             const dashboardId = searchParams.get(LOOKER_FILTER_KEYS.DASHBOARD_ID)
-            if (dashboards?.[currentProduct.dashboardMapIdentifierKey]?.id === dashboardId) {
+            if (currentProduct.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) {
+              if (location.pathname === MARKET_INSIGHTS_ROUTE) {
+                refetchEmbedUrl({ throwOnError: true, cancelRefetch: true })
+              }
+            } else if (dashboards?.[currentProduct.dashboardMapIdentifierKey]?.id === dashboardId) {
               refetchEmbedUrl({ throwOnError: true, cancelRefetch: true })
             }
           }
@@ -217,7 +229,10 @@ function MainApp() {
   }, [embeddedUrl, isEmbedUrlError])
 
   useEffect(() => {
-    const isValid = !!hierarchyRes?.length && hierarchyRes.some(item => item.status === "success" && !!item?.data?.data?.data?.length) && !hierarchy
+    const isValid = !!hierarchyRes?.length &&
+      hierarchyRes.every(item => item.status === "success") &&
+      hierarchyRes.some(item => !!item?.data?.data?.data?.length) &&
+      !hierarchy
     if (isValid) {
       const processedData = processHierarchyData(hierarchyRes, products)
       setHierarchy(processedData)
@@ -230,9 +245,9 @@ function MainApp() {
     }
   }, [filtersData])
 
-  useEffect(() => {
-    setGlobalFilters(searchParams)
-  }, [searchParams])
+  // useEffect(() => {
+  //   setGlobalFilters(searchParams)
+  // }, [searchParams])
 
   useEffect(() => {
     if (!dashboards || !views || isFiltersLoading) return
@@ -250,6 +265,7 @@ function MainApp() {
     }
     const isCorrectDbInParams = dbs.includes(params[LOOKER_FILTER_KEYS.DASHBOARD_ID])
     if (!isCorrectDbInParams) {
+      console.log("db update 2")
       setSearchParams({
         ...params,
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.client].id

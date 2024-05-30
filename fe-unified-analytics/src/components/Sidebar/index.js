@@ -27,18 +27,19 @@ import {
   UNIFIED_VIEW_ROUTE_IDENTIFIER,
 } from "../../constants/AppRoutes";
 import {
-  LOCAL_STORAGE_KEY,
   LOOKER_FILTER_KEYS,
 } from "../../constants/AppConstants";
 import { useGlobalDataStore } from "../../stores/global";
 
-const Sidebar = ({ dashboardList, updateDashboard, dashboards }) => {
+const Sidebar = ({ dashboardList, updateDashboard }) => {
   const location = useLocation();
   let [searchParams] = useSearchParams();
 
-  const { showMarketInsights } = useGlobalDataStore(
+  const { showMarketInsights, dashboards, setEmbedUrl } = useGlobalDataStore(
     useShallow((state) => ({
       showMarketInsights: state.showMarketInsights,
+      dashboards: state.dashboards,
+      setEmbedUrl: state.setEmbedUrl,
     }))
   );
 
@@ -133,7 +134,7 @@ const Sidebar = ({ dashboardList, updateDashboard, dashboards }) => {
               !location.pathname.includes(CRM_ROUTE)
             }
             title="Analytics"
-            onClick={() => {}}
+            onClick={() => { }}
           />
         </Link>
       )}
@@ -146,32 +147,32 @@ const Sidebar = ({ dashboardList, updateDashboard, dashboards }) => {
           activeImg="report-active-v1"
           title="Reports"
           active={location.pathname.includes(REPORTS_ROUTE)}
-          onClick={() => {}}
+          onClick={() => { }}
         />
       </Link>
       {!!showMarketInsights &&
-        window.location.pathname.includes("programmatic") && (
-          <NavButton
-            style={{
-              marginLeft: "0.8rem",
-              marginRight: "0.8rem",
-              cursor: "pointer",
-            }}
-            img="market-insights-inactive"
-            activeImg="market-insights-active"
-            title="Market insights"
-            className="marketing-insights"
-            active={location.pathname.includes(
-              MARKET_INSIGHTS_ROUTE_IDENTIFIER
-            )}
-            onClick={() =>
-              handleDashboardUpdate(
-                dashboards?.marketInsights?.id,
-                MARKET_INSIGHTS_ROUTE
-              )
-            }
-          />
-        )}
+        <NavButton
+          style={{
+            marginLeft: "0.8rem",
+            marginRight: "0.8rem",
+            cursor: "pointer",
+          }}
+          img="market-insights-inactive"
+          activeImg="market-insights-active"
+          title="Market insights"
+          className="marketing-insights"
+          active={location.pathname.includes(
+            MARKET_INSIGHTS_ROUTE_IDENTIFIER
+          )}
+          onClick={() => {
+            setEmbedUrl("")
+            handleDashboardUpdate(
+              dashboards?.marketInsights?.id,
+              MARKET_INSIGHTS_ROUTE
+            )
+          }}
+        />
+      }
     </SidebarContainer>
   );
 };
