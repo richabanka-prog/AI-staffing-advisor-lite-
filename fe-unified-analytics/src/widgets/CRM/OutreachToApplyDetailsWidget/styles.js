@@ -8,6 +8,7 @@ export const OutreachToApplyDetailsWidgetContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   flex: 1;
+  height: 100%;
 `;
 export const Header = styled.div`
   display: flex;
@@ -91,13 +92,9 @@ export const ContentValueText = styled.p`
 
 export const EmptyContainer = styled.div`
   width: 100%;
-  min-height: 40vh;
+  height: 100%;
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  span {
-    color: #9fa6b2;
-    font-size: 1rem;
-  }
 `;

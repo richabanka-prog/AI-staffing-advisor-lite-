@@ -154,7 +154,7 @@ const TalentPoolTrendWidget = ({
         <HeaderContainer screenWidth={uiConfig?.width}>
           <Header screenWidth={uiConfig?.width}>
             {config?.showTitle && <Title text={config?.title} />}
-            {config?.optionSelection && (
+            {config?.optionSelection && !!chartOptions && (
               <Dropdown
                 options={config?.options}
                 idKey={config?.optionIdKey}
@@ -174,7 +174,7 @@ const TalentPoolTrendWidget = ({
                 uiConfig={uiConfig}
               />
             )}
-            {config?.dynamicDropdownOptions && (
+            {config?.dynamicDropdownOptions && !!chartOptions && (
               <Dropdown
                 options={countryList}
                 idKey={COUNTRY_ID}
