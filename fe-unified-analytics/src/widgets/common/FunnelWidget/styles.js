@@ -8,6 +8,9 @@ export const FunnelWidgetContainer = styled.div`
   background: #ffffff;
   flex: 1;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 `;
 export const EmptyContainer = styled.div`
   width: 100%;
@@ -17,10 +20,11 @@ export const EmptyContainer = styled.div`
   align-items: center;
   justify-content: center;
 `;
-export const TextContainer = styled.div`
+export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
   height: 100%;
 `;
 export const HeaderContainer = styled.div`

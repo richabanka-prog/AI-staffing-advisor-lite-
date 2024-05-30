@@ -6,6 +6,7 @@ export const GeographicDistributionContainer = styled.div`
   position: relative;
   padding: 0.8rem 1rem;
   flex: 1;
+  height: 100%;
 `;
 export const EmptyContainer = styled.div`
   width: 100%;
@@ -38,9 +39,9 @@ export const HeaderContainer = styled.div`
     border-radius: 4px;
 
     ${(props) =>
-      !!props.screenWidth &&
-      props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-      css`
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
         width: 100%;
         display: block;
         text-align: center;

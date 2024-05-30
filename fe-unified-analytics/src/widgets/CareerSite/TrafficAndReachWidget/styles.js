@@ -4,9 +4,10 @@ export const TrafficAndReachWidgetContainer = styled.div`
   background: #FFFFFF;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
   padding: 0.8rem 1rem;
+  gap: ${props => props.isEmpty ? "0" : "2rem"};
   flex:1;
+  height: 100%;
 `
 export const Header = styled.div`
   display: flex;
@@ -17,14 +18,15 @@ export const ContentContainer = styled.div`
   display: flex;
   gap: 2rem;
   align-items: center;
+  flex: 1;
 `
 export const StatsContainer = styled.div`
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
+  padding-left: 1rem;
   justify-content: center;
-  /* align-items: center; */
 `
 export const StatValue = styled.h2`
   font-size: 2rem;
@@ -49,3 +51,11 @@ export const StatDescriptionText = styled.p`
 export const ChartContainer = styled.div`
   flex: 4;
 `
+export const EmptyContainer = styled.div`
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;

@@ -13,8 +13,7 @@ export const PAGE_WISE_METRICS_CONFIG = {
     {
       "title": "Bounce rate",
       "dataTargetKey": "bounce_rate.bounce_rate",
-      "dataValueKey": "value",
-      "type": "number"
+      "dataValueKey": "rendered",
     },
     {
       "title": "Average time spent",
@@ -41,11 +40,15 @@ export const PAGE_WISE_METRICS_CONFIG = {
     },
     {
       "key": "High bounce rate",
-      "display": "High bounce rate"
+      "display": "High Bounce Rate"
     },
     {
       "key": "Low bounce rate",
-      "display": "Low bounce rate"
+      "display": "Low Bounce Rate"
+    },
+    {
+      "key": "High visitors",
+      "display": "High Visitors"
     },
     {
       "key": "Low visitors",

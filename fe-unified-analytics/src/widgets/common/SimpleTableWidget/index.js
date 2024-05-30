@@ -47,13 +47,14 @@ const SimpleTableWidget = ({
     <SimpleTableWidgetContainer>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {!!config?.sortSelection && data?.length && (
-          <PerformanceFilters
-            options={config?.sortOptions}
-            selected={sortSelection}
-            onChange={onSortFilterChange}
-          />
-        )}
+        {
+          (!!config?.sortSelection && !!data?.length) && (
+            <PerformanceFilters
+              options={config?.sortOptions}
+              selected={sortSelection}
+              onChange={onSortFilterChange}
+            />
+          )}
       </Header>
       {
         !!columns?.length && (

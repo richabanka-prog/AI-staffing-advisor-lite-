@@ -66,7 +66,7 @@ export const useFetchLookerAccessToken = () => {
 
 export const useFetchEmbeddedUrl = (productId, params) => {
   return useQuery(
-    ['embedUrl', { productId, productId, dashboardId: params?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] || "" }],
+    ['embedUrl', { productId, dashboardId: params?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] || "" }],
     () => (
       getLookerEmbeddedURL(productId, params)
     ),
@@ -82,7 +82,7 @@ export const useFetchEmbeddedUrl = (productId, params) => {
 export const useFetchHierarchies = (products = []) => {
   const enabled = !!products?.length && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
   const apis = products.map(product => ({
-    queryKey: ["hierarchy", { ...product?.productKey }],
+    queryKey: ["hierarchy", product?.productKey],
     queryFn: () => getHierarchyData(product?.apiIdentifierKey),
     staleTime: Infinity,
     retry: 1,

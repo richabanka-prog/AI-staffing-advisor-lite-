@@ -53,7 +53,7 @@ export const BREAKDOWN_BY_CAMPAIGN_CONFIG = {
       "showTitle": false,
       "optionSelection": false,
       "label": "Total unique users",
-      "statTargetKey": "career_site_events.users",
+      "statTargetKey": "all_users_info.all_users",
       "statValueKey": "value",
       "diffTargetKey": "all_users_info.users_diff",
       "diffValueKey": "value",

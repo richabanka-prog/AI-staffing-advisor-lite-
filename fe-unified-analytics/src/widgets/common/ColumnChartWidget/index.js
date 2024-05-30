@@ -52,14 +52,14 @@ const ColumnChartWidget = ({
         }
       </Header>
       {
-        !!chartOptions && (
+        (!!data?.length && !!chartOptions) && (
           <ChartContainer>
             <Chart options={chartOptions} />
           </ChartContainer>
         )
       }
       {
-        !chartOptions && (
+        (!data?.length || !chartOptions) && (
           <EmptyContainer>
             <EmptyText text="No data available" />
           </EmptyContainer>
