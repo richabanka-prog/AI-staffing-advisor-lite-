@@ -5,8 +5,8 @@ export const TalentPoolTrendWidgetContainer = styled.div`
   padding: 0 1rem;
   background-color: white;
   grid-area: seven;
-  max-height: 500px;
   border-radius: 0.5rem;
+  height: 100%;
 `;
 
 export const EmptyContainer = styled.div`
@@ -27,6 +27,7 @@ export const TextContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   margin-bottom: 2rem;
+  height: 100%;
 `;
 
 export const HeaderContainer = styled.div`

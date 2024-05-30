@@ -88,7 +88,7 @@ looker.plugins.visualizations.add({
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: "100%", height: "100%" }}>
+      <div style={{ width: "100%", height: "100vh" }}>
         <FontStyles />
         <GlobalStyle />
         <OutreachToApplyDetailsWidget
