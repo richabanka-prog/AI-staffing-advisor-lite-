@@ -431,6 +431,7 @@ function MainApp() {
             />
             <Route path={CRM_ROUTE} element={<CRM
               viewMode={viewMode}
+              localWidgetFilters={localWidgetFilters}
             />}
             />
             <Route path={UNIFIED_VIEW_ROUTE} element={<UnifiedView

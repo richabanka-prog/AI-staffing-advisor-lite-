@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { CRMContainer, EmptyContainer } from "./styles";
@@ -12,7 +12,9 @@ import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getItemFromLocalStorage } from "../../helpers/commonHelper";
 import { LOOKER_ACCESS_TOKEN_LS_KEY } from "../../constants/AppConstants";
 
-const CRM = ({ viewMode, isDbLoading = false, localWidgetFilters }) => {
+const CRM = ({ viewMode, localWidgetFilters }) => {
+  const [isDbLoading, toggleDbLoad] = useState(false);
+
   const combinedFilters = useMemo(() => {
     return {
       ...localWidgetFilters,
@@ -49,6 +51,7 @@ const CRM = ({ viewMode, isDbLoading = false, localWidgetFilters }) => {
           embedURL={embedUrl}
           lookerFilter={globalFilters}
           localWidgetFilters={combinedFilters}
+          onDbLoad={toggleDbLoad}
         />
       )}
       {!embedUrl && (
