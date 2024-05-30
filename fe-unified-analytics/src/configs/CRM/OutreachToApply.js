@@ -12,7 +12,7 @@ export const OUTREACH_TO_APPLY_CONFIG = {
   campaignUpdateFilter: "outreach_campaign",
   dynamicOptionSelection: true,
   isTriggerLocalFilterRequired: true,
-  filterTargetKey1: "campaign",
+  filterTargetKey1: "crm_engagement_rate.campaign",
   filterTargets: [
     {
       name: "date",

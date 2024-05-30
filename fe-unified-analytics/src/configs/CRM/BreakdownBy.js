@@ -7,7 +7,7 @@ export const BREAKDOWN_BY_CONFIG = {
   optionValueKey: "label",
   optionIdKey: "key",
   isTriggerLocalFilterRequired: true,
-  filterTargetKey1: "breakdownBy",
+  filterTargetKey1: "crm_talent_pool_data.source",
   filterTargets: [
     {
       name: "breakdownBy",

@@ -12,8 +12,8 @@ export const TALENT_POOL_TREND_CONFIG = {
   optionSelection: true,
   optionValueKey: "label",
   optionIdKey: "key",
-  filterTargetKey1: "breakdownBy",
-  filterTargetKey2: "country",
+  filterTargetKey1: "crm_talent_pool_data.candidates_param",
+  filterTargetKey2: "crm_talent_pool_data.country",
   filterTargets: [
     {
       name: "date",
