@@ -11,15 +11,11 @@ export const TalentPoolTrendWidgetContainer = styled.div`
 
 export const EmptyContainer = styled.div`
   width: 100%;
-  min-height: 40vh;
+  height: 100%;
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  span {
-    color: #9fa6b2;
-    font-size: 1rem;
-  }
 `;
 
 export const TextContainer = styled.div`
