@@ -251,21 +251,18 @@ const JobLevelBreakdown = ({
   }, [data, colselections])
 
   const handleFilterSelection = (filters) => {
-    console.log("filter selection in job level breakdown", { filters })
     setAdvancedFilters(filters)
     const combined = filters?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, advancedFilterOptions) }), {})
     setAdvancedFiltersForApi(combined)
   }
 
   const handleColumnSelection = (columns) => {
-    console.log({ columns })
     setColumnSelections(columns)
     toggleColumnSelection(false)
   }
 
   useEffect(() => {
     if (!!advancedFiltersFromParent) {
-      console.log({ advancedFiltersFromParent })
       setAdvancedFilters(af => [...af, ...advancedFiltersFromParent.filter(item => !!advancedFilterOptions.find(i => i.name === item.key))])
       const combined = advancedFiltersFromParent?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, advancedFilterOptions) }), {})
       setAdvancedFiltersForApi(combined)

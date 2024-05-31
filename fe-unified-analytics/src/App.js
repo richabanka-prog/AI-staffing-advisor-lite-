@@ -9,12 +9,15 @@ import MainApp from "./components/MainApp";
 import AuthenticatedRoute from "./components/common/AuthenticatedRoute";
 import PageNotFound from "./pages/PageNotFound";
 
+import { getItemFromLocalStorage } from "./helpers/commonHelper";
+import { ACCESS_TOKEN_LS_KEY } from "./constants/AppConstants";
+import { NOT_FOUND_ROUTE_IDENTIFIER } from "./constants/AppRoutes";
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       enabled:
-        !!localStorage.getItem("accessToken") &&
-        !!localStorage.getItem("lookerAccessToken"),
+        !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
   },
 });
@@ -29,7 +32,7 @@ function App() {
         <Router>
           <SentryRoutes>
             <Route path="/*" element={<MainApp />} />
-            <Route path="404" exact element={<PageNotFound />} />
+            <Route path={NOT_FOUND_ROUTE_IDENTIFIER} exact element={<PageNotFound />} />
           </SentryRoutes>
         </Router>
       </AuthenticatedRoute>
