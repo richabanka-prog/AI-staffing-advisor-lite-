@@ -92,9 +92,9 @@ const TalentPoolTrendWidget = ({
 
   useEffect(() => {
     if (!!filters?.locations) {
-      setCountryList(parseLocations(filters.locations));
+      setCountryList(parseLocations(filters?.locations));
     }
-  }, [filters.locations]);
+  }, [filters]);
 
   useEffect(() => {
     if (!!config?.options?.length && !config?.isTriggerLocalFilterRequired) {
