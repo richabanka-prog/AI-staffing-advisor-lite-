@@ -5,13 +5,18 @@ export const PieChartWithLegendsWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  padding: 0.75rem 1.5rem;
+  padding: 0.8rem 1rem;
   background: #ffffff;
-  border-radius: 0.5rem;
+  height: 100%;
   flex: 1;
-  height: 100vh;
 `;
-export const Header = styled.div``;
+export const Header = styled.div`
+  width: 100%;
+  display: flex;
+  -webkit-box-pack: justify;
+  gap: 1rem;
+  align-items: center;
+`;
 export const ContentContainer = styled.div`
   display: flex;
   align-items: center;
@@ -48,4 +53,12 @@ export const Label = styled.div`
   font-size: 0.9rem;
   font-weight: 400;
   white-space: nowrap;
+`;
+export const EmptyContainer = styled.div`
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `;
