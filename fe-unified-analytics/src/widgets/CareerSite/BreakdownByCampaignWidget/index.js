@@ -19,8 +19,12 @@ import SpendAndImpactWidget from '../SpendAndImpactWidget';
 import PieChartWithLegendsWidget from '../../common/PiechartWithLegendsWidget';
 import EmptyText from '../../../components/common/EmptyText';
 
-import { parseTrafficData, parseSpendAndImpactData, parseTopSourcesData } from './helpers';
-import { fetchCampaigns } from './apiHelpers';
+import {
+  parseTrafficData,
+  parseSpendAndImpactData,
+  parseTopSourcesData,
+  parseCampaigns
+} from './helpers';
 
 const INFO_TEXT = "These are lifetime metrics and will not be impact with date selected in the page"
 
@@ -58,14 +62,10 @@ const BreakdownByCampaignWidget = ({
   }
 
   useEffect(() => {
-    const fetchCampaignsData = async () => {
-      const campaigns = await fetchCampaigns(filters, config)
-      setCampaigns(campaigns)
+    if (!!filters?.campaigns) {
+      setCampaigns(parseCampaigns(filters.campaigns));
     }
-    if (!campaigns?.length && !!filters?.lookerAccessToken) {
-      fetchCampaignsData(filters)
-    }
-  }, [campaigns, filters, config])
+  }, [filters])
 
   useEffect(() => {
     if (!!filters?.campaign && !!campaigns?.length) {

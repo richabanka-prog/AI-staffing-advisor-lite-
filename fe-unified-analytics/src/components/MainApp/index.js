@@ -442,6 +442,7 @@ function MainApp() {
             />
             <Route path={CAREER_SITE_ROUTE} element={<CareerSite
               viewMode={viewMode}
+              localWidgetFilters={localWidgetFilters}
             />}
             />
             <Route path={CRM_ROUTE} element={<CRM

@@ -2,7 +2,6 @@ export const TRAFFIC_AND_REACH_CONFIG = {
   "showTitle": true,
   "title": "Traffic and Reach",
   "optionSelection": true,
-  "label": "Total unique users",
   "statTargetKey": "all_users_info.all_users",
   "statValueKey": "value",
   "diffTargetKey": "all_users_info.users_diff",

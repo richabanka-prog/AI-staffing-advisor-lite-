@@ -10,9 +10,8 @@ export const BREAKDOWN_BY_CAMPAIGN_CONFIG = {
   "sourceCountValueKey": "value",
   "userCountTargetKey": "career_site_events.users",
   "userCountValueKey": "value",
-  "lookerUrl": "https://looker.analytics.joveo.com",
   campaignUpdateFilterKey: "career_site_events.utm_campaign",
-  visitorsUpdateFilterKey: "career_site_events.users_para",
+  visitorsUpdateFilterKey: "career_site_events.users_param",
   filterTargets: [
     {
       name: "campaign",
@@ -25,8 +24,8 @@ export const BREAKDOWN_BY_CAMPAIGN_CONFIG = {
       value: "value"
     },
     {
-      name: "lookerAccessToken",
-      target: "employer_branding_budget.access_token",
+      name: "campaigns",
+      target: "career_site_events.campaigns",
       value: "value"
     },
   ],

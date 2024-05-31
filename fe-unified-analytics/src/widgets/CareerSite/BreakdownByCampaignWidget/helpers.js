@@ -1,3 +1,15 @@
+export const parseCampaigns = (campaignStr) => {
+  try {
+    const campaignArr = JSON.parse(campaignStr)
+    if (!campaignArr || !campaignArr?.length === 0) return []
+    return campaignArr.map(item => ({
+      display: item
+    }))
+  } catch (e) {
+    return []
+  }
+}
+
 export const parseTrafficData = (data, config) => {
   if (!data?.length || !config) return null
 

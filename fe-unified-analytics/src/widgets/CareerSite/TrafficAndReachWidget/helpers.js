@@ -31,11 +31,13 @@ const getDesciptionFields = (data, config) => {
   }
 }
 
-export const getStats = (data, config) => {
-  if (!data?.length || !config) return null
+export const getStats = (data, config, selection) => {
+  if (!data?.length || !config || !selection) return null
+
+  const title = selection.display.toLocaleLowerCase().includes("total") ? selection.display : `Total ${selection.display}`
 
   return {
-    title: config?.label || "",
+    title,
     value: formatNumberThousandSeparatedWithoutCurrency(data[0]?.[config.statTargetKey]?.[config.statValueKey] || 0),
     description: getDesciptionFields(data[0], config)
   }

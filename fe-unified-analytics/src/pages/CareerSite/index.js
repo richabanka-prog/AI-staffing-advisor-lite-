@@ -54,6 +54,8 @@ import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 import BreakdownByCampaignWidget from '../../widgets/CareerSite/BreakdownByCampaignWidget';
 import { BREAKDOWN_BY_CAMPAIGN_CONFIG, BREAKDOWN_BY_CAMPAIGN_DATA } from '../../configs/CareerSite/BreakdownByCampaign';
 import { getItemFromLocalStorage } from '../../helpers/commonHelper';
+import { buildPayload, getFiltersForDashboard } from './helpers';
+import { useFetchCampaigns } from '../../api/careerSite';
 
 const CareerSite = ({
   localWidgetFilters,
@@ -70,15 +72,21 @@ const CareerSite = ({
     globalFilters: state.globalFilters,
   })))
 
-  const [selectedDate, setSelectedDate] = useState(null);
+
+  const {
+    data: { data: campaigns } = [],
+    isLoading: isCampaignsLoading
+  } = useFetchCampaigns(buildPayload(getFiltersForDashboard(localWidgetFilters)))
 
   const combinedFilters = useMemo(() => {
-    return {
-      // ...globalFilters,
-      ...localWidgetFilters,
-      lookerAccessToken: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
+    const combined = {
+      ...getFiltersForDashboard(localWidgetFilters),
+      ...(!!campaigns?.length && { campaigns: JSON.stringify(Object.values(campaigns)) })
     }
-  }, [globalFilters, localWidgetFilters])
+    return combined
+  }, [localWidgetFilters, campaigns])
+
+  const [selectedDate, setSelectedDate] = useState(null);
 
   const onDateChange = (date, option) => {
     console.log("in date change", date);
@@ -123,8 +131,6 @@ const CareerSite = ({
     }
   }, [globalFilters]);
 
-  console.log({ selectedDate })
-
   return (
     <CareerSiteContainer>
       <Subheader
@@ -134,59 +140,76 @@ const CareerSite = ({
         datePickerDisabled={isDbLoading}
       />
       <ContentContainer>
-        {/* <div style={{ display: "flex", gap: "1rem" }}>
-          <HorizontalBreakupWidget
-            data={OVERALL_SCORE_DATA}
-            config={OVERALL_SCORE_CONFIG}
-          />
-          <StatListWithIconWidget
-            data={TRAFFIC_DATA}
-            config={TRAFFIC_CONFIG}
-          />
-          <PieChartWithLegendsWidget
-            data={VISITORS_COMING_FROM_DATA}
-            config={VISITORS_COMING_FROM_CONFIG}
-          />
-          <StatListWithIconWidget
-            data={CONVERSION_DATA}
-            config={CONVERSION_CONFIG}
-          />
+        {/* <div style={{ display: "flex", gap: "1rem", height: "38vh" }}>
+          <div style={{ flex: 1 }}>
+            <HorizontalBreakupWidget
+              data={OVERALL_SCORE_DATA}
+              config={OVERALL_SCORE_CONFIG}
+            />
+          </div>
+          <div style={{ flex: 1 }}>
+            <StatListWithIconWidget
+              data={TRAFFIC_DATA}
+              config={TRAFFIC_CONFIG}
+            />
+          </div>
+          <div style={{ flex: 1 }}>
+            <PieChartWithLegendsWidget
+              data={VISITORS_COMING_FROM_DATA}
+              config={VISITORS_COMING_FROM_CONFIG}
+            />
+          </div>
+          <div style={{ flex: 1 }}>
+            <StatListWithIconWidget
+              data={CONVERSION_DATA}
+              config={CONVERSION_CONFIG}
+            />
+          </div>
         </div>
-        <div style={{ display: "flex", gap: "1rem" }}>
+        <div style={{ display: "flex", gap: "1rem", height: "38vh" }}>
           <TrafficAndReachWidget
             data={TRAFFIC_AND_REACH_DATA}
             config={TRAFFIC_AND_REACH_CONFIG}
-          />
-        </div>
-        <div style={{ display: "flex", gap: "1rem" }}>
-          <PieChartWithLegendsWidget
-            data={VISITORS_BY_DATA}
-            config={VISITORS_BY_CONFIG}
-          />
-          <TimeDistributionWidget
-            data={TIME_DISTRIBUTION_DATA}
-            config={TIME_DISTRIBUTION_CONFIG}
-          />
-          <GeographicDistributionWidget
-            data={GEOGRAPHIC_DISTRIBUTION_DATA}
-            config={GEOGRAPHIC_DISTRIBUTION_CONFIG}
+            filters={{
+              visitors: "returning^_users",
+            }}
           />
         </div>
         <div style={{ display: "flex", gap: "1rem", height: "40vh" }}>
-          <div style={{ flex: 2, display: "flex" }}>
+          <div style={{ flex: 1 }}>
+            <PieChartWithLegendsWidget
+              data={VISITORS_BY_DATA}
+              config={VISITORS_BY_CONFIG}
+            />
+          </div>
+          <div style={{ flex: 1 }}>
+            <TimeDistributionWidget
+              data={TIME_DISTRIBUTION_DATA}
+              config={TIME_DISTRIBUTION_CONFIG}
+            />
+          </div>
+          <div style={{ flex: 1 }}>
+            <GeographicDistributionWidget
+              data={GEOGRAPHIC_DISTRIBUTION_DATA}
+              config={GEOGRAPHIC_DISTRIBUTION_CONFIG}
+            />
+          </div>
+        </div>
+        <div style={{ display: "flex", gap: "1rem", height: "38vh" }}>
+          <div style={{ flex: 2 }}>
             <LineChartWithProgressStatsWidget
               data={ENGAGEMENT_SCORE_DATA}
               config={ENGAGEMENT_SCORE_CONFIG}
             />
           </div>
-          <div style={{ flex: 5, display: "flex" }}>
+          <div style={{ flex: 5 }}>
             <ColumnChartWidget
               data={ENGAGEMENT_METRICS_DATA}
               config={ENGAGEMENT_METRICS_CONFIG}
             />
           </div>
         </div>
-        <div style={{ display: "flex", gap: "1rem" }}>
+        <div style={{ display: "flex", gap: "1rem", height: "38vh" }}>
           <div style={{ flex: 2, }}>
             <LineChartWithProgressStatsWidget
               config={CONVERSION_PERCENTAGE_CONFIG}
@@ -200,19 +223,24 @@ const CareerSite = ({
             />
           </div>
         </div>
-        <div style={{ display: "flex", gap: "1rem" }}>
+        <div style={{ display: "flex", gap: "1rem", height: "50vh" }}>
           <BreakdownByCampaignWidget
             config={BREAKDOWN_BY_CAMPAIGN_CONFIG}
             data={BREAKDOWN_BY_CAMPAIGN_DATA}
             filters={{
-              lookerAccessToken: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
+              lookerAccessToken: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+              visitors: "total^_users",
+              campaign: ""
             }}
           />
         </div>
         <div style={{ paddingBottom: "3rem" }}>
           <TableWidget
-            data={[]}
+            data={PAGE_WISE_METRICS_DATA}
             config={PAGE_WISE_METRICS_CONFIG}
+            filters={{
+              "sort": "High visitors"
+            }}
           />
         </div> */}
         {
@@ -225,7 +253,7 @@ const CareerSite = ({
           )
         }
         {
-          !embedUrl && (
+          (!embedUrl || isCampaignsLoading) && (
             <EmptyContainer>
               <Loader size="medium" />
             </EmptyContainer>

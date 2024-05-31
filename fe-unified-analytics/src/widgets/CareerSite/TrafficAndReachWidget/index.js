@@ -30,7 +30,7 @@ const TrafficAndReachWidget = ({
 }) => {
   const [selection, setSelection] = useState(null);
 
-  const stats = getStats(data, config)
+  const stats = getStats(data, config, selection)
 
   const chartOptions = useMemo(() => {
     return constructChart(data, config, selection);
