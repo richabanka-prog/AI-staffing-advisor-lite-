@@ -1,5 +1,11 @@
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
 
+const PAGE_TYPE = {
+  AGENCY_SUMMARY: "AGENCY_SUMMARY",
+  CLIENT_SUMMARY: "CLIENT_SUMMARY",
+  CAMPAIGN_SUMMARY: "CAMPAIGN_SUMMARY",
+  JOB_GROUP_SUMMARY: "JOB_GROUP_SUMMARY",
+};
 export const getAdvancedFiltersFromFilters = (filterId, views) => {
   if (!filterId || !views?.length) return []
   const currentView = views.find(item => item.filterId === filterId)
@@ -12,4 +18,41 @@ export const getAdvancedFiltersFromFilters = (filterId, views) => {
     return advancedFilters
   }
   return []
+}
+
+const getEntityCountPayload = (entityDataObj) => {
+  const nonEmptyEntities = Object.keys(entityDataObj).filter(
+    (entityKey) => entityDataObj[entityKey] !== ""
+  );
+
+  const entityPayload = {
+    filters: nonEmptyEntities.map((entityKey) => ({
+      operator: "IN",
+      field: entityKey,
+      values: entityDataObj[entityKey]?.split(","),
+    })),
+    projectionFields: [],
+  };
+  return entityPayload;
+};
+
+const getPageType = ({ clientId, campaignId, jobGroupId }) => {
+  if (!!jobGroupId) {
+    return PAGE_TYPE.JOB_GROUP_SUMMARY;
+  }
+  if (!!campaignId) {
+    return PAGE_TYPE.CAMPAIGN_SUMMARY;
+  }
+  if (!!clientId) {
+    return PAGE_TYPE.CLIENT_SUMMARY;
+  }
+  return PAGE_TYPE.AGENCY_SUMMARY;
+};
+
+export const buildEntityCountSummaryPayload = (params) => {
+  if (!params) return null
+  const { agencyId, clientId, campaignId, jobgroupId } = params
+  const payload = getEntityCountPayload({ agencyId, clientId, campaignId, jobgroupId });
+  const pageType = getPageType(params);
+  return { payload, pageType }
 }
