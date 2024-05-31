@@ -12,7 +12,7 @@ export const buildPayload = (filters, selectedCountry) => {
     filters: {
       "crm_talent_pool_data.created_date":
         filters["crm_talent_pool_data.created_date"] || "this month",
-      COUNTRY_ID: selectedCountry?.[COUNTRY_ID] || "",
+      [COUNTRY_ID]: selectedCountry?.[COUNTRY_ID] || "",
     },
     sorts: [COUNTRY_ID],
     limit: -1,
@@ -29,6 +29,7 @@ export const fetchCountries = async (filters, config, selectedCountry) => {
     const url = `${config.lookerUrl}/api/4.0/queries/run/json`;
     const response = await fetch(url, {
       method: "POST",
+      mode: "no-cors",
       headers: {
         Authorization: filters["lookerAccessToken"],
         "Access-Control-Allow-Origin": "*",
