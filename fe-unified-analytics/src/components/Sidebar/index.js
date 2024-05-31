@@ -28,8 +28,9 @@ import {
 } from "../../constants/AppRoutes";
 import {
   LOOKER_FILTER_KEYS,
+  PROGRAMMATIC_IDENTIFIERS,
 } from "../../constants/AppConstants";
-import { useGlobalDataStore } from "../../stores/global";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 
 const Sidebar = ({ dashboardList, updateDashboard }) => {
   const location = useLocation();
@@ -40,6 +41,12 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
       showMarketInsights: state.showMarketInsights,
       dashboards: state.dashboards,
       setEmbedUrl: state.setEmbedUrl,
+    }))
+  );
+
+  const { currentProduct } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      currentProduct: state.currentProduct,
     }))
   );
 
@@ -99,7 +106,12 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
               {dashboardList.map((dashboardObj) => (
                 <DashboardDiv
                   selected={dashboardObj.isActive}
-                  onClick={() => handleDashboardUpdate(dashboardObj?.id)}
+                  onClick={() => {
+                    if (currentProduct.productKey !== PROGRAMMATIC_IDENTIFIERS.productKey) {
+                      setEmbedUrl("")
+                    }
+                    handleDashboardUpdate(dashboardObj?.id)
+                  }}
                 >
                   <Icon
                     name={

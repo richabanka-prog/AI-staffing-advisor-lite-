@@ -118,7 +118,7 @@ const BreakdownByCampaignWidget = ({
             >
               <StatWithColumnChartWidget
                 data={trafficData}
-                config={{ ...config.widgetConfigs.traffic, label: trafficFilter.display.toLocaleLowerCase().includes("total") ? trafficFilter.display : `Total ${trafficFilter.display}` }}
+                config={{ ...config.widgetConfigs.traffic, label: trafficFilter?.display?.toLocaleLowerCase()?.includes("total") ? trafficFilter?.display : `Total ${trafficFilter?.display}` }}
               />
             </Section>
             <Section title="Spend & impact">

@@ -161,24 +161,26 @@ function MainApp() {
               ...currentRoute.globalFilters
             ].includes(item) && !!globalFilters[item])
             .reduce((acc, item) => ({ ...acc, [item]: globalFilters[item] }), {})
-          if (location.pathname !== MARKET_INSIGHTS_ROUTE) {
+          if (!location.pathname.includes(PROGRAMMATIC_ROUTE)) {
             params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[currentRoute.dashboardMapIdentifierKey]?.id || ""
           } else {
-            const dbId = decodeURIComponent(location.search
+            const dbId = !!location.search ? decodeURIComponent(location.search
               .slice(1)
               .split("&")
               .map(item => {
                 const [key, value] = item.split("=")
                 return { [key]: value }
               })
-              .reduce((acc, item) => ({ ...acc, [Object.keys(item)[0]]: Object.values(item)[0] }), {})[LOOKER_FILTER_KEYS.DASHBOARD_ID])
-            params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dbId
+              .reduce((acc, item) => ({ ...acc, [Object.keys(item)[0]]: Object.values(item)[0] }), {})[LOOKER_FILTER_KEYS.DASHBOARD_ID]) : ""
+            if (!!dbId) {
+              params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dbId
+            }
           }
           setSearchParams(params)
         }
       }
     }
-  }, [location, products, globalFilters, dashboards, prevLocation, currentProduct])
+  }, [location, products, globalFilters, dashboards, prevLocation, currentProduct, setSearchParams])
 
   useEffect(() => {
     if (!embedUrl) {
@@ -187,9 +189,7 @@ function MainApp() {
           if (EMBED_URL_REFRETCH_ROUTES.includes(location.pathname)) {
             const dashboardId = searchParams.get(LOOKER_FILTER_KEYS.DASHBOARD_ID)
             if (currentProduct.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) {
-              if (location.pathname === MARKET_INSIGHTS_ROUTE) {
-                refetchEmbedUrl({ throwOnError: true, cancelRefetch: true })
-              }
+              refetchEmbedUrl({ throwOnError: true, cancelRefetch: true })
             } else if (dashboards?.[currentProduct.dashboardMapIdentifierKey]?.id === dashboardId) {
               refetchEmbedUrl({ throwOnError: true, cancelRefetch: true })
             }
@@ -258,12 +258,14 @@ function MainApp() {
     if (!dashboards || !views || isFiltersLoading) return
 
     const params = Object.fromEntries([...searchParams]);
+    if (!Object.keys(params).length) return
     console.log("Search params in main app", params)
+
     let dbs = Object.values(dashboards).map(item => item.id)
     if (!!additionalDashboards?.length) {
       dbs.push(...additionalDashboards.map(item => item.id))
     }
-    const isCorrectDbInParams = dbs.includes(decodeURIComponent(params[LOOKER_FILTER_KEYS.DASHBOARD_ID]))
+    const isCorrectDbInParams = dbs.includes(decodeURIComponent(params[LOOKER_FILTER_KEYS.DASHBOARD_ID] || ""))
     if (!isCorrectDbInParams) {
       setSearchParams({
         ...params,
@@ -374,10 +376,14 @@ function MainApp() {
     if (!!isAdditional) {
       Mixpanel.trackEvent("Custom Dashboard Opened", {});
     }
-    navigate({
-      pathname: route,
-      search: params.toString(),
-    });
+    if (currentProduct.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) {
+      setSearchParams(params)
+    } else {
+      navigate({
+        pathname: route,
+        search: "?" + params.toString(),
+      });
+    }
   };
 
   const onAdvancedFilterChange = (advancedFilters, advancedFilterOptions) => {

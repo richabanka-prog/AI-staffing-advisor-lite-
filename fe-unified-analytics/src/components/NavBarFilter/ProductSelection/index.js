@@ -25,7 +25,7 @@ const ProductSelection = () => {
     currentProduct, setCurrentProduct
   } = useGlobalFiltersStore()
 
-  let [searchParams, setSearchParams] = useSearchParams();
+  let [searchParams] = useSearchParams();
   let navigate = useNavigate();
   const [isDropdownOpen, toggleDropdown] = useState(false)
   const dropdownRef = useRef(null)
