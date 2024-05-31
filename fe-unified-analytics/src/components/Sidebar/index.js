@@ -107,10 +107,10 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
                 <DashboardDiv
                   selected={dashboardObj.isActive}
                   onClick={() => {
-                    if (currentProduct.productKey !== PROGRAMMATIC_IDENTIFIERS.productKey) {
+                    if (location.pathname !== PROGRAMMATIC_IDENTIFIERS.route) {
                       setEmbedUrl("")
                     }
-                    handleDashboardUpdate(dashboardObj?.id)
+                    handleDashboardUpdate(dashboardObj?.id, PROGRAMMATIC_IDENTIFIERS.route)
                   }}
                 >
                   <Icon

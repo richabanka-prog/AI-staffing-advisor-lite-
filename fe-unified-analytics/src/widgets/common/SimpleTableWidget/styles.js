@@ -7,6 +7,8 @@ export const SimpleTableWidgetContainer = styled.div`
   flex-direction: column;
   gap: 1.5rem;
   padding: 0.8rem 1rem;
+  height: 100%;
+  overflow: auto;
   flex: 1;
 `;
 export const Header = styled.div`
@@ -17,6 +19,9 @@ export const Header = styled.div`
 export const TableContainer = styled.div`
   background: #ffffff;
   border: 1px solid #e8eaee;
+  flex: 1;
+  height: 100%;
+  overflow: auto;
 `;
 export const RightAlign = styled.div`
   text-align: right;

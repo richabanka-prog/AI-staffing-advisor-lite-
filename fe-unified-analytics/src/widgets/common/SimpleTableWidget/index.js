@@ -62,7 +62,6 @@ const SimpleTableWidget = ({
             <DataTable
               data={data}
               columns={columns}
-              tableContainerStyle={{ maxHeight: "467px" }}
               headerOptionsEnabled={false}
               page={page}
               onPageCountChange={(count) => {

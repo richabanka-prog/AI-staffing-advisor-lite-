@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const TableContainer = styled.div`
-  min-height: 50vh;
+  height: 100%;
   border-collapse: separate;
   border-spacing: 0;
   overflow-x: scroll;

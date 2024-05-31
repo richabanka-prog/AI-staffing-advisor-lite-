@@ -178,21 +178,6 @@ const searchCRM = (hierarchy, filters) => {
             },
           };
         }
-        for (const site of subAccount.sites) {
-          if (!!siteId && site.id !== siteId) continue
-          return {
-            id: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.accountId,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.subAccountId,
-              [LOOKER_FILTER_KEYS.SITE_ID]: site.id,
-            },
-            name: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.accountName,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.subAccountName,
-              [LOOKER_FILTER_KEYS.SITE_ID]: site.name,
-            },
-          };
-        }
       }
     }
   }

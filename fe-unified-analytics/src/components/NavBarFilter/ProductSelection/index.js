@@ -14,11 +14,13 @@ import Icon from '../../common/Icon';
 
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
 import useOnClickOutside from '../../../utils/useOnClickOutside';
+import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
 
 const ProductSelection = () => {
-  const { products, setEmbedUrl } = useGlobalDataStore(useShallow((state) => ({
+  const { products, setEmbedUrl, dashboards } = useGlobalDataStore(useShallow((state) => ({
     products: state.products,
-    setEmbedUrl: state.setEmbedUrl
+    setEmbedUrl: state.setEmbedUrl,
+    dashboards: state.dashboards
   })))
 
   const {
@@ -33,6 +35,7 @@ const ProductSelection = () => {
   const handleProductSelect = (opt) => {
     if (!!opt?.route) {
       const params = Object.fromEntries([...searchParams])
+      params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards[opt.dashboardMapIdentifierKey].id
       setCurrentProduct(opt)
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       setEmbedUrl("")

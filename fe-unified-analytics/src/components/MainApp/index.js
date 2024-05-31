@@ -148,39 +148,35 @@ function MainApp() {
   useEffect(() => {
     if (!!products?.length) {
       const currentRoute = products.find(item => location.pathname.startsWith(item.route))
+      const params = Object.fromEntries([...searchParams]);
       if (!!currentRoute) {
         if (!currentProduct) {
           setCurrentProduct(currentRoute)
           return
         }
-        if (location.pathname !== prevLocation?.pathname) {
-          setCurrentProduct(currentRoute)
-          const params = Object.keys(globalFilters)
-            .filter(item => [
-              ...COMMON_GLOBAL_FILTERS,
-              ...currentRoute.globalFilters
-            ].includes(item) && !!globalFilters[item])
-            .reduce((acc, item) => ({ ...acc, [item]: globalFilters[item] }), {})
-          if (!location.pathname.includes(PROGRAMMATIC_ROUTE)) {
-            params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards?.[currentRoute.dashboardMapIdentifierKey]?.id || ""
-          } else {
-            const dbId = !!location.search ? decodeURIComponent(location.search
-              .slice(1)
-              .split("&")
-              .map(item => {
-                const [key, value] = item.split("=")
-                return { [key]: value }
-              })
-              .reduce((acc, item) => ({ ...acc, [Object.keys(item)[0]]: Object.values(item)[0] }), {})[LOOKER_FILTER_KEYS.DASHBOARD_ID]) : ""
-            if (!!dbId) {
-              params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dbId
-            }
+        setCurrentProduct(currentRoute)
+        if (!Object.keys(params || {})?.length) {
+          if (!!dashboards) {
+            setSearchParams({
+              [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[currentRoute.dashboardMapIdentifierKey]?.id || ""
+            })
           }
-          setSearchParams(params)
+          return
+        }
+
+        if (location.pathname.slice(0, 5) !== prevLocation?.pathname?.slice(0, 5)) {
+          const newParams = {}
+          COMMON_GLOBAL_FILTERS.slice(0, 3).forEach(item => {
+            if (!!params[item]) {
+              newParams[item] = params[item]
+            }
+          })
+          setSearchParams(newParams)
+          return
         }
       }
     }
-  }, [location, products, globalFilters, dashboards, prevLocation, currentProduct, setSearchParams])
+  }, [searchParams, location.pathname, products, globalFilters, dashboards, prevLocation, currentProduct, setSearchParams])
 
   useEffect(() => {
     if (!embedUrl) {
@@ -376,7 +372,7 @@ function MainApp() {
     if (!!isAdditional) {
       Mixpanel.trackEvent("Custom Dashboard Opened", {});
     }
-    if (currentProduct.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) {
+    if (location.pathname === route) {
       setSearchParams(params)
     } else {
       navigate({
