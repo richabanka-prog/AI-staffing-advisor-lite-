@@ -14,7 +14,10 @@ export const Header = styled.div`
   align-items: center;
   justify-content: space-between;
 `;
-export const TableContainer = styled.div``;
+export const TableContainer = styled.div`
+  background: #ffffff;
+  border: 1px solid #e8eaee;
+`;
 export const RightAlign = styled.div`
   text-align: right;
   flex: 1;

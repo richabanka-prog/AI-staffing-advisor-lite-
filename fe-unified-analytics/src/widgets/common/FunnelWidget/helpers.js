@@ -118,6 +118,7 @@ export const constructFunnelChart = (data) => {
     chart: {
       height: 230,
       margin: 0,
+      width: window.innerWidth * 0.97
     },
     title: {
       text: "",

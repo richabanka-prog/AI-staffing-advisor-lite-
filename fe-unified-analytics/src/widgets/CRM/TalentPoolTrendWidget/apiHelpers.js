@@ -31,6 +31,7 @@ export const fetchCountries = async (filters, config, selectedCountry) => {
       method: "POST",
       headers: {
         Authorization: filters["lookerAccessToken"],
+        "Access-Control-Allow-Origin": "*",
       },
       body: JSON.stringify(payload),
     });

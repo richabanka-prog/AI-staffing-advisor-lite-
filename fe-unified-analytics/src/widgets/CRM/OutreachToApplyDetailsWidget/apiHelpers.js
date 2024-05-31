@@ -32,6 +32,7 @@ export const fetchCampaigns = async (filters, config) => {
       method: "POST",
       headers: {
         Authorization: filters["lookerAccessToken"],
+        "Access-Control-Allow-Origin": "*",
       },
       body: JSON.stringify(payload),
     });

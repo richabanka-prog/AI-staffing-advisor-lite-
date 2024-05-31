@@ -9,10 +9,11 @@ export const OUTREACH_TO_APPLY_CONFIG = {
   renderedKey: "rendered",
   campaignsCountTargetKey: "crm_engagement_rate.campaigns_count",
   campaignsCountValueKey: "value",
-  campaignUpdateFilter: "outreach_campaign",
+  campaignUpdateFilter: "crm_engagement_rate.campaign",
   dynamicOptionSelection: true,
   isTriggerLocalFilterRequired: true,
-  filterTargetKey1: "crm_engagement_rate.campaign",
+  lookerUrl: "https://looker.analytics.joveo.com",
+  filterTargetKey1: "campaign",
   filterTargets: [
     {
       name: "date",
@@ -25,7 +26,7 @@ export const OUTREACH_TO_APPLY_CONFIG = {
       value: "value",
     },
     {
-      name: "crm_engagement_rate.campaign",
+      name: "campaign",
       target: "crm_engagement_rate.campaign",
       value: "value",
     },

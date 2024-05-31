@@ -24,7 +24,11 @@ export const parseData = (data, config, filter) => {
     }));
   }
 
-  if (!!Object.keys(filter)?.length && !!config?.isTriggerLocalFilterRequired) {
+  if (
+    !!filter &&
+    !!Object.keys(filter)?.length &&
+    !!config?.isTriggerLocalFilterRequired
+  ) {
     return data.map((item, index) => ({
       name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
       value: item?.[config?.valueTargetKey]?.[config?.valueValueKey],
