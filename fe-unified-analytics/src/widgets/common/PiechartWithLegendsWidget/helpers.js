@@ -25,9 +25,10 @@ export const parseData = (data, config, filter) => {
   }
 
   if (
-    !!filter &&
-    !!Object.keys(filter)?.length &&
-    !!config?.isTriggerLocalFilterRequired
+    (!!filter &&
+      !!Object.keys(filter)?.length &&
+      !!config?.isTriggerLocalFilterRequired) ||
+    !filter
   ) {
     return data.map((item, index) => ({
       name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],

@@ -11,7 +11,8 @@ export const VISITORS_COMING_FROM_CONFIG = {
     "#59CEE0",
     "#ED8C8C",
     "#A7A7A7"
-  ]
+  ],
+  "isTriggerLocalFilterRequired": false
 }
 
 export const VISITORS_COMING_FROM_DATA = [
@@ -20,11 +21,11 @@ export const VISITORS_COMING_FROM_DATA = [
       "value": "CRM"
     },
     "career_site_events.percent_total_visitors": {
-      "value": 0.10566939263070844,
-      "rendered": "0%"
+      "value": 0.5870755750273823,
+      "rendered": "1%"
     },
     "career_site_events.total_users": {
-      "value": 23
+      "value": 134
     }
   },
   {
@@ -32,12 +33,12 @@ export const VISITORS_COMING_FROM_DATA = [
       "value": "ORGANIC"
     },
     "career_site_events.percent_total_visitors": {
-      "value": 80.80033079114214,
-      "rendered": "81%"
+      "value": 85.6736035049288,
+      "rendered": "86%"
     },
     "career_site_events.total_users": {
-      "value": 17587,
-      "rendered": "17,587"
+      "value": 19555,
+      "rendered": "19,555"
     }
   },
   {
@@ -45,24 +46,12 @@ export const VISITORS_COMING_FROM_DATA = [
       "value": "Others"
     },
     "career_site_events.percent_total_visitors": {
-      "value": 19.011302030690068,
-      "rendered": "19%"
+      "value": 13.739320920043813,
+      "rendered": "14%"
     },
     "career_site_events.total_users": {
-      "value": 4138,
-      "rendered": "4,138"
-    }
-  },
-  {
-    "career_site_events.event_source": {
-      "value": "PROGRAMMATIC"
-    },
-    "career_site_events.percent_total_visitors": {
-      "value": 0.08269778553707617,
-      "rendered": "0%"
-    },
-    "career_site_events.total_users": {
-      "value": 18
+      "value": 3136,
+      "rendered": "3,136"
     }
   }
 ]

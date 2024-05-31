@@ -3,11 +3,11 @@ export const TRAFFIC_CONFIG = {
   "title": "Traffic",
   "singleRecord": true,
   "recordPosition": "last",
-  descriptionSuffix: " from previous period",
-  iconHeight: 24,
-  iconWidth: 24,
-  isDiffIconRequired: true,
-  descriptionDefaultText: "No change from previous perid",
+  "descriptionSuffix": " from previous period",
+  "iconHeight": 24,
+  "iconWidth": 24,
+  "isDiffIconRequired": true,
+  "descriptionDefaultText": "No change from previous period",
   "dataConfig": [
     {
       "title": "Unique visitors",
@@ -18,15 +18,15 @@ export const TRAFFIC_CONFIG = {
     },
     {
       "title": "Session duration",
-      "icon": "demand",
+      "icon": "postingDuration",
       "countTargetKey": "career_site_events.average_session_duration",
-      "countValueKey": "rendered",
+      "countValueKey": "rendered"
     },
     {
       "title": "Bounce rate",
-      "icon": "demand",
+      "icon": "bounce",
       "countTargetKey": "bounce_rate",
-      "countValueKey": "rendered",
+      "countValueKey": "rendered"
     }
   ],
   "orientation": "vertical"
