@@ -1,12 +1,19 @@
+const ALL_CAMPAIGNS = { display: "All campaigns", key: "all" }
+
+
 export const parseCampaigns = (campaignStr) => {
   try {
     const campaignArr = JSON.parse(campaignStr)
-    if (!campaignArr || !campaignArr?.length === 0) return []
-    return campaignArr.map(item => ({
-      display: item
-    }))
+    if (!campaignArr || !campaignArr?.length === 0) return [ALL_CAMPAIGNS]
+    return [
+      ALL_CAMPAIGNS,
+      ...campaignArr.map(item => ({
+        display: Object.values(item)[0],
+        key: Object.values(item)[0]
+      }))
+    ]
   } catch (e) {
-    return []
+    return [ALL_CAMPAIGNS]
   }
 }
 

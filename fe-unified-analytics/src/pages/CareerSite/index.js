@@ -72,16 +72,15 @@ const CareerSite = ({
     globalFilters: state.globalFilters,
   })))
 
-
   const {
-    data: { data: campaigns } = [],
+    data: { data: campaigns = [] } = [],
     isLoading: isCampaignsLoading
   } = useFetchCampaigns(buildPayload(getFiltersForDashboard(localWidgetFilters)))
 
   const combinedFilters = useMemo(() => {
     const combined = {
       ...getFiltersForDashboard(localWidgetFilters),
-      ...(!!campaigns?.length && { campaigns: JSON.stringify(Object.values(campaigns)) })
+      ...(!!campaigns?.length && { campaigns: JSON.stringify(campaigns) })
     }
     return combined
   }, [localWidgetFilters, campaigns])
@@ -228,9 +227,9 @@ const CareerSite = ({
             config={BREAKDOWN_BY_CAMPAIGN_CONFIG}
             data={BREAKDOWN_BY_CAMPAIGN_DATA}
             filters={{
-              lookerAccessToken: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
               visitors: "total^_users",
-              campaign: ""
+              campaigns: JSON.stringify(campaigns),
+              campaign: "test-campaign"
             }}
           />
         </div>
@@ -244,7 +243,7 @@ const CareerSite = ({
           />
         </div> */}
         {
-          !!embedUrl && (
+          (!!embedUrl && !isCampaignsLoading) && (
             <EmbeddedDashboard
               embedURL={embedUrl}
               lookerFilter={globalFilters}
