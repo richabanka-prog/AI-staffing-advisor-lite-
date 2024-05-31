@@ -29,7 +29,6 @@ export const fetchCountries = async (filters, config, selectedCountry) => {
     const url = `${config.lookerUrl}/api/4.0/queries/run/json`;
     const response = await fetch(url, {
       method: "POST",
-      mode: "no-cors",
       headers: {
         Authorization: filters["lookerAccessToken"],
         "Access-Control-Allow-Origin": "*",
