@@ -1,8 +1,9 @@
 import { useMutation, useQuery } from 'react-query';
 
 import { getLookerData, getCIFFields, getReportsQuery } from '../services/apis';
-import { LOOKER_FILTER_KEYS } from "../constants/AppConstants"
+import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY, LOOKER_FILTER_KEYS } from "../constants/AppConstants"
 import { withTracing } from '../utils/helpers';
+import { getItemFromLocalStorage } from '../helpers/commonHelper';
 
 export const useFetchCampaignPerformanceData = (payload, filters) => {
   return useQuery(
@@ -13,7 +14,7 @@ export const useFetchCampaignPerformanceData = (payload, filters) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!filters && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+      enabled: !!filters && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
     },
   );
 }
@@ -29,7 +30,7 @@ export const useFetchJobPerformanceData = (payload, filters) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: enabled && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+      enabled: enabled && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
     },
   );
 }
@@ -43,7 +44,7 @@ export const useFetchCampaignPerformanceMetrics = (payload, filters) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!filters && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+      enabled: !!filters && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
     },
   );
 }
@@ -58,7 +59,7 @@ export const useFetchJobPerformanceMetrics = (payload, filters) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: enabled && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+      enabled: enabled && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
     }
   );
 }
@@ -71,7 +72,7 @@ export const useFetchCIFFields = (clientId) => useQuery(
   {
     staleTime: Infinity,
     retry: 1,
-    enabled: !!clientId && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+    enabled: !!clientId && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
   },
 );
 
@@ -86,7 +87,7 @@ export const useFetchJobSponsorshipData = (payload, filters) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: enabled && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+      enabled: enabled && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
     },
   );
 }
@@ -102,7 +103,7 @@ export const useFetchExpansionsData = (payload, filters) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: enabled && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+      enabled: enabled && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
     },
   );
 }
@@ -118,7 +119,7 @@ export const useFetchEventReportData = (payload, filters) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: enabled && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+      enabled: enabled && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
     },
   );
 }
@@ -133,7 +134,7 @@ export const useFetchExpansionsMetrics = (payload, filters) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: enabled && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+      enabled: enabled && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
     }
   );
 }
@@ -149,7 +150,7 @@ export const useFetchTotalStatsData = (payload, filters) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: enabled && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+      enabled: enabled && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
     },
   );
 }
@@ -164,7 +165,7 @@ export const useFetchTotalStatsMetrics = (payload, filters) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: enabled && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+      enabled: enabled && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
     }
   );
 }
@@ -179,7 +180,7 @@ export const useFetchUtmTags = (payload, filters) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: enabled && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+      enabled: enabled && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
     }
   );
 }
