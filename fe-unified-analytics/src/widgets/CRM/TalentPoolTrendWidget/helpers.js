@@ -1,26 +1,17 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { differenceInDays } from "date-fns";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import { getFormattedDate } from "../../../utils/helpers";
-import { DATE_OPTIONS, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
-export const getDayDifference = (dateFilter) => {
-  let dateFilterStr = "";
-  if (dateFilter.includes("this month")) {
-    const option = DATE_OPTIONS.find((item) => item.key === "this month");
-    dateFilterStr = option.getDateFilterString();
-  } else {
-    dateFilterStr = dateFilter;
-  }
-  const [d1, d2] = dateFilterStr.split(" to ");
-  const date1 = new Date(d1.split(" ")[0]);
-  const date2 = new Date(d2.split(" ")[0]);
-  const diff = differenceInDays(date2, date1) + 1;
-  return diff;
+const ALL_LOCATIONS = {
+  display: "All Locations",
+  key: "",
 };
+
+export const COUNTRY_ID = "crm_talent_pool_data.country";
 
 const getDateList = (data, dateKey) =>
   data.map((trendAnalysisObj) => trendAnalysisObj[dateKey].value);
@@ -161,4 +152,20 @@ export const constructChart = ({
       enabled: false,
     },
   };
+};
+
+export const parseLocations = (locationStr) => {
+  try {
+    const locationArr = JSON.parse(locationStr);
+    if (!locationArr || !locationArr?.length === 0) return [ALL_LOCATIONS];
+    return [
+      ALL_LOCATIONS,
+      ...locationArr.map((item) => ({
+        display: Object.values(item)[0],
+        key: Object.values(item)[0],
+      })),
+    ];
+  } catch (e) {
+    return [ALL_LOCATIONS];
+  }
 };

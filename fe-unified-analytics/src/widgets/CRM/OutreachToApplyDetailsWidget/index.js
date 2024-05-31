@@ -22,9 +22,14 @@ import Dropdown from "../../../components/common/Dropdown";
 import ProgressBar from "../../../components/common/ProgressBar";
 import Title from "../../../components/common/Title";
 import Icon from "../../../components/common/Icon";
-import { CAMPAIGN_ID, CAMPAIGN_NAME, parseData } from "./helpers";
-import { fetchCampaigns } from "./apiHelpers";
+import { parseCampaigns, parseData } from "./helpers";
 import EmptyText from "../../../components/common/EmptyText";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+
+const DROPDOWN_BUTTON_STYLE = {
+  width: "100%",
+  marginTop: "1rem",
+};
 
 const OutreachToApplyDetailsWidget = ({
   data,
@@ -37,15 +42,12 @@ const OutreachToApplyDetailsWidget = ({
 
   const [campaignList, setCampaignList] = useState([]);
 
-  useEffect(() => {
-    const fetchCampaignsData = async () => {
-      const campaigns = await fetchCampaigns(filters, config);
-      setCampaignList(campaigns);
-    };
-    if (!campaignList?.length && !!Object.keys(filters)?.length) {
-      fetchCampaignsData(filters);
-    }
-  }, [campaignList, filters, config]);
+  const CUSTOM_OPTIONS_CONTAINER_STYLE = {
+    ...(uiConfig &&
+      uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
+        width: "100%",
+      }),
+  };
 
   useEffect(() => {
     if (!!campaignList?.length) {
@@ -75,6 +77,12 @@ const OutreachToApplyDetailsWidget = ({
   };
 
   useEffect(() => {
+    if (!!filters?.campaigns) {
+      setCampaignList(parseCampaigns(filters.campaigns));
+    }
+  }, [filters.campaigns]);
+
+  useEffect(() => {
     if (!!campaignList?.length && !config?.isTriggerLocalFilterRequired) {
       setSelectedCampaign((sel) => sel || campaignList?.[0]);
     }
@@ -87,15 +95,11 @@ const OutreachToApplyDetailsWidget = ({
       !!campaignList
     ) {
       const selectedFilterTarget = campaignList?.find(
-        (obj) => obj?.[CAMPAIGN_ID] === filters?.[config?.filterTargetKey1]
+        (obj) => obj?.key === filters?.[config?.filterTargetKey1]
       );
       setSelectedCampaign(selectedFilterTarget);
     }
-  }, [
-    filters?.[config?.filterTargetKey1],
-    campaignList,
-    config?.isTriggerLocalFilterRequired,
-  ]);
+  }, [filters, campaignList, config]);
 
   return (
     <OutreachToApplyDetailsWidgetContainer>
@@ -104,11 +108,19 @@ const OutreachToApplyDetailsWidget = ({
         {!!config?.dynamicOptionSelection && !!campaignList?.length && (
           <Dropdown
             options={campaignList}
-            idKey={CAMPAIGN_ID}
-            valueKey={CAMPAIGN_NAME}
+            idKey={"key"}
+            valueKey={"display"}
             selected={selectedCampaign}
             onChange={handleCampaignUpdate}
-            customOptionsContainerStyle={{ width: "100%" }}
+            dropdownButtonStyle={
+              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                ? DROPDOWN_BUTTON_STYLE
+                : {}
+            }
+            customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+            style={
+              uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? { zIndex: 3 } : {}
+            }
           />
         )}
       </Header>

@@ -1,12 +1,12 @@
-// import { useQuery } from "react-query";
-// import { getLookerData } from "../../../services/apis";
-import {
-  convertNegativePercentageToPositive,
-  withTracing,
-} from "../../../utils/helpers";
+import { convertNegativePercentageToPositive } from "../../../utils/helpers";
 
 export const CAMPAIGN_ID = "crm_engagement_rate.campaign_id";
 export const CAMPAIGN_NAME = "crm_engagement_rate.campaign";
+
+const ALL_CAMPAIGNS = {
+  display: "All Campaigns",
+  key: "-NULL",
+};
 
 const getDiffFromLastMonth = (item, dataToParse, config) => {
   const diffFromLastMonth =
@@ -61,4 +61,20 @@ export const parseData = (data, config) => {
     smsValue:
       dataToParse?.[item.smsCountTargetKey]?.[item.smsCountValueKey] || 0,
   }));
+};
+
+export const parseCampaigns = (campaignStr) => {
+  try {
+    const campaignArr = JSON.parse(campaignStr);
+    if (!campaignArr || !campaignArr?.length === 0) return [ALL_CAMPAIGNS];
+    return [
+      ALL_CAMPAIGNS,
+      ...campaignArr.map((item) => ({
+        display: item[CAMPAIGN_NAME],
+        key: item[CAMPAIGN_ID],
+      })),
+    ];
+  } catch (e) {
+    return [ALL_CAMPAIGNS];
+  }
 };

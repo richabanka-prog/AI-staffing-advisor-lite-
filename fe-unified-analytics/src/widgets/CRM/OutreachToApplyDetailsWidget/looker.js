@@ -62,19 +62,19 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.log("data outreact to apply details widget >>>>>>", data);
+    console.log("data outreach to apply details widget >>>>>>", data);
 
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log("configs outreact to apply details widget", configs);
+    console.log("configs outreach to apply details widget", configs);
 
-    console.log("queryResponse outreact to apply details widget", queryResponse);
+    console.log("queryResponse outreach to apply details widget", queryResponse);
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in outreact to apply details widget", uiConfig);
+    console.log("uiConfig in outreach to apply details widget", uiConfig);
 
     const targetKeys = configs?.filterTargets || []
     console.log("filter targets in performance metrics", targetKeys)
@@ -84,7 +84,7 @@ looker.plugins.visualizations.add({
       filters[item.name] = queryResponse.applied_filters[item.target]?.[item.value]
     })
 
-    console.log("filters in outreact to apply details widget", filters)
+    console.log("filters in outreach to apply details widget", filters)
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

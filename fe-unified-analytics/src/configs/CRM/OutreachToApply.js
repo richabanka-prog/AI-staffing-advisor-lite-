@@ -12,7 +12,6 @@ export const OUTREACH_TO_APPLY_CONFIG = {
   campaignUpdateFilter: "crm_engagement_rate.campaign",
   dynamicOptionSelection: true,
   isTriggerLocalFilterRequired: true,
-  lookerUrl: "https://looker.analytics.joveo.com",
   filterTargetKey1: "campaign",
   filterTargets: [
     {
@@ -21,8 +20,8 @@ export const OUTREACH_TO_APPLY_CONFIG = {
       value: "value",
     },
     {
-      name: "lookerAccessToken",
-      target: "crm_engagement_rate.access_token",
+      name: "campaigns",
+      target: "crm_engagement_rate.campaigns",
       value: "value",
     },
     {

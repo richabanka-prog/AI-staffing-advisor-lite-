@@ -6,7 +6,7 @@ import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import EmptyText from "../../../components/common/EmptyText";
 
-import { constructChart } from "./helpers";
+import { constructChart, parseLocations } from "./helpers";
 import {
   TalentPoolTrendWidgetContainer,
   EmptyContainer,
@@ -19,7 +19,6 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-import { COUNTRY_ID, fetchCountries } from "./apiHelpers";
 
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
@@ -37,17 +36,7 @@ const TalentPoolTrendWidget = ({
 
   const [selectedCountry, setSelectedCountry] = useState(null);
 
-  const [countryList, setCountryList] = useState([]);
-
-  useEffect(() => {
-    const fetchCountriesData = async () => {
-      const countries = await fetchCountries(filters, config, selectedCountry);
-      setCountryList(countries);
-    };
-    if (!countryList?.length && !!Object.keys(filters)?.length) {
-      fetchCountriesData(filters);
-    }
-  }, [countryList, filters, config]);
+  const [countryList, setCountryList] = useState(null);
 
   const CUSTOM_OPTIONS_CONTAINER_STYLE = {
     ...(uiConfig &&
@@ -58,7 +47,7 @@ const TalentPoolTrendWidget = ({
 
   const onMetricChange = (option) => {
     setSelectedMetric(option);
-    onTrackMixPanelEvent("Talent pool trend metric  Selected", {
+    onTrackMixPanelEvent("Talent pool trend metric Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Option Selected": option[config?.optionIdKey],
     });
@@ -75,13 +64,13 @@ const TalentPoolTrendWidget = ({
     setSelectedCountry(option);
     onTrackMixPanelEvent("Talent pool trend country  Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Option Selected": option[COUNTRY_ID],
+      "Option Selected": option?.key,
     });
 
     if (!!onTriggerLocalFilter && !!config?.isTriggerLocalFilterRequired) {
       onTriggerLocalFilter({
         field: config?.locationUpdateFilter,
-        value: option[COUNTRY_ID],
+        value: option?.key,
       });
     }
   };
@@ -93,13 +82,19 @@ const TalentPoolTrendWidget = ({
         config,
         uiConfig,
         selectedMetricLabel: selectedMetric?.[config?.optionValueKey] || "All",
-        selectedCountryLabel: selectedCountry?.[COUNTRY_ID] || "All",
+        selectedCountryLabel: selectedCountry?.key || "All",
       });
       return options;
     }
 
     return null;
   }, [data, config, uiConfig, selectedMetric, selectedCountry]);
+
+  useEffect(() => {
+    if (!!filters?.locations) {
+      setCountryList(parseLocations(filters.locations));
+    }
+  }, [filters.locations]);
 
   useEffect(() => {
     if (!!config?.options?.length && !config?.isTriggerLocalFilterRequired) {
@@ -125,11 +120,7 @@ const TalentPoolTrendWidget = ({
       );
       setSelectedMetric(selectedFilterTarget);
     }
-  }, [
-    filters?.[config?.filterTargetKey1],
-    config?.options,
-    config?.isTriggerLocalFilterRequired,
-  ]);
+  }, [filters, config]);
 
   useEffect(() => {
     if (
@@ -138,15 +129,11 @@ const TalentPoolTrendWidget = ({
       !!countryList
     ) {
       const selectedFilterTarget = countryList?.find(
-        (obj) => obj?.[COUNTRY_ID] === filters?.[config?.filterTargetKey2]
+        (obj) => obj?.key === filters?.[config?.filterTargetKey2]
       );
       setSelectedCountry(selectedFilterTarget);
     }
-  }, [
-    filters?.[config?.filterTargetKey2],
-    countryList,
-    config?.isTriggerLocalFilterRequired,
-  ]);
+  }, [filters, config, countryList]);
 
   return (
     <TalentPoolTrendWidgetContainer>
@@ -177,8 +164,8 @@ const TalentPoolTrendWidget = ({
             {config?.dynamicDropdownOptions && !!chartOptions && (
               <Dropdown
                 options={countryList}
-                idKey={COUNTRY_ID}
-                valueKey={COUNTRY_ID}
+                idKey={"key"}
+                valueKey={"display"}
                 selected={selectedCountry}
                 onChange={onCountryChange}
                 placeholder="Please select country"

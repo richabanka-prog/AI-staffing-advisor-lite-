@@ -11,7 +11,6 @@ export const TALENT_POOL_TREND_CONFIG = {
   isTriggerLocalFilterRequired: true,
   optionSelection: true,
   optionValueKey: "label",
-  lookerUrl: "https://looker.analytics.joveo.com",
   optionIdKey: "key",
   filterTargetKey1: "breakdownBy",
   filterTargetKey2: "country",
@@ -22,8 +21,8 @@ export const TALENT_POOL_TREND_CONFIG = {
       value: "value",
     },
     {
-      name: "lookerAccessToken",
-      target: "crm_talent_pool_data.access_token",
+      name: "locations",
+      target: "crm_talent_pool_data.locations",
       value: "value",
     },
     {

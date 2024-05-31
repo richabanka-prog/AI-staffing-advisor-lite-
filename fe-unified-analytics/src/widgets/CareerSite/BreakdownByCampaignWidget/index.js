@@ -47,7 +47,7 @@ const BreakdownByCampaignWidget = ({
     if (onTriggerLocalFilter) {
       onTriggerLocalFilter({
         field: config?.campaignUpdateFilterKey,
-        value: option.key,
+        value: option.key === 'all' ? '' : option.key,
       });
     }
   }

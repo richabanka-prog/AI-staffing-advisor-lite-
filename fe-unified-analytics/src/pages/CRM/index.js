@@ -9,16 +9,35 @@ import Loader from "../../components/common/Loader";
 
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import { getItemFromLocalStorage } from "../../helpers/commonHelper";
-import { LOOKER_ACCESS_TOKEN_LS_KEY } from "../../constants/AppConstants";
+import { useFetchCampaigns, useFetchLocations } from "../../api/crm";
+import {
+  buildCampaignListPayload,
+  buildCountryListPayload,
+  getFiltersForDashboard,
+} from "./apiHelpers";
 
 const CRM = ({ viewMode, localWidgetFilters }) => {
   const [isDbLoading, toggleDbLoad] = useState(false);
 
+  const { data: { data: campaigns } = [], isLoading: isCampaignsLoading } =
+    useFetchCampaigns(
+      buildCampaignListPayload(getFiltersForDashboard(localWidgetFilters))
+    );
+
+  const { data: { data: locations } = [], isLoading: isLocationsLoading } =
+    useFetchLocations(
+      buildCountryListPayload(getFiltersForDashboard(localWidgetFilters))
+    );
+
   const combinedFilters = useMemo(() => {
     return {
       ...localWidgetFilters,
-      lookerAccessToken: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+      ...(!!campaigns?.length && {
+        campaigns: JSON.stringify(Object.values(campaigns)),
+      }),
+      ...(!!locations?.length && {
+        locations: JSON.stringify(Object.values(locations)),
+      }),
     };
   }, [localWidgetFilters]);
 
