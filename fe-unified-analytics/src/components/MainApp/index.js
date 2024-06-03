@@ -51,7 +51,7 @@ import { useFetchFilters } from "../../api/filters";
 import { filterApiUtil } from "../NavBar/helpers";
 import { getAdvancedFiltersFromFilters } from "../../pages/Programmatic/helpers";
 import { toFilterExpression } from "../../utils/helpers"
-import { CAREER_SITE_ROUTE, CRM_ROUTE, EMBED_URL_REFRETCH_ROUTES, ERROR_ROUTE, MARKET_INSIGHTS_ROUTE, NOT_FOUND_ROUTE, PROGRAMMATIC_ROUTE, SCHEDULES_ROUTE, UNIFIED_VIEW_ROUTE } from "../../constants/AppRoutes";
+import { CAREER_SITE_ROUTE, CRM_ROUTE, EMBED_URL_REFRETCH_ROUTES, ERROR_ROUTE, MARKET_INSIGHTS_ROUTE, MARKET_INSIGHTS_ROUTE_IDENTIFIER, NOT_FOUND_ROUTE, PROGRAMMATIC_ROUTE, SCHEDULES_ROUTE, UNIFIED_VIEW_ROUTE } from "../../constants/AppRoutes";
 import MarketInsights from "../../pages/MarketInsights";
 import CareerSite from "../../pages/CareerSite";
 import CRM from "../../pages/CRM";
@@ -470,6 +470,7 @@ function MainApp() {
               onAdvancedFilterChange={onAdvancedFilterChange}
             />}
             />
+            <Route path={`/${MARKET_INSIGHTS_ROUTE_IDENTIFIER}`} exact element={<Navigate to={MARKET_INSIGHTS_ROUTE} />} />
             <Route path="/" element={<Navigate to={PROGRAMMATIC_ROUTE} />} />
           </Routes>
           {
