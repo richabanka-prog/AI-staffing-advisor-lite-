@@ -5,6 +5,8 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
+const TICK_INTERVAL_PER_DAY = 24 * 3600 * 1000
+
 const formatDate = (timestamp) => {
   const date = new Date(timestamp);
   const day = date.getUTCDate();
@@ -69,6 +71,7 @@ export const constructChart = (data, config, filter) => {
       {
         type: "datetime",
         tickLength: 0.8,
+        tickInterval: TICK_INTERVAL_PER_DAY,
         labels: {
           formatter: function () {
             const d = new Date(this.value);

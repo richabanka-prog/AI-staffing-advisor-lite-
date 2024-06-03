@@ -167,7 +167,7 @@ const NavbarFilterDropdown = ({
             <FilterContentContainer>
               <FiltersContainer>
                 {
-                  metadata?.map(item => (
+                  metadata?.map((item, index) => (
                     <FilterSelection
                       key={item.title}
                       title={item.title}
@@ -175,7 +175,7 @@ const NavbarFilterDropdown = ({
                       options={item.options}
                       selected={item.selected}
                       currentLevel={currentLevel}
-                      expandable={item.title !== DROPDOWN_ENTITY.JOB_GROUP}
+                      expandable={index !== (metadata.length - 1)}
                       onSelect={item.onSelect}
                     />
                   ))

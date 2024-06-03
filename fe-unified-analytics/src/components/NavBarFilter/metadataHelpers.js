@@ -193,7 +193,6 @@ const getCareerSiteMetadata = ({
 const getCRMMetadata = ({
   accountOptions,
   subAccountOptions,
-  siteOptions,
   setNavFilters,
   setSearchValue,
   setCurrentEntity,
@@ -290,7 +289,6 @@ export const getProductMetadata = ({
       return getCRMMetadata({
         accountOptions,
         subAccountOptions,
-        siteOptions,
         setNavFilters,
         setSearchValue,
         setCurrentEntity,

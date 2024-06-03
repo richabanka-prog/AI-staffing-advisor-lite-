@@ -19,6 +19,7 @@ export const ContentContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   flex: 1;
+  height: 100%;
 `;
 export const LabelText = styled.p`
   color: #374151;
@@ -26,13 +27,15 @@ export const LabelText = styled.p`
   font-weight: 400;
 `;
 export const ChartContainer = styled.div`
+  height: 50%;
   border-radius: 0.5rem;
   border: 1px solid #EDF2F7;
 `
 export const ChartScoreContainer = styled.div`
   display: flex;
   flex-direction: column;
-  padding: 3rem 0 0 3rem;
+  padding-left: 2rem;
+  padding-top: 1rem;
 `;
 export const ScoreText = styled.h3`
   color: #374151;
@@ -40,7 +43,8 @@ export const ScoreText = styled.h3`
   font-size: 1.5rem;
 `
 export const ProgressBarContainer = styled.div`
-  height: 10rem;
+  padding: 1rem 1rem 1rem 0;
+  height: 40%;
   overflow-y: scroll;
 `
 export const EmptyContainer = styled.div`

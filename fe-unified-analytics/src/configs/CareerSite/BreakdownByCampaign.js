@@ -10,62 +10,70 @@ export const BREAKDOWN_BY_CAMPAIGN_CONFIG = {
   "sourceCountValueKey": "value",
   "userCountTargetKey": "career_site_events.users",
   "userCountValueKey": "value",
-  campaignUpdateFilterKey: "career_site_events.utm_campaign",
-  visitorsUpdateFilterKey: "career_site_events.users_param",
-  filterTargets: [
+
+  "campaignUpdateFilterKey": "career_site_events.utm_campaign",
+  "visitorsUpdateFilterKey": "career_site_events.users_param",
+  "filterTargets": [
     {
-      name: "campaign",
-      target: "career_site_events.utm_campaign",
-      value: "value"
+      "name": "campaign",
+      "target": "career_site_events.utm_campaign",
+      "value": "value"
     },
     {
-      name: "visitors",
-      target: "career_site_events.users_param",
-      value: "value"
+      "name": "visitors",
+      "target": "career_site_events.users_param",
+      "value": "value"
     },
     {
-      name: "campaigns",
-      target: "career_site_events.campaigns",
-      value: "value"
-    },
+      "name": "campaigns",
+      "target": "career_site_events.campaigns",
+      "value": "value"
+    }
   ],
-  trafficOptions: [
+  "trafficOptions": [
     {
-      key: "unique^_users",
-      display: "Unique visitors"
+      "key": "unique^_users",
+      "display": "Unique visitors"
     },
     {
-      key: "total^_users",
-      display: "Total visitors"
+      "key": "total^_users",
+      "display": "Total visitors"
     },
     {
-      key: "new^_users",
-      display: "New visitors"
+      "key": "new^_users",
+      "display": "New visitors"
     },
     {
-      key: "returning^_users",
-      display: "Returning visitors"
-    },
+      "key": "returning^_users",
+      "display": "Returning visitors"
+    }
   ],
   "widgetConfigs": {
     "traffic": {
       "showTitle": false,
       "optionSelection": false,
       "label": "Total unique users",
-      "statTargetKey": "all_users_info.all_users",
+      "singleRecord": true,
+      "recordPosition": "first",
+      "statTargetKey": "career_site_events.all_users",
       "statValueKey": "value",
-      "diffTargetKey": "all_users_info.users_diff",
+      "diffTargetKey": "career_site_events.users_diff",
       "diffValueKey": "value",
       "yAxisTargetKey": "career_site_events.users",
       "yAxisValueKey": "value",
       "xAxisTargetKey": "career_site_events.event_date",
       "xAxisValueKey": "value",
-      "lineChartColor": "#5C6BC0"
+      "lineChartColor": "#5C6BC0",
+      "descriptionSuffix": " from previous period",
+      "iconHeight": 24,
+      "iconWidth": 24,
+      "isDiffIconRequired": true,
+      "descriptionDefaultText": "No change from previous period",
     },
     "spendAndImpact": {
       "showTitle": false,
       "optionSelection": false,
-      "spendTargetKey": "engagement_conversion_events.spend",
+      "spendTargetKey": "employer_branding_budget.total_value",
       "spendValueKey": "value",
       "applicationsTargetKey": "engagement_conversion_events.applications_impacted",
       "applicationsValueKey": "value",
@@ -93,790 +101,200 @@ export const BREAKDOWN_BY_CAMPAIGN_CONFIG = {
 export const BREAKDOWN_BY_CAMPAIGN_DATA = [
   {
     "career_site_events.event_date": {
-      "value": "2024-05-07"
+      "value": "2024-06-01"
+    },
+    "employer_branding_budget.currency": {
+      "value": "£"
     },
     "career_site_events.utm_source": {
       "value": "Others"
     },
     "career_site_events.users": {
-      "value": 3
+      "value": 55
+    },
+    "career_site_events.all_users": {
+      "value": 121,
+      "filterable_value": "121.0"
+    },
+    "engagement_conversion_events.completed_applications": {
+      "value": 0,
+      "filterable_value": "0.0"
     },
     "engagement_conversion_events.hires_impacted": {
-      "value": 5
+      "value": 0,
+      "filterable_value": "0.0"
     },
-    "engagement_conversion_events.spend": {
-      "value": 0
+    "employer_branding_budget.total_value": {
+      "value": 10,
+      "filterable_value": "0.0"
     },
     "career_site_events.total_event_count": {
-      "value": 56
+      "value": 2139
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-05-08"
+      "value": "2024-06-01"
     },
-    "career_site_events.utm_source": {
-      "value": "Others"
-    },
-    "career_site_events.users": {
-      "value": 62
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 679
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-09"
-    },
-    "career_site_events.utm_source": {
-      "value": "Others"
-    },
-    "career_site_events.users": {
-      "value": 53
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 361
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-10"
-    },
-    "career_site_events.utm_source": {
-      "value": "Others"
-    },
-    "career_site_events.users": {
-      "value": 56
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 201
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-11"
-    },
-    "career_site_events.utm_source": {
-      "value": "Others"
-    },
-    "career_site_events.users": {
-      "value": 49
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 179
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-12"
-    },
-    "career_site_events.utm_source": {
-      "value": "Others"
-    },
-    "career_site_events.users": {
-      "value": 32
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 94
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-13"
+    "employer_branding_budget.currency_symbol": {
+      "value": "£"
     },
     "career_site_events.utm_source": {
       "value": "QR"
     },
     "career_site_events.users": {
-      "value": 36
+      "value": 1
+    },
+    "career_site_events.all_users": {
+      "value": 121,
+      "filterable_value": "121.0"
+    },
+    "engagement_conversion_events.completed_applications": {
+      "value": 0,
+      "filterable_value": "0.0"
     },
     "engagement_conversion_events.hires_impacted": {
-      "value": 5
+      "value": 0,
+      "filterable_value": "0.0"
     },
-    "engagement_conversion_events.spend": {
-      "value": 0
+    "employer_branding_budget.total_value": {
+      "value": 0,
+      "filterable_value": "0.0"
     },
     "career_site_events.total_event_count": {
-      "value": 105
+      "value": 48
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-05-13"
+      "value": "2024-06-02"
     },
-    "career_site_events.utm_source": {
-      "value": "test"
-    },
-    "career_site_events.users": {
-      "value": 3
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 42
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-13"
-    },
-    "career_site_events.utm_source": {
-      "value": "Others"
-    },
-    "career_site_events.users": {
-      "value": 1163,
-      "rendered": "1,163"
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 3934,
-      "rendered": "3,934"
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-13"
-    },
-    "career_site_events.utm_source": {
-      "value": "google_jobs_apply",
-      "filterable_value": "\"google_jobs_apply\""
-    },
-    "career_site_events.users": {
-      "value": 106
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 207
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-14"
+    "employer_branding_budget.currency_symbol": {
+      "value": "£"
     },
     "career_site_events.utm_source": {
       "value": "QR"
     },
     "career_site_events.users": {
-      "value": 60
+      "value": 120
+    },
+    "career_site_events.all_users": {
+      "value": 121,
+      "filterable_value": "121.0"
+    },
+    "engagement_conversion_events.completed_applications": {
+      "value": 0,
+      "filterable_value": "0.0"
     },
     "engagement_conversion_events.hires_impacted": {
-      "value": 5
+      "value": 0,
+      "filterable_value": "0.0"
     },
-    "engagement_conversion_events.spend": {
-      "value": 0
+    "employer_branding_budget.total_value": {
+      "value": 0,
+      "filterable_value": "0.0"
     },
     "career_site_events.total_event_count": {
-      "value": 141
+      "value": 9
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-05-14"
+      "value": "2024-06-02"
+    },
+    "employer_branding_budget.currency_symbol": {
+      "value": "£"
     },
     "career_site_events.utm_source": {
       "value": "Others"
     },
     "career_site_events.users": {
-      "value": 1695,
-      "rendered": "1,695"
+      "value": 39
+    },
+    "career_site_events.all_users": {
+      "value": 121,
+      "filterable_value": "121.0"
+    },
+    "engagement_conversion_events.completed_applications": {
+      "value": 0,
+      "filterable_value": "0.0"
     },
     "engagement_conversion_events.hires_impacted": {
-      "value": 5
+      "value": 0,
+      "filterable_value": "0.0"
     },
-    "engagement_conversion_events.spend": {
-      "value": 0
+    "employer_branding_budget.total_value": {
+      "value": 0,
+      "filterable_value": "0.0"
     },
     "career_site_events.total_event_count": {
-      "value": 5625,
-      "rendered": "5,625"
+      "value": 399
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-05-14"
+      "value": "2024-06-03"
     },
-    "career_site_events.utm_source": {
-      "value": "google_jobs_apply",
-      "filterable_value": "\"google_jobs_apply\""
-    },
-    "career_site_events.users": {
-      "value": 104
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 179
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-14"
-    },
-    "career_site_events.utm_source": {
-      "value": "test"
-    },
-    "career_site_events.users": {
-      "value": 4
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 27
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-15"
-    },
-    "career_site_events.utm_source": {
-      "value": "Others"
-    },
-    "career_site_events.users": {
-      "value": 1578,
-      "rendered": "1,578"
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 5198,
-      "rendered": "5,198"
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-15"
+    "employer_branding_budget.currency_symbol": {
+      "value": "£"
     },
     "career_site_events.utm_source": {
       "value": "QR"
     },
     "career_site_events.users": {
-      "value": 58
+      "value": 74
+    },
+    "career_site_events.all_users": {
+      "value": 121,
+      "filterable_value": "121.0"
+    },
+    "engagement_conversion_events.completed_applications": {
+      "value": 0,
+      "filterable_value": "0.0"
     },
     "engagement_conversion_events.hires_impacted": {
-      "value": 5
+      "value": 0,
+      "filterable_value": "0.0"
     },
-    "engagement_conversion_events.spend": {
-      "value": 0
+    "employer_branding_budget.total_value": {
+      "value": 0,
+      "filterable_value": "0.0"
     },
     "career_site_events.total_event_count": {
-      "value": 119
+      "value": 6
     }
   },
   {
     "career_site_events.event_date": {
-      "value": "2024-05-15"
+      "value": "2024-06-03"
     },
-    "career_site_events.utm_source": {
-      "value": "google_jobs_apply",
-      "filterable_value": "\"google_jobs_apply\""
-    },
-    "career_site_events.users": {
-      "value": 89
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 138
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-16"
+    "employer_branding_budget.currency_symbol": {
+      "value": "£"
     },
     "career_site_events.utm_source": {
       "value": "Others"
     },
     "career_site_events.users": {
-      "value": 1378,
-      "rendered": "1,378"
+      "value": 24
+    },
+    "career_site_events.all_users": {
+      "value": 121,
+      "filterable_value": "121.0"
+    },
+    "engagement_conversion_events.completed_applications": {
+      "value": 0,
+      "filterable_value": "0.0"
     },
     "engagement_conversion_events.hires_impacted": {
-      "value": 5
+      "value": 0,
+      "filterable_value": "0.0"
     },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 4196,
-      "rendered": "4,196"
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-16"
-    },
-    "career_site_events.utm_source": {
-      "value": "google_jobs_apply",
-      "filterable_value": "\"google_jobs_apply\""
-    },
-    "career_site_events.users": {
-      "value": 97
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
+    "employer_branding_budget.total_value": {
+      "value": 0,
+      "filterable_value": "0.0"
     },
     "career_site_events.total_event_count": {
-      "value": 161
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-16"
-    },
-    "career_site_events.utm_source": {
-      "value": "QR"
-    },
-    "career_site_events.users": {
-      "value": 60
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 125
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-17"
-    },
-    "career_site_events.utm_source": {
-      "value": "Others"
-    },
-    "career_site_events.users": {
-      "value": 1380,
-      "rendered": "1,380"
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 4613,
-      "rendered": "4,613"
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-17"
-    },
-    "career_site_events.utm_source": {
-      "value": "QR"
-    },
-    "career_site_events.users": {
-      "value": 54
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 109
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-17"
-    },
-    "career_site_events.utm_source": {
-      "value": "google_jobs_apply",
-      "filterable_value": "\"google_jobs_apply\""
-    },
-    "career_site_events.users": {
-      "value": 79
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 116
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-18"
-    },
-    "career_site_events.utm_source": {
-      "value": "google_jobs_apply",
-      "filterable_value": "\"google_jobs_apply\""
-    },
-    "career_site_events.users": {
-      "value": 72
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 99
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-18"
-    },
-    "career_site_events.utm_source": {
-      "value": "QR"
-    },
-    "career_site_events.users": {
-      "value": 50
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 83
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-18"
-    },
-    "career_site_events.utm_source": {
-      "value": "Others"
-    },
-    "career_site_events.users": {
-      "value": 1071,
-      "rendered": "1,071"
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 3329,
-      "rendered": "3,329"
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-19"
-    },
-    "career_site_events.utm_source": {
-      "value": "Others"
-    },
-    "career_site_events.users": {
-      "value": 944
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 2978,
-      "rendered": "2,978"
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-19"
-    },
-    "career_site_events.utm_source": {
-      "value": "google_jobs_apply",
-      "filterable_value": "\"google_jobs_apply\""
-    },
-    "career_site_events.users": {
-      "value": 97
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 148
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-19"
-    },
-    "career_site_events.utm_source": {
-      "value": "QR"
-    },
-    "career_site_events.users": {
-      "value": 21
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 40
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-20"
-    },
-    "career_site_events.utm_source": {
-      "value": "google_jobs_apply",
-      "filterable_value": "\"google_jobs_apply\""
-    },
-    "career_site_events.users": {
-      "value": 111
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 160
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-20"
-    },
-    "career_site_events.utm_source": {
-      "value": "Others"
-    },
-    "career_site_events.users": {
-      "value": 1194,
-      "rendered": "1,194"
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 3923,
-      "rendered": "3,923"
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-20"
-    },
-    "career_site_events.utm_source": {
-      "value": "QR"
-    },
-    "career_site_events.users": {
-      "value": 27
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 43
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-21"
-    },
-    "career_site_events.utm_source": {
-      "value": "Others"
-    },
-    "career_site_events.users": {
-      "value": 1500,
-      "rendered": "1,500"
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 5212,
-      "rendered": "5,212"
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-21"
-    },
-    "career_site_events.utm_source": {
-      "value": "google_jobs_apply",
-      "filterable_value": "\"google_jobs_apply\""
-    },
-    "career_site_events.users": {
-      "value": 125
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 202
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-21"
-    },
-    "career_site_events.utm_source": {
-      "value": "QR"
-    },
-    "career_site_events.users": {
-      "value": 49
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 106
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-22"
-    },
-    "career_site_events.utm_source": {
-      "value": "google_jobs_apply",
-      "filterable_value": "\"google_jobs_apply\""
-    },
-    "career_site_events.users": {
-      "value": 26
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 38
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-22"
-    },
-    "career_site_events.utm_source": {
-      "value": "QR"
-    },
-    "career_site_events.users": {
-      "value": 7
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 12
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-22"
-    },
-    "career_site_events.utm_source": {
-      "value": "Others"
-    },
-    "career_site_events.users": {
-      "value": 425
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 5
-    },
-    "engagement_conversion_events.spend": {
-      "value": 0
-    },
-    "career_site_events.total_event_count": {
-      "value": 1122,
-      "rendered": "1,122"
+      "value": 186
     }
   }
 ]

@@ -26,7 +26,7 @@ import {
   parseCampaigns
 } from './helpers';
 
-const INFO_TEXT = "These are lifetime metrics and will not be impact with date selected in the page"
+const INFO_TEXT = "These are lifetime metrics and will not be impacted by date selected in the page"
 
 const BreakdownByCampaignWidget = ({
   data,
@@ -47,7 +47,7 @@ const BreakdownByCampaignWidget = ({
     if (onTriggerLocalFilter) {
       onTriggerLocalFilter({
         field: config?.campaignUpdateFilterKey,
-        value: option.key === 'all' ? '' : option.key,
+        value: option.key,
       });
     }
   }

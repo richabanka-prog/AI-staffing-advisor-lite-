@@ -4,10 +4,11 @@ import {
 } from "../../../utils/helpers";
 
 const getDiffIcon = (value) => {
-  if (value > 0) {
+  const parsed = typeof value === "string" ? Number(value.replace("%", "")) : value
+  if (parsed > 0) {
     return "greenUp";
   }
-  if (value < 0) {
+  if (parsed < 0) {
     return "redDown";
   }
   return null;
@@ -43,8 +44,8 @@ export const parseData = (data, config) => {
     value:
       item?.type === "number"
         ? formatNumberThousandSeparatedWithoutCurrency(
-            dataObj[item?.countTargetKey]?.[item?.countValueKey]
-          )
+          dataObj[item?.countTargetKey]?.[item?.countValueKey]
+        )
         : dataObj[item?.countTargetKey]?.[item?.countValueKey],
     description: getDescription(dataObj, {
       ...item,

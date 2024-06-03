@@ -13,6 +13,10 @@ const gradient = {
   ]
 }
 
+const isDataSame = (data) => {
+  return data.every((item, index, arr) => index > 0 ? item === arr[index - 1] : true)
+}
+
 const formatDate = (timestamp) => {
   const date = new Date(timestamp);
   const day = date.getUTCDate();
@@ -59,6 +63,7 @@ export const constructChart = (data, config) => {
 
   return {
     chart: {
+      type: "spline",
       height: 100,
     },
     credits: {
@@ -109,7 +114,7 @@ export const constructChart = (data, config) => {
     },
 
     plotOptions: {
-      line: {
+      spline: {
         marker: {
           enabled: false,
         },
@@ -127,7 +132,7 @@ export const constructChart = (data, config) => {
         y: item[config.scoreTargetKey][config.scoreValueKey],
         x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
       })),
-      color: gradient
+      color: isDataSame(data.map(item => item[config.scoreTargetKey][config.scoreValueKey])) ? "#F57850" : gradient
     }],
   }
 }

@@ -47,7 +47,7 @@ export const useGlobalFiltersStore = create((set) => ({
       filters[filter] = decodeURIComponent(filters[filter])
     }
     filters["theme"] = filters[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] === "true" ? "custom_dashboard_theme" : ""
-    set((state) => ({ globalFilters: { ...state.globalFilters, ...filters } }))
+    set((state) => ({ globalFilters: { ...LOOKER_FILTER_INITIAL_VALUES, ...filters } }))
   },
   setCurrentProduct: (currentProduct) => set({ currentProduct })
 }))

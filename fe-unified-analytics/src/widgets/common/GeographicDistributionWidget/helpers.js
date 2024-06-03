@@ -118,24 +118,19 @@ export const constructDemographicChart = async (
 
   const currencyKey = getCurrencyKey(data)
 
+  const height = (() => {
+    if (!!uiConfig?.width) {
+      if (uiConfig?.width < DEVICE_SIZES_PX.MOBILE) return 280
+      if (uiConfig?.width < DEVICE_SIZES_PX.TABLET) return 240
+      return 320
+    }
+    return 320
+  })()
+
   return {
     chart: {
       map: mapData,
-      height:
-        !config?.viewMore &&
-          !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? 280
-          : !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.MOBILE
-            ? 190
-            : !!uiConfig &&
-              !!uiConfig.width &&
-              uiConfig.width < DEVICE_SIZES_PX.TABLET
-              ? 240
-              : 340,
+      height,
       spacing:
         !!uiConfig &&
           !!uiConfig.width &&
@@ -202,6 +197,8 @@ export const constructDemographicChart = async (
             currency: currencyKey,
             column: displayKey,
             type: "compact",
+            minDecimalNo: 0,
+            maxDecimal: 0
           });
         },
       },

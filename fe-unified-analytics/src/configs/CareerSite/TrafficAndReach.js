@@ -42,21 +42,96 @@ export const TRAFFIC_AND_REACH_CONFIG = {
 export const TRAFFIC_AND_REACH_DATA = [
   {
     "career_site_events.event_date": {
+      "value": "2024-05-30"
+    },
+    "all_users_info.event_month": {
+      "value": "2024-05"
+    },
+    "career_site_events.users": {
+      "value": 85
+    },
+    "career_site_events.all_users": {
+      "value": 781,
+      "filterable_value": "781.0"
+    },
+    "career_site_events.users_diff": {
+      "value": 0,
+      "filterable_value": "0.0"
+    }
+  },
+  {
+    "career_site_events.event_date": {
+      "value": "2024-05-29"
+    },
+    "all_users_info.event_month": {
+      "value": "2024-05"
+    },
+    "career_site_events.users": {
+      "value": 107
+    },
+    "career_site_events.all_users": {
+      "value": 781,
+      "filterable_value": "781.0"
+    },
+    "career_site_events.users_diff": {
+      "value": 0,
+      "filterable_value": "0.0"
+    }
+  },
+  {
+    "career_site_events.event_date": {
+      "value": "2024-05-28"
+    },
+    "all_users_info.event_month": {
+      "value": "2024-05"
+    },
+    "career_site_events.users": {
+      "value": 42
+    },
+    "career_site_events.all_users": {
+      "value": 781,
+      "filterable_value": "781.0"
+    },
+    "career_site_events.users_diff": {
+      "value": 0,
+      "filterable_value": "0.0"
+    }
+  },
+  {
+    "career_site_events.event_date": {
+      "value": "2024-05-27"
+    },
+    "all_users_info.event_month": {
+      "value": "2024-05"
+    },
+    "career_site_events.users": {
+      "value": 2
+    },
+    "career_site_events.all_users": {
+      "value": 781,
+      "filterable_value": "781.0"
+    },
+    "career_site_events.users_diff": {
+      "value": 0,
+      "filterable_value": "0.0"
+    }
+  },
+  {
+    "career_site_events.event_date": {
       "value": "2024-05-22"
     },
     "all_users_info.event_month": {
-      "value": "2024-05",
+      "value": "2024-05"
     },
     "career_site_events.users": {
-      "value": 455
+      "value": 20
     },
-    "all_users_info.all_users": {
-      "value": 13745,
-      "rendered": "13,745",
-      "filterable_value": "13745.0"
+    "career_site_events.all_users": {
+      "value": 781,
+      "filterable_value": "781.0"
     },
-    "all_users_info.users_diff": {
-      "value": -54,
+    "career_site_events.users_diff": {
+      "value": 0,
       "filterable_value": "0.0"
     }
   },
@@ -65,20 +140,18 @@ export const TRAFFIC_AND_REACH_DATA = [
       "value": "2024-05-21"
     },
     "all_users_info.event_month": {
-      "value": "2024-05",
+      "value": "2024-05"
     },
     "career_site_events.users": {
-      "value": 1645,
-      "rendered": "1,645"
+      "value": 56
     },
-    "all_users_info.all_users": {
-      "value": 13745,
-      "rendered": "13,745",
-      "filterable_value": "13745.0"
+    "career_site_events.all_users": {
+      "value": 781,
+      "filterable_value": "781.0"
     },
-    "all_users_info.users_diff": {
-      "value": 0,
-      "filterable_value": "0.0"
+    "career_site_events.users_diff": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
@@ -86,18 +159,16 @@ export const TRAFFIC_AND_REACH_DATA = [
       "value": "2024-05-20"
     },
     "all_users_info.event_month": {
-      "value": "2024-05",
+      "value": "2024-05"
     },
     "career_site_events.users": {
-      "value": 1319,
-      "rendered": "1,319"
+      "value": 36
     },
-    "all_users_info.all_users": {
-      "value": 13745,
-      "rendered": "13,745",
-      "filterable_value": "13745.0"
+    "career_site_events.all_users": {
+      "value": 781,
+      "filterable_value": "781.0"
     },
-    "all_users_info.users_diff": {
+    "career_site_events.users_diff": {
       "value": 0,
       "filterable_value": "0.0"
     }
@@ -107,18 +178,16 @@ export const TRAFFIC_AND_REACH_DATA = [
       "value": "2024-05-19"
     },
     "all_users_info.event_month": {
-      "value": "2024-05",
+      "value": "2024-05"
     },
     "career_site_events.users": {
-      "value": 1041,
-      "rendered": "1,041"
+      "value": 27
     },
-    "all_users_info.all_users": {
-      "value": 13745,
-      "rendered": "13,745",
-      "filterable_value": "13745.0"
+    "career_site_events.all_users": {
+      "value": 781,
+      "filterable_value": "781.0"
     },
-    "all_users_info.users_diff": {
+    "career_site_events.users_diff": {
       "value": 0,
       "filterable_value": "0.0"
     }
@@ -128,18 +197,16 @@ export const TRAFFIC_AND_REACH_DATA = [
       "value": "2024-05-18"
     },
     "all_users_info.event_month": {
-      "value": "2024-05",
+      "value": "2024-05"
     },
     "career_site_events.users": {
-      "value": 1177,
-      "rendered": "1,177"
+      "value": 34
     },
-    "all_users_info.all_users": {
-      "value": 13745,
-      "rendered": "13,745",
-      "filterable_value": "13745.0"
+    "career_site_events.all_users": {
+      "value": 781,
+      "filterable_value": "781.0"
     },
-    "all_users_info.users_diff": {
+    "career_site_events.users_diff": {
       "value": 0,
       "filterable_value": "0.0"
     }
@@ -149,18 +216,16 @@ export const TRAFFIC_AND_REACH_DATA = [
       "value": "2024-05-17"
     },
     "all_users_info.event_month": {
-      "value": "2024-05",
+      "value": "2024-05"
     },
     "career_site_events.users": {
-      "value": 1495,
-      "rendered": "1,495"
+      "value": 49
     },
-    "all_users_info.all_users": {
-      "value": 13745,
-      "rendered": "13,745",
-      "filterable_value": "13745.0"
+    "career_site_events.all_users": {
+      "value": 781,
+      "filterable_value": "781.0"
     },
-    "all_users_info.users_diff": {
+    "career_site_events.users_diff": {
       "value": 0,
       "filterable_value": "0.0"
     }
@@ -170,18 +235,16 @@ export const TRAFFIC_AND_REACH_DATA = [
       "value": "2024-05-16"
     },
     "all_users_info.event_month": {
-      "value": "2024-05",
+      "value": "2024-05"
     },
     "career_site_events.users": {
-      "value": 1513,
-      "rendered": "1,513"
+      "value": 47
     },
-    "all_users_info.all_users": {
-      "value": 13745,
-      "rendered": "13,745",
-      "filterable_value": "13745.0"
+    "career_site_events.all_users": {
+      "value": 781,
+      "filterable_value": "781.0"
     },
-    "all_users_info.users_diff": {
+    "career_site_events.users_diff": {
       "value": 0,
       "filterable_value": "0.0"
     }
@@ -191,18 +254,16 @@ export const TRAFFIC_AND_REACH_DATA = [
       "value": "2024-05-15"
     },
     "all_users_info.event_month": {
-      "value": "2024-05",
+      "value": "2024-05"
     },
     "career_site_events.users": {
-      "value": 1711,
-      "rendered": "1,711"
+      "value": 69
     },
-    "all_users_info.all_users": {
-      "value": 13745,
-      "rendered": "13,745",
-      "filterable_value": "13745.0"
+    "career_site_events.all_users": {
+      "value": 781,
+      "filterable_value": "781.0"
     },
-    "all_users_info.users_diff": {
+    "career_site_events.users_diff": {
       "value": 0,
       "filterable_value": "0.0"
     }
@@ -212,18 +273,16 @@ export const TRAFFIC_AND_REACH_DATA = [
       "value": "2024-05-14"
     },
     "all_users_info.event_month": {
-      "value": "2024-05",
+      "value": "2024-05"
     },
     "career_site_events.users": {
-      "value": 1839,
-      "rendered": "1,839"
+      "value": 77
     },
-    "all_users_info.all_users": {
-      "value": 13745,
-      "rendered": "13,745",
-      "filterable_value": "13745.0"
+    "career_site_events.all_users": {
+      "value": 781,
+      "filterable_value": "781.0"
     },
-    "all_users_info.users_diff": {
+    "career_site_events.users_diff": {
       "value": 0,
       "filterable_value": "0.0"
     }
@@ -233,138 +292,16 @@ export const TRAFFIC_AND_REACH_DATA = [
       "value": "2024-05-13"
     },
     "all_users_info.event_month": {
-      "value": "2024-05",
+      "value": "2024-05"
     },
     "career_site_events.users": {
-      "value": 1295,
-      "rendered": "1,295"
+      "value": 51
     },
-    "all_users_info.all_users": {
-      "value": 13745,
-      "rendered": "13,745",
-      "filterable_value": "13745.0"
+    "career_site_events.all_users": {
+      "value": 781,
+      "filterable_value": "781.0"
     },
-    "all_users_info.users_diff": {
-      "value": 0,
-      "filterable_value": "0.0"
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-12"
-    },
-    "all_users_info.event_month": {
-      "value": "2024-05",
-    },
-    "career_site_events.users": {
-      "value": 32
-    },
-    "all_users_info.all_users": {
-      "value": 13745,
-      "rendered": "13,745",
-      "filterable_value": "13745.0"
-    },
-    "all_users_info.users_diff": {
-      "value": 0,
-      "filterable_value": "0.0"
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-11"
-    },
-    "all_users_info.event_month": {
-      "value": "2024-05",
-    },
-    "career_site_events.users": {
-      "value": 49
-    },
-    "all_users_info.all_users": {
-      "value": 13745,
-      "rendered": "13,745",
-      "filterable_value": "13745.0"
-    },
-    "all_users_info.users_diff": {
-      "value": 0,
-      "filterable_value": "0.0"
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-10"
-    },
-    "all_users_info.event_month": {
-      "value": "2024-05",
-    },
-    "career_site_events.users": {
-      "value": 56
-    },
-    "all_users_info.all_users": {
-      "value": 13745,
-      "rendered": "13,745",
-      "filterable_value": "13745.0"
-    },
-    "all_users_info.users_diff": {
-      "value": null,
-      "filterable_value": "NULL"
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-09"
-    },
-    "all_users_info.event_month": {
-      "value": "2024-05",
-    },
-    "career_site_events.users": {
-      "value": 53
-    },
-    "all_users_info.all_users": {
-      "value": 13745,
-      "rendered": "13,745",
-      "filterable_value": "13745.0"
-    },
-    "all_users_info.users_diff": {
-      "value": 0,
-      "filterable_value": "0.0"
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-08"
-    },
-    "all_users_info.event_month": {
-      "value": "2024-05",
-    },
-    "career_site_events.users": {
-      "value": 62
-    },
-    "all_users_info.all_users": {
-      "value": 13745,
-      "rendered": "13,745",
-      "filterable_value": "13745.0"
-    },
-    "all_users_info.users_diff": {
-      "value": 0,
-      "filterable_value": "0.0"
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-05-07"
-    },
-    "all_users_info.event_month": {
-      "value": "2024-05",
-    },
-    "career_site_events.users": {
-      "value": 3
-    },
-    "all_users_info.all_users": {
-      "value": 13745,
-      "rendered": "13,745",
-      "filterable_value": "13745.0"
-    },
-    "all_users_info.users_diff": {
+    "career_site_events.users_diff": {
       "value": 0,
       "filterable_value": "0.0"
     }

@@ -1,4 +1,4 @@
-const ALL_CAMPAIGNS = { display: "All campaigns", key: "all" }
+const ALL_CAMPAIGNS = { display: "All campaigns", key: "" }
 
 
 export const parseCampaigns = (campaignStr) => {
@@ -28,6 +28,7 @@ export const parseTrafficData = (data, config) => {
     } else {
       acc.push(item)
     }
+    // acc[existing][config.userCountTargetKey][config.userCountValueKey] += item[config.userCountTargetKey][config.userCountValueKey]
     return acc
   }, [])
 
@@ -59,7 +60,8 @@ export const parseSpendAndImpactData = (data, config) => {
     {
       [widgetConfig.spendTargetKey]: { [widgetConfig.spendValueKey]: spend },
       [widgetConfig.applicationsTargetKey]: { [widgetConfig.applicationsValueKey]: applicationsImpacted },
-      [widgetConfig.hiresTargetKey]: { [widgetConfig.hiresValueKey]: hiresImpacted }
+      [widgetConfig.hiresTargetKey]: { [widgetConfig.hiresValueKey]: hiresImpacted },
+      currency: { value: data[0][Object.keys(data[0]).find(item => item.includes("currency"))].value }
     }
   ]
 }
