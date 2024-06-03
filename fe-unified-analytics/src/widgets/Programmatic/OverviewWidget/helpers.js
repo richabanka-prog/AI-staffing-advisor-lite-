@@ -1,5 +1,5 @@
 import { getIconUrl } from "../../../constants/ApiRoutes";
-import { formatUAData, getCurrencyKey } from "../../../utils/helpers";
+import { convertNegativePercentageToPositive, formatUAData, getCurrencyKey } from "../../../utils/helpers";
 
 const getDesciptionFields = (item) => {
   if (item.diffValue === 0) {
@@ -17,9 +17,6 @@ const getDesciptionFields = (item) => {
     }
   }
 }
-
-const convertNegativePercentageToPositive = (percentage) =>
-  percentage.replace("-", "");
 
 export const parseOverviewData = (data, config) => {
   const currencyKey = getCurrencyKey([data]);

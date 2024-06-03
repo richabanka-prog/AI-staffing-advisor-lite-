@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom'
 import JobQualityWidget from '.';
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
-import { JOB_QUALITY_CONFIG } from '../../../constants/configs/Programmatic/JobQuality';
+import { JOB_QUALITY_CONFIG } from '../../../configs/Programmatic/JobQuality';
 import { onViewMoreJobQuality } from '../../../helpers/eventHandler';
 
 looker.plugins.visualizations.add({

@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const TableContainer = styled.div`
-  min-height: 50vh;
+  height: 100%;
   border-collapse: separate;
   border-spacing: 0;
   overflow-x: scroll;
@@ -9,7 +9,7 @@ export const TableContainer = styled.div`
   table,
   .divTable {
     min-width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
     border-spacing: 0;
     background-color: #FFFFFF;
     border: 1px solid #E8E8E8;
