@@ -19,6 +19,7 @@ export const LogoContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 2rem;
+  height: 100%;
 `;
 
 export const Title = styled.span`
