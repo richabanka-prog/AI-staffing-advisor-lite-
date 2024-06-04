@@ -68,8 +68,11 @@ const BreakdownByCampaignWidget = ({
   }, [filters])
 
   useEffect(() => {
-    if (!!filters?.campaign && !!campaigns?.length) {
-      setCampaignFilter(campaigns.find((item) => item.key === filters.campaign));
+    if (!!campaigns?.length) {
+      const filterId = filters?.campaign || ""
+      setCampaignFilter(campaigns.find((item) => item.key === filterId));
+    }
+    if (!!filters && !!campaigns?.length) {
     } else if (!filters?.campaign && !!campaigns?.length) {
       setCampaignFilter(campaigns[0])
     }
