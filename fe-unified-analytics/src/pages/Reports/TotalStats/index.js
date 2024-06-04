@@ -7,11 +7,9 @@ import ReportsLoader from '../../../components/common/ReportsLoader';
 
 import { TOTAL_STATS_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 import { useFetchTotalStatsData } from '../../../api/reports';
-import { formatUAData } from '../../../utils/helpers'
-import { buildPayload, parseLookerFilters } from "../apiHelpers"
-import { TOTAL_STATS_REPORT_TITLE } from '../../../constants/ReportsConstants';
-
-const CURRENCY_KEY = "total_stats.currency"
+import { formatUAData, getCurrencySign } from '../../../utils/helpers'
+import { buildPayload, parseColumnsForTable, parseLookerFilters } from "../apiHelpers"
+import { REPORTS_CONFIG_MAP, TOTAL_STATS_REPORT_TITLE } from '../../../constants/ReportsConstants';
 
 const TotalStatsReport = ({
   lookFilters,
@@ -34,15 +32,11 @@ const TotalStatsReport = ({
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return []
 
-    const currency = (() => {
-      for (let i = 0; i < data.length; i++) {
-        if (!!data[i]?.[CURRENCY_KEY]) {
-          return data[i][CURRENCY_KEY]
-        }
-      }
-    })()
-    const dimensions = columnSelections.dimensions.flatMap(item => item.options.map(opt => ({ label: opt.name, dataTargetKey: opt.key })))
-    const metrics = columnSelections.metrics.map(item => ({ label: item.name, dataTargetKey: item.key }))
+    const currency = getCurrencySign(data, REPORTS_CONFIG_MAP[TOTAL_STATS_REPORT_TITLE].CURRENCY_KEY)
+
+    const { dimensions, metrics } = parseColumnsForTable(columnSelections)
+
+    if (!dimensions?.length || !metrics?.length) return []
 
     return [
       ...dimensions.map((item, index) => ({

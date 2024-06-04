@@ -1,30 +1,27 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import {
   FunnelWidgetContainer,
-  TextContainer,
+  ContentContainer,
   HeaderContainer,
-  Link,
   EmptyContainer,
   Stat,
   Stats,
   StatsContainer,
   Value,
-  InfoContainer,
-  Arrow,
 } from "./styles";
 import {
   constructFunnelChart,
   parseFunnelData,
   isNullData,
   getDrop,
+  parseOptions,
 } from "./helpers";
 
 import Title from "../../../components/common/Title";
 import EmptyText from "../../../components/common/EmptyText";
-import { DASHBOARD_MAP } from "../../../constants/AppConstants";
-import DetailedInsights from "../../../components/common/DetailedInsights";
 import Chart from "../../../components/common/Chart";
+import Dropdown from "../../../components/common/Dropdown";
 
 const STATS_TITLE_STYLE = {
   overflow: "hidden",
@@ -34,16 +31,15 @@ const STATS_TITLE_STYLE = {
   width: "max-content",
 };
 
-const VIEW_MORE_DISABLED_TEXT =
-  "Kindly choose a specific client to access detailed analytics. The Hiring Funnel details cannot be merged across multiple Mojo clients or instances.";
-
 const FunnelWidget = ({
   data,
   config,
-  onViewMore,
+  filters,
   uiConfig,
+  onTriggerLocalFilter
 }) => {
-  const [isInfoOpen, toggleInfo] = useState(false);
+  const [options, setOptions] = useState([])
+  const [selection, setSelection] = useState(null)
 
   const chartData = useMemo(() => {
     if (!!data?.length && !!config) {
@@ -54,7 +50,7 @@ const FunnelWidget = ({
 
       const parsed = parseFunnelData(data, config?.dataConfig);
       const stats = parsed.stats;
-      const options = constructFunnelChart(parsed.parsedData);
+      const options = constructFunnelChart(parsed?.parsedData);
 
       return {
         stats,
@@ -65,69 +61,98 @@ const FunnelWidget = ({
     return null;
   }, [data, config]);
 
+  const handleOptionChange = (option) => {
+    if (onTriggerLocalFilter) {
+      onTriggerLocalFilter({
+        field: config?.filterUpdateKey,
+        value: option[config.optionValueKey],
+      });
+    }
+  }
+
+  useEffect(() => {
+    if (!!filters?.[config.optionsListKey]) {
+      setOptions(parseOptions(filters[config.optionsListKey]));
+    }
+  }, [filters, config])
+
+  useEffect(() => {
+    if (!!options?.length && !!config) {
+      const filterId = filters[config.selectionKey] || ""
+      setSelection(options.find((item) => item[config.optionValueKey] === filterId));
+    }
+  }, [options, filters, config]);
+
+  console.log({ options, selection, filters })
+
   return (
     <FunnelWidgetContainer>
-      <TextContainer>
-        <HeaderContainer screenWidth={uiConfig?.width}>
-          {!!config?.showTitle && <Title text={config.title} />}
-          {!!config?.viewMore && !isNullData(data, config) && !!chartData && (
-            <Link
-              onMouseEnter={() => {
-                if (config?.viewMoreDisabled) {
-                  toggleInfo(true);
-                }
-              }}
-              onMouseLeave={() => {
-                if (config?.viewMoreDisabled) {
-                  toggleInfo(false);
-                }
-              }}
-              onClick={() => {
-                if (!config?.viewMoreDisabled) {
-                  onViewMore(DASHBOARD_MAP.hiringFunnel.dashboardKey, uiConfig);
-                }
-              }}
-            >
-              {isInfoOpen && (
-                <>
-                  <InfoContainer screenWidth={uiConfig?.width}>{VIEW_MORE_DISABLED_TEXT}</InfoContainer>
-                  <Arrow />
-                </>
-              )}
-              <DetailedInsights disabled={!!config?.viewMoreDisabled} />
-            </Link>
-          )}
-        </HeaderContainer>
-        {!chartData ? (
+      <HeaderContainer screenWidth={uiConfig?.width}>
+        {
+          !!config?.showTitle && <Title text={config.title} />
+        }
+        {
+          !!config?.optionSelection && !!options?.length && !!chartData && (
+            <Dropdown
+              options={options}
+              idKey={config?.optionIdKey || "name"}
+              valueKey={config?.optionValueKey || "name"}
+              selected={selection}
+              onChange={handleOptionChange}
+              customOptionsContainerStyle={{ width: "100%" }}
+            />
+          )
+        }
+      </HeaderContainer>
+      {
+        !!data?.length && (
+          <ContentContainer>
+            {
+              !!chartData?.stats?.length && (
+                <StatsContainer
+                  screenWidth={uiConfig?.width}
+                  isNormalWidget={!!config?.viewMore}
+                >
+                  {
+                    !!chartData?.stats &&
+                    chartData.stats.map((stat, index) => (
+                      <Stats key={stat.title}>
+                        <Title
+                          title={stat.title}
+                          text={stat.title}
+                          styles={STATS_TITLE_STYLE}
+                        />
+                        {
+                          stat.value !== 0 ? (
+                            <>
+                              <Value>{stat.value.toLocaleString("en-US")}</Value>
+                              {index !== 0 ? <Stat>{getDrop(stat.drop)}</Stat> : null}
+                            </>
+                          ) : (
+                            <EmptyText text="No data" style={{ width: "max-content" }} />
+                          )
+                        }
+                      </Stats>
+                    ))
+                  }
+                </StatsContainer>
+              )
+            }
+            {
+              !!chartData?.options && (
+                <Chart options={chartData?.options} />
+              )
+            }
+          </ContentContainer>
+        )
+      }
+      {
+        (!data?.length || !chartData) && (
           <EmptyContainer>
             <EmptyText />
           </EmptyContainer>
-        ) : null}
-        <StatsContainer
-          screenWidth={uiConfig?.width}
-          isNormalWidget={!!config?.viewMore}
-        >
-          {!!chartData?.stats &&
-            chartData.stats.map((stat, index) => (
-              <Stats key={stat.title}>
-                <Title
-                  title={stat.title}
-                  text={stat.title}
-                  styles={STATS_TITLE_STYLE}
-                />
-                {stat.value !== 0 ? (
-                  <>
-                    <Value>{stat.value.toLocaleString("en-US")}</Value>
-                    {index !== 0 ? <Stat>{getDrop(stat.drop)}</Stat> : null}
-                  </>
-                ) : (
-                  <EmptyText text="No data" style={{ width: "max-content" }} />
-                )}
-              </Stats>
-            ))}
-        </StatsContainer>
-      </TextContainer>
-      <Chart options={chartData?.options} />
+        )
+      }
     </FunnelWidgetContainer>
   );
 };
