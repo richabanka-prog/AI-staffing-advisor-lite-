@@ -54,9 +54,10 @@ export const parseData = (data, config) => {
       dataToParse?.[item.emailPercentageTargetKey]?.[
         item.emailPercentageValueKey
       ],
+    showSMSValues: !!item.smsPercentageTargetKey,
     emailValue:
       dataToParse?.[item.emailCountTargetKey]?.[item.emailCountValueKey] || 0,
-    smsPercetage:
+    smsPercentage:
       dataToParse?.[item.smsPercentageTargetKey]?.[item.smsPercentageValueKey],
     smsValue:
       dataToParse?.[item.smsCountTargetKey]?.[item.smsCountValueKey] || 0,

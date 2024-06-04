@@ -59,10 +59,6 @@ export const OUTREACH_TO_APPLY_CONFIG = {
       emailPercentageTargetKey:
         "crm_engagement_rate.opened_by_email_percentage",
       emailPercentageValueKey: "rendered",
-      smsCountTargetKey: "crm_engagement_rate.opened_by_sms",
-      smsCountValueKey: "value",
-      smsPercentageTargetKey: "crm_engagement_rate.opened_by_sms_percentage",
-      smsPercentageValueKey: "rendered",
     },
     {
       name: "Click rate",

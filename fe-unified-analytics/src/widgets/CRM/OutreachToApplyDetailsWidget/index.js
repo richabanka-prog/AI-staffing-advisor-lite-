@@ -161,7 +161,7 @@ const OutreachToApplyDetailsWidget = ({
                     </LabelTextPercentage>
                     <LabelTextValue>{item.emailValue}</LabelTextValue>
                   </StatsWithIconContainer>
-                  {!!item?.phonePercetage && (
+                  {!!item?.showSMSValues && (
                     <StatsWithIconContainer>
                       <Icon
                         name={config?.mobileIcon}
@@ -170,9 +170,9 @@ const OutreachToApplyDetailsWidget = ({
                         alt="email"
                       />
                       <LabelTextPercentage>
-                        {item.phonePercetage}
+                        {item.smsPercentage}
                       </LabelTextPercentage>
-                      <LabelTextValue>{item.phoneValue}</LabelTextValue>
+                      <LabelTextValue>{item.smsValue}</LabelTextValue>
                     </StatsWithIconContainer>
                   )}
                 </StatsContainer>
