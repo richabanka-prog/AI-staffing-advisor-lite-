@@ -29,9 +29,9 @@ export const ContentContainer = styled.div`
 `;
 export const HeaderContainer = styled.div`
   width: 100%;
-  position: relative;
   display: flex;
-  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
 
   ${(props) =>
     !!props.screenWidth &&

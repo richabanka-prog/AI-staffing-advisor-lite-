@@ -2,6 +2,7 @@ export const CONVERSION_FUNNEL_CONFIG = {
   "showTitle": true,
   "title": "Conversion funnel",
   "viewMore": false,
+  optionSelection: true,
   "dataConfig": {
     "titleTargetKey": "conversion_funnel.metric",
     "titleValueKey": "value",
@@ -9,7 +10,24 @@ export const CONVERSION_FUNNEL_CONFIG = {
     "statValueKey": "value",
     "dropTargetKey": "conversion_funnel.drop_from_prev_state",
     "dropValueKey": "rendered"
-  }
+  },
+  "filterTargets": [
+    {
+      "name": "options",
+      "target": "career_site_events.sources",
+      "value": "value"
+    },
+    {
+      "name": "selection",
+      "target": "career_site_events.utm_source",
+      "value": "value"
+    },
+  ],
+  filterUpdateKey: "career_site_events.utm_source",
+  optionsListKey: "sources",
+  selectionKey: "source",
+  optionIdKey: "display",
+  optionValueKey: "display"
 }
 
 export const CONVERSION_FUNNEL_DATA = [

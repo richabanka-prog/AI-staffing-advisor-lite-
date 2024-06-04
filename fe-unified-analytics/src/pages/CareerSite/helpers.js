@@ -16,12 +16,12 @@ export const getFiltersForDashboard = (filters) => {
   return csFilters
 }
 
-export const buildPayload = (filters) => {
+export const buildPayload = (filters, field) => {
   const payload = {
     "model": "career-site",
     "view": "career_site_events",
     "fields": [
-      "career_site_events.utm_campaign"
+      field
     ],
     "filters": {
       "career_site_events.event_month": filters["career_site_events.event_month"] || "this month",

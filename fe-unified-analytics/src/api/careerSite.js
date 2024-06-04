@@ -17,3 +17,17 @@ export const useFetchCampaigns = (payload) => {
     },
   );
 }
+
+export const useFetchSources = (payload) => {
+  return useQuery(
+    ["sources", { ...payload?.filters }],
+    () => (
+      getLookerData(payload)
+    ),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
+    },
+  );
+}

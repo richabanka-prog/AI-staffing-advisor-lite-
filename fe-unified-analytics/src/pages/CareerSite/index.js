@@ -55,7 +55,7 @@ import BreakdownByCampaignWidget from '../../widgets/CareerSite/BreakdownByCampa
 import { BREAKDOWN_BY_CAMPAIGN_CONFIG, BREAKDOWN_BY_CAMPAIGN_DATA } from '../../configs/CareerSite/BreakdownByCampaign';
 import { getItemFromLocalStorage } from '../../helpers/commonHelper';
 import { buildPayload, getFiltersForDashboard } from './helpers';
-import { useFetchCampaigns } from '../../api/careerSite';
+import { useFetchCampaigns, useFetchSources } from '../../api/careerSite';
 
 const CareerSite = ({
   localWidgetFilters,
@@ -77,12 +77,18 @@ const CareerSite = ({
   const {
     data: { data: campaigns = [] } = [],
     isLoading: isCampaignsLoading
-  } = useFetchCampaigns(buildPayload(getFiltersForDashboard(localWidgetFilters)))
+  } = useFetchCampaigns(buildPayload(getFiltersForDashboard(localWidgetFilters), "career_site_events.utm_campaign"))
+
+  const {
+    data: { data: sources = [] } = [],
+    isLoading: isSourcesLoading
+  } = useFetchSources(buildPayload(getFiltersForDashboard(localWidgetFilters), "career_site_events.utm_source"))
 
   const combinedFilters = useMemo(() => {
     const combined = {
       ...getFiltersForDashboard(localWidgetFilters),
-      ...(!!campaigns?.length && { campaigns: JSON.stringify(campaigns) })
+      ...(!!campaigns?.length && { campaigns: JSON.stringify(campaigns) }),
+      ...(!!sources?.length && { sources: JSON.stringify(sources) }),
     }
     return combined
   }, [localWidgetFilters, campaigns])
@@ -220,6 +226,10 @@ const CareerSite = ({
             <FunnelWidget
               data={CONVERSION_FUNNEL_DATA}
               config={CONVERSION_FUNNEL_CONFIG}
+              filters={{
+                sources: JSON.stringify(sources),
+                source: "QR"
+              }}
             />
           </div>
         </div>
@@ -244,7 +254,7 @@ const CareerSite = ({
           />
         </div> */}
         {
-          (!!embedUrl && !isCampaignsLoading) && (
+          (!!embedUrl && !isCampaignsLoading || isSourcesLoading) && (
             <EmbeddedDashboard
               embedURL={embedUrl}
               lookerFilter={globalFilters}

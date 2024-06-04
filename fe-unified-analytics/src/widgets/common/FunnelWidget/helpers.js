@@ -16,6 +16,19 @@ const COMPLETE_DATA_COLORS = [
   "#C5E08C",
 ];
 
+export const parseOptions = (optionsStr) => {
+  try {
+    const optionsArr = JSON.parse(optionsStr)
+    if (!optionsArr || !optionsArr?.length === 0) return []
+    return optionsArr.map(item => ({
+      display: Object.values(item)[0],
+      key: Object.values(item)[0]
+    }))
+  } catch (e) {
+    return []
+  }
+}
+
 export const getDrop = (value) => {
   if (!value || value === "null") {
     return "";

@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import {
   FunnelWidgetContainer,
@@ -15,11 +15,13 @@ import {
   parseFunnelData,
   isNullData,
   getDrop,
+  parseOptions,
 } from "./helpers";
 
 import Title from "../../../components/common/Title";
 import EmptyText from "../../../components/common/EmptyText";
 import Chart from "../../../components/common/Chart";
+import Dropdown from "../../../components/common/Dropdown";
 
 const STATS_TITLE_STYLE = {
   overflow: "hidden",
@@ -32,9 +34,13 @@ const STATS_TITLE_STYLE = {
 const FunnelWidget = ({
   data,
   config,
-  onViewMore,
+  filters,
   uiConfig,
+  onTriggerLocalFilter
 }) => {
+  const [options, setOptions] = useState([])
+  const [selection, setSelection] = useState(null)
+
   const chartData = useMemo(() => {
     if (!!data?.length && !!config) {
       const nullData = isNullData(data, config);
@@ -55,11 +61,47 @@ const FunnelWidget = ({
     return null;
   }, [data, config]);
 
+  const handleOptionChange = (option) => {
+    if (onTriggerLocalFilter) {
+      onTriggerLocalFilter({
+        field: config?.filterUpdateKey,
+        value: option[config.optionValueKey],
+      });
+    }
+  }
+
+  useEffect(() => {
+    if (!!filters?.[config.optionsListKey]) {
+      setOptions(parseOptions(filters[config.optionsListKey]));
+    }
+  }, [filters, config])
+
+  useEffect(() => {
+    if (!!options?.length && !!config) {
+      const filterId = filters[config.selectionKey] || ""
+      setSelection(options.find((item) => item[config.optionValueKey] === filterId));
+    }
+  }, [options, filters, config]);
+
+  console.log({ options, selection, filters })
+
   return (
     <FunnelWidgetContainer>
       <HeaderContainer screenWidth={uiConfig?.width}>
         {
           !!config?.showTitle && <Title text={config.title} />
+        }
+        {
+          !!config?.optionSelection && !!options?.length && !!chartData && (
+            <Dropdown
+              options={options}
+              idKey={config?.optionIdKey || "name"}
+              valueKey={config?.optionValueKey || "name"}
+              selected={selection}
+              onChange={handleOptionChange}
+              customOptionsContainerStyle={{ width: "100%" }}
+            />
+          )
         }
       </HeaderContainer>
       {
