@@ -3,13 +3,20 @@ import { REPORTS_CONFIG_MAP } from "../../../constants/ReportsConstants";
 import { getFiltersFromQueryString } from "../../../utils/helpers";
 import { searchHierarchyData } from "../../../utils/searchHelpers";
 
-export const getSelectionText = (schedule, query, hierarchyData) => {
-  if (!schedule) return ""
+export const getSelectionText = ({ schedule, query, hierarchyData, product, dashboards, products }) => {
+  if (!schedule || !product || !products?.length) return ""
   if (!schedule?.query_id) {
     const filters = getFiltersFromQueryString(schedule?.filters_string)
+    let prod = product
+    if (!product?.key) {
+      const dashboardKey = Object.entries(dashboards || {}).find(([key, value]) => value.id === schedule.lookml_dashboard_id)?.[0]
+      if (!dashboardKey) return ""
+      prod = products.find(item => item.dashboardMapIdentifierKey === dashboardKey)
+    }
     const selection = searchHierarchyData(
       hierarchyData,
-      filters
+      filters,
+      prod
     );
     const selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
     return selectionText

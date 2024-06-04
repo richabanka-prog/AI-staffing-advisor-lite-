@@ -72,6 +72,8 @@ const CareerSite = ({
     globalFilters: state.globalFilters,
   })))
 
+  const [selectedDate, setSelectedDate] = useState(null);
+
   const {
     data: { data: campaigns = [] } = [],
     isLoading: isCampaignsLoading
@@ -85,7 +87,6 @@ const CareerSite = ({
     return combined
   }, [localWidgetFilters, campaigns])
 
-  const [selectedDate, setSelectedDate] = useState(null);
 
   const onDateChange = (date, option) => {
     console.log("in date change", date);
@@ -227,13 +228,13 @@ const CareerSite = ({
             config={BREAKDOWN_BY_CAMPAIGN_CONFIG}
             data={BREAKDOWN_BY_CAMPAIGN_DATA}
             filters={{
-              visitors: "total^_users",
+              visitors: "new^_users",
               campaigns: JSON.stringify(campaigns),
               campaign: "test-campaign"
             }}
           />
         </div>
-        <div style={{ paddingBottom: "3rem" }}>
+        <div style={{ paddingBottom: "3rem", height: "50vh" }}>
           <TableWidget
             data={PAGE_WISE_METRICS_DATA}
             config={PAGE_WISE_METRICS_CONFIG}

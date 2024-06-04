@@ -64,7 +64,7 @@ export const useFetchLookerAccessToken = () => {
   );
 }
 
-export const useFetchEmbeddedUrl = (productId, params) => {
+export const useFetchEmbeddedUrl = (productId, params, enabled = false) => {
   return useQuery(
     ['embedUrl', { productId, dashboardId: params?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] || "" }],
     () => (
@@ -74,7 +74,7 @@ export const useFetchEmbeddedUrl = (productId, params) => {
       staleTime: 0,
       cacheTime: 0,
       retry: 1,
-      enabled: false
+      enabled
     },
   );
 }

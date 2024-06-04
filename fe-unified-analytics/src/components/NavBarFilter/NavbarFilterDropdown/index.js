@@ -30,7 +30,7 @@ import { REPORTS_TABS } from '../../../constants/ReportsConstants';
 import { DROPDOWN_ENTITY } from '../helpers';
 import useOnClickOutside from '../../../utils/useOnClickOutside';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, PRODUCTS_MAP, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from '../../../constants/AppConstants';
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS, PRODUCTS_MAP, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from '../../../constants/AppConstants';
 
 const VIEW_TYPES = [
   { name: "All" },
@@ -57,8 +57,9 @@ const NavbarFilterDropdown = ({
     views: state.views,
   })))
 
-  const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
+  const { currentProduct, globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
     currentProduct: state.currentProduct,
+    globalFilters: state.globalFilters,
   })))
 
   const [selectedViewType, setSelectedViewType] = useState("")
@@ -70,13 +71,13 @@ const NavbarFilterDropdown = ({
   const searchBarRef = useRef(null)
 
   const filteredViews = useMemo(() => {
-    if (!views?.length) return []
+    if (!views?.length || !globalFilters[LOOKER_FILTER_KEYS.DASHBOARD_ID]) return []
     const reports = REPORTS_TABS.map(item => item.title)
-    const analyticsViews = views.filter(item => !reports.includes(item.dashboardId))
+    const analyticsViews = views.filter(item => item.dashboardId === globalFilters[LOOKER_FILTER_KEYS.DASHBOARD_ID])
     const reportsViews = views.filter(item => reports.includes(item.dashboardId))
     const viewsToReturn = selectedTab === VIEW_TABS[0].name ? analyticsViews : reportsViews
-    return viewsToReturn
-  }, [views, selectedTab])
+    return viewsToReturn.map(item => ({ ...item, product: currentProduct }))
+  }, [views, selectedTab, globalFilters, currentProduct])
 
   useEffect(() => {
     setSelectedViewType(view => !view ? VIEW_TYPES[0].name : view)

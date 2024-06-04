@@ -6,14 +6,14 @@ import { ACCESS_TOKEN_LS_KEY, EMAIL_LS_KEY } from '../constants/AppConstants';
 
 export const useFetchFilters = (params) => {
   return useQuery(
-    "filters",
+    ["filters"],
     () => (
       getFilters(params)
     ),
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(EMAIL_LS_KEY)
+      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(EMAIL_LS_KEY),
     },
   );
 }

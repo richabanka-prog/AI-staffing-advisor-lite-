@@ -271,7 +271,6 @@ function MainApp() {
     }
 
     const defaultFilter = doesDefaultFilterExist(views, location)
-    console.log("Default filter", defaultFilter)
     if (!!defaultFilter && (!params[LOOKER_FILTER_KEYS.AGENCY_ID]) && !isDefaultFilterApplied) {
       console.log("Applying default filter", defaultFilter)
       filterApiUtil({
@@ -284,14 +283,14 @@ function MainApp() {
       return
     }
 
-    const filterWithIdInParams = doesFilterIdExist(views, params[LOOKER_FILTER_KEYS.FILTER_ID], location)
-    if (!!params[LOOKER_FILTER_KEYS.FILTER_ID] && !filterWithIdInParams) {
-      console.log("Clearing filter id in main app")
-      const paramsCopy = { ...params }
-      delete paramsCopy[LOOKER_FILTER_KEYS.FILTER_ID]
-      setSearchParams(paramsCopy)
-      return
-    }
+    // const filterWithIdInParams = doesFilterIdExist(views, params[LOOKER_FILTER_KEYS.FILTER_ID], location)
+    // if (!!params[LOOKER_FILTER_KEYS.FILTER_ID] && !filterWithIdInParams) {
+    //   console.log("Clearing filter id in main app")
+    //   const paramsCopy = { ...params }
+    //   delete paramsCopy[LOOKER_FILTER_KEYS.FILTER_ID]
+    //   setSearchParams(paramsCopy)
+    //   return
+    // }
 
     setLookerFilter(lf => {
       if (!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
@@ -350,14 +349,11 @@ function MainApp() {
   }, [currentDashboardId, dashboards]);
 
   const isNavbarFilterVisible = useMemo(() => {
-    if (!dashboards || !hierarchy || !embedUrl) {
-      return false;
-    }
-    if (!!hierarchy && isCurrentDashboardUADashboard) {
-      return true;
-    }
+    if (!dashboards || !hierarchy || !embedUrl) return false;
+    if (location.pathname === SCHEDULES_ROUTE) return false
+    if (!!hierarchy && isCurrentDashboardUADashboard) return true;
     return false;
-  }, [dashboards, hierarchy, isCurrentDashboardUADashboard, embedUrl]);
+  }, [dashboards, hierarchy, isCurrentDashboardUADashboard, embedUrl, location]);
 
   const handleUpdateDashboard = (dashboardId, route) => {
     const params = new URLSearchParams(searchParams);

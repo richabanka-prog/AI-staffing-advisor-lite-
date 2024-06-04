@@ -14,7 +14,7 @@ export const TITLE_TEXT = "Scheduled Reports"
 export const SUBTITLE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard"
 
 export const ALL_PRODUCTS = {
-  key: "all",
+  key: "",
   display: "All"
 }
 
@@ -24,7 +24,8 @@ export const getColumns = ({
   dashboards,
   handleOptionSelect,
   isDeleting,
-  scheduleToDelete
+  scheduleToDelete,
+  products
 }) => {
   return [
     {
@@ -44,7 +45,7 @@ export const getColumns = ({
       name: "Selection",
       accessorFn: (row) => row,
       cellProcessor: (cell) => {
-        return <Selection schedule={cell.getValue()} hierarchyData={hierarchyData} currentProduct={currentProduct} />
+        return <Selection schedule={cell.getValue()} hierarchyData={hierarchyData} product={currentProduct} dashboards={dashboards} products={products} />
       }
     },
     {

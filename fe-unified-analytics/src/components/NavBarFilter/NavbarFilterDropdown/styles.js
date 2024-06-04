@@ -88,7 +88,7 @@ export const ButtonsContainer = styled.div`
 export const ViewSelectionContainer = styled.div`
   display: flex;
   flex-direction: column;
-  min-width: 40vw;
+  /* min-width: 40vw; */
   gap: 1rem;
   flex: 1;
 `

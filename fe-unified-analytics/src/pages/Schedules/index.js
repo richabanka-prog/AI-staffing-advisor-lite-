@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useShallow } from 'zustand/react/shallow';
+import { useSearchParams } from 'react-router-dom';
 
 import {
   SchedulesContainer,
@@ -22,23 +23,20 @@ import TabFilter from '../../components/common/TabFilter';
 
 import { ALL_PRODUCTS, TITLE_TEXT, getColumns } from './helpers';
 import { useDeleteScheduleReport, useEditScheduleReport, useFetchSchedules } from '../../api/schedules';
-import { LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
+import { LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY, PROGRAMMATIC_IDENTIFIERS } from '../../constants/AppConstants';
 import { getItemFromLocalStorage } from '../../helpers/commonHelper';
-import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
+import { useGlobalDataStore } from '../../stores/global';
+import { useFetchEmbeddedUrl } from '../../api/common';
+import { buildEmbedUrlParams } from '../../components/MainApp/helpers';
 
 const Schedules = () => {
+  let [searchParams] = useSearchParams();
   const {
     hierarchy,
-    dashboards,
     products
   } = useGlobalDataStore(useShallow((state) => ({
-    dashboards: state.dashboards,
     hierarchy: state.hierarchy,
     products: state.products,
-  })))
-
-  const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
-    currentProduct: state.currentProduct,
   })))
 
   const [searchText, setSearchText] = useState("")
@@ -50,6 +48,18 @@ const Schedules = () => {
   const [productFilter, setProductFilter] = useState()
 
   const {
+    data: { data: { dashboards } = {} } = {},
+    isLoading: isEmbedUrlLoading,
+  } = useFetchEmbeddedUrl(
+    PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey,
+    buildEmbedUrlParams(
+      PROGRAMMATIC_IDENTIFIERS,
+      Object.fromEntries([...searchParams])
+    ),
+    true
+  )
+
+  const {
     data: { data: schedules = [] } = {},
     isLoading: isSchedulesLoading
   } = useFetchSchedules({ user_id: getItemFromLocalStorage(LOOKER_USER_ID_KEY) })
@@ -59,10 +69,26 @@ const Schedules = () => {
   const { mutateAsync: deleteSchedule, isLoading: isDeleteScheduleLoading } =
     useDeleteScheduleReport();
 
+  const productFilterOptions = useMemo(() => {
+    if (!products) return []
+    return [
+      ALL_PRODUCTS,
+      ...products?.map(product => ({
+        ...product,
+        key: product.id,
+        display: product.display
+      }))] || []
+  }, [products])
+
   const filteredSchedules = useMemo(() => {
-    if (!searchText) return schedules
-    return schedules.filter(schedule => schedule.name.toLocaleLowerCase().includes(searchText.toLocaleLowerCase()))
-  }, [schedules, searchText])
+    if (!dashboards || !productFilterOptions?.length) return []
+    if (!productFilter?.key) return schedules
+
+    const product = productFilterOptions.find(item => item.display === productFilter.display) || PROGRAMMATIC_IDENTIFIERS
+    const filtered = schedules?.filter(schedule => schedule?.lookml_dashboard_id === dashboards[product.dashboardMapIdentifierKey].id)
+    if (!searchText) return filtered
+    return filtered.filter(schedule => schedule.name.toLocaleLowerCase().includes(searchText.toLocaleLowerCase()))
+  }, [schedules, searchText, productFilter, productFilterOptions, dashboards])
 
   const handleOptionSelect = async (opt, payload) => {
     if (opt.title === "Edit") {
@@ -80,16 +106,6 @@ const Schedules = () => {
     }
   }
 
-  const productFilters = useMemo(() => {
-    if (!products) return []
-    return [
-      ALL_PRODUCTS,
-      ...products?.map(product => ({
-        key: product.id,
-        display: product.display
-      }))] || []
-  }, [products])
-
   const handleSchedule = async (payload) => {
     try {
       if (!!payload) {
@@ -105,7 +121,15 @@ const Schedules = () => {
   }
 
   const columns = [
-    ...getColumns({ handleOptionSelect, hierarchyData: hierarchy, dashboards, isDeleting: isDeleteScheduleLoading, scheduleToDelete, currentProduct }).map((item) => ({
+    ...getColumns({
+      handleOptionSelect,
+      hierarchyData: hierarchy,
+      dashboards,
+      isDeleting: isDeleteScheduleLoading,
+      scheduleToDelete,
+      currentProduct: productFilter,
+      products
+    }).map((item) => ({
       header: item.name,
       accessorFn: item.accessorFn,
       id: `${JSON.stringify(item)}`,
@@ -121,7 +145,7 @@ const Schedules = () => {
 
   useEffect(() => {
     setProductFilter(pf => pf || ALL_PRODUCTS)
-  }, [productFilters])
+  }, [productFilterOptions])
 
   return (
     <SchedulesContainer>
@@ -131,7 +155,7 @@ const Schedules = () => {
         </TitleContainer>
       </Header>
       {
-        isSchedulesLoading && (
+        (isSchedulesLoading || isEmbedUrlLoading) && (
           <LoaderContainer>
             <Loader size="medium" />
           </LoaderContainer>
@@ -147,8 +171,9 @@ const Schedules = () => {
                 onChange={setSearchText}
               />
               <TabFilter
-                options={productFilters}
+                options={productFilterOptions}
                 selected={productFilter}
+                onChange={setProductFilter}
               />
             </FilterContainer>
             <DataTable
