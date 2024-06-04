@@ -23,7 +23,6 @@ export const TextContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   margin-bottom: 2rem;
-  height: 100%;
 `;
 
 export const HeaderContainer = styled.div`

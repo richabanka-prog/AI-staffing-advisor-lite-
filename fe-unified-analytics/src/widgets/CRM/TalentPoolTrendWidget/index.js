@@ -135,6 +135,8 @@ const TalentPoolTrendWidget = ({
     }
   }, [filters, config, countryList]);
 
+  console.log("chartOptions", chartOptions);
+
   return (
     <TalentPoolTrendWidgetContainer>
       <TextContainer>

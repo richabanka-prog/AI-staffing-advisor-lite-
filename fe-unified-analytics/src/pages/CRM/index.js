@@ -21,15 +21,17 @@ import { useFetchCampaigns, useFetchLocations } from "../../api/crm";
 import {
   buildCampaignListPayload,
   buildCountryListPayload,
-  getFiltersForDashboard,
 } from "./apiHelpers";
 import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
-import { formatDate } from '../../utils/dateHelpers';
+import { formatDate } from "../../utils/dateHelpers";
+import { parsePayloadFilters } from "./helpers";
 
 const CRM = ({ viewMode, localWidgetFilters }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   const [isDbLoading, toggleDbLoad] = useState(false);
   const [selectedDate, setSelectedDate] = useState(null);
+
+  const params = Object.fromEntries([...searchParams]);
 
   const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({
@@ -39,12 +41,14 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
 
   const { data: { data: campaigns } = [], isLoading: isCampaignsLoading } =
     useFetchCampaigns(
-      buildCampaignListPayload(getFiltersForDashboard(localWidgetFilters))
+      buildCampaignListPayload(params),
+      parsePayloadFilters(params)
     );
 
   const { data: { data: locations } = [], isLoading: isLocationsLoading } =
     useFetchLocations(
-      buildCountryListPayload(getFiltersForDashboard(localWidgetFilters))
+      buildCountryListPayload(params),
+      parsePayloadFilters(params)
     );
 
   const combinedFilters = useMemo(() => {
@@ -97,9 +101,7 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
 
   useEffect(() => {
     if (!!globalFilters) {
-      const {
-        [LOOKER_FILTER_KEYS.DATE]: date,
-      } = globalFilters;
+      const { [LOOKER_FILTER_KEYS.DATE]: date } = globalFilters;
       if (date) {
         const [d1, d2] = date.split(" to ");
         const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
