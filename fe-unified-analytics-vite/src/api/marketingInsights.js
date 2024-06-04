@@ -1,0 +1,34 @@
+import { useQueries } from "react-query";
+import {
+  buildCategoriesPayload,
+  buildLocationsPayload,
+} from "../pages/MarketInsights/apiHelpers";
+
+import { getLookerData } from "../services/apis";
+import { withTracing } from "../utils/helpers";
+import { getItemFromLocalStorage } from "../helpers/commonHelper";
+import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
+
+export const useFetchCategoriesAndLocationsData = (filters) => {
+  return useQueries([
+    {
+      queryKey: ["categories", { ...filters }],
+      queryFn: () =>
+        withTracing(getLookerData, buildCategoriesPayload(filters)),
+      staleTime: Infinity,
+      retry: 1,
+      enabled:
+        !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) &&
+        !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+    },
+    {
+      queryKey: ["locations", { ...filters }],
+      queryFn: () => withTracing(getLookerData, buildLocationsPayload(filters)),
+      staleTime: Infinity,
+      retry: 1,
+      enabled:
+        !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) &&
+        !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+    },
+  ]);
+};
