@@ -80,7 +80,7 @@ const OutreachToApplyDetailsWidget = ({
     if (!!filters?.campaigns) {
       setCampaignList(parseCampaigns(filters.campaigns));
     }
-  }, [filters.campaigns]);
+  }, [filters]);
 
   useEffect(() => {
     if (!!campaignList?.length && !config?.isTriggerLocalFilterRequired) {

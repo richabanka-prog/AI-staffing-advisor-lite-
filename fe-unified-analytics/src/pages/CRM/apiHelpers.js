@@ -1,20 +1,16 @@
-import {
-  COMMON_GLOBAL_FILTERS,
-  CRM_IDENTIFIERS,
-  LOOKER_FILTER_KEYS,
-} from "../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 
 const COUNTRY_ID = "crm_talent_pool_data.country";
 const CAMPAIGN_FIELD_ID = "crm_engagement_rate.campaign";
 
-export const buildCountryListPayload = (filters) => {
+export const buildCountryListPayload = (params) => {
   const payload = {
     model: "crm",
     view: "crm_talent_pool_data",
     fields: [COUNTRY_ID],
     filters: {
       "crm_talent_pool_data.created_date":
-        filters["crm_talent_pool_data.created_date"] || "this month",
+        params[LOOKER_FILTER_KEYS.DATE] || "this month",
       [COUNTRY_ID]: "-NULL",
     },
     sorts: [COUNTRY_ID],
