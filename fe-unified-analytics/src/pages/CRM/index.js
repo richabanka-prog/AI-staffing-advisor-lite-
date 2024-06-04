@@ -33,13 +33,13 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
     return {
       ...localWidgetFilters,
       ...(!!campaigns?.length && {
-        campaigns: JSON.stringify(Object.values(campaigns)),
+        campaigns: JSON.stringify(campaigns),
       }),
       ...(!!locations?.length && {
-        locations: JSON.stringify(Object.values(locations)),
+        locations: JSON.stringify(locations),
       }),
     };
-  }, [localWidgetFilters]);
+  }, [localWidgetFilters, campaigns, locations]);
 
   const { embedUrl } = useGlobalDataStore(
     useShallow((state) => ({
@@ -73,7 +73,7 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
           onDbLoad={toggleDbLoad}
         />
       )}
-      {!embedUrl && (
+      {(!embedUrl || isCampaignsLoading || isLocationsLoading) && (
         <EmptyContainer>
           <Loader size="medium" />
         </EmptyContainer>
