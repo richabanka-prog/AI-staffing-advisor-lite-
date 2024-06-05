@@ -5,7 +5,7 @@ import { onViewMoreLink } from "../../../helpers/eventHandler";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
-import { JOB_COMPENSATION_CONFIG_HOME } from "../../../constants/configs/Programmatic/JobCompensation";
+import { JOB_COMPENSATION_CONFIG_HOME } from "../../../configs/Programmatic/JobCompensation";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
