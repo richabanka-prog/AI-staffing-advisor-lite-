@@ -5,7 +5,10 @@ export const TALENT_POOL_CONFIG = {
   renderedKey: "rendered",
   orientation: "vertical",
   descriptionSuffix: " from previous period",
-  descriptionDefaultText: "No change from previous perid",
+  iconHeight: 24,
+  iconWidth: 24,
+  isDiffIconRequired: true,
+  descriptionDefaultText: "No change from previous period",
   dataConfig: [
     {
       countTargetKey: "crm_talent_pool_data.total_size",

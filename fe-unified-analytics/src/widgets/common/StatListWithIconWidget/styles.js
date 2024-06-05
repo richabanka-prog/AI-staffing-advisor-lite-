@@ -9,6 +9,7 @@ export const StatListWithIconWidgetContainer = styled.div`
   height: 100%;
 `;
 export const Header = styled.div``;
+
 export const StatsContainer = styled.div`
   display: flex;
   flex-direction: ${(props) =>
@@ -17,6 +18,7 @@ export const StatsContainer = styled.div`
   align-items: center;
   justify-content: space-between;
   flex: 1;
+  overflow-y: scroll;
 `;
 export const EmptyContainer = styled.div`
   width: 100%;

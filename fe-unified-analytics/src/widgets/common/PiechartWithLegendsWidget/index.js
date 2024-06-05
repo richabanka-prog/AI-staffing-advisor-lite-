@@ -30,6 +30,8 @@ const PieChartWithLegendsWidget = ({
 
   const chartOptions = useMemo(() => {
     const parsedData = parseData(data, config, selection);
+    const isEmptyData = parsedData.every((item) => !item.value);
+    if (isEmptyData) return null;
     return constructChartDataAndLegends(parsedData, uiConfig);
   }, [data, config, selection]);
 
@@ -71,16 +73,18 @@ const PieChartWithLegendsWidget = ({
     <PieChartWithLegendsWidgetContainer>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {!!config?.optionSelection && !!config?.options?.length && !!chartOptions && (
-          <Dropdown
-            options={config?.options}
-            idKey={config?.optionIdKey || "name"}
-            valueKey={config?.optionValueKey || "name"}
-            selected={selection}
-            onChange={handleDropdownUpdate}
-            customOptionsContainerStyle={{ width: "100%" }}
-          />
-        )}
+        {!!config?.optionSelection &&
+          !!config?.options?.length &&
+          !!chartOptions && (
+            <Dropdown
+              options={config?.options}
+              idKey={config?.optionIdKey || "name"}
+              valueKey={config?.optionValueKey || "name"}
+              selected={selection}
+              onChange={handleDropdownUpdate}
+              customOptionsContainerStyle={{ width: "100%" }}
+            />
+          )}
       </Header>
       {!!chartOptions && !!data?.length && (
         <ContentContainer screenWidth={uiConfig?.width}>
@@ -98,7 +102,7 @@ const PieChartWithLegendsWidget = ({
           </LegendsContainer>
         </ContentContainer>
       )}
-      {!data?.length && (
+      {(!data?.length || !chartOptions) && (
         <EmptyContainer>
           <EmptyText text="No data available" />
         </EmptyContainer>
