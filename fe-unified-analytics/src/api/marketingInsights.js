@@ -6,12 +6,14 @@ import {
 
 import { getLookerData } from "../services/apis";
 import { withTracing } from "../utils/helpers";
+import { getItemFromLocalStorage } from "../helpers/commonHelper";
+import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
 
 export const useFetchCategoriesAndLocationsData = (filters, category) => {
   const categoryQueryEnabled =
     !!category &&
-    !!localStorage.getItem("accessToken") &&
-    !!localStorage.getItem("lookerAccessToken");
+    !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) &&
+    !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
 
   return useQueries([
     {
@@ -22,8 +24,8 @@ export const useFetchCategoriesAndLocationsData = (filters, category) => {
       keepPreviousData: true,
       retry: 1,
       enabled:
-        !!localStorage.getItem("accessToken") &&
-        !!localStorage.getItem("lookerAccessToken"),
+        !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) &&
+        !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
     },
     {
       queryKey: ["locations", { ...filters, category }],

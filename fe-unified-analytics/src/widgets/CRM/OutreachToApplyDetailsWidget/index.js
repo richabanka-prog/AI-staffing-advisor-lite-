@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import {
   OutreachToApplyDetailsWidgetContainer,
@@ -9,113 +9,181 @@ import {
   ValueText,
   StatsGroupContainer,
   StatsContainer,
-  LabelText2,
+  LabelTextPercentage,
+  LabelTextValue,
   DescriptionText,
   StatsWithIconContainer,
+  ContentTitleText,
+  ContentValueText,
+  EmptyContainer,
 } from "./styles";
 
 import Dropdown from "../../../components/common/Dropdown";
 import ProgressBar from "../../../components/common/ProgressBar";
 import Title from "../../../components/common/Title";
 import Icon from "../../../components/common/Icon";
+import { parseCampaigns, parseData } from "./helpers";
+import EmptyText from "../../../components/common/EmptyText";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
-const STATS_DATA = [
-  {
-    label: "Total sends",
-    value: 200,
-    progress: 80,
-    color: "#00AA77",
-    description: "28% from last month",
-    emailPercentage: "75%",
-    emailValue: 150,
-    phonePercetage: "25%",
-    phoneValue: 50,
-  },
-  {
-    label: "Open rate",
-    value: "30%",
-    progress: 30,
-    color: "#0044AA",
-    description: "28% from last month",
-    emailPercentage: "75%",
-    emailValue: 150,
-  },
-  {
-    label: "Click rate",
-    value: "34%",
-    progress: 40,
-    color: "#6F4ECC",
-    description: "28% from last month",
-    emailPercentage: "75%",
-    emailValue: 150,
-    phonePercetage: "25%",
-    phoneValue: 50,
-  },
-  {
-    label: "Unsubscribe rate",
-    value: "40%",
-    progress: 15,
-    color: "#E74B4B",
-    description: "28% from last month",
-    emailPercentage: "75%",
-    emailValue: 150,
-    phonePercetage: "25%",
-    phoneValue: 50,
-  },
-];
+const DROPDOWN_BUTTON_STYLE = {
+  width: "100%",
+  marginTop: "1rem",
+};
 
-const OutreachToApplyDetailsWidget = ({ data, config, uiConfig }) => {
-  const [selection, setSelection] = useState(null);
+const OutreachToApplyDetailsWidget = ({
+  data,
+  config,
+  uiConfig,
+  filters,
+  onTriggerLocalFilter,
+}) => {
+  const [selectedCampaign, setSelectedCampaign] = useState(null);
+
+  const [campaignList, setCampaignList] = useState([]);
+
+  const CUSTOM_OPTIONS_CONTAINER_STYLE = {
+    ...(uiConfig &&
+      uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
+        width: "100%",
+      }),
+  };
+
+  useEffect(() => {
+    if (!!campaignList?.length) {
+      setSelectedCampaign((sel) => sel || campaignList[0]);
+    }
+  }, [campaignList]);
+
+  const parsedData = useMemo(() => {
+    return parseData(data, config);
+  }, [data, config]);
+
+  const handleCampaignUpdate = (updatedCampaignId) => {
+    setSelectedCampaign(updatedCampaignId);
+    if (!!onTriggerLocalFilter && !!config?.isTriggerLocalFilterRequired) {
+      onTriggerLocalFilter({
+        field: config?.campaignUpdateFilter,
+        value: updatedCampaignId,
+      });
+    }
+  };
+
+  const getCampaignCount = () => {
+    const dataToParse = data?.at(-1);
+    const campaignCount =
+      dataToParse?.[config?.campaignsCountTargetKey]?.[config?.valueKey] || 0;
+    return campaignCount;
+  };
+
+  useEffect(() => {
+    if (!!filters?.campaigns) {
+      setCampaignList(parseCampaigns(filters.campaigns));
+    }
+  }, [filters]);
+
+  useEffect(() => {
+    if (!!campaignList?.length && !config?.isTriggerLocalFilterRequired) {
+      setSelectedCampaign((sel) => sel || campaignList?.[0]);
+    }
+  }, [campaignList, config?.isTriggerLocalFilterRequired]);
+
+  useEffect(() => {
+    if (
+      !!filters?.[config?.filterTargetKey1] &&
+      !!config?.isTriggerLocalFilterRequired &&
+      !!campaignList
+    ) {
+      const selectedFilterTarget = campaignList?.find(
+        (obj) => obj?.key === filters?.[config?.filterTargetKey1]
+      );
+      setSelectedCampaign(selectedFilterTarget);
+    }
+  }, [filters, campaignList, config]);
 
   return (
     <OutreachToApplyDetailsWidgetContainer>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {!!config?.optionSelection && (
+        {!!config?.dynamicOptionSelection && !!campaignList?.length && (
           <Dropdown
-            options={config?.options || []}
-            idKey="name"
-            valueKey="name"
-            selected={selection}
-            onChange={setSelection}
-            customOptionsContainerStyle={{ width: "100%" }}
+            options={campaignList}
+            idKey={"key"}
+            valueKey={"display"}
+            selected={selectedCampaign}
+            onChange={handleCampaignUpdate}
+            dropdownButtonStyle={
+              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                ? DROPDOWN_BUTTON_STYLE
+                : {}
+            }
+            customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+            style={
+              uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? { zIndex: 3 } : {}
+            }
           />
         )}
       </Header>
-      <ContentContainer>
-        <LabelWithValueContainer>
-          <LabelText>Campaigns</LabelText>
-          <ValueText>24</ValueText>
-        </LabelWithValueContainer>
-        <StatsGroupContainer>
-          {STATS_DATA.map((item) => (
-            <StatsContainer>
-              <LabelWithValueContainer vertical>
-                <LabelText>{item.label}</LabelText>
-                <ValueText>{item.value}</ValueText>
-              </LabelWithValueContainer>
-              <DescriptionText>{item.description}</DescriptionText>
-              <ProgressBar value={item.progress} color={item.color} />
-              <StatsWithIconContainer>
-                <Icon name="cpc" height="12" width="12" alt="email" />
-                <LabelText2>{item.emailPercentage}</LabelText2>
-                <LabelText2>{item.emailValue}</LabelText2>
-              </StatsWithIconContainer>
-              {!!item?.phonePercetage && (
-                <StatsWithIconContainer>
-                  <Icon name="cpa" height="12" width="12" alt="email" />
-                  <LabelText2>{item.phonePercetage}</LabelText2>
-                  <LabelText2>{item.phoneValue}</LabelText2>
-                </StatsWithIconContainer>
-              )}
-            </StatsContainer>
-          ))}
-        </StatsGroupContainer>
-        <LabelWithValueContainer>
-          <LabelText>Applied</LabelText>
-          <ValueText>414</ValueText>
-        </LabelWithValueContainer>
-      </ContentContainer>
+      {!!data?.length ? (
+        <ContentContainer>
+          <LabelWithValueContainer>
+            <ContentTitleText>Campaigns :</ContentTitleText>
+            <ContentValueText>{getCampaignCount()}</ContentValueText>
+          </LabelWithValueContainer>
+          <StatsGroupContainer>
+            {!!parsedData &&
+              parsedData.map((item) => (
+                <StatsContainer>
+                  <LabelWithValueContainer vertical>
+                    <LabelText>{item.label}</LabelText>
+                    <ValueText>{item.value}</ValueText>
+                  </LabelWithValueContainer>
+                  <DescriptionText>{item.description}</DescriptionText>
+                  <ProgressBar
+                    value={item.progress}
+                    color={item.color}
+                    baseBarStyle={{ height: "0.75rem" }}
+                    progressBarStyle={{
+                      height: "0.75rem",
+                      borderTopRightRadius: "0",
+                      borderBottomRightRadius: "0",
+                    }}
+                  />
+                  <StatsWithIconContainer>
+                    <Icon
+                      name={config?.emailIcon}
+                      height="16"
+                      width="16"
+                      alt="email"
+                    />
+                    <LabelTextPercentage>
+                      {item.emailPercentage}
+                    </LabelTextPercentage>
+                    <LabelTextValue>{item.emailValue}</LabelTextValue>
+                  </StatsWithIconContainer>
+                  {!!item?.phonePercetage && (
+                    <StatsWithIconContainer>
+                      <Icon
+                        name={config?.mobileIcon}
+                        height="16"
+                        width="16"
+                        alt="email"
+                      />
+                      <LabelTextPercentage>
+                        {item.phonePercetage}
+                      </LabelTextPercentage>
+                      <LabelTextValue>{item.phoneValue}</LabelTextValue>
+                    </StatsWithIconContainer>
+                  )}
+                </StatsContainer>
+              ))}
+          </StatsGroupContainer>
+        </ContentContainer>
+      ) : (
+        <EmptyContainer>
+          <EmptyText />
+        </EmptyContainer>
+      )}
     </OutreachToApplyDetailsWidgetContainer>
   );
 };

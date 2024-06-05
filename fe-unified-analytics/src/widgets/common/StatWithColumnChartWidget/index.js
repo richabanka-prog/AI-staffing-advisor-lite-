@@ -5,27 +5,28 @@ import {
   Header,
   ContentContainer,
   StatsContainer,
+  StatValue,
+  StatLabel,
+  StatDescriptionContainer,
+  StatDescriptionText,
   ChartContainer,
 } from "./styles";
 
 import Chart from "../../../components/common/Chart";
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
-import StatsCard from "../../../components/common/StatsCard";
+import Icon from "../../../components/common/Icon";
 
-import { constructChart } from "./helpers";
+import { constructChart, getStats } from "./helpers";
 
 const StatWithColumnChartWidget = ({ data, config, uiConfig }) => {
   const [selection, setSelection] = useState(null);
 
+  const stats = getStats(data, config)
+
   const chartOptions = useMemo(() => {
     return constructChart(data, config);
   }, [data, config]);
-
-  // const stat = (() => {
-  //   if (!data?.length || !config) return ""
-  //   return data[0][config.statTargetKey][[config.statValueKey]]
-  // })()
 
   return (
     <StatWithColumnChartWidgetContainer>
@@ -44,12 +45,16 @@ const StatWithColumnChartWidget = ({ data, config, uiConfig }) => {
       </Header>
       <ContentContainer>
         <StatsContainer>
-          <StatsCard
-            // icon={item.icon}
-            value="8654"
-            title="Total unique visitors"
-            description="5.4% up from last month"
-          />
+          <StatValue>{stats?.value}</StatValue>
+          <StatLabel>{stats?.title}</StatLabel>
+          <StatDescriptionContainer>
+            {
+              stats?.description?.icon && (
+                <Icon name={stats?.description?.icon} />
+              )
+            }
+            <StatDescriptionText>{stats?.description?.text}</StatDescriptionText>
+          </StatDescriptionContainer>
         </StatsContainer>
         <ChartContainer>
           <Chart options={chartOptions} />
