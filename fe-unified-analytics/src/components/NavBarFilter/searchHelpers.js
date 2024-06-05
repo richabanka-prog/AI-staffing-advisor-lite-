@@ -1,0 +1,176 @@
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
+import { REPORTS_TABS } from "../../constants/ReportsConstants"
+
+const searchViews = (views, searchValue, product, dashboards) => {
+  let results = []
+  const reportTitles = REPORTS_TABS.map(item => item.title)
+  const dashboardId = dashboards[product.dashboardMapIdentifierKey].id
+  const productViews = views?.filter(item => {
+    if (product.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) {
+      if (reportTitles.includes(item.dashboardId)) {
+        return true
+      }
+    }
+    return item.dashboardId === dashboardId
+  })
+  const viewResults = productViews?.filter(item => item.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))
+  if (!!viewResults?.length) {
+    results.push(...viewResults)
+  }
+  return results
+}
+
+const searchProgrammatic = (hierarchyData, searchValue) => {
+  let results = []
+  const agencies = hierarchyData.filter(item => item.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))
+  if (!!agencies?.length) {
+    results = [...results, ...agencies.map(item => ({
+      name: item.name, value: new URLSearchParams({ [LOOKER_FILTER_KEYS.AGENCY_ID]: item.id }).toString()
+    }))]
+  }
+
+  for (const agency of hierarchyData) {
+    const clients = agency.clients
+    if (!!clients?.length) {
+      for (const client of clients) {
+        if (client.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
+          const filters = {
+            [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
+            [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+          }
+          results.push({ name: client.name, value: new URLSearchParams(filters).toString() })
+        }
+        const campaigns = client.campaigns
+        if (!!campaigns?.length) {
+          for (const campaign of campaigns) {
+            if (campaign.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
+              const filters = {
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
+                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id
+              }
+              results.push({ name: campaign.name, value: new URLSearchParams(filters).toString() })
+            }
+            const jobgroups = campaign.jobGroups
+            if (!!jobgroups?.length) {
+              for (const jobgroup of jobgroups) {
+                if (jobgroup.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
+                  const filters = {
+                    [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
+                    [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+                    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id,
+                    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobgroup.id
+                  }
+                  results.push({ name: jobgroup.name, value: new URLSearchParams(filters).toString() })
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  return results
+}
+const searchCareerSites = (hierarchyData, searchValue) => {
+  let results = []
+  const accounts = hierarchyData?.filter(item => item.accountName.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))
+  if (!!accounts?.length) {
+    results = [...results, ...accounts.map(item => ({
+      name: item.accountName, value: new URLSearchParams({ [LOOKER_FILTER_KEYS.ACCOUNT_ID]: item.accountId }).toString()
+    }))]
+  }
+
+  for (const account of hierarchyData) {
+    const subAccounts = account.subAccounts
+    if (!!subAccounts?.length) {
+      for (const subAccount of subAccounts) {
+        if (subAccount.subAccountName.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
+          const filters = {
+            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.accountId,
+            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.subAccountId,
+          }
+          results.push({ name: subAccount.subAccountName, value: new URLSearchParams(filters).toString() })
+        }
+        const sites = subAccount.sites
+        if (!!sites?.length) {
+          for (const site of sites) {
+            if (site.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
+              const filters = {
+                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.accountId,
+                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.subAccountId,
+                [LOOKER_FILTER_KEYS.SITE_ID]: site.id
+              }
+              results.push({ name: site.name, value: new URLSearchParams(filters).toString() })
+            }
+          }
+        }
+      }
+    }
+  }
+  return results
+}
+
+const searchCRM = (hierarchyData, searchValue) => {
+  let results = []
+  const accounts = hierarchyData?.filter(item => item.accountName.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))
+  if (!!accounts?.length) {
+    results = [...results, ...accounts.map(item => ({
+      name: item.accountName, value: new URLSearchParams({ [LOOKER_FILTER_KEYS.ACCOUNT_ID]: item.accountId }).toString()
+    }))]
+  }
+
+  for (const account of hierarchyData) {
+    const subAccounts = account.subAccounts
+    if (!!subAccounts?.length) {
+      for (const subAccount of subAccounts) {
+        if (subAccount.subAccountName.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
+          const filters = {
+            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.accountId,
+            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.subAccountId,
+          }
+          results.push({ name: subAccount.subAccountName, value: new URLSearchParams(filters).toString() })
+        }
+        const sites = subAccount.sites
+        if (!!sites?.length) {
+          for (const site of sites) {
+            if (site.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
+              const filters = {
+                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.accountId,
+                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.subAccountId,
+                [LOOKER_FILTER_KEYS.SITE_ID]: site.id
+              }
+              results.push({ name: site.name, value: new URLSearchParams(filters).toString() })
+            }
+          }
+        }
+      }
+    }
+  }
+  return results
+}
+
+const searchUnifiedView = (hierarchyData, searchValue) => {
+  return []
+}
+export const searchHierarchyAndViews = ({ hierarchyData, views = [], searchValue = "", product, dashboards }) => {
+  if (!product?.productKey || !hierarchyData) return []
+
+  const hierarchy = hierarchyData[product.productKey]
+
+  let results = []
+  results = searchViews(views, searchValue, product, dashboards)
+
+  switch (product.productKey) {
+    case PROGRAMMATIC_IDENTIFIERS.productKey:
+      return [...results, ...searchProgrammatic(hierarchy, searchValue)]
+    case CAREER_SITE_IDENTIFIERS.productKey:
+      return [...results, ...searchCareerSites(hierarchy, searchValue)]
+    case CRM_IDENTIFIERS.productKey:
+      return [...results, ...searchCRM(hierarchy, searchValue)]
+    case UNIFIED_VIEW_IDENTIFIERS.productKey:
+      return [...results, ...searchUnifiedView(hierarchy, searchValue)]
+    default:
+      return results
+  }
+}
