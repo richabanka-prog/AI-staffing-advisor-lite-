@@ -1,8 +1,19 @@
 import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
+import { REPORTS_TABS } from "../../constants/ReportsConstants"
 
-const searchViews = (views, searchValue) => {
+const searchViews = (views, searchValue, product, dashboards) => {
   let results = []
-  const viewResults = views?.filter(item => item.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))
+  const reportTitles = REPORTS_TABS.map(item => item.title)
+  const dashboardId = dashboards[product.dashboardMapIdentifierKey].id
+  const productViews = views?.filter(item => {
+    if (product.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) {
+      if (reportTitles.includes(item.dashboardId)) {
+        return true
+      }
+    }
+    return item.dashboardId === dashboardId
+  })
+  const viewResults = productViews?.filter(item => item.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))
   if (!!viewResults?.length) {
     results.push(...viewResults)
   }
@@ -142,13 +153,13 @@ const searchCRM = (hierarchyData, searchValue) => {
 const searchUnifiedView = (hierarchyData, searchValue) => {
   return []
 }
-export const searchHierarchyAndViews = ({ hierarchyData = [], views = [], searchValue = "", product }) => {
+export const searchHierarchyAndViews = ({ hierarchyData, views = [], searchValue = "", product, dashboards }) => {
   if (!product?.productKey || !hierarchyData) return []
 
   const hierarchy = hierarchyData[product.productKey]
 
   let results = []
-  results = searchViews(views, searchValue, product)
+  results = searchViews(views, searchValue, product, dashboards)
 
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:

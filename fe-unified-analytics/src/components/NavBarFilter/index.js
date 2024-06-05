@@ -317,12 +317,18 @@ const NavBarFilter = ({
         return
       }
       toggleSearching(true)
-      const results = searchHierarchyAndViews({ hierarchyData: hierarchy, views, searchValue: debouncedInputValue, product: currentProduct })
+      const results = searchHierarchyAndViews({
+        hierarchyData: hierarchy,
+        views,
+        searchValue: debouncedInputValue,
+        product: currentProduct,
+        dashboards
+      })
       setSearchResults(results)
       toggleSearching(false)
     }
     search()
-  }, [debouncedInputValue, views, hierarchy, currentProduct])
+  }, [debouncedInputValue, views, hierarchy, currentProduct, dashboards])
 
 
   const { selectionText, selectionBreadcrumb } = getSelectionTextBreadcrumbWeb(hierarchy, globalFilters, currentProduct)

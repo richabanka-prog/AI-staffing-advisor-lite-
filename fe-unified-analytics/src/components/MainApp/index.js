@@ -468,7 +468,8 @@ function MainApp() {
             />}
             />
             <Route path={`/${MARKET_INSIGHTS_ROUTE_IDENTIFIER}`} exact element={<Navigate to={MARKET_INSIGHTS_ROUTE} />} />
-            <Route path="/" element={<Navigate to={PROGRAMMATIC_ROUTE} />} />
+            <Route path="/" exact element={<Navigate to={PROGRAMMATIC_ROUTE} />} />
+            <Route path="*" element={<Navigate to="/404" />} />
           </Routes>
           {
             (isEmbedUrlLoading || isProductsLoading) && (
