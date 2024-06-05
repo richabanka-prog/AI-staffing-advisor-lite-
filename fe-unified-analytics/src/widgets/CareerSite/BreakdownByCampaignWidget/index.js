@@ -53,11 +53,13 @@ const BreakdownByCampaignWidget = ({
   }
 
   const handleTrafficVistorsChange = (option) => {
-    if (onTriggerLocalFilter) {
-      onTriggerLocalFilter({
-        field: config?.visitorsUpdateFilterKey,
-        value: option.key,
-      });
+    if (onTriggerLocalFilter && !!config?.visitorsUpdateFilterKeys?.length) {
+      config.visitorsUpdateFilterKeys.forEach(item => {
+        onTriggerLocalFilter({
+          field: item,
+          value: option.key,
+        });
+      })
     }
   }
 

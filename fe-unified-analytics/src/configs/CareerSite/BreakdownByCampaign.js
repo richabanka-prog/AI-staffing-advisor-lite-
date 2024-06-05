@@ -12,7 +12,11 @@ export const BREAKDOWN_BY_CAMPAIGN_CONFIG = {
   "userCountValueKey": "value",
 
   "campaignUpdateFilterKey": "career_site_events.utm_campaign",
-  "visitorsUpdateFilterKey": "career_site_events.users_param",
+  "visitorsUpdateFilterKeys": [
+    "career_site_events.users_param",
+    "career_site_events.users_diff_param",
+    "career_site_events.all_users_param"
+  ],
   "filterTargets": [
     {
       "name": "campaign",
@@ -52,7 +56,6 @@ export const BREAKDOWN_BY_CAMPAIGN_CONFIG = {
     "traffic": {
       "showTitle": false,
       "optionSelection": false,
-      "label": "Total unique users",
       "singleRecord": true,
       "recordPosition": "first",
       "statTargetKey": "career_site_events.all_users",
@@ -103,18 +106,25 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
     "career_site_events.event_date": {
       "value": "2024-06-01"
     },
+    "all_users_info.event_month": {
+      "value": "2024-06"
+    },
     "employer_branding_budget.currency": {
-      "value": "£"
+      "value": "$"
     },
     "career_site_events.utm_source": {
-      "value": "Others"
+      "value": "QR"
     },
     "career_site_events.users": {
-      "value": 55
+      "value": 106
     },
     "career_site_events.all_users": {
-      "value": 121,
-      "filterable_value": "121.0"
+      "value": 196,
+      "filterable_value": "196.0"
+    },
+    "career_site_events.users_diff": {
+      "value": 0,
+      "filterable_value": "0.0"
     },
     "engagement_conversion_events.completed_applications": {
       "value": 0,
@@ -125,29 +135,36 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "0.0"
     },
     "employer_branding_budget.total_value": {
-      "value": 10,
+      "value": 0,
       "filterable_value": "0.0"
     },
     "career_site_events.total_event_count": {
-      "value": 2139
+      "value": 80
     }
   },
   {
     "career_site_events.event_date": {
       "value": "2024-06-01"
     },
-    "employer_branding_budget.currency_symbol": {
-      "value": "£"
+    "all_users_info.event_month": {
+      "value": "2024-06"
+    },
+    "employer_branding_budget.currency": {
+      "value": "$"
     },
     "career_site_events.utm_source": {
-      "value": "QR"
+      "value": "Others"
     },
     "career_site_events.users": {
-      "value": 1
+      "value": 35
     },
     "career_site_events.all_users": {
-      "value": 121,
-      "filterable_value": "121.0"
+      "value": 196,
+      "filterable_value": "196.0"
+    },
+    "career_site_events.users_diff": {
+      "value": 0,
+      "filterable_value": "0.0"
     },
     "engagement_conversion_events.completed_applications": {
       "value": 0,
@@ -162,25 +179,32 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "0.0"
     },
     "career_site_events.total_event_count": {
-      "value": 48
+      "value": 10870
     }
   },
   {
     "career_site_events.event_date": {
       "value": "2024-06-02"
     },
-    "employer_branding_budget.currency_symbol": {
-      "value": "£"
+    "all_users_info.event_month": {
+      "value": "2024-06"
+    },
+    "employer_branding_budget.currency": {
+      "value": "$"
     },
     "career_site_events.utm_source": {
-      "value": "QR"
+      "value": "Others"
     },
     "career_site_events.users": {
-      "value": 120
+      "value": 35
     },
     "career_site_events.all_users": {
-      "value": 121,
-      "filterable_value": "121.0"
+      "value": 196,
+      "filterable_value": "196.0"
+    },
+    "career_site_events.users_diff": {
+      "value": 0,
+      "filterable_value": "0.0"
     },
     "engagement_conversion_events.completed_applications": {
       "value": 0,
@@ -195,58 +219,32 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "0.0"
     },
     "career_site_events.total_event_count": {
-      "value": 9
+      "value": 665
     }
   },
   {
     "career_site_events.event_date": {
       "value": "2024-06-02"
     },
-    "employer_branding_budget.currency_symbol": {
-      "value": "£"
+    "all_users_info.event_month": {
+      "value": "2024-06"
     },
-    "career_site_events.utm_source": {
-      "value": "Others"
-    },
-    "career_site_events.users": {
-      "value": 39
-    },
-    "career_site_events.all_users": {
-      "value": 121,
-      "filterable_value": "121.0"
-    },
-    "engagement_conversion_events.completed_applications": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "employer_branding_budget.total_value": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "career_site_events.total_event_count": {
-      "value": 399
-    }
-  },
-  {
-    "career_site_events.event_date": {
-      "value": "2024-06-03"
-    },
-    "employer_branding_budget.currency_symbol": {
-      "value": "£"
+    "employer_branding_budget.currency": {
+      "value": "$"
     },
     "career_site_events.utm_source": {
       "value": "QR"
     },
     "career_site_events.users": {
-      "value": 74
+      "value": 3
     },
     "career_site_events.all_users": {
-      "value": 121,
-      "filterable_value": "121.0"
+      "value": 196,
+      "filterable_value": "196.0"
+    },
+    "career_site_events.users_diff": {
+      "value": 0,
+      "filterable_value": "0.0"
     },
     "engagement_conversion_events.completed_applications": {
       "value": 0,
@@ -261,25 +259,32 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "0.0"
     },
     "career_site_events.total_event_count": {
-      "value": 6
+      "value": 15
     }
   },
   {
     "career_site_events.event_date": {
       "value": "2024-06-03"
     },
-    "employer_branding_budget.currency_symbol": {
-      "value": "£"
+    "all_users_info.event_month": {
+      "value": "2024-06"
+    },
+    "employer_branding_budget.currency": {
+      "value": "$"
     },
     "career_site_events.utm_source": {
       "value": "Others"
     },
     "career_site_events.users": {
-      "value": 24
+      "value": 59
     },
     "career_site_events.all_users": {
-      "value": 121,
-      "filterable_value": "121.0"
+      "value": 196,
+      "filterable_value": "196.0"
+    },
+    "career_site_events.users_diff": {
+      "value": 0,
+      "filterable_value": "0.0"
     },
     "engagement_conversion_events.completed_applications": {
       "value": 0,
@@ -294,7 +299,129 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "0.0"
     },
     "career_site_events.total_event_count": {
-      "value": 186
+      "value": 1130,
+      "rendered": "1,130"
+    }
+  },
+  {
+    "career_site_events.event_date": {
+      "value": "2024-06-03"
+    },
+    "all_users_info.event_month": {
+      "value": "2024-06"
+    },
+    "employer_branding_budget.currency": {
+      "value": "$"
+    },
+    "career_site_events.utm_source": {
+      "value": "QR"
+    },
+    "career_site_events.users": {
+      "value": 2
+    },
+    "career_site_events.all_users": {
+      "value": 196,
+      "filterable_value": "196.0"
+    },
+    "career_site_events.users_diff": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "engagement_conversion_events.completed_applications": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "engagement_conversion_events.hires_impacted": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "employer_branding_budget.total_value": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "career_site_events.total_event_count": {
+      "value": 10
+    }
+  },
+  {
+    "career_site_events.event_date": {
+      "value": "2024-06-04"
+    },
+    "all_users_info.event_month": {
+      "value": "2024-06"
+    },
+    "employer_branding_budget.currency": {
+      "value": "$"
+    },
+    "career_site_events.utm_source": {
+      "value": "Others"
+    },
+    "career_site_events.users": {
+      "value": 63
+    },
+    "career_site_events.all_users": {
+      "value": 196,
+      "filterable_value": "196.0"
+    },
+    "career_site_events.users_diff": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement_conversion_events.completed_applications": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "engagement_conversion_events.hires_impacted": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "employer_branding_budget.total_value": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "career_site_events.total_event_count": {
+      "value": 1325,
+      "rendered": "1,325"
+    }
+  },
+  {
+    "career_site_events.event_date": {
+      "value": "2024-06-05"
+    },
+    "all_users_info.event_month": {
+      "value": "2024-06"
+    },
+    "employer_branding_budget.currency": {
+      "value": "$"
+    },
+    "career_site_events.utm_source": {
+      "value": "Others"
+    },
+    "career_site_events.users": {
+      "value": 13
+    },
+    "career_site_events.all_users": {
+      "value": 196,
+      "filterable_value": "196.0"
+    },
+    "career_site_events.users_diff": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "engagement_conversion_events.completed_applications": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "engagement_conversion_events.hires_impacted": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "employer_branding_budget.total_value": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "career_site_events.total_event_count": {
+      "value": 290
     }
   }
 ]

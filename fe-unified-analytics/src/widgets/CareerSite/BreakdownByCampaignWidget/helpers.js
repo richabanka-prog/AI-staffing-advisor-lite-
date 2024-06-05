@@ -28,7 +28,6 @@ export const parseTrafficData = (data, config) => {
     } else {
       acc.push(item)
     }
-    // acc[existing][config.userCountTargetKey][config.userCountValueKey] += item[config.userCountTargetKey][config.userCountValueKey]
     return acc
   }, [])
 
