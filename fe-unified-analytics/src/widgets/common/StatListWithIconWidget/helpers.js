@@ -27,6 +27,21 @@ const getDescription = (data, config) => {
   return ""
 }
 
+const parseValueType = (data, config) => {
+  if (config?.type === "number") {
+    return formatNumberThousandSeparatedWithoutCurrency(
+      data[config?.countTargetKey]?.[config?.countValueKey]
+    )
+  }
+  if (config?.type === "time") {
+    const secondsValue = data[config?.countTargetKey]?.[config?.countValueKey]
+    const date = new Date(secondsValue * 1000);
+    const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
+    return `${hours !== "00" ? hours + "h :" : ""}${mins}m : ${seconds}s`
+  }
+  return data[config?.countTargetKey]?.[config?.countValueKey]
+}
+
 export const parseData = (data, config) => {
   if (!data?.length || !config) return null;
   let dataObj = null;
@@ -41,12 +56,7 @@ export const parseData = (data, config) => {
   }
   const parsedData = config?.dataConfig.map((item) => ({
     title: item?.title || "",
-    value:
-      item?.type === "number"
-        ? formatNumberThousandSeparatedWithoutCurrency(
-          dataObj[item?.countTargetKey]?.[item?.countValueKey]
-        )
-        : dataObj[item?.countTargetKey]?.[item?.countValueKey],
+    value: parseValueType(dataObj, item),
     description: getDescription(dataObj, {
       ...item,
       descriptionDefaultText: config.descriptionDefaultText,

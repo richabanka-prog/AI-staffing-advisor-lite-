@@ -4,6 +4,12 @@ import { RightAlign } from "./styles";
 
 const NUMBER_TYPES = ["number", "percentage"];
 
+const parseSeconds = (secondsValue, config) => {
+  const date = new Date(secondsValue * 1000);
+  const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
+  return `${hours !== "00" ? hours + "h :" : ""}${mins}m : ${seconds}s`
+}
+
 export const getColumns = (config) => {
   if (!config || !config?.columns) return [];
 
@@ -22,6 +28,9 @@ export const getColumns = (config) => {
           return <RightAlign>-</RightAlign>;
         }
         return "-";
+      }
+      if (col.type === "time") {
+        return parseSeconds(cell.getValue(), col);
       }
       if (!NUMBER_TYPES.includes(col?.type)) return cell.getValue();
       let formatted = `${formatNumberThousandSeparatedWithoutCurrency(

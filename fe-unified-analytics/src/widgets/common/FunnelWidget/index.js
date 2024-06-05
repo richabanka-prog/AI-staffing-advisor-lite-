@@ -83,8 +83,6 @@ const FunnelWidget = ({
     }
   }, [options, filters, config]);
 
-  console.log({ options, selection, filters })
-
   return (
     <FunnelWidgetContainer>
       <HeaderContainer screenWidth={uiConfig?.width}>

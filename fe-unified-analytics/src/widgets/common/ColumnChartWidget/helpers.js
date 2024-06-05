@@ -16,10 +16,21 @@ const formatDate = (timestamp) => {
   return `${day} ${month}, ${year}`;
 };
 
+const parseSeconds = (secondsValue) => {
+  const date = new Date(secondsValue * 1000);
+  const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
+  return `${hours !== "00" ? hours + "h :" : ""}${mins}m : ${seconds}s`
+}
+
+const parseSecondsForLabel = (secondsValue) => {
+  if (secondsValue <= 60) return `${parseInt(secondsValue)}s`
+  return parseSeconds(secondsValue)
+}
+
 export const constructChartOptions = ({ data, config, filter }) => {
   if (!data?.length || !config || !filter) return null
 
-  const { targetKey: yAxisTargetKey, valueKey: yAxisValueKey } = filter
+  const { targetKey: yAxisTargetKey, valueKey: yAxisValueKey, type } = filter
 
   return {
     chart: {
@@ -39,7 +50,11 @@ export const constructChartOptions = ({ data, config, filter }) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const value = formatNumberThousandSeparatedWithoutCurrency(this.y)
+        const value = (() => {
+          if (type === "time") return parseSeconds(this.y)
+          if (type === "percentage") return `${Number(this.y).toPrecision(2) * 100}%`
+          return formatNumberThousandSeparatedWithoutCurrency(this.y)
+        })()
 
         return renderToStaticMarkup(
           <ChartTooltip
@@ -72,6 +87,13 @@ export const constructChartOptions = ({ data, config, filter }) => {
         title: {
           enabled: false,
         },
+        labels: {
+          formatter: function () {
+            if (type === "time") return parseSecondsForLabel(this.value)
+            if (type === "percentage") return `${Number(this.value).toPrecision(2) * 100}%`
+            return this.value
+          }
+        }
       },
     ],
     legend: {
