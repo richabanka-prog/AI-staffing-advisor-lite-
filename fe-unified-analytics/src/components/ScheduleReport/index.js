@@ -27,8 +27,7 @@ const ScheduleReport = ({
   type,
   mode,
   schedule,
-  // hierarchyData,
-  lookerFilters,
+  filters,
   columnSelections,
   selectedTab,
   advancedFilters,
@@ -59,7 +58,7 @@ const ScheduleReport = ({
     try {
       if (!!payload) {
         let { once, filters_string, ...body } = payload
-        const downloadPayload = buildPayloadForDownload(lookerFilters, columnSelections, selectedTab, advancedFilterOptions)
+        const downloadPayload = buildPayloadForDownload(filters, columnSelections, selectedTab, advancedFilterOptions)
         const queryRes = await createQuery(downloadPayload)
         if (!!queryRes?.data) {
           body = { ...body, query_id: queryRes?.data?.id }

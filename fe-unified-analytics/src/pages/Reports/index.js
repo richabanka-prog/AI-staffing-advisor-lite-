@@ -732,9 +732,8 @@ const Reports = ({
                         ))
                       }
                       <ScheduleReport
-                        // hierarchyData={hierarchyData}
                         type="reports"
-                        // lookerFilters={lookFilters}
+                        filters={lookFilters}
                         columnSelections={columnsSelected}
                         selectedTab={selectedTab}
                         advancedFilterOptions={advancedFilterOptions}
@@ -751,15 +750,12 @@ const Reports = ({
                 type="reports"
                 viewMode={viewMode}
                 selectedTab={selectedTab}
-                // views={views}
-                // hierarchyData={hierarchyData}
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
               />
               <ScheduleReport
-                // hierarchyData={hierarchyData}
                 type="reports"
-                // lookerFilters={lookFilters}
+                filters={lookFilters}
                 columnSelections={columnsSelected}
                 selectedTab={selectedTab}
                 advancedFilterOptions={advancedFilterOptions}

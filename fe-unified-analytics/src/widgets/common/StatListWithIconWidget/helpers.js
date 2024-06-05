@@ -56,7 +56,7 @@ export const parseData = (data, config) => {
   }
   const parsedData = config?.dataConfig.map((item) => ({
     title: item?.title || "",
-    value: parseValueType(dataObj, item),
+    value: parseValueType(dataObj, item) || "N/A",
     description: getDescription(dataObj, {
       ...item,
       descriptionDefaultText: config.descriptionDefaultText,

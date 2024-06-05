@@ -172,7 +172,7 @@ const GeographicDistributionWidget = ({
             !!config?.showTitle && <Title text={config?.title || ""} />
           }
           {
-            !!config?.optionSelection && (
+            (!!config?.optionSelection && !!data?.length) && (
               <Dropdown
                 idKey="display"
                 valueKey="display"
@@ -193,7 +193,7 @@ const GeographicDistributionWidget = ({
         </TitleContainer>
         <HeaderRight screenWidth={uiConfig?.width}>
           {
-            !!config?.countrySelection &&
+            (!!config?.countrySelection && !!data?.length) &&
             (countriesList && countriesList.length > 1 ? (
               <Dropdown
                 idKey="display"

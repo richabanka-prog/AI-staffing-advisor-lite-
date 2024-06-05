@@ -46,6 +46,7 @@ import { getSelectionTextBreadcrumbMobile, getSelectionTextBreadcrumbWeb } from 
 
 const NavBarFilter = ({
   loadingStates,
+  isNavbarFilterVisible,
   onFilterChange
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -358,25 +359,29 @@ const NavBarFilter = ({
   return (
     <NavbarFilterContainer>
       <ProductSelection />
-      <NavbarTextContainer>
-        <SelectionText>{selectionText}</SelectionText>
-        <LabelContainer
-          onClick={() => {
-            if (window.innerWidth <= DEVICE_SIZES_PX.MOBILE) {
-              toggleMobileFilter(!isMobileFilterOpen)
-            }
-            else {
-              toggleWebFilter(!isMobileFilterOpen)
-            }
-            setSearchValue("")
-          }}
-          isOpen={isWebFilterOpen || isMobileFilterOpen}
-        >
-          <Icon name="navbar-filter" alt="saved reports" />
-          {selectionBreadcrumb}
-          <Icon name="arrow-left" alt="arrow" className="SelectView__arrow" />
-        </LabelContainer>
-      </NavbarTextContainer>
+      {
+        isNavbarFilterVisible && (
+          <NavbarTextContainer>
+            <SelectionText>{selectionText}</SelectionText>
+            <LabelContainer
+              onClick={() => {
+                if (window.innerWidth <= DEVICE_SIZES_PX.MOBILE) {
+                  toggleMobileFilter(!isMobileFilterOpen)
+                }
+                else {
+                  toggleWebFilter(!isMobileFilterOpen)
+                }
+                setSearchValue("")
+              }}
+              isOpen={isWebFilterOpen || isMobileFilterOpen}
+            >
+              <Icon name="navbar-filter" alt="saved reports" />
+              {selectionBreadcrumb}
+              <Icon name="arrow-left" alt="arrow" className="SelectView__arrow" />
+            </LabelContainer>
+          </NavbarTextContainer>
+        )
+      }
       {
         isWebFilterOpen && (
           <NavbarFilterDropdown

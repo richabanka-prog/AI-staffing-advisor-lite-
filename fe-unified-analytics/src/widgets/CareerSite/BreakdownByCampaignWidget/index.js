@@ -88,7 +88,7 @@ const BreakdownByCampaignWidget = ({
             !!config?.showTitle && <Title text={config?.title || ""} />
           }
           {
-            !!config?.optionSelection && (
+            (!!config?.optionSelection && !!data?.length) && (
               <Dropdown
                 options={campaigns}
                 idKey="display"

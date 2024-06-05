@@ -84,7 +84,7 @@ const TimeDistributionWidget = ({
             )
           }
           {
-            !!config?.optionSelection && (
+            (!!config?.optionSelection && !!data?.length) && (
               <Dropdown
                 idKey="display"
                 valueKey="display"

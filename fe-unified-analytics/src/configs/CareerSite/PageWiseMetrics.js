@@ -3,7 +3,7 @@ export const PAGE_WISE_METRICS_CONFIG = {
   "showTitle": true,
   "title": "Page wise metrics",
   "sortSelection": true,
-  sortFilterKey: "entity_performance.entity_parameter",
+  "sortFilterKey": "career_site_events.sort_by",
   "columns": [
     {
       "title": "Page",
@@ -13,13 +13,13 @@ export const PAGE_WISE_METRICS_CONFIG = {
     {
       "title": "Bounce rate",
       "dataTargetKey": "bounce_rate.bounce_rate",
-      "dataValueKey": "rendered",
+      "dataValueKey": "rendered"
     },
     {
       "title": "Average time spent",
       "dataTargetKey": "career_site_events.average_session_duration",
       "dataValueKey": "value",
-      type: "time",
+      "type": "time"
     },
     {
       "title": "Unique vistors",
@@ -53,15 +53,15 @@ export const PAGE_WISE_METRICS_CONFIG = {
     },
     {
       "key": "Low visitors",
-      "display": "Low visitors"
+      "display": "Low Visitors"
     }
   ],
-  filterTargets: [
+  "filterTargets": [
     {
-      name: "sort",
-      target: "career_site_events.sort_by",
-      value: "value"
-    },
+      "name": "sort",
+      "target": "career_site_events.sort_by",
+      "value": "value"
+    }
   ]
 }
 

@@ -88,30 +88,17 @@ const NavBar = ({
         </HamburgerMenuContainer>
         <Logo name="ua" />
         <Title>Analytics</Title>
-        {!!isNavbarFilterVisible ? (
-          <NavBarFilter
-            // hierarchyData={hierarchyData}
-            // lookerFilter={lookerFilter}
-            // dashboards={dashboards}
-            // exchangeVisibility={exchangeVisibility}
-            // views={filters}
-            loadingStates={{
-              edit: isEditLoading,
-              delete: isDeleteLoading,
-            }}
-            onFilterChange={handleViewOptionChange}
-          />
-        ) : null}
+        <NavBarFilter
+          loadingStates={{
+            edit: isEditLoading,
+            delete: isDeleteLoading,
+          }}
+          onFilterChange={handleViewOptionChange}
+          isNavbarFilterVisible={isNavbarFilterVisible}
+        />
       </LogoContainer>
       <ProfileContainer>
-        <ProfileLogo
-        // username={username}
-        // lookerFilter={lookerFilter}
-        // supportedCurrencies={supportedCurrencies}
-        // exchangeVisibility={exchangeVisibility}
-        // primaryCurrency={primaryCurrency}
-        // timezone={timezone}
-        />
+        <ProfileLogo />
       </ProfileContainer>
     </NavBarContainer>
   );
