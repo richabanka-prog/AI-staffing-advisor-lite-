@@ -109,11 +109,7 @@ const TalentPoolTrendWidget = ({
   }, [countryList, config?.isTriggerLocalFilterRequired]);
 
   useEffect(() => {
-    if (
-      !!filters?.[config?.filterTargetKey1] &&
-      !!config?.options &&
-      !!config?.isTriggerLocalFilterRequired
-    ) {
+    if (!!config?.options && !!config?.isTriggerLocalFilterRequired) {
       const selectedFilterTarget = config?.options?.find(
         (obj) =>
           obj?.[config?.optionIdKey] === filters?.[config?.filterTargetKey1]
@@ -123,19 +119,13 @@ const TalentPoolTrendWidget = ({
   }, [filters, config]);
 
   useEffect(() => {
-    if (
-      !!filters?.[config?.filterTargetKey2] &&
-      !!config?.isTriggerLocalFilterRequired &&
-      !!countryList
-    ) {
+    if (!!config?.isTriggerLocalFilterRequired && !!countryList) {
       const selectedFilterTarget = countryList?.find(
         (obj) => obj?.key === filters?.[config?.filterTargetKey2]
       );
       setSelectedCountry(selectedFilterTarget);
     }
   }, [filters, config, countryList]);
-
-  console.log("chartOptions", chartOptions);
 
   return (
     <TalentPoolTrendWidgetContainer>

@@ -89,11 +89,7 @@ const OutreachToApplyDetailsWidget = ({
   }, [campaignList, config?.isTriggerLocalFilterRequired]);
 
   useEffect(() => {
-    if (
-      !!filters?.[config?.filterTargetKey1] &&
-      !!config?.isTriggerLocalFilterRequired &&
-      !!campaignList
-    ) {
+    if (!!config?.isTriggerLocalFilterRequired && !!campaignList) {
       const selectedFilterTarget = campaignList?.find(
         (obj) => obj?.key === filters?.[config?.filterTargetKey1]
       );
