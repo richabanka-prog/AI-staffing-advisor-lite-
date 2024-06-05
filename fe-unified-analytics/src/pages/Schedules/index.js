@@ -85,7 +85,10 @@ const Schedules = () => {
     if (!productFilter?.key) return schedules
 
     const product = productFilterOptions.find(item => item.display === productFilter.display) || PROGRAMMATIC_IDENTIFIERS
-    const filtered = schedules?.filter(schedule => schedule?.lookml_dashboard_id === dashboards[product.dashboardMapIdentifierKey].id)
+    const filtered = schedules?.filter(schedule => {
+      if (!schedule?.lookml_dashboard_id && product.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) return true
+      return schedule?.lookml_dashboard_id === dashboards[product.dashboardMapIdentifierKey].id
+    })
     if (!searchText) return filtered
     return filtered.filter(schedule => schedule.name.toLocaleLowerCase().includes(searchText.toLocaleLowerCase()))
   }, [schedules, searchText, productFilter, productFilterOptions, dashboards])

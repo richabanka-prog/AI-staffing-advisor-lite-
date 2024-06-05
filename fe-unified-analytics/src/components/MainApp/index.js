@@ -115,7 +115,8 @@ function MainApp() {
   const {
     data: { data: productsRes = [] } = {},
     isError: productsError,
-    status: productsStatus
+    status: productsStatus,
+    isLoading: isProductsLoading
   } = useFetchProducts()
 
   const {
@@ -470,7 +471,7 @@ function MainApp() {
             <Route path="/" element={<Navigate to={PROGRAMMATIC_ROUTE} />} />
           </Routes>
           {
-            isEmbedUrlLoading && (
+            (isEmbedUrlLoading || isProductsLoading) && (
               <EmptyContainer>
                 <Loader size="medium" />
               </EmptyContainer>

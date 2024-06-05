@@ -357,8 +357,10 @@ const NavBarFilter = ({
   }
 
   return (
-    <NavbarFilterContainer>
-      <ProductSelection />
+    <NavbarFilterContainer isVisible={!!currentProduct}>
+      {
+        !!currentProduct && <ProductSelection />
+      }
       {
         isNavbarFilterVisible && (
           <NavbarTextContainer>

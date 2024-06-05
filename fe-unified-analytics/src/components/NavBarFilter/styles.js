@@ -8,7 +8,7 @@ export const NavbarFilterContainer = styled.div`
   position: relative;
   background-color: #202E49;
   height: 100%;
-  padding: 0 1rem;
+  padding: ${props => props.isVisible ? "0 1rem" : "0"};
 
   @media screen and ${devices.mobile} {
     .Navbar__dropdown {
