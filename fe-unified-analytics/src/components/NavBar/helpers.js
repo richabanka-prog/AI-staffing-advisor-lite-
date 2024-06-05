@@ -1,24 +1,12 @@
-import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, DASHBOARD_MAP, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants";
 import { REPORTS_TABS } from "../../constants/ReportsConstants";
 import { getFiltersFromQueryString } from "../../utils/helpers";
 import { alert } from "../common/Toast";
 
-export const filterApiUtil = async ({
-  option,
-  searchParams,
-  payload,
-  editFilter,
-  deleteFilter,
-  dashboards,
-  navigate,
-  setSearchParams
-}) => {
-  switch (option) {
-    case "select":
-      const filters = getFiltersFromQueryString(payload?.value)
-      const dashboardId = payload?.dashboardId
-      const report = REPORTS_TABS.find(item => item.title === dashboardId)
-      const pathname = !!report ? report.route : "/"
+const getFiltersForView = (payload, searchParams) => {
+  const filters = getFiltersFromQueryString(payload?.value)
+  switch (payload.product.productKey) {
+    case PROGRAMMATIC_IDENTIFIERS.productKey: {
       const params = {
         ...Object.fromEntries([...searchParams]),
         [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
@@ -29,6 +17,64 @@ export const filterApiUtil = async ({
         ...(!!filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
         ...(!!filters?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] && { [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: filters[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] })
       }
+      return params
+    }
+    case CAREER_SITE_IDENTIFIERS.productKey: {
+      const params = {
+        ...Object.fromEntries([...searchParams]),
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [LOOKER_FILTER_KEYS.SITE_ID]: filters?.[LOOKER_FILTER_KEYS.SITE_ID] || "",
+        ...(!!payload?.filterId && { [LOOKER_FILTER_KEYS.FILTER_ID]: payload?.filterId }),
+        ...(!!filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
+      }
+      return params
+    }
+    case CRM_IDENTIFIERS.productKey: {
+      const params = {
+        ...Object.fromEntries([...searchParams]),
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        ...(!!payload?.filterId && { [LOOKER_FILTER_KEYS.FILTER_ID]: payload?.filterId }),
+        ...(!!filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
+      }
+      return params
+    }
+    case UNIFIED_VIEW_IDENTIFIERS.productKey: {
+      const params = {
+        ...Object.fromEntries([...searchParams]),
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        ...(!!payload?.filterId && { [LOOKER_FILTER_KEYS.FILTER_ID]: payload?.filterId }),
+        ...(!!filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
+      }
+      return params
+    }
+  }
+}
+
+const getRoute = (payload) => {
+  const dashboardId = payload?.dashboardId
+  const report = REPORTS_TABS.find(item => item.title === dashboardId)
+  if (!!report) return report.route
+  return payload.product.route
+}
+
+export const filterApiUtil = async ({
+  option,
+  searchParams,
+  payload,
+  editFilter,
+  deleteFilter,
+  dashboards,
+  navigate,
+  setSearchParams,
+}) => {
+  switch (option) {
+    case "select":
+      console.log({ payload })
+      const params = getFiltersForView(payload, searchParams)
+      const pathname = getRoute(payload)
       navigate({
         pathname,
         search: new URLSearchParams(params).toString()

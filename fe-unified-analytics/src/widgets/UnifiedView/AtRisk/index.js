@@ -1,8 +1,4 @@
 import React, { useState } from "react";
-import DetailedInsights from "../../../components/common/DetailedInsights";
-import Dropdown from "../../../components/common/Dropdown";
-import Title from "../../../components/common/Title";
-import ProgressBarList from "../../common/ProgressBarList";
 
 import {
   AtRiskContainer,
@@ -11,6 +7,11 @@ import {
   HeaderContainer,
   Link,
 } from "./styles";
+
+import DetailedInsights from "../../../components/common/DetailedInsights";
+import Dropdown from "../../../components/common/Dropdown";
+import Title from "../../../components/common/Title";
+import ProgressBarList from "../../../components/common/ProgressBarList";
 
 const PROGRESS_BAR_DATA = [
   {
@@ -60,7 +61,7 @@ const AtRisk = ({ data, config, uiConfig }) => {
       <EntityCount>{data.categoriesWithHigherRiskCount}</EntityCount>
       <EntityHeading>{config?.entityName}</EntityHeading>
       <ProgressBarList data={PROGRESS_BAR_DATA} />
-      <Link onClick={() => {}}>
+      <Link onClick={() => { }}>
         <DetailedInsights />
       </Link>
     </AtRiskContainer>

@@ -113,10 +113,6 @@ export const SubmenuItem = styled.div`
     border-bottom-right-radius: 0.25rem;
   }
 
-  input[type="checkbox"] {
-    display: none;
-  }
-
   &.selected span {
     color: #283593;
     font-weight: 500;
