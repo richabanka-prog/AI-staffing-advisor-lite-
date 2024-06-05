@@ -30,10 +30,12 @@ looker.plugins.visualizations.add({
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";
+    container.style.height = "100%"
 
     // Create an element to contain the text.
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
+    this._textElement.style.height = "100%"
 
     // Render to the target element
     this.chart = ReactDOM.render(
@@ -60,23 +62,24 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.log("data line chart with progress stats widget >>>>>>", data);
-
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log("configs line chart with progress stats widget", configs);
 
-    console.log("queryResponse line chart with progress stats widget", queryResponse);
+    console.log(`data ${configs?.title || ""} line chart with progress widget >>>>>>`, data);
+
+    console.log(`configs ${configs?.title || ""} line chart with progress widget`, configs);
+
+    console.log(`queryResponse ${configs?.title || ""} line chart with progress widget`, queryResponse);
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in line chart with progress stats widget", uiConfig);
+    console.log(`uiConfig in ${configs?.title || ""} line chart with progress widget`, uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: "100%" }}>
+      <div style={{ width: "100%", height: "100vh" }}>
         <FontStyles />
         <GlobalStyle />
         <LineChartWithProgressStatsWidget
