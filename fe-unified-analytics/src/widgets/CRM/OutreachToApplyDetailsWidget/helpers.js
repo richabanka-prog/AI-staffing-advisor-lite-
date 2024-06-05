@@ -1,6 +1,6 @@
 import { convertNegativePercentageToPositive } from "../../../utils/helpers";
 
-export const CAMPAIGN_ID = "crm_engagement_rate.campaign_id";
+export const CAMPAIGN_ID = "crm_engagement_rate.campaign";
 export const CAMPAIGN_NAME = "crm_engagement_rate.campaign";
 
 const ALL_CAMPAIGNS = {

@@ -59,12 +59,12 @@ const OutreachToApplyDetailsWidget = ({
     return parseData(data, config);
   }, [data, config]);
 
-  const handleCampaignUpdate = (updatedCampaignId) => {
-    setSelectedCampaign(updatedCampaignId);
+  const handleCampaignUpdate = (updatedCampaign) => {
+    setSelectedCampaign(updatedCampaign);
     if (!!onTriggerLocalFilter && !!config?.isTriggerLocalFilterRequired) {
       onTriggerLocalFilter({
         field: config?.campaignUpdateFilter,
-        value: updatedCampaignId,
+        value: updatedCampaign.key,
       });
     }
   };
