@@ -91,7 +91,7 @@ const CareerSite = ({
       ...(!!sources?.length && { sources: JSON.stringify(sources) }),
     }
     return combined
-  }, [localWidgetFilters, campaigns])
+  }, [localWidgetFilters, campaigns, sources])
 
 
   const onDateChange = (date, option) => {
@@ -174,7 +174,7 @@ const CareerSite = ({
         </div>
         <div style={{ display: "flex", gap: "1rem", height: "38vh" }}>
           <TrafficAndReachWidget
-            data={TRAFFIC_AND_REACH_DATA}
+            data={[]}
             config={TRAFFIC_AND_REACH_CONFIG}
             filters={{
               visitors: "returning^_users",
@@ -190,13 +190,13 @@ const CareerSite = ({
           </div>
           <div style={{ flex: 1 }}>
             <TimeDistributionWidget
-              data={TIME_DISTRIBUTION_DATA}
+              data={[]}
               config={TIME_DISTRIBUTION_CONFIG}
             />
           </div>
           <div style={{ flex: 1 }}>
             <GeographicDistributionWidget
-              data={GEOGRAPHIC_DISTRIBUTION_DATA}
+              data={[]}
               config={GEOGRAPHIC_DISTRIBUTION_CONFIG}
             />
           </div>
@@ -210,7 +210,7 @@ const CareerSite = ({
           </div>
           <div style={{ flex: 5 }}>
             <ColumnChartWidget
-              data={ENGAGEMENT_METRICS_DATA}
+              data={[]}
               config={ENGAGEMENT_METRICS_CONFIG}
             />
           </div>
@@ -228,7 +228,7 @@ const CareerSite = ({
               config={CONVERSION_FUNNEL_CONFIG}
               filters={{
                 sources: JSON.stringify(sources),
-                source: "QR"
+                source: "Others"
               }}
             />
           </div>
@@ -236,7 +236,7 @@ const CareerSite = ({
         <div style={{ display: "flex", gap: "1rem", height: "50vh" }}>
           <BreakdownByCampaignWidget
             config={BREAKDOWN_BY_CAMPAIGN_CONFIG}
-            data={BREAKDOWN_BY_CAMPAIGN_DATA}
+            data={[]}
             filters={{
               visitors: "new^_users",
               campaigns: JSON.stringify(campaigns),
@@ -254,7 +254,7 @@ const CareerSite = ({
           />
         </div> */}
         {
-          (!!embedUrl && !isCampaignsLoading || isSourcesLoading) && (
+          !!embedUrl && (
             <EmbeddedDashboard
               embedURL={embedUrl}
               lookerFilter={globalFilters}
@@ -263,7 +263,7 @@ const CareerSite = ({
           )
         }
         {
-          (!embedUrl || isCampaignsLoading) && (
+          !embedUrl && (
             <EmptyContainer>
               <Loader size="medium" />
             </EmptyContainer>

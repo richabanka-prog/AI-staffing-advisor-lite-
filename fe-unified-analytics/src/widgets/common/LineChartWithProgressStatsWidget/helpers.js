@@ -71,6 +71,7 @@ export const getProgressBarStats = (data, config) => {
   return config.statsConfig.map((item) => ({
     name: item.label,
     value: parseProgressBarStats(lastObj, item),
+    displayValue: item.type === "percentage" ? `${parseProgressBarStats(lastObj, item)}%` : parseProgressBarStats(lastObj, item),
     color: !!config.progressBarColorRequired
       ? lastObj[item.targetKey][item.valueKey] > 30
         ? "#6E78D9"
@@ -126,7 +127,7 @@ export const constructChart = (data, config) => {
           <ChartTooltip
             title={formatDate(this.x)}
             label={config?.title || ""}
-            value={formatNumberThousandSeparatedWithoutCurrency(this.y)}
+            value={`${formatNumberThousandSeparatedWithoutCurrency(this.y)}${config.scoreType === "percentage" ? "%" : ""}`}
           />
         );
       },

@@ -1,5 +1,6 @@
 import React from "react";
 import ProgressBar from "../ProgressBar";
+
 import {
   LabelContainer,
   LabelText,
@@ -14,7 +15,7 @@ const ProgressBarList = ({ data }) => {
         <StatContainer key={dataObj.name}>
           <LabelContainer>
             <LabelText>{dataObj.name}</LabelText>
-            <LabelText>{dataObj.value}</LabelText>
+            <LabelText>{dataObj.displayValue || dataObj.value}</LabelText>
           </LabelContainer>
           <ProgressBar
             value={dataObj.value}

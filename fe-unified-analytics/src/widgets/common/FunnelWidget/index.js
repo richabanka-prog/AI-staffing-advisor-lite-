@@ -72,14 +72,14 @@ const FunnelWidget = ({
 
   useEffect(() => {
     if (!!filters?.[config.optionsListKey]) {
-      setOptions(parseOptions(filters[config.optionsListKey]));
+      setOptions(parseOptions(filters[config.optionsListKey], config));
     }
   }, [filters, config])
 
   useEffect(() => {
     if (!!options?.length && !!config) {
-      const filterId = filters[config.selectionKey] || ""
-      setSelection(options.find((item) => item[config.optionValueKey] === filterId));
+      const filterId = filters[config.selectionKey] || config.defaultOptionKey
+      setSelection(options.find((item) => item[config.optionIdKey] === filterId));
     }
   }, [options, filters, config]);
 
