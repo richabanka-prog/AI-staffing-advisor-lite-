@@ -1,12 +1,14 @@
 import styled from "styled-components";
+import { devices } from "../../../constants/AppConstants";
 
 export const SimpleTableWidgetContainer = styled.div`
   background: #ffffff;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.5rem;
+  padding: 0.8rem 1rem;
+  height: 100%;
+  overflow: auto;
   flex: 1;
 `;
 export const Header = styled.div`
@@ -14,8 +16,25 @@ export const Header = styled.div`
   align-items: center;
   justify-content: space-between;
 `;
-export const TableContainer = styled.div``;
+export const TableContainer = styled.div`
+  background: #ffffff;
+  border: 1px solid #e8eaee;
+  flex: 1;
+  height: 100%;
+  overflow: auto;
+`;
 export const RightAlign = styled.div`
   text-align: right;
   flex: 1;
 `;
+export const PaginationContainer = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 0.6rem;
+  justify-self: flex-end;
+
+  @media only screen and ${devices.mobile} {
+    flex: 0 0 auto;
+  }
+`

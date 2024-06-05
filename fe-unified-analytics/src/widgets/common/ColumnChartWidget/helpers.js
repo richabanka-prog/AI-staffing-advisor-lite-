@@ -2,17 +2,35 @@ import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from '../../../components/common/ChartTooltip';
+
 import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
 
-export const constructChartOptions = (data, config) => {
-  if (!data?.length) return null
+const formatDate = (timestamp) => {
+  const date = new Date(timestamp);
+  const day = date.getUTCDate();
+  const month = date.toLocaleString("default", {
+    month: "short",
+    timeZone: "UTC",
+  });
+  const year = date.getUTCFullYear();
+  return `${day} ${month}, ${year}`;
+};
 
-  const {
-    xAxisTargetKey,
-    xAxisValueKey,
-    yAxisTargetKey,
-    yAxisValueKey,
-  } = config
+const parseSeconds = (secondsValue) => {
+  const date = new Date(secondsValue * 1000);
+  const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
+  return `${hours !== "00" ? hours + "h :" : ""}${mins}m : ${seconds}s`
+}
+
+const parseSecondsForLabel = (secondsValue) => {
+  if (secondsValue <= 60) return `${parseInt(secondsValue)}s`
+  return parseSeconds(secondsValue)
+}
+
+export const constructChartOptions = ({ data, config, filter }) => {
+  if (!data?.length || !config || !filter) return null
+
+  const { targetKey: yAxisTargetKey, valueKey: yAxisValueKey, type } = filter
 
   return {
     chart: {
@@ -32,39 +50,50 @@ export const constructChartOptions = (data, config) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const value = formatNumberThousandSeparatedWithoutCurrency(this.y, "standard", 0, 0)
+        const value = (() => {
+          if (type === "time") return parseSeconds(this.y)
+          if (type === "percentage") return `${Number(this.y).toPrecision(2) * 100}%`
+          return formatNumberThousandSeparatedWithoutCurrency(this.y)
+        })()
 
         return renderToStaticMarkup(
           <ChartTooltip
-            title="Session"
-            label="Session duration"
+            title={formatDate(this.x)}
+            label={filter?.display}
             value={value}
           />
         );
       },
     },
-    // xAxis: [
-    //   {
-    //     type: "datetime",
-    //     tickLength: 0.8,
-    //     labels: {
-    //       formatter: function () {
-    //         const d = new Date(this.value);
-    //         const month = d.toLocaleDateString("en-US", {
-    //           month: "short",
-    //           timeZone: "UTC",
-    //         });
-    //         return `${d.getUTCDate()} ${month}`;
-    //       },
-    //     },
-    //   },
-    // ],
+    xAxis: [
+      {
+        type: "datetime",
+        tickLength: 0.8,
+        labels: {
+          formatter: function () {
+            const d = new Date(this.value);
+            const month = d.toLocaleDateString("en-US", {
+              month: "short",
+              timeZone: "UTC",
+            });
+            return `${d.getUTCDate()} ${month}`;
+          },
+        },
+      },
+    ],
     yAxis: [
       {
         min: 0,
         title: {
           enabled: false,
         },
+        labels: {
+          formatter: function () {
+            if (type === "time") return parseSecondsForLabel(this.value)
+            if (type === "percentage") return `${Number(this.value).toPrecision(2) * 100}%`
+            return this.value
+          }
+        }
       },
     ],
     legend: {
@@ -74,10 +103,9 @@ export const constructChartOptions = (data, config) => {
       {
         name: 'Demand',
         data: data.map(item => ({
-          // x: Date.parse(item[dateTargetKey][dateValueKey]),
-          y: item[yAxisTargetKey][yAxisValueKey] || 0,
+          x: Date.parse(item[config?.xAxisTargetKey]?.[config?.xAxisValueKey]),
+          y: item?.[yAxisTargetKey]?.[yAxisValueKey] || 0,
           color: "#6E78D9",
-          name: "Session",
         })),
       }
     ],
