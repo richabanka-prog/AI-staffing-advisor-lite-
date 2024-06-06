@@ -1,4 +1,5 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const OutreachToApplyDetailsWidgetContainer = styled.div`
   display: flex;
@@ -14,6 +15,15 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      flex-direction: column;
+      gap: 0;
+      align-items: start;
+    `}
 `;
 export const ContentContainer = styled.div`
   display: flex;
@@ -105,4 +115,12 @@ export const DiffFromLastMonthText = styled.span`
   font-size: 0.8rem;
   font-weight: 400;
   line-height: normal;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      word-break: break-all;
+      width: max-content;
+    `}
 `;
