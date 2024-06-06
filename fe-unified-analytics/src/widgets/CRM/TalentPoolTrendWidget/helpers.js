@@ -91,7 +91,7 @@ export const constructChart = ({
         const multiSeriesList = [
           {
             label: selectedMetricLabel,
-            value: this.y,
+            value: this.y || 0,
           },
           {
             label: "Location",
