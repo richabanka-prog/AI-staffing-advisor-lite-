@@ -13,7 +13,9 @@ const searchViews = (views, searchValue, product, dashboards) => {
     }
     return item.dashboardId === dashboardId
   })
-  const viewResults = productViews?.filter(item => item.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))
+  const viewResults = productViews
+    ?.filter(item => item.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))
+    ?.map(item => ({ ...item, product }))
   if (!!viewResults?.length) {
     results.push(...viewResults)
   }
@@ -70,7 +72,7 @@ const searchProgrammatic = (hierarchyData, searchValue) => {
       }
     }
   }
-  return results
+  return results.map(item => ({ ...item, product: PROGRAMMATIC_IDENTIFIERS }))
 }
 const searchCareerSites = (hierarchyData, searchValue) => {
   let results = []
@@ -108,7 +110,7 @@ const searchCareerSites = (hierarchyData, searchValue) => {
       }
     }
   }
-  return results
+  return results.map(item => ({ ...item, product: CAREER_SITE_IDENTIFIERS }))
 }
 
 const searchCRM = (hierarchyData, searchValue) => {
@@ -147,7 +149,7 @@ const searchCRM = (hierarchyData, searchValue) => {
       }
     }
   }
-  return results
+  return results.map(item => ({ ...item, product: CRM_IDENTIFIERS }))
 }
 
 const searchUnifiedView = (hierarchyData, searchValue) => {

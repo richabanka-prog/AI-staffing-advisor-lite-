@@ -72,7 +72,6 @@ export const filterApiUtil = async ({
 }) => {
   switch (option) {
     case "select":
-      console.log({ payload })
       const params = getFiltersForView(payload, searchParams)
       const pathname = getRoute(payload)
       navigate({
