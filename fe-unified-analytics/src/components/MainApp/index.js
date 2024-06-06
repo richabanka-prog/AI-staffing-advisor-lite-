@@ -32,7 +32,8 @@ import {
   handleWindowEvents,
   setMixPanelAttributes,
   getWebViewDashboardList,
-  getMobileViewDashboardList
+  getMobileViewDashboardList,
+  hasFilterLevelChanged
 } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
@@ -252,7 +253,7 @@ function MainApp() {
   }, [filtersData])
 
   useEffect(() => {
-    if (!dashboards || !views || isFiltersLoading) return
+    if (!dashboards || !views || isFiltersLoading || !currentProduct) return
 
     const params = Object.fromEntries([...searchParams]);
     if (!Object.keys(params).length) return
@@ -298,8 +299,14 @@ function MainApp() {
         setViewMode("new")
       } else if (hasFilterBeenChangedOrApplied(lf, params)) {
         setViewMode("")
-      } else if (hasGlobalFiltersChanged(lf, params)) {
-        setViewMode("update")
+      } else if (hasGlobalFiltersChanged(lf, params, currentProduct)) {
+        if (!hasFilterLevelChanged(lf, params, currentProduct)) {
+          setViewMode("update")
+        } else {
+          setViewMode("new")
+          searchParams.delete(LOOKER_FILTER_KEYS.FILTER_ID);
+          setSearchParams(searchParams);
+        }
       } else {
         setViewMode("")
       }
@@ -313,7 +320,7 @@ function MainApp() {
       ...LOOKER_FILTER_INITIAL_VALUES,
       ...params
     });
-  }, [searchParams, dashboards, views, location, additionalDashboards, isDefaultFilterApplied, isFiltersLoading]);
+  }, [searchParams, dashboards, views, location, additionalDashboards, isDefaultFilterApplied, isFiltersLoading, currentProduct]);
 
   useEffect(() => {
     window.onmessage = (event) => {
