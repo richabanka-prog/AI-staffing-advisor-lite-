@@ -57,12 +57,7 @@ export const StatsWithIconContainer = styled.div`
   align-items: center;
   gap: 0.6rem;
 `;
-export const DescriptionText = styled.p`
-  font-size: 0.75rem;
-  color: var(--Plain-Gray-500, #6b7280);
-  font-weight: 400;
-  line-height: normal;
-`;
+
 export const StatsGroupContainer = styled.div`
   display: flex;
   justify-content: space-between;
@@ -97,4 +92,17 @@ export const EmptyContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
+`;
+
+export const DiffFromLastMonthContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+`;
+
+export const DiffFromLastMonthText = styled.span`
+  color: var(--Plain-Gray-500, #6b7280);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: normal;
 `;

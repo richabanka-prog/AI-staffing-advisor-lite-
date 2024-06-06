@@ -1,4 +1,7 @@
-import { convertNegativePercentageToPositive } from "../../../utils/helpers";
+import {
+  convertNegativePercentageToPositive,
+  formatNumberThousandSeparatedWithoutCurrency,
+} from "../../../utils/helpers";
 
 export const CAMPAIGN_ID = "crm_engagement_rate.campaign";
 export const CAMPAIGN_NAME = "crm_engagement_rate.campaign";
@@ -45,7 +48,14 @@ export const parseData = (data, config) => {
   const dataToParse = data.at(-1);
   return config.labelMap.map((item) => ({
     label: item.name,
-    value: dataToParse?.[item.descriptionTargetKey]?.[item.descriptionValueKey],
+    value:
+      typeof dataToParse?.[item.descriptionTargetKey]?.[
+        item.descriptionValueKey
+      ] === "number"
+        ? formatNumberThousandSeparatedWithoutCurrency(
+            dataToParse?.[item.descriptionTargetKey]?.[item.descriptionValueKey]
+          )
+        : dataToParse?.[item.descriptionTargetKey]?.[item.descriptionValueKey],
     progress: 80,
     color: "#00AA77",
     diffFromLastMonth: getDiffFromLastMonth(item, dataToParse, config),

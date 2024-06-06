@@ -28,10 +28,10 @@ const PieChartWithLegendsWidget = ({
 }) => {
   const [selection, setSelection] = useState(null);
 
+  const parsedData = parseData(data, config, selection);
+  const isEmptyData = parsedData?.every((item) => !item.value);
+
   const chartOptions = useMemo(() => {
-    const parsedData = parseData(data, config, selection);
-    const isEmptyData = parsedData.every((item) => !item.value);
-    if (isEmptyData) return null;
     return constructChartDataAndLegends(parsedData, uiConfig);
   }, [data, config, selection]);
 
@@ -86,7 +86,7 @@ const PieChartWithLegendsWidget = ({
             />
           )}
       </Header>
-      {!!chartOptions && !!data?.length && (
+      {!!chartOptions && !!data?.length && !isEmptyData && (
         <ContentContainer screenWidth={uiConfig?.width}>
           <ChartContainer>
             <Chart options={chartOptions?.options} />
@@ -102,7 +102,7 @@ const PieChartWithLegendsWidget = ({
           </LegendsContainer>
         </ContentContainer>
       )}
-      {(!data?.length || !chartOptions) && (
+      {(!data?.length || !chartOptions || isEmptyData) && (
         <EmptyContainer>
           <EmptyText text="No data available" />
         </EmptyContainer>
