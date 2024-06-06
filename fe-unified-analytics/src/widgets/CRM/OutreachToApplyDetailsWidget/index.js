@@ -16,6 +16,8 @@ import {
   ContentTitleText,
   ContentValueText,
   EmptyContainer,
+  DiffFromLastMonthContainer,
+  DiffFromLastMonthText,
 } from "./styles";
 
 import Dropdown from "../../../components/common/Dropdown";
@@ -25,6 +27,7 @@ import Icon from "../../../components/common/Icon";
 import { parseCampaigns, parseData } from "./helpers";
 import EmptyText from "../../../components/common/EmptyText";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
@@ -134,7 +137,14 @@ const OutreachToApplyDetailsWidget = ({
                     <LabelText>{item.label}</LabelText>
                     <ValueText>{item.value}</ValueText>
                   </LabelWithValueContainer>
-                  <DescriptionText>{item.description}</DescriptionText>
+                  <DiffFromLastMonthContainer>
+                    {!!item.diffIcon && (
+                      <Icon name={item.diffIcon} alt={item.diffIcon} />
+                    )}{" "}
+                    <DiffFromLastMonthText>
+                      {item?.diffFromLastMonth}
+                    </DiffFromLastMonthText>{" "}
+                  </DiffFromLastMonthContainer>
                   <ProgressBar
                     value={item.progress}
                     color={item.color}
@@ -155,7 +165,11 @@ const OutreachToApplyDetailsWidget = ({
                     <LabelTextPercentage>
                       {item.emailPercentage}
                     </LabelTextPercentage>
-                    <LabelTextValue>{item.emailValue}</LabelTextValue>
+                    <LabelTextValue>
+                      {formatNumberThousandSeparatedWithoutCurrency(
+                        item.emailValue
+                      )}
+                    </LabelTextValue>
                   </StatsWithIconContainer>
                   {!!item?.showSMSValues && (
                     <StatsWithIconContainer>
@@ -168,7 +182,11 @@ const OutreachToApplyDetailsWidget = ({
                       <LabelTextPercentage>
                         {item.smsPercentage}
                       </LabelTextPercentage>
-                      <LabelTextValue>{item.smsValue}</LabelTextValue>
+                      <LabelTextValue>
+                        {formatNumberThousandSeparatedWithoutCurrency(
+                          item.smsValue
+                        )}
+                      </LabelTextValue>
                     </StatsWithIconContainer>
                   )}
                 </StatsContainer>
