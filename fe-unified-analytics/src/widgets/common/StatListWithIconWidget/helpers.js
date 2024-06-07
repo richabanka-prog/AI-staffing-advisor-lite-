@@ -4,7 +4,7 @@ import {
 } from "../../../utils/helpers";
 
 const getDiffIcon = (value) => {
-  const numValue = parseInt(value.replace("%", ""))
+  const numValue = parseFloat(value.replace("%", ""))
   if (numValue > 0) {
     return "greenUp";
   }
