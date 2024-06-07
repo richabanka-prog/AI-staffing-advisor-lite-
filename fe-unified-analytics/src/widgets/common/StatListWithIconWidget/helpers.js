@@ -1,9 +1,72 @@
-export const parseData = (data, config) => {
-  if (!data?.length || !config) return null
-  return data.map(item => ({
-    title: item[config.titleTargetKey][config.titleValueKey],
-    value: item[config.ratingTargetKey][config.ratingValueKey],
-    description: item[config.descriptionTargetKey][config.descriptionValueKey],
-    icon: config?.icon || ""
-  }))
+import {
+  convertNegativePercentageToPositive,
+  formatNumberThousandSeparatedWithoutCurrency,
+} from "../../../utils/helpers";
+
+const getDiffIcon = (value) => {
+  if (value > 0) {
+    return "greenUp";
+  }
+  if (value < 0) {
+    return "redDown";
+  }
+  return null;
+};
+
+const getDescription = (data, config) => {
+  if (!!config.descriptionTargetKey) {
+    if (!!data?.[config.descriptionTargetKey]?.[config.descriptionValueKey]) {
+      return `${convertNegativePercentageToPositive(
+        data?.[config.descriptionTargetKey]?.[config.descriptionValueKey]
+      ) || ""
+        }${config?.descriptionSuffix || ""}`
+    }
+    return `${config?.descriptionDefaultText || ""}`
+  }
+  return ""
 }
+
+const parseValueType = (data, config) => {
+  if (config?.type === "number") {
+    return formatNumberThousandSeparatedWithoutCurrency(
+      data[config?.countTargetKey]?.[config?.countValueKey]
+    )
+  }
+  if (config?.type === "time") {
+    const secondsValue = data[config?.countTargetKey]?.[config?.countValueKey]
+    const date = new Date(secondsValue * 1000);
+    const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
+    return `${hours !== "00" ? hours + "h :" : ""}${mins}m : ${seconds}s`
+  }
+  return data[config?.countTargetKey]?.[config?.countValueKey]
+}
+
+export const parseData = (data, config) => {
+  if (!data?.length || !config) return null;
+  let dataObj = null;
+  if (!!config?.singleRecord) {
+    dataObj = config.recordPosition === "first" ? data?.[0] : data?.at(-1);
+  }
+  else {
+    dataObj = data?.at(-1);
+  }
+  if (!dataObj) {
+    return null;
+  }
+  const parsedData = config?.dataConfig.map((item) => ({
+    title: item?.title || "",
+    value: parseValueType(dataObj, item) || "N/A",
+    description: getDescription(dataObj, {
+      ...item,
+      descriptionDefaultText: config.descriptionDefaultText,
+      descriptionSuffix: config.descriptionSuffix,
+    }),
+    icon: item?.icon || "",
+    diffIcon:
+      !!config.isDiffIconRequired &&
+      getDiffIcon(
+        dataObj?.[item.descriptionTargetKey]?.[config?.valueKey]
+      ),
+  }));
+  return parsedData;
+};

@@ -60,19 +60,20 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.log("data breakup chart widget >>>>>>", data);
-
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log("configs breakup chart widget", configs);
+    
+    console.log(`data ${configs?.title || ""} breakup chart widget >>>>>>`, data);
 
-    console.log("queryResponse breakup chart widget", queryResponse);
+    console.log(`configs ${configs?.title || ""} breakup chart widget`, configs);
+
+    console.log(`queryResponse ${configs?.title || ""} breakup chart widget`, queryResponse);
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in breakup chart widget", uiConfig);
+    console.log(`uiConfig in ${configs?.title || ""} breakup chart widget`, uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

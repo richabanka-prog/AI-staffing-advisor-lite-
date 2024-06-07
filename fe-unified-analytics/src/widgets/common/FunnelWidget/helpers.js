@@ -16,6 +16,26 @@ const COMPLETE_DATA_COLORS = [
   "#C5E08C",
 ];
 
+export const parseOptions = (optionsStr, config) => {
+  const DEFAULT_OPTION = {
+    display: config.defaultOptionDisplay,
+    key: config.defaultOptionKey
+  }
+  try {
+    const optionsArr = JSON.parse(optionsStr)
+    if (!optionsArr || !optionsArr?.length === 0) return [DEFAULT_OPTION]
+    return [
+      DEFAULT_OPTION,
+      ...optionsArr.map(item => ({
+        display: Object.values(item)[0],
+        key: Object.values(item)[0]
+      }))
+    ]
+  } catch (e) {
+    return [DEFAULT_OPTION]
+  }
+}
+
 export const getDrop = (value) => {
   if (!value || value === "null") {
     return "";
@@ -29,6 +49,8 @@ export const getDrop = (value) => {
 };
 
 export const parseFunnelData = (data, config) => {
+  if (!data?.length || !config) return null
+
   return {
     stats: data.map((item) => ({
       title: item[config.titleTargetKey][config.titleValueKey],
@@ -108,12 +130,15 @@ const getSeriesData = (data) => {
 };
 
 export const constructFunnelChart = (data) => {
+  if (!data?.length) return null
+
   const seriesMaxValue = Math.max(...data.map((dataObj) => dataObj.value));
 
   return {
     chart: {
       height: 230,
       margin: 0,
+      width: window.innerWidth * 0.97
     },
     title: {
       text: "",

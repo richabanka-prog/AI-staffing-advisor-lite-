@@ -1,18 +1,20 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { Navigate, Route, Routes, useSearchParams } from "react-router-dom";
+import { useShallow } from "zustand/react/shallow";
 
 import { MainContentContainer } from "./styles";
 
 import Programmatic from "../../pages/Programmatic";
 import JobQuality from "../../pages/JobQuality"
 import ViewMoreFullPage from "../ViewMoreFullPage";
+import Reports from "../../pages/Reports";
 
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { JOB_DIMENSION_OPTIONS_HOME } from "../../constants/ReportsConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import JobLevelBreakdown from "../JobLevelBreakdown";
-import { DETAILED_INSIGHTS_ROUTE, JOBS_BREAKDOWN_ROUTE, JOB_QUALITY_ROUTE, SCHEDULES_ROUTE } from "../../constants/AppRoutes";
-import Schedules from "../../pages/Schedules";
+import { DETAILED_INSIGHTS_ROUTE, JOBS_BREAKDOWN_ROUTE, JOB_QUALITY_ROUTE, PROGRAMMATIC_ROUTE, REPORTS_ROUTE, REPORTS_ROUTE_IDENTIFIER } from "../../constants/AppRoutes";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 
 const getAdvancedFilterOptions = (showPublisherFilter) => [
   { id: 1, name: "Campaign name", enabled: true, field: "campaignName" },
@@ -44,26 +46,35 @@ const getJobFields = () => [
 ];
 
 function MainContent({
-  embedURL,
-  lookerFilter,
-  localWidgetFilters,
-  username,
-  entityCountData,
-  hierarchyData,
-  showPublisherFilter,
+  // embedURL,
+  // lookerFilter,
+  // localWidgetFilters,
+  // username,
+  // entityCountData,
+  // hierarchyData,
+  // showPublisherFilter,
   viewMoreDb,
-  dashboards,
+  // dashboards,
   jobGroupDetails,
   setViewMoreDb,
   setJobGroupDetails,
   dbDetails,
   isCurrentDashboardUADashboard,
   viewMode,
-  views,
-  exchangeVisibility,
+  // views,
+  // exchangeVisibility,
   onAdvancedFilterChange
 }) {
   let [searchParams] = useSearchParams();
+
+  const {
+    publisherFilter,
+  } = useGlobalDataStore(useShallow((state) => ({
+    dashboards: state.dashboards,
+  })))
+
+  const { globalFilters } = useGlobalFiltersStore()
+
   const [advancedFilters, setAdvancedFilters] = useState([]);
 
   const { data: { data: { fields: cifFields } = {} } = {} } = useFetchCIFFields(
@@ -74,7 +85,7 @@ function MainContent({
     const params = Object.fromEntries([...searchParams]);
     const { [LOOKER_FILTER_KEYS.CLIENT_ID]: campaignId = "" } = params || {};
     if (!campaignId) {
-      return getAdvancedFilterOptions(showPublisherFilter).map((item) => ({
+      return getAdvancedFilterOptions(publisherFilter).map((item) => ({
         ...item,
         key: item.name,
         filter: item.field,
@@ -83,7 +94,7 @@ function MainContent({
     const cifs = Object.entries(cifFields || {});
 
     let jobFilters = [
-      ...getAdvancedFilterOptions(showPublisherFilter).map((item) => ({
+      ...getAdvancedFilterOptions(publisherFilter).map((item) => ({
         ...item,
         key: item.name,
         filter: item.field,
@@ -113,7 +124,7 @@ function MainContent({
       jobFilters = [...jobFilters, ...cif];
     }
     return jobFilters;
-  }, [showPublisherFilter, cifFields, searchParams]);
+  }, [publisherFilter, cifFields, searchParams]);
 
   useEffect(() => {
     onAdvancedFilterChange(advancedFilters, advancedFilterOptions)
@@ -122,13 +133,15 @@ function MainContent({
   return (
     <MainContentContainer>
       <Routes>
+        <Route path="reports/*" element={<Reports
+          viewMode={viewMode}
+          onAdvancedFilterChange={onAdvancedFilterChange}
+        />} />
         <Route
           path={DETAILED_INSIGHTS_ROUTE}
           exact
           element={
             <ViewMoreFullPage
-              lookerFilter={lookerFilter}
-              dashboards={dashboards}
               dbDetails={dbDetails}
               uiConfig={{
                 width: window.innerWidth,
@@ -153,34 +166,16 @@ function MainContent({
             <JobLevelBreakdown
               jobGroupDetails={jobGroupDetails}
               advancedFiltersFromParent={advancedFilters}
-              showPublisherFilter={showPublisherFilter}
             />
           }
         />
         <Route
-          path={SCHEDULES_ROUTE}
-          element={
-            <Schedules
-              hierarchyData={hierarchyData}
-              dashboards={dashboards}
-            />
-          }
-        />
-        <Route
-          path="/"
+          path=""
           exact
           element={
             <Programmatic
-              embedURL={embedURL}
-              lookerFilter={lookerFilter}
-              localWidgetFilters={localWidgetFilters}
-              username={username}
-              entityCountData={entityCountData}
-              hierarchyData={hierarchyData}
-              showPublisherFilter={showPublisherFilter}
               viewMoreDb={viewMoreDb}
               setViewMoreDb={setViewMoreDb}
-              dashboards={dashboards}
               jobGroupDetails={jobGroupDetails}
               setJobGroupDetails={setJobGroupDetails}
               advancedFilters={advancedFilters}
@@ -188,12 +183,10 @@ function MainContent({
               setAdvancedFilters={setAdvancedFilters}
               isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
               viewMode={viewMode}
-              views={views}
-              exchangeVisibility={exchangeVisibility}
             />
           }
         />
-        <Route path="*" element={<Navigate to="404" />} />
+        {/* <Route path="*" element={<Navigate to="404" />} /> */}
       </Routes>
     </MainContentContainer>
   );
