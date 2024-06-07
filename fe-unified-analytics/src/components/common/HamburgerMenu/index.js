@@ -1,5 +1,7 @@
 import React, { useCallback, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { useShallow } from "zustand/react/shallow";
+
 import {
   LOCAL_STORAGE_KEY,
   LOOKER_FILTER_KEYS,
@@ -21,6 +23,7 @@ import {
 } from "./styles";
 
 import { getItemFromLocalStorage } from "../../../helpers/commonHelper";
+import { useGlobalDataStore } from "../../../stores/global";
 
 const HamburgerMenu = ({
   setIsHamburgerMenuOpen,
@@ -29,9 +32,14 @@ const HamburgerMenu = ({
 }) => {
   let [searchParams] = useSearchParams();
 
-  const marketInsightsDashboardId = JSON.parse(
-    getItemFromLocalStorage(LOCAL_STORAGE_KEY.MARKET_INSIGHTS_DASHBOARD_ID) || ""
+  const { dashboards, showMarketInsights } = useGlobalDataStore(
+    useShallow((state) => ({
+      dashboards: state.dashboards,
+      showMarketInsights: state.showMarketInsights,
+    }))
   );
+
+  const marketInsightsDashboardId = dashboards?.marketInsights?.id || ""
 
   const queryParams = useMemo(() => {
     const params = Object.fromEntries([...searchParams]);
@@ -84,22 +92,24 @@ const HamburgerMenu = ({
         cursor: "pointer",
       },
     },
-    {
-      name: "Market Insights",
-      route: MARKET_INSIGHTS_ROUTE,
-      iconName: window.location.pathname.includes("market-insights")
-        ? "market-insights-hamburger-active"
-        : "market-insights-hamburger-inactive",
-      isActive: window.location.pathname.includes("market-insights"),
-      iconStyle: {
-        height: "19px",
-        width: "19px",
-        marginRight: "0.5rem",
-        cursor: "pointer",
+    ...(!!showMarketInsights ? ([
+      {
+        name: "Market Insights",
+        route: MARKET_INSIGHTS_ROUTE,
+        iconName: window.location.pathname.includes("market-insights")
+          ? "market-insights-hamburger-active"
+          : "market-insights-hamburger-inactive",
+        isActive: window.location.pathname.includes("market-insights"),
+        iconStyle: {
+          height: "19px",
+          width: "19px",
+          marginRight: "0.5rem",
+          cursor: "pointer",
+        },
+        isLink: false,
+        dashboardId: marketInsightsDashboardId,
       },
-      isLink: false,
-      dashboardId: marketInsightsDashboardId,
-    },
+    ]) : [])
   ];
 
   const handleUpdateDashboard = (dashboard, route = "/") => {

@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from '../../../components/common/ChartTooltip';
 
 import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
+import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
 
 const formatDate = (timestamp) => {
   const date = new Date(timestamp);
@@ -27,14 +28,22 @@ const parseSecondsForLabel = (secondsValue) => {
   return parseSeconds(secondsValue)
 }
 
-export const constructChartOptions = ({ data, config, filter }) => {
+export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
   if (!data?.length || !config || !filter) return null
 
   const { targetKey: yAxisTargetKey, valueKey: yAxisValueKey, type } = filter
 
   return {
     chart: {
-      height: 250,
+      height: !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+        ? 200
+        : !!uiConfig &&
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.TABLET
+          ? 220
+          : 250,
       type: "column",
       panning: true,
       panKey: "shift",

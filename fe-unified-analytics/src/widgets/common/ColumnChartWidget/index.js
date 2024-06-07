@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 
 import {
   ColumnChartWidgetContainer,
@@ -10,10 +10,11 @@ import {
 import Title from '../../../components/common/Title';
 import Chart from '../../../components/common/Chart';
 import EmptyText from '../../../components/common/EmptyText';
+import Dropdown from '../../../components/common/Dropdown';
 
 import { constructChartOptions } from './helpers';
-import Dropdown from '../../../components/common/Dropdown';
-import { useEffect } from 'react';
+import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
+import { getDropdownOptionsStyles } from '../../../utils/helpers';
 
 const ColumnChartWidget = ({
   config,
@@ -23,8 +24,8 @@ const ColumnChartWidget = ({
   const [selection, setSelection] = useState(null)
 
   const chartOptions = useMemo(() => {
-    return constructChartOptions({ data, config, filter: selection })
-  }, [data, config, selection])
+    return constructChartOptions({ data, config, filter: selection, uiConfig })
+  }, [data, config, selection, uiConfig])
 
   useEffect(() => {
     if (!!config?.options?.length) {
@@ -34,7 +35,7 @@ const ColumnChartWidget = ({
 
   return (
     <ColumnChartWidgetContainer>
-      <Header>
+      <Header screenWidth={uiConfig?.width}>
         {
           !!config?.showTitle && <Title text={config?.title || ""} />
         }
@@ -46,7 +47,7 @@ const ColumnChartWidget = ({
               valueKey="display"
               selected={selection}
               onChange={setSelection}
-              customOptionsContainerStyle={{ width: "100%" }}
+              {...getDropdownOptionsStyles(uiConfig)}
             />
           )
         }

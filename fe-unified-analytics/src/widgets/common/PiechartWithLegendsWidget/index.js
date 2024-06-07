@@ -18,6 +18,8 @@ import EmptyText from "../../../components/common/EmptyText";
 import Dropdown from "../../../components/common/Dropdown";
 
 import { constructChartDataAndLegends, parseData } from "./helpers";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { getDropdownOptionsStyles } from "../../../utils/helpers";
 
 const PieChartWithLegendsWidget = ({
   config,
@@ -71,7 +73,7 @@ const PieChartWithLegendsWidget = ({
 
   return (
     <PieChartWithLegendsWidgetContainer>
-      <Header>
+      <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {!!config?.optionSelection &&
           !!config?.options?.length &&
@@ -82,7 +84,7 @@ const PieChartWithLegendsWidget = ({
               valueKey={config?.optionValueKey || "name"}
               selected={selection}
               onChange={handleDropdownUpdate}
-              customOptionsContainerStyle={{ width: "100%" }}
+              {...getDropdownOptionsStyles(uiConfig)}
             />
           )}
       </Header>

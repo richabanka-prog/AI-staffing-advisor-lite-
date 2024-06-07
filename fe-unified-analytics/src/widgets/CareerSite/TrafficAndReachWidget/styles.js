@@ -1,4 +1,7 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { TabContainer } from "../../../components/common/Tab/styles";
+import { Text } from "../../../components/common/Title/styles";
 
 export const TrafficAndReachWidgetContainer = styled.div`
   background: #FFFFFF;
@@ -13,6 +16,25 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
+
+  ${TabContainer} {
+    display: none;
+  }
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      display: block;
+
+      ${Text} {
+        display: none;
+      }
+
+      ${TabContainer} {
+        display: flex;
+      }
+    `}
 `
 export const ContentContainer = styled.div`
   display: flex;
@@ -22,7 +44,7 @@ export const ContentContainer = styled.div`
 `
 export const StatsContainer = styled.div`
   flex: 1;
-  display: flex;
+  display: ${props => props.isVisible ? "flex" : "none"};
   flex-direction: column;
   gap: 0.4rem;
   padding-left: 1rem;
@@ -50,6 +72,7 @@ export const StatDescriptionText = styled.p`
 `
 export const ChartContainer = styled.div`
   flex: 4;
+  display: ${props => props.isVisible ? "flex" : "none"};
 `
 export const EmptyContainer = styled.div`
   width: 100%;

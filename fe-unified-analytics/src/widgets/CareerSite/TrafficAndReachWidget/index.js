@@ -18,8 +18,13 @@ import Dropdown from "../../../components/common/Dropdown";
 import Chart from "../../../components/common/Chart";
 import Icon from "../../../components/common/Icon";
 import EmptyText from "../../../components/common/EmptyText";
+import Tab from "../../../components/common/Tab";
 
 import { constructChart, getStats } from "./helpers";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { getDropdownOptionsStyles } from "../../../utils/helpers";
+
+const TAB_OPTIONS = [{ name: "Traffic and Reach" }, { name: "Chart" }];
 
 const TrafficAndReachWidget = ({
   data,
@@ -29,6 +34,7 @@ const TrafficAndReachWidget = ({
   onTriggerLocalFilter
 }) => {
   const [selection, setSelection] = useState(null);
+  const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS?.[0].name)
 
   const stats = getStats(data, config, selection)
 
@@ -51,10 +57,18 @@ const TrafficAndReachWidget = ({
     }
   }, [config?.options, filters]);
 
+  const isMobile = !!uiConfig && uiConfig.width < DEVICE_SIZES_PX.MOBILE
+
   return (
     <TrafficAndReachWidgetContainer isEmpty={!(data?.length || 0)}>
-      <Header>
+      <Header screenWidth={uiConfig?.width}>
         {config?.showTitle && <Title text={config?.title || ""} />}
+        <Tab
+          options={TAB_OPTIONS}
+          displayKey="name"
+          selected={selectedTab}
+          onTabChange={(opt) => setSelectedTab(opt.name)}
+        />
         {
           (!!config?.optionSelection && !!data?.length) && (
             <Dropdown
@@ -63,17 +77,17 @@ const TrafficAndReachWidget = ({
               valueKey="display"
               selected={selection}
               onChange={handleVistorsFilterChange}
-              customOptionsContainerStyle={{ width: "100%" }}
+              {...getDropdownOptionsStyles(uiConfig)}
             />
           )
         }
       </Header>
       {
         !!data?.length && (
-          <ContentContainer>
+          <ContentContainer screenWidth={uiConfig?.width}>
             {
               !!stats && (
-                <StatsContainer>
+                <StatsContainer isVisible={!isMobile || (!!isMobile && selectedTab === TAB_OPTIONS[0].name)}>
                   <StatValue>{stats?.value}</StatValue>
                   <StatLabel>{stats?.title}</StatLabel>
                   <StatDescriptionContainer>
@@ -89,7 +103,7 @@ const TrafficAndReachWidget = ({
             }
             {
               !!chartOptions && (
-                <ChartContainer>
+                <ChartContainer isVisible={!isMobile || (!!isMobile && selectedTab === TAB_OPTIONS[1].name)}>
                   <Chart options={chartOptions} />
                 </ChartContainer>
               )

@@ -25,6 +25,14 @@ export const HeaderContainer = styled.div`
   display: flex;
   justify-content: space-between;
   gap: 1rem;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      display: block;
+      margin-bottom: 0.5rem;
+    `}
 `;
 export const Text = styled.span`
   font-size: 0.9rem;

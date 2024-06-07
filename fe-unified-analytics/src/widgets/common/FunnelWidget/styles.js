@@ -45,6 +45,8 @@ export const HeaderContainer = styled.div`
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       padding-bottom: 0;
+      display: block;
+      margin-bottom: 0.5rem;
     `}
 `;
 export const StatsContainer = styled.div`

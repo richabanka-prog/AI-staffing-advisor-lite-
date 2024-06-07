@@ -18,6 +18,7 @@ import StatWithColumnChartWidget from '../../common/StatWithColumnChartWidget';
 import SpendAndImpactWidget from '../SpendAndImpactWidget';
 import PieChartWithLegendsWidget from '../../common/PiechartWithLegendsWidget';
 import EmptyText from '../../../components/common/EmptyText';
+import Tab from '../../../components/common/Tab';
 
 import {
   parseTrafficData,
@@ -25,8 +26,12 @@ import {
   parseTopSourcesData,
   parseCampaigns
 } from './helpers';
+import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
+import { getDropdownOptionsStyles } from '../../../utils/helpers';
 
 const INFO_TEXT = "These are lifetime metrics and will not be impacted by date selected in the page"
+
+const TAB_OPTIONS = [{ name: "Traffic" }, { name: "Spend and impact" }, { name: "Top sources(by conversion)" }];
 
 const BreakdownByCampaignWidget = ({
   data,
@@ -36,6 +41,7 @@ const BreakdownByCampaignWidget = ({
   onTriggerLocalFilter
 }) => {
   const [campaignFilter, setCampaignFilter] = useState(null)
+  const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS[0].name)
   const [trafficFilter, setTrafficFilter] = useState(null)
   const [campaigns, setCampaigns] = useState([])
 
@@ -82,10 +88,12 @@ const BreakdownByCampaignWidget = ({
     }
   }, [config?.trafficOptions, filters]);
 
+  const isMobile = !!uiConfig && uiConfig.width < DEVICE_SIZES_PX.MOBILE
+
   return (
     <BreakdownByCampaignWidgetContainer>
-      <Header>
-        <TitleContainer>
+      <Header screenWidth={uiConfig?.width}>
+        <TitleContainer screenWidth={uiConfig?.width}>
           {
             !!config?.showTitle && <Title text={config?.title || ""} />
           }
@@ -97,43 +105,74 @@ const BreakdownByCampaignWidget = ({
                 valueKey="display"
                 selected={campaignFilter}
                 onChange={handleCampaignChange}
-                customOptionsContainerStyle={{ width: "100%" }}
+                {...getDropdownOptionsStyles(uiConfig)}
                 style={{ zIndex: 2 }}
               />
             )
           }
         </TitleContainer>
-        <InfoContainer>
+        <InfoContainer screenWidth={uiConfig?.width}>
           <Icon name="info" alt="info" />
           <InfoText>{INFO_TEXT}</InfoText>
         </InfoContainer>
       </Header>
       {
         !!data?.length && (
-          <ContentContainer>
-            <Section
-              title="traffic"
-              options={config?.trafficOptions || []}
-              selected={trafficFilter}
-              onOptionChange={handleTrafficVistorsChange}
-            >
-              <StatWithColumnChartWidget
-                data={trafficData}
-                config={{ ...config.widgetConfigs.traffic, label: trafficFilter?.display?.toLocaleLowerCase()?.includes("total") ? trafficFilter?.display : `Total ${trafficFilter?.display}` }}
-              />
-            </Section>
-            <Section title="Spend & impact">
-              <SpendAndImpactWidget
-                data={spendAndImpactData}
-                config={config.widgetConfigs.spendAndImpact}
-              />
-            </Section>
-            <Section title="Top source(By conversion)">
-              <PieChartWithLegendsWidget
-                data={topSourcesData}
-                config={config.widgetConfigs.topSources}
-              />
-            </Section>
+          <ContentContainer screenWidth={uiConfig?.width}>
+            <Tab
+              options={TAB_OPTIONS}
+              displayKey="name"
+              selected={selectedTab}
+              onTabChange={(opt) => setSelectedTab(opt.name)}
+            />
+            {
+              (!isMobile || (!!isMobile && selectedTab === TAB_OPTIONS[0].name)) && (
+                <Section
+                  title="traffic"
+                  options={config?.trafficOptions || []}
+                  selected={trafficFilter}
+                  isMobile={isMobile}
+                  onOptionChange={handleTrafficVistorsChange}
+                >
+                  {
+                    isMobile && (
+                      <Dropdown
+                        options={config?.trafficOptions || []}
+                        idKey="display"
+                        valueKey="display"
+                        selected={trafficFilter}
+                        onChange={handleTrafficVistorsChange}
+                        {...getDropdownOptionsStyles(uiConfig)}
+                      />
+                    )
+                  }
+                  <StatWithColumnChartWidget
+                    data={trafficData}
+                    config={{ ...config.widgetConfigs.traffic, label: trafficFilter?.display?.toLocaleLowerCase()?.includes("total") ? trafficFilter?.display : `Total ${trafficFilter?.display}` }}
+                  />
+                </Section>
+              )
+            }
+            {
+              (!isMobile || (!!isMobile && selectedTab === TAB_OPTIONS[1].name)) && (
+                <Section title="Spend & impact" isMobile={isMobile}>
+                  <SpendAndImpactWidget
+                    data={spendAndImpactData}
+                    config={config.widgetConfigs.spendAndImpact}
+                  />
+                </Section>
+              )
+            }
+            {
+              (!isMobile || (!!isMobile && selectedTab === TAB_OPTIONS[2].name)) && (
+                <Section title="Top source(By conversion)" isMobile={isMobile}>
+                  <PieChartWithLegendsWidget
+                    data={topSourcesData}
+                    config={config.widgetConfigs.topSources}
+                  />
+                </Section>
+              )
+            }
           </ContentContainer>
         )
       }

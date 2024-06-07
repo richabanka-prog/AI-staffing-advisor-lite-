@@ -16,6 +16,14 @@ export const Header = styled.div`
   -webkit-box-pack: justify;
   gap: 1rem;
   align-items: center;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      display: block;
+      margin-bottom: 0.5rem;
+    `}
 `;
 export const ContentContainer = styled.div`
   display: flex;

@@ -18,20 +18,7 @@ import Chart from "../../../components/common/Chart";
 import { constructTimeChart } from "./helpers";
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-
-const CUSTOM_OPTION_STYLE = {
-  maxWidth: "10rem",
-  minWidth: "auto",
-};
-
-const DROPDOWN_BUTTON_STYLE = {
-  width: "100%",
-  marginTop: "1rem",
-};
-
-const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-  width: "100%",
-};
+import { getDropdownOptionsStyles } from "../../../utils/helpers";
 
 const TimeDistributionWidget = ({
   data,
@@ -74,7 +61,7 @@ const TimeDistributionWidget = ({
 
   return (
     <TimeDistributionContainer>
-      <HeaderContainer>
+      <HeaderContainer screenWidth={uiConfig?.width}>
         <Filters screenWidth={uiConfig?.width}>
           {
             !!config?.showTitle && (
@@ -91,27 +78,7 @@ const TimeDistributionWidget = ({
                 options={config?.options}
                 selected={metricFilter}
                 onChange={onFilterChange}
-                customOptionStyle={
-                  !!uiConfig &&
-                    !!uiConfig.width &&
-                    uiConfig.width < DEVICE_SIZES_PX.MOBILE
-                    ? CUSTOM_OPTION_STYLE
-                    : { ...CUSTOM_OPTION_STYLE, minWidth: "10rem" }
-                }
-                dropdownButtonStyle={
-                  !!uiConfig &&
-                    !!uiConfig.width &&
-                    uiConfig.width < DEVICE_SIZES_PX.MOBILE
-                    ? DROPDOWN_BUTTON_STYLE
-                    : {}
-                }
-                customOptionsContainerStyle={
-                  !!uiConfig &&
-                    !!uiConfig.width &&
-                    uiConfig.width < DEVICE_SIZES_PX.MOBILE
-                    ? CUSTOM_OPTIONS_CONTAINER_STYLE
-                    : {}
-                }
+                {...getDropdownOptionsStyles(uiConfig)}
               />
             )
           }

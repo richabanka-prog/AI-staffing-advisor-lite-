@@ -16,21 +16,16 @@ import NavButton from "../common/NavButton";
 import Icon from "../common/Icon";
 
 import {
-  CAREER_SITE_ROUTE,
-  CAREER_SITE_ROUTE_IDENTIFIER,
   CRM_ROUTE,
-  CRM_ROUTE_IDENTIFIER,
   MARKET_INSIGHTS_ROUTE,
   MARKET_INSIGHTS_ROUTE_IDENTIFIER,
   REPORTS_ROUTE,
-  UNIFIED_VIEW_ROUTE,
-  UNIFIED_VIEW_ROUTE_IDENTIFIER,
 } from "../../constants/AppRoutes";
 import {
   LOOKER_FILTER_KEYS,
   PROGRAMMATIC_IDENTIFIERS,
 } from "../../constants/AppConstants";
-import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import { useGlobalDataStore } from "../../stores/global";
 
 const Sidebar = ({ dashboardList, updateDashboard }) => {
   const location = useLocation();
@@ -41,12 +36,6 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
       showMarketInsights: state.showMarketInsights,
       dashboards: state.dashboards,
       setEmbedUrl: state.setEmbedUrl,
-    }))
-  );
-
-  const { currentProduct } = useGlobalFiltersStore(
-    useShallow((state) => ({
-      currentProduct: state.currentProduct,
     }))
   );
 

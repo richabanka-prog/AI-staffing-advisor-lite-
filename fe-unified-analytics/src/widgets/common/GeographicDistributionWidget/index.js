@@ -23,16 +23,7 @@ import Chart from "../../../components/common/Chart";
 
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-
-const CUSTOM_OPTION_STYLE = {
-  minWidth: "10rem",
-  maxWidth: "14rem",
-  width: "100%",
-};
-const DROPDOWN_BUTTON_STYLE = {
-  width: "100%",
-  marginTop: "1rem",
-};
+import { getDropdownOptionsStyles } from "../../../utils/helpers";
 
 const GeographicDistributionWidget = ({
   data,
@@ -179,13 +170,7 @@ const GeographicDistributionWidget = ({
                 options={config?.options}
                 selected={metricFilter}
                 onChange={onFilterChange}
-                customOptionStyle={CUSTOM_OPTION_STYLE}
-                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                dropdownButtonStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.TABLET
-                    ? DROPDOWN_BUTTON_STYLE
-                    : {}
-                }
+                {...getDropdownOptionsStyles(uiConfig)}
                 style={{ zIndex: 2 }}
               />
             )
@@ -201,13 +186,7 @@ const GeographicDistributionWidget = ({
                 options={countriesList}
                 selected={selectedCountry}
                 onChange={onCountryChange}
-                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                customOptionStyle={CUSTOM_OPTION_STYLE}
-                dropdownButtonStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? DROPDOWN_BUTTON_STYLE
-                    : {}
-                }
+                {...getDropdownOptionsStyles(uiConfig)}
               />
             ) : selectedCountry && !!selectedCountry.display ? (
               <span className="Demographic__label">

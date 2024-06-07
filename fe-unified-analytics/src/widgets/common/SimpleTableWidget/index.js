@@ -45,7 +45,7 @@ const SimpleTableWidget = ({
 
   return (
     <SimpleTableWidgetContainer>
-      <Header>
+      <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {
           (!!config?.sortSelection && !!data?.length) && (

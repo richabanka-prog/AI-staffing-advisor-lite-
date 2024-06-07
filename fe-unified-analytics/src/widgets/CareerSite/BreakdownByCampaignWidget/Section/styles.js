@@ -9,7 +9,7 @@ export const SectionContainer = styled.div`
   flex: 1;
 `
 export const Header = styled.div`
-  display: flex;
+  display: ${props => props.isMobile ? "none" : "flex"};
   align-items: center;
   justify-content: space-between;
   background-color: #FCFDFE;
