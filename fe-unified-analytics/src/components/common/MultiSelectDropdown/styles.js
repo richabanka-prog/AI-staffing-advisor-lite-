@@ -1,7 +1,5 @@
 import styled, { css } from "styled-components";
 
-import { getIconUrl } from "../../../constants/ApiRoutes";
-
 export const MultiSelectDropdownContainer = styled.div`
   position: relative;
 `;

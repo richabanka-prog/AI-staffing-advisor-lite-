@@ -148,7 +148,9 @@ const TalentPoolTrendWidget = ({
                 }
                 customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
                 style={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? { zIndex: 3 } : {}
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                    ? { zIndex: "auto" }
+                    : {}
                 }
                 uiConfig={uiConfig}
               />
@@ -168,7 +170,9 @@ const TalentPoolTrendWidget = ({
                 }
                 customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
                 style={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? { zIndex: 3 } : {}
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                    ? { zIndex: "auto" }
+                    : {}
                 }
                 uiConfig={uiConfig}
               />

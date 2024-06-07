@@ -11,7 +11,6 @@ import {
   StatsContainer,
   LabelTextPercentage,
   LabelTextValue,
-  DescriptionText,
   StatsWithIconContainer,
   ContentTitleText,
   ContentValueText,
@@ -32,6 +31,14 @@ import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/hel
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
   marginTop: "1rem",
+};
+
+const DROPDOWN_STYLE = { zIndex: 3, width: "100%" };
+
+const CUSTOM_OPTION_STYLE = {
+  minWidth: "10rem",
+  maxWidth: "14rem",
+  width: "100%",
 };
 
 const OutreachToApplyDetailsWidget = ({
@@ -102,7 +109,7 @@ const OutreachToApplyDetailsWidget = ({
 
   return (
     <OutreachToApplyDetailsWidgetContainer>
-      <Header>
+      <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {!!config?.dynamicOptionSelection && !!campaignList?.length && (
           <Dropdown
@@ -118,8 +125,9 @@ const OutreachToApplyDetailsWidget = ({
             }
             customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
             style={
-              uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? { zIndex: 3 } : {}
+              uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? DROPDOWN_STYLE : {}
             }
+            customOptionStyle={CUSTOM_OPTION_STYLE}
           />
         )}
       </Header>
@@ -129,10 +137,10 @@ const OutreachToApplyDetailsWidget = ({
             <ContentTitleText>Campaigns :</ContentTitleText>
             <ContentValueText>{getCampaignCount()}</ContentValueText>
           </LabelWithValueContainer>
-          <StatsGroupContainer>
+          <StatsGroupContainer screenWidth={uiConfig?.width}>
             {!!parsedData &&
               parsedData.map((item) => (
-                <StatsContainer>
+                <StatsContainer key={item.label}>
                   <LabelWithValueContainer vertical>
                     <LabelText>{item.label}</LabelText>
                     <ValueText>{item.value}</ValueText>
@@ -141,7 +149,7 @@ const OutreachToApplyDetailsWidget = ({
                     {!!item.diffIcon && (
                       <Icon name={item.diffIcon} alt={item.diffIcon} />
                     )}{" "}
-                    <DiffFromLastMonthText>
+                    <DiffFromLastMonthText screenWidth={uiConfig?.width}>
                       {item?.diffFromLastMonth}
                     </DiffFromLastMonthText>{" "}
                   </DiffFromLastMonthContainer>
