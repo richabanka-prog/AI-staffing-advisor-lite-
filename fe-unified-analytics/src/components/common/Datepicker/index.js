@@ -11,6 +11,7 @@ import BottomModal from '../BottomModal';
 
 import { DATE_OPTIONS, DEVICE_SIZES_PX } from '../../../constants/AppConstants'
 import Mixpanel from '../../../services/MixPanel';
+import { getScreenName } from '../../../utils/helpers';
 
 const getFormattedDate = (range) => {
   return `${!!range[0] ? format(range[0], "dd MMM yyyy") : ""} - ${!!range[1] ? format(range[1], "dd MMM yyyy") : ""}`
@@ -44,7 +45,7 @@ const Datepicker = ({
       onChange(dateOption.getDateFilterString(dateRange), dateOption);
       ref.current.setOpen(false);
       Mixpanel.trackEvent("Date Filter Applied", {
-        'Screen Name': window.location.pathname.includes("reports") ? 'Reports' : 'Analytics',
+        'Screen name': getScreenName(),
         'Selected Time Frame': dateOption?.display
       })
       if (isOpen) {
@@ -136,9 +137,7 @@ const Datepicker = ({
                 togglePicker(true)
                 if (!isOpen) {
                   Mixpanel.trackEvent("Date Selector Clicked", {
-                    "Screen Name": window.location.pathname.includes("reports")
-                      ? "Reports"
-                      : "Analytics",
+                    "Screen name": getScreenName()
                   });
                 }
               }}
@@ -177,9 +176,7 @@ const Datepicker = ({
                     disabled={disabled}
                     onCalendarOpen={() => {
                       Mixpanel.trackEvent("Date Selector Clicked", {
-                        "Screen Name": window.location.pathname.includes("reports")
-                          ? "Reports"
-                          : "Analytics",
+                        "Screen name": getScreenName(),
                       });
                     }}
                     inline
