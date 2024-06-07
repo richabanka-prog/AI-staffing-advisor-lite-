@@ -23,7 +23,7 @@ import TextInput from '../../common/TextInput';
 import Dropdown from '../../common/Dropdown';
 import ErrorMessage from '../../common/ErrorMessage';
 
-import { EMAIL_LS_KEY, LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY, TIMEZONE_LS_KEY } from '../../../constants/AppConstants';
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, EMAIL_LS_KEY, LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY, PROGRAMMATIC_IDENTIFIERS, TIMEZONE_LS_KEY, UNIFIED_VIEW_IDENTIFIERS } from '../../../constants/AppConstants';
 import {
   DAYS,
   FREQUENCY_OPTIONS,
@@ -41,13 +41,12 @@ import {
 import { generateScheduledEmailMessage, getFiltersFromQueryString, parseFilterExpressions } from '../../../utils/helpers';
 import { getItemFromLocalStorage } from '../../../helpers/commonHelper';
 import { searchHierarchyData } from '../../../utils/searchHelpers';
-import { useGlobalFiltersStore } from '../../../stores/global';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
 
 const ScheduleReportForm = ({
   schedule,
   type = "dashboard",
   selection,
-  hierarchyData,
   checkUniqueness,
   advancedFilters,
   advancedFilterOptions,
@@ -56,6 +55,12 @@ const ScheduleReportForm = ({
   onSubmit
 }) => {
   let [searchParams] = useSearchParams()
+
+  const { hierarchy, dashboards, products } = useGlobalDataStore(useShallow((state) => ({
+    hierarchy: state.hierarchy,
+    dashboards: state.dashboards,
+    products: state.products,
+  })))
 
   const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
     currentProduct: state.currentProduct,
@@ -119,6 +124,17 @@ const ScheduleReportForm = ({
     onSubmit(payload)
   }
 
+  const defaultSelectionText = (() => {
+    if (!currentProduct) return ""
+    switch (currentProduct.productKey) {
+      case PROGRAMMATIC_IDENTIFIERS.productKey: return "All instances"
+      case CAREER_SITE_IDENTIFIERS.productKey: return "All accounts"
+      case CRM_IDENTIFIERS.productKey: return "All accounts"
+      case UNIFIED_VIEW_IDENTIFIERS.productKey: return "All accounts"
+      default: return "All instances"
+    }
+  })()
+
   useEffect(() => {
     setFormState(fs => ({
       ...fs,
@@ -129,10 +145,12 @@ const ScheduleReportForm = ({
   useEffect(() => {
     if (!!schedule) {
       const filters = getFiltersFromQueryString(schedule.filters_string)
-      const selection = searchHierarchyData(hierarchyData, filters, currentProduct);
+      const dashboardKey = Object.entries(dashboards || {}).find(([key, value]) => value.id === schedule.lookml_dashboard_id)?.[0]
+      const product = products.find(item => item.dashboardMapIdentifierKey === dashboardKey)
+      const selection = searchHierarchyData(hierarchy, filters, product);
       setFormState({
         name: schedule.name,
-        selectionText: Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || "All instances",
+        selectionText: Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || defaultSelectionText,
         frequency: {
           ...getStateFromCronExpression(schedule.crontab)
         },
@@ -142,15 +160,15 @@ const ScheduleReportForm = ({
     } else if (!!selection) {
       setFormState(fs => ({
         ...fs,
-        selectionText: Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || "All instances"
+        selectionText: Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || defaultSelectionText
       }))
     } else if (!selection) {
       setFormState(fs => ({
         ...fs,
-        selectionText: "All instances"
+        selectionText: defaultSelectionText
       }))
     }
-  }, [schedule, selection])
+  }, [schedule, selection, currentProduct, hierarchy, dashboards])
 
   useEffect(() => {
     if (!!formState.name && (schedule?.name !== formState.name)) {

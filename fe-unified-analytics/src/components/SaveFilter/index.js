@@ -225,7 +225,7 @@ const SaveFilters = ({
         isSaveFiltersModalOpen && (
           isMobile ? <BottomModal isOpen onClose={() => toggleSaveFiltersModal(false)} style={{ height: "auto" }}>
             <SaveFiltersForm
-              type="reports"
+              type={type}
               title={saveFilterOption?.title}
               selection={selection}
               filter={filterToEdit}
@@ -239,7 +239,7 @@ const SaveFilters = ({
           </BottomModal> :
             <Modal position="center" className="SaveFilterModal" onClose={() => toggleSaveFiltersModal(false)}>
               <SaveFiltersForm
-                type="reports"
+                type={type}
                 title={saveFilterOption?.title}
                 selection={selection}
                 filter={filterToEdit}

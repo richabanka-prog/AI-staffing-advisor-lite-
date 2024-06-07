@@ -77,7 +77,7 @@ export const StatDescriptionText = styled.p`
 `
 export const ChartContainer = styled.div`
   flex: 4;
-  display: ${props => props.isVisible ? "flex" : "none"};
+  display: ${props => props.isVisible ? "block" : "none"};
 `
 export const EmptyContainer = styled.div`
   width: 100%;

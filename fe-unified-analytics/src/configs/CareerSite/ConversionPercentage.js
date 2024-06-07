@@ -7,6 +7,7 @@ export const CONVERSION_PERCENTAGE_CONFIG = {
   "xAxisTargetKey": "career_site_events_grouped.event_date",
   "xAxisValueKey": "value",
   "scoreLabel": "conversion",
+  "progressBarColorRequired": true,
   "statsConfig": [
     {
       "label": "Organic",

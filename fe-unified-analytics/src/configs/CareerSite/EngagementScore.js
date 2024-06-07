@@ -6,6 +6,7 @@ export const ENGAGEMENT_SCORE_CONFIG = {
   "xAxisTargetKey": "career_site_events_grouped.event_date",
   "xAxisValueKey": "value",
   "scoreLabel": "Score",
+  "progressBarColorRequired": true,
   "statsConfig": [
     {
       "label": "Directly landing on career site",
