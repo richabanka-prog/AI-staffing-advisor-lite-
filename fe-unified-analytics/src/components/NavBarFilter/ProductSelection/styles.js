@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../../constants/AppConstants";
 
 export const ProductSelectionContainer = styled.div`
   display: flex;
@@ -24,6 +25,16 @@ export const Button = styled.button`
     filter: invert(100%);
     margin-top: 2px;
   }
+
+  @media screen and ${devices.mobile} {
+    padding: 0.2rem 0.5rem 0.3rem 0.5rem;
+    border-radius: 0.8rem;
+    gap: 0.3rem;
+
+    span {
+      display: none;
+    }
+  }
 `
 export const OptionsContainer = styled.div`
   position: absolute;
@@ -42,6 +53,20 @@ export const Option = styled.div`
   font-weight: 400;
   color: #FFFFFF;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  img:last-child {
+    filter: invert(50%);
+  }
 
   &:hover {
     background-color: #202E49;

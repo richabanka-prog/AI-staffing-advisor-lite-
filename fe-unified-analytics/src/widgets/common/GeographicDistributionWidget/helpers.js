@@ -119,7 +119,7 @@ export const constructDemographicChart = async (
 
   const height = (() => {
     if (!!uiConfig?.width) {
-      if (uiConfig?.width < DEVICE_SIZES_PX.MOBILE) return 260
+      if (uiConfig?.width < DEVICE_SIZES_PX.MOBILE) return 220
       if (uiConfig?.width < DEVICE_SIZES_PX.TABLET) return 240
       return 320
     }

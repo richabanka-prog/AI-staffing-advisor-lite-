@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 const PARTIAL_DATA_COLORS = ["#525DC2", "#649EF5", "#59CEE0", "#85CB8B"];
 const COMPLETE_DATA_COLORS = [
@@ -129,14 +130,17 @@ const getSeriesData = (data) => {
   return seriesData;
 };
 
-export const constructFunnelChart = (data) => {
+export const constructFunnelChart = (data, uiConfig) => {
   if (!data?.length) return null
 
   const seriesMaxValue = Math.max(...data.map((dataObj) => dataObj.value));
 
   return {
     chart: {
-      height: 230,
+      height: !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+        ? 220 : 230,
       margin: 0,
       width: window.innerWidth * 0.97
     },

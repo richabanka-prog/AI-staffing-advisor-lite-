@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
 
 const TICK_INTERVAL_PER_DAY = 24 * 3600 * 1000
 
@@ -45,12 +46,21 @@ export const getStats = (data, config, selection) => {
   }
 }
 
-export const constructChart = (data, config, filter) => {
+export const constructChart = (data, config, filter, uiConfig) => {
   if (!data?.length || !config || !filter) return null
+
+  const height = (() => {
+    if (!!uiConfig?.width) {
+      if (uiConfig?.width < DEVICE_SIZES_PX.MOBILE) return 160
+      if (uiConfig?.width < DEVICE_SIZES_PX.TABLET) return 180
+      return 200
+    }
+    return 200
+  })()
 
   return {
     chart: {
-      height: 200
+      height
     },
     credits: {
       enabled: false

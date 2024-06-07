@@ -25,12 +25,12 @@ const StatWithColumnChartWidget = ({ data, config, uiConfig }) => {
   const stats = getStats(data, config)
 
   const chartOptions = useMemo(() => {
-    return constructChart(data, config);
-  }, [data, config]);
+    return constructChart(data, config, uiConfig);
+  }, [data, config, uiConfig]);
 
   return (
-    <StatWithColumnChartWidgetContainer>
-      <Header>
+    <StatWithColumnChartWidgetContainer screenWidth={uiConfig?.width}>
+      <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {!!config?.optionSelection && (
           <Dropdown
@@ -43,7 +43,7 @@ const StatWithColumnChartWidget = ({ data, config, uiConfig }) => {
           />
         )}
       </Header>
-      <ContentContainer>
+      <ContentContainer screenWidth={uiConfig?.width}>
         <StatsContainer>
           <StatValue>{stats?.value}</StatValue>
           <StatLabel>{stats?.title}</StatLabel>

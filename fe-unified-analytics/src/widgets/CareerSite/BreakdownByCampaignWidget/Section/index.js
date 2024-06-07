@@ -27,7 +27,7 @@ const Section = ({
   }, [options, selected]);
 
   return (
-    <SectionContainer>
+    <SectionContainer isMobile={isMobile}>
       <Header isMobile={isMobile}>
         <Title>{title}</Title>
         {

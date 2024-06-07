@@ -5,7 +5,7 @@ export const SectionContainer = styled.div`
   display: flex;
   flex-direction: column;
   background-color: #FFFFFF;
-  border: 1px solid #E5E7EB;
+  border: ${props => props.isMobile ? "none" : "1px solid #E5E7EB"};
   flex: 1;
 `
 export const Header = styled.div`

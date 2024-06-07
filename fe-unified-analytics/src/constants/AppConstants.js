@@ -75,6 +75,7 @@ export const PROGRAMMATIC_IDENTIFIERS = {
   display: "Programmatic",
   dashboardMapIdentifierKey: "client",
   route: PROGRAMMATIC_ROUTE,
+  icon: "programmatic",
   globalFilters: [
     LOOKER_FILTER_KEYS.AGENCY_ID,
     LOOKER_FILTER_KEYS.CLIENT_ID,
@@ -93,6 +94,7 @@ export const CAREER_SITE_IDENTIFIERS = {
   display: "Career site",
   dashboardMapIdentifierKey: "careerSite",
   route: CAREER_SITE_ROUTE,
+  icon: "career-site",
   globalFilters: [
     LOOKER_FILTER_KEYS.ACCOUNT_ID,
     LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
@@ -106,6 +108,7 @@ export const CRM_IDENTIFIERS = {
   apiIdentifierKey: "crm",
   display: "CRM",
   dashboardMapIdentifierKey: "crm",
+  icon: "crm",
   route: CRM_ROUTE,
   globalFilters: [
     LOOKER_FILTER_KEYS.ACCOUNT_ID,

@@ -1,6 +1,6 @@
 import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
-import { TabContainer } from "../../../components/common/Tab/styles";
+import { TabContainer, Option } from "../../../components/common/Tab/styles";
 import { Text } from "../../../components/common/Title/styles";
 
 export const TrafficAndReachWidgetContainer = styled.div`
@@ -33,6 +33,11 @@ export const Header = styled.div`
 
       ${TabContainer} {
         display: flex;
+      }
+
+      ${Option} {
+        padding: 0 1rem;
+        padding-bottom: 0.4rem;
       }
     `}
 `

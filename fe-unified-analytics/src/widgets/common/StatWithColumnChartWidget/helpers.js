@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
+import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
 
 const formatDate = (timestamp) => {
   const date = new Date(timestamp);
@@ -40,7 +41,7 @@ export const getStats = (data, config) => {
   }
 }
 
-export const constructChart = (data, config) => {
+export const constructChart = (data, config, uiConfig) => {
   if (!data?.length) return null
 
   const {
@@ -52,7 +53,10 @@ export const constructChart = (data, config) => {
 
   return {
     chart: {
-      height: 150,
+      height: !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+        ? 140 : 150,
       type: "column",
       panning: true,
       panKey: "shift",

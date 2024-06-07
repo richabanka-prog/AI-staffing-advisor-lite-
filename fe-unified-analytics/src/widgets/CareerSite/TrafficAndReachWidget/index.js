@@ -39,8 +39,8 @@ const TrafficAndReachWidget = ({
   const stats = getStats(data, config, selection)
 
   const chartOptions = useMemo(() => {
-    return constructChart(data, config, selection);
-  }, [data, config, selection]);
+    return constructChart(data, config, selection, uiConfig);
+  }, [data, config, selection, uiConfig]);
 
   const handleVistorsFilterChange = (option) => {
     if (onTriggerLocalFilter) {

@@ -1,7 +1,8 @@
 import styled, { css } from "styled-components";
 import { PieChartWithLegendsWidgetContainer } from "../../common/PiechartWithLegendsWidget/styles";
-import { TabContainer } from "../../../components/common/Tab/styles";
+import { TabContainer, Option } from "../../../components/common/Tab/styles";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { StatValue } from "../../common/StatWithColumnChartWidget/styles";
 
 export const BreakdownByCampaignWidgetContainer = styled.div`
   display: flex;
@@ -11,6 +12,13 @@ export const BreakdownByCampaignWidgetContainer = styled.div`
   background: #FFFFFF;
   flex: 1;
   height: 100%;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      gap: 0.8rem;
+    `}
 `
 export const Header = styled.div`
   display: flex;
@@ -66,6 +74,19 @@ export const ContentContainer = styled.div`
 
       ${TabContainer} {
         display: flex;
+        overflow-x: auto;
+      }
+
+      ${Option} {
+        padding: 0.3rem 0.5rem;
+        white-space: nowrap;
+
+        &:hover {
+          background-color: #FFFFFF;
+        }
+      }
+      ${StatValue} {
+        font-size: 1.3rem;
       }
     `}
 `

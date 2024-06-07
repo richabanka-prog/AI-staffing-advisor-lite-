@@ -31,7 +31,7 @@ import { getDropdownOptionsStyles } from '../../../utils/helpers';
 
 const INFO_TEXT = "These are lifetime metrics and will not be impacted by date selected in the page"
 
-const TAB_OPTIONS = [{ name: "Traffic" }, { name: "Spend and impact" }, { name: "Top sources(by conversion)" }];
+const TAB_OPTIONS = [{ name: "Traffic" }, { name: "Spend & Impact" }, { name: "Top Sources(by conversion)" }];
 
 const BreakdownByCampaignWidget = ({
   data,
@@ -91,7 +91,7 @@ const BreakdownByCampaignWidget = ({
   const isMobile = !!uiConfig && uiConfig.width < DEVICE_SIZES_PX.MOBILE
 
   return (
-    <BreakdownByCampaignWidgetContainer>
+    <BreakdownByCampaignWidgetContainer screenWidth={uiConfig?.width}>
       <Header screenWidth={uiConfig?.width}>
         <TitleContainer screenWidth={uiConfig?.width}>
           {

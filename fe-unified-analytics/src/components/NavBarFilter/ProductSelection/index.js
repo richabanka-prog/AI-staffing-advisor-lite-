@@ -60,9 +60,9 @@ const ProductSelection = () => {
         onClick={() => {
           toggleDropdown(!isDropdownOpen)
         }}
-      // style={dropdownButtonStyle}
       >
-        {currentProduct?.display || ""}
+        <span>{currentProduct?.display || ""}</span>
+        <Icon name={currentProduct.icon} alt={currentProduct?.display || ""} height="16" width="16" />
         <Icon name="arrow-down-solid" alt="arrow" />
       </Button>
       {
@@ -72,10 +72,17 @@ const ProductSelection = () => {
               products.map((option) => (
                 <Option
                   key={JSON.stringify(option)}
-                  // style={customOptionStyle}
                   onClick={() => handleProductSelect(option)}
                 >
-                  {option?.display || ""}
+                  <span>
+                    <Icon name={option.icon} alt={option?.display || ""} height="16" width="16" />
+                    {option?.display || ""}
+                  </span>
+                  {
+                    (option.display === currentProduct?.display) && (
+                      <Icon name="tick" alt="tick" height="16" width="16" />
+                    )
+                  }
                 </Option>
               ))
             }
