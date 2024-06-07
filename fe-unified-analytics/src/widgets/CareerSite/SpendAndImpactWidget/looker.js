@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import SpendAndImpactWidget from ".";
-import { BREAKDOWN_SPEND_AND_IMPACT_CONFIG } from "../../../constants/configs/CareerSite/BreakdownSpendAndImpact";
+import { BREAKDOWN_SPEND_AND_IMPACT_CONFIG } from "../../../configs/CareerSite/BreakdownSpendAndImpact";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";

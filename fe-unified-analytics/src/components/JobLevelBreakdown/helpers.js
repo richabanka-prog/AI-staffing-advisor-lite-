@@ -1,6 +1,6 @@
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
 import { JOB_PERFORMANCE_DIMENSION_GROUPS, JOB_PERFORMANCE_VIEW, JOB_PERFORMANCE_GLOBAL_FILTERS } from "../../constants/ReportsConstants"
-import { getModel } from "../MainApp/helpers"
+import { getModel } from "../../utils/helpers"
 
 const ADDITIONAL_FIELDS = ["job_performance.currency"]
 
