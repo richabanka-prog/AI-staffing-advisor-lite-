@@ -6,7 +6,7 @@ export const TRAFFIC_CONFIG = {
   "descriptionSuffix": " from previous period",
   "iconHeight": 24,
   "iconWidth": 24,
-  "isDiffIconRequired": true,
+  "isDiffIconRequired": false,
   "descriptionDefaultText": "No change from previous period",
   "dataConfig": [
     {

@@ -4,10 +4,11 @@ import {
 } from "../../../utils/helpers";
 
 const getDiffIcon = (value) => {
-  if (value > 0) {
+  const numValue = parseInt(value.replace("%", ""))
+  if (numValue > 0) {
     return "greenUp";
   }
-  if (value < 0) {
+  if (numValue < 0) {
     return "redDown";
   }
   return null;
@@ -65,7 +66,7 @@ export const parseData = (data, config) => {
     diffIcon:
       !!config.isDiffIconRequired &&
       getDiffIcon(
-        dataObj?.[item.descriptionTargetKey]?.[config?.valueKey]
+        dataObj?.[item.descriptionTargetKey]?.[item?.descriptionValueKey]
       ),
   }));
   return parsedData;
