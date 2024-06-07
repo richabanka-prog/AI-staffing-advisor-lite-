@@ -1,19 +1,47 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ChartTooltip from "../../../components/common/ChartTooltip";
-import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
 
-const gradient = {
-  linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
-  stops: [
-    [0, '#00ff00'],
-    [0.5, '#000000'],
-    [0.65, '#ffff00'],
-    [1, '#ff0000']
-  ]
+import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
+import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
+
+const formatDate = (timestamp) => {
+  const date = new Date(timestamp);
+  const day = date.getUTCDate();
+  const month = date.toLocaleString("default", {
+    month: "short",
+    timeZone: "UTC",
+  });
+  const year = date.getUTCFullYear();
+  return `${day} ${month}, ${year}`;
+};
+
+const getDesciptionFields = (data, config) => {
+  const diffValue = data?.[config?.diffTargetKey]?.[config?.diffValueKey]
+  if (diffValue === 0) {
+    return {
+      text: "No change from previous period"
+    }
+  } else if (!!diffValue) {
+    const img = diffValue >= 0 ? "greenUp" : "redDown"
+    return {
+      icon: img,
+      text: `${Math.abs(diffValue)}% from previous period`
+    }
+  }
 }
 
-export const constructChart = (data, config) => {
+export const getStats = (data, config) => {
+  if (!data?.length || !config) return null
+
+  return {
+    title: config?.label || "",
+    value: formatNumberThousandSeparatedWithoutCurrency(data[0]?.[config.statTargetKey]?.[config.statValueKey] || 0),
+    description: getDesciptionFields(data[0], config)
+  }
+}
+
+export const constructChart = (data, config, uiConfig) => {
   if (!data?.length) return null
 
   const {
@@ -25,7 +53,10 @@ export const constructChart = (data, config) => {
 
   return {
     chart: {
-      height: 150,
+      height: !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+        ? 140 : 150,
       type: "column",
       panning: true,
       panKey: "shift",
@@ -41,33 +72,31 @@ export const constructChart = (data, config) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const value = formatNumberThousandSeparatedWithoutCurrency(this.y, "standard", 0, 0)
-
         return renderToStaticMarkup(
           <ChartTooltip
-            title="Session"
-            label="Session duration"
-            value={value}
+            title={formatDate(this.x)}
+            value={formatNumberThousandSeparatedWithoutCurrency(this.y)}
+            label={config?.label || ""}
           />
         );
       },
     },
-    // xAxis: [
-    //   {
-    //     type: "datetime",
-    //     tickLength: 0.8,
-    //     labels: {
-    //       formatter: function () {
-    //         const d = new Date(this.value);
-    //         const month = d.toLocaleDateString("en-US", {
-    //           month: "short",
-    //           timeZone: "UTC",
-    //         });
-    //         return `${d.getUTCDate()} ${month}`;
-    //       },
-    //     },
-    //   },
-    // ],
+    xAxis: [
+      {
+        type: "datetime",
+        tickLength: 0.8,
+        labels: {
+          formatter: function () {
+            const d = new Date(this.value);
+            const month = d.toLocaleDateString("en-US", {
+              month: "short",
+              timeZone: "UTC",
+            });
+            return `${d.getUTCDate()} ${month}`;
+          },
+        },
+      },
+    ],
     yAxis: {
       min: 0,
       visible: false,
@@ -82,7 +111,7 @@ export const constructChart = (data, config) => {
       {
         name: 'Demand',
         data: data.map(item => ({
-          // x: Date.parse(item[dateTargetKey][dateValueKey]),
+          x: Date.parse(item[xAxisTargetKey][xAxisValueKey]),
           y: item[yAxisTargetKey][yAxisValueKey] || 0,
           color: "#6E78D9",
           name: "Session",

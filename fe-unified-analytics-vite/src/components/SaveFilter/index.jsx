@@ -1,0 +1,241 @@
+import React, { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { useShallow } from 'zustand/react/shallow';
+
+import {
+  ButtonContainer,
+  ButtonsDropdownContainer,
+  SaveFiltersContainer
+} from './styles';
+
+import Button from '../common/Button';
+import BottomModal from '../common/BottomModal';
+import SaveFiltersForm from "./SaveFilterForm"
+import Modal from '../common/Modal';
+import { alert } from "../common/Toast"
+
+import { DASHBOARD_MAP, DEVICE_SIZES_PX, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
+import { searchHierarchyData } from '../../utils/helpers';
+import { useCreateFilter, useEditFilter } from '../../api/filters';
+import { useGlobalDataStore } from '../../stores/global';
+
+const SAVE_FILTER_TITLE = "Save as new"
+const UPDATE_FILTER_TITLE = "Save view"
+
+const SAVE_FILTER_OPTIONS = [
+  { name: "Update filter", title: UPDATE_FILTER_TITLE },
+  { name: "Save filter as new", title: SAVE_FILTER_TITLE }
+]
+
+const SaveFilters = ({
+  type = "dashboard",
+  viewMode,
+  views,
+  // dashboards,
+  // hierarchyData,
+  selectedTab,
+  advancedFilters,
+  advancedFilterOptions
+}) => {
+  let [searchParams, setSearchParams] = useSearchParams();
+
+  const { dashboards, hierarchy } = useGlobalDataStore(useShallow((state) => ({
+    dashboards: state.dashboards,
+    hierarchy: state.hierarchy,
+  })))
+
+  const [saveFilterOption, setSaveFilterOption] = useState(SAVE_FILTER_OPTIONS[0])
+  const [isSaveFiltersModalOpen, toggleSaveFiltersModal] = useState(false)
+  const [isSaveOptionsOpen, toggleSaveOptions] = useState(false)
+  const [filterToEdit, setFilterToEdit] = useState(null)
+
+  const { mutateAsync: createFilter, isLoading: isCreateFilterLoading } = useCreateFilter();
+  const { mutateAsync: updateFilter, isLoading: isUpdateFilterLoading } = useEditFilter();
+
+  const handleSaveFilterForReports = async (payload) => {
+    try {
+      if (saveFilterOption.name === SAVE_FILTER_OPTIONS[0].name) {
+        await updateFilter({
+          payload: {
+            ...filterToEdit,
+            ...payload
+          },
+          filterId: filterToEdit?.filterId
+        });
+        alert("View updated successfully");
+        toggleSaveFiltersModal(false);
+      } else {
+        const { data } = await createFilter({
+          ...payload,
+          dashboardId: selectedTab
+        });
+        alert("View created successfully");
+        toggleSaveFiltersModal(false);
+        console.log("view created", data)
+        setSearchParams({
+          ...Object.fromEntries([...searchParams]),
+          [LOOKER_FILTER_KEYS.FILTER_ID]: data?.filterId,
+        });
+      }
+    } catch (error) {
+      const { message } = error;
+      console.error("Error when creating filter", message);
+      alert("Error in creating view", "error");
+    }
+  }
+
+  const handleSaveFilterForDb = async (payload) => {
+    try {
+      if (saveFilterOption.name === SAVE_FILTER_OPTIONS[0].name) {
+        await updateFilter({
+          payload: {
+            ...filterToEdit,
+            ...payload
+          },
+          filterId: filterToEdit.filterId
+        });
+        alert("View updated successfully");
+        toggleSaveFiltersModal(false);
+      } else {
+        const { data } = await createFilter({
+          ...payload,
+          dashboardId:
+            Object.fromEntries([...searchParams])[
+            LOOKER_FILTER_KEYS.DASHBOARD_ID
+            ] || dashboards?.[DASHBOARD_MAP.client]?.id,
+        });
+        alert("View created successfully");
+        toggleSaveFiltersModal(false);
+        setSearchParams({
+          ...Object.fromEntries([...searchParams]),
+          [LOOKER_FILTER_KEYS.FILTER_ID]: data?.filterId,
+        });
+      }
+    } catch (error) {
+      const { message } = error;
+      console.error("Error when creating filter", message);
+      alert("Error in creating view", "error");
+    }
+  };
+
+  const handleSaveFilter = (payload) => {
+    if (type === "dashboard") {
+      handleSaveFilterForDb(payload)
+    } else if (type === "reports") {
+      handleSaveFilterForReports(payload)
+    }
+  }
+
+  const checkFilterUniqueness = (name) => {
+    return views?.some(item => item.name === name)
+  }
+
+  const isMobile = window.innerWidth <= DEVICE_SIZES_PX.MOBILE
+
+  const selection = searchHierarchyData(hierarchy, Object.fromEntries([...searchParams]))
+
+  if (!viewMode) return null
+
+  return (
+    <SaveFiltersContainer>
+      {
+        !!viewMode && (
+          <ButtonContainer>
+            {
+              viewMode === "new" && (
+                <Button
+                  text={SAVE_FILTER_OPTIONS[1].name}
+                  className="SaveFilter__button"
+                  onClick={() => {
+                    setSaveFilterOption(SAVE_FILTER_OPTIONS[1])
+                    toggleSaveFiltersModal(true);
+                  }}
+                />
+              )
+            }
+            {
+              viewMode === "update" && (
+                <>
+                  <Button
+                    text="Save filter"
+                    className="SaveFilter__button"
+                    onClick={() => {
+                      toggleSaveOptions(!isSaveOptionsOpen)
+                    }}
+                  />
+                  <Button
+                    icon="arrow-down-solid"
+                    className="SaveFilter__button SaveFilter__button_dropdown"
+                    onClick={() => {
+                      toggleSaveOptions(!isSaveOptionsOpen);
+                    }}
+                  />
+                  {
+                    isSaveOptionsOpen && (
+                      <ButtonsDropdownContainer>
+                        {
+                          SAVE_FILTER_OPTIONS.map(opt => (
+                            <Button
+                              key={opt.name}
+                              text={opt.name}
+                              className="SaveFilter__button"
+                              onClick={() => {
+                                setSaveFilterOption(opt)
+                                toggleSaveOptions(false)
+                                toggleSaveFiltersModal(true);
+                                if (opt?.title === SAVE_FILTER_OPTIONS[0].title) {
+                                  const toEdit = views?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
+                                  setFilterToEdit(toEdit)
+                                } else {
+                                  setFilterToEdit(null)
+                                }
+                              }}
+                            />
+                          ))
+                        }
+                      </ButtonsDropdownContainer>
+                    )
+                  }
+                </>
+              )
+            }
+          </ButtonContainer>
+        )
+      }
+      {
+        isSaveFiltersModalOpen && (
+          isMobile ? <BottomModal isOpen onClose={() => toggleSaveFiltersModal(false)} style={{ height: "auto" }}>
+            <SaveFiltersForm
+              type="reports"
+              title={saveFilterOption?.title}
+              selection={selection}
+              filter={filterToEdit}
+              checkUniqueness={checkFilterUniqueness}
+              isLoading={isCreateFilterLoading || isUpdateFilterLoading}
+              advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
+              onSubmit={handleSaveFilter}
+              onClose={() => toggleSaveFiltersModal(false)}
+            />
+          </BottomModal> :
+            <Modal position="center" className="SaveFilterModal" onClose={() => toggleSaveFiltersModal(false)}>
+              <SaveFiltersForm
+                type="reports"
+                title={saveFilterOption?.title}
+                selection={selection}
+                filter={filterToEdit}
+                checkUniqueness={checkFilterUniqueness}
+                advancedFilters={advancedFilters}
+                advancedFilterOptions={advancedFilterOptions}
+                isLoading={isCreateFilterLoading || isUpdateFilterLoading}
+                onSubmit={handleSaveFilter}
+                onClose={() => toggleSaveFiltersModal(false)}
+              />
+            </Modal>
+        )
+      }
+    </SaveFiltersContainer>
+  );
+}
+
+export default SaveFilters;
