@@ -10,6 +10,8 @@ import {
   Link,
   HeaderRight,
   CountryFilterContainer,
+  CheckNoLocationTextContainer,
+  CheckNoLocationText,
 } from "./styles";
 import {
   constructDemographicChart,
@@ -23,9 +25,11 @@ import Loader from "../../../components/common/Loader";
 import EmptyText from "../../../components/common/EmptyText";
 import TabFilter from "../../../components/common/TabFilter";
 import DetailedInsights from "../../../components/common/DetailedInsights";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-import { GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME } from "../../../constants/configs/Programmatic/GeographicDistribution";
+import { GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME } from "../../../configs/Programmatic/GeographicDistribution";
+import Icon from "../../../components/common/Icon";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
 const CUSTOM_OPTION_STYLE = {
   minWidth: "10rem",
@@ -56,6 +60,7 @@ const GeographicDistributionWidget = ({
   const [filter, setFilter] = useState(null);
   const [chartOptions, setChartOptions] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+
   const countriesList = useMemo(
     () => getCountriesList(data, config?.countryTargetKey),
     [data, config?.countryTargetKey]
@@ -73,11 +78,21 @@ const GeographicDistributionWidget = ({
     }),
   };
 
+  const noLocationCount = useMemo(() => {
+    const noLocationCountObj = data.find(
+      (dataObj) => dataObj[config?.stateTargetKey][config?.hcValueKey] === null
+    );
+    if (!noLocationCountObj) {
+      return 0;
+    }
+    return noLocationCountObj[config?.metricTargetKey][config?.hcValueKey];
+  }, [data]);
+
   const onFilterChange = (option) => {
     setFilter(option);
     setChartOptions(null);
     onTrackMixPanelEvent("Geographic Distribution Option Selected", {
-      "Widget Name": config.title,
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Option Selected": option?.display,
       "Country Selected": selectedCountry?.display,
     });
@@ -86,7 +101,7 @@ const GeographicDistributionWidget = ({
   const onCountryChangeLocal = (option) => {
     setSelectedCountry(option);
     onTrackMixPanelEvent("Geographic Distribution Option Selected", {
-      "Widget Name": config.title,
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Option Selected": filter?.display,
       "Country Selected": option?.display,
     });
@@ -180,7 +195,6 @@ const GeographicDistributionWidget = ({
   useEffect(() => {
     let res = null;
     const get = async () => {
-      console.timeEnd("Geographic Distribution update run");
       try {
         setIsLoading(true);
         if (config.optionSelection) {
@@ -207,6 +221,22 @@ const GeographicDistributionWidget = ({
             config.metricTargetKey,
             config.metricValueKey,
             filters?.metric,
+            config.countryTargetKey,
+            config.stateTargetKey,
+            config.hcTargetKey,
+            config.hcValueKey,
+            config?.viewMore,
+            uiConfig,
+            config
+          );
+        }
+        else if (!!config?.metric) {
+          res = await constructDemographicChart(
+            data,
+            selectedCountry.display,
+            config.metricTargetKey,
+            config.metricValueKey,
+            config?.metric,
             config.countryTargetKey,
             config.stateTargetKey,
             config.hcTargetKey,
@@ -246,8 +276,8 @@ const GeographicDistributionWidget = ({
               onChange={(option) => {
                 onCountryFilterChange(option);
                 onTrackMixPanelEvent("Geographic Distribution Option Selected", {
-                  "Widget Name": GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME?.title,
-                  "Screen Name": "Detailed Insights Page",
+                  [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME?.title,
+                  "Screen name": "Detailed Insights Page",
                   "Country Selected": option?.display
                 });
               }}
@@ -265,8 +295,8 @@ const GeographicDistributionWidget = ({
                   onTrackMixPanelEvent(
                     "Geographic Distribution Option Selected",
                     {
-                      "Widget Name": GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME?.title,
-                      "Screen Name": "Detailed Insights Page",
+                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME?.title,
+                      "Screen name": "Detailed Insights Page",
                       "Country Selected": option?.display
                     }
                   );
@@ -345,6 +375,20 @@ const GeographicDistributionWidget = ({
             )}
         </HeaderRight>
       </HeaderContainer>
+      {config?.checkNoLocation && noLocationCount > 0 && (
+        <CheckNoLocationTextContainer>
+          <Icon
+            name="CRM__errorInfo"
+            alt="CRM__errorInfo"
+            height="16px"
+            width="16px"
+          />
+          <CheckNoLocationText>
+            {formatNumberThousandSeparatedWithoutCurrency(noLocationCount)}
+            {config?.checkNoLocationSuffixText}
+          </CheckNoLocationText>
+        </CheckNoLocationTextContainer>
+      )}
       {isLoading && (
         <EmptyContainer>
           <Loader />

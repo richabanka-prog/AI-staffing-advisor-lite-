@@ -1,0 +1,26 @@
+export const UNITS_CONFIG = [
+  {
+    name: "spend",
+    type: "currency",
+  },
+  {
+    name: "cta",
+    type: "percentage",
+  },
+  {
+    name: "cpc",
+    type: "currency",
+  },
+  {
+    name: "cpa",
+    type: "currency",
+  },
+  {
+    name: "cph",
+    type: "currency",
+  },
+  {
+    name: "ath",
+    type: "percentage"
+  }
+];
