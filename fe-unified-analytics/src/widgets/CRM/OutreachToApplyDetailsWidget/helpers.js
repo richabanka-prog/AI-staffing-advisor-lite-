@@ -8,7 +8,7 @@ export const CAMPAIGN_NAME = "crm_engagement_rate.campaign";
 
 const ALL_CAMPAIGNS = {
   display: "All Campaigns",
-  key: "-NULL",
+  key: "",
 };
 
 const getDiffFromLastMonth = (item, dataToParse, config) => {

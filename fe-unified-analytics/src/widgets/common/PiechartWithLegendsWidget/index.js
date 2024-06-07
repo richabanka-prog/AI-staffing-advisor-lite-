@@ -33,6 +33,16 @@ const PieChartWithLegendsWidget = ({
   const parsedData = parseData(data, config, selection);
   const isEmptyData = parsedData?.every((item) => !item.value);
 
+  const CUSTOM_OPTIONS_CONTAINER_STYLE = {
+    left: 0,
+    right: "auto",
+    maxHeight: "50vh",
+    ...(uiConfig &&
+      uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
+        width: "100%",
+      }),
+  };
+
   const chartOptions = useMemo(() => {
     return constructChartDataAndLegends(parsedData, uiConfig);
   }, [data, config, selection]);

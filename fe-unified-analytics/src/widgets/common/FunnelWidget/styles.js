@@ -78,6 +78,11 @@ export const Stats = styled.div`
   text-align: left;
   &:last-child {
     border-right: 0px solid rgb(226, 232, 240);
+    padding-right: 0;
+  }
+  &:first-child {
+    border-right: 0px solid rgb(226, 232, 240);
+    padding-left: 0;
   }
 `;
 export const Value = styled.span`
