@@ -74,6 +74,13 @@ export const StatsGroupContainer = styled.div`
   gap: 3rem;
   padding: 1.5rem 0;
   border-top: 1px solid #e2e8f0;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      overflow-x: scroll;
+    `}
 `;
 export const StatsContainer = styled.div`
   display: flex;

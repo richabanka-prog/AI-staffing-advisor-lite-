@@ -137,7 +137,7 @@ const OutreachToApplyDetailsWidget = ({
             <ContentTitleText>Campaigns :</ContentTitleText>
             <ContentValueText>{getCampaignCount()}</ContentValueText>
           </LabelWithValueContainer>
-          <StatsGroupContainer>
+          <StatsGroupContainer screenWidth={uiConfig?.width}>
             {!!parsedData &&
               parsedData.map((item) => (
                 <StatsContainer key={item.label}>
