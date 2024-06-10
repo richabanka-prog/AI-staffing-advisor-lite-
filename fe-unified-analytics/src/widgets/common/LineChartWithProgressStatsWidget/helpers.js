@@ -46,9 +46,9 @@ const parseProgressBarStats = (data, config) => {
 
 const parseChartValues = (data, config) => {
   if (config?.scoreType === "percentage") {
-    return parseInt(Number(data[config.scoreTargetKey][config.scoreValueKey]).toPrecision(2) * 100)
+    return parseFloat(Number(data[config.scoreTargetKey][config.scoreValueKey]).toFixed(2) * 100)
   }
-  return parseInt(Number(data[config.scoreTargetKey][config.scoreValueKey]).toPrecision(2))
+  return parseFloat(Number(data[config.scoreTargetKey][config.scoreValueKey],).toFixed(2))
 }
 
 export const getScore = (data, config) => {
@@ -123,6 +123,7 @@ export const constructChart = (data, config) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
+        console.log('this.y',this.y)
         return renderToStaticMarkup(
           <ChartTooltip
             title={formatDate(this.x)}

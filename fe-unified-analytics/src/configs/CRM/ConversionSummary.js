@@ -8,7 +8,7 @@ export const CONVERSION_SUMMARY_CONFIG = {
   iconHeight: 24,
   iconWidth: 24,
   isDiffIconRequired: true,
-  descriptionDefaultText: "No change from previous perid",
+  descriptionDefaultText: "No change from previous period",
   dataConfig: [
     {
       countTargetKey: "crm_funnel_grouped.outreach_to_apply",
@@ -31,7 +31,7 @@ export const CONVERSION_SUMMARY_CONFIG = {
       countValueKey: "rendered",
       descriptionTargetKey: "apply_diff_from_last_month",
       descriptionValueKey: "rendered",
-      title: "Apply",
+      title: "Applies",
       icon: "CRM__apply",
     },
     {
@@ -39,7 +39,7 @@ export const CONVERSION_SUMMARY_CONFIG = {
       countValueKey: "rendered",
       descriptionTargetKey: "hire_diff_from_last_month",
       descriptionValueKey: "rendered",
-      title: "Hire",
+      title: "Hires",
       icon: "CRM__hire",
     },
   ],
