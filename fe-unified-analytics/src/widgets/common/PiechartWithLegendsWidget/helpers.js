@@ -51,8 +51,8 @@ export const constructChartDataAndLegends = (data, uiConfig) => {
     options: {
       chart: {
         type: "pie",
-        height: uiConfig?.width > DEVICE_SIZES_PX.MOBILE ? 250 : 180,
-        width: uiConfig?.width > DEVICE_SIZES_PX.MOBILE ? 250 : 180,
+        height: uiConfig?.width > DEVICE_SIZES_PX.MOBILE ? 200 : 180,
+        width: uiConfig?.width > DEVICE_SIZES_PX.MOBILE ? 200 : 180,
       },
       title: {
         text: null,

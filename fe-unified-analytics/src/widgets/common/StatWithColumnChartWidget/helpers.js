@@ -76,7 +76,7 @@ export const constructChart = (data, config, uiConfig) => {
           <ChartTooltip
             title={formatDate(this.x)}
             value={formatNumberThousandSeparatedWithoutCurrency(this.y)}
-            label={config?.label || ""}
+            label={config?.chartLabel || ""}
           />
         );
       },

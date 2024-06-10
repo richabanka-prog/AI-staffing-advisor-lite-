@@ -22,14 +22,14 @@ export const PAGE_WISE_METRICS_CONFIG = {
       "type": "time"
     },
     {
-      "title": "Unique vistors",
-      "dataTargetKey": "career_site_events.unique_users",
+      "title": "Unique visitors",
+      "dataTargetKey": "traffic_and_reach.unique_visitors",
       "dataValueKey": "value",
       "type": "number"
     },
     {
-      "title": "Total vistors",
-      "dataTargetKey": "career_site_events.total_users",
+      "title": "Total visitors",
+      "dataTargetKey": "traffic_and_reach.total_visitors",
       "dataValueKey": "value",
       "type": "number"
     }
@@ -71,17 +71,20 @@ export const PAGE_WISE_METRICS_DATA = [
       "value": "Saved jobs"
     },
     "bounce_rate.bounce_rate": {
-      "value": 0.392,
-      "rendered": "39.20%"
+      "value": 0.43929475,
+      "rendered": "43.93%"
     },
     "career_site_events.average_session_duration": {
-      "value": 38.423
+      "value": 12.6258,
+      "rendered": "12.63"
     },
-    "career_site_events.unique_users": {
-      "value": 1
+    "traffic_and_reach.unique_visitors": {
+      "value": 1,
+      "filterable_value": "1.0"
     },
-    "career_site_events.total_users": {
-      "value": 1
+    "traffic_and_reach.total_visitors": {
+      "value": 1,
+      "filterable_value": "1.0"
     }
   },
   {
@@ -89,17 +92,20 @@ export const PAGE_WISE_METRICS_DATA = [
       "value": "Search Jobs"
     },
     "bounce_rate.bounce_rate": {
-      "value": 0.48330475,
-      "rendered": "48.33%"
+      "value": 0.4336332222222222,
+      "rendered": "43.36%"
     },
     "career_site_events.average_session_duration": {
-      "value": 153.839267605634
+      "value": 84.796989505247,
+      "rendered": "84.80"
     },
-    "career_site_events.unique_users": {
-      "value": 123
+    "traffic_and_reach.unique_visitors": {
+      "value": 82,
+      "filterable_value": "82.0"
     },
-    "career_site_events.total_users": {
-      "value": 168
+    "traffic_and_reach.total_visitors": {
+      "value": 194,
+      "filterable_value": "194.0"
     }
   },
   {
@@ -107,17 +113,20 @@ export const PAGE_WISE_METRICS_DATA = [
       "value": "Home Page"
     },
     "bounce_rate.bounce_rate": {
-      "value": 0.48330475,
-      "rendered": "48.33%"
+      "value": 0.49026990000000004,
+      "rendered": "49.03%"
     },
     "career_site_events.average_session_duration": {
-      "value": 63.516725158562
+      "value": 41.473010265184,
+      "rendered": "41.47"
     },
-    "career_site_events.unique_users": {
-      "value": 169
+    "traffic_and_reach.unique_visitors": {
+      "value": 377,
+      "filterable_value": "377.0"
     },
-    "career_site_events.total_users": {
-      "value": 265
+    "traffic_and_reach.total_visitors": {
+      "value": 643,
+      "filterable_value": "643.0"
     }
   }
 ]

@@ -28,7 +28,7 @@ export const Header = styled.div`
 export const ContentContainer = styled.div`
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1rem;
   justify-content: center;
   flex: 1;
 

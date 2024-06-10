@@ -39,8 +39,8 @@ const PieChartWithLegendsWidget = ({
     maxHeight: "50vh",
     ...(uiConfig &&
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-        width: "100%",
-      }),
+      width: "100%",
+    }),
   };
 
   const chartOptions = useMemo(() => {
@@ -86,8 +86,7 @@ const PieChartWithLegendsWidget = ({
       <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {!!config?.optionSelection &&
-          !!config?.options?.length &&
-          !!chartOptions && (
+          !!config?.options?.length && (
             <Dropdown
               options={config?.options}
               idKey={config?.optionIdKey || "name"}

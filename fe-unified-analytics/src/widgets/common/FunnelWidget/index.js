@@ -92,7 +92,7 @@ const FunnelWidget = ({
           !!config?.showTitle && <Title text={config.title} />
         }
         {
-          !!config?.optionSelection && !!options?.length && !!chartData && (
+          !!config?.optionSelection && !!options?.length && (
             <Dropdown
               options={options}
               idKey={config?.optionIdKey || "name"}

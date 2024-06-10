@@ -40,7 +40,7 @@ const ColumnChartWidget = ({
           !!config?.showTitle && <Title text={config?.title || ""} />
         }
         {
-          (!!config?.optionSelection && !!data?.length) && (
+          (!!config?.optionSelection && !!config?.options?.length) && (
             <Dropdown
               options={config?.options}
               idKey="display"

@@ -162,7 +162,7 @@ const GeographicDistributionWidget = ({
             !!config?.showTitle && <Title text={config?.title || ""} />
           }
           {
-            (!!config?.optionSelection && !!data?.length) && (
+            (!!config?.optionSelection && !!config?.options?.length) && (
               <Dropdown
                 idKey="display"
                 valueKey="display"

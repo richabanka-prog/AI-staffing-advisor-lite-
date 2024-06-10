@@ -70,7 +70,7 @@ const TrafficAndReachWidget = ({
           onTabChange={(opt) => setSelectedTab(opt.name)}
         />
         {
-          (!!config?.optionSelection && !!data?.length) && (
+          (!!config?.optionSelection && !!config?.options?.length) && (
             <Dropdown
               options={config?.options}
               idKey="display"
