@@ -111,7 +111,7 @@ export const getReportsQuery = (payload) => {
 };
 
 export const getCIFFields = (clientId) => {
-  return campaignManagementClient.get(`/clients/${clientId}/cifs`, {
+  return unifiedServiceClient.get(`/programmatic/clients/${clientId}/cifs`, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
@@ -119,7 +119,7 @@ export const getCIFFields = (clientId) => {
 };
 
 export const getActiveJobsSuggestions = (params) => {
-  return jobsClient.get("jobs/job-type-ahead", {
+  return unifiedServiceClient.get("/programmatic/jobs/job-type-ahead", {
     headers: {
       AccessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
@@ -137,7 +137,7 @@ export const getInactiveJobsSuggestions = (params) => {
 };
 
 export const getPublisherSuggestions = (params) => {
-  return publisherManagementClient.get("/publishers/typeahead", {
+  return unifiedServiceClient.get("/programmatic/publishers/typeahead", {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },

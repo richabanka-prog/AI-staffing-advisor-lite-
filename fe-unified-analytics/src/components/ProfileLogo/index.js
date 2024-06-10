@@ -49,7 +49,7 @@ const ProfileLogo = () => {
   })))
 
   const {
-    globalFilters
+    globalFilters, currentProduct
   } = useGlobalFiltersStore()
 
   const [isOpen, setIsOpen] = useState(false);
@@ -107,7 +107,8 @@ const ProfileLogo = () => {
     handleJAXExchange,
     searchParams,
     navigate,
-    setIsOpen
+    setIsOpen,
+    currentProduct
   })
 
   useEffect(() => {

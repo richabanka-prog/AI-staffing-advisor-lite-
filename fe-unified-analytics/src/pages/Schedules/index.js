@@ -23,7 +23,7 @@ import TabFilter from '../../components/common/TabFilter';
 
 import { ALL_PRODUCTS, TITLE_TEXT, getColumns } from './helpers';
 import { useDeleteScheduleReport, useEditScheduleReport, useFetchSchedules } from '../../api/schedules';
-import { LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY, PROGRAMMATIC_IDENTIFIERS } from '../../constants/AppConstants';
+import { LOOKER_USER_ID_KEY, PROGRAMMATIC_IDENTIFIERS } from '../../constants/AppConstants';
 import { getItemFromLocalStorage } from '../../helpers/commonHelper';
 import { useGlobalDataStore } from '../../stores/global';
 import { useFetchEmbeddedUrl } from '../../api/common';
@@ -82,15 +82,17 @@ const Schedules = () => {
 
   const filteredSchedules = useMemo(() => {
     if (!dashboards || !productFilterOptions?.length) return []
-    if (!productFilter?.key) return schedules
+    if (!productFilter?.key && !searchText) return schedules
+    if (!!searchText) {
+      return schedules.filter(schedule => schedule.name.toLocaleLowerCase().includes(searchText.toLocaleLowerCase()))
+    }
 
     const product = productFilterOptions.find(item => item.display === productFilter.display) || PROGRAMMATIC_IDENTIFIERS
     const filtered = schedules?.filter(schedule => {
       if (!schedule?.lookml_dashboard_id && product.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) return true
       return schedule?.lookml_dashboard_id === dashboards[product.dashboardMapIdentifierKey].id
     })
-    if (!searchText) return filtered
-    return filtered.filter(schedule => schedule.name.toLocaleLowerCase().includes(searchText.toLocaleLowerCase()))
+    return filtered
   }, [schedules, searchText, productFilter, productFilterOptions, dashboards])
 
   const handleOptionSelect = async (opt, payload) => {
@@ -145,6 +147,12 @@ const Schedules = () => {
   const checkScheduleUniqueness = (name) => {
     return schedules?.some(item => item.name === name)
   }
+
+  useEffect(() => {
+    if (!!searchText) {
+      setProductFilter(ALL_PRODUCTS)
+    }
+  }, [searchText])
 
   useEffect(() => {
     setProductFilter(pf => pf || ALL_PRODUCTS)

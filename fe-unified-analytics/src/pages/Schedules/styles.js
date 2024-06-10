@@ -81,11 +81,21 @@ export const Body = styled.div`
   table {
     border-bottom: 1px solid #EDF2F7 !important;
   }
+
+  @media only screen and ${devices.mobile} {
+    gap: 1rem;
+  }
 `
 export const FilterContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
+
+  @media only screen and ${devices.mobile} {
+    flex-direction: column;
+    align-items: normal;
+    gap: 1rem;
+  }
 `
 export const PaginationContainer = styled.div`
   display: flex;
