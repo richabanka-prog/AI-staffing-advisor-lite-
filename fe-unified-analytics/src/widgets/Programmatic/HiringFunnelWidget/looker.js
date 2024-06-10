@@ -7,7 +7,7 @@ import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
 import { onViewMore, onViewMoreLink } from '../../../helpers/eventHandler';
 import { getPixelConfig } from '../../../utils/helpers';
-import { HIRING_FUNNEL_CONFIG_HOME } from '../../../constants/configs/Programmatic/HiringFunnel';
+import { HIRING_FUNNEL_CONFIG_HOME } from '../../../configs/Programmatic/HiringFunnel';
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -66,8 +66,6 @@ looker.plugins.visualizations.add({
     } else {
       this._textElement.className = "hello-world-text-large";
     }
-
-    console.time("Hiring funnel update run")
 
     console.log("data hiring funnel >>>>>>", data);
 

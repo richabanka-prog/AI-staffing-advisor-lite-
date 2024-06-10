@@ -1,14 +1,11 @@
 import React from "react";
-import Highcharts from "highcharts";
-import HSMap from "highcharts/modules/map";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { isColorAxisRequired, formatUAData } from "../../../utils/helpers";
 import ChartTooltip from "../../../components/common/ChartTooltip";
-import JOVEO_COUNTRIES_LIST from "../../../constants/countriesList";
-import { CURRENCY_KEYS, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
-HSMap(Highcharts);
+import { isColorAxisRequired, formatUAData, getCurrencyKey } from "../../../utils/helpers";
+import JOVEO_COUNTRIES_LIST from "../../../constants/countriesList";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 const MIN_COLOR = "#E8E8E8";
 
@@ -45,32 +42,32 @@ const parseDataForCountry = (
 ) => {
   const geometries = mapData.objects.default.geometries;
   return data
-    .filter((item) => item[countryKey].value === country)
+    .filter((item) => item?.[countryKey]?.value === country)
     .map((item) => {
       const stateObj = geometries.find(
         (i) =>
-          i.properties["woe-name"] === item[stateKey].value ||
-          i.properties["woe-label"] === item[stateKey].value ||
-          i.properties["alt-name"] === item[stateKey].value ||
-          i.properties["name"] === item[stateKey].value ||
-          i.properties["hc-key"] === item[hcTargetKey][hcValueKey]
+          i.properties["woe-name"] === item?.[stateKey]?.value ||
+          i.properties["woe-label"] === item?.[stateKey]?.value ||
+          i.properties["alt-name"] === item?.[stateKey]?.value ||
+          i.properties["name"] === item?.[stateKey]?.value ||
+          i.properties["hc-key"] === item?.[hcTargetKey]?.[hcValueKey]
       );
       if (stateObj) {
         return {
-          name: item[stateKey].value,
+          name: item?.[stateKey]?.value,
           code: geometries.find(
             (i) =>
-              i.properties["woe-name"] === item[stateKey].value ||
-              i.properties["woe-label"] === item[stateKey].value ||
-              i.properties["alt-name"] === item[stateKey].value ||
-              i.properties["name"] === item[stateKey].value ||
-              i.properties["hc-key"] === item[hcTargetKey][hcValueKey]
+              i.properties["woe-name"] === item?.[stateKey]?.value ||
+              i.properties["woe-label"] === item?.[stateKey]?.value ||
+              i.properties["alt-name"] === item?.[stateKey]?.value ||
+              i.properties["name"] === item?.[stateKey]?.value ||
+              i.properties["hc-key"] === item?.[hcTargetKey]?.[hcValueKey]
           ).properties["hc-key"],
-          value: item[targetKey][valueKey],
-          color: item[targetKey][valueKey] === 0 ? MIN_COLOR : "",
+          value: item?.[targetKey]?.[valueKey],
+          color: item?.[targetKey]?.[valueKey] === 0 ? MIN_COLOR : "",
         };
       }
-      console.log("state error", item[stateKey].value);
+      console.log("state error", item?.[stateKey]?.value);
       return {};
     });
 };
@@ -85,9 +82,7 @@ export const constructDemographicChart = async (
   stateKey,
   hcTargetKey,
   hcValueKey,
-  isNormalWidget,
   uiConfig,
-  config
 ) => {
   const isValid =
     !!data?.length &&
@@ -120,72 +115,21 @@ export const constructDemographicChart = async (
 
   const colorAxisRequired = isColorAxisRequired(demographicData);
 
-  const currencyKey = (() => {
-    if (!data || data.length === 0) {
-      return CURRENCY_KEYS.DOLLAR;
-    }
+  const currencyKey = getCurrencyKey(data)
 
-    const firstDataObj = data[0];
-
-    for (const key in firstDataObj) {
-      if (key.endsWith("currency") && firstDataObj[key].value) {
-        return firstDataObj[key].value;
-      }
+  const height = (() => {
+    if (!!uiConfig?.width) {
+      if (uiConfig?.width < DEVICE_SIZES_PX.MOBILE) return 220
+      if (uiConfig?.width < DEVICE_SIZES_PX.TABLET) return 240
+      return 320
     }
-    return CURRENCY_KEYS.DOLLAR;
-  })();
-
-  const getColorAxisConfig = () => {
-    if (isNormalWidget) {
-      return {
-        align:
-          !config?.viewMore &&
-            !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.MOBILE
-            ? "center"
-            : !!uiConfig &&
-              !!uiConfig.width &&
-              uiConfig.width < DEVICE_SIZES_PX.MOBILE
-              ? "center"
-              : "left",
-        x: -22,
-      };
-    }
-    return {
-      align:
-        !config?.viewMore &&
-          !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? "center"
-          : !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.MOBILE &&
-            !!config?.viewMore
-            ? "center"
-            : "left",
-    };
-  };
+    return 320
+  })()
 
   return {
     chart: {
       map: mapData,
-      height:
-        !config?.viewMore &&
-          !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? 280
-          : !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.MOBILE
-            ? 190
-            : !!uiConfig &&
-              !!uiConfig.width &&
-              uiConfig.width < DEVICE_SIZES_PX.TABLET
-              ? 240
-              : 340,
+      height,
       spacing:
         !!uiConfig &&
           !!uiConfig.width &&
@@ -208,10 +152,6 @@ export const constructDemographicChart = async (
       text: "",
     },
 
-    accessibility: {
-      description: "Demo showing a spends per state",
-    },
-
     legend: {
       layout: "horizontal",
       borderWidth: 0,
@@ -219,7 +159,8 @@ export const constructDemographicChart = async (
       floating: true,
       verticalAlign: "bottom",
       y: 0,
-      ...getColorAxisConfig(),
+      align: "center",
+      x: -22,
     },
 
     tooltip: {
@@ -255,6 +196,8 @@ export const constructDemographicChart = async (
             currency: currencyKey,
             column: displayKey,
             type: "compact",
+            minDecimalNo: 0,
+            maxDecimal: 0
           });
         },
       },
@@ -311,7 +254,7 @@ export const getCountriesList = (data, countryKey) => {
 
   const countriesList = data
     .reduce((acc, curr) => {
-      const countryValue = curr[countryKey].value;
+      const countryValue = curr[countryKey]?.value;
       if (!!countryValue && !acc.includes(countryValue)) {
         acc.push(countryValue);
       }
