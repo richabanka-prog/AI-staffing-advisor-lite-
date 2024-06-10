@@ -7,13 +7,16 @@ import { getSelectionText } from './helpers';
 
 const Selection = ({
   schedule,
-  hierarchyData
+  hierarchyData,
+  product,
+  dashboards,
+  products
 }) => {
   const {
     data: { data: query = {} } = {},
   } = useFetchQuery(schedule?.query_id)
 
-  const selectionText = getSelectionText(schedule, query, hierarchyData)
+  const selectionText = getSelectionText({ schedule, query, hierarchyData, product, dashboards, products })
 
   return (
     <SelectionText>
