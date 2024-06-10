@@ -8,6 +8,7 @@ export const ViewContainer = styled.div`
   cursor: pointer;
   border-radius: 0.3rem;
   padding: 1rem;
+  overflow-x: hidden;
   background-color: ${props => props.selected ? "#DFE4FF" : "inherit"};
 
   &:hover {
@@ -31,7 +32,7 @@ export const Selections = styled.div`
   color: #6A7185;
   font-size: 0.8rem;
   font-weight: 400;
-  width: 35vw;
+  /* width: 35vw; */
   overflow-x: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;

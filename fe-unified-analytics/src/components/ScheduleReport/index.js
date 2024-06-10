@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { useShallow } from 'zustand/react/shallow';
 
 import {
   ScheduleReportContainer,
@@ -12,18 +13,21 @@ import ScheduleReportForm from "./ScheduleReportForm"
 import { alert } from "../common/Toast"
 
 import { DEVICE_SIZES_PX, LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
-import { searchHierarchyData } from '../../utils/helpers';
+import { getScreenName } from '../../utils/helpers';
 import { useFetchSchedules, useScheduleReport } from '../../api/schedules';
 import { getItemFromLocalStorage } from '../../helpers/commonHelper';
 import { useCreateReportQuery } from '../../api/reports';
 import { buildPayloadForDownload } from '../../pages/Reports/apiHelpers';
+import { getStateFromCronExpression } from './ScheduleReportForm/helpers';
+import Mixpanel from '../../services/MixPanel';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
+import { searchHierarchyData } from '../../utils/searchHelpers';
 
 const ScheduleReport = ({
   type,
   mode,
   schedule,
-  hierarchyData,
-  lookerFilters,
+  filters,
   columnSelections,
   selectedTab,
   advancedFilters,
@@ -31,6 +35,15 @@ const ScheduleReport = ({
   onClose
 }) => {
   let [searchParams] = useSearchParams()
+
+  const { hierarchy } = useGlobalDataStore(useShallow((state) => ({
+    hierarchy: state.hierarchy,
+  })))
+
+  const { globalFilters, currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters,
+    currentProduct: state.currentProduct,
+  })))
 
   const [isScheduleModalOpen, toggleScheduleModal] = useState(false)
 
@@ -45,7 +58,7 @@ const ScheduleReport = ({
     try {
       if (!!payload) {
         let { once, filters_string, ...body } = payload
-        const downloadPayload = buildPayloadForDownload(lookerFilters, columnSelections, selectedTab, advancedFilterOptions)
+        const downloadPayload = buildPayloadForDownload(filters, columnSelections, selectedTab, advancedFilterOptions)
         const queryRes = await createQuery(downloadPayload)
         if (!!queryRes?.data) {
           body = { ...body, query_id: queryRes?.data?.id }
@@ -53,6 +66,9 @@ const ScheduleReport = ({
         }
         alert("Report scheduled successfully")
         toggleScheduleModal(false)
+        Mixpanel.trackEvent("Report Scheduled", {
+          Frequency: getStateFromCronExpression(body.cron)?.recurrence?.name,
+        });
       }
     } catch (e) {
       console.log("Error when scheduling", e)
@@ -71,6 +87,9 @@ const ScheduleReport = ({
         await scheduleReport({ payload: body, type: once ? "once" : "" });
         alert("Report scheduled successfully");
         toggleScheduleModal(false);
+        Mixpanel.trackEvent("Report Scheduled", {
+          Frequency: getStateFromCronExpression(body.cron)?.recurrence?.name,
+        });
       }
     } catch (e) {
       console.log("Error when scheduling", e);
@@ -95,7 +114,7 @@ const ScheduleReport = ({
     return schedules?.some(item => item.name === name)
   }
 
-  const selection = searchHierarchyData(hierarchyData, Object.fromEntries([...searchParams]))
+  const selection = searchHierarchyData(hierarchy, globalFilters, currentProduct)
 
   const isMobile = window.innerWidth <= DEVICE_SIZES_PX.MOBILE
 
@@ -145,7 +164,10 @@ const ScheduleReport = ({
         type="submit"
         className="Schedule__button"
         onClick={() => {
-          toggleScheduleModal(true)
+          toggleScheduleModal(true);
+          Mixpanel.trackEvent("Schedule Report Option Clicked", {
+            "Screen name": getScreenName()
+          });
         }}
       />
       {

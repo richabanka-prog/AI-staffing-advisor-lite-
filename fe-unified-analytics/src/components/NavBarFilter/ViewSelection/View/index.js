@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useMemo } from 'react';
+import { useShallow } from "zustand/react/shallow"
 
 import {
   ViewContainer,
@@ -19,7 +20,9 @@ import Loader from '../../../common/Loader';
 import ErrorMessage from '../../../common/ErrorMessage';
 
 import useOnClickOutside from '../../../../utils/useOnClickOutside';
-import { getFiltersFromQueryString, searchHierarchyData } from '../../../../utils/helpers';
+import { getFiltersFromQueryString } from '../../../../utils/helpers';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../stores/global';
+import { searchHierarchyData } from '../../../../utils/searchHelpers';
 
 const OPTIONS = [
   { title: "Edit", icon: "edit" },
@@ -30,10 +33,17 @@ const View = ({
   view = null,
   isSeleted = false,
   loadingStates,
-  hierarchyData,
   checkUniqueness,
   onOptionChange,
 }) => {
+  const { hierarchy } = useGlobalDataStore(useShallow((state) => ({
+    hierarchy: state.hierarchy,
+  })))
+
+  const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
+    currentProduct: state.currentProduct,
+  })))
+
   const [isOptionsDropdownOpen, toggleOptionsDropdown] = useState(false)
   const [isEditing, toggleEditing] = useState(false)
   const [textInput, setTextInput] = useState("")
@@ -91,11 +101,11 @@ const View = ({
   const selectionText = useMemo(() => {
     if (!!view?.value) {
       const filterMap = getFiltersFromQueryString(view.value)
-      const selection = searchHierarchyData(hierarchyData, filterMap)
+      const selection = searchHierarchyData(hierarchy, filterMap, currentProduct)
       return Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
     }
     return ""
-  }, [view?.value, hierarchyData])
+  }, [view?.value, hierarchy, currentProduct])
 
   const disabled = !textInput || isNameNotUnique
 
