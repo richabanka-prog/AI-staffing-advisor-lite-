@@ -19,7 +19,7 @@ import Subheader from '../../components/Subheader';
 import EmbeddedDashboard from '../../components/EmbeddedDashboard';
 import Loader from '../../components/common/Loader';
 
-import { DATE_OPTIONS, LOOKER_ACCESS_TOKEN_LS_KEY, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
+import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
 import { formatDate } from '../../utils/dateHelpers';
 
 import HorizontalBreakupWidget from '../../widgets/common/HorizontalBreakupWidget';
