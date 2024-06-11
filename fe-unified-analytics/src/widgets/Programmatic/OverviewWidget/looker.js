@@ -5,7 +5,7 @@ import OverviewWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
-import { OVERVIEW_CONFIG } from "../../../constants/configs/Programmatic/Overview";
+import { OVERVIEW_CONFIG } from "../../../configs/Programmatic/Overview";
 
 
 looker.plugins.visualizations.add({
