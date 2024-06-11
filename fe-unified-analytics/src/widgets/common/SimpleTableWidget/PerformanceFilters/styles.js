@@ -5,8 +5,6 @@ export const PerformanceFiltersContainer = styled.div`
   display: flex;
   border-radius: 0.3rem;
   border: 1px solid #cbd5e0;
-  margin-left: 2rem;
-  margin-right: 1rem;
   overflow-x: scroll;
 
   @media screen and ${devices.mobile} {

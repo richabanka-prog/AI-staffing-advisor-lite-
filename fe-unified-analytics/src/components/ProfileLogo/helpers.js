@@ -8,6 +8,7 @@ import {
   CURRENCY_KEY_TO_SIGN_MAP,
   EXCHANGE_VISIBILITY,
   LOOKER_FILTER_KEYS,
+  PROGRAMMATIC_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { SCHEDULES_ROUTE } from "../../constants/AppRoutes";
 import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
@@ -142,7 +143,8 @@ export const getMenuItems = ({
   searchParams,
   handleJAXExchange,
   navigate,
-  setIsOpen
+  setIsOpen,
+  currentProduct
 }) => (
   [
     {
@@ -183,7 +185,7 @@ export const getMenuItems = ({
       isDisabled:
         !getCurrencySubmenuList(lookerFilter, primaryCurrency, supportedCurrencies, handleUpdateCurrency) || getCurrencySubmenuList(lookerFilter, primaryCurrency, supportedCurrencies, handleUpdateCurrency).length <= 1,
     },
-    ...(exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) ? [{
+    ...(currentProduct?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey && exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) ? [{
       text: "Exchange visibility",
       element: () => {
         return getExchangeVisibility(isJaxSet, handleJAXExchange)
