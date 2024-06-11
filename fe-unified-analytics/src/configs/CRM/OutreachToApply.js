@@ -47,6 +47,9 @@ export const OUTREACH_TO_APPLY_CONFIG = {
       smsPercentageTargetKey:
         "crm_engagement_rate.total_sends_by_sms_percentage",
       smsPercentageValueKey: "rendered",
+      progressBarColor: "#00AA77",
+      progressBarTargetKey: "crm_engagement_rate.delivery_rate",
+      progressBarValueKey: "value",
     },
     {
       name: "Open rate",
@@ -59,6 +62,9 @@ export const OUTREACH_TO_APPLY_CONFIG = {
       emailPercentageTargetKey:
         "crm_engagement_rate.opened_by_email_percentage",
       emailPercentageValueKey: "rendered",
+      progressBarColor: "#0044AA",
+      progressBarTargetKey: "crm_engagement_rate.open_rate",
+      progressBarValueKey: "value",
     },
     {
       name: "Click rate",
@@ -75,6 +81,9 @@ export const OUTREACH_TO_APPLY_CONFIG = {
       smsCountValueKey: "value",
       smsPercentageTargetKey: "crm_engagement_rate.clicked_by_sms_percentage",
       smsPercentageValueKey: "rendered",
+      progressBarColor: "#6F4ECC",
+      progressBarTargetKey: "crm_engagement_rate.click_rate",
+      progressBarValueKey: "value",
     },
     {
       name: "Unsubscribe rate",
@@ -92,6 +101,9 @@ export const OUTREACH_TO_APPLY_CONFIG = {
       smsPercentageTargetKey:
         "crm_engagement_rate.unsubscribed_by_sms_percentage",
       smsPercentageValueKey: "rendered",
+      progressBarColor: "#E74B4B",
+      progressBarTargetKey: "crm_engagement_rate.unsubscribe_rate",
+      progressBarValueKey: "value",
     },
   ],
 };

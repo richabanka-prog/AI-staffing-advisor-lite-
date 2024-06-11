@@ -56,8 +56,6 @@ export const parseData = (data, config) => {
             dataToParse?.[item.descriptionTargetKey]?.[item.descriptionValueKey]
           )
         : dataToParse?.[item.descriptionTargetKey]?.[item.descriptionValueKey],
-    progress: 80,
-    color: "#00AA77",
     diffFromLastMonth: getDiffFromLastMonth(item, dataToParse, config),
     diffIcon: getDiffIcon(item, dataToParse, config),
     emailPercentage:
@@ -71,6 +69,15 @@ export const parseData = (data, config) => {
       dataToParse?.[item.smsPercentageTargetKey]?.[item.smsPercentageValueKey],
     smsValue:
       dataToParse?.[item.smsCountTargetKey]?.[item.smsCountValueKey] || 0,
+    color: item?.progressBarColor,
+    progress:
+      Math.min(
+        Math.floor(
+          dataToParse?.[item.progressBarTargetKey]?.[item.progressBarValueKey] *
+            100
+        ),
+        100
+      ) || 0,
   }));
 };
 

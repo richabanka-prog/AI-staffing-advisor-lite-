@@ -111,7 +111,7 @@ const OutreachToApplyDetailsWidget = ({
     <OutreachToApplyDetailsWidgetContainer>
       <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {!!config?.dynamicOptionSelection && !!campaignList?.length && (
+        {!!config?.dynamicOptionSelection && (
           <Dropdown
             options={campaignList}
             idKey={"key"}
@@ -159,8 +159,6 @@ const OutreachToApplyDetailsWidget = ({
                     baseBarStyle={{ height: "0.75rem" }}
                     progressBarStyle={{
                       height: "0.75rem",
-                      borderTopRightRadius: "0",
-                      borderBottomRightRadius: "0",
                     }}
                   />
                   <StatsWithIconContainer>
