@@ -34,9 +34,7 @@ import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { useFetchFilterDataViewMore } from "../../api/common";
 
 const ViewMore = ({
-  // dashboards,
   dbDetails,
-  // lookerFilter,
   advancedFilters,
   advancedFilterOptions,
   isFullPage = false,
@@ -59,14 +57,14 @@ const ViewMore = ({
   const [filterData, setFilterData] = useState(null);
   const [jobCompareLinkModalOpen, setJobCompareLinkModalOpen] = useState(false);
   const [modalData, setModalData] = useState(null);
-  const [isFilterDataLoading, toggleFilterDataLoading] = useState(false);
   const [isDropdownModalOpen, setIsDropdownModalOpen] = useState(false);
 
   const {
     data: { data: filterDataRes = [] } = {},
+    isLoading: isFilterDataLoading
   } = useFetchFilterDataViewMore(
-    ({ dbDetails, globalFilters }),
-    buildFilterDataPayload({ dbDetails, globalFilters })?.filters
+    buildFilterDataPayload({ dbDetails, globalFilters }),
+    { dbDetails, globalFilters },
   )
 
   useEffect(() => {

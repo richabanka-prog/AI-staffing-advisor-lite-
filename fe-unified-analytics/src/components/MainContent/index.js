@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
-import { Navigate, Route, Routes, useSearchParams } from "react-router-dom";
+import { Route, Routes, useSearchParams } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
 import { MainContentContainer } from "./styles";
@@ -13,7 +13,7 @@ import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { JOB_DIMENSION_OPTIONS_HOME } from "../../constants/ReportsConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import JobLevelBreakdown from "../JobLevelBreakdown";
-import { DETAILED_INSIGHTS_ROUTE, JOBS_BREAKDOWN_ROUTE, JOB_QUALITY_ROUTE, PROGRAMMATIC_ROUTE, REPORTS_ROUTE, REPORTS_ROUTE_IDENTIFIER } from "../../constants/AppRoutes";
+import { DETAILED_INSIGHTS_ROUTE_IDENTIFIER, JOBS_BREAKDOWN_ROUTE, JOB_QUALITY_ROUTE_IDENTIFIER } from "../../constants/AppRoutes";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 
 const getAdvancedFilterOptions = (showPublisherFilter) => [
@@ -46,23 +46,13 @@ const getJobFields = () => [
 ];
 
 function MainContent({
-  // embedURL,
-  // lookerFilter,
-  // localWidgetFilters,
-  // username,
-  // entityCountData,
-  // hierarchyData,
-  // showPublisherFilter,
   viewMoreDb,
-  // dashboards,
   jobGroupDetails,
   setViewMoreDb,
   setJobGroupDetails,
   dbDetails,
   isCurrentDashboardUADashboard,
   viewMode,
-  // views,
-  // exchangeVisibility,
   onAdvancedFilterChange
 }) {
   let [searchParams] = useSearchParams();
@@ -138,7 +128,7 @@ function MainContent({
           onAdvancedFilterChange={onAdvancedFilterChange}
         />} />
         <Route
-          path={DETAILED_INSIGHTS_ROUTE}
+          path={DETAILED_INSIGHTS_ROUTE_IDENTIFIER}
           exact
           element={
             <ViewMoreFullPage
@@ -152,7 +142,7 @@ function MainContent({
           }
         />
         <Route
-          path={JOB_QUALITY_ROUTE}
+          path={JOB_QUALITY_ROUTE_IDENTIFIER}
           element={
             <JobQuality
               advancedFilters={advancedFilters}
@@ -170,7 +160,7 @@ function MainContent({
           }
         />
         <Route
-          path=""
+          path="/"
           exact
           element={
             <Programmatic

@@ -98,14 +98,14 @@ const ScheduleReportForm = ({
       ...advancedFiltersMap,
       ...otherFilters
     }
-    const filters_string = `?${new URLSearchParams(finalFilters).toString()}${filtersToHideStr}`
+    const filters_string = !!schedule ? schedule.filters_string : `?${new URLSearchParams(finalFilters).toString()}${filtersToHideStr}`
     const timezone = getItemFromLocalStorage(TIMEZONE_LS_KEY)
     const username = getItemFromLocalStorage("username")
 
     const payload = {
       name: formState.name,
       timezone,
-      ...((!schedule || !!selection) && { filters_string }),
+      filters_string,
       scheduled_plan_destination: [
         {
           type: formState.destination.value,
@@ -168,7 +168,7 @@ const ScheduleReportForm = ({
         selectionText: defaultSelectionText
       }))
     }
-  }, [schedule, selection, currentProduct, hierarchy, dashboards])
+  }, [schedule, selection, currentProduct, hierarchy, dashboards, products])
 
   useEffect(() => {
     if (!!formState.name && (schedule?.name !== formState.name)) {

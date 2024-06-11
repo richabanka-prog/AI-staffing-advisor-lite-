@@ -14,7 +14,7 @@ import { alert } from "../common/Toast"
 
 import { DEVICE_SIZES_PX, LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
 import { getScreenName } from '../../utils/helpers';
-import { useFetchSchedules, useScheduleReport } from '../../api/schedules';
+import { useEditScheduleReport, useFetchSchedules, useScheduleReport } from '../../api/schedules';
 import { getItemFromLocalStorage } from '../../helpers/commonHelper';
 import { useCreateReportQuery } from '../../api/reports';
 import { buildPayloadForDownload } from '../../pages/Reports/apiHelpers';
@@ -49,12 +49,13 @@ const ScheduleReport = ({
 
   const { mutateAsync: createQuery, isLoading: isCreateQueryLoading } = useCreateReportQuery();
   const { mutateAsync: scheduleReport, isLoading: isScheduleLoading } = useScheduleReport();
+  const { mutateAsync: editSchedule, isLoading: isEditScheduleLoading } = useEditScheduleReport()
 
   const {
     data: { data: schedules = [] } = {},
   } = useFetchSchedules({ user_id: getItemFromLocalStorage(LOOKER_USER_ID_KEY) })
 
-  const handleScheduleForReports = async (payload) => {
+  const handleScheduleCreateForReports = async (payload) => {
     try {
       if (!!payload) {
         let { once, filters_string, ...body } = payload
@@ -76,7 +77,7 @@ const ScheduleReport = ({
     }
   }
 
-  const handleScheduleForDb = async (payload) => {
+  const handleScheduleCreateForDb = async (payload) => {
     try {
       if (!!payload) {
         let { once, ...body } = payload;
@@ -97,11 +98,30 @@ const ScheduleReport = ({
     }
   };
 
-  const handleSchedule = (payload) => {
+  const handleScheduleUpdate = async (payload) => {
+    try {
+      if (!!payload) {
+        let { once, ...body } = payload;
+        await editSchedule({ payload: body, scheduleId: schedule.id });
+        alert("Schedule updated successfully");
+        toggleScheduleModal(false);
+        onClose()
+      }
+    } catch (e) {
+      console.log("Error when scheduling", e);
+      alert("Schedule update failed", "error");
+    }
+  }
+
+  const handleScheduleSubmit = (payload) => {
+    if (!!schedule && mode === "edit") {
+      handleScheduleUpdate(payload)
+      return
+    }
     if (type === "dashboard") {
-      handleScheduleForDb(payload)
+      handleScheduleCreateForDb(payload)
     } else if (type === "reports") {
-      handleScheduleForReports(payload)
+      handleScheduleCreateForReports(payload)
     }
   }
 
@@ -129,27 +149,25 @@ const ScheduleReport = ({
           isMobile ? <BottomModal isOpen onClose={handleClose} style={{ height: "auto" }}>
             <ScheduleReportForm
               type={type}
-              selection={selection}
               schedule={schedule}
               checkUniqueness={checkScheduleUniqueness}
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
-              isLoading={isScheduleLoading || isCreateQueryLoading}
+              isLoading={isScheduleLoading || isCreateQueryLoading || isEditScheduleLoading}
               onClose={handleClose}
-              onSubmit={handleSchedule}
+              onSubmit={handleScheduleSubmit}
             />
           </BottomModal> :
             <Modal position="center" className="SaveFilterModal" onClose={handleClose}>
               <ScheduleReportForm
                 type={type}
-                selection={selection}
                 schedule={schedule}
                 checkUniqueness={checkScheduleUniqueness}
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
-                isLoading={isScheduleLoading || isCreateQueryLoading}
+                isLoading={isScheduleLoading || isCreateQueryLoading || isEditScheduleLoading}
                 onClose={handleClose}
-                onSubmit={handleSchedule}
+                onSubmit={handleScheduleSubmit}
               />
             </Modal>
         )
@@ -183,7 +201,7 @@ const ScheduleReport = ({
               onClose={() => {
                 toggleScheduleModal(false)
               }}
-              onSubmit={handleSchedule}
+              onSubmit={handleScheduleSubmit}
             />
           </BottomModal> :
             <Modal position="center" className="SaveFilterModal" onClose={() => toggleScheduleModal(false)}>
@@ -197,7 +215,7 @@ const ScheduleReport = ({
                 onClose={() => {
                   toggleScheduleModal(false)
                 }}
-                onSubmit={handleSchedule}
+                onSubmit={handleScheduleSubmit}
               />
             </Modal>
         )

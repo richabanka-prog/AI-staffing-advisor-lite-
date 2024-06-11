@@ -20,7 +20,7 @@ import { getItemFromLocalStorage, removeItemFromLocalStorage, setItemInLocalStor
 import { getFiltersFromQueryString } from "../../utils/helpers";
 import Mixpanel from "../../services/MixPanel";
 import { searchHierarchyData } from "../../utils/searchHelpers";
-import { UNIFIED_VIEW_ROUTE_IDENTIFIER } from "../../constants/AppRoutes";
+import { DETAILED_INSIGHTS_ROUTE, JOBS_BREAKDOWN_ROUTE, JOB_QUALITY_ROUTE, UNIFIED_VIEW_ROUTE_IDENTIFIER } from "../../constants/AppRoutes";
 
 const GLOBAL_FILTERS = [
   LOOKER_FILTER_KEYS.AGENCY_ID,
@@ -247,7 +247,7 @@ export const handleWindowEvents = ({
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
     setDbDetails(event.data?.widget);
     navigate({
-      pathname: '/detailed-insights',
+      pathname: DETAILED_INSIGHTS_ROUTE,
       search: urlSearchParams,
     });
   }
@@ -263,7 +263,7 @@ export const handleWindowEvents = ({
     const params = Object.fromEntries([...searchParams]);
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
     navigate({
-      pathname: '/job-quality',
+      pathname: JOB_QUALITY_ROUTE,
       search: urlSearchParams,
     });
   }
@@ -351,7 +351,7 @@ export const handleWindowEvents = ({
           setJobGroupDetails({ ...jgDetails })
           if (window.innerWidth < DEVICE_SIZES_PX.MOBILE) {
             navigate({
-              pathname: "jobs-breakdown",
+              pathname: JOBS_BREAKDOWN_ROUTE,
               search: urlSearchParams,
               state: jgDetails
             });

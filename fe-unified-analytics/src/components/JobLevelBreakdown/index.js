@@ -151,19 +151,11 @@ const JobLevelBreakdown = ({
     const metricKeys = jobMetricKeys
     if (!metricKeys?.length) return columnSelections
     if (!dimensions?.length) return columnSelections
-    const metrics = []
-    const type = JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics
+
     if (!columnSelections) {
-      metricKeys.forEach(item => {
-        const section = type.some(metric => item.options.some(opt => opt.name === metric.name))
-        if (section) {
-          const options = item.options.filter(option => type.some(t => t.name === option.name))
-          metrics.push({ ...item, options })
-        }
-      })
       return {
         dimensions: JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions,
-        metrics
+        metrics: JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics
       }
     }
     const selectedDimensions = parseColumnSelected(dimensions, columnSelections, "dimensions")

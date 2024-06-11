@@ -331,7 +331,7 @@ function MainApp() {
         setDbDetails,
         navigate,
         searchParams,
-        hierarchyData: hierarchy,
+        hierarchyData: hierarchy?.[PROGRAMMATIC_IDENTIFIERS.productKey],
         setSearchParams,
         setJobGroupDetails
       })

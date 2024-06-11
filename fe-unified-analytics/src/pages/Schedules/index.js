@@ -22,7 +22,7 @@ import SearchBox from '../../components/common/SearchBox';
 import TabFilter from '../../components/common/TabFilter';
 
 import { ALL_PRODUCTS, TITLE_TEXT, getColumns } from './helpers';
-import { useDeleteScheduleReport, useEditScheduleReport, useFetchSchedules } from '../../api/schedules';
+import { useDeleteScheduleReport, useFetchSchedules } from '../../api/schedules';
 import { LOOKER_USER_ID_KEY, PROGRAMMATIC_IDENTIFIERS } from '../../constants/AppConstants';
 import { getItemFromLocalStorage } from '../../helpers/commonHelper';
 import { useGlobalDataStore } from '../../stores/global';
@@ -31,12 +31,15 @@ import { buildEmbedUrlParams } from '../../components/MainApp/helpers';
 
 const Schedules = () => {
   let [searchParams] = useSearchParams();
+
   const {
     hierarchy,
-    products
+    products,
+    setDashboards
   } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
     products: state.products,
+    setDashboards: state.setDashboards
   })))
 
   const [searchText, setSearchText] = useState("")
@@ -59,13 +62,17 @@ const Schedules = () => {
     true
   )
 
+  useEffect(() => {
+    if (!!Object.keys(dashboards || {})?.length) {
+      setDashboards(dashboards);
+    }
+  }, [dashboards, setDashboards])
+
   const {
     data: { data: schedules = [] } = {},
     isLoading: isSchedulesLoading
   } = useFetchSchedules({ user_id: getItemFromLocalStorage(LOOKER_USER_ID_KEY) })
 
-  const { mutateAsync: editSchedule, isLoading: isEditScheduleLoading } =
-    useEditScheduleReport();
   const { mutateAsync: deleteSchedule, isLoading: isDeleteScheduleLoading } =
     useDeleteScheduleReport();
 
@@ -108,20 +115,6 @@ const Schedules = () => {
         console.log("Error in deleting schedule", e)
         alert("Schedule deletion failed", "error")
       }
-    }
-  }
-
-  const handleSchedule = async (payload) => {
-    try {
-      if (!!payload) {
-        let { once, ...body } = payload;
-        await editSchedule({ payload: body, scheduleId: scheduleToEdit.id });
-        alert("Schedule updated successfully");
-        toggleScheduleEditing(false);
-      }
-    } catch (e) {
-      console.log("Error when scheduling", e);
-      alert("Schedule update failed", "error");
     }
   }
 
@@ -219,13 +212,10 @@ const Schedules = () => {
             schedule={scheduleToEdit}
             checkUniqueness={checkScheduleUniqueness}
             type={!!scheduleToEdit?.lookml_dashboard_id ? "dashboard" : "reports"}
-            hierarchyData={hierarchy}
-            isLoading={isEditScheduleLoading}
             onClose={() => {
               setScheduleToEdit(null)
               toggleScheduleEditing(false)
             }}
-            onSubmit={handleSchedule}
           />
         )
       }
