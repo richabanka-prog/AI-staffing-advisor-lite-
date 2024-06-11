@@ -19,13 +19,13 @@ const getDiffFromLastMonth = (item, dataToParse, config) => {
   if (diffFromLastMonth > 0) {
     return `${convertNegativePercentageToPositive(
       diffFromLastMonthRendered
-    )} up from last month`;
+    )} up from previous period`;
   } else if (diffFromLastMonth < 0) {
     return `${convertNegativePercentageToPositive(
       diffFromLastMonthRendered
-    )} down from last month`;
+    )} down from previous period`;
   } else {
-    return "No change from last month";
+    return "No change from previous period";
   }
 };
 
