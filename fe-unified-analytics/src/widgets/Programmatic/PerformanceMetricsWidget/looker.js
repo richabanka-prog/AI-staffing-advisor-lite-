@@ -5,7 +5,7 @@ import PerformanceMetricsWidget from ".";
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { onGlobalFilterChange, onTriggerLocalFilter } from "../../../helpers/eventHandler";
 import { getPixelConfig } from "../../../utils/helpers";
-import { PERFORMANCE_METRICS_CONFIG } from "../../../constants/configs/Programmatic/PerformanceBreakdown";
+import { PERFORMANCE_METRICS_CONFIG } from "../../../configs/Programmatic/PerformanceBreakdown";
 
 looker.plugins.visualizations.add({
   id: "react_test",

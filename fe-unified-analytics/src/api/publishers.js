@@ -1,6 +1,8 @@
 import { useQuery } from 'react-query';
 
 import { getPublisherSuggestions } from '../services/apis';
+import { getItemFromLocalStorage } from '../helpers/commonHelper';
+import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY } from '../constants/AppConstants';
 
 export const useFetchPublishers = (payload, filters) => {
   return useQuery(
@@ -11,7 +13,7 @@ export const useFetchPublishers = (payload, filters) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!filters && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+      enabled: !!filters && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
     },
   );
 }
