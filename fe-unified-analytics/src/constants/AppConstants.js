@@ -154,6 +154,11 @@ const MONTH_DATE_FILTER_STRING = `${formatDate(
   "start"
 )} to ${formatDate(endOfMonth(new Date()), "end")}`;
 
+const THIS_MONTH_FILTER_STRING = `${formatDate(
+  startOfMonth(new Date()),
+  "start"
+)} to ${formatDate(new Date(), "end")}`;
+
 export const DATE_OPTIONS = [
   {
     key: "today",
@@ -458,7 +463,7 @@ export const LOOKER_FILTER_INITIAL_VALUES = {
   [LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD]: false,
   [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: MONTH_DATE_FILTER_STRING,
   [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: "",
-  [LOOKER_FILTER_KEYS.DATE]: "this month",
+  [LOOKER_FILTER_KEYS.DATE]: THIS_MONTH_FILTER_STRING,
   [LOOKER_FILTER_KEYS.FILTER_ID]: "",
 };
 
