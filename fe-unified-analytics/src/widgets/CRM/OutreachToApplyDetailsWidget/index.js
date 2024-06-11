@@ -74,7 +74,7 @@ const OutreachToApplyDetailsWidget = ({
     if (
       !!onTriggerLocalFilter &&
       !!config?.isTriggerLocalFilterRequired &&
-      campaignList?.length === 1
+      campaignList?.length >= 1
     ) {
       onTriggerLocalFilter({
         field: config?.campaignUpdateFilter,
@@ -91,9 +91,7 @@ const OutreachToApplyDetailsWidget = ({
   };
 
   useEffect(() => {
-    if (filters?.campaigns) {
-      setCampaignList(parseCampaigns(filters.campaigns));
-    }
+    setCampaignList(parseCampaigns(filters.campaigns));
   }, [filters]);
 
   useEffect(() => {
