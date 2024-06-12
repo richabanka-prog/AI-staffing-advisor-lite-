@@ -38,11 +38,15 @@ export const parseTrafficData = (data, config) => {
       const date = item?.[config.dateTargetKey]?.[config.dateValueKey];
       const existing = acc.findIndex(d => d?.[config.dateTargetKey]?.[config.dateValueKey] === date)
       if (existing >= 0) {
-        acc[existing][config.userCountTargetKey][config.userCountValueKey] += parseInt(item[config.userCountTargetKey][config.userCountValueKey])
+        const sum = parseInt(acc[existing][config.userCountTargetKey][config.userCountValueKey]) + parseInt(item[config.userCountTargetKey][config.userCountValueKey])
+        return [
+          ...acc.slice(0, existing),
+          { ...item, [config.userCountTargetKey]: { [config.userCountValueKey]: sum } },
+          ...acc.slice(existing + 1)
+        ]
       } else {
-        acc.push(item)
+        return [...acc, item]
       }
-      return acc
     }, [])
 
   const totalVisitorsCurrent = groupedByDateCurrent.reduce((acc, item) => acc += parseInt(item?.[config.userCountTargetKey]?.[config.userCountValueKey] || 0), 0)
@@ -56,8 +60,6 @@ export const parseTrafficData = (data, config) => {
     [config.widgetConfigs.traffic.diffTargetKey]: { [config.widgetConfigs.traffic.diffValueKey]: diffPercent }
 
   }))
-
-  console.log({ trafficData, totalVisitorsCurrent, totalVisitorsPrevious })
 
   return trafficData
 }
@@ -106,11 +108,17 @@ export const parseTopSourcesData = (data, config) => {
     const source = item?.[config.sourceTargetKey]?.[config.sourceValueKey];
     const existing = acc.findIndex(s => s[config.sourceTargetKey][config.sourceValueKey] === source)
     if (existing >= 0) {
-      acc[existing][config.sourceCountTargetKey][config.sourceCountValueKey] += item[config.sourceCountTargetKey][config.sourceCountValueKey]
+      const sum = parseInt(acc[existing][config.sourceCountTargetKey][config.sourceCountValueKey]) + parseInt(item[config.sourceCountTargetKey][config.sourceCountValueKey])
+      return [
+        ...acc.slice(0, existing),
+        { ...item, [config.sourceCountValueKey]: { [config.sourceCountValueKey]: sum } },
+        ...acc.slice(existing + 1)
+      ]
     } else {
-      acc.push(item)
+      return [
+        ...acc, item
+      ]
     }
-    return acc
   }, [])
 
   return groupedBySource

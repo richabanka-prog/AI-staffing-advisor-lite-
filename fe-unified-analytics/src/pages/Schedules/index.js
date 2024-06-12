@@ -22,7 +22,7 @@ import SearchBox from '../../components/common/SearchBox';
 import TabFilter from '../../components/common/TabFilter';
 
 import { ALL_PRODUCTS, TITLE_TEXT, getColumns } from './helpers';
-import { useDeleteScheduleReport, useFetchSchedules } from '../../api/schedules';
+import { useDeleteLookerQueryMap, useDeleteScheduleReport, useFetchLookerQueryMap, useFetchSchedules } from '../../api/schedules';
 import { LOOKER_USER_ID_KEY, PROGRAMMATIC_IDENTIFIERS } from '../../constants/AppConstants';
 import { getItemFromLocalStorage } from '../../helpers/commonHelper';
 import { useGlobalDataStore } from '../../stores/global';
@@ -73,8 +73,16 @@ const Schedules = () => {
     isLoading: isSchedulesLoading
   } = useFetchSchedules({ user_id: getItemFromLocalStorage(LOOKER_USER_ID_KEY) })
 
+  const {
+    data: { data: lookerQueryMap = [] } = {},
+    isLoading: isLookerQueryMapLoading
+  } = useFetchLookerQueryMap()
+
   const { mutateAsync: deleteSchedule, isLoading: isDeleteScheduleLoading } =
     useDeleteScheduleReport();
+
+  const { mutateAsync: deleteLookerQueryMap, isLoading: isDeleteLookerQueryMapLoading } =
+    useDeleteLookerQueryMap();
 
   const productFilterOptions = useMemo(() => {
     if (!products) return []
@@ -109,6 +117,9 @@ const Schedules = () => {
     } else if (opt.title === "Delete") {
       try {
         setScheduleToDelete(payload)
+        if (!!payload?.query_id) {
+          await deleteLookerQueryMap(payload?.query_id)
+        }
         await deleteSchedule(payload?.id)
         alert("Scheduled report deleted")
       } catch (e) {
@@ -123,10 +134,11 @@ const Schedules = () => {
       handleOptionSelect,
       hierarchyData: hierarchy,
       dashboards,
-      isDeleting: isDeleteScheduleLoading,
+      isDeleting: isDeleteScheduleLoading || isDeleteLookerQueryMapLoading,
       scheduleToDelete,
       currentProduct: productFilter,
-      products
+      products,
+      lookerQueryMap
     }).map((item) => ({
       header: item.name,
       accessorFn: item.accessorFn,
@@ -159,7 +171,7 @@ const Schedules = () => {
         </TitleContainer>
       </Header>
       {
-        (isSchedulesLoading || isEmbedUrlLoading) && (
+        (isSchedulesLoading || isEmbedUrlLoading || isLookerQueryMapLoading) && (
           <LoaderContainer>
             <Loader size="medium" />
           </LoaderContainer>

@@ -25,7 +25,8 @@ export const getColumns = ({
   handleOptionSelect,
   isDeleting,
   scheduleToDelete,
-  products
+  products,
+  lookerQueryMap
 }) => {
   return [
     {
@@ -45,7 +46,14 @@ export const getColumns = ({
       name: "Selection",
       accessorFn: (row) => row,
       cellProcessor: (cell) => {
-        return <Selection schedule={cell.getValue()} hierarchyData={hierarchyData} product={currentProduct} dashboards={dashboards} products={products} />
+        return <Selection
+          schedule={cell.getValue()}
+          hierarchyData={hierarchyData}
+          product={currentProduct}
+          dashboards={dashboards}
+          products={products}
+          lookerQueryMap={lookerQueryMap}
+        />
       }
     },
     {

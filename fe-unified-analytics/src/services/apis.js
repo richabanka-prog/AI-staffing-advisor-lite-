@@ -226,3 +226,27 @@ export const deleteScheduledReport = (scheduleId) => {
     },
   });
 }
+
+export const getLookerQueryMap = () => {
+  return unifiedServiceClient.get("/looker/queries", {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
+export const createLookerQueryMap = (payload) => {
+  return unifiedServiceClient.post("/looker/queries", payload, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    }
+  });
+};
+
+export const deleteLookerQueryMap = (queryId) => {
+  return unifiedServiceClient.delete(`/looker/queries/${queryId}`, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};

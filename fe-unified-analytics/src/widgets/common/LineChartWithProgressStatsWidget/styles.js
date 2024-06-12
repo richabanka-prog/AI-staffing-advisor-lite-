@@ -27,7 +27,7 @@ export const LabelText = styled.p`
   font-weight: 400;
 `;
 export const ChartContainer = styled.div`
-  height: 50%;
+  height: 40%;
   border-radius: 0.5rem;
   border: 1px solid #EDF2F7;
 `
@@ -44,7 +44,7 @@ export const ScoreText = styled.h3`
 `
 export const ProgressBarContainer = styled.div`
   padding: 1rem 1rem 1rem 0;
-  height: 40%;
+  height: 50%;
   overflow-y: scroll;
 `
 export const EmptyContainer = styled.div`

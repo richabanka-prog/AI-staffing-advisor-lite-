@@ -10,11 +10,14 @@ const Selection = ({
   hierarchyData,
   product,
   dashboards,
-  products
+  products,
+  lookerQueryMap
 }) => {
+  const querySlug = lookerQueryMap?.find(item => item.queryId === schedule?.query_id)?.querySlug
+
   const {
     data: { data: query = {} } = {},
-  } = useFetchQuery(schedule?.query_id)
+  } = useFetchQuery(querySlug)
 
   const selectionText = getSelectionText({ schedule, query, hierarchyData, product, dashboards, products })
 

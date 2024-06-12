@@ -13,7 +13,7 @@ export const BREAKDOWN_BY_CAMPAIGN_CONFIG = {
   "prevCurrentTargetKey": "career_site_events.prev_current",
   "prevCurrentValueKey": "value",
   "campaignUpdateFilterKey": "career_site_events.utm_campaign",
-  "visitorsUpdateFilterKey": "career_site_events.visitors",
+  "visitorsUpdateFilterKey": "career_site_events.visitors_param",
   "filterTargets": [
     {
       "name": "campaign",
@@ -22,7 +22,7 @@ export const BREAKDOWN_BY_CAMPAIGN_CONFIG = {
     },
     {
       "name": "visitors",
-      "target": "career_site_events.users_param",
+      "target": "career_site_events.visitors_param",
       "value": "value"
     },
     {
@@ -33,19 +33,19 @@ export const BREAKDOWN_BY_CAMPAIGN_CONFIG = {
   ],
   "trafficOptions": [
     {
-      "key": "unique^_users",
+      "key": "unique^_visitors",
       "display": "Unique visitors"
     },
     {
-      "key": "total^_users",
+      "key": "total^_visitors",
       "display": "Total visitors"
     },
     {
-      "key": "new^_users",
+      "key": "new^_visitors",
       "display": "New visitors"
     },
     {
-      "key": "returning^_users",
+      "key": "returning^_visitors",
       "display": "Returning visitors"
     }
   ],
@@ -117,8 +117,8 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "value": "Others"
     },
     "career_site_events.visitors": {
-      "value": 10,
-      "filterable_value": "10.0"
+      "value": 13,
+      "filterable_value": "13.0"
     },
     "engagement_conversion_events.completed_applications": {
       "value": 63,
@@ -133,7 +133,7 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "0.0"
     },
     "career_site_events.total_event_count": {
-      "value": 13930
+      "value": 7678
     },
     "conversion_impact.total_completed_hires": {
       "value": 0,
@@ -178,8 +178,8 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "100.0"
     },
     "engagement_conversion_events.completed_applications": {
-      "value": 365,
-      "filterable_value": "365.0"
+      "value": 355,
+      "filterable_value": "355.0"
     },
     "engagement_conversion_events.hires_impacted": {
       "value": 0,
@@ -201,12 +201,12 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "0.0"
     },
     "conversion_impact.total_completed_applications": {
-      "value": 365,
-      "filterable_value": "365.0"
+      "value": 355,
+      "filterable_value": "355.0"
     },
     "conversion_impact.completed_applications": {
-      "value": 365,
-      "filterable_value": "365.0"
+      "value": 355,
+      "filterable_value": "355.0"
     },
     "application_impact_percent": {
       "rendered": "100%",
@@ -247,7 +247,7 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "0.0"
     },
     "career_site_events.total_event_count": {
-      "value": 31
+      "value": 22
     },
     "conversion_impact.total_completed_hires": {
       "value": 0,
@@ -292,8 +292,8 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "132.0"
     },
     "engagement_conversion_events.completed_applications": {
-      "value": 248,
-      "filterable_value": "248.0"
+      "value": 245,
+      "filterable_value": "245.0"
     },
     "engagement_conversion_events.hires_impacted": {
       "value": 0,
@@ -315,69 +315,12 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "0.0"
     },
     "conversion_impact.total_completed_applications": {
-      "value": 248,
-      "filterable_value": "248.0"
+      "value": 245,
+      "filterable_value": "245.0"
     },
     "conversion_impact.completed_applications": {
-      "value": 248,
-      "filterable_value": "248.0"
-    },
-    "application_impact_percent": {
-      "rendered": "100%",
-      "value": 1
-    },
-    "hire_impact_percent": {
-      "rendered": "",
-      "value": null
-    }
-  },
-  {
-    "career_site_events.prev_current": {
-      "value": "Current"
-    },
-    "career_site_events.event_date": {
-      "value": "2024-06-09"
-    },
-    "employer_branding_budget.currency": {
-      "value": "$"
-    },
-    "career_site_events.utm_source": {
-      "value": "Others"
-    },
-    "career_site_events.visitors": {
-      "value": 8,
-      "filterable_value": "5.0"
-    },
-    "engagement_conversion_events.completed_applications": {
-      "value": 56,
-      "filterable_value": "56.0"
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "employer_branding_budget.total_value": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "career_site_events.total_event_count": {
-      "value": 53
-    },
-    "conversion_impact.total_completed_hires": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "conversion_impact.completed_hires": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "conversion_impact.total_completed_applications": {
-      "value": 56,
-      "filterable_value": "56.0"
-    },
-    "conversion_impact.completed_applications": {
-      "value": 56,
-      "filterable_value": "56.0"
+      "value": 245,
+      "filterable_value": "245.0"
     },
     "application_impact_percent": {
       "rendered": "100%",
@@ -402,7 +345,7 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "value": "QR"
     },
     "career_site_events.visitors": {
-      "value": 1,
+      "value": 16,
       "filterable_value": "1.0"
     },
     "engagement_conversion_events.completed_applications": {
@@ -439,6 +382,63 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
     "application_impact_percent": {
       "rendered": "",
       "value": null
+    },
+    "hire_impact_percent": {
+      "rendered": "",
+      "value": null
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
+      "value": "2024-06-09"
+    },
+    "employer_branding_budget.currency": {
+      "value": "$"
+    },
+    "career_site_events.utm_source": {
+      "value": "Others"
+    },
+    "career_site_events.visitors": {
+      "value": 5,
+      "filterable_value": "5.0"
+    },
+    "engagement_conversion_events.completed_applications": {
+      "value": 56,
+      "filterable_value": "56.0"
+    },
+    "engagement_conversion_events.hires_impacted": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "employer_branding_budget.total_value": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "career_site_events.total_event_count": {
+      "value": 53
+    },
+    "conversion_impact.total_completed_hires": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "conversion_impact.completed_hires": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "conversion_impact.total_completed_applications": {
+      "value": 56,
+      "filterable_value": "56.0"
+    },
+    "conversion_impact.completed_applications": {
+      "value": 56,
+      "filterable_value": "56.0"
+    },
+    "application_impact_percent": {
+      "rendered": "100%",
+      "value": 1
     },
     "hire_impact_percent": {
       "rendered": "",
@@ -691,8 +691,8 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "67.0"
     },
     "engagement_conversion_events.completed_applications": {
-      "value": 160,
-      "filterable_value": "160.0"
+      "value": 152,
+      "filterable_value": "152.0"
     },
     "engagement_conversion_events.hires_impacted": {
       "value": 0,
@@ -714,12 +714,12 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "0.0"
     },
     "conversion_impact.total_completed_applications": {
-      "value": 160,
-      "filterable_value": "160.0"
+      "value": 152,
+      "filterable_value": "152.0"
     },
     "conversion_impact.completed_applications": {
-      "value": 160,
-      "filterable_value": "160.0"
+      "value": 152,
+      "filterable_value": "152.0"
     },
     "application_impact_percent": {
       "rendered": "100%",
@@ -741,67 +741,10 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "value": "$"
     },
     "career_site_events.utm_source": {
-      "value": "QR"
-    },
-    "career_site_events.visitors": {
-      "value": 188,
-      "filterable_value": "2.0"
-    },
-    "engagement_conversion_events.completed_applications": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "employer_branding_budget.total_value": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "career_site_events.total_event_count": {
-      "value": 2
-    },
-    "conversion_impact.total_completed_hires": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "conversion_impact.completed_hires": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "conversion_impact.total_completed_applications": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "conversion_impact.completed_applications": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "application_impact_percent": {
-      "rendered": "",
-      "value": null
-    },
-    "hire_impact_percent": {
-      "rendered": "",
-      "value": null
-    }
-  },
-  {
-    "career_site_events.prev_current": {
-      "value": "Current"
-    },
-    "career_site_events.event_date": {
-      "value": "2024-06-03"
-    },
-    "employer_branding_budget.currency": {
-      "value": "$"
-    },
-    "career_site_events.utm_source": {
       "value": "Others"
     },
     "career_site_events.visitors": {
-      "value": 62,
+      "value": 68,
       "filterable_value": "62.0"
     },
     "engagement_conversion_events.completed_applications": {
@@ -849,7 +792,7 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "value": "Current"
     },
     "career_site_events.event_date": {
-      "value": "2024-06-02"
+      "value": "2024-06-03"
     },
     "employer_branding_budget.currency": {
       "value": "$"
@@ -858,8 +801,8 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "value": "QR"
     },
     "career_site_events.visitors": {
-      "value": 99,
-      "filterable_value": "3.0"
+      "value": 2,
+      "filterable_value": "2.0"
     },
     "engagement_conversion_events.completed_applications": {
       "value": 0,
@@ -874,7 +817,7 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "0.0"
     },
     "career_site_events.total_event_count": {
-      "value": 3
+      "value": 2
     },
     "conversion_impact.total_completed_hires": {
       "value": 0,
@@ -915,7 +858,7 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "value": "Others"
     },
     "career_site_events.visitors": {
-      "value": 32,
+      "value": 41,
       "filterable_value": "32.0"
     },
     "engagement_conversion_events.completed_applications": {
@@ -963,6 +906,63 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "value": "Current"
     },
     "career_site_events.event_date": {
+      "value": "2024-06-02"
+    },
+    "employer_branding_budget.currency": {
+      "value": "$"
+    },
+    "career_site_events.utm_source": {
+      "value": "QR"
+    },
+    "career_site_events.visitors": {
+      "value": 3,
+      "filterable_value": "3.0"
+    },
+    "engagement_conversion_events.completed_applications": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "engagement_conversion_events.hires_impacted": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "employer_branding_budget.total_value": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "career_site_events.total_event_count": {
+      "value": 3
+    },
+    "conversion_impact.total_completed_hires": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "conversion_impact.completed_hires": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "conversion_impact.total_completed_applications": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "conversion_impact.completed_applications": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "application_impact_percent": {
+      "rendered": "",
+      "value": null
+    },
+    "hire_impact_percent": {
+      "rendered": "",
+      "value": null
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
       "value": "2024-06-01"
     },
     "employer_branding_budget.currency": {
@@ -976,8 +976,8 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "52.0"
     },
     "engagement_conversion_events.completed_applications": {
-      "value": 111,
-      "filterable_value": "111.0"
+      "value": 109,
+      "filterable_value": "109.0"
     },
     "engagement_conversion_events.hires_impacted": {
       "value": 0,
@@ -999,12 +999,12 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "0.0"
     },
     "conversion_impact.total_completed_applications": {
-      "value": 111,
-      "filterable_value": "111.0"
+      "value": 109,
+      "filterable_value": "109.0"
     },
     "conversion_impact.completed_applications": {
-      "value": 111,
-      "filterable_value": "111.0"
+      "value": 109,
+      "filterable_value": "109.0"
     },
     "application_impact_percent": {
       "rendered": "100%",
@@ -1083,63 +1083,6 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "value": "$"
     },
     "career_site_events.utm_source": {
-      "value": "Others"
-    },
-    "career_site_events.visitors": {
-      "value": 61,
-      "filterable_value": "55.0"
-    },
-    "engagement_conversion_events.completed_applications": {
-      "value": 434,
-      "filterable_value": "434.0"
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "employer_branding_budget.total_value": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "career_site_events.total_event_count": {
-      "value": 277
-    },
-    "conversion_impact.total_completed_hires": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "conversion_impact.completed_hires": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "conversion_impact.total_completed_applications": {
-      "value": 434,
-      "filterable_value": "434.0"
-    },
-    "conversion_impact.completed_applications": {
-      "value": 434,
-      "filterable_value": "434.0"
-    },
-    "application_impact_percent": {
-      "rendered": "100%",
-      "value": 1
-    },
-    "hire_impact_percent": {
-      "rendered": "",
-      "value": null
-    }
-  },
-  {
-    "career_site_events.prev_current": {
-      "value": "Previous"
-    },
-    "career_site_events.event_date": {
-      "value": "2024-05-31"
-    },
-    "employer_branding_budget.currency": {
-      "value": "$"
-    },
-    "career_site_events.utm_source": {
       "value": "QR"
     },
     "career_site_events.visitors": {
@@ -1191,6 +1134,63 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "value": "Previous"
     },
     "career_site_events.event_date": {
+      "value": "2024-05-31"
+    },
+    "employer_branding_budget.currency": {
+      "value": "$"
+    },
+    "career_site_events.utm_source": {
+      "value": "Others"
+    },
+    "career_site_events.visitors": {
+      "value": 55,
+      "filterable_value": "55.0"
+    },
+    "engagement_conversion_events.completed_applications": {
+      "value": 434,
+      "filterable_value": "434.0"
+    },
+    "engagement_conversion_events.hires_impacted": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "employer_branding_budget.total_value": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "career_site_events.total_event_count": {
+      "value": 277
+    },
+    "conversion_impact.total_completed_hires": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "conversion_impact.completed_hires": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "conversion_impact.total_completed_applications": {
+      "value": 434,
+      "filterable_value": "434.0"
+    },
+    "conversion_impact.completed_applications": {
+      "value": 434,
+      "filterable_value": "434.0"
+    },
+    "application_impact_percent": {
+      "rendered": "100%",
+      "value": 1
+    },
+    "hire_impact_percent": {
+      "rendered": "",
+      "value": null
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Previous"
+    },
+    "career_site_events.event_date": {
       "value": "2024-05-30"
     },
     "employer_branding_budget.currency": {
@@ -1204,8 +1204,8 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "63.0"
     },
     "engagement_conversion_events.completed_applications": {
-      "value": 326,
-      "filterable_value": "326.0"
+      "value": 316,
+      "filterable_value": "316.0"
     },
     "engagement_conversion_events.hires_impacted": {
       "value": 0,
@@ -1227,12 +1227,12 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "0.0"
     },
     "conversion_impact.total_completed_applications": {
-      "value": 326,
-      "filterable_value": "326.0"
+      "value": 316,
+      "filterable_value": "316.0"
     },
     "conversion_impact.completed_applications": {
-      "value": 326,
-      "filterable_value": "326.0"
+      "value": 316,
+      "filterable_value": "316.0"
     },
     "application_impact_percent": {
       "rendered": "100%",
@@ -1318,8 +1318,8 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "36.0"
     },
     "engagement_conversion_events.completed_applications": {
-      "value": 204,
-      "filterable_value": "204.0"
+      "value": 196,
+      "filterable_value": "196.0"
     },
     "engagement_conversion_events.hires_impacted": {
       "value": 0,
@@ -1341,12 +1341,12 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "0.0"
     },
     "conversion_impact.total_completed_applications": {
-      "value": 204,
-      "filterable_value": "204.0"
+      "value": 196,
+      "filterable_value": "196.0"
     },
     "conversion_impact.completed_applications": {
-      "value": 204,
-      "filterable_value": "204.0"
+      "value": 196,
+      "filterable_value": "196.0"
     },
     "application_impact_percent": {
       "rendered": "100%",
@@ -1489,8 +1489,8 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "46.0"
     },
     "engagement_conversion_events.completed_applications": {
-      "value": 297,
-      "filterable_value": "297.0"
+      "value": 292,
+      "filterable_value": "292.0"
     },
     "engagement_conversion_events.hires_impacted": {
       "value": 0,
@@ -1512,12 +1512,12 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "filterable_value": "0.0"
     },
     "conversion_impact.total_completed_applications": {
-      "value": 297,
-      "filterable_value": "297.0"
+      "value": 292,
+      "filterable_value": "292.0"
     },
     "conversion_impact.completed_applications": {
-      "value": 297,
-      "filterable_value": "297.0"
+      "value": 292,
+      "filterable_value": "292.0"
     },
     "application_impact_percent": {
       "rendered": "100%",

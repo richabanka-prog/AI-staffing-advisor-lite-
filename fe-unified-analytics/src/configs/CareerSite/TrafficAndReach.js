@@ -11,30 +11,30 @@ export const TRAFFIC_AND_REACH_CONFIG = {
   "lineChartColor": "#5C6BC0",
   "options": [
     {
-      key: "unique^_users",
-      display: "Unique visitors"
+      "key": "unique^_visitors",
+      "display": "Unique visitors"
     },
     {
-      key: "total^_users",
-      display: "Total visitors"
+      "key": "total^_visitors",
+      "display": "Total visitors"
     },
     {
-      key: "new^_users",
-      display: "New visitors"
+      "key": "new^_visitors",
+      "display": "New visitors"
     },
     {
-      key: "returning^_users",
-      display: "Returning visitors"
-    },
+      "key": "returning^_visitors",
+      "display": "Returning visitors"
+    }
   ],
-  filterTargets: [
+  "filterTargets": [
     {
-      name: "visitors",
-      target: "career_site_events.visitors_param",
-      value: "value"
-    },
+      "name": "visitors",
+      "target": "career_site_events.visitors_param",
+      "value": "value"
+    }
   ],
-  visitorsUpdateFilterKey: "career_site_events.visitors_param"
+  "visitorsUpdateFilterKey": "career_site_events.visitors_param"
 }
 
 export const TRAFFIC_AND_REACH_DATA = [
@@ -46,8 +46,8 @@ export const TRAFFIC_AND_REACH_DATA = [
       "value": "2024-06-12"
     },
     "career_site_events.visitors": {
-      "value": 10,
-      "filterable_value": "10.0"
+      "value": 13,
+      "filterable_value": "13.0"
     }
   },
   {

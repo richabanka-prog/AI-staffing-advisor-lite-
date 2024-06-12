@@ -14,7 +14,7 @@ import { alert } from "../common/Toast"
 
 import { DEVICE_SIZES_PX, LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
 import { getScreenName } from '../../utils/helpers';
-import { useEditScheduleReport, useFetchSchedules, useScheduleReport } from '../../api/schedules';
+import { useCreateLookerQueryMap, useEditScheduleReport, useFetchSchedules, useScheduleReport } from '../../api/schedules';
 import { getItemFromLocalStorage } from '../../helpers/commonHelper';
 import { useCreateReportQuery } from '../../api/reports';
 import { buildPayloadForDownload } from '../../pages/Reports/apiHelpers';
@@ -50,6 +50,7 @@ const ScheduleReport = ({
   const { mutateAsync: createQuery, isLoading: isCreateQueryLoading } = useCreateReportQuery();
   const { mutateAsync: scheduleReport, isLoading: isScheduleLoading } = useScheduleReport();
   const { mutateAsync: editSchedule, isLoading: isEditScheduleLoading } = useEditScheduleReport()
+  const { mutateAsync: createLookerQueryMap, isLoading: isLookerQueryMapLoading } = useCreateLookerQueryMap()
 
   const {
     data: { data: schedules = [] } = {},
@@ -62,7 +63,11 @@ const ScheduleReport = ({
         const downloadPayload = buildPayloadForDownload(filters, columnSelections, selectedTab, advancedFilterOptions)
         const queryRes = await createQuery(downloadPayload)
         if (!!queryRes?.data) {
-          body = { ...body, query_id: queryRes?.data?.id }
+          const { id: queryId, slug: querySlug } = queryRes.data
+          await createLookerQueryMap({
+            queryId, querySlug
+          })
+          body = { ...body, query_id: queryId }
           await scheduleReport({ payload: body, type: once ? "once" : "" })
         }
         alert("Report scheduled successfully")
@@ -153,7 +158,7 @@ const ScheduleReport = ({
               checkUniqueness={checkScheduleUniqueness}
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
-              isLoading={isScheduleLoading || isCreateQueryLoading || isEditScheduleLoading}
+              isLoading={isScheduleLoading || isCreateQueryLoading || isEditScheduleLoading || isLookerQueryMapLoading}
               onClose={handleClose}
               onSubmit={handleScheduleSubmit}
             />
@@ -165,7 +170,7 @@ const ScheduleReport = ({
                 checkUniqueness={checkScheduleUniqueness}
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
-                isLoading={isScheduleLoading || isCreateQueryLoading || isEditScheduleLoading}
+                isLoading={isScheduleLoading || isCreateQueryLoading || isEditScheduleLoading || isLookerQueryMapLoading}
                 onClose={handleClose}
                 onSubmit={handleScheduleSubmit}
               />

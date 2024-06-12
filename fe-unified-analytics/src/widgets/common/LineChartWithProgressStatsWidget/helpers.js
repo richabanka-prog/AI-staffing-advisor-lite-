@@ -30,14 +30,14 @@ const formatDate = (timestamp) => {
 
 const parseScore = (data, config) => {
   if (config?.scoreType === "percentage") {
-    return `${Number(data[config.scoreTargetKey][config.scoreValueKey]).toPrecision(2) * 100}%`
+    return `${Number(data[config.scoreTargetKey][config.scoreValueKey]).toFixed(2) * 100}%`
   }
   return formatNumberThousandSeparatedWithoutCurrency(data[config.scoreTargetKey][config.scoreValueKey])
 }
 
 const parseProgressBarStats = (data, config) => {
   if (config?.type === "percentage") {
-    return Number(data[config.targetKey][config.valueKey]).toPrecision(2) * 100
+    return Number(data[config.targetKey][config.valueKey]).toFixed(2) * 100
   }
   return formatNumberThousandSeparatedWithoutCurrency(
     data[config.targetKey][config.valueKey]
