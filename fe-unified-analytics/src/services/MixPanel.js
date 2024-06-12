@@ -1,4 +1,6 @@
 import mixpanel from "mixpanel-browser";
+import { EMAIL_LS_KEY } from "../constants/AppConstants";
+import { getItemFromLocalStorage } from "../helpers/commonHelper";
 import { getUserAndOtherAttributes } from "../utils/helpers";
 
 mixpanel.init(window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN, {
@@ -44,6 +46,7 @@ const Mixpanel = {
           secure_cookie: true,
           persistence: "localStorage",
         });
+        const userId = getItemFromLocalStorage(EMAIL_LS_KEY);
         setTimeout(() => {
           mixpanel.identify(userId);
         }, 500);
