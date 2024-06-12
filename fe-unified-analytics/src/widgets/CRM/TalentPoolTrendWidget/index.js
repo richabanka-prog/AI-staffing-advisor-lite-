@@ -91,9 +91,7 @@ const TalentPoolTrendWidget = ({
   }, [data, config, uiConfig, selectedMetric, selectedCountry]);
 
   useEffect(() => {
-    if (!!filters?.locations) {
-      setCountryList(parseLocations(filters?.locations));
-    }
+    setCountryList(parseLocations(filters?.locations));
   }, [filters]);
 
   useEffect(() => {

@@ -93,11 +93,11 @@ const MarketInsights = () => {
 
   const [
     {
-      data: { data: { data: categoriesList = [] } = {} } = {},
+      data: { data: categoriesList = [] } = {},
       isLoading: isCategoriesListLoading,
     },
     {
-      data: { data: { data: locationsList = [] } = {} } = {},
+      data: { data: locationsList = [] } = {},
       isLoading: isLocationsListLoading,
     },
   ] = useFetchCategoriesAndLocationsData(
