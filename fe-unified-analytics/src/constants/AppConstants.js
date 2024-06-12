@@ -114,7 +114,7 @@ export const CRM_IDENTIFIERS = {
     LOOKER_FILTER_KEYS.ACCOUNT_ID,
     LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
   ],
-  subtitle: "Track, manage and forecast your jobs performance etc",
+  subtitle: "This is the spot to track, manage, and forecast your job performance",
 }
 
 export const UNIFIED_VIEW_IDENTIFIERS = {

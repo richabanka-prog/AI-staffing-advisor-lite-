@@ -25,6 +25,8 @@ const DROPDOWN_BUTTON_STYLE = {
   marginTop: "1rem",
 };
 
+const SELECT_ALL_KEY = "%,None";
+
 const TalentPoolTrendWidget = ({
   data,
   config,
@@ -74,7 +76,7 @@ const TalentPoolTrendWidget = ({
     ) {
       onTriggerLocalFilter({
         field: config?.locationUpdateFilter,
-        value: option?.key,
+        value: option?.key?.length ? option?.key : SELECT_ALL_KEY,
       });
     }
   };
@@ -122,8 +124,12 @@ const TalentPoolTrendWidget = ({
 
   useEffect(() => {
     if (!!config?.isTriggerLocalFilterRequired && !!countryList) {
+      const filterKey =
+        filters?.[config?.filterTargetKey2] === SELECT_ALL_KEY
+          ? ""
+          : filters?.[config?.filterTargetKey2];
       const selectedFilterTarget = countryList?.find(
-        (obj) => obj?.key === filters?.[config?.filterTargetKey2]
+        (obj) => obj?.key === filterKey
       );
       setSelectedCountry(selectedFilterTarget);
     }

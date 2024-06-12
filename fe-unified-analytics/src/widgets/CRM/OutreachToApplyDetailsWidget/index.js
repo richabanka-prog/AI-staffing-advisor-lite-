@@ -41,6 +41,8 @@ const CUSTOM_OPTION_STYLE = {
   width: "100%",
 };
 
+const SELECT_ALL_KEY = "%,None";
+
 const OutreachToApplyDetailsWidget = ({
   data,
   config,
@@ -78,7 +80,9 @@ const OutreachToApplyDetailsWidget = ({
     ) {
       onTriggerLocalFilter({
         field: config?.campaignUpdateFilter,
-        value: updatedCampaign.key,
+        value: updatedCampaign.key?.length
+          ? updatedCampaign.key
+          : SELECT_ALL_KEY,
       });
     }
   };
@@ -102,8 +106,12 @@ const OutreachToApplyDetailsWidget = ({
 
   useEffect(() => {
     if (!!config?.isTriggerLocalFilterRequired && !!campaignList) {
+      const filterKey =
+        filters?.[config?.filterTargetKey1] === SELECT_ALL_KEY
+          ? ""
+          : filters?.[config?.filterTargetKey1];
       const selectedFilterTarget = campaignList?.find(
-        (obj) => obj?.key === filters?.[config?.filterTargetKey1]
+        (obj) => obj?.key === filterKey
       );
       setSelectedCampaign(selectedFilterTarget);
     }
