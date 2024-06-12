@@ -22,6 +22,7 @@ import { getSuggestions, buildParams, isJobFilter, buildJobFilterPayload } from 
 import { useFetchPublishers } from '../../api/publishers';
 import { useFetchJobsSuggestions } from '../../api/jobs';
 import Mixpanel from '../../services/MixPanel';
+import { getScreenName } from '../../utils/helpers';
 
 const EXTENDED_FILTERS = [
   { title: "is" },
@@ -101,13 +102,13 @@ const AdvancedFilters = ({
       onChange(filterValue)
       Mixpanel.trackEvent("Filter Applied", {
         Filters: filterValue,
-        'Screen Name': window.location.pathname.includes("reports") ? 'Reports' : 'Analytics'
+        'Screen name': getScreenName()
       });
     } else {
       onChange([...selectedFilters, payload])
       Mixpanel.trackEvent("Filter Applied", {
         Filters: [...selectedFilters, payload],
-        'Screen Name': window.location.pathname.includes("reports") ? 'Reports' : 'Analytics'
+        'Screen name': getScreenName()
       });
     }
     toggleExtendedFilters(false)
@@ -249,7 +250,7 @@ const AdvancedFilters = ({
                   setClickedLabelIndex(selectedFilters.length)
                   setClickedLabel(null);
                   Mixpanel.trackEvent("More Filters Clicked", {
-                    'Screen Name': window.location.pathname.includes("reports") ? 'Reports' : 'Analytics'
+                    'Screen name': getScreenName()
                   })
                 }
               }}>

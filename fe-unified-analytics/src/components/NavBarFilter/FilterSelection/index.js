@@ -23,8 +23,10 @@ const FilterSelection = ({
   selected,
   onSelect
 }) => {
+  const isCurrentLevel = currentLevel === title
+
   return (
-    <FilterSelectionContainer isCurrentLevel={currentLevel === title}>
+    <FilterSelectionContainer isCurrentLevel={isCurrentLevel}>
       <Title>{`${title} ${count !== 0 ? `(${count})` : ""}`}</Title>
       {
         !options?.length && (
@@ -43,18 +45,18 @@ const FilterSelection = ({
                     key={JSON.stringify(option)}
                     onClick={() => onSelect(option[valueKey])}
                     isSelected={option[valueKey] === selected}
-                    isCurrentLevel={currentLevel === title}
+                    isCurrentLevel={isCurrentLevel}
                   >
                     <Label
                       isSelected={option[valueKey] === selected}
-                      isCurrentLevel={currentLevel === title}
+                      isCurrentLevel={isCurrentLevel}
                     >
                       {option[displayKey]}
                     </Label>
                     {
-                      expandable && (
+                      isCurrentLevel && (
                         <Icon
-                          name={((option[valueKey] === selected) && (currentLevel === title)) ? "tick" : "arrow-right"}
+                          name={(option[valueKey] === selected) ? "tick" : expandable ? "arrow-right" : ""}
                           style={{ cursor: "pointer" }}
                           width="14"
                           height="14"
