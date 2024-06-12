@@ -115,7 +115,7 @@ const MarketInsights = () => {
       [SEARCH_PARAMS_KEYS.LOCATION_ID]:
         params[SEARCH_PARAMS_KEYS.LOCATION_ID] || "",
     });
-  }, []);
+  }, [searchParams]);
 
   useEffect(() => {
     if (!isCategoriesListLoading && categoriesList?.length) {
@@ -139,7 +139,7 @@ const MarketInsights = () => {
         });
       }
     }
-  }, [isCategoriesListLoading, categoriesList]);
+  }, [isCategoriesListLoading, categoriesList, searchParams]);
 
   useEffect(() => {
     if (!isLocationsListLoading && locationsList?.length) {
@@ -173,7 +173,7 @@ const MarketInsights = () => {
         });
       }
     }
-  }, [isLocationsListLoading, locationsList]);
+  }, [isLocationsListLoading, locationsList, searchParams]);
 
   useEffect(() => {
     Mixpanel.trackEvent("Market Insights Opened", {});

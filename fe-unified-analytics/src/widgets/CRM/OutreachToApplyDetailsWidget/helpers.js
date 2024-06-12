@@ -16,7 +16,9 @@ const getDiffFromLastMonth = (item, dataToParse, config) => {
     dataToParse?.[item?.diffFromLastMonthTargetKey]?.[config?.valueKey];
   const diffFromLastMonthRendered =
     dataToParse?.[item?.diffFromLastMonthTargetKey]?.[config?.renderedKey];
-  if (diffFromLastMonth > 0) {
+  if (diffFromLastMonth === null || diffFromLastMonth === undefined) {
+    return "No data for previous period";
+  } else if (diffFromLastMonth > 0) {
     return `${convertNegativePercentageToPositive(
       diffFromLastMonthRendered
     )} up from previous period`;
