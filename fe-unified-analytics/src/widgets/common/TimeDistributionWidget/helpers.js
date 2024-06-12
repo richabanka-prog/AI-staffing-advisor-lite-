@@ -3,8 +3,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatUAData, isColorAxisRequired } from "../../../utils/helpers";
-import { CURRENCY_KEYS, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { formatUAData, getCurrencyKey, isColorAxisRequired } from "../../../utils/helpers";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 function getPointCategoryName(point, dimension) {
   var series = point.series,
@@ -60,83 +60,28 @@ export const constructTimeChart = (
   targetKey,
   valueKey,
   display,
-  isNormalWidget,
   uiConfig
 ) => {
   const timeSlots = parseTimeChartData(data, config, targetKey, valueKey);
   const colorAxisRequired = isColorAxisRequired(timeSlots);
   const displayKey = display;
 
-  const currencyKey = (() => {
-    if (!data || data.length === 0) {
-      return CURRENCY_KEYS.DOLLAR;
-    }
-
-    const firstDataObj = data[0];
-
-    for (const key in firstDataObj) {
-      if (key.endsWith("currency") && firstDataObj[key].value) {
-        return firstDataObj[key].value;
-      }
-    }
-    return CURRENCY_KEYS.DOLLAR;
-  })();
-
-  const getColorAxisConfig = () => {
-    if (isNormalWidget) {
-      return {
-        align:
-          (!config?.viewMore &&
-            !(
-              !!uiConfig &&
-              !!uiConfig.width &&
-              uiConfig.width < DEVICE_SIZES_PX.MOBILE
-            )) ||
-            (config?.viewMore &&
-              !!uiConfig &&
-              !!uiConfig.width &&
-              uiConfig.width < DEVICE_SIZES_PX.MOBILE)
-            ? "center"
-            : "left",
-        x: 10,
-      };
-    }
-    return {
-      align:
-        (!config?.viewMore &&
-          !(
-            !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          )) ||
-          (config?.viewMore &&
-            !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.MOBILE)
-          ? "center"
-          : "left",
-    };
-  };
+  const currencyKey = getCurrencyKey(data)
 
   return {
     chart: {
       type: "heatmap",
       plotBorderWidth: 0,
       height:
-        !config?.viewMore &&
-          !!uiConfig &&
+        !!uiConfig &&
           !!uiConfig.width &&
           uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? 290
+          ? 260
           : !!uiConfig &&
             !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.MOBILE
-            ? 225
-            : !!uiConfig &&
-              !!uiConfig.width &&
-              uiConfig.width < DEVICE_SIZES_PX.TABLET
-              ? 290
-              : 340,
+            uiConfig.width < DEVICE_SIZES_PX.TABLET
+            ? 290
+            : 340,
       spacing:
         !!uiConfig &&
           !!uiConfig.width &&
@@ -169,7 +114,8 @@ export const constructTimeChart = (
       floating: true,
       verticalAlign: "bottom",
       y: 0,
-      ...getColorAxisConfig(),
+      align: "center",
+      x: 10
     },
     tooltip: {
       useHTML: true,

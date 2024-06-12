@@ -2,22 +2,19 @@ import React from 'react';
 
 import { TabFilterContainer, Option, Text } from './styles'
 
-const TabFilter = ({ options, selected, onChange, uiConfig }) => {
+const TabFilter = ({ options, selected, onChange }) => {
   return (
     <TabFilterContainer>
       {
         !!options && options.map((option) => (
           <Option
-            active={selected.key === option.key}
-            screenWidth={uiConfig?.width}
+            active={selected?.key === option.key}
             key={option.key}
             onClick={() => {
               onChange(option);
             }}
           >
-            {/* <Tooltip text={option.display} position="top"> */}
-              <Text active={selected.key === option.key}>{option.display}</Text>
-            {/* </Tooltip> */}
+            <Text active={selected?.key === option.key}>{option.display}</Text>
           </Option>
         ))
       }

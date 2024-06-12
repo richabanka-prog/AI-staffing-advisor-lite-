@@ -12,12 +12,10 @@ import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
 
 const ViewSelection = ({
   views = [],
-  hierarchyData,
   loadingStates,
   onOptionChange
 }) => {
   let [searchParams] = useSearchParams();
-
   const checkViewUniqueness = (name) => {
     return views?.some(item => item.name === name)
   }
@@ -33,7 +31,6 @@ const ViewSelection = ({
                 view={view}
                 isSeleted={!!view?.filterId && (view?.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])}
                 checkUniqueness={checkViewUniqueness}
-                hierarchyData={hierarchyData}
                 loadingStates={loadingStates}
                 onOptionChange={onOptionChange}
               />
