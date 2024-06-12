@@ -41,7 +41,7 @@ const CUSTOM_OPTION_STYLE = {
   width: "100%",
 };
 
-const SELECT_ALL_KEY = "%,None";
+const SELECT_ALL_KEY = "-NULL";
 
 const OutreachToApplyDetailsWidget = ({
   data,

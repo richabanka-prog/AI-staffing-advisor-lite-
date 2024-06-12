@@ -25,7 +25,7 @@ const DROPDOWN_BUTTON_STYLE = {
   marginTop: "1rem",
 };
 
-const SELECT_ALL_KEY = "%,None";
+const SELECT_ALL_KEY = "-NULL";
 
 const TalentPoolTrendWidget = ({
   data,
