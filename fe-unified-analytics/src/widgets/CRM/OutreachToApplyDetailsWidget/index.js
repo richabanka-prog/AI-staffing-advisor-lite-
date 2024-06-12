@@ -74,7 +74,7 @@ const OutreachToApplyDetailsWidget = ({
     if (
       !!onTriggerLocalFilter &&
       !!config?.isTriggerLocalFilterRequired &&
-      campaignList?.length >= 1
+      campaignList?.length > 1
     ) {
       onTriggerLocalFilter({
         field: config?.campaignUpdateFilter,

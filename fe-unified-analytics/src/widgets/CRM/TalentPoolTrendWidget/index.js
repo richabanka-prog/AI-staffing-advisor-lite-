@@ -67,7 +67,11 @@ const TalentPoolTrendWidget = ({
       "Option Selected": option?.key,
     });
 
-    if (!!onTriggerLocalFilter && !!config?.isTriggerLocalFilterRequired) {
+    if (
+      !!onTriggerLocalFilter &&
+      !!config?.isTriggerLocalFilterRequired &&
+      countryList?.length > 1
+    ) {
       onTriggerLocalFilter({
         field: config?.locationUpdateFilter,
         value: option?.key,
