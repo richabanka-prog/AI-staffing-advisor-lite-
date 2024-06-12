@@ -46,20 +46,20 @@ export const CONVERSION_PERCENTAGE_DATA = [
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.cr_crm": {
-      "value": 0.2,
-      "rendered": "20%"
+      "value": 0.121698,
+      "rendered": "12%"
     },
     "career_site_events_grouped.cr_organic": {
-      "value": 0.2,
-      "rendered": "20%"
+      "value": 0.060849,
+      "rendered": "6%"
     },
     "career_site_events_grouped.cr_others": {
       "value": null,
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.avg_conversion_rate": {
-      "value": 0.19999999999999998,
-      "rendered": "20%"
+      "value": 0.081132,
+      "rendered": "8%"
     }
   },
   {
@@ -71,20 +71,20 @@ export const CONVERSION_PERCENTAGE_DATA = [
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.cr_crm": {
-      "value": 0.19999999999999998,
-      "rendered": "20%"
+      "value": 0.121698,
+      "rendered": "12%"
     },
     "career_site_events_grouped.cr_organic": {
-      "value": 0.2,
-      "rendered": "20%"
+      "value": 0.060849,
+      "rendered": "6%"
     },
     "career_site_events_grouped.cr_others": {
       "value": null,
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.avg_conversion_rate": {
-      "value": 0.20000000000000004,
-      "rendered": "20%"
+      "value": 0.081132,
+      "rendered": "8%"
     }
   },
   {
@@ -96,20 +96,20 @@ export const CONVERSION_PERCENTAGE_DATA = [
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.cr_crm": {
-      "value": 0.20000000000000004,
-      "rendered": "20%"
+      "value": 0.121698,
+      "rendered": "12%"
     },
     "career_site_events_grouped.cr_organic": {
-      "value": 0.2,
-      "rendered": "20%"
+      "value": 0.040566,
+      "rendered": "4%"
     },
     "career_site_events_grouped.cr_others": {
       "value": null,
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.avg_conversion_rate": {
-      "value": 0.2,
-      "rendered": "20%"
+      "value": 0.060849,
+      "rendered": "6%"
     }
   },
   {
@@ -121,20 +121,20 @@ export const CONVERSION_PERCENTAGE_DATA = [
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.cr_crm": {
-      "value": 0.2,
-      "rendered": "20%"
+      "value": 0.243396,
+      "rendered": "24%"
     },
     "career_site_events_grouped.cr_organic": {
-      "value": 0.2,
-      "rendered": "20%"
+      "value": 0.0486792,
+      "rendered": "5%"
     },
     "career_site_events_grouped.cr_others": {
       "value": null,
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.avg_conversion_rate": {
-      "value": 0.2,
-      "rendered": "20%"
+      "value": 0.081132,
+      "rendered": "8%"
     }
   },
   {
@@ -142,24 +142,208 @@ export const CONVERSION_PERCENTAGE_DATA = [
       "value": "2024-06-05"
     },
     "career_site_events_grouped.cr_programmatic": {
-      "value": null,
-      "filterable_value": "NULL"
+      "value": 0,
+      "rendered": "0%",
+      "filterable_value": "0.0"
     },
     "career_site_events_grouped.cr_crm": {
-      "value": null,
-      "filterable_value": "NULL"
+      "value": 0.121698,
+      "rendered": "12%"
     },
     "career_site_events_grouped.cr_organic": {
-      "value": 0.20000000000000004,
-      "rendered": "20%"
+      "value": 0.034770857142857145,
+      "rendered": "3%"
     },
     "career_site_events_grouped.cr_others": {
       "value": null,
       "filterable_value": "NULL"
     },
     "career_site_events_grouped.avg_conversion_rate": {
-      "value": 0.20000000000000004,
-      "rendered": "20%"
+      "value": 0.0486792,
+      "rendered": "5%"
+    }
+  },
+  {
+    "career_site_events_grouped.event_date": {
+      "value": "2024-06-06"
+    },
+    "career_site_events_grouped.cr_programmatic": {
+      "value": 0,
+      "rendered": "0%",
+      "filterable_value": "0.0"
+    },
+    "career_site_events_grouped.cr_crm": {
+      "value": 0.121698,
+      "rendered": "12%"
+    },
+    "career_site_events_grouped.cr_organic": {
+      "value": 0.034770857142857145,
+      "rendered": "3%"
+    },
+    "career_site_events_grouped.cr_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_conversion_rate": {
+      "value": 0.0486792,
+      "rendered": "5%"
+    }
+  },
+  {
+    "career_site_events_grouped.event_date": {
+      "value": "2024-06-07"
+    },
+    "career_site_events_grouped.cr_programmatic": {
+      "value": 0,
+      "rendered": "0%",
+      "filterable_value": "0.0"
+    },
+    "career_site_events_grouped.cr_crm": {
+      "value": 0.121698,
+      "rendered": "12%"
+    },
+    "career_site_events_grouped.cr_organic": {
+      "value": 0.034770857142857145,
+      "rendered": "3%"
+    },
+    "career_site_events_grouped.cr_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_conversion_rate": {
+      "value": 0.0486792,
+      "rendered": "5%"
+    }
+  },
+  {
+    "career_site_events_grouped.event_date": {
+      "value": "2024-06-08"
+    },
+    "career_site_events_grouped.cr_programmatic": {
+      "value": 0,
+      "rendered": "0%",
+      "filterable_value": "0.0"
+    },
+    "career_site_events_grouped.cr_crm": {
+      "value": 0.121698,
+      "rendered": "12%"
+    },
+    "career_site_events_grouped.cr_organic": {
+      "value": 0.040566,
+      "rendered": "4%"
+    },
+    "career_site_events_grouped.cr_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_conversion_rate": {
+      "value": 0.054088,
+      "rendered": "5%"
+    }
+  },
+  {
+    "career_site_events_grouped.event_date": {
+      "value": "2024-06-09"
+    },
+    "career_site_events_grouped.cr_programmatic": {
+      "value": 0,
+      "rendered": "0%",
+      "filterable_value": "0.0"
+    },
+    "career_site_events_grouped.cr_crm": {
+      "value": 0,
+      "rendered": "0%",
+      "filterable_value": "0.0"
+    },
+    "career_site_events_grouped.cr_organic": {
+      "value": 0.040566,
+      "rendered": "4%"
+    },
+    "career_site_events_grouped.cr_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_conversion_rate": {
+      "value": 0.0304245,
+      "rendered": "3%"
+    }
+  },
+  {
+    "career_site_events_grouped.event_date": {
+      "value": "2024-06-10"
+    },
+    "career_site_events_grouped.cr_programmatic": {
+      "value": 0,
+      "rendered": "0%",
+      "filterable_value": "0.0"
+    },
+    "career_site_events_grouped.cr_crm": {
+      "value": 0.121698,
+      "rendered": "12%"
+    },
+    "career_site_events_grouped.cr_organic": {
+      "value": 0.040566,
+      "rendered": "4%"
+    },
+    "career_site_events_grouped.cr_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_conversion_rate": {
+      "value": 0.054088,
+      "rendered": "5%"
+    }
+  },
+  {
+    "career_site_events_grouped.event_date": {
+      "value": "2024-06-11"
+    },
+    "career_site_events_grouped.cr_programmatic": {
+      "value": 0,
+      "rendered": "0%",
+      "filterable_value": "0.0"
+    },
+    "career_site_events_grouped.cr_crm": {
+      "value": 0.121698,
+      "rendered": "12%"
+    },
+    "career_site_events_grouped.cr_organic": {
+      "value": 0.040566,
+      "rendered": "4%"
+    },
+    "career_site_events_grouped.cr_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_conversion_rate": {
+      "value": 0.054088,
+      "rendered": "5%"
+    }
+  },
+  {
+    "career_site_events_grouped.event_date": {
+      "value": "2024-06-12"
+    },
+    "career_site_events_grouped.cr_programmatic": {
+      "value": 0,
+      "rendered": "0%",
+      "filterable_value": "0.0"
+    },
+    "career_site_events_grouped.cr_crm": {
+      "value": 0.121698,
+      "rendered": "12%"
+    },
+    "career_site_events_grouped.cr_organic": {
+      "value": 0.034770857142857145,
+      "rendered": "3%"
+    },
+    "career_site_events_grouped.cr_others": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "career_site_events_grouped.avg_conversion_rate": {
+      "value": 0.0486792,
+      "rendered": "5%"
     }
   }
 ]
