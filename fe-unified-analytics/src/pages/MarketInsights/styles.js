@@ -26,9 +26,9 @@ export const MarketInsightsContainer = styled.div`
 
   @media only screen and (min-width: ${SIZES.TABLET}) and (max-width: 1215px) {
     .embeddedDashboard {
-      width: 100%;
+      width: calc(100% + 4rem);
       height: calc(-11.5rem + 100vh);
-      margin: 0px 0.75rem 0px 0px;
+      margin: 0px 0.5rem 0px -2rem;
     }
   }
 `;

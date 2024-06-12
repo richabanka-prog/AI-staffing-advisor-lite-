@@ -16,22 +16,21 @@ import {
 
 import Icon from "../common/Icon";
 import Title from "../common/Title";
-
 import ViewMore from "../ViewMore";
+
 import { UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
 import useOnClickOutside from "../../utils/useOnClickOutside";
 
 const ViewMoreFullPage = ({
-  dashboards,
+  // dashboards,
   dbDetails,
-  lookerFilter,
+  // lookerFilter,
   advancedFilters,
   advancedFilterOptions,
   uiConfig,
 }) => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
-
   const [isBetaPopupExpanded, toggleBetaPopup] = useState(false);
   const popupRef = useRef(null);
 
@@ -108,9 +107,9 @@ const ViewMoreFullPage = ({
         </TitleContainer>
       </HeaderContainer>
       <ViewMore
-        dashboards={dashboards}
+        // dashboards={dashboards}
         dbDetails={dbDetails}
-        lookerFilter={lookerFilter}
+        // lookerFilter={lookerFilter}
         advancedFilters={advancedFilters}
         advancedFilterOptions={advancedFilterOptions}
         isFullPage={true}
