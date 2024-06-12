@@ -13,12 +13,20 @@ import { getStateFromCronExpression } from '../../components/ScheduleReport/Sche
 export const TITLE_TEXT = "Scheduled Reports"
 export const SUBTITLE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard"
 
+export const ALL_PRODUCTS = {
+  key: "",
+  display: "All"
+}
+
 export const getColumns = ({
   hierarchyData,
+  currentProduct,
   dashboards,
   handleOptionSelect,
   isDeleting,
-  scheduleToDelete
+  scheduleToDelete,
+  products,
+  lookerQueryMap
 }) => {
   return [
     {
@@ -38,7 +46,14 @@ export const getColumns = ({
       name: "Selection",
       accessorFn: (row) => row,
       cellProcessor: (cell) => {
-        return <Selection schedule={cell.getValue()} hierarchyData={hierarchyData} />
+        return <Selection
+          schedule={cell.getValue()}
+          hierarchyData={hierarchyData}
+          product={currentProduct}
+          dashboards={dashboards}
+          products={products}
+          lookerQueryMap={lookerQueryMap}
+        />
       }
     },
     {
