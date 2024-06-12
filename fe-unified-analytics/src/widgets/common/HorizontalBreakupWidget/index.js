@@ -30,7 +30,7 @@ const HorizontalBreakupWidget = ({ data, config, uiConfig }) => {
       {
         !!data?.length && (
           <ContentContainer>
-            <>
+            <div style={{ paddingTop: !description ? "5rem" : "0" }}>
               <HorizontalBreakupChart
                 breakup={hiringDifficultyScoreBreakup}
                 colors={config.colors}
@@ -41,7 +41,7 @@ const HorizontalBreakupWidget = ({ data, config, uiConfig }) => {
               {
                 !!description && <Description>{description}</Description>
               }
-            </>
+            </div>
           </ContentContainer>
         )
       }

@@ -17,21 +17,49 @@ export const parseCampaigns = (campaignStr) => {
   }
 }
 
+const getCurrentData = (data, config) => {
+  if (!data?.length || !config) return []
+  return data?.filter(item => item?.[config.prevCurrentTargetKey]?.[config.prevCurrentValueKey] === "Current")
+}
+
+const getPreviousData = (data, config) => {
+  if (!data?.length || !config) return []
+  return data?.filter(item => item?.[config.prevCurrentTargetKey]?.[config.prevCurrentValueKey] === "Previous")
+}
+
 export const parseTrafficData = (data, config) => {
   if (!data?.length || !config) return null
 
-  const groupedByDate = data.reduce((acc, item) => {
-    const date = item?.[config.dateTargetKey]?.[config.dateValueKey];
-    const existing = acc.findIndex(d => d?.[config.dateTargetKey]?.[config.dateValueKey] === date)
-    if (existing >= 0) {
-      acc[existing][config.userCountTargetKey][config.userCountValueKey] += item[config.userCountTargetKey][config.userCountValueKey]
-    } else {
-      acc.push(item)
-    }
-    return acc
-  }, [])
+  const currentData = getCurrentData(data, config)
+  const previousData = getPreviousData(data, config)
 
-  return groupedByDate
+  const groupedByDateCurrent = currentData
+    .reduce((acc, item) => {
+      const date = item?.[config.dateTargetKey]?.[config.dateValueKey];
+      const existing = acc.findIndex(d => d?.[config.dateTargetKey]?.[config.dateValueKey] === date)
+      if (existing >= 0) {
+        acc[existing][config.userCountTargetKey][config.userCountValueKey] += parseInt(item[config.userCountTargetKey][config.userCountValueKey])
+      } else {
+        acc.push(item)
+      }
+      return acc
+    }, [])
+
+  const totalVisitorsCurrent = groupedByDateCurrent.reduce((acc, item) => acc += parseInt(item?.[config.userCountTargetKey]?.[config.userCountValueKey] || 0), 0)
+  const totalVisitorsPrevious = previousData.reduce((acc, item) => acc += parseInt(item?.[config.userCountTargetKey]?.[config.userCountValueKey] || 0), 0)
+
+  const diffPercent = ((totalVisitorsCurrent - totalVisitorsPrevious) / totalVisitorsPrevious) * 100
+
+  const trafficData = groupedByDateCurrent.map(item => ({
+    ...item,
+    [config.widgetConfigs.traffic.statTargetKey]: { [config.widgetConfigs.traffic.statValueKey]: totalVisitorsCurrent },
+    [config.widgetConfigs.traffic.diffTargetKey]: { [config.widgetConfigs.traffic.diffValueKey]: diffPercent }
+
+  }))
+
+  console.log({ trafficData, totalVisitorsCurrent, totalVisitorsPrevious })
+
+  return trafficData
 }
 
 export const parseSpendAndImpactData = (data, config) => {
@@ -72,7 +100,9 @@ export const parseSpendAndImpactData = (data, config) => {
 export const parseTopSourcesData = (data, config) => {
   if (!data?.length || !config) return null
 
-  const groupedBySource = data.reduce((acc, item) => {
+  const currentData = getCurrentData(data, config)
+
+  const groupedBySource = currentData.reduce((acc, item) => {
     const source = item?.[config.sourceTargetKey]?.[config.sourceValueKey];
     const existing = acc.findIndex(s => s[config.sourceTargetKey][config.sourceValueKey] === source)
     if (existing >= 0) {

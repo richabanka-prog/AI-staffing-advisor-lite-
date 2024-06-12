@@ -19,17 +19,27 @@ const formatDate = (timestamp) => {
   return `${day} ${month}, ${year}`;
 };
 
-const getDesciptionFields = (data, config) => {
-  const diffValue = data?.[config?.diffTargetKey]?.[config?.diffValueKey]
-  if (diffValue === 0) {
+const getCurrentData = (data, config) => {
+  if (!data?.length || !config) return []
+  return data?.filter(item => item?.[config.prevCurrentTargetKey]?.[config.prevCurrentValueKey] === "Current")
+}
+
+const getPreviousData = (data, config) => {
+  if (!data?.length || !config) return []
+  return data?.filter(item => item?.[config.prevCurrentTargetKey]?.[config.prevCurrentValueKey] === "Previous")
+}
+
+const getDesciptionFields = (current, previous) => {
+  const diffPercent = ((current - previous) / previous) * 100
+  if (diffPercent === 0) {
     return {
       text: "No change from previous period"
     }
-  } else if (!!diffValue) {
-    const img = diffValue >= 0 ? "greenUp" : "redDown"
+  } else if (!!diffPercent) {
+    const img = diffPercent >= 0 ? "greenUp" : "redDown"
     return {
       icon: img,
-      text: `${Math.abs(diffValue)}% from previous period`
+      text: `${Math.abs(diffPercent).toFixed(2)}% from previous period`
     }
   }
 }
@@ -39,10 +49,22 @@ export const getStats = (data, config, selection) => {
 
   const title = selection.display.toLocaleLowerCase().includes("total") ? selection.display : `Total ${selection.display}`
 
+  const totalCurrentStat = getCurrentData(data, config)
+    .reduce((acc, item) => {
+      return acc += parseInt(item?.[config.plotTargetKey]?.[config.plotValueKey] || 0)
+    }, 0)
+
+  const totalPreviousStat = getPreviousData(data, config)
+    .reduce((acc, item) => {
+      return acc += parseInt(item?.[config.plotTargetKey]?.[config.plotValueKey] || 0)
+    }, 0)
+
+  console.log({ totalCurrentStat, totalPreviousStat })
+
   return {
     title,
-    value: formatNumberThousandSeparatedWithoutCurrency(data[0]?.[config.statTargetKey]?.[config.statValueKey] || 0),
-    description: getDesciptionFields(data[0], config)
+    value: formatNumberThousandSeparatedWithoutCurrency(totalCurrentStat),
+    description: getDesciptionFields(totalCurrentStat, totalPreviousStat)
   }
 }
 
@@ -126,7 +148,7 @@ export const constructChart = (data, config, filter, uiConfig) => {
 
     series: [{
       name: config?.title,
-      data: data.map(item => ({
+      data: getCurrentData(data, config).map(item => ({
         y: item[config.plotTargetKey][config.plotValueKey],
         x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
       })),

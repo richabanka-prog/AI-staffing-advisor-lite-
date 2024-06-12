@@ -17,7 +17,7 @@ const formatDate = (timestamp) => {
 };
 
 const getDesciptionFields = (data, config) => {
-  const diffValue = data?.[config?.diffTargetKey]?.[config?.diffValueKey]
+  const diffValue = parseFloat(data?.[config?.diffTargetKey]?.[config?.diffValueKey]).toFixed(2)
   if (diffValue === 0) {
     return {
       text: "No change from previous period"

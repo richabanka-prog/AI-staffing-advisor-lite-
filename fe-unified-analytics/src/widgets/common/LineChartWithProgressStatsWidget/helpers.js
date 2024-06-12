@@ -44,6 +44,18 @@ const parseProgressBarStats = (data, config) => {
   )
 }
 
+const parseProgressBarScale = (data, config) => {
+  const value = data[config.targetKey][config.valueKey]
+  if (typeof value !== "number") return "N/A"
+
+  if (config?.type === "percentage") {
+    return Number(data[config.targetKey][config.valueKey]).toPrecision(2) * 100
+  }
+  return formatNumberThousandSeparatedWithoutCurrency(
+    data[config.targetKey][config.valueKey]
+  )
+}
+
 const parseChartValues = (data, config) => {
   if (config?.scoreType === "percentage") {
     return parseFloat(Number(data[config.scoreTargetKey][config.scoreValueKey]).toFixed(2) * 100)
@@ -71,7 +83,7 @@ export const getProgressBarStats = (data, config) => {
   return config.statsConfig.map((item) => ({
     name: item.label,
     value: parseProgressBarStats(lastObj, item),
-    displayValue: item.type === "percentage" ? `${parseProgressBarStats(lastObj, item)}%` : parseProgressBarStats(lastObj, item),
+    displayValue: parseProgressBarScale(lastObj, item),
     color: !!config.progressBarColorRequired
       ? lastObj[item.targetKey][item.valueKey] > 30
         ? "#6E78D9"
@@ -123,7 +135,6 @@ export const constructChart = (data, config) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        console.log('this.y',this.y)
         return renderToStaticMarkup(
           <ChartTooltip
             title={formatDate(this.x)}
