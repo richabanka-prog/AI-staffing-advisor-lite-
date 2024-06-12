@@ -36,10 +36,10 @@ const HorizontalBreakupChart = ({
         !!data?.length &&
         data.map((item, index) => (
           <LabelContainer
+            key={item.label}
             color={item.color}
             left={item.left}
             lastItem={data.length > 1 && index === data.length - 1}
-            key={index}
             width={item.width}
           >
             <ValueText lastItem={data.length > 1 && index === data.length - 1}>
@@ -55,11 +55,12 @@ const HorizontalBreakupChart = ({
           {data.map((item, index) =>
             item.label ? (
               <CardWithDownArrow
+                key={item.label}
                 data={item}
                 textColor={!!textColors?.length && textColors[index]}
               />
             ) : (
-              <div style={{ width: item.width }} />
+              <div style={{ width: item.width }} key={item.color} />
             )
           )}
         </CardContainer>
@@ -70,6 +71,7 @@ const HorizontalBreakupChart = ({
           scales.map((item, index) => (
             <Progress
               firstItem={index === 0}
+              key={item.color}
               left={item.left}
               width={item.width}
               color={item.color}
@@ -81,6 +83,7 @@ const HorizontalBreakupChart = ({
           !!data?.length &&
           data.map((item, index) => (
             <Progress
+              key={item.color}
               firstItem={index === 0}
               left={item.left}
               width={item.width}

@@ -1,6 +1,8 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
+import { BudgetCapLegend, PredictedSpendLegend, PredictedSpendLegendContainer, SpendLegend } from "./styles";
+
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import {
@@ -10,22 +12,23 @@ import {
   getCurrencySign,
 } from "../../../utils/helpers";
 
-import SpendIcon from "./assets/spend";
-import BudgetCapIcon from "./assets/budgetCap";
-import ProjectedSpendIcon from "./assets/projectedSpend";
-
 export const LEGENDS = [
   {
     title: "Spend",
-    imageSrc: <SpendIcon />,
+    element: <SpendLegend />,
   },
   {
     title: "Predicted spend",
-    imageSrc: <ProjectedSpendIcon />,
+    element: (
+      <PredictedSpendLegendContainer>
+        <PredictedSpendLegend />
+        <PredictedSpendLegend />
+      </PredictedSpendLegendContainer>
+    ),
   },
   {
     title: "Budget cap",
-    imageSrc: <BudgetCapIcon />,
+    element: <BudgetCapLegend />,
   },
 ];
 
