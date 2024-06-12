@@ -5,7 +5,7 @@ mixpanel.init(window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN, {
   cross_subdomain_cookie: true,
   cross_site_cookie: true,
   secure_cookie: true,
-  persistence: 'localStorage',
+  persistence: "localStorage",
 });
 
 // Actions for interacting with Mixpanel
@@ -37,6 +37,17 @@ const Mixpanel = {
       }
     } catch (e) {
       console.error("Mixpanel track error", e);
+      if (window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN) {
+        mixpanel.init(window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN, {
+          cross_subdomain_cookie: true,
+          cross_site_cookie: true,
+          secure_cookie: true,
+          persistence: "localStorage",
+        });
+        setTimeout(() => {
+          mixpanel.identify(userId);
+        }, 500);
+      }
     }
   },
   people: {

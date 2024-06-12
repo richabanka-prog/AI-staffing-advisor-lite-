@@ -70,11 +70,13 @@ const dropdownFormatter = (key, selectedOptionLabel) => (
 const MarketInsights = () => {
   let [searchParams, setSearchParams] = useSearchParams();
 
-  const { dashboards, embedUrl } = useGlobalDataStore(useShallow((state) => ({
-    dashboards: state.dashboards,
-    embedUrl: state.embedUrl,
-  })))
-  const { globalFilters } = useGlobalFiltersStore()
+  const { dashboards, embedUrl } = useGlobalDataStore(
+    useShallow((state) => ({
+      dashboards: state.dashboards,
+      embedUrl: state.embedUrl,
+    }))
+  );
+  const { globalFilters } = useGlobalFiltersStore();
 
   const [category, setCategory] = useState("");
   const [location, setLocation] = useState("");
@@ -91,11 +93,11 @@ const MarketInsights = () => {
 
   const [
     {
-      data: { data: categoriesList = [] } = {},
+      data: { data: { data: categoriesList = [] } = {} } = {},
       isLoading: isCategoriesListLoading,
     },
     {
-      data: { data: locationsList = [] } = {},
+      data: { data: { data: locationsList = [] } = {} } = {},
       isLoading: isLocationsListLoading,
     },
   ] = useFetchCategoriesAndLocationsData(
@@ -237,10 +239,10 @@ const MarketInsights = () => {
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
               ? MULTISELECT_DROPDOWN_BUTTON_STYLE
               : {
-                ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
-                maxWidth: "100%",
-                width: "100%",
-              }
+                  ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
+                  maxWidth: "100%",
+                  width: "100%",
+                }
           }
           dropdownMenuStyle={
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
@@ -271,10 +273,10 @@ const MarketInsights = () => {
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
               ? MULTISELECT_DROPDOWN_BUTTON_STYLE
               : {
-                ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
-                maxWidth: "100%",
-                width: "100%",
-              }
+                  ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
+                  maxWidth: "100%",
+                  width: "100%",
+                }
           }
           dropdownMenuStyle={
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
@@ -287,24 +289,20 @@ const MarketInsights = () => {
           }
         />
       </FiltersContainer>
-      {
-        !!embedUrl && !!categoriesList?.length && !!locationsList?.length && (
-          <EmbeddedDashboard
-            dashboardId={dashboards?.marketInsights?.id}
-            embedURL={embedUrl}
-            lookerFilter={globalFilters}
-            localWidgetFilters={combinedFilters}
-          />
-        )
-      }
-      {
-        (isCategoriesListLoading || isLocationsListLoading || !embedUrl) && (
-          <EmptyContainer>
-            <Loader size="medium" />
-          </EmptyContainer>
-        )
-      }
-    </MarketInsightsContainer >
+      {!!embedUrl && !!categoriesList?.length && !!locationsList?.length && (
+        <EmbeddedDashboard
+          dashboardId={dashboards?.marketInsights?.id}
+          embedURL={embedUrl}
+          lookerFilter={globalFilters}
+          localWidgetFilters={combinedFilters}
+        />
+      )}
+      {(isCategoriesListLoading || isLocationsListLoading || !embedUrl) && (
+        <EmptyContainer>
+          <Loader size="medium" />
+        </EmptyContainer>
+      )}
+    </MarketInsightsContainer>
   );
 };
 
