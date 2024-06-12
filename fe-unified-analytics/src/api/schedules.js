@@ -8,7 +8,8 @@ import {
   deleteScheduledReport,
   getQueryDetails
 } from "../services/apis";
-import { LOOKER_ACCESS_TOKEN } from "../helpers/axiosClient";
+import { getItemFromLocalStorage } from "../helpers/commonHelper";
+import { LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
 
 export const useFetchSchedules = (params) => {
   return useQuery(
@@ -19,7 +20,7 @@ export const useFetchSchedules = (params) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!params && !!localStorage.getItem(LOOKER_ACCESS_TOKEN)
+      enabled: !!params && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
     },
   );
 }
@@ -73,7 +74,7 @@ export const useFetchQuery = (queryId) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!queryId && !!localStorage.getItem(LOOKER_ACCESS_TOKEN)
+      enabled: !!queryId && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
     },
   );
 }
