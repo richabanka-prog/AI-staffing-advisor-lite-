@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import SupplyDemandWidget from ".";
-import { SUPPY_DEMAND_CONFIG } from "../../../constants/configs/MarketInsights/SupplyDemand";
+import { SUPPY_DEMAND_CONFIG } from "../../../configs/MarketInsights/SupplyDemand";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
