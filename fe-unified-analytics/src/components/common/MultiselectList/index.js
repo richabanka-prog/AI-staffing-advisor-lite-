@@ -83,7 +83,7 @@ const MultiselectList = ({
                           key={JSON.stringify(item)}
                           id={JSON.stringify(item)}
                           label={item[valueKey]}
-                          checked={!!value.find(s => s.title === option.title)?.options.some(o => JSON.stringify(o) === JSON.stringify(item) && o[valueKey] === item[valueKey])}
+                          checked={!!value.find(s => s.title === option.title)?.options.some(o => o[valueKey] === item[valueKey])}
                           onChange={() => handleSelect(item, option.title)}
                         />
                       ))
