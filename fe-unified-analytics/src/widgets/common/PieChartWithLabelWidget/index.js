@@ -18,8 +18,6 @@ const PieChartWithLabelWidget = ({ config, data, uiConfig }) => {
     return constructChartData(parsedData);
   }, [data, config]);
 
-  console.log({ chartOptions });
-
   return (
     <PieChartWithLabelWidgetContainer>
       <Header>

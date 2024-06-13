@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import EstimatedSalaryWidget from ".";
-import { ESTIMATED_SALARY_CONFIG } from "../../../constants/configs/MarketInsights/EstimatedSalary";
+import { ESTIMATED_SALARY_CONFIG } from "../../../configs/MarketInsights/EstimatedSalary";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
