@@ -8,8 +8,8 @@ import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/hel
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
   stops: [
-    [0, "#F57850"],
-    [1, "#89CB8C"],
+    [0, "#89CB8C"],
+    [1, "#F57850"],
   ]
 }
 

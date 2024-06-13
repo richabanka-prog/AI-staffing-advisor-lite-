@@ -34,6 +34,9 @@ const getDiffFromLastMonth = (item, dataToParse, config) => {
 const getDiffIcon = (item, dataToParse, config) => {
   const diffFromLastMonth =
     dataToParse?.[item?.diffFromLastMonthTargetKey]?.[config?.valueKey];
+  if (!!item?.showReverseTrendIcon && !!diffFromLastMonth) {
+    return diffFromLastMonth > 0 ? "redDown" : "greenUp";
+  }
   if (diffFromLastMonth > 0) {
     return "greenUp";
   } else if (diffFromLastMonth < 0) {

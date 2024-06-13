@@ -4,7 +4,6 @@ export const OUTREACH_TO_APPLY_CONFIG = {
   optionSelection: true,
   mobileIcon: "CRM__mobile",
   emailIcon: "CRM__email",
-  optionSelection: true,
   valueKey: "value",
   renderedKey: "rendered",
   campaignsCountTargetKey: "crm_engagement_rate.campaigns_count",
@@ -32,7 +31,7 @@ export const OUTREACH_TO_APPLY_CONFIG = {
   ],
   labelMap: [
     {
-      name: "Total sends",
+      name: "Delivery rate",
       descriptionTargetKey: "crm_engagement_rate.total_sends",
       descriptionValueKey: "value",
       diffFromLastMonthTargetKey: "total_sends_diff_from_last_month",
@@ -104,6 +103,7 @@ export const OUTREACH_TO_APPLY_CONFIG = {
       progressBarColor: "#E74B4B",
       progressBarTargetKey: "crm_engagement_rate.unsubscribe_rate",
       progressBarValueKey: "value",
+      showReverseTrendIcon: true,
     },
   ],
 };

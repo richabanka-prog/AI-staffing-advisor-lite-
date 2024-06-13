@@ -19,7 +19,6 @@ import {
   DiffFromLastMonthText,
 } from "./styles";
 
-import Dropdown from "../../../components/common/Dropdown";
 import ProgressBar from "../../../components/common/ProgressBar";
 import Title from "../../../components/common/Title";
 import Icon from "../../../components/common/Icon";
@@ -27,21 +26,24 @@ import { parseCampaigns, parseData } from "./helpers";
 import EmptyText from "../../../components/common/EmptyText";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
-
-const DROPDOWN_BUTTON_STYLE = {
-  width: "100%",
-  marginTop: "1rem",
-};
+import MultiSelectDropdown from "../../../components/common/MultiSelectDropdown";
 
 const DROPDOWN_STYLE = { zIndex: 3, width: "100%" };
 
+const SELECT_ALL_KEY = "-NULL";
+
 const CUSTOM_OPTION_STYLE = {
-  minWidth: "10rem",
-  maxWidth: "14rem",
   width: "100%",
 };
 
-const SELECT_ALL_KEY = "-NULL";
+const MULTISELECT_DROPDOWN_MENU_STYLE = {
+  marginTop: "0",
+  zIndex: "3",
+};
+
+const MULTISELECT_OPTIONS_CONTAINER_STYLE = {
+  maxHeight: "10rem",
+};
 
 const OutreachToApplyDetailsWidget = ({
   data,
@@ -50,20 +52,32 @@ const OutreachToApplyDetailsWidget = ({
   filters,
   onTriggerLocalFilter,
 }) => {
-  const [selectedCampaign, setSelectedCampaign] = useState(null);
+  const [selectedCampaign, setSelectedCampaign] = useState("");
 
   const [campaignList, setCampaignList] = useState([]);
 
-  const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-    ...(uiConfig &&
-      uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-        width: "100%",
-      }),
+  const MULTISELECT_DROPDOWN_BUTTON_STYLE = {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "1rem",
+    backgroundColor: "#ffffff",
+    padding: "0.5rem 1rem",
+    border: "1px solid rgba(0, 0, 0, 0.12)",
+    borderRadius: "0.3rem",
+    color: "#374151",
+    fontSize: "0.9rem",
+    fontWeight: "500",
+    cursor: "pointer",
+    maxWidth: "20rem",
+    ...(uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
+      width: "100%",
+    }),
   };
 
   useEffect(() => {
     if (!!campaignList?.length) {
-      setSelectedCampaign((sel) => sel || campaignList[0]);
+      setSelectedCampaign((sel) => sel || campaignList?.[0]?.key);
     }
   }, [campaignList]);
 
@@ -80,9 +94,7 @@ const OutreachToApplyDetailsWidget = ({
     ) {
       onTriggerLocalFilter({
         field: config?.campaignUpdateFilter,
-        value: updatedCampaign.key?.length
-          ? updatedCampaign.key
-          : SELECT_ALL_KEY,
+        value: updatedCampaign?.length ? updatedCampaign : SELECT_ALL_KEY,
       });
     }
   };
@@ -95,17 +107,17 @@ const OutreachToApplyDetailsWidget = ({
   };
 
   useEffect(() => {
-    setCampaignList(parseCampaigns(filters.campaigns));
+    setCampaignList(parseCampaigns(filters?.campaigns));
   }, [filters]);
 
   useEffect(() => {
     if (!!campaignList?.length && !config?.isTriggerLocalFilterRequired) {
-      setSelectedCampaign((sel) => sel || campaignList?.[0]);
+      setSelectedCampaign((sel) => sel || campaignList?.[0]?.key);
     }
   }, [campaignList, config?.isTriggerLocalFilterRequired]);
 
   useEffect(() => {
-    if (!!config?.isTriggerLocalFilterRequired && !!campaignList) {
+    if (!!config?.isTriggerLocalFilterRequired && campaignList?.length > 1) {
       const filterKey =
         filters?.[config?.filterTargetKey1] === SELECT_ALL_KEY
           ? ""
@@ -113,7 +125,7 @@ const OutreachToApplyDetailsWidget = ({
       const selectedFilterTarget = campaignList?.find(
         (obj) => obj?.key === filterKey
       );
-      setSelectedCampaign(selectedFilterTarget);
+      setSelectedCampaign(selectedFilterTarget?.key);
     }
   }, [filters, campaignList, config]);
 
@@ -122,22 +134,22 @@ const OutreachToApplyDetailsWidget = ({
       <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {!!config?.dynamicOptionSelection && (
-          <Dropdown
+          <MultiSelectDropdown
+            title={"Campaigns"}
             options={campaignList}
             idKey={"key"}
             valueKey={"display"}
+            activeDropdown={true}
             selected={selectedCampaign}
             onChange={handleCampaignUpdate}
-            dropdownButtonStyle={
-              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                ? DROPDOWN_BUTTON_STYLE
-                : {}
-            }
-            customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
             style={
               uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? DROPDOWN_STYLE : {}
             }
             customOptionStyle={CUSTOM_OPTION_STYLE}
+            placeholder={"Search by Campaigns"}
+            dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
+            dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
+            customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
           />
         )}
       </Header>
