@@ -67,7 +67,7 @@ const FunnelWidget = ({
     if (onTriggerLocalFilter) {
       onTriggerLocalFilter({
         field: config?.filterUpdateKey,
-        value: option[config.optionValueKey],
+        value: option[config.optionIdKey],
       });
     }
   }

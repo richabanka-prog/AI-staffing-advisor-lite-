@@ -28,7 +28,7 @@ export const CONVERSION_FUNNEL_CONFIG = {
   "selectionKey": "selection",
   "optionIdKey": "key",
   "optionValueKey": "display",
-  "defaultOptionKey": "",
+  "defaultOptionKey": "-NULL",
   "defaultOptionDisplay": "All sources"
 }
 

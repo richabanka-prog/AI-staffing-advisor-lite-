@@ -86,8 +86,8 @@ const TrafficAndReachWidget = ({
         !!data?.length && (
           <ContentContainer screenWidth={uiConfig?.width}>
             {
-              !!stats && (
-                <StatsContainer isVisible={!isMobile || (!!isMobile && selectedTab === TAB_OPTIONS[0].name)}>
+              (!!stats && (!isMobile || (!!isMobile && selectedTab === TAB_OPTIONS[0].name))) && (
+                <StatsContainer>
                   <StatValue>{stats?.value}</StatValue>
                   <StatLabel>{stats?.title}</StatLabel>
                   <StatDescriptionContainer>
@@ -102,8 +102,8 @@ const TrafficAndReachWidget = ({
               )
             }
             {
-              !!chartOptions && (
-                <ChartContainer isVisible={!isMobile || (!!isMobile && selectedTab === TAB_OPTIONS[1].name)}>
+              (!!chartOptions && (!isMobile || (!!isMobile && selectedTab === TAB_OPTIONS[1].name))) && (
+                <ChartContainer>
                   <Chart options={chartOptions} />
                 </ChartContainer>
               )

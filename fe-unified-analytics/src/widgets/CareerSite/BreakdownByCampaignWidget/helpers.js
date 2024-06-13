@@ -1,4 +1,4 @@
-const ALL_CAMPAIGNS = { display: "All campaigns", key: "" }
+const ALL_CAMPAIGNS = { display: "All campaigns", key: "-NULL" }
 
 
 export const parseCampaigns = (campaignStr) => {
@@ -67,36 +67,24 @@ export const parseTrafficData = (data, config) => {
 export const parseSpendAndImpactData = (data, config) => {
   if (!data?.length || !config) return null
 
-  // const groupedByDate = data.reduce((acc, item) => {
-  //   const date = item?.[config.dateTargetKey]?.[config.dateValueKey];
-  //   if (!acc?.some(d => d?.[config.dateTargetKey]?.[config.dateValueKey] === date)) {
-  //     acc.push(item)
-  //   }
-  //   return acc
-  // }, [])
+  const currentData = getCurrentData(data, config)
+  const widgetConfig = config.widgetConfigs.spendAndImpact
+  let spend = 0, applicationsImpacted = 0, hiresImpacted = 0
 
-  // const widgetConfig = config.widgetConfigs.spendAndImpact
+  currentData.forEach(item => {
+    spend += item[widgetConfig.spendTargetKey]?.[widgetConfig.spendValueKey] || 0
+    applicationsImpacted += item[widgetConfig.applicationsTargetKey]?.[widgetConfig.applicationsValueKey] || 0
+    hiresImpacted += item[widgetConfig.hiresTargetKey]?.[widgetConfig.hiresValueKey] || 0
+  })
 
-  // let spend = 0, applicationsImpacted = 0, hiresImpacted = 0
-
-  // groupedByDate.forEach(item => {
-  //   spend += item[widgetConfig.spendTargetKey]?.[widgetConfig.spendValueKey] || 0
-  //   applicationsImpacted += item[widgetConfig.applicationsTargetKey]?.[widgetConfig.applicationsValueKey] || 0
-  //   hiresImpacted += item[widgetConfig.hiresTargetKey]?.[widgetConfig.hiresValueKey] || 0
-  // })
-
-  const dataObj = data.at(-1)
-
-  return [dataObj]
-
-  // return [
-  //   {
-  //     [widgetConfig.spendTargetKey]: { [widgetConfig.spendValueKey]: spend },
-  //     [widgetConfig.applicationsTargetKey]: { [widgetConfig.applicationsValueKey]: applicationsImpacted },
-  //     [widgetConfig.hiresTargetKey]: { [widgetConfig.hiresValueKey]: hiresImpacted },
-  //     currency: { value: data[0][Object.keys(data[0]).find(item => item.includes("currency"))].value }
-  //   }
-  // ]
+  return [
+    {
+      [widgetConfig.spendTargetKey]: { [widgetConfig.spendValueKey]: spend },
+      [widgetConfig.applicationsTargetKey]: { [widgetConfig.applicationsValueKey]: applicationsImpacted },
+      [widgetConfig.hiresTargetKey]: { [widgetConfig.hiresValueKey]: hiresImpacted },
+      currency: { value: data[0][Object.keys(data[0]).find(item => item.includes("currency"))].value }
+    }
+  ]
 }
 
 export const parseTopSourcesData = (data, config) => {
@@ -111,7 +99,7 @@ export const parseTopSourcesData = (data, config) => {
       const sum = parseInt(acc[existing][config.sourceCountTargetKey][config.sourceCountValueKey]) + parseInt(item[config.sourceCountTargetKey][config.sourceCountValueKey])
       return [
         ...acc.slice(0, existing),
-        { ...item, [config.sourceCountValueKey]: { [config.sourceCountValueKey]: sum } },
+        { ...item, [config.sourceCountTargetKey]: { [config.sourceCountValueKey]: sum } },
         ...acc.slice(existing + 1)
       ]
     } else {

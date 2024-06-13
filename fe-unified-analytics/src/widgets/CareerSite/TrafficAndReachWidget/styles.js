@@ -38,6 +38,10 @@ export const Header = styled.div`
       ${Option} {
         padding: 0 1rem;
         padding-bottom: 0.4rem;
+
+        &:hover {
+          background-color: initial;
+        }
       }
     `}
 `
@@ -49,7 +53,7 @@ export const ContentContainer = styled.div`
 `
 export const StatsContainer = styled.div`
   flex: 1;
-  display: ${props => props.isVisible ? "flex" : "none"};
+  display: flex;
   flex-direction: column;
   gap: 0.4rem;
   padding-left: 1rem;
@@ -77,7 +81,7 @@ export const StatDescriptionText = styled.p`
 `
 export const ChartContainer = styled.div`
   flex: 4;
-  display: ${props => props.isVisible ? "block" : "none"};
+  display: block;
 `
 export const EmptyContainer = styled.div`
   width: 100%;
