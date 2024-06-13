@@ -1,82 +1,141 @@
-import React from 'react';
-
+import React, { useEffect, useMemo, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 import {
-  CRMContainer,
-} from "./styles"
+  parse,
+  startOfWeek,
+  startOfMonth,
+  endOfMonth,
+  endOfWeek,
+} from "date-fns";
+import { useSearchParams } from "react-router-dom";
 
-import Subheader from '../../components/Subheader';
-import TableWidget from '../../widgets/common/SimpleTableWidget';
-import { CAMPAIGN_BREAKDOWN_CONFIG, CAMPAIGN_BREAKDOWN_DATA } from '../../constants/configs/CRM/CampaignBreakdown';
-import FunnelWidget from '../../widgets/common/FunnelWidget';
-import { APPLY_TO_HIRE_FUNNEL_CONFIG, APPLY_TO_HIRE_FUNNEL_DATA } from '../../constants/configs/CRM/ApplytoHireFunnel';
-import LineChartWithProgressStatsWidget from '../../widgets/common/LineChartWithProgressStatsWidget';
-import { TALENT_POOL_QUALITY_SCORE_CONFIG, TALENT_POOL_QUALITY_SCORE_DATA } from '../../constants/configs/CRM/TalentPoolQualityScore';
-import PieChartWithLegendsWidget from '../../widgets/common/PiechartWithLegendsWidget';
-import { BREAKDOWN_BY_CONFIG, BREAKDOWN_BY_DATA } from '../../constants/configs/CRM/BreakdownBy';
-import GeographicDistributionWidget from '../../widgets/common/GeographicDistributionWidget';
-import { TALENT_GEOGRAPHIC_DISTRIBUTION_CONFIG, TALENT_GEOGRAPHIC_DISTRIBUTION_DATA } from '../../constants/configs/CRM/TalentGeographicDistribution';
-import OutreachToApplyDetailsWidget from '../../widgets/CRM/OutreachToApplyDetailsWidget';
-import { OUTREACH_TO_APPLY_DETAILS_CONFIG } from '../../constants/configs/CRM/OutreachToApplyDetails';
-import StatListWithIconWidget from '../../widgets/common/StatListWithIconWidget';
-import { TALENT_POOL_CONFIG, TALENT_POOL_DATA } from '../../constants/configs/CRM/TalentPool';
+import { CRMContainer, EmptyContainer } from "./styles";
 
-const CRM = ({
-  username,
-  hierarchyData,
-  viewMode,
-  views,
-  dashboards,
-  isDbLoading = false
-}) => {
+import Subheader from "../../components/Subheader";
+import EmbeddedDashboard from "../../components/EmbeddedDashboard";
+import Loader from "../../components/common/Loader";
+
+import Mixpanel from "../../services/MixPanel";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import { useFetchCampaigns, useFetchLocations } from "../../api/crm";
+import {
+  buildCampaignListPayload,
+  buildCountryListPayload,
+} from "./apiHelpers";
+import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { formatDate } from "../../utils/dateHelpers";
+import { parsePayloadFilters } from "./helpers";
+
+const CRM = ({ viewMode, localWidgetFilters }) => {
+  let [searchParams, setSearchParams] = useSearchParams();
+  const [isDbLoading, toggleDbLoad] = useState(false);
+  const [selectedDate, setSelectedDate] = useState(null);
+
+  const params = Object.fromEntries([...searchParams]);
+
+  const { globalFilters } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+    }))
+  );
+
+  const { data: { data: campaigns } = [], isLoading: isCampaignsLoading } =
+    useFetchCampaigns(
+      buildCampaignListPayload(params),
+      parsePayloadFilters(params)
+    );
+
+  const { data: { data: locations } = [], isLoading: isLocationsLoading } =
+    useFetchLocations(
+      buildCountryListPayload(params),
+      parsePayloadFilters(params)
+    );
+
+  const combinedFilters = useMemo(() => {
+    return {
+      ...localWidgetFilters,
+      ...(!!campaigns?.length && {
+        campaigns: JSON.stringify(campaigns),
+      }),
+      ...(!!locations?.length && {
+        locations: JSON.stringify(locations),
+      }),
+    };
+  }, [localWidgetFilters, campaigns, locations]);
+
+  const { embedUrl } = useGlobalDataStore(
+    useShallow((state) => ({
+      embedUrl: state.embedUrl,
+    }))
+  );
+
+  useEffect(() => {
+    Mixpanel.trackEvent("CRM Analytics Opened", {});
+  }, []);
+
+  const onDateChange = (date, option) => {
+    let toEndDate = date;
+    if (option.key === "this week" || option.key === "this month") {
+      const start =
+        option.key === "this week"
+          ? startOfWeek(new Date(), { weekStartsOn: 1 })
+          : startOfMonth(new Date());
+      const end =
+        option.key === "this week"
+          ? endOfWeek(new Date(), { weekStartsOn: 1 })
+          : endOfMonth(new Date());
+      toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
+    }
+    if (option.key === "custom") {
+      const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
+      if (date === dateOption.getDateFilterString()) {
+        toEndDate = dateOption.getDateFilterStringTillEnd();
+      }
+    }
+    setSearchParams({
+      ...Object.fromEntries([...searchParams]),
+      Date: date,
+      dateProjectedSpend: toEndDate,
+    });
+  };
+
+  useEffect(() => {
+    if (!!globalFilters) {
+      const { [LOOKER_FILTER_KEYS.DATE]: date } = globalFilters;
+      if (date) {
+        const [d1, d2] = date.split(" to ");
+        const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
+        const end = parse(d2?.split(" ")[0], "yyyy-MM-dd", new Date());
+        setSelectedDate([start, end]);
+      } else {
+        setSelectedDate(null);
+      }
+    }
+  }, [globalFilters]);
+
   return (
     <CRMContainer>
       <Subheader
-        name={username}
-        selectedDate={null}
-        hierarchyData={hierarchyData}
-        dashboards={dashboards}
+        selectedDate={selectedDate}
         viewMode={viewMode}
-        views={views}
-        onDateChange={() => { }}
+        onDateChange={onDateChange}
         datePickerDisabled={isDbLoading}
       />
-      <div style={{ display: "flex", gap: "1rem" }}>
-        <StatListWithIconWidget
-          data={TALENT_POOL_DATA}
-          config={TALENT_POOL_CONFIG}
+      {!!embedUrl && (
+        <EmbeddedDashboard
+          embedURL={embedUrl}
+          lookerFilter={globalFilters}
+          localWidgetFilters={combinedFilters}
+          onDbLoad={toggleDbLoad}
         />
-        <PieChartWithLegendsWidget
-          data={BREAKDOWN_BY_DATA}
-          config={BREAKDOWN_BY_CONFIG}
-        />
-        <GeographicDistributionWidget
-          data={TALENT_GEOGRAPHIC_DISTRIBUTION_DATA}
-          config={TALENT_GEOGRAPHIC_DISTRIBUTION_CONFIG}
-        />
-      </div>
-      <div style={{ display: "flex", gap: "1rem" }}>
-        <div style={{ flex: 1 }}>
-          <LineChartWithProgressStatsWidget
-            data={TALENT_POOL_QUALITY_SCORE_DATA}
-            config={TALENT_POOL_QUALITY_SCORE_CONFIG}
-          />
-        </div>
-        <div style={{ flex: 3, display: "flex" }}>
-          <OutreachToApplyDetailsWidget
-            config={OUTREACH_TO_APPLY_DETAILS_CONFIG}
-          />
-        </div>
-      </div>
-      <FunnelWidget
-        data={APPLY_TO_HIRE_FUNNEL_DATA}
-        config={APPLY_TO_HIRE_FUNNEL_CONFIG}
-      />
-      <TableWidget
-        data={CAMPAIGN_BREAKDOWN_DATA}
-        config={CAMPAIGN_BREAKDOWN_CONFIG}
-      />
+      )}
+      {(!embedUrl || isCampaignsLoading || isLocationsLoading) && (
+        <EmptyContainer>
+          <Loader size="medium" />
+        </EmptyContainer>
+      )}
     </CRMContainer>
   );
-}
+};
 
 export default CRM;

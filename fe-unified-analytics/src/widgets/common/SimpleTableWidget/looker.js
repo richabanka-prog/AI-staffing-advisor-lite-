@@ -4,6 +4,7 @@ import SimpleTableWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
+import { onTriggerLocalFilter } from "../../../helpers/eventHandler";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -30,10 +31,12 @@ looker.plugins.visualizations.add({
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";
+    container.style.height = "100%"
 
     // Create an element to contain the text.
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
+    this._textElement.style.height = "100%"
 
     // Render to the target element
     this.chart = ReactDOM.render(
@@ -60,29 +63,42 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.log("data simple table widget >>>>>>", data);
-
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log("configs simple table widget", configs);
+    console.log(`configs ${configs?.title || ""} simple table widget`, configs);
 
-    console.log("queryResponse simple table widget", queryResponse);
+    console.log(`data ${configs?.title || ""} simple table widget`, data);
+
+    console.log(`queryResponse ${configs?.title || ""} simple table widget`, queryResponse);
+
+    const targetKeys = configs?.filterTargets || []
+
+    const filters = {}
+    targetKeys.forEach((item) => {
+      filters[item.name] = queryResponse.applied_filters[item.target]?.[item.value]
+    })
+
+    console.log(`filters ${configs?.title || ""} simple table widget`, filters)
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in simple table widget", uiConfig);
+    console.log(`uiConfig in ${configs?.title || ""} simple table widget`, uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: "100%" }}>
+      <div style={{ width: "100%", height: "100%" }}>
         <FontStyles />
         <GlobalStyle />
         <SimpleTableWidget
           data={data}
           config={configs}
+          filters={filters}
           uiConfig={uiConfig}
+          onTriggerLocalFilter={(option) => {
+            onTriggerLocalFilter.call(this, option)
+          }}
         />
       </div>,
       this._textElement

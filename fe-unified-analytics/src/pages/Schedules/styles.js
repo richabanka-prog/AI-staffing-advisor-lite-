@@ -7,7 +7,7 @@ export const SchedulesContainer = styled.div`
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 2rem;
   height: calc(100vh - 3.5rem);
 
   .Schedule_report {
@@ -55,8 +55,6 @@ export const Subtitle = styled.div`
   font-size: 0.8rem;
 `
 export const Body = styled.div`
-  border: 1px solid #CBD5E0;
-  border-radius: 0.3rem;
   padding-bottom: 1rem;
   flex: 1;
   display: flex;
@@ -64,8 +62,7 @@ export const Body = styled.div`
   overflow-x: auto;
 
   ${SearchBoxContainer} {
-    border: none;
-    border-bottom: 1px solid #E2E8F0;
+    min-width: 30vw;
   }
 
   .ScheduleTable {
@@ -83,6 +80,21 @@ export const Body = styled.div`
 
   table {
     border-bottom: 1px solid #EDF2F7 !important;
+  }
+
+  @media only screen and ${devices.mobile} {
+    gap: 1rem;
+  }
+`
+export const FilterContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  @media only screen and ${devices.mobile} {
+    flex-direction: column;
+    align-items: normal;
+    gap: 1rem;
   }
 `
 export const PaginationContainer = styled.div`
