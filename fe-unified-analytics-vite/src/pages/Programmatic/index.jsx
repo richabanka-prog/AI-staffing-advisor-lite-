@@ -1,0 +1,331 @@
+import React, { useEffect, useMemo, useState, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
+import {
+  parse,
+  startOfWeek,
+  startOfMonth,
+  endOfMonth,
+  endOfWeek,
+} from "date-fns";
+import { useShallow } from "zustand/react/shallow";
+
+import { ProgrammaticContainer } from "./styles";
+
+import Subheader from "../../components/Subheader";
+import EntityCountSummaryData from "../../components/EntityCountSummaryData";
+import EmbeddedDashboard from "../../components/EmbeddedDashboard";
+import AdvancedFilters from "../../components/AdvancedFilters";
+import Modal from "../../components/common/Modal";
+import Dialog from "../../components/common/Dialog";
+import ViewMore from "../../components/ViewMore";
+import JobLevelBreakdown from "../../components/JobLevelBreakdown";
+
+import {
+  DATE_OPTIONS,
+  DEVICE_SIZES_PX,
+  HOME_DASHBOARD_VIEW,
+  LOOKER_FILTER_KEYS,
+  MIXPANEL_ATTRIBUTES_KEY,
+  EXCHANGE_VISIBILITY,
+} from "../../constants/AppConstants";
+import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
+import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
+import { formatDate } from "../../utils/dateHelpers"
+import Mixpanel from "../../services/MixPanel";
+import { buildEntityCountSummaryPayload, getAdvancedFiltersFromFilters } from "./helpers";
+import { useFetchEntityCountSummary } from "../../api/common";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+
+export const Programmatic = ({
+  // embedURL,
+  // lookerFilter,
+  // localWidgetFilters,
+  // username,
+  // entityCountData,
+  // hierarchyData,
+  // showPublisherFilter,
+  viewMoreDb,
+  // dashboards,
+  jobGroupDetails,
+  setViewMoreDb,
+  setJobGroupDetails,
+  advancedFilters,
+  advancedFilterOptions,
+  setAdvancedFilters,
+  isCurrentDashboardUADashboard,
+  viewMode,
+  views,
+  // exchangeVisibility
+}) => {
+  let [searchParams, setSearchParams] = useSearchParams();
+
+  const {
+    dashboards, embedUrl, username, hierarchy, publisherFilter, exchangeVisibility
+  } = useGlobalDataStore(useShallow((state) => ({
+    dashboards: state.dashboards,
+    embedUrl: state.embedUrl,
+    username: state.username,
+    hierarchy: state.hierarchy,
+    publisherFilter: state.publisherFilter,
+    exchangeVisibility: state.exchangeVisibility
+  })))
+  const globalFilters = useGlobalFiltersStore(state => state.globalFilters)
+
+  const [selectedDate, setSelectedDate] = useState(null);
+  const [isDialogOpen, toggleDialog] = useState(false);
+  const [isDbLoading, toggleDbLoad] = useState(false);
+  const [isJobDialogOpen, toggleJobDialog] = useState(false);
+  const prevFilters = useRef(null);
+
+  const {
+    data: { data: entityCountSummary } = {},
+  } = useFetchEntityCountSummary(buildEntityCountSummaryPayload(globalFilters))
+
+  const localFilters = useMemo(() => {
+    if (!advancedFilters.length) return globalFilters;
+    const combined = advancedFilters
+      .map((item) => ({
+        ...item,
+        ...advancedFilterOptions.find((i) => i.name === item.key),
+      }))
+      .reduce(
+        (acc, item) => ({
+          ...acc,
+          ...parseFilterExpressions(item, advancedFilterOptions),
+        }),
+        {}
+      );
+    console.log("localfilters", {
+      ...globalFilters,
+      ...combined,
+    });
+    return {
+      ...globalFilters,
+      ...combined,
+    };
+  }, [globalFilters, advancedFilters, advancedFilterOptions]);
+
+  const handleFilterSelection = (filters) => {
+    setAdvancedFilters(filters);
+  };
+
+  const onDateChange = (date, option) => {
+    console.log("in date change", date);
+    let toEndDate = date;
+    if (option.key === "this week" || option.key === "this month") {
+      const start =
+        option.key === "this week"
+          ? startOfWeek(new Date(), { weekStartsOn: 1 })
+          : startOfMonth(new Date());
+      const end =
+        option.key === "this week"
+          ? endOfWeek(new Date(), { weekStartsOn: 1 })
+          : endOfMonth(new Date());
+      toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
+    }
+    if (option.key === "custom") {
+      const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
+      if (date === dateOption.getDateFilterString()) {
+        toEndDate = dateOption.getDateFilterStringTillEnd();
+      }
+    }
+    setSearchParams({
+      ...Object.fromEntries([...searchParams]),
+      Date: date,
+      dateProjectedSpend: toEndDate,
+    });
+  };
+
+  useEffect(() => {
+    if (!!globalFilters) {
+      const {
+        [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+        [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+        [LOOKER_FILTER_KEYS.FILTER_ID]: filterId,
+        Date: date,
+      } = globalFilters;
+      if (date) {
+        const [d1, d2] = date.split(" to ");
+        const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
+        const end = parse(d2?.split(" ")[0], "yyyy-MM-dd", new Date());
+        setSelectedDate([start, end]);
+      } else {
+        setSelectedDate(null);
+      }
+      let doesFilterHaveAdvancedFilters = false
+      if (!!filterId) {
+        const advancedFilters = getAdvancedFiltersFromFilters(filterId, views)
+        if (!!advancedFilters?.length) {
+          doesFilterHaveAdvancedFilters = true
+        }
+      }
+      const prev = prevFilters.current;
+      const shouldClear = (doesFilterHaveAdvancedFilters) ? false : (
+        agencyId !== prev?.agencyId ||
+        clientId !== prev?.clientId ||
+        campaignId !== prev?.campaignId ||
+        jobGroupId !== prev?.jobgroupId
+      )
+      if (shouldClear) {
+        setAdvancedFilters([]);
+      }
+      prevFilters.current = globalFilters;
+    }
+  }, [globalFilters, views, setAdvancedFilters]);
+
+  useEffect(() => {
+    if (viewMoreDb) {
+      toggleDialog(true);
+    }
+  }, [viewMoreDb]);
+
+  useEffect(() => {
+    return () => {
+      setViewMoreDb(null);
+      toggleDialog(false);
+      toggleJobDialog(false);
+      if (window.innerWidth > DEVICE_SIZES_PX.MOBILE) {
+        setJobGroupDetails(null);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!!jobGroupDetails && window.innerWidth > DEVICE_SIZES_PX.MOBILE) {
+      toggleJobDialog(true);
+    } else if (window.innerWidth > DEVICE_SIZES_PX.MOBILE) {
+      toggleJobDialog(false);
+    }
+  }, [jobGroupDetails]);
+
+  useEffect(() => {
+    if (hierarchy) {
+      if (
+        (hierarchy?.length === 1 ||
+          exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
+        hierarchy?.[0]?.clients?.length === 1 &&
+        globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
+        globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
+      ) {
+        Mixpanel.trackEvent("Analytics Screen Opened", {
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchy?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: hierarchy?.[0]?.clients?.[0]?.name,
+        });
+
+        return;
+      } else if (
+        (hierarchy?.length === 1 ||
+          exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
+        globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === ""
+      ) {
+        Mixpanel.trackEvent("Analytics Screen Opened", {
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchy?.[0]?.name,
+        });
+
+        return;
+      } else {
+        Mixpanel.trackEvent("Analytics Screen Opened", {});
+        return;
+      }
+    }
+  }, [
+    hierarchy,
+  ])
+
+  useEffect(() => {
+    const params = Object.fromEntries([...searchParams])
+    const filterId = params[LOOKER_FILTER_KEYS.FILTER_ID]
+    if (!!filterId && !!views?.length) {
+      const advancedFilters = getAdvancedFiltersFromFilters(filterId, views)
+      if (!!advancedFilters?.length) {
+        const parsed = advancedFilters.map(item => toFilterExpression(item, advancedFilterOptions)).filter(Boolean)
+        setAdvancedFilters(parsed)
+      }
+      const hasGlobalFiltersChanged = hasFiltersChangedInSavedFilter(params[LOOKER_FILTER_KEYS.FILTER_ID], views, params)
+      if (hasGlobalFiltersChanged) {
+        setAdvancedFilters([])
+      }
+    }
+  }, [searchParams, views, advancedFilterOptions])
+
+  if (!embedUrl) return null;
+
+  return (
+    <ProgrammaticContainer
+      className="ProgrammaticContainer"
+      isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
+    >
+      {isCurrentDashboardUADashboard && (
+        <EntityCountSummaryData
+          // lookerFilter={globalFilters}
+          entityCountData={entityCountSummary}
+        />
+      )}
+      {isCurrentDashboardUADashboard && (
+        <Subheader
+          name={username}
+          selectedDate={selectedDate}
+          hierarchyData={hierarchy}
+          dashboards={dashboards}
+          viewMode={viewMode}
+          views={views}
+          onDateChange={onDateChange}
+          datePickerDisabled={isDbLoading}
+          advancedFilters={advancedFilters}
+          advancedFilterOptions={advancedFilterOptions}
+        />
+      )}
+      {isCurrentDashboardUADashboard && (
+        <AdvancedFilters
+          filters={advancedFilterOptions}
+          view={HOME_DASHBOARD_VIEW}
+          onChange={handleFilterSelection}
+          value={advancedFilters}
+          hierarchyData={hierarchy}
+          showPublisherFilter={publisherFilter}
+          className="AdvancedFilters_Main"
+          disabled={isDbLoading}
+        />
+      )}
+      <EmbeddedDashboard
+        embedURL={embedUrl}
+        lookerFilter={globalFilters}
+        localWidgetFilters={localFilters}
+        onDbLoad={toggleDbLoad}
+        dashboards={dashboards}
+      />
+      {isDialogOpen && (
+        <Modal onClose={() => toggleDialog(false)}>
+          <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
+            <ViewMore
+              dbDetails={viewMoreDb}
+              dashboards={dashboards}
+              lookerFilter={globalFilters}
+              advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
+            />
+          </Dialog>
+        </Modal>
+      )}
+      {isJobDialogOpen && (
+        <Modal onClose={() => toggleJobDialog(false)}>
+          <Dialog
+            subtitle={`Job group : ${jobGroupDetails?.jobGroupName || ""}`}
+            title="Job level breakdown"
+            onClose={() => toggleJobDialog(false)}
+          >
+            <JobLevelBreakdown
+              jobGroupDetails={jobGroupDetails}
+              advancedFiltersFromParent={advancedFilters}
+              showPublisherFilter={publisherFilter}
+            />
+          </Dialog>
+        </Modal>
+      )}
+    </ProgrammaticContainer>
+  );
+}
+
+export default Programmatic;

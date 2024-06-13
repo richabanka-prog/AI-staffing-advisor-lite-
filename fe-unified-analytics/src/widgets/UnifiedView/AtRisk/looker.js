@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import AtRisk from ".";
-import { AT_RISK_CONFIG } from "../../../constants/configs/UnifiedView/AtRisk";
+import { AT_RISK_CONFIG } from "../../../configs/UnifiedView/AtRisk";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";

@@ -25,8 +25,8 @@ import {
 import { parseGroupData, filterSourceWiseData } from "./helpers";
 import FilterGroup from "./FilterGroup";
 import Mixpanel from "../../../services/MixPanel";
-import { HIRING_FUNNEL_CONFIG_HOME } from "../../../constants/configs/Programmatic/HiringFunnel";
-import { SOURCE_WISE_CONFIG_HOME } from "../../../constants/configs/Programmatic/SourceWise";
+import { HIRING_FUNNEL_CONFIG_HOME } from "../../../configs/Programmatic/HiringFunnel";
+import { SOURCE_WISE_CONFIG_HOME } from "../../../configs/Programmatic/SourceWise";
 
 const FilterWidget = ({
   data,
