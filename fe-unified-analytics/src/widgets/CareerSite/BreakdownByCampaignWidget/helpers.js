@@ -1,5 +1,4 @@
-const ALL_CAMPAIGNS = { display: "All campaigns", key: "-NULL" }
-
+export const ALL_CAMPAIGNS = { display: "All campaigns", key: "-NULL" }
 
 export const parseCampaigns = (campaignStr) => {
   try {

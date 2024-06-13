@@ -24,7 +24,8 @@ import {
   parseTrafficData,
   parseSpendAndImpactData,
   parseTopSourcesData,
-  parseCampaigns
+  parseCampaigns,
+  ALL_CAMPAIGNS
 } from './helpers';
 import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
 import { getDropdownOptionsStyles } from '../../../utils/helpers';
@@ -75,7 +76,7 @@ const BreakdownByCampaignWidget = ({
 
   useEffect(() => {
     if (!!campaigns?.length) {
-      const filterId = filters?.campaign || ""
+      const filterId = filters?.campaign || ALL_CAMPAIGNS.key
       setCampaignFilter(campaigns.find((item) => item.key === filterId));
     }
   }, [campaigns, filters]);
