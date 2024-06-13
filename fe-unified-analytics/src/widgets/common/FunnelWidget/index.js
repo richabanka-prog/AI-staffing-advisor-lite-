@@ -24,6 +24,7 @@ import Chart from "../../../components/common/Chart";
 import Dropdown from "../../../components/common/Dropdown";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
+import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
 const STATS_TITLE_STYLE = {
   overflow: "hidden",
@@ -39,7 +40,6 @@ const FunnelWidget = ({
   filters,
   uiConfig,
   onTriggerLocalFilter,
-  onTrackMixPanelEvent
 }) => {
   const [options, setOptions] = useState([])
   const [selection, setSelection] = useState(null)

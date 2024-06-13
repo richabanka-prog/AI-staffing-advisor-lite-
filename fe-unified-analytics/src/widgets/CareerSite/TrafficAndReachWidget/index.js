@@ -23,6 +23,7 @@ import Tab from "../../../components/common/Tab";
 import { constructChart, getStats } from "./helpers";
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
+import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
 const TAB_OPTIONS = [{ name: "Traffic and Reach" }, { name: "Chart" }];
 
@@ -32,7 +33,6 @@ const TrafficAndReachWidget = ({
   filters,
   uiConfig,
   onTriggerLocalFilter,
-  onTrackMixPanelEvent
 }) => {
   const [selection, setSelection] = useState(null);
   const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS?.[0].name)

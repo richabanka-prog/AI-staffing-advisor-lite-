@@ -14,6 +14,7 @@ import PerformanceFilters from "./PerformanceFilters";
 
 import { getColumns } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
+import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
 const SimpleTableWidget = ({
   config,
@@ -21,7 +22,6 @@ const SimpleTableWidget = ({
   filters,
   uiConfig,
   onTriggerLocalFilter,
-  onTrackMixPanelEvent
 }) => {
   const [sortSelection, setSortSelection] = useState(null);
   const [page, setPage] = useState(1)

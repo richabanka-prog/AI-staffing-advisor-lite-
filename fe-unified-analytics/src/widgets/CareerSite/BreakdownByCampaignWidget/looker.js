@@ -101,7 +101,6 @@ looker.plugins.visualizations.add({
           onTriggerLocalFilter={(option) => {
             onTriggerLocalFilter.call(this, option)
           }}
-          onTrackMixPanelEvent={onTrackMixPanelEvent}
         />
       </div>,
       this._textElement

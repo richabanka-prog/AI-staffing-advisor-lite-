@@ -20,6 +20,7 @@ import Dropdown from "../../../components/common/Dropdown";
 import { constructChartDataAndLegends, parseData } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
+import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
 const PieChartWithLegendsWidget = ({
   config,
@@ -27,7 +28,6 @@ const PieChartWithLegendsWidget = ({
   uiConfig,
   filters,
   onTriggerLocalFilter,
-  onTrackMixPanelEvent
 }) => {
   const [selection, setSelection] = useState(null);
 

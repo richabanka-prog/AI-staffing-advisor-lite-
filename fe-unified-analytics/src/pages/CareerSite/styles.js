@@ -39,6 +39,7 @@ export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  overflow-x: hidden;
 `
 export const EmptyContainer = styled.div`
   min-height: 70vh;
