@@ -18,9 +18,9 @@ export const Header = styled.div`
 `
 export const Title = styled.h3`
   color: #6B7280;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  text-transform: uppercase;
+  text-transform: capitalize;
   letter-spacing: 1px;
   padding: 0.4rem 0.8rem;
 `

@@ -3,16 +3,27 @@ import styled from "styled-components";
 export const SpendAndImpactWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   gap: 1.5rem;
   padding: 1.5rem;
   background: #FFFFFF;
   flex: 1;
+  height: 100%;
 `
 export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
+`
+export const InfoContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`
+export const InfoText = styled.p`
+  color: #6B7280;
+  font-size: 0.8rem;
+  font-weight: 500;
 `
 export const ContentContainer = styled.div`
   display: flex;

@@ -3,8 +3,6 @@ import React, { useState, useEffect } from 'react';
 import {
   BreakdownByCampaignWidgetContainer,
   Header,
-  InfoContainer,
-  InfoText,
   TitleContainer,
   ContentContainer,
   EmptyContainer
@@ -29,8 +27,6 @@ import {
 } from './helpers';
 import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
 import { getDropdownOptionsStyles } from '../../../utils/helpers';
-
-const INFO_TEXT = "These are lifetime metrics and will not be impacted by date selected in the page"
 
 const TAB_OPTIONS = [{ name: "Traffic" }, { name: "Spend & Impact" }, { name: "Top Sources(by conversion)" }];
 
@@ -110,10 +106,6 @@ const BreakdownByCampaignWidget = ({
             )
           }
         </TitleContainer>
-        <InfoContainer screenWidth={uiConfig?.width}>
-          <Icon name="info" alt="info" />
-          <InfoText>{INFO_TEXT}</InfoText>
-        </InfoContainer>
       </Header>
       {
         !!data?.length && (

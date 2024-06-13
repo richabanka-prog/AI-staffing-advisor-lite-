@@ -114,63 +114,6 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
       "value": "$"
     },
     "career_site_events.utm_source": {
-      "value": "QR"
-    },
-    "career_site_events.visitors_by_campaign": {
-      "value": 2,
-      "filterable_value": "2.0"
-    },
-    "engagement_conversion_events.completed_applications": {
-      "value": 3,
-      "filterable_value": "3.0"
-    },
-    "engagement_conversion_events.hires_impacted": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "employer_branding_budget.total_value": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "career_site_events.total_event_count": {
-      "value": 3
-    },
-    "conversion_impact.total_completed_hires": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "conversion_impact.completed_hires": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "conversion_impact.total_completed_applications": {
-      "value": 3,
-      "filterable_value": "3.0"
-    },
-    "conversion_impact.completed_applications": {
-      "value": 3,
-      "filterable_value": "3.0"
-    },
-    "application_impact_percent": {
-      "rendered": "100%",
-      "value": 1
-    },
-    "hire_impact_percent": {
-      "rendered": "",
-      "value": null
-    }
-  },
-  {
-    "career_site_events.prev_current": {
-      "value": "Current"
-    },
-    "career_site_events.event_date": {
-      "value": "2024-05-31"
-    },
-    "employer_branding_budget.currency": {
-      "value": "$"
-    },
-    "career_site_events.utm_source": {
       "value": "Others"
     },
     "career_site_events.visitors_by_campaign": {
@@ -207,6 +150,63 @@ export const BREAKDOWN_BY_CAMPAIGN_DATA = [
     "conversion_impact.completed_applications": {
       "value": 441,
       "filterable_value": "441.0"
+    },
+    "application_impact_percent": {
+      "rendered": "100%",
+      "value": 1
+    },
+    "hire_impact_percent": {
+      "rendered": "",
+      "value": null
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
+      "value": "2024-05-31"
+    },
+    "employer_branding_budget.currency": {
+      "value": "$"
+    },
+    "career_site_events.utm_source": {
+      "value": "QR"
+    },
+    "career_site_events.visitors_by_campaign": {
+      "value": 2,
+      "filterable_value": "2.0"
+    },
+    "engagement_conversion_events.completed_applications": {
+      "value": 3,
+      "filterable_value": "3.0"
+    },
+    "engagement_conversion_events.hires_impacted": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "employer_branding_budget.total_value": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "career_site_events.total_event_count": {
+      "value": 3
+    },
+    "conversion_impact.total_completed_hires": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "conversion_impact.completed_hires": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "conversion_impact.total_completed_applications": {
+      "value": 3,
+      "filterable_value": "3.0"
+    },
+    "conversion_impact.completed_applications": {
+      "value": 3,
+      "filterable_value": "3.0"
     },
     "application_impact_percent": {
       "rendered": "100%",
