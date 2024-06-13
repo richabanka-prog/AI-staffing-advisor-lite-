@@ -47,11 +47,11 @@ const getDiffIcon = (item, dataToParse, config) => {
 };
 
 export const parseData = (data, config) => {
-  if (!data || data?.length === 0) {
+  if (!data || data?.length === 0 || !config) {
     return null;
   }
   const dataToParse = data.at(-1);
-  return config.labelMap.map((item) => ({
+  return config?.labelMap.map((item) => ({
     label: item.name,
     value:
       typeof dataToParse?.[item.descriptionTargetKey]?.[

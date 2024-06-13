@@ -42,19 +42,21 @@ const StatsCard = ({
                 </LabelContainer>
               )}
             </ValueLabelContainer>
-            <Description screenWidth={screenWidth}>
-              {diffIcon && (
-                <Icon
-                  name={diffIcon}
-                  alt={diffIcon}
-                  style={{
-                    marginRight: "0.25rem",
-                  }}
-                />
-              )}
-              {"  "}
-              {description}
-            </Description>
+            {!!description && (
+              <Description screenWidth={screenWidth}>
+                {diffIcon && (
+                  <Icon
+                    name={diffIcon}
+                    alt={diffIcon}
+                    style={{
+                      marginRight: "0.25rem",
+                    }}
+                  />
+                )}
+                {"  "}
+                {description}
+              </Description>
+            )}
           </>
         ) : (
           <EmptyText

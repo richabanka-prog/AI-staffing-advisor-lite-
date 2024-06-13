@@ -14,7 +14,7 @@ export const StatsContainer = styled.div`
   display: flex;
   flex-direction: ${(props) =>
     props.orientation === "horizontal" ? "row" : "column"};
-  gap: 1rem;
+  gap: ${(props) => (props.isDescriptionRequired ? "1rem" : "2rem")};
   align-items: center;
   justify-content: space-between;
   flex: 1;

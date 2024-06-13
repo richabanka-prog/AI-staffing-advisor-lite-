@@ -20,13 +20,20 @@ const StatListWithIconWidget = ({ data, config, uiConfig }) => {
 
   const orientation = config?.orientation || "horizontal";
 
+  const isDescriptionRequired = Boolean(
+    config?.dataConfig?.[0]?.descriptionTargetKey
+  );
+
   return (
     <StatListWithIconWidgetContainer>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
       {!!breakdownData?.length && (
-        <StatsContainer orientation={orientation}>
+        <StatsContainer
+          orientation={orientation}
+          isDescriptionRequired={isDescriptionRequired}
+        >
           {breakdownData.map((item, index) => (
             <StatsCard
               icon={item.icon}

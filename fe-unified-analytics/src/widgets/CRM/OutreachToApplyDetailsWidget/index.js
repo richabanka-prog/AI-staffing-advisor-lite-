@@ -153,7 +153,7 @@ const OutreachToApplyDetailsWidget = ({
           />
         )}
       </Header>
-      {!!data?.length ? (
+      {!!data?.length && !!config ? (
         <ContentContainer>
           <LabelWithValueContainer>
             <ContentTitleText>Campaigns :</ContentTitleText>
