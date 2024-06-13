@@ -41,12 +41,12 @@ const MultiSelectDropdown = ({
   isLastChangedFilter = false,
   isMultiple = false,
   submitButton = false,
-  displayFormatter = (value) => value[valueKey],
+  displayFormatter = (value) => value?.[valueKey],
   isDisabled = false,
   dropdownButtonStyle = {},
   dropdownMenuStyle = {},
   activeDropdown = false,
-  displayFormatterHtml = (value) => value[valueKey],
+  displayFormatterHtml = (value) => value?.[valueKey],
   style = {}
 }) => {
   const initialSelectedOptionIdList = selected.split(",");
