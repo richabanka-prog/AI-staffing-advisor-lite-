@@ -1,7 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import OutreachToApplyDetailsWidget from ".";
-import { OUTREACH_TO_APPLY_DETAILS_CONFIG } from "../../../constants/configs/CRM/OutreachToApplyDetails";
+import { OUTREACH_TO_APPLY_CONFIG } from "../../../configs/CRM/OutreachToApply";
+import { onTriggerLocalFilter } from "../../../helpers/eventHandler";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
@@ -17,7 +18,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(OUTREACH_TO_APPLY_DETAILS_CONFIG),
+      default: JSON.stringify(OUTREACH_TO_APPLY_CONFIG),
     },
   },
   // Set up the initial state of the visualization
@@ -38,7 +39,7 @@ looker.plugins.visualizations.add({
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <OutreachToApplyDetailsWidget config={OUTREACH_TO_APPLY_DETAILS_CONFIG} />,
+      <OutreachToApplyDetailsWidget config={OUTREACH_TO_APPLY_CONFIG} />,
       this._textElement
     );
   },
@@ -61,29 +62,43 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.log("data outreact to apply details widget >>>>>>", data);
+    console.log("data outreach to apply details widget >>>>>>", data);
 
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log("configs outreact to apply details widget", configs);
+    console.log("configs outreach to apply details widget", configs);
 
-    console.log("queryResponse outreact to apply details widget", queryResponse);
+    console.log("queryResponse outreach to apply details widget", queryResponse);
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in outreact to apply details widget", uiConfig);
+    console.log("uiConfig in outreach to apply details widget", uiConfig);
+
+    const targetKeys = configs?.filterTargets || []
+    console.log("filter targets in performance metrics", targetKeys)
+
+    const filters = {}
+    targetKeys.forEach((item) => {
+      filters[item.name] = queryResponse.applied_filters[item.target]?.[item.value]
+    })
+
+    console.log("filters in outreach to apply details widget", filters)
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: "100%" }}>
+      <div style={{ width: "100%", height: "100vh" }}>
         <FontStyles />
         <GlobalStyle />
         <OutreachToApplyDetailsWidget
           data={data}
           config={configs}
           uiConfig={uiConfig}
+          filters={filters}
+          onTriggerLocalFilter={(option) => {
+            onTriggerLocalFilter.call(this, option)
+          }}
         />
       </div>,
       this._textElement

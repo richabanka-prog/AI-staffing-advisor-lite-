@@ -4,10 +4,12 @@ import {
   StatListWithIconWidgetContainer,
   Header,
   StatsContainer,
+  EmptyContainer,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import StatsCard from "../../../components/common/StatsCard";
+import EmptyText from "../../../components/common/EmptyText";
 
 import { parseData } from "./helpers";
 
@@ -18,23 +20,39 @@ const StatListWithIconWidget = ({ data, config, uiConfig }) => {
 
   const orientation = config?.orientation || "horizontal";
 
+  const isDescriptionRequired = Boolean(
+    config?.dataConfig?.[0]?.descriptionTargetKey
+  );
+
   return (
     <StatListWithIconWidgetContainer>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      <StatsContainer orientation={orientation}>
-        {!!breakdownData?.length &&
-          breakdownData.map((item, index) => (
+      {!!breakdownData?.length && (
+        <StatsContainer
+          orientation={orientation}
+          isDescriptionRequired={isDescriptionRequired}
+        >
+          {breakdownData.map((item, index) => (
             <StatsCard
               icon={item.icon}
               title={item.title}
               value={item.value}
               description={item.description}
               key={index}
+              diffIcon={item.diffIcon || null}
+              iconHeight={config?.iconHeight}
+              iconWidth={config?.iconWidth}
             />
           ))}
-      </StatsContainer>
+        </StatsContainer>
+      )}
+      {!breakdownData?.length && (
+        <EmptyContainer>
+          <EmptyText text="No data available" />
+        </EmptyContainer>
+      )}
     </StatListWithIconWidgetContainer>
   );
 };

@@ -6,6 +6,9 @@ export const NavbarFilterContainer = styled.div`
   align-items: center;
   gap: 0.8rem;
   position: relative;
+  background-color: #202E49;
+  height: 100%;
+  padding: ${props => props.isVisible ? "0 1rem" : "0"};
 
   @media screen and ${devices.mobile} {
     .Navbar__dropdown {
@@ -23,6 +26,8 @@ export const NavbarTextContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
+  height: 100%;
+  justify-content: center;
 `
 
 export const SelectionText = styled.p`
