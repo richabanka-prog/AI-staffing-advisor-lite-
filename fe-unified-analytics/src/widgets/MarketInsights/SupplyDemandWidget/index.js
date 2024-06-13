@@ -11,12 +11,12 @@ import {
 
 import Chart from "../../../components/common/Chart";
 import Title from "../../../components/common/Title";
-
-import Stat from "./Stat";
-import { constructChartOptions } from "./helpers";
+import Tab from "../../../components/common/Tab";
 import EmptyText from "../../../components/common/EmptyText";
+import Stat from "./Stat";
+
+import { constructChartOptions } from "./helpers";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
-import TabWithoutLink from "../../../components/common/TabWithoutLink";
 
 const TAB_OPTIONS = [{ name: "Supply & Demand" }, { name: "Chart" }];
 
@@ -48,7 +48,7 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
     const change =
       ((currentMonthValue - previousMonthValue) / previousMonthValue) * 100;
 
-    const percentage = change.toFixed(2);
+    const percentage = Math.abs(change).toFixed(2);
 
     if (change === 0) {
       return `No change from last month`;
@@ -81,7 +81,7 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
         {config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
       {tabViewRequired && !!data?.length && (
-        <TabWithoutLink
+        <Tab
           options={TAB_OPTIONS}
           displayKey="name"
           selected={selectedTab}
@@ -126,6 +126,10 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
                     type="checkbox"
                     onChange={(e) => {
                       toggleRatio(e.target.checked);
+                      Mixpanel.trackEvent("Market Insights Widget Action", {
+                        Action: e.target.checked ? "Selected" : "Unselected",
+                        
+                      });
                     }}
                   />
                   Plot Supply/Demand ratio
