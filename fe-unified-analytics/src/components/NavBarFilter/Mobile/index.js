@@ -46,7 +46,6 @@ const VIEW_TABS = [
 ]
 
 const NavbarFilterMobile = ({
-  // hierarchyData,
   isOpen,
   currentEntity,
   filtersMetadata,
@@ -57,7 +56,6 @@ const NavbarFilterMobile = ({
   onSearchTextChange,
   onSubmitAndCancel,
   searchResults = [],
-  // views = [],
   loadingStates,
   onFilterChange
 }) => {
@@ -143,7 +141,6 @@ const NavbarFilterMobile = ({
                 (!!searchResults?.length && !!searchValue && !loadingStates?.get) && (
                   <ViewSelection
                     views={searchResults}
-                    // hierarchyData={hierarchyData}
                     loadingStates={loadingStates}
                     onOptionChange={onFilterChange}
                   />
@@ -164,8 +161,8 @@ const NavbarFilterMobile = ({
                         <BreadCrumbText>{breadCrumbText}</BreadCrumbText>
                       </BreadCrumbContainer>
                       <EntityTextContainer>
-                        {filtersMetadata?.[currentEntity].title || ""} (
-                        {filtersMetadata?.[currentEntity].count || ""})
+                        {filtersMetadata?.[currentEntity]?.title || ""} (
+                        {filtersMetadata?.[currentEntity]?.count || ""})
                       </EntityTextContainer>
                       <DropdownOptionListContainer>
                         {entityDropdownOptions?.map((dropdownOption) => (

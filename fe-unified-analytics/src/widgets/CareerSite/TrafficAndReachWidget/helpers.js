@@ -31,6 +31,7 @@ const getPreviousData = (data, config) => {
 
 const getDesciptionFields = (current, previous) => {
   const diffPercent = ((current - previous) / previous) * 100
+  if (previous === 0) return "No data available"
   if (diffPercent === 0) {
     return {
       text: "No change from previous period"
@@ -58,8 +59,6 @@ export const getStats = (data, config, selection) => {
     .reduce((acc, item) => {
       return acc += parseInt(item?.[config.plotTargetKey]?.[config.plotValueKey] || 0)
     }, 0)
-
-  console.log({ totalCurrentStat, totalPreviousStat })
 
   return {
     title,
