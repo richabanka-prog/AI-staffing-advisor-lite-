@@ -4,6 +4,7 @@ import GeographicDistributionWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
+import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -89,6 +90,7 @@ looker.plugins.visualizations.add({
           config={configs}
           uiConfig={uiConfig}
           filters={filters}
+          onTrackMixPanelEvent={onTrackMixPanelEvent}
         />
       </div>,
       this._textElement

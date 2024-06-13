@@ -18,7 +18,7 @@ import EmptyText from "../../../components/common/EmptyText";
 import Dropdown from "../../../components/common/Dropdown";
 
 import { constructChartDataAndLegends, parseData } from "./helpers";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
 
 const PieChartWithLegendsWidget = ({
@@ -27,21 +27,12 @@ const PieChartWithLegendsWidget = ({
   uiConfig,
   filters,
   onTriggerLocalFilter,
+  onTrackMixPanelEvent
 }) => {
   const [selection, setSelection] = useState(null);
 
   const parsedData = parseData(data, config, selection);
   const isEmptyData = parsedData?.every((item) => !item.value);
-
-  const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-    left: 0,
-    right: "auto",
-    maxHeight: "50vh",
-    ...(uiConfig &&
-      uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-      width: "100%",
-    }),
-  };
 
   const chartOptions = useMemo(() => {
     return constructChartDataAndLegends(parsedData, uiConfig);
@@ -54,6 +45,14 @@ const PieChartWithLegendsWidget = ({
         field: config?.pieChartUpdateFilter,
         value: updatedDropdownValue?.[config.optionIdKey || "name"],
       });
+      onTrackMixPanelEvent(
+        "Pie chart Option Selected",
+        {
+          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+          "Screen name": "Career site",
+          "Option Selected": updatedDropdownValue?.[config.optionIdKey || "name"]
+        }
+      );
     }
   };
 

@@ -19,8 +19,10 @@ import Subheader from '../../components/Subheader';
 import EmbeddedDashboard from '../../components/EmbeddedDashboard';
 import Loader from '../../components/common/Loader';
 
+
 import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
 import { formatDate } from '../../utils/dateHelpers';
+import Mixpanel from "../../services/MixPanel";
 
 import HorizontalBreakupWidget from '../../widgets/common/HorizontalBreakupWidget';
 import StatListWithIconWidget from '../../widgets/common/StatListWithIconWidget';
@@ -137,6 +139,10 @@ const CareerSite = ({
     }
   }, [globalFilters]);
 
+  useEffect(() => {
+    Mixpanel.trackEvent("CRM Analytics Opened", {});
+  }, []);
+
   return (
     <CareerSiteContainer>
       <Subheader
@@ -163,6 +169,7 @@ const CareerSite = ({
             <PieChartWithLegendsWidget
               data={VISITORS_COMING_FROM_DATA}
               config={VISITORS_COMING_FROM_CONFIG}
+              uiConfig={{ width: 1189 }}
             />
           </div>
           <div style={{ flex: 1 }}>
@@ -174,11 +181,14 @@ const CareerSite = ({
         </div>
         <div style={{ display: "flex", gap: "1rem", height: "38vh" }}>
           <TrafficAndReachWidget
-            data={[]}
+            data={TRAFFIC_AND_REACH_DATA}
             config={TRAFFIC_AND_REACH_CONFIG}
             filters={{
-              visitors: "returning^_users",
+              "visitors": "unique^_visitors"
             }}
+          // uiConfig={{
+          //   "width": 462
+          // }}
           />
         </div>
         <div style={{ display: "flex", gap: "1rem", height: "40vh" }}>
@@ -186,18 +196,27 @@ const CareerSite = ({
             <PieChartWithLegendsWidget
               data={VISITORS_BY_DATA}
               config={VISITORS_BY_CONFIG}
+              uiConfig={{
+                "width": 462
+              }}
             />
           </div>
           <div style={{ flex: 1 }}>
             <TimeDistributionWidget
-              data={[]}
+              data={TIME_DISTRIBUTION_DATA}
               config={TIME_DISTRIBUTION_CONFIG}
+              uiConfig={{
+                "width": 462
+              }}
             />
           </div>
           <div style={{ flex: 1 }}>
             <GeographicDistributionWidget
-              data={[]}
+              data={GEOGRAPHIC_DISTRIBUTION_DATA}
               config={GEOGRAPHIC_DISTRIBUTION_CONFIG}
+              uiConfig={{
+                "width": 462
+              }}
             />
           </div>
         </div>
@@ -210,8 +229,11 @@ const CareerSite = ({
           </div>
           <div style={{ flex: 5 }}>
             <ColumnChartWidget
-              data={[]}
+              data={ENGAGEMENT_METRICS_DATA}
               config={ENGAGEMENT_METRICS_CONFIG}
+              uiConfig={{
+                "width": 462
+              }}
             />
           </div>
         </div>
@@ -227,21 +249,27 @@ const CareerSite = ({
               data={CONVERSION_FUNNEL_DATA}
               config={CONVERSION_FUNNEL_CONFIG}
               filters={{
-                sources: JSON.stringify(sources),
-                source: "Others"
+                "options": "[{\"career_site_events.utm_source\":\"Others\"},{\"career_site_events.utm_source\":\"QR\"}]",
+                "selection": "-NULL"
               }}
+            // uiConfig={{
+            //   "width": 462
+            // }}
             />
           </div>
         </div>
-        <div style={{ display: "flex", gap: "1rem", height: "50vh" }}>
+        <div style={{ display: "flex", gap: "1rem", height: "50vh", width: "90vw" }}>
           <BreakdownByCampaignWidget
             config={BREAKDOWN_BY_CAMPAIGN_CONFIG}
-            data={[]}
+            data={BREAKDOWN_BY_CAMPAIGN_DATA}
             filters={{
-              visitors: "new^_users",
-              campaigns: JSON.stringify(campaigns),
-              campaign: "test-campaign"
+              "campaign": "",
+              "visitors": "unique^_visitors",
+              "campaigns": "[{\"career_site_events.utm_campaign\":\"test-campaign\"}]"
             }}
+          // uiConfig={{
+          //   "width": 462
+          // }}
           />
         </div>
         <div style={{ paddingBottom: "3rem", height: "50vh" }}>
@@ -250,6 +278,9 @@ const CareerSite = ({
             config={PAGE_WISE_METRICS_CONFIG}
             filters={{
               "sort": "High visitors"
+            }}
+            uiConfig={{
+              "width": 462
             }}
           />
         </div> */}

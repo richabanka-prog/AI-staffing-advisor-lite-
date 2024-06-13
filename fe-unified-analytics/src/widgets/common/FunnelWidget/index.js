@@ -22,7 +22,7 @@ import Title from "../../../components/common/Title";
 import EmptyText from "../../../components/common/EmptyText";
 import Chart from "../../../components/common/Chart";
 import Dropdown from "../../../components/common/Dropdown";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
 
 const STATS_TITLE_STYLE = {
@@ -38,7 +38,8 @@ const FunnelWidget = ({
   config,
   filters,
   uiConfig,
-  onTriggerLocalFilter
+  onTriggerLocalFilter,
+  onTrackMixPanelEvent
 }) => {
   const [options, setOptions] = useState([])
   const [selection, setSelection] = useState(null)
@@ -69,6 +70,14 @@ const FunnelWidget = ({
         field: config?.filterUpdateKey,
         value: option[config.optionIdKey],
       });
+      onTrackMixPanelEvent(
+        "Funnel chart Option Selected",
+        {
+          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+          "Screen name": "Career site",
+          "Option Selected": option?.[config?.optionValueKey || "name"]
+        }
+      );
     }
   }
 

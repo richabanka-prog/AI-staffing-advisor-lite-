@@ -13,6 +13,7 @@ import Pagination from "../../../components/common/Pagination";
 import PerformanceFilters from "./PerformanceFilters";
 
 import { getColumns } from "./helpers";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 
 const SimpleTableWidget = ({
   config,
@@ -20,6 +21,7 @@ const SimpleTableWidget = ({
   filters,
   uiConfig,
   onTriggerLocalFilter,
+  onTrackMixPanelEvent
 }) => {
   const [sortSelection, setSortSelection] = useState(null);
   const [page, setPage] = useState(1)
@@ -35,6 +37,14 @@ const SimpleTableWidget = ({
         field: config?.sortFilterKey,
         value: option?.key,
       });
+      onTrackMixPanelEvent(
+        "Table widget sort Option Selected",
+        {
+          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+          "Screen name": "Career site",
+          "Option Selected": option.key
+        }
+      );
     }
   };
 

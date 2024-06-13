@@ -4,6 +4,7 @@ import TimeDistributionWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
+import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -78,6 +79,7 @@ looker.plugins.visualizations.add({
           data={data}
           config={configs}
           uiConfig={uiConfig}
+          onTrackMixPanelEvent={onTrackMixPanelEvent}
         />
       </div>,
       this._textElement

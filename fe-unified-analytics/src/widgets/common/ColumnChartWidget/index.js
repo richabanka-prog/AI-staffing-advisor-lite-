@@ -13,19 +13,32 @@ import EmptyText from '../../../components/common/EmptyText';
 import Dropdown from '../../../components/common/Dropdown';
 
 import { constructChartOptions } from './helpers';
-import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
+import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
 import { getDropdownOptionsStyles } from '../../../utils/helpers';
 
 const ColumnChartWidget = ({
   config,
   data,
-  uiConfig
+  uiConfig,
+  onTrackMixPanelEvent
 }) => {
   const [selection, setSelection] = useState(null)
 
   const chartOptions = useMemo(() => {
     return constructChartOptions({ data, config, filter: selection, uiConfig })
   }, [data, config, selection, uiConfig])
+
+  const handleFilterChange = (option) => {
+    setSelection(option)
+    onTrackMixPanelEvent(
+      "Column chart Option Selected",
+      {
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+        "Screen name": "Career site",
+        "Option Selected": option?.display
+      }
+    );
+  }
 
   useEffect(() => {
     if (!!config?.options?.length) {
@@ -46,7 +59,7 @@ const ColumnChartWidget = ({
               idKey="display"
               valueKey="display"
               selected={selection}
-              onChange={setSelection}
+              onChange={handleFilterChange}
               {...getDropdownOptionsStyles(uiConfig)}
             />
           )

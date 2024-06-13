@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import PiechartWithLegendsWidget from ".";
-import { onTriggerLocalFilter } from "../../../helpers/eventHandler";
+import { onTrackMixPanelEvent, onTriggerLocalFilter } from "../../../helpers/eventHandler";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
@@ -102,6 +102,7 @@ looker.plugins.visualizations.add({
           onTriggerLocalFilter={(option) => {
             onTriggerLocalFilter.call(this, option);
           }}
+          onTrackMixPanelEvent={onTrackMixPanelEvent}
         />
       </div>,
       this._textElement

@@ -25,7 +25,7 @@ import {
   parseCampaigns,
   ALL_CAMPAIGNS
 } from './helpers';
-import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
+import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
 import { getDropdownOptionsStyles } from '../../../utils/helpers';
 
 const TAB_OPTIONS = [{ name: "Traffic" }, { name: "Spend & Impact" }, { name: "Top Sources(by conversion)" }];
@@ -35,7 +35,8 @@ const BreakdownByCampaignWidget = ({
   config,
   filters,
   uiConfig,
-  onTriggerLocalFilter
+  onTriggerLocalFilter,
+  onTrackMixPanelEvent
 }) => {
   const [campaignFilter, setCampaignFilter] = useState(null)
   const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS[0].name)
@@ -52,6 +53,14 @@ const BreakdownByCampaignWidget = ({
         field: config?.campaignUpdateFilterKey,
         value: option.key,
       });
+      onTrackMixPanelEvent(
+        "Breakdown by campaign(campaign) Option Selected",
+        {
+          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+          "Screen name": "Career site",
+          "Option Selected": option.display
+        }
+      );
     }
   }
 
@@ -61,6 +70,14 @@ const BreakdownByCampaignWidget = ({
         field: config.visitorsUpdateFilterKey,
         value: option.key,
       });
+      onTrackMixPanelEvent(
+        "Breakdown by campaign(visitors) Option Selected",
+        {
+          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+          "Screen name": "Career site",
+          "Option Selected": option.display
+        }
+      );
     }
   }
 
