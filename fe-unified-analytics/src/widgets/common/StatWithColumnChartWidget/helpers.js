@@ -17,7 +17,12 @@ const formatDate = (timestamp) => {
 };
 
 const getDesciptionFields = (data, config) => {
-  const diffValue = parseFloat(data?.[config?.diffTargetKey]?.[config?.diffValueKey]).toFixed(2)
+  const diffValue = parseFloat(data?.[config?.diffTargetKey]?.[config?.diffValueKey])
+  if (diffValue === Infinity) {
+    return {
+      text: "No data available"
+    }
+  }
   if (diffValue === 0) {
     return {
       text: "No change from previous period"
@@ -26,7 +31,7 @@ const getDesciptionFields = (data, config) => {
     const img = diffValue >= 0 ? "greenUp" : "redDown"
     return {
       icon: img,
-      text: `${Math.abs(diffValue)}% from previous period`
+      text: `${Math.abs(diffValue.toFixed(2))}% from previous period`
     }
   }
 }
@@ -60,7 +65,7 @@ export const constructChart = (data, config, uiConfig) => {
       type: "column",
       panning: true,
       panKey: "shift",
-      zoomType: "x",
+      zoomType: "x"
     },
     credits: {
       enabled: false,
@@ -85,6 +90,8 @@ export const constructChart = (data, config, uiConfig) => {
       {
         type: "datetime",
         tickLength: 0.8,
+        minPadding: 0.05,
+        maxPadding: 0.05,
         labels: {
           formatter: function () {
             const d = new Date(this.value);

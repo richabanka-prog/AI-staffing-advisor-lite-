@@ -7,11 +7,11 @@ export const getScoreBreakup = (data, config) => {
 
   const scoreBreakup = Array(4).fill("");
 
-  const score = Number(
+  const score = parseInt(
     dataToParse?.[config.scoreTargetKey]?.[
     config.scoreValueKey
     ]
-  ).toPrecision(2);
+  );
 
   const scoreIndex = config.scoreMap.findIndex(
     (s) => s >= score

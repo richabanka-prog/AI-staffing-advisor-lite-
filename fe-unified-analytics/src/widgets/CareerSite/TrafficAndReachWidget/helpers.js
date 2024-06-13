@@ -31,7 +31,11 @@ const getPreviousData = (data, config) => {
 
 const getDesciptionFields = (current, previous) => {
   const diffPercent = ((current - previous) / previous) * 100
-  if (previous === 0) return "No data available"
+  if (previous === 0) {
+    return {
+      text: "No data available"
+    }
+  }
   if (diffPercent === 0) {
     return {
       text: "No change from previous period"

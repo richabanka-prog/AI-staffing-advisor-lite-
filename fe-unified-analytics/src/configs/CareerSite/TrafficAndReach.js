@@ -43,172 +43,28 @@ export const TRAFFIC_AND_REACH_DATA = [
       "value": "Current"
     },
     "career_site_events.event_date": {
-      "value": "2024-06-12"
-    },
-    "career_site_events.visitors": {
-      "value": 13,
-      "filterable_value": "13.0"
-    }
-  },
-  {
-    "career_site_events.prev_current": {
-      "value": "Current"
-    },
-    "career_site_events.event_date": {
-      "value": "2024-06-11"
-    },
-    "career_site_events.visitors": {
-      "value": 100,
-      "filterable_value": "100.0"
-    }
-  },
-  {
-    "career_site_events.prev_current": {
-      "value": "Current"
-    },
-    "career_site_events.event_date": {
-      "value": "2024-06-10"
-    },
-    "career_site_events.visitors": {
-      "value": 132,
-      "filterable_value": "132.0"
-    }
-  },
-  {
-    "career_site_events.prev_current": {
-      "value": "Current"
-    },
-    "career_site_events.event_date": {
-      "value": "2024-06-09"
-    },
-    "career_site_events.visitors": {
-      "value": 6,
-      "filterable_value": "6.0"
-    }
-  },
-  {
-    "career_site_events.prev_current": {
-      "value": "Current"
-    },
-    "career_site_events.event_date": {
-      "value": "2024-06-08"
-    },
-    "career_site_events.visitors": {
-      "value": 25,
-      "filterable_value": "25.0"
-    }
-  },
-  {
-    "career_site_events.prev_current": {
-      "value": "Current"
-    },
-    "career_site_events.event_date": {
-      "value": "2024-06-07"
-    },
-    "career_site_events.visitors": {
-      "value": 66,
-      "filterable_value": "66.0"
-    }
-  },
-  {
-    "career_site_events.prev_current": {
-      "value": "Current"
-    },
-    "career_site_events.event_date": {
-      "value": "2024-06-06"
-    },
-    "career_site_events.visitors": {
-      "value": 63,
-      "filterable_value": "63.0"
-    }
-  },
-  {
-    "career_site_events.prev_current": {
-      "value": "Current"
-    },
-    "career_site_events.event_date": {
-      "value": "2024-06-05"
-    },
-    "career_site_events.visitors": {
-      "value": 81,
-      "filterable_value": "81.0"
-    }
-  },
-  {
-    "career_site_events.prev_current": {
-      "value": "Current"
-    },
-    "career_site_events.event_date": {
-      "value": "2024-06-04"
-    },
-    "career_site_events.visitors": {
-      "value": 67,
-      "filterable_value": "67.0"
-    }
-  },
-  {
-    "career_site_events.prev_current": {
-      "value": "Current"
-    },
-    "career_site_events.event_date": {
-      "value": "2024-06-03"
-    },
-    "career_site_events.visitors": {
-      "value": 64,
-      "filterable_value": "64.0"
-    }
-  },
-  {
-    "career_site_events.prev_current": {
-      "value": "Current"
-    },
-    "career_site_events.event_date": {
-      "value": "2024-06-02"
-    },
-    "career_site_events.visitors": {
-      "value": 35,
-      "filterable_value": "35.0"
-    }
-  },
-  {
-    "career_site_events.prev_current": {
-      "value": "Current"
-    },
-    "career_site_events.event_date": {
-      "value": "2024-06-01"
-    },
-    "career_site_events.visitors": {
-      "value": 53,
-      "filterable_value": "53.0"
-    }
-  },
-  {
-    "career_site_events.prev_current": {
-      "value": "Previous"
-    },
-    "career_site_events.event_date": {
       "value": "2024-05-31"
     },
     "career_site_events.visitors": {
-      "value": 57,
-      "filterable_value": "57.0"
+      "value": 54,
+      "filterable_value": "54.0"
     }
   },
   {
     "career_site_events.prev_current": {
-      "value": "Previous"
+      "value": "Current"
     },
     "career_site_events.event_date": {
       "value": "2024-05-30"
     },
     "career_site_events.visitors": {
-      "value": 63,
-      "filterable_value": "63.0"
+      "value": 62,
+      "filterable_value": "62.0"
     }
   },
   {
     "career_site_events.prev_current": {
-      "value": "Previous"
+      "value": "Current"
     },
     "career_site_events.event_date": {
       "value": "2024-05-29"
@@ -220,19 +76,19 @@ export const TRAFFIC_AND_REACH_DATA = [
   },
   {
     "career_site_events.prev_current": {
-      "value": "Previous"
+      "value": "Current"
     },
     "career_site_events.event_date": {
       "value": "2024-05-28"
     },
     "career_site_events.visitors": {
-      "value": 36,
-      "filterable_value": "36.0"
+      "value": 34,
+      "filterable_value": "34.0"
     }
   },
   {
     "career_site_events.prev_current": {
-      "value": "Previous"
+      "value": "Current"
     },
     "career_site_events.event_date": {
       "value": "2024-05-27"
@@ -244,38 +100,122 @@ export const TRAFFIC_AND_REACH_DATA = [
   },
   {
     "career_site_events.prev_current": {
-      "value": "Previous"
+      "value": "Current"
     },
     "career_site_events.event_date": {
       "value": "2024-05-22"
     },
     "career_site_events.visitors": {
-      "value": 15,
-      "filterable_value": "15.0"
+      "value": 13,
+      "filterable_value": "13.0"
     }
   },
   {
     "career_site_events.prev_current": {
-      "value": "Previous"
+      "value": "Current"
     },
     "career_site_events.event_date": {
       "value": "2024-05-21"
     },
     "career_site_events.visitors": {
-      "value": 46,
-      "filterable_value": "46.0"
+      "value": 38,
+      "filterable_value": "38.0"
     }
   },
   {
     "career_site_events.prev_current": {
-      "value": "Previous"
+      "value": "Current"
     },
     "career_site_events.event_date": {
       "value": "2024-05-20"
     },
     "career_site_events.visitors": {
+      "value": 28,
+      "filterable_value": "28.0"
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
+      "value": "2024-05-19"
+    },
+    "career_site_events.visitors": {
+      "value": 18,
+      "filterable_value": "18.0"
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
+      "value": "2024-05-18"
+    },
+    "career_site_events.visitors": {
+      "value": 27,
+      "filterable_value": "27.0"
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
+      "value": "2024-05-17"
+    },
+    "career_site_events.visitors": {
+      "value": 39,
+      "filterable_value": "39.0"
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
+      "value": "2024-05-16"
+    },
+    "career_site_events.visitors": {
       "value": 36,
       "filterable_value": "36.0"
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
+      "value": "2024-05-15"
+    },
+    "career_site_events.visitors": {
+      "value": 54,
+      "filterable_value": "54.0"
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
+      "value": "2024-05-14"
+    },
+    "career_site_events.visitors": {
+      "value": 68,
+      "filterable_value": "68.0"
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
+      "value": "2024-05-13"
+    },
+    "career_site_events.visitors": {
+      "value": 51,
+      "filterable_value": "51.0"
     }
   }
 ]
