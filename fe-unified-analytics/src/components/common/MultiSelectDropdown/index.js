@@ -188,9 +188,15 @@ const MultiSelectDropdown = ({
 
   const getDropdownControlText = () => {
     const selectedIdList = selected.split(",");
+    if(!!options && options?.length) {
+      return "";
+    }
     const firstSelectedDropdownItem = options.find(
       (option) => option[idKey] === selectedIdList[0]
     );
+    if(!!firstSelectedDropdownItem) {
+      return "";
+    }
     if (!!displayFormatterHtml) {
       return displayFormatterHtml(firstSelectedDropdownItem);
     }
