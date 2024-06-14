@@ -46,7 +46,7 @@ const MultiSelectDropdown = ({
   dropdownButtonStyle = {},
   dropdownMenuStyle = {},
   activeDropdown = false,
-  displayFormatterHtml = (value) => value?.[valueKey],
+  displayFormatterHtml,
   style = {}
 }) => {
   const initialSelectedOptionIdList = selected.split(",");
