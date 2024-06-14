@@ -28,6 +28,8 @@ const HorizontalBreakupChart = ({
   const data = parseData(breakup, scale, colors);
   const scales = parseScale(scale, colors);
 
+  const cardData = data?.find(item => !!item?.label)
+
   return (
     <HorizontalBreakupChartContainer
       style={horizontalBreakupChartContainerStyle}
@@ -36,10 +38,10 @@ const HorizontalBreakupChart = ({
         !!data?.length &&
         data.map((item, index) => (
           <LabelContainer
+            key={item.label}
             color={item.color}
             left={item.left}
             lastItem={data.length > 1 && index === data.length - 1}
-            key={index}
             width={item.width}
           >
             <ValueText lastItem={data.length > 1 && index === data.length - 1}>
@@ -50,26 +52,23 @@ const HorizontalBreakupChart = ({
             </Label>
           </LabelContainer>
         ))}
-      {!!showCard && !!data?.length && (
-        <CardContainer>
-          {data.map((item, index) =>
-            item.label ? (
-              <CardWithDownArrow
-                data={item}
-                textColor={!!textColors?.length && textColors[index]}
-              />
-            ) : (
-              <div style={{ width: item.width }} />
-            )
-          )}
-        </CardContainer>
-      )}
+      {
+        !!showCard && (
+          <CardContainer left={parseInt(cardData?.value)}>
+            <CardWithDownArrow
+              data={data.find(item => !!item?.label)}
+            // textColor={!!textColors?.length && textColors[index]}
+            />
+          </CardContainer>
+        )
+      }
       <ProgressBarContainer>
         <BaseBar />
         {!!scales?.length &&
           scales.map((item, index) => (
             <Progress
               firstItem={index === 0}
+              key={item.color}
               left={item.left}
               width={item.width}
               color={item.color}
@@ -81,6 +80,7 @@ const HorizontalBreakupChart = ({
           !!data?.length &&
           data.map((item, index) => (
             <Progress
+              key={item.color}
               firstItem={index === 0}
               left={item.left}
               width={item.width}

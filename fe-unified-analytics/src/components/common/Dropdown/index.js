@@ -76,10 +76,7 @@ const Dropdown = ({
               displayFormatter(displayValue)
             )
           ) : (
-            <Tooltip
-              text={displayValue}
-              position="bottom"
-            >
+            <Tooltip text={displayValue} position="bottom">
               {typeof displayFormatter(displayValue) === "string"
                 ? displayValue.length > 25
                   ? `${displayValue.substring(0, 25)}...`
@@ -90,7 +87,7 @@ const Dropdown = ({
           <Icon name="arrow-down-solid" />
         </Button>
       )}
-      {isDropdownActive && (
+      {isDropdownActive && options?.length && (
         <OptionsContainer style={customOptionsContainerStyle}>
           {options.map((option) => (
             <Option

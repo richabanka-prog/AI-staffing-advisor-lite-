@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react'
+import { useShallow } from "zustand/react/shallow"
 
 import {
   NavbarFilterContainerMobile,
@@ -25,13 +26,14 @@ import BottomModal from '../../common/BottomModal';
 import Button from '../../common/Button';
 import SearchBox from '../../common/SearchBox';
 import Title from '../../common/Title';
-import Tab from '../../common/Tab';
+import Tab from '../../common/RouterTab';
 import ViewSelection from '../ViewSelection';
 import Loader from '../../common/Loader';
 import EmptyText from '../../common/EmptyText';
 
 import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
 import { REPORTS_TABS } from '../../../constants/ReportsConstants';
+import { useGlobalDataStore } from '../../../stores/global';
 
 const VIEW_TYPES = [
   { name: "All" },
@@ -44,7 +46,6 @@ const VIEW_TABS = [
 ]
 
 const NavbarFilterMobile = ({
-  hierarchyData,
   isOpen,
   currentEntity,
   filtersMetadata,
@@ -55,10 +56,13 @@ const NavbarFilterMobile = ({
   onSearchTextChange,
   onSubmitAndCancel,
   searchResults = [],
-  views = [],
   loadingStates,
   onFilterChange
 }) => {
+  const { views } = useGlobalDataStore(useShallow((state) => ({
+    views: state.views,
+  })))
+
   const [selectedViewType, setSelectedViewType] = useState("")
   const [selectedTab, setSelectedTab] = useState("")
   const [isSearching, toggleSearching] = useState(false)
@@ -137,7 +141,6 @@ const NavbarFilterMobile = ({
                 (!!searchResults?.length && !!searchValue && !loadingStates?.get) && (
                   <ViewSelection
                     views={searchResults}
-                    hierarchyData={hierarchyData}
                     loadingStates={loadingStates}
                     onOptionChange={onFilterChange}
                   />
@@ -158,8 +161,8 @@ const NavbarFilterMobile = ({
                         <BreadCrumbText>{breadCrumbText}</BreadCrumbText>
                       </BreadCrumbContainer>
                       <EntityTextContainer>
-                        {filtersMetadata?.[currentEntity].title || ""} (
-                        {filtersMetadata?.[currentEntity].count || ""})
+                        {filtersMetadata?.[currentEntity]?.title || ""} (
+                        {filtersMetadata?.[currentEntity]?.count || ""})
                       </EntityTextContainer>
                       <DropdownOptionListContainer>
                         {entityDropdownOptions?.map((dropdownOption) => (
@@ -193,7 +196,7 @@ const NavbarFilterMobile = ({
                     </TabsContainer>
                     <ViewSelection
                       views={filteredViews}
-                      hierarchyData={hierarchyData}
+                      // hierarchyData={hierarchyData}
                       loadingStates={loadingStates}
                       onOptionChange={onFilterChange}
                     />

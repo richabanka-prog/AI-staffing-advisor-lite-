@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 const PARTIAL_DATA_COLORS = ["#525DC2", "#649EF5", "#59CEE0", "#85CB8B"];
 const COMPLETE_DATA_COLORS = [
@@ -15,6 +16,26 @@ const COMPLETE_DATA_COLORS = [
   "#85CB8B",
   "#C5E08C",
 ];
+
+export const parseOptions = (optionsStr, config) => {
+  const DEFAULT_OPTION = {
+    display: config.defaultOptionDisplay,
+    key: config.defaultOptionKey
+  }
+  try {
+    const optionsArr = JSON.parse(optionsStr)
+    if (!optionsArr || !optionsArr?.length === 0) return [DEFAULT_OPTION]
+    return [
+      DEFAULT_OPTION,
+      ...optionsArr.map(item => ({
+        display: Object.values(item)[0],
+        key: Object.values(item)[0]
+      }))
+    ]
+  } catch (e) {
+    return [DEFAULT_OPTION]
+  }
+}
 
 export const getDrop = (value) => {
   if (!value || value === "null") {
@@ -29,6 +50,8 @@ export const getDrop = (value) => {
 };
 
 export const parseFunnelData = (data, config) => {
+  if (!data?.length || !config) return null
+
   return {
     stats: data.map((item) => ({
       title: item[config.titleTargetKey][config.titleValueKey],
@@ -107,13 +130,19 @@ const getSeriesData = (data) => {
   return seriesData;
 };
 
-export const constructFunnelChart = (data) => {
+export const constructFunnelChart = (data, uiConfig) => {
+  if (!data?.length) return null
+
   const seriesMaxValue = Math.max(...data.map((dataObj) => dataObj.value));
 
   return {
     chart: {
-      height: 230,
+      height: !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+        ? 220 : 230,
       margin: 0,
+      width: window.innerWidth * 0.97
     },
     title: {
       text: "",
