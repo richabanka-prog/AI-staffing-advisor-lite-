@@ -1,10 +1,11 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import TrafficAndReachWidget from ".";
-import { TRAFFIC_AND_REACH_CONFIG } from "../../../constants/configs/CareerSite/TrafficAndReach";
+import { TRAFFIC_AND_REACH_CONFIG } from "../../../configs/CareerSite/TrafficAndReach";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
+import { onTriggerLocalFilter, onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -31,10 +32,12 @@ looker.plugins.visualizations.add({
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";
+    container.style.height = "100%"
 
     // Create an element to contain the text.
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
+    this._textElement.style.height = "100%"
 
     // Render to the target element
     this.chart = ReactDOM.render(
@@ -46,13 +49,6 @@ looker.plugins.visualizations.add({
   updateAsync: function (data, element, config, queryResponse, details, done) {
     // Clear any errors from previous updates
     this.clearErrors();
-
-    // Throw some errors and exit if the shape of the data isn't what this chart needs
-    if (queryResponse.fields.dimensions.length == 0) {
-      // this.addError({ title: "No Dimensions", message: "This chart requires dimensions." });
-      // return;
-      console.log("dimension error");
-    }
 
     // Set the size to the user-selected size
     if (config.font_size == "small") {
@@ -71,19 +67,34 @@ looker.plugins.visualizations.add({
 
     console.log("queryResponse traffic and reach widget", queryResponse);
 
+    const targetKeys = configs?.filterTargets || []
+
+    const filters = {};
+    targetKeys?.forEach((item) => {
+      filters[item.name] =
+        queryResponse.applied_filters[item.target]?.[item.value];
+    });
+
+    console.log(`filters in traffic and reach widget`, filters);
+
     const uiConfig = getPixelConfig(queryResponse);
 
     console.log("uiConfig in traffic and reach widget", uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: "100%" }}>
+      <div style={{ width: "100%", height: "100%" }}>
         <FontStyles />
         <GlobalStyle />
         <TrafficAndReachWidget
           data={data}
           config={configs}
+          filters={filters}
           uiConfig={uiConfig}
+          onTriggerLocalFilter={(option) => {
+            onTriggerLocalFilter.call(this, option)
+          }}
+          onTrackMixPanelEvent={onTrackMixPanelEvent}
         />
       </div>,
       this._textElement
