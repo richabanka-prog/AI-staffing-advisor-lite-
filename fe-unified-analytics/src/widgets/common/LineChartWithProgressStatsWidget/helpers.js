@@ -49,7 +49,7 @@ const parseProgressBarScale = (data, config) => {
   if (typeof value !== "number") return "N/A"
 
   if (config?.type === "percentage") {
-    return Number(data[config.targetKey][config.valueKey] * 100).toFixed(2)
+    return `${Number(data[config.targetKey][config.valueKey] * 100).toFixed(2)}%`
   }
   return formatNumberThousandSeparatedWithoutCurrency(
     data[config.targetKey][config.valueKey]
