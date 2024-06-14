@@ -3,6 +3,8 @@ import React from "react";
 import {
   SpendAndImpactWidgetContainer,
   Header,
+  InfoContainer,
+  InfoText,
   ContentContainer,
   SpendContainer,
   SpendValueContainer,
@@ -17,29 +19,42 @@ import Title from "../../../components/common/Title";
 import Icon from "../../../components/common/Icon";
 import ProgressBar from "../../../components/common/ProgressBar";
 
+import { parseData } from "./helpers";
+
+const INFO_TEXT = "These are lifetime metrics and will not be impacted by date selected in the page"
+
 const SpendAndImpactWidget = ({ data, config, uiConfig }) => {
+  const stats = parseData(data, config)
+
   return (
     <SpendAndImpactWidgetContainer>
-      <Header>
-        {!!config?.showTitle && <Title text={config?.title || ""} />}
-      </Header>
+      {
+        !!config?.showTitle && (
+          <Header>
+            <Title text={config?.title || ""} />
+          </Header>
+        )
+      }
+      <InfoContainer screenWidth={uiConfig?.width}>
+        <Icon name="info" alt="info" />
+        <InfoText>{INFO_TEXT}</InfoText>
+      </InfoContainer>
       <ContentContainer>
         <SpendContainer>
           <SpendValueContainer>
-            <SpendValue>$864</SpendValue>
-            <Icon name="edit" alt="edit" />
+            <SpendValue>{stats?.spend}</SpendValue>
           </SpendValueContainer>
           <DescText>Total Spend</DescText>
         </SpendContainer>
         <ImpactContainer>
           <Impact>
-            <ProgressBar color="#8089DE" value={60} />
-            <ImpactValue>7200 (12%) </ImpactValue>
+            <ProgressBar color="#8089DE" value={stats?.application || 0} />
+            <ImpactValue>{`${stats?.application} (${stats?.applicationPercent})`}</ImpactValue>
             <DescText>Applications impacted</DescText>
           </Impact>
           <Impact>
-            <ProgressBar color="#8089DE" value={30} />
-            <ImpactValue>54(5.6%)</ImpactValue>
+            <ProgressBar color="#8089DE" value={stats?.hires || 0} />
+            <ImpactValue>{`${stats?.hires} (${stats?.hiresPercent})`}</ImpactValue>
             <DescText>Hires impacted</DescText>
           </Impact>
         </ImpactContainer>

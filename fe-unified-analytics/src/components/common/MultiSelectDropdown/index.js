@@ -5,7 +5,6 @@ import {
   ApplyButton,
   ButtonsWrapper,
   CancelButton,
-  Checkbox,
   CheckboxContainer,
   DropdownControl,
   DropdownMenu,
@@ -23,7 +22,9 @@ import {
   Submit,
   DropdownControlText,
 } from "./styles";
+
 import Icon from "../Icon";
+import Checkbox from "../Checkbox";
 
 const MultiSelectDropdown = ({
   options,
@@ -40,12 +41,12 @@ const MultiSelectDropdown = ({
   isLastChangedFilter = false,
   isMultiple = false,
   submitButton = false,
-  displayFormatter = (value) => value[valueKey],
+  displayFormatter = (value) => value?.[valueKey],
   isDisabled = false,
   dropdownButtonStyle = {},
   dropdownMenuStyle = {},
   activeDropdown = false,
-  displayFormatterHtml = (value) => value[valueKey],
+  displayFormatterHtml,
   style = {}
 }) => {
   const initialSelectedOptionIdList = selected.split(",");
@@ -156,10 +157,10 @@ const MultiSelectDropdown = ({
 
   const filteredOptions = !!searchValue?.length
     ? options.filter((option) => {
-        return option[valueKey]
-          .toLowerCase()
-          .includes(searchValue.toLowerCase());
-      })
+      return option[valueKey]
+        .toLowerCase()
+        .includes(searchValue.toLowerCase());
+    })
     : options;
 
   const closeDropdown = () => {
@@ -187,19 +188,24 @@ const MultiSelectDropdown = ({
 
   const getDropdownControlText = () => {
     const selectedIdList = selected.split(",");
+    if(!!options && options?.length) {
+      return "";
+    }
     const firstSelectedDropdownItem = options.find(
       (option) => option[idKey] === selectedIdList[0]
     );
+    if(!!firstSelectedDropdownItem) {
+      return "";
+    }
     if (!!displayFormatterHtml) {
       return displayFormatterHtml(firstSelectedDropdownItem);
     }
     return firstSelectedDropdownItem[valueKey].length > 25
       ? `${displayFormatter(firstSelectedDropdownItem).substring(0, 25)}...`
-      : `${displayFormatter(firstSelectedDropdownItem)} ${
-          selectedIdList.length > 1 && isDropdownSubTextVisible()
-            ? `+${selectedIdList.length - 1}`
-            : ""
-        }`;
+      : `${displayFormatter(firstSelectedDropdownItem)} ${selectedIdList.length > 1 && isDropdownSubTextVisible()
+        ? `+${selectedIdList.length - 1}`
+        : ""
+      }`;
   };
 
   const handleDropdownControlClick = () => {
@@ -258,16 +264,12 @@ const MultiSelectDropdown = ({
                   {isMultiple ? (
                     <CheckboxContainer>
                       <Checkbox
-                        type="checkbox"
+                        key={option[idKey]}
+                        id={option[idKey]}
+                        label={displayFormatter(option)}
                         checked={isOptionSelected(option)}
-                        id={"id" + option[idKey]}
-                        ref={option[idKey] === "" ? allOptionsRef : null}
                         onChange={() => handleOptionClick(option)}
                       />
-                      <label id={"id" + option[idKey]} />
-                      <span htmlFor={"id" + option[idKey]}>
-                        {displayFormatter(option)}
-                      </span>
                     </CheckboxContainer>
                   ) : (
                     <OptionText>{displayFormatter(option)}</OptionText>

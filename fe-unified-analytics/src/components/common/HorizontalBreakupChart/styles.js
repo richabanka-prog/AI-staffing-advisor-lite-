@@ -88,6 +88,7 @@ export const ScaleText = styled.p`
 `;
 
 export const CardContainer = styled.div`
-  display: flex;
-  justify-content: center;
+  position: absolute;
+  bottom: 40px;
+  left: ${props => props.left <= 18 ? `calc(18% - 37px)` : props.left >= 80 ? `calc(80% - 37px)` : `calc(${props.left}% - 37px)`}
 `;
