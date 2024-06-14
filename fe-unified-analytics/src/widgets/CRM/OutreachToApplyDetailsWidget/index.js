@@ -45,6 +45,13 @@ const MULTISELECT_OPTIONS_CONTAINER_STYLE = {
   maxHeight: "10rem",
 };
 
+const dropdownFormatter = (key, selectedOptionLabel) => (
+  <>
+    <strong>{`${key}`} :&nbsp;</strong>
+    <span>{selectedOptionLabel || ""}</span>
+  </>
+);
+
 const OutreachToApplyDetailsWidget = ({
   data,
   config,
@@ -146,6 +153,9 @@ const OutreachToApplyDetailsWidget = ({
               uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? DROPDOWN_STYLE : {}
             }
             customOptionStyle={CUSTOM_OPTION_STYLE}
+            displayFormatterHtml={(selectedOption) =>
+              dropdownFormatter("Campaign", selectedOption?.["display"])
+            }
             placeholder={"Search by Campaigns"}
             dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
             dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}

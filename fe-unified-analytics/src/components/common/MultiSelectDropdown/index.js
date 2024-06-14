@@ -188,24 +188,19 @@ const MultiSelectDropdown = ({
 
   const getDropdownControlText = () => {
     const selectedIdList = selected.split(",");
-    if(!!options && options?.length) {
-      return "";
-    }
-    const firstSelectedDropdownItem = options.find(
-      (option) => option[idKey] === selectedIdList[0]
-    );
-    if(!!firstSelectedDropdownItem) {
-      return "";
-    }
+    const firstSelectedDropdownItem =
+      options?.length &&
+      options.find((option) => option[idKey] === selectedIdList[0]);
     if (!!displayFormatterHtml) {
       return displayFormatterHtml(firstSelectedDropdownItem);
     }
-    return firstSelectedDropdownItem[valueKey].length > 25
+    return firstSelectedDropdownItem?.[valueKey]?.length > 25
       ? `${displayFormatter(firstSelectedDropdownItem).substring(0, 25)}...`
-      : `${displayFormatter(firstSelectedDropdownItem)} ${selectedIdList.length > 1 && isDropdownSubTextVisible()
-        ? `+${selectedIdList.length - 1}`
-        : ""
-      }`;
+      : `${displayFormatter(firstSelectedDropdownItem)} ${
+          selectedIdList.length > 1 && isDropdownSubTextVisible()
+            ? `+${selectedIdList.length - 1}`
+            : ""
+        }`;
   };
 
   const handleDropdownControlClick = () => {
