@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 import {
   SearchBoxContainer,
@@ -15,10 +15,24 @@ const SearchBox = ({
   onChange,
   searchBoxContainerStyle = {}
 }) => {
+  const inputRef = useRef(null)
+
+  useEffect(() => {
+    if (!!inputRef?.current) {
+      inputRef.current?.addEventListener('focus', () => {
+        setTimeout(() => {
+          console.log("scrolling into view")
+          inputRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 300);
+      });
+    }
+  }, [])
+
   return (
     <SearchBoxContainer className={className} style={searchBoxContainerStyle}>
       <Icon name="search" className="SearchImg" />
       <SearchInput
+        ref={inputRef}
         type="text"
         placeholder={placeholder}
         value={value}

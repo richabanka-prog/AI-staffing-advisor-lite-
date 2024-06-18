@@ -9,7 +9,7 @@ export const NavbarFilterDropdownContainer = styled.div`
   border-bottom-right-radius: 0.5rem;
   display: flex;
   flex-direction: column;
-  width: 65vw;
+  width: ${props => props.type === "large" ? "65vw" : props.type === "small" ? "37vw" : "51vw"};
   padding: 1.2rem;
   gap: 2rem;
   z-index: 2;
@@ -88,7 +88,7 @@ export const ButtonsContainer = styled.div`
 export const ViewSelectionContainer = styled.div`
   display: flex;
   flex-direction: column;
-  min-width: 40vw;
+  /* min-width: 40vw; */
   gap: 1rem;
   flex: 1;
 `

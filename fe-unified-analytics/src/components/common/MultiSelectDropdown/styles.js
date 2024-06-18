@@ -1,7 +1,5 @@
 import styled, { css } from "styled-components";
 
-import { getIconUrl } from "../../../constants/ApiRoutes";
-
 export const MultiSelectDropdownContainer = styled.div`
   position: relative;
 `;
@@ -101,49 +99,6 @@ export const Option = styled.li`
   &:hover {
     background-color: #edf2f7;
   }
-
-  input[type="checkbox"] {
-    display: none;
-  }
-
-  input[type="checkbox"] + label {
-    background-image: url(${getIconUrl("uncheck")});
-    height: 2.5rem;
-    width: 2.5rem;
-    display: inline-block;
-    cursor: pointer;
-  }
-
-  input[type="checkbox"]:checked + label {
-    background-image: url(${getIconUrl("checked")});
-    height: 2.5rem;
-    width: 2.5rem;
-    display: inline-block;
-    cursor: pointer;
-  }
-
-  input[type="checkbox"]:indeterminate + label {
-    background-image: url(${getIconUrl("indeterminate")});
-    height: 2.5rem;
-    width: 2.5rem;
-    display: inline-block;
-    cursor: pointer;
-  }
-`;
-
-export const Checkbox = styled.input`
-  height: 18px;
-  width: 18px;
-  cursor: pointer;
-
-  &:indeterminate::before {
-    color: blue;
-  }
-
-  &:hover {
-    border-radius: 50%;
-    background-color: rgba(144, 202, 249, 0.08);
-  }
 `;
 
 export const ButtonsWrapper = styled.div`
@@ -209,28 +164,6 @@ export const CheckboxContainer = styled.div`
   padding: 0 0.7rem 0 0;
   display: flex;
   align-items: center;
-
-  label {
-    padding: 1rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-size: initial;
-  }
-
-  label:hover {
-    background-color: #ededed;
-    border-radius: 50%;
-  }
-
-  span {
-    word-break: break-all;
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
-    width: 100%;
-  }
 `;
 
 export const SearchImg = styled.img`

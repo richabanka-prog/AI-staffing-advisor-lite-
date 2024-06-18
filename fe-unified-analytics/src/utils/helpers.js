@@ -10,17 +10,34 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
   MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
   LOOKER_FILTER_KEYS,
+  DEVICE_SIZES_PX,
 } from "../constants/AppConstants";
+import { CAREER_SITE_ROUTE, CRM_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE } from "../constants/AppRoutes";
 import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../constants/ReportsConstants";
 import { UNITS_CONFIG } from "../constants/Units";
+import { getItemFromLocalStorage } from "../helpers/commonHelper";
 
 const COMMA_ESCAPE = "^,";
 const SPACE_ESCAPE = "^ ^ ";
 
+const CUSTOM_OPTION_STYLE = {
+  maxWidth: "10rem",
+  minWidth: "auto",
+};
+
+const DROPDOWN_BUTTON_STYLE = {
+  width: "100%",
+  marginTop: "1rem",
+};
+
+const CUSTOM_OPTIONS_CONTAINER_STYLE = {
+  width: "100%",
+};
+
 export const getModel = () => {
   const model =
     UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
-    UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
+    UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.PRE_PROD];
   return model;
 };
 
@@ -126,12 +143,18 @@ export const isColorAxisRequired = (data) => {
   return true;
 };
 
-export const getCurrencySign = (data) => {
+export const getCurrencySign = (data, currencyKey = "") => {
   if (!data || data.length === 0) {
     return CURRENCY_SIGNS.DOLLAR;
   }
 
   const firstDataObj = data[0];
+
+  if (!!currencyKey) {
+    if (!!firstDataObj[currencyKey]) {
+      return firstDataObj[currencyKey]
+    }
+  }
 
   for (const key in firstDataObj) {
     if (key.endsWith("currency") && firstDataObj[key].value) {
@@ -287,60 +310,73 @@ export const parseFilterExpressions = (
   }
 };
 
-export const toFilterExpression = (filter, filterKeyMap, parseKey = "filter") => {
-  if (!filter || !filterKeyMap?.length) return null
+export const toFilterExpression = (
+  filter,
+  filterKeyMap,
+  parseKey = "filter"
+) => {
+  if (!filter || !filterKeyMap?.length) return null;
 
-  const [key, value] = Object.entries(filter)[0]
-  const option = filterKeyMap.find(item => item[parseKey] === key)
+  const [key, value] = Object.entries(filter)[0];
+  const option = filterKeyMap.find((item) => item[parseKey] === key);
   if (!!option) {
     // is not
     if (value.startsWith("-") && !value.includes("%")) {
       return {
         key: option.name,
         matcher: "is not",
-        value: value.slice(1).replaceAll(",", `${STRING_SEPARATOR}$$`)
-      }
+        value: value.slice(1).replaceAll(",", `${STRING_SEPARATOR}$$`),
+      };
     }
     // contains
     if (value.startsWith("%") && value.endsWith("%")) {
       return {
         key: option.name,
         matcher: "contains",
-        value: value.replaceAll("%", "").replaceAll(",", `${STRING_SEPARATOR}$$`)
-      }
+        value: value
+          .replaceAll("%", "")
+          .replaceAll(",", `${STRING_SEPARATOR}$$`),
+      };
     }
     // doesn't contain
     if (value.startsWith("-%") && value.endsWith("%")) {
       return {
         key: option.name,
         matcher: `doesn't contain`,
-        value: value.replaceAll("-%", "").replaceAll("%", "").replaceAll(",", `${STRING_SEPARATOR}$$`)
-      }
+        value: value
+          .replaceAll("-%", "")
+          .replaceAll("%", "")
+          .replaceAll(",", `${STRING_SEPARATOR}$$`),
+      };
     }
     // starts With
     if (value.endsWith("%")) {
       return {
         key: option.name,
         matcher: `starts with`,
-        value: value.replaceAll("%", "").replaceAll(",", `${STRING_SEPARATOR}$$`)
-      }
+        value: value
+          .replaceAll("%", "")
+          .replaceAll(",", `${STRING_SEPARATOR}$$`),
+      };
     }
     // ends With
     if (value.startsWith("%")) {
       return {
         key: option.name,
         matcher: `ends with`,
-        value: value.replaceAll("%", "").replaceAll(",", `${STRING_SEPARATOR}$$`)
-      }
+        value: value
+          .replaceAll("%", "")
+          .replaceAll(",", `${STRING_SEPARATOR}$$`),
+      };
     }
     return {
       key: option.name,
       matcher: "is",
-      value: value.replaceAll(",", `${STRING_SEPARATOR}$$`)
-    }
+      value: value.replaceAll(",", `${STRING_SEPARATOR}$$`),
+    };
   }
-  return null
-}
+  return null;
+};
 
 export const withTracing = (operation, payload) => {
   const apiCallSpan = Sentry.startInactiveSpan({
@@ -362,7 +398,7 @@ export const withTracing = (operation, payload) => {
 };
 
 export const getPixelConfig = (queryResponse) => {
-  const pixelConfigKey = Object.keys(queryResponse?.applied_filters)?.find(
+  const pixelConfigKey = Object.keys(queryResponse?.applied_filters || {})?.find(
     (key) => key.includes("pixel_config")
   );
   if (!!queryResponse?.applied_filters?.[pixelConfigKey]?.value) {
@@ -382,139 +418,49 @@ export const chunkArray = (array, size) => {
 
 export const getUserAndOtherAttributes = () => {
   return {
-    [MIXPANEL_ATTRIBUTES_KEY.USER_NAME]: localStorage.getItem(
+    [MIXPANEL_ATTRIBUTES_KEY.USER_NAME]: getItemFromLocalStorage(
       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.USER_NAME
     ),
-    [MIXPANEL_ATTRIBUTES_KEY.USER_EMAIL]: localStorage.getItem(
+    [MIXPANEL_ATTRIBUTES_KEY.USER_EMAIL]: getItemFromLocalStorage(
       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.USER_EMAIL
     ),
     [MIXPANEL_ATTRIBUTES_KEY.TIMEFRAME]: JSON.stringify(
-      localStorage.getItem(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.TIMEFRAME)
+      getItemFromLocalStorage(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.TIMEFRAME)
     ),
-    ...(localStorage.getItem(
+    ...(getItemFromLocalStorage(
       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
     ) && {
-      [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: localStorage.getItem(
+      [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: getItemFromLocalStorage(
         MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
       ),
     }),
-    ...(localStorage.getItem(
+    ...(getItemFromLocalStorage(
       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
     ) && {
-      [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: localStorage.getItem(
+      [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: getItemFromLocalStorage(
         MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
       ),
     }),
-    ...(localStorage.getItem(
+    ...(getItemFromLocalStorage(
       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
     ) && {
-      [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: localStorage.getItem(
+      [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: getItemFromLocalStorage(
         MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CAMPAIGN_NAME
       ),
     }),
-    ...(localStorage.getItem(
+    ...(getItemFromLocalStorage(
       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
     ) && {
-      [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]: localStorage.getItem(
+      [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]: getItemFromLocalStorage(
         MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.JOB_GROUP_NAME
       ),
     }),
+    "Device Type": detectDeviceType(),
   };
 };
 
 export const getReadableCronDescription = (expr) => {
   return cronstrue.toString(expr, { use24HourTimeFormat: true });
-};
-
-export const searchHierarchyData = (hierarchy, filters) => {
-  let {
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
-    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
-    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobgroupId = "",
-  } = filters || {};
-  if (!!agencyId && !!hierarchy) {
-    for (const agency of hierarchy) {
-      if (!!agencyId && agency.id !== agencyId) continue;
-      if (!clientId) {
-        return {
-          id: {
-            [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
-          },
-          name: {
-            [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.value,
-          },
-        };
-      }
-      for (const client of agency.clients) {
-        if (!!clientId && client.id !== clientId) continue;
-        if (!campaignId) {
-          return {
-            id: {
-              [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
-              [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
-            },
-            name: {
-              [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.value,
-              [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
-            },
-          };
-        }
-        for (const campaign of client.campaigns) {
-          campaignId = decodeURIComponent(campaignId)
-          if (!!campaignId && campaign.id !== campaignId) continue
-          if (!jobgroupId) {
-            return {
-              id: {
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id
-              },
-              name: {
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.value,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.name
-              }
-            }
-          }
-          for (const jobGroup of campaign.jobGroups) {
-            jobgroupId = decodeURIComponent(jobgroupId)
-            if (!!jobgroupId && jobGroup.id !== jobgroupId) continue
-            return {
-              id: {
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id,
-              },
-              name: {
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.value,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.name,
-              },
-            };
-          }
-          for (const jobGroup of campaign.jobGroups) {
-            if (!!jobgroupId && jobGroup.id !== jobgroupId) continue;
-            return {
-              id: {
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.id,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id,
-                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroup.id,
-              },
-              name: {
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: agency.value,
-                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.name,
-                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroup.name,
-              },
-            };
-          }
-        }
-      }
-    }
-  }
-  return null;
 };
 
 export const getFiltersFromQueryString = (query) => {
@@ -541,3 +487,54 @@ export const getDateStringFromMonthAndYear = (month, year) => {
 export const generateScheduledEmailMessage = ({ name, title }) => {
   return `Dear ${name},\n\nPlease find attached the scheduled \"${title}\" report.\n\n Please don't reply on this mail. In case you have any query, reach out to your respective customer success manager.`
 }
+
+export const detectDeviceType = () =>
+  /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+    navigator.userAgent
+  )
+    ? "Mobile"
+    : "Desktop";
+
+export const getScreenName = () => {
+  if (window.location.pathname === REPORTS_ROUTE) {
+    return "Reports";
+  }
+  if (window.location.pathname === MARKET_INSIGHTS_ROUTE) {
+    return "Market Insights";
+  }
+  if (window.location.pathname === CRM_ROUTE) {
+    return "CRM Analytics";
+  }
+  if (window.location.pathname === CAREER_SITE_ROUTE) {
+    return "Career Analytics";
+  }
+  return "Programmatic Analytics";
+};
+
+export const convertNegativePercentageToPositive = (percentage) =>
+  typeof percentage === "string" ?
+    percentage.replace("-", "") : percentage;
+
+
+export const getDropdownOptionsStyles = (uiConfig) => (
+  {
+    customOptionStyle:
+      !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+        ? CUSTOM_OPTION_STYLE
+        : { ...CUSTOM_OPTION_STYLE, minWidth: "10rem", },
+    dropdownButtonStyle:
+      !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+        ? DROPDOWN_BUTTON_STYLE
+        : {},
+    customOptionsContainerStyle:
+      !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+        ? CUSTOM_OPTIONS_CONTAINER_STYLE
+        : {}
+  }
+)

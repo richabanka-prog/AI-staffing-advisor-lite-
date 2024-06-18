@@ -22,6 +22,7 @@ import { getSuggestions, buildParams, isJobFilter, buildJobFilterPayload } from 
 import { useFetchPublishers } from '../../api/publishers';
 import { useFetchJobsSuggestions } from '../../api/jobs';
 import Mixpanel from '../../services/MixPanel';
+import { getScreenName } from '../../utils/helpers';
 
 const EXTENDED_FILTERS = [
   { title: "is" },
@@ -75,16 +76,12 @@ const AdvancedFilters = ({
     buildParams(searchParams)
   );
 
-  const [
-    { data: { data: { data: activeSuggestions = [] } = {} } = {}, isLoading: activeSuggestionsLoading },
-    { data: { data: { data: inactiveSuggestions = [] } = {} } = {}, isLoading: inactiveSuggestionsLoading },
-  ] = useFetchJobsSuggestions(
+  const {
+    data: { data: jobSuggestions = [] } = {},
+    isLoading: isJobSuggestionsLoading
+  } = useFetchJobsSuggestions(
     buildJobFilterPayload(searchParams, currentFilter, jobSearchText)
   );
-
-  const jobSuggestions = useMemo(() => {
-    return Array.from(new Set([...activeSuggestions, ...inactiveSuggestions]))
-  }, [activeSuggestions, inactiveSuggestions])
 
   const handleFilterSelection = (option) => {
     setCurrentFilter(option)
@@ -101,13 +98,13 @@ const AdvancedFilters = ({
       onChange(filterValue)
       Mixpanel.trackEvent("Filter Applied", {
         Filters: filterValue,
-        'Screen Name': window.location.pathname.includes("reports") ? 'Reports' : 'Analytics'
+        'Screen name': getScreenName()
       });
     } else {
       onChange([...selectedFilters, payload])
       Mixpanel.trackEvent("Filter Applied", {
         Filters: [...selectedFilters, payload],
-        'Screen Name': window.location.pathname.includes("reports") ? 'Reports' : 'Analytics'
+        'Screen name': getScreenName()
       });
     }
     toggleExtendedFilters(false)
@@ -249,7 +246,7 @@ const AdvancedFilters = ({
                   setClickedLabelIndex(selectedFilters.length)
                   setClickedLabel(null);
                   Mixpanel.trackEvent("More Filters Clicked", {
-                    'Screen Name': window.location.pathname.includes("reports") ? 'Reports' : 'Analytics'
+                    'Screen name': getScreenName()
                   })
                 }
               }}>
@@ -283,7 +280,7 @@ const AdvancedFilters = ({
                 selected={clickedLabel}
                 suggestionsEnabled={currentFilter?.suggestionsEnabled}
                 className="ExtendedFilter"
-                isLoading={activeSuggestionsLoading || inactiveSuggestionsLoading}
+                isLoading={isJobSuggestionsLoading}
                 onClose={() => {
                   toggleExtendedFilters(false)
                 }}
