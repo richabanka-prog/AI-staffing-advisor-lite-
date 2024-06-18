@@ -6,10 +6,12 @@ export const parseCampaigns = (campaignStr) => {
     if (!campaignArr || !campaignArr?.length === 0) return [ALL_CAMPAIGNS]
     return [
       ALL_CAMPAIGNS,
-      ...campaignArr.map(item => ({
-        display: Object.values(item)[0],
-        key: Object.values(item)[0]
-      }))
+      ...campaignArr
+        .filter(item => !!Object.values(item)[0])
+        .map(item => ({
+          display: Object.values(item)[0],
+          key: Object.values(item)[0]
+        }))
     ]
   } catch (e) {
     return [ALL_CAMPAIGNS]

@@ -421,7 +421,6 @@ const NavBarFilter = ({
         currentEntity={currentEntity}
         filtersMetadata={filtersMetadata}
         navFilters={navFilters}
-        // hierarchyData={hierarchy}
         entityDropdownOptions={entityDropdownOptions}
         breadCrumbText={breadCrumbTextMobile}
         searchValue={searchValue}
@@ -433,7 +432,6 @@ const NavBarFilter = ({
         }}
         searchResults={searchResults}
         onSubmitAndCancel={(type) => handleSubmitAndCancel(toggleMobileFilter, type)}
-        // views={views}
         loadingStates={{ ...loadingStates, get: isSearching }}
         onFilterChange={(opt, payload) => {
           if (opt === "select") {

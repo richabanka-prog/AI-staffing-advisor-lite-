@@ -39,9 +39,13 @@ const isDataNull = (data, key) => {
 const getYaxisMaxValue = (extremeValues, budgetCap) =>
   !!extremeValues?.max ? extremeValues?.max * 1.2 : budgetCap * 1.2;
 
-const getCurrentSpendData = (spendTrendData, config) => {
-  if (!spendTrendData?.length) return [];
+const getCurrentSpendData = (spendTrendData, config, filter) => {
+  if (!spendTrendData?.length || !config) return [];
+  if (!!config?.optionSelection && !filter) return [];
+
   const currentData = [];
+  const targetKey = !!config?.optionSelection ? filter.targetKey : config.metricTargetKey
+  const valueKey = !!config?.optionSelection ? filter.valueKey : config.metricValueKey
 
   for (let i = 0; i < spendTrendData.length; i++) {
     if (
@@ -55,16 +59,19 @@ const getCurrentSpendData = (spendTrendData, config) => {
       x: Date.parse(
         spendTrendData[i]?.[config.dateTargetKey]?.[config.dateValueKey]
       ),
-      y: spendTrendData[i]?.[config.metricTargetKey]?.[config.metricValueKey],
+      y: spendTrendData[i]?.[targetKey]?.[valueKey],
     });
   }
   return currentData;
 };
 
-const getProjectedSpendData = (spendTrendData, config) => {
-  if (!spendTrendData?.length) return [];
+const getProjectedSpendData = (spendTrendData, config, filter) => {
+  if (!spendTrendData?.length || !config) return [];
+  if (!!config?.optionSelection && !filter) return [];
 
   const projectedData = [];
+  const targetKey = !!config?.optionSelection ? filter.targetKey : config.metricTargetKey
+  const valueKey = !!config?.optionSelection ? filter.valueKey : config.metricValueKey
   const lastIndex = spendTrendData.findIndex(
     (item) =>
       item[config.identifierTargetKey]?.[config.identifierValueKey] !== 0
@@ -78,7 +85,7 @@ const getProjectedSpendData = (spendTrendData, config) => {
       x: Date.parse(
         spendTrendData[i]?.[config.dateTargetKey]?.[config.dateValueKey]
       ),
-      y: spendTrendData[i]?.[config.metricTargetKey]?.[config.metricValueKey],
+      y: spendTrendData[i]?.[targetKey]?.[valueKey],
     });
   }
   return projectedData;
@@ -104,9 +111,9 @@ export const getMaxValue = (spendTrendData, config) => {
   return maxValue;
 };
 
-export const constructChart = (data, config, extremes) => {
-  const currSpend = getCurrentSpendData(data, config);
-  const projSpend = getProjectedSpendData(data, config);
+export const constructChart = (data, config, extremes, filter) => {
+  const currSpend = getCurrentSpendData(data, config, filter);
+  const projSpend = getProjectedSpendData(data, config, filter);
 
   if (isDataNull(currSpend, "y") && isDataNull(projSpend, "y")) {
     return null;

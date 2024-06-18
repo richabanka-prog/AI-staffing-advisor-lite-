@@ -256,15 +256,12 @@ export const getCurrentEntity = (globalFilters, product) => {
       if (!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
       if (!globalFilters[LOOKER_FILTER_KEYS.SITE_ID]) return LOOKER_FILTER_KEYS.SITE_ID
     case CRM_IDENTIFIERS.productKey:
-      if (!!globalFilters[LOOKER_FILTER_KEYS.SITE_ID]) return DROPDOWN_ENTITY.SITES
-      if (!!globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID]) return DROPDOWN_ENTITY.CLIENT
-      if (!!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return DROPDOWN_ENTITY.SUB_ACCOUNTS
-      return DROPDOWN_ENTITY.ACCOUNTS
+      if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
+      if (!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
     case UNIFIED_VIEW_IDENTIFIERS.productKey:
-      if (!!globalFilters[LOOKER_FILTER_KEYS.SITE_ID]) return DROPDOWN_ENTITY.SITES
-      if (!!globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID]) return DROPDOWN_ENTITY.CLIENT
-      if (!!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return DROPDOWN_ENTITY.SUB_ACCOUNTS
-      return DROPDOWN_ENTITY.ACCOUNTS
+      if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
+      if (!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
+      if (!globalFilters[LOOKER_FILTER_KEYS.SITE_ID]) return LOOKER_FILTER_KEYS.SITE_ID
     default:
       return ""
   }

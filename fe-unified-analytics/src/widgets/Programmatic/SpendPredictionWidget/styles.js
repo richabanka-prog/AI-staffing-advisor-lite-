@@ -31,6 +31,11 @@ export const SpendTrendsHeaderContainer = styled.div`
       margin-bottom: 0rem;
     `}
 `;
+export const Header = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+`
 
 export const SpendTrendsHeaderLegend = styled.div`
   color: #475467;
