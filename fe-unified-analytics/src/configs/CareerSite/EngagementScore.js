@@ -7,6 +7,7 @@ export const ENGAGEMENT_SCORE_CONFIG = {
   "xAxisValueKey": "value",
   "scoreLabel": "Score",
   "progressBarColorRequired": true,
+  "infoText": "These are lifetime metrics and will not be impacted by date selected in the page",
   "statsConfig": [
     {
       "label": "Directly landing on career site",

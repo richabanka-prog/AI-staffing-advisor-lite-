@@ -8,6 +8,7 @@ export const CONVERSION_PERCENTAGE_CONFIG = {
   "xAxisValueKey": "value",
   "scoreLabel": "conversion",
   "progressBarColorRequired": true,
+  "infoText": "These are lifetime metrics and will not be impacted by date selected in the page",
   "statsConfig": [
     {
       "label": "Organic",

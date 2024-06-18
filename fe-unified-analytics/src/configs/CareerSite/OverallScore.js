@@ -5,6 +5,7 @@ export const OVERALL_SCORE_CONFIG = {
   "labelValueKey": "value",
   "scoreTargetKey": "career_site_events_grouped.avg_overall_score",
   "scoreValueKey": "value",
+  "infoText": "These are lifetime metrics and will not be impacted by date selected in the page",
   "colors": [
     "#E74B4B",
     "#ED8C8C",
