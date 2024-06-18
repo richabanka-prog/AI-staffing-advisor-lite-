@@ -69,7 +69,7 @@ looker.plugins.visualizations.add({
 
     console.log(`configs ${configs?.title || ""} pie chart with label widget`, configs);
 
-    console.log(`queryResponse ${configs?.title || ""} pie chart with label widget`, queryResponse);
+    console.log(`queryResponse  ${configs?.title || ""} pie chart with label widget`, queryResponse);
 
     const uiConfig = getPixelConfig(queryResponse);
 
