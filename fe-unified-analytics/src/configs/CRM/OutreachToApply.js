@@ -32,8 +32,8 @@ export const OUTREACH_TO_APPLY_CONFIG = {
   labelMap: [
     {
       name: "Delivery rate",
-      descriptionTargetKey: "crm_engagement_rate.total_sends",
-      descriptionValueKey: "value",
+      descriptionTargetKey: "crm_engagement_rate.delivery_rate",
+      descriptionValueKey: "rendered",
       diffFromLastMonthTargetKey: "total_sends_diff_from_last_month",
       diffFromLastMonthValueKey: "rendered",
       emailCountTargetKey: "crm_engagement_rate.total_sends_by_email",

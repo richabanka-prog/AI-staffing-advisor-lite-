@@ -1,6 +1,8 @@
 export const CAMPAIGN_BREAKDOWN_CONFIG = {
   showTitle: true,
   title: "Campaign breakdown",
+  sortSelection: true,
+  sortFilterKey: "crm_engagement_rate.sort_by",
   columns: [
     {
       title: "Campaign",
@@ -44,6 +46,27 @@ export const CAMPAIGN_BREAKDOWN_CONFIG = {
       dataTargetKey: "crm_engagement_rate.unique_opens",
       dataValueKey: "value",
       type: "number",
+    },
+  ],
+  sortOptions: [
+    {
+      key: "All",
+      display: "All",
+    },
+    {
+      key: "Open rate",
+      display: "Open rate",
+    },
+    {
+      key: "Click rate",
+      display: "Click rate",
+    },
+  ],
+  filterTargets: [
+    {
+      name: "sort",
+      target: "crm_engagement_rate.sort_by",
+      value: "value",
     },
   ],
 };
