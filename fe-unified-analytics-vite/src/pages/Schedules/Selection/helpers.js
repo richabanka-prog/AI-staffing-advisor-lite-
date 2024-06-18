@@ -1,0 +1,33 @@
+import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { REPORTS_CONFIG_MAP } from "../../../constants/ReportsConstants";
+import { getFiltersFromQueryString, searchHierarchyData } from "../../../utils/helpers";
+
+export const getSelectionText = (schedule, query, hierarchyData) => {
+  if (!schedule) return ""
+  if (!schedule?.query_id) {
+    const filters = getFiltersFromQueryString(schedule?.filters_string)
+    const selection = searchHierarchyData(
+      hierarchyData,
+      filters
+    );
+    const selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+    return selectionText
+  }
+  if (!!schedule?.query_id && !!Object.keys(query)?.length) {
+    const { filters, view } = query
+    const filterMap = Object.values(REPORTS_CONFIG_MAP).find(item => item.VIEW === view)?.GLOBAL_FILTERS
+    const filterObj = {
+      [LOOKER_FILTER_KEYS.AGENCY_ID]: filters[filterMap.AGENCY_ID],
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: filters[filterMap.CLIENT_ID],
+      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters[filterMap.CAMPAIGN_ID],
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters[filterMap.JOB_GROUP_ID],
+    }
+    const selection = searchHierarchyData(
+      hierarchyData,
+      filterObj
+    );
+    const selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+    return selectionText
+  }
+  return ""
+}

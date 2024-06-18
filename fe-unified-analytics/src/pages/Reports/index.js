@@ -16,6 +16,7 @@ import {
   endOfMonth,
   endOfWeek,
 } from "date-fns";
+import { useShallow } from 'zustand/react/shallow';
 
 import {
   ReportsContainer,
@@ -44,7 +45,7 @@ import {
 } from './styles'
 
 import CampaignPerformanceReport from './CampaignPerformance';
-import Tab from '../../components/common/Tab'
+import Tab from '../../components/common/RouterTab'
 import Datepicker from "../../components/common/Datepicker";
 import Modal from '../../components/common/Modal';
 import Icon from '../../components/common/Icon';
@@ -83,7 +84,7 @@ import {
   EXCHANGE_VISIBILITY,
   MIXPANEL_ATTRIBUTES_KEY,
 } from '../../constants/AppConstants';
-import { parseFilterExpressions, toFilterExpression, searchHierarchyData } from "../../utils/helpers"
+import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers"
 import { formatDate } from "../../utils/dateHelpers"
 import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
 
@@ -93,7 +94,7 @@ import {
   JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER,
   EXPANSIONS_REPORT_ROUTE_IDENTIFIER,
   EVENT_REPORT_ROUTE_IDENTIFIER,
-  TOTAL_STATS_REPORT_ROUTE_IDENTIFIER
+  TOTAL_STATS_REPORT_ROUTE_IDENTIFIER,
 } from '../../constants/AppRoutes';
 import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
 import {
@@ -123,6 +124,7 @@ import {
 
 import Mixpanel from '../../services/MixPanel';
 import { getAdvancedFiltersFromFilters } from '../../pages/Programmatic/helpers';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 
 const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"]
 
@@ -132,18 +134,27 @@ const SCHEDULE_DOWNLOAD_OPTIONS = [
 ]
 
 const Reports = ({
-  embedUrl,
-  hierarchyData,
-  showPublisherFilter = true,
   viewMode,
-  views,
-  exchangeVisibility,
-  lookerFilter,
   onAdvancedFilterChange
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation()
   const navigate = useNavigate();
+
+  const {
+    hierarchy,
+    views,
+    publisherFilter,
+    exchangeVisibility
+  } = useGlobalDataStore(useShallow((state) => ({
+    embedUrl: state.embedUrl,
+    hierarchy: state.hierarchy,
+    views: state.views,
+    publisherFilter: state.publisherFilter,
+    exchangeVisibility: state.exchangeVisibility,
+  })))
+  const { globalFilters } = useGlobalFiltersStore()
+
   const [selectedTab, setSelectedTab] = useState("")
   const [selectedDate, setSelectedDate] = useState(null);
   const [isColumnSelectionOpen, toggleColumnSelection] = useState(false)
@@ -205,7 +216,6 @@ const Reports = ({
   } = useFetchCIFFields(Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
   const onDateChange = (date, option) => {
-    console.log("In date change reports", date);
     let toEndDate = date;
     if (option.key === "this week" || option.key === "this month") {
       const start =
@@ -237,7 +247,6 @@ const Reports = ({
   }
 
   const handleFilterSelection = (filters) => {
-    console.log("filter selection", { filters, advancedFilterOptions })
     setAdvancedFilters(filters)
     let filterKeyMap = advancedFilterOptions
     const combined = filters?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, filterKeyMap, "parseKey") }), {})
@@ -254,27 +263,27 @@ const Reports = ({
   }
 
   useEffect(() => {
-    if (hierarchyData) {
+    if (hierarchy) {
       if (
-        (hierarchyData?.length === 1 ||
+        (hierarchy?.length === 1 ||
           exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
-        hierarchyData?.[0]?.clients?.length === 1 &&
-        lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
-        lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
+        hierarchy?.[0]?.clients?.length === 1 &&
+        globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
+        globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
       ) {
         Mixpanel.trackEvent("Reports Screen Opened", {
-          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchyData?.[0]?.name,
-          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: hierarchyData?.[0]?.clients?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchy?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: hierarchy?.[0]?.clients?.[0]?.name,
         });
 
         return;
       } else if (
-        (hierarchyData?.length === 1 ||
+        (hierarchy?.length === 1 ||
           exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
-        lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] === ""
+        globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === ""
       ) {
         Mixpanel.trackEvent("Reports Screen Opened", {
-          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchyData?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchy?.[0]?.name,
         });
 
         return;
@@ -284,7 +293,7 @@ const Reports = ({
       }
     }
   }, [
-    hierarchyData
+    hierarchy, globalFilters, exchangeVisibility
   ]);
 
   const UTMTags = useMemo(() => {
@@ -365,34 +374,27 @@ const Reports = ({
       }
       dimensions = [...dimensions.slice(0, config.UTM_TAGS_LOCATION), utms, ...dimensions.slice(config.UTM_TAGS_LOCATION)]
     }
-    if (showPublisherFilter) {
+    if (publisherFilter) {
       return dimensions
     }
     return dimensions.filter(dimensionOption => dimensionOption.title.toLowerCase() !== 'publisher')
-  }, [selectedTab, showPublisherFilter, cifFields, UTMTags])
+  }, [selectedTab, publisherFilter, cifFields, UTMTags])
 
   const columnsSelected = useMemo(() => {
     const metricKeys = getColumnMetrics()
 
     if (!metricKeys?.length) return columnSelections
     if (!dimensions?.length) return columnSelections
-    const metrics = []
-    const defaultMetrics = REPORTS_CONFIG_MAP[selectedTab].DEFAULT_COLUMNS.metrics
 
     if (!columnSelections) {
-      metricKeys.forEach(item => {
-        const section = defaultMetrics.some(metric => item.options.some(opt => opt.name === metric.name))
-        if (section) {
-          const options = item.options.filter(option => defaultMetrics.some(t => t.name === option.name))
-          metrics.push({ ...item, options })
-        }
-      })
-      const defaultDimensions = REPORTS_CONFIG_MAP[selectedTab].DEFAULT_COLUMNS.dimensions
-        .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? showPublisherFilter : true)
+      const config = REPORTS_CONFIG_MAP[selectedTab]
+      const defaultDimensions = config.DEFAULT_COLUMNS.dimensions
+        .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? publisherFilter : true)
+      const defaultMetrics = config.DEFAULT_COLUMNS.metrics
 
       return {
         dimensions: defaultDimensions,
-        metrics
+        metrics: defaultMetrics
       }
     }
     const selectedDimensions = parseColumnSelected(dimensions, columnSelections, "dimensions")
@@ -401,24 +403,14 @@ const Reports = ({
       dimensions: selectedDimensions,
       metrics: selectedMetrics
     }
-  }, [columnSelections, selectedTab, dimensions, getColumnMetrics, showPublisherFilter])
-
-  const colselections = useMemo(() => {
-    if (!columnsSelected) return null
-    const selectedDimensions = columnsSelected?.dimensions
-    const selectedMetrics = columnsSelected.metrics.flatMap(item => item.options.map(i => ({ ...i })))
-    return {
-      dimensions: selectedDimensions,
-      metrics: selectedMetrics
-    }
-  }, [columnsSelected])
+  }, [columnSelections, selectedTab, dimensions, getColumnMetrics, publisherFilter])
 
   const advancedFilterOptions = useMemo(() => {
     if (!selectedTab) return []
 
     const cifs = Object.entries(cifFields || {})
     let jobFilters = [
-      ...getBaseAdvancedFilterOptions(showPublisherFilter, selectedTab).map(item => ({ ...item, key: item.name, filter: item.field, parseKey: item.name }))
+      ...getBaseAdvancedFilterOptions(publisherFilter, selectedTab).map(item => ({ ...item, key: item.name, filter: item.field, parseKey: item.name }))
     ]
     const config = REPORTS_CONFIG_MAP[selectedTab]
     if (!config.ADDITIONAL_ADVANCED_FILTERS || !dimensions?.length) {
@@ -441,7 +433,7 @@ const Reports = ({
     if (config.DIMENSIONS) {
       jobFilters = [
         ...jobFilters,
-        ...getDimensionFilters(config.DIMENSIONS, selectedTab === EVENT_REPORT_TITLE ? 0 : 3, showPublisherFilter).filter(item => item.field !== 'ip_report.expanded_job_ref_number').map(item => ({
+        ...getDimensionFilters(config.DIMENSIONS, selectedTab === EVENT_REPORT_TITLE ? 0 : 3, publisherFilter).filter(item => item.field !== 'ip_report.expanded_job_ref_number').map(item => ({
           ...item,
           key: item.name,
           filter: item.field,
@@ -468,7 +460,7 @@ const Reports = ({
     }
 
     return jobFilters
-  }, [showPublisherFilter, dimensions, cifFields, selectedTab, UTMTags])
+  }, [publisherFilter, dimensions, cifFields, selectedTab, UTMTags])
 
   useEffect(() => {
     if (!selectedTab) return
@@ -602,9 +594,9 @@ const Reports = ({
     return combined
   }
 
-  const getColumnNamesFromReport = (colselections, selectedTab) => {
+  const getColumnNamesFromReport = (columns, selectedTab) => {
     const config = REPORTS_CONFIG_MAP[selectedTab]
-    const columnNamesList = getColumnNamesList(colselections, [...config.ADDITIONAL_FIELDS_IN_API, ...config.ADDITIONAL_FIELDS_IN_DOWNLOAD])
+    const columnNamesList = getColumnNamesList(columns, [...config.ADDITIONAL_FIELDS_IN_API, ...config.ADDITIONAL_FIELDS_IN_DOWNLOAD])
     return columnNamesList;
   }
 
@@ -614,14 +606,14 @@ const Reports = ({
         return;
       }
       setIsDownloadingReport(true);
-      const payload = buildPayloadForDownload(lookFilters, colselections, selectedTab, advancedFilterOptions)
+      const payload = buildPayloadForDownload(lookFilters, columnsSelected, selectedTab, advancedFilterOptions)
       const response = await getReportsDownloadUsingRunInlineQuery(payload);
       downloadCSV(response.data, selectedTab);
       setIsDownloadingReport(false);
       Mixpanel.trackEvent("Detailed Report Downloaded", {
         "Report Type": selectedTab,
         Filters: advancedFilters,
-        Columns: getColumnNamesFromReport(colselections, selectedTab),
+        Columns: getColumnNamesFromReport(columnsSelected, selectedTab),
       });
     } catch (error) {
       setIsDownloadingReport(false);
@@ -640,7 +632,7 @@ const Reports = ({
   const columnSelectionEnabled = selectedTab !== JOB_SPONSORSHIP_REPORT_TITLE;
 
   const tabOptions = REPORTS_TABS
-    .filter(item => ((item.title === TOTAL_STATS_REPORT_TITLE) && (showPublisherFilter === false)) ? false : true)
+    .filter(item => ((item.title === TOTAL_STATS_REPORT_TITLE) && (publisherFilter === false)) ? false : true)
     .map(item => !!item.disabledText ? { ...item, disabled: isClientReportsDisabled } : item)
 
   const handleTabDropdownModalClose = () => {
@@ -663,8 +655,6 @@ const Reports = ({
     onAdvancedFilterChange(advancedFilters, advancedFilterOptions)
   }, [advancedFilters, advancedFilterOptions, onAdvancedFilterChange])
 
-  if (!embedUrl) return null;
-
   return (
     <ReportsContainer>
       <TabContainer>
@@ -686,9 +676,9 @@ const Reports = ({
           <LeftFilters>
             <AdvancedFilters
               filters={advancedFilterOptions}
-              hierarchyData={hierarchyData}
+              // hierarchyData={hierarchyData}
               onChange={handleFilterSelection}
-              showPublisherFilter={showPublisherFilter}
+              // showPublisherFilter={showPublisherFilter}
               value={advancedFilters}
               disabled={isLoading}
               className="AdvancedFilters_Reports"
@@ -698,8 +688,8 @@ const Reports = ({
                 type="reports"
                 viewMode={viewMode}
                 selectedTab={selectedTab}
-                views={views}
-                hierarchyData={hierarchyData}
+                // views={views}
+                // hierarchyData={hierarchyData}
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
               />
@@ -742,10 +732,9 @@ const Reports = ({
                         ))
                       }
                       <ScheduleReport
-                        hierarchyData={hierarchyData}
                         type="reports"
-                        lookerFilters={lookFilters}
-                        columnSelections={colselections}
+                        filters={lookFilters}
+                        columnSelections={columnsSelected}
                         selectedTab={selectedTab}
                         advancedFilterOptions={advancedFilterOptions}
                       />
@@ -761,16 +750,13 @@ const Reports = ({
                 type="reports"
                 viewMode={viewMode}
                 selectedTab={selectedTab}
-                views={views}
-                hierarchyData={hierarchyData}
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
               />
               <ScheduleReport
-                hierarchyData={hierarchyData}
                 type="reports"
-                lookerFilters={lookFilters}
-                columnSelections={colselections}
+                filters={lookFilters}
+                columnSelections={columnsSelected}
                 selectedTab={selectedTab}
                 advancedFilterOptions={advancedFilterOptions}
               />
@@ -799,7 +785,7 @@ const Reports = ({
               <CampaignPerformanceReport
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
-                columnSelections={colselections}
+                columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
@@ -811,7 +797,7 @@ const Reports = ({
               <JobPerformanceReport
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
-                columnSelections={colselections}
+                columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
@@ -823,7 +809,7 @@ const Reports = ({
               <JobSponsorshipReport
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
-                columnSelections={colselections}
+                columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
@@ -835,7 +821,7 @@ const Reports = ({
               <Expansions
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
-                columnSelections={colselections}
+                columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
@@ -847,7 +833,7 @@ const Reports = ({
               <EventReport
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
-                columnSelections={colselections}
+                columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
@@ -859,7 +845,7 @@ const Reports = ({
               <TotalStatsReport
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
-                columnSelections={colselections}
+                columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
@@ -868,8 +854,7 @@ const Reports = ({
               />
             } />
             <Route
-              path="/"
-              exact
+              path=""
               element={
                 <Navigate
                   to={{
