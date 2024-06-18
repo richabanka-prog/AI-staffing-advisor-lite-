@@ -38,7 +38,6 @@ var webpackConfig = {
     hiring_difficulty_breakdown_widget: './src/widgets/MarketInsights/HiringDifficultyBreakdownWidget/looker.js',
     horizontal_breakup_widget: './src/widgets/common/HorizontalBreakupWidget/looker.js',
     supply_demand_widget: './src/widgets/MarketInsights/SupplyDemandWidget/looker.js',
-    at_risk_widget: './src/widgets/UnifiedView/AtRisk/looker.js',
     employer_branding_widget: './src/widgets/UnifiedView/EmployerBranding/looker.js',
     hiring_gaps_widget: './src/widgets/UnifiedView/HiringGaps/looker.js',
     ethnic_diversity_widget: './src/widgets/MarketInsights/EthnicDiversityWidget/looker.js',

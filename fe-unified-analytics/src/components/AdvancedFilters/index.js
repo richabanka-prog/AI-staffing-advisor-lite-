@@ -76,16 +76,12 @@ const AdvancedFilters = ({
     buildParams(searchParams)
   );
 
-  const [
-    { data: { data: { data: activeSuggestions = [] } = {} } = {}, isLoading: activeSuggestionsLoading },
-    { data: { data: { data: inactiveSuggestions = [] } = {} } = {}, isLoading: inactiveSuggestionsLoading },
-  ] = useFetchJobsSuggestions(
+  const {
+    data: { data: jobSuggestions = [] } = {},
+    isLoading: isJobSuggestionsLoading
+  } = useFetchJobsSuggestions(
     buildJobFilterPayload(searchParams, currentFilter, jobSearchText)
   );
-
-  const jobSuggestions = useMemo(() => {
-    return Array.from(new Set([...activeSuggestions, ...inactiveSuggestions]))
-  }, [activeSuggestions, inactiveSuggestions])
 
   const handleFilterSelection = (option) => {
     setCurrentFilter(option)
@@ -284,7 +280,7 @@ const AdvancedFilters = ({
                 selected={clickedLabel}
                 suggestionsEnabled={currentFilter?.suggestionsEnabled}
                 className="ExtendedFilter"
-                isLoading={activeSuggestionsLoading || inactiveSuggestionsLoading}
+                isLoading={isJobSuggestionsLoading}
                 onClose={() => {
                   toggleExtendedFilters(false)
                 }}

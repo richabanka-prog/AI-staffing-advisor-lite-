@@ -118,17 +118,8 @@ export const getCIFFields = (clientId) => {
   });
 };
 
-export const getActiveJobsSuggestions = (params) => {
+export const getJobNameSuggestions = (params) => {
   return unifiedServiceClient.get("/programmatic/jobs/job-type-ahead", {
-    headers: {
-      AccessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    },
-    params,
-  });
-};
-
-export const getInactiveJobsSuggestions = (params) => {
-  return jobsClient.get("inactive/jobs/job-type-ahead", {
     headers: {
       AccessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },

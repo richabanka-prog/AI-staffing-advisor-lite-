@@ -42,7 +42,7 @@ export const ContentContainer = styled.div`
   display: flex;
 
   ${PieChartWithLegendsWidgetContainer} {
-    height: auto;
+    height: 100%;
   }
 
   ${TabContainer} {

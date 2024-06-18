@@ -10,12 +10,14 @@ import {
   StatDescriptionContainer,
   StatDescriptionText,
   ChartContainer,
+  EmptyContainer
 } from "./styles";
 
 import Chart from "../../../components/common/Chart";
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import Icon from "../../../components/common/Icon";
+import EmptyText from "../../../components/common/EmptyText";
 
 import { constructChart, getStats } from "./helpers";
 
@@ -59,6 +61,13 @@ const StatWithColumnChartWidget = ({ data, config, uiConfig }) => {
         <ChartContainer>
           <Chart options={chartOptions} />
         </ChartContainer>
+        {
+          !data?.length && (
+            <EmptyContainer>
+              <EmptyText text="No data available" />
+            </EmptyContainer>
+          )
+        }
       </ContentContainer>
     </StatWithColumnChartWidgetContainer>
   );

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 import {
-  AtRiskContainer,
+  StatWithProgressBarsWidgetContainer,
   EntityHeading,
   EntityCount,
   HeaderContainer,
@@ -40,11 +40,11 @@ const TITLE_STYLE = {
   lineHeight: "30px",
 };
 
-const AtRisk = ({ data, config, uiConfig }) => {
+const StatWithProgressBarsWidget = ({ data, config, uiConfig }) => {
   const [selection, setSelection] = useState(null);
 
   return (
-    <AtRiskContainer>
+    <StatWithProgressBarsWidgetContainer>
       <HeaderContainer>
         {!!config?.showTitle && <Title text={config?.title || ""} styles={TITLE_STYLE} />}
         {!!config?.optionSelection && (
@@ -64,8 +64,8 @@ const AtRisk = ({ data, config, uiConfig }) => {
       <Link onClick={() => { }}>
         <DetailedInsights />
       </Link>
-    </AtRiskContainer>
+    </StatWithProgressBarsWidgetContainer>
   );
 };
 
-export default AtRisk;
+export default StatWithProgressBarsWidget;

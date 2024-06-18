@@ -1,8 +1,7 @@
 import { useQueries, useQuery } from 'react-query';
 
 import {
-  getActiveJobsSuggestions,
-  getInactiveJobsSuggestions,
+  getJobNameSuggestions,
   getJobScore,
   getLookerData
 } from '../services/apis';
@@ -11,22 +10,15 @@ import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY } from '../constants/Ap
 import { getItemFromLocalStorage } from '../helpers/commonHelper';
 
 export const useFetchJobsSuggestions = (payload) => {
-  return useQueries([
+  return useQuery(
+    ["jobsSuggestions", { ...payload }],
+    () => getJobNameSuggestions(payload),
     {
-      queryKey: ['activeJobs', { ...payload }],
-      queryFn: () => getActiveJobsSuggestions(payload),
       staleTime: Infinity,
-      retry: 0,
-      enabled: !!payload && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
-    },
-    {
-      queryKey: ['inactiveJobs', { ...payload }],
-      queryFn: () => getInactiveJobsSuggestions(payload),
-      staleTime: Infinity,
-      retry: 0,
-      enabled: !!payload && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
-    },
-  ])
+      retry: 1,
+      enabled: !!payload && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    }
+  )
 }
 
 export const useFetchJobsAggregated = (payload, filters) => {

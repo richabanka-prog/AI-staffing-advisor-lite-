@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom";
-import AtRisk from ".";
+import StatWithProgressBarsWidget from ".";
 import { AT_RISK_CONFIG } from "../../../configs/UnifiedView/AtRisk";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
@@ -38,7 +38,7 @@ looker.plugins.visualizations.add({
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <AtRisk config={HIRING_DIFFICULTY_BREAKDOWN_CONFIG} />,
+      <StatWithProgressBarsWidget config={HIRING_DIFFICULTY_BREAKDOWN_CONFIG} />,
       this._textElement
     );
   },
@@ -80,7 +80,7 @@ looker.plugins.visualizations.add({
       <div style={{ width: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <AtRisk
+        <StatWithProgressBarsWidget
           data={data}
           config={configs}
           uiConfig={uiConfig}

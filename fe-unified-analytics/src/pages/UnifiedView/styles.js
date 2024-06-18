@@ -15,3 +15,12 @@ export const UnifiedViewContainer = styled.div`
     background-color: red;
   }
 `
+export const ContentContainer = styled.div`
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-x: hidden;
+  height: 80vh;
+  overflow-y: scroll;
+`

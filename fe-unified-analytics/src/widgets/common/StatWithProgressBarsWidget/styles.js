@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-export const AtRiskContainer = styled.div`
+export const StatWithProgressBarsWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   padding: 1.5rem;

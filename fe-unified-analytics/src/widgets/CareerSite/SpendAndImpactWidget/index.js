@@ -13,11 +13,13 @@ import {
   ImpactContainer,
   Impact,
   ImpactValue,
+  EmptyContainer,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import Icon from "../../../components/common/Icon";
 import ProgressBar from "../../../components/common/ProgressBar";
+import EmptyText from "../../../components/common/EmptyText";
 
 import { parseData } from "./helpers";
 
@@ -40,24 +42,37 @@ const SpendAndImpactWidget = ({ data, config, uiConfig }) => {
         <InfoText>{INFO_TEXT}</InfoText>
       </InfoContainer>
       <ContentContainer>
-        <SpendContainer>
-          <SpendValueContainer>
-            <SpendValue>{stats?.spend}</SpendValue>
-          </SpendValueContainer>
-          <DescText>Total Spend</DescText>
-        </SpendContainer>
-        <ImpactContainer>
-          <Impact>
-            <ProgressBar color="#8089DE" value={stats?.application || 0} />
-            <ImpactValue>{`${stats?.application} (${stats?.applicationPercent})`}</ImpactValue>
-            <DescText>Applications impacted</DescText>
-          </Impact>
-          <Impact>
-            <ProgressBar color="#8089DE" value={stats?.hires || 0} />
-            <ImpactValue>{`${stats?.hires} (${stats?.hiresPercent})`}</ImpactValue>
-            <DescText>Hires impacted</DescText>
-          </Impact>
-        </ImpactContainer>
+        {
+          !!data?.length && (
+            <>
+              <SpendContainer>
+                <SpendValueContainer>
+                  <SpendValue>{stats?.spend}</SpendValue>
+                </SpendValueContainer>
+                <DescText>Total Spend</DescText>
+              </SpendContainer>
+              <ImpactContainer>
+                <Impact>
+                  <ProgressBar color="#8089DE" value={stats?.application || 0} />
+                  <ImpactValue>{`${stats?.application} (${stats?.applicationPercent})`}</ImpactValue>
+                  <DescText>Applications impacted</DescText>
+                </Impact>
+                <Impact>
+                  <ProgressBar color="#8089DE" value={stats?.hires || 0} />
+                  <ImpactValue>{`${stats?.hires} (${stats?.hiresPercent})`}</ImpactValue>
+                  <DescText>Hires impacted</DescText>
+                </Impact>
+              </ImpactContainer>
+            </>
+          )
+        }
+        {
+          !data?.length && (
+            <EmptyContainer>
+              <EmptyText text="No data available" />
+            </EmptyContainer>
+          )
+        }
       </ContentContainer>
     </SpendAndImpactWidgetContainer>
   );
