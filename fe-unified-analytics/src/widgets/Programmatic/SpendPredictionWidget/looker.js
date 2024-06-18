@@ -5,7 +5,7 @@ import SpendTrendsWidget from ".";
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { DATE_OPTIONS } from "../../../constants/AppConstants";
 import { getPixelConfig } from "../../../utils/helpers";
-import { SPEND_PREDICTION_CONFIG } from "../../../constants/configs/Programmatic/SpendPrediction";
+import { SPEND_PREDICTION_CONFIG } from "../../../configs/Programmatic/SpendPrediction";
 
 const NOT_JOB_FIELDS = [
   "campaign_info.campaign_name",
