@@ -50,9 +50,27 @@ export const FILTERS_TO_HIDE = [
   LOOKER_FILTER_KEYS.DASHBOARD_ID,
   LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND,
   LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY,
+  LOOKER_FILTER_KEYS.ACCOUNT_ID,
+  LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+  LOOKER_FILTER_KEYS.SITE_ID,
   "widgetFilter",
   "performanceMetricSort",
-  "periodSelection"
+  "periodSelection",
+  "usersParam",
+  "allUsersParam",
+  "usersDiffParam",
+  "utmSource",
+  "sources",
+  "utmCampaign",
+  "campaigns",
+  "pageWiseSort",
+  "pixelConfig",
+  "breakdown_source",
+  "breakdown_candidates",
+  "talent_pool_candidates",
+  "talent_pool_location",
+  "locations",
+  "outreach_campaign"
 ]
 
 export const getCronExpressionFromState = ({ recurrence, time, day, date }) => {
@@ -72,6 +90,7 @@ export const getCronExpressionFromState = ({ recurrence, time, day, date }) => {
 }
 
 export const getStateFromCronExpression = (cron) => {
+  if (!cron) return null
   const [_, time, date, __, day] = cron.split(" ")
   if (date !== "*") {
     return {

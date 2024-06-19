@@ -16,6 +16,13 @@ module.exports = function (app) {
     })
   );
   app.use(
+    "/unified-service/v1",
+    createProxyMiddleware({
+      target: "http://unified-service-api.prod.joveo.com:8061", // the target server
+      changeOrigin: true, // enable/disable the host header
+    })
+  );
+  app.use(
     "/auth",
     createProxyMiddleware({
       target: "http://localhost:8080", // the target server

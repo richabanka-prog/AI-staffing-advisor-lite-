@@ -7,13 +7,19 @@ import { getSelectionText } from './helpers';
 
 const Selection = ({
   schedule,
-  hierarchyData
+  hierarchyData,
+  product,
+  dashboards,
+  products,
+  lookerQueryMap
 }) => {
+  const querySlug = lookerQueryMap?.find(item => item.queryId === schedule?.query_id)?.querySlug
+
   const {
     data: { data: query = {} } = {},
-  } = useFetchQuery(schedule?.query_id)
+  } = useFetchQuery(querySlug)
 
-  const selectionText = getSelectionText(schedule, query, hierarchyData)
+  const selectionText = getSelectionText({ schedule, query, hierarchyData, product, dashboards, products })
 
   return (
     <SelectionText>

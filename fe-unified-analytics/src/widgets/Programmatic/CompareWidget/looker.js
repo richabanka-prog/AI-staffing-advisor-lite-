@@ -5,8 +5,8 @@ import CompareWidget from '.';
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
 import { getPixelConfig } from '../../../utils/helpers';
-import { onViewMore, onViewMoreLink } from '../../../helpers/eventHandler';
-import { COMPARE_CONFIG_HOME } from '../../../constants/configs/Programmatic/Compare';
+import { onTriggerLocalFilter, onViewMore, onViewMoreLink } from '../../../helpers/eventHandler';
+import { COMPARE_CONFIG_HOME } from '../../../configs/Programmatic/Compare';
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -51,8 +51,6 @@ looker.plugins.visualizations.add({
     // Clear any errors from previous updates
     this.clearErrors();
 
-    console.time("Compare widget update run")
-
     console.log('filters', config)
     // Throw some errors and exit if the shape of the data isn't what this chart needs
     if (queryResponse.fields.dimensions.length == 0) {
@@ -85,6 +83,15 @@ looker.plugins.visualizations.add({
     }
     console.log("filters in compare widget", filters)
 
+    let triggerFilters = null
+    if (!!configs?.timeFilter) {
+      triggerFilters = {
+        timeFilter: queryResponse.applied_filters[configs.timeFilterTargetKey]?.[configs.timeFilterValueKey]
+      };
+    }
+
+    console.log("Trigger filters in compare widget", triggerFilters)
+
     const uiConfig = getPixelConfig(queryResponse);
 
     console.log("uiConfig in compare widget", uiConfig);
@@ -101,8 +108,12 @@ looker.plugins.visualizations.add({
           data={data}
           config={configs}
           filters={filters}
+          triggerFilters={triggerFilters}
           uiConfig={uiConfig}
           onViewMore={onViewMoreFunc}
+          onTriggerLocalFilter={(option) => {
+            onTriggerLocalFilter.call(this, option)
+          }}
         />
       </div>,
       this._textElement
