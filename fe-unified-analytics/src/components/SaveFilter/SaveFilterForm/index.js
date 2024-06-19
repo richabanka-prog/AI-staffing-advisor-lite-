@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { useShallow } from 'zustand/react/shallow';
 
 import {
   SaveFiltersContainer,
@@ -21,8 +22,9 @@ import TextInput from '../../common/TextInput';
 import Checkbox from '../../common/Checkbox';
 import ErrorMessage from '../../common/ErrorMessage';
 
-import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from '../../../constants/AppConstants';
 import { parseFilterExpressions } from "../../../utils/helpers"
+import { useGlobalFiltersStore } from '../../../stores/global';
 
 const MAIN_DBNOTE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard."
 const REPORTS_NOTE_TEXT = "This view will be saved with all the filters applied throughout reports."
@@ -47,11 +49,26 @@ const SaveFilterForm = ({
 }) => {
   let [searchParams] = useSearchParams()
 
+  const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
+    currentProduct: state.currentProduct,
+  })))
+
   const [name, setName] = useState("")
   const [isDefault, toggleDefault] = useState(false)
   const [isNameNotUnique, toggleNameUnique] = useState(false)
 
-  const selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || "All instances"
+  const defaultSelectionText = (() => {
+    if (!currentProduct) return ""
+    switch (currentProduct.productKey) {
+      case PROGRAMMATIC_IDENTIFIERS.productKey: return "All instances"
+      case CAREER_SITE_IDENTIFIERS.productKey: return "All accounts"
+      case CRM_IDENTIFIERS.productKey: return "All accounts"
+      case UNIFIED_VIEW_IDENTIFIERS.productKey: return "All accounts"
+      default: return "All instances"
+    }
+  })()
+
+  const selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || defaultSelectionText
 
   const handleSubmit = () => {
     const advancedFiltersMap = advancedFilters?.reduce((acc, item) => {

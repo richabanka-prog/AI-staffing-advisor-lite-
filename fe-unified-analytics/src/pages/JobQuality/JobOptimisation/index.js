@@ -40,10 +40,6 @@ const JobOptimisation = ({
   const [isOptJDExpanded, toggleOptJd] = useState(false)
   const [isCopied, toggleCopied] = useState(false)
 
-  const handleTabChange = (tab) => {
-    setSelectedTab(tab)
-  }
-
   const {
     title,
     originalJobScore,
@@ -109,7 +105,7 @@ const JobOptimisation = ({
           <Tab
             options={TABS}
             selected={selectedTab}
-            onTabChange={handleTabChange} />
+            onTabChange={(opt) => setSelectedTab(opt?.title)} />
           <TabContentContainer>
             {
               selectedTab === TABS[0].title && (

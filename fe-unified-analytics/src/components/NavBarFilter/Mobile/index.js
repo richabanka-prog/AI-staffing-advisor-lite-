@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react'
+import { useShallow } from "zustand/react/shallow"
 
 import {
   NavbarFilterContainerMobile,
@@ -25,13 +26,14 @@ import BottomModal from '../../common/BottomModal';
 import Button from '../../common/Button';
 import SearchBox from '../../common/SearchBox';
 import Title from '../../common/Title';
-import Tab from '../../common/Tab';
+import Tab from '../../common/RouterTab';
 import ViewSelection from '../ViewSelection';
 import Loader from '../../common/Loader';
 import EmptyText from '../../common/EmptyText';
 
-import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
+import { LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from '../../../constants/AppConstants';
 import { REPORTS_TABS } from '../../../constants/ReportsConstants';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
 
 const VIEW_TYPES = [
   { name: "All" },
@@ -44,7 +46,6 @@ const VIEW_TABS = [
 ]
 
 const NavbarFilterMobile = ({
-  hierarchyData,
   isOpen,
   currentEntity,
   filtersMetadata,
@@ -55,22 +56,30 @@ const NavbarFilterMobile = ({
   onSearchTextChange,
   onSubmitAndCancel,
   searchResults = [],
-  views = [],
   loadingStates,
   onFilterChange
 }) => {
+  const { views } = useGlobalDataStore(useShallow((state) => ({
+    views: state.views,
+  })))
+
+  const { currentProduct, globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
+    currentProduct: state.currentProduct,
+    globalFilters: state.globalFilters
+  })))
+
   const [selectedViewType, setSelectedViewType] = useState("")
   const [selectedTab, setSelectedTab] = useState("")
   const [isSearching, toggleSearching] = useState(false)
 
   const filteredViews = useMemo(() => {
-    if (!views?.length) return []
+    if (!views?.length || !globalFilters[LOOKER_FILTER_KEYS.DASHBOARD_ID]) return []
     const reports = REPORTS_TABS.map(item => item.title)
-    const analyticsViews = views.filter(item => !reports.includes(item.dashboardId))
+    const analyticsViews = views.filter(item => item.dashboardId === globalFilters[LOOKER_FILTER_KEYS.DASHBOARD_ID])
     const reportsViews = views.filter(item => reports.includes(item.dashboardId))
     const viewsToReturn = selectedTab === VIEW_TABS[0].name ? analyticsViews : reportsViews
-    return viewsToReturn
-  }, [views, selectedTab])
+    return viewsToReturn.map(item => ({ ...item, product: currentProduct }))
+  }, [views, selectedTab, globalFilters, currentProduct])
 
   useEffect(() => {
     setSelectedViewType(view => !view ? VIEW_TYPES[0].name : view)
@@ -137,7 +146,6 @@ const NavbarFilterMobile = ({
                 (!!searchResults?.length && !!searchValue && !loadingStates?.get) && (
                   <ViewSelection
                     views={searchResults}
-                    hierarchyData={hierarchyData}
                     loadingStates={loadingStates}
                     onOptionChange={onFilterChange}
                   />
@@ -158,8 +166,8 @@ const NavbarFilterMobile = ({
                         <BreadCrumbText>{breadCrumbText}</BreadCrumbText>
                       </BreadCrumbContainer>
                       <EntityTextContainer>
-                        {filtersMetadata?.[currentEntity].title || ""} (
-                        {filtersMetadata?.[currentEntity].count || ""})
+                        {filtersMetadata?.[currentEntity]?.title || ""} (
+                        {filtersMetadata?.[currentEntity]?.count || ""})
                       </EntityTextContainer>
                       <DropdownOptionListContainer>
                         {entityDropdownOptions?.map((dropdownOption) => (
@@ -183,17 +191,20 @@ const NavbarFilterMobile = ({
               {
                 (!searchResults?.length && !searchValue && selectedViewType === VIEW_TYPES[1].name) && (
                   <ViewSelectionContainer>
-                    <TabsContainer>
-                      <Tab
-                        options={VIEW_TABS}
-                        displayKey="name"
-                        selected={selectedTab}
-                        onTabChange={setSelectedTab}
-                      />
-                    </TabsContainer>
+                    {
+                      (currentProduct?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) && (
+                        <TabsContainer>
+                          <Tab
+                            options={VIEW_TABS}
+                            displayKey="name"
+                            selected={selectedTab}
+                            onTabChange={setSelectedTab}
+                          />
+                        </TabsContainer>
+                      )
+                    }
                     <ViewSelection
                       views={filteredViews}
-                      hierarchyData={hierarchyData}
                       loadingStates={loadingStates}
                       onOptionChange={onFilterChange}
                     />
