@@ -177,7 +177,13 @@ export const CAMPAIGN_PERFORMANCE_DIMENSION_GROUPS = [
     options: [
       { name: "Day wise", key: "entity_performance.formated_date" },
       { name: "Week wise", key: "entity_performance.week" },
-      { name: "Month wise", key: "entity_performance.month" }
+      { name: "Month wise", key: "entity_performance.month" },
+    ]
+  },
+  {
+    title: "Week",
+    options: [
+      { name: "Week number", key: "entity_performance.week_num" },
     ]
   }
 ]
@@ -243,6 +249,12 @@ export const JOB_PERFORMANCE_DIMENSION_GROUPS = [
       { name: "Week wise", key: "job_performance.week" },
       { name: "Month wise", key: "job_performance.month" }
     ]
+  },
+  {
+    title: "Week",
+    options: [
+      { name: "Week number", key: "job_performance.week_num" },
+    ]
   }
 ]
 
@@ -294,6 +306,12 @@ export const EXPANSIONS_DIMENSION_GROUPS = [
       { name: "Day wise", key: "expansion_report.formated_date" },
       { name: "Week wise", key: "expansion_report.week" },
       { name: "Month wise", key: "expansion_report.month" }
+    ]
+  },
+  {
+    title: "Week",
+    options: [
+      { name: "Week number", key: "expansion_report.week_num" },
     ]
   }
 ]
@@ -472,6 +490,12 @@ export const TOTAL_STATS_DIMENSION_GROUPS = [
       { name: "Day wise", key: "total_stats_report.formated_date" },
       { name: "Week wise", key: "total_stats_report.week" },
       { name: "Month wise", key: "total_stats_report.month" }
+    ]
+  },
+  {
+    title: "Week",
+    options: [
+      { name: "Week number", key: "total_stats_report.week_num" },
     ]
   }
 ]

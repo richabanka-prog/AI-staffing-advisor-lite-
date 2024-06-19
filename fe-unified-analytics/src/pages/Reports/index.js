@@ -83,6 +83,7 @@ import {
   DEVICE_SIZES_PX,
   EXCHANGE_VISIBILITY,
   MIXPANEL_ATTRIBUTES_KEY,
+  AMAZON_DEMO_AGENCY_ID,
 } from '../../constants/AppConstants';
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers"
 import { formatDate } from "../../utils/dateHelpers"
@@ -374,11 +375,12 @@ const Reports = ({
       }
       dimensions = [...dimensions.slice(0, config.UTM_TAGS_LOCATION), utms, ...dimensions.slice(config.UTM_TAGS_LOCATION)]
     }
+    dimensions = dimensions.filter(item => item.title === "Week" ? globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID : true)
     if (publisherFilter) {
       return dimensions
     }
     return dimensions.filter(dimensionOption => dimensionOption.title.toLowerCase() !== 'publisher')
-  }, [selectedTab, publisherFilter, cifFields, UTMTags])
+  }, [selectedTab, publisherFilter, cifFields, UTMTags, globalFilters])
 
   const columnsSelected = useMemo(() => {
     const metricKeys = getColumnMetrics()

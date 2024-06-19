@@ -21,6 +21,8 @@ import { JOB_COMPENSATION_FILTER_CONFIG } from "../configs/Programmatic/JobCompe
 import { SOURCE_WISE_FILTER_CONFIG } from "../configs/Programmatic/SourceWise";
 import { CAREER_SITE_ROUTE, CRM_ROUTE, PROGRAMMATIC_ROUTE, UNIFIED_VIEW_ROUTE } from "./AppRoutes";
 
+export const AMAZON_DEMO_AGENCY_ID = "amazondemo"
+
 export const UA_PRODUCT_ID = "UNIFIED_ANALYTICS"
 
 export const STRING_SEPARATOR = "$$$"
