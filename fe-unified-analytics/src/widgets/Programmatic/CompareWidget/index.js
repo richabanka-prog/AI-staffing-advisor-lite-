@@ -163,31 +163,32 @@ const CompareWidget = ({
           inViewMore={!config?.viewMore}
         >
           <CompareInnerContainer screenWidth={uiConfig?.width}>
-            {(!!config?.showTitle || !!config?.optionSelection) && (
+            {(!!config?.showTitle || !!config?.optionSelection || !!config?.timeFilter) && (
               <Filters screenWidth={uiConfig?.width}>
                 {!!config?.showTitle && <Title text={config.title} />}
-                {!!config?.optionSelection && (
-                  <Dropdown
-                    idKey="display"
-                    valueKey="display"
-                    options={config.options}
-                    selected={compareOption}
-                    onChange={onFilterChange}
-                    displayFormatter={getLegendOption}
-                    customOptionsContainerStyle={
-                      uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                        ? {
-                          right: 0,
-                        }
-                        : { ...CUSTOM_OPTIONS_CONTAINER_STYLE }
-                    }
-                    dropdownButtonStyle={
-                      uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                        ? DROPDOWN_BUTTON_STYLE
-                        : {}
-                    }
-                  />
-                )}
+                {
+                  (!!config?.optionSelection && !!config?.options) && (
+                    <Dropdown
+                      idKey="display"
+                      valueKey="display"
+                      options={config.options}
+                      selected={compareOption}
+                      onChange={onFilterChange}
+                      displayFormatter={getLegendOption}
+                      customOptionsContainerStyle={
+                        uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                          ? {
+                            right: 0,
+                          }
+                          : { ...CUSTOM_OPTIONS_CONTAINER_STYLE }
+                      }
+                      dropdownButtonStyle={
+                        uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                          ? DROPDOWN_BUTTON_STYLE
+                          : {}
+                      }
+                    />
+                  )}
                 {
                   !!config?.timeFilter && (
                     <Dropdown
