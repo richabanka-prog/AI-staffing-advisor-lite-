@@ -1,23 +1,36 @@
 import React from "react";
 
-import { UnifiedViewContainer } from "./styles";
+import { UnifiedViewContainer, ContentContainer } from "./styles";
 
 import Subheader from "../../components/Subheader";
-import HiringGaps from "../../widgets/UnifiedView/HiringGaps";
-import {
-  HIRING_GAP_CONFIG,
-  HIRING_GAP_DATA,
-} from "../../constants/configs/UnifiedView/HiringGaps";
-import AtRisk from "../../widgets/UnifiedView/AtRisk";
-import {
-  AT_RISK_CONFIG,
-  AT_RISK_DATA,
-} from "../../constants/configs/UnifiedView/AtRisk";
-import EmployerBranding from "../../widgets/UnifiedView/EmployerBranding";
-import {
-  EMPLOYER_BRANDING_CONFIG,
-  EMPLOYER_BRANDING_DATA,
-} from "../../constants/configs/UnifiedView/EmployerBranding";
+
+import DonutChartWidget from "../../widgets/common/DonutChartWidget";
+import StatWithProgressBarsWidget from "../../widgets/common/StatWithProgressBarsWidget"
+import EmployerBranding from "../../widgets/UnifiedView/EmployerBranding"
+import HiringGaps from "../../widgets/UnifiedView/HiringGaps"
+
+import { SPEND_OVERVIEW_CONFIG, SPEND_OVERVIEW_DATA } from "../../configs/UnifiedView/SpendOverview";
+import { AT_RISK_CONFIG, AT_RISK_DATA } from "../../configs/UnifiedView/AtRisk";
+import { EMPLOYER_BRANDING_CONFIG, EMPLOYER_BRANDING_DATA } from "../../configs/UnifiedView/EmployedBranding";
+import { HIRING_GAP_CONFIG, HIRING_GAP_DATA } from "../../configs/UnifiedView/HiringGaps";
+import CurrentHiringPipelineWidget from "../../widgets/UnifiedView/CurrentHiringPipelineWidget";
+import { CURRENT_HIRING_PIPELINE_CONFIG, CURRENT_HIRING_PIPELINE_DATA } from "../../configs/UnifiedView/CurrentHiringPipeline";
+import StatListBreakupChartWidget from "../../widgets/common/StatListWithBreakupChartWidget";
+import { OPEN_JOBS_OVERVIEW_CONFIG, OPEN_JOBS_OVERVIEW_DATA } from "../../configs/UnifiedView/OpenJobsOverview";
+import StatListWithChartWidget from "../../widgets/common/StatListWithChartWidget";
+import { HIRING_OVERVIEW_CONFIG, HIRING_OVERVIEW_DATA } from "../../configs/UnifiedView/HiringOverview";
+import OverviewWidget from "../../widgets/common/OverviewWidget";
+import { OVERVIEW_CONFIG, OVERVIEW_DATA } from "../../configs/UnifiedView/Overview";
+import VisitorsEngagementWidget from "../../widgets/UnifiedView/VisitorsEngagementWidget";
+import { VISITORS_ENGAGEMENT_CONFIG, VISITORS_ENGAGEMENT_DATA } from "../../configs/UnifiedView/VisitorsEngagement";
+import ClickApplyHireWidget from "../../widgets/UnifiedView/ClickApplyHireWidget";
+import { CLICK_APPLY_HIRE_CONFIG, CLICK_APPLY_HIRE_DATA } from "../../configs/UnifiedView/ClickApplyHire";
+import SourcingEfficiencyWidget from "../../widgets/UnifiedView/SourcingEfficiency";
+import { SOURCING_EFFICIENCY_CONFIG } from "../../configs/UnifiedView/SourcingEfficiency";
+import SourcingOverviewWidget from "../../widgets/UnifiedView/SourcingOverviewWidget";
+import { SOURCING_OVERVIEW_CONFIG, SOURCING_OVERVIEW_DATA } from "../../configs/UnifiedView/SourcingOverview";
+import PieChartWithLegendsWidget from "../../widgets/common/PiechartWithLegendsWidget";
+import { VISITORS_BY_CONFIG, VISITORS_BY_DATA } from "../../configs/CareerSite/VisitorsBy";
 
 const UnifiedView = ({
   username,
@@ -36,21 +49,73 @@ const UnifiedView = ({
         dashboards={dashboards}
         viewMode={viewMode}
         views={views}
-        onDateChange={() => {}}
+        onDateChange={() => { }}
         datePickerDisabled={isDbLoading}
       />
-
-      {/* <div style={{ display: "flex", gap: "1rem" }}>
-        <HiringGaps data={HIRING_GAP_DATA} config={HIRING_GAP_CONFIG} />
-        <AtRisk data={AT_RISK_DATA} config={AT_RISK_CONFIG} />
-      </div> */}
-
-      <div style={{ display: "flex", gap: "1rem" }}>
-        <EmployerBranding
-          data={EMPLOYER_BRANDING_DATA}
-          config={EMPLOYER_BRANDING_CONFIG}
-        />
-      </div>
+      <ContentContainer>
+        <div style={{ display: "flex", gap: "1rem", height: "50vh" }}>
+          <div style={{ flex: 1 }}>
+            <OverviewWidget
+              data={OVERVIEW_DATA}
+              config={OVERVIEW_CONFIG}
+            />
+          </div>
+          <div style={{ flex: 1 }}>
+            <StatListBreakupChartWidget
+              data={OPEN_JOBS_OVERVIEW_DATA}
+              config={OPEN_JOBS_OVERVIEW_CONFIG}
+            />
+          </div>
+          <div style={{ flex: 1 }}>
+            <StatListWithChartWidget
+              data={HIRING_OVERVIEW_DATA}
+              config={HIRING_OVERVIEW_CONFIG}
+            />
+          </div>
+          <div style={{ flex: 1 }}>
+            <DonutChartWidget
+              data={SPEND_OVERVIEW_DATA}
+              config={SPEND_OVERVIEW_CONFIG}
+            />
+          </div>
+        </div>
+        <div style={{ display: "flex", gap: "1rem", height: "50vh" }}>
+          <div style={{ flex: 3 }}>
+            <VisitorsEngagementWidget
+              data={VISITORS_ENGAGEMENT_DATA}
+              config={VISITORS_ENGAGEMENT_CONFIG}
+            />
+          </div>
+          <div style={{ flex: 4 }}>
+            <SourcingOverviewWidget
+              data={SOURCING_OVERVIEW_DATA}
+              config={SOURCING_OVERVIEW_CONFIG}
+            />
+          </div>
+        </div>
+        <div style={{ display: "flex", gap: "1rem", height: "40vh" }}>
+          <div style={{ flex: 4 }}>
+            <ClickApplyHireWidget
+              data={CLICK_APPLY_HIRE_DATA}
+              config={CLICK_APPLY_HIRE_CONFIG}
+            />
+          </div>
+          <div style={{ flex: 2 }}>
+            <PieChartWithLegendsWidget
+              data={VISITORS_BY_DATA}
+              config={VISITORS_BY_CONFIG}
+            />
+          </div>
+        </div>
+        <div style={{ display: "flex", gap: "1rem", height: "40vh" }}>
+          <div style={{ flex: 1 }}>
+            <CurrentHiringPipelineWidget
+              data={CURRENT_HIRING_PIPELINE_DATA}
+              config={CURRENT_HIRING_PIPELINE_CONFIG}
+            />
+          </div>
+        </div>
+      </ContentContainer>
     </UnifiedViewContainer>
   );
 };

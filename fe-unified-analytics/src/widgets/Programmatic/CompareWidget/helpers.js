@@ -24,6 +24,12 @@ const COLORS = [
 const COLUMN_COLOR = "#96A0FF";
 const LINE_COLOR = "#525DC2";
 
+export const TIME_OPTIONS = [
+  { key: "Daily", display: "Daily" },
+  { key: "Weekly", display: "Weekly" },
+  { key: "Monthly", display: "Monthly" }
+]
+
 const formatDate = (timestamp) => {
   const date = new Date(timestamp);
   const day = date.getUTCDate();

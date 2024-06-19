@@ -8,11 +8,10 @@ import ReportsLoader from '../../../components/common/ReportsLoader';
 
 import { EXPANSIONS_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 import { useFetchJobPerformanceData } from '../../../api/reports';
-import { formatNumberThousandSeparated, formatUAData, parseCurrency } from '../../../utils/helpers'
-import { buildPayload, parseLookerFilters } from '../apiHelpers';
-import { JOB_PERFORMANCE_REPORT_TITLE } from '../../../constants/ReportsConstants';
+import { formatNumberThousandSeparated, formatUAData, getCurrencySign, parseCurrency } from '../../../utils/helpers'
+import { buildPayload, parseColumnsForTable, parseLookerFilters } from '../apiHelpers';
+import { JOB_PERFORMANCE_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
 
-const CURRENCY_KEY = "job_performance.currency"
 const JOB_REQ_ID_KEY = "job_performance.job_ref_number"
 const EXPANSIONS_COLUMN = "No of expansions"
 const EXPANSIONS_JOB_REQ_ID_FILTER_TITLE = "Original Req ID"
@@ -40,16 +39,11 @@ const JobPerformanceReport = ({
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return []
 
-    const currency = (() => {
-      for (let i = 0; i < data.length; i++) {
-        if (!!data[i]?.[CURRENCY_KEY]) {
-          return data[i][CURRENCY_KEY]
-        }
-      }
-    })()
+    const currency = getCurrencySign(data, REPORTS_CONFIG_MAP[JOB_PERFORMANCE_REPORT_TITLE].CURRENCY_KEY)
 
-    const dimensions = columnSelections.dimensions.flatMap(item => item.options.map(opt => ({ label: opt.name, dataTargetKey: opt.key })))
-    const metrics = columnSelections.metrics.map(item => ({ label: item.name, dataTargetKey: item.key }))
+    const { dimensions, metrics } = parseColumnsForTable(columnSelections)
+
+    if (!dimensions?.length || !metrics?.length) return []
 
     return [
       ...dimensions.map((item, index) => ({

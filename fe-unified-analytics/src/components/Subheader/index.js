@@ -1,4 +1,5 @@
 import React from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import {
   SubheaderContainer,
@@ -12,23 +13,30 @@ import Datepicker from "../common/Datepicker";
 import Icon from "../common/Icon";
 import ScheduleReport from "../ScheduleReport";
 import SaveFilters from "../SaveFilter";
-import Mixpanel from "../../services/MixPanel";
 
-const SUBTITLE = "Track, manage and forecast your campaign performance";
+import Mixpanel from "../../services/MixPanel";
+import { getScreenName } from "../../utils/helpers";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 
 const Subheader = ({
-  name,
   selectedDate,
-  hierarchyData,
-  dashboards,
   viewMode,
-  views,
   datePickerDisabled = false,
   onDateChange,
   advancedFilters,
-  advancedFilterOptions
+  advancedFilterOptions,
+  showSaveFilters = true,
+  showScheduleReport = true,
 }) => {
-  if (!name) {
+  const { username } = useGlobalDataStore(useShallow((state) => ({
+    username: state.username,
+  })))
+
+  const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
+    currentProduct: state.currentProduct,
+  })))
+
+  if (!username) {
     return null;
   }
 
@@ -36,25 +44,21 @@ const Subheader = ({
     <SubheaderContainer>
       <TextContainer>
         <span>
-          <strong>Welcome,</strong>&nbsp;{name}&nbsp;
+          <strong>Welcome,</strong>&nbsp;{username}&nbsp;
           <Icon name="wave" height="24" width="24" />
         </span>
-        <p>{SUBTITLE}</p>
+        <p>{currentProduct?.subtitle || ""}</p>
       </TextContainer>
       <OptionsContainer>
         <Buttons>
           <SaveFilters
             type="dashboard"
             viewMode={viewMode}
-            views={views}
-            dashboards={dashboards}
-            hierarchyData={hierarchyData}
             advancedFilters={advancedFilters}
             advancedFilterOptions={advancedFilterOptions}
           />
           <ScheduleReport
             type="dashboard"
-            hierarchyData={hierarchyData}
             advancedFilters={advancedFilters}
             advancedFilterOptions={advancedFilterOptions}
           />
@@ -62,9 +66,7 @@ const Subheader = ({
         <DatepickerContainer
           onClick={() => {
             Mixpanel.trackEvent("Date Selector Clicked", {
-              "Screen Name": window.location.pathname.includes("reports")
-                ? "Reports"
-                : "Analytics",
+              "Screen name": getScreenName(),
             });
           }}
         >

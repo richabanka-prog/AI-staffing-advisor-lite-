@@ -33,7 +33,7 @@ const CardWithDownArrow = ({ data, textColor, ...props }) => {
         </Score>
         <Label>{!!data && data.label}</Label>
       </CardContent>
-      <TooltipArrow />
+      <TooltipArrow value={parseInt(data.value)} />
     </CardWithDownArrowContainer>
   );
 };
