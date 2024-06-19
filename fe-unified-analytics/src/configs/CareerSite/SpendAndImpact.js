@@ -1,4 +1,4 @@
-export const BREAKDOWN_SPEND_AND_IMPACT_CONFIG = {
+export const SPEND_AND_IMPACT_CONFIG = {
   showTitle: true,
   title: "Spend & impact",
   optionSelection: true,
@@ -15,3 +15,5 @@ export const BREAKDOWN_SPEND_AND_IMPACT_CONFIG = {
   yAxisTargetKey: "job_count_and_stats.clicks",
   yAxisValueKey: "value",
 }
+
+export const SPEND_AND_IMPACT_DATA = []

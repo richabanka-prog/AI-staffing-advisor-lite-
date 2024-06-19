@@ -15,7 +15,7 @@ import {
   CompareInnerContainer,
   LegendContainer,
 } from "./styles";
-import { constructChart } from "./helpers";
+import { TIME_OPTIONS, constructChart } from "./helpers";
 
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
@@ -70,9 +70,18 @@ const getLegend = (key1, key2) => {
   );
 };
 
-const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
+const CompareWidget = ({
+  data,
+  config,
+  filters,
+  uiConfig,
+  triggerFilters,
+  onViewMore,
+  onTriggerLocalFilter
+}) => {
   const [compareOption, setCompareOption] = useState(null);
   const [isRatioChecked, toggleRatio] = useState(false);
+  const [timeFilter, setTimeFilter] = useState(null)
 
   const chartOptions = useMemo(() => {
     if (!!data?.length && !!config) {
@@ -140,6 +149,12 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
     }
   }, [compareOption, config?.options]);
 
+  useEffect(() => {
+    if (!!config?.timeFilter && !!triggerFilters?.timeFilter) {
+      setTimeFilter(TIME_OPTIONS.find(item => item.key === triggerFilters.timeFilter))
+    }
+  }, [config?.timeFilter, triggerFilters?.timeFilter])
+
   return (
     <CompareContainer>
       <TextContainer>
@@ -173,6 +188,36 @@ const CompareWidget = ({ data, config, filters, uiConfig, onViewMore }) => {
                     }
                   />
                 )}
+                {
+                  !!config?.timeFilter && (
+                    <Dropdown
+                      idKey="display"
+                      valueKey="display"
+                      options={TIME_OPTIONS}
+                      selected={timeFilter}
+                      onChange={(option) => {
+                        if (!!onTriggerLocalFilter) {
+                          onTriggerLocalFilter({
+                            field: config?.timeFilterUpdateKey,
+                            value: option.key,
+                          })
+                        }
+                      }}
+                      customOptionsContainerStyle={
+                        uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                          ? {
+                            right: 0,
+                          }
+                          : { ...CUSTOM_OPTIONS_CONTAINER_STYLE }
+                      }
+                      dropdownButtonStyle={
+                        uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                          ? DROPDOWN_BUTTON_STYLE
+                          : {}
+                      }
+                    />
+                  )
+                }
               </Filters>
             )}
             {!!config?.plotRatio && !!chartOptions && !!data?.length && (

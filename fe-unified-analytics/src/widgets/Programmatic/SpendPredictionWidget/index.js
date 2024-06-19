@@ -15,7 +15,7 @@ import {
 import EmptyText from "../../../components/common/EmptyText";
 import Dropdown from "../../../components/common/Dropdown";
 
-import { constructChart, getMaxValue, getBudgetCap, LEGENDS } from "./helpers";
+import { constructChart, getMaxValue, getBudgetCap, getLegends } from "./helpers";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 const CUSTOM_OPTION_STYLE = {
@@ -127,7 +127,7 @@ const SpendPredictionWidget = ({ data, config, uiConfig }) => {
           )}
         </Header>
         <LegendsContainer screenWidth={uiConfig?.width}>
-          {LEGENDS.map((legend) => (
+          {getLegends(selectedFilter).map((legend) => (
             <div key={legend.title}>
               <SpendTrendsHeaderLegend>
                 &nbsp;&nbsp;&nbsp;&nbsp;

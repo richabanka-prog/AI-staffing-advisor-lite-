@@ -5,7 +5,7 @@ import CompareWidget from '.';
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
 import { getPixelConfig } from '../../../utils/helpers';
-import { onViewMore, onViewMoreLink } from '../../../helpers/eventHandler';
+import { onTriggerLocalFilter, onViewMore, onViewMoreLink } from '../../../helpers/eventHandler';
 import { COMPARE_CONFIG_HOME } from '../../../configs/Programmatic/Compare';
 
 looker.plugins.visualizations.add({
@@ -83,6 +83,15 @@ looker.plugins.visualizations.add({
     }
     console.log("filters in compare widget", filters)
 
+    let triggerFilters = null
+    if (!!configs?.timeFilter) {
+      triggerFilters = {
+        timeFilter: queryResponse.applied_filters[configs.timeFilterTargetKey]?.[configs.timeFilterValueKey]
+      };
+    }
+
+    console.log("Trigger filters in compare widget", triggerFilters)
+
     const uiConfig = getPixelConfig(queryResponse);
 
     console.log("uiConfig in compare widget", uiConfig);
@@ -99,8 +108,12 @@ looker.plugins.visualizations.add({
           data={data}
           config={configs}
           filters={filters}
+          triggerFilters={triggerFilters}
           uiConfig={uiConfig}
           onViewMore={onViewMoreFunc}
+          onTriggerLocalFilter={(option) => {
+            onTriggerLocalFilter.call(this, option)
+          }}
         />
       </div>,
       this._textElement

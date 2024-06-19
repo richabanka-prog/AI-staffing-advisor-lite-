@@ -10,9 +10,10 @@ import {
   formatNumberThousandSeparated,
   getCurrencyKey,
   getCurrencySign,
+  formatUAData,
 } from "../../../utils/helpers";
 
-export const LEGENDS = [
+const LEGENDS = [
   {
     title: "Spend",
     element: <SpendLegend />,
@@ -31,6 +32,17 @@ export const LEGENDS = [
     element: <BudgetCapLegend />,
   },
 ];
+
+export const getLegends = (filter) => {
+  if (!filter) return LEGENDS
+
+  return LEGENDS.map((item, index) => {
+    if (index === 0) return { ...item, title: filter.display }
+    if (index === 1) return ({ ...item, title: `Predicted ${filter.display}` })
+    return item
+  })
+
+}
 
 const isDataNull = (data, key) => {
   return data.every((item) => item[key] === null || item[key] === 0);
@@ -141,11 +153,22 @@ export const constructChart = (data, config, extremes, filter) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const formattedDate = getFormattedDate(this.x);
-        const formattedSpend = formatNumberThousandSeparated(
-          this.y,
-          currencyKey
-        );
-        const label = projSpend?.[0]?.x === this.x ? "Spend" : this.series.name;
+        const label = (() => {
+          if (!!filter) {
+            return projSpend?.[0]?.x === this.x ? filter.display : this.series.name
+          }
+          return projSpend?.[0]?.x === this.x ? "Spend" : this.series.name
+        })()
+        const formattedSpend = (() => {
+          return formatUAData({
+            value: this.y,
+            currency: currencyKey,
+            column: filter?.display,
+            minDecimalNo: 2,
+            maxDecimalNo: 2,
+            type: "standard"
+          })
+        })();
         return renderToStaticMarkup(
           <ChartTooltip
             title={formattedDate}
@@ -189,7 +212,7 @@ export const constructChart = (data, config, extremes, filter) => {
     },
     yAxis: {
       title: {
-        text: `Spend (${currencySign})`,
+        text: `${!!filter ? filter.display : "Spend"} ${((filter?.display === "Spend" || filter?.display === "CPA") || !filter) ? `(${currencySign})` : ""}`,
       },
       min: 0,
       lineWidth: 1,
@@ -248,7 +271,7 @@ export const constructChart = (data, config, extremes, filter) => {
     },
     series: [
       {
-        name: "Spend",
+        name: `${!!filter ? filter.display : "Spend"}`,
         type: "areaspline",
         color: "#6D78D8",
         marker: {
@@ -258,7 +281,7 @@ export const constructChart = (data, config, extremes, filter) => {
         data: currSpend,
       },
       {
-        name: "Predicted Spend",
+        name: `Predicted ${!!filter ? filter.display : "Spend"}`,
         type: "areaspline",
         dashStyle: "Dash",
         color: "#78C4D8",
