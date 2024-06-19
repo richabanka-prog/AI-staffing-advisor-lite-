@@ -35,7 +35,6 @@ const getData = (data) => data?.map((item) => ({
 const JDScoreTable = ({
   insights
 }) => {
-  console.log({ insights })
   return (
     <JDScoreTableContainer>
       <Table

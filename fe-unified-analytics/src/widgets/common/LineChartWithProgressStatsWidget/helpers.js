@@ -1,80 +1,173 @@
-import React from 'react';
+import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
+
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
   stops: [
-    [0, '#00ff00'],
-    [0.5, '#000000'],
-    [0.65, '#ffff00'],
-    [1, '#ff0000']
+    [0, "#89CB8C"],
+    [1, "#F57850"],
   ]
 }
 
-export const constructChart = (data, config) => {
+const isDataSame = (data) => {
+  return data.every((item, index, arr) => index > 0 ? item === arr[index - 1] : true)
+}
+
+const formatDate = (timestamp) => {
+  const date = new Date(timestamp);
+  const day = date.getUTCDate();
+  const month = date.toLocaleString("default", {
+    month: "short",
+    timeZone: "UTC",
+  });
+  const year = date.getUTCFullYear();
+  return `${day} ${month}, ${year}`;
+};
+
+const parseScore = (data, config) => {
+  if (config?.scoreType === "percentage") {
+    return `${Number(data[config.scoreTargetKey][config.scoreValueKey]).toFixed(2) * 100}%`
+  }
+  return formatNumberThousandSeparatedWithoutCurrency(data[config.scoreTargetKey][config.scoreValueKey])
+}
+
+const parseProgressBarStats = (data, config) => {
+  if (config?.type === "percentage") {
+    return Number(data[config.targetKey][config.valueKey]).toFixed(2) * 100
+  }
+  return formatNumberThousandSeparatedWithoutCurrency(
+    data[config.targetKey][config.valueKey]
+  )
+}
+
+const parseProgressBarScale = (data, config) => {
+  const value = data[config.targetKey][config.valueKey]
+  if (typeof value !== "number") return "N/A"
+
+  if (config?.type === "percentage") {
+    return `${Number(data[config.targetKey][config.valueKey] * 100).toFixed(2)}%`
+  }
+  return formatNumberThousandSeparatedWithoutCurrency(
+    data[config.targetKey][config.valueKey]
+  )
+}
+
+const parseChartValues = (data, config) => {
+  if (config?.scoreType === "percentage") {
+    return parseFloat(Number(data[config.scoreTargetKey][config.scoreValueKey]).toFixed(2) * 100)
+  }
+  return parseFloat(Number(data[config.scoreTargetKey][config.scoreValueKey],).toFixed(2))
+}
+
+export const getScore = (data, config) => {
   if (!data?.length || !config) return null
+
+  const lastObj = data.at(-1)
+  return {
+    value: parseScore(lastObj, config),
+    label: config.scoreLabel
+  }
+}
+
+export const getProgressBarStats = (data, config) => {
+  if (!data?.length || !config) return [];
+
+  if (!config?.statsConfig?.length) return [];
+
+  const lastObj = data.at(-1);
+
+  return config.statsConfig.map((item) => ({
+    name: item.label,
+    value: parseProgressBarStats(lastObj, item),
+    displayValue: parseProgressBarScale(lastObj, item),
+    color: !!config.progressBarColorRequired
+      ? lastObj[item.targetKey][item.valueKey] > 30
+        ? "#6E78D9"
+        : "#EC2B2B"
+      : null,
+  }));
+};
+
+export const constructChart = (data, config) => {
+  if (!data?.length || !config) return null;
 
   return {
     chart: {
-      height: 100
+      type: "spline",
+      height: 100,
     },
     credits: {
-      enabled: false
+      enabled: false,
     },
     title: {
-      text: '',
+      text: "",
     },
     yAxis: {
       title: {
-        enabled: false
+        enabled: false,
       },
       visible: false,
       labels: {
-        enabled: false
+        enabled: false,
       },
     },
-    xAxis: {
-      // visible: false,
-      labels: {
-        // enabled: false
+    xAxis: [
+      {
+        type: "datetime",
+        tickLength: 0.8,
+        labels: {
+          formatter: function () {
+            const d = new Date(this.value);
+            const month = d.toLocaleDateString("en-US", {
+              month: "short",
+              timeZone: "UTC",
+            });
+            return `${d.getUTCDate()} ${month}`;
+          },
+        },
       },
-    },
+    ],
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         return renderToStaticMarkup(
           <ChartTooltip
-            title={this.key}
-            label={formatNumberThousandSeparatedWithoutCurrency(this.y)}
+            title={formatDate(this.x)}
+            label={config?.title || ""}
+            value={`${formatNumberThousandSeparatedWithoutCurrency(this.y)}${config.scoreType === "percentage" ? "%" : ""}`}
           />
         );
       },
     },
     legend: {
-      enabled: false
+      enabled: false,
     },
 
     plotOptions: {
-      line: {
+      spline: {
         marker: {
-          enabled: false
-        }
+          enabled: false,
+        },
       },
       series: {
         label: {
-          enabled: false
-        }
-      }
+          enabled: false,
+        },
+      },
     },
 
     series: [{
       name: config?.title,
-      data: data.map(item => item[config.plotTargetKey][config.plotValueKey]),
-      color: gradient
+      data: data.map(item => ({
+        y: parseChartValues(item, config),
+        x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
+      })),
+      color: isDataSame(data.map(item => item[config.scoreTargetKey][config.scoreValueKey])) ? "#F57850" : gradient
     }],
   }
 }

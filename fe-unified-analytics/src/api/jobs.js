@@ -1,30 +1,24 @@
 import { useQueries, useQuery } from 'react-query';
 
 import {
-  getActiveJobsSuggestions,
-  getInactiveJobsSuggestions,
+  getJobNameSuggestions,
   getJobScore,
   getLookerData
 } from '../services/apis';
 import { withTracing } from '../utils/helpers';
+import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY } from '../constants/AppConstants';
+import { getItemFromLocalStorage } from '../helpers/commonHelper';
 
 export const useFetchJobsSuggestions = (payload) => {
-  return useQueries([
+  return useQuery(
+    ["jobsSuggestions", { ...payload }],
+    () => getJobNameSuggestions(payload),
     {
-      queryKey: ['activeJobs', { ...payload }],
-      queryFn: () => getActiveJobsSuggestions(payload),
       staleTime: Infinity,
-      retry: 0,
-      enabled: !!payload && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
-    },
-    {
-      queryKey: ['inactiveJobs', { ...payload }],
-      queryFn: () => getInactiveJobsSuggestions(payload),
-      staleTime: Infinity,
-      retry: 0,
-      enabled: !!payload && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
-    },
-  ])
+      retry: 1,
+      enabled: !!payload && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    }
+  )
 }
 
 export const useFetchJobsAggregated = (payload, filters) => {
@@ -36,7 +30,7 @@ export const useFetchJobsAggregated = (payload, filters) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!filters && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+      enabled: !!filters && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
     },
   );
 }
@@ -50,7 +44,7 @@ export const useFetchJobs = (payload, filters) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!filters && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+      enabled: !!filters && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
     },
   );
 }
@@ -64,7 +58,7 @@ export const useFetchJobsOverview = (payload, filters) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!filters && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+      enabled: !!filters && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
     },
   );
 }
@@ -78,7 +72,7 @@ export const useFetchJobInsights = (payload, filters) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!filters && (!!localStorage.getItem("accessToken") && !!localStorage.getItem("lookerAccessToken"))
+      enabled: !!filters && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
     },
   );
 }
@@ -92,7 +86,7 @@ export const useFetchJobScore = (clientId, jobId) => {
     {
       staleTime: Infinity,
       retry: 0,
-      enabled: (!!clientId && !!jobId) && !!localStorage.getItem("accessToken")
+      enabled: (!!clientId && !!jobId) && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
   );
 }

@@ -5,9 +5,9 @@ export const PerformanceFiltersContainer = styled.div`
   display: flex;
   border-radius: 0.3rem;
   border: 1px solid #cbd5e0;
+  overflow-x: scroll;
   margin-left: 2rem;
   margin-right: 1rem;
-  overflow-x: scroll;
 
   @media screen and ${devices.mobile} {
     width: 100%;
@@ -35,7 +35,7 @@ export const Filter = styled.div`
   @media screen and ${devices.mobile} {
     border: 1px solid #cbd5e0;
     border-radius: 0.3rem;
-    white-space: nowrap; 
+    white-space: nowrap;
   }
 `;
 export const Text = styled.span`

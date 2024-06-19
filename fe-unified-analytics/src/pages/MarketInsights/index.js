@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { useShallow } from "zustand/react/shallow";
 
 import {
   MarketInsightsContainer,
@@ -21,10 +23,14 @@ import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
 import {
   DEVICE_SIZES_PX,
   LOOKER_FILTER_KEYS,
+  MIXPANEL_ATTRIBUTES_KEY,
 } from "../../constants/AppConstants";
 import Loader from "../../components/common/Loader";
 import PremiumFeature from "../../components/common/PremiumFeature";
-import { useSearchParams } from "react-router-dom";
+import Mixpanel from "../../services/MixPanel";
+
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+
 const PAGE_TITLE = "Market Insights";
 
 const NEW_YORK_LOCATION_ID = "268";
@@ -61,24 +67,29 @@ const dropdownFormatter = (key, selectedOptionLabel) => (
   </>
 );
 
-const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
+const MarketInsights = () => {
+  let [searchParams, setSearchParams] = useSearchParams();
+
+  const { dashboards, embedUrl } = useGlobalDataStore(
+    useShallow((state) => ({
+      dashboards: state.dashboards,
+      embedUrl: state.embedUrl,
+    }))
+  );
+  const { globalFilters } = useGlobalFiltersStore();
+
   const [category, setCategory] = useState("");
   const [location, setLocation] = useState("");
 
-  let [searchParams, setSearchParams] = useSearchParams();
-
-  const {
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-  } = lookerFilter || {};
-
   const combinedFilters = useMemo(() => {
     return {
-      ...lookerFilter,
+      ...globalFilters,
       ...(category && { category }),
       ...(location && { location }),
     };
-  }, [lookerFilter, category, location]);
+  }, [globalFilters, category, location]);
+
+  const { clientId, agencyId } = combinedFilters || {};
 
   const [
     {
@@ -106,7 +117,7 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
       [SEARCH_PARAMS_KEYS.LOCATION_ID]:
         params[SEARCH_PARAMS_KEYS.LOCATION_ID] || "",
     });
-  }, []);
+  }, [searchParams]);
 
   useEffect(() => {
     if (!isCategoriesListLoading && categoriesList?.length) {
@@ -130,7 +141,7 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
         });
       }
     }
-  }, [isCategoriesListLoading, categoriesList]);
+  }, [isCategoriesListLoading, categoriesList, searchParams]);
 
   useEffect(() => {
     if (!isLocationsListLoading && locationsList?.length) {
@@ -164,16 +175,10 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
         });
       }
     }
-  }, [isLocationsListLoading, locationsList]);
+  }, [isLocationsListLoading, locationsList, searchParams]);
 
   useEffect(() => {
-    return () => {
-      const updatedSearchParams = new URLSearchParams(searchParams);
-      updatedSearchParams.delete(SEARCH_PARAMS_KEYS.CATEGORY_ID);
-      updatedSearchParams.delete(SEARCH_PARAMS_KEYS.LOCATION_ID);
-      console.log('updatedSearchParams',updatedSearchParams,Object.fromEntries([...searchParams]))
-      setSearchParams(updatedSearchParams);
-    };
+    Mixpanel.trackEvent("Market Insights Opened", {});
   }, []);
 
   const handleUpdateCategory = (updatedValue) => {
@@ -183,6 +188,13 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
       ...params,
       [SEARCH_PARAMS_KEYS.CATEGORY_ID]: updatedValue,
     });
+    const categoryObj = categoriesList.find(
+      (item) => item[CATEGORY_ID] === updatedValue
+    );
+    Mixpanel.trackEvent("Job Category Selected", {
+      "Screen name": "Market Insights",
+      "Job Category Selected": categoryObj[CATEGORY_LABEL],
+    });
   };
 
   const handleUpdateLocation = (updatedValue) => {
@@ -191,6 +203,13 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
     setSearchParams({
       ...params,
       [SEARCH_PARAMS_KEYS.LOCATION_ID]: updatedValue,
+    });
+    const locationObj = locationsList.find(
+      (item) => item[LOCATION_ID] === updatedValue
+    );
+    Mixpanel.trackEvent("Location Selected", {
+      "Screen name": "Market Insights",
+      "Location Selected": locationObj[LOCATION_LABEL],
     });
   };
 
@@ -270,16 +289,15 @@ const MarketInsights = ({ dashboards, lookerFilter, embedURL }) => {
           }
         />
       </FiltersContainer>
-
-      {!!embedURL && (
+      {!!embedUrl && !!categoriesList?.length && !!locationsList?.length && (
         <EmbeddedDashboard
           dashboardId={dashboards?.marketInsights?.id}
-          embedURL={embedURL}
-          lookerFilter={lookerFilter}
+          embedURL={embedUrl}
+          lookerFilter={globalFilters}
           localWidgetFilters={combinedFilters}
         />
       )}
-      {(isCategoriesListLoading || isLocationsListLoading || !embedURL) && (
+      {(isCategoriesListLoading || isLocationsListLoading || !embedUrl) && (
         <EmptyContainer>
           <Loader size="medium" />
         </EmptyContainer>

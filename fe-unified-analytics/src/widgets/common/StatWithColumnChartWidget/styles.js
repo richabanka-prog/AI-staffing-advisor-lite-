@@ -1,4 +1,5 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const StatWithColumnChartWidgetContainer = styled.div`
   display: flex;
@@ -7,6 +8,14 @@ export const StatWithColumnChartWidgetContainer = styled.div`
   padding: 1.5rem;
   background: #FFFFFF;
   border-radius: 0.5rem;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      gap: 0.8rem;
+      padding: 0 1rem 1rem 1rem;
+    `}
 `
 export const Header = styled.div`
   display: flex;
@@ -17,12 +26,49 @@ export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 2rem;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      gap: 0;
+    `}
 `
 export const StatsContainer = styled.div`
+  flex: 1;
   display: flex;
-  gap: 1rem;
+  flex-direction: column;
+  gap: 0.4rem;
+  justify-content: center;
+`
+export const StatValue = styled.h2`
+  font-size: 2rem;
+  font-weight: 500;
+  color: #512DA8;
+`
+export const StatLabel = styled.p`
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #161E2E;
+`
+export const StatDescriptionContainer = styled.p`
+  display: flex;
   align-items: center;
+  gap: 0.3rem;
+`
+export const StatDescriptionText = styled.p`
+  color: #6B7280;
+  font-size: 0.8rem;
+  font-weight: 400;
 `
 export const ChartContainer = styled.div`
 
 `
+export const EmptyContainer = styled.div`
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
