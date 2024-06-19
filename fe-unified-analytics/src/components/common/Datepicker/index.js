@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import DatePicker from 'react-datepicker';
 import { isSameDay, format } from 'date-fns';
+import { useShallow } from "zustand/react/shallow";
 import 'react-datepicker/dist/react-datepicker.css';
 
 import { DatepickerContainer, OptionsContainer, ButtonsContainer, CalendarButton, Option } from './styles';
@@ -9,13 +10,16 @@ import Icon from "../Icon"
 import CustomInput from "./CustomInput"
 import BottomModal from '../BottomModal';
 
-import { DATE_OPTIONS, DEVICE_SIZES_PX } from '../../../constants/AppConstants'
+import { DATE_OPTIONS, DEVICE_SIZES_PX, LOOKER_FILTER_KEYS } from '../../../constants/AppConstants'
 import Mixpanel from '../../../services/MixPanel';
 import { getScreenName } from '../../../utils/helpers';
+import { useGlobalFiltersStore } from "../../../stores/global";
 
 const getFormattedDate = (range) => {
   return `${!!range[0] ? format(range[0], "dd MMM yyyy") : ""} - ${!!range[1] ? format(range[1], "dd MMM yyyy") : ""}`
 }
+
+const AMAZON_DEMO_AGENCY_ID = "amazondemo"
 
 const Datepicker = ({
   selected,
@@ -23,6 +27,10 @@ const Datepicker = ({
   className = "",
   onChange
 }) => {
+  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters,
+  })))
+
   const [dateRange, setDateRange] = useState(null);
   const [dateOption, setDateOption] = useState(null);
   const [prevState, setPrevState] = useState({
@@ -124,6 +132,11 @@ const Datepicker = ({
     }
   }, [window.innerWidth])
 
+  const weekStartDay = (() => {
+    if (globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID) return 0
+    return 1;
+  })()
+
   return (
     <DatepickerContainer className={className}>
       {
@@ -154,7 +167,7 @@ const Datepicker = ({
                     startDate={dateRange?.[0]}
                     endDate={dateRange?.[1]}
                     maxDate={new Date()}
-                    calendarStartDay={1}
+                    calendarStartDay={weekStartDay}
                     onChange={(d) => {
                       const selectsRange = dateOption?.key !== 'today' && dateOption?.key !== 'yesterday';
                       if (!Array.isArray(d)) {
@@ -234,7 +247,7 @@ const Datepicker = ({
               startDate={dateRange?.[0]}
               endDate={dateRange?.[1]}
               maxDate={new Date()}
-              calendarStartDay={1}
+              calendarStartDay={weekStartDay}
               onChange={(d) => {
                 const selectsRange = dateOption?.key !== 'today' && dateOption?.key !== 'yesterday';
                 if (!Array.isArray(d)) {

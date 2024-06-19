@@ -135,7 +135,9 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
               !location.pathname.includes(CRM_ROUTE)
             }
             title="Analytics"
-            onClick={() => { }}
+            onClick={() => {
+              setEmbedUrl("")
+            }}
           />
         </Link>
       )}

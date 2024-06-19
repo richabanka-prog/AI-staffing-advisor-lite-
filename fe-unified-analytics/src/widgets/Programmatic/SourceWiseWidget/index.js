@@ -21,7 +21,7 @@ import EmptyText from "../../../components/common/EmptyText";
 import Dropdown from "../../../components/common/Dropdown";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 
-import { parseMetrics, constructChartOptions, isNonJoveoNull } from "./helpers";
+import { parseMetrics, constructChartOptions, isNonJoveoNull, TIME_OPTIONS } from "./helpers";
 import { getCurrencyKey } from "../../../utils/helpers";
 import { DASHBOARD_MAP, DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
@@ -43,10 +43,18 @@ const VIEW_MORE_DISABLED_TEXT = [
   " will remain disabled until this is completed",
 ];
 
-const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
+const SourceWiseWidget = ({
+  data,
+  config,
+  triggerFilters,
+  onViewMore,
+  uiConfig,
+  onTriggerLocalFilter
+}) => {
   const [filter, setFilter] = useState(null);
   const [isViewMoreDisabled, toggleViewMoreDisabled] = useState(false);
   const [isInfoOpen, toggleInfo] = useState(false);
+  const [timeFilter, setTimeFilter] = useState(null)
 
   const CUSTOM_OPTIONS_CONTAINER_STYLE = {
     left: "0",
@@ -115,6 +123,12 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
     }
   }, [data, config?.options]);
 
+  useEffect(() => {
+    if (!!config?.timeFilter && !!triggerFilters?.timeFilter) {
+      setTimeFilter(TIME_OPTIONS.find(item => item.key === triggerFilters.timeFilter))
+    }
+  }, [config?.timeFilter, triggerFilters?.timeFilter])
+
   return (
     <SourceWiseContainer>
       <HeaderContainer screenWidth={uiConfig?.width}>
@@ -139,6 +153,36 @@ const SourceWiseWidget = ({ data, config, onViewMore, uiConfig }) => {
             }
           />
         )}
+        {
+          !!config?.timeFilter && (
+            <Dropdown
+              idKey="display"
+              valueKey="display"
+              options={TIME_OPTIONS}
+              selected={timeFilter}
+              onChange={(option) => {
+                if (!!onTriggerLocalFilter) {
+                  onTriggerLocalFilter({
+                    field: config?.timeFilterUpdateKey,
+                    value: option.key,
+                  })
+                }
+              }}
+              customOptionsContainerStyle={
+                uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                  ? {
+                    right: 0,
+                  }
+                  : { ...CUSTOM_OPTIONS_CONTAINER_STYLE }
+              }
+              dropdownButtonStyle={
+                uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                  ? DROPDOWN_BUTTON_STYLE
+                  : {}
+              }
+            />
+          )
+        }
         <LegendsContainer screenWidth={uiConfig?.width}>
           {chartData?.legends?.map((legend) => (
             <LegendContainer key={legend.name}>
