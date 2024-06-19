@@ -11,6 +11,12 @@ import { UNITS_CONFIG } from "../../../constants/Units";
 
 const colors = ["#5C6BC080", "#7FC48580", "#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
 
+export const TIME_OPTIONS = [
+  { key: "Daily", display: "Daily" },
+  { key: "Weekly", display: "Weekly" },
+  { key: "Monthly", display: "Monthly" }
+]
+
 export const parseMetrics = (data, metricTargetKey, metricValueKey, dateKey) => {
   const sources = Object.keys(data[0][metricTargetKey]);
   const dates = data.map((d) => d[dateKey]);

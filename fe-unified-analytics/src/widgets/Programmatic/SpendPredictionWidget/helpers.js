@@ -163,7 +163,7 @@ export const constructChart = (data, config, extremes, filter) => {
           return formatUAData({
             value: this.y,
             currency: currencyKey,
-            column: filter?.display,
+            column: filter?.display || "Spend",
             minDecimalNo: 2,
             maxDecimalNo: 2,
             type: "standard"
