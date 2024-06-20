@@ -147,6 +147,14 @@ const PerformanceMetrics = ({
                 </div>
               ),
             },
+            ...(!!config?.showMediaSpend ? ([{
+              id: 12,
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.mediaSpend}
+                </div>
+              ),
+            }]) : []),
             {
               id: 5,
               element: (
@@ -233,7 +241,7 @@ const PerformanceMetrics = ({
   }, [data]);
 
   const columns = useMemo(() => {
-    let cols = [level?.display, ...COMMON_COLUMNS];
+    let cols = [level?.display, ...COMMON_COLUMNS].filter(item => item === "media spend" ? !!config?.showMediaSpend : true);
     if (
       filters?.date?.includes("this month") ||
       DATE_OPTIONS.find(
@@ -257,7 +265,7 @@ const PerformanceMetrics = ({
           item
         )
       );
-  }, [level, filters, level]);
+  }, [level, filters, level, config]);
 
   useEffect(() => {
     setPage(1);

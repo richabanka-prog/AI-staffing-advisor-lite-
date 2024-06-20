@@ -554,6 +554,7 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
     title: "Spend",
     options: [
       { name: "Spend", key: "entity_performance.spend_converted" },
+      { name: "Media Spend", key: "entity_performance.media_spend" },
     ]
   },
   {
@@ -563,6 +564,14 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
       { name: "CPH", key: "entity_performance.CPH" },
       { name: "ATH", key: "entity_performance.ATH" },
       { name: "Avg. Time to Hire (Days)", key: "entity_performance.avg_time_to_hire" }
+    ]
+  },
+  {
+    title: "Goals",
+    options: [
+      { name: "Budget", key: "entity_performance.budget" },
+      { name: "CPA goal", key: "entity_performance.cpa_goal" },
+      { name: "Apply goal", key: "entity_performance.apply_goal" },
     ]
   },
 ]
@@ -599,6 +608,7 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
     title: "Spend",
     options: [
       { name: "Spend", key: "job_performance.spend_converted" },
+      { name: "Media Spend", key: "job_performance.media_spend" },
     ]
   },
   {
@@ -648,6 +658,7 @@ export const EXPANSIONS_METRIC_GROUPS = [
     title: "Spend",
     options: [
       { name: "Spend", key: "expansion_report.spend_converted" },
+      { name: "Media Spend", key: "expansion_report.media_spend" },
     ]
   },
   {
@@ -666,6 +677,7 @@ export const EVENT_METRIC_GROUPS = [
     title: "Spend",
     options: [
       { name: "Spend", key: "ip_report.spend_converted" },
+      { name: "Media Spend", key: "ip_report.media_spend" },
     ]
   },
 ]

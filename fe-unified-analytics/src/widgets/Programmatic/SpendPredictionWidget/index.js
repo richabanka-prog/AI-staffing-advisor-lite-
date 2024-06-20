@@ -53,8 +53,8 @@ const SpendPredictionWidget = ({ data, config, uiConfig }) => {
 
   useEffect(() => {
     if (!!data?.length && !!config) {
-      const budgetCap = getBudgetCap(data, config);
-      const maxValue = getMaxValue(data, config);
+      const budgetCap = getBudgetCap(data, config, selectedFilter);
+      const maxValue = getMaxValue(data, config, selectedFilter);
       const extremeValuesObj = {
         max: maxValue * 1.2,
         min: 0,
@@ -64,7 +64,7 @@ const SpendPredictionWidget = ({ data, config, uiConfig }) => {
       }
       setExtremeValues(extremeValuesObj);
     }
-  }, [data, config]);
+  }, [data, config, selectedFilter]);
 
   useEffect(() => {
     if (chartOptions) {

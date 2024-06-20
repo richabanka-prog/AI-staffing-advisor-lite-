@@ -335,14 +335,28 @@ const Reports = ({
   }, [totalStatsMetrics])
 
   const getColumnMetrics = useCallback(() => {
-    if (selectedTab === CAMPAIGN_REPORT_TITLE) return campaignMetricKeys;
-    if (selectedTab === JOB_PERFORMANCE_REPORT_TITLE) return jobPerformanceMetricKeys;
-    if (selectedTab === JOB_SPONSORSHIP_REPORT_TITLE) return jobSponsorshipMetricKeys;
-    if (selectedTab === EXPANSIONS_REPORT_TITLE) return expansionsMetricKeys;
-    if (selectedTab === EVENT_REPORT_TITLE) return eventMetricKeys;
-    if (selectedTab === TOTAL_STATS_REPORT_TITLE) return totalStatsMetricKeys
-    return campaignMetricKeys;
-  }, [selectedTab, campaignMetricKeys, jobPerformanceMetricKeys, jobSponsorshipMetricKeys, expansionsMetricKeys, eventMetricKeys, totalStatsMetricKeys])
+    let metrics = campaignMetricKeys
+    if (selectedTab === CAMPAIGN_REPORT_TITLE) metrics = campaignMetricKeys;
+    if (selectedTab === JOB_PERFORMANCE_REPORT_TITLE) metrics = jobPerformanceMetricKeys;
+    if (selectedTab === JOB_SPONSORSHIP_REPORT_TITLE) metrics = jobSponsorshipMetricKeys;
+    if (selectedTab === EXPANSIONS_REPORT_TITLE) metrics = expansionsMetricKeys;
+    if (selectedTab === EVENT_REPORT_TITLE) metrics = eventMetricKeys;
+    if (selectedTab === TOTAL_STATS_REPORT_TITLE) metrics = totalStatsMetricKeys
+
+    if (globalFilters[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID) return metrics
+    return metrics
+      .filter(item => item.title !== "Goals")
+      .map(item => item.title === "Spend" ? ({ ...item, options: item.options.filter(opt => opt.name !== "Media Spend") }) : item)
+  }, [
+    selectedTab,
+    campaignMetricKeys,
+    jobPerformanceMetricKeys,
+    jobSponsorshipMetricKeys,
+    expansionsMetricKeys,
+    eventMetricKeys,
+    totalStatsMetricKeys,
+    globalFilters
+  ])
 
   const dimensions = useMemo(() => {
     if (!selectedTab) return null
@@ -678,9 +692,7 @@ const Reports = ({
           <LeftFilters>
             <AdvancedFilters
               filters={advancedFilterOptions}
-              // hierarchyData={hierarchyData}
               onChange={handleFilterSelection}
-              // showPublisherFilter={showPublisherFilter}
               value={advancedFilters}
               disabled={isLoading}
               className="AdvancedFilters_Reports"
@@ -690,8 +702,6 @@ const Reports = ({
                 type="reports"
                 viewMode={viewMode}
                 selectedTab={selectedTab}
-                // views={views}
-                // hierarchyData={hierarchyData}
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
               />
