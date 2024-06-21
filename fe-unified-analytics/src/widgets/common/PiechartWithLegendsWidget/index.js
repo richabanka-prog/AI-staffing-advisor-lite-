@@ -45,14 +45,12 @@ const PieChartWithLegendsWidget = ({
         field: config?.pieChartUpdateFilter,
         value: updatedDropdownValue?.[config.optionIdKey || "name"],
       });
-      onTrackMixPanelEvent(
-        "Pie chart Option Selected",
-        {
-          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-          "Screen name": "Career site",
-          "Option Selected": updatedDropdownValue?.[config.optionIdKey || "name"]
-        }
-      );
+      onTrackMixPanelEvent("Pie chart Option Selected", {
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+        "Screen name": config.screenName || "",
+        "Option Selected":
+          updatedDropdownValue?.[config.optionValueKey || "name"],
+      });
     }
   };
 

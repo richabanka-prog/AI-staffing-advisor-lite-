@@ -36,7 +36,7 @@ export const TextContainer = styled.div`
     color: #4b5563;
     font-size: 0.9rem;
     font-weight: 400;
-    margin: 2px 0 0 0;
+    margin: 0.5rem 0 0 0;
   }
 `;
 export const OptionsContainer = styled.div`

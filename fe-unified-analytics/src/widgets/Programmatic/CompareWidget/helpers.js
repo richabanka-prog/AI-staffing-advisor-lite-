@@ -21,8 +21,8 @@ const COLORS = [
   "#FFC296",
   "#FFA996",
 ];
-const COLUMN_COLOR = "#96A0FF";
-const LINE_COLOR = "#525DC2";
+const COLUMN_COLOR = "#6E78D9";
+const LINE_COLOR = "#B2B9CF";
 
 export const TIME_OPTIONS = [
   { key: "Daily", display: "Daily" },
@@ -254,6 +254,8 @@ export const constructChart = ({
             return `${d.getUTCDate()} ${month}`;
           },
         },
+        lineColor: '#929AAF',
+        lineWidth: 2
       },
     ],
     yAxis: [
@@ -293,9 +295,9 @@ export const constructChart = ({
     series,
     plotOptions: {
       series: {
-        lineWidth: 2,
-        borderRadiusTopLeft: "5px",
-        borderRadiusTopRight: "5px",
+        lineWidth: 1,
+        borderRadiusTopLeft: "3px",
+        borderRadiusTopRight: "3px",
         states: {
           inactive: {
             opacity: 1,

@@ -67,11 +67,16 @@ const GeographicDistributionWidget = ({
 
   const onCountryChange = (option) => {
     setSelectedCountry(option);
-    onTrackMixPanelEvent("Geographic Distribution Option Selected", {
-      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Option Selected": metricFilter?.display,
-      "Country Selected": option?.display,
-    });
+    onTrackMixPanelEvent(
+      config?.mixPanelCountryDropdownEventName ||
+        "Geographic Distribution Option Selected",
+      {
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+        "Option Selected": metricFilter?.display,
+        "Country Selected": option?.display,
+        ...(!!config.screenName && { "Screen Name": config.screenName || "" }),
+      }
+    );
     setChartOptions(null);
   };
 

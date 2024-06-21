@@ -255,12 +255,12 @@ const AdvancedFilters = ({
                   toggleFilterSelection(true)
                   setClickedLabelIndex(selectedFilters.length)
                   setClickedLabel(null);
-                  Mixpanel.trackEvent("More Filters Clicked", {
+                  Mixpanel.trackEvent(`${filtersToDisplay?.length >= 1 ? "More" : "Add"} Filters Clicked`, {
                     'Screen name': getScreenName()
                   })
                 }
               }}>
-              + More filters
+              + {filtersToDisplay?.length >= 1 ? "More" : "Add"} filters
             </MoreFilter>
           )
         }
