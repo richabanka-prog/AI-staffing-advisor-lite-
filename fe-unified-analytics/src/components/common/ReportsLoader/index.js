@@ -8,6 +8,8 @@ import {
 } from "./styles";
 import Icon from "../Icon"
 
+import loading from "../../../assets/icons/reports-loader.gif"
+
 const TITLE_TEXT = "Preparing your report preview..."
 const DETAILED_TEXT = "Retrieving the report data may require a moment. Meanwhile, you can initiate the report download by clicking the button below."
 
@@ -35,7 +37,8 @@ const ReportsLoader = ({
 
   return (
     <ReportsLoaderContainer>
-      <Icon name="reports-loader-animated" type="gif" className="ReportsLoaderImage" />
+      {/* <Icon name="reports-loader-animated" type="gif" className="ReportsLoaderImage" /> */}
+      <img src={loading} className="ReportsLoaderImage" />
       <Title>{TITLE_TEXT}</Title>
       <Text>{DETAILED_TEXT}</Text>
       <DownloadReport

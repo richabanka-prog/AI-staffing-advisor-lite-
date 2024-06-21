@@ -12,6 +12,7 @@ import PageNotFound from "./pages/PageNotFound";
 import { getItemFromLocalStorage } from "./helpers/commonHelper";
 import { ACCESS_TOKEN_LS_KEY } from "./constants/AppConstants";
 import { NOT_FOUND_ROUTE_IDENTIFIER } from "./constants/AppRoutes";
+import CampaignHistoryWidget from "./widgets/Programmatic/CampaignHistoryWidget";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -36,6 +37,19 @@ function App() {
           </SentryRoutes>
         </Router>
       </AuthenticatedRoute>
+      {/* <div style={{ margin: "4rem", height: "50vh", width: "90vw", border: "1px solid red" }}>
+
+
+
+        <CampaignHistoryWidget
+          config={{
+            showTitle: true,
+            title: "Active status"
+          }}
+          data={[{}]}
+        />
+
+      </div> */}
       <ToastContainer />
     </QueryClientProvider>
   );
