@@ -1,5 +1,6 @@
 import React, { useCallback, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { useShallow } from 'zustand/react/shallow';
 
 import {
   ViewMoreFullPageContainer,
@@ -20,6 +21,7 @@ import ViewMore from "../ViewMore";
 
 import { UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
 import useOnClickOutside from "../../utils/useOnClickOutside";
+import { useGlobalDataStore } from "../../stores/global";
 
 const ViewMoreFullPage = ({
   dbDetails,
@@ -29,6 +31,11 @@ const ViewMoreFullPage = ({
 }) => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
+
+  const { setEmbedUrl } = useGlobalDataStore(useShallow((state) => ({
+    setEmbedUrl: state.setEmbedUrl,
+  })))
+
   const [isBetaPopupExpanded, toggleBetaPopup] = useState(false);
   const popupRef = useRef(null);
 
@@ -37,6 +44,7 @@ const ViewMoreFullPage = ({
   const handleNavigateToHome = useCallback(() => {
     const params = Object.fromEntries([...searchParams]);
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
+    setEmbedUrl("")
     navigate({
       pathname: "/",
       search: urlSearchParams,

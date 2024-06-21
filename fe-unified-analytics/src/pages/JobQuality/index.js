@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { useShallow } from 'zustand/react/shallow';
 
 import {
   JobQualityContainer,
@@ -66,6 +67,7 @@ import {
 } from "../../constants/AppConstants";
 import useOnClickOutside from "../../utils/useOnClickOutside";
 import Mixpanel from "../../services/MixPanel";
+import { useGlobalDataStore } from "../../stores/global";
 
 const ICON_STYLE = { cursor: "pointer" };
 
@@ -103,6 +105,11 @@ const TAB_OPTIONS = [
 const JobQuality = () => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
+
+  const { setEmbedUrl } = useGlobalDataStore(useShallow((state) => ({
+    setEmbedUrl: state.setEmbedUrl,
+  })))
+
   const [searchQuery, setSearchQuery] = useState("");
   const [groupFilter, setGroupFilter] = useState(GROUP_OPTIONS[0].label);
   const [isGroupDropdownOpen, toggleGroupDropdown] = useState(false);
@@ -146,6 +153,7 @@ const JobQuality = () => {
   const handleNavigateToHome = () => {
     const params = Object.fromEntries([...searchParams]);
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
+    setEmbedUrl("")
     navigate({
       pathname: "/",
       search: urlSearchParams,
