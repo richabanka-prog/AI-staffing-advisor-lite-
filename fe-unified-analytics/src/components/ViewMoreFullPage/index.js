@@ -22,9 +22,7 @@ import { UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
 import useOnClickOutside from "../../utils/useOnClickOutside";
 
 const ViewMoreFullPage = ({
-  // dashboards,
   dbDetails,
-  // lookerFilter,
   advancedFilters,
   advancedFilterOptions,
   uiConfig,

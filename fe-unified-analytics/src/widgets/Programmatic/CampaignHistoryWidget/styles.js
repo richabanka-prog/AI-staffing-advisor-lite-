@@ -94,8 +94,8 @@ export const Date = styled.div`
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  background-color: ${props => props.type === "active" ? "#43A047" : "#718096"};
-  color: #FFFFFF;
+  background-color: ${props => props.type === "active" ? "#43A047" : props.type === "paused" ? "#718096" : "#FFFFFF"};
+  color: ${props => !props.type ? "#BABFC8" : "#FFFFFF"};
   font-size: 0.8rem;
   font-weight: 400;
 `

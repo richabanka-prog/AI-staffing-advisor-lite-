@@ -1,4 +1,4 @@
-import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { AMAZON_DEMO_AGENCY_ID, DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { HIRING_FUNNEL_CONFIG_HOME } from "../../configs/Programmatic/HiringFunnel";
 import { getModel } from "../../utils/helpers";
 
@@ -64,6 +64,7 @@ export const buildFilterDataPayload = ({
     filters: {
       ...getLookFilters(globalFilters),
       "filter_data.view_more_filter": dbDetails?.filterConfigKey,
+      "filter_data.rename_to": globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : "",
     },
     sorts,
     limit: "100",

@@ -89,7 +89,6 @@ looker.plugins.visualizations.add({
           data={data}
           config={configs}
           uiConfig={uiConfig}
-          filters={filters}
         />
       </div>,
       this._textElement

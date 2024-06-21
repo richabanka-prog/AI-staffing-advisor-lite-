@@ -1,45 +1,57 @@
-import React from "react";
+import {
+  addDays,
+  differenceInCalendarDays,
+  endOfMonth,
+  format,
+  isSameDay,
+  startOfMonth
+} from "date-fns";
 
 export const LEGENDS = [
   { name: "Active", type: "success" },
   { name: "Pause", type: "info" }
 ]
 
-export const parseData = (data, config, filter) => {
+export const getActiveStatus = (data, config) => {
+  if (!data?.length || !config) return "";
+  const active = data.filter(item => item[config.statusTargetKey][config.statusValueKey] === "A").length
+  return `${active} / ${data.length}`
+}
+
+export const getCurrentMonth = (data, config) => {
+  if (!data?.length || !config) return "";
+
+  const date = new Date(data[0][config.dateTargetKey][config.dateValueKey])
+  return `${format(date, "MMMM")} ${format(date, "yyyy")}`
+}
+
+const getStatus = (data, config, date) => {
+  const entry = data.find(item => isSameDay(new Date(item[config.dateTargetKey][config.dateValueKey]), date))
+  if (!entry) return "";
+  const status = entry[config.statusTargetKey][config.statusValueKey]
+  switch (status) {
+    case "A": return "active"
+    case "P": return "paused"
+    default: return ""
+  }
+}
+
+export const parseData = (data, config) => {
   if (!data?.length || !config) return null;
 
-  const colors = config.colors;
+  const start = startOfMonth(new Date(data[0]?.[config?.dateTargetKey]?.[config?.dateValueKey]))
+  const end = endOfMonth(new Date(data[0]?.[config?.dateTargetKey]?.[config?.dateValueKey]))
+  const difference = differenceInCalendarDays(end, start)
+  console.log({ difference })
 
-  if (!!config.dataMap?.length) {
-    const dataToParse = data?.[0];
+  const calendar = Array.from({ length: difference + 1 }).map((_, index) => {
+    const day = addDays(start, index)
+    return {
 
-    if (!dataToParse) {
-      return null;
+      day: format(day, "EEEEEE"),
+      date: format(day, "d"),
+      type: getStatus(data, config, day)
     }
-
-    return config.dataMap.map((item, index) => ({
-      name: item.label,
-      value: dataToParse[item.dataTargetKey][item.dataValueKey],
-      color: colors[index],
-    }));
-  }
-
-  if (
-    (!!filter &&
-      !!Object.keys(filter)?.length &&
-      !!config?.isTriggerLocalFilterRequired) ||
-    !filter
-  ) {
-    return data.map((item, index) => ({
-      name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
-      value: item?.[config?.valueTargetKey]?.[config?.valueValueKey],
-      color: config?.colors?.[index],
-    }));
-  }
-
-  return data.map((item, index) => ({
-    name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
-    value: item?.[filter?.targetKey]?.[filter?.valueKey],
-    color: config?.colors?.[index],
-  }));
+  });
+  return calendar
 };

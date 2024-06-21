@@ -21,7 +21,7 @@ import Title from "../../../components/common/Title";
 import EmptyText from "../../../components/common/EmptyText";
 import Bullet from "../../../components/common/Bullet";
 
-import { LEGENDS, parseData } from "./helpers";
+import { LEGENDS, parseData, getCurrentMonth, getActiveStatus } from "./helpers";
 
 const CampaignHistoryWidget = ({
   config,
@@ -29,6 +29,8 @@ const CampaignHistoryWidget = ({
   uiConfig,
 }) => {
   const parsedData = parseData(data, config);
+  const month = getCurrentMonth(data, config)
+  const activeStatus = getActiveStatus(data, config)
 
   return (
     <CampaignHistoryWidgetContainer>
@@ -49,17 +51,19 @@ const CampaignHistoryWidget = ({
         !!data?.length && (
           <ContentContainer screenWidth={uiConfig?.width}>
             <ActiveContainer>
-              <ActiveText>Active for 6/12 days</ActiveText>
-              <MonthText>in June 2024</MonthText>
+              <ActiveText>Active for {activeStatus} days</ActiveText>
+              <MonthText>in {month}</MonthText>
             </ActiveContainer>
             <CalendarContainer>
               {
-                Array.from(Array(30).keys()).map(item => (
-                  <DayContainer>
-                    <Day>Sun</Day>
-                    <Date type="active">1</Date>
-                  </DayContainer>
-                ))
+                !!parsedData?.length && (
+                  parsedData.map(item => (
+                    <DayContainer>
+                      <Day>{item.day}</Day>
+                      <Date type={item.type}>{item.date}</Date>
+                    </DayContainer>
+                  ))
+                )
               }
             </CalendarContainer>
           </ContentContainer>

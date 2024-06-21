@@ -7,7 +7,7 @@ import { AMAZON_DEMO_AGENCY_ID, DATE_OPTIONS } from "../../../constants/AppConst
 import { getPixelConfig } from "../../../utils/helpers";
 import { SPEND_PREDICTION_CONFIG } from "../../../configs/Programmatic/SpendPrediction";
 import { formatDate } from "../../../utils/dateHelpers";
-import { startOfWeek } from "date-fns";
+import { endOfWeek, startOfWeek } from "date-fns";
 
 const NOT_JOB_FIELDS = [
   "campaign_info.campaign_name",
@@ -77,7 +77,7 @@ looker.plugins.visualizations.add({
         const weekDateString = `${formatDate(
           startOfWeek(new Date(), { weekStartsOn: 0 }),
           "start"
-        )} to ${formatDate(new Date(), "end")}`
+        )} to ${formatDate(endOfWeek(new Date(), { weekStartsOn: 0 }), "end")}`
         isWeekly = weekDateString === dateFilter
         console.log({ dateFilter, weekDateString })
         const isAmazonDate = dateFilter?.startsWith("this week") || isWeekly
