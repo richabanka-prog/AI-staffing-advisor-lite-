@@ -109,6 +109,10 @@ export const getBudgetCap = (spendTrendData, config, filter) => {
   const targetKey = !!filter ? filter.goalTargetKey : config.budgetTargetKey
   const valueKey = !!filter ? filter.goalValueKey : config.budgetValueKey
   const budgetCap = spendTrendData[0]?.[targetKey]?.[valueKey];
+  if (!!config?.isWeekly) {
+    if (filter?.display === "CPA") return budgetCap
+    return parseInt(budgetCap / 4)
+  }
   return budgetCap;
 };
 
