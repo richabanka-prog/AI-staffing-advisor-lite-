@@ -144,14 +144,14 @@ const getGoalTo = (cap, filter) => {
 
 const getGoalText = (filter, value, currency) => {
   if (!value) return ""
-  if (!filter) return "Max budget"
-  const goalText = filter?.goalText || ""
   const formatted = formatUAData({
     value,
     currency,
-    column: filter.display,
+    column: filter?.display || "Spend",
     type: "compact",
   })
+  if (!filter) return `Max budget ${formatted}`
+  const goalText = filter?.goalText || ""
   return `${goalText}: ${formatted}`
 }
 

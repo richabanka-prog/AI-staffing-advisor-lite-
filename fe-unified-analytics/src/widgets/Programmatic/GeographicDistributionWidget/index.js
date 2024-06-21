@@ -12,6 +12,7 @@ import {
   CountryFilterContainer,
   CheckNoLocationTextContainer,
   CheckNoLocationText,
+  ContentContainer
 } from "./styles";
 import {
   constructDemographicChart,
@@ -25,10 +26,12 @@ import Loader from "../../../components/common/Loader";
 import EmptyText from "../../../components/common/EmptyText";
 import TabFilter from "../../../components/common/TabFilter";
 import DetailedInsights from "../../../components/common/DetailedInsights";
+import Icon from "../../../components/common/Icon";
+import Legends from "./Legends";
+
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 import { GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME } from "../../../configs/Programmatic/GeographicDistribution";
-import Icon from "../../../components/common/Icon";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
 const MAX_COUNTRIES = 7;
@@ -390,14 +393,34 @@ const GeographicDistributionWidget = ({
           <EmptyText />
         </EmptyContainer>
       ) : null}
-      {!!chartOptions && !isLoading && !!data?.length && (
-        <HighchartsReact
-          highcharts={Highcharts}
-          options={chartOptions}
-          constructorType={"mapChart"}
-          key="mapChart"
-        />
-      )}
+      {
+        (!!chartOptions && !isLoading && !!data?.length) ? (
+          !!config?.showLegends ? (
+            <ContentContainer>
+              <HighchartsReact
+                highcharts={Highcharts}
+                options={chartOptions}
+                constructorType={"mapChart"}
+                key="mapChart"
+              />
+              <Legends
+                data={data}
+                config={config}
+                countryFilter={selectedCountry}
+                metricFilter={filter}
+              />
+            </ContentContainer>
+          ) : (
+            <HighchartsReact
+              highcharts={Highcharts}
+              options={chartOptions}
+              constructorType={"mapChart"}
+              key="mapChart"
+            />
+          )
+        ) : null
+      }
+
     </GeographicDistributionContainer>
   );
 };
