@@ -90,7 +90,7 @@ export const COMPARE_FILTER_CONFIG = {
   ],
   defaultFilters: [
     {
-      name: "Applies",
+      name: "CPA",
     },
     {
       name: "Clicks",

@@ -193,40 +193,73 @@ export const DATE_OPTIONS = [
     key: "this week",
     display: "This Week",
     getDateRange: () => {
-      const weekStartsOn = !!localStorage?.getItem ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
-      return [startOfWeek(new Date(), { weekStartsOn }), new Date()];
+      try {
+        console.log("localstorage this week", localStorage)
+        const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
+        return [startOfWeek(new Date(), { weekStartsOn }), new Date()];
+      } catch (e) {
+        return [startOfWeek(new Date(), { weekStartsOn: 1 }), new Date()];
+      }
     },
     getDateFilterString: () => {
-      const weekStartsOn = !!localStorage?.getItem ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
-      return `${formatDate(
-        startOfWeek(new Date(), { weekStartsOn }),
-        "start"
-      )} to ${formatDate(new Date(), "end")}`;
+      try {
+        const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
+        return `${formatDate(
+          startOfWeek(new Date(), { weekStartsOn }),
+          "start"
+        )} to ${formatDate(new Date(), "end")}`;
+      } catch (e) {
+        return `${formatDate(
+          startOfWeek(new Date(), { weekStartsOn: 1 }),
+          "start"
+        )} to ${formatDate(new Date(), "end")}`;
+      }
     },
   },
   {
     key: "last week",
     display: "Last week",
     getDateRange: () => {
-      const today = new Date();
-      const weekStartsOn = !!localStorage?.getItem ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
-      const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-        weekStartsOn,
-      });
-      const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
-      return [startOfLastWeek, endOfLastWeek];
+      try {
+        const today = new Date();
+        const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
+        const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+          weekStartsOn,
+        });
+        const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
+        return [startOfLastWeek, endOfLastWeek];
+      } catch (e) {
+        const today = new Date();
+        const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+          weekStartsOn: 1,
+        });
+        const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
+        return [startOfLastWeek, endOfLastWeek];
+      }
     },
     getDateFilterString: () => {
-      const today = new Date();
-      const weekStartsOn = !!localStorage?.getItem ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
-      const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-        weekStartsOn,
-      });
-      const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
-      return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
-        endOfLastWeek,
-        "end"
-      )}`;
+      try {
+        const today = new Date();
+        const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
+        const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+          weekStartsOn,
+        });
+        const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
+        return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
+          endOfLastWeek,
+          "end"
+        )}`;
+      } catch (e) {
+        const today = new Date();
+        const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+          weekStartsOn: 1,
+        });
+        const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
+        return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
+          endOfLastWeek,
+          "end"
+        )}`;
+      }
     },
   },
   {
