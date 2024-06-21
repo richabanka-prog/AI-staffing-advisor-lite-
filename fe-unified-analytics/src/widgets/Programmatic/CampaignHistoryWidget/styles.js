@@ -61,6 +61,7 @@ export const ActiveContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  min-width: 10rem;
 `
 export const ActiveText = styled.p`
   color: #000000;
@@ -75,6 +76,8 @@ export const MonthText = styled.p`
 export const CalendarContainer = styled.div`
   display: flex;
   gap: 0.7rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
 `
 export const DayContainer = styled.div`
   display: flex;
