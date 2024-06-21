@@ -263,6 +263,7 @@ export const constructChart = ({
         tickLength: 0.8,
         labels: {
           formatter: function () {
+            if (xAxisKeyType !== "date") return this.value;
             if (!timeFilter || timeFilter?.display === "Daily") {
               const d = new Date(this.value);
               const month = d.toLocaleDateString("en-US", {
@@ -325,7 +326,7 @@ export const constructChart = ({
         },
       },
       column: {
-        pointWidth: 10,
+        pointWidth: 15,
       },
     },
   };

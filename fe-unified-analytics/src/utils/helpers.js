@@ -49,7 +49,7 @@ export const formatNumberThousandSeparated = (
   placeholder = "N/A"
 ) => {
   if (typeof num !== "number") return placeholder;
-  const formattedNumber = new Intl.NumberFormat("en", {
+  const formattedNumber = new Intl.NumberFormat("en-US", {
     notation: type,
     style: "currency",
     currency,
