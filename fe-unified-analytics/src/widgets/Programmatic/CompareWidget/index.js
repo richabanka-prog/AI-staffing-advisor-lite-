@@ -115,6 +115,7 @@ const CompareWidget = ({
           multiColor: config.multiColor,
           config,
           uiConfig,
+          timeFilter
         });
         return options;
       }
@@ -122,7 +123,7 @@ const CompareWidget = ({
     }
 
     return null;
-  }, [data, compareOption, isRatioChecked, config, filters, uiConfig]);
+  }, [data, compareOption, isRatioChecked, config, filters, uiConfig, timeFilter]);
 
   const onFilterChange = (option) => {
     setCompareOption(option);

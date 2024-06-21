@@ -241,7 +241,10 @@ const PerformanceMetrics = ({
   }, [data]);
 
   const columns = useMemo(() => {
-    let cols = [level?.display, ...COMMON_COLUMNS].filter(item => item === "media spend" ? !!config?.showMediaSpend : true);
+    let cols = [level?.display, ...COMMON_COLUMNS]
+      .filter(item => item === "media spend" ? !!config?.showMediaSpend : true)
+      .map(item => item === "hires" ? "D1S" : item)
+      .map(item => item === "applies" ? "COE" : item)
     if (
       filters?.date?.includes("this month") ||
       DATE_OPTIONS.find(

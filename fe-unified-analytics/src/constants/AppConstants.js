@@ -22,6 +22,7 @@ import { SOURCE_WISE_FILTER_CONFIG } from "../configs/Programmatic/SourceWise";
 import { CAREER_SITE_ROUTE, CRM_ROUTE, PROGRAMMATIC_ROUTE, UNIFIED_VIEW_ROUTE } from "./AppRoutes";
 
 export const AMAZON_DEMO_AGENCY_ID = "amazondemo"
+export const AMAZON_DEMO_EMAIL = "amazonwfs@joveodemo.com"
 
 export const UA_PRODUCT_ID = "UNIFIED_ANALYTICS"
 
@@ -192,11 +193,13 @@ export const DATE_OPTIONS = [
     key: "this week",
     display: "This Week",
     getDateRange: () => {
-      return [startOfWeek(new Date(), { weekStartsOn: 1 }), new Date()];
+      const weekStartsOn = localStorage.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1
+      return [startOfWeek(new Date(), { weekStartsOn }), new Date()];
     },
     getDateFilterString: () => {
+      const weekStartsOn = localStorage.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1
       return `${formatDate(
-        startOfWeek(new Date(), { weekStartsOn: 1 }),
+        startOfWeek(new Date(), { weekStartsOn }),
         "start"
       )} to ${formatDate(new Date(), "end")}`;
     },
@@ -206,18 +209,20 @@ export const DATE_OPTIONS = [
     display: "Last week",
     getDateRange: () => {
       const today = new Date();
+      const weekStartsOn = localStorage.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1
       const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-        weekStartsOn: 1,
+        weekStartsOn,
       });
-      const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
+      const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
       return [startOfLastWeek, endOfLastWeek];
     },
     getDateFilterString: () => {
       const today = new Date();
+      const weekStartsOn = localStorage.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1
       const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-        weekStartsOn: 1,
+        weekStartsOn,
       });
-      const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
+      const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
       return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
         endOfLastWeek,
         "end"

@@ -84,6 +84,7 @@ import {
   EXCHANGE_VISIBILITY,
   MIXPANEL_ATTRIBUTES_KEY,
   AMAZON_DEMO_AGENCY_ID,
+  AMAZON_DEMO_EMAIL,
 } from '../../constants/AppConstants';
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers"
 import { formatDate } from "../../utils/dateHelpers"
@@ -218,14 +219,15 @@ const Reports = ({
 
   const onDateChange = (date, option) => {
     let toEndDate = date;
+    const weekStartsOn = localStorage.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1
     if (option.key === "this week" || option.key === "this month") {
       const start =
         option.key === "this week"
-          ? startOfWeek(new Date(), { weekStartsOn: 1 })
+          ? startOfWeek(new Date(), { weekStartsOn })
           : startOfMonth(new Date());
       const end =
         option.key === "this week"
-          ? endOfWeek(new Date(), { weekStartsOn: 1 })
+          ? endOfWeek(new Date(), { weekStartsOn })
           : endOfMonth(new Date());
       toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
     }
@@ -343,7 +345,17 @@ const Reports = ({
     if (selectedTab === EVENT_REPORT_TITLE) metrics = eventMetricKeys;
     if (selectedTab === TOTAL_STATS_REPORT_TITLE) metrics = totalStatsMetricKeys
 
-    if (globalFilters[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID) return metrics
+    if (globalFilters[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID) {
+      return metrics
+        .map(item => item.title === "Applies" ? ({
+          ...item,
+          options: item.options.map(opt => opt.name.includes("Applies") ? ({ ...opt, name: opt.name.replace("Applies", "COE") }) : opt)
+        }) : item)
+        .map(item => item.title === "Hires" ? ({
+          ...item,
+          options: item.options.map(opt => opt.name.includes("Hires") ? ({ ...opt, name: opt.name.replace("Hires", "D1S") }) : opt)
+        }) : item)
+    }
     return metrics
       .filter(item => item.title !== "Goals")
       .map(item => item.title === "Spend" ? ({ ...item, options: item.options.filter(opt => opt.name !== "Media Spend") }) : item)
@@ -406,20 +418,42 @@ const Reports = ({
       const config = REPORTS_CONFIG_MAP[selectedTab]
       const defaultDimensions = config.DEFAULT_COLUMNS.dimensions
         .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? publisherFilter : true)
-      const defaultMetrics = config.DEFAULT_COLUMNS.metrics
+      let defaultMetrics = config.DEFAULT_COLUMNS.metrics
 
+      if (globalFilters[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID) {
+        defaultMetrics = defaultMetrics
+          .map(item => item.title === "Applies" ? ({
+            ...item,
+            options: item.options.map(opt => opt.name.includes("Applies") ? ({ ...opt, name: opt.name.replace("Applies", "COE") }) : opt)
+          }) : item)
+          .map(item => item.title === "Hires" ? ({
+            ...item,
+            options: item.options.map(opt => opt.name.includes("Hires") ? ({ ...opt, name: opt.name.replace("Hires", "D1S") }) : opt)
+          }) : item)
+      }
       return {
         dimensions: defaultDimensions,
         metrics: defaultMetrics
       }
     }
     const selectedDimensions = parseColumnSelected(dimensions, columnSelections, "dimensions")
-    const selectedMetrics = parseColumnSelected(metricKeys, columnSelections, "metrics")
+    let selectedMetrics = parseColumnSelected(metricKeys, columnSelections, "metrics")
+    if (globalFilters[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID) {
+      selectedMetrics = selectedMetrics
+        .map(item => item.title === "Applies" ? ({
+          ...item,
+          options: item.options.map(opt => opt.name.includes("Applies") ? ({ ...opt, name: opt.name.replace("Applies", "COE") }) : opt)
+        }) : item)
+        .map(item => item.title === "Hires" ? ({
+          ...item,
+          options: item.options.map(opt => opt.name.includes("Hires") ? ({ ...opt, name: opt.name.replace("Hires", "D1S") }) : opt)
+        }) : item)
+    }
     return {
       dimensions: selectedDimensions,
       metrics: selectedMetrics
     }
-  }, [columnSelections, selectedTab, dimensions, getColumnMetrics, publisherFilter])
+  }, [columnSelections, selectedTab, dimensions, getColumnMetrics, publisherFilter, globalFilters])
 
   const advancedFilterOptions = useMemo(() => {
     if (!selectedTab) return []

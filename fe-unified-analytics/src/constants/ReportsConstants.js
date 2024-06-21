@@ -569,7 +569,7 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
   {
     title: "Goals",
     options: [
-      { name: "Budget", key: "entity_performance.budget" },
+      { name: "Spend goal", key: "entity_performance.budget" },
       { name: "CPA goal", key: "entity_performance.cpa_goal" },
       { name: "Apply goal", key: "entity_performance.apply_goal" },
     ]

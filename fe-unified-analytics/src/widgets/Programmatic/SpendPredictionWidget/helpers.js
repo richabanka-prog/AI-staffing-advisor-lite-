@@ -39,6 +39,7 @@ export const getLegends = (filter) => {
   return LEGENDS.map((item, index) => {
     if (index === 0) return { ...item, title: filter.display }
     if (index === 1) return ({ ...item, title: `Predicted ${filter.display}` })
+    if (index === 2) return ({ ...item, title: filter.goalText })
     return item
   })
 
