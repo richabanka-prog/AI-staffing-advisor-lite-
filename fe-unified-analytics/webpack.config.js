@@ -46,6 +46,7 @@ var webpackConfig = {
     geographic_distribution_common_widget: './src/widgets/common/GeographicDistributionWidget/looker.js',
     funnel_widget: './src/widgets/common/FunnelWidget/looker.js',
     breakdown_by_campaign_widget: './src/widgets/CareerSite/BreakdownByCampaignWidget/looker.js',
+    campaign_history_widget: './src/widgets/Programmatic/CampaignHistoryWidget/looker.js',
   },
   output: {
     filename: "[name].js",
