@@ -325,7 +325,7 @@ export const constructChart = ({
         },
       },
       column: {
-        maxPointWidth: 40,
+        pointWidth: 10,
       },
     },
   };
