@@ -31,12 +31,6 @@ import { GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME } from "../../../configs/Programmat
 import Icon from "../../../components/common/Icon";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
-const CUSTOM_OPTION_STYLE = {
-  minWidth: "10rem",
-  maxWidth: "14rem",
-  width: "100%",
-};
-
 const MAX_COUNTRIES = 7;
 
 const MORE_OPTION = {
@@ -307,7 +301,6 @@ const GeographicDistributionWidget = ({
                   minWidth: "14rem",
                 }}
                 customOptionStyle={{
-                  ...CUSTOM_OPTION_STYLE,
                   padding: "1rem 0.8rem",
                 }}
                 dropdownButtonStyle={
@@ -329,7 +322,6 @@ const GeographicDistributionWidget = ({
               options={config?.options}
               selected={filter}
               onChange={onFilterChange}
-              customOptionStyle={CUSTOM_OPTION_STYLE}
               customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
               dropdownButtonStyle={
                 uiConfig?.width < DEVICE_SIZES_PX.TABLET
@@ -350,7 +342,6 @@ const GeographicDistributionWidget = ({
                 selected={selectedCountry}
                 onChange={onCountryChangeLocal}
                 customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                customOptionStyle={CUSTOM_OPTION_STYLE}
                 dropdownButtonStyle={
                   uiConfig?.width < DEVICE_SIZES_PX.MOBILE
                     ? DROPDOWN_BUTTON_STYLE

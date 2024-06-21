@@ -9,7 +9,6 @@ import {
   UNIFIED_ANALYTICS_ORIGIN,
   MIXPANEL_ATTRIBUTES_KEY,
   MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
-  LOOKER_FILTER_KEYS,
   DEVICE_SIZES_PX,
 } from "../constants/AppConstants";
 import { CAREER_SITE_ROUTE, CRM_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE } from "../constants/AppRoutes";
@@ -516,25 +515,11 @@ export const convertNegativePercentageToPositive = (percentage) =>
     percentage.replace("-", "") : percentage;
 
 
-export const getDropdownOptionsStyles = (uiConfig) => (
-  {
-    customOptionStyle:
-      !!uiConfig &&
-        !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.MOBILE
-        ? CUSTOM_OPTION_STYLE
-        : { ...CUSTOM_OPTION_STYLE, minWidth: "10rem", },
-    dropdownButtonStyle:
-      !!uiConfig &&
-        !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.MOBILE
-        ? DROPDOWN_BUTTON_STYLE
-        : {},
-    customOptionsContainerStyle:
-      !!uiConfig &&
-        !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.MOBILE
-        ? CUSTOM_OPTIONS_CONTAINER_STYLE
-        : {}
-  }
-)
+export const getDropdownOptionsStyles = (uiConfig) => ({
+  customOptionStyle: CUSTOM_OPTION_STYLE,
+  dropdownButtonStyle:
+    !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE
+      ? DROPDOWN_BUTTON_STYLE
+      : {},
+  customOptionsContainerStyle: CUSTOM_OPTIONS_CONTAINER_STYLE,
+});

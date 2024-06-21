@@ -21,7 +21,7 @@ import EmptyText from "../../../components/common/EmptyText";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import Chart from "../../../components/common/Chart";
 
-import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
 
@@ -41,16 +41,6 @@ const GeographicDistributionWidget = ({
     () => getCountriesList(data, config?.countryTargetKey),
     [data, config?.countryTargetKey]
   );
-
-  const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-    left: 0,
-    right: "auto",
-    maxHeight: "50vh",
-    ...(uiConfig &&
-      uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-      width: "100%",
-    }),
-  };
 
   const onFilterChange = (option) => {
     setMetricFilter(option);
