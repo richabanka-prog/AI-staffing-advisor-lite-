@@ -29,10 +29,6 @@ import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
 HC_rounded(Highcharts);
 
-const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-  width: "18rem",
-};
-
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
   marginTop: "1rem",
@@ -181,7 +177,7 @@ const CompareWidget = ({
                           ? {
                             right: 0,
                           }
-                          : { ...CUSTOM_OPTIONS_CONTAINER_STYLE }
+                          : {}
                       }
                       dropdownButtonStyle={
                         uiConfig?.width < DEVICE_SIZES_PX.MOBILE
@@ -210,7 +206,7 @@ const CompareWidget = ({
                           ? {
                             right: 0,
                           }
-                          : { ...CUSTOM_OPTIONS_CONTAINER_STYLE }
+                          : {}
                       }
                       dropdownButtonStyle={
                         uiConfig?.width < DEVICE_SIZES_PX.MOBILE
