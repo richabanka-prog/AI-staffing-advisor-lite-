@@ -52,12 +52,6 @@ const TrendAnalysis = ({
   const [trendAnalysisOption, setTrendAnalysisOption] = useState(null);
   const [periodOption, setPeriodOption] = useState(null);
 
-  const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-    ...(uiConfig &&
-      uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-      width: "100%",
-    }),
-  };
 
   const onMetricChange = (option) => {
     setTrendAnalysisOption(option);
@@ -134,7 +128,6 @@ const TrendAnalysis = ({
                     ? DROPDOWN_BUTTON_STYLE
                     : {}
                 }
-                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
                 style={
                   uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? { zIndex: 3 } : {}
                 }

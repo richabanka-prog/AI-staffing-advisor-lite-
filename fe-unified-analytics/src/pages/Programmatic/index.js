@@ -27,6 +27,7 @@ import {
   LOOKER_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
   EXCHANGE_VISIBILITY,
+  AMAZON_DEMO_EMAIL,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
 import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
@@ -104,14 +105,15 @@ export const Programmatic = ({
   const onDateChange = (date, option) => {
     console.log("in date change", date);
     let toEndDate = date;
+    const weekStartsOn = localStorage.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1
     if (option.key === "this week" || option.key === "this month") {
       const start =
         option.key === "this week"
-          ? startOfWeek(new Date(), { weekStartsOn: 1 })
+          ? startOfWeek(new Date(), { weekStartsOn })
           : startOfMonth(new Date());
       const end =
         option.key === "this week"
-          ? endOfWeek(new Date(), { weekStartsOn: 1 })
+          ? endOfWeek(new Date(), { weekStartsOn })
           : endOfMonth(new Date());
       toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
     }

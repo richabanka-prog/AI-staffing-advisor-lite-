@@ -26,11 +26,6 @@ import { constructTimeChart } from "./helpers";
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
-const CUSTOM_OPTION_STYLE = {
-  maxWidth: "10rem",
-  minWidth: "auto",
-};
-
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
   marginTop: "1rem",
@@ -130,13 +125,6 @@ const TimeDistributionWidget = ({
               options={config?.options}
               selected={timeFilter}
               onChange={onFilterChange}
-              customOptionStyle={
-                !!uiConfig &&
-                  !!uiConfig.width &&
-                  uiConfig.width < DEVICE_SIZES_PX.MOBILE
-                  ? CUSTOM_OPTION_STYLE
-                  : { ...CUSTOM_OPTION_STYLE, minWidth: "10rem" }
-              }
               dropdownButtonStyle={
                 !!uiConfig &&
                   !!uiConfig.width &&

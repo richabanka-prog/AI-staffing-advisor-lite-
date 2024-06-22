@@ -140,7 +140,7 @@ const CareerSite = ({
   }, [globalFilters]);
 
   useEffect(() => {
-    Mixpanel.trackEvent("CRM Analytics Opened", {});
+    Mixpanel.trackEvent("Career Site Analytics Opened", {});
   }, []);
 
   return (

@@ -20,6 +20,7 @@ import FilterWidget from "../../widgets/Programmatic/FilterWidget";
 import JobCompare from "../JobCompare";
 
 import {
+  AMAZON_DEMO_AGENCY_ID,
   LOOKER_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../constants/AppConstants";
@@ -185,6 +186,7 @@ const ViewMore = ({
           pixelConfig: JSON.stringify({
             width: window.innerWidth,
           }),
+          renameTo: globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : ""
         });
         dashboard.updateFilters({
           ...lookerFilters,
@@ -192,6 +194,7 @@ const ViewMore = ({
           pixelConfig: JSON.stringify({
             width: window.innerWidth,
           }),
+          renameTo: globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : ""
         });
         dashboard.run();
       }

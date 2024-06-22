@@ -21,16 +21,19 @@ import EmptyText from "../../../components/common/EmptyText";
 import Dropdown from "../../../components/common/Dropdown";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 
-import { parseMetrics, constructChartOptions, isNonJoveoNull, TIME_OPTIONS } from "./helpers";
+import {
+  parseMetrics,
+  constructChartOptions,
+  isNonJoveoNull,
+  TIME_OPTIONS,
+} from "./helpers";
 import { getCurrencyKey } from "../../../utils/helpers";
-import { DASHBOARD_MAP, DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
+import {
+  DASHBOARD_MAP,
+  DEVICE_SIZES_PX,
+  MIXPANEL_ATTRIBUTES_KEY,
+} from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-
-const CUSTOM_OPTION_STYLE = {
-  minWidth: "10rem",
-  maxWidth: "14rem",
-  width: "100%",
-};
 
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
@@ -49,22 +52,18 @@ const SourceWiseWidget = ({
   triggerFilters,
   onViewMore,
   uiConfig,
-  onTriggerLocalFilter
+  onTriggerLocalFilter,
 }) => {
   const [filter, setFilter] = useState(null);
   const [isViewMoreDisabled, toggleViewMoreDisabled] = useState(false);
   const [isInfoOpen, toggleInfo] = useState(false);
-  const [timeFilter, setTimeFilter] = useState(null)
+  const [timeFilter, setTimeFilter] = useState(null);
 
   const CUSTOM_OPTIONS_CONTAINER_STYLE = {
     left: "0",
     maxHeight: "50vh",
-    minWidth: "10rem",
     overflow: "hidden scroll",
-    ...(uiConfig &&
-      uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-      width: "100%",
-    }),
+    width: "100%",
   };
 
   const chartData = useMemo(() => {
@@ -125,9 +124,11 @@ const SourceWiseWidget = ({
 
   useEffect(() => {
     if (!!config?.timeFilter && !!triggerFilters?.timeFilter) {
-      setTimeFilter(TIME_OPTIONS.find(item => item.key === triggerFilters.timeFilter))
+      setTimeFilter(
+        TIME_OPTIONS.find((item) => item.key === triggerFilters.timeFilter)
+      );
     }
-  }, [config?.timeFilter, triggerFilters?.timeFilter])
+  }, [config?.timeFilter, triggerFilters?.timeFilter]);
 
   return (
     <SourceWiseContainer>
@@ -145,7 +146,6 @@ const SourceWiseWidget = ({
                 ? CUSTOM_OPTIONS_CONTAINER_STYLE
                 : { ...CUSTOM_OPTIONS_CONTAINER_STYLE, right: 0 }
             }
-            customOptionStyle={CUSTOM_OPTION_STYLE}
             dropdownButtonStyle={
               uiConfig?.width < DEVICE_SIZES_PX.MOBILE
                 ? DROPDOWN_BUTTON_STYLE
@@ -153,36 +153,34 @@ const SourceWiseWidget = ({
             }
           />
         )}
-        {
-          !!config?.timeFilter && (
-            <Dropdown
-              idKey="display"
-              valueKey="display"
-              options={TIME_OPTIONS}
-              selected={timeFilter}
-              onChange={(option) => {
-                if (!!onTriggerLocalFilter) {
-                  onTriggerLocalFilter({
-                    field: config?.timeFilterUpdateKey,
-                    value: option.key,
-                  })
-                }
-              }}
-              customOptionsContainerStyle={
-                uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                  ? {
+        {!!config?.timeFilter && (
+          <Dropdown
+            idKey="display"
+            valueKey="display"
+            options={TIME_OPTIONS}
+            selected={timeFilter}
+            onChange={(option) => {
+              if (!!onTriggerLocalFilter) {
+                onTriggerLocalFilter({
+                  field: config?.timeFilterUpdateKey,
+                  value: option.key,
+                });
+              }
+            }}
+            customOptionsContainerStyle={
+              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                ? {
                     right: 0,
                   }
-                  : { ...CUSTOM_OPTIONS_CONTAINER_STYLE }
-              }
-              dropdownButtonStyle={
-                uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                  ? DROPDOWN_BUTTON_STYLE
-                  : {}
-              }
-            />
-          )
-        }
+                : { ...CUSTOM_OPTIONS_CONTAINER_STYLE }
+            }
+            dropdownButtonStyle={
+              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                ? DROPDOWN_BUTTON_STYLE
+                : {}
+            }
+          />
+        )}
         <LegendsContainer screenWidth={uiConfig?.width}>
           {chartData?.legends?.map((legend) => (
             <LegendContainer key={legend.name}>

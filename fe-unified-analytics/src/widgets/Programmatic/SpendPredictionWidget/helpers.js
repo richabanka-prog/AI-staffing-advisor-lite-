@@ -39,6 +39,7 @@ export const getLegends = (filter) => {
   return LEGENDS.map((item, index) => {
     if (index === 0) return { ...item, title: filter.display }
     if (index === 1) return ({ ...item, title: `Predicted ${filter.display}` })
+    if (index === 2) return ({ ...item, title: filter.goalText })
     return item
   })
 
@@ -103,25 +104,67 @@ const getProjectedSpendData = (spendTrendData, config, filter) => {
   return projectedData;
 };
 
-export const getBudgetCap = (spendTrendData, config) => {
+export const getBudgetCap = (spendTrendData, config, filter) => {
   if (!spendTrendData?.length) return 0;
-  const budgetCap =
-    spendTrendData[0]?.[config.budgetTargetKey]?.[config.budgetValueKey];
+  const targetKey = !!filter ? filter.goalTargetKey : config.budgetTargetKey
+  const valueKey = !!filter ? filter.goalValueKey : config.budgetValueKey
+  const budgetCap = spendTrendData[0]?.[targetKey]?.[valueKey];
+  if (!!config?.isWeekly) {
+    if (filter?.display === "CPA") return budgetCap
+    return parseInt(budgetCap / 4)
+  }
   return budgetCap;
 };
 
-export const getMaxValue = (spendTrendData, config) => {
+export const getMaxValue = (spendTrendData, config, filter) => {
   if (!spendTrendData || spendTrendData.length === 0) {
     return 0;
   }
 
+  const targetKey = !!filter ? filter.targetKey : config.metricTargetKey
+  const valueKey = !!filter ? filter.valueKey : config.metricValueKey
+
   const valuesList = spendTrendData.map(
     (spendTrendDataObj) =>
-      spendTrendDataObj[config.metricTargetKey][config.metricValueKey]
+      spendTrendDataObj[targetKey][valueKey]
   );
   const maxValue = Math.max(...valuesList);
   return maxValue;
 };
+
+const getGoalFrom = (cap, filter) => {
+  if (filter?.display === "CPA") return 0
+  return cap || Number.MAX_SAFE_INTEGER
+}
+
+const getGoalTo = (cap, filter) => {
+  if (filter?.display === "CPA") return cap
+  return Number.MAX_SAFE_INTEGER
+}
+
+const getGoalText = (filter, value, currency) => {
+  if (!value) return ""
+  const formatted = formatUAData({
+    value,
+    currency,
+    column: filter?.display || "Spend",
+    type: "compact",
+  })?.replace("T", "K")
+  if (!filter) return `Max budget ${formatted}`
+  const goalText = filter?.goalText || ""
+  return `${goalText}: ${formatted}`
+}
+
+const getGoalTextPosition = (filter) => {
+  if (filter?.display === "CPA") return -85
+  return 10
+}
+
+const getSeriesType = (filter) => {
+  if (filter?.display === "CPA") return "line"
+  return "areaspline"
+}
+
 
 export const constructChart = (data, config, extremes, filter) => {
   const currSpend = getCurrentSpendData(data, config, filter);
@@ -133,7 +176,7 @@ export const constructChart = (data, config, extremes, filter) => {
 
   const currencyKey = getCurrencyKey(data);
   const currencySign = getCurrencySign(data);
-  const budgetCap = getBudgetCap(data, config);
+  const budgetCap = getBudgetCap(data, config, filter);
 
   return {
     chart: {
@@ -164,7 +207,7 @@ export const constructChart = (data, config, extremes, filter) => {
             value: this.y,
             currency: currencyKey,
             column: filter?.display || "Spend",
-            minDecimalNo: 2,
+            minDecimalNo: 0,
             maxDecimalNo: 2,
             type: "standard"
           })
@@ -240,20 +283,15 @@ export const constructChart = (data, config, extremes, filter) => {
       plotBands: !!config?.shouldDisplayBudget
         ? [
           {
-            color: "rgba(210, 214, 220, 0.3)",
-            from: !!budgetCap ? budgetCap : Number.MAX_SAFE_INTEGER,
-            to: Number.MAX_SAFE_INTEGER,
-            zIndex: 4,
+            // color: "rgba(210, 214, 220, 0.3)",
+            color: "#f6f7fb90",
+            from: getGoalFrom(budgetCap, filter),
+            to: getGoalTo(budgetCap, filter),
+            zIndex: 1,
             label: {
-              text: !!budgetCap
-                ? "Max Budget " +
-                formatNumberThousandSeparated(
-                  budgetCap,
-                  currencyKey,
-                  "compact"
-                )
-                : "",
+              text: getGoalText(filter, budgetCap, currencyKey),
               align: "left",
+              y: getGoalTextPosition(filter),
               style: {
                 color: "#252F3F",
                 fontWeight: "500",
@@ -272,7 +310,7 @@ export const constructChart = (data, config, extremes, filter) => {
     series: [
       {
         name: `${!!filter ? filter.display : "Spend"}`,
-        type: "areaspline",
+        type: getSeriesType(filter),
         color: "#6D78D8",
         marker: {
           enabled: !!data && data.length === 1,
@@ -282,9 +320,11 @@ export const constructChart = (data, config, extremes, filter) => {
       },
       {
         name: `Predicted ${!!filter ? filter.display : "Spend"}`,
-        type: "areaspline",
-        dashStyle: "Dash",
-        color: "#78C4D8",
+        type: getSeriesType(filter),
+        dashStyle: "ShortDash",
+        // color: "#78C4D8",
+        color: "#6E78D933",
+        lineColor: "#2E3B93B3",
         marker: {
           enabled: !!data && data.length === 1,
         },

@@ -24,9 +24,13 @@ import Title from "../../../components/common/Title";
 import Icon from "../../../components/common/Icon";
 import { parseCampaigns, parseData } from "./helpers";
 import EmptyText from "../../../components/common/EmptyText";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import {
+  DEVICE_SIZES_PX,
+  MIXPANEL_ATTRIBUTES_KEY,
+} from "../../../constants/AppConstants";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 import MultiSelectDropdown from "../../../components/common/MultiSelectDropdown";
+import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
 const DROPDOWN_STYLE = { zIndex: 3, width: "100%" };
 
@@ -102,6 +106,16 @@ const OutreachToApplyDetailsWidget = ({
       onTriggerLocalFilter({
         field: config?.campaignUpdateFilter,
         value: updatedCampaign?.length ? updatedCampaign : SELECT_ALL_KEY,
+      });
+    }
+    const selectedCampaignObj = campaignList.find(
+      (item) => item["key"] === updatedCampaign
+    );
+    if (!!selectedCampaignObj) {
+      onTrackMixPanelEvent("CRM Analytics Widget Action", {
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+        "Screen name": "CRM Analytics",
+        "Selection Made": selectedCampaignObj?.display,
       });
     }
   };

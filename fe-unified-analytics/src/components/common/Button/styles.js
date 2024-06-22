@@ -15,6 +15,7 @@ export const ButtonContainer = styled.button`
   opacity: ${props => props.disabled ? 0.5 : 1};
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.7rem;
 
   &:hover {

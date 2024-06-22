@@ -8,6 +8,7 @@ export const BREAKDOWN_BY_CONFIG = {
   optionIdKey: "key",
   isTriggerLocalFilterRequired: true,
   filterTargetKey1: "breakdownBy",
+  screenName: "CRM Analytics",
   filterTargets: [
     {
       name: "breakdownBy",

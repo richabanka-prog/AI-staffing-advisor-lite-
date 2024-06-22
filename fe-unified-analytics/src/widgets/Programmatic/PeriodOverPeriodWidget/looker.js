@@ -75,8 +75,6 @@ looker.plugins.visualizations.add({
 
     console.log("uiConfig in trend analysis widget", uiConfig);
 
-    const vis = this
-
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
       <div style={{ width: "100%" }}>

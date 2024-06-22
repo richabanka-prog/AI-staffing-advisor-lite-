@@ -1,5 +1,6 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { getWeek } from "date-fns";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { formatUAData, getCurrencyKey } from "../../../utils/helpers";
@@ -21,8 +22,8 @@ const COLORS = [
   "#FFC296",
   "#FFA996",
 ];
-const COLUMN_COLOR = "#96A0FF";
-const LINE_COLOR = "#525DC2";
+const COLUMN_COLOR = "#6E78D9";
+const LINE_COLOR = "#B2B9CF";
 
 export const TIME_OPTIONS = [
   { key: "Daily", display: "Daily" },
@@ -30,7 +31,9 @@ export const TIME_OPTIONS = [
   { key: "Monthly", display: "Monthly" }
 ]
 
-const formatDate = (timestamp) => {
+const formatDate = (timestamp, filter) => {
+  let formatted = ""
+
   const date = new Date(timestamp);
   const day = date.getUTCDate();
   const month = date.toLocaleString("default", {
@@ -38,7 +41,21 @@ const formatDate = (timestamp) => {
     timeZone: "UTC",
   });
   const year = date.getUTCFullYear();
-  return `${day} ${month}, ${year}`;
+  formatted = `${day} ${month}, ${year}`;
+  if (!filter) {
+    return formatted
+  }
+  switch (filter.display) {
+    case "Daily":
+      return formatted
+    case "Weekly":
+      return `Week ${getWeek(new Date(timestamp))}`
+    case "Monthly":
+      return new Date(timestamp).toLocaleString("default", {
+        month: "short",
+        timeZone: "UTC",
+      })
+  }
 };
 
 const isDataNull = (data, key) => {
@@ -70,6 +87,7 @@ export const constructChart = ({
   multiColor,
   config,
   uiConfig,
+  timeFilter
 }) => {
   if (
     (!!valueKey1 && isDataNull(data, valueKey1)) ||
@@ -184,7 +202,7 @@ export const constructChart = ({
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const formattedDate =
-          xAxisKeyType === "date" ? formatDate(this.x) : this.key;
+          xAxisKeyType === "date" ? formatDate(this.x, timeFilter) : this.key;
         const value1 = Number(this.y.toFixed(2));
         if (this.series.name.includes("ratio") || !(displayKey2 && valueKey2)) {
           return renderToStaticMarkup(
@@ -246,14 +264,19 @@ export const constructChart = ({
         labels: {
           formatter: function () {
             if (xAxisKeyType !== "date") return this.value;
-            const d = new Date(this.value);
-            const month = d.toLocaleDateString("en-US", {
-              month: "short",
-              timeZone: "UTC",
-            });
-            return `${d.getUTCDate()} ${month}`;
+            if (!timeFilter || timeFilter?.display === "Daily") {
+              const d = new Date(this.value);
+              const month = d.toLocaleDateString("en-US", {
+                month: "short",
+                timeZone: "UTC",
+              });
+              return `${d.getUTCDate()} ${month}`;
+            }
+            return formatDate(this.value, timeFilter);
           },
         },
+        lineColor: '#929AAF',
+        lineWidth: 2
       },
     ],
     yAxis: [
@@ -293,9 +316,9 @@ export const constructChart = ({
     series,
     plotOptions: {
       series: {
-        lineWidth: 2,
-        borderRadiusTopLeft: "5px",
-        borderRadiusTopRight: "5px",
+        lineWidth: 1,
+        borderRadiusTopLeft: "3px",
+        borderRadiusTopRight: "3px",
         states: {
           inactive: {
             opacity: 1,
@@ -303,7 +326,7 @@ export const constructChart = ({
         },
       },
       column: {
-        maxPointWidth: 40,
+        pointWidth: 15,
       },
     },
   };

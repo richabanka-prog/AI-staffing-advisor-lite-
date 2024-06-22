@@ -57,9 +57,18 @@ const TalentPoolTrendWidget = ({
     if (!!onTriggerLocalFilter && !!config?.isTriggerLocalFilterRequired) {
       onTriggerLocalFilter({
         field: config?.metricUpdateFilter,
-        value: option[config?.optionIdKey],
+        value: option?.[config?.optionIdKey],
       });
     }
+
+    onTrackMixPanelEvent("CRM Analytics Widget Action", {
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+      "Screen name": "CRM Analytics",
+      "Selection Made": [
+        option?.[config?.optionValueKey],
+        selectedCountry?.display,
+      ].join(", "),
+    });
   };
 
   const onCountryChange = (option) => {
@@ -79,6 +88,15 @@ const TalentPoolTrendWidget = ({
         value: option?.key?.length ? option?.key : SELECT_ALL_KEY,
       });
     }
+
+    onTrackMixPanelEvent("CRM Analytics Widget Action", {
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+      "Screen name": "CRM Analytics",
+      "Selection Made": [
+        selectedMetric?.[config?.optionValueKey],
+        option?.display,
+      ].join(", "),
+    });
   };
 
   const chartOptions = useMemo(() => {
