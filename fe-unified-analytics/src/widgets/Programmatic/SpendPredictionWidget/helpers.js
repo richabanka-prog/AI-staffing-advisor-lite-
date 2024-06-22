@@ -149,7 +149,7 @@ const getGoalText = (filter, value, currency) => {
     currency,
     column: filter?.display || "Spend",
     type: "compact",
-  })
+  })?.replace("T", "K")
   if (!filter) return `Max budget ${formatted}`
   const goalText = filter?.goalText || ""
   return `${goalText}: ${formatted}`
