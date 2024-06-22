@@ -40,6 +40,7 @@ export const getSuggestionsFromHierarchy = (hierarchy, filters, search, type = "
 }
 
 export const isJobFilter = (currentFilter) => {
+  if (!currentFilter) return false
   if (HIERARCHY_FIELDS.includes(currentFilter.name)) return false
   if (currentFilter.name.toLocaleLowerCase() === "publisher name") return false
   if (currentFilter.name === "Device Type") return false

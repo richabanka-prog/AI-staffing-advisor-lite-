@@ -351,10 +351,10 @@ const Reports = ({
           ...item,
           options: item.options.map(opt => opt.name.includes("Applies") ? ({ ...opt, name: opt.name.replace("Applies", "COE") }) : opt)
         }) : item)
-        .map(item => item.title === "Applies" ? ({
-          ...item,
-          options: item.options.map(opt => opt.name === "Apply starts" ? ({ ...opt, name: "COE starts" }) : opt)
-        }) : item)
+        // .map(item => item.title === "Applies" ? ({
+        //   ...item,
+        //   options: item.options.map(opt => opt.name === "Apply starts" ? ({ ...opt, name: "COE starts" }) : opt)
+        // }) : item)
         .map(item => item.title === "Hires" ? ({
           ...item,
           options: item.options.map(opt => opt.name.includes("Hires") ? ({ ...opt, name: opt.name.replace("Hires", "D1S") }) : opt)

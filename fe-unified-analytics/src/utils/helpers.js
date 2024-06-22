@@ -80,13 +80,12 @@ export const formatNumberThousandSeparatedWithoutCurrency = (
   maxDecimal = 2
 ) => {
   if (typeof num !== "number") return "N/A";
-  const options = {
+  const formattedNumber = new Intl.NumberFormat("en-US", {
     notation: type,
+    useGrouping: true,
     minimumFractionDigits: minDecimal,
     maximumFractionDigits: maxDecimal,
-    useGrouping: true,
-  };
-  const formattedNumber = num.toLocaleString(undefined, options);
+  }).format(num);
   return formattedNumber;
 };
 
@@ -219,6 +218,7 @@ export const formatUAData = ({
   const unit = UNITS_CONFIG.find((item) =>
     column.toLocaleLowerCase().includes(item.name)
   )?.type;
+
   switch (unit) {
     case "currency": {
       const maxDec = column.toLocaleLowerCase().includes("spend")

@@ -6,7 +6,7 @@ export const LegendsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  height: 35vh;
+  height: 19rem;
   overflow-y: auto;
 `
 export const Header = styled.div`

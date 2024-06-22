@@ -130,6 +130,6 @@ export const CheckNoLocationText = styled.div`
 export const ContentContainer = styled.div`
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 1rem;
+  justify-content: space-evenly;
+  gap: 2rem;
 `
