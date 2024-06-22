@@ -13,6 +13,8 @@ export const TALENT_GEOGRAPHIC_DISTRIBUTION_CONFIG = {
   checkNoLocation: true,
   checkNoLocationSuffixText: " profiles with no location data",
   metric: "Candidates",
+  screenName: "CRM Analytics",
+  mixPanelCountryDropdownEventName: "Career Site Analytics Widget Action",
 };
 
 export const TALENT_GEOGRAPHIC_DISTRIBUTION_DATA = [

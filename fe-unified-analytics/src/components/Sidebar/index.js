@@ -136,6 +136,7 @@ const Sidebar = ({ dashboardList, updateDashboard }) => {
             }
             title="Analytics"
             onClick={() => {
+              console.log("Setting embed url to empty")
               setEmbedUrl("")
             }}
           />

@@ -21,7 +21,7 @@ import EmptyText from "../../../components/common/EmptyText";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import Chart from "../../../components/common/Chart";
 
-import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
 
@@ -42,16 +42,6 @@ const GeographicDistributionWidget = ({
     [data, config?.countryTargetKey]
   );
 
-  const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-    left: 0,
-    right: "auto",
-    maxHeight: "50vh",
-    ...(uiConfig &&
-      uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-      width: "100%",
-    }),
-  };
-
   const onFilterChange = (option) => {
     setMetricFilter(option);
     setChartOptions(null);
@@ -67,11 +57,16 @@ const GeographicDistributionWidget = ({
 
   const onCountryChange = (option) => {
     setSelectedCountry(option);
-    onTrackMixPanelEvent("Geographic Distribution Option Selected", {
-      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Option Selected": metricFilter?.display,
-      "Country Selected": option?.display,
-    });
+    onTrackMixPanelEvent(
+      config?.mixPanelCountryDropdownEventName ||
+        "Geographic Distribution Option Selected",
+      {
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+        "Option Selected": metricFilter?.display,
+        "Country Selected": option?.display,
+        ...(!!config.screenName && { "Screen Name": config.screenName || "" }),
+      }
+    );
     setChartOptions(null);
   };
 

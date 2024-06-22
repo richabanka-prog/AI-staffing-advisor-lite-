@@ -119,12 +119,12 @@ const getSeriesData = (data) => {
   return seriesData;
 };
 
-export const constructFunnelChart = (data) => {
+export const constructFunnelChart = (data, config) => {
   const seriesMaxValue = Math.max(...data.map((dataObj) => dataObj.value));
 
   return {
     chart: {
-      height: 230,
+      height: config?.widgetHeight || 230,
       margin: 0,
     },
     title: {
@@ -138,10 +138,11 @@ export const constructFunnelChart = (data) => {
     },
     yAxis: {
       visible: false,
-      min: 0 - seriesMaxValue / 20,
+      min: !!config?.showLogScale ? null : (0 - seriesMaxValue / 20),
       legend: {
         enabled: false,
       },
+      type: !!config?.showLogScale ? "logarithmic" : "linear",
     },
     legend: {
       enabled: false,

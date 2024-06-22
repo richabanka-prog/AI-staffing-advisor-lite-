@@ -12,6 +12,7 @@ import {
   CountryFilterContainer,
   CheckNoLocationTextContainer,
   CheckNoLocationText,
+  ContentContainer
 } from "./styles";
 import {
   constructDemographicChart,
@@ -25,17 +26,13 @@ import Loader from "../../../components/common/Loader";
 import EmptyText from "../../../components/common/EmptyText";
 import TabFilter from "../../../components/common/TabFilter";
 import DetailedInsights from "../../../components/common/DetailedInsights";
+import Icon from "../../../components/common/Icon";
+import Legends from "./Legends";
+
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 import { GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME } from "../../../configs/Programmatic/GeographicDistribution";
-import Icon from "../../../components/common/Icon";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
-
-const CUSTOM_OPTION_STYLE = {
-  minWidth: "10rem",
-  maxWidth: "14rem",
-  width: "100%",
-};
 
 const MAX_COUNTRIES = 7;
 
@@ -307,7 +304,6 @@ const GeographicDistributionWidget = ({
                   minWidth: "14rem",
                 }}
                 customOptionStyle={{
-                  ...CUSTOM_OPTION_STYLE,
                   padding: "1rem 0.8rem",
                 }}
                 dropdownButtonStyle={
@@ -329,7 +325,6 @@ const GeographicDistributionWidget = ({
               options={config?.options}
               selected={filter}
               onChange={onFilterChange}
-              customOptionStyle={CUSTOM_OPTION_STYLE}
               customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
               dropdownButtonStyle={
                 uiConfig?.width < DEVICE_SIZES_PX.TABLET
@@ -350,7 +345,6 @@ const GeographicDistributionWidget = ({
                 selected={selectedCountry}
                 onChange={onCountryChangeLocal}
                 customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                customOptionStyle={CUSTOM_OPTION_STYLE}
                 dropdownButtonStyle={
                   uiConfig?.width < DEVICE_SIZES_PX.MOBILE
                     ? DROPDOWN_BUTTON_STYLE
@@ -399,14 +393,34 @@ const GeographicDistributionWidget = ({
           <EmptyText />
         </EmptyContainer>
       ) : null}
-      {!!chartOptions && !isLoading && !!data?.length && (
-        <HighchartsReact
-          highcharts={Highcharts}
-          options={chartOptions}
-          constructorType={"mapChart"}
-          key="mapChart"
-        />
-      )}
+      {
+        (!!chartOptions && !isLoading && !!data?.length) ? (
+          !!config?.showLegends ? (
+            <ContentContainer>
+              <HighchartsReact
+                highcharts={Highcharts}
+                options={chartOptions}
+                constructorType={"mapChart"}
+                key="mapChart"
+              />
+              <Legends
+                data={data}
+                config={config}
+                countryFilter={selectedCountry}
+                metricFilter={filter}
+              />
+            </ContentContainer>
+          ) : (
+            <HighchartsReact
+              highcharts={Highcharts}
+              options={chartOptions}
+              constructorType={"mapChart"}
+              key="mapChart"
+            />
+          )
+        ) : null
+      }
+
     </GeographicDistributionContainer>
   );
 };

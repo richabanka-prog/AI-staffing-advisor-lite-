@@ -1,15 +1,14 @@
 import {
   EXCHANGE_VISIBILITY_VALUES,
   LOOKER_FILTER_KEYS,
-  UNIFIED_ANALYTICS_ORIGIN
 } from "../../constants/AppConstants";
 import {
   CAMPAIGN_REPORT_TITLE,
   REPORTS_CONFIG_MAP,
   TOTAL_STATS_REPORT_TITLE,
-  UNIFIED_ANALYTICS_REPORT_MODEL
 } from "../../constants/ReportsConstants"
 import { getLookFilters } from "../../components/ViewMore/helpers"
+import { getModel } from "../../utils/helpers";
 
 const UTM_FIELDS = ["filter_data.attributes", "filter_data.attribute_group", "filter_data.sortBy", "filter_data.attribute_label"];
 
@@ -20,13 +19,6 @@ export const TOTAL_STATS_LOOKER_KEYS_CONVERSION = {
   "total_stats_report.job_group_id": "job_group_id",
   "total_stats_report.event_published_date": "event_publisher_date"
 }
-
-const getModel = () => {
-  const model =
-    UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
-    UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
-  return model;
-};
 
 const parseAdvancedFilters = (filters, advancedFilters) => {
 

@@ -61,8 +61,8 @@ const ProductSelection = () => {
           toggleDropdown(!isDropdownOpen)
         }}
       >
+        <Icon name={currentProduct.icon} alt={currentProduct?.display || ""} height="14" width="14" />
         <span>{currentProduct?.display || ""}</span>
-        <Icon name={currentProduct.icon} alt={currentProduct?.display || ""} height="16" width="16" />
         <Icon name="arrow-down-solid" alt="arrow" />
       </Button>
       {
@@ -75,7 +75,7 @@ const ProductSelection = () => {
                   onClick={() => handleProductSelect(option)}
                 >
                   <span>
-                    <Icon name={option.icon} alt={option?.display || ""} height="16" width="16" />
+                    <Icon name={option.icon} alt={option?.display || ""} height="14" width="14" />
                     {option?.display || ""}
                   </span>
                   {

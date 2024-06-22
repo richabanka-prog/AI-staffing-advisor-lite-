@@ -12,12 +12,12 @@ export const Button = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: 0.5rem;
   background: #314874;
   font-size: 0.8rem;
   font-weight: 400;
   color: #FFFFFF;
-  padding: 0.7rem 1rem;
+  padding: 0.5rem 0.8rem;
   border-radius: 2rem;
   cursor: pointer;
 
@@ -48,7 +48,7 @@ export const OptionsContainer = styled.div`
   min-width: 100%;
 `
 export const Option = styled.div`
-  padding: 1rem;
+  padding: 0.8rem;
   font-size: 0.8rem;
   font-weight: 400;
   color: #FFFFFF;

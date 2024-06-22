@@ -54,12 +54,20 @@ export const CAMPAIGN_BREAKDOWN_CONFIG = {
       display: "All",
     },
     {
-      key: "Open rate",
-      display: "Open rate",
+      key: "Low Open rate",
+      display: "Low Open rate",
     },
     {
-      key: "Click rate",
-      display: "Click rate",
+      key: "High Open rate",
+      display: "High Open rate",
+    },
+    {
+      key: "Low Click rate",
+      display: "Low Click rate",
+    },
+    {
+      key: "High Click rate",
+      display: "High Click rate",
     },
   ],
   filterTargets: [

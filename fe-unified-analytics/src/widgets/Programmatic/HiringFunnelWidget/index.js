@@ -56,7 +56,7 @@ const HiringFunnelWidget = ({
 
       const parsed = parseFunnelData(data, config?.dataConfig, sortOrder);
       const stats = parsed.stats;
-      const options = constructFunnelChart(parsed.parsedData);
+      const options = constructFunnelChart(parsed.parsedData, config);
 
       return {
         stats,

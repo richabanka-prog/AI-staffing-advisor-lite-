@@ -101,9 +101,9 @@ export const Legend = styled.span`
     background-color: #249e97;
 
     ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
+      !!props.screenWidth &&
+      props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+      css`
         margin-left: 0;
         width: 0.8rem;
       `}
@@ -170,6 +170,9 @@ export const DateRangeString = styled.span`
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   word-break: break-all;
+  font-size: 0.9rem;
+  color: var(--Gray-600, #475467);
+  font-weight: 400;
 `;
 
 export const PeriodFilterString = styled.span`

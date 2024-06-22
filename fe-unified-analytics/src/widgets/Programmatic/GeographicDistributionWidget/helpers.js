@@ -172,6 +172,7 @@ export const constructDemographicChart = async (
   return {
     chart: {
       map: mapData,
+      width: !!config?.showLegends ? 450 : null,
       height:
         !config?.viewMore &&
           !!uiConfig &&
@@ -186,7 +187,7 @@ export const constructDemographicChart = async (
               !!uiConfig.width &&
               uiConfig.width < DEVICE_SIZES_PX.TABLET
               ? 240
-              : 340,
+              : !!config?.showLegends ? 300 : 340,
       spacing:
         !!uiConfig &&
           !!uiConfig.width &&

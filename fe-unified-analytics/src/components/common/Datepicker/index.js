@@ -10,7 +10,7 @@ import Icon from "../Icon"
 import CustomInput from "./CustomInput"
 import BottomModal from '../BottomModal';
 
-import { DATE_OPTIONS, DEVICE_SIZES_PX, LOOKER_FILTER_KEYS } from '../../../constants/AppConstants'
+import { AMAZON_DEMO_AGENCY_ID, DATE_OPTIONS, DEVICE_SIZES_PX, LOOKER_FILTER_KEYS } from '../../../constants/AppConstants'
 import Mixpanel from '../../../services/MixPanel';
 import { getScreenName } from '../../../utils/helpers';
 import { useGlobalFiltersStore } from "../../../stores/global";
@@ -18,8 +18,6 @@ import { useGlobalFiltersStore } from "../../../stores/global";
 const getFormattedDate = (range) => {
   return `${!!range[0] ? format(range[0], "dd MMM yyyy") : ""} - ${!!range[1] ? format(range[1], "dd MMM yyyy") : ""}`
 }
-
-const AMAZON_DEMO_AGENCY_ID = "amazondemo"
 
 const Datepicker = ({
   selected,
