@@ -42,7 +42,6 @@ export const parseData = (data, config) => {
   const start = startOfMonth(new Date(data[0]?.[config?.dateTargetKey]?.[config?.dateValueKey]))
   const end = endOfMonth(new Date(data[0]?.[config?.dateTargetKey]?.[config?.dateValueKey]))
   const difference = differenceInCalendarDays(end, start)
-  console.log({ difference })
 
   const calendar = Array.from({ length: difference + 1 }).map((_, index) => {
     const day = addDays(start, index)
