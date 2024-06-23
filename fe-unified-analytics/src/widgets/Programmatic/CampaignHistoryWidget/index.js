@@ -32,6 +32,8 @@ const CampaignHistoryWidget = ({
   const month = getCurrentMonth(data, config)
   const activeStatus = getActiveStatus(data, config)
 
+  console.log({ parsedData })
+
   return (
     <CampaignHistoryWidgetContainer>
       <Header screenWidth={uiConfig?.width}>
@@ -39,7 +41,7 @@ const CampaignHistoryWidget = ({
         <LegendsContainer>
           {
             LEGENDS.map(item => (
-              <Legend>
+              <Legend key={JSON.stringify(item)}>
                 <Bullet type={item.type} />
                 <LegendText>{item.name}</LegendText>
               </Legend>
@@ -58,7 +60,7 @@ const CampaignHistoryWidget = ({
               {
                 !!parsedData?.length && (
                   parsedData.map(item => (
-                    <DayContainer>
+                    <DayContainer key={JSON.stringify(item)}>
                       <Day>{item.day}</Day>
                       <Date type={item.type}>{item.date}</Date>
                     </DayContainer>
