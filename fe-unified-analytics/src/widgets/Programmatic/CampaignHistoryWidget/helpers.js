@@ -4,7 +4,8 @@ import {
   endOfMonth,
   format,
   isSameDay,
-  startOfMonth
+  startOfMonth,
+  parse
 } from "date-fns";
 
 export const LEGENDS = [
@@ -21,12 +22,13 @@ export const getActiveStatus = (data, config) => {
 export const getCurrentMonth = (data, config) => {
   if (!data?.length || !config) return "";
 
-  const date = new Date(data[0][config.dateTargetKey][config.dateValueKey])
+  const date = parse(data[0][config.dateTargetKey][config.dateValueKey], "yyyy-MM-dd", new Date())
   return `${format(date, "MMMM")} ${format(date, "yyyy")}`
 }
 
 const getStatus = (data, config, date) => {
-  const entry = data.find(item => isSameDay(new Date(item[config.dateTargetKey][config.dateValueKey]), date))
+  const entry = data.find(item => isSameDay(parse(item[config.dateTargetKey][config.dateValueKey], "yyyy-MM-dd", new Date()), date))
+  console.log({ entry })
   if (!entry) return "";
   const status = entry[config.statusTargetKey][config.statusValueKey]
   switch (status) {
@@ -39,10 +41,13 @@ const getStatus = (data, config, date) => {
 export const parseData = (data, config) => {
   if (!data?.length || !config) return null;
 
-  const start = startOfMonth(new Date(data[0]?.[config?.dateTargetKey]?.[config?.dateValueKey]))
-  const end = endOfMonth(new Date(data[0]?.[config?.dateTargetKey]?.[config?.dateValueKey]))
+  const firstDateString = data[0]?.[config?.dateTargetKey]?.[config?.dateValueKey]
+
+  console.log("first day", parse(firstDateString, "yyyy-MM-dd", new Date()))
+  const start = startOfMonth(parse(firstDateString, "yyyy-MM-dd", new Date()))
+  const end = endOfMonth(parse(firstDateString, "yyyy-MM-dd", new Date()))
   const difference = differenceInCalendarDays(end, start)
-  console.log({ difference })
+  console.log({ start, end, difference })
 
   const calendar = Array.from({ length: difference + 1 }).map((_, index) => {
     const day = addDays(start, index)
