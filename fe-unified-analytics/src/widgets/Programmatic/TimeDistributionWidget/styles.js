@@ -5,6 +5,8 @@ export const TimeDistributionContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   position: relative;
+  padding-left: 1rem;
+  padding-right: 1rem;
 `;
 export const EmptyContainer = styled.div`
   width: 100%;
@@ -23,7 +25,7 @@ export const HeaderContainer = styled.div`
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.4rem 0.6rem 0rem 1rem;
+  padding-top: 0.4rem;
 `;
 export const Text = styled.span`
   font-size: 0.9rem;

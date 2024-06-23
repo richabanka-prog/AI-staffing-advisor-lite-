@@ -5,8 +5,8 @@ export const CompareContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   position: relative;
-  padding-left: 0.6rem;
-  padding-right: 0.6rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
 `;
 export const EmptyContainer = styled.div`
   width: 100%;
@@ -29,7 +29,7 @@ export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
   justify-content: space-between;
-  padding: 0.4rem 0.4rem 1rem;
+  padding: 0.4rem 0rem 1rem;
   padding-top: ${(props) => (props.inViewMore ? "1rem" : "0.4rem")};
 
   ${(props) =>
@@ -37,7 +37,7 @@ export const HeaderContainer = styled.div`
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       display: block;
-      padding: 0.4rem 0.4rem 1rem;
+      padding: 0.4rem 0rem 1rem;
     `}
 `;
 export const Filters = styled.div`
@@ -63,13 +63,12 @@ export const Label = styled.label`
   &.normalWidget {
     position: fixed;
     bottom: 1rem;
-    left: 1rem;
     z-index: 2;
 
     ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
+      !!props.screenWidth &&
+      props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+      css`
         position: static;
         margin-top: 1rem;
       `}

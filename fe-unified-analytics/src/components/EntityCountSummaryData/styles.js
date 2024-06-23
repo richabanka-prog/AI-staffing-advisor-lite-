@@ -43,16 +43,11 @@ export const EntityCountSummaryDiv = styled.div`
   padding-left: 1.5rem;
   padding-right: 1.5rem;
 
-  &:first-child {
-    border-left: 1px solid #cbd5e0;
-  }
-
   &:not(:first-child) {
     padding-left: 0;
   }
 
   &.first-child {
-    border-left: 1px solid #cbd5e0;
     padding-left: 2.3rem;
   }
 
