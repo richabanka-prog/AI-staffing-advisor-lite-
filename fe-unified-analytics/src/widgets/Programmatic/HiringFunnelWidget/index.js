@@ -72,33 +72,6 @@ const HiringFunnelWidget = ({
       <TextContainer>
         <HeaderContainer screenWidth={uiConfig?.width}>
           {!!config?.showTitle && <Title text={config.title} />}
-          {!!config?.viewMore && !isNullData(data, config) && !!chartData && (
-            <Link
-              onMouseEnter={() => {
-                if (config?.viewMoreDisabled) {
-                  toggleInfo(true);
-                }
-              }}
-              onMouseLeave={() => {
-                if (config?.viewMoreDisabled) {
-                  toggleInfo(false);
-                }
-              }}
-              onClick={() => {
-                if (!config?.viewMoreDisabled) {
-                  onViewMore(DASHBOARD_MAP.hiringFunnel.dashboardKey, uiConfig);
-                }
-              }}
-            >
-              {isInfoOpen && (
-                <>
-                  <InfoContainer screenWidth={uiConfig?.width}>{VIEW_MORE_DISABLED_TEXT}</InfoContainer>
-                  <Arrow />
-                </>
-              )}
-              <DetailedInsights disabled={!!config?.viewMoreDisabled} />
-            </Link>
-          )}
         </HeaderContainer>
         {!chartData ? (
           <EmptyContainer>
@@ -131,6 +104,35 @@ const HiringFunnelWidget = ({
       </TextContainer>
       {!!chartData?.options && (
         <HighchartsReact highcharts={Highcharts} options={chartData.options} />
+      )}
+      {!!config?.viewMore && !isNullData(data, config) && !!chartData && (
+        <Link
+          onMouseEnter={() => {
+            if (config?.viewMoreDisabled) {
+              toggleInfo(true);
+            }
+          }}
+          onMouseLeave={() => {
+            if (config?.viewMoreDisabled) {
+              toggleInfo(false);
+            }
+          }}
+          onClick={() => {
+            if (!config?.viewMoreDisabled) {
+              onViewMore(DASHBOARD_MAP.hiringFunnel.dashboardKey, uiConfig);
+            }
+          }}
+        >
+          {isInfoOpen && (
+            <>
+              <InfoContainer screenWidth={uiConfig?.width}>
+                {VIEW_MORE_DISABLED_TEXT}
+              </InfoContainer>
+              <Arrow />
+            </>
+          )}
+          <DetailedInsights disabled={!!config?.viewMoreDisabled} />
+        </Link>
       )}
     </HiringFunnelContainer>
   );
