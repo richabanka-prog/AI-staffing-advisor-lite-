@@ -161,19 +161,26 @@ const EmbeddedDashboard = ({
           combined[item] = ""
         }
       })
+      const widgetFilter = (() => {
+        if (!!localWidgetFilters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) return "Jobgroups"
+        if (!!localWidgetFilters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) return "Campaigns"
+        return "Clients"
+      })()
       console.log("Updating filters", {
         ...combined,
         pixelConfig: JSON.stringify({
           width: window.innerWidth,
         }),
-        renameTo: localWidgetFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : ""
+        renameTo: localWidgetFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : "",
+        widgetFilter
       });
       dashboard.updateFilters({
         ...combined,
         pixelConfig: JSON.stringify({
           width: window.innerWidth,
         }),
-        renameTo: localWidgetFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : ""
+        renameTo: localWidgetFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : "",
+        widgetFilter
       });
       dashboard.run();
       previousLocalFilters.current = { ...combined }
