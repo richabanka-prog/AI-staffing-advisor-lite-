@@ -124,7 +124,7 @@ export const constructFunnelChart = (data, config) => {
 
   return {
     chart: {
-      height: config?.widgetHeight || 230,
+      height: config?.widgetHeight || 220,
       margin: 0,
     },
     title: {

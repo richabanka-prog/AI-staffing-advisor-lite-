@@ -63,7 +63,7 @@ export const EmptyContainer = styled.div`
 
 export const LegendsContainer = styled.div`
   display: flex;
-  margin-right: 1.3rem;
+  margin-right: 0.7rem;
   align-items: center;
 
   div {

@@ -7,7 +7,10 @@ export const SubheaderContainer = styled.div`
   justify-content: space-between;
   flex: 1;
   flex-basis: 100%;
-  padding: 1rem 2.2rem 1.5rem 2.5rem;
+  margin-top: 1rem;
+  margin-right: 2.2rem;
+  margin-left: 2.5rem;
+  padding-bottom: 1.5rem;
   background-color: inherit;
   border-bottom: 1px solid #CBD5E0;
 

@@ -274,7 +274,7 @@ export const constructChart = (data, config, extremes, filter) => {
       plotLines: !!config?.shouldDisplayBudget
         ? [
           {
-            color: "#656565",
+            color: "#E2E6F1",
             value: Number(budgetCap),
             width: 2,
           },

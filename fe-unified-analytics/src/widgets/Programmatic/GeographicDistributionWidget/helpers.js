@@ -198,7 +198,7 @@ export const constructDemographicChart = async (
       marginBottom: 50,
     },
     mapNavigation: {
-      enableButtons: true,
+      enableButtons: false,
       enableDoubleClickZoomTo: false,
       enableMouseWheelZoom: false,
       enableTouchZoom: false,

@@ -191,7 +191,7 @@ export const DATE_OPTIONS = [
   },
   {
     key: "this week",
-    display: "This Week",
+    display: "This week",
     getDateRange: () => {
       try {
         console.log("localstorage this week", localStorage)
@@ -314,7 +314,7 @@ export const DATE_OPTIONS = [
   },
   {
     key: "custom",
-    display: "Custom Range",
+    display: "Custom range",
     getDateRange: () => [null, null],
     getDateFilterString: (range) => {
       if (!range) return "";
