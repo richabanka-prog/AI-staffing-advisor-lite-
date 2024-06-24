@@ -28,7 +28,6 @@ export const getCurrentMonth = (data, config) => {
 
 const getStatus = (data, config, date) => {
   const entry = data.find(item => isSameDay(parse(item[config.dateTargetKey][config.dateValueKey], "yyyy-MM-dd", new Date()), date))
-  console.log({ entry })
   if (!entry) return "";
   const status = entry[config.statusTargetKey][config.statusValueKey]
   switch (status) {

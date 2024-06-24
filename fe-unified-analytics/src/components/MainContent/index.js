@@ -14,7 +14,7 @@ import { JOB_DIMENSION_OPTIONS_HOME } from "../../constants/ReportsConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import JobLevelBreakdown from "../JobLevelBreakdown";
 import { DETAILED_INSIGHTS_ROUTE_IDENTIFIER, JOBS_BREAKDOWN_ROUTE, JOB_QUALITY_ROUTE_IDENTIFIER } from "../../constants/AppRoutes";
-import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import { useGlobalDataStore } from "../../stores/global";
 
 const getAdvancedFilterOptions = (showPublisherFilter) => [
   { id: 1, name: "Campaign name", enabled: true, field: "campaignName" },
@@ -60,10 +60,8 @@ function MainContent({
   const {
     publisherFilter,
   } = useGlobalDataStore(useShallow((state) => ({
-    dashboards: state.dashboards,
+    publisherFilter: state.publisherFilter,
   })))
-
-  const { globalFilters } = useGlobalFiltersStore()
 
   const [advancedFilters, setAdvancedFilters] = useState([]);
 
