@@ -154,7 +154,7 @@ const CompareWidget = ({
 
   return (
     <CompareContainer>
-      <TextContainer>
+      <TextContainer screenWidth={uiConfig?.width} inViewMore={!config?.viewMore}>
         <HeaderContainer
           screenWidth={uiConfig?.width}
           inViewMore={!config?.viewMore}
