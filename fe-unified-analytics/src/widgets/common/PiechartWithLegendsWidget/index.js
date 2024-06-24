@@ -17,7 +17,7 @@ import Chart from "../../../components/common/Chart";
 import EmptyText from "../../../components/common/EmptyText";
 import Dropdown from "../../../components/common/Dropdown";
 
-import { constructChartDataAndLegends, parseData } from "./helpers";
+import { constructChartDataAndLegends, parseData, parseOptions } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
@@ -33,6 +33,11 @@ const PieChartWithLegendsWidget = ({
 
   const parsedData = parseData(data, config, selection);
   const isEmptyData = parsedData?.every((item) => !item.value);
+
+  const options = useMemo(() => {
+    if (!config?.parseOptionsFromFilter) return config?.options || []
+    return parseOptions(filters[config.optionsListKey], config)
+  }, [config, filters])
 
   const chartOptions = useMemo(() => {
     return constructChartDataAndLegends(parsedData, uiConfig);
@@ -55,26 +60,27 @@ const PieChartWithLegendsWidget = ({
   };
 
   useEffect(() => {
-    if (!!config?.options?.length && !config?.isTriggerLocalFilterRequired) {
-      setSelection((sel) => sel || config.options[0]);
+    if (!!options?.length && !config?.isTriggerLocalFilterRequired) {
+      setSelection((sel) => sel || options[0]);
     }
-  }, [config?.options, config?.isTriggerLocalFilterRequired]);
+  }, [options, config?.isTriggerLocalFilterRequired]);
 
   useEffect(() => {
     if (
-      !!filters?.[config?.filterTargetKey1] &&
+      !!filters &&
       !!config?.isTriggerLocalFilterRequired &&
-      !!config?.options
+      !!options
     ) {
-      const selectedFilterTarget = config?.options?.find(
+      const selectedFilterTarget = options?.find(
         (obj) =>
           obj?.[config?.optionIdKey] === filters?.[config?.filterTargetKey1]
-      );
+      ) || options[0];
+      console.log({ selectedFilterTarget })
       setSelection(selectedFilterTarget);
     }
   }, [
-    filters?.[config?.filterTargetKey1],
-    config?.options,
+    filters,
+    options,
     config?.isTriggerLocalFilterRequired,
   ]);
 
@@ -83,9 +89,9 @@ const PieChartWithLegendsWidget = ({
       <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {!!config?.optionSelection &&
-          !!config?.options?.length && (
+          !!options?.length && (
             <Dropdown
-              options={config?.options}
+              options={options || []}
               idKey={config?.optionIdKey || "name"}
               valueKey={config?.optionValueKey || "name"}
               selected={selection}

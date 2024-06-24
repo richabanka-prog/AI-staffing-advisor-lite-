@@ -4,6 +4,7 @@ import SpendAndImpactWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
+import { onTriggerLocalFilter } from "../../../helpers/eventHandler";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -30,10 +31,12 @@ looker.plugins.visualizations.add({
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";
+    container.style.height = "100%"
 
     // Create an element to contain the text.
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
+    this._textElement.style.height = "100%"
 
     // Render to the target element
     this.chart = ReactDOM.render(
@@ -70,19 +73,31 @@ looker.plugins.visualizations.add({
 
     console.log("queryResponse speed and impact widget", queryResponse);
 
+    const filters = {};
+    targetKeys?.forEach((item) => {
+      filters[item.name] =
+        queryResponse.applied_filters[item.target]?.[item.value];
+    });
+
+    console.log(`filters in spend and impact widget`, filters);
+
     const uiConfig = getPixelConfig(queryResponse);
 
     console.log("uiConfig in speed and impact widget", uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: "100%" }}>
+      <div style={{ width: "100%", height: "100%" }}>
         <FontStyles />
         <GlobalStyle />
         <SpendAndImpactWidget
           data={data}
           config={configs}
           uiConfig={uiConfig}
+          filters={filters}
+          onTriggerLocalFilter={(option) => {
+            onTriggerLocalFilter.call(this, option);
+          }}
         />
       </div>,
       this._textElement
