@@ -45,10 +45,13 @@ export const Link = styled.a`
   font-weight: 500;
   font-size: 0.9rem;
   cursor: pointer;
-  position: fixed;
   z-index: 2;
-  bottom: 0.8rem;
-  right: 1rem;
+  display: flex;
+  float: right;
+  margin-top: 1.25rem;
+  margin-bottom: 1rem;
+  justify-content: right;
+  margin-right: 1rem;
 
   ${(props) =>
     !!props.screenWidth &&

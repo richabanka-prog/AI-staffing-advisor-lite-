@@ -24,6 +24,10 @@ export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  margin-bottom: ${(props) =>
+    props.inViewMore && props.screenWidth < DEVICE_SIZES_PX.MOBILE
+      ? "0"
+      : "1.5rem"};
 `;
 export const HeaderContainer = styled.div`
   width: 100%;

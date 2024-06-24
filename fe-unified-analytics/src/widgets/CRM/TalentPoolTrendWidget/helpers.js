@@ -16,12 +16,11 @@ export const COUNTRY_ID = "crm_talent_pool_data.country";
 const getDateList = (data, dateKey) =>
   data.map((trendAnalysisObj) => trendAnalysisObj[dateKey].value);
 
-const getData = (data, config) => {
-  return data.map((item) => [
-    Date.parse(item?.[config?.dateTargetKey][config?.dateValueKey]),
-    item?.[config?.candidateCountTargetKey][config?.candidateCountValueKey],
-  ]);
-};
+const getData = (data, config) =>
+  data.map(
+    (item) =>
+      item?.[config?.candidateCountTargetKey][config?.candidateCountValueKey]
+  );
 
 export const constructChart = ({
   data,
@@ -59,7 +58,13 @@ export const constructChart = ({
         text: "(Dates)",
       },
       labels: {
-        step: 5, // show max 5 labels on x axis
+        step:
+          !!uiConfig &&
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE
+            ? 7
+            : Math.ceil(dates.length / 7), // show max 15 labels on x axis
+        allowOverlap: false,
         style: {
           color: "#777777",
           fontStyle: "normal",
@@ -73,7 +78,8 @@ export const constructChart = ({
             month: "short",
             timeZone: "UTC",
           });
-          return `${day} ${month}`;
+          const currentXAxisLabel = `${day} ${month}`;
+          return currentXAxisLabel; // Display label for the first occurrence
         },
       },
     },
@@ -91,7 +97,7 @@ export const constructChart = ({
         const multiSeriesList = [
           {
             label: selectedMetricLabel,
-            value: this.y || '0',
+            value: this.y || "0",
           },
           {
             label: "Location",
