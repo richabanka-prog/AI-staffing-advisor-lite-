@@ -322,11 +322,13 @@ export const constructChart = (data, config, extremes, filter) => {
         name: `Predicted ${!!filter ? filter.display : "Spend"}`,
         type: getSeriesType(filter),
         dashStyle: "ShortDash",
-        // color: "#78C4D8",
         color: "#6E78D933",
         lineColor: "#2E3B93B3",
         marker: {
           enabled: !!data && data.length === 1,
+          fillColor: "#fff", // Set marker fill color to white (transparent background)
+          lineWidth: 2, // Increase line width to create a border effect
+          lineColor: "#2E3B93B3", // Set the border color to your desired background color
         },
         showInLegend: false,
         data: projSpend,
