@@ -5,6 +5,25 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
 import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
 
+export const parseOptions = (optionsStr, config) => {
+  const defaultOpt = config.defaultOption
+  try {
+    const optArr = JSON.parse(optionsStr)
+    if (!optArr || !optArr?.length === 0) return [defaultOpt]
+    return [
+      defaultOpt,
+      ...optArr
+        .filter(item => !!Object.values(item)[0])
+        .map(item => ({
+          display: Object.values(item)[0],
+          key: Object.values(item)[0]
+        }))
+    ]
+  } catch (e) {
+    return [defaultOpt]
+  }
+}
+
 const formatDate = (timestamp) => {
   const date = new Date(timestamp);
   const day = date.getUTCDate();
@@ -16,52 +35,92 @@ const formatDate = (timestamp) => {
   return `${day} ${month}, ${year}`;
 };
 
-const getDesciptionFields = (data, config) => {
-  const diffValue = parseFloat(data?.[config?.diffTargetKey]?.[config?.diffValueKey])
-  if (diffValue === Infinity) {
+const getDesciptionFields = (diff, config) => {
+  if (diff === Infinity) {
     return {
       text: "No data available"
     }
   }
-  if (diffValue === 0) {
+  if (diff === 0) {
     return {
       text: "No change from previous period"
     }
-  } else if (!!diffValue) {
-    const img = diffValue >= 0 ? "greenUp" : "redDown"
+  } else if (!!diff) {
+    const img = diff >= 0 ? "greenUp" : "redDown"
     return {
       icon: img,
-      text: `${Math.abs(diffValue.toFixed(2))}% from previous period`
+      text: `${Math.abs(diff.toFixed(2))}% from previous period`
     }
   }
 }
 
-export const getStats = (data, config) => {
-  if (!data?.length || !config) return null
-
-  return {
-    title: config?.label || "",
-    value: formatNumberThousandSeparatedWithoutCurrency(data[0]?.[config.statTargetKey]?.[config.statValueKey] || 0),
-    description: getDesciptionFields(data[0], config)
-  }
+const getCurrentData = (data, config) => {
+  if (!data?.length || !config) return []
+  return data?.filter(item => item?.[config.prevCurrentTargetKey]?.[config.prevCurrentValueKey] === "Current")
 }
 
-export const constructChart = (data, config, uiConfig) => {
+const getPreviousData = (data, config) => {
+  if (!data?.length || !config) return []
+  return data?.filter(item => item?.[config.prevCurrentTargetKey]?.[config.prevCurrentValueKey] === "Previous")
+}
+
+export const getStats = (data, config, filter) => {
+  if (!data?.length || !config) return null
+
+  if (!config?.parsePeriods) {
+    const diff = parseFloat(data?.[config?.diffTargetKey]?.[config?.diffValueKey])
+    return {
+      title: config?.label || "",
+      value: formatNumberThousandSeparatedWithoutCurrency(data[0]?.[config.statTargetKey]?.[config.statValueKey] || 0),
+      description: getDesciptionFields(diff, config)
+    }
+  }
+
+  const currentData = getCurrentData(data, config)
+  const previousData = getPreviousData(data, config)
+
+  const totalVisitorsCurrent = currentData.reduce((acc, item) => acc += parseInt(item?.[config.plotTargetKey]?.[config.plotValueKey] || 0), 0)
+  const totalVisitorsPrevious = previousData.reduce((acc, item) => acc += parseInt(item?.[config.plotTargetKey]?.[config.plotValueKey] || 0), 0)
+
+  const diffPercent = ((totalVisitorsCurrent - totalVisitorsPrevious) / totalVisitorsPrevious) * 100
+
+  const title = (() => {
+    if (!config.statPrefix) return filter?.display || ""
+    if (filter?.display?.toLocaleLowerCase()?.includes(config.statPrefix.toLocaleLowerCase())) return filter.display
+    return `${config.statPrefix} ${filter?.display || ""}`
+  })()
+
+  const stats = {
+    title,
+    value: formatNumberThousandSeparatedWithoutCurrency(totalVisitorsCurrent),
+    description: getDesciptionFields(diffPercent, config)
+  }
+
+  return stats
+}
+
+export const constructChart = (data, config, filter, uiConfig) => {
   if (!data?.length) return null
 
   const {
     xAxisTargetKey,
     xAxisValueKey,
-    yAxisTargetKey,
-    yAxisValueKey,
+    plotTargetKey,
+    plotValueKey,
   } = config
+
+  const chartData = data.map(item => ({
+    x: Date.parse(item[xAxisTargetKey][xAxisValueKey]),
+    y: item[plotTargetKey][plotValueKey] || 0,
+    color: config?.chartColor || "#6E78D9",
+  }))
 
   return {
     chart: {
       height: !!uiConfig &&
         !!uiConfig.width &&
         uiConfig.width < DEVICE_SIZES_PX.MOBILE
-        ? 140 : 150,
+        ? 140 : 160,
       type: "column",
       panning: true,
       panKey: "shift",
@@ -81,7 +140,7 @@ export const constructChart = (data, config, uiConfig) => {
           <ChartTooltip
             title={formatDate(this.x)}
             value={formatNumberThousandSeparatedWithoutCurrency(this.y)}
-            label={config?.chartLabel || ""}
+            label={filter?.display || ""}
           />
         );
       },
@@ -117,12 +176,7 @@ export const constructChart = (data, config, uiConfig) => {
     series: [
       {
         name: 'Demand',
-        data: data.map(item => ({
-          x: Date.parse(item[xAxisTargetKey][xAxisValueKey]),
-          y: item[yAxisTargetKey][yAxisValueKey] || 0,
-          color: "#6E78D9",
-          name: "Session",
-        })),
+        data: chartData,
       }
     ],
     plotOptions: {
