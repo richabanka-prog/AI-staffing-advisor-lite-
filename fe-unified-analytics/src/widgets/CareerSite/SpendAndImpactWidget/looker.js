@@ -17,7 +17,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify({}),
+      default: JSON.stringify(null),
     },
   },
   // Set up the initial state of the visualization
@@ -40,7 +40,7 @@ looker.plugins.visualizations.add({
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <SpendAndImpactWidget config={HIRING_DIFFICULTY_BREAKDOWN_CONFIG} />,
+      <SpendAndImpactWidget config={null} />,
       this._textElement
     );
   },

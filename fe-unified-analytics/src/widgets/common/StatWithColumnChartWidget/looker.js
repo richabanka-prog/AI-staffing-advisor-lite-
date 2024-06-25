@@ -17,7 +17,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(ESTIMATED_SALARY_CONFIG),
+      default: JSON.stringify(null),
     },
   },
   // Set up the initial state of the visualization
@@ -40,7 +40,7 @@ looker.plugins.visualizations.add({
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <JobCompensationWidget config={ESTIMATED_SALARY_CONFIG} />,
+      <JobCompensationWidget config={null} />,
       this._textElement
     );
   },
