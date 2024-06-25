@@ -5,6 +5,23 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
+export const parseOptions = (optionsStr, config) => {
+  const DEFAULT_OPTION = config.defaultOption
+  try {
+    const optionsArr = JSON.parse(optionsStr)
+    if (!optionsArr || !optionsArr?.length === 0) return [DEFAULT_OPTION]
+    return [
+      DEFAULT_OPTION,
+      ...optionsArr.map(item => ({
+        display: Object.values(item)[0],
+        key: Object.values(item)[0]
+      }))
+    ]
+  } catch (e) {
+    return [DEFAULT_OPTION]
+  }
+}
+
 export const parseData = (data, config, filter) => {
   if (!data?.length || !config) return null;
 

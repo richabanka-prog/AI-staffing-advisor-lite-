@@ -1,19 +1,30 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const SpendAndImpactWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: 1.5rem;
+  padding: 0.8rem 1rem;
   background: #FFFFFF;
   flex: 1;
   height: 100%;
 `
 export const Header = styled.div`
+  width: 100%;
   display: flex;
+  -webkit-box-pack: justify;
+  gap: 1rem;
   align-items: center;
-  justify-content: space-between;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      display: block;
+      margin-bottom: 0.5rem;
+    `}
 `
 export const InfoContainer = styled.div`
   display: flex;
@@ -30,6 +41,7 @@ export const ContentContainer = styled.div`
   flex-direction: column;
   gap: 3rem;
   flex: 1;
+  padding: 1rem;
   justify-content: center;
 
 `

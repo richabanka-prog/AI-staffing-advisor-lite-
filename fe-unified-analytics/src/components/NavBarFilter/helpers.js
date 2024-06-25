@@ -250,18 +250,18 @@ export const getCurrentEntity = (globalFilters, product) => {
       if (!globalFilters[LOOKER_FILTER_KEYS.AGENCY_ID]) return LOOKER_FILTER_KEYS.AGENCY_ID
       if (!globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID]) return LOOKER_FILTER_KEYS.CLIENT_ID
       if (!globalFilters[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) return LOOKER_FILTER_KEYS.CAMPAIGN_ID
-      if (!globalFilters[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) return LOOKER_FILTER_KEYS.JOB_GROUP_ID
+      return LOOKER_FILTER_KEYS.JOB_GROUP_ID
     case CAREER_SITE_IDENTIFIERS.productKey:
       if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
       if (!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
-      if (!globalFilters[LOOKER_FILTER_KEYS.SITE_ID]) return LOOKER_FILTER_KEYS.SITE_ID
+      return LOOKER_FILTER_KEYS.SITE_ID
     case CRM_IDENTIFIERS.productKey:
       if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
-      if (!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
+      return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
     case UNIFIED_VIEW_IDENTIFIERS.productKey:
       if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
       if (!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
-      if (!globalFilters[LOOKER_FILTER_KEYS.SITE_ID]) return LOOKER_FILTER_KEYS.SITE_ID
+      return LOOKER_FILTER_KEYS.SITE_ID
     default:
       return ""
   }
