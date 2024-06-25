@@ -81,7 +81,7 @@ export const Stats = styled.div`
     padding-right: 0;
   }
   &:first-child {
-    border-right: 0px solid rgb(226, 232, 240);
+    /* border-right: 0px solid rgb(226, 232, 240); */
     padding-left: 0;
   }
 `;
