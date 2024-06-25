@@ -73,6 +73,8 @@ looker.plugins.visualizations.add({
 
     console.log("queryResponse speed and impact widget", queryResponse);
 
+    const targetKeys = configs?.filterTargets || []
+
     const filters = {};
     targetKeys?.forEach((item) => {
       filters[item.name] =
