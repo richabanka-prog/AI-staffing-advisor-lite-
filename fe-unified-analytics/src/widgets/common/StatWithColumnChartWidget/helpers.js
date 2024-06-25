@@ -99,8 +99,8 @@ export const getStats = (data, config, filter) => {
   return stats
 }
 
-export const constructChart = (data, config, filter, uiConfig) => {
-  if (!data?.length) return null
+const parseChartData = (data, config) => {
+  if (!data?.length || !config) return []
 
   const {
     xAxisTargetKey,
@@ -109,11 +109,22 @@ export const constructChart = (data, config, filter, uiConfig) => {
     plotValueKey,
   } = config
 
-  const chartData = data.map(item => ({
+  let chartData = data
+  if (!!config?.parsePeriods) {
+    chartData = getCurrentData(data, config)
+  }
+  return chartData.map(item => ({
     x: Date.parse(item[xAxisTargetKey][xAxisValueKey]),
     y: item[plotTargetKey][plotValueKey] || 0,
     color: config?.chartColor || "#6E78D9",
   }))
+}
+
+export const constructChart = (data, config, filter, uiConfig) => {
+  if (!data?.length || !config) return null
+
+
+  const chartData = parseChartData(data, config)
 
   return {
     chart: {

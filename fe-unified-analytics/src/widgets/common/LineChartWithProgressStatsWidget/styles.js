@@ -70,9 +70,9 @@ export const InfoContainer = styled.div`
   line-height: 1.5rem;
   position: absolute;
   top: 2rem;
-  left: -3.5rem;
-  min-width: 12rem;
-  max-width: 15rem;
+  left: 20%;
+  min-width: 40%;
+  max-width: 60%;
   padding: 1rem 1.2rem;
   z-index: 2;
   background-color: #ffffff;

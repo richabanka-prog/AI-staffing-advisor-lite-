@@ -12,10 +12,12 @@ export const parseOptions = (optionsStr, config) => {
     if (!optionsArr || !optionsArr?.length === 0) return [DEFAULT_OPTION]
     return [
       DEFAULT_OPTION,
-      ...optionsArr.map(item => ({
-        display: Object.values(item)[0],
-        key: Object.values(item)[0]
-      }))
+      ...optionsArr
+        .filter(item => !!Object.values(item)[0])
+        .map(item => ({
+          display: Object.values(item)[0],
+          key: Object.values(item)[0]
+        }))
     ]
   } catch (e) {
     return [DEFAULT_OPTION]

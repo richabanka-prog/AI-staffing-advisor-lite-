@@ -40,7 +40,7 @@ looker.plugins.visualizations.add({
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <JobCompensationWidget config={null} />,
+      <StatWithColumnChartWidget config={null} />,
       this._textElement
     );
   },

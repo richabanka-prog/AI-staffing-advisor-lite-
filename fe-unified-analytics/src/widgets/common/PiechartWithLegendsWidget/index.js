@@ -10,12 +10,16 @@ import {
   Marker,
   Label,
   EmptyContainer,
+  IconContainer,
+  InfoContainer,
+  Arrow
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import Chart from "../../../components/common/Chart";
 import EmptyText from "../../../components/common/EmptyText";
 import Dropdown from "../../../components/common/Dropdown";
+import Icon from "../../../components/common/Icon";
 
 import { constructChartDataAndLegends, parseData, parseOptions } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
@@ -30,6 +34,7 @@ const PieChartWithLegendsWidget = ({
   onTriggerLocalFilter,
 }) => {
   const [selection, setSelection] = useState(null);
+  const [isInfoHovering, toggleHovering] = useState(false)
 
   const parsedData = parseData(data, config, selection);
   const isEmptyData = parsedData?.every((item) => !item.value);
@@ -88,6 +93,30 @@ const PieChartWithLegendsWidget = ({
     <PieChartWithLegendsWidgetContainer>
       <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
+        {
+          !!config?.infoText && (
+            <IconContainer>
+              <Icon
+                name="info"
+                onMouseEnter={() => toggleHovering(true)}
+                onMouseLeave={() => toggleHovering(false)}
+                height="18"
+                width="18"
+                style={{ cursor: "pointer", paddingTop: "0.1rem" }}
+              />
+              {
+                isInfoHovering && (
+                  <>
+                    <InfoContainer screenWidth={uiConfig?.width}>
+                      <p>{config?.infoText || ""}</p>
+                    </InfoContainer>
+                    <Arrow />
+                  </>
+                )
+              }
+            </IconContainer>
+          )
+        }
         {!!config?.optionSelection &&
           !!options?.length && (
             <Dropdown

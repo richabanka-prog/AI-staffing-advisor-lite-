@@ -1,6 +1,6 @@
 export const SPEND_AND_IMPACT_CONFIG = {
-  showTitle: true,
-  title: "Spend & impact",
+  "showTitle": true,
+  "title": "Spend & impact",
   "optionSelection": true,
   "spendTargetKey": "employer_branding_budget.total_spend",
   "spendValueKey": "value",
@@ -15,23 +15,24 @@ export const SPEND_AND_IMPACT_CONFIG = {
   "filterTargets": [
     {
       "name": "campaign",
-      "target": "career_site_events.utm_campaign",
+      "target": "spend_and_impact.utm_campaign",
       "value": "value"
     },
     {
       "name": "campaigns",
-      "target": "career_site_events.campaigns",
+      "target": "spend_and_impact.campaigns",
       "value": "value"
     }
   ],
-  "campaignUpdateFilterKey": "career_site_events.utm_campaign",
+  "campaignUpdateFilterKey": "spend_and_impact.utm_campaign",
   "defaultOption": {
-    display: "All campaigns",
-    key: "-NULL"
+    "display": "All campaigns",
+    "key": "-NULL"
   },
-  optionsListKey: "campaigns",
-  optionIdKey: "key",
-  optionValueKey: "display",
+  "optionsListKey": "campaigns",
+  "optionIdKey": "key",
+  "optionValueKey": "display",
+  "infoText": "These are lifetime metrics and will not be impacted by date selected in the page",
 }
 
 export const SPEND_AND_IMPACT_DATA = [
@@ -44,30 +45,30 @@ export const SPEND_AND_IMPACT_DATA = [
       "value": "$"
     },
     "employer_branding_budget.total_spend": {
-      "value": 10,
+      "value": 0,
       "filterable_value": "0.0"
     },
     "spend_and_impact.apply_completed": {
-      "value": 156
+      "value": 251
     },
     "spend_and_impact.hired": {
       "value": 0
     },
     "conversion_impacted.total_apply_completed": {
-      "value": 158,
-      "filterable_value": "158.0"
+      "value": 250,
+      "filterable_value": "250.0"
     },
     "conversion_impacted.total_hired": {
-      "value": 12,
+      "value": 0,
       "filterable_value": "0.0"
     },
     "application_impact_percent": {
-      "value": 0.9873417721518988,
-      "rendered": "98.73%"
+      "rendered": "100.40%",
+      "value": 1.004
     },
     "hire_impact_percent": {
-      "value": 0.4544,
-      "rendered": "null"
+      "rendered": "",
+      "value": null
     }
   }
 ]

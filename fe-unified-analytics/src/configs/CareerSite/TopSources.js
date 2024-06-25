@@ -1,7 +1,7 @@
 export const TOP_SOURCES_CONFIG = {
-  showTitle: true,
-  title: "Top sources",
-  screenName: "Career site",
+  "showTitle": true,
+  "title": "Top sources",
+  "screenName": "Career site",
   "optionSelection": true,
   "colors": [
     "#7681E8",
@@ -14,29 +14,30 @@ export const TOP_SOURCES_CONFIG = {
   "labelValueKey": "value",
   "valueTargetKey": "spend_and_impact.apply_completed",
   "valueValueKey": "value",
-  optionIdKey: "key",
-  optionValueKey: "display",
-  isTriggerLocalFilterRequired: true,
-  parseOptionsFromFilter: true,
+  "optionIdKey": "key",
+  "optionValueKey": "display",
+  "isTriggerLocalFilterRequired": true,
+  "parseOptionsFromFilter": true,
   "defaultOption": {
-    display: "All campaigns",
-    key: "-NULL"
+    "display": "All campaigns",
+    "key": "-NULL"
   },
-  optionsListKey: "campaigns",
-  filterTargetKey1: "campaign",
-  pieChartUpdateFilter: "career_site_events.utm_campaign",
+  "optionsListKey": "campaigns",
+  "filterTargetKey1": "campaign",
+  "pieChartUpdateFilter": "spend_and_impact.utm_campaign",
   "filterTargets": [
     {
       "name": "campaign",
-      "target": "career_site_events.utm_campaign",
+      "target": "spend_and_impact.utm_campaign",
       "value": "value"
     },
     {
       "name": "campaigns",
-      "target": "career_site_events.campaigns",
+      "target": "spend_and_impact.campaigns",
       "value": "value"
     }
   ],
+  "infoText": "These are lifetime metrics and will not be impacted by date selected in the page",
 }
 
 export const TOP_SOURCES_DATA = [
@@ -49,7 +50,20 @@ export const TOP_SOURCES_DATA = [
       "value": "Others"
     },
     "spend_and_impact.apply_completed": {
-      "value": 156
+      "value": 250
+    }
+  },
+  {
+    "spend_and_impact.utm_campaign": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "spend_and_impact.utm_source": {
+      "value": "google_jobs_apply",
+      "filterable_value": "\"google_jobs_apply\""
+    },
+    "spend_and_impact.apply_completed": {
+      "value": 1
     }
   }
 ]

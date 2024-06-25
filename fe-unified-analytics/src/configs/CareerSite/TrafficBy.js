@@ -2,7 +2,7 @@ export const TRAFFIC_BY_CONFIG = {
   "showTitle": true,
   "title": "Traffic by",
   "optionSelection": true,
-  parsePeriods: true,
+  "parsePeriods": true,
   "plotTargetKey": "career_site_events.visitors_by_campaign",
   "plotValueKey": "value",
   "prevCurrentTargetKey": "career_site_events.prev_current",
@@ -10,28 +10,28 @@ export const TRAFFIC_BY_CONFIG = {
   "xAxisTargetKey": "career_site_events.event_date",
   "xAxisValueKey": "value",
   "chartColor": "#5C6BC0",
-  statPrefix: "Total",
-  statTargetFilter: "visitors",
-  filters: [
+  "statPrefix": "Total",
+  "statTargetFilter": "visitors",
+  "filters": [
     {
-      name: "campaign",
-      isTrigger: true,
-      getOptionsFromFilters: true,
-      optionsTargetKey: "campaigns",
-      updateKey: "career_site_events.utm_campaign",
-      optionIdKey: "key",
-      optionValueKey: "display",
-      defaultOption: {
-        display: "All campaigns",
-        key: "-NULL"
+      "name": "campaign",
+      "isTrigger": true,
+      "getOptionsFromFilters": true,
+      "optionsTargetKey": "campaigns",
+      "updateKey": "career_site_events.utm_campaign",
+      "optionIdKey": "key",
+      "optionValueKey": "display",
+      "defaultOption": {
+        "display": "All campaigns",
+        "key": "-NULL"
       }
     },
     {
-      name: "visitors",
-      isTrigger: true,
-      updateKey: "career_site_events.visitors_param",
-      optionIdKey: "key",
-      optionValueKey: "display",
+      "name": "visitors",
+      "isTrigger": true,
+      "updateKey": "career_site_events.visitors_by_campaign_param",
+      "optionIdKey": "key",
+      "optionValueKey": "display",
       "options": [
         {
           "key": "unique^_visitors",
@@ -49,13 +49,13 @@ export const TRAFFIC_BY_CONFIG = {
           "key": "returning^_visitors",
           "display": "Returning visitors"
         }
-      ],
+      ]
     }
   ],
   "filterTargets": [
     {
       "name": "visitors",
-      "target": "career_site_events.visitors_param",
+      "target": "career_site_events.visitors_by_campaign_param",
       "value": "value"
     },
     {
@@ -68,7 +68,7 @@ export const TRAFFIC_BY_CONFIG = {
       "target": "career_site_events.campaigns",
       "value": "value"
     }
-  ],
+  ]
 }
 
 export const TRAFFIC_BY_DATA = [
@@ -77,11 +77,155 @@ export const TRAFFIC_BY_DATA = [
       "value": "Current"
     },
     "career_site_events.event_date": {
+      "value": "2024-06-25"
+    },
+    "career_site_events.visitors_by_campaign": {
+      "value": 17,
+      "filterable_value": "17.0"
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
+      "value": "2024-06-24"
+    },
+    "career_site_events.visitors_by_campaign": {
+      "value": 39,
+      "filterable_value": "39.0"
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
+      "value": "2024-06-23"
+    },
+    "career_site_events.visitors_by_campaign": {
+      "value": 14,
+      "filterable_value": "14.0"
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
+      "value": "2024-06-22"
+    },
+    "career_site_events.visitors_by_campaign": {
+      "value": 22,
+      "filterable_value": "22.0"
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
+      "value": "2024-06-21"
+    },
+    "career_site_events.visitors_by_campaign": {
+      "value": 48,
+      "filterable_value": "48.0"
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
+      "value": "2024-06-20"
+    },
+    "career_site_events.visitors_by_campaign": {
+      "value": 35,
+      "filterable_value": "35.0"
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
+      "value": "2024-06-19"
+    },
+    "career_site_events.visitors_by_campaign": {
+      "value": 41,
+      "filterable_value": "41.0"
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
+      "value": "2024-06-18"
+    },
+    "career_site_events.visitors_by_campaign": {
+      "value": 45,
+      "filterable_value": "45.0"
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
+      "value": "2024-06-17"
+    },
+    "career_site_events.visitors_by_campaign": {
+      "value": 34,
+      "filterable_value": "34.0"
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
+      "value": "2024-06-16"
+    },
+    "career_site_events.visitors_by_campaign": {
+      "value": 19,
+      "filterable_value": "19.0"
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
+      "value": "2024-06-15"
+    },
+    "career_site_events.visitors_by_campaign": {
+      "value": 25,
+      "filterable_value": "25.0"
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
+      "value": "2024-06-14"
+    },
+    "career_site_events.visitors_by_campaign": {
+      "value": 48,
+      "filterable_value": "48.0"
+    }
+  },
+  {
+    "career_site_events.prev_current": {
+      "value": "Current"
+    },
+    "career_site_events.event_date": {
       "value": "2024-06-13"
     },
     "career_site_events.visitors_by_campaign": {
-      "value": 8,
-      "filterable_value": "8.0"
+      "value": 92,
+      "filterable_value": "92.0"
     }
   },
   {

@@ -4,7 +4,8 @@ import {
   SpendAndImpactWidgetContainer,
   Header,
   InfoContainer,
-  InfoText,
+  IconContainer,
+  Arrow,
   ContentContainer,
   SpendContainer,
   SpendValueContainer,
@@ -25,8 +26,6 @@ import Dropdown from "../../../components/common/Dropdown";
 import { parseData, parseOptions } from "./helpers";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
 
-const INFO_TEXT = "These are lifetime metrics and will not be impacted by date selected in the page"
-
 const SpendAndImpactWidget = ({
   data,
   config,
@@ -37,6 +36,7 @@ const SpendAndImpactWidget = ({
   const [options, setOptions] = useState([])
   const [selection, setSelection] = useState(null);
   const stats = parseData(data, config)
+  const [isInfoHovering, toggleHovering] = useState(false)
 
   const handleCampaignFilterChange = (option) => {
     if (onTriggerLocalFilter) {
@@ -66,6 +66,30 @@ const SpendAndImpactWidget = ({
         !!config?.showTitle && (
           <Header>
             <Title text={config?.title || ""} />
+            {
+              !!config?.infoText && (
+                <IconContainer>
+                  <Icon
+                    name="info"
+                    onMouseEnter={() => toggleHovering(true)}
+                    onMouseLeave={() => toggleHovering(false)}
+                    height="18"
+                    width="18"
+                    style={{ cursor: "pointer", paddingTop: "0.1rem" }}
+                  />
+                  {
+                    isInfoHovering && (
+                      <>
+                        <InfoContainer screenWidth={uiConfig?.width}>
+                          <p>{config?.infoText || ""}</p>
+                        </InfoContainer>
+                        <Arrow />
+                      </>
+                    )
+                  }
+                </IconContainer>
+              )
+            }
             {!!config?.optionSelection && (
               <Dropdown
                 options={options}
@@ -79,10 +103,6 @@ const SpendAndImpactWidget = ({
           </Header>
         )
       }
-      <InfoContainer screenWidth={uiConfig?.width}>
-        <Icon name="info" alt="info" />
-        <InfoText>{INFO_TEXT}</InfoText>
-      </InfoContainer>
       <ContentContainer>
         {
           !!data?.length && (
