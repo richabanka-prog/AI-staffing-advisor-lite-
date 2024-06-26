@@ -32,7 +32,7 @@ const parseScore = (data, config) => {
   if (config?.scoreType === "percentage") {
     return `${Number(data[config.scoreTargetKey][config.scoreValueKey]).toFixed(2) * 100}%`
   }
-  return formatNumberThousandSeparatedWithoutCurrency(data[config.scoreTargetKey][config.scoreValueKey])
+  return formatNumberThousandSeparatedWithoutCurrency(data[config.scoreTargetKey][config.scoreValueKey], "standard", 0, 0)
 }
 
 const parseProgressBarStats = (data, config) => {
