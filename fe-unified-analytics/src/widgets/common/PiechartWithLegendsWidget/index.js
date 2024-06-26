@@ -80,7 +80,6 @@ const PieChartWithLegendsWidget = ({
         (obj) =>
           obj?.[config?.optionIdKey] === filters?.[config?.filterTargetKey1]
       ) || options[0];
-      console.log({ selectedFilterTarget })
       setSelection(selectedFilterTarget);
     }
   }, [

@@ -54,7 +54,6 @@ const SpendAndImpactWidget = ({
   }, [filters, config])
 
   useEffect(() => {
-    console.log({ options, filters })
     if (!!options?.length) {
       setSelection(options.find((item) => item.key === filters.campaign) || options[0]);
     }
