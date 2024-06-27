@@ -40,26 +40,30 @@ const LineChartWithProgressStatsWidget = ({ data, config, uiConfig }) => {
         {config?.showTitle && <Title text={config?.title || ""} />}
         {
           !!config?.infoText && (
-            <IconContainer>
-              <Icon
-                name="info"
-                onMouseEnter={() => toggleHovering(true)}
-                onMouseLeave={() => toggleHovering(false)}
-                height="18"
-                width="18"
-                style={{ cursor: "pointer", paddingTop: "0.1rem" }}
-              />
+            <>
+              <IconContainer>
+                <Icon
+                  name="info"
+                  onMouseEnter={() => toggleHovering(true)}
+                  onMouseLeave={() => toggleHovering(false)}
+                  height="18"
+                  width="18"
+                  style={{ cursor: "pointer", paddingTop: "0.1rem", position: "relative" }}
+                />
+                {
+                  isInfoHovering && <Arrow />
+                }
+              </IconContainer>
               {
                 isInfoHovering && (
                   <>
                     <InfoContainer screenWidth={uiConfig?.width}>
                       <p>{config?.infoText || ""}</p>
                     </InfoContainer>
-                    <Arrow />
                   </>
                 )
               }
-            </IconContainer>
+            </>
           )
         }
       </Header>

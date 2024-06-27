@@ -5,9 +5,10 @@ export const StatWithColumnChartWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  padding: 1.5rem;
+  padding: 0.8rem 1rem;
   background: #FFFFFF;
-  border-radius: 0.5rem;
+  height: 100%;
+  flex: 1;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -25,7 +26,9 @@ export const Header = styled.div`
 export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  flex: 1;
+  justify-content: center;
+  padding: 1rem;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -35,7 +38,6 @@ export const ContentContainer = styled.div`
     `}
 `
 export const StatsContainer = styled.div`
-  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;

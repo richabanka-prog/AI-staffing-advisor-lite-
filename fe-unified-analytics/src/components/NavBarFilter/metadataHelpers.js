@@ -50,7 +50,7 @@ const getProgrammaticMetadata = ({
       },
       onBack: () => {
         setSearchValue("")
-        setCurrentEntity(ce => this[ce].back)
+        setCurrentEntity(LOOKER_FILTER_KEYS.AGENCY_ID)
         setNavFilters(nf => ({
           ...nf,
           [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
@@ -78,7 +78,7 @@ const getProgrammaticMetadata = ({
       },
       onBack: () => {
         setSearchValue("")
-        setCurrentEntity(ce => this[ce].back)
+        setCurrentEntity(LOOKER_FILTER_KEYS.CLIENT_ID)
         setNavFilters(nf => ({
           ...nf,
           [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
@@ -101,7 +101,7 @@ const getProgrammaticMetadata = ({
       },
       onBack: () => {
         setSearchValue("")
-        setCurrentEntity(ce => this[ce].back)
+        setCurrentEntity(LOOKER_FILTER_KEYS.CAMPAIGN_ID)
         setNavFilters(nf => ({
           ...nf,
           [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
@@ -157,7 +157,7 @@ const getCareerSiteMetadata = ({
       },
       onBack: () => {
         setSearchValue("")
-        setCurrentEntity(ce => this[ce].back)
+        setCurrentEntity(LOOKER_FILTER_KEYS.ACCOUNT_ID)
         setNavFilters(nf => ({
           ...nf,
           [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
@@ -180,7 +180,7 @@ const getCareerSiteMetadata = ({
       },
       onBack: () => {
         setSearchValue("")
-        setCurrentEntity(ce => this[ce].back)
+        setCurrentEntity(LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID)
         setNavFilters(nf => ({
           ...nf,
           [LOOKER_FILTER_KEYS.SITE_ID]: ""
@@ -233,7 +233,7 @@ const getCRMMetadata = ({
       },
       onBack: () => {
         setSearchValue("")
-        setCurrentEntity(ce => this[ce].back)
+        setCurrentEntity(LOOKER_FILTER_KEYS.ACCOUNT_ID)
         setNavFilters(nf => ({
           ...nf,
           [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
