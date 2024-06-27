@@ -40,7 +40,10 @@ const parseProgressBarStats = (data, config) => {
     return Number(data[config.targetKey][config.valueKey]).toFixed(2) * 100
   }
   return formatNumberThousandSeparatedWithoutCurrency(
-    data[config.targetKey][config.valueKey]
+    data[config.targetKey][config.valueKey],
+    "standard",
+    0,
+    0
   )
 }
 
@@ -49,10 +52,11 @@ const parseProgressBarScale = (data, config) => {
   if (typeof value !== "number") return "N/A"
 
   if (config?.type === "percentage") {
-    return `${Number(data[config.targetKey][config.valueKey] * 100).toFixed(2)}%`
+    const value = data[config.targetKey][config.valueKey] * 100
+    return `${formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0)}%`
   }
   return formatNumberThousandSeparatedWithoutCurrency(
-    data[config.targetKey][config.valueKey]
+    data[config.targetKey][config.valueKey], "standard", 0, 0
   )
 }
 

@@ -8,12 +8,14 @@ const Option = ({
   icon,
   hoverIcon,
   text,
+  active = false,
   onClick
 }) => {
   const [isHovering, toggleHovering] = useState(false);
 
   return (
     <OptionContainer
+      active={active}
       onMouseEnter={() => toggleHovering(true)}
       onMouseLeave={() => toggleHovering(false)}
       onClick={onClick}

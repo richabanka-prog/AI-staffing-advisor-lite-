@@ -5,6 +5,7 @@ export const OVERALL_SCORE_CONFIG = {
   "labelValueKey": "value",
   "scoreTargetKey": "engagement_conversion_scores.avg_overall_score",
   "scoreValueKey": "value",
+  "recordPosition": "last",
   "colors": [
     "#E74B4B",
     "#ED8C8C",
