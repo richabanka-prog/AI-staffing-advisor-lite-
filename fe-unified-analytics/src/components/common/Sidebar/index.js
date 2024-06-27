@@ -1,68 +1,106 @@
 import React from "react";
+import { useShallow } from "zustand/react/shallow";
+import { useSearchParams, useNavigate } from "react-router-dom";
 
 import {
   SidebarContainer,
+  Title,
+  Header,
+  ContentContainer,
+  EmptyContainer
 } from "./styles";
+
 import Option from "./Option";
 import Section from "./Section";
+import Logo from "../Logo";
+import Loader from "../Loader";
 
-const SECTIONS = [
-  {
-    title: "Products",
-    options: [
-      {
-        title: "Career sites"
-      },
-      {
-        title: "Programmatic"
-      },
-      {
-        title: "CRM"
-      }
-    ]
-  },
-  {
-    title: "Others",
-    options: [
-      {
-        title: "Custom dashboard"
-      },
-      {
-        title: "Team performance"
-      },
-      {
-        title: "Market insights"
-      }
-    ]
-  }
-]
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
+import { getSections } from "./helpers";
+import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const Sidebar = ({
 
 }) => {
+  let [searchParams] = useSearchParams();
+  let navigate = useNavigate();
+
+  const {
+    products,
+    dashboards,
+    setEmbedUrl
+  } = useGlobalDataStore(useShallow((state) => ({
+    products: state.products,
+    dashboards: state.dashboards,
+    setEmbedUrl: state.setEmbedUrl
+  })))
+
+  const {
+    currentProduct, setCurrentProduct
+  } = useGlobalFiltersStore(useShallow((state) => ({
+    currentProduct: state.currentProduct,
+    setCurrentProduct: state.setCurrentProduct,
+  })))
+
+  const sections = getSections(products)
+
+  const handleProductSelect = (opt) => {
+    if (!!opt?.route) {
+      const params = Object.fromEntries([...searchParams])
+      params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards[opt.dashboardMapIdentifierKey].id
+      setCurrentProduct(opt)
+      const urlSearchParams = "?" + new URLSearchParams(params).toString();
+      setEmbedUrl("")
+      navigate({
+        pathname: opt.route,
+        search: urlSearchParams,
+      });
+    }
+  }
 
   return (
     <SidebarContainer>
-      <Option
-        icon="demand"
-        hoverIcon="demand"
-        text="Overview"
-        onClick={() => { }}
-      />
-      <Option
-        icon="demand"
-        hoverIcon="demand"
-        text="Live jobs"
-        onClick={() => { }}
-      />
+      <Header>
+        <Logo name="ua" />
+        <Title>Analytics</Title>
+      </Header>
       {
-        SECTIONS.map(section => (
-          <Section
-            key={section.title}
-            title={section.title}
-            options={section.options}
-          />
-        ))
+        !!products?.length && (
+          <ContentContainer>
+            <div>
+              <Option
+                icon="demand"
+                hoverIcon="demand"
+                text="Overview"
+                onClick={() => { }}
+              />
+              <Option
+                icon="demand"
+                hoverIcon="demand"
+                text="Live jobs"
+                onClick={() => { }}
+              />
+            </div>
+            {
+              sections?.map(section => (
+                <Section
+                  key={section.title}
+                  title={section.title}
+                  options={section.options}
+                  active={currentProduct}
+                  onChange={handleProductSelect}
+                />
+              ))
+            }
+          </ContentContainer>
+        )
+      }
+      {
+        !products?.length && (
+          <EmptyContainer>
+            <Loader />
+          </EmptyContainer>
+        )
       }
     </SidebarContainer>
   );

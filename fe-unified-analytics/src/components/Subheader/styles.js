@@ -9,7 +9,7 @@ export const SubheaderContainer = styled.div`
   flex-basis: 100%;
   margin-top: 1rem;
   margin-right: 2.2rem;
-  margin-left: 2.5rem;
+  margin-left: 2rem;
   padding-bottom: 1.5rem;
   background-color: inherit;
   border-bottom: 1px solid #CBD5E0;
@@ -17,6 +17,8 @@ export const SubheaderContainer = styled.div`
   @media screen and ${devices.mobile} {
     display: block;
     padding: 0.5rem 1rem 1rem;
+    margin-right: 1rem;
+    margin-left: 1rem;
   }
 
   .Schedule_button {

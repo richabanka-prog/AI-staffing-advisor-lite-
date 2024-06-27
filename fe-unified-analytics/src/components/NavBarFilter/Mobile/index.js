@@ -167,7 +167,7 @@ const NavbarFilterMobile = ({
                       </BreadCrumbContainer>
                       <EntityTextContainer>
                         {filtersMetadata?.[currentEntity]?.title || ""} (
-                        {filtersMetadata?.[currentEntity]?.count || ""})
+                        {filtersMetadata?.[currentEntity]?.count - 1 || ""})
                       </EntityTextContainer>
                       <DropdownOptionListContainer>
                         {entityDropdownOptions?.map((dropdownOption) => (
