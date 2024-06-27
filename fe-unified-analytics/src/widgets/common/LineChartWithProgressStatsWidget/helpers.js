@@ -30,7 +30,8 @@ const formatDate = (timestamp) => {
 
 const parseScore = (data, config) => {
   if (config?.scoreType === "percentage") {
-    return `${Number(data[config.scoreTargetKey][config.scoreValueKey]).toFixed(2) * 100}%`
+    const value = data[config.scoreTargetKey][config.scoreValueKey] * 100
+    return `${formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0)}%`
   }
   return formatNumberThousandSeparatedWithoutCurrency(data[config.scoreTargetKey][config.scoreValueKey], "standard", 0, 0)
 }
