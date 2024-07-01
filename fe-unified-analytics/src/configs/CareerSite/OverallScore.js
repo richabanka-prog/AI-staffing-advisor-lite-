@@ -1,11 +1,11 @@
 export const OVERALL_SCORE_CONFIG = {
   "showTitle": true,
   "title": "Overall score",
-  "recordPosition": "last",
   "labelTargetKey": "engagement_conversion_scores.overall_score_label",
   "labelValueKey": "value",
-  "scoreTargetKey": "engagement_conversion_scores.overall_score",
+  "scoreTargetKey": "engagement_conversion_scores.avg_overall_score",
   "scoreValueKey": "value",
+  "recordPosition": "last",
   "colors": [
     "#E74B4B",
     "#ED8C8C",
@@ -44,385 +44,158 @@ export const OVERALL_SCORE_CONFIG = {
 export const OVERALL_SCORE_DATA = [
   {
     "engagement_conversion_scores.event_date": {
-      "value": "2024-06-01"
+      "value": "2024-06-13"
     },
-    "engagement_conversion_scores.overall_score": {
-      "value": 53.62976128,
-      "rendered": "53.63"
-    },
-    "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
-    }
-  },
-  {
-    "engagement_conversion_scores.event_date": {
-      "value": "2024-06-02"
-    },
-    "engagement_conversion_scores.overall_score": {
-      "value": 67.96008364,
-      "rendered": "67.96"
+    "engagement_conversion_scores.avg_overall_score": {
+      "value": 44.1187713958,
+      "rendered": "44"
     },
     "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
-    }
-  },
-  {
-    "engagement_conversion_scores.event_date": {
-      "value": "2024-06-03"
-    },
-    "engagement_conversion_scores.overall_score": {
-      "value": 67.08912035259146,
-      "rendered": "67.09",
-      "filterable_value": "67.089120352591466"
-    },
-    "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
-    }
-  },
-  {
-    "engagement_conversion_scores.event_date": {
-      "value": "2024-06-04"
-    },
-    "engagement_conversion_scores.overall_score": {
-      "value": 68.20738992546057,
-      "rendered": "68.21",
-      "filterable_value": "68.207389925460575"
-    },
-    "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
-    }
-  },
-  {
-    "engagement_conversion_scores.event_date": {
-      "value": "2024-06-05"
-    },
-    "engagement_conversion_scores.overall_score": {
-      "value": 69.09618022925734,
-      "rendered": "69.10"
-    },
-    "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
-    }
-  },
-  {
-    "engagement_conversion_scores.event_date": {
-      "value": "2024-06-06"
-    },
-    "engagement_conversion_scores.overall_score": {
-      "value": 67.99824532067593,
-      "rendered": "68.00",
-      "filterable_value": "67.998245320675928"
-    },
-    "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
-    }
-  },
-  {
-    "engagement_conversion_scores.event_date": {
-      "value": "2024-06-07"
-    },
-    "engagement_conversion_scores.overall_score": {
-      "value": 66.36720340502318,
-      "rendered": "66.37",
-      "filterable_value": "66.367203405023176"
-    },
-    "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
-    }
-  },
-  {
-    "engagement_conversion_scores.event_date": {
-      "value": "2024-06-08"
-    },
-    "engagement_conversion_scores.overall_score": {
-      "value": 65.48195966272861,
-      "rendered": "65.48",
-      "filterable_value": "65.481959662728612"
-    },
-    "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
-    }
-  },
-  {
-    "engagement_conversion_scores.event_date": {
-      "value": "2024-06-09"
-    },
-    "engagement_conversion_scores.overall_score": {
-      "value": 66.91609733958016,
-      "rendered": "66.92",
-      "filterable_value": "66.916097339580166"
-    },
-    "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
-    }
-  },
-  {
-    "engagement_conversion_scores.event_date": {
-      "value": "2024-06-10"
-    },
-    "engagement_conversion_scores.overall_score": {
-      "value": 67.0095582134757,
-      "rendered": "67.01",
-      "filterable_value": "67.009558213475694"
-    },
-    "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
-    }
-  },
-  {
-    "engagement_conversion_scores.event_date": {
-      "value": "2024-06-11"
-    },
-    "engagement_conversion_scores.overall_score": {
-      "value": 68.16693226401478,
-      "rendered": "68.17",
-      "filterable_value": "68.166932264014773"
-    },
-    "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
+      "value": "Needs Improvement"
     }
   },
   {
     "engagement_conversion_scores.event_date": {
       "value": "2024-06-12"
     },
-    "engagement_conversion_scores.overall_score": {
-      "value": 67.6993056864582,
-      "rendered": "67.70",
-      "filterable_value": "67.699305686458208"
+    "engagement_conversion_scores.avg_overall_score": {
+      "value": 29.7028953504,
+      "rendered": "30"
     },
     "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
+      "value": "Weak"
     }
   },
   {
     "engagement_conversion_scores.event_date": {
-      "value": "2024-06-13"
+      "value": "2024-06-11"
     },
-    "engagement_conversion_scores.overall_score": {
-      "value": 69.25582439980784,
-      "rendered": "69.26",
-      "filterable_value": "69.255824399807831"
+    "engagement_conversion_scores.avg_overall_score": {
+      "value": 11.110657716,
+      "rendered": "11"
     },
     "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
+      "value": "Weak"
     }
   },
   {
     "engagement_conversion_scores.event_date": {
-      "value": "2024-06-14"
+      "value": "2024-06-10"
     },
-    "engagement_conversion_scores.overall_score": {
-      "value": 70.5648972601387,
-      "rendered": "70.56"
+    "engagement_conversion_scores.avg_overall_score": {
+      "value": 20.29302063,
+      "rendered": "20"
     },
     "engagement_conversion_scores.overall_score_label": {
-      "value": "Very Good"
+      "value": "Weak"
     }
   },
   {
     "engagement_conversion_scores.event_date": {
-      "value": "2024-06-15"
+      "value": "2024-06-09"
     },
-    "engagement_conversion_scores.overall_score": {
-      "value": 70.52723744279612,
-      "rendered": "70.53"
+    "engagement_conversion_scores.avg_overall_score": {
+      "value": 19.1645861922,
+      "rendered": "19"
     },
     "engagement_conversion_scores.overall_score_label": {
-      "value": "Very Good"
+      "value": "Weak"
     }
   },
   {
     "engagement_conversion_scores.event_date": {
-      "value": "2024-06-16"
+      "value": "2024-06-08"
     },
-    "engagement_conversion_scores.overall_score": {
-      "value": 70.20773591792897,
-      "rendered": "70.21"
+    "engagement_conversion_scores.avg_overall_score": {
+      "value": 2.49407729425,
+      "rendered": "2"
     },
     "engagement_conversion_scores.overall_score_label": {
-      "value": "Very Good"
+      "value": "Weak"
     }
   },
   {
     "engagement_conversion_scores.event_date": {
-      "value": "2024-06-17"
+      "value": "2024-06-07"
     },
-    "engagement_conversion_scores.overall_score": {
-      "value": 70.20449393582884,
-      "rendered": "70.20",
-      "filterable_value": "70.204493935828835"
+    "engagement_conversion_scores.avg_overall_score": {
+      "value": 11.7183702747,
+      "rendered": "12"
     },
     "engagement_conversion_scores.overall_score_label": {
-      "value": "Very Good"
+      "value": "Weak"
     }
   },
   {
     "engagement_conversion_scores.event_date": {
-      "value": "2024-06-18"
+      "value": "2024-06-06"
     },
-    "engagement_conversion_scores.overall_score": {
-      "value": 69.07660890511895,
-      "rendered": "69.08",
-      "filterable_value": "69.076608905118945"
+    "engagement_conversion_scores.avg_overall_score": {
+      "value": 7.24124708465,
+      "rendered": "7"
     },
     "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
+      "value": "Weak"
     }
   },
   {
     "engagement_conversion_scores.event_date": {
-      "value": "2024-06-19"
+      "value": "2024-06-05"
     },
-    "engagement_conversion_scores.overall_score": {
-      "value": 68.62277321526764,
-      "rendered": "68.62",
-      "filterable_value": "68.622773215267636"
+    "engagement_conversion_scores.avg_overall_score": {
+      "value": 13.2299718532,
+      "rendered": "13"
     },
     "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
+      "value": "Weak"
     }
   },
   {
     "engagement_conversion_scores.event_date": {
-      "value": "2024-06-20"
+      "value": "2024-06-04"
     },
-    "engagement_conversion_scores.overall_score": {
-      "value": 68.35450837089357,
-      "rendered": "68.35",
-      "filterable_value": "68.354508370893573"
+    "engagement_conversion_scores.avg_overall_score": {
+      "value": 18.82493827695,
+      "rendered": "19"
     },
     "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
+      "value": "Weak"
     }
   },
   {
     "engagement_conversion_scores.event_date": {
-      "value": "2024-06-21"
+      "value": "2024-06-03"
     },
-    "engagement_conversion_scores.overall_score": {
-      "value": 68.13192189404877,
-      "rendered": "68.13",
-      "filterable_value": "68.131921894048779"
+    "engagement_conversion_scores.avg_overall_score": {
+      "value": 9.75361762125,
+      "rendered": "10"
     },
     "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
+      "value": "Weak"
     }
   },
   {
     "engagement_conversion_scores.event_date": {
-      "value": "2024-06-22"
+      "value": "2024-06-02"
     },
-    "engagement_conversion_scores.overall_score": {
-      "value": 67.64105022250111,
-      "rendered": "67.64",
-      "filterable_value": "67.641050222501109"
+    "engagement_conversion_scores.avg_overall_score": {
+      "value": 11.417560389,
+      "rendered": "11"
     },
     "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
+      "value": "Weak"
     }
   },
   {
     "engagement_conversion_scores.event_date": {
-      "value": "2024-06-23"
+      "value": "2024-06-01"
     },
-    "engagement_conversion_scores.overall_score": {
-      "value": 67.9294610389141,
-      "rendered": "67.93",
-      "filterable_value": "67.929461038914105"
-    },
-    "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
-    }
-  },
-  {
-    "engagement_conversion_scores.event_date": {
-      "value": "2024-06-24"
-    },
-    "engagement_conversion_scores.overall_score": {
-      "value": 67.73909111206437,
-      "rendered": "67.74",
-      "filterable_value": "67.739091112064371"
+    "engagement_conversion_scores.avg_overall_score": {
+      "value": 11.4536906461,
+      "rendered": "11"
     },
     "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
-    }
-  },
-  {
-    "engagement_conversion_scores.event_date": {
-      "value": "2024-06-25"
-    },
-    "engagement_conversion_scores.overall_score": {
-      "value": 67.5937052453594,
-      "rendered": "67.59",
-      "filterable_value": "67.593705245359396"
-    },
-    "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
-    }
-  },
-  {
-    "engagement_conversion_scores.event_date": {
-      "value": "2024-06-26"
-    },
-    "engagement_conversion_scores.overall_score": {
-      "value": 68.25039516284559,
-      "rendered": "68.25",
-      "filterable_value": "68.250395162845593"
-    },
-    "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
-    }
-  },
-  {
-    "engagement_conversion_scores.event_date": {
-      "value": "2024-06-27"
-    },
-    "engagement_conversion_scores.overall_score": {
-      "value": 68.39056623081355,
-      "rendered": "68.39",
-      "filterable_value": "68.390566230813545"
-    },
-    "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
-    }
-  },
-  {
-    "engagement_conversion_scores.event_date": {
-      "value": "2024-06-28"
-    },
-    "engagement_conversion_scores.overall_score": {
-      "value": 68.65904533685594,
-      "rendered": "68.66",
-      "filterable_value": "68.659045336855937"
-    },
-    "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
-    }
-  },
-  {
-    "engagement_conversion_scores.event_date": {
-      "value": "2024-06-29"
-    },
-    "engagement_conversion_scores.overall_score": {
-      "value": 68.07990237224938,
-      "rendered": "68.08",
-      "filterable_value": "68.079902372249381"
-    },
-    "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
-    }
-  },
-  {
-    "engagement_conversion_scores.event_date": {
-      "value": "2024-06-30"
-    },
-    "engagement_conversion_scores.overall_score": {
-      "value": 68.18606265235809,
-      "rendered": "68.19"
-    },
-    "engagement_conversion_scores.overall_score_label": {
-      "value": "Good"
+      "value": "Weak"
     }
   }
 ]
