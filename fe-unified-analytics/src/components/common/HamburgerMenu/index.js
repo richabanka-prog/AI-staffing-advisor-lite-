@@ -163,12 +163,12 @@ const HamburgerMenu = ({
                   //   }}
                   //   onClick={() => setIsHamburgerMenuOpen(false)}
                   // >
-                  <div onClick={() => handleUpdateDashboard({ id: dashboardId, disabled }, route)}>
+                  <CustomLink onClick={() => handleUpdateDashboard({ id: dashboardId, disabled }, route)}>
                     <Icon name={iconName} style={iconStyle} />
                     <RouteName isActive={isActive} isDisabled={disabled}>
                       {name}
                     </RouteName>
-                  </div>
+                  </CustomLink>
                   // </Link>
                 ) : (
                   <CustomLink

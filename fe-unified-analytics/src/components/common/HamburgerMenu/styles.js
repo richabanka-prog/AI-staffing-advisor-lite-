@@ -26,6 +26,7 @@ export const RouteName = styled.div`
 
 export const HamburgerMenuList = styled.div`
   height: 80vh;
+  width: 90vw;
   overflow-y: auto;
 `;
 
