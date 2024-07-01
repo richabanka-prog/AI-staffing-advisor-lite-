@@ -1,5 +1,6 @@
 export const getScoreBreakup = (data, config) => {
-  const dataToParse = data?.[0];
+  if (!data?.length || !config) return null;
+  const dataToParse = config?.recordPosition === "first" ? data?.[0] : data.at(-1);
 
   if (!dataToParse) {
     return null;
@@ -7,7 +8,7 @@ export const getScoreBreakup = (data, config) => {
 
   const scoreBreakup = Array(4).fill("");
 
-  const score = parseInt(
+  const score = Math.ceil(
     dataToParse?.[config.scoreTargetKey]?.[
     config.scoreValueKey
     ]

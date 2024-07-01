@@ -20,7 +20,7 @@ const COMMA_ESCAPE = "^,";
 const SPACE_ESCAPE = "^ ^ ";
 
 const CUSTOM_OPTION_STYLE = {
-  maxWidth: "10rem",
+  maxWidth: "100%",
   minWidth: "auto",
 };
 
