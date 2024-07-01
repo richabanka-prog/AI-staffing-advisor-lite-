@@ -1,10 +1,11 @@
 import React, { useCallback, useMemo } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
 import {
   LOCAL_STORAGE_KEY,
   LOOKER_FILTER_KEYS,
+  PROGRAMMATIC_IDENTIFIERS,
 } from "../../../constants/AppConstants";
 
 import {
@@ -31,11 +32,13 @@ const HamburgerMenu = ({
   updateDashboard,
 }) => {
   let [searchParams] = useSearchParams();
+  const location = useLocation();
 
-  const { dashboards, showMarketInsights } = useGlobalDataStore(
+  const { dashboards, showMarketInsights, setEmbedUrl } = useGlobalDataStore(
     useShallow((state) => ({
       dashboards: state.dashboards,
       showMarketInsights: state.showMarketInsights,
+      setEmbedUrl: state.setEmbedUrl,
     }))
   );
 
@@ -112,9 +115,13 @@ const HamburgerMenu = ({
     ]) : [])
   ];
 
-  const handleUpdateDashboard = (dashboard, route = "/") => {
+  const handleUpdateDashboard = (dashboard, route = PROGRAMMATIC_IDENTIFIERS.route) => {
     if (dashboard.disabled) {
       return;
+    }
+
+    if (location.pathname !== route) {
+      setEmbedUrl("")
     }
     updateDashboard(dashboard.id, route);
     setIsHamburgerMenuOpen(false);
@@ -146,24 +153,26 @@ const HamburgerMenu = ({
                     </RouteName>
                   </CustomLink>
                 ) : isLink ? (
-                  <Link
-                    to={{ pathname: route, search: queryParams }}
-                    style={{
-                      ...linkStyle,
-                      textDecoration: "none",
-                      display: "flex",
-                      alignItems: "center",
-                    }}
-                    onClick={() => setIsHamburgerMenuOpen(false)}
-                  >
+                  // <Link
+                  //   to={{ pathname: route, search: queryParams }}
+                  //   style={{
+                  //     ...linkStyle,
+                  //     textDecoration: "none",
+                  //     display: "flex",
+                  //     alignItems: "center",
+                  //   }}
+                  //   onClick={() => setIsHamburgerMenuOpen(false)}
+                  // >
+                  <CustomLink onClick={() => handleUpdateDashboard({ id: dashboardId, disabled }, route)}>
                     <Icon name={iconName} style={iconStyle} />
                     <RouteName isActive={isActive} isDisabled={disabled}>
                       {name}
                     </RouteName>
-                  </Link>
+                  </CustomLink>
+                  // </Link>
                 ) : (
                   <CustomLink
-                    onClick={() => handleUpdateDashboard(dashboardId, route)}
+                    onClick={() => handleUpdateDashboard({ id: dashboardId, disabled }, route)}
                   >
                     <Icon name={iconName} style={iconStyle} />
                     <RouteName isActive={isActive}>{name}</RouteName>
@@ -171,31 +180,31 @@ const HamburgerMenu = ({
                 )}
                 {dashboardList &&
                   dashboardList.map((dashboardObj) => (
-                    <Link
-                      to={{
-                        pathname: "/",
-                        search: getUpdatedQueryParams(dashboardObj.id),
-                      }}
-                      style={{
-                        ...linkStyle,
-                        textDecoration: "none",
-                        display: "flex",
-                        alignItems: "center",
-                      }}
+                    // <Link
+                    //   to={{
+                    //     pathname: "/",
+                    //     search: getUpdatedQueryParams(dashboardObj.id),
+                    //   }}
+                    //   style={{
+                    //     ...linkStyle,
+                    //     textDecoration: "none",
+                    //     display: "flex",
+                    //     alignItems: "center",
+                    //   }}
+                    // >
+                    <DashboardItem
+                      isActive={dashboardObj.isActive}
+                      onClick={() => handleUpdateDashboard(dashboardObj)}
                     >
-                      <DashboardItem
-                        isActive={dashboardObj.isActive}
-                        onClick={() => handleUpdateDashboard(dashboardObj)}
-                      >
-                        <Icon
-                          name={dashboardObj.iconName}
-                          style={dashboardObj.iconStyle}
-                        />
-                        <DashboardName isActive={dashboardObj.isActive}>
-                          {dashboardObj.name}
-                        </DashboardName>
-                      </DashboardItem>
-                    </Link>
+                      <Icon
+                        name={dashboardObj.iconName}
+                        style={dashboardObj.iconStyle}
+                      />
+                      <DashboardName isActive={dashboardObj.isActive}>
+                        {dashboardObj.name}
+                      </DashboardName>
+                    </DashboardItem>
+                    // </Link>
                   ))}
               </HamburgerMenuItem>
             )

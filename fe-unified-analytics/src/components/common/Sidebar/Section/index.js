@@ -11,7 +11,9 @@ import Option from '../Option';
 
 const Section = ({
   title,
-  options
+  options,
+  active,
+  onChange
 }) => {
   return (
     <SectionContainer>
@@ -28,7 +30,8 @@ const Section = ({
                 icon="demand"
                 hoverIcon="demand"
                 text={option.title}
-                onClick={() => { }}
+                active={option?.display === active?.display}
+                onClick={() => onChange(option)}
               />
             ))
           )

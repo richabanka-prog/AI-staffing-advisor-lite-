@@ -8,7 +8,7 @@ export const SidebarContainer = styled.div`
   border-right: 1px solid #E2E8F0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 1rem;
   position: absolute;
   height: 100%;
 
@@ -16,4 +16,31 @@ export const SidebarContainer = styled.div`
     display: none;
   }
 `;
+export const Header = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.5rem 1rem;
+`
+export const Title = styled.span`
+  font-style: normal;
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: #3D4759;
+
+  @media screen and ${devices.mobile} {
+    display: none;
+  }
+`;
+export const ContentContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+`
+export const EmptyContainer = styled.div`
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`
 
