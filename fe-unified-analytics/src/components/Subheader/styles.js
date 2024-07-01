@@ -16,7 +16,7 @@ export const SubheaderContainer = styled.div`
 
   @media screen and ${devices.mobile} {
     display: block;
-    padding: 0.5rem 1rem 1rem;
+    padding: 0.5rem 0rem 1rem;
     margin-right: 1rem;
     margin-left: 1rem;
   }

@@ -9,6 +9,9 @@ export const HamburgerMenuContainer = styled.div`
   width: 100%;
   height: 100%;
   z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `;
 
 export const RouteName = styled.div`
@@ -22,11 +25,8 @@ export const RouteName = styled.div`
 `;
 
 export const HamburgerMenuList = styled.div`
-  position: fixed;
-  top: 40%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  text-align: center;
+  height: 80vh;
+  overflow-y: auto;
 `;
 
 export const HamburgerMenuItem = styled.div`
