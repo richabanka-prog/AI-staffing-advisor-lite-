@@ -347,8 +347,6 @@ const NavBarFilter = ({
     siteOptions
   })
 
-
-
   const entityDropdownOptions = (() => {
     if (!!searchValue) {
       return filtersMetadata[currentEntity]?.options?.filter(item => item?.value?.toLocaleLowerCase().includes(searchValue?.toLocaleLowerCase())) || []
@@ -364,9 +362,9 @@ const NavBarFilter = ({
 
   return (
     <NavbarFilterContainer isVisible={!!currentProduct}>
-      {
+      {/* {
         !!currentProduct && <ProductSelection />
-      }
+      } */}
       {
         isNavbarFilterVisible && (
           <NavbarTextContainer>

@@ -11,8 +11,7 @@ import {
 import NavBar from "../NavBar";
 import MainContent from "../MainContent";
 import Loader from "../common/Loader";
-import Sidebar from "../Sidebar"
-import Reports from "../../pages/Reports";
+import Sidebar from "../common/Sidebar"
 import ErrorPage from "../../pages/Error";
 
 import {
@@ -380,6 +379,7 @@ function MainApp() {
     if (!!isAdditional) {
       Mixpanel.trackEvent("Custom Dashboard Opened", {});
     }
+
     if (location.pathname === route) {
       setSearchParams(params)
     } else {
@@ -425,11 +425,6 @@ function MainApp() {
 
   return (
     <MainAppContainer>
-      <NavBar
-        setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
-        isHamburgerMenuOpen={isHamburgerMenuOpen}
-        isNavbarFilterVisible={isNavbarFilterVisible}
-      />
       <Wrapper>
         <Sidebar
           dashboardList={getWebViewDashboardList({
@@ -441,6 +436,11 @@ function MainApp() {
           dashboards={dashboards}
         />
         <ContentContainer>
+          <NavBar
+            setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
+            isHamburgerMenuOpen={isHamburgerMenuOpen}
+            isNavbarFilterVisible={isNavbarFilterVisible}
+          />
           <Routes>
             <Route
               path={SCHEDULES_ROUTE}

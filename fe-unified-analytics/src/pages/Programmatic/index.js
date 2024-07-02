@@ -256,34 +256,36 @@ export const Programmatic = ({
           entityCountData={entityCountSummary}
         />
       )}
-      {isCurrentDashboardUADashboard && (
-        <Subheader
-          selectedDate={selectedDate}
-          viewMode={viewMode}
-          onDateChange={onDateChange}
-          datePickerDisabled={isDbLoading}
-          advancedFilters={advancedFilters}
-          advancedFilterOptions={advancedFilterOptions}
+      <div style={{ padding: "0 5rem" }}>
+        {isCurrentDashboardUADashboard && (
+          <Subheader
+            selectedDate={selectedDate}
+            viewMode={viewMode}
+            onDateChange={onDateChange}
+            datePickerDisabled={isDbLoading}
+            advancedFilters={advancedFilters}
+            advancedFilterOptions={advancedFilterOptions}
+          />
+        )}
+        {isCurrentDashboardUADashboard && (
+          <AdvancedFilters
+            filters={advancedFilterOptions}
+            view={HOME_DASHBOARD_VIEW}
+            onChange={handleFilterSelection}
+            value={advancedFilters}
+            showPublisherFilter={publisherFilter}
+            className="AdvancedFilters_Main"
+            disabled={isDbLoading}
+          />
+        )}
+        <EmbeddedDashboard
+          embedURL={embedUrl}
+          lookerFilter={globalFilters}
+          localWidgetFilters={localFilters}
+          onDbLoad={toggleDbLoad}
+          dashboards={dashboards}
         />
-      )}
-      {isCurrentDashboardUADashboard && (
-        <AdvancedFilters
-          filters={advancedFilterOptions}
-          view={HOME_DASHBOARD_VIEW}
-          onChange={handleFilterSelection}
-          value={advancedFilters}
-          showPublisherFilter={publisherFilter}
-          className="AdvancedFilters_Main"
-          disabled={isDbLoading}
-        />
-      )}
-      <EmbeddedDashboard
-        embedURL={embedUrl}
-        lookerFilter={globalFilters}
-        localWidgetFilters={localFilters}
-        onDbLoad={toggleDbLoad}
-        dashboards={dashboards}
-      />
+      </div>
       {isDialogOpen && (
         <Modal onClose={() => toggleDialog(false)}>
           <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>

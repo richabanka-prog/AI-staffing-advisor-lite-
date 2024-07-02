@@ -120,7 +120,19 @@ export const useFetchEntityCountSummary = ({ payload, pageType }) => {
 
 export const useFetchFilterDataViewMore = (payload, filters) => {
   return useQuery(
-    ["hierarchy", { ...filters }],
+    ["viewMoreFilters", { ...filters }],
+    () => getLookerData(payload),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
+    },
+  );
+}
+
+export const useFetchViewMoreData = (payload, filters) => {
+  return useQuery(
+    ["viewMoreData", { ...filters }],
     () => getLookerData(payload),
     {
       staleTime: Infinity,

@@ -25,14 +25,19 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../constants/AppConstants";
 
+import HiringFunnelWidget from "../../widgets/Programmatic/HiringFunnelWidget"
+import TableWidget from "../../widgets/Programmatic/TableWidget"
+
 import { parseFilterExpressions } from "../../utils/helpers";
 import {
   buildFilterDataPayload,
+  buildViewMoreDataPayload,
+  buildViewMoreTableDataPayload,
   getLookerFilterWithoutDashboardId,
 } from "./helpers";
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import { useFetchFilterDataViewMore } from "../../api/common";
+import { useFetchFilterDataViewMore, useFetchViewMoreData } from "../../api/common";
 
 const ViewMore = ({
   dbDetails,
@@ -65,6 +70,22 @@ const ViewMore = ({
     isLoading: isFilterDataLoading
   } = useFetchFilterDataViewMore(
     buildFilterDataPayload({ dbDetails, globalFilters }),
+    { dbDetails, globalFilters },
+  )
+
+  const {
+    data: { data: viewMoreData = [] } = {},
+    isLoading: isViewMoreDataLoading
+  } = useFetchViewMoreData(
+    buildViewMoreDataPayload({ dbDetails, globalFilters }),
+    { dbDetails, globalFilters },
+  )
+
+  const {
+    data: { data: viewMoreTableData = [] } = {},
+    isLoading: isViewMoreTableDataLoading
+  } = useFetchViewMoreData(
+    buildViewMoreTableDataPayload({ dbDetails, globalFilters }),
     { dbDetails, globalFilters },
   )
 
@@ -252,6 +273,7 @@ const ViewMore = ({
 
   if (!viewMoreDbId) return null;
 
+  console.log({ viewMoreData })
   return (
     <ViewMoreContainer isFullPage={isFullPage}>
       <MultiSelectDropdownContainerMobileView>
@@ -310,7 +332,36 @@ const ViewMore = ({
             <Loader size="medium" />
           </LoaderContainer>
         )}
-        <ViewMoreDb id="view-more-db" setupDone={isDbSetupDone} />
+        {
+          (!isViewMoreDataLoading && !!viewMoreData?.length) && (
+            <div style={{ display: "flex", flexDirection: "column", gap: "1rem", flex: 1, width: "50vw" }}>
+              <div style={{ display: "flex", gap: "1rem", height: "38vh" }}>
+                <HiringFunnelWidget
+                  data={viewMoreData}
+                  config={{
+                    "showTitle": true,
+                    "title": "Hiring funnel",
+                    "viewMore": true,
+                    "dataConfig": {
+                      "titleTargetKey": "view_more_hiring_funnel.attribute",
+                      "titleValueKey": "value",
+                      "statTargetKey": "view_more_hiring_funnel.attribute_values",
+                      "statValueKey": "value",
+                      "dropTargetKey": "drop_from_prev_state",
+                      "dropValueKey": "rendered"
+                    },
+                    "viewMoreDisabled": true
+                  }}
+                />
+              </div>
+              <div style={{ display: "flex", gap: "1rem", height: "38vh" }}>
+                <TableWidget
+                />
+              </div>
+            </div>
+          )
+        }
+        {/* <ViewMoreDb id="view-more-db" setupDone={isDbSetupDone} /> */}
       </ViewMoreDBContainer>
       {jobCompareLinkModalOpen && (
         <JobCompare modalData={modalData} onClose={handleModalClose} />
