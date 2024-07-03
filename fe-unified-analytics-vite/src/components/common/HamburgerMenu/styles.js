@@ -9,6 +9,9 @@ export const HamburgerMenuContainer = styled.div`
   width: 100%;
   height: 100%;
   z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `;
 
 export const RouteName = styled.div`
@@ -22,11 +25,9 @@ export const RouteName = styled.div`
 `;
 
 export const HamburgerMenuList = styled.div`
-  position: fixed;
-  top: 40%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  text-align: center;
+  height: 80vh;
+  width: 90vw;
+  overflow-y: auto;
 `;
 
 export const HamburgerMenuItem = styled.div`
@@ -60,7 +61,7 @@ export const DashboardItem = styled.div`
   background: ${(props) => props.isActive && "rgba(174, 185, 255, 0.1)"};
 `;
 
-export const DisabledLink = styled.div`
+export const CustomLink = styled.div`
   display: flex;
   margin: 0.5rem 0;
   -webkit-box-align: center;

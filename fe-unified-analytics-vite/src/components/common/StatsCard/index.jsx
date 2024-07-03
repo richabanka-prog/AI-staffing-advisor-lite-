@@ -1,7 +1,7 @@
-import React from 'react';
+import React from "react";
 
 import {
-  Explanation,
+  Description,
   StatsCardContainer,
   StatsContainer,
   Title,
@@ -9,9 +9,10 @@ import {
   LabelContainer,
   LabelText,
   Value,
-} from "./styles"
+} from "./styles";
 
-import Icon from '../Icon';
+import Icon from "../Icon";
+import EmptyText from "../EmptyText";
 
 const StatsCard = ({
   icon,
@@ -19,28 +20,58 @@ const StatsCard = ({
   value,
   label,
   description,
+  screenWidth,
+  diffIcon = null,
+  iconHeight = 16,
+  iconWidth = 16,
 }) => {
   return (
     <StatsCardContainer>
-      {
-        !!icon && <Icon name={icon} alt={icon} height="16" width="24" />
-      }
+      {!!icon && (
+        <Icon name={icon} alt={icon} height={iconHeight} width={iconWidth} />
+      )}
       <StatsContainer>
-        <Title>{title}</Title>
-        <ValueLabelContainer>
-          <Value>{value}</Value>
-          {
-            !!label && (
-              <LabelContainer>
-                <LabelText>{label}</LabelText>
-              </LabelContainer>
-            )
-          }
-        </ValueLabelContainer>
-        <Explanation>{description}</Explanation>
+        <Title screenWidth={screenWidth}>{title}</Title>
+        {!!value || !!description ? (
+          <>
+            <ValueLabelContainer>
+              <Value screenWidth={screenWidth}>{value}</Value>
+              {!!label && (
+                <LabelContainer>
+                  <LabelText>{label}</LabelText>
+                </LabelContainer>
+              )}
+            </ValueLabelContainer>
+            {!!description && (
+              <Description screenWidth={screenWidth}>
+                {diffIcon && (
+                  <Icon
+                    name={diffIcon}
+                    alt={diffIcon}
+                    style={{
+                      marginRight: "0.25rem",
+                    }}
+                  />
+                )}
+                {"  "}
+                {description}
+              </Description>
+            )}
+          </>
+        ) : (
+          <EmptyText
+            text="No data available"
+            style={{
+              color: "var(--Plain-Gray-400, #9FA6B2)",
+              fontSize: "0.9rem",
+              fontWeight: 500,
+              width: "max-content",
+            }}
+          />
+        )}
       </StatsContainer>
     </StatsCardContainer>
   );
-}
+};
 
 export default StatsCard;

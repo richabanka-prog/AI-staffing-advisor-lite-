@@ -12,14 +12,17 @@ import {
   sub,
 } from "date-fns";
 import { formatDate } from "../utils/dateHelpers";
-import { HIRING_FUNNEL_FILTER_CONFIG } from "./configs/Programmatic/HiringFunnel";
-import { PUBLISHER_ANALYSIS_FILTER_CONFIG } from "./configs/Programmatic/PublisherAnalysis";
-import { COMPARE_FILTER_CONFIG } from "./configs/Programmatic/Compare";
-import { TIME_DISTRIBUTION_METRICS_FILTER_CONFIG } from "./configs/Programmatic/TimeDistribution";
-import { GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG } from "./configs/Programmatic/GeographicDistribution";
-import { JOB_COMPENSATION_FILTER_CONFIG } from "./configs/Programmatic/JobCompensation";
-import { SOURCE_WISE_FILTER_CONFIG } from "./configs/Programmatic/SourceWise";
-import { CAREER_SITE_ROUTE, CRM_ROUTE, UNIFIED_VIEW_ROUTE } from "./AppRoutes";
+import { HIRING_FUNNEL_FILTER_CONFIG } from "../configs/Programmatic/HiringFunnel";
+import { PUBLISHER_ANALYSIS_FILTER_CONFIG } from "../configs/Programmatic/PublisherAnalysis";
+import { COMPARE_FILTER_CONFIG } from "../configs/Programmatic/Compare";
+import { TIME_DISTRIBUTION_METRICS_FILTER_CONFIG } from "../configs/Programmatic/TimeDistribution";
+import { GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG } from "../configs/Programmatic/GeographicDistribution";
+import { JOB_COMPENSATION_FILTER_CONFIG } from "../configs/Programmatic/JobCompensation";
+import { SOURCE_WISE_FILTER_CONFIG } from "../configs/Programmatic/SourceWise";
+import { CAREER_SITE_ROUTE, CRM_ROUTE, PROGRAMMATIC_ROUTE, UNIFIED_VIEW_ROUTE } from "./AppRoutes";
+
+export const AMAZON_DEMO_AGENCY_ID = "amazondemo"
+export const AMAZON_DEMO_EMAIL = "amazonwfs@joveodemo.com"
 
 export const UA_PRODUCT_ID = "UNIFIED_ANALYTICS"
 
@@ -41,13 +44,123 @@ export const IDENTITY_PROVIDER_LS_KEY = "identityProvider"
 export const USERNAME_LS_KEY = "username"
 export const TIMEZONE_LS_KEY = "timezone"
 export const LOOKER_USER_ID_LS_KEY = "lookerUserId"
+export const SHOW_MARKET_INSIGHTS_LS_KEY = "showMarketInsights"
 
 export const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
+
+export const LOOKER_FILTER_KEYS = {
+  ACCOUNT_ID: "accountId",
+  SUB_ACCOUNT_ID: "subAccountId",
+  SITE_ID: "websiteId",
+  AGENCY_ID: "agencyId",
+  CLIENT_ID: "clientId",
+  CAMPAIGN_ID: "campaignId",
+  JOB_GROUP_ID: "jobgroupId",
+  DASHBOARD_ID: "dashboardId",
+  CURRENCY_RATE: "currencyRate",
+  DATE: "Date",
+  DATE_PROJECTED_SPEND: "dateProjectedSpend",
+  CUSTOM_DASHBOARD: "isCustomDashboard",
+  FILTER_ID: "filterId",
+  EXCHANGE_VISIBILITY: "exchangeVisibility"
+};
+
+export const COMMON_GLOBAL_FILTERS = [
+  LOOKER_FILTER_KEYS.CURRENCY_RATE,
+  LOOKER_FILTER_KEYS.DASHBOARD_ID,
+  LOOKER_FILTER_KEYS.DATE,
+  // LOOKER_FILTER_KEYS.FILTER_ID,
+]
+
+export const PROGRAMMATIC_IDENTIFIERS = {
+  productKey: "PROGRAMMATIC",
+  apiIdentifierKey: "programmatic",
+  display: "Programmatic",
+  dashboardMapIdentifierKey: "client",
+  route: PROGRAMMATIC_ROUTE,
+  icon: "programmatic",
+  globalFilters: [
+    LOOKER_FILTER_KEYS.AGENCY_ID,
+    LOOKER_FILTER_KEYS.CLIENT_ID,
+    LOOKER_FILTER_KEYS.CAMPAIGN_ID,
+    LOOKER_FILTER_KEYS.JOB_GROUP_ID,
+    LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY,
+    LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND,
+    LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD
+  ],
+  subtitle: "Track, manage and forecast your campaign performance",
+}
+
+export const CAREER_SITE_IDENTIFIERS = {
+  productKey: "CS",
+  apiIdentifierKey: "career-site",
+  display: "Career site",
+  dashboardMapIdentifierKey: "careerSite",
+  route: CAREER_SITE_ROUTE,
+  icon: "career-site",
+  globalFilters: [
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SITE_ID,
+  ],
+  subtitle: "Track, manage, and forecast your career site performance, etc",
+}
+
+export const CRM_IDENTIFIERS = {
+  productKey: "CRM",
+  apiIdentifierKey: "crm",
+  display: "CRM",
+  dashboardMapIdentifierKey: "crm",
+  icon: "crm",
+  route: CRM_ROUTE,
+  globalFilters: [
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+  ],
+  subtitle: "This is the spot to track, manage, and forecast your job performance",
+}
+
+export const UNIFIED_VIEW_IDENTIFIERS = {
+  productKey: "UNIFIEDVIEW",
+  apiIdentifierKey: "unified-view",
+  display: "Unified view",
+  dashboardMapIdentifierKey: "unifiedView",
+  route: UNIFIED_VIEW_ROUTE,
+  globalFilters: [
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.CLIENT_ID,
+  ]
+}
+
+export const PRODUCTS_MAP = {
+  [PROGRAMMATIC_IDENTIFIERS.productKey]: {
+    id: PROGRAMMATIC_IDENTIFIERS.productKey,
+    ...PROGRAMMATIC_IDENTIFIERS
+  },
+  [CAREER_SITE_IDENTIFIERS.productKey]: {
+    id: CAREER_SITE_IDENTIFIERS.productKey,
+    ...CAREER_SITE_IDENTIFIERS
+  },
+  [CRM_IDENTIFIERS.productKey]: {
+    id: CRM_IDENTIFIERS.productKey,
+    ...CRM_IDENTIFIERS
+  },
+  [UNIFIED_VIEW_IDENTIFIERS.productKey]: {
+    id: UNIFIED_VIEW_IDENTIFIERS.productKey,
+    ...UNIFIED_VIEW_IDENTIFIERS
+  },
+}
 
 const MONTH_DATE_FILTER_STRING = `${formatDate(
   startOfMonth(new Date()),
   "start"
 )} to ${formatDate(endOfMonth(new Date()), "end")}`;
+
+const THIS_MONTH_FILTER_STRING = `${formatDate(
+  startOfMonth(new Date()),
+  "start"
+)} to ${formatDate(new Date(), "end")}`;
 
 export const DATE_OPTIONS = [
   {
@@ -78,38 +191,75 @@ export const DATE_OPTIONS = [
   },
   {
     key: "this week",
-    display: "This Week",
+    display: "This week",
     getDateRange: () => {
-      return [startOfWeek(new Date(), { weekStartsOn: 1 }), new Date()];
+      try {
+        console.log("localstorage this week", localStorage)
+        const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
+        return [startOfWeek(new Date(), { weekStartsOn }), new Date()];
+      } catch (e) {
+        return [startOfWeek(new Date(), { weekStartsOn: 1 }), new Date()];
+      }
     },
     getDateFilterString: () => {
-      return `${formatDate(
-        startOfWeek(new Date(), { weekStartsOn: 1 }),
-        "start"
-      )} to ${formatDate(new Date(), "end")}`;
+      try {
+        const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
+        return `${formatDate(
+          startOfWeek(new Date(), { weekStartsOn }),
+          "start"
+        )} to ${formatDate(new Date(), "end")}`;
+      } catch (e) {
+        return `${formatDate(
+          startOfWeek(new Date(), { weekStartsOn: 1 }),
+          "start"
+        )} to ${formatDate(new Date(), "end")}`;
+      }
     },
   },
   {
     key: "last week",
     display: "Last week",
     getDateRange: () => {
-      const today = new Date();
-      const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-        weekStartsOn: 1,
-      });
-      const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
-      return [startOfLastWeek, endOfLastWeek];
+      try {
+        const today = new Date();
+        const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
+        const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+          weekStartsOn,
+        });
+        const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
+        return [startOfLastWeek, endOfLastWeek];
+      } catch (e) {
+        const today = new Date();
+        const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+          weekStartsOn: 1,
+        });
+        const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
+        return [startOfLastWeek, endOfLastWeek];
+      }
     },
     getDateFilterString: () => {
-      const today = new Date();
-      const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-        weekStartsOn: 1,
-      });
-      const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
-      return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
-        endOfLastWeek,
-        "end"
-      )}`;
+      try {
+        const today = new Date();
+        const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
+        const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+          weekStartsOn,
+        });
+        const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
+        return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
+          endOfLastWeek,
+          "end"
+        )}`;
+      } catch (e) {
+        const today = new Date();
+        const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+          weekStartsOn: 1,
+        });
+        const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
+        return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
+          endOfLastWeek,
+          "end"
+        )}`;
+      }
     },
   },
   {
@@ -164,7 +314,7 @@ export const DATE_OPTIONS = [
   },
   {
     key: "custom",
-    display: "Custom Range",
+    display: "Custom range",
     getDateRange: () => [null, null],
     getDateFilterString: (range) => {
       if (!range) return "";
@@ -180,20 +330,6 @@ export const STATUS_OPTIONS = {
   ACTIVE: "ACTIVE",
   INACTIVE: "INACTIVE",
   PAUSED: "PAUSED",
-};
-
-export const LOOKER_FILTER_KEYS = {
-  AGENCY_ID: "agencyId",
-  CLIENT_ID: "clientId",
-  CAMPAIGN_ID: "campaignId",
-  JOB_GROUP_ID: "jobgroupId",
-  DASHBOARD_ID: "dashboardId",
-  CURRENCY_RATE: "currencyRate",
-  DATE: "Date",
-  DATE_PROJECTED_SPEND: "dateProjectedSpend",
-  CUSTOM_DASHBOARD: "isCustomDashboard",
-  FILTER_ID: "filterId",
-  EXCHANGE_VISIBILITY: "exchangeVisibility"
 };
 
 export const CURRENCY_KEYS = {
@@ -273,12 +409,6 @@ export const HOME_ADVANCED_FILTERS = [
   { key: "Publisher type", filter: "publisherType" },
 ]
 
-export const UNIFIED_ANALYTICS_ORIGIN = {
-  STAGING: "https://analytics.staging.joveo.com",
-  PRE_PROD: "https://fe-unified-analytics-v1.prod.joveo.com",
-  PROD: "https://analytics.joveo.com",
-};
-
 export const DASHBOARD_MAP = {
   campaign: "campaign",
   client: "client",
@@ -340,7 +470,7 @@ export const DASHBOARD_MAP = {
     dashboardKey: "crm",
     route: CRM_ROUTE
   },
-  unifedView: {
+  unifiedView: {
     dashboardKey: "unifiedView",
     route: UNIFIED_VIEW_ROUTE
   }
@@ -361,8 +491,14 @@ export const LOOKER_FILTER_INITIAL_VALUES = {
   [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
   [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
   [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
+  [LOOKER_FILTER_KEYS.ACCOUNT_ID]: "",
+  [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+  [LOOKER_FILTER_KEYS.SITE_ID]: "",
+  [LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD]: false,
   [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: MONTH_DATE_FILTER_STRING,
-  [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: EXCHANGE_VISIBILITY_VALUES.CLOSE
+  [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: "",
+  [LOOKER_FILTER_KEYS.DATE]: THIS_MONTH_FILTER_STRING,
+  [LOOKER_FILTER_KEYS.FILTER_ID]: "",
 };
 
 export const GLOBAL_FILTERS_SUGGESTIONS_MAP = {
@@ -374,22 +510,24 @@ export const GLOBAL_FILTERS_SUGGESTIONS_MAP = {
 }
 
 export const DEVICE_SIZES_PX = {
+  MOBILE_SMALL: 320,
   MOBILE: 736,
   TABLET: 1024,
   DESKTOP: 2560,
 }
 
-const sizes = {
-  mobile: '736px',
-  tablet: '1024px',
-  desktop: '2560px',
+export const SIZES = {
+  MOBILE_SMALL: '320px',
+  MOBILE: '736px',
+  TABLET: '1024px',
+  DESKTOP: '2560px',
 };
 
 export const devices = {
-  mobileSmall: `(max-width: ${sizes.mobileSmall})`,
-  mobile: `(max-width: ${sizes.mobile})`,
-  tablet: `(max-width: ${sizes.tablet})`,
-  desktop: `(max-width: ${sizes.desktop})`,
+  mobileSmall: `(max-width: ${SIZES.MOBILE_SMALL})`,
+  mobile: `(max-width: ${SIZES.MOBILE})`,
+  tablet: `(max-width: ${SIZES.TABLET})`,
+  desktop: `(max-width: ${SIZES.DESKTOP})`,
 };
 
 export const MIXPANEL_ATTRIBUTES_KEY = {
@@ -415,3 +553,9 @@ export const MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY = {
   WIDGET_NAME: 'WIDGET_NAME',
   FILTERS: 'FILTERS'
 }
+
+export const LOCAL_STORAGE_KEY = {
+  SHOW_MARKET_INSIGHTS: "showMarketInsights",
+  MARKET_INSIGHTS_DASHBOARD_ID: "marketInsightsDashboardId",
+  CRM_DASHBOARD_ID: "crmDashboardId",
+};

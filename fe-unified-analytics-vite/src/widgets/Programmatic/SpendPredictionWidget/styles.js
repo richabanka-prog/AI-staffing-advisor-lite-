@@ -31,10 +31,11 @@ export const SpendTrendsHeaderContainer = styled.div`
       margin-bottom: 0rem;
     `}
 `;
-
-export const Icon = styled.div`
-  padding-bottom: 0.33rem;
-`;
+export const Header = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+`
 
 export const SpendTrendsHeaderLegend = styled.div`
   color: #475467;
@@ -62,7 +63,13 @@ export const EmptyContainer = styled.div`
 
 export const LegendsContainer = styled.div`
   display: flex;
-  margin-right: 1.3rem;
+  margin-right: 0.7rem;
+  align-items: center;
+
+  div {
+    display: flex;
+    align-items: center;
+  }
 
   ${(props) =>
     !!props.screenWidth &&
@@ -78,3 +85,25 @@ export const SpendTrendsHeaderLegendTitle = styled.span`
   word-break: break-all;
   width: max-content;
 `;
+
+export const SpendLegend = styled.div`
+  height: 3px;
+  width: 15px;
+  background-color: #202E8C;
+`
+export const PredictedSpendLegendContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+`
+export const PredictedSpendLegend = styled.div`
+  height: 4px;
+  width: 4px;
+  background-color: #4E4E4E;
+`
+
+export const BudgetCapLegend = styled.div`
+  height: 2px;
+  width: 10px;
+  background-color: #000000;
+`

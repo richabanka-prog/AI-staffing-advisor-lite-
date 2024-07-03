@@ -4,8 +4,10 @@ import {
   IDENTITY_PROVIDER_LS_KEY,
   LOOKER_ACCESS_TOKEN_LS_KEY,
   REFRESH_TOKEN_LS_KEY,
+  SHOW_MARKET_INSIGHTS_LS_KEY,
   UA_PRODUCT_ID
 } from "../constants/AppConstants";
+import { ACCOUNTS_APP_URL } from "../constants/Environment";
 import Mixpanel from "../services/MixPanel";
 import { getAccessToken } from "../services/apis";
 import { getItemFromLocalStorage, removeItemFromLocalStorage, setItemInLocalStorage } from "./commonHelper";
@@ -45,10 +47,8 @@ const getAccountAppUrl = () => {
     return "http://localhost:4300";
   }
 
-  let runtimeConf = window.__RUNTIME_CONFIG__;
-  return runtimeConf
-    ? runtimeConf.ACCOUNTS_APP_URL
-    : window.location.origin.replace("analytics", "accounts");
+  let runtimeConf = ACCOUNTS_APP_URL;
+  return runtimeConf || window.location.origin.replace("analytics", "accounts");
 };
 
 const cleanUpUACookies = () => {
@@ -106,6 +106,7 @@ export const cleanUp = () => {
   removeItemFromLocalStorage(REFRESH_TOKEN_LS_KEY);
   removeItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
   removeItemFromLocalStorage(IDENTITY_PROVIDER_LS_KEY);
+  removeItemFromLocalStorage(SHOW_MARKET_INSIGHTS_LS_KEY)
 };
 
 export const logoutFromUAApp = () => {

@@ -6,14 +6,21 @@ import {
   ACCESS_TOKEN_LS_KEY,
   UA_PRODUCT_ID,
   DEVICE_SIZES_PX,
-  MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY
+  MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
+  PROGRAMMATIC_IDENTIFIERS,
+  CAREER_SITE_IDENTIFIERS,
+  CRM_IDENTIFIERS,
+  UNIFIED_VIEW_IDENTIFIERS,
+  COMMON_GLOBAL_FILTERS
 } from "../../constants/AppConstants"
 import {
   REPORTS_TABS
 } from "../../constants/ReportsConstants";
 import { getItemFromLocalStorage, removeItemFromLocalStorage, setItemInLocalStorage } from "../../helpers/commonHelper";
-import { getFiltersFromQueryString, searchHierarchyData } from "../../utils/helpers";
+import { getFiltersFromQueryString } from "../../utils/helpers";
 import Mixpanel from "../../services/MixPanel";
+import { searchHierarchyData } from "../../utils/searchHelpers";
+import { DETAILED_INSIGHTS_ROUTE, JOBS_BREAKDOWN_ROUTE, JOB_QUALITY_ROUTE, UNIFIED_VIEW_ROUTE_IDENTIFIER } from "../../constants/AppRoutes";
 
 const GLOBAL_FILTERS = [
   LOOKER_FILTER_KEYS.AGENCY_ID,
@@ -27,54 +34,61 @@ export const JOB_OPTIONS = [
   { id: 2, title: "View job group insights", icon: "link" }
 ]
 
-export const processHierarchyData = (hierarchyData) => {
-  if (!hierarchyData || hierarchyData.length === 0) {
-    return [];
+export const processHierarchyData = (hierarchyData, products) => {
+  if (!hierarchyData || !hierarchyData?.length || !products?.length) {
+    return null;
   }
 
-  const processedData = hierarchyData.map((hierarchyDataObj) => {
-    let value = hierarchyDataObj.name
-    if (!!hierarchyDataObj?.subAccount) {
-      value += ` - ${hierarchyDataObj.subAccount}`
-    }
-    if (!!hierarchyDataObj?.currency?.name && !!hierarchyDataObj?.currency?.unicode) {
-      value += ` - ${hierarchyDataObj.currency.unicode} ${hierarchyDataObj.currency.name}`
-    }
-    return {
-      ...hierarchyDataObj,
-      value,
-    }
-  });
+  const processed = {
+    [PROGRAMMATIC_IDENTIFIERS.productKey]: [],
+    [CAREER_SITE_IDENTIFIERS.productKey]: [],
+    [CRM_IDENTIFIERS.productKey]: [],
+    [UNIFIED_VIEW_IDENTIFIERS.productKey]: [],
+  }
 
-  return processedData
+  const programmatic = hierarchyData.find(item => item.data.config.url.includes(PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey))
+  const careerSite = hierarchyData.find(item => item.data.config.url.includes(CAREER_SITE_IDENTIFIERS.apiIdentifierKey))
+  const crm = hierarchyData.find(item => item.data.config.url.includes(CRM_IDENTIFIERS.apiIdentifierKey))
+  const unifiedView = hierarchyData.find(item => item.data.config.url.includes(UNIFIED_VIEW_IDENTIFIERS.apiIdentifierKey))
+
+
+  if (programmatic?.data?.data?.data?.length) {
+    const processedData = programmatic.data.data?.data.map((hierarchyDataObj) => {
+      let value = hierarchyDataObj.name
+      if (!!hierarchyDataObj?.subAccount) {
+        value += ` - ${hierarchyDataObj.subAccount}`
+      }
+      if (!!hierarchyDataObj?.currency?.name && !!hierarchyDataObj?.currency?.unicode) {
+        value += ` - ${hierarchyDataObj.currency.unicode} ${hierarchyDataObj.currency.name}`
+      }
+      return {
+        ...hierarchyDataObj,
+        value,
+      }
+    });
+    processed[PROGRAMMATIC_IDENTIFIERS.productKey] = processedData
+  }
+
+  if (careerSite?.data?.data?.data?.length) {
+    processed[CAREER_SITE_IDENTIFIERS.productKey] = careerSite.data.data.data
+  }
+
+  if (crm?.data?.data?.data?.length) {
+    processed[CRM_IDENTIFIERS.productKey] = crm.data.data.data
+  }
+
+  if (unifiedView?.data?.data?.data?.length) {
+    processed[UNIFIED_VIEW_IDENTIFIERS.productKey] = unifiedView.data.data
+  }
+
+  return processed
 }
 
-export const getLookerFilteWithoutDashboardId = (filters) => {
+export const getLookerFilterWithoutDashboardId = (filters) => {
   const filtersCopy = { ...filters };
   delete filtersCopy[LOOKER_FILTER_KEYS.DASHBOARD_ID];
   return filtersCopy;
 };
-
-export const buildEmbedUrlParams = (params) => {
-  if (!params) return null
-
-  const filters = getLookerFilteWithoutDashboardId(params)
-  const paramsToPass = {
-    ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
-      clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
-    }),
-    ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
-      agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
-    }),
-    ...(params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && {
-      currencyRate: params[LOOKER_FILTER_KEYS.CURRENCY_RATE],
-    }),
-    ...(!!Object.entries(filters || {})?.length && { filters: new URLSearchParams(filters).toString() }),
-    ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] }),
-    isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false
-  };
-  return paramsToPass
-}
 
 export const buildAccessTokenPayload = () => {
   if (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)) return null
@@ -111,17 +125,6 @@ export const doesFilterIdExist = (filters, filterId, location) => {
   return !!reportsViews?.find(item => item.filterId === filterId && item.dashboardId === reportTab.title)
 }
 
-export const doesFilterExistForParams = (filters, params, location) => {
-  const reports = REPORTS_TABS.map(item => item.title)
-  const analyticsViews = filters.filter(item => !reports.includes(item.dashboardId))
-  const reportsViews = filters.filter(item => reports.includes(item.dashboardId))
-  const viewsToSearch = location.pathname.includes("report") ? reportsViews : analyticsViews
-  return viewsToSearch.find(item => {
-    const filterMap = getFiltersFromQueryString(item.value)
-    return GLOBAL_FILTERS.every(gf => (!!filterMap[gf] && !!params[gf]) ? (filterMap[gf] === params[gf]) : ((!filterMap[gf] && !params[gf]) ? true : false))
-  })
-}
-
 export const hasFilterBeenChangedOrApplied = (prev, current) => {
   return (!prev?.[LOOKER_FILTER_KEYS.FILTER_ID] && !!current?.[LOOKER_FILTER_KEYS.FILTER_ID]) ||
     ((!!prev?.[LOOKER_FILTER_KEYS.FILTER_ID] && !!current?.[LOOKER_FILTER_KEYS.FILTER_ID]) &&
@@ -141,21 +144,48 @@ export const hasNavFiltersChanged = (prev, current) => {
   // (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
 }
 
-export const hasGlobalFiltersChanged = (prev, current) => {
-  return !!current?.[LOOKER_FILTER_KEYS.AGENCY_ID] &&
-    ((prev?.[LOOKER_FILTER_KEYS.AGENCY_ID] !== current?.[LOOKER_FILTER_KEYS.AGENCY_ID]) ||
-      (prev?.[LOOKER_FILTER_KEYS.CLIENT_ID] !== current?.[LOOKER_FILTER_KEYS.CLIENT_ID]) ||
-      (prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] !== current?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) ||
-      (prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] !== current?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) ||
-      (prev?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] !== current?.[LOOKER_FILTER_KEYS.CURRENCY_RATE]) ||
-      ((!!prev?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] && !!current?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]) &&
-        (prev?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] !== current?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY])) &&
-      (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+export const hasGlobalFiltersChanged = (prev, current, product) => {
+  if (!product) return false
+  switch (product.productKey) {
+    case PROGRAMMATIC_IDENTIFIERS.productKey:
+      return !!current?.[LOOKER_FILTER_KEYS.AGENCY_ID] &&
+        ((prev?.[LOOKER_FILTER_KEYS.AGENCY_ID] !== current?.[LOOKER_FILTER_KEYS.AGENCY_ID]) ||
+          (prev?.[LOOKER_FILTER_KEYS.CLIENT_ID] !== current?.[LOOKER_FILTER_KEYS.CLIENT_ID]) ||
+          (prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] !== current?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) ||
+          (prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] !== current?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) ||
+          (prev?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] !== current?.[LOOKER_FILTER_KEYS.CURRENCY_RATE]) ||
+          ((!!prev?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] && !!current?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]) &&
+            (prev?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] !== current?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY])) &&
+          (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+
+    case CAREER_SITE_IDENTIFIERS.productKey:
+      return ((prev?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) ||
+        (prev?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
+        (prev?.[LOOKER_FILTER_KEYS.SITE_ID] !== current?.[LOOKER_FILTER_KEYS.SITE_ID]) ||
+        (prev?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] !== current?.[LOOKER_FILTER_KEYS.CURRENCY_RATE]))
+    // (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+
+    case CRM_IDENTIFIERS.productKey:
+      return ((prev?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) ||
+        (prev?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
+        (prev?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] !== current?.[LOOKER_FILTER_KEYS.CURRENCY_RATE]))
+    // (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+
+    case UNIFIED_VIEW_IDENTIFIERS.productKey:
+      return ((prev?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) ||
+        (prev?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
+        (prev?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] !== current?.[LOOKER_FILTER_KEYS.CURRENCY_RATE]) ||
+        (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+
+    default:
+      return false
+  }
 }
 
-export const hasFilterLevelChanged = (prev, current) => {
-  const prevChangeCount = GLOBAL_FILTERS.findIndex(item => !prev[item])
-  const currentChangeCount = GLOBAL_FILTERS.findIndex(item => !current[item])
+export const hasFilterLevelChanged = (prev, current, product = PROGRAMMATIC_IDENTIFIERS) => {
+  const globalFilters = product.globalFilters
+  const prevChangeCount = globalFilters.findIndex(item => !prev[item])
+  const currentChangeCount = globalFilters.findIndex(item => !current[item])
   return prevChangeCount !== currentChangeCount
 }
 
@@ -217,7 +247,7 @@ export const handleWindowEvents = ({
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
     setDbDetails(event.data?.widget);
     navigate({
-      pathname: '/detailed-insights',
+      pathname: DETAILED_INSIGHTS_ROUTE,
       search: urlSearchParams,
     });
   }
@@ -233,7 +263,7 @@ export const handleWindowEvents = ({
     const params = Object.fromEntries([...searchParams]);
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
     navigate({
-      pathname: '/job-quality',
+      pathname: JOB_QUALITY_ROUTE,
       search: urlSearchParams,
     });
   }
@@ -321,7 +351,7 @@ export const handleWindowEvents = ({
           setJobGroupDetails({ ...jgDetails })
           if (window.innerWidth < DEVICE_SIZES_PX.MOBILE) {
             navigate({
-              pathname: "jobs-breakdown",
+              pathname: JOBS_BREAKDOWN_ROUTE,
               search: urlSearchParams,
               state: jgDetails
             });
@@ -452,4 +482,75 @@ export const getMobileViewDashboardList = ({
     })
   );
   return [UA_DASHBOARD].concat(additionalDashboardsMobileView);
+}
+
+const buildProgrammaticEmbedUrlParams = (params) => {
+  const filters = getLookerFilterWithoutDashboardId(params)
+  const paramsToPass = {
+    ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
+      clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
+    }),
+    ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
+      agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
+    }),
+    ...(params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && {
+      currencyRate: params[LOOKER_FILTER_KEYS.CURRENCY_RATE],
+    }),
+    ...(!!Object.entries(filters || {})?.length && { filters: new URLSearchParams(filters).toString() }),
+    ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] }),
+    isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false
+  };
+  return paramsToPass
+}
+
+const buildCareerSiteEmbedUrlParams = (params) => {
+  const paramsToPass = [
+    ...CAREER_SITE_IDENTIFIERS.globalFilters,
+    ...COMMON_GLOBAL_FILTERS.slice(0, 3)
+  ]
+    .filter(item => !!params[item])
+    .reduce((acc, item) => ({ ...acc, [item]: params[item] }), {})
+
+  return paramsToPass
+}
+
+const buildCRMEmbedUrlParams = (params) => {
+  const paramsToPass = [
+    ...CRM_IDENTIFIERS.globalFilters,
+    ...COMMON_GLOBAL_FILTERS.slice(0, 3)
+  ]
+    .filter(item => !!params[item])
+    .reduce((acc, item) => ({ ...acc, [item]: params[item] }), {})
+
+  return paramsToPass
+}
+
+const buildUnifiedViewEmbedUrlParams = (params) => {
+  const paramsToPass = [
+    ...UNIFIED_VIEW_IDENTIFIERS.globalFilters,
+    ...COMMON_GLOBAL_FILTERS.slice(0, 3)
+  ]
+    .filter(item => !!params[item])
+    .reduce((acc, item) => ({ ...acc, [item]: params[item] }), {})
+
+  return paramsToPass
+}
+export const buildEmbedUrlParams = (currentProduct, params) => {
+  if (!params || !currentProduct) return null
+  switch (currentProduct.productKey) {
+    case PROGRAMMATIC_IDENTIFIERS.productKey: {
+      return buildProgrammaticEmbedUrlParams(params)
+    }
+    case CAREER_SITE_IDENTIFIERS.productKey: {
+      return buildCareerSiteEmbedUrlParams(params)
+    }
+    case CRM_IDENTIFIERS.productKey: {
+      return buildCRMEmbedUrlParams(params)
+    }
+    case UNIFIED_VIEW_IDENTIFIERS.productKey: {
+      return buildUnifiedViewEmbedUrlParams(params)
+    }
+    default:
+      return buildProgrammaticEmbedUrlParams(params)
+  }
 }

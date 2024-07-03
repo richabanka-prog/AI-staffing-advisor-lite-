@@ -4,6 +4,7 @@ import StatWithColumnChartWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
+import { onTriggerLocalFilter } from "../../../helpers/eventHandler";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -16,7 +17,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(ESTIMATED_SALARY_CONFIG),
+      default: JSON.stringify(null),
     },
   },
   // Set up the initial state of the visualization
@@ -30,14 +31,16 @@ looker.plugins.visualizations.add({
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";
+    container.style.height = "100%"
 
     // Create an element to contain the text.
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
+    this._textElement.style.height = "100%"
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <JobCompensationWidget config={ESTIMATED_SALARY_CONFIG} />,
+      <StatWithColumnChartWidget config={null} />,
       this._textElement
     );
   },
@@ -60,29 +63,44 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.log("data stat with column widget >>>>>>", data);
-
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log("configs stat with column widget", configs);
 
-    console.log("queryResponse stat with column widget", queryResponse);
+    console.log(`data  ${configs?.title || ""} stat with column chart widget >>>>>>`, data);
+
+    console.log(`configs  ${configs?.title || ""} stat with column chart widget`, configs);
+
+    console.log(`queryResponse  ${configs?.title || ""} stat with column chart widget`, queryResponse);
+
+    const targetKeys = configs?.filterTargets || []
+
+    const filters = {};
+    targetKeys?.forEach((item) => {
+      filters[item.name] =
+        queryResponse.applied_filters[item.target]?.[item.value];
+    });
+
+    console.log(`filters in ${configs?.title || ""} stats with column chart widget`, filters);
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in stat with column widget", uiConfig);
+    console.log(`uiConfig in  ${configs?.title || ""} stat with column chart widget`, uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: "100%" }}>
+      <div style={{ width: "100%", height: "100%" }}>
         <FontStyles />
         <GlobalStyle />
         <StatWithColumnChartWidget
           data={data}
           config={configs}
           uiConfig={uiConfig}
+          filters={filters}
+          onTriggerLocalFilter={(option) => {
+            onTriggerLocalFilter.call(this, option);
+          }}
         />
       </div>,
       this._textElement

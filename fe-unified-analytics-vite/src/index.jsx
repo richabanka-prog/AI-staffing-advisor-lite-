@@ -2,19 +2,33 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import * as Sentry from "@sentry/react";
 import { Replay } from "@sentry/browser"
-import { createRoutesFromChildren, matchRoutes, useLocation, useNavigationType } from "react-router-dom";
+import {
+  createRoutesFromChildren,
+  matchRoutes,
+  useLocation,
+  useNavigationType
+} from "react-router-dom";
 
 import App from "./App";
-// import Maintenance from "./pages/Maintenance"
+import Maintenance from "./pages/Maintenance"
 
 import { FontStyles, GlobalStyle } from "./styles/GlobalStyles";
 
+import {
+  SENTRY_DSN,
+  SENTRY_RELEASE,
+  SENTRY_ENVIRONMENT
+} from "./constants/Environment"
+
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
+
+const MANINTANENCE_MODE = import.meta.env.UA_MAINTAINENCE === "true"
+
 Sentry.init({
-  // dsn: process.env.REACT_APP_SENTRY_DSN,
-  // environment: process.env.REACT_APP_SENTRY_ENVIRONMENT,
-  // release: process.env.REACT_APP_SENTRY_RELEASE,
+  dsn: SENTRY_DSN,
+  environment: SENTRY_ENVIRONMENT,
+  release: SENTRY_RELEASE,
 
   integrations: [
     new Replay({
@@ -41,13 +55,12 @@ Sentry.init({
   replaysOnErrorSampleRate: 1.0,
 });
 
+const AppToRender = MANINTANENCE_MODE ? Maintenance : App
+
 root.render(
   <>
     <FontStyles />
     <GlobalStyle />
-    <App />
-    {/* <Maintenance /> */}
+    <AppToRender />
   </>
-);
-
-reportWebVitals();
+)

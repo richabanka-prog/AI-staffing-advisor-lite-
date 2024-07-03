@@ -1,7 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import HorizontalBreakupWidget from ".";
-import { HIRING_DIFFICULTY_CONFIG } from "../../../constants/configs/MarketInsights/HiringDifficulty";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
@@ -17,7 +16,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(HIRING_DIFFICULTY_CONFIG),
+      default: "",
     },
   },
   // Set up the initial state of the visualization
@@ -31,14 +30,16 @@ looker.plugins.visualizations.add({
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";
+    container.style.height = "100%"
 
     // Create an element to contain the text.
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
+    this._textElement.style.height = "100%"
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <HorizontalBreakupWidget config={HIRING_DIFFICULTY_CONFIG} />,
+      <HorizontalBreakupWidget />,
       this._textElement
     );
   },
@@ -46,13 +47,6 @@ looker.plugins.visualizations.add({
   updateAsync: function (data, element, config, queryResponse, details, done) {
     // Clear any errors from previous updates
     this.clearErrors();
-
-    // Throw some errors and exit if the shape of the data isn't what this chart needs
-    if (queryResponse.fields.dimensions.length == 0) {
-      // this.addError({ title: "No Dimensions", message: "This chart requires dimensions." });
-      // return;
-      console.log("dimension error");
-    }
 
     // Set the size to the user-selected size
     if (config.font_size == "small") {
@@ -77,7 +71,7 @@ looker.plugins.visualizations.add({
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: "100%" }}>
+      <div style={{ width: "100%", height: "100%" }}>
         <FontStyles />
         <GlobalStyle />
         <HorizontalBreakupWidget

@@ -4,7 +4,7 @@ import {
   JDScoreTableContainer
 } from "./styles"
 
-import ScoreIndicatorBar from "../ScoreIndicatorBar"
+import ScoreIndicatorBar from "../ScoreIndicatorBar/index.jsx"
 import Table from '../../../components/common/Table';
 
 const COLUMNS = [
@@ -35,7 +35,6 @@ const getData = (data) => data?.map((item) => ({
 const JDScoreTable = ({
   insights
 }) => {
-  console.log({ insights })
   return (
     <JDScoreTableContainer>
       <Table

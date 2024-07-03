@@ -45,7 +45,7 @@ import {
 } from './styles'
 
 import CampaignPerformanceReport from './CampaignPerformance';
-import Tab from '../../components/common/Tab'
+import Tab from '../../components/common/RouterTab'
 import Datepicker from "../../components/common/Datepicker";
 import Modal from '../../components/common/Modal';
 import Icon from '../../components/common/Icon';
@@ -83,8 +83,10 @@ import {
   DEVICE_SIZES_PX,
   EXCHANGE_VISIBILITY,
   MIXPANEL_ATTRIBUTES_KEY,
+  AMAZON_DEMO_AGENCY_ID,
+  AMAZON_DEMO_EMAIL,
 } from '../../constants/AppConstants';
-import { parseFilterExpressions, toFilterExpression, searchHierarchyData } from "../../utils/helpers"
+import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers"
 import { formatDate } from "../../utils/dateHelpers"
 import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
 
@@ -94,7 +96,7 @@ import {
   JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER,
   EXPANSIONS_REPORT_ROUTE_IDENTIFIER,
   EVENT_REPORT_ROUTE_IDENTIFIER,
-  TOTAL_STATS_REPORT_ROUTE_IDENTIFIER
+  TOTAL_STATS_REPORT_ROUTE_IDENTIFIER,
 } from '../../constants/AppRoutes';
 import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
 import {
@@ -134,13 +136,7 @@ const SCHEDULE_DOWNLOAD_OPTIONS = [
 ]
 
 const Reports = ({
-  // embedUrl,
-  // hierarchyData,
-  // showPublisherFilter = true,
   viewMode,
-  views,
-  // exchangeVisibility,
-  // lookerFilter,
   onAdvancedFilterChange
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -148,13 +144,14 @@ const Reports = ({
   const navigate = useNavigate();
 
   const {
-    embedUrl,
     hierarchy,
+    views,
     publisherFilter,
     exchangeVisibility
   } = useGlobalDataStore(useShallow((state) => ({
     embedUrl: state.embedUrl,
     hierarchy: state.hierarchy,
+    views: state.views,
     publisherFilter: state.publisherFilter,
     exchangeVisibility: state.exchangeVisibility,
   })))
@@ -221,16 +218,16 @@ const Reports = ({
   } = useFetchCIFFields(Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
   const onDateChange = (date, option) => {
-    console.log("In date change reports", date);
     let toEndDate = date;
+    const weekStartsOn = localStorage.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1
     if (option.key === "this week" || option.key === "this month") {
       const start =
         option.key === "this week"
-          ? startOfWeek(new Date(), { weekStartsOn: 1 })
+          ? startOfWeek(new Date(), { weekStartsOn })
           : startOfMonth(new Date());
       const end =
         option.key === "this week"
-          ? endOfWeek(new Date(), { weekStartsOn: 1 })
+          ? endOfWeek(new Date(), { weekStartsOn })
           : endOfMonth(new Date());
       toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
     }
@@ -253,7 +250,6 @@ const Reports = ({
   }
 
   const handleFilterSelection = (filters) => {
-    console.log("filter selection", { filters, advancedFilterOptions })
     setAdvancedFilters(filters)
     let filterKeyMap = advancedFilterOptions
     const combined = filters?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, filterKeyMap, "parseKey") }), {})
@@ -300,7 +296,7 @@ const Reports = ({
       }
     }
   }, [
-    hierarchy, globalFilters
+    hierarchy, globalFilters, exchangeVisibility
   ]);
 
   const UTMTags = useMemo(() => {
@@ -341,14 +337,42 @@ const Reports = ({
   }, [totalStatsMetrics])
 
   const getColumnMetrics = useCallback(() => {
-    if (selectedTab === CAMPAIGN_REPORT_TITLE) return campaignMetricKeys;
-    if (selectedTab === JOB_PERFORMANCE_REPORT_TITLE) return jobPerformanceMetricKeys;
-    if (selectedTab === JOB_SPONSORSHIP_REPORT_TITLE) return jobSponsorshipMetricKeys;
-    if (selectedTab === EXPANSIONS_REPORT_TITLE) return expansionsMetricKeys;
-    if (selectedTab === EVENT_REPORT_TITLE) return eventMetricKeys;
-    if (selectedTab === TOTAL_STATS_REPORT_TITLE) return totalStatsMetricKeys
-    return campaignMetricKeys;
-  }, [selectedTab, campaignMetricKeys, jobPerformanceMetricKeys, jobSponsorshipMetricKeys, expansionsMetricKeys, eventMetricKeys, totalStatsMetricKeys])
+    let metrics = campaignMetricKeys
+    if (selectedTab === CAMPAIGN_REPORT_TITLE) metrics = campaignMetricKeys;
+    if (selectedTab === JOB_PERFORMANCE_REPORT_TITLE) metrics = jobPerformanceMetricKeys;
+    if (selectedTab === JOB_SPONSORSHIP_REPORT_TITLE) metrics = jobSponsorshipMetricKeys;
+    if (selectedTab === EXPANSIONS_REPORT_TITLE) metrics = expansionsMetricKeys;
+    if (selectedTab === EVENT_REPORT_TITLE) metrics = eventMetricKeys;
+    if (selectedTab === TOTAL_STATS_REPORT_TITLE) metrics = totalStatsMetricKeys
+
+    if (globalFilters[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID) {
+      return metrics
+        .map(item => item.title === "Applies" ? ({
+          ...item,
+          options: item.options.map(opt => opt.name.includes("Applies") ? ({ ...opt, name: opt.name.replace("Applies", "COE") }) : opt)
+        }) : item)
+        // .map(item => item.title === "Applies" ? ({
+        //   ...item,
+        //   options: item.options.map(opt => opt.name === "Apply starts" ? ({ ...opt, name: "COE starts" }) : opt)
+        // }) : item)
+        .map(item => item.title === "Hires" ? ({
+          ...item,
+          options: item.options.map(opt => opt.name.includes("Hires") ? ({ ...opt, name: opt.name.replace("Hires", "D1S") }) : opt)
+        }) : item)
+    }
+    return metrics
+      .filter(item => item.title !== "Goals")
+      .map(item => item.title === "Spend" ? ({ ...item, options: item.options.filter(opt => opt.name !== "Media Spend") }) : item)
+  }, [
+    selectedTab,
+    campaignMetricKeys,
+    jobPerformanceMetricKeys,
+    jobSponsorshipMetricKeys,
+    expansionsMetricKeys,
+    eventMetricKeys,
+    totalStatsMetricKeys,
+    globalFilters
+  ])
 
   const dimensions = useMemo(() => {
     if (!selectedTab) return null
@@ -381,53 +405,59 @@ const Reports = ({
       }
       dimensions = [...dimensions.slice(0, config.UTM_TAGS_LOCATION), utms, ...dimensions.slice(config.UTM_TAGS_LOCATION)]
     }
+    dimensions = dimensions.filter(item => item.title === "Week" ? globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID : true)
     if (publisherFilter) {
       return dimensions
     }
     return dimensions.filter(dimensionOption => dimensionOption.title.toLowerCase() !== 'publisher')
-  }, [selectedTab, publisherFilter, cifFields, UTMTags])
+  }, [selectedTab, publisherFilter, cifFields, UTMTags, globalFilters])
 
   const columnsSelected = useMemo(() => {
     const metricKeys = getColumnMetrics()
 
     if (!metricKeys?.length) return columnSelections
     if (!dimensions?.length) return columnSelections
-    const metrics = []
-    const defaultMetrics = REPORTS_CONFIG_MAP[selectedTab].DEFAULT_COLUMNS.metrics
 
     if (!columnSelections) {
-      metricKeys.forEach(item => {
-        const section = defaultMetrics.some(metric => item.options.some(opt => opt.name === metric.name))
-        if (section) {
-          const options = item.options.filter(option => defaultMetrics.some(t => t.name === option.name))
-          metrics.push({ ...item, options })
-        }
-      })
-      const defaultDimensions = REPORTS_CONFIG_MAP[selectedTab].DEFAULT_COLUMNS.dimensions
+      const config = REPORTS_CONFIG_MAP[selectedTab]
+      const defaultDimensions = config.DEFAULT_COLUMNS.dimensions
         .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? publisherFilter : true)
+      let defaultMetrics = config.DEFAULT_COLUMNS.metrics
 
+      if (globalFilters[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID) {
+        defaultMetrics = defaultMetrics
+          .map(item => item.title === "Applies" ? ({
+            ...item,
+            options: item.options.map(opt => opt.name.includes("Applies") ? ({ ...opt, name: opt.name.replace("Applies", "COE") }) : opt)
+          }) : item)
+          .map(item => item.title === "Hires" ? ({
+            ...item,
+            options: item.options.map(opt => opt.name.includes("Hires") ? ({ ...opt, name: opt.name.replace("Hires", "D1S") }) : opt)
+          }) : item)
+      }
       return {
         dimensions: defaultDimensions,
-        metrics
+        metrics: defaultMetrics
       }
     }
     const selectedDimensions = parseColumnSelected(dimensions, columnSelections, "dimensions")
-    const selectedMetrics = parseColumnSelected(metricKeys, columnSelections, "metrics")
+    let selectedMetrics = parseColumnSelected(metricKeys, columnSelections, "metrics")
+    if (globalFilters[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID) {
+      selectedMetrics = selectedMetrics
+        .map(item => item.title === "Applies" ? ({
+          ...item,
+          options: item.options.map(opt => opt.name.includes("Applies") ? ({ ...opt, name: opt.name.replace("Applies", "COE") }) : opt)
+        }) : item)
+        .map(item => item.title === "Hires" ? ({
+          ...item,
+          options: item.options.map(opt => opt.name.includes("Hires") ? ({ ...opt, name: opt.name.replace("Hires", "D1S") }) : opt)
+        }) : item)
+    }
     return {
       dimensions: selectedDimensions,
       metrics: selectedMetrics
     }
-  }, [columnSelections, selectedTab, dimensions, getColumnMetrics, publisherFilter])
-
-  const colselections = useMemo(() => {
-    if (!columnsSelected) return null
-    const selectedDimensions = columnsSelected?.dimensions
-    const selectedMetrics = columnsSelected.metrics.flatMap(item => item.options.map(i => ({ ...i })))
-    return {
-      dimensions: selectedDimensions,
-      metrics: selectedMetrics
-    }
-  }, [columnsSelected])
+  }, [columnSelections, selectedTab, dimensions, getColumnMetrics, publisherFilter, globalFilters])
 
   const advancedFilterOptions = useMemo(() => {
     if (!selectedTab) return []
@@ -618,9 +648,9 @@ const Reports = ({
     return combined
   }
 
-  const getColumnNamesFromReport = (colselections, selectedTab) => {
+  const getColumnNamesFromReport = (columns, selectedTab) => {
     const config = REPORTS_CONFIG_MAP[selectedTab]
-    const columnNamesList = getColumnNamesList(colselections, [...config.ADDITIONAL_FIELDS_IN_API, ...config.ADDITIONAL_FIELDS_IN_DOWNLOAD])
+    const columnNamesList = getColumnNamesList(columns, [...config.ADDITIONAL_FIELDS_IN_API, ...config.ADDITIONAL_FIELDS_IN_DOWNLOAD])
     return columnNamesList;
   }
 
@@ -630,14 +660,14 @@ const Reports = ({
         return;
       }
       setIsDownloadingReport(true);
-      const payload = buildPayloadForDownload(lookFilters, colselections, selectedTab, advancedFilterOptions)
+      const payload = buildPayloadForDownload(lookFilters, columnsSelected, selectedTab, advancedFilterOptions)
       const response = await getReportsDownloadUsingRunInlineQuery(payload);
       downloadCSV(response.data, selectedTab);
       setIsDownloadingReport(false);
       Mixpanel.trackEvent("Detailed Report Downloaded", {
         "Report Type": selectedTab,
         Filters: advancedFilters,
-        Columns: getColumnNamesFromReport(colselections, selectedTab),
+        Columns: getColumnNamesFromReport(columnsSelected, selectedTab),
       });
     } catch (error) {
       setIsDownloadingReport(false);
@@ -679,8 +709,6 @@ const Reports = ({
     onAdvancedFilterChange(advancedFilters, advancedFilterOptions)
   }, [advancedFilters, advancedFilterOptions, onAdvancedFilterChange])
 
-  if (!embedUrl) return null;
-
   return (
     <ReportsContainer>
       <TabContainer>
@@ -702,9 +730,7 @@ const Reports = ({
           <LeftFilters>
             <AdvancedFilters
               filters={advancedFilterOptions}
-              // hierarchyData={hierarchyData}
               onChange={handleFilterSelection}
-              // showPublisherFilter={showPublisherFilter}
               value={advancedFilters}
               disabled={isLoading}
               className="AdvancedFilters_Reports"
@@ -714,8 +740,6 @@ const Reports = ({
                 type="reports"
                 viewMode={viewMode}
                 selectedTab={selectedTab}
-                views={views}
-                // hierarchyData={hierarchyData}
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
               />
@@ -758,10 +782,9 @@ const Reports = ({
                         ))
                       }
                       <ScheduleReport
-                        // hierarchyData={hierarchyData}
                         type="reports"
-                        // lookerFilters={lookFilters}
-                        columnSelections={colselections}
+                        filters={lookFilters}
+                        columnSelections={columnsSelected}
                         selectedTab={selectedTab}
                         advancedFilterOptions={advancedFilterOptions}
                       />
@@ -777,16 +800,13 @@ const Reports = ({
                 type="reports"
                 viewMode={viewMode}
                 selectedTab={selectedTab}
-                views={views}
-                // hierarchyData={hierarchyData}
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
               />
               <ScheduleReport
-                // hierarchyData={hierarchyData}
                 type="reports"
-                // lookerFilters={lookFilters}
-                columnSelections={colselections}
+                filters={lookFilters}
+                columnSelections={columnsSelected}
                 selectedTab={selectedTab}
                 advancedFilterOptions={advancedFilterOptions}
               />
@@ -815,7 +835,7 @@ const Reports = ({
               <CampaignPerformanceReport
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
-                columnSelections={colselections}
+                columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
@@ -827,7 +847,7 @@ const Reports = ({
               <JobPerformanceReport
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
-                columnSelections={colselections}
+                columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
@@ -839,7 +859,7 @@ const Reports = ({
               <JobSponsorshipReport
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
-                columnSelections={colselections}
+                columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
@@ -851,7 +871,7 @@ const Reports = ({
               <Expansions
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
-                columnSelections={colselections}
+                columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
@@ -863,7 +883,7 @@ const Reports = ({
               <EventReport
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
-                columnSelections={colselections}
+                columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
@@ -875,7 +895,7 @@ const Reports = ({
               <TotalStatsReport
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
-                columnSelections={colselections}
+                columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
@@ -884,8 +904,7 @@ const Reports = ({
               />
             } />
             <Route
-              path="/"
-              exact
+              path=""
               element={
                 <Navigate
                   to={{

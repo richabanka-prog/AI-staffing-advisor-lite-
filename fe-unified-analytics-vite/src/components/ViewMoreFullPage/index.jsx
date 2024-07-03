@@ -1,5 +1,6 @@
 import React, { useCallback, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { useShallow } from 'zustand/react/shallow';
 
 import {
   ViewMoreFullPageContainer,
@@ -16,21 +17,24 @@ import {
 
 import Icon from "../common/Icon";
 import Title from "../common/Title";
-
 import ViewMore from "../ViewMore";
+
 import { UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
 import useOnClickOutside from "../../utils/useOnClickOutside";
+import { useGlobalDataStore } from "../../stores/global";
 
 const ViewMoreFullPage = ({
-  dashboards,
   dbDetails,
-  lookerFilter,
   advancedFilters,
   advancedFilterOptions,
   uiConfig,
 }) => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
+
+  const { setEmbedUrl } = useGlobalDataStore(useShallow((state) => ({
+    setEmbedUrl: state.setEmbedUrl,
+  })))
 
   const [isBetaPopupExpanded, toggleBetaPopup] = useState(false);
   const popupRef = useRef(null);
@@ -40,6 +44,7 @@ const ViewMoreFullPage = ({
   const handleNavigateToHome = useCallback(() => {
     const params = Object.fromEntries([...searchParams]);
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
+    setEmbedUrl("")
     navigate({
       pathname: "/",
       search: urlSearchParams,
@@ -108,9 +113,9 @@ const ViewMoreFullPage = ({
         </TitleContainer>
       </HeaderContainer>
       <ViewMore
-        dashboards={dashboards}
+        // dashboards={dashboards}
         dbDetails={dbDetails}
-        lookerFilter={lookerFilter}
+        // lookerFilter={lookerFilter}
         advancedFilters={advancedFilters}
         advancedFilterOptions={advancedFilterOptions}
         isFullPage={true}

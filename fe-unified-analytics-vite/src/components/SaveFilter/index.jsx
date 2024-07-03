@@ -15,9 +15,11 @@ import Modal from '../common/Modal';
 import { alert } from "../common/Toast"
 
 import { DASHBOARD_MAP, DEVICE_SIZES_PX, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
-import { searchHierarchyData } from '../../utils/helpers';
+import { getScreenName } from '../../utils/helpers';
 import { useCreateFilter, useEditFilter } from '../../api/filters';
-import { useGlobalDataStore } from '../../stores/global';
+import Mixpanel from '../../services/MixPanel';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
+import { searchHierarchyData } from '../../utils/searchHelpers';
 
 const SAVE_FILTER_TITLE = "Save as new"
 const UPDATE_FILTER_TITLE = "Save view"
@@ -30,18 +32,21 @@ const SAVE_FILTER_OPTIONS = [
 const SaveFilters = ({
   type = "dashboard",
   viewMode,
-  views,
-  // dashboards,
-  // hierarchyData,
   selectedTab,
   advancedFilters,
   advancedFilterOptions
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
-  const { dashboards, hierarchy } = useGlobalDataStore(useShallow((state) => ({
+  const { dashboards, hierarchy, views } = useGlobalDataStore(useShallow((state) => ({
     dashboards: state.dashboards,
     hierarchy: state.hierarchy,
+    views: state.views,
+  })))
+
+  const { currentProduct, globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
+    currentProduct: state.currentProduct,
+    globalFilters: state.globalFilters,
   })))
 
   const [saveFilterOption, setSaveFilterOption] = useState(SAVE_FILTER_OPTIONS[0])
@@ -64,6 +69,9 @@ const SaveFilters = ({
         });
         alert("View updated successfully");
         toggleSaveFiltersModal(false);
+        Mixpanel.trackEvent("Filter Saved", {
+          'Default view': payload.isDefault ? 'Yes' : 'No'
+        });
       } else {
         const { data } = await createFilter({
           ...payload,
@@ -71,10 +79,12 @@ const SaveFilters = ({
         });
         alert("View created successfully");
         toggleSaveFiltersModal(false);
-        console.log("view created", data)
         setSearchParams({
           ...Object.fromEntries([...searchParams]),
           [LOOKER_FILTER_KEYS.FILTER_ID]: data?.filterId,
+        });
+        Mixpanel.trackEvent("Filter Saved", {
+          'Default view': payload.isDefault ? 'Yes' : 'No'
         });
       }
     } catch (error) {
@@ -96,6 +106,9 @@ const SaveFilters = ({
         });
         alert("View updated successfully");
         toggleSaveFiltersModal(false);
+        Mixpanel.trackEvent("Filter Saved", {
+          'Default view': payload.isDefault ? 'Yes' : 'No'
+        });
       } else {
         const { data } = await createFilter({
           ...payload,
@@ -109,6 +122,9 @@ const SaveFilters = ({
         setSearchParams({
           ...Object.fromEntries([...searchParams]),
           [LOOKER_FILTER_KEYS.FILTER_ID]: data?.filterId,
+        });
+        Mixpanel.trackEvent("Filter Saved", {
+          'Default view': payload.isDefault ? 'Yes' : 'No'
         });
       }
     } catch (error) {
@@ -132,7 +148,7 @@ const SaveFilters = ({
 
   const isMobile = window.innerWidth <= DEVICE_SIZES_PX.MOBILE
 
-  const selection = searchHierarchyData(hierarchy, Object.fromEntries([...searchParams]))
+  const selection = searchHierarchyData(hierarchy, globalFilters, currentProduct)
 
   if (!viewMode) return null
 
@@ -149,6 +165,9 @@ const SaveFilters = ({
                   onClick={() => {
                     setSaveFilterOption(SAVE_FILTER_OPTIONS[1])
                     toggleSaveFiltersModal(true);
+                    Mixpanel.trackEvent("Save Filter Option Clicked", {
+                      "Screen name": getScreenName()
+                    });
                   }}
                 />
               )
@@ -206,7 +225,7 @@ const SaveFilters = ({
         isSaveFiltersModalOpen && (
           isMobile ? <BottomModal isOpen onClose={() => toggleSaveFiltersModal(false)} style={{ height: "auto" }}>
             <SaveFiltersForm
-              type="reports"
+              type={type}
               title={saveFilterOption?.title}
               selection={selection}
               filter={filterToEdit}
@@ -220,7 +239,7 @@ const SaveFilters = ({
           </BottomModal> :
             <Modal position="center" className="SaveFilterModal" onClose={() => toggleSaveFiltersModal(false)}>
               <SaveFiltersForm
-                type="reports"
+                type={type}
                 title={saveFilterOption?.title}
                 selection={selection}
                 filter={filterToEdit}

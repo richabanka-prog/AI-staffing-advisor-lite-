@@ -17,32 +17,25 @@ import Icon from "../common/Icon";
 
 import { useDeleteFilter, useEditFilter } from "../../api/filters";
 import { filterApiUtil } from "./helpers";
+import Mixpanel from "../../services/MixPanel";
+import { getScreenName } from "../../utils/helpers";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 
 const NavBar = ({
-  // hierarchyData,
-  // lookerFilter,
-  // username,
-  // dashboards,
-  // supportedCurrencies,
-  // primaryCurrency,
-  // timezone,
-  // exchangeVisibility,
   setIsHamburgerMenuOpen,
   isHamburgerMenuOpen,
   isNavbarFilterVisible,
-  filters,
 }) => {
-  const [searchParams, setSearchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams();
+  let navigate = useNavigate();
 
   const { dashboards } = useGlobalDataStore(useShallow((state) => ({
     dashboards: state.dashboards,
   })))
 
-  let navigate = useNavigate()
-
   const { mutateAsync: editFilter, isLoading: isEditLoading } = useEditFilter();
-  const { mutateAsync: deleteFilter, isLoading: isDeleteLoading } = useDeleteFilter();
+  const { mutateAsync: deleteFilter, isLoading: isDeleteLoading } =
+    useDeleteFilter();
 
   const handleHamburgerClick = (event) => {
     event.preventDefault();
@@ -65,11 +58,14 @@ const NavBar = ({
         deleteFilter,
         dashboards,
         navigate,
-      })
+      });
+      Mixpanel.trackEvent("Saved View Selected", {
+        "Screen name": getScreenName(),
+      });
     } catch (e) {
-      console.log("error in filters", e)
+      console.log("error in filters", e);
     }
-  }
+  };
 
   return (
     <NavBarContainer>
@@ -92,30 +88,17 @@ const NavBar = ({
         </HamburgerMenuContainer>
         <Logo name="ua" />
         <Title>Analytics</Title>
-        {!!isNavbarFilterVisible ? (
-          <NavBarFilter
-            // hierarchyData={hierarchyData}
-            // lookerFilter={lookerFilter}
-            // dashboards={dashboards}
-            // exchangeVisibility={exchangeVisibility}
-            views={filters}
-            loadingStates={{
-              edit: isEditLoading,
-              delete: isDeleteLoading
-            }}
-            onFilterChange={handleViewOptionChange}
-          />
-        ) : null}
+        <NavBarFilter
+          loadingStates={{
+            edit: isEditLoading,
+            delete: isDeleteLoading,
+          }}
+          onFilterChange={handleViewOptionChange}
+          isNavbarFilterVisible={isNavbarFilterVisible}
+        />
       </LogoContainer>
       <ProfileContainer>
-        <ProfileLogo
-        // username={username}
-        // lookerFilter={lookerFilter}
-        // supportedCurrencies={supportedCurrencies}
-        // exchangeVisibility={exchangeVisibility}
-        // primaryCurrency={primaryCurrency}
-        // timezone={timezone}
-        />
+        <ProfileLogo />
       </ProfileContainer>
     </NavBarContainer>
   );

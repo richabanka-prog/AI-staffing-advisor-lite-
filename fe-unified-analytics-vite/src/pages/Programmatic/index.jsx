@@ -27,6 +27,7 @@ import {
   LOOKER_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
   EXCHANGE_VISIBILITY,
+  AMAZON_DEMO_EMAIL,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
 import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
@@ -37,15 +38,7 @@ import { useFetchEntityCountSummary } from "../../api/common";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 
 export const Programmatic = ({
-  // embedURL,
-  // lookerFilter,
-  // localWidgetFilters,
-  // username,
-  // entityCountData,
-  // hierarchyData,
-  // showPublisherFilter,
   viewMoreDb,
-  // dashboards,
   jobGroupDetails,
   setViewMoreDb,
   setJobGroupDetails,
@@ -54,18 +47,18 @@ export const Programmatic = ({
   setAdvancedFilters,
   isCurrentDashboardUADashboard,
   viewMode,
-  views,
-  // exchangeVisibility
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
   const {
-    dashboards, embedUrl, username, hierarchy, publisherFilter, exchangeVisibility
+    dashboards, embedUrl,
+    hierarchy, publisherFilter,
+    exchangeVisibility, views
   } = useGlobalDataStore(useShallow((state) => ({
     dashboards: state.dashboards,
     embedUrl: state.embedUrl,
-    username: state.username,
     hierarchy: state.hierarchy,
+    views: state.views,
     publisherFilter: state.publisherFilter,
     exchangeVisibility: state.exchangeVisibility
   })))
@@ -112,14 +105,15 @@ export const Programmatic = ({
   const onDateChange = (date, option) => {
     console.log("in date change", date);
     let toEndDate = date;
+    const weekStartsOn = localStorage.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1
     if (option.key === "this week" || option.key === "this month") {
       const start =
         option.key === "this week"
-          ? startOfWeek(new Date(), { weekStartsOn: 1 })
+          ? startOfWeek(new Date(), { weekStartsOn })
           : startOfMonth(new Date());
       const end =
         option.key === "this week"
-          ? endOfWeek(new Date(), { weekStartsOn: 1 })
+          ? endOfWeek(new Date(), { weekStartsOn })
           : endOfMonth(new Date());
       toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
     }
@@ -259,18 +253,13 @@ export const Programmatic = ({
     >
       {isCurrentDashboardUADashboard && (
         <EntityCountSummaryData
-          // lookerFilter={globalFilters}
           entityCountData={entityCountSummary}
         />
       )}
       {isCurrentDashboardUADashboard && (
         <Subheader
-          name={username}
           selectedDate={selectedDate}
-          hierarchyData={hierarchy}
-          dashboards={dashboards}
           viewMode={viewMode}
-          views={views}
           onDateChange={onDateChange}
           datePickerDisabled={isDbLoading}
           advancedFilters={advancedFilters}
@@ -283,7 +272,6 @@ export const Programmatic = ({
           view={HOME_DASHBOARD_VIEW}
           onChange={handleFilterSelection}
           value={advancedFilters}
-          hierarchyData={hierarchy}
           showPublisherFilter={publisherFilter}
           className="AdvancedFilters_Main"
           disabled={isDbLoading}
@@ -301,8 +289,6 @@ export const Programmatic = ({
           <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
             <ViewMore
               dbDetails={viewMoreDb}
-              dashboards={dashboards}
-              lookerFilter={globalFilters}
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
             />

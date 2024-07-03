@@ -9,15 +9,8 @@ export const getChartDataOptions = ({
   lowMarketCompensation,
   medianMarketCompensation,
   highMarketCompensation,
+  screenWidth,
 }) => {
-  const POINTS_IN_INTERVAL = 5;
-
-  const LABELS = [
-    "Low <br/>(25% below median)",
-    "Median",
-    "High <br/>(25% above median)",
-  ];
-
   const data = [
     lowMarketCompensation,
     medianMarketCompensation,
@@ -26,55 +19,11 @@ export const getChartDataOptions = ({
 
   return {
     chart: {
-      margin: [50, 0, 50, 50],
-      width:
-        window.innerWidth < DEVICE_SIZES_PX.MOBILE
-          ? window.innerWidth * 0.9
-          : null,
+      margin: [50, 0, 50, 0],
+      width: screenWidth < DEVICE_SIZES_PX.MOBILE ? 400 : null,
+      height: screenWidth < DEVICE_SIZES_PX.MOBILE ? 200 : 250,
       events: {
         load: function () {
-          const seriesData = this.series[0].data;
-          let currentLabelIndex = 0; // Start with the first label
-          let labelAssigned = false;
-
-          for (let i = 0; i < seriesData.length; i++) {
-            const point = seriesData[i];
-            if (i % POINTS_IN_INTERVAL === 0) {
-              const xValue = point.x;
-
-              if (!labelAssigned && xValue >= data[currentLabelIndex]) {
-                point.update({
-                  color: "black",
-                  dataLabels: {
-                    enabled: true,
-                    format: LABELS[currentLabelIndex],
-                    overflow: "none",
-                    crop: false,
-                    y: -2,
-                    style: {
-                      fontSize: "13px",
-                    },
-                  },
-                });
-                labelAssigned = true;
-              } else {
-                point.update({
-                  dataLabels: {
-                    enabled: false,
-                  },
-                });
-              }
-
-              if (
-                xValue >= data[currentLabelIndex] &&
-                currentLabelIndex < data.length - 1
-              ) {
-                currentLabelIndex++;
-                labelAssigned = false; // Reset the labelAssigned flag
-              }
-            }
-          }
-
           const extremeValuesObj = this.xAxis[0].getExtremes();
           const maxValue =
             medianMarketCompensation > data[2]
@@ -94,7 +43,6 @@ export const getChartDataOptions = ({
     },
     xAxis: {
       alignTicks: false,
-      startOnTick: true, // Start the axis on a tick
       plotLines: [
         {
           color: "#4350A5",
@@ -137,7 +85,9 @@ export const getChartDataOptions = ({
             suffix = "K";
           }
 
-          return currency + Math.trunc(value) + suffix;
+          const formattedValue = value.toFixed(2);
+
+          return currency + formattedValue + suffix;
         },
       },
     },
@@ -153,21 +103,42 @@ export const getChartDataOptions = ({
     legend: {
       enabled: false,
     },
+    colorAxis: {
+      tickAmount: 3,
+      min: 0,
+      visible: true,
+    },
     series: [
       {
         type: "bellcurve",
         color: "#525DC2",
-        pointsInInterval: POINTS_IN_INTERVAL,
-        intervals: 4,
+        pointsInInterval: 1,
         baseSeries: 1,
         zIndex: -1,
         marker: {
           enabled: false,
         },
+        zoneAxis: "x",
+        zones: [
+          {
+            value: lowMarketCompensation,
+            color: "#B8BDEB",
+          },
+          {
+            value: highMarketCompensation,
+            color: "#6E78D9",
+          },
+          {
+            color: "#414ED1",
+          },
+        ],
       },
       {
         data,
         visible: false,
+        marker: {
+          enabled: false,
+        },
       },
     ],
     plotOptions: {

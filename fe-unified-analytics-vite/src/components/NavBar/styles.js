@@ -20,6 +20,10 @@ export const LogoContainer = styled.div`
   align-items: center;
   gap: 2rem;
   height: 100%;
+
+  @media screen and ${devices.mobile} {
+    gap: 1rem;
+  }
 `;
 
 export const Title = styled.span`
@@ -43,5 +47,6 @@ export const HamburgerMenuContainer = styled.span`
     display: block;
     z-index: 3;
     cursor: pointer;
+    margin-top: 0.3rem;
   }
 `;

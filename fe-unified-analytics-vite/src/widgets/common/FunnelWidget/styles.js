@@ -3,33 +3,35 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const FunnelWidgetContainer = styled.div`
   background: #ffffff;
-  border-radius: 0.5rem;
-  padding: 0rem;
+  padding: 0.8rem 1rem;
   position: relative;
-  padding: 1rem;
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 0.5rem;
+  background: #ffffff;
   flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 `;
 export const EmptyContainer = styled.div`
   width: 100%;
-  min-height: 50vh;
+  height: 100%;
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
 `;
-export const TextContainer = styled.div`
+export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
 `;
 export const HeaderContainer = styled.div`
   width: 100%;
-  position: relative;
   display: flex;
-  justify-content: space-between;
-  padding: 0.8rem 1rem 0.8rem;
+  gap: 1rem;
+  align-items: center;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -43,27 +45,8 @@ export const HeaderContainer = styled.div`
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       padding-bottom: 0;
-    `}
-`;
-export const Link = styled.a`
-  color: #283593;
-  font-weight: 500;
-  font-size: 0.9rem;
-  cursor: pointer;
-  position: fixed;
-  z-index: 2;
-  bottom: 0.8rem;
-  right: 1rem;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      left: 50%;
-      transform: translate(-50%, -50%);
-      right: 50%;
-      width: max-content;
-      bottom: 0.3rem;
+      display: block;
+      margin-bottom: 0.5rem;
     `}
 `;
 export const StatsContainer = styled.div`
@@ -95,6 +78,11 @@ export const Stats = styled.div`
   text-align: left;
   &:last-child {
     border-right: 0px solid rgb(226, 232, 240);
+    padding-right: 0;
+  }
+  &:first-child {
+    /* border-right: 0px solid rgb(226, 232, 240); */
+    padding-left: 0;
   }
 `;
 export const Value = styled.span`
@@ -110,38 +98,4 @@ export const Stat = styled.span`
   color: #7f7f7f;
   word-break: break-all;
   width: max-content;
-`;
-export const InfoContainer = styled.div`
-  border: 1px solid #e2e8f0;
-  border-radius: 0.5rem;
-  color: #252f3f;
-  font-weight: 400;
-  font-size: 0.8rem;
-  line-height: 1.5rem;
-  position: absolute;
-  bottom: 1.5rem;
-  right: 1rem;
-  width: 20rem;
-  padding: 1rem 1.2rem;
-  z-index: 1;
-  background-color: #ffffff;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      width: 14rem;
-      left: -2rem;
-      right: auto;
-    `}
-`;
-export const Arrow = styled.div`
-  position: absolute;
-  bottom: 1rem;
-  right: 2rem;
-  width: 0;
-  height: 0;
-  border-left: 10px solid transparent;
-  border-right: 10px solid transparent;
-  border-top: 10px solid #e2e8f0;
 `;

@@ -1,4 +1,4 @@
-import { useQuery } from 'react-query';
+import { useQuery, useQueries } from 'react-query';
 
 import {
   getAccessToken,
@@ -6,7 +6,8 @@ import {
   getLookerEmbeddedURL,
   getHierarchyData,
   getEntityCount,
-  getLookerData
+  getLookerData,
+  getProductsForUser
 } from '../services/apis';
 import { getItemFromLocalStorage, setItemInLocalStorage } from '../helpers/commonHelper';
 import {
@@ -14,7 +15,8 @@ import {
   LOOKER_ACCESS_TOKEN_LS_KEY,
   MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
   USERNAME_LS_KEY,
-  LOOKER_USER_ID_LS_KEY
+  LOOKER_USER_ID_LS_KEY,
+  LOOKER_FILTER_KEYS
 } from '../constants/AppConstants';
 
 export const useFetchAccessToken = (params) => {
@@ -62,28 +64,42 @@ export const useFetchLookerAccessToken = () => {
   );
 }
 
-export const useFetchEmbeddedUrl = (params) => {
+export const useFetchEmbeddedUrl = (productId, params, enabled = false) => {
   return useQuery(
-    ['embedUrl', { ...params }],
+    ['embedUrl', { productId, dashboardId: params?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] || "" }],
     () => (
-      getLookerEmbeddedURL(params)
+      getLookerEmbeddedURL(productId, params)
     ),
     {
-      staleTime: Infinity,
+      staleTime: 0,
+      cacheTime: 0,
       retry: 1,
-      enabled: !!params && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY))
+      enabled
     },
   );
 }
 
-export const useFetchHierarchy = () => {
+export const useFetchHierarchies = (products = []) => {
+  const enabled = !!products?.length && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+  const apis = products.map(product => ({
+    queryKey: ["hierarchy", product?.productKey],
+    queryFn: () => getHierarchyData(product?.apiIdentifierKey),
+    staleTime: Infinity,
+    retry: 1,
+    enabled
+  }))
+
+  return useQueries(apis)
+}
+
+export const useFetchHierarchy = (productId) => {
   return useQuery(
     "hierarchy",
-    getHierarchyData,
+    () => getHierarchyData(productId),
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+      enabled: !!productId && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
   );
 }
@@ -110,6 +126,18 @@ export const useFetchFilterDataViewMore = (payload, filters) => {
       staleTime: Infinity,
       retry: 1,
       enabled: !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
+    },
+  );
+}
+
+export const useFetchProducts = () => {
+  return useQuery(
+    ["products"],
+    getProductsForUser,
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
   );
 }

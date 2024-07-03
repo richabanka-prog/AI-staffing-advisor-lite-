@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { LookerEmbedSDK } from "@looker/embed-sdk";
 import * as Sentry from "@sentry/react";
 
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { AMAZON_DEMO_AGENCY_ID, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { LOOKER_URL } from "../../constants/Environment";
 
 const getLookerFilterWithoutDashboardId = (lookerFilter) => {
   const lookerFilterCopy = { ...lookerFilter };
@@ -19,8 +20,7 @@ const EmbeddedDashboard = ({
   embedURL,
   lookerFilter,
   localWidgetFilters,
-  onDbLoad = () => {},
-  dashboards
+  onDbLoad = () => { },
 }) => {
   const [dashboard, setDashboard] = useState(null);
   const [inInit, toggleInInit] = useState(false)
@@ -34,7 +34,7 @@ const EmbeddedDashboard = ({
   };
 
   useEffect(() => {
-    let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
+    let lookerUrl = LOOKER_URL || "";
     lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
     if (!!embedURL && !inInit && !dashboard) {
       console.log("Initialising dashboard with embed url", embedURL, inInit, dashboard);
@@ -86,7 +86,7 @@ const EmbeddedDashboard = ({
   }, [embedURL, inInit, dashboard]);
 
   useEffect(() => {
-    let lookerUrl = window.__RUNTIME_CONFIG__ ? window.__RUNTIME_CONFIG__.LOOKER_URL : "";
+    let lookerUrl = LOOKER_URL || "";
     lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
 
     if (!previousDashboard.current) {
@@ -162,17 +162,26 @@ const EmbeddedDashboard = ({
           combined[item] = ""
         }
       })
+      const widgetFilter = (() => {
+        if (!!localWidgetFilters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) return "Jobgroups"
+        if (!!localWidgetFilters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) return "Campaigns"
+        return "Clients"
+      })()
       console.log("Updating filters", {
         ...combined,
         pixelConfig: JSON.stringify({
           width: window.innerWidth,
         }),
+        renameTo: localWidgetFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : "",
+        widgetFilter
       });
       dashboard.updateFilters({
         ...combined,
         pixelConfig: JSON.stringify({
           width: window.innerWidth,
         }),
+        renameTo: localWidgetFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : "",
+        widgetFilter
       });
       dashboard.run();
       previousLocalFilters.current = { ...combined }

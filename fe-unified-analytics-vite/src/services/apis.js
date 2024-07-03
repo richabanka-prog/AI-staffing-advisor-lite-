@@ -8,6 +8,7 @@ import {
   jobsClient,
   publisherManagementClient,
   jobLocationServiceClient,
+  unifiedServiceClient,
 } from "../helpers/axiosClient";
 import { getItemFromLocalStorage } from "../helpers/commonHelper";
 
@@ -19,8 +20,16 @@ export const getAccessToken = (payload) => {
   });
 };
 
-export const getLookerEmbeddedURL = (params) => {
-  return unifiedAnalyticsClient.get("/sso/embed-url", {
+export const getProductsForUser = () => {
+  return unifiedServiceClient.get("/products", {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
+export const getLookerEmbeddedURL = (productId, params) => {
+  return unifiedServiceClient.get(`/${productId}/sso/embed-url`, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
       embedDomain: window.location.origin,
@@ -35,15 +44,15 @@ export const getLookerAccessToken = () => {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
-}
+};
 
-export const getHierarchyData = () => {
-  return campaignManagementClient.get("/hierarchy", {
+export const getHierarchyData = (productId) => {
+  return unifiedServiceClient.get(`/${productId}/hierarchy`, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
-};
+}
 
 export const getEntityCount = (payload, pageType) => {
   return fnaDashboardClient.post(
@@ -60,7 +69,7 @@ export const getEntityCount = (payload, pageType) => {
 export const getQueryDetails = (queryId) => {
   return lookerApiClient.get(`queries/${queryId}`, {
     headers: {
-      Authorization: localStorage.getItem(LOOKER_ACCESS_TOKEN),
+      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
     },
   });
 };
@@ -102,37 +111,28 @@ export const getReportsQuery = (payload) => {
 };
 
 export const getCIFFields = (clientId) => {
-  return campaignManagementClient.get(`/clients/${clientId}/cifs`, {
+  return unifiedServiceClient.get(`/programmatic/clients/${clientId}/cifs`, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
-}
-
-export const getActiveJobsSuggestions = (params) => {
-  return jobsClient.get("jobs/job-type-ahead", {
-    headers: {
-      AccessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    },
-    params
-  });
 };
 
-export const getInactiveJobsSuggestions = (params) => {
-  return jobsClient.get("inactive/jobs/job-type-ahead", {
+export const getJobNameSuggestions = (params) => {
+  return unifiedServiceClient.get("/programmatic/jobs/job-type-ahead", {
     headers: {
       AccessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
-    params
+    params,
   });
 };
 
 export const getPublisherSuggestions = (params) => {
-  return publisherManagementClient.get("/publishers/typeahead", {
+  return unifiedServiceClient.get("/programmatic/publishers/typeahead", {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
-    params
+    params,
   });
 };
 
@@ -149,7 +149,7 @@ export const getFilters = (params) => {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
-    params
+    params,
   });
 };
 
@@ -174,7 +174,7 @@ export const deleteFilter = ({ filterId, params }) => {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
-    params
+    params,
   });
 };
 
@@ -184,7 +184,7 @@ export const getScheduledReports = (params) => {
       Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
     },
   });
-}
+};
 
 export const scheduleReport = (payload) => {
   return lookerApiClient.post("scheduled_plans", payload, {
@@ -192,7 +192,7 @@ export const scheduleReport = (payload) => {
       Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
     },
   });
-}
+};
 
 export const scheduleReportOnce = (payload) => {
   return lookerApiClient.post("scheduled_plans/run_once", payload, {
@@ -200,7 +200,7 @@ export const scheduleReportOnce = (payload) => {
       Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
     },
   });
-}
+};
 
 export const editScheduledReport = ({ scheduleId, payload }) => {
   return lookerApiClient.patch(`scheduled_plans/${scheduleId}`, payload, {
@@ -208,7 +208,7 @@ export const editScheduledReport = ({ scheduleId, payload }) => {
       Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
     },
   });
-}
+};
 
 export const deleteScheduledReport = (scheduleId) => {
   return lookerApiClient.delete(`scheduled_plans/${scheduleId}`, {
@@ -217,3 +217,27 @@ export const deleteScheduledReport = (scheduleId) => {
     },
   });
 }
+
+export const getLookerQueryMap = () => {
+  return unifiedServiceClient.get("/looker/queries", {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
+export const createLookerQueryMap = (payload) => {
+  return unifiedServiceClient.post("/looker/queries", payload, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    }
+  });
+};
+
+export const deleteLookerQueryMap = (queryId) => {
+  return unifiedServiceClient.delete(`/looker/queries/${queryId}`, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};

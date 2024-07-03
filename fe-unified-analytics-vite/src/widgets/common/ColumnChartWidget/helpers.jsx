@@ -1,0 +1,137 @@
+import React from 'react';
+import { renderToStaticMarkup } from "react-dom/server";
+
+import ChartTooltip from '../../../components/common/ChartTooltip';
+
+import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
+import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
+
+const formatDate = (timestamp) => {
+  const date = new Date(timestamp);
+  const day = date.getUTCDate();
+  const month = date.toLocaleString("default", {
+    month: "short",
+    timeZone: "UTC",
+  });
+  const year = date.getUTCFullYear();
+  return `${day} ${month}, ${year}`;
+};
+
+const parseSeconds = (secondsValue) => {
+  const date = new Date(secondsValue * 1000);
+  const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
+  return `${hours !== "00" ? hours + "h :" : ""}${mins}m : ${seconds}s`
+}
+
+const parseSecondsForLabel = (secondsValue) => {
+  if (secondsValue <= 60) return `${parseInt(secondsValue)}s`
+  return parseSeconds(secondsValue)
+}
+
+export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
+  if (!data?.length || !config || !filter) return null
+
+  const { targetKey: yAxisTargetKey, valueKey: yAxisValueKey, type } = filter
+
+  return {
+    chart: {
+      height: !!uiConfig &&
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+        ? 200
+        : !!uiConfig &&
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.TABLET
+          ? 220
+          : 250,
+      type: "column",
+      panning: true,
+      panKey: "shift",
+      zoomType: "x",
+    },
+    credits: {
+      enabled: false,
+    },
+    title: {
+      text: "",
+    },
+    tooltip: {
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      formatter: function () {
+        const value = (() => {
+          if (type === "time") return parseSeconds(this.y)
+          if (type === "percentage") return `${Number(this.y).toPrecision(2) * 100}%`
+          return formatNumberThousandSeparatedWithoutCurrency(this.y)
+        })()
+
+        return renderToStaticMarkup(
+          <ChartTooltip
+            title={formatDate(this.x)}
+            label={filter?.display}
+            value={value}
+          />
+        );
+      },
+    },
+    xAxis: [
+      {
+        type: "datetime",
+        tickLength: 0.8,
+        labels: {
+          formatter: function () {
+            const d = new Date(this.value);
+            const month = d.toLocaleDateString("en-US", {
+              month: "short",
+              timeZone: "UTC",
+            });
+            return `${d.getUTCDate()} ${month}`;
+          },
+        },
+      },
+    ],
+    yAxis: [
+      {
+        min: 0,
+        title: {
+          enabled: false,
+        },
+        labels: {
+          formatter: function () {
+            if (type === "time") return parseSecondsForLabel(this.value)
+            if (type === "percentage") return `${Number(this.value).toPrecision(2) * 100}%`
+            return this.value
+          }
+        }
+      },
+    ],
+    legend: {
+      enabled: false,
+    },
+    series: [
+      {
+        name: 'Demand',
+        data: data.map(item => ({
+          x: Date.parse(item[config?.xAxisTargetKey]?.[config?.xAxisValueKey]),
+          y: item?.[yAxisTargetKey]?.[yAxisValueKey] || 0,
+          color: "#6E78D9",
+        })),
+      }
+    ],
+    plotOptions: {
+      series: {
+        lineWidth: 1,
+        borderRadiusTopLeft: "5px",
+        borderRadiusTopRight: "5px",
+        states: {
+          inactive: {
+            opacity: 1,
+          },
+        },
+      },
+      column: {
+        maxPointWidth: 20,
+      },
+    },
+  }
+}

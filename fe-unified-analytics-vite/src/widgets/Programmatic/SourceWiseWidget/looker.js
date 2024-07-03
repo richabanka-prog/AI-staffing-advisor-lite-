@@ -4,10 +4,9 @@ import SourceWiseWidget from '.';
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
-import { onViewMore, onViewMoreLink } from '../../../helpers/eventHandler';
+import { onTriggerLocalFilter, onViewMore, onViewMoreLink } from '../../../helpers/eventHandler';
 import { getPixelConfig } from '../../../utils/helpers';
-import { SOURCE_WISE_CONFIG_HOME } from '../../../constants/configs/Programmatic/SourceWise';
-
+import { SOURCE_WISE_CONFIG_HOME } from '../../../configs/Programmatic/SourceWise';
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -74,6 +73,15 @@ looker.plugins.visualizations.add({
     }
     console.log("config in source wise", configs);
 
+    let triggerFilters = null
+    if (!!configs?.timeFilter) {
+      triggerFilters = {
+        timeFilter: queryResponse.applied_filters[configs.timeFilterTargetKey]?.[configs.timeFilterValueKey]
+      };
+    }
+
+    console.log("Trigger filters in compare widget", triggerFilters)
+
     const uiConfig = getPixelConfig(queryResponse);
 
     console.log("uiConfig in source wisen", uiConfig);
@@ -90,7 +98,11 @@ looker.plugins.visualizations.add({
           data={data}
           config={configs}
           uiConfig={uiConfig}
+          triggerFilters={triggerFilters}
           onViewMore={onViewMoreFunc}
+          onTriggerLocalFilter={(option) => {
+            onTriggerLocalFilter.call(this, option)
+          }}
         />
       </div>,
       this._textElement

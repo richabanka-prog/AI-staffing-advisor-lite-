@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 
 export const HorizontalBreakupChartContainer = styled.div`
   position: relative;
@@ -17,7 +17,14 @@ export const LabelContainer = styled.div`
     props.lastItem ? `2px solid ${props.color}` : "none"};
   left: ${(props) => props.left};
   width: ${(props) => props.width};
-  padding: 1rem 0.5rem 1rem 1rem;
+  padding: 1rem;
+
+  ${(props) =>
+    !!props.lastItem &&
+    css`
+      overflow: visible;
+      direction: rtl;
+    `}
 `;
 export const ProgressBarContainer = styled.div`
   position: relative;
@@ -34,7 +41,22 @@ export const Progress = styled.div`
   bottom: 0;
   left: ${(props) => props.left};
   width: ${(props) => props.width};
-  border-radius: 0.3rem;
+  margin-left: ${(props) => `${props.marginLeft}px`};
+
+  ${(props) =>
+    !!props.firstItem &&
+    css`
+      border-top-left-radius: 0.3rem;
+      border-bottom-left-radius: 0.3rem;
+      margin-left: 0;
+    `}
+
+  ${(props) =>
+    !!props.lastItem &&
+    css`
+      border-top-right-radius: 0.3rem;
+      border-bottom-right-radius: 0.3rem;
+    `}
 `;
 export const ValueText = styled.h2`
   color: #3d4759;
@@ -47,6 +69,12 @@ export const Label = styled.p`
   font-weight: 400;
   font-size: 0.9rem;
   text-align: ${(props) => (props.lastItem ? "right" : "left")};
+
+  ${(props) =>
+    !!props.lastItem &&
+    css`
+      width: max-content;
+    `}
 `;
 export const ScaleContainer = styled.div`
   display: flex;
@@ -60,6 +88,7 @@ export const ScaleText = styled.p`
 `;
 
 export const CardContainer = styled.div`
-  display: flex;
-  justify-content: center;
+  position: absolute;
+  bottom: 40px;
+  left: ${props => props.left <= 18 ? `calc(18% - 37px)` : props.left >= 80 ? `calc(80% - 37px)` : `calc(${props.left}% - 37px)`}
 `;

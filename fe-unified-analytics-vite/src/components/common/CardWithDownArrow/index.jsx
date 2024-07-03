@@ -8,7 +8,7 @@ import {
   TooltipArrow,
 } from "./styles";
 
-const CardWithDownArrow = ({ data, ...props }) => {
+const CardWithDownArrow = ({ data, textColor, ...props }) => {
   const [cardWidth, setCardWidth] = useState(0);
   const myElementRef = useRef(null);
 
@@ -28,10 +28,12 @@ const CardWithDownArrow = ({ data, ...props }) => {
       width={data.width}
     >
       <CardContent>
-        <Score color={data.color}>{!!data && data.value}</Score>
+        <Score color={!!textColor ? textColor : data.color}>
+          {!!data && data.value}
+        </Score>
         <Label>{!!data && data.label}</Label>
       </CardContent>
-      <TooltipArrow />
+      <TooltipArrow value={parseInt(data.value)} />
     </CardWithDownArrowContainer>
   );
 };

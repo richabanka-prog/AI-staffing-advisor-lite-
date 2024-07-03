@@ -15,30 +15,28 @@ import {
 
 import Icon from "../common/Icon";
 import Loader from "../common/Loader";
-
+import BottomModal from "../common/BottomModal";
 import FilterWidget from "../../widgets/Programmatic/FilterWidget";
 import JobCompare from "../JobCompare";
 
 import {
+  AMAZON_DEMO_AGENCY_ID,
   LOOKER_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../constants/AppConstants";
-import { HIRING_FUNNEL_CONFIG_HOME } from "../../constants/configs/Programmatic/HiringFunnel";
 
 import { parseFilterExpressions } from "../../utils/helpers";
 import {
   buildFilterDataPayload,
-  getLookerFilteWithoutDashboardId,
+  getLookerFilterWithoutDashboardId,
 } from "./helpers";
-import BottomModal from "../common/BottomModal";
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { useFetchFilterDataViewMore } from "../../api/common";
+import { LOOKER_URL } from "../../constants/Environment";
 
 const ViewMore = ({
-  // dashboards,
   dbDetails,
-  // lookerFilter,
   advancedFilters,
   advancedFilterOptions,
   isFullPage = false,
@@ -61,12 +59,15 @@ const ViewMore = ({
   const [filterData, setFilterData] = useState(null);
   const [jobCompareLinkModalOpen, setJobCompareLinkModalOpen] = useState(false);
   const [modalData, setModalData] = useState(null);
-  const [isFilterDataLoading, toggleFilterDataLoading] = useState(false);
   const [isDropdownModalOpen, setIsDropdownModalOpen] = useState(false);
 
   const {
     data: { data: filterDataRes = [] } = {},
-  } = useFetchFilterDataViewMore(buildFilterDataPayload({ dbDetails, globalFilters }), buildFilterDataPayload({ dbDetails, globalFilters })?.filters)
+    isLoading: isFilterDataLoading
+  } = useFetchFilterDataViewMore(
+    buildFilterDataPayload({ dbDetails, globalFilters }),
+    { dbDetails, globalFilters },
+  )
 
   useEffect(() => {
     if (!!filterDataRes && Array.isArray(filterDataRes)) {
@@ -99,14 +100,6 @@ const ViewMore = ({
   }, [dbDetails]);
 
   useEffect(() => {
-
-
-    // if (!!globalFilters && !filterData) {
-    //   fetchAndSaveFilterData();
-    // }
-  }, [dbDetails?.filterConfigKey, globalFilters]);
-
-  useEffect(() => {
     console.log(
       "setting id for view more",
       dashboards?.[dbDetails?.dashboardKey]?.id,
@@ -129,16 +122,14 @@ const ViewMore = ({
         {}
       );
       const initFilters = {
-        ...getLookerFilteWithoutDashboardId(globalFilters),
+        ...getLookerFilterWithoutDashboardId(globalFilters),
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: viewMoreDbId,
         ...combined,
         pixelConfig: JSON.stringify({
           width: window.innerWidth,
         }),
       };
-      let lookerUrl = window.__RUNTIME_CONFIG__
-        ? window.__RUNTIME_CONFIG__.LOOKER_URL
-        : "";
+      let lookerUrl = LOOKER_URL || "";
       lookerUrl = lookerUrl.startsWith("https")
         ? lookerUrl
         : `https://${lookerUrl}`;
@@ -152,7 +143,7 @@ const ViewMore = ({
       LookerEmbedSDK.createDashboardWithId(viewMoreDbId)
         .appendTo(document.getElementById("view-more-db"))
         .withClassName("view-more-db-iframe")
-        .withFilters(getLookerFilteWithoutDashboardId(initFilters))
+        .withFilters(getLookerFilterWithoutDashboardId(initFilters))
         .on("dashboard:run:start", () => {
           console.log("Dashboard run started");
         })
@@ -194,6 +185,7 @@ const ViewMore = ({
           pixelConfig: JSON.stringify({
             width: window.innerWidth,
           }),
+          renameTo: globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : ""
         });
         dashboard.updateFilters({
           ...lookerFilters,
@@ -201,6 +193,7 @@ const ViewMore = ({
           pixelConfig: JSON.stringify({
             width: window.innerWidth,
           }),
+          renameTo: globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : ""
         });
         dashboard.run();
       }
@@ -229,7 +222,6 @@ const ViewMore = ({
     };
   }, []);
 
-  if (!viewMoreDbId) return null;
 
   const onFilterChange = (filters) => {
     setLookerFilters((lf) => ({
@@ -256,6 +248,8 @@ const ViewMore = ({
   const handleBottomModalClose = () => {
     setIsDropdownModalOpen(false);
   };
+
+  if (!viewMoreDbId) return null;
 
   return (
     <ViewMoreContainer isFullPage={isFullPage}>

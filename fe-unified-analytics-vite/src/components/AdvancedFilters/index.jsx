@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { useShallow } from "zustand/react/shallow";
 
 import {
   AdvancedFilterContainer,
@@ -22,6 +23,8 @@ import { getSuggestions, buildParams, isJobFilter, buildJobFilterPayload } from 
 import { useFetchPublishers } from '../../api/publishers';
 import { useFetchJobsSuggestions } from '../../api/jobs';
 import Mixpanel from '../../services/MixPanel';
+import { getScreenName } from '../../utils/helpers';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 
 const EXTENDED_FILTERS = [
   { title: "is" },
@@ -47,14 +50,21 @@ const MULTISELECT_FILTERS = [
 
 const AdvancedFilters = ({
   filters,
-  hierarchyData,
   className,
   disabled,
   value,
   onChange,
-  AnalyticsContainerRef
 }) => {
   let [searchParams] = useSearchParams();
+
+  const { hierarchy } = useGlobalDataStore(useShallow((state) => ({
+    hierarchy: state.hierarchy,
+  })))
+
+  const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
+    currentProduct: state.currentProduct,
+  })))
+
   const [isFilterSelectionOpen, toggleFilterSelection] = useState(false)
   const [isExtendedFiltersOpen, toggleExtendedFilters] = useState(false)
   const [currentFilter, setCurrentFilter] = useState(null)
@@ -75,16 +85,12 @@ const AdvancedFilters = ({
     buildParams(searchParams)
   );
 
-  const [
-    { data: { data: { data: activeSuggestions = [] } = {} } = {}, isLoading: activeSuggestionsLoading },
-    { data: { data: { data: inactiveSuggestions = [] } = {} } = {}, isLoading: inactiveSuggestionsLoading },
-  ] = useFetchJobsSuggestions(
+  const {
+    data: { data: { data: jobSuggestions = [] } = {} } = {},
+    isLoading: isJobSuggestionsLoading
+  } = useFetchJobsSuggestions(
     buildJobFilterPayload(searchParams, currentFilter, jobSearchText)
   );
-
-  const jobSuggestions = useMemo(() => {
-    return Array.from(new Set([...activeSuggestions, ...inactiveSuggestions]))
-  }, [activeSuggestions, inactiveSuggestions])
 
   const handleFilterSelection = (option) => {
     setCurrentFilter(option)
@@ -101,13 +107,13 @@ const AdvancedFilters = ({
       onChange(filterValue)
       Mixpanel.trackEvent("Filter Applied", {
         Filters: filterValue,
-        'Screen Name': window.location.pathname.includes("reports") ? 'Reports' : 'Analytics'
+        'Screen name': getScreenName()
       });
     } else {
       onChange([...selectedFilters, payload])
       Mixpanel.trackEvent("Filter Applied", {
         Filters: [...selectedFilters, payload],
-        'Screen Name': window.location.pathname.includes("reports") ? 'Reports' : 'Analytics'
+        'Screen name': getScreenName()
       });
     }
     toggleExtendedFilters(false)
@@ -195,8 +201,9 @@ const AdvancedFilters = ({
           filters,
           currentFilter,
           search,
-          hierarchyData,
-          publishers
+          hierarchyData: hierarchy,
+          publishers,
+          product: currentProduct
         });
         setSuggestions(suggestionsFromApi)
       } catch (error) {
@@ -209,7 +216,7 @@ const AdvancedFilters = ({
     } else {
       setSuggestions([])
     }
-  }, [searchText])
+  }, [searchText, hierarchy, searchParams, filters, currentFilter, currentProduct]);
 
   const filterOptions = filters?.filter(
     (item) => !!item.enabled
@@ -248,12 +255,12 @@ const AdvancedFilters = ({
                   toggleFilterSelection(true)
                   setClickedLabelIndex(selectedFilters.length)
                   setClickedLabel(null);
-                  Mixpanel.trackEvent("More Filters Clicked", {
-                    'Screen Name': window.location.pathname.includes("reports") ? 'Reports' : 'Analytics'
+                  Mixpanel.trackEvent(`${filtersToDisplay?.length >= 1 ? "More" : "Add"} Filters Clicked`, {
+                    'Screen name': getScreenName()
                   })
                 }
               }}>
-              + More filters
+              + {filtersToDisplay?.length >= 1 ? "More" : "Add"} filters
             </MoreFilter>
           )
         }
@@ -283,7 +290,7 @@ const AdvancedFilters = ({
                 selected={clickedLabel}
                 suggestionsEnabled={currentFilter?.suggestionsEnabled}
                 className="ExtendedFilter"
-                isLoading={activeSuggestionsLoading || inactiveSuggestionsLoading}
+                isLoading={isJobSuggestionsLoading}
                 onClose={() => {
                   toggleExtendedFilters(false)
                 }}

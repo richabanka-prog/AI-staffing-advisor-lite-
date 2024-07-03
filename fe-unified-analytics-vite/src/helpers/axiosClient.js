@@ -2,23 +2,28 @@ import axios from "axios";
 
 import {
   cleanupAllCookies,
+  logoutAndInvalidate,
   logoutFromUAApp,
   refreshAndRefetchAccessToken,
 } from "./authHelper";
 import { getItemFromLocalStorage, setItemInLocalStorage } from "./commonHelper";
 import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY, REFRESH_TOKEN_LS_KEY } from "../constants/AppConstants";
+import { LOOKER_URL as LOOKER_URL_ENV } from "../constants/Environment";
 
-let LOOKER_URL = window.__RUNTIME_CONFIG__
-  ? window.__RUNTIME_CONFIG__.LOOKER_URL
-  : "https://looker.analytics.joveo.com";
-LOOKER_URL = LOOKER_URL.startsWith("https")
-  ? LOOKER_URL
-  : `https://${LOOKER_URL}`;
+let LOOKER_URL = LOOKER_URL_ENV || "";
+LOOKER_URL = LOOKER_URL.startsWith("https") ? LOOKER_URL : `https://${LOOKER_URL}`;
 
 export const userClient = axios.create({
   baseURL: "/user/v1",
   headers: {
     refreshToken: getItemFromLocalStorage(REFRESH_TOKEN_LS_KEY),
+  },
+});
+
+export const unifiedServiceClient = axios.create({
+  baseURL: "/unified-service/v1",
+  headers: {
+    accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
   },
 });
 
@@ -72,13 +77,27 @@ userClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status) {
-      // logoutAndInvalidate();
+      logoutAndInvalidate();
     }
     return Promise.reject(error);
   }
 );
 
 unifiedAnalyticsClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response && error.response.status === 401) {
+      refreshAndRefetchAccessToken();
+    }
+    if (error.response && error.response.status === 413) {
+      cleanupAllCookies()
+      logoutFromUAApp()
+    }
+    return Promise.reject(error);
+  }
+);
+
+unifiedServiceClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {

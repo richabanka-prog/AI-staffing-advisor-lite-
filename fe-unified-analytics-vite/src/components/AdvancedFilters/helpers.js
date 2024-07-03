@@ -40,6 +40,7 @@ export const getSuggestionsFromHierarchy = (hierarchy, filters, search, type = "
 }
 
 export const isJobFilter = (currentFilter) => {
+  if (!currentFilter) return false
   if (HIERARCHY_FIELDS.includes(currentFilter.name)) return false
   if (currentFilter.name.toLocaleLowerCase() === "publisher name") return false
   if (currentFilter.name === "Device Type") return false
@@ -51,11 +52,13 @@ export async function getSuggestions({
   currentFilter,
   search,
   hierarchyData,
-  publishers
+  publishers,
+  product
 }) {
+  const hierarchy = hierarchyData[product.productKey]
   const params = Object.fromEntries([...searchParams]);
   if (HIERARCHY_FIELDS.includes(currentFilter.name)) {
-    const sugs = getSuggestionsFromHierarchy(hierarchyData, params, search, currentFilter.name.toLocaleLowerCase())
+    const sugs = getSuggestionsFromHierarchy(hierarchy, params, search, currentFilter.name.toLocaleLowerCase())
     return sugs.map(item => item.name)
   } else if (currentFilter.name.toLocaleLowerCase() === "publisher name") {
     return publishers.filter(item => item.toLocaleLowerCase().includes(search.toLocaleLowerCase()))

@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo, useRef } from 'react';
+import { useShallow } from "zustand/react/shallow"
 
 import {
   NavbarFilterDropdownContainer,
@@ -11,7 +12,8 @@ import {
   ViewSelectionContainer,
   TabsContainer,
   SearchHeaderContainer,
-  SearchBoxContainer
+  SearchBoxContainer,
+  EmptyContainer
 } from "./styles";
 
 import Button from '../../common/Button';
@@ -19,12 +21,16 @@ import ViewSelection from '../ViewSelection';
 import FilterSelection from '../FilterSelection';
 import SearchBox from '../../common/SearchBox';
 import Icon from '../../common/Icon';
-import Tab from '../../common/Tab';
+import Tab from '../../common/RouterTab';
 import Title from '../../common/Title';
+import Loader from '../../common/Loader';
+import EmptyText from '../../common/EmptyText';
 
 import { REPORTS_TABS } from '../../../constants/ReportsConstants';
-import { DROPDOWN_ENTITY } from '../helper';
+import { DROPDOWN_ENTITY } from '../helpers';
 import useOnClickOutside from '../../../utils/useOnClickOutside';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS, PRODUCTS_MAP, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from '../../../constants/AppConstants';
 
 const VIEW_TYPES = [
   { name: "All" },
@@ -38,9 +44,7 @@ const VIEW_TABS = [
 
 const NavbarFilterDropdown = ({
   metadata,
-  views = [],
   searchResults = [],
-  hierarchyData,
   loadingStates,
   searchValue,
   onSearchTextChange,
@@ -49,6 +53,15 @@ const NavbarFilterDropdown = ({
   onClose,
   onSubmit
 }) => {
+  const { views } = useGlobalDataStore(useShallow((state) => ({
+    views: state.views,
+  })))
+
+  const { currentProduct, globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
+    currentProduct: state.currentProduct,
+    globalFilters: state.globalFilters,
+  })))
+
   const [selectedViewType, setSelectedViewType] = useState("")
   const [selectedTab, setSelectedTab] = useState("")
   const [isSearching, toggleSearching] = useState(false)
@@ -58,13 +71,13 @@ const NavbarFilterDropdown = ({
   const searchBarRef = useRef(null)
 
   const filteredViews = useMemo(() => {
-    if (!views?.length) return []
+    if (!views?.length || !globalFilters[LOOKER_FILTER_KEYS.DASHBOARD_ID]) return []
     const reports = REPORTS_TABS.map(item => item.title)
-    const analyticsViews = views.filter(item => !reports.includes(item.dashboardId))
+    const analyticsViews = views.filter(item => item.dashboardId === globalFilters[LOOKER_FILTER_KEYS.DASHBOARD_ID])
     const reportsViews = views.filter(item => reports.includes(item.dashboardId))
     const viewsToReturn = selectedTab === VIEW_TABS[0].name ? analyticsViews : reportsViews
-    return viewsToReturn
-  }, [views, selectedTab])
+    return viewsToReturn.map(item => ({ ...item, product: currentProduct }))
+  }, [views, selectedTab, globalFilters, currentProduct])
 
   useEffect(() => {
     setSelectedViewType(view => !view ? VIEW_TYPES[0].name : view)
@@ -86,8 +99,18 @@ const NavbarFilterDropdown = ({
     onClose()
   });
 
+  const dropdownType = (() => {
+    switch (currentProduct?.productKey) {
+      case PROGRAMMATIC_IDENTIFIERS.productKey: return "large"
+      case CAREER_SITE_IDENTIFIERS.productKey: return "medium"
+      case CRM_IDENTIFIERS.productKey: return "small"
+      case UNIFIED_VIEW_IDENTIFIERS.productKey: return "medium"
+      default: return "large"
+    }
+  })()
+
   return (
-    <NavbarFilterDropdownContainer ref={navbarRef}>
+    <NavbarFilterDropdownContainer ref={navbarRef} type={dropdownType}>
       <Header isSearching={isSearching}>
         {
           (!isSearching && !isInTransiton) && (
@@ -132,21 +155,20 @@ const NavbarFilterDropdown = ({
       </Header>
       <ContentContainer>
         {
-          !!searchResults?.length && (
+          (!!searchResults?.length && !!searchValue && !loadingStates?.get) && (
             <ViewSelection
               views={searchResults}
-              hierarchyData={hierarchyData}
               loadingStates={loadingStates}
               onOptionChange={onFilterChange}
             />
           )
         }
         {
-          (!searchResults?.length && selectedViewType === VIEW_TYPES[0].name) && (
+          (!searchResults?.length && !searchValue && selectedViewType === VIEW_TYPES[0].name) && (
             <FilterContentContainer>
               <FiltersContainer>
                 {
-                  metadata?.map(item => (
+                  metadata?.map((item, index) => (
                     <FilterSelection
                       key={item.title}
                       title={item.title}
@@ -154,7 +176,7 @@ const NavbarFilterDropdown = ({
                       options={item.options}
                       selected={item.selected}
                       currentLevel={currentLevel}
-                      expandable={item.title !== DROPDOWN_ENTITY.JOB_GROUP}
+                      expandable={index !== (metadata.length - 1)}
                       onSelect={item.onSelect}
                     />
                   ))
@@ -168,24 +190,41 @@ const NavbarFilterDropdown = ({
           )
         }
         {
-          (!searchResults?.length && selectedViewType === VIEW_TYPES[1].name) && (
+          (!searchResults?.length && !searchValue && selectedViewType === VIEW_TYPES[1].name) && (
             <ViewSelectionContainer>
-              <TabsContainer>
-                <Tab
-                  options={VIEW_TABS}
-                  displayKey="name"
-                  selected={selectedTab}
-                  link={false}
-                  onTabChange={setSelectedTab}
-                />
-              </TabsContainer>
+              {
+                currentProduct?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey && (
+                  <TabsContainer>
+                    <Tab
+                      options={VIEW_TABS}
+                      displayKey="name"
+                      selected={selectedTab}
+                      link={false}
+                      onTabChange={setSelectedTab}
+                    />
+                  </TabsContainer>
+                )
+              }
               <ViewSelection
                 views={filteredViews}
-                hierarchyData={hierarchyData}
                 loadingStates={loadingStates}
                 onOptionChange={onFilterChange}
               />
             </ViewSelectionContainer>
+          )
+        }
+        {
+          (!!loadingStates?.get && !!searchValue) && (
+            <EmptyContainer>
+              <Loader />
+            </EmptyContainer>
+          )
+        }
+        {
+          (!!searchValue && !searchResults?.length && !loadingStates?.get) && (
+            <EmptyContainer>
+              <EmptyText text="No results found" />
+            </EmptyContainer>
           )
         }
       </ContentContainer>

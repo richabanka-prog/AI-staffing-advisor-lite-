@@ -1,4 +1,9 @@
-export const LOCATION_ID = "talent_neuron_compensation.location_id";
-export const LOCATION_LABEL = "talent_neuron_compensation.location_label";
-export const CATEGORY_ID = "talent_neuron_id_soc_code_mapping.id";
-export const CATEGORY_LABEL = "talent_neuron_id_soc_code_mapping.label";
+export const CATEGORY_ID = "category_mapping.talent_profile_id";
+export const CATEGORY_LABEL = "category_mapping.talent_profile_label";
+export const LOCATION_ID = "location_mapping.location_id";
+export const LOCATION_LABEL = "location_mapping.location_label";
+
+export const SEARCH_PARAMS_KEYS = {
+  CATEGORY_ID: "categoryId",
+  LOCATION_ID: "locationId",
+};

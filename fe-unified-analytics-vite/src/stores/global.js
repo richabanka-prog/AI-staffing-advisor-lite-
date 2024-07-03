@@ -7,25 +7,31 @@ import {
 } from '../constants/AppConstants'
 
 export const useGlobalDataStore = create((set) => ({
+  products: [],
   embedUrl: "",
   dashboards: null,
   additionalDashboards: [],
-  hierarchy: [],
+  hierarchy: null,
+  views: [],
   timezone: "",
   username: "",
   publisherFilter: false,
   primaryCurrency: "usd",
   exchangeVisibility: EXCHANGE_VISIBILITY.NA,
+  showMarketInsights: false,
 
+  setProducts: (products) => set({ products }),
   setEmbedUrl: (embedUrl) => set({ embedUrl }),
   setDashboards: (dashboards) => set({ dashboards }),
   setAdditionalDashboards: (additionalDashboards) => set({ additionalDashboards }),
   setHierarchy: (hierarchy) => set({ hierarchy }),
+  setViews: (views) => set({ views }),
   setTimezone: (timezone) => set({ timezone }),
   setUsername: (username) => set({ username }),
   setPublisherFilter: (publisherFilter) => set({ publisherFilter }),
   setPrimaryCurrency: (primaryCurrency) => set({ primaryCurrency }),
   setExchangeVisibility: (exchangeVisibility) => set({ exchangeVisibility }),
+  setShowMarketInsights: (showMarketInsights) => set({ showMarketInsights }),
 }))
 
 
@@ -33,6 +39,7 @@ export const useGlobalFiltersStore = create((set) => ({
   globalFilters: {
     ...LOOKER_FILTER_INITIAL_VALUES
   },
+  currentProduct: null,
 
   setGlobalFilters: (searchParams) => {
     const filters = Object.fromEntries([...searchParams])
@@ -40,6 +47,7 @@ export const useGlobalFiltersStore = create((set) => ({
       filters[filter] = decodeURIComponent(filters[filter])
     }
     filters["theme"] = filters[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] === "true" ? "custom_dashboard_theme" : ""
-    set((state) => ({ globalFilters: { ...state.globalFilters, ...filters } }))
-  }
+    set((state) => ({ globalFilters: { ...LOOKER_FILTER_INITIAL_VALUES, ...filters } }))
+  },
+  setCurrentProduct: (currentProduct) => set({ currentProduct })
 }))

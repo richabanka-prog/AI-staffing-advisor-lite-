@@ -13,19 +13,21 @@ import ScheduleReportForm from "./ScheduleReportForm"
 import { alert } from "../common/Toast"
 
 import { DEVICE_SIZES_PX, LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY } from '../../constants/AppConstants';
-import { searchHierarchyData } from '../../utils/helpers';
-import { useFetchSchedules, useScheduleReport } from '../../api/schedules';
+import { getScreenName } from '../../utils/helpers';
+import { useCreateLookerQueryMap, useEditScheduleReport, useFetchSchedules, useScheduleReport } from '../../api/schedules';
 import { getItemFromLocalStorage } from '../../helpers/commonHelper';
 import { useCreateReportQuery } from '../../api/reports';
 import { buildPayloadForDownload } from '../../pages/Reports/apiHelpers';
-import { useGlobalDataStore } from '../../stores/global';
+import { getStateFromCronExpression } from './ScheduleReportForm/helpers';
+import Mixpanel from '../../services/MixPanel';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
+import { searchHierarchyData } from '../../utils/searchHelpers';
 
 const ScheduleReport = ({
   type,
   mode,
   schedule,
-  // hierarchyData,
-  lookerFilters,
+  filters,
   columnSelections,
   selectedTab,
   advancedFilters,
@@ -38,27 +40,41 @@ const ScheduleReport = ({
     hierarchy: state.hierarchy,
   })))
 
+  const { globalFilters, currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters,
+    currentProduct: state.currentProduct,
+  })))
+
   const [isScheduleModalOpen, toggleScheduleModal] = useState(false)
 
   const { mutateAsync: createQuery, isLoading: isCreateQueryLoading } = useCreateReportQuery();
   const { mutateAsync: scheduleReport, isLoading: isScheduleLoading } = useScheduleReport();
+  const { mutateAsync: editSchedule, isLoading: isEditScheduleLoading } = useEditScheduleReport()
+  const { mutateAsync: createLookerQueryMap, isLoading: isLookerQueryMapLoading } = useCreateLookerQueryMap()
 
   const {
     data: { data: schedules = [] } = {},
   } = useFetchSchedules({ user_id: getItemFromLocalStorage(LOOKER_USER_ID_KEY) })
 
-  const handleScheduleForReports = async (payload) => {
+  const handleScheduleCreateForReports = async (payload) => {
     try {
       if (!!payload) {
         let { once, filters_string, ...body } = payload
-        const downloadPayload = buildPayloadForDownload(lookerFilters, columnSelections, selectedTab, advancedFilterOptions)
+        const downloadPayload = buildPayloadForDownload(filters, columnSelections, selectedTab, advancedFilterOptions)
         const queryRes = await createQuery(downloadPayload)
         if (!!queryRes?.data) {
-          body = { ...body, query_id: queryRes?.data?.id }
+          const { id: queryId, slug: querySlug } = queryRes.data
+          await createLookerQueryMap({
+            queryId, querySlug
+          })
+          body = { ...body, query_id: queryId }
           await scheduleReport({ payload: body, type: once ? "once" : "" })
         }
         alert("Report scheduled successfully")
         toggleScheduleModal(false)
+        Mixpanel.trackEvent("Report Scheduled", {
+          Frequency: getStateFromCronExpression(body.cron)?.recurrence?.name,
+        });
       }
     } catch (e) {
       console.log("Error when scheduling", e)
@@ -66,7 +82,7 @@ const ScheduleReport = ({
     }
   }
 
-  const handleScheduleForDb = async (payload) => {
+  const handleScheduleCreateForDb = async (payload) => {
     try {
       if (!!payload) {
         let { once, ...body } = payload;
@@ -77,6 +93,9 @@ const ScheduleReport = ({
         await scheduleReport({ payload: body, type: once ? "once" : "" });
         alert("Report scheduled successfully");
         toggleScheduleModal(false);
+        Mixpanel.trackEvent("Report Scheduled", {
+          Frequency: getStateFromCronExpression(body.cron)?.recurrence?.name,
+        });
       }
     } catch (e) {
       console.log("Error when scheduling", e);
@@ -84,11 +103,30 @@ const ScheduleReport = ({
     }
   };
 
-  const handleSchedule = (payload) => {
+  const handleScheduleUpdate = async (payload) => {
+    try {
+      if (!!payload) {
+        let { once, ...body } = payload;
+        await editSchedule({ payload: body, scheduleId: schedule.id });
+        alert("Schedule updated successfully");
+        toggleScheduleModal(false);
+        onClose()
+      }
+    } catch (e) {
+      console.log("Error when scheduling", e);
+      alert("Schedule update failed", "error");
+    }
+  }
+
+  const handleScheduleSubmit = (payload) => {
+    if (!!schedule && mode === "edit") {
+      handleScheduleUpdate(payload)
+      return
+    }
     if (type === "dashboard") {
-      handleScheduleForDb(payload)
+      handleScheduleCreateForDb(payload)
     } else if (type === "reports") {
-      handleScheduleForReports(payload)
+      handleScheduleCreateForReports(payload)
     }
   }
 
@@ -101,7 +139,7 @@ const ScheduleReport = ({
     return schedules?.some(item => item.name === name)
   }
 
-  const selection = searchHierarchyData(hierarchy, Object.fromEntries([...searchParams]))
+  const selection = searchHierarchyData(hierarchy, globalFilters, currentProduct)
 
   const isMobile = window.innerWidth <= DEVICE_SIZES_PX.MOBILE
 
@@ -116,27 +154,25 @@ const ScheduleReport = ({
           isMobile ? <BottomModal isOpen onClose={handleClose} style={{ height: "auto" }}>
             <ScheduleReportForm
               type={type}
-              selection={selection}
               schedule={schedule}
               checkUniqueness={checkScheduleUniqueness}
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
-              isLoading={isScheduleLoading || isCreateQueryLoading}
+              isLoading={isScheduleLoading || isCreateQueryLoading || isEditScheduleLoading || isLookerQueryMapLoading}
               onClose={handleClose}
-              onSubmit={handleSchedule}
+              onSubmit={handleScheduleSubmit}
             />
           </BottomModal> :
             <Modal position="center" className="SaveFilterModal" onClose={handleClose}>
               <ScheduleReportForm
                 type={type}
-                selection={selection}
                 schedule={schedule}
                 checkUniqueness={checkScheduleUniqueness}
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
-                isLoading={isScheduleLoading || isCreateQueryLoading}
+                isLoading={isScheduleLoading || isCreateQueryLoading || isEditScheduleLoading || isLookerQueryMapLoading}
                 onClose={handleClose}
-                onSubmit={handleSchedule}
+                onSubmit={handleScheduleSubmit}
               />
             </Modal>
         )
@@ -151,7 +187,10 @@ const ScheduleReport = ({
         type="submit"
         className="Schedule__button"
         onClick={() => {
-          toggleScheduleModal(true)
+          toggleScheduleModal(true);
+          Mixpanel.trackEvent("Schedule Report Option Clicked", {
+            "Screen name": getScreenName()
+          });
         }}
       />
       {
@@ -167,7 +206,7 @@ const ScheduleReport = ({
               onClose={() => {
                 toggleScheduleModal(false)
               }}
-              onSubmit={handleSchedule}
+              onSubmit={handleScheduleSubmit}
             />
           </BottomModal> :
             <Modal position="center" className="SaveFilterModal" onClose={() => toggleScheduleModal(false)}>
@@ -181,7 +220,7 @@ const ScheduleReport = ({
                 onClose={() => {
                   toggleScheduleModal(false)
                 }}
-                onSubmit={handleSchedule}
+                onSubmit={handleScheduleSubmit}
               />
             </Modal>
         )

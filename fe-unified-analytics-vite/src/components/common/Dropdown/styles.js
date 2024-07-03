@@ -35,6 +35,7 @@ export const OptionsContainer = styled.div`
   overflow-y: scroll;
   max-height: 35vh;
   z-index: 2;
+  width: 100%;
 `;
 export const Option = styled.div`
   padding: 0.7rem;
@@ -42,7 +43,6 @@ export const Option = styled.div`
   font-size: 0.9rem;
   color: #374151;
   cursor: pointer;
-  min-width: 16rem;
   width: auto;
   /* word-break: break-all; */
 

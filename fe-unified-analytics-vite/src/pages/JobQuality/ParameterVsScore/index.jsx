@@ -9,7 +9,7 @@ import {
   EmptyContainer
 } from "./styles"
 
-import ScoreIndicatorBar from '../ScoreIndicatorBar';
+import ScoreIndicatorBar from '../ScoreIndicatorBar/index.jsx';
 import Tooltip from '../../../components/common/Tooltip';
 import EmptyText from '../../../components/common/EmptyText';
 import Loader from '../../../components/common/Loader';

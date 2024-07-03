@@ -3,10 +3,8 @@ import * as XLSX from 'xlsx';
 import {
   EXCHANGE_VISIBILITY_VALUES,
   LOOKER_FILTER_KEYS,
-  UNIFIED_ANALYTICS_ORIGIN,
 } from "../../constants/AppConstants";
 import {
-  UNIFIED_ANALYTICS_REPORT_MODEL,
   REPORTS_CONFIG_MAP,
   CAMPAIGN_REPORT_TITLE,
 } from "../../constants/ReportsConstants"
@@ -16,13 +14,6 @@ const APPLY_CUSTOM_FIELD_LABEL = "Click to apply"
 const HIRE_CUSTOM_FIELD_LABEL = "Apply to hire"
 
 const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
-
-export const getModel = () => {
-  const model =
-    UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
-    UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.STAGING];
-  return model;
-};
 
 export const parseMetrics = (metrics, key, typeKey, type = CAMPAIGN_REPORT_TITLE) => {
   const METRIC_GROUP = REPORTS_CONFIG_MAP[type].METRICS

@@ -32,6 +32,7 @@ export const Text = styled.span`
   font-size: 0.9rem;
   font-weight: 400;
   color: #6B7280;
+  text-align: center;
 `
 export const DownloadReport = styled.button`
   background-color: #283593;

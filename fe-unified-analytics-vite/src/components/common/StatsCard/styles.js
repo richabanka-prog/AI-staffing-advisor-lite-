@@ -1,44 +1,59 @@
 import styled from "styled-components";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const StatsCardContainer = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 1rem;
   align-self: flex-start;
-`
+`;
 export const StatsContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-`
+  gap: 0.3rem;
+`;
 export const Title = styled.h4`
   color: #374151;
   font-size: 0.9rem;
   font-weight: 500;
-`
+  width: ${(props) =>
+    !!props.screenWidth && props.screenWidth < DEVICE_SIZES_PX.MOBILE
+      ? "max-content"
+      : "auto"};
+`;
 export const ValueLabelContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
-`
+`;
 export const LabelContainer = styled.div`
   display: flex;
-  background-color: #E8EAF6;
+  background-color: #e8eaf6;
   padding: 0.4rem 0.8rem;
   border-radius: 0.8rem;
-`
+`;
 export const LabelText = styled.div`
-  color: #303F9F;
+  color: #303f9f;
   font-size: 0.7rem;
   font-weight: 600;
-`
+`;
 export const Value = styled.h2`
-  color: #252F3F;
+  color: #252f3f;
   font-size: 1.1rem;
   font-weight: 600;
-`
-export const Explanation = styled.h4`
-  color: #6B7280;
+  width: ${(props) =>
+    !!props.screenWidth && props.screenWidth < DEVICE_SIZES_PX.MOBILE
+      ? "max-content"
+      : "auto"};
+`;
+export const Description = styled.h4`
+  color: #6b7280;
   font-size: 0.8rem;
   font-weight: 400;
-`
+  display: flex;
+  align-items: center;
+  width: ${(props) =>
+    !!props.screenWidth && props.screenWidth < DEVICE_SIZES_PX.MOBILE
+      ? "max-content"
+      : "auto"};
+`;

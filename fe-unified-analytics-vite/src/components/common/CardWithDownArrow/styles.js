@@ -1,10 +1,11 @@
 import styled from "styled-components";
 
 export const CardWithDownArrowContainer = styled.div`
-  height: 150px;
+  height: 110px;
+  width: 100px;
   position: relative;
   background: white;
-  box-shadow: 0px 5px 15px 0px rgba(0, 0, 0, 0.3);
+  box-shadow: 0px 2px 12px 0px rgba(0, 0, 0, 0.2);
   padding: 1rem;
   border: 1px solid #e2e8f0;
   border-radius: 0.25rem;
@@ -17,8 +18,8 @@ export const TooltipArrow = styled.div`
   height: 25px;
   position: absolute;
   top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
+  left: ${props => props.value < 18 ? `calc(${props.value}% - 12px)` : props.value > 82 ? `calc(50% - 12px + ${props.value - 82}%)` : "50%"};
+  transform: ${props => (props.value < 18 || props.value > 82) ? "none" : "translateX(-50%)"};
   overflow: hidden;
 
   &::after {
@@ -30,7 +31,7 @@ export const TooltipArrow = styled.div`
     transform: translateX(-50%) translateY(-50%) rotate(45deg);
     top: 0;
     left: 50%;
-    box-shadow: 1px 1px 20px 0px rgba(0, 0, 0, 0.6);
+    box-shadow: 1px 1px 12px 0px rgba(0, 0, 0, 0.2);
   }
 `;
 

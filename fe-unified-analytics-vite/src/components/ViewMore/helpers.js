@@ -1,9 +1,8 @@
-import { DATE_OPTIONS, LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_ORIGIN } from "../../constants/AppConstants";
-import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../../constants/ReportsConstants";
-import { HIRING_FUNNEL_CONFIG_HOME } from "../../constants/configs/Programmatic/HiringFunnel";
+import { AMAZON_DEMO_AGENCY_ID, DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { HIRING_FUNNEL_CONFIG_HOME } from "../../configs/Programmatic/HiringFunnel";
 import { getModel } from "../../utils/helpers";
 
-export const getLookerFilteWithoutDashboardId = (lookerFilter) => {
+export const getLookerFilterWithoutDashboardId = (lookerFilter) => {
   if (!lookerFilter) return {};
   const lookerFilterCopy = { ...lookerFilter };
   delete lookerFilterCopy[LOOKER_FILTER_KEYS.DASHBOARD_ID];
@@ -65,6 +64,7 @@ export const buildFilterDataPayload = ({
     filters: {
       ...getLookFilters(globalFilters),
       "filter_data.view_more_filter": dbDetails?.filterConfigKey,
+      "filter_data.rename_to": globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : "",
     },
     sorts,
     limit: "100",

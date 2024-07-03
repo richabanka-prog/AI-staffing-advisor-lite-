@@ -23,9 +23,12 @@ const HorizontalBreakupChart = ({
   scale = [],
   showCard = false,
   horizontalBreakupChartContainerStyle = {},
+  textColors = null,
 }) => {
   const data = parseData(breakup, scale, colors);
   const scales = parseScale(scale, colors);
+
+  const cardData = data?.find(item => !!item?.label)
 
   return (
     <HorizontalBreakupChartContainer
@@ -35,10 +38,10 @@ const HorizontalBreakupChart = ({
         !!data?.length &&
         data.map((item, index) => (
           <LabelContainer
+            key={item.label}
             color={item.color}
             left={item.left}
             lastItem={data.length > 1 && index === data.length - 1}
-            key={index}
             width={item.width}
           >
             <ValueText lastItem={data.length > 1 && index === data.length - 1}>
@@ -49,27 +52,42 @@ const HorizontalBreakupChart = ({
             </Label>
           </LabelContainer>
         ))}
-      {!!showCard && !!data?.length && (
-        <CardContainer>
-          {data.map((item) =>
-            item.label ? (
-              <CardWithDownArrow data={item} />
-            ) : (
-              <div style={{ width: item.width }} />
-            )
-          )}
-        </CardContainer>
-      )}
+      {
+        !!showCard && (
+          <CardContainer left={parseInt(cardData?.value)}>
+            <CardWithDownArrow
+              data={cardData}
+            // textColor={!!textColors?.length && textColors[index]}
+            />
+          </CardContainer>
+        )
+      }
       <ProgressBarContainer>
         <BaseBar />
         {!!scales?.length &&
-          scales.map((item) => (
-            <Progress left={item.left} width={item.width} color={item.color} />
+          scales.map((item, index) => (
+            <Progress
+              firstItem={index === 0}
+              key={item.color}
+              left={item.left}
+              width={item.width}
+              color={item.color}
+              marginLeft={index}
+              lastItem={index === scales.length - 1}
+            />
           ))}
         {!scales?.length &&
           !!data?.length &&
-          data.map((item) => (
-            <Progress left={item.left} width={item.width} color={item.color} />
+          data.map((item, index) => (
+            <Progress
+              key={item.color}
+              firstItem={index === 0}
+              left={item.left}
+              width={item.width}
+              color={item.color}
+              marginLeft={index}
+              lastItem={index === data.length - 1}
+            />
           ))}
       </ProgressBarContainer>
       <ScaleContainer>

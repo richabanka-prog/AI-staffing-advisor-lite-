@@ -1,6 +1,8 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
+import { BudgetCapLegend, PredictedSpendLegend, PredictedSpendLegendContainer, SpendLegend } from "./styles";
+
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import {
@@ -8,6 +10,7 @@ import {
   formatNumberThousandSeparated,
   getCurrencyKey,
   getCurrencySign,
+  formatUAData,
 } from "../../../utils/helpers";
 
 import SpendIcon from "./assets/spend";
@@ -18,17 +21,34 @@ import { parseDateToCurrentTimezone } from "../../../../../fe-unified-analytics/
 export const LEGENDS = [
   {
     title: "Spend",
-    imageSrc: <SpendIcon />,
+    element: <SpendLegend />,
   },
   {
     title: "Predicted spend",
-    imageSrc: <ProjectedSpendIcon />,
+    element: (
+      <PredictedSpendLegendContainer>
+        <PredictedSpendLegend />
+        <PredictedSpendLegend />
+      </PredictedSpendLegendContainer>
+    ),
   },
   {
     title: "Budget cap",
-    imageSrc: <BudgetCapIcon />,
+    element: <BudgetCapLegend />,
   },
 ];
+
+export const getLegends = (filter) => {
+  if (!filter) return LEGENDS
+
+  return LEGENDS.map((item, index) => {
+    if (index === 0) return { ...item, title: filter.display }
+    if (index === 1) return ({ ...item, title: `Predicted ${filter.display}` })
+    if (index === 2) return ({ ...item, title: filter.goalText })
+    return item
+  })
+
+}
 
 const isDataNull = (data, key) => {
   return data.every((item) => item[key] === null || item[key] === 0);
@@ -37,9 +57,13 @@ const isDataNull = (data, key) => {
 const getYaxisMaxValue = (extremeValues, budgetCap) =>
   !!extremeValues?.max ? extremeValues?.max * 1.2 : budgetCap * 1.2;
 
-const getCurrentSpendData = (spendTrendData, config) => {
-  if (!spendTrendData?.length) return [];
+const getCurrentSpendData = (spendTrendData, config, filter) => {
+  if (!spendTrendData?.length || !config) return [];
+  if (!!config?.optionSelection && !filter) return [];
+
   const currentData = [];
+  const targetKey = !!config?.optionSelection ? filter.targetKey : config.metricTargetKey
+  const valueKey = !!config?.optionSelection ? filter.valueKey : config.metricValueKey
 
   for (let i = 0; i < spendTrendData.length; i++) {
     if (
@@ -53,16 +77,19 @@ const getCurrentSpendData = (spendTrendData, config) => {
       x: Date.parse(
         spendTrendData[i]?.[config.dateTargetKey]?.[config.dateValueKey]
       ),
-      y: spendTrendData[i]?.[config.metricTargetKey]?.[config.metricValueKey],
+      y: spendTrendData[i]?.[targetKey]?.[valueKey],
     });
   }
   return currentData;
 };
 
-const getProjectedSpendData = (spendTrendData, config) => {
-  if (!spendTrendData?.length) return [];
+const getProjectedSpendData = (spendTrendData, config, filter) => {
+  if (!spendTrendData?.length || !config) return [];
+  if (!!config?.optionSelection && !filter) return [];
 
   const projectedData = [];
+  const targetKey = !!config?.optionSelection ? filter.targetKey : config.metricTargetKey
+  const valueKey = !!config?.optionSelection ? filter.valueKey : config.metricValueKey
   const lastIndex = spendTrendData.findIndex(
     (item) =>
       item[config.identifierTargetKey]?.[config.identifierValueKey] !== 0
@@ -76,35 +103,77 @@ const getProjectedSpendData = (spendTrendData, config) => {
       x: Date.parse(
         spendTrendData[i]?.[config.dateTargetKey]?.[config.dateValueKey]
       ),
-      y: spendTrendData[i]?.[config.metricTargetKey]?.[config.metricValueKey],
+      y: spendTrendData[i]?.[targetKey]?.[valueKey],
     });
   }
   return projectedData;
 };
 
-export const getBudgetCap = (spendTrendData, config) => {
+export const getBudgetCap = (spendTrendData, config, filter) => {
   if (!spendTrendData?.length) return 0;
-  const budgetCap =
-    spendTrendData[0]?.[config.budgetTargetKey]?.[config.budgetValueKey];
+  const targetKey = !!filter ? filter.goalTargetKey : config.budgetTargetKey
+  const valueKey = !!filter ? filter.goalValueKey : config.budgetValueKey
+  const budgetCap = spendTrendData[0]?.[targetKey]?.[valueKey];
+  if (!!config?.isWeekly) {
+    if (filter?.display === "CPA") return budgetCap
+    return parseInt(budgetCap / 4)
+  }
   return budgetCap;
 };
 
-export const getMaxValue = (spendTrendData, config) => {
+export const getMaxValue = (spendTrendData, config, filter) => {
   if (!spendTrendData || spendTrendData.length === 0) {
     return 0;
   }
 
+  const targetKey = !!filter ? filter.targetKey : config.metricTargetKey
+  const valueKey = !!filter ? filter.valueKey : config.metricValueKey
+
   const valuesList = spendTrendData.map(
     (spendTrendDataObj) =>
-      spendTrendDataObj[config.metricTargetKey][config.metricValueKey]
+      spendTrendDataObj[targetKey][valueKey]
   );
   const maxValue = Math.max(...valuesList);
   return maxValue;
 };
 
-export const constructChart = (data, config, extremes) => {
-  const currSpend = getCurrentSpendData(data, config);
-  const projSpend = getProjectedSpendData(data, config);
+const getGoalFrom = (cap, filter) => {
+  if (filter?.display === "CPA") return 0
+  return cap || Number.MAX_SAFE_INTEGER
+}
+
+const getGoalTo = (cap, filter) => {
+  if (filter?.display === "CPA") return cap
+  return Number.MAX_SAFE_INTEGER
+}
+
+const getGoalText = (filter, value, currency) => {
+  if (!value) return ""
+  const formatted = formatUAData({
+    value,
+    currency,
+    column: filter?.display || "Spend",
+    type: "compact",
+  })?.replace("T", "K")
+  if (!filter) return `Max budget ${formatted}`
+  const goalText = filter?.goalText || ""
+  return `${goalText}: ${formatted}`
+}
+
+const getGoalTextPosition = (filter) => {
+  if (filter?.display === "CPA") return -85
+  return 10
+}
+
+const getSeriesType = (filter) => {
+  if (filter?.display === "CPA") return "line"
+  return "areaspline"
+}
+
+
+export const constructChart = (data, config, extremes, filter) => {
+  const currSpend = getCurrentSpendData(data, config, filter);
+  const projSpend = getProjectedSpendData(data, config, filter);
 
   if (isDataNull(currSpend, "y") && isDataNull(projSpend, "y")) {
     return null;
@@ -112,7 +181,7 @@ export const constructChart = (data, config, extremes) => {
 
   const currencyKey = getCurrencyKey(data);
   const currencySign = getCurrencySign(data);
-  const budgetCap = getBudgetCap(data, config);
+  const budgetCap = getBudgetCap(data, config, filter);
 
   return {
     chart: {
@@ -132,11 +201,22 @@ export const constructChart = (data, config, extremes) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const formattedDate = getFormattedDate(this.x);
-        const formattedSpend = formatNumberThousandSeparated(
-          this.y,
-          currencyKey
-        );
-        const label = projSpend?.[0]?.x === this.x ? "Spend" : this.series.name;
+        const label = (() => {
+          if (!!filter) {
+            return projSpend?.[0]?.x === this.x ? filter.display : this.series.name
+          }
+          return projSpend?.[0]?.x === this.x ? "Spend" : this.series.name
+        })()
+        const formattedSpend = (() => {
+          return formatUAData({
+            value: this.y,
+            currency: currencyKey,
+            column: filter?.display || "Spend",
+            minDecimalNo: 0,
+            maxDecimalNo: 2,
+            type: "standard"
+          })
+        })();
         return renderToStaticMarkup(
           <ChartTooltip
             title={formattedDate}
@@ -180,7 +260,7 @@ export const constructChart = (data, config, extremes) => {
     },
     yAxis: {
       title: {
-        text: `Spend (${currencySign})`,
+        text: `${!!filter ? filter.display : "Spend"} ${((filter?.display === "Spend" || filter?.display === "CPA") || !filter) ? `(${currencySign})` : ""}`,
       },
       min: 0,
       lineWidth: 1,
@@ -199,7 +279,7 @@ export const constructChart = (data, config, extremes) => {
       plotLines: !!config?.shouldDisplayBudget
         ? [
           {
-            color: "#656565",
+            color: "#E2E6F1",
             value: Number(budgetCap),
             width: 2,
           },
@@ -208,20 +288,15 @@ export const constructChart = (data, config, extremes) => {
       plotBands: !!config?.shouldDisplayBudget
         ? [
           {
-            color: "rgba(210, 214, 220, 0.3)",
-            from: !!budgetCap ? budgetCap : Number.MAX_SAFE_INTEGER,
-            to: Number.MAX_SAFE_INTEGER,
-            zIndex: 4,
+            // color: "rgba(210, 214, 220, 0.3)",
+            color: "#f6f7fb90",
+            from: getGoalFrom(budgetCap, filter),
+            to: getGoalTo(budgetCap, filter),
+            zIndex: 1,
             label: {
-              text: !!budgetCap
-                ? "Max Budget " +
-                formatNumberThousandSeparated(
-                  budgetCap,
-                  currencyKey,
-                  "compact"
-                )
-                : "",
+              text: getGoalText(filter, budgetCap, currencyKey),
               align: "left",
+              y: getGoalTextPosition(filter),
               style: {
                 color: "#252F3F",
                 fontWeight: "500",
@@ -239,8 +314,8 @@ export const constructChart = (data, config, extremes) => {
     },
     series: [
       {
-        name: "Spend",
-        type: "areaspline",
+        name: `${!!filter ? filter.display : "Spend"}`,
+        type: getSeriesType(filter),
         color: "#6D78D8",
         marker: {
           enabled: !!data && data.length === 1,
@@ -249,12 +324,17 @@ export const constructChart = (data, config, extremes) => {
         data: currSpend,
       },
       {
-        name: "Predicted Spend",
-        type: "areaspline",
-        dashStyle: "Dash",
-        color: "#78C4D8",
+        name: `Predicted ${!!filter ? filter.display : "Spend"}`,
+        type: getSeriesType(filter),
+        dashStyle: "ShortDash",
+        color: "#6E78D933",
+        lineColor: "#2E3B93B3",
         marker: {
+          symbol: 'circle',
           enabled: !!data && data.length === 1,
+          fillColor: "#fff", // Set marker fill color to white (transparent background)
+          lineWidth: 2, // Increase line width to create a border effect
+          lineColor: "#2E3B93B3", // Set the border color to your desired background color
         },
         showInLegend: false,
         data: projSpend,
