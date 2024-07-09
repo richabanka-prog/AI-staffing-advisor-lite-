@@ -193,7 +193,7 @@ const NavBarFilter = ({
           [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
           [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
           [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-          [LOOKER_FILTER_KEYS.DASHBOARD_ID]: Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.DASHBOARD_ID] || dashboards?.[DASHBOARD_MAP.client]?.id,
+          // [LOOKER_FILTER_KEYS.DASHBOARD_ID]: Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.DASHBOARD_ID] || dashboards?.[DASHBOARD_MAP.client]?.id,
         }
 
         if (
