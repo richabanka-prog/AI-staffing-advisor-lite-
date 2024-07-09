@@ -184,10 +184,11 @@ const JobQuality = () => {
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
     const {
-      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
       [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
     } = params || {};
-    if (!(agencyId && clientId)) {
+    if (!(accountId && subAccountId && clientId)) {
       handleNavigateToHome();
     }
   }, [searchParams]);

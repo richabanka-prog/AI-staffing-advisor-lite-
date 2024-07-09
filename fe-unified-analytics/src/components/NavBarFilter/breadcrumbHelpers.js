@@ -10,22 +10,22 @@ export const getSelectionTextBreadcrumbWeb = (hierarchyData, filters, product) =
 
   const selection = searchHierarchyData(hierarchyData, filters, product)
   text.selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
-  switch (product.productKey) {
-    case PROGRAMMATIC_IDENTIFIERS.productKey:
-      text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.AGENCY_ID] || "All instances"
-      break
-    case CAREER_SITE_IDENTIFIERS.productKey:
-      text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
-      break
-    case CRM_IDENTIFIERS.productKey:
-      text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
-      break
-    case UNIFIED_VIEW_IDENTIFIERS.productKey:
-      text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
-      break
-    default:
-      return text
-  }
+  text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
+  // switch (product.productKey) {
+  //   case PROGRAMMATIC_IDENTIFIERS.productKey:
+  //     break
+  //   case CAREER_SITE_IDENTIFIERS.productKey:
+  //     text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
+  //     break
+  //   case CRM_IDENTIFIERS.productKey:
+  //     text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
+  //     break
+  //   case UNIFIED_VIEW_IDENTIFIERS.productKey:
+  //     text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
+  //     break
+  //   default:
+  //     return text
+  // }
 
   return text
 }
@@ -33,7 +33,7 @@ export const getSelectionTextBreadcrumbWeb = (hierarchyData, filters, product) =
 const getProgrammaticBreadcrumbText = ({
   selection,
   filters,
-  selectedAgencyOption,
+  selectedAccountOption,
   currentEntity,
   clientOptions,
   campaignOptions,
@@ -41,7 +41,7 @@ const getProgrammaticBreadcrumbText = ({
 }) => {
   if (!selection) return ""
 
-  const crumbs = [selectedAgencyOption?.value || ""]
+  const crumbs = [selectedAccountOption?.value || ""]
   if (selection[LOOKER_FILTER_KEYS.CLIENT_ID]) {
     crumbs.push(selection[LOOKER_FILTER_KEYS.CLIENT_ID])
   } else if (currentEntity === LOOKER_FILTER_KEYS.CLIENT_ID) {
@@ -145,7 +145,6 @@ const getBreadCrumbText = ({
   product,
   filters,
   selection,
-  selectedAgencyOption,
   selectedAccountOption,
   currentEntity,
   clientOptions,
@@ -162,7 +161,7 @@ const getBreadCrumbText = ({
       return getProgrammaticBreadcrumbText({
         selection,
         filters,
-        selectedAgencyOption,
+        selectedAccountOption,
         currentEntity,
         clientOptions,
         campaignOptions,
@@ -192,7 +191,7 @@ const getBreadCrumbText = ({
       return getUnifiedViewBreadcrumbText({
         selection,
         filters,
-        selectedAgencyOption,
+        selectedAccountOption,
         currentEntity,
         accountOptions,
         subAccountOptions,
@@ -207,7 +206,6 @@ export const getSelectionTextBreadcrumbMobile = ({
   hierarchyData,
   filters,
   product,
-  selectedAgencyOption,
   selectedAccountOption,
   currentEntity,
   clientOptions,
@@ -224,7 +222,6 @@ export const getSelectionTextBreadcrumbMobile = ({
     selection: selection?.name,
     filters,
     product,
-    selectedAgencyOption,
     selectedAccountOption,
     currentEntity,
     clientOptions,

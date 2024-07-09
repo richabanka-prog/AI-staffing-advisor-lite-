@@ -10,6 +10,8 @@ export const getLookerFilterWithoutDashboardId = (lookerFilter) => {
 };
 
 export const LOOKER_KEYS_CONV = {
+  "accountId": "account_id",
+  "subAccountId": "sub_account_id",
   "agencyId": "agency_id",
   "clientId": "client_id",
   "campaignId": "campaign_id",
@@ -64,7 +66,7 @@ export const buildFilterDataPayload = ({
     filters: {
       ...getLookFilters(globalFilters),
       "filter_data.view_more_filter": dbDetails?.filterConfigKey,
-      "filter_data.rename_to": globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : "",
+      "filter_data.rename_to": globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : "",
     },
     sorts,
     limit: "100",
@@ -188,7 +190,7 @@ export const buildViewMoreTableDataPayload = ({
     filters: {
       ...getLookFilters(globalFilters),
       "filter_data.view_more_filter": dbDetails?.filterConfigKey,
-      "filter_data.rename_to": globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : "",
+      "filter_data.rename_to": globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : "",
     },
     sorts,
     limit: "100",

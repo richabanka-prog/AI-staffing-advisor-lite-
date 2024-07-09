@@ -30,7 +30,8 @@ export const buildPayload = (filters, config) => {
     "view": config.VIEW,
     "pivots": null,
     "filters": {
-      [filterMap.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+      [filterMap.ACCCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+      [filterMap.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
       [filterMap.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
       [filterMap.CAMPAIGN_ID]: filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
       [filterMap.JOB_GROUP_ID]: filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
@@ -51,15 +52,17 @@ export const buildPayload = (filters, config) => {
 export const parseFilters = (filters, fields = []) => {
   if (!Object.keys(filters || {})?.length) return null
 
-  let agencyId, clientId, campaignId, jobGroupId
+  let accountId, subAccountId, clientId, campaignId, jobGroupId
 
-  agencyId = filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "";
+  accountId = filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "";
+  subAccountId = filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "";
   clientId = filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "";
   campaignId = filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "";
   jobGroupId = filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "";
 
   const payload = {
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
     [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,

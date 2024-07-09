@@ -75,7 +75,8 @@ const JobLevelBreakdown = ({
       return location.state
     } else if (!!jobGroupDetails) {
       return {
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: jobGroupDetails?.[LOOKER_FILTER_KEYS.AGENCY_ID],
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: jobGroupDetails?.[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: jobGroupDetails?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
         [LOOKER_FILTER_KEYS.CLIENT_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CLIENT_ID],
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CAMPAIGN_ID],
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.JOB_GROUP_ID],

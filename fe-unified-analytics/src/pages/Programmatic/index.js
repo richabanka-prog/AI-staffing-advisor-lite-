@@ -133,7 +133,8 @@ export const Programmatic = ({
   useEffect(() => {
     if (!!globalFilters) {
       const {
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
@@ -157,7 +158,8 @@ export const Programmatic = ({
       }
       const prev = prevFilters.current;
       const shouldClear = (doesFilterHaveAdvancedFilters) ? false : (
-        agencyId !== prev?.agencyId ||
+        accountId !== prev?.accountId ||
+        subAccountId !== prev?.subAccountId ||
         clientId !== prev?.clientId ||
         campaignId !== prev?.campaignId ||
         jobGroupId !== prev?.jobgroupId
@@ -200,22 +202,24 @@ export const Programmatic = ({
         (hierarchy?.length === 1 ||
           exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
         hierarchy?.[0]?.clients?.length === 1 &&
-        globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
+        globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === "" &&
+        globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === "" &&
         globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
       ) {
         Mixpanel.trackEvent("Analytics Screen Opened", {
-          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchy?.[0]?.name,
-          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: hierarchy?.[0]?.clients?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.ACCOUNT_NAME]: hierarchy?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.SUB_ACCOUNT_NAME]: hierarchy?.[0]?.subAccounts?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: hierarchy?.[0]?.subAccounts?.[0]?.clients?.[0]?.name,
         });
 
         return;
       } else if (
         (hierarchy?.length === 1 ||
           exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
-        globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === ""
+        globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === ""
       ) {
         Mixpanel.trackEvent("Analytics Screen Opened", {
-          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchy?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.ACCOUNT_NAME]: hierarchy?.[0]?.name,
         });
 
         return;

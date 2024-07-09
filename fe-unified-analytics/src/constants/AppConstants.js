@@ -69,7 +69,6 @@ export const COMMON_GLOBAL_FILTERS = [
   LOOKER_FILTER_KEYS.CURRENCY_RATE,
   LOOKER_FILTER_KEYS.DASHBOARD_ID,
   LOOKER_FILTER_KEYS.DATE,
-  // LOOKER_FILTER_KEYS.FILTER_ID,
 ]
 
 export const PROGRAMMATIC_IDENTIFIERS = {
@@ -80,7 +79,8 @@ export const PROGRAMMATIC_IDENTIFIERS = {
   route: PROGRAMMATIC_ROUTE,
   icon: "programmatic",
   globalFilters: [
-    LOOKER_FILTER_KEYS.AGENCY_ID,
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
     LOOKER_FILTER_KEYS.CLIENT_ID,
     LOOKER_FILTER_KEYS.CAMPAIGN_ID,
     LOOKER_FILTER_KEYS.JOB_GROUP_ID,
@@ -494,7 +494,8 @@ export const EXCHANGE_VISIBILITY_VALUES = {
 };
 
 export const LOOKER_FILTER_INITIAL_VALUES = {
-  [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
+  [LOOKER_FILTER_KEYS.ACCOUNT_ID]: "",
+  [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
   [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
   [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
   [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
@@ -509,7 +510,8 @@ export const LOOKER_FILTER_INITIAL_VALUES = {
 };
 
 export const GLOBAL_FILTERS_SUGGESTIONS_MAP = {
-  AGENCY_ID: "view_combined_event.agencyid",
+  ACCOUNT_ID: "view_combined_event.account_id",
+  SUB_ACCOUNT_ID: "view_combined_event.sub_account_id",
   CLIENT_ID: "view_combined_event.clientid",
   CAMPAIGN_ID: "view_combined_event.campaignid",
   JOB_GROUP_ID: "view_combined_event.jobgroupid",
@@ -542,6 +544,8 @@ export const MIXPANEL_ATTRIBUTES_KEY = {
   USER_EMAIL: 'User Email',
   TIMEFRAME: 'Timeframe',
   INSTANCE_NAME: 'Instance Name',
+  ACCOUNT_NAME: 'Account name',
+  SUB_ACCOUNT_NAME: 'Subaccount name',
   CLIENT_NAME: 'Client Name',
   CAMPAIGN_NAME: 'Campaign Name',
   JOB_GROUP_NAME: 'Job Group Name',
@@ -554,6 +558,8 @@ export const MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY = {
   USER_EMAIL: 'email',
   TIMEFRAME: 'TIMEFRAME',
   INSTANCE_NAME: 'INSTANCE_NAME',
+  ACCOUNT_NAME: 'ACCOUNT_NAME',
+  SUB_ACCOUNT_NAME: 'SUB_ACCOUNT_NAME',
   CLIENT_NAME: 'CLIENT_NAME',
   CAMPAIGN_NAME: 'CAMPAIGN_NAME',
   JOB_GROUP_NAME: 'JOB_GROUP_NAME',

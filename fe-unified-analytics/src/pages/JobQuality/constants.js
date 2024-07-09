@@ -13,33 +13,38 @@ export const JOB_BREAKDOWN_VIEW = "view_more_job_quality"
 export const JOB_DETAILS_VIEW = "view_more_job_quality"
 
 export const JOB_GROUPED_FILTER_MAP = {
-  AGENCY_ID: `${JOB_GROUPED_VIEW}.agency_id`,
+  ACCOUNT_ID: `${JOB_GROUPED_VIEW}.account_id`,
+  SUB_ACCOUNT_ID: `${JOB_GROUPED_VIEW}.sub_account_id`,
   CLIENT_ID: `${JOB_GROUPED_VIEW}.client_id`,
   CAMPAIGN_ID: `${JOB_GROUPED_VIEW}.campaign_id`,
   JOB_GROUP_ID: `${JOB_GROUPED_VIEW}.job_group_id`,
 }
 
 export const JOB_QUALITY_FILTER_MAP = {
-  AGENCY_ID: `${JOB_QUALITY_VIEW}.agency_id`,
+  ACCOUNT_ID: `${JOB_QUALITY_VIEW}.account_id`,
+  SUB_ACCOUNT_ID: `${JOB_QUALITY_VIEW}.sub_account_id`,
   CLIENT_ID: `${JOB_QUALITY_VIEW}.client_id`,
   CAMPAIGN_ID: `${JOB_QUALITY_VIEW}.campaign_id`,
   JOB_GROUP_ID: `${JOB_QUALITY_VIEW}.job_group_id`,
 }
 
 export const JOB_INSIGHTS_FILTER_MAP = {
-  AGENCY_ID: `job_content_optimized_data.agency_id`,
+  ACCOUNT_ID: `job_content_optimized_data.account_id`,
+  SUB_ACCOUNT_ID: `job_content_optimized_data.sub_account_id`,
   CLIENT_ID: `job_content_optimized_data.client_id`,
   CAMPAIGN_ID: `job_content_optimized_data.campaign_id`,
   JOB_GROUP_ID: `job_content_optimized_data.job_group_id`,
 }
 
 export const JOB_BREAKDOWN_FILTER_MAP = {
-  AGENCY_ID: `${JOB_BREAKDOWN_VIEW}.agency_id`,
+  ACCOUNT_ID: `${JOB_BREAKDOWN_VIEW}.account_id`,
+  SUB_ACCOUNT_ID: `${JOB_BREAKDOWN_VIEW}.sub_account_id`,
   CLIENT_ID: `${JOB_BREAKDOWN_VIEW}.client_id`,
 }
 
 export const JOB_DETAILS_FILTER_MAP = {
-  AGENCY_ID: `${JOB_DETAILS_VIEW}.agency_id`,
+  ACCOUNT_ID: `${JOB_DETAILS_VIEW}.account_id`,
+  SUB_ACCOUNT_ID: `${JOB_DETAILS_VIEW}.sub_account_id`,
   CLIENT_ID: `${JOB_DETAILS_VIEW}.client_id`,
   JOB_ID: `${JOB_DETAILS_VIEW}.job_id`,
 }

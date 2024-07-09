@@ -71,7 +71,8 @@ looker.plugins.visualizations.add({
 
     console.log("query response hiring funnel", queryResponse);
     const viewMoreDisabled = (() => {
-      if (!queryResponse.applied_filters["hiring_funnel.agency_id"]?.value) return true
+      if (!queryResponse.applied_filters["hiring_funnel.account_id"]?.value) return true
+      if (!queryResponse.applied_filters["hiring_funnel.sub_account_id"]?.value) return true
       if (!queryResponse.applied_filters["hiring_funnel.client_id"]?.value) return true;
       return false
     })()

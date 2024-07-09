@@ -271,7 +271,8 @@ const Reports = ({
         (hierarchy?.length === 1 ||
           exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
         hierarchy?.[0]?.clients?.length === 1 &&
-        globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
+        globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === "" &&
+        globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === "" &&
         globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
       ) {
         Mixpanel.trackEvent("Reports Screen Opened", {
@@ -283,7 +284,8 @@ const Reports = ({
       } else if (
         (hierarchy?.length === 1 ||
           exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
-        globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === ""
+        globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === "" &&
+        globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === ""
       ) {
         Mixpanel.trackEvent("Reports Screen Opened", {
           [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchy?.[0]?.name,
@@ -345,7 +347,7 @@ const Reports = ({
     if (selectedTab === EVENT_REPORT_TITLE) metrics = eventMetricKeys;
     if (selectedTab === TOTAL_STATS_REPORT_TITLE) metrics = totalStatsMetricKeys
 
-    if (globalFilters[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID) {
+    if (globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID) {
       return metrics
         .map(item => item.title === "Applies" ? ({
           ...item,
@@ -405,7 +407,7 @@ const Reports = ({
       }
       dimensions = [...dimensions.slice(0, config.UTM_TAGS_LOCATION), utms, ...dimensions.slice(config.UTM_TAGS_LOCATION)]
     }
-    dimensions = dimensions.filter(item => item.title === "Week" ? globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID : true)
+    dimensions = dimensions.filter(item => item.title === "Week" ? globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID : true)
     if (publisherFilter) {
       return dimensions
     }
@@ -424,7 +426,7 @@ const Reports = ({
         .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? publisherFilter : true)
       let defaultMetrics = config.DEFAULT_COLUMNS.metrics
 
-      if (globalFilters[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID) {
+      if (globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID) {
         defaultMetrics = defaultMetrics
           .map(item => item.title === "Applies" ? ({
             ...item,
@@ -442,7 +444,7 @@ const Reports = ({
     }
     const selectedDimensions = parseColumnSelected(dimensions, columnSelections, "dimensions")
     let selectedMetrics = parseColumnSelected(metricKeys, columnSelections, "metrics")
-    if (globalFilters[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID) {
+    if (globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID) {
       selectedMetrics = selectedMetrics
         .map(item => item.title === "Applies" ? ({
           ...item,
@@ -523,7 +525,8 @@ const Reports = ({
 
     const filters = getLookerFiltersFromParams({ filters: params, type: selectedTab })
     const {
-      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
+      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
       [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
       [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
       [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
@@ -532,7 +535,8 @@ const Reports = ({
 
     const prev = prevFilters.current;
     const shouldClear = (
-      agencyId !== prev?.[LOOKER_FILTER_KEYS.AGENCY_ID] ||
+      accountId !== prev?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
+      subAccountId !== prev?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
       clientId !== prev?.[LOOKER_FILTER_KEYS.CLIENT_ID] ||
       campaignId !== prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
       jobGroupId !== prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] ||
@@ -566,10 +570,11 @@ const Reports = ({
     ) {
       const params = Object.fromEntries([...searchParams]);
       const {
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
       } = params || {};
-      if (!(agencyId && clientId)) {
+      if (!(accountId && subAccountId && clientId)) {
         navigate({
           pathname: `${CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER}`,
           search: new URLSearchParams(Object.fromEntries([...searchParams])).toString()
@@ -677,10 +682,11 @@ const Reports = ({
   const isClientReportsDisabled = (() => {
     const params = Object.fromEntries([...searchParams]);
     const {
-      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
       [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
     } = params || {};
-    return !(agencyId && clientId)
+    return !(accountId && subAccountId && clientId)
   })();
 
   const columnSelectionEnabled = selectedTab !== JOB_SPONSORSHIP_REPORT_TITLE;

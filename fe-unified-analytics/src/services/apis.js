@@ -1,4 +1,4 @@
-import { REFRESH_TOKEN_LS_KEY, ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
+import { REFRESH_TOKEN_LS_KEY, ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY, PROGRAMMATIC_IDENTIFIERS } from "../constants/AppConstants";
 import {
   userClient,
   unifiedAnalyticsClient,
@@ -47,7 +47,8 @@ export const getLookerAccessToken = () => {
 };
 
 export const getHierarchyData = (productId) => {
-  return unifiedServiceClient.get(`/${productId}/hierarchy`, {
+  const url = `/${productId}/hierarchy${productId === PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey ? "/v2" : ""}`
+  return unifiedServiceClient.get(url, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },

@@ -54,7 +54,8 @@ looker.plugins.visualizations.add({
     console.log("data in job quality widget", data);
 
     const viewMoreDisabled = (() => {
-      if (!queryResponse.applied_filters["job_quality.agency_id"]?.value) return true
+      if (!queryResponse.applied_filters["job_quality.account_id"]?.value) return true
+      if (!queryResponse.applied_filters["job_quality.sub_account_id"]?.value) return true
       if (!queryResponse.applied_filters["job_quality.client_id"]?.value) return true;
       return false
     })()

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -26,6 +26,7 @@ import {
   getCurrentLevel,
   getCurrentEntity,
   getInitialNavFilters,
+  isFiltersValid,
 } from "./helpers";
 import {
   DASHBOARD_MAP,
@@ -43,6 +44,7 @@ import { searchHierarchyAndViews } from "./searchHelpers";
 import { searchHierarchyData } from "../../utils/searchHelpers";
 import { getProductMetadata } from "./metadataHelpers";
 import { getSelectionTextBreadcrumbMobile, getSelectionTextBreadcrumbWeb } from "./breadcrumbHelpers";
+import { NOT_FOUND_ROUTE } from "../../constants/AppRoutes";
 
 const NavBarFilter = ({
   loadingStates,
@@ -50,6 +52,7 @@ const NavBarFilter = ({
   onFilterChange
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
+  let navigate = useNavigate();
 
   const {
     dashboards,
@@ -72,7 +75,7 @@ const NavBarFilter = ({
   const [navFilters, setNavFilters] = useState({
     [LOOKER_FILTER_KEYS.ACCOUNT_ID]: "",
     [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
+    [LOOKER_FILTER_KEYS.SITE_ID]: "",
     [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
@@ -81,7 +84,7 @@ const NavBarFilter = ({
   const debouncedInputValue = useDebounce(searchValue, 500);
   const [searchResults, setSearchResults] = useState([])
   const [isSearching, toggleSearching] = useState(false)
-  const [currentEntity, setCurrentEntity] = useState(LOOKER_FILTER_KEYS.AGENCY_ID)
+  const [currentEntity, setCurrentEntity] = useState(LOOKER_FILTER_KEYS.ACCOUNT_ID)
   const [isFilterChangeModalOpen, toggleFilterChangeModal] = useState(false)
 
   const accountOptions = useMemo(() => {
@@ -105,8 +108,8 @@ const NavBarFilter = ({
   }, [hierarchy, exchangeVisibility, currentProduct])
 
   const clientOptions = useMemo(
-    () => getClientOptions(navFilters[LOOKER_FILTER_KEYS.AGENCY_ID], agencyOptions),
-    [navFilters, agencyOptions]
+    () => getClientOptions(navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID], subAccountOptions),
+    [navFilters, subAccountOptions]
   );
 
   const campaignOptions = useMemo(
@@ -138,8 +141,11 @@ const NavBarFilter = ({
       const selections = searchHierarchyData(hierarchy, updatedSearchParams, currentProduct)
 
       Mixpanel.trackEvent("Navigation Filter Action", {
-        ...(!!selections?.name?.[LOOKER_FILTER_KEYS.AGENCY_ID] && {
-          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: selections.name[LOOKER_FILTER_KEYS.AGENCY_ID],
+        ...(!!selections?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] && {
+          [MIXPANEL_ATTRIBUTES_KEY.ACCOUNT_NAME]: selections.name[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+        }),
+        ...(!!selections?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] && {
+          [MIXPANEL_ATTRIBUTES_KEY.SUB_ACCOUNT_NAME]: selections.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
         }),
         ...(!!selections?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] && {
           [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: !!selections.name[LOOKER_FILTER_KEYS.CLIENT_ID],
@@ -158,17 +164,12 @@ const NavBarFilter = ({
     }
   };
 
-  const selectedAgencyOption = agencyOptions?.find(
-    (agencyOption) => agencyOption.id === navFilters[LOOKER_FILTER_KEYS.AGENCY_ID]
-  );
-
   const selectedAccountOption = accountOptions?.find(
     (accountOption) => accountOption.id === navFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]
   );
 
   const filtersMetadata = getProductMetadata({
     product: currentProduct,
-    agencyOptions,
     clientOptions,
     campaignOptions,
     jobGroupOptions,
@@ -189,36 +190,40 @@ const NavBarFilter = ({
       ) {
         const params = {
           ...Object.fromEntries([...searchParams]),
-          [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
+          [LOOKER_FILTER_KEYS.ACCOUNT_ID]: "",
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
           [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
           [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
           [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
           // [LOOKER_FILTER_KEYS.DASHBOARD_ID]: Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.DASHBOARD_ID] || dashboards?.[DASHBOARD_MAP.client]?.id,
         }
 
+        const clients = progHierarchy?.[0]?.subAccounts?.[0]?.clients
         if (
-          progHierarchy?.[0]?.clients?.length === 1 &&
-          globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
+          clients?.length === 1 &&
+          globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === "" &&
+          globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === "" &&
           globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
         ) {
           const clientOptions = getClientOptions(
-            progHierarchy?.[0]?.id,
-            agencyOptions
+            progHierarchy?.[0]?.subAccounts?.[0]?.id,
+            subAccountOptions
           );
-          params[LOOKER_FILTER_KEYS.AGENCY_ID] = progHierarchy?.[0]?.id
+          params[LOOKER_FILTER_KEYS.ACCOUNT_ID] = progHierarchy?.[0]?.id
+          params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] = progHierarchy?.[0]?.subAccounts?.[0]?.id
           params[LOOKER_FILTER_KEYS.CLIENT_ID] = clientOptions?.[1]?.id
           setSearchParams(params)
           return
         }
-        if (globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "") {
-          params[LOOKER_FILTER_KEYS.AGENCY_ID] = progHierarchy?.[0]?.id
+        if (globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === "") {
+          params[LOOKER_FILTER_KEYS.ACCOUNT_ID] = progHierarchy?.[0]?.id
           setSearchParams(params)
           return
         }
       }
     }
   }, [
-    agencyOptions,
+    subAccountOptions,
     dashboards,
     exchangeVisibility,
     hierarchy,
@@ -228,80 +233,28 @@ const NavBarFilter = ({
   ]);
 
   useEffect(() => {
-    if (!!globalFilters && !!hierarchy?.length) {
+    const hierarchyData = hierarchy?.[currentProduct?.productKey]
+    if (!!globalFilters && !!hierarchyData?.length) {
       const {
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
       } = globalFilters;
-
       setNavFilters(nf => ({
         ...nf,
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
       }))
-
-      const agencyOptions = getAgencyOptions(hierarchy, exchangeVisibility)
-      const clientOptions = getClientOptions(agencyId, agencyOptions)
-      const campaignOptions = getCampaignOptions(clientId, clientOptions)
-      const jobGroupOptions = getJobGroupOptions(campaignId, campaignOptions)
-
-      if (agencyId) {
-        const isAgencyOptionsValid =
-          agencyOptions.length > 1 ||
-          (agencyOptions.length === 1 && agencyOptions?.[0]?.id !== "");
-        const selectedAgencyIdList = agencyId
-          .split(",")
-          .filter(Boolean);
-        const selectedAgenciesList = agencyOptions
-          .filter((item) => selectedAgencyIdList.includes(item.id) && !!item.id)
-        if (isAgencyOptionsValid && !selectedAgenciesList?.length) {
-          window.location.href = window.location.origin + "/404";
-        }
-      }
-      if (clientId) {
-        const isClientOptionsValid =
-          clientOptions.length > 1 ||
-          (clientOptions.length === 1 && clientOptions?.[0]?.id !== "");
-
-        const selectedClientIdList = clientId
-          .split(",")
-          .filter(Boolean);
-        const selectedClientsList = clientOptions
-          .filter((item) => selectedClientIdList.includes(item.id) && !!item.id)
-        if (isClientOptionsValid && !selectedClientsList?.length) {
-          window.location.href = window.location.origin + "/404";
-        }
-      }
-      if (campaignId && campaignOptions.length > 1) {
-        const selectedCampaignIdList = campaignId
-          .split(",")
-          .filter(Boolean)
-        const selectedCampaignsList = campaignOptions
-          .filter(
-            (item) => selectedCampaignIdList.includes(item.id) && !!item.id
-          )
-        if (!selectedCampaignsList?.length) {
-          window.location.href = window.location.origin + "/404";
-        }
-      }
-      if (jobGroupId && jobGroupOptions.length > 1) {
-        const selectedJobGroupIdList = jobGroupId
-          .split(",")
-          .filter(Boolean)
-        const selectedJobGroupsList = jobGroupOptions
-          .filter(
-            (item) => selectedJobGroupIdList.includes(item.id) && !!item.id
-          )
-        if (!selectedJobGroupsList?.length) {
-          window.location.href = window.location.origin + "/404";
-        }
+      if (!isFiltersValid(hierarchyData, globalFilters)) {
+        navigate(NOT_FOUND_ROUTE)
       }
     }
-  }, [globalFilters, hierarchy, exchangeVisibility]);
+  }, [globalFilters, hierarchy, currentProduct, navigate]);
 
   useEffect(() => {
     if (isWebFilterOpen || isMobileFilterOpen) {
@@ -336,7 +289,6 @@ const NavBarFilter = ({
     hierarchyData: hierarchy,
     filters: navFilters,
     product: currentProduct,
-    selectedAgencyOption,
     selectedAccountOption,
     currentEntity,
     clientOptions,

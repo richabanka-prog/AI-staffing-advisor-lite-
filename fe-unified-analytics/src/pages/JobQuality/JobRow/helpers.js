@@ -11,7 +11,8 @@ export const buildPayload = (filters, row, config) => {
     "view": config.VIEW,
     "pivots": null,
     "filters": {
-      [filterMap.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+      [filterMap.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+      [filterMap.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
       [filterMap.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
       ...config.getAdditionalFilters(row)
 
@@ -33,13 +34,15 @@ export const parseFilters = (filters, fields) => {
   if (!Object.keys(filters || {})?.length) return null
   if (!filters.isExpanded) return null
 
-  let agencyId, clientId
+  let accountId, subAccountId, clientId
 
-  agencyId = filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "";
+  accountId = filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "";
+  subAccountId = filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "";
   clientId = filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "";
 
   const payload = {
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
     [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
     ...fields,
   }
