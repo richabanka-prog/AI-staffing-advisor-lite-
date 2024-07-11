@@ -31,11 +31,11 @@ const StatsCard = ({
         <Icon name={icon} alt={icon} height={iconHeight} width={iconWidth} />
       )}
       <StatsContainer>
-        <Title screenWidth={screenWidth}>{title}</Title>
+        <Value screenWidth={screenWidth}>{value}</Value>
         {!!value || !!description ? (
           <>
             <ValueLabelContainer>
-              <Value screenWidth={screenWidth}>{value}</Value>
+              <Title screenWidth={screenWidth}>{title}</Title>
               {!!label && (
                 <LabelContainer>
                   <LabelText>{label}</LabelText>

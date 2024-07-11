@@ -14,11 +14,12 @@ export const StatsContainer = styled.div`
   display: flex;
   flex-direction: ${(props) =>
     props.orientation === "horizontal" ? "row" : "column"};
-  gap: ${(props) => (props.isDescriptionRequired ? "1rem" : "2rem")};
+  gap: ${(props) => (props.isDescriptionRequired ? "1.5rem" : "2rem")};
   align-items: center;
   justify-content: space-between;
   flex: 1;
   overflow-y: scroll;
+  padding-left: 1rem;
 `;
 export const EmptyContainer = styled.div`
   width: 100%;

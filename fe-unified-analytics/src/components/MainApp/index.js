@@ -186,10 +186,12 @@ function MainApp() {
         if (!!Object.keys(dashboards || {})?.length) {
           if (EMBED_URL_REFRETCH_ROUTES.includes(location.pathname)) {
             const dashboardId = searchParams.get(LOOKER_FILTER_KEYS.DASHBOARD_ID)
-            if (currentProduct.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) {
-              refetchEmbedUrl({ throwOnError: true, cancelRefetch: true })
-            } else if (dashboards?.[currentProduct.dashboardMapIdentifierKey]?.id === dashboardId) {
-              refetchEmbedUrl({ throwOnError: true, cancelRefetch: true })
+            if (!!dashboardId) {
+              if (currentProduct.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) {
+                refetchEmbedUrl({ throwOnError: true, cancelRefetch: true })
+              } else if (dashboards?.[currentProduct.dashboardMapIdentifierKey]?.id === dashboardId) {
+                refetchEmbedUrl({ throwOnError: true, cancelRefetch: true })
+              }
             }
           }
         } else {
@@ -263,11 +265,13 @@ function MainApp() {
     if (!!additionalDashboards?.length) {
       dbs.push(...additionalDashboards.map(item => item.id))
     }
-    const isCorrectDbInParams = dbs.includes(decodeURIComponent(params[LOOKER_FILTER_KEYS.DASHBOARD_ID] || ""))
+    const dbId = !!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] ? decodeURIComponent(params[LOOKER_FILTER_KEYS.DASHBOARD_ID]) : ""
+    const isCorrectDbInParams = dbs.includes(dbId)
     if (!isCorrectDbInParams) {
+      const dashboardId = location.pathname === MARKET_INSIGHTS_ROUTE ? dashboards?.[DASHBOARD_MAP.marketInsights].id : dashboards?.[DASHBOARD_MAP.client].id
       setSearchParams({
         ...params,
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[DASHBOARD_MAP.client].id
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId
       })
       return
     }

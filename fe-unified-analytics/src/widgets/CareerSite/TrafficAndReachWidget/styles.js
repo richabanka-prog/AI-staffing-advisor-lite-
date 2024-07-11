@@ -50,6 +50,15 @@ export const ContentContainer = styled.div`
   gap: 2rem;
   align-items: center;
   flex: 1;
+  padding-left: 1rem;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      flex-direction: column;
+      padding-left: 0;
+    `}
 `
 export const StatsContainer = styled.div`
   flex: 1;
