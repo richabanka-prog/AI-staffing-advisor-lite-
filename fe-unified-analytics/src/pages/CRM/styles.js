@@ -11,8 +11,8 @@ export const CRMContainer = styled.div`
 
   .embeddedDashboard {
     height: calc(-3.5rem + 100vh);
-    width: calc(100% + 3rem);
-    margin: 0px 1.5rem 0px -1.5rem;
+    width: calc(100% + 7rem);
+    margin: 0px 1.5rem 0px -3.5rem;
   }
 
   ${SubheaderContainer} & {
@@ -35,14 +35,16 @@ export const CRMContainer = styled.div`
     }
   }
 `;
-
-export const EmptyContainer = styled.div`
+export const ContentContainer = styled.div`
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-x: hidden;
+`
+export const EmptyContainer = styled.div`min-height: 70vh;
   min-height: 70vh;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  span {
-    color: #9fa6b2;
-  }
 `;
