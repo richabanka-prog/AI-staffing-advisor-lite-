@@ -74,16 +74,19 @@ export const Stats = styled.div`
   padding-right: 1rem;
   flex: 1 1 0%;
   gap: 0.3rem;
-  border-right: 1px solid rgb(226, 232, 240);
-  text-align: left;
-  &:last-child {
-    border-right: 0px solid rgb(226, 232, 240);
-    padding-right: 0;
-  }
-  &:first-child {
-    /* border-right: 0px solid rgb(226, 232, 240); */
-    padding-left: 0;
-  }
+
+  ${(props) =>
+    !!props.firstChild &&
+    css`
+      padding-left: 0;
+    `}
+
+  ${(props) =>
+    !!props.lastChild &&
+    css`
+      border-right: 0;
+      padding-right: 0;
+    `}
 `;
 export const Value = styled.span`
   font-size: 1.1rem;
@@ -98,4 +101,18 @@ export const Stat = styled.span`
   color: #7f7f7f;
   word-break: break-all;
   width: max-content;
+`;
+
+export const StatContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  -webkit-box-align: center;
+  flex: 1 1 0%;
+  gap: 0.3rem;
+  border-right: 1px solid rgb(226, 232, 240);
+  text-align: left;
+
+  &:last-child {
+    border-right: 0;
+  }
 `;

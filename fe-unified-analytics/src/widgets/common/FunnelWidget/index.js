@@ -9,6 +9,7 @@ import {
   Stats,
   StatsContainer,
   Value,
+  StatContainer
 } from "./styles";
 import {
   constructFunnelChart,
@@ -116,43 +117,40 @@ const FunnelWidget = ({
       {
         !!data?.length && (
           <ContentContainer>
-            {
-              !!chartData?.stats?.length && (
-                <StatsContainer
-                  screenWidth={uiConfig?.width}
-                  isNormalWidget={!!config?.viewMore}
-                >
-                  {
-                    !!chartData?.stats &&
-                    chartData.stats.map((stat, index) => (
-                      <Stats key={stat.title}>
-                        <Title
-                          title={stat.title}
-                          text={stat.title}
-                          styles={STATS_TITLE_STYLE}
+          {!!chartData?.stats?.length && (
+            <StatsContainer
+              screenWidth={uiConfig?.width}
+              isNormalWidget={!!config?.viewMore}
+            >
+              {!!chartData?.stats &&
+                chartData.stats.map((stat, index) => (
+                  <StatContainer key={stat.title}>
+                    <Stats firstChild={index === 0} lastChild={index === chartData?.stats?.length - 1}>
+                      <Title
+                        title={stat.title}
+                        text={stat.title}
+                        styles={STATS_TITLE_STYLE}
+                      />
+                      {stat.value !== 0 ? (
+                        <>
+                          <Value>{stat.value.toLocaleString("en-US")}</Value>
+                          {index !== 0 ? (
+                            <Stat>{getDrop(stat.drop)}</Stat>
+                          ) : null}
+                        </>
+                      ) : (
+                        <EmptyText
+                          text="No data"
+                          style={{ width: "max-content" }}
                         />
-                        {
-                          stat.value !== 0 ? (
-                            <>
-                              <Value>{stat.value.toLocaleString("en-US")}</Value>
-                              {index !== 0 ? <Stat>{getDrop(stat.drop)}</Stat> : null}
-                            </>
-                          ) : (
-                            <EmptyText text="No data" style={{ width: "max-content" }} />
-                          )
-                        }
-                      </Stats>
-                    ))
-                  }
-                </StatsContainer>
-              )
-            }
-            {
-              !!chartData?.options && (
-                <Chart options={chartData?.options} />
-              )
-            }
-          </ContentContainer>
+                      )}
+                    </Stats>
+                  </StatContainer>
+                ))}
+            </StatsContainer>
+          )}
+          {!!chartData?.options && <Chart options={chartData?.options} />}
+        </ContentContainer>
         )
       }
       {

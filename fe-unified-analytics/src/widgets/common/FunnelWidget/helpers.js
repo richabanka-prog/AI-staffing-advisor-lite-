@@ -144,7 +144,7 @@ export const constructFunnelChart = (data, uiConfig) => {
         uiConfig.width < DEVICE_SIZES_PX.MOBILE
         ? 220 : 230,
       margin: 0,
-      width: window.innerWidth * 0.97
+      width: window.innerWidth
     },
     title: {
       text: "",

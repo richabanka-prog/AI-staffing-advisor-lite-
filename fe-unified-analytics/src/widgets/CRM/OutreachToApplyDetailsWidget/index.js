@@ -17,7 +17,7 @@ import {
   EmptyContainer,
   DiffFromLastMonthContainer,
   DiffFromLastMonthText,
-  DiffProgressBarContainer
+  DiffProgressBarContainer,
 } from "./styles";
 
 import ProgressBar from "../../../components/common/ProgressBar";
@@ -155,7 +155,7 @@ const OutreachToApplyDetailsWidget = ({
     <OutreachToApplyDetailsWidgetContainer>
       <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {!!config?.dynamicOptionSelection && (
+        {!!config?.dynamicOptionSelection && !!config && !!parsedData && (
           <MultiSelectDropdown
             title={"Campaigns"}
             options={campaignList}
@@ -178,7 +178,7 @@ const OutreachToApplyDetailsWidget = ({
           />
         )}
       </Header>
-      {!!data?.length && !!config ? (
+      {!!data?.length && !!config && !!parsedData ? (
         <ContentContainer>
           <LabelWithValueContainer>
             <ContentTitleText>Campaigns :</ContentTitleText>
