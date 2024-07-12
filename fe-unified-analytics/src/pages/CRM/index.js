@@ -9,7 +9,7 @@ import {
 } from "date-fns";
 import { useSearchParams } from "react-router-dom";
 
-import { CRMContainer, EmptyContainer } from "./styles";
+import { CRMContainer, EmptyContainer, ContentContainer } from "./styles";
 
 import Subheader from "../../components/Subheader";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
@@ -121,19 +121,21 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
         onDateChange={onDateChange}
         datePickerDisabled={isDbLoading}
       />
-      {!!embedUrl && (
-        <EmbeddedDashboard
-          embedURL={embedUrl}
-          lookerFilter={globalFilters}
-          localWidgetFilters={combinedFilters}
-          onDbLoad={toggleDbLoad}
-        />
-      )}
-      {(!embedUrl || isCampaignsLoading || isLocationsLoading) && (
-        <EmptyContainer>
-          <Loader size="medium" />
-        </EmptyContainer>
-      )}
+      <ContentContainer>
+        {!!embedUrl && (
+          <EmbeddedDashboard
+            embedURL={embedUrl}
+            lookerFilter={globalFilters}
+            localWidgetFilters={combinedFilters}
+            onDbLoad={toggleDbLoad}
+          />
+        )}
+        {(!embedUrl || isCampaignsLoading || isLocationsLoading) && (
+          <EmptyContainer>
+            <Loader size="medium" />
+          </EmptyContainer>
+        )}
+      </ContentContainer>
     </CRMContainer>
   );
 };
