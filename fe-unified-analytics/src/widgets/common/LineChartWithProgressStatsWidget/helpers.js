@@ -103,7 +103,7 @@ export const constructChart = (data, config) => {
   return {
     chart: {
       type: "spline",
-      height: 100,
+      height: 80,
     },
     credits: {
       enabled: false,

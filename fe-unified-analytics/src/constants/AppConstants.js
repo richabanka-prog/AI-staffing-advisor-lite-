@@ -464,6 +464,7 @@ export const DASHBOARD_MAP = {
     filterConfigKey: "source^_wise",
     filtersConfig: SOURCE_WISE_FILTER_CONFIG
   },
+  marketInsights: "marketInsights",
   programmatic: {
     dashboardKey: "client",
     route: "/"

@@ -11,6 +11,8 @@ const ALL_CAMPAIGNS = {
   key: "",
 };
 
+const CURRENT = "Current";
+
 const getDiffFromLastMonth = (item, dataToParse, config) => {
   const diffFromLastMonth =
     dataToParse?.[item?.diffFromLastMonthTargetKey]?.[config?.valueKey];
@@ -51,6 +53,11 @@ export const parseData = (data, config) => {
     return null;
   }
   const dataToParse = data.at(-1);
+  const isCurrentDataAvailable =
+    dataToParse?.[config?.dataTimeKey]?.[config?.valueKey] === CURRENT;
+  if (!isCurrentDataAvailable) {
+    return null;
+  }
   return config?.labelMap.map((item) => ({
     label: item.name,
     value:

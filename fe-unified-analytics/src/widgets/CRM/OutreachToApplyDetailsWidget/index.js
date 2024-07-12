@@ -17,6 +17,7 @@ import {
   EmptyContainer,
   DiffFromLastMonthContainer,
   DiffFromLastMonthText,
+  DiffProgressBarContainer,
 } from "./styles";
 
 import ProgressBar from "../../../components/common/ProgressBar";
@@ -154,7 +155,7 @@ const OutreachToApplyDetailsWidget = ({
     <OutreachToApplyDetailsWidgetContainer>
       <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {!!config?.dynamicOptionSelection && (
+        {!!config?.dynamicOptionSelection && !!config && !!parsedData && (
           <MultiSelectDropdown
             title={"Campaigns"}
             options={campaignList}
@@ -177,7 +178,7 @@ const OutreachToApplyDetailsWidget = ({
           />
         )}
       </Header>
-      {!!data?.length && !!config ? (
+      {!!data?.length && !!config && !!parsedData ? (
         <ContentContainer>
           <LabelWithValueContainer>
             <ContentTitleText>Campaigns :</ContentTitleText>
@@ -191,22 +192,24 @@ const OutreachToApplyDetailsWidget = ({
                     <LabelText>{item.label}</LabelText>
                     <ValueText>{item.value}</ValueText>
                   </LabelWithValueContainer>
-                  <DiffFromLastMonthContainer>
-                    {!!item.diffIcon && (
-                      <Icon name={item.diffIcon} alt={item.diffIcon} />
-                    )}{" "}
-                    <DiffFromLastMonthText screenWidth={uiConfig?.width}>
-                      {item?.diffFromLastMonth}
-                    </DiffFromLastMonthText>{" "}
-                  </DiffFromLastMonthContainer>
-                  <ProgressBar
-                    value={item.progress}
-                    color={item.color}
-                    baseBarStyle={{ height: "0.75rem" }}
-                    progressBarStyle={{
-                      height: "0.75rem",
-                    }}
-                  />
+                  <DiffProgressBarContainer>
+                    <DiffFromLastMonthContainer>
+                      {!!item.diffIcon && (
+                        <Icon name={item.diffIcon} alt={item.diffIcon} />
+                      )}{" "}
+                      <DiffFromLastMonthText screenWidth={uiConfig?.width}>
+                        {item?.diffFromLastMonth}
+                      </DiffFromLastMonthText>{" "}
+                    </DiffFromLastMonthContainer>
+                    <ProgressBar
+                      value={item.progress}
+                      color={item.color}
+                      baseBarStyle={{ height: "0.75rem" }}
+                      progressBarStyle={{
+                        height: "0.75rem",
+                      }}
+                    />
+                  </DiffProgressBarContainer>
                   <StatsWithIconContainer>
                     <Icon
                       name={config?.emailIcon}

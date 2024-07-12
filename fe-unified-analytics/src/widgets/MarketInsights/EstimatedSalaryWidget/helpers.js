@@ -93,6 +93,7 @@ export const getChartDataOptions = ({
     },
     yAxis: {
       gridLineWidth: 0,
+      min: 0,
       title: {
         text: null,
       },

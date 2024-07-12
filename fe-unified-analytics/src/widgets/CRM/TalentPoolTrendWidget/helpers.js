@@ -46,8 +46,8 @@ export const constructChart = ({
       type: "spline",
       height:
         !!uiConfig &&
-        !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE
           ? 150
           : 280,
     },
@@ -60,8 +60,8 @@ export const constructChart = ({
       labels: {
         step:
           !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
+            !!uiConfig.width &&
+            uiConfig.width < DEVICE_SIZES_PX.MOBILE
             ? 7
             : Math.ceil(dates.length / 7), // show max 15 labels on x axis
         allowOverlap: false,
@@ -85,6 +85,7 @@ export const constructChart = ({
     },
     yAxis: {
       gridLineDashStyle: "longdash",
+      min: 0,
       title: {
         text: "(Candidates in pool)",
       },
