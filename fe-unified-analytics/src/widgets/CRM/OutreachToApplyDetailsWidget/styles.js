@@ -85,7 +85,7 @@ export const StatsGroupContainer = styled.div`
 export const StatsContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
+  gap: 1rem;
   flex: 1;
 `;
 
@@ -130,4 +130,9 @@ export const DiffFromLastMonthText = styled.span`
       word-break: break-all;
       width: max-content;
     `}
+`;
+export const DiffProgressBarContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
 `;

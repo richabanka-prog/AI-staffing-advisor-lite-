@@ -20,7 +20,7 @@ const formatDate = (timestamp) => {
 const parseSeconds = (secondsValue) => {
   const date = new Date(secondsValue * 1000);
   const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
-  return `${hours !== "00" ? hours + "h :" : ""}${mins}m : ${seconds}s`
+  return `${hours !== "00" ? hours + "h " : ""}${mins}m  ${seconds}s`
 }
 
 const parseSecondsForLabel = (secondsValue) => {
