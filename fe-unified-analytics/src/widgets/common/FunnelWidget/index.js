@@ -4,7 +4,6 @@ import {
   FunnelWidgetContainer,
   ContentContainer,
   HeaderContainer,
-  EmptyContainer,
   Stat,
   Stats,
   StatsContainer,
@@ -23,6 +22,7 @@ import Title from "../../../components/common/Title";
 import EmptyText from "../../../components/common/EmptyText";
 import Chart from "../../../components/common/Chart";
 import Dropdown from "../../../components/common/Dropdown";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
@@ -178,9 +178,7 @@ const FunnelWidget = ({
       }
       {
         (!data?.length || !chartData) && (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
+          <WidgetEmptyState/>
         )
       }
     </FunnelWidgetContainer>

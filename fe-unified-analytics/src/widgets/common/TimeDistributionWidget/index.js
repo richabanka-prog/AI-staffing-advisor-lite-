@@ -3,7 +3,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import {
   TimeDistributionContainer,
   HeaderContainer,
-  EmptyContainer,
   Link,
   Filters,
   TitleContainer,
@@ -11,9 +10,9 @@ import {
 
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
-import EmptyText from "../../../components/common/EmptyText";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import Chart from "../../../components/common/Chart";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { constructTimeChart } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
@@ -96,9 +95,7 @@ const TimeDistributionWidget = ({
       </HeaderContainer>
       {
         !timeChartOptions && (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
+         <WidgetEmptyState/>
         )
       }
       {

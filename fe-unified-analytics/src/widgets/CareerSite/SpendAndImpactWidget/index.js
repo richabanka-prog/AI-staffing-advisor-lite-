@@ -14,14 +14,13 @@ import {
   ImpactContainer,
   Impact,
   ImpactValue,
-  EmptyContainer,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import Icon from "../../../components/common/Icon";
 import ProgressBar from "../../../components/common/ProgressBar";
-import EmptyText from "../../../components/common/EmptyText";
 import Dropdown from "../../../components/common/Dropdown";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { parseData, parseOptions } from "./helpers";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
@@ -129,9 +128,7 @@ const SpendAndImpactWidget = ({
         }
         {
           !data?.length && (
-            <EmptyContainer>
-              <EmptyText text="No data available" />
-            </EmptyContainer>
+            <WidgetEmptyState/>
           )
         }
       </ContentContainer>

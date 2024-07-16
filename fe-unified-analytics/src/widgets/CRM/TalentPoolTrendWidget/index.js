@@ -4,12 +4,11 @@ import HighchartsReact from "highcharts-react-official";
 
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
-import EmptyText from "../../../components/common/EmptyText";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { constructChart, parseLocations } from "./helpers";
 import {
   TalentPoolTrendWidgetContainer,
-  EmptyContainer,
   Header,
   HeaderContainer,
   TextContainer,
@@ -206,9 +205,7 @@ const TalentPoolTrendWidget = ({
           </Header>
         </HeaderContainer>
         {!chartOptions && (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
+          <WidgetEmptyState/>
         )}
       </TextContainer>
       {!!chartOptions && (

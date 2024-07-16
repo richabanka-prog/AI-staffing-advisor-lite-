@@ -17,9 +17,9 @@ import {
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import Loader from "../../../components/common/Loader";
-import EmptyText from "../../../components/common/EmptyText";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import Chart from "../../../components/common/Chart";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
@@ -210,9 +210,7 @@ const GeographicDistributionWidget = ({
         )
       }
       {(!data?.length || (!isLoading && !chartOptions)) && (
-        <EmptyContainer>
-          <EmptyText />
-        </EmptyContainer>
+        <WidgetEmptyState/>
       )}
       {
         !!chartOptions && !isLoading && !!data?.length && (

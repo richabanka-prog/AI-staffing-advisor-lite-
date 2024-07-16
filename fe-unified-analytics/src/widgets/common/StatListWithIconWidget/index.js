@@ -4,12 +4,11 @@ import {
   StatListWithIconWidgetContainer,
   Header,
   StatsContainer,
-  EmptyContainer,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import StatsCard from "../../../components/common/StatsCard";
-import EmptyText from "../../../components/common/EmptyText";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { parseData } from "./helpers";
 
@@ -50,11 +49,7 @@ const StatListWithIconWidget = ({ data, config, uiConfig }) => {
           ))}
         </StatsContainer>
       )}
-      {!breakdownData?.length && (
-        <EmptyContainer>
-          <EmptyText text="No data available" />
-        </EmptyContainer>
-      )}
+      {!breakdownData?.length && <WidgetEmptyState/>}
     </StatListWithIconWidgetContainer>
   );
 };

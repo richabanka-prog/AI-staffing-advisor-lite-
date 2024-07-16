@@ -8,7 +8,6 @@ import {
   ChartScoreContainer,
   LabelText,
   ScoreText,
-  EmptyContainer,
   ProgressBarContainer,
   InfoContainer,
   Arrow,
@@ -18,8 +17,8 @@ import {
 import Title from "../../../components/common/Title";
 import Chart from "../../../components/common/Chart";
 import ProgressBarList from "../../../components/common/ProgressBarList";
-import EmptyText from "../../../components/common/EmptyText";
 import Icon from "../../../components/common/Icon";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { constructChart, getScore, getProgressBarStats } from "./helpers";
 
@@ -85,9 +84,7 @@ const LineChartWithProgressStatsWidget = ({ data, config, uiConfig }) => {
       }
       {
         (!chartOptions && !progressBarStats?.length && !score) && (
-          <EmptyContainer>
-            <EmptyText text="No data available" />
-          </EmptyContainer>
+          <WidgetEmptyState/>
         )
       }
     </LineChartWithProgressStatsWidgetContainer>

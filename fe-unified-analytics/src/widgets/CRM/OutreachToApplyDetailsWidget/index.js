@@ -14,7 +14,6 @@ import {
   StatsWithIconContainer,
   ContentTitleText,
   ContentValueText,
-  EmptyContainer,
   DiffFromLastMonthContainer,
   DiffFromLastMonthText,
   DiffProgressBarContainer,
@@ -23,8 +22,8 @@ import {
 import ProgressBar from "../../../components/common/ProgressBar";
 import Title from "../../../components/common/Title";
 import Icon from "../../../components/common/Icon";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import { parseCampaigns, parseData } from "./helpers";
-import EmptyText from "../../../components/common/EmptyText";
 import {
   DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
@@ -249,9 +248,7 @@ const OutreachToApplyDetailsWidget = ({
           </StatsGroupContainer>
         </ContentContainer>
       ) : (
-        <EmptyContainer>
-          <EmptyText />
-        </EmptyContainer>
+        <WidgetEmptyState/>
       )}
     </OutreachToApplyDetailsWidgetContainer>
   );
