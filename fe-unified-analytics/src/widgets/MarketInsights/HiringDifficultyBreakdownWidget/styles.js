@@ -21,3 +21,10 @@ export const RightAlign = styled.div`
   text-align: right;
   flex: 1;
 `
+export const ContentContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+`;
+

@@ -1,6 +1,6 @@
 import React from "react";
 
-import { BreakupChartWidgetContainer, Header } from "./styles";
+import { BreakupChartWidgetContainer, ContentContainer, Header } from "./styles";
 
 import Title from "../../../components/common/Title";
 import HorizontalBreakupChart from "../../../components/common/HorizontalBreakupChart";
@@ -18,12 +18,14 @@ const BreakupChartWidget = ({ data, config, uiConfig }) => {
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
       {data?.length ? (
-        <HorizontalBreakupChart
-          breakup={breakupData}
-          colors={config.colors}
-          legends={LEGENDS}
-          horizontalBreakupChartContainerStyle={{ paddingTop: "6rem" }}
-        />
+        <ContentContainer>
+          <HorizontalBreakupChart
+            breakup={breakupData}
+            colors={config.colors}
+            legends={LEGENDS}
+            horizontalBreakupChartContainerStyle={{ paddingTop: "6rem" }}
+          />
+        </ContentContainer>
       ) : (
         <EmptyText
           text="No data available"

@@ -28,6 +28,7 @@ import {
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
 import { getDropdownOptionsStyles } from '../../../utils/helpers';
 import { onTrackMixPanelEvent } from '../../../helpers/eventHandler';
+import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
 
 const TAB_OPTIONS = [{ name: "Traffic" }, { name: "Spend & Impact" }, { name: "Top Sources(by conversion)" }];
 
@@ -191,9 +192,7 @@ const BreakdownByCampaignWidget = ({
       }
       {
         !data?.length && (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
+          <WidgetEmptyState/>
         )
       }
     </BreakdownByCampaignWidgetContainer>

@@ -2,7 +2,7 @@ import React from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 
-import { EthnicDiversityWidgetContainer, Header } from "./styles";
+import { ContentContainer, EthnicDiversityWidgetContainer, Header } from "./styles";
 import Title from "../../../components/common/Title";
 import { getChartDataOptions } from "./helpers";
 import EmptyText from "../../../components/common/EmptyText";
@@ -21,7 +21,9 @@ const EthnicDiversityWidget = ({ data, config, uiConfig }) => {
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
       {!!data?.length && !!chartDataOptions ? (
-        <HighchartsReact highcharts={Highcharts} options={chartDataOptions} />
+        <ContentContainer>
+          <HighchartsReact highcharts={Highcharts} options={chartDataOptions} />
+        </ContentContainer>
       ) : (
         <EmptyText
           text="No data available"

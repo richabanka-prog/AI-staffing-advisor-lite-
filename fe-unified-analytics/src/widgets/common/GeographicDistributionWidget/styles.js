@@ -106,3 +106,10 @@ export const CountryFilterContainer = styled.div`
   margin-right: 1rem;
   border-bottom: 1px solid #e2e8f0;
 `;
+
+export const ContentContainer = styled.div`
+    display : flex;
+    flex : 1;
+    align-items: center;
+    justify-content: center;
+`;

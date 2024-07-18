@@ -140,3 +140,10 @@ export const PeriodFilterString = styled.span`
       width: fit-content;
     `}
 `;
+
+export const ContentContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+`;

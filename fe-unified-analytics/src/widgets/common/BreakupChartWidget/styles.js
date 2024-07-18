@@ -12,3 +12,10 @@ export const BreakupChartWidgetContainer = styled.div`
   justify-content: space-between;
 `;
 export const Header = styled.div``;
+
+export const ContentContainer = styled.div`
+  display : flex;
+  align-items : center;
+  justify-content: center;
+  flex : 1;
+`;

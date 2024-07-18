@@ -72,3 +72,9 @@ export const TitleContainer = styled.div`
     margin-top: 0.1rem;
   }
 `;
+export const ContentContainer = styled.div`
+  display : flex;
+  align-items : center;
+  justify-content: center;
+  flex : 1;
+`;

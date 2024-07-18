@@ -14,3 +14,10 @@ export const Header = styled.div`
   flex-direction: column;
   gap: 0.5rem;
 `;
+export const ContentContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+`;
+

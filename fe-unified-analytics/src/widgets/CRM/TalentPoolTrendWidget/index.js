@@ -12,6 +12,7 @@ import {
   Header,
   HeaderContainer,
   TextContainer,
+  ContentContainer,
 } from "./styles";
 import {
   DEVICE_SIZES_PX,
@@ -209,7 +210,9 @@ const TalentPoolTrendWidget = ({
         )}
       </TextContainer>
       {!!chartOptions && (
-        <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+        <ContentContainer>
+          <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+        </ContentContainer>
       )}
     </TalentPoolTrendWidgetContainer>
   );

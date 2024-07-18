@@ -7,6 +7,7 @@ import {
   EmptyContainer,
   Link,
   HeaderRight,
+  ContentContainer,
 } from "./styles";
 import {
   constructDemographicChart,
@@ -214,11 +215,13 @@ const GeographicDistributionWidget = ({
       )}
       {
         !!chartOptions && !isLoading && !!data?.length && (
-          <Chart
-            options={chartOptions}
-            constructorType={"mapChart"}
-            key="mapChart"
-          />
+          <ContentContainer>
+            <Chart
+              options={chartOptions}
+              constructorType={"mapChart"}
+              key="mapChart"
+            />
+          </ContentContainer>
         )
       }
     </GeographicDistributionContainer>
