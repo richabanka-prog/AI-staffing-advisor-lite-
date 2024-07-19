@@ -8,6 +8,7 @@ import {
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { CURRENCY_KEY_TO_SIGN_MAP, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { UNITS_CONFIG } from "../../../constants/Units";
+import { parseDateToCurrentTimezone } from "../../../../../fe-unified-analytics/src/utils/dateHelpers";
 
 const colors = ["#5C6BC080", "#7FC48580", "#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
 
@@ -69,9 +70,12 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig) => {
           fontSize: "0.8rem",
         },
         formatter: function () {
-          const d = new Date(this.value);
+          const d = parseDateToCurrentTimezone(this.value, "T");
           const day = d.getUTCDate();
-          const month = d.toLocaleDateString("en-US", { month: "short", timeZone: "UTC", });
+          const month = d.toLocaleDateString("en-US", {
+            month: "short",
+            timeZone: "UTC",
+          });
           return `${day} ${month}`;
         },
       },

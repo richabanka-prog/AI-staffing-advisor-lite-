@@ -4,6 +4,7 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
 import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
+import { parseDateToCurrentTimezone } from '../../../utils/dateHelpers';
 
 export const parseOptions = (optionsStr, config) => {
   const defaultOpt = config.defaultOption
@@ -164,12 +165,13 @@ export const constructChart = (data, config, filter, uiConfig) => {
         maxPadding: 0.05,
         labels: {
           formatter: function () {
-            const d = new Date(this.value);
+            const d = parseDateToCurrentTimezone(this.value, "T");
+            const day = d.getUTCDate();
             const month = d.toLocaleDateString("en-US", {
               month: "short",
               timeZone: "UTC",
             });
-            return `${d.getUTCDate()} ${month}`;
+            return `${day} ${month}`;
           },
         },
       },
