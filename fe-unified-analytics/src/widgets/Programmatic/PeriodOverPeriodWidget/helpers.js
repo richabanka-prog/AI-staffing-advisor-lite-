@@ -10,6 +10,7 @@ import {
   getFormattedDate,
   getCurrencyKey,
   formatUAData,
+  getYAxisLabel,
 } from "../../../utils/helpers";
 import { CURRENCY_KEY_TO_SIGN_MAP, DATE_OPTIONS, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { UNITS_CONFIG } from "../../../constants/Units";
@@ -130,17 +131,6 @@ const getCurrentData = (data, key, periodTargetKey, periodValueKey) => {
 const decreaseDate = (originalDate, daysToDecrease) => {
   const date = new Date(originalDate);
   return format(subDays(date, daysToDecrease), "yyyy-MM-dd")
-}
-
-const getYAxisLabel = (displayKey, currency) => {
-  const type = UNITS_CONFIG.find(item => item.name === displayKey.toLowerCase())?.type
-  if (type === "currency") {
-    return `${displayKey} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`
-  }
-  if (type === "percentage") {
-    return `${displayKey} (%)`
-  }
-  return displayKey
 }
 
 export const constructChart = ({ data, key, displayKey, daysDifference, config, uiConfig }) => {

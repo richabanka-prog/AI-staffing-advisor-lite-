@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
-import { parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { formatDateForWidget, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
@@ -17,17 +17,6 @@ const gradient = {
 const isDataSame = (data) => {
   return data.every((item, index, arr) => index > 0 ? item === arr[index - 1] : true)
 }
-
-const formatDate = (timestamp) => {
-  const date = new Date(timestamp);
-  const day = date.getUTCDate();
-  const month = date.toLocaleString("default", {
-    month: "short",
-    timeZone: "UTC",
-  });
-  const year = date.getUTCFullYear();
-  return `${day} ${month}, ${year}`;
-};
 
 const parseScore = (data, config) => {
   if (config?.scoreType === "percentage") {
@@ -153,7 +142,7 @@ export const constructChart = (data, config) => {
       formatter: function () {
         return renderToStaticMarkup(
           <ChartTooltip
-            title={formatDate(this.x)}
+            title={formatDateForWidget(this.x)}
             label={config?.title || ""}
             value={`${formatNumberThousandSeparatedWithoutCurrency(this.y, "standard", 0, 0)}${config.scoreType === "percentage" ? "%" : ""}`}
           />

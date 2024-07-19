@@ -3,7 +3,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import {
   formatUAData,
-  getFormattedDate
+  getFormattedDate,
+  getYAxisLabel
 } from "../../../utils/helpers";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { CURRENCY_KEY_TO_SIGN_MAP, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
@@ -37,17 +38,6 @@ export const parseMetrics = (data, metricTargetKey, metricValueKey, dateKey) => 
   });
   return sortedData.map((d, i) => ({ ...d, color: colors[i] }));
 };
-
-const getYAxisLabel = (displayKey, currency) => {
-  const type = UNITS_CONFIG.find(item => item.name === displayKey.toLowerCase())?.type
-  if (type === "currency") {
-    return `${displayKey} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`
-  }
-  if (type === "percentage") {
-    return `${displayKey} (%)`
-  }
-  return displayKey
-}
 
 export const constructChartOptions = (data, currencyKey, metric, uiConfig) => {
   return {

@@ -4,7 +4,7 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
 import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
-import { parseDateToCurrentTimezone } from '../../../utils/dateHelpers';
+import { formatDateForWidget, parseDateToCurrentTimezone } from '../../../utils/dateHelpers';
 
 export const parseOptions = (optionsStr, config) => {
   const defaultOpt = config.defaultOption
@@ -24,17 +24,6 @@ export const parseOptions = (optionsStr, config) => {
     return [defaultOpt]
   }
 }
-
-const formatDate = (timestamp) => {
-  const date = new Date(timestamp);
-  const day = date.getUTCDate();
-  const month = date.toLocaleString("default", {
-    month: "short",
-    timeZone: "UTC",
-  });
-  const year = date.getUTCFullYear();
-  return `${day} ${month}, ${year}`;
-};
 
 const getDesciptionFields = (diff, config) => {
   if (diff === Infinity) {
@@ -150,7 +139,7 @@ export const constructChart = (data, config, filter, uiConfig) => {
       formatter: function () {
         return renderToStaticMarkup(
           <ChartTooltip
-            title={formatDate(this.x)}
+            title={formatDateForWidget(this.x)}
             value={formatNumberThousandSeparatedWithoutCurrency(this.y)}
             label={filter?.display || ""}
           />

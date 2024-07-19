@@ -15,3 +15,14 @@ export const parseDateToCurrentTimezone = (
   const date = parse(dateString, dateFormat, new Date());
   return date;
 };
+
+export const formatDateForWidget = (timestamp) => {
+  const date = parseDateToCurrentTimezone(timestamp);
+  const day = date.getUTCDate();
+  const month = date.toLocaleString("default", {
+    month: "short",
+    timeZone: "UTC",
+  });
+  const year = date.getUTCFullYear();
+  return `${day} ${month}, ${year}`;
+};

@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { getWeek } from "date-fns";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
-import { formatUAData, getCurrencyKey } from "../../../utils/helpers";
+import { formatUAData, getCurrencyKey, getYAxisLabel } from "../../../utils/helpers";
 import {
   CURRENCY_KEY_TO_SIGN_MAP,
   DEVICE_SIZES_PX,
@@ -61,19 +61,6 @@ const formatDate = (timestamp, filter) => {
 
 const isDataNull = (data, key) => {
   return data.every((item) => item[key]?.value === null);
-};
-
-const getYAxisLabel = (displayKey, currency) => {
-  const type = UNITS_CONFIG.find(
-    (item) => item.name === displayKey.toLowerCase()
-  )?.type;
-  if (type === "currency") {
-    return `${displayKey} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`;
-  }
-  if (type === "percentage") {
-    return `${displayKey} (%)`;
-  }
-  return displayKey;
 };
 
 export const constructChart = ({

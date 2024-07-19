@@ -5,18 +5,7 @@ import ChartTooltip from '../../../components/common/ChartTooltip';
 
 import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
 import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
-import { parseDateToCurrentTimezone } from '../../../utils/dateHelpers';
-
-const formatDate = (timestamp) => {
-  const date = new Date(timestamp);
-  const day = date.getUTCDate();
-  const month = date.toLocaleString("default", {
-    month: "short",
-    timeZone: "UTC",
-  });
-  const year = date.getUTCFullYear();
-  return `${day} ${month}, ${year}`;
-};
+import { formatDateForWidget, parseDateToCurrentTimezone } from '../../../utils/dateHelpers';
 
 const parseSeconds = (secondsValue) => {
   const date = new Date(secondsValue * 1000);
@@ -111,7 +100,7 @@ export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
 
         return renderToStaticMarkup(
           <ChartTooltip
-            title={formatDate(this.x)}
+            title={formatDateForWidget(this.x)}
             label={filter?.display}
             value={value}
           />
