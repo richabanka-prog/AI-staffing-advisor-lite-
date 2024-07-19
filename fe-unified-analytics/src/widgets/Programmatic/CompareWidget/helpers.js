@@ -9,6 +9,7 @@ import {
   DEVICE_SIZES_PX,
 } from "../../../constants/AppConstants";
 import { UNITS_CONFIG } from "../../../constants/Units";
+import { parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 const COLORS = [
   "#7681E8",
@@ -265,12 +266,13 @@ export const constructChart = ({
           formatter: function () {
             if (xAxisKeyType !== "date") return this.value;
             if (!timeFilter || timeFilter?.display === "Daily") {
-              const d = new Date(this.value);
+              const d = parseDateToCurrentTimezone(this.value, "T");
+              const day = d.getUTCDate();
               const month = d.toLocaleDateString("en-US", {
                 month: "short",
                 timeZone: "UTC",
               });
-              return `${d.getUTCDate()} ${month}`;
+              return `${day} ${month}`;
             }
             return formatDate(this.value, timeFilter);
           },
