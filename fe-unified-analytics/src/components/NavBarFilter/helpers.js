@@ -42,7 +42,7 @@ export const getSubAccounts = (accountId, accounts) => {
 
   const account = accounts.find(acc => acc.id === accountId)
   if (!!account?.subAccounts?.length) {
-    return SUB_ACCOUNTS.concat(account.subAccounts.map(item => ({ ...item, value: item.name, id: item.name })))
+    return SUB_ACCOUNTS.concat(account.subAccounts.map(item => ({ ...item, value: item.name, id: item.id })))
   }
 
   return SUB_ACCOUNTS
@@ -165,6 +165,17 @@ export const getJobGroupOptions = (campaignFilter, campaignOptions) => {
   return JOB_GROUPS.concat(mappedJobGroupOptions);
 };
 
+export const getAccountSubAccountOptions = (hierarchy) => {
+  return hierarchy.map(account => ({
+    id: account.id,
+    title: account.name,
+    options: [
+      { id: SUB_ACCOUNTS[0].id, display: SUB_ACCOUNTS[0].value, accountId: "" },
+      ...account.subAccounts.map(subAccount => ({ id: subAccount.id, display: subAccount.name, accountId: account.id })),
+    ]
+  }))
+}
+
 export const getCurrentLevel = (navFilters, product) => {
   if (!product) return ""
 
@@ -177,12 +188,9 @@ export const getCurrentLevel = (navFilters, product) => {
       return DROPDOWN_ENTITY.ACCOUNTS
     case CAREER_SITE_IDENTIFIERS.productKey:
       if (!!navFilters[LOOKER_FILTER_KEYS.SITE_ID]) return DROPDOWN_ENTITY.SITES
-      if (!!navFilters[LOOKER_FILTER_KEYS.CLIENT_ID]) return DROPDOWN_ENTITY.CLIENT
       if (!!navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return DROPDOWN_ENTITY.SUB_ACCOUNTS
       return DROPDOWN_ENTITY.ACCOUNTS
     case CRM_IDENTIFIERS.productKey:
-      if (!!navFilters[LOOKER_FILTER_KEYS.SITE_ID]) return DROPDOWN_ENTITY.SITES
-      if (!!navFilters[LOOKER_FILTER_KEYS.CLIENT_ID]) return DROPDOWN_ENTITY.CLIENT
       if (!!navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return DROPDOWN_ENTITY.SUB_ACCOUNTS
       return DROPDOWN_ENTITY.ACCOUNTS
     case UNIFIED_VIEW_IDENTIFIERS.productKey:

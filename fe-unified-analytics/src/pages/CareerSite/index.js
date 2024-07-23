@@ -12,12 +12,15 @@ import { useShallow } from 'zustand/react/shallow';
 import {
   CareerSiteContainer,
   ContentContainer,
-  EmptyContainer
+  EmptyContainer,
+  FiltersContainer,
+  HeaderContainer
 } from "./styles"
 
-import Subheader from '../../components/Subheader';
+import Subheader from '../../components/common/Subheader';
 import EmbeddedDashboard from '../../components/EmbeddedDashboard';
 import Loader from '../../components/common/Loader';
+import Datepicker from '../../components/common/Datepicker';
 
 
 import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
@@ -50,7 +53,7 @@ import { ENGAGEMENT_METRICS_CONFIG, ENGAGEMENT_METRICS_DATA } from '../../config
 import { CONVERSION_PERCENTAGE_CONFIG, CONVERSION_PERCENTAGE_DATA } from '../../configs/CareerSite/ConversionPercentage';
 import { CONVERSION_FUNNEL_CONFIG, CONVERSION_FUNNEL_DATA } from '../../configs/CareerSite/ConversionFunnel';
 import { BREAKDOWN_TRAFFIC_DATA } from '../../configs/CareerSite/BreakdownTraffic';
-// import { BREAKDOWN_SPEND_AND_IMPACT_CONFIG } from '../../configs/CareerSite/BreakdownSpendAndImpact';
+import { SPEND_AND_IMPACT_CONFIG, SPEND_AND_IMPACT_DATA } from '../../configs/CareerSite/SpendAndImpact';
 import { BREAKDOWN_TOP_SOURCES_CONFIG, BREAKDOWN_TOP_SOURCES_DATA } from '../../configs/CareerSite/BreakdownTopSources';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 import BreakdownByCampaignWidget from '../../widgets/CareerSite/BreakdownByCampaignWidget';
@@ -58,6 +61,10 @@ import { BREAKDOWN_BY_CAMPAIGN_CONFIG, BREAKDOWN_BY_CAMPAIGN_DATA } from '../../
 import { getItemFromLocalStorage } from '../../helpers/commonHelper';
 import { buildPayload, getFiltersForDashboard } from './helpers';
 import { useFetchCampaigns, useFetchSources } from '../../api/careerSite';
+import { TRAFFIC_BY_CONFIG, TRAFFIC_BY_DATA } from '../../configs/CareerSite/TrafficBy';
+import { TOP_SOURCES_CONFIG, TOP_SOURCES_DATA } from '../../configs/CareerSite/TopSources';
+import BreakupChartWidget from '../../widgets/common/BreakupChartWidget';
+import OutreachToApplyDetailsWidget from '../../widgets/CRM/OutreachToApplyDetailsWidget';
 
 const CareerSite = ({
   localWidgetFilters,
@@ -145,12 +152,20 @@ const CareerSite = ({
 
   return (
     <CareerSiteContainer>
-      <Subheader
-        selectedDate={selectedDate}
-        viewMode={viewMode}
-        onDateChange={onDateChange}
-        datePickerDisabled={isDbLoading}
-      />
+      <HeaderContainer>
+        <Subheader
+          title="Career site"
+          entity="All accounts"
+          viewMode={viewMode}
+        />
+        <FiltersContainer>
+          <Datepicker
+            selected={selectedDate}
+            disabled={isDbLoading}
+            onChange={onDateChange}
+          />
+        </FiltersContainer>
+      </HeaderContainer>
       <ContentContainer>
         {/* <div style={{ display: "flex", gap: "1rem", height: "38vh" }}>
           <div style={{ flex: 1 }}>
@@ -231,9 +246,6 @@ const CareerSite = ({
             <ColumnChartWidget
               data={ENGAGEMENT_METRICS_DATA}
               config={ENGAGEMENT_METRICS_CONFIG}
-              uiConfig={{
-                "width": 462
-              }}
             />
           </div>
         </div>
@@ -259,18 +271,39 @@ const CareerSite = ({
           </div>
         </div>
         <div style={{ display: "flex", gap: "1rem", height: "50vh", width: "90vw" }}>
-          <BreakdownByCampaignWidget
-            config={BREAKDOWN_BY_CAMPAIGN_CONFIG}
-            data={BREAKDOWN_BY_CAMPAIGN_DATA}
-            filters={{
-              "campaign": "",
-              "visitors": "unique^_visitors",
-              "campaigns": "[{\"career_site_events.utm_campaign\":\"test-campaign\"}]"
-            }}
-          // uiConfig={{
-          //   "width": 462
-          // }}
-          />
+          <div style={{ flex: 2, }}>
+            <StatWithColumnChartWidget
+              config={TRAFFIC_BY_CONFIG}
+              data={TRAFFIC_BY_DATA}
+              filters={{
+                "visitors": "unique^_visitors",
+                "campaign": "",
+                "campaigns": "[{\"career_site_events.utm_campaign\":null}]"
+              }}
+              onTriggerLocalFilter={() => { }}
+            />
+          </div>
+          <div style={{ flex: 2, }}>
+            <SpendAndImpactWidget
+              config={SPEND_AND_IMPACT_CONFIG}
+              data={SPEND_AND_IMPACT_DATA}
+              filters={{
+                "campaign": "",
+                "campaigns": "[{\"career_site_events.utm_campaign\":null}]"
+              }}
+            />
+          </div>
+          <div style={{ flex: 2, }}>
+            <PieChartWithLegendsWidget
+              config={TOP_SOURCES_CONFIG}
+              data={TOP_SOURCES_DATA}
+              filters={{
+                "campaign": "",
+                "campaigns": "[{\"career_site_events.utm_campaign\":null}]"
+              }}
+              onTriggerLocalFilter={() => { }}
+            />
+          </div>
         </div>
         <div style={{ paddingBottom: "3rem", height: "50vh" }}>
           <TableWidget
@@ -278,9 +311,6 @@ const CareerSite = ({
             config={PAGE_WISE_METRICS_CONFIG}
             filters={{
               "sort": "High visitors"
-            }}
-            uiConfig={{
-              "width": 462
             }}
           />
         </div> */}

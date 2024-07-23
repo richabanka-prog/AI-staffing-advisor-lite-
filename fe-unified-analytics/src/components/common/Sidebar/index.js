@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
-import { useSearchParams, useNavigate } from "react-router-dom";
+import { useSearchParams, useNavigate, useLocation } from "react-router-dom";
 
 import {
   SidebarContainer,
@@ -20,10 +20,12 @@ import { getSections } from "./helpers";
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const Sidebar = ({
-
+  customDashboards,
+  updateDashboard
 }) => {
   let [searchParams] = useSearchParams();
   let navigate = useNavigate();
+  let location = useLocation()
 
   const {
     products,
@@ -42,13 +44,19 @@ const Sidebar = ({
     setCurrentProduct: state.setCurrentProduct,
   })))
 
-  const sections = getSections(products)
+  const [selectedOption, setSelectedOption] = useState(null)
+
+  const sections = getSections(products, customDashboards)
 
   const handleProductSelect = (opt) => {
     if (!!opt?.route) {
       const params = Object.fromEntries([...searchParams])
-      params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards[opt.dashboardMapIdentifierKey].id
+      const dashboardId = !!opt.dashboardMapIdentifierKey ? dashboards[opt.dashboardMapIdentifierKey].id : ""
+      if (!!dashboardId) {
+        params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards[opt.dashboardMapIdentifierKey].id
+      }
       setCurrentProduct(opt)
+      setSelectedOption(opt)
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       setEmbedUrl("")
       navigate({
@@ -57,6 +65,19 @@ const Sidebar = ({
       });
     }
   }
+
+  const activeOption = (() => {
+    const options = sections.flatMap(item => item.options)
+    return options?.
+      filter(item => location?.pathname.includes(item.route))
+      .find(item => item.title === selectedOption?.title)
+  })()
+
+  useEffect(() => {
+    if (!!currentProduct) {
+      setSelectedOption(so => so || { ...currentProduct, title: currentProduct.display })
+    }
+  }, [currentProduct])
 
   return (
     <SidebarContainer>
@@ -67,7 +88,7 @@ const Sidebar = ({
       {
         !!products?.length && (
           <ContentContainer>
-            <div>
+            {/* <div>
               <Option
                 icon="demand"
                 hoverIcon="demand"
@@ -80,15 +101,16 @@ const Sidebar = ({
                 text="Live jobs"
                 onClick={() => { }}
               />
-            </div>
+            </div> */}
             {
               sections?.map(section => (
                 <Section
                   key={section.title}
                   title={section.title}
                   options={section.options}
-                  active={currentProduct}
+                  active={activeOption}
                   onChange={handleProductSelect}
+                  onSelectExpandedOption={updateDashboard}
                 />
               ))
             }

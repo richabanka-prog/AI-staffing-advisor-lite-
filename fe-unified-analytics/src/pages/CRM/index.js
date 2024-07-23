@@ -9,11 +9,12 @@ import {
 } from "date-fns";
 import { useSearchParams } from "react-router-dom";
 
-import { CRMContainer, EmptyContainer, ContentContainer } from "./styles";
+import { CRMContainer, EmptyContainer, ContentContainer, HeaderContainer, FiltersContainer } from "./styles";
 
-import Subheader from "../../components/Subheader";
+import Subheader from "../../components/common/Subheader";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import Loader from "../../components/common/Loader";
+import Datepicker from "../../components/common/Datepicker";
 
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
@@ -115,12 +116,20 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
 
   return (
     <CRMContainer>
-      <Subheader
-        selectedDate={selectedDate}
-        viewMode={viewMode}
-        onDateChange={onDateChange}
-        datePickerDisabled={isDbLoading}
-      />
+      <HeaderContainer>
+        <Subheader
+          title="CRM"
+          entity="All accounts"
+          viewMode={viewMode}
+        />
+        <FiltersContainer>
+          <Datepicker
+            selected={selectedDate}
+            disabled={isDbLoading}
+            onChange={onDateChange}
+          />
+        </FiltersContainer>
+      </HeaderContainer>
       <ContentContainer>
         {!!embedUrl && (
           <EmbeddedDashboard

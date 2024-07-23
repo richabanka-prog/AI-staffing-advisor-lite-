@@ -31,7 +31,7 @@ const searchProgrammatic = (hierarchy, filters) => {
             },
             name: {
               [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: account.name,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
             },
           };
         }
@@ -43,10 +43,11 @@ const searchProgrammatic = (hierarchy, filters) => {
                 [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
                 [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
                 [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: client.agencyId
               },
               name: {
                 [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: account.name,
+                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
                 [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
               },
             };
@@ -60,6 +61,7 @@ const searchProgrammatic = (hierarchy, filters) => {
                   [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
                   [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
                   [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+                  [LOOKER_FILTER_KEYS.AGENCY_ID]: client.agencyId,
                   [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id
                 },
                 name: {
@@ -78,6 +80,7 @@ const searchProgrammatic = (hierarchy, filters) => {
                   [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
                   [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
                   [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+                  [LOOKER_FILTER_KEYS.AGENCY_ID]: client.agencyId,
                   [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaign.id,
                   [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroup.id,
                 },

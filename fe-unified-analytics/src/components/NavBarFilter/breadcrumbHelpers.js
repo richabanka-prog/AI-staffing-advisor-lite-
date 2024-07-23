@@ -11,22 +11,6 @@ export const getSelectionTextBreadcrumbWeb = (hierarchyData, filters, product) =
   const selection = searchHierarchyData(hierarchyData, filters, product)
   text.selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
   text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
-  // switch (product.productKey) {
-  //   case PROGRAMMATIC_IDENTIFIERS.productKey:
-  //     break
-  //   case CAREER_SITE_IDENTIFIERS.productKey:
-  //     text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
-  //     break
-  //   case CRM_IDENTIFIERS.productKey:
-  //     text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
-  //     break
-  //   case UNIFIED_VIEW_IDENTIFIERS.productKey:
-  //     text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
-  //     break
-  //   default:
-  //     return text
-  // }
-
   return text
 }
 
@@ -232,4 +216,35 @@ export const getSelectionTextBreadcrumbMobile = ({
     siteOptions
   })
   return text
+}
+
+export const getSelectionText = (filterDetails, product) => {
+  if (!filterDetails || !product) return ""
+
+  const accountSelection = filterDetails?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || filterDetails?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
+  let productSelection
+
+  switch (product.productKey) {
+    case PROGRAMMATIC_IDENTIFIERS.productKey:
+      productSelection = filterDetails?.name?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] ||
+        filterDetails?.name?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
+        filterDetails?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] ||
+        "All clients"
+      break
+    case CAREER_SITE_IDENTIFIERS.productKey:
+      productSelection = filterDetails?.name?.[LOOKER_FILTER_KEYS.SITE_ID] ||
+        "All sites"
+      break
+    case CRM_IDENTIFIERS.productKey:
+      productSelection = ""
+      break
+    case UNIFIED_VIEW_IDENTIFIERS.productKey:
+      productSelection = ""
+      break
+    default:
+      productSelection = ""
+  }
+  return {
+    accountSelection, productSelection
+  }
 }

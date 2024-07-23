@@ -71,7 +71,7 @@ function MainContent({
 
   const advancedFilterOptions = useMemo(() => {
     const params = Object.fromEntries([...searchParams]);
-    const { [LOOKER_FILTER_KEYS.CLIENT_ID]: campaignId = "" } = params || {};
+    const { [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "" } = params || {};
     if (!campaignId) {
       return getAdvancedFilterOptions(publisherFilter).map((item) => ({
         ...item,

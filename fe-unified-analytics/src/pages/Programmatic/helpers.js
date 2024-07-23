@@ -1,6 +1,8 @@
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
 
 const PAGE_TYPE = {
+  ACCOUNT_SUMMARY: "ACCOUNT_SUMMARY",
+  SUB_ACCOUNT_SUMMARY: "SUB_ACCOUNT_SUMMARY",
   AGENCY_SUMMARY: "AGENCY_SUMMARY",
   CLIENT_SUMMARY: "CLIENT_SUMMARY",
   CAMPAIGN_SUMMARY: "CAMPAIGN_SUMMARY",
@@ -46,13 +48,13 @@ const getPageType = ({ clientId, campaignId, jobGroupId }) => {
   if (!!clientId) {
     return PAGE_TYPE.CLIENT_SUMMARY;
   }
-  return PAGE_TYPE.AGENCY_SUMMARY;
+  return PAGE_TYPE.ACCOUNT_SUMMARY;
 };
 
 export const buildEntityCountSummaryPayload = (params) => {
   if (!params) return null
-  const { agencyId, clientId, campaignId, jobgroupId } = params
-  const payload = getEntityCountPayload({ agencyId, clientId, campaignId, jobgroupId });
+  const { accountId, subAccountId, clientId, campaignId, jobgroupId } = params
+  const payload = getEntityCountPayload({ accountId, subAccountId, clientId, campaignId, jobgroupId });
   const pageType = getPageType(params);
   return { payload, pageType }
 }

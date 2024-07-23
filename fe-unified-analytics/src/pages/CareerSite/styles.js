@@ -1,16 +1,11 @@
 import styled from "styled-components";
-import { SubheaderContainer } from "../../components/Subheader/styles";
 import { SIZES, devices } from "../../constants/AppConstants";
 
 export const CareerSiteContainer = styled.div`
   width: 100%;
   height: 100vh;
   overflow-y: scroll;
-
-  ${SubheaderContainer} & {
-    padding: 1rem 0 1.5rem 0 !important;
-    background-color: red;
-  }
+  padding: 2rem 7rem;
 
   .embeddedDashboard {
     height: calc(-3.5rem + 100vh);
@@ -35,11 +30,22 @@ export const CareerSiteContainer = styled.div`
   }
 `
 export const ContentContainer = styled.div`
-  padding: 2rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  padding: 1rem 0;
   overflow-x: hidden;
+`
+export const HeaderContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+`
+export const FiltersContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 1rem;
 `
 export const EmptyContainer = styled.div`
   min-height: 70vh;

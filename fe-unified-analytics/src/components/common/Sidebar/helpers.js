@@ -1,3 +1,6 @@
+import { PROGRAMMATIC_IDENTIFIERS } from "../../../constants/AppConstants"
+import { MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE } from "../../../constants/AppRoutes"
+
 const SECTIONS = [
   {
     title: "Products",
@@ -6,22 +9,34 @@ const SECTIONS = [
     title: "Others",
     options: [
       {
-        title: "Custom dashboard"
+        title: "Custom dashboards",
+        expandable: true,
+        ...PROGRAMMATIC_IDENTIFIERS,
       },
       {
-        title: "Team performance"
+        title: "Reports",
+        ...PROGRAMMATIC_IDENTIFIERS,
+        route: REPORTS_ROUTE
       },
+      // {
+      //   title: "Team performance"
+      // },
       {
-        title: "Market insights"
+        title: "Market insights",
+        ...PROGRAMMATIC_IDENTIFIERS,
+        route: MARKET_INSIGHTS_ROUTE,
+        dashboardMapIdentifierKey: "marketInsights",
       }
     ]
   }
 ]
 
-export const getSections = (products) => {
+export const getSections = (products, customDashboards) => {
   const prods = products?.map(item => ({ ...item, title: item.display }))
+  const customDbs = { ...SECTIONS[1].options[0], expandableOptions: customDashboards }
+
   return [
     ...(!!prods?.length ? [{ ...SECTIONS[0], options: prods }] : []),
-    SECTIONS[1]
+    { ...SECTIONS[1], options: [customDbs, ...SECTIONS[1].options.slice(1)] }
   ]
 }

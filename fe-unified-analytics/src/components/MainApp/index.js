@@ -56,7 +56,7 @@ import MarketInsights from "../../pages/MarketInsights";
 import CareerSite from "../../pages/CareerSite";
 import CRM from "../../pages/CRM";
 import UnifiedView from "../../pages/UnifiedView";
-import { useFetchAccessToken, useFetchEmbeddedUrl, useFetchHierarchies, useFetchHierarchy, useFetchLookerAccessToken, useFetchProducts } from "../../api/common";
+import { useFetchAccessToken, useFetchEmbeddedUrl, useFetchHierarchies, useFetchLookerAccessToken, useFetchProducts, useFetchUserMetadata } from "../../api/common";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import Schedules from "../../pages/Schedules";
 import Mixpanel from "../../services/MixPanel";
@@ -120,6 +120,11 @@ function MainApp() {
   } = useFetchProducts()
 
   const {
+    data: { data: userMetadata = null } = {},
+    isLoading: isUserMetadataLoading
+  } = useFetchUserMetadata()
+
+  const {
     data: { data: embeddedUrl } = {},
     isFetching: isEmbedUrlLoading,
     isError: isEmbedUrlError,
@@ -165,19 +170,33 @@ function MainApp() {
           return
         }
 
-        if (location.pathname.slice(0, 5) !== prevLocation?.pathname?.slice(0, 5)) {
-          const newParams = {}
-          COMMON_GLOBAL_FILTERS.slice(0, 3).forEach(item => {
-            if (!!params[item]) {
-              newParams[item] = params[item]
-            }
-          })
-          setSearchParams(newParams)
-          return
-        }
+        // if (location.pathname.slice(0, 5) !== prevLocation?.pathname?.slice(0, 5)) {
+        //   const newParams = {}
+        //   COMMON_GLOBAL_FILTERS.slice(0, 3).forEach(item => {
+        //     if (!!params[item]) {
+        //       newParams[item] = params[item]
+        //     }
+        //   })
+        //   console.log("setting params 2")
+        //   setSearchParams(newParams)
+        //   return
+        // }
       }
     }
   }, [searchParams, location.pathname, products, globalFilters, dashboards, prevLocation, currentProduct, setSearchParams])
+
+  useEffect(() => {
+    if (!!userMetadata) {
+      setDashboards(userMetadata.dashboards);
+      setPrimaryCurrency(userMetadata.primaryCurrency.toLowerCase());
+      setTimezone(userMetadata.timezone);
+      setItemInLocalStorage(TIMEZONE_LS_KEY, userMetadata.timezone)
+      setPublisherFilter(userMetadata.showPublisherFilter);
+      setExchangeVisibility(userMetadata.exchangeVisibility);
+      setAdditionalDashboards(userMetadata.additionalDashboards);
+      setShowMarketInsights(userMetadata?.showMarketInsights)
+    }
+  }, [userMetadata])
 
   useEffect(() => {
     if (!embedUrl) {
@@ -225,14 +244,6 @@ function MainApp() {
       navigate("/error")
     } else if (!!embeddedUrl) {
       setEmbedUrl(embeddedUrl.embedUrl);
-      setDashboards(embeddedUrl.dashboards);
-      setPrimaryCurrency(embeddedUrl.primaryCurrency.toLowerCase());
-      setTimezone(embeddedUrl.timezone);
-      setItemInLocalStorage(TIMEZONE_LS_KEY, embeddedUrl.timezone)
-      setPublisherFilter(embeddedUrl.showPublisherFilter);
-      setExchangeVisibility(embeddedUrl.exchangeVisibility);
-      setAdditionalDashboards(embeddedUrl.additionalDashboards);
-      setShowMarketInsights(embeddedUrl?.showMarketInsights)
     }
   }, [embeddedUrl, isEmbedUrlError])
 
@@ -483,7 +494,7 @@ function MainApp() {
             <Route path="*" element={<Navigate to="/404" />} />
           </Routes>
           {
-            (isEmbedUrlLoading || isProductsLoading) && (
+            (isEmbedUrlLoading || isProductsLoading || isUserMetadataLoading) && (
               <EmptyContainer>
                 <Loader size="medium" />
               </EmptyContainer>

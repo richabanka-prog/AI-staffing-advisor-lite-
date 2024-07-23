@@ -2,7 +2,7 @@ import styled from "styled-components";
 import { devices } from "../../constants/AppConstants";
 
 export const ReportsContainer = styled.div`
-  height: calc(100vh - 4rem);
+  height: calc(100vh - 5rem);
 
   .ColumnSelectionModal {
     display: flex;
@@ -125,7 +125,7 @@ export const SelectColumnButton = styled.button`
   }
 `;
 export const Content = styled.div`
-  padding: 1rem;
+  padding: 2rem 7rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;

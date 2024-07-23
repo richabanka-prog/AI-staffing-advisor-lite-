@@ -7,13 +7,14 @@ import {
   SelectionText,
   LabelContainer,
   NavbarTextContainer,
+  NavbarFilters,
 } from "./styles";
 
 import Icon from "../common/Icon";
 import NavbarFilterDropdown from "./NavbarFilterDropdown";
 import NavbarFilterMobile from "./Mobile";
 import FilterChangeModal from "./FilterChangeModal";
-import ProductSelection from "./ProductSelection";
+import MultiLevelDropdown from "../common/MultiLevelDropdown";
 
 import {
   getAgencyOptions,
@@ -27,8 +28,10 @@ import {
   getCurrentEntity,
   getInitialNavFilters,
   isFiltersValid,
+  getAccountSubAccountOptions,
 } from "./helpers";
 import {
+  CRM_IDENTIFIERS,
   DASHBOARD_MAP,
   DEVICE_SIZES_PX,
   EXCHANGE_VISIBILITY,
@@ -43,7 +46,7 @@ import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { searchHierarchyAndViews } from "./searchHelpers";
 import { searchHierarchyData } from "../../utils/searchHelpers";
 import { getProductMetadata } from "./metadataHelpers";
-import { getSelectionTextBreadcrumbMobile, getSelectionTextBreadcrumbWeb } from "./breadcrumbHelpers";
+import { getSelectionText, getSelectionTextBreadcrumbMobile, getSelectionTextBreadcrumbWeb } from "./breadcrumbHelpers";
 import { NOT_FOUND_ROUTE } from "../../constants/AppRoutes";
 
 const NavBarFilter = ({
@@ -72,6 +75,7 @@ const NavBarFilter = ({
 
   const [isWebFilterOpen, toggleWebFilter] = useState(false);
   const [isMobileFilterOpen, toggleMobileFilter] = useState(false);
+  const [isAccountsFilterOpen, toggleAccountsFilter] = useState(false)
   const [navFilters, setNavFilters] = useState({
     [LOOKER_FILTER_KEYS.ACCOUNT_ID]: "",
     [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
@@ -122,6 +126,19 @@ const NavBarFilter = ({
     [navFilters, campaignOptions]
   );
 
+  const accountSubAccountOptions = useMemo(() => {
+    if (!hierarchy || !currentProduct) return []
+    return getAccountSubAccountOptions(hierarchy[currentProduct?.productKey])
+  }, [hierarchy, currentProduct])
+
+  const onSubAccountSelect = (option) => {
+    const params = Object.fromEntries([...searchParams])
+    params[LOOKER_FILTER_KEYS.ACCOUNT_ID] = option.accountId
+    params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] = option.id
+    setSearchParams(params)
+    toggleAccountsFilter(false)
+  }
+
   const handleSubmitAndCancel = (toggleFilter, type = "cancel", forceSubmit = false) => {
     toggleFilter(false);
     setSearchValue("");
@@ -168,6 +185,10 @@ const NavBarFilter = ({
     (accountOption) => accountOption.id === navFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]
   );
 
+  const selectedSubAccountOption = subAccountOptions?.find(
+    (sa) => sa.id === navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]
+  );
+
   const filtersMetadata = getProductMetadata({
     product: currentProduct,
     clientOptions,
@@ -193,6 +214,7 @@ const NavBarFilter = ({
           [LOOKER_FILTER_KEYS.ACCOUNT_ID]: "",
           [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
           [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
+          [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
           [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
           [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
           // [LOOKER_FILTER_KEYS.DASHBOARD_ID]: Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.DASHBOARD_ID] || dashboards?.[DASHBOARD_MAP.client]?.id,
@@ -212,6 +234,7 @@ const NavBarFilter = ({
           params[LOOKER_FILTER_KEYS.ACCOUNT_ID] = progHierarchy?.[0]?.id
           params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] = progHierarchy?.[0]?.subAccounts?.[0]?.id
           params[LOOKER_FILTER_KEYS.CLIENT_ID] = clientOptions?.[1]?.id
+          params[LOOKER_FILTER_KEYS.AGENCY_ID] = clientOptions?.[1]?.agencyId
           setSearchParams(params)
           return
         }
@@ -284,7 +307,10 @@ const NavBarFilter = ({
   }, [debouncedInputValue, views, hierarchy, currentProduct, dashboards])
 
 
-  const { selectionText, selectionBreadcrumb } = getSelectionTextBreadcrumbWeb(hierarchy, globalFilters, currentProduct)
+  // const { selectionText, selectionBreadcrumb } = getSelectionTextBreadcrumbWeb(hierarchy, globalFilters, currentProduct)
+  const filterDetails = searchHierarchyData(hierarchy, globalFilters, currentProduct)
+  const { accountSelection, productSelection } = getSelectionText(filterDetails, currentProduct)
+  const accountSelectionText = filterDetails?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || filterDetails?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
   const breadCrumbTextMobile = getSelectionTextBreadcrumbMobile({
     hierarchyData: hierarchy,
     filters: navFilters,
@@ -314,36 +340,51 @@ const NavBarFilter = ({
 
   return (
     <NavbarFilterContainer isVisible={!!currentProduct}>
-      {/* {
-        !!currentProduct && <ProductSelection />
-      } */}
       {
         isNavbarFilterVisible && (
-          <NavbarTextContainer>
-            <SelectionText>{selectionText}</SelectionText>
-            <LabelContainer
-              onClick={() => {
-                if (window.innerWidth <= DEVICE_SIZES_PX.MOBILE) {
-                  toggleMobileFilter(!isMobileFilterOpen)
-                }
-                else {
-                  toggleWebFilter(!isMobileFilterOpen)
-                }
-                setSearchValue("")
-              }}
-              isOpen={isWebFilterOpen || isMobileFilterOpen}
-            >
-              <Icon name="navbar-filter" alt="saved reports" />
-              {selectionBreadcrumb}
-              <Icon name="arrow-left" alt="arrow" className="SelectView__arrow" />
-            </LabelContainer>
-          </NavbarTextContainer>
+          <NavbarFilters>
+            <NavbarTextContainer type="account">
+              <SelectionText>{`Account >`}</SelectionText>
+              <LabelContainer
+                onClick={() => {
+                  toggleAccountsFilter(!isAccountsFilterOpen)
+                }}
+                isOpen={isWebFilterOpen || isMobileFilterOpen}
+              >
+                {accountSelection}
+                <Icon name="arrow-left" alt="arrow" className="SelectView__arrow" />
+              </LabelContainer>
+            </NavbarTextContainer>
+            {
+              (currentProduct?.productKey !== CRM_IDENTIFIERS.productKey) && (
+                <NavbarTextContainer>
+                  <SelectionText>{currentProduct?.display || ""}</SelectionText>
+                  <LabelContainer
+                    onClick={() => {
+                      if (window.innerWidth <= DEVICE_SIZES_PX.MOBILE) {
+                        toggleMobileFilter(!isMobileFilterOpen)
+                      }
+                      else {
+                        toggleWebFilter(!isMobileFilterOpen)
+                      }
+                      setSearchValue("")
+                    }}
+                    isOpen={isWebFilterOpen || isMobileFilterOpen}
+                  >
+                    <Icon name="navbar-filter" alt="saved reports" />
+                    {productSelection}
+                    <Icon name="arrow-left" alt="arrow" className="SelectView__arrow" />
+                  </LabelContainer>
+                </NavbarTextContainer>
+              )
+            }
+          </NavbarFilters>
         )
       }
       {
         isWebFilterOpen && (
           <NavbarFilterDropdown
-            metadata={Object.values(filtersMetadata || {})}
+            metadata={Object.values(filtersMetadata || {}).slice(2)}
             onSubmit={() => handleSubmitAndCancel(toggleWebFilter, "submit")}
             onClose={() => toggleWebFilter(false)}
             searchValue={searchValue}
@@ -398,6 +439,18 @@ const NavBarFilter = ({
               toggleFilterChangeModal(false)
               handleSubmitAndCancel(toggleMobileFilter, "submit", true)
             }}
+          />
+        )
+      }
+      {
+        isAccountsFilterOpen && (
+          <MultiLevelDropdown
+            placeholder="Search accounts/sub-accounts"
+            className="AccountsDropdown"
+            selected={selectedSubAccountOption}
+            sections={accountSubAccountOptions}
+            onSelect={onSubAccountSelect}
+            onClose={() => toggleAccountsFilter(false)}
           />
         )
       }

@@ -13,8 +13,9 @@ import { getModel } from "../../utils/helpers";
 const UTM_FIELDS = ["filter_data.attributes", "filter_data.attribute_group", "filter_data.sortBy", "filter_data.attribute_label"];
 
 export const TOTAL_STATS_LOOKER_KEYS_CONVERSION = {
-  "total_stats_report.account_id": "account_id",
-  "total_stats_report.sub_account_id": "sub_account_id",
+  "sub_accounts.account_id": "account_id",
+  "sub_accounts.sub_account_id": "sub_account_id",
+  "total_stats_report.agency_id": "agency_id",
   "total_stats_report.client_id": "client_id",
   "total_stats_report.campaign_id": "campaign_id",
   "total_stats_report.job_group_id": "job_group_id",
@@ -77,6 +78,7 @@ export const buildPayload = (filters, columns, advancedFilters, type = CAMPAIGN_
     "filters": {
       [filterMap.ACCOUNT_ID]: filters?.[filterMap.ACCOUNT_ID] || "",
       [filterMap.SUB_ACCOUNT_ID]: filters?.[filterMap.SUB_ACCOUNT_ID] || "",
+      [filterMap.AGENCY_ID]: filters?.[filterMap.AGENCY_ID] || "",
       [filterMap.CLIENT_ID]: filters?.[filterMap.CLIENT_ID] || "",
       [filterMap.CAMPAIGN_ID]: filters?.[filterMap.CAMPAIGN_ID] || "",
       [filterMap.JOB_GROUP_ID]: filters?.[filterMap.JOB_GROUP_ID] || "",
@@ -105,7 +107,7 @@ export const buildMetricPayload = (
 ) => {
   if (!Object.entries(filters || {})?.length) return null
   const config = REPORTS_CONFIG_MAP[type]
-  let accountId, subAccountId, clientId, campaignId, jobGroupId, date, currency;
+  let accountId, subAccountId, agencyId, clientId, campaignId, jobGroupId, date, currency;
   const isCorrectView = Object.keys(filters).some(item => item.split(".")[0].startsWith(config.VIEW))
   if (!isCorrectView) return null
 
@@ -113,6 +115,7 @@ export const buildMetricPayload = (
   const filterMap = config.GLOBAL_FILTERS
   accountId = filters?.[filterMap.ACCOUNT_ID] || "";
   subAccountId = filters?.[filterMap.SUB_ACCOUNT_ID] || "";
+  agencyId = filters?.[filterMap.AGENCY_ID] || "";
   clientId = filters?.[filterMap.CLIENT_ID] || "";
   campaignId = filters?.[filterMap.CAMPAIGN_ID] || "";
   jobGroupId = filters?.[filterMap.JOB_GROUP_ID] || "";
@@ -131,6 +134,7 @@ export const buildMetricPayload = (
     filters: {
       [filterMap.ACCOUNT_ID]: accountId,
       [filterMap.SUB_ACCOUNT_ID]: subAccountId,
+      [filterMap.AGENCY_ID]: agencyId,
       [filterMap.CLIENT_ID]: clientId,
       [filterMap.CAMPAIGN_ID]: campaignId,
       [filterMap.JOB_GROUP_ID]: jobGroupId,
@@ -178,6 +182,7 @@ export const parseLookerFilters = (filters, columns, advancedFilters, type = CAM
   const payload = {
     [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[filterMap.ACCOUNT_ID] || "",
     [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[filterMap.SUB_ACCOUNT_ID] || "",
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[filterMap.AGENCY_ID] || "",
     [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[filterMap.CLIENT_ID] || "",
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[filterMap.CAMPAIGN_ID] || "",
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[filterMap.JOB_GROUP_ID] || "",
@@ -199,11 +204,12 @@ export const parseLookerFiltersForMetrics = (filters, type = CAMPAIGN_REPORT_TIT
   const isCorrectView = Object.keys(filters).some(item => item.split(".")[0].startsWith(config.VIEW))
   if (!isCorrectView) return null
 
-  let accountId, subAccountId, clientId, campaignId, jobGroupId, date, currency;
+  let accountId, subAccountId, agencyId, clientId, campaignId, jobGroupId, date, currency;
   const filterMap = config.GLOBAL_FILTERS
 
   accountId = filters?.[filterMap.ACCOUNT_ID] || "";
   subAccountId = filters?.[filterMap.SUB_ACCOUNT_ID] || "";
+  agencyId = filters?.[filterMap.AGENCY_ID] || "";
   clientId = filters?.[filterMap.CLIENT_ID] || "";
   campaignId = filters?.[filterMap.CAMPAIGN_ID] || "";
   jobGroupId = filters?.[filterMap.JOB_GROUP_ID] || "";
@@ -213,6 +219,7 @@ export const parseLookerFiltersForMetrics = (filters, type = CAMPAIGN_REPORT_TIT
   const payload = {
     [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
     [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
     [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
@@ -258,6 +265,7 @@ export const parseUTMLookerFilters = (filters, type) => {
   const payload = {
     [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[filterMap.ACCOUNT_ID] || "",
     [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[filterMap.SUB_ACCOUNT_ID] || "",
+    [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[filterMap.AGENCY_ID] || "",
     [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[filterMap.CLIENT_ID] || "",
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[filterMap.CAMPAIGN_ID] || "",
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[filterMap.JOB_GROUP_ID] || "",

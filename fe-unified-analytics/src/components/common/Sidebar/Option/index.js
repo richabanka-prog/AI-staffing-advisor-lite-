@@ -1,14 +1,27 @@
 import React, { useState } from 'react';
 
-import { OptionContainer, Text } from "./styles";
+import {
+  DropdownDiv,
+  DropdownTitle,
+  Separator,
+  DashboardDiv,
+  DashboardName,
+  OptionContainer,
+  Text
+} from "./styles";
 
 import Icon from "../../Icon";
+
+import { PROGRAMMATIC_IDENTIFIERS } from '../../../../constants/AppConstants';
 
 const Option = ({
   icon,
   hoverIcon,
   text,
   active = false,
+  expandable = false,
+  expandableOptions = [],
+  onSelectExpandedOption,
   onClick
 }) => {
   const [isHovering, toggleHovering] = useState(false);
@@ -22,6 +35,33 @@ const Option = ({
     >
       <Icon name={isHovering ? hoverIcon : icon} alt={icon} height="18" width="18" />
       <Text>{text}</Text>
+      {
+        (!!expandable && !!expandableOptions?.length && isHovering) && (
+          <DropdownDiv>
+            <DropdownTitle>Dashboard</DropdownTitle>
+            <Separator />
+            {expandableOptions.map((opt) => (
+              <DashboardDiv
+                selected={opt.isActive}
+                onClick={() => {
+                  onSelectExpandedOption(opt?.id, PROGRAMMATIC_IDENTIFIERS.route)
+                }}
+              >
+                <Icon
+                  name={
+                    opt.iconName
+                      ? opt.iconName
+                      : "custom-dashboard"
+                  }
+                />
+                <DashboardName selected={opt.isActive}>
+                  {opt.name}
+                </DashboardName>
+              </DashboardDiv>
+            ))}
+          </DropdownDiv>
+        )
+      }
     </OptionContainer>
   );
 }

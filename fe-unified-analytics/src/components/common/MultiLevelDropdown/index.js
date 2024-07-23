@@ -1,0 +1,87 @@
+import React, { useMemo, useRef, useState } from 'react';
+
+import {
+  EmptyContainer,
+  Line,
+  MultiLevelDropdownContainer,
+  Option,
+  OptionsContainer,
+  SectionsContainer,
+  Title,
+  TitleContainer
+} from './styles';
+
+import EmptyText from '../EmptyText';
+import SearchBox from '../SearchBox';
+
+import useOnClickOutside from '../../../utils/useOnClickOutside';
+
+const MultiLevelDropdown = ({
+  placeholder,
+  sections = [],
+  selected,
+  className,
+  onSelect,
+  onClose
+}) => {
+  const [searchText, setSearchText] = useState("")
+  const wrapperRef = useRef(null)
+
+  const filteredSections = useMemo(() => {
+    if (!searchText) return sections
+    return sections?.filter(section =>
+      section?.title?.toLocaleLowerCase()?.includes(searchText.toLocaleLowerCase()) ||
+      section?.options?.some(option => option?.display?.toLocaleLowerCase()?.includes(searchText.toLocaleLowerCase()))
+    )
+  }, [sections, searchText])
+
+  useOnClickOutside(wrapperRef, () => {
+    onClose();
+  });
+
+  return (
+    <MultiLevelDropdownContainer className={className} ref={wrapperRef}>
+      <SearchBox
+        placeholder={placeholder}
+        clearIcon={false}
+        onChange={setSearchText}
+      />
+      {
+        !!filteredSections?.length && filteredSections.map(section => (
+          <SectionsContainer>
+            <TitleContainer>
+              <Title>{section?.title || ""}</Title>
+              <Line />
+            </TitleContainer>
+            {
+              !!section?.options?.length && (
+                <OptionsContainer>
+                  {
+                    section.options?.map(option => (
+                      <Option
+                        key={option.id}
+                        active={option.id === selected?.id}
+                        onClick={() => onSelect(option)}
+                      >
+                        {option.display}
+                      </Option>
+                    ))
+                  }
+                </OptionsContainer>
+              )
+            }
+          </SectionsContainer>
+        ))
+      }
+      {
+        (!filteredSections?.length && !!searchText) && (
+          <EmptyContainer>
+            <EmptyText text="No results found" />
+          </EmptyContainer>
+        )
+      }
+    </MultiLevelDropdownContainer>
+  );
+}
+
+export default MultiLevelDropdown;

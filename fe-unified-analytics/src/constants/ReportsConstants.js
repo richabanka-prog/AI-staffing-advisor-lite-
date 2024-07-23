@@ -42,8 +42,9 @@ export const UNIFIED_ANALYTICS_REPORT_MODEL = {
 }
 
 export const CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS = {
-  ACCOUNT_ID: `${CAMPAIGN_PERFORMANCE_VIEW}.account_id`,
-  SUB_ACCOUNT_ID: `${CAMPAIGN_PERFORMANCE_VIEW}.sub_account_id`,
+  ACCOUNT_ID: `sub_accounts.account_id`,
+  SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
+  AGENCY_ID: `${CAMPAIGN_PERFORMANCE_VIEW}.agency_id`,
   CLIENT_ID: `${CAMPAIGN_PERFORMANCE_VIEW}.client_id`,
   CAMPAIGN_ID: `${CAMPAIGN_PERFORMANCE_VIEW}.campaign_id`,
   JOB_GROUP_ID: `${CAMPAIGN_PERFORMANCE_VIEW}.job_group_id`,
@@ -53,8 +54,9 @@ export const CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS = {
 }
 
 export const JOB_PERFORMANCE_GLOBAL_FILTERS = {
-  ACCOUNT_ID: `${JOB_PERFORMANCE_VIEW}.account_id`,
-  SUB_ACCOUNT_ID: `${JOB_PERFORMANCE_VIEW}.sub_account_id`,
+  ACCOUNT_ID: `sub_accounts.account_id`,
+  SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
+  AGENCY_ID: `${JOB_PERFORMANCE_VIEW}.agency_id`,
   CLIENT_ID: `${JOB_PERFORMANCE_VIEW}.client_id`,
   CAMPAIGN_ID: `${JOB_PERFORMANCE_VIEW}.campaign_id`,
   JOB_GROUP_ID: `${JOB_PERFORMANCE_VIEW}.job_group_id`,
@@ -65,8 +67,9 @@ export const JOB_PERFORMANCE_GLOBAL_FILTERS = {
 }
 
 export const JOB_SPONSORSHIP_GLOBAL_FILTERS = {
-  ACCOUNT_ID: `${JOB_SPONSORSHIP_VIEW}.account_id`,
-  SUB_ACCOUNT_ID: `${JOB_SPONSORSHIP_VIEW}.sub_account_id`,
+  ACCOUNT_ID: `sub_accounts.account_id`,
+  SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
+  AGENCY_ID: `${JOB_SPONSORSHIP_VIEW}.agency_id`,
   CLIENT_ID: `${JOB_SPONSORSHIP_VIEW}.client_id`,
   CAMPAIGN_ID: `${JOB_SPONSORSHIP_VIEW}.campaign_id`,
   JOB_GROUP_ID: `${JOB_SPONSORSHIP_VIEW}.job_group_id`,
@@ -74,8 +77,9 @@ export const JOB_SPONSORSHIP_GLOBAL_FILTERS = {
 }
 
 export const EVENT_GLOBAL_FILTERS = {
-  ACCOUNT_ID: `${EVENT_VIEW}.account_id`,
-  SUB_ACCOUNT_ID: `${EVENT_VIEW}.sub_account_id`,
+  ACCOUNT_ID: `sub_accounts.account_id`,
+  SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
+  AGENCY_ID: `${EVENT_VIEW}.agency_id`,
   CLIENT_ID: `${EVENT_VIEW}.client_id`,
   CAMPAIGN_ID: `${EVENT_VIEW}.campaign_id`,
   JOB_GROUP_ID: `${EVENT_VIEW}.job_group_id`,
@@ -85,8 +89,9 @@ export const EVENT_GLOBAL_FILTERS = {
 }
 
 export const EXPANSIONS_GLOBAL_FILTERS = {
-  ACCOUNT_ID: `${EXPANSIONS_VIEW}.account_id`,
-  SUB_ACCOUNT_ID: `${EXPANSIONS_VIEW}.sub_account_id`,
+  ACCOUNT_ID: `sub_accounts.account_id`,
+  SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
+  AGENCY_ID: `${EXPANSIONS_VIEW}.agency_id`,
   CLIENT_ID: `${EXPANSIONS_VIEW}.client_id`,
   CAMPAIGN_ID: `${EXPANSIONS_VIEW}.campaign_id`,
   JOB_GROUP_ID: `${EXPANSIONS_VIEW}.job_group_id`,
@@ -95,8 +100,9 @@ export const EXPANSIONS_GLOBAL_FILTERS = {
 }
 
 export const TOTAL_STATS_GLOBAL_FILTERS = {
-  ACCOUNT_ID: `${TOTAL_STATS_VIEW}.account_id`,
-  SUB_ACCOUNT_ID: `${TOTAL_STATS_VIEW}.sub_account_id`,
+  ACCOUNT_ID: `sub_accounts.account_id`,
+  SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
+  AGENCY_ID: `${TOTAL_STATS_VIEW}.agency_id`,
   CLIENT_ID: `${TOTAL_STATS_VIEW}.client_id`,
   CAMPAIGN_ID: `${TOTAL_STATS_VIEW}.campaign_id`,
   JOB_GROUP_ID: `${TOTAL_STATS_VIEW}.job_group_id`,

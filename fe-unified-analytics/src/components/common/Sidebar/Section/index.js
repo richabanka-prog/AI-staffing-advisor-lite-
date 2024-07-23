@@ -13,6 +13,7 @@ const Section = ({
   title,
   options,
   active,
+  onSelectExpandedOption,
   onChange
 }) => {
   return (
@@ -30,7 +31,10 @@ const Section = ({
                 icon="demand"
                 hoverIcon="demand"
                 text={option.title}
-                active={option?.display === active?.display}
+                active={option?.title === active?.title}
+                expandable={!!option?.expandable}
+                expandableOptions={option?.expandableOptions || []}
+                onSelectExpandedOption={onSelectExpandedOption}
                 onClick={() => onChange(option)}
               />
             ))

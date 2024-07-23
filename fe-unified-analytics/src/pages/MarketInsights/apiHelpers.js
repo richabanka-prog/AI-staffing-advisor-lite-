@@ -4,10 +4,11 @@ const MARKET_INSIGHTS_MODEL = "market_insights";
 
 export const buildCategoriesPayload = (lookerFilter) => {
   if (!Object.entries(lookerFilter || {})?.length) return null;
-  let accountId, subAccountId, clientId;
+  let accountId, subAccountId, clientId, agencyId;
 
   accountId = lookerFilter?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "";
   subAccountId = lookerFilter?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "";
+  agencyId = lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] || ""
   clientId = lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "";
 
   const payload = {
@@ -18,10 +19,11 @@ export const buildCategoriesPayload = (lookerFilter) => {
       "category_mapping.talent_profile_label",
     ],
     filters: {
-      [`category_mapping.account_id`]: accountId,
-      [`category_mapping.sub_ccount_id`]: subAccountId,
+      [`sub_accounts.account_id`]: accountId,
+      [`sub_accounts.sub_account_id`]: subAccountId,
       ...(clientId && {
         [`category_mapping.client_id`]: clientId,
+        [`category_mapping.agency_id`]: agencyId,
       }),
     },
     sorts: ["category_mapping.talent_profile_label"],

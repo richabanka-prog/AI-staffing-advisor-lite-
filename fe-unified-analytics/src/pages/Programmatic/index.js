@@ -9,9 +9,13 @@ import {
 } from "date-fns";
 import { useShallow } from "zustand/react/shallow";
 
-import { ProgrammaticContainer } from "./styles";
+import {
+  ProgrammaticContainer,
+  ContentContainer,
+  FiltersContainer
+} from "./styles";
 
-import Subheader from "../../components/Subheader";
+import Subheader from "../../components/common/Subheader";
 import EntityCountSummaryData from "../../components/EntityCountSummaryData";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import AdvancedFilters from "../../components/AdvancedFilters";
@@ -19,6 +23,7 @@ import Modal from "../../components/common/Modal";
 import Dialog from "../../components/common/Dialog";
 import ViewMore from "../../components/ViewMore";
 import JobLevelBreakdown from "../../components/JobLevelBreakdown";
+import Datepicker from "../../components/common/Datepicker";
 
 import {
   DATE_OPTIONS,
@@ -34,7 +39,7 @@ import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers
 import { formatDate } from "../../utils/dateHelpers"
 import Mixpanel from "../../services/MixPanel";
 import { buildEntityCountSummaryPayload, getAdvancedFiltersFromFilters } from "./helpers";
-import { useFetchEntityCountSummary } from "../../api/common";
+import { useFetchEntityCountSummary } from "../../api/programmatic";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 
 export const Programmatic = ({
@@ -260,27 +265,33 @@ export const Programmatic = ({
           entityCountData={entityCountSummary}
         />
       )}
-      <div style={{ padding: "0 5rem" }}>
+      <ContentContainer>
         {isCurrentDashboardUADashboard && (
           <Subheader
-            selectedDate={selectedDate}
+            title="Programmatic"
+            entity="Cleveland clinic"
             viewMode={viewMode}
-            onDateChange={onDateChange}
-            datePickerDisabled={isDbLoading}
             advancedFilters={advancedFilters}
             advancedFilterOptions={advancedFilterOptions}
           />
         )}
         {isCurrentDashboardUADashboard && (
-          <AdvancedFilters
-            filters={advancedFilterOptions}
-            view={HOME_DASHBOARD_VIEW}
-            onChange={handleFilterSelection}
-            value={advancedFilters}
-            showPublisherFilter={publisherFilter}
-            className="AdvancedFilters_Main"
-            disabled={isDbLoading}
-          />
+          <FiltersContainer>
+            <AdvancedFilters
+              filters={advancedFilterOptions}
+              view={HOME_DASHBOARD_VIEW}
+              onChange={handleFilterSelection}
+              value={advancedFilters}
+              showPublisherFilter={publisherFilter}
+              className="AdvancedFilters_Main"
+              disabled={isDbLoading}
+            />
+            <Datepicker
+              selected={selectedDate}
+              className="MainPage__Datepicker"
+              onChange={onDateChange}
+            />
+          </FiltersContainer>
         )}
         <EmbeddedDashboard
           embedURL={embedUrl}
@@ -289,7 +300,7 @@ export const Programmatic = ({
           onDbLoad={toggleDbLoad}
           dashboards={dashboards}
         />
-      </div>
+      </ContentContainer>
       {isDialogOpen && (
         <Modal onClose={() => toggleDialog(false)}>
           <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>

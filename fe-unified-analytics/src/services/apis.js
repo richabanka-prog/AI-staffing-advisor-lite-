@@ -28,6 +28,14 @@ export const getProductsForUser = () => {
   });
 };
 
+export const getUserMetadata = () => {
+  return unifiedServiceClient.get("/programmatic/user-metadata", {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
 export const getLookerEmbeddedURL = (productId, params) => {
   return unifiedServiceClient.get(`/${productId}/sso/embed-url`, {
     headers: {
@@ -56,8 +64,8 @@ export const getHierarchyData = (productId) => {
 }
 
 export const getEntityCount = (payload, pageType) => {
-  return fnaDashboardClient.post(
-    `/entity-count/summary?pageType=${pageType}`,
+  return unifiedServiceClient.post(
+    `/programmatic/entity-count/summary?pageType=${pageType}`,
     payload,
     {
       headers: {

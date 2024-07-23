@@ -101,10 +101,7 @@ const MarketInsights = () => {
       isLoading: isLocationsListLoading,
     },
   ] = useFetchCategoriesAndLocationsData(
-    {
-      agencyId: agencyId || "",
-      clientId: clientId || "",
-    },
+    globalFilters,
     category
   );
 
@@ -239,10 +236,10 @@ const MarketInsights = () => {
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
               ? MULTISELECT_DROPDOWN_BUTTON_STYLE
               : {
-                  ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
-                  maxWidth: "100%",
-                  width: "100%",
-                }
+                ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
+                maxWidth: "100%",
+                width: "100%",
+              }
           }
           dropdownMenuStyle={
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
@@ -273,10 +270,10 @@ const MarketInsights = () => {
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
               ? MULTISELECT_DROPDOWN_BUTTON_STYLE
               : {
-                  ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
-                  maxWidth: "100%",
-                  width: "100%",
-                }
+                ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
+                maxWidth: "100%",
+                width: "100%",
+              }
           }
           dropdownMenuStyle={
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
@@ -291,7 +288,6 @@ const MarketInsights = () => {
       </FiltersContainer>
       {!!embedUrl && !!categoriesList?.length && !!locationsList?.length && (
         <EmbeddedDashboard
-          dashboardId={dashboards?.marketInsights?.id}
           embedURL={embedUrl}
           lookerFilter={globalFilters}
           localWidgetFilters={combinedFilters}

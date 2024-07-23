@@ -263,7 +263,7 @@ export const handleWindowEvents = ({
     });
   }
   if (event.data?.type === "filter") {
-    let accountId, subAccountId, clientId, campaignId, jobGroupId, jobGroupName;
+    let accountId, subAccountId, agencyId, clientId, campaignId, jobGroupId, jobGroupName;
     console.log("event data ", event.data)
     if (
       !!event.data.payload[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
@@ -281,6 +281,7 @@ export const handleWindowEvents = ({
             if (!!client) {
               accountId = account.id;
               subAccountId = subAccount.id
+              agencyId = client.agencyId
               break
             }
           }
@@ -297,6 +298,7 @@ export const handleWindowEvents = ({
             });
             if (!!client) {
               clientId = client.id;
+              agencyId = client.agencyId
               accountId = account.id;
               subAccountId = subAccount.id
               break
@@ -304,16 +306,17 @@ export const handleWindowEvents = ({
           }
         }
       }
-      console.log({ accountId, subAccountId, clientId, campaignId });
+      console.log({ accountId, subAccountId, agencyId, clientId, campaignId });
       console.log("Updating global filters", event.data);
       const params = Object.fromEntries([...searchParams]);
       console.log("Existing filter params", params);
-      if ((!!accountId && !!subAccountId && !!clientId) || !!campaignId) {
+      if ((!!accountId && !!subAccountId && !!clientId && !!agencyId) || !!campaignId) {
         setSearchParams({
           ...params,
           [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
           [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
           [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+          [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
           ...(!!campaignId && { [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId }),
         });
       }
@@ -332,6 +335,7 @@ export const handleWindowEvents = ({
                 accountId = account.id;
                 subAccountId = subAccount.id
                 clientId = client.id;
+                agencyId = client.agencyId
                 campaignId = campaign.id;
                 jobGroupName = jobGroup.name
                 break;
@@ -342,8 +346,8 @@ export const handleWindowEvents = ({
       }
       const params = Object.fromEntries([...searchParams]);
       console.log("Existing filter params", params);
-      console.log("params", { accountId, subAccountId, clientId, campaignId, jobGroupId, jobGroupName })
-      if (!!accountId && !!subAccountId && !!clientId && !!campaignId && !!jobGroupId) {
+      console.log("params", { accountId, subAccountId, agencyId, clientId, campaignId, jobGroupId, jobGroupName })
+      if (!!accountId && !!subAccountId && !!agencyId && !!clientId && !!campaignId && !!jobGroupId) {
         if (event.data.payload?.type === JOB_OPTIONS[0].title) {
           const params = Object.fromEntries([...searchParams]);
           const urlSearchParams = "?" + new URLSearchParams(params).toString();
@@ -351,6 +355,7 @@ export const handleWindowEvents = ({
             [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
             [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
             [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+            [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
             [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
             [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
             [LOOKER_FILTER_KEYS.DATE]: params[LOOKER_FILTER_KEYS.DATE] || "this month",
@@ -370,6 +375,7 @@ export const handleWindowEvents = ({
             ...params,
             [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
             [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
+            [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
             [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
             [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
             [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
@@ -509,8 +515,11 @@ const buildProgrammaticEmbedUrlParams = (params) => {
     ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
       clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
     }),
+    ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
+      agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
+    }),
     ...(params[LOOKER_FILTER_KEYS.ACCOUNT_ID] && {
-      agencyIds: params[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      accountId: params[LOOKER_FILTER_KEYS.ACCOUNT_ID],
     }),
     ...(params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] && {
       agencyIds: params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
