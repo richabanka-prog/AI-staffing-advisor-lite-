@@ -48,7 +48,7 @@ const MultiLevelDropdown = ({
       />
       {
         !!filteredSections?.length && filteredSections.map(section => (
-          <SectionsContainer>
+          <SectionsContainer key={section.title}>
             <TitleContainer>
               <Title>{section?.title || ""}</Title>
               <Line />

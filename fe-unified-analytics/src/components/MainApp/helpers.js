@@ -46,19 +46,6 @@ export const processHierarchyData = (hierarchyData, products) => {
 
 
   if (programmatic?.data?.data?.data?.length) {
-    // const processedData = programmatic.data.data?.data.map((hierarchyDataObj) => {
-    //   let value = hierarchyDataObj.name
-    //   if (!!hierarchyDataObj?.subAccount) {
-    //     value += ` - ${hierarchyDataObj.subAccount}`
-    //   }
-    //   if (!!hierarchyDataObj?.currency?.name && !!hierarchyDataObj?.currency?.unicode) {
-    //     value += ` - ${hierarchyDataObj.currency.unicode} ${hierarchyDataObj.currency.name}`
-    //   }
-    //   return {
-    //     ...hierarchyDataObj,
-    //     value,
-    //   }
-    // });
     processed[PROGRAMMATIC_IDENTIFIERS.productKey] = programmatic.data.data.data
   }
 
