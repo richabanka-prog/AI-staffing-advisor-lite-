@@ -25,6 +25,7 @@ export const parseOverviewData = (data, config) => {
       title: item?.title || "",
       diffValue: data[item?.diffTargetKey]?.value,
       diff: data[item?.diffTargetKey]?.[item?.diffValueKey] || "No change from previous period",
+      icon: item?.icon || item.title.toLowerCase(),
       value: formatUAData({
         column: item.title,
         value: data[item?.metricTargetKey]?.[item?.metricValueKey] || 0,

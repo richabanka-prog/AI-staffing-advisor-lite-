@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency, formatNumberThousandSeparated } from "../../../utils/helpers";
 import { InnerText } from "./styles";
 
 export const parseData = (data, config, filter) => {
@@ -48,6 +48,8 @@ export const parseData = (data, config, filter) => {
 export const constructChartDataAndLegends = (data, uiConfig) => {
   if (!data?.length) return null;
 
+  const total = data.reduce((acc, item) => acc + item.value, 0)
+
   return {
     options: {
       chart: {
@@ -60,7 +62,7 @@ export const constructChartDataAndLegends = (data, uiConfig) => {
       },
       subtitle: {
         useHTML: true,
-        text: renderToStaticMarkup(<InnerText>2344</InnerText>),
+        text: renderToStaticMarkup(<InnerText>{formatNumberThousandSeparated(total, "usd", "compact")}</InnerText>),
         floating: true,
         verticalAlign: 'middle',
         y: 10
