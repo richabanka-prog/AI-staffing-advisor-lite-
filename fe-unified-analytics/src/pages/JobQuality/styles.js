@@ -100,7 +100,7 @@ export const ContentContainer = styled.div`
   flex-direction: column;
   padding: 1.5rem 1.2rem;
   gap: 1.2rem;
-  width: calc(100vw - 25rem);
+  width: calc(100vw - 60rem);
   height: calc(100vh - 4rem);
   overflow-y: scroll;
 
@@ -237,6 +237,7 @@ export const HeaderContainerWeb = styled.div`
 
 export const MainContentContainer = styled.div`
   display: flex;
+  padding: 2rem 7rem;
 
   @media screen and ${devices.mobile} {
     display: flex;

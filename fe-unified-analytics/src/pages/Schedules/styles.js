@@ -4,7 +4,7 @@ import { SearchBoxContainer } from "../../components/common/SearchBox/styles";
 
 export const SchedulesContainer = styled.div`
   background-color: #ffffff;
-  padding: 1.5rem;
+  padding: 2rem 7rem;
   display: flex;
   flex-direction: column;
   gap: 2rem;

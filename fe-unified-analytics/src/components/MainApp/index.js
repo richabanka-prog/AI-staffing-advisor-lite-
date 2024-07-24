@@ -371,11 +371,11 @@ function MainApp() {
   }, [currentDashboardId, dashboards]);
 
   const isNavbarFilterVisible = useMemo(() => {
-    if (!dashboards || !hierarchy || !embedUrl) return false;
+    if (!dashboards || !hierarchy) return false;
     if (location.pathname === SCHEDULES_ROUTE) return false
     if (!!hierarchy && isCurrentDashboardUADashboard) return true;
     return false;
-  }, [dashboards, hierarchy, isCurrentDashboardUADashboard, embedUrl, location]);
+  }, [dashboards, hierarchy, isCurrentDashboardUADashboard, location]);
 
   const handleUpdateDashboard = (dashboardId, route) => {
     const params = new URLSearchParams(searchParams);
