@@ -1,8 +1,9 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../../components/common/ChartTooltip";
+import { getChartHeight } from "../../../utils/helpers";
 
-export const getChartDataOptions = ({ dataToParse, config }) => {
+export const getChartDataOptions = ({ dataToParse, config, uiConfig }) => {
   if (!dataToParse || !config) {
     return null;
   }
@@ -18,7 +19,7 @@ export const getChartDataOptions = ({ dataToParse, config }) => {
     chart: {
       type: "bar",
       zoomType: "y",
-      height: 200,
+      height: getChartHeight(uiConfig?.width, 160, 180, 200),
     },
     title: null,
     credits: {

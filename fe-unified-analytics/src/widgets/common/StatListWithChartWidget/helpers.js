@@ -3,6 +3,8 @@ import React from "react";
 import {
   convertNegativePercentageToPositive,
   formatNumberThousandSeparatedWithoutCurrency,
+  getChartHeight,
+  getDateStringFromMonthAndYear,
 } from "../../../utils/helpers";
 
 const parseSeconds = (secondsValue) => {
@@ -176,7 +178,7 @@ export const parseData = (data, config) => {
   return parsedData
 };
 
-export const constructChart = (data, config, dataMap) => {
+export const constructChart = (data, config, currencySign, uiConfig) => {
   if (!data?.length || !config) return null;
 
   const current = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
@@ -185,7 +187,7 @@ export const constructChart = (data, config, dataMap) => {
   return {
     "chart": {
       "type": "spline",
-      "height": 70,
+      "height": getChartHeight(uiConfig?.width , config, 70, 70 ,70),
       width: 100
     },
     "credits": {

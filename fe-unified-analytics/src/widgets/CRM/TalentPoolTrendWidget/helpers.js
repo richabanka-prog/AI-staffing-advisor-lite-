@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency, getFormattedDate } from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency, getFormattedDate , getChartHeight} from "../../../utils/helpers";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
@@ -45,12 +45,7 @@ export const constructChart = ({
   return {
     chart: {
       type: "spline",
-      height:
-        !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? 150
-          : 280,
+      height: getChartHeight(uiConfig?.width, config, 150, 280, 280),
     },
     title: false,
     xAxis: {
@@ -61,8 +56,8 @@ export const constructChart = ({
       labels: {
         step:
           !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE
             ? 7
             : Math.ceil(dates.length / 7), // show max 15 labels on x axis
         allowOverlap: false,

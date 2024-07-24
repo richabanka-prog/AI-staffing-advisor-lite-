@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { isColorAxisRequired, formatUAData, getCurrencyKey } from "../../../utils/helpers";
+import { isColorAxisRequired, formatUAData, getCurrencyKey, getChartHeight } from "../../../utils/helpers";
 import JOVEO_COUNTRIES_LIST from "../../../constants/countriesList";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
@@ -83,6 +83,7 @@ export const constructDemographicChart = async (
   hcTargetKey,
   hcValueKey,
   uiConfig,
+  config
 ) => {
   const isValid =
     !!data?.length &&
@@ -115,25 +116,16 @@ export const constructDemographicChart = async (
 
   const colorAxisRequired = isColorAxisRequired(demographicData);
 
-  const currencyKey = getCurrencyKey(data)
-
-  const height = (() => {
-    if (!!uiConfig?.width) {
-      if (uiConfig?.width < DEVICE_SIZES_PX.MOBILE) return 220
-      if (uiConfig?.width < DEVICE_SIZES_PX.TABLET) return 240
-      return 320
-    }
-    return 320
-  })()
+  const currencyKey = getCurrencyKey(data);
 
   return {
     chart: {
       map: mapData,
-      height,
+      height: getChartHeight(uiConfig?.width, config, 220, 240, 320),
       spacing:
         !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.TABLET
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.TABLET
           ? [10, 32, 0, 32]
           : [32, 32, 0, 32],
       zoomType: "null",
@@ -197,7 +189,7 @@ export const constructDemographicChart = async (
             column: displayKey,
             type: "compact",
             minDecimalNo: 0,
-            maxDecimal: 0
+            maxDecimal: 0,
           });
         },
       },

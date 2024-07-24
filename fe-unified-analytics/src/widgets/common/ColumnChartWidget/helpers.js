@@ -3,8 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from '../../../components/common/ChartTooltip';
 
-import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
-import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
+import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from '../../../utils/helpers';
 import { formatDateForWidget, parseDateToCurrentTimezone } from '../../../utils/dateHelpers';
 
 const parseSeconds = (secondsValue) => {
@@ -68,15 +67,7 @@ export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
 
   return {
     chart: {
-      height: !!uiConfig &&
-        !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.MOBILE
-        ? 200
-        : !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.TABLET
-          ? 220
-          : 250,
+      height: getChartHeight(uiConfig?.width, config, 200, 220, 250),
       type: "column",
       panning: true,
       panKey: "shift",
@@ -93,10 +84,11 @@ export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const value = (() => {
-          if (type === "time") return parseSeconds(this.y)
-          if (type === "percentage") return `${Number(this.y).toPrecision(2) * 100}%`
-          return formatNumberThousandSeparatedWithoutCurrency(this.y)
-        })()
+          if (type === "time") return parseSeconds(this.y);
+          if (type === "percentage")
+            return `${Number(this.y).toPrecision(2) * 100}%`;
+          return formatNumberThousandSeparatedWithoutCurrency(this.y);
+        })();
 
         return renderToStaticMarkup(
           <ChartTooltip
@@ -137,11 +129,12 @@ export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
         },
         labels: {
           formatter: function () {
-            if (type === "time") return parseSecondsForLabel(this.value)
-            if (type === "percentage") return `${Number(this.value).toPrecision(2) * 100}%`
-            return this.value
-          }
-        }
+            if (type === "time") return parseSecondsForLabel(this.value);
+            if (type === "percentage")
+              return `${Number(this.value).toPrecision(2) * 100}%`;
+            return this.value;
+          },
+        },
       },
     ],
     legend: {
@@ -149,13 +142,13 @@ export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
     },
     series: [
       {
-        name: 'Demand',
-        data: data.map(item => ({
+        name: "Demand",
+        data: data.map((item) => ({
           x: Date.parse(item[config?.xAxisTargetKey]?.[config?.xAxisValueKey]),
           y: item?.[yAxisTargetKey]?.[yAxisValueKey] || 0,
           color: "#6E78D9",
         })),
-      }
+      },
     ],
     plotOptions: {
       series: {
@@ -172,5 +165,5 @@ export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
         maxPointWidth: 20,
       },
     },
-  }
+  };
 }

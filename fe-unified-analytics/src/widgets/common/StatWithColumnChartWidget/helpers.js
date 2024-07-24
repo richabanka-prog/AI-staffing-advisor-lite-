@@ -2,8 +2,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
-import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
+import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from '../../../utils/helpers';
 import { formatDateForWidget, parseDateToCurrentTimezone } from '../../../utils/dateHelpers';
 
 export const parseOptions = (optionsStr, config) => {
@@ -118,14 +117,11 @@ export const constructChart = (data, config, filter, uiConfig) => {
 
   return {
     chart: {
-      height: !!uiConfig &&
-        !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.MOBILE
-        ? 140 : 160,
+      height: getChartHeight(uiConfig?.width, config, 140, 160, 160),
       type: "column",
       panning: true,
       panKey: "shift",
-      zoomType: "x"
+      zoomType: "x",
     },
     credits: {
       enabled: false,
@@ -177,9 +173,9 @@ export const constructChart = (data, config, filter, uiConfig) => {
     },
     series: [
       {
-        name: 'Demand',
+        name: "Demand",
         data: chartData,
-      }
+      },
     ],
     plotOptions: {
       series: {
@@ -196,5 +192,5 @@ export const constructChart = (data, config, filter, uiConfig) => {
         maxPointWidth: 20,
       },
     },
-  }
+  };
 }

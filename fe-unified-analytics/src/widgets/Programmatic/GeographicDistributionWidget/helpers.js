@@ -3,7 +3,7 @@ import Highcharts from "highcharts";
 import HSMap from "highcharts/modules/map";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { isColorAxisRequired, formatUAData } from "../../../utils/helpers";
+import { isColorAxisRequired, formatUAData, getChartHeight } from "../../../utils/helpers";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import JOVEO_COUNTRIES_LIST from "../../../constants/countriesList";
 import { CURRENCY_KEYS, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
@@ -173,21 +173,7 @@ export const constructDemographicChart = async (
     chart: {
       map: mapData,
       width: !!config?.showLegends ? 450 : null,
-      height:
-        !config?.viewMore &&
-          !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? 280
-          : !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.MOBILE
-            ? 190
-            : !!uiConfig &&
-              !!uiConfig.width &&
-              uiConfig.width < DEVICE_SIZES_PX.TABLET
-              ? 240
-              : !!config?.showLegends ? 300 : 340,
+      height: getChartHeight(uiConfig?.width, config , 190 , 240 , 340),
       spacing:
         !!uiConfig &&
           !!uiConfig.width &&

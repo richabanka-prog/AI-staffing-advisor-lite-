@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
 
 export const parseOptions = (optionsStr, config) => {
   const DEFAULT_OPTION = config.defaultOption
@@ -101,14 +101,14 @@ export const parseData = (data, config, filter) => {
     }));
 };
 
-export const constructChartDataAndLegends = (data, uiConfig) => {
+export const constructChartDataAndLegends = (data, uiConfig, config) => {
   if (!data?.length) return null;
 
   return {
     options: {
       chart: {
         type: "pie",
-        height: uiConfig?.width > DEVICE_SIZES_PX.MOBILE ? 200 : 180,
+        height: getChartHeight(uiConfig?.width, config, 180, 200, 200),
         width: uiConfig?.width > DEVICE_SIZES_PX.MOBILE ? 200 : 180,
       },
       title: {

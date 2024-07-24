@@ -11,6 +11,7 @@ import {
   getCurrencyKey,
   formatUAData,
   getYAxisLabel,
+  getChartHeight,
 } from "../../../utils/helpers";
 import { CURRENCY_KEY_TO_SIGN_MAP, DATE_OPTIONS, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { UNITS_CONFIG } from "../../../constants/Units";
@@ -151,14 +152,18 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
   return {
     chart: {
       type: "spline",
-      height:
-        !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE ? 150 : 280,
+      height: getChartHeight(uiConfig?.width, config , 150 , 280 , 280),
     },
     title: false,
     xAxis: {
       categories: dates,
       labels: {
-        step: !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE ? 7 : Math.ceil(dates.length / 15), // show max 15 labels on x axis
+        step:
+          !!uiConfig &&
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE
+            ? 7
+            : Math.ceil(dates.length / 15), // show max 15 labels on x axis
         allowOverlap: true,
         style: {
           color: "#777777",
@@ -192,27 +197,33 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
         const currentDate = this.x;
         const prevDateData = data.find(
           (item) =>
-            item[config.periodTargetKey][config.periodValueKey] === "Previous" &&
+            item[config.periodTargetKey][config.periodValueKey] ===
+              "Previous" &&
             item[config.dateTargetKey][config.dateValueKey] === this.x
         );
-        const prevDate = prevDateData?.[config.modifiedDateTargetKey]?.[config.modifiedDateValueKey] || decreaseDate(this.x, daysDifference);
+        const prevDate =
+          prevDateData?.[config.modifiedDateTargetKey]?.[
+            config.modifiedDateValueKey
+          ] || decreaseDate(this.x, daysDifference);
         const multiSeriesList = this.points.map((point) => ({
           label: point.series.name.startsWith("Previous")
             ? getFormattedDate(prevDate)
             : getFormattedDate(currentDate),
-          value: formatUAData({ column: displayKey, value: point.y, currency: currencyKey, type: "standard" })
+          value: formatUAData({
+            column: displayKey,
+            value: point.y,
+            currency: currencyKey,
+            type: "standard",
+          }),
         }));
         if (multiSeriesList?.length === 1) {
           multiSeriesList.unshift({
             label: getFormattedDate(prevDate),
-            value: 'N/A'
-          })
+            value: "N/A",
+          });
         }
         return renderToStaticMarkup(
-          <ChartTooltip
-            title={displayKey}
-            multiSeriesList={multiSeriesList}
-          />
+          <ChartTooltip title={displayKey} multiSeriesList={multiSeriesList} />
         );
       },
     },
@@ -255,7 +266,12 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
         color: "#4DCFE1",
         dashStyle: "ShortDash",
         showInLegend: false,
-        data: getPreviousData(data, key, config.periodTargetKey, config.periodValueKey),
+        data: getPreviousData(
+          data,
+          key,
+          config.periodTargetKey,
+          config.periodValueKey
+        ),
       },
       {
         name: "Current period",
@@ -266,7 +282,12 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
         },
         color: "#5C6BC0",
         showInLegend: false,
-        data: getCurrentData(data, key, config.periodTargetKey, config.periodValueKey),
+        data: getCurrentData(
+          data,
+          key,
+          config.periodTargetKey,
+          config.periodValueKey
+        ),
       },
     ],
     credits: {

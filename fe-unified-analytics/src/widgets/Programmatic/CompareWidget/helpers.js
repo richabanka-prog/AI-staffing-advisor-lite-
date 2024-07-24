@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { getWeek } from "date-fns";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
-import { formatUAData, getCurrencyKey, getYAxisLabel } from "../../../utils/helpers";
+import { formatUAData, getChartHeight, getCurrencyKey, getYAxisLabel } from "../../../utils/helpers";
 import {
   CURRENCY_KEY_TO_SIGN_MAP,
   DEVICE_SIZES_PX,
@@ -160,17 +160,7 @@ export const constructChart = ({
 
   return {
     chart: {
-      height: !config?.viewMore
-        ? 250
-        : !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? 180
-          : !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.TABLET
-            ? 210
-            : 250,
+      height: getChartHeight(uiConfig?.width, config, 180, 210, 250),
       panning: true,
       panKey: "shift",
       zoomType: "x",
@@ -264,8 +254,8 @@ export const constructChart = ({
             return formatDate(this.value, timeFilter);
           },
         },
-        lineColor: '#929AAF',
-        lineWidth: 2
+        lineColor: "#929AAF",
+        lineWidth: 2,
       },
     ],
     yAxis: [

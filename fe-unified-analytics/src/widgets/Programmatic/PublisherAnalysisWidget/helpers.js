@@ -2,7 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatUAData } from "../../../utils/helpers";
+import { formatUAData, getChartHeight } from "../../../utils/helpers";
 
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
@@ -138,18 +138,11 @@ export const constructChart = (
   return {
     chart: {
       type: "variablepie",
-      height:
-        !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? !config.viewMore
-            ? window.innerHeight / 2
-            : 200
-          : 200,
+      height: getChartHeight(uiConfig?.width, config, 160, 180, 200),
       width:
         !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
           ? window.innerHeight / 2
           : 200,
     },

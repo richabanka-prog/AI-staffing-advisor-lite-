@@ -539,3 +539,14 @@ export const getYAxisLabel = (displayKey, currency) => {
   }
   return displayKey;
 };
+
+export const getChartHeight = (screenWidth , config , defaultHeightMobile , defaultHeightTablet, defaultHeight) => {
+  if (screenWidth) {
+    if (screenWidth < DEVICE_SIZES_PX.MOBILE)
+      return config?.chartHeightMobile || defaultHeightMobile;
+    if (screenWidth < DEVICE_SIZES_PX.TABLET)
+      return config?.chartHeight || defaultHeightTablet;
+    return config?.chartHeight || defaultHeight;
+  }
+  return defaultHeight;
+}

@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import {
   formatUAData,
+  getChartHeight,
   getFormattedDate,
   getYAxisLabel
 } from "../../../utils/helpers";
@@ -39,14 +40,11 @@ export const parseMetrics = (data, metricTargetKey, metricValueKey, dateKey) => 
   return sortedData.map((d, i) => ({ ...d, color: colors[i] }));
 };
 
-export const constructChartOptions = (data, currencyKey, metric, uiConfig) => {
+export const constructChartOptions = (data, currencyKey, metric, uiConfig, config) => {
   return {
     chart: {
       type: "areaspline",
-      height:
-        !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? 240
-          : 300,
+      height: getChartHeight(uiConfig?.width, config, 240, 280, 300),
       marginRight: 80,
     },
     title: {
@@ -90,11 +88,21 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig) => {
         const totalSpend = this.points[0].total;
         const multiSeriesList = this.points.map((point) => ({
           label: point.series.name,
-          value: formatUAData({ value: point.y, currency: currencyKey, column: metric, type: "standard" })
+          value: formatUAData({
+            value: point.y,
+            currency: currencyKey,
+            column: metric,
+            type: "standard",
+          }),
         }));
         multiSeriesList.unshift({
           label: "Total",
-          value: formatUAData({ value: totalSpend, currency: currencyKey, column: metric, type: "standard" })
+          value: formatUAData({
+            value: totalSpend,
+            currency: currencyKey,
+            column: metric,
+            type: "standard",
+          }),
         });
         return renderToStaticMarkup(
           <ChartTooltip
@@ -117,7 +125,7 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig) => {
       fillColor: d.color,
       color: d.color,
       marker: {
-        enabled: false
+        enabled: false,
       },
       data: d.metrics.map((metric) => ({
         y: metric.value,

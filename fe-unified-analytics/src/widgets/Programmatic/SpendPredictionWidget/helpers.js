@@ -167,7 +167,7 @@ const getSeriesType = (filter) => {
 }
 
 
-export const constructChart = (data, config, extremes, filter) => {
+export const constructChart = (data, config, extremes, filter, uiConfig) => {
   const currSpend = getCurrentSpendData(data, config, filter);
   const projSpend = getProjectedSpendData(data, config, filter);
 
@@ -181,7 +181,7 @@ export const constructChart = (data, config, extremes, filter) => {
 
   return {
     chart: {
-      height: 260,
+      height: getChartHeight(uiConfig?.width, config, 200, 240, 260),
       type: "area",
       events: {
         load: function () {
@@ -199,10 +199,12 @@ export const constructChart = (data, config, extremes, filter) => {
         const formattedDate = getFormattedDate(this.x);
         const label = (() => {
           if (!!filter) {
-            return projSpend?.[0]?.x === this.x ? filter.display : this.series.name
+            return projSpend?.[0]?.x === this.x
+              ? filter.display
+              : this.series.name;
           }
-          return projSpend?.[0]?.x === this.x ? "Spend" : this.series.name
-        })()
+          return projSpend?.[0]?.x === this.x ? "Spend" : this.series.name;
+        })();
         const formattedSpend = (() => {
           return formatUAData({
             value: this.y,
@@ -210,8 +212,8 @@ export const constructChart = (data, config, extremes, filter) => {
             column: filter?.display || "Spend",
             minDecimalNo: 0,
             maxDecimalNo: 2,
-            type: "standard"
-          })
+            type: "standard",
+          });
         })();
         return renderToStaticMarkup(
           <ChartTooltip
@@ -256,7 +258,11 @@ export const constructChart = (data, config, extremes, filter) => {
     },
     yAxis: {
       title: {
-        text: `${!!filter ? filter.display : "Spend"} ${((filter?.display === "Spend" || filter?.display === "CPA") || !filter) ? `(${currencySign})` : ""}`,
+        text: `${!!filter ? filter.display : "Spend"} ${
+          filter?.display === "Spend" || filter?.display === "CPA" || !filter
+            ? `(${currencySign})`
+            : ""
+        }`,
       },
       min: 0,
       lineWidth: 1,
@@ -274,34 +280,35 @@ export const constructChart = (data, config, extremes, filter) => {
       },
       plotLines: !!config?.shouldDisplayBudget
         ? [
-          {
-            color: "#E2E6F1",
-            value: Number(budgetCap),
-            width: 2,
-          },
-        ]
+            {
+              color: "#E2E6F1",
+              value: Number(budgetCap),
+              width: 2,
+            },
+          ]
         : null,
       plotBands: !!config?.shouldDisplayBudget
         ? [
-          {
-            // color: "rgba(210, 214, 220, 0.3)",
-            color: "#f6f7fb90",
-            from: getGoalFrom(budgetCap, filter),
-            to: getGoalTo(budgetCap, filter),
-            zIndex: 1,
-            label: {
-              text: getGoalText(filter, budgetCap, currencyKey),
-              align: "left",
-              y: getGoalTextPosition(filter),
-              style: {
-                color: "#252F3F",
-                fontWeight: "500",
-                fontSize: "0.8rem",
-                lineHeight: "1rem",
-                marginLeft: "0.5rem",
+            {
+              // color: "rgba(210, 214, 220, 0.3)",
+              color: "#f6f7fb90",
+              from: getGoalFrom(budgetCap, filter),
+              to: getGoalTo(budgetCap, filter),
+              zIndex: 1,
+              label: {
+                text: getGoalText(filter, budgetCap, currencyKey),
+                align: "left",
+                y: getGoalTextPosition(filter),
+                style: {
+                  color: "#252F3F",
+                  fontWeight: "500",
+                  fontSize: "0.8rem",
+                  lineHeight: "1rem",
+                  marginLeft: "0.5rem",
+                },
               },
             },
-          }]
+          ]
         : null,
       minPadding: 0,
       maxPadding: 0,
@@ -326,7 +333,7 @@ export const constructChart = (data, config, extremes, filter) => {
         color: "#6E78D933",
         lineColor: "#2E3B93B3",
         marker: {
-          symbol: 'circle',
+          symbol: "circle",
           enabled: !!data && data.length === 1,
           fillColor: "#fff", // Set marker fill color to white (transparent background)
           lineWidth: 2, // Increase line width to create a border effect

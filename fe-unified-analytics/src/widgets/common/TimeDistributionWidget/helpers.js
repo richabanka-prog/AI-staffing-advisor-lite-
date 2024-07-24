@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatUAData, getCurrencyKey, isColorAxisRequired } from "../../../utils/helpers";
+import { formatUAData, getChartHeight, getCurrencyKey, isColorAxisRequired } from "../../../utils/helpers";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 function getPointCategoryName(point, dimension) {
@@ -72,20 +72,11 @@ export const constructTimeChart = (
     chart: {
       type: "heatmap",
       plotBorderWidth: 0,
-      height:
-        !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? 260
-          : !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.TABLET
-            ? 290
-            : 340,
+      height: getChartHeight(uiConfig?.width, config, 260, 290, 340),
       spacing:
         !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
+        !!uiConfig.width &&
+        uiConfig.width < DEVICE_SIZES_PX.MOBILE
           ? [10, 10, 0, 10]
           : [32, 32, 0, 32],
       marginBottom: 100,
@@ -115,7 +106,7 @@ export const constructTimeChart = (
       verticalAlign: "bottom",
       y: 0,
       align: "center",
-      x: 10
+      x: 10,
     },
     tooltip: {
       useHTML: true,

@@ -3,8 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
-import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
+import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
 import { formatDateForWidget, parseDateToCurrentTimezone } from '../../../utils/dateHelpers';
 
 const TICK_INTERVAL_PER_DAY = 24 * 3600 * 1000
@@ -64,28 +63,19 @@ export const getStats = (data, config, selection) => {
 export const constructChart = (data, config, filter, uiConfig) => {
   if (!data?.length || !config || !filter) return null
 
-  const height = (() => {
-    if (!!uiConfig?.width) {
-      if (uiConfig?.width < DEVICE_SIZES_PX.MOBILE) return 160
-      if (uiConfig?.width < DEVICE_SIZES_PX.TABLET) return 180
-      return 200
-    }
-    return 200
-  })()
-
   return {
     chart: {
-      height
+      height: getChartHeight(uiConfig?.width, config, 160, 180, 200),
     },
     credits: {
-      enabled: false
+      enabled: false,
     },
     title: {
-      text: '',
+      text: "",
     },
     yAxis: {
       title: {
-        enabled: false
+        enabled: false,
       },
       // visible: false,
       labels: {
@@ -124,29 +114,31 @@ export const constructChart = (data, config, filter, uiConfig) => {
       },
     },
     legend: {
-      enabled: false
+      enabled: false,
     },
 
     plotOptions: {
       line: {
         marker: {
           // enabled: false
-        }
+        },
       },
       series: {
         label: {
           // enabled: false
-        }
-      }
+        },
+      },
     },
 
-    series: [{
-      name: config?.title,
-      data: getCurrentData(data, config).map(item => ({
-        y: item[config.plotTargetKey][config.plotValueKey],
-        x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
-      })),
-      color: config?.lineChartColor
-    }],
-  }
+    series: [
+      {
+        name: config?.title,
+        data: getCurrentData(data, config).map((item) => ({
+          y: item[config.plotTargetKey][config.plotValueKey],
+          x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
+        })),
+        color: config?.lineChartColor,
+      },
+    ],
+  };
 }
