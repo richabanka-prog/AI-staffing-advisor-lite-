@@ -169,18 +169,6 @@ function MainApp() {
           }
           return
         }
-
-        // if (location.pathname.slice(0, 5) !== prevLocation?.pathname?.slice(0, 5)) {
-        //   const newParams = {}
-        //   COMMON_GLOBAL_FILTERS.slice(0, 3).forEach(item => {
-        //     if (!!params[item]) {
-        //       newParams[item] = params[item]
-        //     }
-        //   })
-        //   console.log("setting params 2")
-        //   setSearchParams(newParams)
-        //   return
-        // }
       }
     }
   }, [searchParams, location.pathname, products, globalFilters, dashboards, prevLocation, currentProduct, setSearchParams])
@@ -378,26 +366,32 @@ function MainApp() {
   }, [dashboards, hierarchy, isCurrentDashboardUADashboard, location]);
 
   const handleUpdateDashboard = (dashboardId, route) => {
-    const params = new URLSearchParams(searchParams);
-    params.set(LOOKER_FILTER_KEYS.DASHBOARD_ID, dashboardId);
+    const params = Object.fromEntries([...searchParams]);
+    params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboardId
     const isAdditional = additionalDashboards?.find(
       (item) => item?.id === dashboardId
     );
-    params.set(LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD, !!isAdditional);
-    if (!!params.get(LOOKER_FILTER_KEYS.FILTER_ID)) {
-      params.delete(LOOKER_FILTER_KEYS.FILTER_ID);
+    params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] = !!isAdditional;
+    if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
+      delete params[LOOKER_FILTER_KEYS.FILTER_ID];
     }
     if (!!isAdditional) {
       Mixpanel.trackEvent("Custom Dashboard Opened", {});
     }
 
     if (location.pathname === route) {
-      setSearchParams(params)
+      setTimeout(() => {
+        setSearchParams({
+          ...params,
+        })
+      }, 100)
     } else {
-      navigate({
-        pathname: route,
-        search: "?" + params.toString(),
-      });
+      setTimeout(() => {
+        navigate({
+          pathname: route,
+          search: "?" + new URLSearchParams(params).toString(),
+        });
+      })
     }
   };
 

@@ -29,13 +29,15 @@ export const Text = styled.p`
 export const DropdownDiv = styled.div`
   position: absolute;
   left: 100%;
-  top: 25%;
+  top: 0;
   border-radius: 6px;
   border: var(--State, 1px) solid var(--Neutral-300, #e2e6f1);
   opacity: var(--State, 1);
   background: var(--White, #fff);
   box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.12);
   width: max-content;
+  max-height: 40vh;
+  overflow-y: auto;
 `;
 export const DropdownTitle = styled.p`
   color: var(--Neutral-600, #6a7185);

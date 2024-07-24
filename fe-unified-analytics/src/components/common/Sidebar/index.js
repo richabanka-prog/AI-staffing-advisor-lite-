@@ -10,7 +10,6 @@ import {
   EmptyContainer
 } from "./styles";
 
-import Option from "./Option";
 import Section from "./Section";
 import Logo from "../Logo";
 import Loader from "../Loader";
@@ -20,7 +19,7 @@ import { getSections } from "./helpers";
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const Sidebar = ({
-  customDashboards,
+  dashboardList,
   updateDashboard
 }) => {
   let [searchParams] = useSearchParams();
@@ -46,7 +45,7 @@ const Sidebar = ({
 
   const [selectedOption, setSelectedOption] = useState(null)
 
-  const sections = getSections(products, customDashboards)
+  const sections = getSections(products, dashboardList)
 
   const handleProductSelect = (opt) => {
     if (!!opt?.route) {

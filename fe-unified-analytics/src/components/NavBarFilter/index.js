@@ -447,6 +447,7 @@ const NavBarFilter = ({
           <MultiLevelDropdown
             placeholder="Search accounts/sub-accounts"
             className="AccountsDropdown"
+            selectedSection={selectedAccountOption}
             selected={selectedSubAccountOption}
             sections={accountSubAccountOptions}
             onSelect={onSubAccountSelect}

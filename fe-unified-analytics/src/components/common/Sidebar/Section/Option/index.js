@@ -10,9 +10,9 @@ import {
   Text
 } from "./styles";
 
-import Icon from "../../Icon";
+import Icon from "../../../Icon";
 
-import { PROGRAMMATIC_IDENTIFIERS } from '../../../../constants/AppConstants';
+import { PROGRAMMATIC_IDENTIFIERS } from '../../../../../constants/AppConstants';
 
 const Option = ({
   icon,
@@ -45,6 +45,7 @@ const Option = ({
                 selected={opt.isActive}
                 onClick={() => {
                   onSelectExpandedOption(opt?.id, PROGRAMMATIC_IDENTIFIERS.route)
+                  toggleHovering(false)
                 }}
               >
                 <Icon

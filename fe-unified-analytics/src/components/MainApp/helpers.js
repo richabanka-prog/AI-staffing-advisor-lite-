@@ -427,15 +427,7 @@ export const getWebViewDashboardList = ({
   currentDashboardId,
   additionalDashboards,
 }) => {
-  const UA_DASHBOARD = {
-    name: "Programmatic Analytics",
-    id: currentUADashboardId,
-    iconName: currentDashboardId === currentUADashboardId ? "main-dashboard-active" : 'main-dashboard-inactive',
-    isActive: currentDashboardId === currentUADashboardId,
-  };
-  if (!additionalDashboards) {
-    return [UA_DASHBOARD];
-  }
+  if (!additionalDashboards) return []
   const additionalDashboardsWebView = additionalDashboards.map(
     (dashboardObj) => ({
       ...dashboardObj,
@@ -446,7 +438,7 @@ export const getWebViewDashboardList = ({
           : "custom-dashboard-inactive",
     })
   );
-  return [UA_DASHBOARD].concat(additionalDashboardsWebView);
+  return additionalDashboardsWebView;
 }
 
 export const getMobileViewDashboardList = ({

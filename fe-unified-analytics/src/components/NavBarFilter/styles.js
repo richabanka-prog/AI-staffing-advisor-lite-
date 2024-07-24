@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { devices } from "../../constants/AppConstants";
+import { MultiLevelDropdownContainer } from "../common/MultiLevelDropdown/styles";
 
 export const NavbarFilterContainer = styled.div`
   display: flex;
@@ -26,6 +27,11 @@ export const NavbarFilterContainer = styled.div`
     left: 0;
     top: 3.4rem;
     width: 16rem;
+  }
+
+  ${MultiLevelDropdownContainer} {
+    max-height: 40vh;
+    overflow: auto;
   }
 `;
 export const NavbarFilters = styled.div`

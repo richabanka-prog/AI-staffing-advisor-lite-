@@ -19,6 +19,7 @@ import useOnClickOutside from '../../../utils/useOnClickOutside';
 const MultiLevelDropdown = ({
   placeholder,
   sections = [],
+  selectedSection,
   selected,
   className,
   onSelect,
@@ -60,7 +61,7 @@ const MultiLevelDropdown = ({
                     section.options?.map(option => (
                       <Option
                         key={option.id}
-                        active={option.id === selected?.id}
+                        active={option.id === selected?.id && selectedSection?.name === section?.title}
                         onClick={() => onSelect(option)}
                       >
                         {option.display}
