@@ -161,6 +161,7 @@ const NavbarFilterDropdown = ({
               views={searchResults}
               loadingStates={loadingStates}
               onOptionChange={onFilterChange}
+              searchValue = {searchValue}
             />
           )
         }

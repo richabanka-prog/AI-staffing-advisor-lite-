@@ -16,7 +16,8 @@ import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
 const ViewSelection = ({
   views = [],
   loadingStates,
-  onOptionChange
+  onOptionChange,
+  searchValue,
 }) => {
   let [searchParams] = useSearchParams();
   const checkViewUniqueness = (name) => {
@@ -36,6 +37,7 @@ const ViewSelection = ({
                 checkUniqueness={checkViewUniqueness}
                 loadingStates={loadingStates}
                 onOptionChange={onOptionChange}
+                searchValue = {searchValue}
               />
             ))
           )

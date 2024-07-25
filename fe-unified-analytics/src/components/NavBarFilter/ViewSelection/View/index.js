@@ -35,6 +35,7 @@ const View = ({
   loadingStates,
   checkUniqueness,
   onOptionChange,
+  searchValue,
 }) => {
   const { hierarchy } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
@@ -107,6 +108,24 @@ const View = ({
     return ""
   }, [view?.value, hierarchy, currentProduct])
 
+  const escapeRegExp = (string) => {
+    return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  };
+  
+  const renderHighlightedText = (searchText = "", titleText = "") => {
+    if (!searchText || searchText?.length <= 2) return titleText;
+    const escapedSearchText = escapeRegExp(searchText.toLowerCase());
+    const regex = new RegExp(`(${escapedSearchText})`, "gi");
+    const parts = titleText.split(regex);
+    return (
+      <span>
+        {parts.map((part, index) =>
+          part.toLowerCase() === escapedSearchText ? <b key={index}>{part}</b> : part
+        )}
+      </span>
+    );
+  };
+
   const disabled = !textInput || isNameNotUnique
 
   return (
@@ -124,7 +143,7 @@ const View = ({
         </Selections>
         {
           !isEditing && (
-            <Title>{view?.name || ""}</Title>
+            <Title>{renderHighlightedText(searchValue , view?.name)|| ""}</Title>
           )
         }
         {
