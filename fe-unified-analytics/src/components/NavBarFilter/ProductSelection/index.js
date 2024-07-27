@@ -60,6 +60,7 @@ const ProductSelection = () => {
         onClick={() => {
           toggleDropdown(!isDropdownOpen)
         }}
+        style={{ pointerEvents: isDropdownOpen ? "none" : "auto" }}
       >
         <Icon name={currentProduct.icon} alt={currentProduct?.display || ""} height="14" width="14" />
         <span>{currentProduct?.display || ""}</span>
