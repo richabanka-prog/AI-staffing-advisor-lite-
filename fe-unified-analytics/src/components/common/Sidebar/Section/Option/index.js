@@ -2,8 +2,6 @@ import React, { useState } from 'react';
 
 import {
   DropdownDiv,
-  DropdownTitle,
-  Separator,
   DashboardDiv,
   DashboardName,
   OptionContainer,
@@ -31,15 +29,19 @@ const Option = ({
       active={active}
       onMouseEnter={() => toggleHovering(true)}
       onMouseLeave={() => toggleHovering(false)}
-      onClick={onClick}
+      onClick={() => {
+        if (!expandable) {
+          onClick()
+        }
+      }}
     >
       <Icon name={isHovering ? hoverIcon : icon} alt={icon} height="18" width="18" />
       <Text>{text}</Text>
       {
         (!!expandable && !!expandableOptions?.length && isHovering) && (
           <DropdownDiv>
-            <DropdownTitle>Dashboard</DropdownTitle>
-            <Separator />
+            {/* <DropdownTitle>Dashboard</DropdownTitle>
+            <Separator /> */}
             {expandableOptions.map((opt) => (
               <DashboardDiv
                 selected={opt.isActive}

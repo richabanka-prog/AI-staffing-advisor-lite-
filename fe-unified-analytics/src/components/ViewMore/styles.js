@@ -60,11 +60,11 @@ export const ViewMoreContainer = styled.div`
   }
 `;
 export const FilterContainer = styled.div`
-  /* position: absolute;
+  position: absolute;
   top: 0.5rem;
   left: 1.2rem;
   width: ${(props) => (props.isFullPage ? "15%" : "20%")};
-  height: ${(props) => (props.isFullPage ? "calc(100% - 0.5rem)" : "100%")}; */
+  height: ${(props) => (props.isFullPage ? "calc(100% - 0.5rem)" : "100%")};
   border: ${(props) => (props.setupDone ? "1px solid #E2E8F0" : "none")};
   border-radius: 6px;
   overflow: hidden;
@@ -84,11 +84,11 @@ export const FilterContainer = styled.div`
     `}
 `;
 export const ViewMoreDBContainer = styled.div`
-  /* width: ${(props) => (props.isFullPage ? "85%" : "80%")}; */
+  width: ${(props) => (props.isFullPage ? "85%" : "80%")};
   flex: 1;
-  /* margin-left: ${(props) =>
+  margin-left: ${(props) =>
     props.isFullPage ? "calc(15% + 0.6rem)" : "calc(20% + 0.6rem)"};
-  overflow-y: scroll; */
+  overflow-y: scroll;
 
   ${(props) =>
     !!props.screenWidth &&

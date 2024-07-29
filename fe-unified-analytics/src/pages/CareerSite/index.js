@@ -23,7 +23,7 @@ import Loader from '../../components/common/Loader';
 import Datepicker from '../../components/common/Datepicker';
 
 
-import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
+import { CAREER_SITE_IDENTIFIERS, DATE_OPTIONS, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
 import { formatDate } from '../../utils/dateHelpers';
 import Mixpanel from "../../services/MixPanel";
 
@@ -65,6 +65,7 @@ import { TRAFFIC_BY_CONFIG, TRAFFIC_BY_DATA } from '../../configs/CareerSite/Tra
 import { TOP_SOURCES_CONFIG, TOP_SOURCES_DATA } from '../../configs/CareerSite/TopSources';
 import BreakupChartWidget from '../../widgets/common/BreakupChartWidget';
 import OutreachToApplyDetailsWidget from '../../widgets/CRM/OutreachToApplyDetailsWidget';
+import { getSelectedEntityName } from '../../utils/searchHelpers';
 
 const CareerSite = ({
   localWidgetFilters,
@@ -73,8 +74,9 @@ const CareerSite = ({
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
-  const { embedUrl } = useGlobalDataStore(useShallow((state) => ({
+  const { embedUrl, hierarchy } = useGlobalDataStore(useShallow((state) => ({
     embedUrl: state.embedUrl,
+    hierarchy: state.hierarchy,
   })))
 
   const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
@@ -155,7 +157,7 @@ const CareerSite = ({
       <HeaderContainer>
         <Subheader
           title="Career site"
-          entity="All accounts"
+          entity={getSelectedEntityName(hierarchy, globalFilters, CAREER_SITE_IDENTIFIERS)}
           viewMode={viewMode}
         />
         <FiltersContainer>

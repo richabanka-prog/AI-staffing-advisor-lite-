@@ -15,6 +15,7 @@ import NavbarFilterDropdown from "./NavbarFilterDropdown";
 import NavbarFilterMobile from "./Mobile";
 import FilterChangeModal from "./FilterChangeModal";
 import MultiLevelDropdown from "../common/MultiLevelDropdown";
+import Tooltip from "../common/Tooltip";
 
 import {
   getAgencyOptions,
@@ -135,6 +136,10 @@ const NavBarFilter = ({
     const params = Object.fromEntries([...searchParams])
     params[LOOKER_FILTER_KEYS.ACCOUNT_ID] = option.accountId
     params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] = option.id
+    params[LOOKER_FILTER_KEYS.SITE_ID] = ""
+    params[LOOKER_FILTER_KEYS.CLIENT_ID] = ""
+    params[LOOKER_FILTER_KEYS.CAMPAIGN_ID] = ""
+    params[LOOKER_FILTER_KEYS.JOB_GROUP_ID] = ""
     setSearchParams(params)
     toggleAccountsFilter(false)
   }
@@ -298,19 +303,18 @@ const NavBarFilter = ({
         views,
         searchValue: debouncedInputValue,
         product: currentProduct,
-        dashboards
+        dashboards,
+        filters: globalFilters
       })
       setSearchResults(results)
       toggleSearching(false)
     }
     search()
-  }, [debouncedInputValue, views, hierarchy, currentProduct, dashboards])
+  }, [debouncedInputValue, views, hierarchy, currentProduct, dashboards, globalFilters])
 
 
-  // const { selectionText, selectionBreadcrumb } = getSelectionTextBreadcrumbWeb(hierarchy, globalFilters, currentProduct)
   const filterDetails = searchHierarchyData(hierarchy, globalFilters, currentProduct)
   const { accountSelection, productSelection } = getSelectionText(filterDetails, currentProduct)
-  const accountSelectionText = filterDetails?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || filterDetails?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
   const breadCrumbTextMobile = getSelectionTextBreadcrumbMobile({
     hierarchyData: hierarchy,
     filters: navFilters,
@@ -334,6 +338,8 @@ const NavBarFilter = ({
 
   const currentLevel = getCurrentLevel(navFilters, currentProduct)
 
+  const isProductsFiltersDisabled = !(!!globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] && !!globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID])
+
   if (!hierarchy) {
     return null;
   }
@@ -344,7 +350,7 @@ const NavBarFilter = ({
         isNavbarFilterVisible && (
           <NavbarFilters>
             <NavbarTextContainer type="account">
-              <SelectionText>{`Account >`}</SelectionText>
+              <SelectionText>{`Account`}</SelectionText>
               <LabelContainer
                 onClick={() => {
                   toggleAccountsFilter(!isAccountsFilterOpen)
@@ -359,8 +365,14 @@ const NavBarFilter = ({
               (currentProduct?.productKey !== CRM_IDENTIFIERS.productKey) && (
                 <NavbarTextContainer>
                   <SelectionText>{currentProduct?.display || ""}</SelectionText>
+                  {/* <Tooltip
+                    text={isProductsFiltersDisabled ? "Select a sub account to continue" : ""}
+                    position="bottom"
+                  > */}
                   <LabelContainer
+                    // disabled={isProductsFiltersDisabled}
                     onClick={() => {
+                      // if (isProductsFiltersDisabled) return
                       if (window.innerWidth <= DEVICE_SIZES_PX.MOBILE) {
                         toggleMobileFilter(!isMobileFilterOpen)
                       }
@@ -375,6 +387,7 @@ const NavBarFilter = ({
                     {productSelection}
                     <Icon name="arrow-left" alt="arrow" className="SelectView__arrow" />
                   </LabelContainer>
+                  {/* </Tooltip> */}
                 </NavbarTextContainer>
               )
             }

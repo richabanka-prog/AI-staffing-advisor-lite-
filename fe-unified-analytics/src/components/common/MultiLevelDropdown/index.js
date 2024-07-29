@@ -6,6 +6,7 @@ import {
   MultiLevelDropdownContainer,
   Option,
   OptionsContainer,
+  Sections,
   SectionsContainer,
   Title,
   TitleContainer
@@ -47,33 +48,35 @@ const MultiLevelDropdown = ({
         clearIcon={false}
         onChange={setSearchText}
       />
-      {
-        !!filteredSections?.length && filteredSections.map(section => (
-          <SectionsContainer key={section.title}>
-            <TitleContainer>
-              <Title>{section?.title || ""}</Title>
-              <Line />
-            </TitleContainer>
-            {
-              !!section?.options?.length && (
-                <OptionsContainer>
-                  {
-                    section.options?.map(option => (
-                      <Option
-                        key={option.id}
-                        active={option.id === selected?.id && selectedSection?.name === section?.title}
-                        onClick={() => onSelect(option)}
-                      >
-                        {option.display}
-                      </Option>
-                    ))
-                  }
-                </OptionsContainer>
-              )
-            }
-          </SectionsContainer>
-        ))
-      }
+      <Sections>
+        {
+          !!filteredSections?.length && filteredSections.map(section => (
+            <SectionsContainer key={section.title}>
+              <TitleContainer>
+                <Title>{section?.title || ""}</Title>
+                <Line />
+              </TitleContainer>
+              {
+                !!section?.options?.length && (
+                  <OptionsContainer>
+                    {
+                      section.options?.map(option => (
+                        <Option
+                          key={option.id}
+                          active={option.id === selected?.id && selectedSection?.name === section?.title}
+                          onClick={() => onSelect(option)}
+                        >
+                          {option.display}
+                        </Option>
+                      ))
+                    }
+                  </OptionsContainer>
+                )
+              }
+            </SectionsContainer>
+          ))
+        }
+      </Sections>
       {
         (!filteredSections?.length && !!searchText) && (
           <EmptyContainer>

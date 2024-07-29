@@ -23,9 +23,10 @@ import {
   buildCampaignListPayload,
   buildCountryListPayload,
 } from "./apiHelpers";
-import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { CRM_IDENTIFIERS, DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { formatDate } from "../../utils/dateHelpers";
 import { parsePayloadFilters } from "./helpers";
+import { getSelectedEntityName } from "../../utils/searchHelpers";
 
 const CRM = ({ viewMode, localWidgetFilters }) => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -34,11 +35,18 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
 
   const params = Object.fromEntries([...searchParams]);
 
-  const { globalFilters } = useGlobalFiltersStore(
+  const { embedUrl, hierarchy } = useGlobalDataStore(
     useShallow((state) => ({
-      globalFilters: state.globalFilters,
+      embedUrl: state.embedUrl,
+      hierarchy: state.hierarchy,
     }))
   );
+
+  const {
+    globalFilters
+  } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters,
+  })))
 
   const { data: { data: campaigns } = [], isLoading: isCampaignsLoading } =
     useFetchCampaigns(
@@ -63,12 +71,6 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
       }),
     };
   }, [localWidgetFilters, campaigns, locations]);
-
-  const { embedUrl } = useGlobalDataStore(
-    useShallow((state) => ({
-      embedUrl: state.embedUrl,
-    }))
-  );
 
   useEffect(() => {
     Mixpanel.trackEvent("CRM Analytics Opened", {});
@@ -119,7 +121,7 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
       <HeaderContainer>
         <Subheader
           title="CRM"
-          entity="All accounts"
+          entity={getSelectedEntityName(hierarchy, globalFilters, CRM_IDENTIFIERS)}
           viewMode={viewMode}
         />
         <FiltersContainer>

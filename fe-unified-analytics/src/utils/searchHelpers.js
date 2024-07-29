@@ -266,3 +266,35 @@ export const searchHierarchyData = (hierarchy, filters, product = PROGRAMMATIC_I
       return []
   }
 }
+
+export const getSelectedEntityName = (hierarchy, filters, product) => {
+  if (!hierarchy || !filters) return ""
+  const searchResults = searchHierarchyData(hierarchy, filters, product)
+  if (!searchResults) return ""
+  let entityName = ""
+  switch (product.productKey) {
+    case PROGRAMMATIC_IDENTIFIERS.productKey:
+      entityName = searchResults.name[LOOKER_FILTER_KEYS.JOB_GROUP_ID] ||
+        searchResults.name[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
+        searchResults.name[LOOKER_FILTER_KEYS.CLIENT_ID] ||
+        searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
+        searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+      break
+    case CAREER_SITE_IDENTIFIERS.productKey:
+      entityName = searchResults.name[LOOKER_FILTER_KEYS.SITE_ID] ||
+        searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
+        searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+      break
+    case CRM_IDENTIFIERS.productKey:
+      entityName = searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
+        searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+      break
+    case UNIFIED_VIEW_IDENTIFIERS.productKey:
+      entityName = searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
+        searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+      break
+    default:
+      entityName = ""
+  }
+  return entityName
+}

@@ -1,13 +1,25 @@
 import styled from "styled-components";
-import { SearchInput } from "../SearchBox/styles";
+import { SearchInput, SearchBoxContainer } from "../SearchBox/styles";
 
 export const MultiLevelDropdownContainer = styled.div`
   background-color: #ffffff;
-  border-radius: 0.4rem;
+  box-shadow: 0px 4px 6px 0px #0000000D;
+  box-shadow: 0px 10px 15px 0px #0000001A;
+  border-radius: 0;
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
 
   ${SearchInput} {
     padding: 0.5rem;
   }
+
+  ${SearchBoxContainer} {
+    border-radius: 0;
+  }
+`
+export const Sections = styled.div`
+  max-height: 38vh;
+  overflow-y: auto;
 `
 export const SectionsContainer = styled.div`
   display: flex;

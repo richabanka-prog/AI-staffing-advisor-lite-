@@ -33,6 +33,7 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
   EXCHANGE_VISIBILITY,
   AMAZON_DEMO_EMAIL,
+  PROGRAMMATIC_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
 import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
@@ -41,6 +42,7 @@ import Mixpanel from "../../services/MixPanel";
 import { buildEntityCountSummaryPayload, getAdvancedFiltersFromFilters } from "./helpers";
 import { useFetchEntityCountSummary } from "../../api/programmatic";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import { getSelectedEntityName } from "../../utils/searchHelpers";
 
 export const Programmatic = ({
   viewMoreDb,
@@ -67,7 +69,12 @@ export const Programmatic = ({
     publisherFilter: state.publisherFilter,
     exchangeVisibility: state.exchangeVisibility
   })))
-  const globalFilters = useGlobalFiltersStore(state => state.globalFilters)
+
+  const {
+    globalFilters
+  } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters,
+  })))
 
   const [selectedDate, setSelectedDate] = useState(null);
   const [isDialogOpen, toggleDialog] = useState(false);
@@ -269,7 +276,7 @@ export const Programmatic = ({
         {isCurrentDashboardUADashboard && (
           <Subheader
             title="Programmatic"
-            entity="Cleveland clinic"
+            entity={getSelectedEntityName(hierarchy, globalFilters, PROGRAMMATIC_IDENTIFIERS)}
             viewMode={viewMode}
             advancedFilters={advancedFilters}
             advancedFilterOptions={advancedFilterOptions}

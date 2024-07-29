@@ -5,10 +5,10 @@ export const JobQualityContainer = styled.div`
   background: #ffffff;
   position: relative;
   display: flex;
+  flex-direction: column;
   gap: 1rem;
-  padding-bottom: 1rem;
-  padding-right: 1rem;
-  height: calc(100vh - 4rem);
+  padding: 2rem 0 1rem 0;
+  height: calc(100vh - 3.5rem);
 
   .ScoreModal {
     display: flex;
@@ -22,10 +22,11 @@ export const JobQualityContainer = styled.div`
     height: inherit;
   }
 `;
-export const TitleContainer = styled.div`
+export const Header = styled.div`
   display: flex;
   align-items: center;
   gap: 0.7rem;
+  padding: 0 2rem;
 `;
 export const BetaText = styled.p`
   color: #3d5afe;
@@ -97,24 +98,24 @@ export const InfoTitle = styled.h4`
 `;
 export const ContentContainer = styled.div`
   display: flex;
-  flex-direction: column;
-  padding: 1.5rem 1.2rem;
+  padding: 2rem 7rem;
   gap: 1.2rem;
-  width: calc(100vw - 60rem);
-  height: calc(100vh - 4rem);
+  height: 100%;
+  flex: 1;
   overflow-y: scroll;
-
-  @media screen and ${devices.mobile} {
-    width: 100%;
-    height: calc(100vh - 11rem);
-    padding: 1.5rem 0;
-  }
 `;
-export const ScoreContainer = styled.div`
-  margin-top: 1rem;
-  width: 20rem;
+export const JobsContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
   height: 100%;
   overflow-y: scroll;
+  flex: 3;
+`;
+export const ScoreContainer = styled.div`
+  flex: 1;
+  overflow-y: scroll;
+  min-width: 20rem;
   border-radius: 0.5rem;
   border: 1px solid #e2e6f1;
 
@@ -122,30 +123,6 @@ export const ScoreContainer = styled.div`
     width: 100%;
     height: calc(-13rem + 100vh);
   }
-`;
-export const HeaderContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  align-items: flex-start;
-
-  @media screen and ${devices.mobile} {
-    margin-top: 1rem;
-  }
-`;
-
-export const HomeButtonLink = styled.div`
-  display: flex;
-  cursor: pointer;
-`;
-
-export const HomeButtonText = styled.div`
-  color: var(--indigo-800, #283593);
-  font-size: 0.9rem;
-  font-style: normal;
-  font-weight: 600;
-  line-height: 1.25rem;
-  margin-left: 0.25rem;
 `;
 export const FiltersContainer = styled.div`
   display: flex;
@@ -192,54 +169,5 @@ export const GroupFilter = styled.button`
   @media screen and ${devices.mobile} {
     width: 100%;
     justify-content: center;
-  }
-`;
-export const TabContainer = styled.div`
-  display: none;
-  justify-content: space-between;
-  background-color: #ffffff;
-  align-items: center;
-
-  a {
-    text-decoration: none;
-  }
-
-  @media screen and ${devices.mobile} {
-    display: flex;
-    justify-content: space-between;
-    background-color: #ffffff;
-    align-items: center;
-    margin-top: 1.5rem;
-  }
-`;
-
-export const TabTitle = styled.div`
-  display: flex;
-  justify-content: center;
-  gap: 0 0.5rem;
-`;
-
-export const HeaderContainerMobile = styled.div`
-  display: none;
-
-  @media screen and ${devices.mobile} {
-    display: block;
-  }
-`;
-
-export const HeaderContainerWeb = styled.div`
-  display: block;
-
-  @media screen and ${devices.mobile} {
-    display: none;
-  }
-`;
-
-export const MainContentContainer = styled.div`
-  display: flex;
-  padding: 2rem 7rem;
-
-  @media screen and ${devices.mobile} {
-    display: flex;
   }
 `;

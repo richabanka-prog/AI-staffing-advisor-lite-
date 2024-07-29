@@ -26,7 +26,7 @@ export const NavbarFilterContainer = styled.div`
     position: absolute;
     left: 0;
     top: 3.4rem;
-    width: 16rem;
+    min-width: 17.8rem;
   }
 
   ${MultiLevelDropdownContainer} {
@@ -45,8 +45,11 @@ export const NavbarTextContainer = styled.div`
   gap: 0.2rem;
   height: 100%;
   justify-content: center;
-  padding: 0 0.5rem;
+  padding: 0 1rem;
   background-color: ${props => props.type === "account" ? "#202E49" : "#313A7C"};
+  min-width: 8rem;
+  box-shadow: 0px 4px 6px 0px #0000000D;
+  box-shadow: 0px 10px 15px 0px #0000001A;
 `
 
 export const SelectionText = styled.p`
@@ -59,7 +62,7 @@ export const SelectionText = styled.p`
   }
 `
 export const LabelContainer = styled.div`
-  cursor: pointer;
+  cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
   font-size: 0.9rem;
   font-weight: 400;
   display: flex;

@@ -28,7 +28,7 @@ export const Text = styled.p`
 `
 export const DropdownDiv = styled.div`
   position: absolute;
-  left: 100%;
+  left: calc(100% + 0rem);
   top: 0;
   border-radius: 6px;
   border: var(--State, 1px) solid var(--Neutral-300, #e2e6f1);
@@ -38,18 +38,6 @@ export const DropdownDiv = styled.div`
   width: max-content;
   max-height: 40vh;
   overflow-y: auto;
-`;
-export const DropdownTitle = styled.p`
-  color: var(--Neutral-600, #6a7185);
-  font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1.25rem;
-  padding: 0.75rem 1rem;
-  cursor: auto;
-`;
-export const Separator = styled.div`
-  height: 1px;
-  background-color: #f4f5f7;
 `;
 export const DashboardDiv = styled.div`
   font-size: 0.9rem;

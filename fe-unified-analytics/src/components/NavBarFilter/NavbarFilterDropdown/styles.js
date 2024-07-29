@@ -9,7 +9,7 @@ export const NavbarFilterDropdownContainer = styled.div`
   border-bottom-right-radius: 0.5rem;
   display: flex;
   flex-direction: column;
-  min-width: 25vw;
+  min-width: 27vw;
   /* width: ${props => props.type === "large" ? "78vw" : props.type === "small" ? "37vw" : "51vw"}; */
   padding: 1.2rem;
   gap: 2rem;

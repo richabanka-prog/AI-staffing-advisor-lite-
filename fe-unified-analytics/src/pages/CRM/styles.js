@@ -5,7 +5,14 @@ export const CRMContainer = styled.div`
   width: 100%;
   height: 100vh;
   overflow-y: scroll;
-  padding: 2rem 7rem;
+  padding: 2rem 3rem;
+
+  @media only screen and (min-width: 1215px) and (max-width: 1536px) {
+    padding: 2rem 5rem;
+  }
+  @media only screen and (min-width: 1536px) {
+    padding: 2rem 7rem;
+  }
 
   .embeddedDashboard {
     height: calc(-3.5rem + 100vh);
@@ -16,16 +23,24 @@ export const CRMContainer = styled.div`
   @media screen and ${devices.tablet} {
     .embeddedDashboard {
       height: calc(-11.5rem + 100vh);
-        width: calc(100% + 0rem);
-        margin: 0px 0rem 0px 0rem;
+      width: calc(100% + 4rem);
+      margin: 0px 0rem 0 0;
     }
   }
 
   @media only screen and (min-width: ${SIZES.TABLET}) and (max-width: 1215px) {
     .embeddedDashboard {
-      width: calc(100% - 0.5rem);
+      width: calc(100% + 2rem);
       height: calc(-11.5rem + 100vh);
-      margin: 0px 0.5rem 0px 0rem;
+      margin: 0 0.75rem 0 -1rem;
+    }
+  }
+
+  @media only screen and (min-width: 1215px) and (max-width: 1536px) {
+    .embeddedDashboard {
+      width: calc(100% + 3rem);
+      height: calc(-13rem + 100vh);
+      margin: 0 0.76rem 0 -1.5rem;
     }
   }
 `;

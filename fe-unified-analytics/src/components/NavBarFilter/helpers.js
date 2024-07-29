@@ -170,7 +170,7 @@ export const getAccountSubAccountOptions = (hierarchy) => {
     id: account.id,
     title: account.name,
     options: [
-      { id: SUB_ACCOUNTS[0].id, display: SUB_ACCOUNTS[0].value, accountId: "" },
+      { id: SUB_ACCOUNTS[0].id, display: SUB_ACCOUNTS[0].value, accountId: account.id },
       ...account.subAccounts.map(subAccount => ({ id: subAccount.id, display: subAccount.name, accountId: account.id })),
     ]
   }))

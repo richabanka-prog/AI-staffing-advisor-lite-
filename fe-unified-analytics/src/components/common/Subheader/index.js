@@ -24,7 +24,7 @@ const Subheader = ({
     <SubheaderContainer>
       <TitleContainer>
         <Title>{title}</Title>
-        <Text>Showing {title?.toLocaleLowerCase()} analytics for <strong>{entity}</strong></Text>
+        <Text>Showing {title} analytics for <strong>{entity}</strong></Text>
       </TitleContainer>
       <SaveScheduleContainer>
         {

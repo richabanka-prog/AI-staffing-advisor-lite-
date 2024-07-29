@@ -22,7 +22,7 @@ export const getAdvancedFiltersFromFilters = (filterId, views) => {
 
 const getEntityCountPayload = (entityDataObj) => {
   const nonEmptyEntities = Object.keys(entityDataObj).filter(
-    (entityKey) => entityDataObj[entityKey] !== ""
+    (entityKey) => !!entityDataObj[entityKey]
   );
 
   const entityPayload = {
