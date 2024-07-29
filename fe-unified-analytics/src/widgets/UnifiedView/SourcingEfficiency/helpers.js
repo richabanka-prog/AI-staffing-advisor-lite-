@@ -2,76 +2,92 @@ import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from '../../../components/common/ChartTooltip';
-import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
+import { formatNumberThousandSeparatedWithoutCurrency, formatNumberThousandSeparated } from '../../../utils/helpers';
+
+export const getStats = (data, config) => {
+  if (!data?.length || !config) return null
+  return {
+    oversourcedApplications: data.reduce((acc, item) => acc + (item?.[config.oversourcedApplicationsTargetKey]?.[config.oversourcedApplicationsValueKey] || 0), 0),
+    overspend: formatNumberThousandSeparated(data.reduce((acc, item) => acc + (item?.[config.overspendTargetKey]?.[config.overspendValueKey] || 0), 0), "usd")
+  }
+}
+
+export const getLegends = (config) => {
+  if (!config) return []
+
+  return ["Required", "Oversourced"].map((item, index) => ({
+    name: item,
+    color: config?.colors[index]
+  }))
+}
+
+const getChartLabels = (data, config) => {
+  if (!data?.length || !config) return null
+  const label = "Applications through programmatic";
+  const value = data.reduce((acc, item) => acc + (item?.[config.programmaticApplicationsTargetKey]?.[config.programmaticApplicationsValueKey] || 0), 0);
+  return { label, value }
+}
+
 export const constructChart = (data, config) => {
+  if (!data?.length || !config) return null
+
+  const chartLabels = getChartLabels(data, config);
+
   return {
     chart: {
-      type: 'bar',
-      height: 100,
+      plotBackgroundColor: null,
+      plotBorderWidth: 0,
+      plotShadow: false,
+      type: "pie",
+      height: 220
     },
     credits: {
-      enabled: false
+      enabled: false,
     },
     title: {
-      text: ""
-    },
-    legend: {
-      enabled: false
-    },
-    yAxis: {
-      title: {
-        enabled: false,
-      },
-    },
-    xAxis: {
-      title: {
-        enabled: false,
-      },
+      text: `${chartLabels.value}<br>${chartLabels.label}`,
+      align: 'center',
+      verticalAlign: 'middle',
+      y: 60,
+      style: {
+        fontSize: '12px'
+      }
     },
     tooltip: {
-      useHTML: true,
-      backgroundColor: "rgba(31, 31, 31, 0.9)",
-      formatter: function () {
-        const value = formatNumberThousandSeparatedWithoutCurrency(this.y, "standard", 0, 0)
-
-        return renderToStaticMarkup(
-          <ChartTooltip
-            title="Session"
-            label="Session duration"
-            value={value}
-          />
-        );
-      },
+      pointFormat: "{series.name}: <b>{point.percentage:.1f}%</b>",
     },
     plotOptions: {
-      series: {
-        groupPadding: 0.2,
-        // pointWidth: 30,
-        pointPadding: 0,
-        shadow: {
-          // color: "blue",
-          offsetX: 0,
-          offsetY: 0,
-          opacity: 0.9,
-          // width: 50
+      pie: {
+        cursor: "pointer",
+        dataLabels: {
+          enabled: false,
+          format: "<b>{point.name}</b>: {point.percentage:.1f} %",
         },
-        borderWidth: 0,
-        maxPointWidth: 40,
-        stacking: 'normal',
+        startAngle: -90,
+        endAngle: 90,
+        center: ['50%', '90%'],
+        size: "100%",
       },
     },
-    series: [{
-      name: 'Year 1800',
-      data: [10],
-      color: config.colors[0]
-    }, {
-      name: 'Year 1900',
-      data: [5],
-      color: config.colors[1]
-    }, {
-      name: 'Year 2000',
-      data: [21],
-      color: config.colors[2]
-    }]
+    series: [
+      {
+        name: "Account Balances as at January 30, 2020",
+        borderWidth: 9,
+        borderColor: null,
+        innerSize: "98%",
+        data: [
+          {
+            name: "Mortgage",
+            y: 42000.0,
+            color: config?.colors[0]
+          },
+          {
+            name: "Checking",
+            y: 23750.15,
+            color: config?.colors[1]
+          },
+        ],
+      },
+    ],
   }
 }

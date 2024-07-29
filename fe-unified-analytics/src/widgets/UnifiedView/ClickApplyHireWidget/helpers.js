@@ -1,4 +1,42 @@
-export const constructChart = (data, config) => {
+import React from 'react';
+import { renderToStaticMarkup } from "react-dom/server";
+
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+
+import ChartTooltip from '../../../components/common/ChartTooltip';
+
+export const getLegends = (labels, config) => {
+  if (!labels?.length || !config) return []
+
+  return labels.map((item, index) => ({
+    name: item,
+    color: config?.colors[index]
+  }))
+}
+
+const parseChartData = (data, config, labels) => {
+  if (!data?.length || !config || !labels?.length) return []
+
+  const labelsArr = labels.map(label => label.toLocaleLowerCase())
+  const series = data.filter((item) => {
+    return labelsArr
+      .includes(item?.[config.labelTargetKey]?.[config.labelValueKey].toLocaleLowerCase())
+  })
+  return series.map((item, index) => {
+    const data = config?.dataMap?.map(mapItem => {
+      return item?.[mapItem.dataTargetKey]?.[mapItem.dataValueKey]
+    })
+    return {
+      name: item?.[config.labelTargetKey]?.[config.labelValueKey],
+      data,
+      color: config?.colors[index]
+    }
+  })
+}
+
+export const constructChart = (data, config, labels) => {
+  const chartData = parseChartData(data, config, labels)
+
   return {
     chart: {
       type: 'column',
@@ -14,15 +52,12 @@ export const constructChart = (data, config) => {
       enabled: false
     },
     xAxis: {
-      categories: ['USA', 'China', 'Brazil', 'EU', 'India', 'Russia'],
-      crosshair: true,
-      accessibility: {
-        description: 'Countries'
-      }
+      type: "category",
+      categories: config?.dataMap.map(item => item.name),
     },
     yAxis: {
       min: 0,
-      labels: {
+      title: {
         enabled: false
       }
     },
@@ -30,23 +65,34 @@ export const constructChart = (data, config) => {
       enabled: false
     },
     tooltip: {
-      valueSuffix: ' (1000 MT)'
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      formatter: function () {
+        const name = this.series.name
+        const value = formatNumberThousandSeparatedWithoutCurrency(this.y)
+        const xAxisLabel = this.x
+
+        return renderToStaticMarkup(
+          <ChartTooltip
+            title={xAxisLabel}
+            label={name}
+            value={value}
+          />
+        );
+      },
     },
     plotOptions: {
+      series: {
+        borderRadiusTopLeft: "3px",
+        borderRadiusTopRight: "3px",
+      },
       column: {
-        pointPadding: 0.2,
-        borderWidth: 0
+        pointPadding: 0,
+        // groupPadding: 0,
+        borderWidth: 0,
+        pointWidth: 15,
       }
     },
-    series: [
-      {
-        name: 'Corn',
-        data: [406292, 260000, 107000, 68300, 27500, 14500]
-      },
-      {
-        name: 'Wheat',
-        data: [51086, 136000, 5500, 141000, 107180, 77000]
-      }
-    ]
+    series: chartData
   }
 }

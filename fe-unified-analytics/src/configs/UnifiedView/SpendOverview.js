@@ -1,6 +1,7 @@
 export const SPEND_OVERVIEW_CONFIG = {
   "showTitle": true,
   "title": "Spend overview",
+  label: "Spend",
   "labelTargetKey": "spend_overview.spend_source",
   "labelValueKey": "value",
   "valueTargetKey": "spend_overview.total_spend",
@@ -20,9 +21,12 @@ export const SPEND_OVERVIEW_DATA = [
     "spend_overview.spend_source": {
       "value": "Programmatic"
     },
+    "spend_overview.currency": {
+      "value": "£"
+    },
     "spend_overview.total_spend": {
-      "value": 36451.17135773107,
-      "rendered": "36,451.17"
+      "value": 85791.57384817822,
+      "rendered": "85,791.57"
     }
   }
 ]

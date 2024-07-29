@@ -13,7 +13,7 @@ import {
 import Title from "../../../components/common/Title";
 import DataTable from "../../../components/common/DataTable";
 
-import { getColumns } from "./helpers";
+import { getColumns, getStats, parseTableData } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
@@ -24,9 +24,13 @@ const CurrentHiringPipelineWidget = ({
   uiConfig,
   onTriggerLocalFilter,
 }) => {
+  const tableData = parseTableData(data, config)
+
   const columns = useMemo(() => {
-    return getColumns(config);
-  }, [config]);
+    return getColumns(tableData, config);
+  }, [tableData, config]);
+
+  const stats = getStats(data, config)
 
   return (
     <CurrentHiringPipelineWidgetContainer>
@@ -36,22 +40,22 @@ const CurrentHiringPipelineWidget = ({
       <StatsContainer>
         <Stat>
           <StatsTitle>Current Open req</StatsTitle>
-          <StatsValue>924</StatsValue>
+          <StatsValue>{stats?.openReq}</StatsValue>
         </Stat>
         <Stat>
           <StatsTitle>Active candidates</StatsTitle>
-          <StatsValue>26332</StatsValue>
+          <StatsValue>{stats?.activeCandidates}</StatsValue>
         </Stat>
         <Stat>
           <StatsTitle>Estimated hire in the next 30 days</StatsTitle>
-          <StatsValue>60</StatsValue>
+          <StatsValue>{stats?.estimatedHire}</StatsValue>
         </Stat>
       </StatsContainer>
       {
         !!columns?.length && (
           <TableContainer>
             <DataTable
-              data={data}
+              data={tableData.slice(1)}
               columns={columns}
               headerOptionsEnabled={false}
             />

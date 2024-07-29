@@ -16,10 +16,7 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-
-  /* ${TabContainer} {
-    display: none;
-  } */
+  border-bottom: 1px solid #E2E8F0;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -48,39 +45,33 @@ export const Header = styled.div`
 export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
+  gap: 1rem;
   flex: 1;
 `
-export const StatsContainer = styled.div`
-  flex: 1;
+export const LegendsContainer = styled.div`
   display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  padding-left: 1rem;
-  justify-content: center;
+  align-items: center;
+  gap: 0.7rem;
 `
-export const StatValue = styled.h2`
-  font-size: 2rem;
-  font-weight: 500;
-  color: #512DA8;
-`
-export const StatLabel = styled.p`
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: #161E2E;
-`
-export const StatDescriptionContainer = styled.p`
+export const Legend = styled.div`
   display: flex;
   align-items: center;
   gap: 0.3rem;
 `
-export const StatDescriptionText = styled.p`
-  color: #6B7280;
-  font-size: 0.8rem;
+export const LegendBullet = styled.div`
+  height: 0.5rem;
+  width: 1rem;
+  border-radius: 0.5rem;
+  background-color: ${props => props.color};
+`
+export const LegendText = styled.p`
+  color: #718096;
+  font-size: 0.9rem;
   font-weight: 400;
 `
 export const ChartContainer = styled.div`
-  flex: 4;
-  display: block;
+  flex: 1;
+  width: 100%;
 `
 export const EmptyContainer = styled.div`
   width: 100%;

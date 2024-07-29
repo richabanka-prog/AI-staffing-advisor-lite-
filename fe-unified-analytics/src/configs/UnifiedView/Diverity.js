@@ -1,38 +1,86 @@
 export const DIVERSITY_CONFIG = {
   "showTitle": true,
   "title": "Diversity",
+  optionSelection: true,
   "labelTargetKey": "diversity.diversity",
   "labelValueKey": "value",
   "valueTargetKey": "diversity.diversity_values",
   "valueValueKey": "value",
+  "isTriggerLocalFilterRequired": true,
+  "filterTargetKey1": "diversity",
+  "pieChartUpdateFilter": "diversity.diversity",
+  "optionIdKey": "key",
+  "optionValueKey": "display",
   "colors": [
     "#525DC2",
     "#649EF5",
     "#59CEE0",
     "#ED8C8C",
     "#A7A7A7"
-  ]
+  ],
+  "options": [
+    {
+      "display": "Gender",
+      key: "Gender"
+    },
+    {
+      "display": "Ethnicity",
+      "key": "Ethnicity"
+    },
+  ],
+  "filterTargets": [
+    {
+      "name": "diversity",
+      "target": "diversity.diversity",
+      "value": "value"
+    },
+  ],
 }
 
 export const DIVERSITY_DATA = [
   {
     "diversity.diversity": {
-      "value": "MEN"
+      "value": "WHITE"
     },
     "diversity.diversity_values": {
-      "value": 135112827,
-      "rendered": "135,112,827",
-      "filterable_value": "135112827.0"
+      "value": 68487329.62,
+      "rendered": "68,487,329.62"
     }
   },
   {
     "diversity.diversity": {
-      "value": "WOMEN"
+      "value": "LATINO"
     },
     "diversity.diversity_values": {
-      "value": 96049673,
-      "rendered": "96,049,673",
-      "filterable_value": "96049673.0"
+      "value": 10014491.64,
+      "rendered": "10,014,491.64"
+    }
+  },
+  {
+    "diversity.diversity": {
+      "value": "BLACK"
+    },
+    "diversity.diversity_values": {
+      "value": 6714301.08,
+      "rendered": "6,714,301.08"
+    }
+  },
+  {
+    "diversity.diversity": {
+      "value": "ASIAN"
+    },
+    "diversity.diversity_values": {
+      "value": 3568762.16,
+      "rendered": "3,568,762.16"
+    }
+  },
+  {
+    "diversity.diversity": {
+      "value": "OTHER"
+    },
+    "diversity.diversity_values": {
+      "value": 3467915.5,
+      "rendered": "3,467,915.5"
     }
   },
   {

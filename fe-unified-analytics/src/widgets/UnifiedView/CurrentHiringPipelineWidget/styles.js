@@ -1,5 +1,5 @@
 import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX, devices } from "../../../constants/AppConstants";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const CurrentHiringPipelineWidgetContainer = styled.div`
   background: #ffffff;
@@ -29,6 +29,7 @@ export const TableContainer = styled.div`
   border: 1px solid #e8eaee;
   flex: 1;
   height: 100%;
+  width: 100%;
   overflow: auto;
 
   table {
@@ -41,7 +42,7 @@ export const TableContainer = styled.div`
   }
 
   th > div {
-      color: #3D4759 !important;
+      color: #3D4759;
       font-size: 0.9rem;
       font-weight: 400;
     }
@@ -52,8 +53,17 @@ export const TableContainer = styled.div`
 
   td:first-child, th:first-child {
     background-color: #EFF3F8 !important;
-    color: #374151 !important;
-    font-size: 500;
+    color: #1A202C !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    white-space: nowrap;
+  }
+
+  th:first-child > div {
+    color: #1A202C !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    white-space: nowrap;
   }
 `;
 export const RightAlign = styled.div`

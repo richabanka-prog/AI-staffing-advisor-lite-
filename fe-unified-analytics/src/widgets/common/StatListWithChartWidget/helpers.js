@@ -11,6 +11,17 @@ import {
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
 
+const parseSeconds = (secondsValue) => {
+  const date = new Date(secondsValue * 1000);
+  const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
+  return `${hours !== "00" ? hours + "h " : ""}${mins}m  ${seconds}s`
+}
+
+const parseSecondsForLabel = (secondsValue) => {
+  if (secondsValue <= 60) return `${parseInt(secondsValue)}s`
+  return parseSeconds(secondsValue)
+}
+
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
   stops: [
@@ -43,6 +54,44 @@ const getDescription = (data, config) => {
   return ""
 }
 
+const getDesciptionFields = (item) => {
+  if (item.diffValue === 0) {
+    return {
+      description: "No change from previous period"
+    }
+  } else if (!!item.diffValue) {
+    const isSpend = item.title.toLocaleLowerCase().includes("spend")
+    const img = item.diffValue >= 0 ? isSpend ? "redUp" : "greenUp" : isSpend ? "redDown" : "greenDown"
+    return {
+      diffIcon: img,
+      description: `${convertNegativePercentageToPositive(
+        item.diffPercentage
+      )} from previous period`
+    }
+  }
+}
+
+const getDiffValue = (data, config, metric) => {
+  const prev = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Previous")
+  const current = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
+  if (!current?.length) return 0
+  const prevAvg = prev.reduce((a, b) => a + parseInt(b[metric?.countTargetKey]?.[metric?.countValueKey]), 0) / prev.length
+  const currentAvg = current.reduce((a, b) => a + parseInt(b[metric?.countTargetKey]?.[metric?.countValueKey]), 0) / current.length
+  const diff = parseInt(currentAvg) - parseInt(prevAvg)
+  return diff
+}
+
+const getDiffPercentage = (data, config, metric) => {
+  const prev = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Previous")
+  const current = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
+  if (!current?.length) return "N/A"
+  const prevAvg = prev.reduce((a, b) => a + parseInt(b[metric?.countTargetKey]?.[metric?.countValueKey]), 0) / prev.length
+  const currentAvg = current.reduce((a, b) => a + parseInt(b[metric?.countTargetKey]?.[metric?.countValueKey]), 0) / current.length
+  const diff = parseInt(currentAvg) - parseInt(prevAvg)
+  const diffPercentage = (diff / prevAvg) * 100
+  return `${formatNumberThousandSeparatedWithoutCurrency(diffPercentage)}%`
+}
+
 const parseValueType = (data, config) => {
   if (config?.type === "number") {
     return formatNumberThousandSeparatedWithoutCurrency(
@@ -58,34 +107,65 @@ const parseValueType = (data, config) => {
   return data[config?.countTargetKey]?.[config?.countValueKey]
 }
 
+const parseValueForCurrent = (data, config, dataMap) => {
+  if (!data?.length || !config) return "";
+  const current = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
+  if (!current?.length) return "N/A";
+  if (dataMap?.type === "averageTime") {
+    const average = current.reduce((acc, item) => acc + item[dataMap?.countTargetKey]?.[dataMap?.countValueKey], 0) / current.length
+    return parseSecondsForLabel(average)
+  }
+  if (dataMap?.type === "averagePercentage") {
+    const average = current.reduce((acc, item) => acc + item[dataMap?.countTargetKey]?.[dataMap?.countValueKey], 0) / current.length
+    return `${formatNumberThousandSeparatedWithoutCurrency(average)}%`
+  }
+}
+
 export const parseData = (data, config) => {
   if (!data?.length || !config) return null;
-  let dataObj = null;
-  if (!!config?.singleRecord) {
-    dataObj = config.recordPosition === "first" ? data?.[0] : data?.at(-1);
+  if (!config?.parseDiffFromPrevious) {
+    let dataObj = null;
+    if (!!config?.singleRecord) {
+      dataObj = config.recordPosition === "first" ? data?.[0] : data?.at(-1);
+    }
+    else {
+      dataObj = data?.at(-1);
+    }
+    if (!dataObj) {
+      return null;
+    }
+    const parsedData = config?.dataConfig.map((item) => ({
+      title: item?.title || "",
+      value: parseValueType(dataObj, item) || "N/A",
+      description: getDescription(dataObj, {
+        ...item,
+        descriptionDefaultText: config.descriptionDefaultText,
+        descriptionSuffix: config.descriptionSuffix,
+      }),
+      icon: item?.icon || "",
+      diffIcon:
+        !!config.isDiffIconRequired &&
+        getDiffIcon(
+          dataObj?.[item.descriptionTargetKey]?.[item?.descriptionValueKey]
+        ),
+    }));
+    return parsedData;
   }
-  else {
-    dataObj = data?.at(-1);
-  }
-  if (!dataObj) {
-    return null;
-  }
-  const parsedData = config?.dataConfig.map((item) => ({
-    title: item?.title || "",
-    value: parseValueType(dataObj, item) || "N/A",
-    description: getDescription(dataObj, {
-      ...item,
-      descriptionDefaultText: config.descriptionDefaultText,
-      descriptionSuffix: config.descriptionSuffix,
-    }),
-    icon: item?.icon || "",
-    diffIcon:
-      !!config.isDiffIconRequired &&
-      getDiffIcon(
-        dataObj?.[item.descriptionTargetKey]?.[item?.descriptionValueKey]
-      ),
-  }));
-  return parsedData;
+  const parsedData = config?.dataConfig.map((item) => {
+    const fields = {
+      title: item?.title || "",
+      value: parseValueForCurrent(data, config, item) || "N/A",
+      icon: item?.icon || "",
+      diff: getDiffValue(data, config, item),
+      diffValue: getDiffValue(data, config, item) || "No change from previous period",
+      diffPercentage: getDiffPercentage(data, config, item),
+    }
+    return {
+      ...fields,
+      ...getDesciptionFields(fields)
+    }
+  });
+  return parsedData
 };
 
 export const constructChart = (data, config, currencySign) => {
@@ -125,8 +205,7 @@ export const constructChart = (data, config, currencySign) => {
       }
     ],
     "tooltip": {
-      "useHTML": true,
-      "backgroundColor": "rgba(31, 31, 31, 0.9)"
+      enabled: false
     },
     "legend": {
       "enabled": false
