@@ -42,7 +42,7 @@ const searchProgrammatic = (hierarchyData, searchValue) => {
           }
           results.push({ name: subAccount.name, value: new URLSearchParams(filters).toString() })
         }
-        const clients = subAccounts.clients
+        const clients = subAccount.clients
         if (!!clients?.length) {
           for (const client of clients) {
             if (client.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
