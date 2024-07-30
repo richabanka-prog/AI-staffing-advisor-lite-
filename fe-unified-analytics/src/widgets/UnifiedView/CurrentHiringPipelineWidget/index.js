@@ -20,9 +20,7 @@ import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 const CurrentHiringPipelineWidget = ({
   config,
   data,
-  filters,
   uiConfig,
-  onTriggerLocalFilter,
 }) => {
   const tableData = parseTableData(data, config)
 

@@ -25,7 +25,7 @@ import VisitorsEngagementWidget from "../../widgets/UnifiedView/VisitorsEngageme
 import { VISITORS_ENGAGEMENT_CONFIG, VISITORS_ENGAGEMENT_DATA } from "../../configs/UnifiedView/VisitorsEngagement";
 import ClickApplyHireWidget from "../../widgets/UnifiedView/ClickApplyHireWidget";
 import { CLICK_APPLY_HIRE_CONFIG, CLICK_APPLY_HIRE_DATA } from "../../configs/UnifiedView/ClickApplyHire";
-import SourcingEfficiencyWidget from "../../widgets/UnifiedView/SourcingEfficiency";
+import SourcingEfficiencyWidget from "../../widgets/UnifiedView/SourcingEfficiencyWidget";
 import { SOURCING_EFFICIENCY_CONFIG, SOURCING_EFFICIENCY_DATA } from "../../configs/UnifiedView/SourcingEfficiency";
 import SourcingOverviewWidget from "../../widgets/UnifiedView/SourcingOverviewWidget";
 import { SOURCE_BREAKDOWN_CONFIG, SOURCE_BREAKDOWN_DATA, SOURCING_OVERVIEW_CONFIG, SOURCING_OVERVIEW_DATA } from "../../configs/UnifiedView/SourceBreakdown";
