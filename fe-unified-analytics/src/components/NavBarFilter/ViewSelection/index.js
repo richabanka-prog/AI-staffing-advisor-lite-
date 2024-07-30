@@ -12,6 +12,7 @@ import View from './View';
 import EmptyText from '../../common/EmptyText';
 
 import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
+import { useGlobalFiltersStore } from '../../../stores/global';
 
 const ViewSelection = ({
   views = [],
@@ -19,7 +20,7 @@ const ViewSelection = ({
   onOptionChange,
   searchValue,
 }) => {
-  let [searchParams] = useSearchParams();
+  const {globalFilters} = useGlobalFiltersStore();
   const checkViewUniqueness = (name) => {
     return views?.some(item => item.name === name)
   }
@@ -33,7 +34,7 @@ const ViewSelection = ({
               <View
                 key={JSON.stringify(view)}
                 view={view}
-                isSeleted={!!view?.filterId && (view?.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])}
+                isSeleted={!!view?.filterId && (view?.filterId === globalFilters[LOOKER_FILTER_KEYS.FILTER_ID])}
                 checkUniqueness={checkViewUniqueness}
                 loadingStates={loadingStates}
                 onOptionChange={onOptionChange}
