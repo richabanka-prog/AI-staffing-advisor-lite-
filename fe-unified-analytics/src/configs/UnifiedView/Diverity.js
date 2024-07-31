@@ -8,7 +8,7 @@ export const DIVERSITY_CONFIG = {
   "valueValueKey": "value",
   "isTriggerLocalFilterRequired": true,
   "filterTargetKey1": "diversity",
-  "pieChartUpdateFilter": "diversity.diversity",
+  "pieChartUpdateFilter": "diversity.diversity_param",
   "optionIdKey": "key",
   "optionValueKey": "display",
   "colors": [
@@ -21,17 +21,17 @@ export const DIVERSITY_CONFIG = {
   "options": [
     {
       "display": "Gender",
-      key: "Gender"
+      key: "gender"
     },
     {
       "display": "Ethnicity",
-      "key": "Ethnicity"
+      "key": "ethnicity"
     },
   ],
   "filterTargets": [
     {
       "name": "diversity",
-      "target": "diversity.diversity",
+      "target": "diversity.diversity_param",
       "value": "value"
     },
   ],

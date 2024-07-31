@@ -45,26 +45,6 @@ export const HIRING_OVERVIEW_DATA = [
       "value": "2024-07-23"
     },
     "hiring_overview.time_to_fill": {
-      "value": 6.088002,
-      "rendered": "7.09"
-    },
-    "hiring_overview.time_to_hire": {
-      "value": 5.747549,
-      "rendered": "6.75"
-    },
-    "hiring_overview.offer_acceptance_rate": {
-      "value": 42.3762,
-      "rendered": "62.38"
-    }
-  },
-  {
-    "hiring_overview.prev_current": {
-      "value": "Current"
-    },
-    "hiring_overview.event_date": {
-      "value": "2024-07-23"
-    },
-    "hiring_overview.time_to_fill": {
       "value": 7.088002,
       "rendered": "7.09"
     },

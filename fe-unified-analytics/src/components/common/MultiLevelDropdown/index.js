@@ -31,11 +31,15 @@ const MultiLevelDropdown = ({
 
   const filteredSections = useMemo(() => {
     if (!searchText) return sections
-    return sections?.filter(section =>
-      section?.title?.toLocaleLowerCase()?.includes(searchText.toLocaleLowerCase()) ||
-      section?.options?.some(option => option?.display?.toLocaleLowerCase()?.includes(searchText.toLocaleLowerCase()))
-    )
+    const filtered = sections
+      ?.filter(section =>
+        section?.title?.toLocaleLowerCase()?.includes(searchText.toLocaleLowerCase()) ||
+        section?.options?.some(option => option?.display?.toLocaleLowerCase()?.includes(searchText.toLocaleLowerCase()))
+      )
+      ?.map(section => ({ ...section, options: section?.options?.filter(option => option?.display?.toLocaleLowerCase()?.includes(searchText.toLocaleLowerCase())) }))
+    return filtered
   }, [sections, searchText])
+
 
   useOnClickOutside(wrapperRef, () => {
     onClose();

@@ -59,6 +59,10 @@ const getDesciptionFields = (item) => {
     return {
       description: "No change from previous period"
     }
+  } else if (item.diffValue === "N/A") {
+    return {
+      description: "No data available"
+    }
   } else if (!!item.diffValue) {
     const isSpend = item.title.toLocaleLowerCase().includes("spend")
     const img = item.diffValue >= 0 ? isSpend ? "redUp" : "greenUp" : isSpend ? "redDown" : "greenDown"
@@ -157,7 +161,7 @@ export const parseData = (data, config) => {
       value: parseValueForCurrent(data, config, item) || "N/A",
       icon: item?.icon || "",
       diff: getDiffValue(data, config, item),
-      diffValue: getDiffValue(data, config, item) || "No change from previous period",
+      diffValue: getDiffValue(data, config, item) || "N/A",
       diffPercentage: getDiffPercentage(data, config, item),
     }
     return {
