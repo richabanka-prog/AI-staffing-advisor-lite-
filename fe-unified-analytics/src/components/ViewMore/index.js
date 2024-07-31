@@ -312,7 +312,7 @@ const ViewMore = ({
             <Loader size="medium" />
           </LoaderContainer>
         )}
-        <ViewMoreDb id="view-more-db" setupDone={isDbSetupDone} />
+        {(isDbSetupDone && !isFilterDataLoading) && <ViewMoreDb id="view-more-db" setupDone={isDbSetupDone} />}
       </ViewMoreDBContainer>
       {jobCompareLinkModalOpen && (
         <JobCompare modalData={modalData} onClose={handleModalClose} />
