@@ -4,7 +4,7 @@ export const JOB_SEARCH_PERFORMANCE_CONFIG = {
   metrics: [
     {
       title: "Total searches",
-      icon: "Spend",
+      icon: "spend",
       metricTargetKey: "entity_performance.spend_converted",
       metricValueKey: "value",
       diffTargetKey: "Spend_converted_diff",
@@ -12,7 +12,7 @@ export const JOB_SEARCH_PERFORMANCE_CONFIG = {
     },
     {
       title: "Search efficiency",
-      icon: "Spend",
+      icon: "spend",
       metricTargetKey: "entity_performance.CPC",
       metricValueKey: "rendered",
       diffTargetKey: "CPC_converted_diff",
@@ -20,7 +20,7 @@ export const JOB_SEARCH_PERFORMANCE_CONFIG = {
     },
     {
       title: "Search with zero result",
-      icon: "Spend",
+      icon: "spend",
       metricTargetKey: "entity_performance.CPA",
       metricValueKey: "value",
       diffTargetKey: "CPA_converted_diff",
@@ -28,7 +28,7 @@ export const JOB_SEARCH_PERFORMANCE_CONFIG = {
     },
     {
       title: "Avg search depth",
-      icon: "Spend",
+      icon: "spend",
       metricTargetKey: "entity_performance.CPH",
       metricValueKey: "value",
       diffTargetKey: "CPH_converted_diff",

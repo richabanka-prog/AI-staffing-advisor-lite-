@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { SubheaderContainer } from "../../components/Subheader/styles";
+import { SubheaderContainer } from "../../components/common/Subheader/styles";
 import { SIZES, devices } from "../../constants/AppConstants";
 
 export const JobSiteContainer = styled.div`

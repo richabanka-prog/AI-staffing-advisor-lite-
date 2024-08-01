@@ -11,7 +11,7 @@ import { useShallow } from "zustand/react/shallow";
 
 import { JobSiteContainer, ContentContainer, EmptyContainer } from "./styles";
 
-import Subheader from "../../components/Subheader";
+import Subheader from "../../components/common/Subheader";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import Loader from "../../components/common/Loader";
 
