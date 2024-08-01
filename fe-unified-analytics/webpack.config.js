@@ -54,7 +54,8 @@ var webpackConfig = {
     visitors_engagement_widget: './src/widgets/UnifiedView/VisitorsEngagementWidget/looker.js',
     sourcing_efficiency_widget: './src/widgets/UnifiedView/SourcingEfficiencyWidget/looker.js',
     click_apply_hire_widget: './src/widgets/UnifiedView/ClickApplyHireWidget/looker.js',
-    current_hiring_pipeline_widget: './src/widgets/UnifiedView/CurrentHiringPipelineWidget/looker.js'
+    current_hiring_pipeline_widget: './src/widgets/UnifiedView/CurrentHiringPipelineWidget/looker.js',
+    stat_list_with_breakup_chart_widget: './src/widgets/common/StatListWithBreakupChartWidget/looker.js',
   },
   output: {
     filename: "[name].js",
