@@ -28,8 +28,8 @@ const Section = ({
             options.map(option => (
               <Option
                 key={option.title}
-                icon="demand"
-                hoverIcon="demand"
+                icon={option.icon}
+                hoverIcon={`${option.icon}-active`}
                 text={option.title}
                 active={option?.title === active?.title}
                 expandable={!!option?.expandable}

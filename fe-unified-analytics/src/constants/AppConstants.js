@@ -125,7 +125,7 @@ export const UNIFIED_VIEW_IDENTIFIERS = {
   productKey: "ALL",
   apiIdentifierKey: "unified-view",
   display: "Overview",
-  icon: "demand",
+  icon: "overview",
   dashboardMapIdentifierKey: "unified-view",
   route: UNIFIED_VIEW_ROUTE,
   globalFilters: [

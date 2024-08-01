@@ -35,7 +35,7 @@ const Option = ({
         }
       }}
     >
-      <Icon name={isHovering ? hoverIcon : icon} alt={icon} height="18" width="18" />
+      <Icon name={(isHovering || active) ? hoverIcon : icon} alt={icon} height="18" width="18" />
       <Text active={active}>{text}</Text>
       {
         (!!expandable && !!expandableOptions?.length && isHovering) && (

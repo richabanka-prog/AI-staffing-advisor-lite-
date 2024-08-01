@@ -36,7 +36,7 @@ const StatListBreakupChartWidget = ({ data, config, uiConfig }) => {
                   <HorizontalBreakupChart
                     breakup={item.breakup}
                     colors={config.colors}
-                    horizontalBreakupChartContainerStyle={{ paddingTop: "6rem" }}
+                    horizontalBreakupChartContainerStyle={{ paddingTop: "5rem" }}
                   />
                 </StatsContiner>
               ))

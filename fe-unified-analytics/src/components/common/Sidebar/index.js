@@ -91,7 +91,7 @@ const Sidebar = ({
             <div>
               <Option
                 icon={UNIFIED_VIEW_IDENTIFIERS.icon}
-                hoverIcon={UNIFIED_VIEW_IDENTIFIERS.icon}
+                hoverIcon={`${UNIFIED_VIEW_IDENTIFIERS.icon}-active`}
                 text={UNIFIED_VIEW_IDENTIFIERS.display}
                 active={location.pathname === UNIFIED_VIEW_IDENTIFIERS.route}
                 onClick={() => {

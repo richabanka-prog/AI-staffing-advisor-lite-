@@ -9,19 +9,19 @@ export const OVERVIEW_CONFIG = {
       "title": "Open jobs",
       "metricTargetKey": "unified_overview.open_jobs",
       "metricValueKey": "value",
-      "icon": "cpc"
+      "icon": "jobs"
     },
     {
       "title": "Hires",
       "metricTargetKey": "unified_overview.hires",
       "metricValueKey": "value",
-      "icon": "cpc"
+      "icon": "hires"
     },
     {
       "title": "Average fill rate",
       "metricTargetKey": "unified_overview.avg_fill_rate",
       "metricValueKey": "value",
-      "icon": "cpc"
+      "icon": "fill-rate"
     },
   ]
 }

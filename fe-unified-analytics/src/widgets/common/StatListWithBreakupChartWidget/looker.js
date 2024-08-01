@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom";
-import StatListWithWithBreakupWidget from ".";
+import StatListWithBreakupWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
@@ -39,7 +39,7 @@ looker.plugins.visualizations.add({
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <StatListWithWithBreakupWidget config={null} />,
+      <StatListWithBreakupWidget config={null} />,
       this._textElement
     );
   },
@@ -82,7 +82,7 @@ looker.plugins.visualizations.add({
       <div style={{ width: "100%", height: "100vh" }}>
         <FontStyles />
         <GlobalStyle />
-        <StatListWithWithBreakupWidget
+        <StatListWithBreakupWidget
           data={data}
           config={configs}
           uiConfig={uiConfig}

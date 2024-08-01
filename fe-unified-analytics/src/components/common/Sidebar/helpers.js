@@ -12,11 +12,13 @@ const SECTIONS = [
         title: "Custom dashboards",
         expandable: true,
         ...PROGRAMMATIC_IDENTIFIERS,
+        icon: "custom-dashboards",
       },
       {
         title: "Reports",
         ...PROGRAMMATIC_IDENTIFIERS,
-        route: REPORTS_ROUTE
+        route: REPORTS_ROUTE,
+        icon: "reports"
       },
       // {
       //   title: "Team performance"
@@ -26,6 +28,7 @@ const SECTIONS = [
         ...PROGRAMMATIC_IDENTIFIERS,
         route: MARKET_INSIGHTS_ROUTE,
         dashboardMapIdentifierKey: "marketInsights",
+        icon: "market-insights"
       }
     ]
   }

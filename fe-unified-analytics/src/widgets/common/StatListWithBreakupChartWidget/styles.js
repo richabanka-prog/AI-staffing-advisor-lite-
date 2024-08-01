@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { ValueText } from "../../../components/common/HorizontalBreakupChart/styles";
 
 export const StatListBreakupChartWidgetContainer = styled.div`
   display: flex;
@@ -20,6 +21,10 @@ export const StatsContiner = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+
+  ${ValueText} {
+    font-size: 1.4rem;
+  }
 `;
 export const StatTitle = styled.div`
   color: #3D4759;
