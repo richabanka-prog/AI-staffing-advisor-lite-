@@ -12,7 +12,10 @@ import {
   EmptyContainer,
   IconContainer,
   InfoContainer,
-  Arrow
+  Arrow,
+  StatContainer, 
+  StatValue,
+  StatLabel,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -128,6 +131,12 @@ const PieChartWithLegendsWidget = ({
             />
           )}
       </Header>
+      {!!config?.showStat && (
+        <StatContainer>
+          <StatValue>5 mins</StatValue>
+          <StatLabel>{config?.statLabel}</StatLabel>
+        </StatContainer>
+      )}
       {!!chartOptions && !!data?.length && !isEmptyData && (
         <ContentContainer screenWidth={uiConfig?.width}>
           <ChartContainer>

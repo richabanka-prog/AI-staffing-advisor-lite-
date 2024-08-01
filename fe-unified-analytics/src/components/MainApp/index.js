@@ -30,13 +30,11 @@ import {
   hasGlobalFiltersChanged,
   processHierarchyData,
   hasFilterBeenChangedOrApplied,
-  doesFilterIdExist,
   doesDefaultFilterExist,
   hasFiltersChangedInSavedFilter,
   buildEmbedUrlParams,
   buildAccessTokenPayload,
   handleWindowEvents,
-  setMixPanelAttributes,
   getWebViewDashboardList,
   getMobileViewDashboardList,
   hasFilterLevelChanged
@@ -47,7 +45,6 @@ import {
   DASHBOARD_MAP,
   USERNAME_LS_KEY,
   TIMEZONE_LS_KEY,
-  LOCAL_STORAGE_KEY,
   PRODUCTS_MAP,
   COMMON_GLOBAL_FILTERS,
   PROGRAMMATIC_IDENTIFIERS,
@@ -488,6 +485,11 @@ function MainApp() {
             />}
             />
             <Route path={UNIFIED_VIEW_ROUTE} element={<UnifiedView
+              viewMode={viewMode}
+              localWidgetFilters={localWidgetFilters}
+            />}
+            />
+            <Route path={JOB_SITE_ROUTE} element={<JobSite
               viewMode={viewMode}
               localWidgetFilters={localWidgetFilters}
             />}

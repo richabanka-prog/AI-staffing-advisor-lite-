@@ -506,6 +506,9 @@ export const getScreenName = () => {
   if (window.location.pathname === CAREER_SITE_ROUTE) {
     return "Career Analytics";
   }
+  if (window.location.pathname === JOB_SITE_ROUTE) {
+    return "Job Site Analytics";
+  }
   return "Programmatic Analytics";
 };
 

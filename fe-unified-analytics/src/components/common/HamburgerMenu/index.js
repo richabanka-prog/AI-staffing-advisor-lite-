@@ -30,7 +30,6 @@ import {
   CustomLink,
 } from "./styles";
 
-import { getItemFromLocalStorage } from "../../../helpers/commonHelper";
 import { useGlobalDataStore } from "../../../stores/global";
 
 const HamburgerMenu = ({
