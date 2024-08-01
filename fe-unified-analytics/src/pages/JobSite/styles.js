@@ -47,3 +47,15 @@ export const EmptyContainer = styled.div`
   align-items: center;
   justify-content: center;
 `;
+
+export const HeaderContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+`
+export const FiltersContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 1rem;
+`

@@ -15,7 +15,7 @@ import Subheader from "../../components/common/Subheader";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import Loader from "../../components/common/Loader";
 
-import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { DATE_OPTIONS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { formatDate } from "../../utils/dateHelpers";
 import Mixpanel from "../../services/MixPanel";
 
@@ -107,13 +107,18 @@ import {
   PAGE_LOAD_TIME_CONFIG,
   PAGE_LOAD_TIME_DATA,
 } from "../../configs/JobSite/PageLoadTime";
+import { HeaderContainer } from "./styles";
+import { FiltersContainer } from "./styles";
+import Datepicker from "../../components/common/Datepicker";
+import { getSelectedEntityName } from "../../utils/searchHelpers";
 
 const CareerSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
-  const { embedUrl } = useGlobalDataStore(
+  const { embedUrl, hierarchy } = useGlobalDataStore(
     useShallow((state) => ({
       embedUrl: state.embedUrl,
+      hierarchy: state.hierarchy,
     }))
   );
 
@@ -197,12 +202,25 @@ const CareerSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
 
   return (
     <JobSiteContainer>
-      <Subheader
-        selectedDate={selectedDate}
-        viewMode={viewMode}
-        onDateChange={onDateChange}
-        datePickerDisabled={isDbLoading}
-      />
+      <HeaderContainer>
+        <Subheader
+          title="Job site"
+          entity={getSelectedEntityName(
+            hierarchy,
+            globalFilters,
+            JOB_SITE_IDENTIFIERS
+          )}
+          viewMode={viewMode}
+          scheduleEnabled={false}
+        />
+        <FiltersContainer>
+          <Datepicker
+            selected={selectedDate}
+            disabled={isDbLoading}
+            onChange={onDateChange}
+          />
+        </FiltersContainer>
+      </HeaderContainer>
       <ContentContainer>
         <div style={{ display: "flex", gap: "1rem", height: "400px" }}>
           <div style={{ width: "25%" }}>

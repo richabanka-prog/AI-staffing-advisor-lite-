@@ -1,4 +1,4 @@
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../constants/AppConstants";
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../constants/AppConstants";
 
 const searchProgrammatic = (hierarchy, filters) => {
   let {
@@ -293,7 +293,11 @@ export const getSelectedEntityName = (hierarchy, filters, product) => {
       entityName = searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
         searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
       break
-    default:
+    case JOB_SITE_IDENTIFIERS.productKey:
+      entityName = searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
+        searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+      break
+      default:
       entityName = ""
   }
   return entityName
