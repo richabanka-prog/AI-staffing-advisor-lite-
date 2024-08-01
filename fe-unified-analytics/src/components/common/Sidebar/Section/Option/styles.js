@@ -17,7 +17,7 @@ export const OptionContainer = styled.div`
 `;
 
 export const Text = styled.p`
-  color: #3D4759;
+  color: ${props => !!props.active ? "#303F9F" : "#3D4759"};
   font-size: 0.9rem;
   font-weight: 500;
   white-space: nowrap;

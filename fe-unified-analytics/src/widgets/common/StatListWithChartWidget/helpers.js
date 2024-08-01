@@ -155,6 +155,8 @@ export const parseData = (data, config) => {
     }));
     return parsedData;
   }
+  const current = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
+  if (!current?.length) return null
   const parsedData = config?.dataConfig.map((item) => {
     const fields = {
       title: item?.title || "",

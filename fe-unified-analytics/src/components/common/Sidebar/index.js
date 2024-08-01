@@ -13,10 +13,11 @@ import {
 import Section from "./Section";
 import Logo from "../Logo";
 import Loader from "../Loader";
+import Option from "./Section/Option";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
 import { getSections } from "./helpers";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS } from "../../../constants/AppConstants";
 
 const Sidebar = ({
   dashboardList,
@@ -87,20 +88,23 @@ const Sidebar = ({
       {
         !!products?.length && (
           <ContentContainer>
-            {/* <div>
+            <div>
               <Option
-                icon="demand"
-                hoverIcon="demand"
-                text="Overview"
-                onClick={() => { }}
+                icon={UNIFIED_VIEW_IDENTIFIERS.icon}
+                hoverIcon={UNIFIED_VIEW_IDENTIFIERS.icon}
+                text={UNIFIED_VIEW_IDENTIFIERS.display}
+                active={location.pathname === UNIFIED_VIEW_IDENTIFIERS.route}
+                onClick={() => {
+                  handleProductSelect(UNIFIED_VIEW_IDENTIFIERS)
+                }}
               />
-              <Option
+              {/* <Option
                 icon="demand"
                 hoverIcon="demand"
                 text="Live jobs"
                 onClick={() => { }}
-              />
-            </div> */}
+              /> */}
+            </div>
             {
               sections?.map(section => (
                 <Section

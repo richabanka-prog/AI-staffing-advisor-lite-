@@ -111,7 +111,8 @@ export const Description = styled.span`
 
 export const ContentContainer = styled.div`
   border-top: 1px solid #e2e8f0;
-  height: 290px;
+  height: 100%;
+  flex: 1;
   overflow-y: scroll;
 `;
 

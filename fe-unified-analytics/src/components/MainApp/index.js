@@ -467,6 +467,7 @@ function MainApp() {
             />
             <Route path={UNIFIED_VIEW_ROUTE} element={<UnifiedView
               viewMode={viewMode}
+              localWidgetFilters={localWidgetFilters}
             />}
             />
             <Route path={ERROR_ROUTE} element={

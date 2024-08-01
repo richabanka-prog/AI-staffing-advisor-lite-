@@ -1,8 +1,31 @@
-import React from "react";
+import React, { useState, useEffect, useMemo } from "react";
+import { useShallow } from 'zustand/react/shallow';
+import {
+  parse,
+  startOfWeek,
+  startOfMonth,
+  endOfMonth,
+  endOfWeek,
+} from "date-fns";
+import { useSearchParams } from "react-router-dom";
 
-import { UnifiedViewContainer, ContentContainer } from "./styles";
+import {
+  UnifiedViewContainer,
+  ContentContainer,
+  EmptyContainer,
+  HeaderContainer,
+  FiltersContainer
+} from "./styles";
 
-import Subheader from "../../components/Subheader";
+import Subheader from "../../components/common/Subheader";
+import Loader from "../../components/common/Loader";
+import EmbeddedDashboard from "../../components/EmbeddedDashboard";
+import Datepicker from "../../components/common/Datepicker";
+
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
+import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { formatDate } from "../../utils/dateHelpers";
+import Mixpanel from "../../services/MixPanel";
 
 import DonutChartWidget from "../../widgets/common/DonutChartWidget";
 import StatWithProgressBarsWidget from "../../widgets/common/StatWithProgressBarsWidget"
@@ -34,41 +57,115 @@ import { VISITORS_BY_CONFIG, VISITORS_BY_DATA } from "../../configs/CareerSite/V
 import { DIVERSITY_CONFIG, DIVERSITY_DATA } from "../../configs/UnifiedView/Diverity";
 import { LineChartWithBreakupWidgetContainer } from "../../widgets/common/LineChartWithBreakupWidget/styles";
 import LineChartWithBreakupWidget from "../../widgets/common/LineChartWithBreakupWidget";
+import { getFiltersForDashboard } from "./helpers";
 
 const UnifiedView = ({
-  username,
-  hierarchyData,
+  localWidgetFilters,
   viewMode,
-  views,
-  dashboards,
-  isDbLoading = false,
 }) => {
+  let [searchParams, setSearchParams] = useSearchParams();
+
+  const {
+    embedUrl,
+    views,
+    username,
+  } = useGlobalDataStore(useShallow((state) => ({
+    embedUrl: state.embedUrl,
+    views: state.views,
+    username: state.username,
+  })))
+
+  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters,
+  })))
+
+  const [selectedDate, setSelectedDate] = useState(null);
+
+  const combinedFilters = useMemo(() => {
+    const combined = {
+      ...getFiltersForDashboard(localWidgetFilters),
+    }
+    return combined
+  }, [localWidgetFilters])
+
+  const onDateChange = (date, option) => {
+    console.log("in date change", date);
+    let toEndDate = date;
+    if (option.key === "this week" || option.key === "this month") {
+      const start =
+        option.key === "this week"
+          ? startOfWeek(new Date(), { weekStartsOn: 1 })
+          : startOfMonth(new Date());
+      const end =
+        option.key === "this week"
+          ? endOfWeek(new Date(), { weekStartsOn: 1 })
+          : endOfMonth(new Date());
+      toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
+    }
+    if (option.key === "custom") {
+      const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
+      if (date === dateOption.getDateFilterString()) {
+        toEndDate = dateOption.getDateFilterStringTillEnd();
+      }
+    }
+    setSearchParams({
+      ...Object.fromEntries([...searchParams]),
+      Date: date,
+      dateProjectedSpend: toEndDate,
+    });
+  };
+
+  useEffect(() => {
+    if (!!globalFilters) {
+      const {
+        [LOOKER_FILTER_KEYS.DATE]: date,
+      } = globalFilters;
+      if (date) {
+        const [d1, d2] = date.split(" to ");
+        const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
+        const end = parse(d2?.split(" ")[0], "yyyy-MM-dd", new Date());
+        setSelectedDate([start, end]);
+      } else {
+        setSelectedDate(null);
+      }
+    }
+  }, [globalFilters]);
+
+  useEffect(() => {
+    Mixpanel.trackEvent("Career Site Analytics Opened", {});
+  }, []);
+
   return (
     <UnifiedViewContainer>
-      <Subheader
-        name={username}
-        selectedDate={null}
-        hierarchyData={hierarchyData}
-        dashboards={dashboards}
-        viewMode={viewMode}
-        views={views}
-        onDateChange={() => { }}
-        datePickerDisabled={isDbLoading}
-      />
+      <HeaderContainer>
+        <Subheader
+          viewMode={viewMode}
+          views={views}
+          showWelcomeText
+        // datePickerDisabled={isDbLoading}
+        />
+        <FiltersContainer>
+          <Datepicker
+            selected={selectedDate}
+            // disabled={isDbLoading}
+            onChange={onDateChange}
+          />
+        </FiltersContainer>
+      </HeaderContainer>
       <ContentContainer>
-        <div style={{ display: "flex", gap: "1rem", height: "50vh" }}>
+        {/* <div style={{ display: "flex", gap: "1rem", height: "50vh" }}>
           <div style={{ flex: 1 }}>
             <OverviewWidget
               data={OVERVIEW_DATA}
               config={OVERVIEW_CONFIG}
             />
           </div>
-          {/* <div style={{ flex: 1 }}>
+          <div style={{ flex: 1 }}>
             <StatListBreakupChartWidget
               data={OPEN_JOBS_OVERVIEW_DATA}
               config={OPEN_JOBS_OVERVIEW_CONFIG}
             />
-          </div> */}
+          </div>
           <div style={{ flex: 1 }}>
             <StatListWithChartWidget
               data={HIRING_OVERVIEW_DATA}
@@ -129,7 +226,23 @@ const UnifiedView = ({
               config={CURRENT_HIRING_PIPELINE_CONFIG}
             />
           </div>
-        </div>
+        </div> */}
+        {
+          !!embedUrl && (
+            <EmbeddedDashboard
+              embedURL={embedUrl}
+              lookerFilter={globalFilters}
+              localWidgetFilters={combinedFilters}
+            />
+          )
+        }
+        {
+          !embedUrl && (
+            <EmptyContainer>
+              <Loader size="medium" />
+            </EmptyContainer>
+          )
+        }
       </ContentContainer>
     </UnifiedViewContainer>
   );

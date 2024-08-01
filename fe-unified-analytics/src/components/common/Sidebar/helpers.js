@@ -1,4 +1,4 @@
-import { PROGRAMMATIC_IDENTIFIERS } from "../../../constants/AppConstants"
+import { PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../../constants/AppConstants"
 import { MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE } from "../../../constants/AppRoutes"
 
 const SECTIONS = [
@@ -32,7 +32,9 @@ const SECTIONS = [
 ]
 
 export const getSections = (products, customDashboards) => {
-  const prods = products?.map(item => ({ ...item, title: item.display }))
+  const prods = products
+    ?.filter(item => item.productKey !== UNIFIED_VIEW_IDENTIFIERS.productKey)
+    ?.map(item => ({ ...item, title: item.display }))
   const customDbs = { ...SECTIONS[1].options[0], expandableOptions: customDashboards }
 
   return [

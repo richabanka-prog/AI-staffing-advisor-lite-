@@ -58,7 +58,7 @@ export const processHierarchyData = (hierarchyData, products) => {
   }
 
   if (unifiedView?.data?.data?.data?.length) {
-    processed[UNIFIED_VIEW_IDENTIFIERS.productKey] = unifiedView.data.data
+    processed[UNIFIED_VIEW_IDENTIFIERS.productKey] = unifiedView.data.data.data
   }
 
   return processed

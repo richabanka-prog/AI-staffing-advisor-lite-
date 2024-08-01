@@ -11,6 +11,13 @@ export const TitleContainer = styled.div`
   flex-direction: column;
   gap: 0.4rem;
 `
+export const WelcomeTextContainer = styled.div`
+  color: #1A202C;
+  font-size: 1.2rem;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+`
 export const Title = styled.div`
   color: #161E2E;
   font-weight: 600;

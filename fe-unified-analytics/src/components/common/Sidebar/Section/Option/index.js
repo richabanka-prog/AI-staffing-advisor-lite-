@@ -36,7 +36,7 @@ const Option = ({
       }}
     >
       <Icon name={isHovering ? hoverIcon : icon} alt={icon} height="18" width="18" />
-      <Text>{text}</Text>
+      <Text active={active}>{text}</Text>
       {
         (!!expandable && !!expandableOptions?.length && isHovering) && (
           <DropdownDiv>

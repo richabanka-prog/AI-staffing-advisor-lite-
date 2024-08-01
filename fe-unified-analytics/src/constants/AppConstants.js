@@ -122,16 +122,18 @@ export const CRM_IDENTIFIERS = {
 }
 
 export const UNIFIED_VIEW_IDENTIFIERS = {
-  productKey: "UNIFIEDVIEW",
+  productKey: "ALL",
   apiIdentifierKey: "unified-view",
-  display: "Unified view",
-  dashboardMapIdentifierKey: "unifiedView",
+  display: "Overview",
+  icon: "demand",
+  dashboardMapIdentifierKey: "unified-view",
   route: UNIFIED_VIEW_ROUTE,
   globalFilters: [
     LOOKER_FILTER_KEYS.ACCOUNT_ID,
     LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
     LOOKER_FILTER_KEYS.CLIENT_ID,
-  ]
+  ],
+  subtitle: "Track, manage, and forecast your your job performance, etc.",
 }
 
 export const PRODUCTS_MAP = {
@@ -479,7 +481,7 @@ export const DASHBOARD_MAP = {
     route: CRM_ROUTE
   },
   unifiedView: {
-    dashboardKey: "unifiedView",
+    dashboardKey: "unified-view",
     route: UNIFIED_VIEW_ROUTE
   }
 };

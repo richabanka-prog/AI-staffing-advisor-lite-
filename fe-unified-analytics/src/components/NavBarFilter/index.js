@@ -362,7 +362,7 @@ const NavBarFilter = ({
               </LabelContainer>
             </NavbarTextContainer>
             {
-              (currentProduct?.productKey !== CRM_IDENTIFIERS.productKey) && (
+              (Object.values(filtersMetadata || {}).length > 2) && (
                 <NavbarTextContainer>
                   <SelectionText>{currentProduct?.display || ""}</SelectionText>
                   {/* <Tooltip
