@@ -22,9 +22,9 @@ import EmptyText from "../../../components/common/EmptyText";
 import StatsCard from "../../../components/common/StatsCard";
 import Icon from "../../../components/common/Icon";
 
-import { constructChart, getStats, getLegends } from "./helpers";
+import { constructChart, getStats, getLegends, getBannerText } from "./helpers";
 
-const INFO_TEXT = "Out of the 768 applications received, 560 could have been effectively sourced from the talent pool."
+
 
 const SourcingEfficiencyWidget = ({
   config,
@@ -51,15 +51,15 @@ const SourcingEfficiencyWidget = ({
           <StatsContainer>
             <StatsCard
               title="Oversourced applications"
-              value={stats?.oversourcedApplications}
-              description="34 from last month"
-              diffIcon="greenUp"
+              value={stats?.[0].value || "N/A"}
+              description={stats?.[0].description}
+              diffIcon={stats?.[0].descriptionImgSrc}
             />
             <StatsCard
               title="Overspend"
-              value={stats?.overspend}
-              description="34 from last month"
-              diffIcon="greenUp"
+              value={stats?.[1].value || "N/A"}
+              description={stats?.[1].description}
+              diffIcon={stats?.[1].descriptionImgSrc}
             />
           </StatsContainer>
           <ChartContainer>
@@ -81,7 +81,7 @@ const SourcingEfficiencyWidget = ({
           }
           <Banner>
             <Icon name="info" alt="info" />
-            {INFO_TEXT}
+            {getBannerText(data, config)}
           </Banner>
         </ContentContainer>
       )}

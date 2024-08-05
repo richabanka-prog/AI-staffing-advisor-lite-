@@ -87,10 +87,10 @@ export const constructChart = (data, config, labels) => {
         borderRadiusTopRight: "3px",
       },
       column: {
-        pointPadding: 0,
-        // groupPadding: 0,
-        borderWidth: 0,
-        pointWidth: 15,
+        pointPadding: 0.1,
+        groupPadding: 0.2,
+        pointWidth: 30,
+        maxPointWidth: 30
       }
     },
     series: chartData

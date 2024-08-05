@@ -43,7 +43,7 @@ export const CLICK_APPLY_HIRE_DATA = [
       "rendered": "3,728"
     },
     "click_apply_hire.ats_conversion": {
-      "value": 0
+      "value": 1200
     }
   },
   {
@@ -63,7 +63,7 @@ export const CLICK_APPLY_HIRE_DATA = [
       "rendered": "1,250"
     },
     "click_apply_hire.ats_conversion": {
-      "value": 0
+      "value": 3000
     }
   },
   {

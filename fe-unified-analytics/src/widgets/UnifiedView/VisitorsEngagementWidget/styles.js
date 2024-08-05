@@ -7,7 +7,7 @@ export const VisitorsEngagementWidgetContainer = styled.div`
   background: #FFFFFF;
   display: flex;
   flex-direction: column;
-  padding: 0.8rem 1rem;
+  padding: 0 1rem;
   gap: ${props => props.isEmpty ? "0" : "1rem"};
   flex: 1;
   height: 100%;
@@ -32,8 +32,7 @@ export const Header = styled.div`
       }
 
       ${Option} {
-        padding: 0 1rem;
-        padding-bottom: 0.4rem;
+        padding: 0.5rem 1rem;
 
         &:hover {
           background-color: initial;

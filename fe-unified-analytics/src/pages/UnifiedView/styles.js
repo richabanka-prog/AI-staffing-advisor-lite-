@@ -13,7 +13,7 @@ export const UnifiedViewContainer = styled.div`
     padding: 2rem 5rem;
   }
   @media only screen and (min-width: 1536px) {
-    padding: 2rem 7rem;
+    padding: 2rem 5rem;
   }
 
   .embeddedDashboard {

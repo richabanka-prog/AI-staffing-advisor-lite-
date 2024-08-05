@@ -2,14 +2,72 @@ import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from '../../../components/common/ChartTooltip';
-import { formatNumberThousandSeparatedWithoutCurrency, formatNumberThousandSeparated } from '../../../utils/helpers';
+
+import { getIconUrl } from "../../../constants/ApiRoutes";
+
+import {
+  formatNumberThousandSeparatedWithoutCurrency,
+  formatNumberThousandSeparated,
+  getCurrencyKey,
+  convertNegativePercentageToPositive
+} from '../../../utils/helpers';
+
+const getDesciptionFields = (item) => {
+  if (item.diffValue === 0) {
+    return {
+      description: "No change from previous period"
+    }
+  } else if (!!item.diffValue) {
+    const isSpend = item.title.toLocaleLowerCase().includes("spend")
+    const img = item.diffValue >= 0 ? getIconUrl(isSpend ? "redUp" : "greenUp") : getIconUrl(isSpend ? "redDown" : "greenDown")
+    return {
+      descriptionImgSrc: img,
+      description: `${convertNegativePercentageToPositive(
+        item.diffPercentage
+      )} from previous period`
+    }
+  }
+}
+
+const getDiffValue = (data, config, metric) => {
+  const prev = data.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Previous")
+  if (!prev) return 0
+  const current = data.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
+  const diff = parseInt(current[metric?.metricTargetKey]?.[metric?.metricValueKey]) - parseInt(prev[metric?.metricTargetKey]?.[metric?.metricValueKey])
+  return diff
+}
+
+const getDiffPercentage = (data, config, metric) => {
+  const prev = data.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Previous")
+  if (!prev) return 0
+  const current = data.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
+  const diff = parseInt(current[metric?.metricTargetKey]?.[metric?.metricValueKey]) - parseInt(prev[metric?.metricTargetKey]?.[metric?.metricValueKey])
+  const prevValue = parseInt(prev[metric?.metricTargetKey]?.[metric?.metricValueKey])
+  const diffPercentage = (diff / prevValue) * 100
+  return `${formatNumberThousandSeparatedWithoutCurrency(diffPercentage)}%`
+}
 
 export const getStats = (data, config) => {
   if (!data?.length || !config) return null
-  return {
-    oversourcedApplications: data.reduce((acc, item) => acc + (item?.[config.oversourcedApplicationsTargetKey]?.[config.oversourcedApplicationsValueKey] || 0), 0),
-    overspend: formatNumberThousandSeparated(data.reduce((acc, item) => acc + (item?.[config.overspendTargetKey]?.[config.overspendValueKey] || 0), 0), "usd")
-  }
+  const current = data.find(item => item?.[config.prevCurrentTargetKey][config.prevCurrentValueKey] === "Current")
+  if (!current) return null
+  const currencyKey = getCurrencyKey(data);
+  return [
+    { metricTargetKey: config.oversourcedApplicationsTargetKey, metricValueKey: config.oversourcedApplicationsValueKey, currencyKey, title: "Oversourced applications" },
+    { metricTargetKey: config.overspendTargetKey, metricValueKey: config.overspendValueKey, title: "Overspend" },
+  ].map(item => {
+    const fields = {
+      title: item.title,
+      value: !!currencyKey ? formatNumberThousandSeparated(current?.[item.metricTargetKey]?.[item.metricValueKey] || 0, currencyKey) : formatNumberThousandSeparatedWithoutCurrency(current?.[item.metricTargetKey]?.[item.metricValueKey] || 0),
+      diffValue: getDiffValue(data, config, item),
+      diffPercentage: getDiffPercentage(data, config, item),
+      diff: getDiffValue(data, config, item) || "No change from previous period",
+    }
+    return {
+      ...fields,
+      ...getDesciptionFields(fields)
+    }
+  })
 }
 
 export const getLegends = (config) => {
@@ -23,9 +81,21 @@ export const getLegends = (config) => {
 
 const getChartLabels = (data, config) => {
   if (!data?.length || !config) return null
-  const label = "Applications through programmatic";
-  const value = data.reduce((acc, item) => acc + (item?.[config.programmaticApplicationsTargetKey]?.[config.programmaticApplicationsValueKey] || 0), 0);
+  const label = "Applications";
+  const current = data.find(item => item?.[config.prevCurrentTargetKey][config.prevCurrentValueKey] === "Current")
+  const value = formatNumberThousandSeparatedWithoutCurrency(current?.[config.programmaticApplicationsTargetKey]?.[config.programmaticApplicationsValueKey] || 0);
   return { label, value }
+}
+
+export const getBannerText = (data, config) => {
+  if (!data?.length || !config) return ""
+  const current = data.find(item => item?.[config.prevCurrentTargetKey][config.prevCurrentValueKey] === "Current")
+  if (!current) return ""
+
+  const received = formatNumberThousandSeparatedWithoutCurrency(current?.[config.programmaticApplicationsTargetKey][config.programmaticApplicationsValueKey] || 0)
+  const talentPool = formatNumberThousandSeparatedWithoutCurrency(current?.[config.talentPoolSourceTargetKey][config.talentPoolSourceValueKey] || 0)
+
+  return `Out of the ${received} applications received, ${talentPool} could have been effectively sourced from the talent pool.`
 }
 
 export const constructChart = (data, config) => {
@@ -33,13 +103,18 @@ export const constructChart = (data, config) => {
 
   const chartLabels = getChartLabels(data, config);
 
+  const current = data.find(item => item?.[config.prevCurrentTargetKey][config.prevCurrentValueKey] === "Current")
+  const programmatic = current?.[config.programmaticApplicationsTargetKey][config.programmaticApplicationsValueKey] || 0
+  const oversourced = current?.[config.oversourcedApplicationsTargetKey][config.oversourcedApplicationsValueKey] || 0
+  const required = programmatic - oversourced
+
   return {
     chart: {
       plotBackgroundColor: null,
       plotBorderWidth: 0,
       plotShadow: false,
       type: "pie",
-      height: 220
+      height: config?.chartHeight || 160,
     },
     credits: {
       enabled: false,
@@ -50,40 +125,51 @@ export const constructChart = (data, config) => {
       verticalAlign: 'middle',
       y: 60,
       style: {
-        fontSize: '12px'
+        fontSize: '12px',
+        whitespace: "nowrap"
       }
     },
     tooltip: {
-      pointFormat: "{series.name}: <b>{point.percentage:.1f}%</b>",
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      formatter: function () {
+        const name = this.key
+        const value = formatNumberThousandSeparatedWithoutCurrency(this.y)
+
+        return renderToStaticMarkup(
+          <ChartTooltip
+            title={name}
+            label={value}
+          />
+        );
+      },
     },
     plotOptions: {
       pie: {
         cursor: "pointer",
         dataLabels: {
           enabled: false,
-          format: "<b>{point.name}</b>: {point.percentage:.1f} %",
         },
         startAngle: -90,
         endAngle: 90,
-        center: ['50%', '90%'],
-        size: "100%",
+        center: ['50%', '120%'],
+        size: "200%",
       },
     },
     series: [
       {
-        name: "Account Balances as at January 30, 2020",
         borderWidth: 9,
         borderColor: null,
         innerSize: "98%",
         data: [
           {
-            name: "Mortgage",
-            y: 42000.0,
+            name: "Required",
+            y: required,
             color: config?.colors[0]
           },
           {
-            name: "Checking",
-            y: 23750.15,
+            name: "Oversourced",
+            y: oversourced,
             color: config?.colors[1]
           },
         ],

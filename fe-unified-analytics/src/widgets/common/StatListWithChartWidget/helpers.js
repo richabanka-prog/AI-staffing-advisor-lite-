@@ -119,6 +119,10 @@ const parseValueForCurrent = (data, config, dataMap) => {
     const average = current.reduce((acc, item) => acc + item[dataMap?.countTargetKey]?.[dataMap?.countValueKey], 0) / current.length
     return parseSecondsForLabel(average)
   }
+  if (dataMap?.type === "averageDays") {
+    const average = current.reduce((acc, item) => acc + item[dataMap?.countTargetKey]?.[dataMap?.countValueKey], 0) / current.length
+    return `${parseInt(Math.ceil(average))} days`
+  }
   if (dataMap?.type === "averagePercentage") {
     const average = current.reduce((acc, item) => acc + item[dataMap?.countTargetKey]?.[dataMap?.countValueKey], 0) / current.length
     return `${formatNumberThousandSeparatedWithoutCurrency(average)}%`

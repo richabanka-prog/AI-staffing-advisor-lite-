@@ -209,53 +209,58 @@ const NavBarFilter = ({
   })
 
   useEffect(() => {
-    if (!!hierarchy && currentProduct?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) {
-      const progHierarchy = hierarchy[currentProduct?.productKey]
-      if (
-        (!!progHierarchy?.length && exchangeVisibility === EXCHANGE_VISIBILITY.OPEN)
-      ) {
+    if (!!hierarchy && !!currentProduct) {
+      const productHierarchy = hierarchy[currentProduct?.productKey]
+      // if (
+      //   (!!productHierarchy?.length && exchangeVisibility === EXCHANGE_VISIBILITY.OPEN)
+      // ) {
+      //   const params = {
+      //     ...Object.fromEntries([...searchParams]),
+      //     [LOOKER_FILTER_KEYS.ACCOUNT_ID]: "",
+      //     [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+      //     [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
+      //     [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
+      //     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
+      //     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
+      //     // [LOOKER_FILTER_KEYS.DASHBOARD_ID]: Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.DASHBOARD_ID] || dashboards?.[DASHBOARD_MAP.client]?.id,
+      //   }
+
+      //   const clients = progHierarchy?.[0]?.subAccounts?.[0]?.clients
+      //   if (
+      //     clients?.length === 1 &&
+      //     globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === "" &&
+      //     globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === "" &&
+      //     globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
+      //   ) {
+      //     const clientOptions = getClientOptions(
+      //       progHierarchy?.[0]?.subAccounts?.[0]?.id,
+      //       subAccountOptions
+      //     );
+      //     params[LOOKER_FILTER_KEYS.ACCOUNT_ID] = progHierarchy?.[0]?.id
+      //     params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] = progHierarchy?.[0]?.subAccounts?.[0]?.id
+      //     params[LOOKER_FILTER_KEYS.CLIENT_ID] = clientOptions?.[1]?.id
+      //     params[LOOKER_FILTER_KEYS.AGENCY_ID] = clientOptions?.[1]?.agencyId
+      //     setSearchParams(params)
+      //     return
+      //   }
+      //   if (globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === "") {
+      //     params[LOOKER_FILTER_KEYS.ACCOUNT_ID] = progHierarchy?.[0]?.id
+      //     setSearchParams(params)
+      //     return
+      //   }
+      // }
+      if (!!productHierarchy?.length) {
         const params = {
           ...Object.fromEntries([...searchParams]),
-          [LOOKER_FILTER_KEYS.ACCOUNT_ID]: "",
-          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-          [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-          [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
-          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-          [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-          // [LOOKER_FILTER_KEYS.DASHBOARD_ID]: Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.DASHBOARD_ID] || dashboards?.[DASHBOARD_MAP.client]?.id,
+          [LOOKER_FILTER_KEYS.ACCOUNT_ID]: productHierarchy?.[0]?.id,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.id,
         }
-
-        const clients = progHierarchy?.[0]?.subAccounts?.[0]?.clients
-        if (
-          clients?.length === 1 &&
-          globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === "" &&
-          globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === "" &&
-          globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
-        ) {
-          const clientOptions = getClientOptions(
-            progHierarchy?.[0]?.subAccounts?.[0]?.id,
-            subAccountOptions
-          );
-          params[LOOKER_FILTER_KEYS.ACCOUNT_ID] = progHierarchy?.[0]?.id
-          params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] = progHierarchy?.[0]?.subAccounts?.[0]?.id
-          params[LOOKER_FILTER_KEYS.CLIENT_ID] = clientOptions?.[1]?.id
-          params[LOOKER_FILTER_KEYS.AGENCY_ID] = clientOptions?.[1]?.agencyId
-          setSearchParams(params)
-          return
-        }
-        if (globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === "") {
-          params[LOOKER_FILTER_KEYS.ACCOUNT_ID] = progHierarchy?.[0]?.id
-          setSearchParams(params)
-          return
-        }
+        setSearchParams(params)
+        return
       }
     }
   }, [
-    subAccountOptions,
-    dashboards,
-    exchangeVisibility,
     hierarchy,
-    globalFilters,
     searchParams,
     setSearchParams,
   ]);
