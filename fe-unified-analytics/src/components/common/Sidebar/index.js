@@ -38,7 +38,7 @@ const Sidebar = ({
   })))
 
   const {
-    currentProduct, setCurrentProduct
+    currentProduct, setCurrentProduct,
   } = useGlobalFiltersStore(useShallow((state) => ({
     currentProduct: state.currentProduct,
     setCurrentProduct: state.setCurrentProduct,
@@ -66,16 +66,9 @@ const Sidebar = ({
     }
   }
 
-  const activeOption = (() => {
-    const options = sections.flatMap(item => item.options)
-    return options?.
-      filter(item => location?.pathname.includes(item.route))
-      .find(item => item.title === selectedOption?.title)
-  })()
-
   useEffect(() => {
     if (!!currentProduct) {
-      setSelectedOption(so => so || { ...currentProduct, title: currentProduct.display })
+      setSelectedOption({ ...currentProduct, title: currentProduct?.title || currentProduct.display })
     }
   }, [currentProduct])
 
@@ -111,7 +104,7 @@ const Sidebar = ({
                   key={section.title}
                   title={section.title}
                   options={section.options}
-                  active={activeOption}
+                  active={selectedOption}
                   onChange={handleProductSelect}
                   onSelectExpandedOption={updateDashboard}
                 />

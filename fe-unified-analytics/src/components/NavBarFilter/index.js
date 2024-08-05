@@ -48,7 +48,7 @@ import { searchHierarchyAndViews } from "./searchHelpers";
 import { searchHierarchyData } from "../../utils/searchHelpers";
 import { getProductMetadata } from "./metadataHelpers";
 import { getSelectionText, getSelectionTextBreadcrumbMobile, getSelectionTextBreadcrumbWeb } from "./breadcrumbHelpers";
-import { NOT_FOUND_ROUTE } from "../../constants/AppRoutes";
+import { ACCESS_DENIED_ROUTE } from "../../constants/AppRoutes";
 
 const NavBarFilter = ({
   loadingStates,
@@ -211,49 +211,12 @@ const NavBarFilter = ({
   useEffect(() => {
     if (!!hierarchy && !!currentProduct) {
       const productHierarchy = hierarchy[currentProduct?.productKey]
-      // if (
-      //   (!!productHierarchy?.length && exchangeVisibility === EXCHANGE_VISIBILITY.OPEN)
-      // ) {
-      //   const params = {
-      //     ...Object.fromEntries([...searchParams]),
-      //     [LOOKER_FILTER_KEYS.ACCOUNT_ID]: "",
-      //     [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-      //     [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-      //     [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
-      //     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-      //     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-      //     // [LOOKER_FILTER_KEYS.DASHBOARD_ID]: Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.DASHBOARD_ID] || dashboards?.[DASHBOARD_MAP.client]?.id,
-      //   }
-
-      //   const clients = progHierarchy?.[0]?.subAccounts?.[0]?.clients
-      //   if (
-      //     clients?.length === 1 &&
-      //     globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === "" &&
-      //     globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === "" &&
-      //     globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
-      //   ) {
-      //     const clientOptions = getClientOptions(
-      //       progHierarchy?.[0]?.subAccounts?.[0]?.id,
-      //       subAccountOptions
-      //     );
-      //     params[LOOKER_FILTER_KEYS.ACCOUNT_ID] = progHierarchy?.[0]?.id
-      //     params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] = progHierarchy?.[0]?.subAccounts?.[0]?.id
-      //     params[LOOKER_FILTER_KEYS.CLIENT_ID] = clientOptions?.[1]?.id
-      //     params[LOOKER_FILTER_KEYS.AGENCY_ID] = clientOptions?.[1]?.agencyId
-      //     setSearchParams(params)
-      //     return
-      //   }
-      //   if (globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === "") {
-      //     params[LOOKER_FILTER_KEYS.ACCOUNT_ID] = progHierarchy?.[0]?.id
-      //     setSearchParams(params)
-      //     return
-      //   }
-      // }
-      if (!!productHierarchy?.length) {
+      const queryParams = Object.fromEntries([...searchParams])
+      if (!!productHierarchy?.length && (!queryParams?.[LOOKER_FILTER_KEYS.ACCOUNT_ID])) {
         const params = {
-          ...Object.fromEntries([...searchParams]),
+          ...queryParams,
           [LOOKER_FILTER_KEYS.ACCOUNT_ID]: productHierarchy?.[0]?.id,
-          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.id,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.id || "",
         }
         setSearchParams(params)
         return
@@ -266,11 +229,13 @@ const NavBarFilter = ({
   ]);
 
   useEffect(() => {
+    if (!hierarchy || !currentProduct) return
     const hierarchyData = hierarchy?.[currentProduct?.productKey]
-    if (!!globalFilters && !!hierarchyData?.length) {
+    if (!!globalFilters) {
       const {
         [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
         [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+        [LOOKER_FILTER_KEYS.SITE_ID]: siteId = "",
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
@@ -279,12 +244,23 @@ const NavBarFilter = ({
         ...nf,
         [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
         [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
+        [LOOKER_FILTER_KEYS.SITE_ID]: siteId,
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
       }))
       if (!isFiltersValid(hierarchyData, globalFilters)) {
-        navigate(NOT_FOUND_ROUTE)
+        if (!!hierarchyData?.length) {
+          const queryParams = Object.fromEntries([...searchParams])
+          const params = {
+            ...queryParams,
+            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: hierarchyData?.[0]?.id,
+            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: hierarchyData?.[0]?.subAccounts?.[0]?.id || "",
+          }
+          setSearchParams(params)
+        } else {
+          navigate(ACCESS_DENIED_ROUTE)
+        }
       }
     }
   }, [globalFilters, hierarchy, currentProduct, navigate]);
@@ -367,7 +343,7 @@ const NavBarFilter = ({
               </LabelContainer>
             </NavbarTextContainer>
             {
-              (Object.values(filtersMetadata || {}).length > 2) && (
+              (Object.values(filtersMetadata || {}).length > 2) ? (
                 <NavbarTextContainer>
                   <SelectionText>{currentProduct?.display || ""}</SelectionText>
                   {/* <Tooltip
@@ -393,6 +369,26 @@ const NavBarFilter = ({
                     <Icon name="arrow-left" alt="arrow" className="SelectView__arrow" />
                   </LabelContainer>
                   {/* </Tooltip> */}
+                </NavbarTextContainer>
+              ) : (
+                <NavbarTextContainer>
+                  <SelectionText>{currentProduct?.display || ""}</SelectionText>
+                  <LabelContainer
+                    onClick={() => {
+                      if (window.innerWidth <= DEVICE_SIZES_PX.MOBILE) {
+                        toggleMobileFilter(!isMobileFilterOpen)
+                      }
+                      else {
+                        toggleWebFilter(!isMobileFilterOpen)
+                      }
+                      setSearchValue("")
+                    }}
+                    isOpen={isWebFilterOpen || isMobileFilterOpen}
+                  >
+                    <Icon name="navbar-filter" alt="saved reports" />
+                    Saved views
+                    <Icon name="arrow-left" alt="arrow" className="SelectView__arrow" />
+                  </LabelContainer>
                 </NavbarTextContainer>
               )
             }

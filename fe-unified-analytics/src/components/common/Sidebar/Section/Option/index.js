@@ -10,7 +10,7 @@ import {
 
 import Icon from "../../../Icon";
 
-import { PROGRAMMATIC_IDENTIFIERS } from '../../../../../constants/AppConstants';
+import { CUSTOM_DASHBOARDS_ROUTE } from '../../../../../constants/AppRoutes';
 
 const Option = ({
   icon,
@@ -46,7 +46,7 @@ const Option = ({
               <DashboardDiv
                 selected={opt.isActive}
                 onClick={() => {
-                  onSelectExpandedOption(opt?.id, PROGRAMMATIC_IDENTIFIERS.route)
+                  onSelectExpandedOption(opt?.id, CUSTOM_DASHBOARDS_ROUTE)
                   toggleHovering(false)
                 }}
               >

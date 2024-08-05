@@ -8,12 +8,13 @@ import Programmatic from "../../pages/Programmatic";
 import JobQuality from "../../pages/JobQuality"
 import ViewMoreFullPage from "../ViewMoreFullPage";
 import Reports from "../../pages/Reports";
+import CustomDashboards from "../../pages/CustomDashboards";
 
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { JOB_DIMENSION_OPTIONS_HOME } from "../../constants/ReportsConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import JobLevelBreakdown from "../JobLevelBreakdown";
-import { DETAILED_INSIGHTS_ROUTE_IDENTIFIER, JOBS_BREAKDOWN_ROUTE, JOB_QUALITY_ROUTE_IDENTIFIER } from "../../constants/AppRoutes";
+import { CUSTOM_DASHBOARDS_ROUTE_IDENTIFIER, DETAILED_INSIGHTS_ROUTE_IDENTIFIER, JOBS_BREAKDOWN_ROUTE, JOB_QUALITY_ROUTE_IDENTIFIER } from "../../constants/AppRoutes";
 import { useGlobalDataStore } from "../../stores/global";
 
 const getAdvancedFilterOptions = (showPublisherFilter) => [
@@ -155,6 +156,12 @@ function MainContent({
               jobGroupDetails={jobGroupDetails}
               advancedFiltersFromParent={advancedFilters}
             />
+          }
+        />
+        <Route
+          path={CUSTOM_DASHBOARDS_ROUTE_IDENTIFIER}
+          element={
+            <CustomDashboards />
           }
         />
         <Route

@@ -269,41 +269,22 @@ export const isFiltersValid = (hierarchy, filters) => {
   const {
     [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
     [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
-    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
-    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
   } = filters;
 
   const accountOptions = getAccounts(hierarchy)
   const subAccountOptions = getSubAccounts(accountId, accountOptions)
-  const clientOptions = getClientOptions(subAccountId, subAccountOptions)
-  const campaignOptions = getCampaignOptions(clientId, clientOptions)
-  const jobGroupOptions = getJobGroupOptions(campaignId, campaignOptions)
 
   if (accountId) {
     const isAccountsValid = accountOptions.length > 1 || accountOptions?.[0]?.id !== ""
+    if (!isAccountsValid) return false
     const account = accountOptions.find(item => item.id === accountId)
-    if (isAccountsValid && !account) return false
+    if (!account) return false
   }
   if (subAccountId) {
     const isSubAccountsValid = subAccountOptions.length > 1 || subAccountOptions?.[0]?.id !== ""
+    if (!isSubAccountsValid) return false
     const subAccount = subAccountOptions.find(item => item.id === subAccountId)
-    if (isSubAccountsValid && !subAccount) return false
-  }
-  if (clientId) {
-    const isClientsValid = clientOptions.length > 1 || clientOptions?.[0]?.id !== ""
-    const client = clientOptions.find(item => item.id === clientId)
-    if (isClientsValid && !client) return false
-  }
-  if (campaignId) {
-    const isCampaignsValid = campaignOptions.length > 1 || campaignOptions?.[0]?.id !== ""
-    const campaign = campaignOptions.find(item => item.id === campaignId)
-    if (isCampaignsValid && !campaign) return false
-  }
-  if (jobGroupId) {
-    const isJobgroupsValid = jobGroupOptions.length > 1 || jobGroupOptions?.[0]?.id !== ""
-    const jobgroup = jobGroupOptions.find(item => item.id === jobGroupId)
-    if (isJobgroupsValid && !jobgroup) return false
+    if (!subAccount) return false
   }
   return true
 }

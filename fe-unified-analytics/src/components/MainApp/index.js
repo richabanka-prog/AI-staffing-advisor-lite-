@@ -12,7 +12,14 @@ import NavBar from "../NavBar";
 import MainContent from "../MainContent";
 import Loader from "../common/Loader";
 import Sidebar from "../common/Sidebar"
+import HamburgerMenu from "../common/HamburgerMenu";
 import ErrorPage from "../../pages/Error";
+import AccessDenied from "../../pages/AccessDenied";
+import MarketInsights from "../../pages/MarketInsights";
+import CareerSite from "../../pages/CareerSite";
+import CRM from "../../pages/CRM";
+import UnifiedView from "../../pages/UnifiedView";
+import Schedules from "../../pages/Schedules";
 
 import {
   getItemFromLocalStorage,
@@ -46,20 +53,15 @@ import {
   PROGRAMMATIC_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
-import HamburgerMenu from "../common/HamburgerMenu";
 import { useFetchFilters } from "../../api/filters";
 import { filterApiUtil } from "../NavBar/helpers";
 import { getAdvancedFiltersFromFilters } from "../../pages/Programmatic/helpers";
 import { toFilterExpression } from "../../utils/helpers"
-import { CAREER_SITE_ROUTE, CRM_ROUTE, EMBED_URL_REFRETCH_ROUTES, ERROR_ROUTE, MARKET_INSIGHTS_ROUTE, MARKET_INSIGHTS_ROUTE_IDENTIFIER, NOT_FOUND_ROUTE, PROGRAMMATIC_ROUTE, SCHEDULES_ROUTE, UNIFIED_VIEW_ROUTE } from "../../constants/AppRoutes";
-import MarketInsights from "../../pages/MarketInsights";
-import CareerSite from "../../pages/CareerSite";
-import CRM from "../../pages/CRM";
-import UnifiedView from "../../pages/UnifiedView";
+import { ACCESS_DENIED_ROUTE, CAREER_SITE_ROUTE, CRM_ROUTE, EMBED_URL_REFRETCH_ROUTES, ERROR_ROUTE, MARKET_INSIGHTS_ROUTE, MARKET_INSIGHTS_ROUTE_IDENTIFIER, NOT_FOUND_ROUTE, PROGRAMMATIC_ROUTE, SCHEDULES_ROUTE, UNIFIED_VIEW_ROUTE } from "../../constants/AppRoutes";
 import { useFetchAccessToken, useFetchEmbeddedUrl, useFetchHierarchies, useFetchLookerAccessToken, useFetchProducts, useFetchUserMetadata } from "../../api/common";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import Schedules from "../../pages/Schedules";
 import Mixpanel from "../../services/MixPanel";
+import { getSections } from "../common/Sidebar/helpers";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -153,7 +155,7 @@ function MainApp() {
 
   useEffect(() => {
     if (!!products?.length) {
-      const currentRoute = products.find(item => location.pathname.startsWith(item.route))
+      const currentRoute = products.find(item => location.pathname === item.route)
       const params = Object.fromEntries([...searchParams]);
       if (!!currentRoute) {
         if (!currentProduct) {
@@ -169,9 +171,21 @@ function MainApp() {
           }
           return
         }
+      } else {
+        const sections = getSections(products, additionalDashboards)
+        const selected = sections
+          .slice(1)
+          .flatMap(item => item.options)
+          .find(item => {
+            if (!!item?.isActive) return item.isActive(location)
+            return true
+          })
+        if (selected?.title !== currentProduct?.title) {
+          setCurrentProduct(selected)
+        }
       }
     }
-  }, [searchParams, location.pathname, products, globalFilters, dashboards, prevLocation, currentProduct, setSearchParams])
+  }, [searchParams, location, products, globalFilters, dashboards, prevLocation, currentProduct, setSearchParams])
 
   useEffect(() => {
     if (!!userMetadata) {
@@ -200,8 +214,6 @@ function MainApp() {
               }
             }
           }
-        } else {
-          refetchEmbedUrl({ throwOnError: true, cancelRefetch: true })
         }
       }
     }
@@ -371,13 +383,18 @@ function MainApp() {
     const isAdditional = additionalDashboards?.find(
       (item) => item?.id === dashboardId
     );
-    params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] = !!isAdditional;
+    // params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] = !!isAdditional;
     if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
       delete params[LOOKER_FILTER_KEYS.FILTER_ID];
     }
     if (!!isAdditional) {
       Mixpanel.trackEvent("Custom Dashboard Opened", {});
     }
+
+    // navigate({
+    //   pathname: route,
+    //   search: "?" + new URLSearchParams(params).toString(),
+    // });
 
     if (location.pathname === route) {
       setTimeout(() => {
@@ -386,12 +403,13 @@ function MainApp() {
         })
       }, 100)
     } else {
+      setEmbedUrl("")
       setTimeout(() => {
         navigate({
           pathname: route,
           search: "?" + new URLSearchParams(params).toString(),
         });
-      })
+      }, 0)
     }
   };
 
@@ -485,8 +503,9 @@ function MainApp() {
             />}
             />
             <Route path={`/${MARKET_INSIGHTS_ROUTE_IDENTIFIER}`} exact element={<Navigate to={MARKET_INSIGHTS_ROUTE} />} />
+            <Route path={ACCESS_DENIED_ROUTE} element={<AccessDenied />} />
             <Route path="/" exact element={<Navigate to={UNIFIED_VIEW_ROUTE} />} />
-            <Route path="*" element={<Navigate to="/404" />} />
+            <Route path="*" element={<Navigate to={NOT_FOUND_ROUTE} />} />
           </Routes>
           {
             (isEmbedUrlLoading || isProductsLoading || isUserMetadataLoading) && (

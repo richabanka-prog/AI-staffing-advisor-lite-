@@ -83,14 +83,19 @@ export const constructChart = (data, config, labels) => {
     },
     plotOptions: {
       series: {
-        borderRadiusTopLeft: "3px",
-        borderRadiusTopRight: "3px",
+        lineWidth: 2,
+        borderRadiusTopLeft: "5px",
+        borderRadiusTopRight: "5px",
+        states: {
+          inactive: {
+            opacity: 1,
+          },
+        },
       },
       column: {
-        pointPadding: 0.1,
-        groupPadding: 0.2,
-        pointWidth: 30,
-        maxPointWidth: 30
+        maxPointWidth: 9,
+        pointPadding: 0,
+        groupPadding: 0.4,
       }
     },
     series: chartData

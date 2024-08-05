@@ -1,5 +1,5 @@
 import { PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../../constants/AppConstants"
-import { MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE } from "../../../constants/AppRoutes"
+import { CUSTOM_DASHBOARDS_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE } from "../../../constants/AppRoutes"
 
 const SECTIONS = [
   {
@@ -9,26 +9,30 @@ const SECTIONS = [
     title: "Others",
     options: [
       {
+        ...PROGRAMMATIC_IDENTIFIERS,
         title: "Custom dashboards",
         expandable: true,
-        ...PROGRAMMATIC_IDENTIFIERS,
+        route: CUSTOM_DASHBOARDS_ROUTE,
         icon: "custom-dashboards",
+        isActive: (location) => location.pathname.includes(CUSTOM_DASHBOARDS_ROUTE)
       },
       {
-        title: "Reports",
         ...PROGRAMMATIC_IDENTIFIERS,
+        title: "Reports",
         route: REPORTS_ROUTE,
-        icon: "reports"
+        icon: "reports",
+        isActive: (location) => location.pathname.includes(REPORTS_ROUTE)
       },
       // {
       //   title: "Team performance"
       // },
       {
-        title: "Market insights",
         ...PROGRAMMATIC_IDENTIFIERS,
+        title: "Market insights",
         route: MARKET_INSIGHTS_ROUTE,
         dashboardMapIdentifierKey: "marketInsights",
-        icon: "market-insights"
+        icon: "market-insights",
+        isActive: (location) => location.pathname === MARKET_INSIGHTS_ROUTE
       }
     ]
   }
@@ -42,6 +46,10 @@ export const getSections = (products, customDashboards) => {
 
   return [
     ...(!!prods?.length ? [{ ...SECTIONS[0], options: prods }] : []),
-    { ...SECTIONS[1], options: [customDbs, ...SECTIONS[1].options.slice(1)] }
+    {
+      ...SECTIONS[1], options: [
+        ...(!!customDashboards?.length ? [customDbs] : []),
+        ...SECTIONS[1].options.slice(1)]
+    }
   ]
 }

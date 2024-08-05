@@ -79,9 +79,9 @@ const getDiffValue = (data, config, metric) => {
   const prev = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Previous")
   const current = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
   if (!current?.length) return 0
-  const prevAvg = prev.reduce((a, b) => a + parseInt(b[metric?.countTargetKey]?.[metric?.countValueKey]), 0) / prev.length
-  const currentAvg = current.reduce((a, b) => a + parseInt(b[metric?.countTargetKey]?.[metric?.countValueKey]), 0) / current.length
-  const diff = parseInt(currentAvg) - parseInt(prevAvg)
+  const prevAvg = prev.reduce((a, b) => a + parseFloat(b[metric?.countTargetKey]?.[metric?.countValueKey]), 0) / prev.length
+  const currentAvg = current.reduce((a, b) => a + parseFloat(b[metric?.countTargetKey]?.[metric?.countValueKey]), 0) / current.length
+  const diff = parseFloat(currentAvg) - parseFloat(prevAvg)
   return diff
 }
 
@@ -89,9 +89,9 @@ const getDiffPercentage = (data, config, metric) => {
   const prev = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Previous")
   const current = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
   if (!current?.length) return "N/A"
-  const prevAvg = prev.reduce((a, b) => a + parseInt(b[metric?.countTargetKey]?.[metric?.countValueKey]), 0) / prev.length
-  const currentAvg = current.reduce((a, b) => a + parseInt(b[metric?.countTargetKey]?.[metric?.countValueKey]), 0) / current.length
-  const diff = parseInt(currentAvg) - parseInt(prevAvg)
+  const prevAvg = prev.reduce((a, b) => a + parseFloat(b[metric?.countTargetKey]?.[metric?.countValueKey]), 0) / prev.length
+  const currentAvg = current.reduce((a, b) => a + parseFloat(b[metric?.countTargetKey]?.[metric?.countValueKey]), 0) / current.length
+  const diff = parseFloat(currentAvg) - parseFloat(prevAvg)
   const diffPercentage = (diff / prevAvg) * 100
   return `${formatNumberThousandSeparatedWithoutCurrency(diffPercentage)}%`
 }
