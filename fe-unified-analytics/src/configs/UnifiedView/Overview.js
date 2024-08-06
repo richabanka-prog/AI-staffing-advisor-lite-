@@ -32,32 +32,28 @@ export const OVERVIEW_DATA = [
       "value": "Current"
     },
     "unified_overview.open_jobs": {
-      "value": 1641,
-      "rendered": "1,641"
+      "value": 3177,
+      "rendered": "3,177"
     },
     "unified_overview.hires": {
-      "value": 4250,
-      "rendered": "4,250"
+      "value": 8360,
+      "rendered": "8,360"
     },
     "unified_overview.avg_fill_rate": {
-      "value": 72.11995714285715,
-      "rendered": "72.12"
-    }
-  },
-  {
-    "unified_overview.prev_current": {
-      "value": "Previous"
+      "value": 72.24753571428572,
+      "rendered": "72.25"
     },
-    "unified_overview.open_jobs": {
-      "value": 762
+    "open_job_diff": {
+      "rendered": "",
+      "value": null
     },
-    "unified_overview.hires": {
-      "value": 1855,
-      "rendered": "1,855"
+    "hires_diff": {
+      "rendered": "",
+      "value": null
     },
-    "unified_overview.avg_fill_rate": {
-      "value": 70.851625,
-      "rendered": "70.85"
+    "fill_rate_diff": {
+      "rendered": "",
+      "value": null
     }
   }
 ]
