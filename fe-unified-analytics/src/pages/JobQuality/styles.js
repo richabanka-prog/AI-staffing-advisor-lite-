@@ -98,7 +98,7 @@ export const InfoTitle = styled.h4`
 `;
 export const ContentContainer = styled.div`
   display: flex;
-  padding: 2rem 5rem;
+  padding: 2rem 3rem;
   gap: 1.2rem;
   height: 100%;
   flex: 1;

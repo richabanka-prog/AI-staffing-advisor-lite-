@@ -250,20 +250,15 @@ const NavBarFilter = ({
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
       }))
       if (!isFiltersValid(hierarchyData, globalFilters)) {
-        if (!!hierarchyData?.length) {
-          const queryParams = Object.fromEntries([...searchParams])
-          const params = {
-            ...queryParams,
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: hierarchyData?.[0]?.id,
-            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: hierarchyData?.[0]?.subAccounts?.[0]?.id || "",
-          }
-          setSearchParams(params)
-        } else {
-          navigate(ACCESS_DENIED_ROUTE)
-        }
+        const params = Object.fromEntries([...searchParams]);
+        const urlSearchParams = "?" + new URLSearchParams(params).toString();
+        navigate({
+          pathname: ACCESS_DENIED_ROUTE,
+          search: urlSearchParams,
+        });
       }
     }
-  }, [globalFilters, hierarchy, currentProduct, navigate]);
+  }, [globalFilters, hierarchy, currentProduct, navigate, searchParams]);
 
   useEffect(() => {
     if (isWebFilterOpen || isMobileFilterOpen) {

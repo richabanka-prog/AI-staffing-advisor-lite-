@@ -63,7 +63,7 @@ export const ContentContainer = styled.div`
   gap: 1rem;
 
   @media only screen and (min-width: 1215px) and (max-width: 1536px) {
-    padding: 2rem 5rem;
+    padding: 2rem 3rem;
   }
   @media only screen and (min-width: 1536px) {
     padding: 2rem 5rem;

@@ -50,7 +50,12 @@ export const getSubAccounts = (accountId, accounts) => {
 
 export const getSites = (subAccountId, subAccounts) => {
   if (!subAccountId || !subAccounts?.length) {
-    return SITES;
+    const allSubAccounts = subAccounts.filter(item => !!item.id)
+    const allSites = allSubAccounts.flatMap(item => item?.sites).filter(Boolean)
+    return [
+      ...SITES,
+      ...allSites?.map(item => ({ ...item, value: item.name, id: item.id }))
+    ]
   }
 
   const subAccount = subAccounts.find(acc => acc.id === subAccountId)
@@ -81,7 +86,14 @@ export const getAgencyOptions = (hierarchyData, exchangeVisibility) => {
 
 export const getClientOptions = (subAccountId, subAccountOptions) => {
   if (!subAccountId) {
-    return CLIENTS;
+    const allSubAccounts = subAccountOptions.filter(item => !!item.id)
+    const allClients = allSubAccounts.flatMap(item => item.clients).filter(Boolean)
+    return [
+      ...CLIENTS,
+      ...allClients
+        .filter(client => client.status === STATUS_OPTIONS.ACTIVE || client.status === STATUS_OPTIONS.PAUSED)
+        .map(item => ({ ...item, value: item.name, id: item.id }))
+    ]
   }
 
   const subAccount = subAccountOptions.find(acc => acc.id === subAccountId)
