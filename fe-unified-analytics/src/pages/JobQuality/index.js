@@ -79,7 +79,7 @@ const BETA_TEXT = [
 const JobQuality = () => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
-  
+
   const { models } = useGlobalDataStore(
     useShallow((state) => ({
       models: state.models,
