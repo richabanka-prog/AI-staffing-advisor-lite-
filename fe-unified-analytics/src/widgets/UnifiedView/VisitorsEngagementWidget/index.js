@@ -4,14 +4,13 @@ import {
   VisitorsEngagementWidgetContainer,
   Header,
   ContentContainer,
-  EmptyContainer
 } from "./styles";
 
-import EmptyText from "../../../components/common/EmptyText";
 import Tab from "../../../components/common/Tab";
 
 import LineChartWithBreakupWidget from "../../common/LineChartWithBreakupWidget";
 import LineChartWithProgressStatsWidget from "../../common/LineChartWithProgressStatsWidget";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 const TAB_OPTIONS = [{ name: "Visitors" }, { name: "Engagement" }];
 
@@ -69,9 +68,7 @@ const VisitorsEngagementWidget = ({
       }
       {
         !data?.length && (
-          <EmptyContainer>
-            <EmptyText text="No data available" />
-          </EmptyContainer>
+          <WidgetEmptyState/>
         )
       }
     </VisitorsEngagementWidgetContainer>

@@ -7,12 +7,11 @@ import {
   StatsContiner,
   StatValue,
   StatTitle,
-  EmptyContainer
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import HorizontalBreakupChart from "../../../components/common/HorizontalBreakupChart";
-import EmptyText from "../../../components/common/EmptyText";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { parseData } from "./helpers";
 
@@ -46,9 +45,7 @@ const StatListBreakupChartWidget = ({ data, config, uiConfig }) => {
       }
       {
         !data?.length && (
-          <EmptyContainer>
-            <EmptyText text="No data available" />
-          </EmptyContainer>
+          <WidgetEmptyState/>
         )
       }
     </StatListBreakupChartWidgetContainer>

@@ -9,7 +9,8 @@ import {
   formatNumberThousandSeparatedWithoutCurrency,
   formatNumberThousandSeparated,
   getCurrencyKey,
-  convertNegativePercentageToPositive
+  convertNegativePercentageToPositive,
+  getChartHeight
 } from '../../../utils/helpers';
 import { ChartLabel, ChartTextContainer, ChartValue } from './styles';
 
@@ -109,7 +110,7 @@ export const getBannerText = (data, config) => {
   return `Out of the ${received} applications received, ${talentPool} could have been effectively sourced from the talent pool.`
 }
 
-export const constructChart = (data, config) => {
+export const constructChart = (data, config, uiConfig) => {
   if (!data?.length || !config) return null
 
   const chartLabels = getChartLabels(data, config);
@@ -125,7 +126,7 @@ export const constructChart = (data, config) => {
       plotBorderWidth: 0,
       plotShadow: false,
       type: "pie",
-      height: config?.chartHeight || 170,
+      height: getChartHeight(uiConfig?.width, config, 120, 140, 170),
     },
     credits: {
       enabled: false,

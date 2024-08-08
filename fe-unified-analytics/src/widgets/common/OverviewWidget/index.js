@@ -67,9 +67,7 @@ const OverviewWidget = ({ data, config, uiConfig }) => {
         </ContentContainer>
       )}
       {!overviewData?.length && (
-        <EmptyContainer>
-          <EmptyText />
-        </EmptyContainer>
+        <WidgetEmptyState/>
       )}
     </OverviewWidgetContainer>
   );

@@ -1,7 +1,7 @@
 import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
 
 import ChartTooltip from '../../../components/common/ChartTooltip';
 
@@ -33,13 +33,13 @@ const parseChartData = (data, config, labels) => {
   })
 }
 
-export const constructChart = (data, config, labels) => {
+export const constructChart = (data, config, labels, uiConfig) => {
   const chartData = parseChartData(data, config, labels)
 
   return {
     chart: {
       type: 'column',
-      height: 280
+      height: getChartHeight(uiConfig?.width, config, 200, 280, 280),
     },
     credits: {
       enabled: false
