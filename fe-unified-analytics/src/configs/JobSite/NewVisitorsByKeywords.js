@@ -1,10 +1,10 @@
 export const NEW_VISITORS_BY_KEYWORDS_CONFIG = {
   showTitle: true,
   title: "New visitors by keywords",
-  xAxisTargetKey: "career_site_events.label",
+  xAxisTargetKey: "visitors_by_keywords.keyword",
   xAxisValueKey: "value",
-  yAxisTargetKey1: "career_site_events.value1",
-  yAxisTargetKey2: "career_site_events.value2",
+  yAxisTargetKey1: "visitors_by_keywords.visitor",
+  yAxisTargetKey2: "visitors_by_keywords.visitor",
   yAxisValueKey: "value",
   legends: [
     {
@@ -20,47 +20,30 @@ export const NEW_VISITORS_BY_KEYWORDS_CONFIG = {
 
 export const NEW_VISITORS_BY_KEYWORDS_DATA = [
   {
-    "career_site_events.label": {
-      value: "Scranton job",
+    "visitors_by_keywords.keyword": {
+      value: "mindfield jobs",
     },
-    "career_site_events.value1": {
-      value: 10400.965503875969,
-    },
-    "career_site_events.value2": {
-      value: 10200.965503875969,
+    "visitors_by_keywords.visitor": {
+      value: 233,
+      filterable_value: "233.0",
     },
   },
   {
-    "career_site_events.label": {
-      value: "Marketing",
+    "visitors_by_keywords.keyword": {
+      value: "mindfield",
     },
-    "career_site_events.value1": {
-      value: 10400.965503875969,
-    },
-    "career_site_events.value2": {
-      value: 11500.965503875969,
+    "visitors_by_keywords.visitor": {
+      value: 224,
+      filterable_value: "224.0",
     },
   },
   {
-    "career_site_events.label": {
-      value: "Marketing",
+    "visitors_by_keywords.keyword": {
+      value: "mindfield careers",
     },
-    "career_site_events.value1": {
-      value: 20000.965503875969,
-    },
-    "career_site_events.value2": {
-      value: 10400.965503875969,
-    },
-  },
-  {
-    "career_site_events.label": {
-      value: "US Marketing",
-    },
-    "career_site_events.value1": {
-      value: 500.965503875969,
-    },
-    "career_site_events.value2": {
-      value: 104.965503875969,
+    "visitors_by_keywords.visitor": {
+      value: 34,
+      filterable_value: "34.0",
     },
   },
 ];

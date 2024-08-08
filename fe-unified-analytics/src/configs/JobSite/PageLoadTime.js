@@ -1,51 +1,70 @@
 export const PAGE_LOAD_TIME_CONFIG = {
   showTitle: true,
   title: "Page load time",
-  xAxisTargetKey: "career_site_events.x",
+  xAxisTargetKey: "page_load_time.start_date",
   xAxisValueKey: "value",
   showStat: true,
-  statValueTargetKey: "crm_talent_pool_data.candidates",
-  statValueValueKey: "value",
-  statLabel: "Avg time spent on Application form",
-  yAxisTargetKey: "career_site_events.y",
+  scoreTargetKey: "page_load_time.load_time",
+  scoreValueKey: "value",
+  statLabel: "0.1s from last month",
+  yAxisTargetKey: "page_load_time.load_time",
   yAxisValueKey: "value",
+  yAxisType : "time",
 };
 
 export const PAGE_LOAD_TIME_DATA = [
   {
-    "career_site_events.label": {
-      value: "Personal Information",
+    "page_load_time.start_date": {
+      value: "2024-08-06",
     },
-    "career_site_events.x": {
-      value: 2,
-    },
-    "career_site_events.y": {
-      value: 0.7,
-      rendered: "2.43",
+    "page_load_time.load_time": {
+      value: 2.14397087366928,
+      rendered: "2.144",
     },
   },
   {
-    "career_site_events.label": {
-      value: "Resume Upload",
+    "page_load_time.start_date": {
+      value: "2024-08-05",
     },
-    "career_site_events.x": {
-      value: 10,
-    },
-    "career_site_events.y": {
-      value: 1.2,
-      rendered: "2.43",
+    "page_load_time.load_time": {
+      value: 2.0534294366214185,
+      rendered: "2.053",
     },
   },
   {
-    "career_site_events.label": {
-      value: "Cover Letter",
+    "page_load_time.start_date": {
+      value: "2024-08-04",
     },
-    "career_site_events.x": {
-      value: 200,
+    "page_load_time.load_time": {
+      value: 2.0809527386273206,
+      rendered: "2.081",
     },
-    "career_site_events.y": {
-      value: 2.3,
-      rendered: "2.43",
+  },
+  {
+    "page_load_time.start_date": {
+      value: "2024-08-03",
+    },
+    "page_load_time.load_time": {
+      value: 1.9416666609958435,
+      rendered: "1.942",
+    },
+  },
+  {
+    "page_load_time.start_date": {
+      value: "2024-08-02",
+    },
+    "page_load_time.load_time": {
+      value: 2.058669580989705,
+      rendered: "2.059",
+    },
+  },
+  {
+    "page_load_time.start_date": {
+      value: "2024-08-01",
+    },
+    "page_load_time.load_time": {
+      value: 2.154559838374873,
+      rendered: "2.155",
     },
   },
 ];

@@ -39,7 +39,7 @@ looker.plugins.visualizations.add({
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <NewVisitorsByKeywordsWidget config={null} />,
+      <MultipleColumnChartWidget config={null} />,
       this._textElement
     );
   },
@@ -81,7 +81,7 @@ looker.plugins.visualizations.add({
       <div style={{ width: "100%", height: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <NewVisitorsByKeywordsWidget
+        <MultipleColumnChartWidget
           data={data}
           config={configs}
           uiConfig={uiConfig}

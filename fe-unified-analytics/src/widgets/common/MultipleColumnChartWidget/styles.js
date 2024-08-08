@@ -1,7 +1,7 @@
 import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
-export const NewVisitorsByKeywordsWidgetContainer = styled.div`
+export const MultipleColumnChartWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: space-between;

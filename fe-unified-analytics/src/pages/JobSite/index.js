@@ -23,14 +23,15 @@ import HorizontalBreakupWidget from "../../widgets/common/HorizontalBreakupWidge
 import StatListWithIconWidget from "../../widgets/common/StatListWithIconWidget";
 import TrafficAndReachWidget from "../../widgets/CareerSite/TrafficAndReachWidget";
 import PieChartWithLegendsWidget from "../../widgets/common/PiechartWithLegendsWidget";
-import ColumnChartWidget from "../../widgets/common/ColumnChartWidget";
 import LineChartWidget from "../../widgets/common/LineChartWidget";
+import StatWithLineChartWidget from "../../widgets/common/StatWithLineChartWidget";
 import TableWidget from "../../widgets/common/SimpleTableWidget";
 import StatWithColumnChartWidget from "../../widgets/common/StatWithColumnChartWidget";
 import SpendAndImpactWidget from "../../widgets/CareerSite/SpendAndImpactWidget";
 import FunnelWidget from "../../widgets/common/FunnelWidget";
 import TimeDistributionWidget from "../../widgets/common/TimeDistributionWidget";
 import GeographicDistributionWidget from "../../widgets/common/GeographicDistributionWidget";
+import MultipleColumnChartWidget from "../../widgets/common/MultipleColumnChartWidget";
 import {
   OVERALL_SCORE_CONFIG,
   OVERALL_SCORE_DATA,
@@ -97,7 +98,7 @@ import {
   APPLICATION_FORM_ABANDONMENT_RATE_DATA,
 } from "../../configs/JobSite/ApplicationFormAbandonmentRate";
 import ApplicationFromAbandonmentRateWidget from "../../widgets/JobSite/ApplicationFromAbandonmentRateWidget";
-import NewVisitorsByKeywordsWidget from "../../widgets/JobSite/NewVisitorsByKeywordsWidget";
+import ColumnChartWidget from "../../widgets/common/ColumnChartWidget"
 import {
   NEW_VISITORS_BY_KEYWORDS_CONFIG,
   NEW_VISITORS_BY_KEYWORDS_DATA,
@@ -111,8 +112,9 @@ import { HeaderContainer } from "./styles";
 import { FiltersContainer } from "./styles";
 import Datepicker from "../../components/common/Datepicker";
 import { getSelectedEntityName } from "../../utils/searchHelpers";
+import { SEO_SCORE_CONFIG, SEO_SCORE_DATA } from "../../configs/JobSite/SEOScore";
 
-const CareerSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
+const JobSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
   const { embedUrl, hierarchy } = useGlobalDataStore(
@@ -223,8 +225,11 @@ const CareerSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
       </HeaderContainer>
       <ContentContainer>
         <div style={{ display: "flex", gap: "1rem", height: "400px" }}>
-          <div style={{ width: "25%" }}>
+          {/* <div style={{ width: "25%" }}>
             <LineChartWidget data={TRAFFIC_DATA} config={TRAFFIC_CONFIG} />
+          </div> */}
+          <div style={{ width: "25%" }}>
+            <StatWithLineChartWidget data={TRAFFIC_DATA} config={TRAFFIC_CONFIG} />
           </div>
           <div style={{ width: "25%" }}>
             <PieChartWithLegendsWidget
@@ -252,6 +257,9 @@ const CareerSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
             <CTRWidget data={CTR_DATA} config={CTR_CONFIG} />
           </div>
           <div style={{ flex: 1 }}>
+            <StatWithLineChartWidget data={CTR_DATA} config={CTR_CONFIG} />
+          </div>
+          <div style={{ flex: 1 }}>
             <SimpleTableWidget
               data={MOST_SEARCHED_DATA}
               config={MOST_SEARCHED_CONFIG}
@@ -265,7 +273,7 @@ const CareerSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
               config={CONVERSION_PERCENTAGE_CONFIG}
             />
           </div>
-          <div style={{ flex: 1 }}>
+          <div style={{ flex: 1}}>
             <FunnelWidget
               data={CONVERSION_FUNNEL_DATA}
               config={CONVERSION_FUNNEL_CONFIG}
@@ -279,7 +287,13 @@ const CareerSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
               config={AVG_TIME_SPENT_CONFIG}
             />
           </div>
-          <div style={{ flex: 1 }}>
+          <div style={{ flex: 1, width: "50%" }}>
+            <ColumnChartWidget
+              data={APPLICATION_FORM_ABANDONMENT_RATE_DATA}
+              config={APPLICATION_FORM_ABANDONMENT_RATE_CONFIG}
+            />
+          </div>
+          <div style={{ flex: 1, width: "50%" }}>
             <ApplicationFromAbandonmentRateWidget
               data={APPLICATION_FORM_ABANDONMENT_RATE_DATA}
               config={APPLICATION_FORM_ABANDONMENT_RATE_CONFIG}
@@ -289,22 +303,28 @@ const CareerSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
         <div style={{ display: "flex", gap: "1rem", height: "400px" }}>
           <div style={{ flex: 1 }}>
             <LineChartWithProgressStatsWidget
-              data={CONVERSION_PERCENTAGE_DATA}
-              config={CONVERSION_PERCENTAGE_CONFIG}
+              data={SEO_SCORE_DATA}
+              config={SEO_SCORE_CONFIG}
             />
           </div>
           <div style={{ flex: 1 }}>
-            <NewVisitorsByKeywordsWidget
+            <MultipleColumnChartWidget
               data={NEW_VISITORS_BY_KEYWORDS_DATA}
               config={NEW_VISITORS_BY_KEYWORDS_CONFIG}
             />
           </div>
           <div style={{ flex: 1 }}>
-            <PageLoadTimeWidget
+            <StatWithLineChartWidget
               data={PAGE_LOAD_TIME_DATA}
               config={PAGE_LOAD_TIME_CONFIG}
             />
           </div>
+          {/* <div style={{ flex: 1 }}>
+            <PageLoadTimeWidget
+              data={PAGE_LOAD_TIME_DATA}
+              config={PAGE_LOAD_TIME_CONFIG}
+            />
+          </div> */}
         </div>
 
         {/* <div style={{ display: "flex", gap: "1rem", height: "38vh" }}>
@@ -442,4 +462,4 @@ const CareerSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
   );
 };
 
-export default CareerSite;
+export default JobSite;

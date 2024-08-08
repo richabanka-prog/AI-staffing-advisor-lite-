@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useEffect } from "react";
 
 import {
-  NewVisitorsByKeywordsWidgetContainer,
+  MultipleColumnChartWidgetContainer,
   Header,
   ChartContainer,
   EmptyContainer,
@@ -17,7 +17,7 @@ import EmptyText from "../../../components/common/EmptyText";
 
 import { constructChartOptions } from "./helpers";
 
-const NewVisitorsByKeywordsWidget = ({ config, data, uiConfig }) => {
+const MultipleColumnChartWidget = ({ config, data, uiConfig }) => {
   const [selection, setSelection] = useState(null);
 
   const chartOptions = useMemo(() => {
@@ -31,7 +31,7 @@ const NewVisitorsByKeywordsWidget = ({ config, data, uiConfig }) => {
   }, [config]);
 
   return (
-    <NewVisitorsByKeywordsWidgetContainer>
+    <MultipleColumnChartWidgetContainer>
       <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
@@ -55,8 +55,8 @@ const NewVisitorsByKeywordsWidget = ({ config, data, uiConfig }) => {
           ))}
         </LegendsContainer>
       )}
-    </NewVisitorsByKeywordsWidgetContainer>
+    </MultipleColumnChartWidgetContainer>
   );
 };
 
-export default NewVisitorsByKeywordsWidget;
+export default MultipleColumnChartWidget;

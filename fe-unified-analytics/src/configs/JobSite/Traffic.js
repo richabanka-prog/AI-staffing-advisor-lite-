@@ -1,34 +1,36 @@
 export const TRAFFIC_CONFIG = {
   showTitle: true,
   title: "Traffic",
-  scoreTargetKey: "crm_talent_quality_score.talent_quality_score",
+  scoreTargetKey: "traffic.total_visitors",
   scoreValueKey: "value",
-  xAxisTargetKey: "crm_talent_quality_score.created_date",
+  scoreParseType : "sum",
+  xAxisTargetKey: "traffic.event_timestamp_date",
   xAxisValueKey: "value",
   scorePrefix: "Total",
   optionIdKey: "display",
   optionValueKey: "display",
   progressBarColorRequired: true,
   optionSelection: true,
+  showStat : true,
   options: [
     {
-      // targetKey: "career_site_events.unique_users",
-      // valueKey: "value",
+      targetKey: "traffic.unique_visitors",
+      valueKey: "value",
       display: "Unique visitors",
     },
     {
-      // targetKey: "career_site_events.total_users",
-      // valueKey: "value",
+      targetKey: "traffic.total_visitors",
+      valueKey: "value",
       display: "Total visitors",
     },
     {
-      // targetKey: "career_site_events.new_users",
-      // valueKey: "value",
+      targetKey: "traffic.new_visitors",
+      valueKey: "value",
       display: "New visitors",
     },
     {
-      // targetKey: "career_site_events.returning_users",
-      // valueKey: "value",
+      targetKey: "traffic.returning_visitors",
+      valueKey: "value",
       display: "Returning visitors",
     },
   ],
@@ -36,62 +38,90 @@ export const TRAFFIC_CONFIG = {
 
 export const TRAFFIC_DATA = [
   {
-    "crm_talent_quality_score.created_date": {
-      value: "2024-07-01",
+    "traffic.event_timestamp_date": {
+      value: "2024-08-01",
     },
-    "crm_talent_quality_score.talent_quality_score": {
-      value: 40.34454142858,
-      rendered: "40.34",
+    "traffic.unique_visitors": {
+      value: 1012,
+      rendered: "1,012",
     },
-    "crm_talent_quality_score.data_completeness": {
-      value: 100,
-      rendered: "100.00",
+    "traffic.new_visitors": {
+      value: 752,
     },
-    "crm_talent_quality_score.data_engagement_score": {
-      value: 0.6755714286,
-      rendered: "0.68",
+    "traffic.returning_visitors": {
+      value: 63,
     },
-    "crm_talent_quality_score.relevant_users_users_percent": {
-      value: 0.4729,
-      rendered: "0.47",
-    },
-    quality_score_sum: {
-      rendered: "40.34454142858",
-      value: 40.34454142858,
-    },
-    quality_score: {
-      rendered: "40.34",
-      value: 40.34454142858,
+    "traffic.total_visitors": {
+      value: 1075,
+      rendered: "1,075",
     },
   },
   {
-    "crm_talent_quality_score.created_date": {
-      value: "2024-07-02",
+    "traffic.event_timestamp_date": {
+      value: "2024-08-02",
     },
-    "crm_talent_quality_score.talent_quality_score": {
-      value: 98.57143,
-      rendered: "98.57",
+    "traffic.unique_visitors": {
+      value: 801,
     },
-    "crm_talent_quality_score.data_completeness": {
-      value: 100,
-      rendered: "100.00",
+    "traffic.new_visitors": {
+      value: 668,
     },
-    "crm_talent_quality_score.data_engagement_score": {
-      value: 100,
-      rendered: "100.00",
-      filterable_value: "100.0",
+    "traffic.returning_visitors": {
+      value: 80,
     },
-    "crm_talent_quality_score.relevant_users_users_percent": {
-      value: 95.2381,
-      rendered: "95.24",
+    "traffic.total_visitors": {
+      value: 881,
     },
-    quality_score_sum: {
-      rendered: "138.91597142858",
-      value: 138.91597142858,
+  },
+  {
+    "traffic.event_timestamp_date": {
+      value: "2024-08-03",
     },
-    quality_score: {
-      rendered: "69.46",
-      value: 69.45798571429,
+    "traffic.unique_visitors": {
+      value: 583,
+    },
+    "traffic.new_visitors": {
+      value: 498,
+    },
+    "traffic.returning_visitors": {
+      value: 23,
+    },
+    "traffic.total_visitors": {
+      value: 606,
+    },
+  },
+  {
+    "traffic.event_timestamp_date": {
+      value: "2024-08-04",
+    },
+    "traffic.unique_visitors": {
+      value: 490,
+    },
+    "traffic.new_visitors": {
+      value: 412,
+    },
+    "traffic.returning_visitors": {
+      value: 18,
+    },
+    "traffic.total_visitors": {
+      value: 508,
+    },
+  },
+  {
+    "traffic.event_timestamp_date": {
+      value: "2024-08-05",
+    },
+    "traffic.unique_visitors": {
+      value: 178,
+    },
+    "traffic.new_visitors": {
+      value: 154,
+    },
+    "traffic.returning_visitors": {
+      value: 10,
+    },
+    "traffic.total_visitors": {
+      value: 188,
     },
   },
 ];

@@ -36,105 +36,99 @@ export const CONVERSION_FUNNEL_CONFIG = {
 
 export const CONVERSION_FUNNEL_DATA = [
   {
-    "conversion_funnel.sortBy": {
-      value: 0,
-    },
-    "conversion_funnel.metric": {
-      value: "Job list",
-    },
-    "conversion_funnel.value": {
-      value: 20206,
-      rendered: "20,206",
-      filterable_value: "20206.0",
-    },
-    "conversion_funnel.conversion_from_previous_state": {
-      value: null,
-      filterable_value: "NULL",
-    },
-    "conversion_funnel.drop_from_prev_state": {
-      value: null,
-      filterable_value: "NULL",
-    },
+      "conversion_funnel.sortBy": {
+          "value": 0
+      },
+      "conversion_funnel.metric": {
+          "value": "Career Site Visit"
+      },
+      "conversion_funnel.value": {
+          "value": 1153,
+          "rendered": "1,153"
+      },
+      "conversion_funnel.conversion_from_previous_state": {
+          "value": null,
+          "filterable_value": "NULL"
+      },
+      "conversion_funnel.drop_from_prev_state": {
+          "value": null,
+          "filterable_value": "NULL"
+      }
   },
   {
-    "conversion_funnel.sortBy": {
-      value: 1,
-    },
-    "conversion_funnel.metric": {
-      value: "Job Details",
-    },
-    "conversion_funnel.value": {
-      value: 11677,
-      rendered: "11,677",
-      filterable_value: "11677.0",
-    },
-    "conversion_funnel.conversion_from_previous_state": {
-      value: 0.57789765416213,
-      rendered: "57.79%",
-    },
-    "conversion_funnel.drop_from_prev_state": {
-      value: "42.21%",
-      filterable_value: '"42.21%"',
-    },
+      "conversion_funnel.sortBy": {
+          "value": 1
+      },
+      "conversion_funnel.metric": {
+          "value": "Job Page Visit"
+      },
+      "conversion_funnel.value": {
+          "value": 517
+      },
+      "conversion_funnel.conversion_from_previous_state": {
+          "value": 0.448395,
+          "rendered": "44.84%"
+      },
+      "conversion_funnel.drop_from_prev_state": {
+          "value": "55.16%",
+          "filterable_value": "\"55.16%\""
+      }
   },
   {
-    "conversion_funnel.sortBy": {
-      value: 2,
-    },
-    "conversion_funnel.metric": {
-      value: "Apply Starts",
-    },
-    "conversion_funnel.value": {
-      value: 25,
-      filterable_value: "25.0",
-    },
-    "conversion_funnel.conversion_from_previous_state": {
-      value: 0.00214096086323542,
-      rendered: "0.21%",
-    },
-    "conversion_funnel.drop_from_prev_state": {
-      value: "99.79%",
-      filterable_value: '"99.79%"',
-    },
+      "conversion_funnel.sortBy": {
+          "value": 2
+      },
+      "conversion_funnel.metric": {
+          "value": "Apply Started"
+      },
+      "conversion_funnel.value": {
+          "value": 240
+      },
+      "conversion_funnel.conversion_from_previous_state": {
+          "value": 0.464217,
+          "rendered": "46.42%"
+      },
+      "conversion_funnel.drop_from_prev_state": {
+          "value": "53.58%",
+          "filterable_value": "\"53.58%\""
+      }
   },
   {
-    "conversion_funnel.sortBy": {
-      value: 3,
-    },
-    "conversion_funnel.metric": {
-      value: "Signups",
-    },
-    "conversion_funnel.value": {
-      value: 0,
-      filterable_value: "0.0",
-    },
-    "conversion_funnel.conversion_from_previous_state": {
-      value: 0,
-      rendered: "0.00%",
-      filterable_value: "0.0",
-    },
-    "conversion_funnel.drop_from_prev_state": {
-      value: "100%",
-      filterable_value: '"100%"',
-    },
+      "conversion_funnel.sortBy": {
+          "value": 3
+      },
+      "conversion_funnel.metric": {
+          "value": "Apply Finished"
+      },
+      "conversion_funnel.value": {
+          "value": 176
+      },
+      "conversion_funnel.conversion_from_previous_state": {
+          "value": 0.733333,
+          "rendered": "73.33%"
+      },
+      "conversion_funnel.drop_from_prev_state": {
+          "value": "26.67%",
+          "filterable_value": "\"26.67%\""
+      }
   },
   {
-    "conversion_funnel.sortBy": {
-      value: 4,
-    },
-    "conversion_funnel.metric": {
-      value: "Hired",
-    },
-    "conversion_funnel.value": {
-      value: 0,
-      filterable_value: "0.0",
-    },
-    "conversion_funnel.conversion_from_previous_state": {
-      value: null,
-      filterable_value: "NULL",
-    },
-    "conversion_funnel.drop_from_prev_state": {
-      value: "No Drop",
-    },
-  },
-];
+      "conversion_funnel.sortBy": {
+          "value": 4
+      },
+      "conversion_funnel.metric": {
+          "value": "Hired"
+      },
+      "conversion_funnel.value": {
+          "value": 0
+      },
+      "conversion_funnel.conversion_from_previous_state": {
+          "value": 0,
+          "rendered": "0.00%"
+      },
+      "conversion_funnel.drop_from_prev_state": {
+          "value": "100.00%",
+          "filterable_value": "\"100.00%\""
+      }
+  }
+]

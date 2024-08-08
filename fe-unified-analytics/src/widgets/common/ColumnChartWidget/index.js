@@ -4,7 +4,10 @@ import {
   ColumnChartWidgetContainer,
   Header,
   ChartContainer,
-  EmptyContainer
+  EmptyContainer,
+  StatContainer,
+  StatLabel,
+  StatValue
 } from './styles';
 
 import Title from '../../../components/common/Title';
@@ -13,6 +16,7 @@ import EmptyText from '../../../components/common/EmptyText';
 import Dropdown from '../../../components/common/Dropdown';
 
 import { constructChartOptions } from './helpers';
+// import { constructChartOptions } from '../../JobSite/ApplicationFromAbandonmentRateWidget/helpers';
 import { MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
 import { getDropdownOptionsStyles } from '../../../utils/helpers';
 import { onTrackMixPanelEvent } from '../../../helpers/eventHandler';
@@ -65,6 +69,12 @@ const ColumnChartWidget = ({
           )
         }
       </Header>
+      {!!config?.showStat && (
+        <StatContainer>
+          <StatValue>12%</StatValue>
+          <StatLabel>45 mins from last month</StatLabel>
+        </StatContainer>
+      )}
       {
         (!!data?.length && !!chartOptions) && (
           <ChartContainer>
