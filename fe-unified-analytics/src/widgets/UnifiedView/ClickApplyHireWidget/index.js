@@ -81,7 +81,7 @@ const ClickApplyHireWidget = ({
       }
       {
         !data?.length && (
-          <WidgetEmptyState/>
+          <WidgetEmptyState />
         )
       }
     </ClickApplyHireWidgetContainer>
