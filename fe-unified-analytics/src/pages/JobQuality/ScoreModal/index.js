@@ -51,7 +51,7 @@ const ScoreModal = ({
   onExpand,
   onClose
 }) => {
-  const {globalFilters} = useGlobalFiltersStore();
+  const {globalFilters} = useGlobalFiltersStore(useShallow((state) => ({ globalFilters: state.globalFilters })))
   const [currentStage, setCurrentStage] = useState(1)
   const [progressValue, setProgressValue] = useState(0)
   const [inProp, toggleInProp] = useState(false)

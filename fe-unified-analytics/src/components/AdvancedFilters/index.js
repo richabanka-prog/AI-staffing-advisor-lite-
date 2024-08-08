@@ -55,7 +55,7 @@ const AdvancedFilters = ({
   value,
   onChange,
 }) => {
-  const {globalFilters} = useGlobalFiltersStore();
+  const {globalFilters} = useGlobalFiltersStore(useShallow((state) => ({ globalFilters: state.globalFilters })));
 
   const { hierarchy } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,

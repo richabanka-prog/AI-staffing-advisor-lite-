@@ -64,7 +64,7 @@ function MainContent({
   viewMode,
   onAdvancedFilterChange
 }) {
-  const {globalFilters} = useGlobalFiltersStore();
+  const {globalFilters} = useGlobalFiltersStore(useShallow((state) => ({ globalFilters: state.globalFilters })));
 
   const {
     publisherFilter,

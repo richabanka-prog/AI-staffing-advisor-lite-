@@ -11,6 +11,7 @@ import Title from "../../../components/common/Title";
 import StatsCard from "../../../components/common/StatsCard";
 
 import EmptyText from "../../../components/common/EmptyText";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 const HiringDifficultyBreakdownWidget = ({ data, config, uiConfig }) => {
   const orientation = config?.orientation || "horizontal";
@@ -20,31 +21,34 @@ const HiringDifficultyBreakdownWidget = ({ data, config, uiConfig }) => {
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      {!!data?.length ? (
+      {!!data?.length && (
         <ContentContainer>
-          <StatsContainer screenWidth={uiConfig?.width} orientation={orientation}>
+          <StatsContainer
+            screenWidth={uiConfig?.width}
+            orientation={orientation}
+          >
             {!!data?.length &&
               data.map((item, index) => (
                 <StatsCard
                   screenWidth={uiConfig?.width}
                   icon={
                     item[config.hiringDifficultyBreakdownIconTargetKey][
-                    config.valueKey
+                      config.valueKey
                     ]
                   }
                   title={
                     item[config.hiringDifficultyBreakdownTitleTargetKey][
-                    config.valueKey
+                      config.valueKey
                     ]
                   }
                   value={
                     item[config.hiringDifficultyBreakdownValueTargetKey][
-                    config.valueKey
+                      config.valueKey
                     ]
                   }
                   description={
                     item[config.hiringDifficultyBreakdownDescriptionTargetKey][
-                    config.valueKey
+                      config.valueKey
                     ]
                   }
                   key={index}
@@ -52,20 +56,8 @@ const HiringDifficultyBreakdownWidget = ({ data, config, uiConfig }) => {
               ))}
           </StatsContainer>
         </ContentContainer>
-      ) : (
-        <EmptyText
-          text="No data available"
-          style={{
-            color: "var(--Plain-Gray-400, #9FA6B2)",
-            textAlign: "center",
-            fontSize: "0.9rem",
-            fontWeight: 500,
-            position: "absolute",
-            top: "50%",
-            width: "-webkit-fill-available",
-          }}
-        />
       )}
+      {!data?.length && <WidgetEmptyState />}
     </HiringDifficultyBreakdownWidgetContainer>
   );
 };

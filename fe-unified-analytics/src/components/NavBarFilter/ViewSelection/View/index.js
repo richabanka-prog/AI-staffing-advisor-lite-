@@ -31,7 +31,7 @@ const OPTIONS = [
 
 const View = ({
   view = null,
-  isSeleted = false,
+  isSelected = false,
   loadingStates,
   checkUniqueness,
   onOptionChange,
@@ -130,7 +130,7 @@ const View = ({
 
   return (
     <ViewContainer
-      selected={isSeleted}
+      selected={isSelected}
       onClick={() => {
         if (!isEditing) {
           onOptionChange("select", view)
@@ -196,7 +196,7 @@ const View = ({
       {
         !!view?.filterId && (
           <OptionsContainer
-            selected={isSeleted}
+            selected={isSelected}
             onClick={(e) => {
               e.stopPropagation()
               toggleOptionsDropdown(!isOptionsDropdownOpen)

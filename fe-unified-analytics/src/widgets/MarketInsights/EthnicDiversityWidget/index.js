@@ -6,6 +6,7 @@ import { ContentContainer, EthnicDiversityWidgetContainer, Header } from "./styl
 import Title from "../../../components/common/Title";
 import { getChartDataOptions } from "./helpers";
 import EmptyText from "../../../components/common/EmptyText";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 const EthnicDiversityWidget = ({ data, config, uiConfig }) => {
   const dataToParse = data?.[0];
@@ -20,24 +21,12 @@ const EthnicDiversityWidget = ({ data, config, uiConfig }) => {
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      {!!data?.length && !!chartDataOptions ? (
+      {!!data?.length && !!chartDataOptions && (
         <ContentContainer>
           <HighchartsReact highcharts={Highcharts} options={chartDataOptions} />
         </ContentContainer>
-      ) : (
-        <EmptyText
-          text="No data available"
-          style={{
-            color: "var(--Plain-Gray-400, #9FA6B2)",
-            textAlign: "center",
-            fontSize: "0.9rem",
-            fontWeight: 500,
-            position: "absolute",
-            top: "50%",
-            width: "-webkit-fill-available",
-          }}
-        />
       )}
+      {(!data?.length || !chartDataOptions) && <WidgetEmptyState />}
     </EthnicDiversityWidgetContainer>
   );
 };

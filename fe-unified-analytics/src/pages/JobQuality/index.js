@@ -79,7 +79,7 @@ const BETA_TEXT = [
 const JobQuality = () => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
-  const {globalFilters} = useGlobalFiltersStore();
+  const {globalFilters} = useGlobalFiltersStore(useShallow((state) => ({ globalFilters: state.globalFilters })));
 
   const { setEmbedUrl, models } = useGlobalDataStore(useShallow((state) => ({
     setEmbedUrl: state.setEmbedUrl,

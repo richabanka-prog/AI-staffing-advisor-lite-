@@ -13,12 +13,16 @@ import Icon from "../../../components/common/Icon";
 import Chart from "../../../components/common/Chart";
 import Title from "../../../components/common/Title";
 
-import { constructChart } from "./helpers";
-import { formatNumberThousandSeparated, getCurrencySign } from "../../../utils/helpers";
-import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
+import { constructChart , getScore} from "./helpers";
+import { formatNumberThousandSeparated, getCurrencySign, getDropdownOptionsStyles} from "../../../utils/helpers";
+import { CURRENCY_SIGN_TO_KEY_MAP, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import EmptyText from "../../../components/common/EmptyText";
+import Dropdown from "../../../components/common/Dropdown";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
-const StatWithLineChartWidget = ({ data, config, uiConfig }) => {
+
+const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter }) => {
+  const [selectedMetric, setSelectedMetric] = useState(null);
   const currencySign = getCurrencySign(data)
 
   const chartOptions = useMemo(() => {
@@ -34,40 +38,47 @@ const StatWithLineChartWidget = ({ data, config, uiConfig }) => {
     <StatWithLineChartWidgetContainer screenWidth={uiConfig?.width}>
       <Header>
         <Title text={config?.title || ""} />
+        {config?.optionSelection && !!chartOptions && (
+          <Dropdown
+            options={config?.options}
+            idKey={config?.optionIdKey}
+            valueKey={config?.optionValueKey}
+            selected={selectedMetric}
+            onChange={onMetricChange}
+            placeholder="Please select metric"
+            uiConfig={uiConfig}
+            {...getDropdownOptionsStyles(uiConfig)}
+          />
+        )}
       </Header>
-      {!!data?.length ? (
-        <ContentContainer>
-          <StatsContainer>
-            {config && <Icon name={config?.icon} alt={config?.icon} />}
-            <StatText>
-              {config?.currencyRequired
-                ? formatNumberThousandSeparated(
-                  stat,
-                  CURRENCY_SIGN_TO_KEY_MAP[currencySign]
-                )
-                : stat}
-              <br />
-              {config?.additionalText ? config.additionalText : ""}
-            </StatText>
-          </StatsContainer>
-          <ChartContainer>
-            {!!chartOptions && <Chart options={chartOptions} />}
-          </ChartContainer>
-        </ContentContainer>
-      ) : (
-        <EmptyText
-          text="No data available"
-          style={{
-            color: "var(--Plain-Gray-400, #9FA6B2)",
-            textAlign: "center",
-            fontSize: "0.9rem",
-            fontWeight: 500,
-            position: "absolute",
-            top: "50%",
-            width: "-webkit-fill-available",
-          }}
-        />
+      {!!data?.length && (
+        <>
+          <ContentContainer>
+            <ChartScoreContainer>
+              <ScoreText>{score?.value}</ScoreText>
+              <LabelText>
+                {config?.options
+                  ? `${config.scorePrefix} ${selectedMetric?.display}`
+                  : config?.statLabel}
+              </LabelText>
+            </ChartScoreContainer>
+            <ChartContainer>
+              {!!chartOptions && <Chart options={chartOptions} />}
+            </ChartContainer>
+          </ContentContainer>
+          {config?.legends && config?.multi && (
+            <LegendsContainer>
+              {config?.seriesDataMap.map((legend) => (
+                <Legend key={legend.display}>
+                  <Marker color={legend.color} />
+                  <Label>{legend.display}</Label>
+                </Legend>
+              ))}
+            </LegendsContainer>
+          )}
+        </>
       )}
+      {(!data?.length || !chartOptions) && <WidgetEmptyState />}
     </StatWithLineChartWidgetContainer>
   );
 };
