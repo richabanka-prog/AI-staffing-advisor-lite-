@@ -20,8 +20,8 @@ import Icon from "../../../components/common/Icon";
 import Chart from "../../../components/common/Chart";
 import Title from "../../../components/common/Title";
 
-import { constructChart , getScore} from "./helpers";
-import { getCurrencySign, getDropdownOptionsStyles} from "../../../utils/helpers";
+import { constructChart, getScore } from "./helpers";
+import { getCurrencySign, getDropdownOptionsStyles } from "../../../utils/helpers";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import Dropdown from "../../../components/common/Dropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
@@ -33,9 +33,9 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
 
   const chartOptions = useMemo(() => {
     return constructChart(data, config, selectedMetric, uiConfig);
-  }, [data, config , selectedMetric]);
+  }, [data, config, selectedMetric]);
 
-  const score = getScore(data , config , selectedMetric);
+  const score = getScore(data, config, selectedMetric);
 
   const onMetricChange = (option) => {
     setSelectedMetric(option);
