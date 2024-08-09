@@ -22,7 +22,7 @@ const VisitorsEngagementWidget = ({
   const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS?.[0].name)
 
   return (
-    <VisitorsEngagementWidgetContainer>
+    <VisitorsEngagementWidgetContainer isEmpty={!data?.length}>
       <Header screenWidth={uiConfig?.width}>
         <Tab
           options={TAB_OPTIONS}

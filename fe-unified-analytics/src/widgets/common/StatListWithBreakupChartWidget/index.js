@@ -20,7 +20,7 @@ const StatListBreakupChartWidget = ({ data, config, uiConfig }) => {
   const breakupData = parseData(data, config);
 
   return (
-    <StatListBreakupChartWidgetContainer>
+    <StatListBreakupChartWidgetContainer isEmpty={!data?.length}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>

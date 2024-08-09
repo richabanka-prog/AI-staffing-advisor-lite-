@@ -100,7 +100,7 @@ const PieChartWithLegendsWidget = ({
   console.log("orientation in pie chart with legend", orientation, config)
 
   return (
-    <PieChartWithLegendsWidgetContainer>
+    <PieChartWithLegendsWidgetContainer isEmpty={!data?.length || !chartOptions || isEmptyData}>
       <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {

@@ -31,7 +31,7 @@ const OverviewWidget = ({ data, config, uiConfig }) => {
   }, [data, config]);
 
   return (
-    <OverviewWidgetContainer>
+    <OverviewWidgetContainer isEmpty={!overviewData?.length}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>

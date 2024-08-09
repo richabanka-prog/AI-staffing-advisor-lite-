@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const BreakupChartWidgetContainer = styled.div`
   display: flex;
-  gap: 1.5rem;
+  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
   padding: 0.75rem 1.5rem;
   background: #ffffff;
   border-radius: 0.5rem;

@@ -34,7 +34,7 @@ const LineChartWithProgressStatsWidget = ({ data, config, uiConfig }) => {
   }, [data, config]);
 
   return (
-    <LineChartWithProgressStatsWidgetContainer>
+    <LineChartWithProgressStatsWidgetContainer isEmpty={!chartOptions && !progressBarStats?.length && !score}>
       <Header>
         {config?.showTitle && <Title text={config?.title || ""} />}
         {

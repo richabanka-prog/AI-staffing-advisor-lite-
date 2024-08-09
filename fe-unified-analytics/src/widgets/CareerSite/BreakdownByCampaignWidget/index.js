@@ -104,7 +104,7 @@ const BreakdownByCampaignWidget = ({
   const isMobile = !!uiConfig && uiConfig.width < DEVICE_SIZES_PX.MOBILE
 
   return (
-    <BreakdownByCampaignWidgetContainer screenWidth={uiConfig?.width}>
+    <BreakdownByCampaignWidgetContainer screenWidth={uiConfig?.width} isEmpty={!data?.length}>
       <Header screenWidth={uiConfig?.width}>
         <TitleContainer screenWidth={uiConfig?.width}>
           {

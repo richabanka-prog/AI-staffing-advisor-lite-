@@ -17,7 +17,7 @@ const HiringDifficultyBreakdownWidget = ({ data, config, uiConfig }) => {
   const orientation = config?.orientation || "horizontal";
 
   return (
-    <HiringDifficultyBreakdownWidgetContainer>
+    <HiringDifficultyBreakdownWidgetContainer isEmpty={!data?.length}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>

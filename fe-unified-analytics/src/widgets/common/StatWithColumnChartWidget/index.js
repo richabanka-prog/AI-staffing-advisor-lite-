@@ -82,7 +82,7 @@ const StatWithColumnChartWidget = ({
   }, [config, filters, filterOptions]);
 
   return (
-    <StatWithColumnChartWidgetContainer screenWidth={uiConfig?.width}>
+    <StatWithColumnChartWidgetContainer screenWidth={uiConfig?.width} isEmpty={!data?.length}>
       <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {!!config?.optionSelection && (

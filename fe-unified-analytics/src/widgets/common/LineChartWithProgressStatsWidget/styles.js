@@ -6,7 +6,7 @@ export const LineChartWithProgressStatsWidgetContainer = styled.div`
   background: #FFFFFF;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: ${props => props.isEmpty ? "0" : "1rem"};
   height: 100%;
   overflow: hidden;
 `;

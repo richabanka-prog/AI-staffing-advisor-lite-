@@ -39,7 +39,7 @@ const LineChartWithBreakupWidget = ({ data, config, uiConfig }) => {
   }, [data, config]);
 
   return (
-    <LineChartWithBreakupWidgetContainer>
+    <LineChartWithBreakupWidgetContainer isEmpty={!chartOptions && !breakupData?.length && !score}>
       <Header>
         {config?.showTitle && <Title text={config?.title || ""} />}
         {

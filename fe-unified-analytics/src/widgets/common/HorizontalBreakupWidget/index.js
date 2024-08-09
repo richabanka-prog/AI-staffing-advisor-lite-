@@ -28,7 +28,7 @@ const HorizontalBreakupWidget = ({ data, config, uiConfig }) => {
   const description = getDescripton(data, config)
 
   return (
-    <HorizontalBreakupWidgetContainer>
+    <HorizontalBreakupWidgetContainer isEmpty={!data?.length}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {

@@ -38,7 +38,7 @@ const ClickApplyHireWidget = ({
   const legends = getLegends(selectedTab.split(" vs "), config)
 
   return (
-    <ClickApplyHireWidgetContainer>
+    <ClickApplyHireWidgetContainer isEmpty={!data?.length}>
       <Header screenWidth={uiConfig?.width}>
         {/* <Tab
           options={TAB_OPTIONS}

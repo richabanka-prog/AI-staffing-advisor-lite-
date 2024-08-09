@@ -26,7 +26,7 @@ const StatListWithIconWidget = ({ data, config, uiConfig }) => {
   console.log('breakdownData',breakdownData)
 
   return (
-    <StatListWithIconWidgetContainer>
+    <StatListWithIconWidgetContainer isEmpty={!breakdownData?.length}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>

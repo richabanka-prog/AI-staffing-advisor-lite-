@@ -59,7 +59,7 @@ const SpendAndImpactWidget = ({
   }, [options, filters]);
 
   return (
-    <SpendAndImpactWidgetContainer>
+    <SpendAndImpactWidgetContainer isEmpty={!data?.length}>
       {
         !!config?.showTitle && (
           <Header>

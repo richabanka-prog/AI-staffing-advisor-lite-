@@ -6,7 +6,7 @@ export const OverviewWidgetContainer = styled.div`
   background: #FFFFFF;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: ${props => props.isEmpty ? "0" : "1rem"};
   overflow: auto;
   flex: 1;
   height: 100%;

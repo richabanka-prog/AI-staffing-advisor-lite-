@@ -151,7 +151,7 @@ const OutreachToApplyDetailsWidget = ({
   }, [filters, campaignList, config]);
 
   return (
-    <OutreachToApplyDetailsWidgetContainer>
+    <OutreachToApplyDetailsWidgetContainer isEmpty={!data?.length || !config || !parsedData}>
       <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {!!config?.dynamicOptionSelection && !!config && !!parsedData && (

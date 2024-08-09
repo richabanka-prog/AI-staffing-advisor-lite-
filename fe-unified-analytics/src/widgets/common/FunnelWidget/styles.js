@@ -10,7 +10,7 @@ export const FunnelWidgetContainer = styled.div`
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: ${props => props.isEmpty ? "0" : "2rem"};
 `;
 export const ContentContainer = styled.div`
   display: flex;

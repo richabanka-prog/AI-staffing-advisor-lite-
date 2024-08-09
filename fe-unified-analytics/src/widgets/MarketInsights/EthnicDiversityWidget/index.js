@@ -17,7 +17,7 @@ const EthnicDiversityWidget = ({ data, config, uiConfig }) => {
   });
 
   return (
-    <EthnicDiversityWidgetContainer>
+    <EthnicDiversityWidgetContainer isEmpty={!data?.length || !chartDataOptions}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>

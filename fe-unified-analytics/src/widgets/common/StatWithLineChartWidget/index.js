@@ -35,7 +35,7 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
   })();
 
   return (
-    <StatWithLineChartWidgetContainer screenWidth={uiConfig?.width}>
+    <StatWithLineChartWidgetContainer screenWidth={uiConfig?.width} isEmpty={!data?.length || !chartOptions}>
       <Header>
         <Title text={config?.title || ""} />
         {config?.optionSelection && !!chartOptions && (

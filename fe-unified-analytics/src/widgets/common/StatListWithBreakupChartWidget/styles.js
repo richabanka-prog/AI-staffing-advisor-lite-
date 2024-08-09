@@ -3,7 +3,7 @@ import { ValueText } from "../../../components/common/HorizontalBreakupChart/sty
 
 export const StatListBreakupChartWidgetContainer = styled.div`
   display: flex;
-  gap: 1.5rem;
+  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
   padding: 0.8rem 1rem;
   background: #ffffff;
   flex: 1;

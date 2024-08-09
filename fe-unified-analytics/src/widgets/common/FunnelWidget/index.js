@@ -110,7 +110,7 @@ const FunnelWidget = ({
   };
 
   return (
-    <FunnelWidgetContainer>
+    <FunnelWidgetContainer isEmpty={!data?.length || !chartData}>
       <HeaderContainer screenWidth={uiConfig?.width} showFirstFunnelLevelCheckbox={!!config?.showFirstFunnelLevelCheckbox}>
         {
           !!config?.showTitle && <Title text={config.title} />

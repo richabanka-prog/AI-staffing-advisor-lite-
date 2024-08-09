@@ -14,7 +14,7 @@ const BreakupChartWidget = ({ data, config, uiConfig }) => {
   const breakupData = parseData(data, config);
 
   return (
-    <BreakupChartWidgetContainer>
+    <BreakupChartWidgetContainer isEmpty={!data?.length}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>

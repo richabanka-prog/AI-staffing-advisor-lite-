@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const StatWithLineChartWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1.3rem;
+  gap: ${props => props.isEmpty ? "0" : "1.3rem"};
   padding: 0.75rem 1.5rem;
   background: #ffffff;
   border-radius: 0.5rem;

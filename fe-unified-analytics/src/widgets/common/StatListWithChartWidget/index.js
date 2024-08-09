@@ -27,7 +27,7 @@ const StatListWithChartWidget = ({ data, config, uiConfig }) => {
   );
 
   return (
-    <StatListWithChartWidgetContainer>
+    <StatListWithChartWidgetContainer isEmpty={!breakdownData?.length}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>

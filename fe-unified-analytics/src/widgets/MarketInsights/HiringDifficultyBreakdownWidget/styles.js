@@ -4,7 +4,7 @@ export const HiringDifficultyBreakdownWidgetContainer = styled.div`
   background: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: ${props => props.isEmpty ? "0" : "2rem"};
   padding: 1.5rem;
   flex: 1;
 `

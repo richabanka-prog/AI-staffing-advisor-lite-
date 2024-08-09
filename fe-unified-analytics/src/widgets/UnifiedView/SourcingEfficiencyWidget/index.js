@@ -46,7 +46,7 @@ const SourcingEfficiencyWidget = ({
   const legends = getLegends(config)
 
   return (
-    <SourcingEfficiencyWidgetContainer>
+    <SourcingEfficiencyWidgetContainer isEmpty={!data?.length || !chartOptions}>
       <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>

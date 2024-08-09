@@ -83,7 +83,7 @@ const DonutChartWidget = ({
   const orientation = config?.orientation || "horizontal"
 
   return (
-    <DonutChartWidgetContainer>
+    <DonutChartWidgetContainer isEmpty={!data?.length || !chartOptions || isEmptyData}>
       <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {!!config?.optionSelection &&

@@ -51,7 +51,7 @@ const ColumnChartWidget = ({
   }, [config])
 
   return (
-    <ColumnChartWidgetContainer>
+    <ColumnChartWidgetContainer isEmpty={!data?.length || !chartOptions}>
       <Header screenWidth={uiConfig?.width}>
         {
           !!config?.showTitle && <Title text={config?.title || ""} />
