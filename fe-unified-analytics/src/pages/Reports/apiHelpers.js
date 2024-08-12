@@ -1,6 +1,7 @@
 import {
   EXCHANGE_VISIBILITY_VALUES,
   LOOKER_FILTER_KEYS,
+  PROGRAMMATIC_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import {
   CAMPAIGN_REPORT_TITLE,
@@ -58,7 +59,7 @@ const parseColumnsForFilters = (columns) => {
   return filters
 }
 
-export const buildPayload = (filters, columns, advancedFilters, type = CAMPAIGN_REPORT_TITLE) => {
+export const buildPayload = (filters, columns, advancedFilters, type = CAMPAIGN_REPORT_TITLE, models) => {
   if (!Object.entries(filters || {})?.length) return null
   const config = REPORTS_CONFIG_MAP[type]
   const isRightView = Object.keys(filters).some(item => item.split(".")[0].startsWith(config.VIEW))
@@ -72,7 +73,7 @@ export const buildPayload = (filters, columns, advancedFilters, type = CAMPAIGN_
   const filterMap = config.GLOBAL_FILTERS
 
   const payload = {
-    "model": getModel(),
+    "model": getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey),
     "view": config.VIEW,
     "pivots": null,
     "filters": {
@@ -104,6 +105,7 @@ export const buildPayload = (filters, columns, advancedFilters, type = CAMPAIGN_
 export const buildMetricPayload = (
   filters,
   type = CAMPAIGN_REPORT_TITLE,
+  models
 ) => {
   if (!Object.entries(filters || {})?.length) return null
   const config = REPORTS_CONFIG_MAP[type]
@@ -123,7 +125,7 @@ export const buildMetricPayload = (
   currency = filters?.[filterMap.CURRENCY_RATE] || "";
 
   const payload = {
-    model: getModel(),
+    model: getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey),
     view: view,
     fields: [
       `${view}.conversion_type`,
@@ -231,12 +233,12 @@ export const parseLookerFiltersForMetrics = (filters, type = CAMPAIGN_REPORT_TIT
   return payload
 };
 
-export const buildUTMPayload = (filters, type) => {
+export const buildUTMPayload = (filters, type, models) => {
   if (!Object.entries(filters || {})?.length) return null
   if (type !== TOTAL_STATS_REPORT_TITLE) return null
 
   const payload = {
-    model: getModel(),
+    model: getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey),
     view: "filter_data",
     fields: UTM_FIELDS,
     pivots: null,

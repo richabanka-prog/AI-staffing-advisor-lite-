@@ -1,8 +1,7 @@
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS, MARKET_INSIGHTS_IDENTIFIERS } from "../../constants/AppConstants";
+import { getModel } from "../../utils/helpers";
 
-const MARKET_INSIGHTS_MODEL = "market_insights";
-
-export const buildCategoriesPayload = (lookerFilter) => {
+export const buildCategoriesPayload = (lookerFilter, models) => {
   if (!Object.entries(lookerFilter || {})?.length) return null;
   let accountId, subAccountId, clientId, agencyId;
 
@@ -12,7 +11,7 @@ export const buildCategoriesPayload = (lookerFilter) => {
   clientId = lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "";
 
   const payload = {
-    model: MARKET_INSIGHTS_MODEL,
+    model: getModel(models, MARKET_INSIGHTS_IDENTIFIERS.modelKey),
     view: "category_mapping",
     fields: [
       "category_mapping.talent_profile_id",
@@ -33,11 +32,11 @@ export const buildCategoriesPayload = (lookerFilter) => {
   return payload;
 };
 
-export const buildLocationsPayload = (lookerFilter, category) => {
+export const buildLocationsPayload = (lookerFilter, category, models) => {
   if (!Object.entries(lookerFilter || {})?.length) return null;
 
   const payload = {
-    model: MARKET_INSIGHTS_MODEL,
+    model: getModel(models, MARKET_INSIGHTS_IDENTIFIERS.modelKey),
     view: "location_mapping",
     fields: ["location_mapping.location_id", "location_mapping.location_label"],
     filters: {

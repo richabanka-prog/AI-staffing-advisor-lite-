@@ -11,8 +11,8 @@ export const HIRING_OVERVIEW_CONFIG = {
   parseDiffFromPrevious: true,
   prevCurrentTargetKey: "hiring_overview.prev_current",
   prevCurrentValueKey: "value",
-  dateTargetKey: "hiring_overview.event_date",
-  dateValueKey: "value",
+  xAxisTargetKey: "hiring_overview.event_date",
+  xAxisValueKey: "value",
   "dataConfig": [
     {
       "title": "Time to fill",

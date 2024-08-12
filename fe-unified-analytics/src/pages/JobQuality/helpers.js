@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
+import { LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants"
 import { getModel } from "../../utils/helpers"
 import { JOB_INSIGHTS_JOB_NAME_KEY, JOB_INSIGHTS_JOB_SCORE_KEY, JOB_SCORE_WIDGET_CONFIG } from "./constants"
 
@@ -20,13 +20,13 @@ export const parseJobInsights = (data) => {
   return jobInsights
 }
 
-export const buildPayload = (filters, config) => {
+export const buildPayload = (filters, config, models) => {
   if (!Object.entries(filters || {})?.length || !config) return null
 
   const filterMap = config.FILTER_MAP
 
   const payload = {
-    "model": getModel(),
+    "model": getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey),
     "view": config.VIEW,
     "pivots": null,
     "filters": {

@@ -1,4 +1,4 @@
-import { AMAZON_DEMO_AGENCY_ID, DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { AMAZON_DEMO_AGENCY_ID, DATE_OPTIONS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
 import { HIRING_FUNNEL_CONFIG_HOME } from "../../configs/Programmatic/HiringFunnel";
 import { getModel } from "../../utils/helpers";
 
@@ -51,14 +51,15 @@ const getFields = (dbDetails) => {
 
 export const buildFilterDataPayload = ({
   dbDetails,
-  globalFilters
+  globalFilters,
+  models
 }) => {
   const sorts =
     dbDetails?.dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey
       ? ["filter_data.value desc"]
       : ["filter_data.sortBy", "filter_data.attributes"];
   const payload = {
-    model: getModel(),
+    model: getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey),
     view: "filter_data",
     fields: getFields(dbDetails?.filterConfigKey),
     pivots: null,

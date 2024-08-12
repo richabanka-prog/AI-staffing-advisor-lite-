@@ -48,8 +48,8 @@ export const parseOverviewData = (data, config) => {
     return config?.metrics?.map(item => {
       const fields = {
         title: item?.title || "",
-        diffValue: data[item?.diffTargetKey]?.value,
-        diffPercentage: data[item?.diffTargetKey]?.value,
+        diffValue: data[item?.diffTargetKey]?.[item?.diffValueKey],
+        diffPercentage: data[item?.diffTargetKey]?.[item?.diffValueKey],
         diff: data[item?.diffTargetKey]?.[item?.diffValueKey] || "No change from previous period",
         icon: item?.icon || item.title.toLowerCase(),
         value: formatUAData({

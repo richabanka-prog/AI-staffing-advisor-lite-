@@ -14,7 +14,7 @@ import Loader from "../common/Loader";
 import Sidebar from "../common/Sidebar"
 import HamburgerMenu from "../common/HamburgerMenu";
 import ErrorPage from "../../pages/Error";
-import AccessDenied from "../../pages/AccessDenied";
+import Upgrade from "../../pages/Upgrade";
 import MarketInsights from "../../pages/MarketInsights";
 import CareerSite from "../../pages/CareerSite";
 import CRM from "../../pages/CRM";
@@ -57,7 +57,7 @@ import { useFetchFilters } from "../../api/filters";
 import { filterApiUtil } from "../NavBar/helpers";
 import { getAdvancedFiltersFromFilters } from "../../pages/Programmatic/helpers";
 import { toFilterExpression } from "../../utils/helpers"
-import { ACCESS_DENIED_ROUTE, CAREER_SITE_ROUTE, CRM_ROUTE, EMBED_URL_REFRETCH_ROUTES, ERROR_ROUTE, MARKET_INSIGHTS_ROUTE, MARKET_INSIGHTS_ROUTE_IDENTIFIER, NOT_FOUND_ROUTE, PROGRAMMATIC_ROUTE, SCHEDULES_ROUTE, UNIFIED_VIEW_ROUTE } from "../../constants/AppRoutes";
+import { UPGRADE_ROUTE, CAREER_SITE_ROUTE, CRM_ROUTE, EMBED_URL_REFRETCH_ROUTES, ERROR_ROUTE, MARKET_INSIGHTS_ROUTE, MARKET_INSIGHTS_ROUTE_IDENTIFIER, NOT_FOUND_ROUTE, PROGRAMMATIC_ROUTE, SCHEDULES_ROUTE, UNIFIED_VIEW_ROUTE } from "../../constants/AppRoutes";
 import { useFetchAccessToken, useFetchEmbeddedUrl, useFetchHierarchies, useFetchLookerAccessToken, useFetchProducts, useFetchUserMetadata } from "../../api/common";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import Mixpanel from "../../services/MixPanel";
@@ -80,6 +80,7 @@ function MainApp() {
   const {
     products, setProducts,
     embedUrl, setEmbedUrl,
+    models, setModels,
     dashboards, setDashboards,
     additionalDashboards, setAdditionalDashboards,
     hierarchy, setHierarchy,
@@ -190,6 +191,7 @@ function MainApp() {
   useEffect(() => {
     if (!!userMetadata) {
       setDashboards(userMetadata.dashboards);
+      setModels(userMetadata.models);
       setPrimaryCurrency(userMetadata.primaryCurrency.toLowerCase());
       setTimezone(userMetadata.timezone);
       setItemInLocalStorage(TIMEZONE_LS_KEY, userMetadata.timezone)
@@ -374,7 +376,7 @@ function MainApp() {
     if (!dashboards || !hierarchy) return false;
     if (location.pathname === SCHEDULES_ROUTE) return false
     if (!!hierarchy && isCurrentDashboardUADashboard) return true;
-    if (location.pathname === ACCESS_DENIED_ROUTE) return true;
+    if (location.pathname === UPGRADE_ROUTE) return true;
     return false;
   }, [dashboards, hierarchy, isCurrentDashboardUADashboard, location]);
 
@@ -504,7 +506,7 @@ function MainApp() {
             />}
             />
             <Route path={`/${MARKET_INSIGHTS_ROUTE_IDENTIFIER}`} exact element={<Navigate to={MARKET_INSIGHTS_ROUTE} />} />
-            <Route path={ACCESS_DENIED_ROUTE} element={<AccessDenied />} />
+            <Route path={UPGRADE_ROUTE} element={<Upgrade />} />
             <Route path="/" exact element={<Navigate to={UNIFIED_VIEW_ROUTE} />} />
             <Route path="*" element={<Navigate to={NOT_FOUND_ROUTE} />} />
           </Routes>

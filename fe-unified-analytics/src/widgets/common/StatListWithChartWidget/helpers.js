@@ -1,15 +1,9 @@
 import React from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import Highcharts from "highcharts";
 
 import {
   convertNegativePercentageToPositive,
-  formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
-  getDateStringFromMonthAndYear,
 } from "../../../utils/helpers";
-import ChartTooltip from "../../../components/common/ChartTooltip";
-import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
 
 const parseSeconds = (secondsValue) => {
   const date = new Date(secondsValue * 1000);
@@ -170,16 +164,23 @@ export const parseData = (data, config) => {
       diffValue: getDiffValue(data, config, item) || "N/A",
       diffPercentage: getDiffPercentage(data, config, item),
     }
+    const chart = constructChart(data, config, item)
     return {
       ...fields,
-      ...getDesciptionFields(fields)
+      ...getDesciptionFields(fields),
+      chart
     }
   });
   return parsedData
 };
 
-export const constructChart = (data, config, currencySign) => {
+export const constructChart = (data, config, dataMap) => {
   if (!data?.length || !config) return null;
+
+  const current = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
+  if (!current?.length) return null
+
+  console.log({ dataMap, current })
 
   return {
     "chart": {
@@ -206,9 +207,6 @@ export const constructChart = (data, config, currencySign) => {
       {
         "type": "datetime",
         "tickLength": 0.8,
-        "labels": {},
-        "index": 0,
-        "isX": true,
         labels: {
           enabled: false
         }
@@ -235,74 +233,11 @@ export const constructChart = (data, config, currencySign) => {
     "series": [
       {
         "name": "Conversion percentage",
-        "data": [
-          {
-            "y": 8,
-            "x": 1717200000000
-          },
-          {
-            "y": 8,
-            "x": 1717286400000
-          },
-          {
-            "y": 6,
-            "x": 1717372800000
-          },
-          {
-            "y": 8,
-            "x": 1717459200000
-          },
-          {
-            "y": 5,
-            "x": 1717545600000
-          },
-          {
-            "y": 5,
-            "x": 1717632000000
-          },
-          {
-            "y": 5,
-            "x": 1717718400000
-          },
-          {
-            "y": 5,
-            "x": 1717804800000
-          },
-          {
-            "y": 3,
-            "x": 1717891200000
-          },
-          {
-            "y": 5,
-            "x": 1717977600000
-          },
-          {
-            "y": 5,
-            "x": 1718064000000
-          },
-          {
-            "y": 5,
-            "x": 1718150400000
-          }
-        ],
-        "color": {
-          "linearGradient": {
-            "x1": 0,
-            "x2": 0,
-            "y1": 0,
-            "y2": 1
-          },
-          "stops": [
-            [
-              0,
-              "#89CB8C"
-            ],
-            [
-              1,
-              "#F57850"
-            ]
-          ]
-        }
+        "data": current.map(item => ({
+          x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
+          y: parseFloat(item[dataMap.countTargetKey][dataMap.countValueKey])
+        })),
+        "color": gradient
       }
     ]
   }

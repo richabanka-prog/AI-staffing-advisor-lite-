@@ -42,9 +42,11 @@ const ViewMore = ({
   loaderContainerStyle = {},
 }) => {
   const {
-    dashboards
+    dashboards,
+    models
   } = useGlobalDataStore(useShallow((state) => ({
     dashboards: state.dashboards,
+    models: state.models,
   })))
 
   const {
@@ -64,7 +66,7 @@ const ViewMore = ({
     data: { data: filterDataRes = [] } = {},
     isLoading: isFilterDataLoading
   } = useFetchFilterDataViewMore(
-    buildFilterDataPayload({ dbDetails, globalFilters }),
+    buildFilterDataPayload({ dbDetails, globalFilters, models }),
     { dbDetails, globalFilters },
   )
 

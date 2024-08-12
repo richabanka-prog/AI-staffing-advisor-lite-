@@ -48,7 +48,7 @@ import { searchHierarchyAndViews } from "./searchHelpers";
 import { searchHierarchyData } from "../../utils/searchHelpers";
 import { getProductMetadata } from "./metadataHelpers";
 import { getSelectionText, getSelectionTextBreadcrumbMobile, getSelectionTextBreadcrumbWeb } from "./breadcrumbHelpers";
-import { ACCESS_DENIED_ROUTE } from "../../constants/AppRoutes";
+import { UPGRADE_ROUTE } from "../../constants/AppRoutes";
 
 const NavBarFilter = ({
   loadingStates,
@@ -253,7 +253,7 @@ const NavBarFilter = ({
         const params = Object.fromEntries([...searchParams]);
         const urlSearchParams = "?" + new URLSearchParams(params).toString();
         navigate({
-          pathname: ACCESS_DENIED_ROUTE,
+          pathname: UPGRADE_ROUTE,
           search: urlSearchParams,
         });
       }

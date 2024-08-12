@@ -80,8 +80,9 @@ const JobQuality = () => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
 
-  const { setEmbedUrl } = useGlobalDataStore(useShallow((state) => ({
+  const { setEmbedUrl, models } = useGlobalDataStore(useShallow((state) => ({
     setEmbedUrl: state.setEmbedUrl,
+    models: state.models,
   })))
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -105,13 +106,13 @@ const JobQuality = () => {
     data: { data: jobsAggregated = [] } = {},
     isLoading: isJobsAggregationLoading,
   } = useFetchJobsAggregated(
-    buildPayload(filters, JOBS_API_CONFIG[AGGREGATED_TYPE][groupFilter]),
+    buildPayload(filters, JOBS_API_CONFIG[AGGREGATED_TYPE][groupFilter], models),
     parseFilters(filters, JOBS_API_CONFIG[AGGREGATED_TYPE][groupFilter]?.FIELDS)
   );
 
   const { data: { data: jobScore = [] } = {}, isLoading: isJobsScoreLoading } =
     useFetchJobsOverview(
-      buildPayload(filters, JOBS_API_CONFIG[SCORE_TYPE]),
+      buildPayload(filters, JOBS_API_CONFIG[SCORE_TYPE], models),
       parseFilters(filters, JOBS_API_CONFIG.SCORE.FIELDS)
     );
 
@@ -119,7 +120,7 @@ const JobQuality = () => {
     data: { data: jobInsights = [] } = {},
     isLoading: isJobsInsightsLoading,
   } = useFetchJobInsights(
-    buildPayload(filters, JOBS_API_CONFIG[INSIGHTS_TYPE]),
+    buildPayload(filters, JOBS_API_CONFIG[INSIGHTS_TYPE], models),
     parseFilters(filters, JOBS_API_CONFIG.INSIGHTS.FIELDS)
   );
 

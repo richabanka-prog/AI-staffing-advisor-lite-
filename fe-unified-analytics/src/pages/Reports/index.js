@@ -147,13 +147,15 @@ const Reports = ({
     hierarchy,
     views,
     publisherFilter,
-    exchangeVisibility
+    exchangeVisibility,
+    models
   } = useGlobalDataStore(useShallow((state) => ({
     embedUrl: state.embedUrl,
     hierarchy: state.hierarchy,
     views: state.views,
     publisherFilter: state.publisherFilter,
     exchangeVisibility: state.exchangeVisibility,
+    models: state.models,
   })))
   const { globalFilters } = useGlobalFiltersStore()
 
@@ -178,7 +180,7 @@ const Reports = ({
     data: { data: campaignMetrics = [] } = {},
     isLoading: isCampaignMetricsLoading,
   } = useFetchCampaignPerformanceMetrics(
-    buildMetricPayload(lookFilters, CAMPAIGN_REPORT_TITLE),
+    buildMetricPayload(lookFilters, CAMPAIGN_REPORT_TITLE, models),
     parseLookerFiltersForMetrics(lookFilters, CAMPAIGN_REPORT_TITLE)
   );
 
@@ -186,7 +188,7 @@ const Reports = ({
     data: { data: jobPerformanceMetrics = [] } = {},
     isLoading: isJobPerformanceMetricsLoading,
   } = useFetchJobPerformanceMetrics(
-    buildMetricPayload(lookFilters, JOB_PERFORMANCE_REPORT_TITLE),
+    buildMetricPayload(lookFilters, JOB_PERFORMANCE_REPORT_TITLE, models),
     parseLookerFiltersForMetrics(lookFilters, JOB_PERFORMANCE_REPORT_TITLE)
   );
 
@@ -194,7 +196,7 @@ const Reports = ({
     data: { data: expansionMetrics = [] } = {},
     isLoading: isexpansionMetricsLoading,
   } = useFetchExpansionsMetrics(
-    buildMetricPayload(lookFilters, EXPANSIONS_REPORT_TITLE),
+    buildMetricPayload(lookFilters, EXPANSIONS_REPORT_TITLE, models),
     parseLookerFiltersForMetrics(lookFilters, EXPANSIONS_REPORT_TITLE)
   );
 
@@ -202,14 +204,14 @@ const Reports = ({
     data: { data: totalStatsMetrics = [] } = {},
     isLoading: isTotalStatsMetricsLoading,
   } = useFetchTotalStatsMetrics(
-    buildMetricPayload(lookFilters, TOTAL_STATS_REPORT_TITLE),
+    buildMetricPayload(lookFilters, TOTAL_STATS_REPORT_TITLE, models),
     parseLookerFiltersForMetrics(lookFilters, TOTAL_STATS_REPORT_TITLE)
   );
 
   const {
     data: utms,
   } = useFetchUtmTags(
-    buildUTMPayload(lookFilters, selectedTab),
+    buildUTMPayload(lookFilters, selectedTab, models),
     parseUTMLookerFilters(lookFilters, selectedTab)
   );
 

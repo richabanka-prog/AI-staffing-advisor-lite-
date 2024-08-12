@@ -29,7 +29,7 @@ export const getProductsForUser = () => {
 };
 
 export const getUserMetadata = () => {
-  return unifiedServiceClient.get("/programmatic/user-metadata", {
+  return unifiedServiceClient.get("/user/metadata", {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },

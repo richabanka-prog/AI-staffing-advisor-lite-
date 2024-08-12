@@ -15,16 +15,11 @@ import EmptyText from "../../../components/common/EmptyText";
 import Chart from "../../../components/common/Chart";
 
 import { parseData } from "./helpers";
-import { constructChart } from "./helpers";
 
 const StatListWithChartWidget = ({ data, config, uiConfig }) => {
   const breakdownData = useMemo(() => {
     return parseData(data, config);
   }, [data, config]);
-
-  // const chartOptions = useMemo(() => {
-  //   return constructChart(data, config)
-  // }, [data, config])
 
   const orientation = config?.orientation || "horizontal";
 
@@ -56,7 +51,7 @@ const StatListWithChartWidget = ({ data, config, uiConfig }) => {
                   iconWidth={config?.iconWidth}
                 />
               </StatsContainer>
-              {/* <Chart options={chartOptions} /> */}
+              <Chart options={item.chart} />
             </Row>
           ))}
         </ContentContainer>

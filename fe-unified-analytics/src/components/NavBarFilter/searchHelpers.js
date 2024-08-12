@@ -26,9 +26,6 @@ const searchProgrammatic = (hierarchyData, searchValue, filters) => {
   let results = []
 
   for (const account of hierarchyData) {
-    // const isValidAccount = account.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()) && (
-    //   !filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? true : filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === account.id
-    // )
     const isValidAccount = filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === account.id
     if (isValidAccount) {
       const filters = {
@@ -40,9 +37,6 @@ const searchProgrammatic = (hierarchyData, searchValue, filters) => {
     const subAccounts = account.subAccounts
     if (!!subAccounts?.length) {
       for (const subAccount of subAccounts) {
-        // const isValidSubAccount = subAccount.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()) && (
-        //   !filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? true : filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === account.id
-        // )
         const isValidSubAccount = filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === subAccount.id
         if (isValidSubAccount) {
           const filters = {

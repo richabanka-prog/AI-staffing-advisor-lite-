@@ -78,6 +78,7 @@ export const PROGRAMMATIC_IDENTIFIERS = {
   dashboardMapIdentifierKey: "client",
   route: PROGRAMMATIC_ROUTE,
   icon: "programmatic",
+  modelKey: "programmatic",
   globalFilters: [
     LOOKER_FILTER_KEYS.ACCOUNT_ID,
     LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
@@ -99,6 +100,7 @@ export const CAREER_SITE_IDENTIFIERS = {
   dashboardMapIdentifierKey: "careerSite",
   route: CAREER_SITE_ROUTE,
   icon: "career-site",
+  modelKey: "cs",
   globalFilters: [
     LOOKER_FILTER_KEYS.ACCOUNT_ID,
     LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
@@ -113,6 +115,7 @@ export const CRM_IDENTIFIERS = {
   display: "CRM",
   dashboardMapIdentifierKey: "crm",
   icon: "crm",
+  modelKey: "crm",
   route: CRM_ROUTE,
   globalFilters: [
     LOOKER_FILTER_KEYS.ACCOUNT_ID,
@@ -126,6 +129,7 @@ export const UNIFIED_VIEW_IDENTIFIERS = {
   apiIdentifierKey: "unified-view",
   display: "Overview",
   icon: "overview",
+  modelKey: "all",
   dashboardMapIdentifierKey: "unified-view",
   route: UNIFIED_VIEW_ROUTE,
   globalFilters: [
@@ -134,6 +138,28 @@ export const UNIFIED_VIEW_IDENTIFIERS = {
     LOOKER_FILTER_KEYS.CLIENT_ID,
   ],
   subtitle: "Track, manage, and forecast your your job performance, etc.",
+}
+
+export const MARKET_INSIGHTS_IDENTIFIERS = {
+  productKey: "PROGRAMMATIC",
+  apiIdentifierKey: "programmatic",
+  display: "Programmatic",
+  dashboardMapIdentifierKey: "client",
+  route: PROGRAMMATIC_ROUTE,
+  icon: "programmatic",
+  modelKey: "marketInsights",
+  globalFilters: [
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.AGENCY_ID,
+    LOOKER_FILTER_KEYS.CLIENT_ID,
+    LOOKER_FILTER_KEYS.CAMPAIGN_ID,
+    LOOKER_FILTER_KEYS.JOB_GROUP_ID,
+    LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY,
+    LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND,
+    LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD
+  ],
+  subtitle: "Track, manage and forecast your campaign performance",
 }
 
 export const PRODUCTS_MAP = {

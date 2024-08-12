@@ -70,10 +70,11 @@ const dropdownFormatter = (key, selectedOptionLabel) => (
 const MarketInsights = () => {
   let [searchParams, setSearchParams] = useSearchParams();
 
-  const { dashboards, embedUrl } = useGlobalDataStore(
+  const { dashboards, embedUrl, models } = useGlobalDataStore(
     useShallow((state) => ({
       dashboards: state.dashboards,
       embedUrl: state.embedUrl,
+      models: state.models
     }))
   );
   const { globalFilters } = useGlobalFiltersStore();
@@ -102,7 +103,8 @@ const MarketInsights = () => {
     },
   ] = useFetchCategoriesAndLocationsData(
     globalFilters,
-    category
+    category,
+    models
   );
 
   useEffect(() => {

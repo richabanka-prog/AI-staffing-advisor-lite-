@@ -35,12 +35,6 @@ const TOTAL_STATS_REPORT_DISABLED_TEXT = "Select the instance and client to enab
 
 export const DEVICE_TYPES = ["Mobile", "Desktop", "Unknown"]
 
-export const UNIFIED_ANALYTICS_REPORT_MODEL = {
-  [UNIFIED_ANALYTICS_ORIGIN.STAGING]: "ui_client_dashboard_stage",
-  [UNIFIED_ANALYTICS_ORIGIN.PRE_PROD]: "ui_client_dashboard_pre_prod",
-  [UNIFIED_ANALYTICS_ORIGIN.PROD]: "ui_client_dashboard_prod",
-}
-
 export const CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS = {
   ACCOUNT_ID: `sub_accounts.account_id`,
   SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,

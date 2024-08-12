@@ -1,13 +1,13 @@
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../../constants/AppConstants";
 import { getModel } from "../../../utils/helpers";
 
-export const buildPayload = (filters, row, config) => {
+export const buildPayload = (filters, row, config, models) => {
   if (!Object.entries(filters || {})?.length || !config) return null
 
   const filterMap = config.FILTER_MAP
 
   const payload = {
-    "model": getModel(),
+    "model": getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey),
     "view": config.VIEW,
     "pivots": null,
     "filters": {
