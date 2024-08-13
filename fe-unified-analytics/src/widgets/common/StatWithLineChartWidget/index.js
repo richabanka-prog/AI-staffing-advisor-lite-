@@ -7,7 +7,11 @@ import {
   ChartContainer,
   ChartScoreContainer,
   ScoreText,
-  LabelText
+  LabelText,
+  Label,
+  Marker,
+  LegendsContainer,
+  Legend
 } from "./styles";
 
 import Icon from "../../../components/common/Icon";
@@ -84,15 +88,31 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
         )}
       </Header>
       {!!data?.length ? (
-        <ContentContainer>
-          <ChartScoreContainer>
-            <ScoreText>{score?.value}</ScoreText>
-            <LabelText>{config?.options ? `${config.scorePrefix} ${selectedMetric?.display}` : config?.statLabel}</LabelText>
-          </ChartScoreContainer>
-          <ChartContainer>
-            {!!chartOptions && <Chart options={chartOptions} />}
-          </ChartContainer>
-        </ContentContainer>
+        <>
+          <ContentContainer>
+            <ChartScoreContainer>
+              <ScoreText>{score?.value}</ScoreText>
+              <LabelText>
+                {config?.options
+                  ? `${config.scorePrefix} ${selectedMetric?.display}`
+                  : config?.statLabel}
+              </LabelText>
+            </ChartScoreContainer>
+            <ChartContainer>
+              {!!chartOptions && <Chart options={chartOptions} />}
+            </ChartContainer>
+          </ContentContainer>
+          {(config?.legends && config?.multi) && (
+            <LegendsContainer>
+              {config?.seriesDataMap.map((legend) => (
+                <Legend key={legend.display}>
+                  <Marker color={legend.color} />
+                  <Label>{legend.display}</Label>
+                </Legend>
+              ))}
+            </LegendsContainer>
+          )}
+        </>
       ) : (
         <EmptyText
           text="No data available"

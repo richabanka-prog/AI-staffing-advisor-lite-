@@ -2,63 +2,64 @@ export const AVG_TIME_SPENT_CONFIG = {
   showTitle: true,
   title: "Avg time spent on Application form",
   colors: ["#4FAD53", "#C7E473", "#FFCC69", "#ED8C8C", "#E74B4B"],
-  pieChartUpdateFilter: "crm_talent_pool_data.candidates_param",
+  pieChartUpdateFilter: "application_steps.time_duration",
   optionValueKey: "label",
   optionIdKey: "key",
   isTriggerLocalFilterRequired: true,
   filterTargetKey1: "breakdownBy",
   screenName: "Job Site",
   showStat: true,
-  statValueTargetKey: "crm_talent_pool_data.candidates",
-  statValueValueKey: "value",
+  scoreTargetKey: "application_steps.time_duration",
+  scoreValueKey: "value",
   statLabel: "Avg time spent on Application form",
   filterTargets: [
     {
       name: "breakdownBy",
-      target: "crm_talent_pool_data.candidates_param",
+      target: "application_steps.time_duration",
       value: "value",
     },
   ],
-  labelTargetKey: "crm_talent_pool_data.source",
+  labelTargetKey: "application_steps.application_steps",
   labelValueKey: "value",
-  valueTargetKey: "crm_talent_pool_data.candidates",
+  valueTargetKey: "application_steps.time_duration",
   valueValueKey: "value",
 };
 
 export const AVG_TIME_SPENT_DATA = [
   {
-    "crm_talent_pool_data.source": {
-      value: "Sign up (30s)",
+    "application_steps.application_steps": {
+      value: "Personal details",
     },
-    "crm_talent_pool_data.candidates": {
-      value: 6513,
-      rendered: "6,513",
-    },
-  },
-  {
-    "crm_talent_pool_data.source": {
-      value: "Personal details (2 mins)",
-    },
-    "crm_talent_pool_data.candidates": {
-      value: 3353,
-      rendered: "3,353",
+    "application_steps.time_duration": {
+      value: 210,
+      filterable_value: "210.0",
     },
   },
   {
-    "crm_talent_pool_data.source": {
-      value: "Resume upload (15s)",
+    "application_steps.application_steps": {
+      value: "Sign up",
     },
-    "crm_talent_pool_data.candidates": {
-      value: 3025,
-      rendered: "3,025",
+    "application_steps.time_duration": {
+      value: 30,
+      filterable_value: "30.0",
     },
   },
   {
-    "crm_talent_pool_data.source": {
-      value: "Cover letter upload (15s)",
+    "application_steps.application_steps": {
+      value: "Resume upload",
     },
-    "crm_talent_pool_data.candidates": {
-      value: 6,
+    "application_steps.time_duration": {
+      value: 20,
+      filterable_value: "20.0",
+    },
+  },
+  {
+    "application_steps.application_steps": {
+      value: "Cover letter upload",
+    },
+    "application_steps.time_duration": {
+      value: 15,
+      filterable_value: "15.0",
     },
   },
 ];

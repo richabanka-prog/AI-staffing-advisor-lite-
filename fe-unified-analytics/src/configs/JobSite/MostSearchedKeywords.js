@@ -4,22 +4,22 @@ export const MOST_SEARCHED_CONFIG = {
   columns: [
     {
       title: "Keywords",
-      dataTargetKey: "talent_neuron_employer_ranking.keyword",
+      dataTargetKey: "most_searched_keywords.keywords",
       dataValueKey: "value",
     },
     {
       title: "CTR",
-      dataTargetKey: "talent_neuron_employer_ranking.ctr",
-      dataValueKey: "rendered",
+      dataTargetKey: "most_searched_keywords.ctr",
+      dataValueKey: "value",
     },
     {
-      title: "Search depty",
-      dataTargetKey: "talent_neuron_employer_ranking.search_depth",
-      dataValueKey: "rendered",
+      title: "Search depth",
+      dataTargetKey: "most_searched_keywords.search_depth",
+      dataValueKey: "value",
     },
     {
       title: "Conversion",
-      dataTargetKey: "talent_neuron_employer_ranking.search_depth",
+      dataTargetKey: "most_searched_keywords.conversion",
       dataValueKey: "value",
     },
   ],
@@ -27,132 +27,76 @@ export const MOST_SEARCHED_CONFIG = {
 
 export const MOST_SEARCHED_DATA = [
   {
-    "talent_neuron_employer_ranking.keyword": {
-      value: "product design",
-    },
-    "talent_neuron_employer_ranking.ctr": {
-      value: 0.67,
-      rendered: "67%",
-    },
-    "talent_neuron_employer_ranking.search_depth": {
-      value: "2 pages",
-    },
-    "talent_neuron_employer_ranking.search_depth": {
-      value: 0.23,
-      rendered: "23%",
-    },
+      "most_searched_keywords.keywords": {
+          "value": "enginner5"
+      },
+      "most_searched_keywords.search_depth": {
+          "value": 1
+      },
+      "most_searched_keywords.ctr": {
+          "value": 67
+      },
+      "most_searched_keywords.conversion": {
+          "value": 23
+      }
   },
   {
-    "talent_neuron_employer_ranking.keyword": {
-      value: "product design",
-    },
-    "talent_neuron_employer_ranking.ctr": {
-      value: 0.67,
-      rendered: "67%",
-    },
-    "talent_neuron_employer_ranking.search_depth": {
-      value: "2 pages",
-    },
-    "talent_neuron_employer_ranking.search_depth": {
-      value: 0.23,
-      rendered: "23%",
-    },
+      "most_searched_keywords.keywords": {
+          "value": "enginner7enginner8"
+      },
+      "most_searched_keywords.search_depth": {
+          "value": 1
+      },
+      "most_searched_keywords.ctr": {
+          "value": 67
+      },
+      "most_searched_keywords.conversion": {
+          "value": 23
+      }
   },
   {
-    "talent_neuron_employer_ranking.keyword": {
-      value: "product design",
-    },
-    "talent_neuron_employer_ranking.ctr": {
-      value: 0.67,
-      rendered: "67%",
-    },
-    "talent_neuron_employer_ranking.search_depth": {
-      value: "2 pages",
-    },
-    "talent_neuron_employer_ranking.search_depth": {
-      value: 0.23,
-      rendered: "23%",
-    },
+      "most_searched_keywords.keywords": {
+          "value": "null",
+          "filterable_value": "\"null\""
+      },
+      "most_searched_keywords.search_depth": {
+          "value": 1
+      },
+      "most_searched_keywords.ctr": {
+          "value": 67
+      },
+      "most_searched_keywords.conversion": {
+          "value": 23
+      }
   },
   {
-    "talent_neuron_employer_ranking.keyword": {
-      value: "product design",
-    },
-    "talent_neuron_employer_ranking.ctr": {
-      value: 0.67,
-      rendered: "67%",
-    },
-    "talent_neuron_employer_ranking.search_depth": {
-      value: "2 pages",
-    },
-    "talent_neuron_employer_ranking.search_depth": {
-      value: 0.23,
-      rendered: "23%",
-    },
+      "most_searched_keywords.keywords": {
+          "value": "software"
+      },
+      "most_searched_keywords.search_depth": {
+          "value": 1
+      },
+      "most_searched_keywords.ctr": {
+          "value": 67
+      },
+      "most_searched_keywords.conversion": {
+          "value": 23
+      }
   },
   {
-    "talent_neuron_employer_ranking.keyword": {
-      value: "product design",
-    },
-    "talent_neuron_employer_ranking.ctr": {
-      value: 0.67,
-      rendered: "67%",
-    },
-    "talent_neuron_employer_ranking.search_depth": {
-      value: "2 pages",
-    },
-    "talent_neuron_employer_ranking.search_depth": {
-      value: 0.23,
-      rendered: "23%",
-    },
-  },
-  {
-    "talent_neuron_employer_ranking.keyword": {
-      value: "product design",
-    },
-    "talent_neuron_employer_ranking.ctr": {
-      value: 0.67,
-      rendered: "67%",
-    },
-    "talent_neuron_employer_ranking.search_depth": {
-      value: "2 pages",
-    },
-    "talent_neuron_employer_ranking.search_depth": {
-      value: 0.23,
-      rendered: "23%",
-    },
-  },
-  {
-    "talent_neuron_employer_ranking.keyword": {
-      value: "product design",
-    },
-    "talent_neuron_employer_ranking.ctr": {
-      value: 0.67,
-      rendered: "67%",
-    },
-    "talent_neuron_employer_ranking.search_depth": {
-      value: "2 pages",
-    },
-    "talent_neuron_employer_ranking.search_depth": {
-      value: 0.23,
-      rendered: "23%",
-    },
-  },
-  {
-    "talent_neuron_employer_ranking.keyword": {
-      value: "product design",
-    },
-    "talent_neuron_employer_ranking.ctr": {
-      value: 0.67,
-      rendered: "67%",
-    },
-    "talent_neuron_employer_ranking.search_depth": {
-      value: "2 pages",
-    },
-    "talent_neuron_employer_ranking.search_depth": {
-      value: 0.23,
-      rendered: "23%",
-    },
-  },
-
-];
+      "most_searched_keywords.keywords": {
+          "value": null,
+          "filterable_value": "NULL"
+      },
+      "most_searched_keywords.search_depth": {
+          "value": null,
+          "filterable_value": "NULL"
+      },
+      "most_searched_keywords.ctr": {
+          "value": 67
+      },
+      "most_searched_keywords.conversion": {
+          "value": 23
+      }
+  }
+]

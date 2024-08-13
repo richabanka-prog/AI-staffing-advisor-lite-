@@ -92,6 +92,37 @@ const parseChartValues = (data, config) => {
   return parseFloat(Number(data[config.scoreTargetKey][config.scoreValueKey]).toFixed(2))
 }
 
+function getSeriesData(data, config) {
+  let seriesData = [];
+
+  if (config?.multi) {
+    seriesData = config?.seriesDataMap.map((mapItem) => ({
+      name: mapItem?.display,
+      data: data?.map((dataItem) => ({
+        y: dataItem[mapItem?.targetKey][mapItem?.valueKey],
+        x: Date.parse(dataItem[config.xAxisTargetKey][config.xAxisValueKey]),
+      })),
+      color: mapItem?.color,
+    }));
+  } else {
+    seriesData = [
+      {
+        name: config?.title,
+        data: data?.map((item) => ({
+          y: item[config.scoreTargetKey][config.scoreValueKey],
+          x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
+        })),
+        color: isDataSame(
+          data?.map((item) => item[config.scoreTargetKey][config.scoreValueKey])
+        )
+          ? "#F57850"
+          : gradient,
+      },
+    ];
+  }
+  return seriesData;
+}
+
 export const constructChart = (data, config , filter) => {
   if (!data?.length || !config) return null;
 
@@ -180,20 +211,6 @@ export const constructChart = (data, config , filter) => {
         },
       },
     },
-
-    series: [
-      {
-        name: config?.title,
-        data: data.map((item) => ({
-          y: item[yAxisTargetKey][yAxisValueKey],
-          x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
-        })),
-        color: isDataSame(
-          data.map((item) => item[config.scoreTargetKey][config.scoreValueKey])
-        )
-          ? "#F57850"
-          : gradient,
-      },
-    ],
+    series: getSeriesData(data , config),
   };
 }

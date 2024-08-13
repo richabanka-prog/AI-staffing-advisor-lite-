@@ -1,107 +1,56 @@
 export const CTR_CONFIG = {
   showTitle: true,
   title: "CTR",
-  scoreTargetKey: "crm_talent_quality_score.talent_quality_score",
+  scoreTargetKey: "ctr_percent.ctr_percent",
   scoreValueKey: "value",
-  xAxisTargetKey: "crm_talent_quality_score.created_date",
+  xAxisTargetKey: "ctr_percent.event_date",
   xAxisValueKey: "value",
+  yAxisTargetKey: "ctr_percent.ctr_percent",
+  yAxisValueKey: "value",
   scorePrefix: "Application:",
   optionIdKey: "display",
   optionValueKey: "display",
   progressBarColorRequired: true,
   optionSelection: true,
-  legends: [
+  multi : true,
+  legends : true,
+  seriesDataMap : [
     {
-      name: "CTR",
-      color: "#536DFE",
+      display : "Applies",
+      targetKey : "ctr_percent.applies",
+      valueKey : "value",
+      color : "#90CAF9"
     },
     {
-      name: "Applies",
-      color: "#90CAF9",
+      display : "CTR",
+      targetKey : "ctr_percent.ctr_percent",
+      valueKey : "value",
+      color : "#546DFE"
     },
-  ],
-  options: [
-    {
-      // targetKey: "career_site_events.unique_users",
-      // valueKey: "value",
-      display: "Search Results",
-    },
-    {
-      // targetKey: "career_site_events.total_users",
-      // valueKey: "value",
-      display: "Total visitors",
-    },
-    {
-      // targetKey: "career_site_events.new_users",
-      // valueKey: "value",
-      display: "New visitors",
-    },
-    {
-      // targetKey: "career_site_events.returning_users",
-      // valueKey: "value",
-      display: "Returning visitors",
-    },
-  ],
+  ]
 };
 
 export const CTR_DATA = [
   {
-    "crm_talent_quality_score.created_date": {
-      value: "2024-07-01",
+    "ctr_percent.event_date": {
+      value: "2024-08-08",
     },
-    "crm_talent_quality_score.talent_quality_score": {
-      value: 40.34454142858,
-      rendered: "40.34",
+    "ctr_percent.ctr_percent": {
+      value: 56,
     },
-    "crm_talent_quality_score.data_completeness": {
-      value: 100,
-      rendered: "100.00",
-    },
-    "crm_talent_quality_score.data_engagement_score": {
-      value: 0.6755714286,
-      rendered: "0.68",
-    },
-    "crm_talent_quality_score.relevant_users_users_percent": {
-      value: 0.4729,
-      rendered: "0.47",
-    },
-    quality_score_sum: {
-      rendered: "40.34454142858",
-      value: 40.34454142858,
-    },
-    quality_score: {
-      rendered: "40.34",
-      value: 40.34454142858,
+    "ctr_percent.applies": {
+      value: 23,
     },
   },
   {
-    "crm_talent_quality_score.created_date": {
-      value: "2024-07-02",
+    "ctr_percent.event_date": {
+      value: "2024-08-07",
     },
-    "crm_talent_quality_score.talent_quality_score": {
-      value: 98.57143,
-      rendered: "98.57",
+    "ctr_percent.ctr_percent": {
+      value: 40,
     },
-    "crm_talent_quality_score.data_completeness": {
-      value: 100,
-      rendered: "100.00",
-    },
-    "crm_talent_quality_score.data_engagement_score": {
-      value: 100,
-      rendered: "100.00",
-      filterable_value: "100.0",
-    },
-    "crm_talent_quality_score.relevant_users_users_percent": {
-      value: 95.2381,
-      rendered: "95.24",
-    },
-    quality_score_sum: {
-      rendered: "138.91597142858",
-      value: 138.91597142858,
-    },
-    quality_score: {
-      rendered: "69.46",
-      value: 69.45798571429,
+    "ctr_percent.applies": {
+      value: 18,
     },
   },
 ];

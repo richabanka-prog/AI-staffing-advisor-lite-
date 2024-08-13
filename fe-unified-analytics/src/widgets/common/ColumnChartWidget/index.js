@@ -15,7 +15,7 @@ import Chart from '../../../components/common/Chart';
 import EmptyText from '../../../components/common/EmptyText';
 import Dropdown from '../../../components/common/Dropdown';
 
-import { constructChartOptions } from './helpers';
+import { constructChartOptions, getScore } from './helpers';
 // import { constructChartOptions } from '../../JobSite/ApplicationFromAbandonmentRateWidget/helpers';
 import { MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
 import { getDropdownOptionsStyles } from '../../../utils/helpers';
@@ -44,6 +44,8 @@ const ColumnChartWidget = ({
     );
   }
 
+  const score = getScore(data , config);
+
   useEffect(() => {
     if (!!config?.options?.length) {
       setSelection(sel => sel || config?.options[0])
@@ -71,7 +73,7 @@ const ColumnChartWidget = ({
       </Header>
       {!!config?.showStat && (
         <StatContainer>
-          <StatValue>12%</StatValue>
+          <StatValue>{score?.value}</StatValue>
           <StatLabel>45 mins from last month</StatLabel>
         </StatContainer>
       )}

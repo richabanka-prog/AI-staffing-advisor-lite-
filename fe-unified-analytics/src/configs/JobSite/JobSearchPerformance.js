@@ -5,33 +5,33 @@ export const JOB_SEARCH_PERFORMANCE_CONFIG = {
     {
       title: "Total searches",
       icon: "spend",
-      metricTargetKey: "entity_performance.spend_converted",
+      metricTargetKey: "job_search_performance.total_searches",
       metricValueKey: "value",
-      diffTargetKey: "Spend_converted_diff",
+      diffTargetKey: "total_searches_diff",
       diffValueKey: "rendered",
     },
     {
       title: "Search efficiency",
       icon: "spend",
-      metricTargetKey: "entity_performance.CPC",
+      metricTargetKey: "job_search_performance.search_efficiency",
       metricValueKey: "rendered",
-      diffTargetKey: "CPC_converted_diff",
+      diffTargetKey: "search_efficiency_diff",
       diffValueKey: "rendered",
     },
     {
       title: "Search with zero result",
       icon: "spend",
-      metricTargetKey: "entity_performance.CPA",
+      metricTargetKey: "job_search_performance.search_with_zero_result",
       metricValueKey: "value",
-      diffTargetKey: "CPA_converted_diff",
+      diffTargetKey: "search_with_zero_result_diff",
       diffValueKey: "rendered",
     },
     {
       title: "Avg search depth",
       icon: "spend",
-      metricTargetKey: "entity_performance.CPH",
+      metricTargetKey: "job_search_performance.avg_search_depth",
       metricValueKey: "value",
-      diffTargetKey: "CPH_converted_diff",
+      diffTargetKey: "avg_search_depth_diff",
       diffValueKey: "rendered",
     },
   ],
@@ -39,80 +39,37 @@ export const JOB_SEARCH_PERFORMANCE_CONFIG = {
 
 export const JOB_SEARCH_PERFORMANCE_DATA = [
   {
-    "entity_performance.prev_current": {
-      value: "Previous",
-    },
-    "entity_performance.spend_converted": {
-      value: 426585.09,
-      rendered: "426,585.09",
-    },
-    "entity_performance.CPC": {
-      value: 1.71,
-      rendered: "1.71%",
-    },
-    "entity_performance.CPA": {
-      value: 67.8,
-    },
-    "entity_performance.CPH": {
-      value: 0,
-      filterable_value: "0.0",
-    },
-    "entity_performance.currency": {
-      value: "$",
-    },
-    Spend_converted_diff: {
-      rendered: "",
-      value: null,
-    },
-    CPC_converted_diff: {
-      rendered: "",
-      value: null,
-    },
-    CPA_converted_diff: {
-      rendered: "",
-      value: null,
-    },
-    CPH_converted_diff: {
-      rendered: "",
-      value: null,
-    },
-  },
-  {
-    "entity_performance.prev_current": {
+    "job_search_performance.prev_current": {
       value: "Current",
     },
-    "entity_performance.spend_converted": {
-      value: 355618.08,
-      rendered: "355,618.08",
+    "job_search_performance.total_searches": {
+      value: 12532,
+      rendered: "12,532",
     },
-    "entity_performance.CPC": {
-      value: 1.38,
+    "job_search_performance.search_efficiency": {
+      value: 0.62,
     },
-    "entity_performance.CPA": {
-      value: 58.13,
+    "job_search_performance.search_with_zero_result": {
+      value: 0.11,
     },
-    "entity_performance.CPH": {
-      value: 0,
-      filterable_value: "0.0",
+    "job_search_performance.avg_search_depth": {
+      value: 1.5,
     },
-    "entity_performance.currency": {
-      value: "$",
-    },
-    Spend_converted_diff: {
-      rendered: "-16.64%",
-      value: -0.16636073708061386,
-    },
-    CPC_converted_diff: {
-      rendered: "-19.30%",
-      value: -0.19298245614035092,
-    },
-    CPA_converted_diff: {
-      rendered: "-14.26%",
-      value: -0.14262536873156334,
-    },
-    CPH_converted_diff: {
-      rendered: "",
+    total_searches_diff: {
       value: null,
+      rendered: "null",
+    },
+    search_efficiency_diff: {
+      value: null,
+      rendered: "∅",
+    },
+    search_with_zero_result_diff: {
+      value: null,
+      rendered: "∅",
+    },
+    avg_search_depth_diff: {
+      value: null,
+      rendered: "∅",
     },
   },
 ];

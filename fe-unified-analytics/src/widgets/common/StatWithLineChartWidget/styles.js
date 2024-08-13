@@ -60,3 +60,25 @@ export const LabelText = styled.p`
   font-size: 0.8rem;
   font-weight: 400;
 `;
+
+export const LegendsContainer = styled.div`
+  display: flex;
+  gap: 1rem;
+`;
+export const Legend = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+`;
+export const Marker = styled.div`
+  background: ${(props) => props.color || "red"};
+  width: 0.9rem;
+  height: 0.6rem;
+  border-radius: 0.2rem;
+`;
+export const Label = styled.div`
+  color: var(--Plain-Gray-500, #6b7280);
+  font-size: 0.9rem;
+  font-weight: 400;
+  white-space: nowrap;
+`;

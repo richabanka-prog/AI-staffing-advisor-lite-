@@ -24,7 +24,7 @@ import EmptyText from "../../../components/common/EmptyText";
 import Dropdown from "../../../components/common/Dropdown";
 import Icon from "../../../components/common/Icon";
 
-import { constructChartDataAndLegends, parseData, parseOptions } from "./helpers";
+import { constructChartDataAndLegends, getScore, parseData, parseOptions } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
@@ -66,6 +66,11 @@ const PieChartWithLegendsWidget = ({
       });
     }
   };
+
+  let score = null;
+  if(config?.scoreTargetKey){
+    score = getScore(data , config);
+  }
 
   useEffect(() => {
     if (!!options?.length && !config?.isTriggerLocalFilterRequired) {
@@ -133,7 +138,7 @@ const PieChartWithLegendsWidget = ({
       </Header>
       {!!config?.showStat && (
         <StatContainer>
-          <StatValue>5 mins</StatValue>
+          <StatValue>{config?.scoreTargetKey ? score?.value : ""}</StatValue>
           <StatLabel>{config?.statLabel}</StatLabel>
         </StatContainer>
       )}

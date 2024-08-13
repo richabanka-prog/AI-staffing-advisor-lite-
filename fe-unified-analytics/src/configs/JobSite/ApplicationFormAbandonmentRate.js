@@ -1,94 +1,52 @@
 export const APPLICATION_FORM_ABANDONMENT_RATE_CONFIG = {
   showTitle: true,
   title: "Application form abandonment rate",
-  xAxisTargetKey: "career_site_events.label",
+  xAxisTargetKey: "form_completion_rate.prev_current",
   xAxisValueKey: "value",
   showStat: true,
-  statValueTargetKey: "crm_talent_pool_data.candidates",
-  statValueValueKey: "value",
+  scoreTargetKey: "form_completion_rate.additional_info_rate",
+  scoreValueKey: "value",
+  scoreType : "percentage",
   statLabel: "Avg time spent on Application form",
   xAxisLabelFormatNotRequired: true,
   tooltipFormatNotRequired: true,
-  yAxisTargetKey: "bounce_rate.bounce_rate",
+  yAxisTargetKey: "form_completion_rate.application_completed_rate",
   yAxisValueKey: "value",
   yAxistype: "percentage",
 };
 
 export const APPLICATION_FORM_ABANDONMENT_RATE_DATA = [
   {
-    "career_site_events.label": {
-      value: "Personal Information",
+    "form_completion_rate.prev_current": {
+      value: "Current",
     },
-    "career_site_events.average_session_duration": {
-      value: 104.965503875969,
+    "form_completion_rate.application_completed_rate": {
+      value: 0.310475,
+      rendered: "31.05%",
     },
-    "career_site_events.session_per_user": {
-      value: 2.433962,
-      rendered: "2.43",
+    "form_completion_rate.personal_details_rate": {
+      value: 0.543331,
+      rendered: "54.33%",
     },
-    "career_site_events.session_duration_per_user": {
-      value: 255.482075471698,
+    "form_completion_rate.resume_upload_rate": {
+      value: 0.655614,
+      rendered: "65.56%",
     },
-    "bounce_rate.bounce_rate": {
-      value: 0.5,
-      rendered: "50.00%",
+    "form_completion_rate.work_exp_rate": {
+      value: 0.470987,
+      rendered: "47.10%",
     },
-  },
-  {
-    "career_site_events.label": {
-      value: "Resume Upload",
+    "form_completion_rate.cover_letter_rate": {
+      value: 0.414469,
+      rendered: "41.45%",
     },
-    "career_site_events.average_session_duration": {
-      value: 95.569801470588,
+    "form_completion_rate.additional_info_rate": {
+      value: 0.084401,
+      rendered: "8.44%",
     },
-    "career_site_events.session_per_user": {
-      value: 3.238095,
-      rendered: "3.24",
-    },
-    "career_site_events.session_duration_per_user": {
-      value: 309.464119047619,
-    },
-    "bounce_rate.bounce_rate": {
-      value: 0.614035,
-      rendered: "61.40%",
-    },
-  },
-  {
-    "career_site_events.label": {
-      value: "Cover Letter",
-    },
-    "career_site_events.average_session_duration": {
-      value: 95.210434210526,
-    },
-    "career_site_events.session_per_user": {
-      value: 3.081081,
-      rendered: "3.08",
-    },
-    "career_site_events.session_duration_per_user": {
-      value: 293.351067567568,
-    },
-    "bounce_rate.bounce_rate": {
-      value: 0.427184,
-      rendered: "42.72%",
-    },
-  },
-  {
-    "career_site_events.label": {
-      value: "Additional Information",
-    },
-    "career_site_events.average_session_duration": {
-      value: 96.325147169811,
-    },
-    "career_site_events.session_per_user": {
-      value: 3.192771,
-      rendered: "3.19",
-    },
-    "career_site_events.session_duration_per_user": {
-      value: 307.544144578313,
-    },
-    "bounce_rate.bounce_rate": {
-      value: 0.392,
-      rendered: "39.20%",
+    application_completion_diff: {
+      value: null,
+      rendered: "∅",
     },
   },
 ];
