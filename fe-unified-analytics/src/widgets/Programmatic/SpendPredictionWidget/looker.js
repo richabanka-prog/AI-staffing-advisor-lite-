@@ -96,7 +96,7 @@ looker.plugins.visualizations.add({
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in spend prediction widget", uiConfig);
+    console.log("uiConfig in Spend prediction widget", uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
