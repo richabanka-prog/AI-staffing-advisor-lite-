@@ -51,7 +51,6 @@ looker.plugins.visualizations.add({
     if (queryResponse.fields.dimensions.length == 0) {
       // this.addError({ title: "No Dimensions", message: "This chart requires dimensions." });
       // return;
-      console.log("dimensions error");
     }
 
     // Set the size to the user-selected size
