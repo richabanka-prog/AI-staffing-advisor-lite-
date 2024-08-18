@@ -15,7 +15,6 @@ import NavbarFilterDropdown from "./NavbarFilterDropdown";
 import NavbarFilterMobile from "./Mobile";
 import FilterChangeModal from "./FilterChangeModal";
 import MultiLevelDropdown from "../common/MultiLevelDropdown";
-import Tooltip from "../common/Tooltip";
 
 import {
   getAgencyOptions,
@@ -249,14 +248,14 @@ const NavBarFilter = ({
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
       }))
-      if (!isFiltersValid(hierarchyData, globalFilters)) {
-        const params = Object.fromEntries([...searchParams]);
-        const urlSearchParams = "?" + new URLSearchParams(params).toString();
-        navigate({
-          pathname: UPGRADE_ROUTE,
-          search: urlSearchParams,
-        });
-      }
+      // if (!isFiltersValid(hierarchyData, globalFilters)) {
+      //   const params = Object.fromEntries([...searchParams]);
+      //   const urlSearchParams = "?" + new URLSearchParams(params).toString();
+      //   navigate({
+      //     pathname: UPGRADE_ROUTE,
+      //     search: urlSearchParams,
+      //   });
+      // }
     }
   }, [globalFilters, hierarchy, currentProduct, navigate, searchParams]);
 
@@ -288,9 +287,7 @@ const NavBarFilter = ({
     search()
   }, [debouncedInputValue, views, hierarchy, currentProduct, dashboards, globalFilters])
 
-
-  const filterDetails = searchHierarchyData(hierarchy, globalFilters, currentProduct)
-  const { accountSelection, productSelection } = getSelectionText(filterDetails, currentProduct)
+  const { accountSelection, productSelection } = getSelectionText(hierarchy, globalFilters, currentProduct)
   const breadCrumbTextMobile = getSelectionTextBreadcrumbMobile({
     hierarchyData: hierarchy,
     filters: navFilters,
@@ -341,14 +338,8 @@ const NavBarFilter = ({
               (Object.values(filtersMetadata || {}).length > 2) ? (
                 <NavbarTextContainer>
                   <SelectionText>{currentProduct?.display || ""}</SelectionText>
-                  {/* <Tooltip
-                    text={isProductsFiltersDisabled ? "Select a sub account to continue" : ""}
-                    position="bottom"
-                  > */}
                   <LabelContainer
-                    // disabled={isProductsFiltersDisabled}
                     onClick={() => {
-                      // if (isProductsFiltersDisabled) return
                       if (window.innerWidth <= DEVICE_SIZES_PX.MOBILE) {
                         toggleMobileFilter(!isMobileFilterOpen)
                       }
@@ -363,7 +354,6 @@ const NavBarFilter = ({
                     {productSelection}
                     <Icon name="arrow-left" alt="arrow" className="SelectView__arrow" />
                   </LabelContainer>
-                  {/* </Tooltip> */}
                 </NavbarTextContainer>
               ) : (
                 <NavbarTextContainer>

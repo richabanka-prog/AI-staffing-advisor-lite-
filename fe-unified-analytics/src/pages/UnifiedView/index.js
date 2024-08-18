@@ -21,9 +21,10 @@ import Subheader from "../../components/common/Subheader";
 import Loader from "../../components/common/Loader";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import Datepicker from "../../components/common/Datepicker";
+import Upgrade from "../Upgrade";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
-import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { DATE_OPTIONS, LOOKER_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants";
 import { formatDate } from "../../utils/dateHelpers";
 import Mixpanel from "../../services/MixPanel";
 
@@ -58,6 +59,7 @@ import { DIVERSITY_CONFIG, DIVERSITY_DATA } from "../../configs/UnifiedView/Dive
 import { LineChartWithBreakupWidgetContainer } from "../../widgets/common/LineChartWithBreakupWidget/styles";
 import LineChartWithBreakupWidget from "../../widgets/common/LineChartWithBreakupWidget";
 import { getFiltersForDashboard } from "./helpers";
+import { searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 
 const UnifiedView = ({
   localWidgetFilters,
@@ -68,11 +70,13 @@ const UnifiedView = ({
   const {
     embedUrl,
     views,
-    username,
+    products,
+    hierarchy
   } = useGlobalDataStore(useShallow((state) => ({
     embedUrl: state.embedUrl,
     views: state.views,
-    username: state.username,
+    products: state.products,
+    hierarchy: state.hierarchy
   })))
 
   const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
@@ -134,6 +138,20 @@ const UnifiedView = ({
   useEffect(() => {
     Mixpanel.trackEvent("Career Site Analytics Opened", {});
   }, []);
+
+  const isUnlocked = !!products?.find(item => item?.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey) &&
+    hierarchy?.[UNIFIED_VIEW_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+
+  if (!isUnlocked) {
+    const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
+    const entity = results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+    return (
+      <Upgrade
+        entity={entity}
+        {...UNIFIED_VIEW_IDENTIFIERS.unlockDetails}
+      />
+    )
+  }
 
   return (
     <UnifiedViewContainer>
@@ -219,7 +237,7 @@ const UnifiedView = ({
             />
           </div>
         </div>
-        <div style={{ display: "flex", gap: "1rem", height: "40vh" }}>
+        <div style={{ height: "40vh", display: "flex" }}>
           <div style={{ flex: 1 }}>
             <CurrentHiringPipelineWidget
               data={CURRENT_HIRING_PIPELINE_DATA}

@@ -7,6 +7,7 @@ import {
   Line,
   Body
 } from "./styles";
+
 import Option from './Option';
 
 const Section = ({

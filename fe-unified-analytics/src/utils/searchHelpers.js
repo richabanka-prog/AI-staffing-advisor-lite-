@@ -298,3 +298,23 @@ export const getSelectedEntityName = (hierarchy, filters, product) => {
   }
   return entityName
 }
+
+export const searchHierarchyAcrossProducts = (hierarchy, filters) => {
+  const results = searchHierarchyData(hierarchy, filters, PROGRAMMATIC_IDENTIFIERS)
+  if (!results) {
+    const results = searchHierarchyData(hierarchy, filters, CAREER_SITE_IDENTIFIERS)
+    if (!results) {
+      const results = searchHierarchyData(hierarchy, filters, CRM_IDENTIFIERS)
+      if (!results) {
+        const results = searchHierarchyData(hierarchy, filters, UNIFIED_VIEW_IDENTIFIERS)
+        if (!results) {
+          return null
+        }
+        return results
+      }
+      return results
+    }
+    return results
+  }
+  return results
+}

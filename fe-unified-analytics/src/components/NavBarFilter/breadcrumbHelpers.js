@@ -1,5 +1,5 @@
 import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
-import { searchHierarchyData } from "../../utils/searchHelpers"
+import { searchHierarchyAcrossProducts, searchHierarchyData } from "../../utils/searchHelpers"
 
 export const getSelectionTextBreadcrumbWeb = (hierarchyData, filters, product) => {
   const text = {
@@ -218,8 +218,13 @@ export const getSelectionTextBreadcrumbMobile = ({
   return text
 }
 
-export const getSelectionText = (filterDetails, product) => {
+export const getSelectionText = (hierarchy, globalFilters, product) => {
+  let filterDetails = searchHierarchyData(hierarchy, globalFilters, product)
+  if (!filterDetails) {
+    filterDetails = searchHierarchyAcrossProducts(hierarchy, globalFilters)
+  }
   if (!filterDetails || !product) return ""
+
 
   const accountSelection = filterDetails?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || filterDetails?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
   let productSelection

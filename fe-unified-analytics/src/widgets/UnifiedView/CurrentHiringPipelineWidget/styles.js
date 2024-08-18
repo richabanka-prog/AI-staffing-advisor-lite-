@@ -90,3 +90,11 @@ export const StatsValue = styled.p`
   font-size: 1.5rem;
   font-weight: 700;
 `
+export const EmptyContainer = styled.div`
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;

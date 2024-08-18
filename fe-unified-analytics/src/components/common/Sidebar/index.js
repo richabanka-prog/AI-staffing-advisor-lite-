@@ -46,7 +46,7 @@ const Sidebar = ({
 
   const [selectedOption, setSelectedOption] = useState(null)
 
-  const sections = getSections(products, dashboardList)
+  const sections = getSections(dashboardList)
 
   const handleProductSelect = (opt) => {
     if (!!opt?.route) {
@@ -91,12 +91,6 @@ const Sidebar = ({
                   handleProductSelect(UNIFIED_VIEW_IDENTIFIERS)
                 }}
               />
-              {/* <Option
-                icon="demand"
-                hoverIcon="demand"
-                text="Live jobs"
-                onClick={() => { }}
-              /> */}
             </div>
             {
               sections?.map(section => (

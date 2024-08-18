@@ -51,6 +51,8 @@ import {
   PRODUCTS_MAP,
   COMMON_GLOBAL_FILTERS,
   PROGRAMMATIC_IDENTIFIERS,
+  CAREER_SITE_IDENTIFIERS,
+  CRM_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import { useFetchFilters } from "../../api/filters";
@@ -173,9 +175,8 @@ function MainApp() {
           return
         }
       } else {
-        const sections = getSections(products, additionalDashboards)
+        const sections = getSections(additionalDashboards)
         const selected = sections
-          .slice(1)
           .flatMap(item => item.options)
           .find(item => {
             if (!!item?.isActive) return item.isActive(location)
@@ -506,7 +507,6 @@ function MainApp() {
             />}
             />
             <Route path={`/${MARKET_INSIGHTS_ROUTE_IDENTIFIER}`} exact element={<Navigate to={MARKET_INSIGHTS_ROUTE} />} />
-            <Route path={UPGRADE_ROUTE} element={<Upgrade />} />
             <Route path="/" exact element={<Navigate to={UNIFIED_VIEW_ROUTE} />} />
             <Route path="*" element={<Navigate to={NOT_FOUND_ROUTE} />} />
           </Routes>

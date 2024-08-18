@@ -15,43 +15,53 @@ import {
   ContentTextContainer,
   VideoContainer
 } from './styles';
-import cs from "../../assets/logos/cs_example.png"
-import vid from "../../assets/logos/CS_marketing.gif"
 
 import Icon from '../../components/common/Icon';
 import Button from '../../components/common/Button';
+import { getImageUrl } from '../../constants/ApiRoutes';
 
-const Upgrade = () => {
+const Upgrade = ({
+  entity = "",
+  unlockTitle = "",
+  unlockText = "",
+  bannerSrc = "",
+  widgetsSrc = "",
+  productTitle = "",
+  productText = ""
+}) => {
   return (
     <UpgradeContainer>
       <Wrapper>
-        <HeroContainer>
+        <HeroContainer border={!!productTitle}>
           <TextContainer>
             <Title>
               <Icon height="24" width="24" name="premium" alt="premium" />
               Unlock analytics
             </Title>
-            <EntityText>for <strong>Allied Health Services</strong> with our</EntityText>
-            <HeroText>Hyper Personalized and Dynamic Career Sites That Let Your Brand Personality Shine Through</HeroText>
-            <Subtext>Make your career site experience personal. Give job seekers relevant, up-to-date information about your brand and values. Real time tracking and analytics to improve engagement and conversion.</Subtext>
+            <EntityText>for <strong>{entity}</strong> with our</EntityText>
+            <HeroText>{unlockTitle}</HeroText>
+            <Subtext>{unlockText}</Subtext>
             <ButtonsContainer>
-              <Button type="submit" text="Contact sales" />
-              <Button text="See it all in action" icon="cpc" />
+              <Button type="submit" text="Request demo" />
             </ButtonsContainer>
           </TextContainer>
-          <ImageContainer>
-            <img src={cs} alt="cs" />
+          <ImageContainer slide={!(!!productTitle)}>
+            <img src={getImageUrl(bannerSrc)} alt={bannerSrc} />
           </ImageContainer>
         </HeroContainer>
-        <ContentContainer>
-          <ContentTextContainer>
-            <HeroText>Personalise the experience</HeroText>
-            <Subtext>It’s time to make a career site that your candidates ❤️ and your competitors envy, without spending months on end or half your employer branding budget. One that enables you to rock those talent sourcing goals.</Subtext>
-          </ContentTextContainer>
-          <VideoContainer>
-            <img src={vid} alt="cs" />
-          </VideoContainer>
-        </ContentContainer>
+        {
+          (!!productTitle && !!productText) && (
+            <ContentContainer>
+              <ContentTextContainer>
+                <HeroText>{productTitle}</HeroText>
+                <Subtext>{productText}</Subtext>
+              </ContentTextContainer>
+              <VideoContainer slide>
+                <img src={getImageUrl(widgetsSrc)} alt={widgetsSrc} />
+              </VideoContainer>
+            </ContentContainer>
+          )
+        }
       </Wrapper>
     </UpgradeContainer >
   );

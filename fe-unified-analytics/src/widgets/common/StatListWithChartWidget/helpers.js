@@ -180,8 +180,6 @@ export const constructChart = (data, config, dataMap) => {
   const current = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
   if (!current?.length) return null
 
-  console.log({ dataMap, current })
-
   return {
     "chart": {
       "type": "spline",

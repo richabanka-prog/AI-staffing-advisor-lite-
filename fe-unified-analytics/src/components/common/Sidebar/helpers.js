@@ -1,9 +1,14 @@
-import { PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../../constants/AppConstants"
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../../constants/AppConstants"
 import { CUSTOM_DASHBOARDS_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE } from "../../../constants/AppRoutes"
 
 const SECTIONS = [
   {
     title: "Products",
+    options: [
+      PROGRAMMATIC_IDENTIFIERS,
+      CAREER_SITE_IDENTIFIERS,
+      CRM_IDENTIFIERS
+    ]
   },
   {
     title: "Others",
@@ -23,9 +28,6 @@ const SECTIONS = [
         icon: "reports",
         isActive: (location) => location.pathname.includes(REPORTS_ROUTE)
       },
-      // {
-      //   title: "Team performance"
-      // },
       {
         ...PROGRAMMATIC_IDENTIFIERS,
         title: "Market insights",
@@ -39,14 +41,11 @@ const SECTIONS = [
   }
 ]
 
-export const getSections = (products, customDashboards) => {
-  const prods = products
-    ?.filter(item => item.productKey !== UNIFIED_VIEW_IDENTIFIERS.productKey)
-    ?.map(item => ({ ...item, title: item.display }))
+export const getSections = (customDashboards) => {
   const customDbs = { ...SECTIONS[1].options[0], expandableOptions: customDashboards }
 
   return [
-    ...(!!prods?.length ? [{ ...SECTIONS[0], options: prods }] : []),
+    ...[{ ...SECTIONS[0], options: SECTIONS[0].options.map(item => ({ ...item, title: item.display })) }],
     {
       ...SECTIONS[1], options: [
         ...(!!customDashboards?.length ? [customDbs] : []),

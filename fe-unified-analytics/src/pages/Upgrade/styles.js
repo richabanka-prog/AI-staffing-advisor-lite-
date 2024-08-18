@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 
 export const UpgradeContainer = styled.div`
   padding: 2rem 5rem;
@@ -14,7 +14,7 @@ export const Wrapper = styled.div`
 export const HeroContainer = styled.div`
   display: flex;
   gap: 1rem;
-  border-bottom: 1px solid #9A9A9A;
+  border-bottom: ${props => !!props.border ? "1px solid #9A9A9A" : "none"};
 `
 export const TextContainer = styled.div`
   display: flex;
@@ -29,7 +29,7 @@ export const Title = styled.div`
   font-size: 1.2rem;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.8rem;
 `
 export const EntityText = styled.div`
   color: #3D4759;
@@ -45,20 +45,23 @@ export const HeroText = styled.div`
 export const Subtext = styled.div`
   color: #637381;
   font-weight: 400;
-  font-size: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.2rem;
 `
 export const ButtonsContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
+  padding-top: 0.5rem;
 `
 export const ImageContainer = styled.div`
   display: flex;
   flex: 5;
   overflow: hidden;
   height: 600px;
+  margin-top: 2rem;
 
-  @keyframes slide { 
+  @keyframes slideVertical { 
     from {
       transform: translateY(0px);
     }
@@ -67,13 +70,24 @@ export const ImageContainer = styled.div`
     }
   }
 
-  img {
-    --imageHeight: 400px;
-    height: calc(var(--imageHeight) * 2);
-    animation: slide 8s linear infinite;
-    object-fit: cover;
-    width: 100%;
-  }
+  ${(props) =>
+    !!props.slide ?
+      css`
+      img {
+        --imageHeight: 400px;
+        height: calc(var(--imageHeight) * 2);
+        animation: slideVertical 8s linear infinite;
+        object-fit: cover;
+        width: 100%;
+    }
+    ` :
+      css`
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    `}
 `
 export const ContentContainer = styled.div`
   display: flex;
@@ -95,8 +109,31 @@ export const VideoContainer = styled.div`
   border-radius: 2.5rem 2.5rem;
   overflow: hidden;
 
-  img {
-    width: 100%;
-    height: 100%;
+  @keyframes slideHorizontal { 
+    from {
+      transform: translateX(0px);
+    }
+    to {
+      transform: translateX(calc(var(--imageWidth) * -1));
+    }
   }
+
+  ${(props) =>
+    !!props.slide ?
+      css`
+      img {
+      --imageWidth: 800px;
+      width: calc(var(--imageWidth) * 2);
+      animation: slideHorizontal 8s linear infinite;
+      object-fit: contain;
+      height: 100%;
+    }
+    ` :
+      css`
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    `}
 `

@@ -15,6 +15,7 @@ import Subheader from "../../components/common/Subheader";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import Loader from "../../components/common/Loader";
 import Datepicker from "../../components/common/Datepicker";
+import Upgrade from "../Upgrade";
 
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
@@ -26,7 +27,7 @@ import {
 import { CRM_IDENTIFIERS, DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { formatDate } from "../../utils/dateHelpers";
 import { parsePayloadFilters } from "./helpers";
-import { getSelectedEntityName } from "../../utils/searchHelpers";
+import { getSelectedEntityName, searchHierarchyAcrossProducts, searchHierarchyData } from "../../utils/searchHelpers";
 
 const CRM = ({ viewMode, localWidgetFilters }) => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -35,11 +36,12 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
 
   const params = Object.fromEntries([...searchParams]);
 
-  const { embedUrl, hierarchy, models } = useGlobalDataStore(
+  const { embedUrl, hierarchy, models, products } = useGlobalDataStore(
     useShallow((state) => ({
       embedUrl: state.embedUrl,
       hierarchy: state.hierarchy,
       models: state.models,
+      products: state.products
     }))
   );
 
@@ -116,6 +118,20 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
       }
     }
   }, [globalFilters]);
+
+  const isUnlocked = !!products?.find(item => item?.productKey === CRM_IDENTIFIERS.productKey) &&
+    hierarchy?.[CRM_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+
+  if (!isUnlocked) {
+    const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
+    const entity = results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+    return (
+      <Upgrade
+        entity={entity}
+        {...CRM_IDENTIFIERS.unlockDetails}
+      />
+    )
+  }
 
   return (
     <CRMContainer>

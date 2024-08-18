@@ -24,6 +24,7 @@ import Dialog from "../../components/common/Dialog";
 import ViewMore from "../../components/ViewMore";
 import JobLevelBreakdown from "../../components/JobLevelBreakdown";
 import Datepicker from "../../components/common/Datepicker";
+import Upgrade from "../Upgrade";
 
 import {
   DATE_OPTIONS,
@@ -42,7 +43,7 @@ import Mixpanel from "../../services/MixPanel";
 import { buildEntityCountSummaryPayload, getAdvancedFiltersFromFilters } from "./helpers";
 import { useFetchEntityCountSummary } from "../../api/programmatic";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import { getSelectedEntityName } from "../../utils/searchHelpers";
+import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 
 export const Programmatic = ({
   viewMoreDb,
@@ -60,14 +61,16 @@ export const Programmatic = ({
   const {
     dashboards, embedUrl,
     hierarchy, publisherFilter,
-    exchangeVisibility, views
+    exchangeVisibility, views,
+    products
   } = useGlobalDataStore(useShallow((state) => ({
     dashboards: state.dashboards,
     embedUrl: state.embedUrl,
     hierarchy: state.hierarchy,
     views: state.views,
     publisherFilter: state.publisherFilter,
-    exchangeVisibility: state.exchangeVisibility
+    exchangeVisibility: state.exchangeVisibility,
+    products: state.products
   })))
 
   const {
@@ -260,7 +263,20 @@ export const Programmatic = ({
     }
   }, [searchParams, views, advancedFilterOptions])
 
-  if (!embedUrl) return null;
+
+  const isUnlocked = !!products?.find(item => item?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) &&
+    hierarchy?.[PROGRAMMATIC_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+
+  if (!isUnlocked) {
+    const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
+    const entity = results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+    return (
+      <Upgrade
+        entity={entity}
+        {...PROGRAMMATIC_IDENTIFIERS.unlockDetails}
+      />
+    )
+  }
 
   return (
     <ProgrammaticContainer

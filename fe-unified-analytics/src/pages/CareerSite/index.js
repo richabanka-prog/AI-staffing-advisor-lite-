@@ -21,6 +21,7 @@ import Subheader from '../../components/common/Subheader';
 import EmbeddedDashboard from '../../components/EmbeddedDashboard';
 import Loader from '../../components/common/Loader';
 import Datepicker from '../../components/common/Datepicker';
+import Upgrade from '../Upgrade';
 
 
 import { CAREER_SITE_IDENTIFIERS, DATE_OPTIONS, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
@@ -29,7 +30,7 @@ import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 import { buildPayload, getFiltersForDashboard } from './helpers';
 import { useFetchCampaigns, useFetchSources } from '../../api/careerSite';
-import { getSelectedEntityName } from '../../utils/searchHelpers';
+import { getSelectedEntityName, searchHierarchyAcrossProducts } from '../../utils/searchHelpers';
 
 const CareerSite = ({
   localWidgetFilters,
@@ -38,10 +39,11 @@ const CareerSite = ({
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
-  const { embedUrl, hierarchy, models } = useGlobalDataStore(useShallow((state) => ({
+  const { embedUrl, hierarchy, models, products } = useGlobalDataStore(useShallow((state) => ({
     embedUrl: state.embedUrl,
     hierarchy: state.hierarchy,
     models: state.models,
+    products: state.products
   })))
 
   const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
@@ -116,6 +118,20 @@ const CareerSite = ({
   useEffect(() => {
     Mixpanel.trackEvent("Career Site Analytics Opened", {});
   }, []);
+
+  const isUnlocked = !!products?.find(item => item?.productKey === CAREER_SITE_IDENTIFIERS.productKey) &&
+    hierarchy?.[CAREER_SITE_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+
+  if (!isUnlocked) {
+    const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
+    const entity = results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+    return (
+      <Upgrade
+        entity={entity}
+        {...CAREER_SITE_IDENTIFIERS.unlockDetails}
+      />
+    )
+  }
 
   return (
     <CareerSiteContainer>
